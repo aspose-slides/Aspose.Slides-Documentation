@@ -13,32 +13,34 @@ keywords:
 - Python
 - Java
 - Aspose.Slides
-description: "Δημιουργήστε, επιθεωρήστε και τροποποιήστε προσαρμοσμένες συμπεριφορές κίνησης και επεξεργάσιμες διαδρομές κίνησης σε παρουσιάσεις PowerPoint με το Aspose.Slides για Python μέσω Java."
+description: "Δημιουργία, επιθεώρηση και τροποποίηση προσαρμοσμένων συμπεριφορών κίνησης και επεξεργάσιμων διαδρομών κίνησης σε παρουσιάσεις PowerPoint με Aspose.Slides για Python μέσω Java."
 ---
 ## **Επισκόπηση**
 
-Οι προσαρμοσμένες συμπεριφορές κίνησης σάς επιτρέπουν να ελέγχετε επιμέρους λειτουργίες εντός ενός εφέ κίνησης, όπως η αλλαγή χρώματος, η περιστροφή σχήματος ή η παρακολούθηση μιας επεξεργάσιμης διαδρομής κίνησης. Αυτός ο οδηγός δείχνει πώς να δημιουργήσετε και να συνδυάσετε συμπεριφορές, να ρυθμίσετε το χρόνο τους, να εξετάσετε και να τροποποιήσετε υπάρχουσες κινήσεις και να επαληθεύσετε ότι οι ιδιότητές τους διατηρούνται μετά την αποθήκευση και την επαναφόρτωση μιας παρουσίασης.
+Οι προσαρμοσμένες συμπεριφορές κίνησης σάς επιτρέπουν να ελέγχετε μεμονωμένες ενέργειες μέσα σε ένα εφέ κίνησης, όπως η αλλαγή χρώματος, η περιστροφή ενός σχήματος ή η ακολουθία μιας επεξεργάσιμης διαδρομής κίνησης. Αυτός ο οδηγός δείχνει πώς να δημιουργήσετε και να συνδυάσετε συμπεριφορές, να ρυθμίσετε το χρονοδιάστημα τους, να εξετάσετε και να τροποποιήσετε υπάρχουσες κινήσεις, και να επαληθεύσετε ότι οι ιδιότητές τους παραμένουν μετά την αποθήκευση και το άνοιγμα ξανά μιας παρουσίασης.
 
 For predefined effects and click triggers, see [Κίνηση Σχήματος](/slides/el/python-java/shape-animation/).
 
-## **Κατανόηση του Μοντέλου Κίνησης**
+## **Κατανοήστε το Μοντέλο Κίνησης**
 
 Μια κίνηση οργανώνεται ως **Timeline → Sequence → Effect → Behaviors**:
 
-- Η μέθοδος [getTimeline](https://reference.aspose.com/slides/el/python-java/aspose.slides/baseslide/#getTimeline) επιστρέφει τη χρονική γραμμή της διαφάνειας, η οποία περιέχει την κύρια ακολουθία της και τις διαδραστικές ακολουθίες.
-- Η [Sequence](https://reference.aspose.com/slides/el/python-java/aspose.slides/sequence/) περιέχει εφέ, ενδεχομένως με διαφορετικά σχήματα-στόχους.
-- Ένα [Effect](https://reference.aspose.com/slides/el/python-java/aspose.slides/effect/) προσδιορίζει ένα σχήμα-στόχο, μια προεπιλογή, έναν υποτύπο και το χρόνο του εφέ.
-- Η συλλογή που επιστρέφει η [Effect.getBehaviors](https://reference.aspose.com/slides/el/python-java/aspose.slides/effect/#getBehaviors) περιέχει τις λειτουργίες που υλοποιούν το εφέ: αλλαγή χρώματος, μετακίνηση, περιστροφή, ορισμός ιδιότητας κλπ.
+- Η μέθοδος [getTimeline](https://reference.aspose.com/slides/python-java/aspose.slides/baseslide/#getTimeline) επιστρέφει το χρονοδιάγραμμα της διαφάνειας, το οποίο περιέχει την κύρια ακολουθία της και τις διαδραστικές ακολουθίες.
+- Μια [Sequence](https://reference.aspose.com/slides/python-java/aspose.slides/sequence/) περιέχει εφέ, ενδεχομένως απευθυνόμενα σε διαφορετικά σχήματα.
+- Ένα [Effect](https://reference.aspose.com/slides/python-java/aspose.slides/effect/) προσδιορίζει το σχήμα‑στόχο, την προρύθμιση, τον υποτύπο και το χρονοδιάγραμμα του εφέ.
+- Η συλλογή που επιστρέφεται από [Effect.getBehaviors](https://reference.aspose.com/slides/python-java/aspose.slides/effect/#getBehaviors) περιέχει τις ενέργειες που υλοποιούν το εφέ: αλλαγή χρώματος, μετακίνηση, περιστροφή, ορισμός ιδιότητας κ.ά.
 
-## **Δημιουργία Ατομικών Συμπεριφορών**
+## **Δημιουργία Μεμονωμένων Συμπεριφορών**
 
-Καλέστε τη [Sequence.addEffect](https://reference.aspose.com/slides/el/python-java/aspose.slides/sequence/#addEffect) για να δημιουργήσετε ένα εφέ και να έχετε πρόσβαση στη συλλογή [getBehaviors](https://reference.aspose.com/slides/el/python-java/aspose.slides/effect/#getBehaviors). Μια προεπιλογή μπορεί να γεμίσει αυτόματα τη συλλογή. Διατηρήστε τις λειτουργίες της όταν επεκτείνετε την προεπιλογή ή χρησιμοποιήστε το [clear](https://reference.aspose.com/slides/el/python-java/aspose.slides/behaviorcollection/#clear) όταν θέλετε να τις αντικαταστήσετε σκόπιμα.
+Καλέστε [Sequence.addEffect](https://reference.aspose.com/slides/python-java/aspose.slides/sequence/#addEffect) για να δημιουργήσετε ένα εφέ και να αποκτήσετε πρόσβαση στη συλλογή [getBehaviors](https://reference.aspose.com/slides/python-java/aspose.slides/effect/#getBehaviors). Μια προρύθμιση μπορεί να γεμίσει αυτή τη συλλογή αυτόματα. Διατηρήστε τις ενέργειές της όταν επεκτείνετε τη προρύθμιση, ή χρησιμοποιήστε [clear](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorcollection/#clear) όταν αντικαθιστάτε σκόπιμα τις.
+
+[BehaviorFactory](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/) δημιουργεί τους οκτώ τύπους συμπεριφοράς που απεικονίζονται παρακάτω. Η κίνηση καλύπτεται στο [Δημιουργία Διαδρομής Κίνησης](#build-a-motion-path). Κάθε απόσπασμα περιλαμβάνει τις εισαγωγές του και ξεκινά το JVM εάν χρειάζεται. Τα αντικείμενα σημείων Java και οι πίνακες δημιουργούνται μέσω JPype όπου απαιτείται το API. Τα παραδείγματα επεξεργασίας στο τέλος δηλώνουν ποιο αρχείο εξόδου χρησιμοποιούν.
 
 ### **Περιστροφή**
 
-Χρησιμοποιήστε το [createRotationEffect](https://reference.aspose.com/slides/el/python-java/aspose.slides/behaviorfactory/#createRotationEffect) για να δημιουργήσετε μια περιστροφή. Η [getBy](https://reference.aspose.com/slides/el/python-java/aspose.slides/rotationeffect/#getBy) ορίζει μια σχετική γωνία σε μοίρες· οι [getFrom](https://reference.aspose.com/slides/el/python-java/aspose.slides/rotationeffect/#getFrom) και [getTo](https://reference.aspose.com/slides/el/python-java/aspose.slides/rotationeffect/#getTo) ορίζουν τα άκρα.
+Χρησιμοποιήστε [createRotationEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createRotationEffect) για να δημιουργήσετε μια περιστροφή. [getBy](https://reference.aspose.com/slides/python-java/aspose.slides/rotationeffect/#getBy) καθορίζει μια σχετική γωνία σε μοίρες· [getFrom](https://reference.aspose.com/slides/python-java/aspose.slides/rotationeffect/#getFrom) και [getTo](https://reference.aspose.com/slides/python-java/aspose.slides/rotationeffect/#getTo) καθορίζουν τα άκρα.
 
-Το παράδειγμα ξεκινά με εφέ Spin, αντικαθιστά τις λειτουργίες της προεπιλογής του με μία συμπεριφορά περιστροφής και δίνει σε αυτήν διάρκεια δύο δευτερολέπτων. Μια σχετική γωνία 90 μοιρών εκφράζει τέταρτο γύρο από την αρχική προσανατολισμό του σχήματος, οπότε δεν απαιτείται ρητή αρχική γωνία.
+Το παράδειγμα ξεκινά με ένα εφέ Spin, αντικαθιστά τις προρυθμισμένες ενέργειές του με μία συμπεριφορά περιστροφής και δίνει σε αυτήν διάρκεια δύο δευτερολέπτων. Μια σχετική γωνία 90 μοιρών εκφράζει ένα τέταρτο της στροφής από την αρχική προσανατολισμένη θέση του σχήματος, οπότε δεν απαιτείται ρητή αρχική γωνία.
 
 ```python
 import jpype
@@ -70,13 +72,13 @@ finally:
     presentation.dispose()
 ```
 
-`rotation.pptx` περιέχει ένα σχήμα και μια συμπεριφορά περιστροφής. Η συλλογή, ο χρόνος και τα παραδείγματα επεξεργασίας περιστροφής παρακάτω χρησιμοποιούν αυτό το αρχείο.
+`rotation.pptx` contains one shape and one rotation behavior. The collection, timing, and rotation-editing examples below use this file.
 
 ### **Κλιμάκωση**
 
-Χρησιμοποιήστε το [createScaleEffect](https://reference.aspose.com/slides/el/python-java/aspose.slides/behaviorfactory/#createScaleEffect) με ποσοστά X/Y: οι [getFrom](https://reference.aspose.com/slides/el/python-java/aspose.slides/scaleeffect/#getFrom) και [getTo](https://reference.aspose.com/slides/el/python-java/aspose.slides/scaleeffect/#getTo) περιγράφουν το αρχικό και το τελικό μέγεθος, ενώ η [getBy](https://reference.aspose.com/slides/el/python-java/aspose.slides/scaleeffect/#getBy) περιγράφει μια σχετική αλλαγή. Εδώ, 100 σημαίνει το αρχικό μέγεθος.
+Χρησιμοποιήστε [createScaleEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createScaleEffect) με ποσοστά X/Y: [getFrom](https://reference.aspose.com/slides/python-java/aspose.slides/scaleeffect/#getFrom) και [getTo](https://reference.aspose.com/slides/python-java/aspose.slides/scaleeffect/#getTo) περιγράφουν το αρχικό και το τελικό μέγεθος, ενώ [getBy](https://reference.aspose.com/slides/python-java/aspose.slides/scaleeffect/#getBy) περιγράφει μια σχετική αλλαγή. Εδώ, 100 σημαίνει το αρχικό μέγεθος.
 
-Το παράδειγμα αυξάνει και τις δύο διαστάσεις από 100 % σε 125 % σε δύο δευτερόλεπτα. Η χρήση ίδιων οριζόντιων και κάθετων ποσοστών διατηρεί τις αναλογίες του σχήματος· διαφορετικά ποσοστά θα τεντώσουν τη μία διάσταση περισσότερο από την άλλη.
+Το παράδειγμα αυξάνει και τις δύο διαστάσεις από 100 % σε 125 % σε δύο δευτερόλεπτα. Η χρήση ίδιων οριζόντιων και κάθετων ποσοστών διατηρεί τις αναλογίες του σχήματος· διαφορετικά ποσοστά θα τεντώσουν την μία διάσταση περισσότερο από την άλλη.
 
 ```python
 import jpype
@@ -113,9 +115,9 @@ finally:
 
 ### **Χρώμα**
 
-Χρησιμοποιήστε το [createColorEffect](https://reference.aspose.com/slides/el/python-java/aspose.slides/behaviorfactory/#createColorEffect) για να αλλάξετε το γέμισμα από μπλε σε πορτοκαλί. Οι [getFrom](https://reference.aspose.com/slides/el/python-java/aspose.slides/coloreffect/#getFrom) και [getTo](https://reference.aspose.com/slides/el/python-java/aspose.slides/coloreffect/#getTo) είναι χρώματα· η [getBy](https://reference.aspose.com/slides/el/python-java/aspose.slides/coloreffect/#getBy) είναι μετατόπιση χρώματος. Η [Behavior.getProperties](https://reference.aspose.com/slides/el/python-java/aspose.slides/behavior/#getProperties) προσδιορίζει το χαρακτηριστικό που κινείται.
+Επιλέξτε τον τρόπο με τον οποίο το PowerPoint παρεμβάλλει μεταξύ των χρωμάτων γεμίσματος [getFrom](https://reference.aspose.com/slides/python-java/aspose.slides/coloreffect/#getFrom) και [getTo](https://reference.aspose.com/slides/python-java/aspose.slides/coloreffect/#getTo) χρησιμοποιώντας [ColorEffect.setColorSpace](https://reference.aspose.com/slides/python-java/aspose.slides/coloreffect/#setColorSpace). [ColorSpace.RGB](https://reference.aspose.com/slides/python-java/aspose.slides/colorspace/#RGB) παρεμβάλλει τα κόκκινα, πράσινα και μπλε κανάλια. Το HSL χρησιμοποιεί απόχρωση, κορεσμό και φωτεινότητα. Για HSL, [ColorEffect.setDirection](https://reference.aspose.com/slides/python-java/aspose.slides/coloreffect/#setDirection) επιλέγει τη διαδρομή [clockwise or counterclockwise](https://reference.aspose.com/slides/python-java/aspose.slides/colordirection/) γύρω από τον τροχό απόχρωσης. Και οι δύο κατευθύνσεις παίζουν από το αρχικό χρώμα στο τελικό ενώ το σχήμα παραμένει στη θέση του.
 
-Το γεμάτο του σχήματος αρχικοποιείται σε μπλε, ταιριάζοντας με το αρχικό χρώμα της κίνησης. Η επιλογή του χαρακτηριστικού γεμίσματος λέει στη συμπεριφορά ποιο τμήμα του σχήματος να αλλάξει· τα άκρα των χρωμάτων από μόνα τους δεν προσδιορίζουν το χαρακτηριστικό. Το αποθηκευμένο εφέ περιγράφει μια μετάβαση δύο δευτερολέπτων σε πορτοκαλί.
+Το παράδειγμα χρησιμοποιεί [createColorEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createColorEffect) για να ανιματοποιήσει το γέμισμα τριών ορθογωνίων από κόκκινο σε μπλε. Τα τρία ξεκινούν μαζί και τρέχουν για έξι δευτερόλεπτα.
 
 ```python
 import jpype
@@ -124,7 +126,7 @@ import asposeslides
 if not jpype.isJVMStarted():
     jpype.startJVM()
 
-from asposeslides.api import BehaviorFactory, BehaviorProperty, EffectSubtype, EffectTriggerType, EffectType, FillType, Presentation, SaveFormat, ShapeType
+from asposeslides.api import BehaviorFactory, BehaviorProperty, ColorDirection, ColorSpace, EffectSubtype, EffectTriggerType, EffectType, FillType, Presentation, SaveFormat, ShapeType
 
 Color = jpype.JClass("java.awt.Color")
 
@@ -132,32 +134,47 @@ presentation = Presentation()
 try:
     slide = presentation.getSlides().get_Item(0)
 
-    shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, 100, 100, 160, 80)
-    shape.getFillFormat().setFillType(FillType.Solid)
-    shape.getFillFormat().getSolidFillColor().setColor(Color.BLUE)
-
-    effect = slide.getTimeline().getMainSequence().addEffect(shape, EffectType.ChangeFillColor, EffectSubtype.None_, EffectTriggerType.OnClick)
-    effect.getBehaviors().clear()
-
     factory = BehaviorFactory()
-    color = factory.createColorEffect()
-    color.getProperties().add(BehaviorProperty.getFillColor().getValue())
-    color.getFrom().setColor(Color.BLUE)
-    color.getTo().setColor(Color(255, 165, 0))
-    color.getTiming().setDuration(2)
 
-    effect.getBehaviors().add(color)
+    labels = ("RGB", "HSL clockwise", "HSL counterclockwise")
+    spaces = (ColorSpace.RGB, ColorSpace.HSL, ColorSpace.HSL)
+    directions = (ColorDirection.Clockwise, ColorDirection.Clockwise, ColorDirection.CounterClockwise)
 
-    presentation.save("color.pptx", SaveFormat.Pptx)
+    x = 30
+    for label, space, direction in zip(labels, spaces, directions):
+        shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, x, 190, 210, 120)
+        shape.addTextFrame(label)
+        shape.getFillFormat().setFillType(FillType.Solid)
+        shape.getFillFormat().getSolidFillColor().setColor(Color.RED)
+
+        effect = slide.getTimeline().getMainSequence().addEffect(shape, EffectType.ChangeFillColor, EffectSubtype.None_, EffectTriggerType.WithPrevious)
+        effect.getBehaviors().clear()
+
+        color = factory.createColorEffect()
+        color.getProperties().add(BehaviorProperty.getFillColor().getValue())
+        color.getFrom().setColor(Color.RED)
+        color.getTo().setColor(Color.BLUE)
+        color.setColorSpace(space)
+        color.setDirection(direction)
+        color.getTiming().setDuration(6)
+        effect.getBehaviors().add(color)
+
+        x += 225
+
+    presentation.save("color-spaces.pptx", SaveFormat.Pptx)
 finally:
     presentation.dispose()
 ```
 
+Ανοίξτε το `color-spaces.pptx` στο PowerPoint και πατήστε **F5** για να ξεκινήσετε την προβολή διαφανειών. Παρακολουθήστε τα γέμισματα στη μέση της μετάβασης. Το ορθογώνιο RGB διέρχεται από σκούρο μοβ, το ωροδρόμο HSL από πράσινο και το αριστοδρόμο HSL από φωτεινό ματζέντα.
+
+![Τρία ορθογώνια που αλλάζουν από κόκκινο σε μπλε στο PowerPoint μέσω σκούρου μοβ, πράσινου και ματζέντα αντίστοιχα.](color-spaces.gif)
+
 ### **Φίλτρο**
 
-Χρησιμοποιήστε το [createFilterEffect](https://reference.aspose.com/slides/el/python-java/aspose.slides/behaviorfactory/#createFilterEffect) για να επιλέξετε ένα ξέσπασμα. Οι [getType](https://reference.aspose.com/slides/el/python-java/aspose.slides/filtereffect/#getType), [getSubtype](https://reference.aspose.com/slides/el/python-java/aspose.slides/filtereffect/#getSubtype) και [getReveal](https://reference.aspose.com/slides/el/python-java/aspose.slides/filtereffect/#getReveal) καθορίζουν το φίλτρο, την κατεύθυνση και το αν αποκαλύπτεται ή κρύβεται το σχήμα.
+Χρησιμοποιήστε [createFilterEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createFilterEffect) για να επιλέξετε ένα σβήσιμο. [getType](https://reference.aspose.com/slides/python-java/aspose.slides/filtereffect/#getType), [getSubtype](https://reference.aspose.com/slides/python-java/aspose.slides/filtereffect/#getSubtype) και [getReveal](https://reference.aspose.com/slides/python-java/aspose.slides/filtereffect/#getReveal) καθορίζουν το φίλτρο, την κατεύθυνση και το αν θα αποκαλυφθεί ή θα κρυφτεί το σχήμα.
 
-Αυτό το παράδειγμα ρυθμίζει ένα ξέσπασμα δύο δευτερολέπτων που αποκαλύπτει το σχήμα χρησιμοποιώντας τον υποτύπο δεξιάς κατεύθυνσης. Οι ρυθμίσεις του φίλτρου ανήκουν στη συμπεριφορά μέσα στο εφέ, έτσι ρυθμίζονται αφού έχουν αφαιρεθεί οι αρχικές λειτουργίες της προεπιλογής.
+Αυτό το παράδειγμα ρυθμίζει ένα σβήσιμο διάρκειας δύο δευτερολέπτων που αποκαλύπτει το σχήμα με υποτύπο δεξιάς κατεύθυνσης. Οι ρυθμίσεις του φίλτρου ανήκουν στη συμπεριφορά μέσα στο εφέ, επομένως ρυθμίζονται αφού έχουν αφαιρεθεί οι αρχικές ενέργειες της προρύθμισης.
 
 ```python
 import jpype
@@ -193,9 +210,9 @@ finally:
 
 ### **Ιδιότητα**
 
-Χρησιμοποιήστε το [createPropertyEffect](https://reference.aspose.com/slides/el/python-java/aspose.slides/behaviorfactory/#createPropertyEffect) για να κινήσετε τη διαφάνεια. Οι [getFrom](https://reference.aspose.com/slides/el/python-java/aspose.slides/propertyeffect/#getFrom), [getTo](https://reference.aspose.com/slides/el/python-java/aspose.slides/propertyeffect/#getTo) και [getBy](https://reference.aspose.com/slides/el/python-java/aspose.slides/propertyeffect/#getBy) είναι συμβολοσειρές που ερμηνεύονται με τη [getValueType](https://reference.aspose.com/slides/el/python-java/aspose.slides/propertyeffect/#getValueType) και τη [getCalcMode](https://reference.aspose.com/slides/el/python-java/aspose.slides/propertyeffect/#getCalcMode). Επιλέξτε άκρα ή σχετική μετατόπιση αντί να θέσετε και τις τρεις τιμές αδιάφορα.
+Χρησιμοποιήστε [createPropertyEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createPropertyEffect) για να ανιματοποιήσετε τη διαφάνεια. [getFrom](https://reference.aspose.com/slides/python-java/aspose.slides/propertyeffect/#getFrom), [getTo](https://reference.aspose.com/slides/python-java/aspose.slides/propertyeffect/#getTo) και [getBy](https://reference.aspose.com/slides/python-java/aspose.slides/propertyeffect/#getBy) είναι αλφαριθμητικά που ερμηνεύονται με χρήση του [getValueType](https://reference.aspose.com/slides/python-java/aspose.slides/propertyeffect/#getValueType) και του [getCalcMode](https://reference.aspose.com/slides/python-java/aspose.slides/propertyeffect/#getCalcMode). Επιλέξτε άκρα ή μια σχετική μετατόπιση αντί να θέσετε και τα τρία αδιάκριτα.
 
-Εδώ, το επιλεγμένο χαρακτηριστικό είναι η διαφάνεια, και οι αριθμητικές συμβολοσειρές αντιπροσωπεύουν αλλαγή από 25 % διαφάνειας σε πλήρη διαφάνεια. Η γραμμική παρεμβολή περιγράφει μια βαθμιαία μεταβολή μεταξύ αυτών των τιμών. Όταν προσαρμόζετε αυτό το παράδειγμα σε άλλο χαρακτηριστικό, επιλέξτε τύπο τιμής και τιμές άκρων κατάλληλες για εκείνο το χαρακτηριστικό.
+Εδώ, το επιλεγμένο χαρακτηριστικό είναι η διαφάνεια, και οι αριθμητικές αλφαριθμητικές συμβολοσειρές αντιπροσωπεύουν αλλαγή από 25 % διαφάνεια σε πλήρη διαφάνεια. Η γραμμική παρεμβολή περιγράφει μια σταδιακή αλλαγή μεταξύ αυτών των τιμών. Όταν προσαρμόζετε αυτό το παράδειγμα σε άλλο χαρακτηριστικό, επιλέξτε τύπο τιμής και τιμές άκρων κατάλληλες για το χαρακτηριστικό.
 
 ```python
 import jpype
@@ -233,9 +250,9 @@ finally:
 
 ### **Ορισμός**
 
-Χρησιμοποιήστε το [createSetEffect](https://reference.aspose.com/slides/el/python-java/aspose.slides/behaviorfactory/#createSetEffect) για να ορίσετε την ορατότητα μέσω της [getTo](https://reference.aspose.com/slides/el/python-java/aspose.slides/seteffect/#getTo). Μια συμπεριφορά set δεν παρεμβάλλεται μεταξύ των άκρων.
+Χρησιμοποιήστε [createSetEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createSetEffect) για να ορίσετε την ορατότητα μέσω του [getTo](https://reference.aspose.com/slides/python-java/aspose.slides/seteffect/#getTo). Μια συμπεριφορά ορισμού δεν παρεμβάλλει μεταξύ των άκρων.
 
-Το παράδειγμα επιλέγει το χαρακτηριστικό ορατότητας και αντιστοιχίζει τη συμβολοσειρά `visible` όταν εκτελείται η συμπεριφορά. Το ορθογώνιο είναι ήδη ορατό σε αυτήν την ελάχιστη παρουσίαση, οπότε η αντιστοίχηση μπορεί να μην παράγει εμφανή οπτική αλλαγή μόνη της. Τέτοια λειτουργία είναι χρήσιμη ως μέρος ενός μεγαλύτερου εφέ που ελέγχει επίσης πότε το σχήμα κρύβεται ή εμφανίζεται.
+Το παράδειγμα επιλέγει το χαρακτηριστικό ορατότητας και ορίζει τη συμβολοσειρά `visible` όταν εκτελείται η συμπεριφορά. Το ορθογώνιο είναι ήδη ορατό σε αυτήν τη μινιμαλιστική παρουσίαση, επομένως η ανάθεση μπορεί να μην παράγει εμφανή οπτική αλλαγή από μόνη της. Μια τέτοια ενέργεια είναι χρήσιμη ως μέρος ενός μεγαλύτερου εφέ που ελέγχει επίσης πότε το σχήμα κρύβεται ή γίνεται ορατό.
 
 ```python
 import jpype
@@ -269,9 +286,9 @@ finally:
 
 ### **Εντολή**
 
-Χρησιμοποιήστε το [createCommandEffect](https://reference.aspose.com/slides/el/python-java/aspose.slides/behaviorfactory/#createCommandEffect) και ρυθμίστε τις [getType](https://reference.aspose.com/slides/el/python-java/aspose.slides/commandeffect/#getType), [getCommandString](https://reference.aspose.com/slides/el/python-java/aspose.slides/commandeffect/#getCommandString) και [getShapeTarget](https://reference.aspose.com/slides/el/python-java/aspose.slides/commandeffect/#getShapeTarget). Τοποθετήστε μια ηχογραφημένη WAV με όνομα `sample.wav` στον τρέχοντα φάκελο. Αυτό το παράδειγμα την ενσωματώνει με το [addAudioFrameEmbedded](https://reference.aspose.com/slides/el/python-java/aspose.slides/shapecollection/#addAudioFrameEmbedded) και προσθέτει μια εντολή αναπαραγωγής στο ηχητικό πλαίσιο.
+Χρησιμοποιήστε [createCommandEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createCommandEffect) και ρυθμίστε τα [getType](https://reference.aspose.com/slides/python-java/aspose.slides/commandeffect/#getType), [getCommandString](https://reference.aspose.com/slides/python-java/aspose.slides/commandeffect/#getCommandString) και [getShapeTarget](https://reference.aspose.com/slides/python-java/aspose.slides/commandeffect/#getShapeTarget). Τοποθετήστε μια ηχογράφηση WAV με όνομα `sample.wav` στον κατάλογο εργασίας. Αυτό το παράδειγμα την ενσωματώνει με την [addAudioFrameEmbedded](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addAudioFrameEmbedded) και προσθέτει μια εντολή αναπαραγωγής στο audio frame.
 
-Το ηχητικό πλαίσιο είναι τόσο ο στόχος του εφέ όσο και ο στόχος της εντολής. Αυτό συνδέει το αίτημα αναπαραγωγής με την ενσωματωμένη ηχογράφηση· μια εντολή από μόνη της δεν προσδιορίζει ποιο αντικείμενο πολυμέσου θα ελεγχθεί. Το εφέ ρυθμίζεται να ξεκινά με κλικ κατά τη διάρκεια της παρουσίασης.
+Το audio frame είναι τόσο το στόχο του εφέ όσο και το στόχο της εντολής. Αυτό συνδέει το αίτημα αναπαραγωγής με την ενσωματωμένη ηχογράφηση· μια αλφαριθμητική εντολή από μόνη της δεν προσδιορίζει ποιο αντικείμενο πολυμέσων ελέγχεται. Το εφέ ρυθμίζεται να ξεκινά με κλικ κατά τη διάρκεια της παρουσίασης.
 
 ```python
 import jpype
@@ -309,13 +326,13 @@ finally:
     presentation.dispose()
 ```
 
-Η αποθήκευση αποθηκεύει την εντολή στο `command.pptx`; δεν αναπαράγει την ηχογράφηση. Η αναπαραγωγή απαιτεί πρόγραμμα παρουσίασης που υποστηρίζει την εντολή και το στόχο πολυμέσου της.
+Η αποθήκευση αποθηκεύει την εντολή στο `command.pptx`; δεν αναπαράγει την ηχογράφηση. Η αναπαραγωγή απαιτεί πρόγραμμα προβολής διαφανειών που υποστηρίζει την εντολή και το μέσο‑στόχο της.
 
-## **Διαχείριση της Συλλογής Συμπεριφορών**
+## **Διαχείριση Συλλογής Συμπεριφορών**
 
-Η [BehaviorCollection](https://reference.aspose.com/slides/el/python-java/aspose.slides/behaviorcollection/) υποστηρίζει τα [add](https://reference.aspose.com/slides/el/python-java/aspose.slides/behaviorcollection/#add), [insert](https://reference.aspose.com/slides/el/python-java/aspose.slides/behaviorcollection/#insert), [remove](https://reference.aspose.com/slides/el/python-java/aspose.slides/behaviorcollection/#remove) και [removeAt](https://reference.aspose.com/slides/el/python-java/aspose.slides/behaviorcollection/#removeAt). Αυτό το παράδειγμα ανοίγει το `rotation.pptx`, προσθέτει κλιμάκωση, τη μετακινεί πριν από την περιστροφή και αφαιρεί την περιστροφή. Η αφαίρεση και η επανεισαγωγή του ίδιου αντικειμένου αλλάζουν τη θέση του στην αποθήκευση χωρίς να δημιουργείται αντίγραφο.
+[BehaviorCollection](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorcollection/) υποστηρίζει τις λειτουργίες [add](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorcollection/#add), [insert](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorcollection/#insert), [remove](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorcollection/#remove) και [removeAt](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorcollection/#removeAt). Αυτό το παράδειγμα ανοίγει το `rotation.pptx`, προσθέτει κλιμάκωση, τη μετακινεί πριν από την περιστροφή και αφαιρεί την περιστροφή. Η αφαίρεση και επανεισαγωγή του ίδιου αντικειμένου αλλάζει τη αποθηκευμένη θέση του χωρίς να δημιουργήσει αντίγραφο.
 
-Η σειρά των επεξεργασιών αλλάζει τη συλλογή από περιστροφή–κλιμάκωση σε κλιμάκωση–περιστροφή, και στη συνέχεια σε μόνο κλιμάκωση. Οι δείκτες αναφέρονται στη τρέχουσα συλλογή, έτσι η αφαίρεση χρησιμοποιεί το νέο δείκτη της περιστροφής μετά την αναδιάταξη. Η τελική απαρίθμηση επιβεβαιώνει ποια συμπεριφορά θα αποθηκευτεί.
+Η ακολουθία των επεξεργασιών αλλάζει τη συλλογή από περιστροφή‑κλιμάκωση σε κλιμάκωση‑περιστροφή, μετά σε μόνο κλιμάκωση. Οι δείκτες αναφέρονται στη τρέχουσα συλλογή, έτσι η αφαίρεση χρησιμοποιεί το νέο δείκτη της περιστροφής μετά την αναδιάταξη. Η τελική απαρίθμηση επιβεβαιώνει ποια συμπεριφορά θα αποθηκευτεί.
 
 ```python
 import jpype
@@ -352,17 +369,17 @@ finally:
     presentation.dispose()
 ```
 
-Το αποτέλεσμα είναι `ScaleEffect`: απομένει μόνο η κλιμάκωση. Η σειρά στη συλλογή από μόνη της δεν προγραμματίζει τις συμπεριφορές η μία μετά την άλλη. Απομακρύνετε τη συλλογή μόνο όταν αντικαθιστάτε όλες τις λειτουργίες της.
+Το αποτέλεσμα είναι `ScaleEffect`: παραμένει μόνο η κλιμάκωση. Η σειρά της συλλογής δεν προγραμματίζει αυτόματα τις συμπεριφορές η μία μετά την άλλη. Καθαρίστε τη συλλογή μόνο όταν αντικαθιστάτε όλες τις ενέργειές της.
 
-## **Ρύθμιση Χρόνου Συμπεριφοράς**
+## **Ρύθμιση Χρονοδιάσματος Συμπεριφοράς**
 
-Η [Behavior.getTiming](https://reference.aspose.com/slides/el/python-java/aspose.slides/behavior/#getTiming) εκθέτει το [Timing](https://reference.aspose.com/slides/el/python-java/aspose.slides/timing/), ανεξάρτητα από το [Effect.getTiming](https://reference.aspose.com/slides/el/python-java/aspose.slides/effect/#getTiming). Ο χρόνος του εφέ προγραμματίζει το περιβάλλον εφέ· ο χρόνος της συμπεριφοράς περιγράφει μια λειτουργία εντός αυτού.
+[Behavior.getTiming](https://reference.aspose.com/slides/python-java/aspose.slides/behavior/#getTiming) αποκαλύπτει το [Timing](https://reference.aspose.com/slides/python-java/aspose.slides/timing/), ανεξάρτητα από το [Effect.getTiming](https://reference.aspose.com/slides/python-java/aspose.slides/effect/#getTiming). Το χρονοδιάγραμμα του εφέ προγραμματίζει το περιβάλλον εφέ· το χρονοδιάγραμμα της συμπεριφοράς περιγράφει μια ενέργεια μέσα σ’ αυτό.
 
 ### **Ορισμός Διάρκειας, Καθυστέρησης, Επανάληψης και Επιτάχυνσης**
 
-Ανοίξτε το `rotation.pptx` και ορίστε τη διάρκεια ([getDuration](https://reference.aspose.com/slides/el/python-java/aspose.slides/timing/#getDuration)) και την καθυστέρηση ενεργοποίησης ([getTriggerDelayTime](https://reference.aspose.com/slides/el/python-java/aspose.slides/timing/#getTriggerDelayTime)) σε δευτερόλεπτα, έπειτα ρυθμίστε τον αριθμό επαναλήψεων μέσω του [setRepeatCount](https://reference.aspose.com/slides/el/python-java/aspose.slides/timing/#setRepeatCount). Οι [getAccelerate](https://reference.aspose.com/slides/el/python-java/aspose.slides/timing/#getAccelerate) και [getDecelerate](https://reference.aspose.com/slides/el/python-java/aspose.slides/timing/#getDecelerate) είναι κλάσματα της διάρκειας· κρατήστε το άθροισμά τους το πολύ 1.
+Ανοίξτε το `rotation.pptx` και ορίστε τη διάρκεια ([getDuration](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getDuration)) και την καθυστέρηση ενεργοποίησης ([getTriggerDelayTime](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getTriggerDelayTime)) σε δευτερόλεπτα, μετά ρυθμίστε τον αριθμό επαναλήψεων μέσω του [setRepeatCount](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#setRepeatCount). Τα [getAccelerate](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getAccelerate) και [getDecelerate](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getDecelerate) είναι κλάσματα της διάρκειας· διατηρήστε το άθροισμά τους το πολύ 1.
 
-Το αρχείο εισόδου είναι το αρχείο που δημιουργήθηκε στο παράδειγμα περιστροφής, όπου η πρώτη συμπεριφορά είναι γνωστή ως περιστροφή. Αυτό το παράδειγμα αλλάζει μόνο το χρονοπρογραμματισμό αυτής της συμπεριφοράς· η γωνία των 90 μοιρών παραμένει αμετάβλητη. Η διαχωριστική διαχείριση γωνίας και χρόνου κάνει πιο εύκολη τη ρύθμιση του ρυθμού χωρίς επανέκτιση της κίνησης.
+Το αρχείο εισόδου είναι αυτό που δημιουργήθηκε στο παράδειγμα περιστροφής, όπου η πρώτη συμπεριφορά είναι γνωστό ότι είναι περιστροφή. Αυτό το παράδειγμα αλλάζει μόνο το χρονοδιάγραμμα εκείνης της συμπεριφοράς· η γωνία των 90 ° παραμένει αμετάβλητη. Το διαχωρισμό γωνίας και χρονοδιαγράμματος διευκολύνει την προσαρμογή του ρυθμού χωρίς επανακατασκευή της κίνησης.
 
 ```python
 import jpype
@@ -389,33 +406,33 @@ finally:
     presentation.dispose()
 ```
 
-Η συμπεριφορά χρησιμοποιεί διάρκεια δύο δευτερολέπτων, καθυστέρηση μισού δευτερολέπτου και αριθμό επαναλήψεων 3. Τα πρώτα και τα τελευταία 20 % της διάρκειάς της χρησιμοποιούνται για επιτάχυνση και επιβράδυνση.
+Η συμπεριφορά χρησιμοποιεί διάρκεια δύο δευτερολέπτων, καθυστέρηση μισού δευτερολέπτου και επανάληψη 3 φορές. Τα πρώτα και τελευταία 20 % της διάρκειάς της χρησιμοποιούνται για επιτάχυνση και επιβράδυνση.
 
-Άλλες πολιτικές επανάληψης περιλαμβάνουν τα [getRepeatDuration](https://reference.aspose.com/slides/el/python-java/aspose.slides/timing/#getRepeatDuration), [getRepeatUntilEndSlide](https://reference.aspose.com/slides/el/python-java/aspose.slides/timing/#getRepeatUntilEndSlide) και [getRepeatUntilNextClick](https://reference.aspose.com/slides/el/python-java/aspose.slides/timing/#getRepeatUntilNextClick); επιλέξτε μία πολιτική αντί να τις ενεργοποιείτε όλες μαζί. Το [getAutoReverse](https://reference.aspose.com/slides/el/python-java/aspose.slides/timing/#getAutoReverse) παίζει την κίνηση ανάποδα μετά την προώθηση. Η επιτάχυνση και η επιβράδυνση εφαρμόζονται σε συνεχείς αλλαγές, όχι σε διακριτές αναθέσεις ή εντολές.
+Άλλες πολιτικές επανάληψης περιλαμβάνουν [getRepeatDuration](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getRepeatDuration), [getRepeatUntilEndSlide](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getRepeatUntilEndSlide) και [getRepeatUntilNextClick](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getRepeatUntilNextClick); επιλέξτε μία πολιτική αντί να τις ενεργοποιήσετε όλες μαζί. Το [getAutoReverse](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getAutoReverse) παίζει την κίνηση προς τα πίσω μετά το προώθηση. Η επιτάχυνση και η επιβράδυνση ισχύουν για συνεχείς αλλαγές, όχι για διακριτές αναθέσεις ή εντολές.
 
 ## **Δημιουργία Διαδρομής Κίνησης**
 
-Χρησιμοποιήστε το [createMotionEffect](https://reference.aspose.com/slides/el/python-java/aspose.slides/behaviorfactory/#createMotionEffect) για να δημιουργήσετε κίνηση. Τα [getFrom](https://reference.aspose.com/slides/el/python-java/aspose.slides/motioneffect/#getFrom), [getTo](https://reference.aspose.com/slides/el/python-java/aspose.slides/motioneffect/#getTo) και [getBy](https://reference.aspose.com/slides/el/python-java/aspose.slides/motioneffect/#getBy) περιγράφουν συντεταγμένες ή μετατοπίσεις με βάση τα ποσοστά. Για επεξεργάσιμη διαδρομή, δημιουργήστε ένα [MotionPath](https://reference.aspose.com/slides/el/python-java/aspose.slides/motionpath/) και αναθέστε το με το [MotionEffect.setPath](https://reference.aspose.com/slides/el/python-java/aspose.slides/motioneffect/#setPath). Το [MotionPath](https://reference.aspose.com/slides/el/python-java/aspose.slides/motionpath/) αποθηκεύει τις εντολές της διαδρομής.
+Χρησιμοποιήστε [createMotionEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createMotionEffect) για να δημιουργήσετε κίνηση. Τα [getFrom](https://reference.aspose.com/slides/python-java/aspose.slides/motioneffect/#getFrom), [getTo](https://reference.aspose.com/slides/python-java/aspose.slides/motioneffect/#getTo) και [getBy](https://reference.aspose.com/slides/python-java/aspose.slides/motioneffect/#getBy) περιγράφουν συντεταγμένες ή μετατοπίσεις βάσει ποσοστών. Για επεξεργάσιμη διαδρομή, δημιουργήστε ένα [MotionPath](https://reference.aspose.com/slides/python-java/aspose.slides/motionpath/) και αναθέστε το με το [MotionEffect.setPath](https://reference.aspose.com/slides/python-java/aspose.slides/motioneffect/#setPath). Το [MotionPath](https://reference.aspose.com/slides/python-java/aspose.slides/motionpath/) αποθηκεύει τις εντολές διαδρομής.
 
-[MotionCommandPathType](https://reference.aspose.com/slides/el/python-java/aspose.slides/motioncommandpathtype/) επιλέγει τη λειτουργία:
+[MotionCommandPathType](https://reference.aspose.com/slides/python-java/aspose.slides/motioncommandpathtype/) επιλέγει τη λειτουργία:
 
 | Εντολή | Σημεία | Σημασία |
 | --- | --- | --- |
-| MoveTo | Ένα | Ορίζει τη θέση εκκίνησης. |
-| LineTo | Ένα | Μετακινείται κατά ένα ευθύ τμήμα μέχρι το άκρο του. |
-| CurveTo | Τρία | Ακολουθεί μια κυβική καμπύλη που ορίζεται από δύο σημεία ελέγχου και ένα άκρο. |
-| CloseLoop | Καμία | Επιστρέφει στη θέση εκκίνησης. |
-| End | Καμία | Ολοκληρώνει τη διαδρομή. |
+| MoveTo | Ένα | Ορίζει τη θέση έναρξης. |
+| LineTo | Ένα | Μετακινεί κατά ευθύγραμμο τμήμα μέχρι το άκρο του. |
+| CurveTo | Τρία | Ακολουθεί καμπύλη κυβικού τύπου που ορίζεται από δύο σημεία ελέγχου και ένα άκρο. |
+| CloseLoop | Κανένα | Επιστρέφει στη θέση έναρξης. |
+| End | Κανένα | Ολοκληρώνει τη διαδρομή. |
 
-[MotionPathPointsType](https://reference.aspose.com/slides/el/python-java/aspose.slides/motionpathpointstype/) περιγράφει χαρακτηριστικά επεξεργασίας σημείων, όπως γωνιακά ή ομαλά σημεία. Δεν αντικαθιστά τον τύπο εντολής. Χρησιμοποιήστε τύπο σημείου καμπύλης για το παράδειγμα καμπύλης πιο κάτω και τύπο σημείου γωνίας για τα ευθύγραμμα τμήματα.
+[MotionPathPointsType](https://reference.aspose.com/slides/python-java/aspose.slides/motionpathpointstype/) περιγράφει χαρακτηριστικά επεξεργασίας σημείου, όπως γωνιακά ή λείοι σημεία. Δεν αντικαθιστά τον τύπο εντολής. Χρησιμοποιήστε τύπο σημείου καμπύλης για το παράδειγμα καμπύλης παρακάτω, και τύπο γωνιακού σημείου για τα ευθύ γραμμές.
 
-Οι συντεταγμένες της διαδρομής κανονικοποιούνται στις διαστάσεις της διαφάνειας: μια μετατόπιση X 0.25 αντιπροσωπεύει το ένα τέταρτο του πλάτους της διαφάνειας, όχι 0.25 μονάδες. Θετικό Y τρέχει προς τα κάτω. Οι απόλυτες εντολές καθορίζουν θέσεις στο σύστημα συντεταγμένων της διαδρομής· οι σχετικές εντολές καθορίζουν μετατοπίσεις από την τρέχουσα θέση. Αυτό είναι ξεχωριστό από το [getOrigin](https://reference.aspose.com/slides/el/python-java/aspose.slides/motioneffect/#getOrigin), που επιλέγει το πλαίσιο αναφοράς της διαδρομής, και το [getPathEditMode](https://reference.aspose.com/slides/el/python-java/aspose.slides/motioneffect/#getPathEditMode), που ελέγχει πώς η διαδρομή κινείται όταν το σχήμα μετακινείται.
+Οι συντεταγμένες διαδρομής είναι κανονικοποιημένες στις διαστάσεις της διαφάνειας: μετατόπιση X 0.25 αντιστοιχεί σε ένα τέταρτο του πλάτους της διαφάνειας, όχι σε 0.25 μονάδες. Θετικό Y τρέχει προς τα κάτω. Οι απόλυτες εντολές καθορίζουν θέσεις στο σύστημα συντεταγμένων της διαδρομής· οι σχετικές εντολές καθορίζουν μετατοπίσεις από την τρέχουσα θέση. Αυτό είναι ξεχωριστό από το [getOrigin](https://reference.aspose.com/slides/python-java/aspose.slides/motioneffect/#getOrigin), που επιλέγει το πλαίσιο αναφοράς της διαδρομής, και το [getPathEditMode](https://reference.aspose.com/slides/python-java/aspose.slides/motioneffect/#getPathEditMode), που ελέγχει πώς η διαδρομή κινείται όταν το σχήμα μετακινείται.
 
 ### **Δημιουργία Ευθείας Διαδρομής**
 
-Δημιουργήστε μια συμπεριφορά κίνησης με σημείο εκκίνησης, ένα ευθύ τμήμα και εντολή τερματισμού. Η [MotionPath.add](https://reference.aspose.com/slides/el/python-java/aspose.slides/motionpath/#add) δέχεται τον τύπο εντολής, τα σημεία της, τον τύπο σημείου και μια σημαία σχετικής συντεταγμένης.
+Δημιουργήστε μια συμπεριφορά κίνησης με σημείο εκκίνησης, μία ευθεία παράμετρο, και εντολή λήξης. Το [MotionPath.add](https://reference.aspose.com/slides/python-java/aspose.slides/motionpath/#add) δέχεται τον τύπο εντολής, τα σημεία του, τον τύπο σημείου και τη σημαία σχετικής-συντεταγμένης.
 
-Η εντολή εκκίνησης θέτει (0, 0), και η γραμμή τελειώνει στο (0.25, 0), δίνοντας στη διαδρομή οριζόντια μετατόπιση ενός τέταρτου του πλάτους της διαφάνειας. Η εντολή τερματισμού δεν έχει σημεία. Μόλις η διαδρομή ανατεθεί, η προσθήκη της συμπεριφοράς κίνησης στο εφέ συνδέει τη διαδρομή με το ορθογώνιο.
+Η εντολή εκκίνησης καθορίζει (0, 0), και η γραμμή τελειώνει στο (0.25, 0), δίνοντας στη διαδρομή οριζόντια μετατόπιση ενός τετάρτου του πλάτους της διαφάνειας. Η εντολή λήξης δεν έχει σημεία. Μόλις η διαδρομή έχει οριστεί, η προσθήκη της συμπεριφοράς κίνησης στο εφέ συνδέει αυτή τη διαδρομή με το ορθογώνιο.
 
 ```python
 import jpype
@@ -458,13 +475,13 @@ finally:
     presentation.dispose()
 ```
 
-`motion.pptx` περιέχει μια συμπεριφορά κίνησης με τρεις εντολές διαδρομής. Τα παρακάτω παραδείγματα επεξεργασίας αρχείων χρησιμοποιούν αυτήν τη γνωστή δομή.
+`motion.pptx` contains one motion behavior with three path commands. The following file-editing examples use this known structure.
 
 ### **Σύγκριση Απόλυτων και Σχετικών Συντεταγμένων**
 
-Αυτά τα δύο αντικείμενα διαδρομής περιγράφουν την ίδια διαδρομή. Η απόλυτη εντολή τελειώνει στο (0.3, 0.1); η σχετική εντολή προσθέτει (0.1, 0.1) στην τρέχουσα θέση, δηλαδή (0.2, 0).
+Αυτά τα δύο αντικείμενα διαδρομής περιγράφουν την ίδια διαδρομή. Η απόλυτη εντολή τελειώνει στο (0.3, 0.1); η σχετική εντολή προσθέτει (0.1, 0.1) στη τρέχουσα θέση, (0.2, 0).
 
-Και οι δύο διαδρομές ξεκινούν από την ίδια θέση. Για τη σχετική γραμμή, προσθέστε τις μετατοπίσεις X και Y στην τρέχουσα θέση για να πάρετε το άκρο· για την απόλυτη γραμμή διαβάστε το άκρο απευθείας. Η αλλαγή της σημαίας χωρίς μετατροπή των συντεταγμένων θα περιγράψει διαφορετική διαδρομή.
+Και οι δύο διαδρομές ξεκινούν από την ίδια θέση. Για τη σχετική γραμμή, προσθέστε τα X και Y offsets στη τρέχουσα θέση για να βρείτε το άκρο· για την απόλυτη γραμμή, διαβάστε το άκρο κατευθείαν. Η αλλαγή της σημαίας χωρίς μετατροπή των συντεταγμένων θα περιέγραφε διαφορετική διαδρομή.
 
 ```python
 import jpype
@@ -490,13 +507,13 @@ path_points_4 = jpype.JArray(Point2DFloat)([Point2DFloat(0.1, 0.1)])
 relative_path.add(MotionCommandPathType.LineTo, path_points_4, MotionPathPointsType.Corner, True)
 ```
 
-Αναθέστε είτε τη μία είτε την άλλη διαδρομή σε μια συμπεριφορά κίνησης για χρήση στην παρουσίαση. Το τελικό λογικό επιχείρημα επιλέγει σχετικές συντεταγμένες για εκείνη την εντολή.
+Αναθέστε οποιαδήποτε από τις διαδρομές σε μια συμπεριφορά κίνησης για χρήση σε παρουσίαση. Το τελικό Boolean όρισμα επιλέγει σχετικές συντεταγμένες για εκείνη την εντολή.
 
 ### **Αντικατάσταση Γραμμής με Καμπύλη**
 
-Ανοίξτε το `motion.pptx` και αντικαταστήστε την εντολή γραμμής του με μια κυβική καμπύλη. Δώστε πρώτα τα δύο σημεία ελέγχου, μετά το άκρο.
+Ανοίξτε το `motion.pptx` και αντικαταστήστε την εντολή γραμμής με μια κυβική καμπύλη. Πρώτα παρέχετε τα δύο σημεία ελέγχου, ακολουθούμενα από το άκρο.
 
-Η θέση εκκίνησης παρέχεται από την προηγούμενη εντολή. Τα πρώτα δύο σημεία σχηματίζουν την καμπύλη, ενώ το τρίτο είναι ο προορισμός· δεν είναι τρία διαδοχικά άκρα. Η ενημέρωση του τύπου εντολής, του τύπου επεξεργασίας σημείων και του πίνακα σημείων μαζί διατηρεί το τμήμα συνεπές με τη νέα του γεωμετρία.
+Η θέση έναρξης παρέχεται από την προηγούμενη εντολή. Τα πρώτα δύο σημεία σχηματίζουν την καμπύλη, ενώ το τρίτο είναι ο προορισμός της· δεν αποτελούν τρία διαδοχικά προορισμούς. Η ενημέρωση του τύπου εντολής, του τύπου επεξεργασίας σημείου και του πίνακα σημείων μαζί διατηρεί το τμήμα συνεπές με τη νέα γεωμετρία του.
 
 ```python
 import jpype
@@ -525,17 +542,24 @@ finally:
     presentation.dispose()
 ```
 
-Η διαδρομή στο `curve.pptx` έχει ακόμα τρεις εντολές· η μεσαία εντολή τώρα ορίζει μια καμπύλη.
+Η διαδρομή στο `curve.pptx` εξακολουθεί να έχει τρεις εντολές· η μεσαία εντολή τώρα ορίζει καμπύλη.
+
+
+<!-- visual-explanation:custom-animation:start -->
+[![Το πορτοκαλί ευθύ γραμμή τελειώνει στο .25,0· η μπλε κυβική αντικατάσταση χρησιμοποιεί δύο επισημασμένα σημεία ελέγχου και τελειώνει στο .3,.1.](visual-custom-animation-b1f00ab59d82.svg)](visual-custom-animation-b1f00ab59d82.svg)
+
+*Η αρχική γραμμή τελειώνει στο (0.25, 0). Η κυβική αντικατάστασή της χρησιμοποιεί σημεία ελέγχου (0.1, 0) και (0.2, 0.1), και τελειώνει στο (0.3, 0.1). Η προηγούμενη εντολή παρέχει την εκκίνηση· τα σημεία ελέγχου δεν είναι διαδοχικοί προορισμοί.*
+<!-- visual-explanation:custom-animation:end -->
 
 ## **Επιθεώρηση και Επεξεργασία Αποθηκευμένης Διαδρομής**
 
-Κάθε [MotionCmdPath](https://reference.aspose.com/slides/el/python-java/aspose.slides/motioncmdpath/) εκθέτει τα [getPoints](https://reference.aspose.com/slides/el/python-java/aspose.slides/motioncmdpath/#getPoints), [getCommandType](https://reference.aspose.com/slides/el/python-java/aspose.slides/motioncmdpath/#getCommandType), [getPointsType](https://reference.aspose.com/slides/el/python-java/aspose.slides/motioncmdpath/#getPointsType) και το [isRelative](https://reference.aspose.com/slides/el/python-java/aspose.slides/motioncmdpath/#isRelative). Τα παρακάτω παραδείγματα χρησιμοποιούν τη γνωστή τριεντολή διαδρομή στο `motion.pptx`. Για αυθαίρετη είσοδο, εντοπίστε το αντίστοιχο εφέ και ελέγξτε τους τύπους εντολών και τους αριθμούς σημείων πριν επεξεργαστείτε με βάση δείκτη.
+Κάθε [MotionCmdPath](https://reference.aspose.com/slides/python-java/aspose.slides/motioncmdpath/) αποκαλύπτει τα [getPoints](https://reference.aspose.com/slides/python-java/aspose.slides/motioncmdpath/#getPoints), [getCommandType](https://reference.aspose.com/slides/python-java/aspose.slides/motioncmdpath/#getCommandType), [getPointsType](https://reference.aspose.com/slides/python-java/aspose.slides/motioncmdpath/#getPointsType) και [isRelative](https://reference.aspose.com/slides/python-java/aspose.slides/motioncmdpath/#isRelative). Τα παρακάτω παραδείγματα χρησιμοποιούν τη γνωστή τριεντολή διαδρομή στο `motion.pptx`. Για αυθαίρετη είσοδο, εντοπίστε το επιθυμητό εφέ και ελέγξτε τους τύπους εντολών και τον αριθμό σημείων πριν την επεξεργασία με βάση τον δείκτη.
 
 ### **Ανάγνωση Εντολών και Συντεταγμένων**
 
-Διαβάστε τη διαδρομή χωρίς αλλαγές. Οι εντολές End και CloseLoop δεν απαιτούν σημεία, έτσι πρέπει να προβλεφθεί ένας μηδενικός πίνακας σημείων.
+Διαβάστε τη διαδρομή χωρίς αλλαγή. Οι εντολές λήξης και κλεισίματος δεν χρειάζονται σημεία, επομένως επιτρέψτε ένα null πίνακα σημείων.
 
-Η έξοδος ζευγάρει κάθε αριθμητικό τύπο εντολής με τη σημαία σχετικής συντεταγμένης πριν καταγράψει τα σημεία του. Έτσι μπορείτε να διακρίνετε ένα άκρο από μια μετατόπιση πριν τροποποιήσετε τη διαδρομή. Μια καμπύλη θα καταγράψει τρία σημεία, ενώ η ευθεία γραμμή σε αυτό το αρχείο καταγράφει μόνο ένα.
+Η έξοδος αντιστοιχίζει κάθε αριθμητικό τύπο εντολής με τη σημαία σχετικής‑συντεταγμένης πριν την καταγραφή των σημείων του. Αυτό σας επιτρέπει να διακρίνετε άκρο από offset πριν την τροποποίηση της διαδρομής. Μια καμπύλη θα απαριθμήσει τρία σημεία, ενώ η ευθεία γραμμή σε αυτό το αρχείο απαριθμεί μόνο ένα.
 
 ```python
 import jpype
@@ -561,13 +585,13 @@ finally:
     presentation.dispose()
 ```
 
-Η λίστα περιέχει σημείο εκκίνησης, μια απόλυτη γραμμή που τελειώνει στο (0.25, 0) και μια εντολή τερματισμού.
+Η καταγραφή περιέχει σημείο εκκίνησης, μια απόλυτη γραμμή που τελειώνει στο (0.25, 0) και μια εντολή λήξης.
 
-### **Αλλαγή Τελικού Σημείου**
+### **Αλλαγή Άκρου**
 
 Ανοίξτε το `motion.pptx` και αντικαταστήστε τον πίνακα σημείων της γραμμής για να μετακινήσετε το άκρο της.
 
-Στο αρχείο εισόδου, ο δείκτης 0 είναι η εντολή εκκίνησης και ο δείκτης 1 είναι η γραμμή. Η αντικατάσταση του μοναδικού σημείου της γραμμής αλλάζει τον προορισμό της χωρίς να αλλάζει τον τύπο της εντολής, το χρόνο ή τη θέση της στη συλλογή. Επειδή η εντολή χρησιμοποιεί απόλυτες συντεταγμένες, το νέο ζεύγος καθορίζει θέση και όχι πρόσθετη μετατόπιση.
+Στο αρχείο εισόδου, ο δείκτης 0 είναι η εντολή εκκίνησης και ο δείκτης 1 είναι η γραμμή. Η αντικατάσταση του μοναδικού σημείου της γραμμής αλλάζει τον προορισμό του χωρίς να αλλάξει τον τύπο εντολής, το χρονοδιάγραμμα ή τη θέση στη συλλογή. Επειδή η εντολή χρησιμοποιεί απόλυτες συντεταγμένες, το νέο ζεύγος καθορίζει θέση και όχι προστιθέμενη μετατόπιση.
 
 ```python
 import jpype
@@ -593,13 +617,13 @@ finally:
     presentation.dispose()
 ```
 
-Η γραμμή στο `motion-endpoint.pptx` τελειώνει στο (0.4, 0.1); το αρχικό αρχείο δεν έχει τροποποιηθεί.
+Η γραμμή στο `motion-endpoint.pptx` τελειώνει στο (0.4, 0.1); το αρχικό αρχείο παραμένει αμετάβλητο.
 
 ### **Αντικατάσταση Τμήματος**
 
-Χρησιμοποιήστε τις [insert](https://reference.aspose.com/slides/el/python-java/aspose.slides/motionpath/#insert) και [removeAt](https://reference.aspose.com/slides/el/python-java/aspose.slides/motionpath/#removeAt) για να αντικαταστήσετε τη γραμμή στο `motion.pptx`. Η εισαγωγή μετακινεί την παλιά γραμμή στη θέση 2.
+Χρησιμοποιήστε [insert](https://reference.aspose.com/slides/python-java/aspose.slides/motionpath/#insert) και [removeAt](https://reference.aspose.com/slides/python-java/aspose.slides/motionpath/#removeAt) για να αντικαταστήσετε τη γραμμή στο `motion.pptx`. Η εισαγωγή μετακινεί την παλιά γραμμή στον δείκτη 2.
 
-Αυτό δείχνει την αντικατάσταση ενός αντικειμένου εντολής αντί για επεξεργασία των υπαρχουσών συντεταγμένων του. Μετά την εισαγωγή, η συλλογή περιλαμβάνει προσωρινά την εντολή εκκίνησης, τη νέα γραμμή, την παλιά γραμμή και την εντολή τερματισμού. Η αφαίρεση του δείκτη 2 απορρίπτει την παλιά γραμμή και αφήνει τη νέα διαδρομή στη θέση της.
+Αυτό δείχνει την αντικατάσταση ενός αντικειμένου εντολής αντί για επεξεργασία των υπαρκτών του συντεταγμένων. Μετά την εισαγωγή, η συλλογή περιέχει προσωρινά την εντολή εκκίνησης, τη νέα γραμμή, την παλιά γραμμή και την εντολή λήξης. Η αφαίρεση του δείκτη 2 διαγράφει την παλιά γραμμή και αφήνει τη νέα διαδρομή στη θέση της.
 
 ```python
 import jpype
@@ -627,13 +651,13 @@ finally:
     presentation.dispose()
 ```
 
-Η αποθηκευμένη διαδρομή εξακολουθεί να έχει τρεις εντολές· η καινούρια γραμμή τελειώνει στο (0.2, 0.1) και η εντολή τερματισμού παραμένει τελευταία.
+Η αποθηκευμένη διαδρομή διατηρεί τρεις εντολές, με τη νέα γραμμή να τελειώνει στο (0.2, 0.1) και την εντολή λήξης τελευταία.
 
 ## **Τροποποίηση και Επαλήθευση Υπάρχουσας Συμπεριφοράς**
 
-Όταν δεν γνωρίζετε τον δείκτη της συμπεριφοράς, επιλέξτε τη βάση του τύπου. Αυτό το παράδειγμα ανοίγει το `rotation.pptx`, εντοπίζει το [RotationEffect](https://reference.aspose.com/slides/el/python-java/aspose.slides/rotationeffect/), αλλάζει τη γωνία και ελέγχει την αποθηκευμένη τιμή μετά την επανέναρξη.
+Όταν ο δείκτης της συμπεριφοράς δεν είναι γνωστός, επιλέξτε τη με βάση τον τύπο. Αυτό το παράδειγμα ανοίγει το `rotation.pptx`, εντοπίζει το [RotationEffect](https://reference.aspose.com/slides/python-java/aspose.slides/rotationeffect/), αλλάζει τη γωνία και ελέγχει την αποθηκευμένη τιμή μετά το ξανάνοιγμα.
 
-Ο έλεγχος τύπου επιτρέπει στον βρόχο να παραλείψει συμπεριφορές που δεν είναι περιστροφές. Η δεύτερη φόρτωση διαβάζει το αποθηκευμένο αρχείο σε ξεχωριστό αντικείμενο παρουσίασης, ώστε η σύγκριση να ελέγχει τα δεδομένα που διατηρήθηκαν και όχι την τιμή που παραμένει στη μνήμη. Αυτό το παράδειγμα υποθέτει ότι το γνωστό εφέ είναι πρώτο στην κύρια ακολουθία· η επιλογή συμπεριφοράς με βάση τον τύπο δεν εντοπίζει σωστά το εφέ σε αυθαίρετη παρουσίαση.
+Ο έλεγχος τύπου επιτρέπει στο βρόχο να παραλείψει συμπεριφορές που δεν είναι περιστροφές. Η δεύτερη φόρτωση διαβάζει το αποθηκευμένο αρχείο σε διαφορετικό αντικείμενο παρουσίασης, έτσι η σύγκριση ελέγχει τα δεδομένα που έχουν σωθεί, όχι την τιμή που παραμένει στη μνήμη. Αυτό το παράδειγμα υποθέτει ότι το γνωστό εφέ είναι πρώτο στην κύρια ακολουθία· η επιλογή συμπεριφοράς με βάση τον τύπο δεν εντοπίζει το σωστό εφέ σε αυθαίρετη παρουσίαση.
 
 ```python
 import jpype
@@ -669,39 +693,41 @@ finally:
     presentation.dispose()
 ```
 
-Η έξοδος είναι `Rotation preserved: True`. Εφαρμόστε το ίδιο πρότυπο ελέγχου τύπου σε άλλες συμπεριφορές. Για πλήρη έλεγχο διατήρησης, συγκρίνετε το σχήμα-στόχο, το εφέ, τους τύπους και τη σειρά των συμπεριφορών, το χρόνο, και τις εντολές διαδρομής. Χρησιμοποιήστε αριθμητική ανοχή για τιμές κινητής υποδιαστολής. Για παρουσίαση με άγνωστη διάταξη κίνησης, δείτε [Read Shape Animations](/slides/el/python-java/shape-animation/#read-shape-animations) για την περιήγηση των κύριων και διαδραστικών ακολουθιών.
+Η έξοδος είναι `Rotation preserved: True`. Εφαρμόστε το ίδιο πρότυπο ελέγχου τύπου σε άλλες συμπεριφορές. Για πλήρη έλεγχο διατήρησης, συγκρίνετε το σχήμα‑στόχο, το εφέ, τους τύπους και τη σειρά των συμπεριφορών, το χρονοδιάγραμμα, και τις εντολές διαδρομής. Χρησιμοποιήστε αριθμητική ανοχή για τιμές κινητής υποδιαστολής. Για παρουσίαση με άγνωστη δομή κίνησης, δείτε [Read Shape Animations](/slides/el/python-java/shape-animation/#read-shape-animations) για την επισκόπηση των κύριων και διαδραστικών ακολουθιών.
 
-## **Σειρά Συμπεριφορών, Προεπιλογές και Αναπαραγωγή**
+## **Σειρά Συμπεριφορών, Προρυθμίσεις και Αναπαραγωγή**
 
-Η σειρά στο [BehaviorCollection](https://reference.aspose.com/slides/el/python-java/aspose.slides/behaviorcollection/) είναι η αποθηκευμένη σειρά των λειτουργιών ενός εφέ. Δεν είναι λίστα αναπαραγωγής στην οποία κάθε συμπεριφορά περιμένει αυτόματα την προηγούμενη. Ο χρονοπρογραμματισμός και το περιβάλλον εφέ καθορίζουν το προγραμματισμό. Οι συμπεριφορές μπορούν να επικαλύπτονται και οι λειτουργίες στο ίδιο χαρακτηριστικό ενδέχεται να αλληλεπιδράσουν μέσω των [getAdditive](https://reference.aspose.com/slides/el/python-java/aspose.slides/behavior/#getAdditive) και [getAccumulate](https://reference.aspose.com/slides/el/python-java/aspose.slides/behavior/#getAccumulate). Μην χρησιμοποιείτε μόνο την αναδιάταξη της συλλογής για να προγραμματίσετε «μετακίνηση, μετά περιστροφή»· χρησιμοποιήστε ρητό χρονοπρογραμματισμό ή ξεχωριστά εφέ όπως περιγράφεται στην [Κίνηση Σχήματος](/slides/el/python-java/shape-animation/).
+Η σειρά στο [BehaviorCollection](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorcollection/) είναι η αποθηκευμένη σειρά των λειτουργιών ενός εφέ. Δεν είναι λίστα αναπαραγωγής στην οποία κάθε συμπεριφορά περιμένει αυτόματα την προηγούμενη. Το χρονοδιάγραμμα και το περιβάλλον εφέ καθορίζουν τον προγραμματισμό. Οι συμπεριφορές μπορούν να επικαλύπτονται, και οι ενέργειες στην ίδια ιδιότητα μπορεί να αλληλεπιδρούν μέσω των [getAdditive](https://reference.aspose.com/slides/python-java/aspose.slides/behavior/#getAdditive) και [getAccumulate](https://reference.aspose.com/slides/python-java/aspose.slides/behavior/#getAccumulate). Μην βασίζεστε μόνο στην αναδιάταξη της συλλογής για να προγραμματίσετε “μετακίνηση, μετά περιστροφή”; χρησιμοποιήστε σαφές χρονοδιάγραμμα ή ξεχωριστά εφέ όπως περιγράφεται στο [Κίνηση Σχήματος](/slides/el/python-java/shape-animation/).
 
-Το [getType](https://reference.aspose.com/slides/el/python-java/aspose.slides/effect/#getType) και το [getSubtype](https://reference.aspose.com/slides/el/python-java/aspose.slides/effect/#getSubtype) του εφέ περιγράφουν την προεπιλογή του. Δεν είναι πλήρης περιγραφή ενός επεξεργασμένου δένδρου συμπεριφορών. Επιλέξτε την προεπιλογή και τον υποτύπο πριν προσαρμόσετε τις συμπεριφορές: η αλλαγή της προεπιλογής μπορεί να ξαναχτίσει τη συλλογή και να διαγράψει τις προσαρμοσμένες λειτουργίες σας. Για παράδειγμα, η αλλαγή ενός προσαρμοσμένου εφέ Spin σε Fade μπορεί να αντικαταστήσει τη συμπεριφορά περιστροφής με συμπεριφορές set και filter. Εξετάστε ξανά τη συλλογή μετά την αλλαγή προεπιλογής ή υποτύπου. Η εκκαθάριση των προεπιλογών μπορεί επίσης να αφαιρέσει λειτουργίες ορατότητας ή αρχικοποίησης που απαιτούνται από την προεπιλογή. Τα παραδείγματα χρησιμοποιούν σχήματα που είναι ήδη ορατά και αντικαθιστούν τις συμπεριφορές· δεν αναδημιουργούν την υλοποίηση κάθε προεπιλογής.
+Τα [getType](https://reference.aspose.com/slides/python-java/aspose.slides/effect/#getType) και [getSubtype](https://reference.aspose.com/slides/python-java/aspose.slides/effect/#getSubtype) του εφέ περιγράφουν την προρύθμιση του. Δεν αποτελούν πλήρη περιγραφή ενός επεξεργασμένου δένδρου συμπεριφορών. Επιλέξτε την προρύθμιση και τον υποτύπο πριν προσαρμόσετε συμπεριφορές: η αλλαγή της προρύθμισης μπορεί να ξαναχτίσει τη συλλογή και να διαγράψει τις προσαρμοσμένες λειτουργίες σας. Για παράδειγμα, η αλλαγή ενός προσαρμοσμένου εφέ Spin σε Fade μπορεί να αντικαταστήσει τη συμπεριφορά περιστροφής με συμπεριφορές set και filter. Ελέγξτε ξανά τη συλλογή μετά την αλλαγή προρύθμισης ή υποτύπου. Η εκκαθάριση των προρυθμισμένων συμπεριφορών μπορεί επίσης να αφαιρέσει ενέργειες ορατότητας ή αρχικοποίησης που απαιτούνται από την προρύθμιση. Τα παραδείγματα χρησιμοποιούν σχήματα ορατά και αντικαθιστούν τις συμπεριφορές· δεν αναδομούν την υλοποίηση κάθε προρύθμισης.
 
-## **Συμβατότητα Μορφής**
+## **Συμβατότητα Μορφών**
 
-| Μορφή ή έξοδος | Τι να επαληθεύσετε |
+Ένα διατηρημένο δέντρο συμπεριφορών δεν εγγυάται ταυτόσημη αναπαραγωγή σε κάθε προβολέα ή εξαγωγέα. Ελέγξτε τα αποθηκευμένα δεδομένα και την αποδοθείσα έξοδο χωριστά.
+
+| Μορφή ή έξοδος | Τι να ελέγξετε |
 | --- | --- |
-| PPTX | Χρησιμοποιήστε το ως κύρια μορφή για αυτά τα παραδείγματα. Ανοίξτε το ξανά για να επαληθεύσετε το επεξεργάσιμο δένδρο συμπεριφορών, έπειτα ελέγξτε την αναπαραγωγή στην επιθυμητή έκδοση του PowerPoint. |
-| PPT | Η παλαιά δυαδική αναπαράσταση μπορεί να διαφέρει από το PPTX. Δοκιμάστε έναν ξεχωριστό κύκλο αποθήκευσης‑ανάκτησης και αναπαραγωγής· μην υποθέτετε υποστήριξη για κάθε προσαρμοστικό συνδυασμό από την επιτυχημένη έξοδο PPTX. |
-| PDF, PNG, JPEG και άλλες στατικές εικόνες διαφάνειας | Περιέχουν μια στατική αναπαράσταση της διαφάνειας, όχι μια αναγγλική χρονογραμμή συμπεριφορών ή εγγυημένο τελικό καρέ κίνησης. |
-| [HTML5](/slides/el/python-java/export-to-html5/) | Μπορεί να παίζει υποστηριζόμενες κινήσεις όταν η κίνηση σχήματος είναι ενεργοποιημένη στις επιλογές εξαγωγής. Δοκιμάστε προσαρμοσμένους συνδυασμούς στον περιηγητή. |
-| [Animated GIF](/slides/el/python-java/convert-powerpoint-to-animated-gif/) | Αποθηκεύει τα αποδιδόμενα πλαίσια, όχι επεξεργάσιμες συμπεριφορές ή αλληλεπιδράσεις κλικ. Ελέγξτε την πραγματική αποδιδόμενη κίνηση. |
-| [Video](/slides/el/python-java/convert-powerpoint-to-video/) | Δημιουργεί πλαίσια κίνησης και τα κωδικοποιεί ως βίντεο. Η υποστήριξη περιορίζεται στις [supported animations and effects](/slides/el/python-java/convert-powerpoint-to-video/#supported-animations-and-effects) του δημιουργού· οι εντολές και τα διαδραστικά γεγονότα δεν γίνονται επεξεργάσιμο χρονοδιάγραμμα. |
+| PPTX | Χρησιμοποιήστε ως κύρια μορφή για αυτά τα παραδείγματα. Ξανανοιχτείτε για να επαληθεύσετε το επεξεργάσιμο δέντρο συμπεριφορών, έπειτα ελέγξτε την αναπαραγωγή στην επιθυμητή έκδοση του PowerPoint. |
+| PPT | Η κληροδομημένη δυαδική αναπαράσταση μπορεί να διαφέρει από το PPTX. Δοκιμάστε έναν ξεχωριστό κύκλο αποθήκευσης‑ξανάνοιξης και αναπαραγωγής· μην εξάγετε από το επιτυχές PPTX ως απόδειξη υποστήριξης κάθε προσαρμοσμένου συνδυασμού. |
+| PDF, PNG, JPEG και άλλες στατικές εικόνες διαφανειών | Περιέχουν στατική αναπαράσταση διαφάνειας, όχι εκτελέσιμο χρονοδιάγραμμα συμπεριφοράς ή εγγυημένο τελικό πλαίσιο κίνησης. |
+| [HTML5](/slides/el/python-java/export-to-html5/) | Μπορεί να αναπαράγει υποστηριζόμενες κινήσεις όταν η κίνηση σχήματος είναι ενεργοποιημένη στις επιλογές εξαγωγής. Δοκιμάστε προσαρμοσμένους συνδυασμούς στο πρόγραμμα περιήγησης. |
+| [Animated GIF](/slides/el/python-java/convert-powerpoint-to-animated-gif/) | Αποθηκεύει τα αποδιδόμενα πλαίσια, όχι επεξεργάσιμες συμπεριφορές ή αλληλεπιδραστικά κλικ. Ελέγξτε την πραγματική κίνηση που αποδίδεται. |
+| [Video](/slides/el/python-java/convert-powerpoint-to-video/) | Αποδίδει τα πλαίσια κίνησης και τα κωδικοποιεί ως βίντεο. Η υποστήριξη περιορίζεται στις [supported animations and effects](/slides/el/python-java/convert-powerpoint-to-video/#supported-animations-and-effects) του εκδότη· οι εντολές και τα αλληλεπιδραστικά γεγονότα δεν γίνονται επεξεργάσιμο χρονοδιάγραμμα. |
 
 ## **Συχνές Ερωτήσεις**
 
-**Γιατί το εφέ μου περιέχει συμπεριφορές πριν προσθέσω κάτι;**
+**Γιατί το εφέ μου περιέχει συμπεριφορές πριν προσθέσω κάποια;**
 
-Η δημιουργία ενός προεπιλεγμένου εφέ μπορεί να δημιουργήσει τις υποκείμενες λειτουργίες του. Εξετάστε τις πριν αποφασίσετε αν θα επεκτείνετε ή θα αντικαταστήσετε τις συμπεριφορές της προεπιλογής.
+Η δημιουργία ενός προρυθμισμένου εφέ μπορεί να δημιουργήσει τις υποκείμενες λειτουργίες του. Εξετάστε τες πριν αποφασίσετε αν θα επεκτείνετε την προρύθμιση ή θα τις αντικαταστήσετε.
 
-**Αν μετακινήσω μια συμπεριφορά στην αρχή, θα παίξει πρώτη;**
+**Κάνει η μετακίνηση μιας συμπεριφοράς στην αρχή να αναπαράγεται πρώτη;**
 
-Όχι απαραίτητα. Η σειρά της συλλογής δεν αντικαθιστά τον χρονοπρογραμματισμό. Ελέγξτε καθυστέρηση, διάρκεια και αλληλεπιδράσεις μεταξύ λειτουργιών στο ίδιο χαρακτηριστικό.
+Όχι απαραίτητα. Η σειρά της συλλογής δεν υποκαθιστά το χρονοδιάγραμμα. Ελέγξτε τις καθυστερήσεις, τις διάρκειες και τις αλληλεπιδράσεις μεταξύ λειτουργιών στην ίδια ιδιότητα.
 
-**Γιατί η εντολή «End» δεν έχει σημεία;**
+**Γιατί η εντολή λήξης δεν έχει σημεία;**
 
-Σηματοδοτεί το τέλος της διαδρομής και δεν απαιτεί συντεταγμένες. Ελέγξτε για μηδενικό πίνακα σημείων όταν επιθεωρείτε μια διαδρομή που διαβάζεται από αρχείο.
+Σηματοδοτεί το τέλος της διαδρομής και δεν χρειάζεται συντεταγμένες. Ελέγξτε για null πίνακα σημείων όταν εξετάζετε διαδρομή που διαβάζεται από αρχείο.
 
-**Είναι ένας επιτυχής κύκλος αποθήκευσης και ανάκτησης επαρκής για επιβεβαίωση της αναπαραγωγής;**
+**Είναι ένας επιτυχής κύκλος αποθήκευσης‑επαναφόρτωσης επαρκής για την επιβεβαίωση της αναπαραγωγής;**
 
-Όχι. Η επαναφόρτωση επαληθεύει την διατήρηση των ιδιοτήτων που ελέγξατε. Δοκιμάστε το πρόγραμμα παρουσίασης ή την εξαγωγή animation ξεχωριστά για να επιβεβαιώσετε τη οπτική συμπεριφορά.
+Όχι. Η επαναφόρτωση επιβεβαιώνει τη διατήρηση των ιδιοτήτων που ελέγξατε. Δοκιμάστε ξεχωριστά τον προβολέα διαφανειών ή την εξαγωγή animation για να επιβεβαιώσετε τη visual συμπεριφορά.

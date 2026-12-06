@@ -1,15 +1,15 @@
 ---
 title: إنشاء وتعديل سلوكيات الرسوم المتحركة المخصصة في .NET
-linktitle: رسوم متحركة مخصصة
+linktitle: الرسوم المتحركة المخصصة
 type: docs
 weight: 151
 url: /ar/net/custom-animation/
 keywords:
-- رسوم متحركة مخصصة
+- الرسوم المتحركة المخصصة
 - سلوك الرسوم المتحركة
 - مسار الحركة
 - PowerPoint
-- عرض تقديمي
+- العرض التقديمي
 - .NET
 - C#
 - Aspose.Slides
@@ -17,30 +17,30 @@ description: "إنشاء وفحص وتعديل سلوكيات الرسوم ال�
 ---
 ## **نظرة عامة**
 
-تتيح سلوكيات الرسوم المتحركة المخصصة لك التحكم في العمليات الفردية داخل تأثير الرسوم المتحركة، مثل تغيير اللون، تدوير الشكل، أو اتباع مسار حركة قابل للتحرير. يوضح هذا الدليل كيفية إنشاء سلوكيات ودمجها، وضبط توقيتها، وفحص وتعديل الرسوم المتحركة الموجودة، والتحقق من بقاء خصائصها محفوظة بعد حفظ وإعادة فتح العرض التقديمي.
+تسمح سلوكيات الرسوم المتحركة المخصصة لك بالتحكم في عمليات فردية داخل تأثير الرسوم المتحركة، مثل تغيير اللون، تدوير الشكل، أو اتباع مسار حركة قابل للتحرير. يوضح هذا الدليل كيفية إنشاء السلوكيات ودمجها، تكوين توقيتها، فحص الرسوم المتحركة الموجودة وتعديلها، والتحقق من أن خصائصها تبقى محفوظة بعد حفظ وإعادة فتح العرض التقديمي.
 
-للتعرف على التأثيرات المحددة مسبقًا ومؤشرات النقر، راجع [رسوم المتحركة للأشكال](/slides/ar/net/shape-animation/).
+للتأثيرات المحددة مسبقًا ومؤشرات النقر، راجع [رسوم متحركة للأشكال](/slides/ar/net/shape-animation/).
 
 ## **فهم نموذج الرسوم المتحركة**
 
-يتم تنظيم الرسوم المتحركة كــ **Timeline → Sequence → Effect → Behaviors**:
+يتم تنظيم الرسوم المتحركة كالتالي **Timeline → Sequence → Effect → Behaviors**:
 
-- يحتوي [Timeline](https://reference.aspose.com/slides/ar/net/aspose.slides/ibaseslide/timeline/) الخاص بالشريحة على السلسلة الرئيسية والسلاسل التفاعلية.
-- يحتوي [ISequence](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/isequence/) على تأثيرات، وقد يستهدف أشكالًا مختلفة.
-- يحدد [IEffect](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/ieffect/) الشكل المستهدف، الإعداد المسبق، النوع الفرعي، وتوقيت التأثير.
-- يحتوي [IEffect.Behaviors](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/ieffect/behaviors/) على العمليات التي تنفّذ التأثير: تغيير اللون، التحريك، الدوران، تعيين خاصية، وما إلى ذلك.
+- يحتوي شريحة الـ[Timeline](https://reference.aspose.com/slides/net/aspose.slides/ibaseslide/timeline/) على سلسلته الرئيسية والسلاسل التفاعلية.
+- يحتوي الـ[ISequence](https://reference.aspose.com/slides/net/aspose.slides.animation/isequence/) على تأثيرات قد تستهدف أشكالًا مختلفة.
+- يحدد الـ[IEffect](https://reference.aspose.com/slides/net/aspose.slides.animation/ieffect/) الشكل المستهدف، الإعداد المسبق، النوع الفرعي، وتوقيت التأثير.
+- يحتوي الـ[IEffect.Behaviors](https://reference.aspose.com/slides/net/aspose.slides.animation/ieffect/behaviors/) على العمليات التي تنفذ التأثير: تغيير اللون، الحركة، الدوران، ضبط خاصية، وما إلى ذلك.
 
 ## **إنشاء سلوكيات فردية**
 
-استدعِ [ISequence.AddEffect](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/isequence/addeffect/) لإنشاء تأثير والوصول إلى مجموعة [Behaviors](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/ieffect/behaviors/). يمكن للإعداد المسبق ملء هذه المجموعة تلقائيًا. احتفظ بعملياته عند توسيع الإعداد المسبق، أو استخدم [Clear](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/ibehaviorcollection/clear/) عندما تريد استبدالها عمدًا.
+استدعِ [ISequence.AddEffect](https://reference.aspose.com/slides/net/aspose.slides.animation/isequence/addeffect/) لإنشاء تأثير والوصول إلى مجموعة [Behaviors](https://reference.aspose.com/slides/net/aspose.slides.animation/ieffect/behaviors/) الخاصة به. يمكن لإعداد مسبق أن يملأ هذه المجموعة تلقائيًا. احتفظ بعملياتها عند توسيع الإعداد المسبق، أو استخدم [Clear](https://reference.aspose.com/slides/net/aspose.slides.animation/ibehaviorcollection/clear/) عند استبدالها عمدًا.
 
-[IBehaviorFactory](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/ibehaviorfactory/) ينشئ الأنواع الثمانية للسلوك الموضحة أدناه. يتم تغطية الحركة في [إنشاء مسار حركة](#build-a-motion-path). كل مثال إنشاء هو برنامج كامل؛ أمثلة التحرير اللاحقة تشير إلى ملف الإخراج الذي تستخدمه.
+يُنشئ [IBehaviorFactory](https://reference.aspose.com/slides/net/aspose.slides.animation/ibehaviorfactory/) الأنواع الثمانية للسلوك الموضحة أدناه. يتم تغطية الحركة في [Build a Motion Path](#build-a-motion-path). كل مثال إنشاء هو برنامج كامل؛ أمثلة التحرير اللاحقة توضح ملف الإخراج الذي تُستخدمه.
 
-### **الدوران**
+### **دوران**
 
-استخدم [CreateRotationEffect](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/ibehaviorfactory/createrotationeffect/) لإنشاء دوران. يحدد [By](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/irotationeffect/by/) زاوية نسبية بالدرجات؛ يحدد [From](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/irotationeffect/from/) و[To](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/irotationeffect/to/) النقاط النهائية.
+استخدم [CreateRotationEffect](https://reference.aspose.com/slides/net/aspose.slides.animation/ibehaviorfactory/createrotationeffect/) لإنشاء دوران. يحدد [By](https://reference.aspose.com/slides/net/aspose.slides.animation/irotationeffect/by/) زاوية نسبة بالدرجات؛ يحدد [From](https://reference.aspose.com/slides/net/aspose.slides.animation/irotationeffect/from/) و[To](https://reference.aspose.com/slides/net/aspose.slides.animation/irotationeffect/to/) نقطتي النهاية.
 
-يبدأ المثال بتأثير Spin، ويستبدل عمليات الإعداد المسبق بسلوك دوران واحد، ويعطي هذا السلوك مدة ثانيتين. تعبر زاوية نسبية مقدار 90 درجة عن ربع دورة من التوجه الأصلي للشكل، لذا لا يلزم تحديد زاوية بدء صريحة.
+يبدأ المثال بتأثير Spin، يستبدل عمليات الإعداد المسبق بسلوك دوران واحد، ويعطي هذا السلوك مدة ثانيتين. تعبر زاوية نسبة قدرها 90 درجة عن ربع دورة من توجيه الشكل الابتدائي، لذا لا حاجة لتحديد زاوية بدء صريحة.
 
 ```csharp
 using Aspose.Slides;
@@ -67,11 +67,11 @@ presentation.Save("rotation.pptx", SaveFormat.Pptx);
 
 `rotation.pptx` يحتوي على شكل واحد وسلوك دوران واحد. تُستخدم المجموعة، التوقيت، وأمثلة تحرير الدوران أدناه هذا الملف.
 
-### **التحجيم**
+### **تحجيم**
 
-استخدم [CreateScaleEffect](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/ibehaviorfactory/createscaleeffect/) مع نسب X/Y: يصف [From](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/iscaleeffect/from/) و[To](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/iscaleeffect/to/) الحجم الابتدائي والنهائي، بينما يصف [By](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/iscaleeffect/by/) تغييرًا نسبيًا. هنا، 100 تعني الحجم الأصلي.
+استخدم [CreateScaleEffect](https://reference.aspose.com/slides/net/aspose.slides.animation/ibehaviorfactory/createscaleeffect/) مع نسب X/Y: يصف [From](https://reference.aspose.com/slides/net/aspose.slides.animation/iscaleeffect/from/) و[To](https://reference.aspose.com/slides/net/aspose.slides.animation/iscaleeffect/to/) الحجم الابتدائي والنهائي، بينما يصف [By](https://reference.aspose.com/slides/net/aspose.slides.animation/iscaleeffect/by/) تغييرًا نسبيًا. هنا، 100 تعني الحجم الأصلي.
 
-ينمو المثال كلا البعدين من 100% إلى 125% خلال ثانيتين. الحفاظ على نسب أفقية وعمودية متساوية يحافظ على نسب الشكل؛ نسب مختلفة ستُطيل بُعدًا أكثر من الآخر.
+ينمو المثال كلا البعدين من 100% إلى 125% خلال ثانيتين. يظل الحفاظ على نسب أفقية ورأسية متساوية يضمن بقاء أبعاد الشكل متناسبة؛ النسب المختلفة ستمدد أحد البعدين أكثر من الآخر.
 
 ```csharp
 using System.Drawing;
@@ -98,11 +98,11 @@ effect.Behaviors.Add(scale);
 presentation.Save("scale.pptx", SaveFormat.Pptx);
 ```
 
-### **اللون**
+### **لون**
 
-استخدم [CreateColorEffect](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/ibehaviorfactory/createcoloreffect/) لتغيير التعبئة من الأزرق إلى البرتقالي. [From](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/icoloreffect/from/) و[To](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/icoloreffect/to/) هما ألوان؛ [By](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/icoloreffect/by/) هو إزاحة لون. يحدد [IBehavior.Properties](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/ibehavior/properties/) الخاصية التي تُجرى عليها الرسوم المتحركة.
+اختر طريقة تدمج PowerPoint بين ألوان التعبئة [From](https://reference.aspose.com/slides/net/aspose.slides.animation/icoloreffect/from/) و[To](https://reference.aspose.com/slides/net/aspose.slides.animation/icoloreffect/to/) باستخدام [IColorEffect.ColorSpace](https://reference.aspose.com/slides/net/aspose.slides.animation/icoloreffect/colorspace/). يدمج [ColorSpace.RGB](https://reference.aspose.com/slides/net/aspose.slides.animation/colorspace/) القنوات الحمراء والخضراء والزرقاء. يستخدم HSL اللون، التشبع، والسطوع. بالنسبة إلى HSL، يحدد [IColorEffect.Direction](https://reference.aspose.com/slides/net/aspose.slides.animation/icoloreffect/direction/) المسار [clockwise or counterclockwise](https://reference.aspose.com/slides/net/aspose.slides.animation/colordirection/) حول عجلة اللون. كلا الاتجاهين ينتقلان من اللون الابتدائي إلى اللون النهائي بينما يبقى الشكل في مكانه.
 
-تم تهيئة تعبئة الشكل الصلبة إلى اللون الأزرق، مطابقةً للون البدء في الرسوم المتحركة. اختيار خاصية لون التعبئة يخبر السلوك أي جزء من الشكل يُغيّر؛ نقاط اللون وحدها لا تحدد تلك الخاصية. تصف التأثير المحفوظ انتقالًا لمدة ثانيتين إلى البرتقالي.
+يستخدم المثال [CreateColorEffect](https://reference.aspose.com/slides/net/aspose.slides.animation/ibehaviorfactory/createcoloreffect/) لتحريك تعبئة ثلاثة مستطيلات من الأحمر إلى الأزرق. يبدأ الثلاثة معًا ويدوم كل منهم ست ثوانٍ.
 
 ```csharp
 using System.Drawing;
@@ -113,30 +113,50 @@ using Aspose.Slides.Export;
 using var presentation = new Presentation();
 var slide = presentation.Slides[0];
 
-var shape = slide.Shapes.AddAutoShape(ShapeType.Rectangle, 100, 100, 160, 80);
-shape.FillFormat.FillType = FillType.Solid;
-shape.FillFormat.SolidFillColor.Color = Color.Blue;
-
-var effect = slide.Timeline.MainSequence.AddEffect(shape, EffectType.ChangeFillColor, EffectSubtype.None, EffectTriggerType.OnClick);
-effect.Behaviors.Clear();
-
 IBehaviorFactory factory = new BehaviorFactory();
-var color = factory.CreateColorEffect();
-color.Properties.Add(BehaviorProperty.FillColor);
-color.From.Color = Color.Blue;
-color.To.Color = Color.Orange;
-color.Timing.Duration = 2f;
 
-effect.Behaviors.Add(color);
+var settings = new[]
+{
+    ("RGB", ColorSpace.RGB, ColorDirection.Clockwise),
+    ("HSL clockwise", ColorSpace.HSL, ColorDirection.Clockwise),
+    ("HSL counterclockwise", ColorSpace.HSL, ColorDirection.CounterClockwise)
+};
 
-presentation.Save("color.pptx", SaveFormat.Pptx);
+int x = 30;
+foreach (var (label, space, direction) in settings)
+{
+    var shape = slide.Shapes.AddAutoShape(ShapeType.Rectangle, x, 190, 210, 120);
+    shape.AddTextFrame(label);
+    shape.FillFormat.FillType = FillType.Solid;
+    shape.FillFormat.SolidFillColor.Color = Color.Red;
+
+    var effect = slide.Timeline.MainSequence.AddEffect(shape, EffectType.ChangeFillColor, EffectSubtype.None, EffectTriggerType.WithPrevious);
+    effect.Behaviors.Clear();
+
+    var color = factory.CreateColorEffect();
+    color.Properties.Add(BehaviorProperty.FillColor);
+    color.From.Color = Color.Red;
+    color.To.Color = Color.Blue;
+    color.ColorSpace = space;
+    color.Direction = direction;
+    color.Timing.Duration = 6f;
+    effect.Behaviors.Add(color);
+    
+    x += 225;
+}
+
+presentation.Save("color-spaces.pptx", SaveFormat.Pptx);
 ```
 
-### **الفلتر**
+افتح `color-spaces.pptx` في PowerPoint واضغط **F5** لبدء عرض الشرائح. راقب التعبئات في منتصف الانتقال. يمر المستطيل RGB عبر الأرجواني الداكن، والمستطيل HSL باتجاه عقارب الساعة عبر الأخضر، والمستطيل HSL باتجاه عكس عقارب الساعة عبر الماجنتا الفاتحة.
 
-استخدم [CreateFilterEffect](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/ibehaviorfactory/createfiltereffect/) لاختيار مسح. يحدد [Type](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/ifiltereffect/type/)، [Subtype](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/ifiltereffect/subtype/)، و[Reveal](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/ifiltereffect/reveal/) الفلتر، الاتجاه، وما إذا كان يُظهر أو يُخفي الشكل.
+![مستطيلات ثلاث تغير لونها من الأحمر إلى الأزرق في PowerPoint عبر الأرجواني الداكن، الأخضر، والماجنتا على التوالي.](color-spaces.gif)
 
-يضبط هذا المثال مسحًا لمدة ثانيتين يكشف الشكل باستخدام النوع الفرعي باتجاه اليمين. إعدادات الفلتر تنتمي إلى السلوك داخل التأثير، لذا تُضبط بعد إزالة عمليات الإعداد المسبق الأصلية.
+### **تصفية**
+
+استخدم [CreateFilterEffect](https://reference.aspose.com/slides/net/aspose.slides.animation/ibehaviorfactory/createfiltereffect/) لاختيار مسح. يحدد [Type](https://reference.aspose.com/slides/net/aspose.slides.animation/ifiltereffect/type/)، [Subtype](https://reference.aspose.com/slides/net/aspose.slides.animation/ifiltereffect/subtype/)، و[Reveal](https://reference.aspose.com/slides/net/aspose.slides.animation/ifiltereffect/reveal/) الفلتر، الاتجاه، وما إذا كان يتم كشف أو إخفاء الشكل.
+
+يضبط هذا المثال مسحًا مدته ثانيتان يكشف الشكل باستخدام نوع فرعي باتجاه اليمين. تنتمي إعدادات الفلتر إلى السلوك داخل التأثير، لذا يتم تكوينها بعد إزالة عمليات الإعداد المسبق الأصلية.
 
 ```csharp
 using Aspose.Slides;
@@ -163,11 +183,11 @@ effect.Behaviors.Add(filter);
 presentation.Save("filter.pptx", SaveFormat.Pptx);
 ```
 
-### **الخاصية**
+### **خاصية**
 
-استخدم [CreatePropertyEffect](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/ibehaviorfactory/createpropertyeffect/) لتحريك الشفافية. [From](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/ipropertyeffect/from/)، [To](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/ipropertyeffect/to/)، و[By](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/ipropertyeffect/by/) هي سلاسل تُفسّر باستخدام [ValueType](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/ipropertyeffect/valuetype/) و[CalcMode](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/ipropertyeffect/calcmode/). اختر نقاط النهاية أو إزاحة نسبية بدلاً من تعيين الثلاثة جميعًا بشكل عشوائي.
+استخدم [CreatePropertyEffect](https://reference.aspose.com/slides/net/aspose.slides.animation/ibehaviorfactory/createpropertyeffect/) لتحريك الإعتام. تُفسَّر السلاسل [From](https://reference.aspose.com/slides/net/aspose.slides.animation/ipropertyeffect/from/)، [To](https://reference.aspose.com/slides/net/aspose.slides.animation/ipropertyeffect/to/)، و[By](https://reference.aspose.com/slides/net/aspose.slides.animation/ipropertyeffect/by/) كقِيَم نصية باستخدام [ValueType](https://reference.aspose.com/slides/net/aspose.slides.animation/ipropertyeffect/valuetype/) و[CalcMode](https://reference.aspose.com/slides/net/aspose.slides.animation/ipropertyeffect/calcmode/). اختر نقطتي النهاية أو إزاحة نسبية بدلاً من ضبط الثلاثة جميعًا عشوائيًا.
 
-في هذا المثال، الخاصية المختارة هي الشفافية، والسلاسل العددية تمثل تغييرًا من شفافية 25% إلى شفافية كاملة. يصف الاستيفاء الخطي تغيّرًا تدريجيًا بين تلك القيم. عند تكييف هذا المثال لخاصية أخرى، اختر نوع قيمة وقيم نهائية مناسبة لتلك الخاصية.
+في هذا المثال السمة المختارة هي الإعتام، وتمثل السلاسل الرقمية تغييرًا من 25% إلى الإعتام الكامل. يصف الاستيفاء الخطي تغيرًا تدريجيًا بين تلك القيم. عند تطبيق هذا المثال على سمة أخرى، اختر نوع قيمة وقيم نقاط نهائية مناسبة لتلك السمة.
 
 ```csharp
 using Aspose.Slides;
@@ -196,11 +216,11 @@ effect.Behaviors.Add(property);
 presentation.Save("property.pptx", SaveFormat.Pptx);
 ```
 
-### **التعيين**
+### **تعيين**
 
-استخدم [CreateSetEffect](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/ibehaviorfactory/createseteffect/) لتعيين الرؤية عبر [To](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/iseteffect/to/). لا يُجري سلوك التعيين استيفاءً بين النقاط النهائية.
+استخدم [CreateSetEffect](https://reference.aspose.com/slides/net/aspose.slides.animation/ibehaviorfactory/createseteffect/) لتعيين الرؤية عبر [To](https://reference.aspose.com/slides/net/aspose.slides.animation/iseteffect/to/). لا تقوم سلوك التعيين بالاستيفاء بين نقاط النهاية.
 
-يختار المثال خاصية الرؤية ويُعين السلسلة `visible` عند تشغيل السلوك. المستطيل مرئي بالفعل في هذا العرض التقديمي البسيط، لذا قد لا يُظهر التعيين تغييرًا بصريًا واضحًا بمفرده. يكون مثل هذا السلوك مفيدًا كجزء من تأثير أكبر يتحكم أيضًا في متى يصبح الشكل مخفيًا أو مرئيًا.
+يختار المثال سمة الرؤية ويعين السلسلة `visible` عند تشغيل السلوك. المستطيل مرئي بالفعل في هذا العرض التقديمي البسيط، لذا قد لا ينتج عن التعيين تغييرًا بصريًا واضحًا بحد ذاته. يُعد هذا النوع من العمليات مفيدًا كجزء من تأثير أكبر يتحكم أيضًا في متى يصبح الشكل مخفيًا أو مرئيًا.
 
 ```csharp
 using Aspose.Slides;
@@ -225,11 +245,11 @@ effect.Behaviors.Add(set);
 presentation.Save("set.pptx", SaveFormat.Pptx);
 ```
 
-### **الأمر**
+### **أمر**
 
-استخدم [CreateCommandEffect](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/ibehaviorfactory/createcommandeffect/) واضبط [Type](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/icommandeffect/type/)، [CommandString](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/icommandeffect/commandstring/)، و[ShapeTarget](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/icommandeffect/shapetarget/). ضع ملف تسجيل WAV باسم `sample.wav` في دليل العمل. يدمج هذا المثال الملف باستخدام [AddAudioFrameEmbedded](https://reference.aspose.com/slides/ar/net/aspose.slides/ishapecollection/addaudioframeembedded/) ويُرفق أمر تشغيل بإطار الصوت.
+استخدم [CreateCommandEffect](https://reference.aspose.com/slides/net/aspose.slides.animation/ibehaviorfactory/createcommandeffect/) وقم بتكوين [Type](https://reference.aspose.com/slides/net/aspose.slides.animation/icommandeffect/type/)، [CommandString](https://reference.aspose.com/slides/net/aspose.slides.animation/icommandeffect/commandstring/)، و[ShapeTarget](https://reference.aspose.com/slides/net/aspose.slides.animation/icommandeffect/shapetarget/). ضع تسجيل WAV يُدعى `sample.wav` في دليل العمل. يدمج هذا المثال التسجيل باستخدام [AddAudioFrameEmbedded](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addaudioframeembedded/) ويُرفق أمر تشغيل لإطار الصوت.
 
-إطار الصوت هو هدف كل من التأثير والأمر. يربط ذلك طلب التشغيل بالتسجيل المضمّن؛ سلسلة الأوامر وحدها لا تحدد كائن الوسائط الذي يجب التحكم فيه. يُضبط التأثير للبدء عند النقر أثناء عرض الشرائح.
+يكون إطار الصوت هو هدف التأثير وهدف الأمر معًا. يربط ذلك طلب التشغيل بالتسجيل المدمج؛ فالسلسلة النصية للأمر وحدها لا تحدد أي كائن وسائط يتم التحكم فيه. يُضبط التأثير للبدء عند النقر أثناء العرض.
 
 ```csharp
 using System.IO;
@@ -257,13 +277,13 @@ effect.Behaviors.Add(command);
 presentation.Save("command.pptx", SaveFormat.Pptx);
 ```
 
-يحفظ الأمر في `command.pptx`؛ لا يُشغل التسجيل. يتطلّب التشغيل مشغل عروض شرائح يدعم الأمر وهدف الوسائط الخاص به.
+يُحفظ الأمر في `command.pptx`؛ ولا يتم تشغيل التسجيل. يتطلب التشغيل برنامج عرض شرائح يدعم الأمر والوسيط المستهدف.
 
 ## **إدارة مجموعة السلوكيات**
 
-[IBehaviorCollection](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/ibehaviorcollection/) تدعم [Add](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/ibehaviorcollection/add/)، [Insert](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/ibehaviorcollection/insert/)، [Remove](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/ibehaviorcollection/remove/)، و[RemoveAt](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/ibehaviorcollection/removeat/). يفتح هذا المثال `rotation.pptx`، يضيف تحجيمًا، ينقله قبل الدوران، ويزيل الدوران. يحذف وإعادة إدراج نفس الكائن يغيّر موقعه المخزن دون إنشاء نسخة.
+يدعم [IBehaviorCollection](https://reference.aspose.com/slides/net/aspose.slides.animation/ibehaviorcollection/) [Add](https://reference.aspose.com/slides/net/aspose.slides.animation/ibehaviorcollection/add/)، [Insert](https://reference.aspose.com/slides/net/aspose.slides.animation/ibehaviorcollection/insert/)، [Remove](https://reference.aspose.com/slides/net/aspose.slides.animation/ibehaviorcollection/remove/)، و[RemoveAt](https://reference.aspose.com/slides/net/aspose.slides.animation/ibehaviorcollection/removeat/). يفتح هذا المثال `rotation.pptx`، يضيف تحجيمًا، يضعه قبل الدوران، ثم يزيل الدوران. يؤدي إزالة وإعادة إدراج نفس الكائن إلى تغيير موقعه المخزن دون إنشاء نسخة.
 
-تغيّر سلسلة التعديلات المجموعة من دوران–تحجيم إلى تحجيم–دوران، ثم إلى تحجيم فقط. تُشير الفهارس إلى المجموعة الحالية، لذا يستخدم الإزالة فهرس الدوران الجديد بعد إعادة الترتيب. يؤكد العد النهائي أي سلوك سيتم حفظه.
+تغيّر تسلسل التعديلات المجموعة من دوران–تحجيم إلى تحجيم–دوران، ثم إلى تحجيم فقط. تشير الفهارس إلى المجموعة الحالية، لذا يستخدم الحذف الفهرس الجديد للدوران بعد إعادة الترتيب. تؤكد العدّة النهائية أي سلوك سيُحفظ.
 
 ```csharp
 using System;
@@ -293,17 +313,17 @@ foreach (var behavior in behaviors)
 presentation.Save("collection-edited.pptx", SaveFormat.Pptx);
 ```
 
-الناتج هو `ScaleEffect`: يبقى فقط التحجيم. لا يحدد ترتيب المجموعة، بحد ذاته، جدولة السلوكيات واحدة بعد الأخرى. امسح المجموعة فقط عندما تستبدل جميع عملياتها.
+الناتج هو `ScaleEffect`: يبقى فقط التحجيم. لا يحدد ترتيب المجموعة بحد ذاته جدولة السلوكيات واحدةً تلو الأخرى. امسح المجموعة فقط عند استبدال جميع عملياتها.
 
-## **ضبط توقيت السلوك**
+## **تكوين توقيت السلوك**
 
-[IBehavior.Timing](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/ibehavior/timing/) يكشف عن [ITiming](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/itiming/)، بشكل مستقل عن [IEffect.Timing](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/ieffect/timing/). يحدد توقيت التأثير جدول التأثير المُحاط؛ يصف توقيت السلوك عملية داخل هذا التأثير.
+يُظهر [IBehavior.Timing](https://reference.aspose.com/slides/net/aspose.slides.animation/ibehavior/timing/) [ITiming](https://reference.aspose.com/slides/net/aspose.slides.animation/itiming/) بشكل مستقل عن [IEffect.Timing](https://reference.aspose.com/slides/net/aspose.slides.animation/ieffect/timing/). يحدد توقيت التأثير جدول التأثير المحيط؛ يصف توقيت السلوك عملية داخله.
 
 ### **تحديد المدة، التأخير، التكرار، والتسارع**
 
-افتح `rotation.pptx` واضبط [Duration](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/itiming/duration/) و[TriggerDelayTime](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/itiming/triggerdelaytime/) بالثواني، ثم اضبط [RepeatCount](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/itiming/repeatcount/). [Accelerate](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/itiming/accelerate/) و[Decelerate](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/itiming/decelerate/) هما كسور من المدة؛ احرص على أن لا يتجاوز مجموعهما 1.
+افتح `rotation.pptx` وضع [Duration](https://reference.aspose.com/slides/net/aspose.slides.animation/itiming/duration/) و[TriggerDelayTime](https://reference.aspose.com/slides/net/aspose.slides.animation/itiming/triggerdelaytime/) بالثواني، ثم اضبط [RepeatCount](https://reference.aspose.com/slides/net/aspose.slides.animation/itiming/repeatcount/). تُعطى [Accelerate](https://reference.aspose.com/slides/net/aspose.slides.animation/itiming/accelerate/) و[Decelerate](https://reference.aspose.com/slides/net/aspose.slides.animation/itiming/decelerate/) ككسر من المدة؛ حافظ على أن مجموعهما لا يتجاوز 1.
 
-الملف الإدخالي هو الملف الذي تم إنشاؤه في مثال الدوران، حيث يُعرف أن السلوك الأول هو دوران. يغيّر هذا المثال توقيت ذلك السلوك فقط؛ تبقى زاوية 90 درجة كما هي. يبسط فصل الزاوية عن التوقيت تعديل السرعة دون الحاجة لإعادة إنشاء الرسوم المتحركة.
+الملف الإدخالي هو ذلك الذي أنشئ في مثال الدوران، حيث يُعرف أن السلوك الأول هو دوران. يغيّر هذا المثال توقيت هذا السلوك فقط؛ تظل زاوية الـ90 درجة ثابتة. يبسط فصل الزاوية عن التوقيت تعديل السرعة دون الحاجة لإعادة بناء الرسوم المتحركة.
 
 ```csharp
 using Aspose.Slides;
@@ -323,33 +343,33 @@ rotation.Timing.Decelerate = 0.2f;
 presentation.Save("timing.pptx", SaveFormat.Pptx);
 ```
 
-يستخدم السلوك مدة ثانيتين، تأخير نصف ثانية، وعدد تكرار 3. تُستَخدم أول 20% وآخر 20% من مدته للتسارع والتباطؤ.
+يستخدم السلوك مدة ثانيتين، وتأخير نصف ثانية، وعدد تكرار 3. تُستَخدم أول وآخر 20 % من مدته للتسارع والتباطؤ.
 
-تشمل سياسات التكرار الأخرى [RepeatDuration](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/itiming/repeatduration/)، [RepeatUntilEndSlide](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/itiming/repeatuntilendslide/)، و[RepeatUntilNextClick](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/itiming/repeatuntilnextclick/); اختر سياسة واحدة بدلاً من تمكينها جميعًا معًا. [AutoReverse](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/itiming/autoreverse/) يُعيد تشغيل الرسوم المتحركة بالعكس بعد المرور الأمامي. يُطبق التسارع والتباطؤ على التغييرات المستمرة، لا على التعيينات أو الأوامر المتقطعة.
+تشمل سياسات التكرار الأخرى [RepeatDuration](https://reference.aspose.com/slides/net/aspose.slides.animation/itiming/repeatduration/)، [RepeatUntilEndSlide](https://reference.aspose.com/slides/net/aspose.slides.animation/itiming/repeatuntilendslide/)، و[RepeatUntilNextClick](https://reference.aspose.com/slides/net/aspose.slides.animation/itiming/repeatuntilnextclick/); اختر سياسةً واحدةً بدلًا من تمكين جميعها معًا. يُعيد [AutoReverse](https://reference.aspose.com/slides/net/aspose.slides.animation/itiming/autoreverse/) تشغيل الرسوم المتحركة إلى الخلف بعد المرور للأمام. يُطبق التسارع والتباطؤ على التغييرات المستمرة، لا على التعيينات المتقطعة أو الأوامر.
 
 ## **إنشاء مسار حركة**
 
-استخدم [CreateMotionEffect](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/ibehaviorfactory/createmotioneffect/) لإنشاء حركة. يصف [From](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/imotioneffect/from/)، [To](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/imotioneffect/to/)، و[By](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/imotioneffect/by/) إحداثيات أو إزاحات بنسسب مئوية. لإنشاء مسار قابل للتحرير، أنشئ [MotionPath](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/motionpath/) وعينه إلى [IMotionEffect.Path](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/imotioneffect/path/). يخزن [IMotionPath](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/imotionpath/) أوامر المسار.
+استخدم [CreateMotionEffect](https://reference.aspose.com/slides/net/aspose.slides.animation/ibehaviorfactory/createmotioneffect/) لإنشاء حركة. تصف [From](https://reference.aspose.com/slides/net/aspose.slides.animation/imotioneffect/from/)، [To](https://reference.aspose.com/slides/net/aspose.slides.animation/imotioneffect/to/)، و[By](https://reference.aspose.com/slides/net/aspose.slides.animation/imotioneffect/by/) إحداثيات أو إزاحات بنسب مئوية. لإنشاء مسار قابل للتحرير، أنشئ [MotionPath](https://reference.aspose.com/slides/net/aspose.slides.animation/motionpath/) وعيّنها إلى [IMotionEffect.Path](https://reference.aspose.com/slides/net/aspose.slides.animation/imotioneffect/path/). يخزن [IMotionPath](https://reference.aspose.com/slides/net/aspose.slides.animation/imotionpath/) أوامر المسار.
 
-[MotionCommandPathType](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/motioncommandpathtype/) يحدد العملية:
+يحدد [MotionCommandPathType](https://reference.aspose.com/slides/net/aspose.slides.animation/motioncommandpathtype/) العملية:
 
 | الأمر | النقاط | المعنى |
 | --- | --- | --- |
-| MoveTo | واحدة | تعيين موضع البداية. |
-| LineTo | واحدة | الانتقال على مقطع مستقيم إلى نقطة النهاية. |
-| CurveTo | ثلاث | اتباع منحنى مكعب يحدده نقطتا تحكم ونقطة النهاية. |
-| CloseLoop | لا شيء | العودة إلى موضع البداية. |
-| End | لا شيء | إنهاء المسار. |
+| MoveTo | One | تحديد موقع البداية. |
+| LineTo | One | الانتقال على مقطع مستقيم إلى نقطته النهائية. |
+| CurveTo | Three | اتباع منحنى مكعب يُعرف بنقطتي التحكم ونقطة النهاية. |
+| CloseLoop | None | العودة إلى موقع البداية. |
+| End | None | إنهاء المسار. |
 
-[MotionPathPointsType](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/motionpathpointstype/) يصف خصائص تحرير النقاط، مثل النقاط الزاوية أو السلسة. لا يحل محل نوع الأمر. استخدم نوع نقطة المنحنى للمثال المنحنى أدناه، ونوع نقطة الزاوية للمقاطع المستقيمة.
+يصف [MotionPathPointsType](https://reference.aspose.com/slides/net/aspose.slides.animation/motionpathpointstype/) خصائص تحرير النقاط، مثل النقاط الزاوية أو الناعمة. لا يستبدل نوع الأمر. استخدم نوع نقطة المنحنى للمثال التالي، ونوع نقطة الزاوية للمقاطع المستقيمة.
 
-إحداثيات المسار مُعّادة إلى أبعاد الشريحة: إزاحة X مقدارها 0.25 تمثل ربع عرض الشريحة، ليست 0.25 نقطة. القيم الموجبة لـ Y تتجه للأسفل. الأوامر المطلقة تحدد مواضع في نظام إحداثيات المسار؛ الأوامر النسبية تحدد إزاحات من الموضع الحالي. هذا منفصل عن [Origin](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/imotioneffect/origin/)، الذي يختار إطار مرجعي للمسار، و[PathEditMode](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/imotioneffect/patheditmode/)، الذي يتحكم في كيفية تحرك المسار عندما يُحرك الشكل.
+يُعَدَّل إحداثيات المسار إلى أبعاد الشريحة: إزاحة X بقيمة 0.25 تمثل ربع عرض الشريحة، وليس 0.25 نقطة. يتجه Y الموجب نحو الأسفل. تحدد الأوامر المطلقة المواقع في نظام إحداثيات المسار؛ تحدد الأوامر النسبية الإزاحات من الموقع الحالي. هذا منفصل عن [Origin](https://reference.aspose.com/slides/net/aspose.slides.animation/imotioneffect/origin/)، الذي يحدد إطار مرجعية المسار، و[PathEditMode](https://reference.aspose.com/slides/net/aspose.slides.animation/imotioneffect/patheditmode/)، الذي يتحكم في تحريك المسار عندما يتحرك الشكل.
 
 ### **إنشاء مسار مستقيم**
 
-أنشئ سلوك حركة بنقطة بداية، مقطع مستقيم واحد، وأمر نهاية. يأخذ [IMotionPath.Add](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/imotionpath/add/) نوع الأمر، نقاطه، نوع النقطة، وعلم الإحداثيات النسبية.
+أنشئ سلوك حركة بنقطة بدء، مقطع مستقيم واحد، وأمر إنهاء. يأخذ [IMotionPath.Add](https://reference.aspose.com/slides/net/aspose.slides.animation/imotionpath/add/) نوع الأمر، نقاطه، نوع النقطة، وعلم إحداثيات نسبية.
 
-يحدد الأمر الابتدائي (0, 0)، وتنتهي الخط إلى (0.25, 0)، مما يمنح الطريق إزاحة أفقية ربع عرض الشريحة. لا يحتوي أمر النهاية على نقاط إحداثية. بمجرد تعيين المسار، يضيف سلوك الحركة إلى التأثير وربط هذا الطريق بالمستطيل.
+يُنشئ الأمر الافتتاحي (0, 0)، وينتهي الخط عند (0.25, 0)، مما يضيف إزاحة أفقية قدرها ربع عرض الشريحة. لا يحتوي أمر النهاية على نقاط إحداثية. بمجرد تعيين المسار، يربط إضافة سلوك الحركة إلى التأثير هذا المسار بالمستطيل.
 
 ```csharp
 using System;
@@ -382,13 +402,13 @@ effect.Behaviors.Add(motion);
 presentation.Save("motion.pptx", SaveFormat.Pptx);
 ```
 
-`motion.pptx` يحتوي على سلوك حركة واحد بثلاثة أوامر مسار. تستخدم أمثلة تحرير الملفات التالية هذا الهيكل المعروف.
+`motion.pptx` يحتوي على سلوك حركة واحد مع ثلاثة أوامر مسار. تستخدم أمثلة تحرير الملفات التالية هذا الهيكل المعروف.
 
 ### **مقارنة الإحداثيات المطلقة والنسبية**
 
-هذان الكائنان يصفان نفس الطريق. ينتهي الأمر المطلق عند (0.3, 0.1)؛ يضيف الأمر النسبي (0.1, 0.1) إلى الموضع الحالي، (0.2, 0).
+هذان الكائنان يصفان نفس المسار. ينتهي الأمر المطلق عند (0.3, 0.1)؛ يضيف الأمر النسبي (0.1, 0.1) إلى الموضع الحالي (0.2, 0).
 
-كلا المسارين يبدأان من نفس الموضع. للخط النسبي، أضف إزاحتي X وY إلى الموضع الحالي للحصول على نقطة النهاية؛ للخط المطلق، اقرأ نقطة النهاية مباشرة. تغيير العلم دون تحويل الإحداثيات سيؤدي إلى وصف طريق مختلف.
+كلا المسارين يبدأان من نفس الموضع. بالنسبة للخط النسبي، أضف إزاحته X وY إلى الموضع الحالي للحصول على نقطة النهاية؛ بالنسبة للخط المطلق، اقرأ نقطة النهاية مباشرة. تحويل العلم دون تحويل الإحداثيات سيصوّر مسارًا مختلفًا.
 
 ```csharp
 using System.Drawing;
@@ -403,13 +423,20 @@ relativePath.Add(MotionCommandPathType.MoveTo, new[] { new PointF(0.2f, 0) }, Mo
 relativePath.Add(MotionCommandPathType.LineTo, new[] { new PointF(0.1f, 0.1f) }, MotionPathPointsType.Corner, true);
 ```
 
-عيّن أي من المسارين إلى سلوك حركة لاستخدامه في عرض تقديمي. يحدد الوسيط البولياني الأخير الإحداثيات النسبية لذلك الأمر.
+عيّن أي من المسارين إلى سلوك حركة لاستخدامه في عرض تقديمي. يحدد الوسيط المنطقي الأخير إحداثيات نسبية لذلك الأمر.
+
+
+<!-- visual-explanation:custom-animation:start -->
+[![المسارات المتكافئة تبدأ عند .2,0 وتنتهي عند .3,.1، باستخدام إما نقطة نهائية مطلقة أو إزاحة نسبية .1,.1.](visual-custom-animation-2b5c03cbaedf.svg)](visual-custom-animation-2b5c03cbaedf.svg)
+
+*كلا أمرَي المسار ينتهي عند (0.3, 0.1). يحدد الأمر المطلق تلك النقطة النهائية؛ يضيف الأمر النسبي (0.1, 0.1) إلى الموضع الحالي (0.2, 0). تُظهر الرسوميات حساب إحداثيات المسار، لا بكسلات الشريحة المقاسة.*
+<!-- visual-explanation:custom-animation:end -->
 
 ### **استبدال خط بمنحنى**
 
-افتح `motion.pptx` واستبدل أمر الخط بمنحنى مكعب. قدّم أولاً نقطتي التحكم، ثم نقطة النهاية.
+افتح `motion.pptx` واستبدل أمر الخط بمنحنى مكعب. قدّم نقطتي التحكم أولاً، ثم نقطة النهاية.
 
-توفر الأمر السابق الموضع الابتدائي. تشكّل أول نقطتين المنحنى، بينما الثالثة هي وجهتها؛ ليست ثلاث وجهات متتالية. يضمن تحديث نوع الأمر، نوع تحرير النقاط، ومصفوفة النقاط معًا توافق المقطع مع هندسته الجديدة.
+توفر الأمر السابق موقع البداية. تشكّل النقطتان الأوليان المنحنى، بينما تُعَدُّ النقطة الثالثة الوجهة؛ ليست ثلاث نقاط متتالية للوجهات. يضمن تحديث نوع الأمر، نوع تحرير النقاط، ومصفوفة النقاط معًا تماسك المَقطَع مع الهندسة الجديدة.
 
 ```csharp
 using System.Drawing;
@@ -429,17 +456,17 @@ path[1].Points = new[] { new PointF(0.1f, 0), new PointF(0.2f, 0.1f), new PointF
 presentation.Save("curve.pptx", SaveFormat.Pptx);
 ```
 
-المسار في `curve.pptx` لا يزال يضم ثلاثة أوامر؛ أمره الأوسط يعرّف الآن منحنى.
+المسار في `curve.pptx` لا يزال يحتوي على ثلاثة أوامر؛ الآن يعرّف الأمر الأوسط منحنى.
 
 ## **فحص وتحرير مسار محفوظ**
 
-يُظهر كل [IMmotionCmdPath](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/imotioncmdpath/) [Points](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/imotioncmdpath/points/)، [CommandType](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/imotioncmdpath/commandtype/)، [PointsType](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/imotioncmdpath/pointstype/)، و[IsRelative](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/imotioncmdpath/isrelative/). تستخدم الأمثلة التالية المسار المكون من ثلاثة أوامر في `motion.pptx`. بالنسبة لأي مدخل عشوائي، حدّد التأثير المقصود وتحقق من أنواع الأوامر وعدد النقاط قبل التحرير حسب الفهرس.
+يُظهر كل [IMotionCmdPath](https://reference.aspose.com/slides/net/aspose.slides.animation/imotioncmdpath/) [Points](https://reference.aspose.com/slides/net/aspose.slides.animation/imotioncmdpath/points/)، [CommandType](https://reference.aspose.com/slides/net/aspose.slides.animation/imotioncmdpath/commandtype/)، [PointsType](https://reference.aspose.com/slides/net/aspose.slides.animation/imotioncmdpath/pointstype/)، و[IsRelative](https://reference.aspose.com/slides/net/aspose.slides.animation/imotioncmdpath/isrelative/). تستخدم الأمثلة التالية المسار المعروف ذو الثلاثة أوامر في `motion.pptx`. بالنسبة إلى إدخال عشوائي، حدّد التأثير المقصود وتفقد أنواع الأوامر وعدد النقاط قبل التحرير حسب الفهرس.
 
 ### **قراءة الأوامر والإحداثيات**
 
-اقرأ المسار دون تغييره. لا تحتاج أوامر End وCloseLoop إلى نقاط، لذا يجب السماح بمصفوفة نقاط فارغة.
+اقرأ المسار دون تغييره. لا تحتاج أوامر End وCloseLoop إلى نقاط، لذا ينبغي السماح بمصفوفة نقاط فارغة.
 
-تُظهر النتيجة كل أمر مع علم إحداثياته النسبية قبل سرد نقاطه. يتيح لك ذلك التمييز بين نقطة النهاية وإزاحة قبل تعديل المسار. المنحنى سيُظهر ثلاث نقاط، بينما الخط المستقيم في هذا الملف يُظهر نقطة واحدة فقط.
+تُظهر النتيجة كل أمر مع علم الإحداثيات النسبية قبل سرد نقاطه. يسمح لك ذلك بتمييز نقطة النهاية عن إزاحة قبل تعديل المسار. سيعرض منحنى ثلاث نقاط، بينما سيعرض الخط المستقيم في هذا الملف نقطة واحدة فقط.
 
 ```csharp
 using System;
@@ -460,13 +487,13 @@ foreach (var segment in path)
 }
 ```
 
-القائمة تحتوي على نقطة بدء، خط مطلق ينتهي عند (0.25, 0)، وأمر End.
+تحتوي القائمة على نقطة بدء، وخط مطلق ينتهي عند (0.25, 0)، وأمر End.
 
 ### **تغيير نقطة النهاية**
 
-افتح `motion.pptx` واستبدل مصفوفة نقاط الخط لتحريك نقطة النهاية.
+افتح `motion.pptx` واستبدل مصفوفة نقاط الخط لنقل نقطة النهاية.
 
-في الملف الإدخالي، الفهرس 0 هو الأمر الابتدائي والفهرس 1 هو الخط. استبدال النقطة الوحيدة للخط يغيّر وجهته دون تغيير نوع الأمر أو توقيته أو موقعه في المجموعة. لأن الأمر يستخدم إحداثيات مطلقة، فإن الزوج الجديد يحدد موضعًا وليس إزاحة مضافة.
+في ملف الإدخال، الفهرس 0 هو الأمر الافتتاحي والفهرس 1 هو الخط. استبدال النقطة الواحدة للخط يغيّر وجهته دون تعديل نوع الأمر أو التوقيت أو موضعه في المجموعة. لأن الأمر يستخدم إحداثيات مطلقة، فإن الزوج الجديد يحدد موقعًا بدلاً من إزاحة مضافة.
 
 ```csharp
 using System.Drawing;
@@ -483,13 +510,13 @@ motion.Path[1].Points = new[] { new PointF(0.4f, 0.1f) };
 presentation.Save("motion-endpoint.pptx", SaveFormat.Pptx);
 ```
 
-الخط في `motion-endpoint.pptx` ينتهي عند (0.4, 0.1)؛ الملف الأصلي يبقى دون تغيير.
+ينتهي الخط في `motion-endpoint.pptx` عند (0.4, 0.1)؛ يبقى الملف الأصلي دون تغيير.
 
 ### **استبدال مقطع**
 
-استخدم [Insert](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/imotionpath/insert/) و[RemoveAt](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/imotionpath/removeat/) لاستبدال الخط في `motion.pptx`. يؤدي الإدراج إلى إزاحة الخط القديم إلى الفهرس 2.
+استخدم [Insert](https://reference.aspose.com/slides/net/aspose.slides.animation/imotionpath/insert/) و[RemoveAt](https://reference.aspose.com/slides/net/aspose.slides.animation/imotionpath/removeat/) لاستبدال الخط في `motion.pptx`. يؤدي الإدراج إلى إزاحة الخط القديم إلى الفهرس 2.
 
-يظهر هذا استبدال كائن أمر بدلاً من تحرير إحداثياته الحالية. بعد الإدراج، تحتوي المجموعة مؤقتًا على الأمر الابتدائي، الخط الجديد، الخط القديم، وأمر End. يحذف إزالة الفهرس 2 الخط القديم ويترك الطريق الجديد في مكانه.
+يوضح ذلك استبدال كائن الأمر بدلاً من تحرير إحداثياته الموجودة. بعد الإدراج، تحتوي المجموعة مؤقتًا على الأمر الافتتاحي، الخط الجديد، الخط القديم، وأمر End. يزيل [RemoveAt] الفهرس 2 الخط القديم ويترك المسار الجديد في مكانه.
 
 ```csharp
 using System.Drawing;
@@ -508,13 +535,13 @@ path.RemoveAt(2);
 presentation.Save("motion-edited.pptx", SaveFormat.Pptx);
 ```
 
-المسار المحفوظ لا يزال يحتوي على ثلاثة أوامر، حيث ينتهي الخط الجديد عند (0.2, 0.1) وأمر End هو الأخير.
+لا يزال المسار المحفوظ يحتوي على ثلاثة أوامر، حيث ينتهي الخط الجديد عند (0.2, 0.1) وأمر End هو الأخير.
 
 ## **تعديل والتحقق من سلوك موجود**
 
-عند عدم معرفة فهرس السلوك، حدده بالنوع. يفتح هذا المثال `rotation.pptx`، يجد [IRotationEffect](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/irotationeffect/)، يغيّر الزاوية، ويتحقق من القيمة المحفوظة بعد إعادة الفتح.
+عند عدم معرفة فهرس السلوك، اختره حسب النوع. يفتح هذا المثال `rotation.pptx`، يجد [IRotationEffect](https://reference.aspose.com/slides/net/aspose.slides.animation/irotationeffect/)، يغيّر الزاوية، ويتحقق من القيمة المحفوظة بعد إعادة الفتح.
 
-يتيح فحص النوع تخطي السلوكيات التي ليست دورانًا. يقرأ التحميل الثاني الملف المحفوظ إلى كائن عرض تقديمي منفصل، لذا تتحقق المقارنة من البيانات المستمرة بدلاً من القيمة المتبقية في الذاكرة. لا يزال هذا المثال يفترض أن التأثير المعروف هو الأول في السلسلة الرئيسية؛ تحديد السلوك بالنوع لا يضمن العثور على التأثير الصحيح في عرض تقديمي عشوائي.
+يتيح الفحص حسب النوع تخطي السلوكيات غير الدوارة. يقرأ التحميل الثاني الملف المحفوظ في كائن عرض تقديمي منفصل، لذا تتحقق المقارنة من البيانات المستمرة بدلاً من القيمة التي لا تزال في الذاكرة. لا يزال هذا المثال يفترض أن التأثير المعروف هو الأول في السلسلة الرئيسية؛ لا يضمن اختيار سلوك حسب النوع العثور على التأثير الصحيح في عرض تقديمي عشوائي.
 
 ```csharp
 using System;
@@ -543,41 +570,41 @@ foreach (var behavior in savedEffect.Behaviors)
 }
 ```
 
-الناتج هو `Rotation preserved: True`. طبّق نمط فحص النوع نفسه على سلوكيات أخرى. لفحص حفظ كامل، قارن الشكل المستهدف، التأثير، أنواع السلوكيات وترتيبها، التوقيت، وأوامر المسار. استخدم تسامحًا عدديًا للقيم العائمة. لعروض تقديمية ذات تخطيط رسوم متحركة غير معروف، راجع [قراءة رسوم المتحركة للأشكال](/slides/ar/net/shape-animation/#read-shape-animations) لت traversing السلاسل الرئيسية والتفاعلية.
+الناتج هو `Rotation preserved: True`. طبق نمط الفحص حسب النوع نفسه على سلوكيات أخرى. للتحقق الكامل من الحفظ، قارن شكل الهدف، التأثير، أنواع السلوكيات وترتيبها، التوقيت، وأوامر المسار. استخدم تسمية عددية للقيم العائمة. لعرض تقديمي ذات تخطيط رسوم متحركة غير معروف، راجع [Read Shape Animations](/slides/ar/net/shape-animation/#read-shape-animations) لتصفح السلاسل الرئيسية والتفاعلية.
 
 ## **ترتيب السلوكيات، الإعدادات المسبقة، والتشغيل**
 
-الترتيب في [IBehaviorCollection](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/ibehaviorcollection/) هو الترتيب المخزن لعمليات التأثير. ليس قائمة تشغيل ينتظر كل سلوك فيها السلوك السابق تلقائيًا. يحدد التوقيت والتأثير المحيط الجدولة. يمكن أن تتداخل السلوكيات، وقد تتفاعل العمليات على الخاصية نفسها عبر [Additive](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/ibehavior/additive/) و[Accumulate](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/ibehavior/accumulate/). لا تستخدم إعادة ترتيب المجموعة بمفردها لجدولة “تحريك، ثم دوران”; استخدم توقيتًا صريحًا أو تأثيرات منفصلة كما هو موضح في [رسوم المتحركة للأشكال](/slides/ar/net/shape-animation/).
+يُظهر ترتيب [IBehaviorCollection](https://reference.aspose.com/slides/net/aspose.slides.animation/ibehaviorcollection/) الترتيب المخزن لعمليات التأثير. لا يُعد ذلك قائمة تشغيل تجعل كل سلوك ينتظر سلوكًا قبله تلقائيًا. يحدد التوقيت والتأثير المحيط الجدولة. يمكن للسلوكيات أن تتداخل، وقد تتفاعل العمليات على نفس الخاصية عبر [Additive](https://reference.aspose.com/slides/net/aspose.slides.animation/ibehavior/additive/) و[Accumulate](https://reference.aspose.com/slides/net/aspose.slides.animation/ibehavior/accumulate/). لا تستخدم إعادة ترتيب المجموعة وحدها لتحديد جدول “تحريك، ثم تدوير”؛ استخدم توقيتًا صريحًا أو تأثيرات منفصلة كما هو موضح في [Shape Animation](/slides/ar/net/shape-animation/).
 
-يصف [Type](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/ieffect/type/) و[Subtype](https://reference.aspose.com/slides/ar/net/aspose.slides.animation/ieffect/subtype/) التأثير إعداداً مسبقًا. ليسا وصفًا كاملاً لشجرة سلوكيات مُعدّلة. اختر الإعداد المسبق والنوع الفرعي قبل تخصيص السلوكيات: قد يُعيد تغيير الإعداد المسبق بناء المجموعة ويقضي على عملياتك المخصصة. على سبيل المثال، قد يستبدل تغيير تأثير Spin مخصص إلى Fade سلوك الدوران بسلوكيات تعيين وفلتر. افحص المجموعة مرة أخرى بعد تغيير إعداد مسبق أو نوع فرعي. قد يؤدي مسح سلوكيات الإعداد المسبق أيضًا إلى إزالة عمليات الرؤية أو التهيئة التي يحتاجها الإعداد المسبق. تستخدم الأمثلة أشكالًا مرئية وتستبدل السلوكيات؛ لا تعيد بناء تنفيذ كل إعداد مسبق.
+يصف [Type](https://reference.aspose.com/slides/net/aspose.slides.animation/ieffect/type/) و[Subtype](https://reference.aspose.com/slides/net/aspose.slides.animation/ieffect/subtype/) للتأثير الإعداد المسبق. لا يقدمان وصفًا كاملاً لشجرة سلوكيات تم تعديلها. اختر الإعداد المسبق والنوع الفرعي قبل تخصيص السلوكيات: قد يعيد تغيير الإعداد المسبق بناء المجموعة ويُزيل عملياتك المخصصة. على سبيل المثال، قد يستبدل تغيير تأثير Spin المخصص إلى Fade سلوك الدوران بسلوكيات تعيين وتصفية. افحص المجموعة مرة أخرى بعد تغيير الإعداد المسبق أو النوع الفرعي. قد يُزيل مسح سلوكيات الإعداد المسبق أيضًا عمليات الرؤية أو التهيئة التي يحتاجها الإعداد المسبق. تستخدم الأمثلة أشكالًا مرئية وتستبدل السلوكيات؛ لا تُعيد بناء تنفيذ كل إعداد مسبق.
 
 ## **توافق الصيغ**
 
-شجرة سلوكيات محفوظة لا تضمن تشغيلًا متطابقًا في كل عارض أو مُصدِّر. تحقق من البيانات المحفوظة والإخراج المُصوَّر بشكل منفصل.
+لا يضمن حفظ شجرة سلوكيات أن يؤدي إلى تشغيل متطابق في كل عارض أو محوّل تصدير. تحقق من البيانات المحفوظة والمخرجات المرسومة بشكل منفصل.
 
-| الصيغة أو الإخراج | ما يجب التحقق منه |
+| الصيغة أو المخرج | ما يجب التحقق منه |
 | --- | --- |
-| PPTX | استخدم كصيغة أساسية لهذه الأمثلة. أعد فتحه للتحقق من شجرة السلوكيات القابلة للتحرير، ثم افحص التشغيل في إصدار PowerPoint المستهدف. |
-| PPT | قد يختلف التمثيل الثنائي legacy عن PPTX. نفّذ دورة حفظ وإعادة فتح منفصلة واختبر التشغيل؛ لا تستنتج دعم كل تركيبة مخصصة من نجاح إخراج PPTX. |
-| PDF, PNG, JPEG, وصور شرائح ثابتة أخرى | تحتوي على تمثيل شريحة ثابت، لا جدول سلوكيات قابل للتشغيل ولا إطار نهائي مضمون للرسوم المتحركة. |
-| [HTML5](/slides/ar/net/export-to-html5/) | يمكنه تشغيل الرسوم المتحركة المدعومة عندما يُفعَّل خيار رسوم المتحركة للأشكال في خيارات التصدير. اختبر التركيبات المخصصة في المتصفح. |
-| [Animated GIF](/slides/ar/net/convert-powerpoint-to-animated-gif/) | يخزن الإطارات المُصوَّرة، لا السلوكيات القابلة للتحرير أو التفاعلات المستندة إلى النقر. تحقق من الحركة الفعلية المُصوَّرة. |
-| [Video](/slides/ar/net/convert-powerpoint-to-video/) | يُصوِّر إطارات الرسوم المتحركة ويُشفِّرها كفيديو. الدعم محدود إلى [الرسوم المتحركة والتأثيرات المدعومة](/slides/ar/net/convert-powerpoint-to-video/#supported-animations-and-effects); لا تتحول الأوامر والأحداث التفاعلية إلى جدول زمني قابل للتحرير. |
+| PPTX | استخدمه كالصيغة الأساسية لهذه الأمثلة. أعد فتحه للتحقق من شجرة السلوكيات القابلة للتحرير، ثم اختبر التشغيل في نسخة PowerPoint المستهدفة. |
+| PPT | قد تختلف التمثيلات الثنائية القديمة عن PPTX. اختبر دورة حفظ-إعادة فتح منفصلة وتشغيل؛ لا تستنتج دعم جميع التركيبات المخصصة من نجاح مخرجات PPTX. |
+| PDF, PNG, JPEG، وصور شرائح ثابتة أخرى | تحتوي على تمثيل شريحة ثابت، لا على جدول سلوكيات قابل للتشغيل أو إطار نهائي مضمون للرسوم المتحركة. |
+| [HTML5](/slides/ar/net/export-to-html5/) | يمكنه تشغيل الرسوم المتحركة المدعومة عندما يتم تمكين رسوم متحركة الشكل في خيارات التصدير. اختبر التركيبات المخصصة في المتصفح. |
+| [Animated GIF](/slides/ar/net/convert-powerpoint-to-animated-gif/) | يخزن إطارات مُرسومة، لا سلوكيات قابلة للتحرير أو تفاعل قائم على النقر. تحقق من الحركة الفعلية المرسومة. |
+| [Video](/slides/ar/net/convert-powerpoint-to-video/) | يرسم إطارات الرسوم المتحركة ويحوّلها إلى فيديو. الدعم محدود إلى [الرسوم المتحركة والتأثيرات المدعومة](/slides/ar/net/convert-powerpoint-to-video/#supported-animations-and-effects)؛ لا تتحول الأوامر والأحداث التفاعلية إلى جدول زمني قابل للتحرير. |
 
 ## **الأسئلة الشائعة**
 
-**لماذا يحتوي التأثير على سلوكيات قبل أن أضيف أي شيء؟**
+**لماذا يحتوي تأثيري على سلوكيات قبل أن أضيف أي شيء؟**
 
-إن إنشاء تأثير مُحدد مسبقًا قد يُنشئ عملياته الأساسية. افحصها قبل أن تقرّر توسيع الإعداد المسبق أو استبدال سلوكياته.
+يمكن لإنشاء تأثير مُعد مسبقًا أن يُنشئ عملياته الأساسية. افحصها قبل أن تقرر ما إذا كنت ستُوسع الإعداد المسبق أو تستبدل سلوكياته.
 
 **هل يجعل نقل سلوك إلى البداية تشغيله أولاً؟**
 
-ليس بالضرورة. ترتيب المجموعة ليس بديلاً عن التوقيت. تحقق من التأخيرات، المدّات، والتفاعلات بين العمليات على الخاصية نفسها.
+ليس بالضرورة. لا يحل ترتيب المجموعة محل التوقيت. تحقق من التأخيرات، المدد، والتفاعلات بين العمليات على نفس الخاصية.
 
 **لماذا لا يحتوي أمر End على نقاط؟**
 
-يُحدِّد نهاية المسار ولا يحتاج إلى إحداثيات. تحقق من مصفوفة نقاط فارغة عند فحص مسار مقروء من ملف.
+يُحدد نهاية المسار ولا يحتاج إلى إحداثيات. افحص وجود مصفوفة نقاط فارغة عند فحص مسار تم قراءته من ملف.
 
-**هل جولة كاملة ناجحة كافية لتأكيد التشغيل؟**
+**هل كفاية دورة حفظ-إعادة فتح لتأكيد التشغيل؟**
 
-لا. إعادة الفتح تؤكد حفظ الخصائص التي فحصتها. اختبر مشغل الشرائح أو التصدير المتحرك بشكل منفصل لتأكيد سلوكه البصري.
+لا. تؤكد إعادة الفتح حفظ الخصائص التي فحصتها. اختبر مشغل عرض الشرائح أو تصدير الرسوم المتحركة منفصلًا لتأكيد سلوكه البصري.

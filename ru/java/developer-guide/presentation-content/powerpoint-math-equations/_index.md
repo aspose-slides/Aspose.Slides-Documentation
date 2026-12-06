@@ -17,33 +17,33 @@ keywords:
 - презентация
 - Java
 - Aspose.Slides
-description: "Вставляйте и редактируйте математические уравнения в PowerPoint PPT и PPTX с помощью Aspose.Slides for Java, поддерживая OMML, контроль форматирования и понятные примеры кода на Java."
+description: "Вставляйте и редактируйте математические уравнения в PowerPoint PPT и PPTX с помощью Aspose.Slides для Java, поддерживая OMML, средства форматирования и понятные примеры кода на Java."
 ---
 ## **Обзор**
 
-PowerPoint хранит уравнения в виде Office Math Markup Language (OMML). С помощью Aspose.Slides for Java вы можете программно создавать такой же тип математического содержимого: дроби, корни, функции, пределы, N-арные операторы, матрицы, массивы и отформатированные блоки формул.
+PowerPoint хранит уравнения в виде Office Math Markup Language (OMML). С помощью Aspose.Slides for Java вы можете программно создавать такой же тип математического контента: дроби, радикалы, функции, пределы, n-арные операторы, матрицы, массивы и отформатированные математические блоки.
 
-В PowerPoint пользователи обычно добавляют уравнения через **Insert > Equation**:
+В PowerPoint пользователи обычно добавляют уравнения через **Вставка > Equation**:
 
-![Вкладка Insert в PowerPoint с выбранной командой Equation](powerpoint-math-equations_1.png)
+![Вкладка PowerPoint Insert с выбранной командой Equation](powerpoint-math-equations_1.png)
 
-В результате появляется редактируемый математический текст на слайде:
+В результате на слайде появляется редактируемый математический текст:
 
-![Слайд PowerPoint с редактируемым математическим уравнением](powerpoint-math-equations_2.png)
+![Слайд PowerPoint, содержащий редактируемое математическое уравнение](powerpoint-math-equations_2.png)
 
-Aspose.Slides создаёт такой математический текст с помощью трёх основных объектов:
+Aspose.Slides строит этот математический текст через три основных объекта:
 
-- Математическая форма, создаваемая с помощью [addMathShape](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addMathShape-float-float-float-float-), является контейнером уравнения.
-- [MathPortion](https://reference.aspose.com/slides/java/com.aspose.slides/mathportion/) хранит математическое содержимое внутри текстового кадра формы.
+- Math‑форма, созданная с помощью [addMathShape](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addMathShape-float-float-float-float-), представляет собой форму, содержащую уравнение.
+- [MathPortion](https://reference.aspose.com/slides/java/com.aspose.slides/mathportion/) хранит математическое содержимое внутри текстового фрейма формы.
 - [MathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/mathparagraph/) содержит один или несколько объектов [MathBlock](https://reference.aspose.com/slides/java/com.aspose.slides/mathblock/).
 
-Большинство примеров ниже используют [MathematicalText](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/) и «флюентные» методы из [IMathElement](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/) для сокращения и упрощения кода.
+Большинство примеров ниже используют [MathematicalText](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/) и «флюентные» методы из [IMathElement](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/), чтобы код был коротким и читаемым.
 
 Для сценариев экспорта MathML см. [Export Math Equations from Presentations in Java](/slides/ru/java/exporting-math-equations/).
 
 ## **Создание уравнения**
 
-В этом примере используется [addMathShape](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addMathShape-float-float-float-float-) для создания математической формы и добавляется теорема Пифагора:
+Этот пример использует [addMathShape](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addMathShape-float-float-float-float-) для создания математической формы и добавляет теорему Пифагора:
 
 ![Уравнение c² = a² + b²](powerpoint-math-equations_3.png)
 
@@ -74,12 +74,14 @@ try {
 ```
 
 {{% alert color="info" title="Note" %}}
-[addMathShape](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addMathShape-float-float-float-float-) создаёт форму, уже содержащую математический абзац. Получите первый [MathPortion](https://reference.aspose.com/slides/java/com.aspose.slides/mathportion/), вызовите [getMathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/imathportion/#getMathParagraph--), и добавьте в него математические блоки или элементы.
+
+[addMathShape](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addMathShape-float-float-float-float-) создает форму, которая уже содержит математический абзац. Получите первый [MathPortion](https://reference.aspose.com/slides/java/com.aspose.slides/mathportion/), вызовите [getMathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/imathportion/#getMathParagraph--), и добавьте к нему математические блоки или элементы.
+
 {{% /alert %}}
 
-### **Объединение математических блоков**
+### **Объединить математические блоки**
 
-Когда части уравнения создаются независимо как объекты [IMathBlock](https://reference.aspose.com/slides/java/com.aspose.slides/imathblock/), используйте [joinBlock](https://reference.aspose.com/slides/java/com.aspose.slides/imathblock/#joinBlock-com.aspose.slides.IMathBlock-) для их объединения. В примере в левом блоке строится `c² =`, а в правом — `a² + b²`. [setSuperscript](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setSuperscript-java.lang.String-) создаёт редактируемые надстрочные записи для всех трёх степеней.
+Когда части уравнения создаются независимо как объекты [IMathBlock](https://reference.aspose.com/slides/java/com.aspose.slides/imathblock/), используйте [joinBlock](https://reference.aspose.com/slides/java/com.aspose.slides/imathblock/#joinBlock-com.aspose.slides.IMathBlock-) для их объединения. В примере слева формируется `c² =`, а справа — `a² + b²`. Метод [setSuperscript](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setSuperscript-java.lang.String-) создаёт редактируемые математические надстрочные знаки для всех трёх степеней.
 
 ```java
 import com.aspose.slides.*;
@@ -110,9 +112,9 @@ try {
 }
 ```
 
-[joinBlock](https://reference.aspose.com/slides/java/com.aspose.slides/imathblock/#joinBlock-com.aspose.slides.IMathBlock-) возвращает сам `leftBlock`, теперь содержащий обе части в порядке, а `rightBlock` остаётся пустым. Добавьте объединённый блок в [IMathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/imathparagraph/) только один раз. После повторного открытия `equation.pptx` абзац будет содержать один блок, представляющий `c² = a² + b²`, при этом все три степени сохраняются как надстрочные.
+[joinBlock](https://reference.aspose.com/slides/java/com.aspose.slides/imathblock/#joinBlock-com.aspose.slides.IMathBlock-) возвращает сам `leftBlock`, теперь содержащий обе части в порядке, а `rightBlock` остаётся пустым. Добавьте объединённый блок в [IMathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/imathparagraph/) только один раз. После повторного открытия `equation.pptx` абзац будет содержать один блок, представляющий `c² = a² + b²`, при этом все три степени сохранятся как надстрочные знаки.
 
-Вызов [add](https://reference.aspose.com/slides/java/com.aspose.slides/imathelementcollection/#add-com.aspose.slides.IMathElement-) как `leftBlock.add(rightBlock)` пытается вложить один блок непосредственно в другой и вызывает `InvalidOperationException`.
+Вызов [add](https://reference.aspose.com/slides/java/com.aspose.slides/imathelementcollection/#add-com.aspose.slides.IMathElement-) как `leftBlock.add(rightBlock)` пытается вложить один блок непосредственно в другой и приводит к `InvalidOperationException`.
 
 ## **Добавление дробей**
 
@@ -142,7 +144,7 @@ try {
 }
 ```
 
-Для обычной дроби используйте [MathFractionTypes.Bar](https://reference.aspose.com/slides/java/com.aspose.slides/mathfractiontypes/#Bar):
+Для сложенной (stacked) дроби используйте [MathFractionTypes.Bar](https://reference.aspose.com/slides/java/com.aspose.slides/mathfractiontypes/#Bar):
 
 ```java
 import com.aspose.slides.*;
@@ -150,11 +152,11 @@ import com.aspose.slides.*;
 IMathFraction stackedFraction = new MathematicalText("x + 1").divide("y - 1", MathFractionTypes.Bar);
 ```
 
-## **Добавление корней**
+## **Добавление радикалов**
 
-Используйте [radical](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#radical-com.aspose.slides.IMathElement-) для создания квадратного, кубического или любого другого корня. Текущий элемент становится основанием, а аргумент — степенью.
+Используйте [radical](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#radical-com.aspose.slides.IMathElement-) для создания квадратного корня, кубического корня или другого корня. Текущий элемент становится основанием, а аргумент — показателем степени.
 
-![Выражение n‑го корня с x под знаком корня](powerpoint-math-equations_5.png)
+![n‑й корень с x под радикалом](powerpoint-math-equations_5.png)
 
 ```java
 import com.aspose.slides.*;
@@ -178,13 +180,13 @@ try {
 }
 ```
 
-### **Показ или скрытие степени квадратного корня**
+### **Показать или скрыть показатель квадратного корня**
 
-Квадратный корень может отображать явную 2 или использовать традиционную запись √x. Метод [setHideDegree](https://reference.aspose.com/slides/java/com.aspose.slides/imathradical/#setHideDegree-boolean-) интерфейса [IMathRadical](https://reference.aspose.com/slides/java/com.aspose.slides/imathradical/) управляет отображением формы. Оба варианта сохраняют степень 2 и радиканд x в редактируемом уравнении.
+Квадратный корень может отображать явный показатель 2 или использовать обычную запись √x. Метод [setHideDegree](https://reference.aspose.com/slides/java/com.aspose.slides/imathradical/#setHideDegree-boolean-) интерфейса [IMathRadical](https://reference.aspose.com/slides/java/com.aspose.slides/imathradical/) контролирует, какая форма отображается. Обе формы сохраняют показатель 2 и подкоренное выражение x в редактируемом уравнении.
 
-![Тот же квадратный корень: слева степень видна, справа скрыта](square-root-degree.png)
+![Тот же квадратный корень: слева показатель видим, справа скрыт](square-root-degree.png)
 
-Пример сохраняет один и тот же квадратный корень дважды. В `visible-degree.pptx` степень 2 видна. В `hidden-degree.pptx` она скрыта.
+В примере один и тот же квадратный корень сохраняется дважды. В `visible-degree.pptx` показатель 2 видим; в `hidden-degree.pptx` он скрыт.
 
 ```java
 import com.aspose.slides.*;
@@ -211,7 +213,7 @@ try {
 
 ## **Добавление функций и пределов**
 
-Используйте [asArgumentOfFunction](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#asArgumentOfFunction-com.aspose.slides.IMathElement-) или [function](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#function-com.aspose.slides.IMathElement-) для функций типа `sin(x)`, `log(x)` или пользовательских имён функций. Для пределов поместите `lim` в [MathLimit](https://reference.aspose.com/slides/java/com.aspose.slides/mathlimit/) или используйте [setLowerLimit](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setLowerLimit-com.aspose.slides.IMathElement-).
+Используйте [asArgumentOfFunction](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#asArgumentOfFunction-com.aspose.slides.IMathElement-) или [function](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#function-com.aspose.slides.IMathElement-) для функций вида `sin(x)`, `log(x)` или пользовательских имён функций. Для пределов поместите `lim` в объект [MathLimit](https://reference.aspose.com/slides/java/com.aspose.slides/mathlimit/) или используйте [setLowerLimit](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setLowerLimit-com.aspose.slides.IMathElement-).
 
 ![Предел x при x → ∞](powerpoint-math-equations_8.png)
 
@@ -238,7 +240,7 @@ try {
 }
 ```
 
-Для пользовательского имени функции сделайте имя текущим элементом и вызовите [function](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#function-com.aspose.slides.IMathElement-) с его аргументом:
+Для пользовательского имени функции сделайте её текущим элементом и вызовите [function](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#function-com.aspose.slides.IMathElement-) с аргументом:
 
 ```java
 import com.aspose.slides.*;
@@ -246,9 +248,9 @@ import com.aspose.slides.*;
 IMathFunction customFunction = new MathematicalText("f").function("x + 1");
 ```
 
-## **Добавление N‑арных операторов и интегралов**
+## **Добавление n‑арных операторов и интегралов**
 
-Используйте [nary](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#nary-int-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-) для сумм, объединений, пересечений и других больших операторов. Используйте [integral](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#integral-int-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-) для интегралов. Оба метода позволяют задавать нижние и верхние пределы.
+Используйте [nary](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#nary-int-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-) для сумм, объединений, пересечений и других больших операторов. Для интегралов используйте [integral](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#integral-int-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-). Оба метода позволяют задавать нижние и верхние пределы.
 
 ![Сумма с нижним и верхним пределами](powerpoint-math-equations_7.png)
 
@@ -277,7 +279,7 @@ try {
 }
 ```
 
-N‑арные операторы предназначены для больших операторов с необязательными пределами. Простые операторы такие как `+`, `-` и `=` обычно добавляются как [MathematicalText](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/) и соединяются в выражении.
+n‑арные операторы предназначены для больших операторов с необязательными пределами. Простые операторы такие как `+`, `-`, `=` обычно добавляются как [MathematicalText](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/) и соединяются в выражение.
 
 Для интеграла используйте [integral](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#integral-int-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-):
 
@@ -290,9 +292,9 @@ IMathNaryOperator integral = integralBase.integral(MathIntegralTypes.Simple, "0"
 
 ## **Создание составного оператора**
 
-Чтобы использовать `==` как один оператор между двумя операндами, вызовите [toBox](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#toBox--) у [MathematicalText](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/), содержащего оба знака равенства. На полученном [IMathBox](https://reference.aspose.com/slides/java/com.aspose.slides/imathbox/) вызовите [setOperatorEmulator](https://reference.aspose.com/slides/java/com.aspose.slides/imathbox/#setOperatorEmulator-boolean-) со значением `true`, чтобы группа вела себя как математический оператор. По умолчанию — `false`.
+Чтобы использовать `==` как один оператор между двумя операндами, вызовите [toBox](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#toBox--) у объекта [MathematicalText](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/), содержащего оба знака равенства. На полученном [IMathBox](https://reference.aspose.com/slides/java/com.aspose.slides/imathbox/) вызовите [setOperatorEmulator](https://reference.aspose.com/slides/java/com.aspose.slides/imathbox/#setOperatorEmulator-boolean-) со значением `true`, чтобы группа вела себя как математический оператор. По умолчанию значение `false`.
 
-[setNoBreak](https://reference.aspose.com/slides/java/com.aspose.slides/imathbox/#setNoBreak-boolean-) управляет разрывами строк внутри коробки. В примере этот параметр явно установлен в значение по умолчанию `true`, чтобы оба знака равенства оставались вместе. Остальная часть уравнения может переноситься.
+[setNoBreak](https://reference.aspose.com/slides/java/com.aspose.slides/imathbox/#setNoBreak-boolean-) управляет переносами строк внутри коробки. В примере явно установлено значение `true` (значение по умолчанию), чтобы два знака равенства оставались вместе. Остальная часть уравнения всё ещё может переноситься.
 
 ```java
 import com.aspose.slides.*;
@@ -319,9 +321,9 @@ try {
 
 ## **Добавление матриц**
 
-Используйте [MathMatrix](https://reference.aspose.com/slides/java/com.aspose.slides/mathmatrix/) для строк и столбцов. По умолчанию матрицы не включают скобки, поэтому при необходимости обрамляйте их скобками, квадратными скобками или фигурными скобками.
+Используйте [MathMatrix](https://reference.aspose.com/slides/java/com.aspose.slides/mathmatrix/) для работы со строками и столбцами. По умолчанию у матриц нет скобок, поэтому при необходимости оберните матрицу в круглые скобки, квадратные скобки или фигурные скобки.
 
-![Матрица из двух строк с одной пустой ячейкой](powerpoint-math-equations_10.png)
+![Матрица 2×2 с одной пустой ячейкой](powerpoint-math-equations_10.png)
 
 ```java
 import com.aspose.slides.*;
@@ -349,11 +351,11 @@ try {
 }
 ```
 
-### **Показ или скрытие заполнителей в пустых ячейках матрицы**
+### **Показать или скрыть заполнители в пустых ячейках матрицы**
 
 По умолчанию [IMathMatrix.getHidePlaceholders](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#getHidePlaceholders--) возвращает `false`. PowerPoint отображает пунктирный квадрат в каждой пустой ячейке во время редактирования слайда. Вызовите [setHidePlaceholders](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setHidePlaceholders-boolean-) со значением `true`, чтобы скрыть эти квадраты.
 
-В следующем примере два 2×2‑матрицы размещаются рядом. В каждой из них по диагонали находятся `a` и `b`. Остальные две ячейки оставляются `null`.
+В следующем примере две матрицы 2×2 размещаются рядом. В каждой диагональ находятся `a` и `b`. Остальные две ячейки остаются `null`.
 
 ```java
 import com.aspose.slides.*;
@@ -379,21 +381,21 @@ try {
 }
 ```
 
-Откройте `matrix-placeholders.pptx` в обычном виде PowerPoint. Щёлкните по любой формуле, чтобы отредактировать её, затем кликните в пустой области слайда, чтобы сравнить обе матрицы.
+Откройте `matrix-placeholders.pptx` в обычном (Normal) виде PowerPoint. Кликните внутри любого уравнения, чтобы его отредактировать, затем кликните в пустой области слайда, чтобы сравнить обе матрицы.
 
 | `setHidePlaceholders(false)` | `setHidePlaceholders(true)` |
 |:---:|:---:|
 | ![PowerPoint показывает пунктирные квадраты в двух пустых ячейках.](matrix-placeholders-visible.png) | ![PowerPoint показывает только диагональные элементы a и b.](matrix-placeholders-hidden.png) |
 
-Скрытие заполнителей сохраняет каждую строку и столбец без изменений. Обе матрицы остаются 2×2, а пустые ячейки остаются `null` без присвоения нулевого значения. Пунктирные квадраты служат лишь подсказками при редактировании в PowerPoint.
+Скрытие заполнителей сохраняет каждую строку и каждый столбец без изменений. Обе матрицы остаются 2×2, а пустые ячейки остаются `null`, не приобретая значение 0. Пунктирные квадраты — это лишь руководства для редактирования в PowerPoint.
 
 ### **Редактирование существующей матрицы**
 
-Предположим, что урок линейной алгебры начинается с матрицы коэффициентов в `matrix.pptx`, созданной предыдущим примером. Для следующего упражнения оставьте первое уравнение, замените второе двумя новыми уравнениями и измените набор переменных. Откройте существующую матрицу через [IMathMatrix](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/), чтобы сохранить коэффициенты, которые всё ещё актуальны.
+Предположим, что урок линейной алгебры начинается с матрицы коэффициентов в `matrix.pptx`, сохранённой в предыдущем примере. Для следующего упражнения оставьте первое уравнение, замените второе двумя новыми уравнениями и измените набор переменных. Откройте существующую матрицу через [IMathMatrix](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/), чтобы сохранить применимые коэффициенты.
 
-![Исходная двухстрочная матрица коэффициентов с элементами 1, x и пустой ячейкой в первой строке, а также x, 2 и y во второй](matrix-before-edit.png)
+![Исходная матрица 2‑строк с коэффициентами 1, x и пустой ячейкой в первой строке, а также x, 2 и y во второй](matrix-before-edit.png)
 
-Индексы строк и столбцов начинаются с нуля и относятся к текущему состоянию матрицы. Вставка строки перед индексом 1 перемещает исходную вторую строку к индексу 2. Вставка после индекса 2 добавляет новую строку. Удаление строки 2 удаляет исходное второе уравнение и сдвигает добавленную строку вверх на одну позицию. Столбцы смещаются аналогично.
+Индексы строк и столбцов начинаются с нуля и относятся к текущему состоянию матрицы. Вставка строки перед индексом 1 перемещает оригинальную вторую строку к индексу 2. Вставка после индекса 2 добавляет строку в конец. Удаление строки 2 убирает оригинальную вторую строку и поднимает добавленную строку на одну позицию вверх. Столбцы смещаются аналогично.
 
 ```java
 import com.aspose.slides.*;
@@ -434,13 +436,13 @@ try {
 }
 ```
 
-[setColumnAlignment](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setColumnAlignment-int-int-) выравнивает первый столбец по левому краю. [setColumnsAlignment](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setColumnsAlignment-int-long-int-) выравнивает три последовательных столбца по правому краю, начиная с индекса 1. В `updated-matrix.pptx` матрица содержит три уравнения и четыре переменные. Исходные коэффициенты первой строки `1` и `x` теперь находятся в первом и третьем столбцах.
+[setColumnAlignment](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setColumnAlignment-int-int-) выравнивает первый столбец по левому краю. [setColumnsAlignment](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setColumnsAlignment-int-long-int-) выравнивает три подряд идущих столбца по правому краю, начиная с индекса 1. В `updated-matrix.pptx` матрица содержит три уравнения и четыре переменных. Коэффициенты первой строки `1` и `x` теперь находятся в первом и третьем столбцах.
 
-![Обновленная трёхстрочная матрица, показывающая строки 1, 0, x, 0; 12, 1, 0, 0; и 0, 0, 10, 1](matrix-after-edit.png)
+![Обновлённая матрица 3‑строк, показывающая строки 1, 0, x, 0; 12, 1, 0, 0; и 0, 0, 10, 1](matrix-after-edit.png)
 
-### **Задание интервалов между строками и столбцами матрицы**
+### **Установка расстояний между строками и столбцами матрицы**
 
-Пример создаёт матрицу 2 × 2 из дробей с минимальной шириной столбца 48 pt, промежутком между столбцами 12 pt и расстоянием между строками 1,5 строки.
+В примере создаётся матрица 2 × 2 из дробей с минимальной шириной столбца 48 пунктов, промежутком между столбцами 12 пунктов и расстоянием между строками 1,5 строки.
 
 ```java
 import com.aspose.slides.*;
@@ -472,17 +474,17 @@ try {
 }
 ```
 
-[setMinColumnWidth](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setMinColumnWidth-long-) задаёт минимальную ширину каждого столбца в твипах (20 twip = 1 pt). [setColumnGap](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setColumnGap-long-) добавляет пространство между соседними столбцами. Оба параметра влияют на расстояние от начала одного столбца до начала следующего.
+[setMinColumnWidth](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setMinColumnWidth-long-) задаёт минимальную ширину каждого столбца в твипсах (20 твипсов = 1 пункт). [setColumnGap](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setColumnGap-long-) добавляет пространство между соседними столбцами. Оба параметра влияют на расстояние от начала одного столбца до начала следующего.
 
-[setColumnGapRule](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setColumnGapRule-int-) и [setRowGapRule](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setRowGapRule-int-) выбирают значение [MathSpacingRules](https://reference.aspose.com/slides/java/com.aspose.slides/mathspacingrules/) для соответствующего направления. При `Exactly` оба значения измеряются в твипах. При `Multiple` каждый пункт, передаваемый в `setColumnGap`, соответствует 0,5 em, а каждый пункт, передаваемый в [setRowGap](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setRowGap-long-), — полустроке. Другие правила интервалов столбцов игнорируют значение, переданное в `setColumnGap`.
+[setColumnGapRule](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setColumnGapRule-int-) и [setRowGapRule](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setRowGapRule-int-) выбирают значение из [MathSpacingRules](https://reference.aspose.com/slides/java/com.aspose.slides/mathspacingrules/) для соответствующего направления. При `Exactly` оба значения измеряются в твипсах. При `Multiple` каждый единичный шаг, переданный в `setColumnGap`, соответствует 0,5 em, а каждый шаг, переданный в [setRowGap](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setRowGap-long-), — половине строки. Другие правила столбцового интервала игнорируют значение, переданное в `setColumnGap`.
 
-Эти настройки применяются внутри матрицы. Интервалы абзаца управляют расположением окружающего текста. Для строк внутри массива формул см. раздел [Configure Row Spacing](#configure-row-spacing).
+Эти настройки применяются внутри матрицы. Междустрочный интервал абзаца контролирует расположение окружающего текста. Для строк внутри массива уравнений смотрите раздел [Configure Row Spacing](#configure-row-spacing).
 
 ## **Добавление массивов уравнений**
 
-Используйте [toMathArray](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#toMathArray--) когда нужны выровненные уравнения или вертикальная стековка выражений.
+Используйте [toMathArray](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#toMathArray--) когда требуется выравнивание уравнений или вертикальный стек выражений.
 
-![Вертикальный массив формул, где x расположен выше y](powerpoint-math-equations_11.png)
+![Вертикальный массив уравнений с x над y](powerpoint-math-equations_11.png)
 
 ```java
 import com.aspose.slides.*;
@@ -507,11 +509,11 @@ try {
 }
 ```
 
-### **Выровнять массив относительно окружающих элементов**
+### **Выравнивание массива относительно соседних элементов**
 
-[setBaseJustification](https://reference.aspose.com/slides/java/com.aspose.slides/imatharray/#setBaseJustification-int-) управляет вертикальным выравниванием массива относительно соседних математических элементов. В примере ниже сравниваются выравнивания по первой строке, по центру массива и по последней строке.
+[setBaseJustification](https://reference.aspose.com/slides/java/com.aspose.slides/imatharray/#setBaseJustification-int-) управляет вертикальным выравниванием массива относительно математических элементов рядом с ним. В примере ниже сравниваются выравнивания по первой строке, по центру массива и по последней строке.
 
-Следующий пример создаёт три идентичных массива, каждый из трёх строк, с соседними элементами `A=` и `=B`. Весь математический текст использует шрифт Cambria Math 24 pt. Меняется только выравнивание массива.
+Следующий пример создаёт три одинаковых массива, каждый с тремя строками и соседними элементами `A=` и `=B`. Весь математический текст использует шрифт Cambria Math 24 пт. Меняется только выравнивание массива.
 
 ```java
 import com.aspose.slides.*;
@@ -567,17 +569,17 @@ try {
 }
 ```
 
-Следующее сравнение показывает презентацию в PowerPoint. Обратите внимание на позицию `A=` и `=B` рядом с каждым массивом.
+Сравнительный снимок сохранённой презентации в PowerPoint показывает позицию `A=` и `=B` рядом с каждым массивом.
 
 ![Массивы уравнений в PowerPoint с выравниванием Top, Center и Bottom и одинаковыми соседними элементами](equation-array-alignment.png)
 
-### **Настройка интервалов между строками массива**
+### **Настройка межстрочного интервала массива**
 
 [setRowSpacingRule](https://reference.aspose.com/slides/java/com.aspose.slides/imatharray/#setRowSpacingRule-int-) выбирает правило интервала для строк внутри массива. [setRowSpacing](https://reference.aspose.com/slides/java/com.aspose.slides/imatharray/#setRowSpacing-long-) задаёт числовое значение для явного правила и игнорируется предустановленными правилами.
 
-Для точного интервала значение измеряется в пунктах. Для пропорционального интервала измеряется в полустроках: значение `3` в примере соответствует 1,5 строки. При указании явного значения задайте оба свойства; изменение только числового значения не выбирает правило интервала.
+Для точного интервала значение измеряется в пунктах. Для пропорционального интервала оно измеряется в половинах строк: значение `3` в примере соответствует 1,5 строки. При указании явного значения задавайте оба свойства; изменение только числового значения не выбирает правило интервала.
 
-В примере ниже сохраняются пять презентаций с одинаковыми уравнениями, выравниванием и параметрами шрифта. Первые три используют предустановки; последние два — явные значения.
+В примере ниже сохраняются пять презентаций с одинаковыми уравнениями, выравниванием и настройками шрифта. Первые три используют предустановки; последние два показывают явные значения.
 
 ```java
 import com.aspose.slides.*;
@@ -626,7 +628,68 @@ for (int i = 0; i < rules.length; i++) {
 }
 ```
 
-Интервал строк массива отделён от интервала абзаца. [setSpaceBefore](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setSpaceBefore-float-) и [setSpaceAfter](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setSpaceAfter-float-) добавляют пространство вокруг содержащего абзаца, а не между строками массива. Аналогично, [IMathParagraph.setJustification](https://reference.aspose.com/slides/java/com.aspose.slides/imathparagraph/#setJustification-int-) позиционирует весь математический абзац горизонтально; он не заменяет вертикальное выравнивание массива.
+Интервалы строк массива отделены от интервалов абзаца. [setSpaceBefore](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setSpaceBefore-float-) и [setSpaceAfter](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setSpaceAfter-float-) добавляют пространство вокруг содержащего абзаца, а не между строками массива. Аналогично, [IMathParagraph.setJustification](https://reference.aspose.com/slides/java/com.aspose.slides/imathparagraph/#setJustification-int-) позиционирует весь математический абзац по горизонтали; он не заменяет настройку вертикального выравнивания массива.
+
+### **Распределение столбцов массива уравнений горизонтально**
+
+Используйте [setMaximumDistribution](https://reference.aspose.com/slides/java/com.aspose.slides/imatharray/#setMaximumDistribution-boolean-) чтобы расширить массив уравнений до доступной ширины его контейнера, например текстового фрейма. Используйте [setObjectDistribution](https://reference.aspose.com/slides/java/com.aspose.slides/imatharray/#setObjectDistribution-boolean-) чтобы распределить столбцы уравнения по краям самого массива. Для вертикального выравнивания относительно окружающего текста применяйте [setBaseJustification](https://reference.aspose.com/slides/java/com.aspose.slides/imatharray/#setBaseJustification-int-). Для вертикального интервала между строками используйте [setRowSpacingRule](https://reference.aspose.com/slides/java/com.aspose.slides/imatharray/#setRowSpacingRule-int-) и [setRowSpacing](https://reference.aspose.com/slides/java/com.aspose.slides/imatharray/#setRowSpacing-long-).
+
+Пример размещает те же три строки в четырёх одинаковых по размеру фреймах. В `x&=1&y&=2` первый и третий символ `&` выравнивают знаки равенства внутри соответствующих столбцов. Средний `&` разделяет столбцы, позволяя PowerPoint добавить пространство между ними. Все четыре массива используют одинаковый размер шрифта, межстрочный интервал и форматирование абзаца.
+
+```java
+import com.aspose.slides.*;
+
+class RowFactory {
+    MathematicalText createRow(String expression) {
+        MathematicalText text = new MathematicalText(expression);
+        text.getFormat().setFontHeight(20);
+        return text;
+    }
+}
+
+RowFactory factory = new RowFactory();
+Presentation presentation = new Presentation();
+try {
+    presentation.getSlideSize().setSize(720, 440, SlideSizeScaleType.DoNotScale);
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    String[] labels = { "Both off", "Maximum only", "Object only", "Both on" };
+    boolean[] maximumDistribution = { false, true, false, true };
+    boolean[] objectDistribution = { false, false, true, true };
+
+    int y = 5;
+    for (int i = 0; i < labels.length; i++) {
+        IAutoShape label = shapes.addAutoShape(ShapeType.Rectangle, 5, y, 145, 104);
+        label.getTextFrame().setText(labels[i]);
+        label.getTextFrame().getParagraphs().get_Item(0).getPortions().get_Item(0).getPortionFormat().setFontHeight(17);
+
+        IAutoShape frame = shapes.addMathShape(155, y, 550, 104);
+        frame.getTextFrame().getTextFrameFormat().setAutofitType(TextAutofitType.None);
+
+        IMathPortion portion = (IMathPortion) frame.getTextFrame().getParagraphs().get_Item(0).getPortions().get_Item(0);
+        portion.getMathParagraph().setJustification(MathJustification.LeftJustified);
+
+        MathematicalText firstRow = factory.createRow("x&=1&y&=2");
+        MathematicalText secondRow = factory.createRow("a+b+c&=12&z&=u+v");
+        MathematicalText thirdRow = factory.createRow("k&=0&t&=3");
+        MathArray array = new MathArray(firstRow);
+        array.getArguments().add(secondRow);
+        array.getArguments().add(thirdRow);
+        array.setMaximumDistribution(maximumDistribution[i]);
+        array.setObjectDistribution(objectDistribution[i]);
+
+        portion.getMathParagraph().add(new MathBlock(array));
+        y += 108;
+    }
+    presentation.save("equation-array-distribution.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+В PowerPoint **Both off** и **Object only** выглядят одинаково, потому что компактный массив не имеет дополнительной ширины для распределения. При **Maximum only** PowerPoint оставляет пространство по обеим сторонам содержимого массива и между столбцами. При **Both on** внешние столбцы достигают краёв доступной ширины, а лишнее пространство появляется между ними.
+
+![Сравнение четырёх настроек распределения в PowerPoint: компактные столбцы, пространство вокруг и между столбцами, столбцы, растянутые к противоположным краям](equation-array-distribution.png)
 
 ## **Добавление тригонометрических функций**
 
@@ -658,7 +721,7 @@ try {
 
 ## **Добавление нижних и верхних индексов**
 
-Используйте вспомогательные функции для нижних и верхних индексов. Когда индексы должны располагаться слева от основания, применяйте [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setSubSuperscriptOnTheLeft-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-).
+Используйте вспомогательные функции для нижних и верхних индексов. Когда индексы должны располагаться слева от основания, используйте [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setSubSuperscriptOnTheLeft-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-).
 
 ![Буква Y с левым нижним индексом 1 и верхним индексом n](powerpoint-math-equations_9.png)
 
@@ -684,11 +747,11 @@ try {
 }
 ```
 
-### **Выровнять правые нижние и верхние индексы**
+### **Выравнивание правых нижних и верхних индексов**
 
-Когда оба индекса принадлежат одному основанию, используйте [MathRightSubSuperscriptElement](https://reference.aspose.com/slides/java/com.aspose.slides/mathrightsubsuperscriptelement/). Его метод [setAlignScripts](https://reference.aspose.com/slides/java/com.aspose.slides/imathrightsubsuperscriptelement/#setAlignScripts-boolean-) управляет их горизонтальным расположением: `false` (по умолчанию) позволяет им следовать контуру основания, а `true` выравнивает индексы горизонтально друг относительно друга.
+Когда оба индекса относятся к одному основанию, используйте [MathRightSubSuperscriptElement](https://reference.aspose.com/slides/java/com.aspose.slides/mathrightsubsuperscriptelement/). Его метод [setAlignScripts](https://reference.aspose.com/slides/java/com.aspose.slides/imathrightsubsuperscriptelement/#setAlignScripts-boolean-) управляет их горизонтальным расположением: `false` (по умолчанию) позволяет им следовать контуру основания, а `true` выравнивает индексы горизонтально друг относительно друга.
 
-В этом примере две копии одного и того же редактируемого выражения размещаются рядом. Обе используют математический курсив f (U+1D453), нижний индекс 1, верхний индекс 2 и Cambria Math 72 pt. Наклонное основание делает разницу заметной в PowerPoint. Установите Cambria Math перед запуском примера.
+В примере два одинаковых редактируемых выражения размещаются рядом. Оба используют математический курсивный f (U+1D453), нижний индекс 1, верхний индекс 2 и Cambria Math 72 пт. Наклонное основание делает разницу заметной в PowerPoint. Установите шрифт Cambria Math перед запуском примера.
 
 ```java
 import com.aspose.slides.*;
@@ -724,13 +787,13 @@ try {
 }
 ```
 
-![Два редактируемых выражения в PowerPoint: слева setAlignScripts false, справа true](aligned-scripts.png)
+![Два редактируемых выражения в PowerPoint, слева с setAlignScripts false, справа с true](aligned-scripts.png)
 
-Слева нижний индекс начинается левее верхнего, следуя контуру основания. Справа оба индекса выравнены горизонтально.
+Слева нижний индекс начинается левее верхнего, следуя контуру основания. Справа оба индекса выравнены по горизонтали.
 
 ## **Добавление разделителей**
 
-Используйте [enclose](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#enclose-char-char-) для помещения выражения в разделители. Можно также задать символ‑разделитель для выражений, содержащих несколько элементов.
+Используйте [enclose](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#enclose-char-char-) чтобы поместить выражение в разделители. Вы также можете задать символ‑разделитель для выражений, содержащих несколько элементов.
 
 ![Выражение с разделителями, содержащими x, y и z, разделённые вертикальными чертами](powerpoint-math-equations_13.png)
 
@@ -761,9 +824,9 @@ try {
 
 ### **Размер и выравнивание разделителей**
 
-Передайте `true` в [setGrowToMatchOperandHeight](https://reference.aspose.com/slides/java/com.aspose.slides/imathdelimiter/#setGrowToMatchOperandHeight-boolean-), чтобы скобки увеличивались вокруг высокого операнда, или `false`, чтобы оставить их обычного размера. Используйте [setDelimiterShape](https://reference.aspose.com/slides/java/com.aspose.slides/imathdelimiter/#setDelimiterShape-int-) с одним из значений [MathDelimiterShape](https://reference.aspose.com/slides/java/com.aspose.slides/mathdelimitershape/). `Centered` центрирует скобки по математической оси, проходящей через середину знака равенства. `Match` выравнивает их по содержимому. Оба параметра влияют только на сами скобки; выражение внутри остаётся без изменений.
+Передайте `true` в [setGrowToMatchOperandHeight](https://reference.aspose.com/slides/java/com.aspose.slides/imathdelimiter/#setGrowToMatchOperandHeight-boolean-), чтобы скобки масштабировались под высокий операнд, или `false`, чтобы сохранить обычный размер. Используйте [setDelimiterShape](https://reference.aspose.com/slides/java/com.aspose.slides/imathdelimiter/#setDelimiterShape-int-) с одним из значений [MathDelimiterShape](https://reference.aspose.com/slides/java/com.aspose.slides/mathdelimitershape/). `Centered` центрирует скобки по математической оси, проходящей через середину знака равенства. `Match` выравнивает их по содержимому. Оба параметра влияют только на скобки; выражение внутри остаётся без изменений.
 
-Пример помещает дробь в показатель степени `x`, поэтому выражение поднимается выше базовой линии, чем опускается. Все четыре уравнения используют одинаковые скобки и параметры шрифта.
+В примере дробь помещается в показатель степени `x`, поэтому выражение поднимается выше базовой линии, чем ниже её. Все четыре уравнения используют одинаковые скобки и настройки шрифта.
 
 ```java
 import com.aspose.slides.*;
@@ -792,15 +855,15 @@ try {
 }
 ```
 
-В PowerPoint сравните строки, чтобы увидеть эффект роста. В верхней строке скобки растут, охватывая показатель, и выглядят одинаково для обеих форм. В нижней строке рост отключён. Меньшие скобки слева (`Centered`) выравниваются с знаком равенства, а справа (`Match`) находятся выше вокруг выражения.
+В PowerPoint сравните строки, чтобы увидеть эффект роста. В верхней строке скобки растут, охватывая показатель, и выглядят одинаково для обеих форм. В нижней строке рост отключён. Меньшие скобки слева (`Centered`) выравниваются по знаку равенства, а справа (`Match`) находятся выше вокруг выражения.
 
-![Четыре уравнения в PowerPoint: рост разделителей включён сверху и отключён снизу; слева — Centered, справа — Match](delimiter-sizing.png)
+![Четыре уравнения в PowerPoint с включённым и отключённым ростом скобок, слева Centered, справа Match](delimiter-sizing.png)
 
-## **Добавление рамки‑коробки**
+## **Добавление рамки‑короба**
 
-Вызовите [toBorderBox](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#toBorderBox--) у дроби, чтобы обрамить всё выражение. Возвращаемый [IMathBorderBox](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/) по умолчанию показывает все четыре стороны. Используйте [setHideTop](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setHideTop-boolean-), [setHideBottom](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setHideBottom-boolean-), [setHideLeft](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setHideLeft-boolean-), и [setHideRight](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setHideRight-boolean-) для скрытия отдельных сторон.
+Вызовите [toBorderBox](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#toBorderBox--) у дроби, чтобы обрамить всё выражение. Возвращаемый [IMathBorderBox](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/) по умолчанию показывает все четыре стороны. Используйте [setHideTop](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setHideTop-boolean-), [setHideBottom](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setHideBottom-boolean-), [setHideLeft](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setHideLeft-boolean-), [setHideRight](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setHideRight-boolean-) для скрытия отдельных сторон.
 
-Пример размещает шесть копий одной и той же дроби на одном слайде. Чтобы показать отмену, скройте все четыре стороны и передайте `true` в [setStrikethroughBottomLeftToTopRight](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setStrikethroughBottomLeftToTopRight-boolean-) для восходящей диагонали (↗) или в [setStrikethroughTopLeftToBottomRight](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setStrikethroughTopLeftToBottomRight-boolean-) для нисходящей (↘). Можно также использовать [setStrikethroughHorizontal](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setStrikethroughHorizontal-boolean-) или [setStrikethroughVertical](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setStrikethroughVertical-boolean-) в комбинации с видимыми сторонами.
+В примере шесть копий одной и той же дроби размещаются на одном слайде. Чтобы продемонстрировать «вычеркивание», скройте все четыре стороны и передайте `true` в [setStrikethroughBottomLeftToTopRight](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setStrikethroughBottomLeftToTopRight-boolean-) для восходящей диагонали (↗) или в [setStrikethroughTopLeftToBottomRight](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setStrikethroughTopLeftToBottomRight-boolean-) для нисходящей диагонали (↘). Можно также использовать [setStrikethroughHorizontal](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setStrikethroughHorizontal-boolean-) или [setStrikethroughVertical](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setStrikethroughVertical-boolean-) в любой комбинации видимых сторон.
 
 ```java
 import com.aspose.slides.*;
@@ -845,24 +908,24 @@ try {
 }
 ```
 
-![Шесть редактируемых дробей в PowerPoint: верхняя строка — полная рамка, нижняя и левая стороны, восходящая диагональ; нижняя строка — нисходящая диагональ, горизонтальная черта, вертикальная черта с полной рамкой](border-box-fractions.png)
+![Шесть редактируемых дробей в PowerPoint. Верхняя строка: полная рамка, нижняя и левая стороны, восходящая диагональ. Нижняя строка: нисходящая диагональ, горизонтальное вычеркивание, вертикальное вычеркивание с полной рамкой](border-box-fractions.png)
 
-На этой дроби горизонтальная черта пересекает черту дроби. Вертикальная черта проходит через числитель и знаменатель, а окружающая рамка остаётся видимой. Эти линии украшают всё выражение. Обычное зачеркивание текста применяется к символам в текстовом фрагменте. После повторного открытия презентации в PowerPoint числитель и знаменатель всё ещё можно редактировать независимо.
+На этой дроби горизонтальное вычеркивание перекрывает черту дроби. Вертикальное вычеркивание пересекает числитель и знаменатель, при этом внешняя рамка остаётся видимой. Эти линии украшают всё выражение. Обычное зачёркивание текста применяется к символам в текстовом фрагменте. После повторного открытия презентации в PowerPoint вы всё ещё можете редактировать числитель и знаменатель независимо.
 
-## **Управление видимостью и разметкой с помощью Phantom‑элементов**
+## **Управление видимостью и расположением с помощью Phantom‑элементов**
 
-Обёрните выражение в [MathPhantom](https://reference.aspose.com/slides/java/com.aspose.slides/mathphantom/), чтобы независимо контролировать его видимость и пространство, которое оно занимает в уравнении. Методы [IMathPhantom](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/) управляют следующим:
+Оберните выражение в [MathPhantom](https://reference.aspose.com/slides/java/com.aspose.slides/mathphantom/), чтобы независимо контролировать его видимость и занимаемое им пространство в уравнении. Методы [IMathPhantom](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/) управляют следующим:
 
 | Метод | Эффект |
 | --- | --- |
-| [setShow](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#setShow-boolean-) | Передайте `false`, чтобы скрыть выражение. Его размеры всё равно учитываются в разметке, если ниже не указано `true`. |
-| [setZeroWidth](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#setZeroWidth-boolean-) | Считать горизонтальную ширину выражения нулём, позволяя соседним элементам сблизиться. |
-| [setZeroAsc](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#setZeroAsc-boolean-) | Считать поднимание (высоту над базовой линией) нулём, уменьшая пространство сверху. |
-| [setZeroDesc](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#setZeroDesc-boolean-) | Считать опускание (глубину ниже базовой линии) нулём, позволяя, например, линии дроби опуститься ближе к соседям. |
+| [setShow](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#setShow-boolean-) | Передайте `false`, чтобы скрыть выражение. Его размеры всё равно учитываются в макете, если ниже не указано `true`. |
+| [setZeroWidth](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#setZeroWidth-boolean-) | Считать горизонтальную ширину выражения нулём, позволяя соседним элементам приблизиться друг к другу. |
+| [setZeroAsc](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#setZeroAsc-boolean-) | Считать подъём (высоту над базовой линией) нулём, уменьшая пространство над соседними элементами. |
+| [setZeroDesc](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#setZeroDesc-boolean-) | Считать спуск (глубину ниже базовой линии) нулём, позволяя, например, линии дроби опуститься ближе к соседям. |
 
-Базовая линия — это опорная линия, на которой располагаются обычные математические символы. Скрытие содержимого не удаляет его размеры, а присвоение нулевого значения не удаляет выражение. Подлинное выражение остаётся доступным через [getBase](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#getBase--). Передайте `true` в [setShow](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#setShow-boolean-), чтобы снова отобразить его; параметры размеров сохраняются.
+Базовая линия — это справочная линия, на которой располагаются обычные математические символы. Скрытие контента не удаляет его размеры, а установка размера в ноль не удаляет выражение. Само выражение остаётся доступным через [getBase](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#getBase--). Передайте `true` в [setShow](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#setShow-boolean-), чтобы отобразить его снова; настройки размеров сохраняются.
 
-В примере ниже создаются пять вариантов рядом: видимая дробь, скрытая дробь, сохраняющая место, и три скрытые дроби, у каждой из которых одна из граней считается нулевой. Все варианты используют одинаковое окружающее выражение и Cambria Math 24 pt. Все формы уравнений имеют одинаковую верхнюю позицию, отмеченную серой направляющей. Размещение phantom‑элемента в числителе внешней дроби облегчает наблюдение за изменениями вертикальной разметки.
+В примере ниже создаются пять вариантов рядом: видимая дробь, скрытая дробь, сохраняющая место, и три скрытые дроби, у которых один из размеров считается нулём. Каждый вариант использует одно и то же окружающее выражение и Cambria Math 24 пт. Все формы уравнений находятся на одинаковой высоте, отмеченной серой направляющей. Размещение phantom‑элемента в числителе внешней дроби упрощает визуальное восприятие вертикальных изменений.
 
 ```java
 import com.aspose.slides.*;
@@ -931,13 +994,13 @@ try {
 }
 ```
 
-![Пять уравнений в PowerPoint: видимая дробь, скрытая дробь с сохранением места и скрытые дроби с включённым ZeroWidth, ZeroAsc или ZeroDesc](math-phantom.png)
+![Пять уравнений в PowerPoint, сравнивающих видимую дробь, скрытую дробь, сохраняющую место, и скрытые дроби с ZeroWidth, ZeroAsc или ZeroDesc](math-phantom.png)
 
 ## **Группировка терминов**
 
-Используйте [group](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#group-char-int-int-) для размещения символа группировки над или под выражением. Добавьте предел, чтобы подписать сгруппированные термины.
+Используйте [group](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#group-char-int-int-) чтобы разместить символ группировки сверху или снизу выражения. Добавьте предел, чтобы подписать сгруппированные термы.
 
-![Выражение x + y, сгруппированное с подписью любой текст ниже](powerpoint-math-equations_15.png)
+![Выражение x + y, сгруппированное с подписью любой текст снизу](powerpoint-math-equations_15.png)
 
 ```java
 import com.aspose.slides.*;
@@ -964,7 +1027,7 @@ try {
 
 ## **Форматирование математических элементов**
 
-Применяйте вспомогательные функции форматирования только там, где они делают формулу более понятной. Например, [overbar](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#overbar--) помещает горизонтальную черту над элементом.
+Применяйте вспомогательные функции форматирования только там, где они делают формулу более понятной. Например, [overbar](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#overbar--) размещает черту над математическим элементом.
 
 ![Математическое выражение ABC с надчеркой](powerpoint-math-equations_14.png)
 
@@ -989,11 +1052,11 @@ try {
 }
 ```
 
-### **Использование шрифта‑символа в уравнении**
+### **Использование символического шрифта в уравнении**
 
-Чтобы вставить стрелку Wingdings между двумя операндами, создайте отдельный элемент [MathematicalText](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/) для стрелки. Вызовите [setSymbolFont](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseportionformat/#setSymbolFont-com.aspose.slides.IFontData-) у формата, полученного через [MathematicalText.getFormat](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/#getFormat--). Это применит шрифт Wingdings только к стрелке и сохранит форматирование обоих операндов.
+Чтобы вставить стрелку Wingdings между двумя операндами, создайте отдельный элемент [MathematicalText](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/) для стрелки. Вызовите [setSymbolFont](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseportionformat/#setSymbolFont-com.aspose.slides.IFontData-) у формата, полученного через [MathematicalText.getFormat](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/#getFormat--). Это задаёт шрифт Wingdings только для стрелки, оставляя форматирование обоих операндов неизменным.
 
-Выберите одновременно код символа и шрифт‑символ. Wingdings отображает `U+F0E0` как правую стрелку. Другой шрифт может показывать другой глиф или не иметь его.
+Выберите одновременно код символа и шрифт. Wingdings отображает `U+F0E0` как правую стрелку. Другой шрифт может отображать другой глиф по той же кодовой точке или вообще не иметь глифа.
 
 ```java
 import com.aspose.slides.*;
@@ -1022,17 +1085,17 @@ try {
 }
 ```
 
-PowerPoint отображает сохранённое уравнение как показано ниже. Все три элемента остаются редактируемыми.
+PowerPoint отображает сохранённое уравнение, как показано ниже. Все три элемента остаются редактируемыми.
 
 ![Редактируемое уравнение с правой стрелкой Wingdings между A и B](symbol-font-arrow.png)
 
-[LoadOptions.setDefaultSymbolFont](https://reference.aspose.com/slides/java/com.aspose.slides/loadoptions/#setDefaultSymbolFont-java.lang.String-) задаёт шрифт‑символ по умолчанию при загрузке презентации. Присвоение шрифта‑символа отдельному элементу не внедряет шрифт в презентацию. Wingdings должен быть доступен в среде рендеринга.
+[LoadOptions.setDefaultSymbolFont](https://reference.aspose.com/slides/java/com.aspose.slides/loadoptions/#setDefaultSymbolFont-java.lang.String-) задаёт шрифт‑символ по умолчанию при загрузке презентации. Присвоение символического шрифта отдельному элементу не встраивает шрифт в презентацию. Wingdings должен быть доступен в среде рендеринга.
 
 ### **Форматирование текста в существующем уравнении**
 
-Чтобы отформатировать текст во всём существующем уравнении, пройдитесь по дереву элементов каждого математического блока. [IMathElement.getChildren](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#getChildren--) возвращает только непосредственных детей, поэтому вызывайте его рекурсивно, чтобы достичь текста внутри дробей, индексов, корней и других вложенных структур. Проверяйте как текущий элемент, так и его детей, чтобы включить начальный элемент, если он является [MathematicalText](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/).
+Чтобы отформатировать текст во всём существующем уравнении, пройдитесь по дереву элементов каждого математического блока. [IMathElement.getChildren](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#getChildren--) возвращает только непосредственных детей, поэтому вызывайте его рекурсивно, чтобы добраться до текста внутри дробей, индексов, радикалов и других вложенных структур. Проверяйте как текущий элемент, так и его детей, чтобы включить стартовый элемент, если он является [MathematicalText](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/).
 
-В этом примере предполагается, что `input.pptx` содержит уравнение вроде `z = xᵢ / ∛y`, где дробь имеет нижний индекс в числителе и радикал в знаменателе. Обработка только верхних элементов блока пропустила бы текст внутри дроби. Пример находит математические части в текстовых кадрах слайдов, получает их блоки через [IMathPortion.getMathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/imathportion/#getMathParagraph--), и использует [setFontHeight](https://reference.aspose.com/slides/java/com.aspose.slides/baseportionformat/#setFontHeight-float-) для установки размера шрифта 28 pt через метод [getFormat](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/#getFormat--) каждого текстового элемента.
+В примере предполагается, что `input.pptx` содержит уравнение вида `z = xᵢ / ∛y`, где дробь имеет нижний индекс в числителе и радикал в знаменателе. Обработка только верхне‑уровневых элементов блока пропустит текст внутри дроби. Пример ищет математические части в текстовых фреймах слайдов, получает их блоки через [IMathPortion.getMathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/imathportion/#getMathParagraph--), и использует [setFontHeight](https://reference.aspose.com/slides/java/com.aspose.slides/baseportionformat/#setFontHeight-float-) для установки размера шрифта 28 пт через метод [getFormat](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/#getFormat--) каждого текстового элемента.
 
 ```java
 import com.aspose.slides.*;
@@ -1083,25 +1146,25 @@ try {
 }
 ```
 
-Сохранённая презентация содержит обновлённое форматирование текста на каждом уровне каждой обработанной формулы, сохраняя при этом её текстовое содержание и математическую структуру.
+Сохранённая презентация содержит обновлённое форматирование текста на каждом уровне каждой обработанной формулы, при этом сохраняются её содержание и математическая структура.
 
-## **Быстрая справка**
+## **Краткое справочное руководство**
 
 | Задача | Основной API |
 | --- | --- |
 | Создание математического текста | [MathematicalText](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/) |
 | Объединение элементов | [IMathElement.join](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#join-com.aspose.slides.IMathElement-) |
 | Создание дробей | [IMathElement.divide](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#divide-com.aspose.slides.IMathElement-) |
-| Добавление надстрочного или нижстрочного индекса | [setSuperscript](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setSuperscript-com.aspose.slides.IMathElement-), [setSubscript](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setSubscript-com.aspose.slides.IMathElement-) |
+| Добавление надстрочного или нижнего индекса | [setSuperscript](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setSuperscript-com.aspose.slides.IMathElement-), [setSubscript](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setSubscript-com.aspose.slides.IMathElement-) |
 | Добавление функций | [function](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#function-com.aspose.slides.IMathElement-), [asArgumentOfFunction](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#asArgumentOfFunction-com.aspose.slides.IMathElement-) |
-| Добавление корней | [IMathElement.radical](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#radical-com.aspose.slides.IMathElement-) |
+| Добавление радикалов | [IMathElement.radical](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#radical-com.aspose.slides.IMathElement-) |
 | Добавление пределов | [setLowerLimit](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setLowerLimit-com.aspose.slides.IMathElement-), [setUpperLimit](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setUpperLimit-com.aspose.slides.IMathElement-) |
 | Добавление индексов слева | [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setSubSuperscriptOnTheLeft-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-) |
 | Добавление сумм и интегралов | [nary](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#nary-int-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-), [integral](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#integral-int-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-) |
 | Добавление матриц | [MathMatrix](https://reference.aspose.com/slides/java/com.aspose.slides/mathmatrix/) |
 | Добавление массивов уравнений | [toMathArray](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#toMathArray--) |
 | Добавление разделителей | [enclose](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#enclose-char-char-) |
-| Добавление полос и рамок | [overbar](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#overbar--), [toBorderBox](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#toBorderBox--) |
+| Добавление надчеркиваний и рамок | [overbar](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#overbar--), [toBorderBox](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#toBorderBox--) |
 | Группировка терминов | [group](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#group-char-int-int-) |
 
 ## **FAQ**
@@ -1110,10 +1173,10 @@ try {
 
 Да. Откройте презентацию, найдите форму, содержащую [MathPortion](https://reference.aspose.com/slides/java/com.aspose.slides/mathportion/), вызовите [getMathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/imathportion/#getMathParagraph--), и обновите математические блоки в этом абзаце.
 
-**Сохраняются ли уравнения как редактируемая математика PowerPoint?**
+**Сохраняются ли уравнения как редактируемый математический контент PowerPoint?**
 
-Да. При сохранении в PPTX Aspose.Slides записывает уравнение как редактируемый Office‑math контент.
+Да. При сохранении в PPTX Aspose.Slides записывает уравнение как редактируемый Office‑math‑контент.
 
 **Можно ли экспортировать уравнения в LaTeX?**
 
-Да. Получите [IMathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/imathparagraph/) из его [IMathPortion](https://reference.aspose.com/slides/java/com.aspose.slides/imathportion/), и вызовите [IMathParagraph.toLatex](https://reference.aspose.com/slides/java/com.aspose.slides/imathparagraph/#toLatex--) для прямого экспорта. Полный пример см. в [Export Math Equations from Presentations in Java](/slides/ru/java/exporting-math-equations/#export-math-equations-to-latex).
+Да. Получите [IMathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/imathparagraph/) из его [IMathPortion](https://reference.aspose.com/slides/java/com.aspose.slides/imathportion/), и вызовите [IMathParagraph.toLatex](https://reference.aspose.com/slides/java/com.aspose.slides/imathparagraph/#toLatex--) для непосредственного экспорта. Полный пример см. в [Export Math Equations from Presentations in Java](/slides/ru/java/exporting-math-equations/#export-math-equations-to-latex).

@@ -1,16 +1,16 @@
 ---
-title: إدارة سمات عروض PowerPoint التقديمية في بايثون
-linktitle: سمة العرض التقديمي
+title: إدارة سمات عروض PowerPoint التقديمية في Python
+linktitle: سمة العرض
 type: docs
 weight: 10
 url: /ar/python-net/presentation-theme/
 keywords:
 - سمة PowerPoint
-- سمة العرض التقديمي
+- سمة العرض
 - سمة الشريحة
-- تعيين السمة
-- تغيير السمة
-- إدارة السمة
+- تعيين سمة
+- تغيير سمة
+- إدارة سمة
 - سمة خارجية
 - THMX
 - لون السمة
@@ -20,26 +20,26 @@ keywords:
 - تأثير السمة
 - PowerPoint
 - OpenDocument
-- عرض تقديمي
+- عرض
 - Python
 - Aspose.Slides
-description: "التحكم في سمات العروض التقديمية في Aspose.Slides للبايثون عبر .NET لإنشاء وتخصيص وتحويل ملفات PowerPoint مع الحفاظ على العلامة التجارية المتسقة."
+description: "التحكم في سمات العروض التقديمية في Aspose.Slides للغة Python عبر .NET لإنشاء وتخصيص وتحويل ملفات PowerPoint مع الحفاظ على العلامة التجارية المتسقة."
 ---
 ## **المقدمة**
 
-يُعرّف موضوع العرض التقديمي مجموعة منسقة من الألوان، الخطوط، أنماط الخلفية، الملء، الخطوط، والتأثيرات. تُشير الكائنات المدركة للموضوع إلى هذه التعريفات المشتركة بدلاً من تخزين كل خاصية بصرية كقيمة ثابتة، لذا يمكن لتغيير الموضوع أن يُحدّث العديد من الكائنات دفعة واحدة.
+موضوع العرض يعرف مجموعة منسقة من الألوان، الخطوط، أنماط الخلفية، التعبئات، الخطوط، والتأثيرات. الكائنات المدركة للموضوع تشير إلى هذه التعريفات المشتركة بدلاً من تخزين كل خاصية بصرية كقيمة ثابتة، لذا تغيير الموضوع يمكنه تحديث العديد من الكائنات مرة واحدة.
 
-في Aspose.Slides، يتوفر موضوع مستوى العرض التقديمي عبر خاصية [Presentation.master_theme](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/master_theme/) . يمكن للعرض التقديمي أيضًا أن يحتوي على تجاوزات للموضوع على مستويات أدنى. يمكن للماستر أن يتجاوز موضوع العرض التقديمي من خلال [MasterThemeManager.override_theme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/masterthememanager/override_theme/)، ويمكن للتخطيط أن يتجاوز موضوعه الموروث عبر [BaseOverrideThemeManager.override_theme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/override_theme/)، ويمكن للشرحة الفردية أن تفعل الشيء نفسه. عمليًا، يُحلّ الموضوع الفعّال لشرحة ما من خلال سلسلة الوراثة هذه: موضوع العرض التقديمي، تجاوز الماستر، تجاوز التخطيط، وتجاوز الشرحة.
+في Aspose.Slides، الموضوع على مستوى العرض متاح عبر الخاصية [Presentation.master_theme](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/master_theme/). يمكن للعرض أيضًا أن يحتوي على تجاوزات للموضوع على مستويات أدنى. يمكن للماستر تجاوز موضوع العرض عبر [MasterThemeManager.override_theme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/masterthememanager/override_theme/)، يمكن للتخطيط تجاوز موضوعه الموروث عبر [BaseOverrideThemeManager.override_theme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/override_theme/)، ويمكن للشرائح الفردية فعل ذلك كذلك. عمليًا، يتم حل الموضوع الفعّال للشفرة من خلال سلسلة الميراث هذه: موضوع العرض، تجاوز الماستر، تجاوز التخطيط، وتجاوز الشريحة.
 
-![مكونات الموضوع: الألوان، الخطوط، أنماط الخلفية، والتأثيرات](theme-constituents.png)
+![Theme components: colors, fonts, background styles, and effects](theme-constituents.png)
 
-توضح الأقسام أدناه أكثر سير عمل شائع للموضوع: فحص موضوع، تغيير الألوان والخطوط، نسخ أو تطبيق موضوع، تحديث أنماط الخلفية والتأثيرات، وقراءة القيم الفعّالة بعد حل الوراثة والتجاوزات.
+الأقسام أدناه تُظهر أكثر سير عمل للموضوع شيوعًا: فحص موضوع، تغيير الألوان والخطوط، نسخ أو تطبيق موضوع، تحديث أنماط الخلفية والتأثيرات، وقراءة القيم الفعّالة بعد حل الميراث والتجاوزات.
 
-## **فحص موضوع**
+## **فحص سمة**
 
-يُظهر كائن [MasterTheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/) خاصية [color_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/color_scheme/)، [font_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/font_scheme/)، و[format_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/format_scheme/) الخاصة بالموضوع. فحص هذه المجموعات قبل تعديلها مفيد بشكل خاص عندما يأتي العرض من مصدر خارجي لأن عدد ومحتوى مدخلات الأنماط قد يختلف.
+الكائن [MasterTheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/) يكشف عن خصائص [color_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/color_scheme/)، [font_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/font_scheme/)، و[format_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/format_scheme/). فحص هذه التجميعات قبل تعديلها مفيد خصوصًا عندما يأتي العرض من مصدر خارجي لأن عدد ومحتوى إدخالات النمط قد يختلف.
 
-المثال التالي يقرأ خصائص الموضوع الرئيسية ويبلغ عن عدد أنماط الخلفية، الملء، الخط، والتأثير المخزنة في الموضوع:
+المثال التالي يقرأ خصائص الموضوع الرئيسية ويبلغ عن عدد أنماط الخلفية، التعبئة، الخط، والتأثير المخزنة في الموضوع:
 
 ```python
 import aspose.slides as slides
@@ -57,13 +57,58 @@ with slides.Presentation("input.pptx") as presentation:
     print(f"Effect styles: {len(theme.format_scheme.effect_styles)}")
 ```
 
-إذا كان الملف يستخدم عدة ماسترات، لا تفترض أن كل شريحة لها نفس الموضوع الفعّال. افحص الماستر المرتبط بالشرحة، واستخدم سير عمل الموضوع الفعّال الموضح لاحقًا في هذه المقالة عندما قد تكون هناك تجاوزات للتخطيط أو الشريحة.
+إذا كان الملف يستخدم عدة ماسترات، لا تفترض أن كل شريحة لها نفس الموضوع الفعّال. افحص الماستر المرتبط بالشفرة، واستخدم سير عمل الموضوع الفعّال الموضح لاحقًا في هذه المقالة عندما قد تكون هناك تجاوزات للتخطيط أو الشريحة.
+
+### **الحصول على أنماط التعبئة والخط الفعّالة للون محدد**
+
+لمقارنة أنماط الموضوع دون تطبيقها على الأشكال، استدعِ [create_theme_effective](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/create_theme_effective/) على مدير موضوع الشريحة. استخدم [format_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/ithemeeffectivedata/format_scheme/) للموضوع الناتج لاستدعاء [get_fill_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/iformatschemeeffectivedata/get_fill_styles/) و[get_line_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/iformatschemeeffectivedata/get_line_styles/).
+
+كلا الطريقتين تستخدم `style_color` لحل الألوان التي تعتمد على القيمة المقدمة. يمكن للموضوع تطبيق تحويلات لإنتاج ظلال أفتح أو أغمق. الألوان الثابتة يمكن أن تبقى بدون تغيير.
+
+المثال التالي يقارن أنماط التعبئة والخط للموضوع الافتراضي لعرض جديد باستخدام الأحمر والأزرق.
+
+```python
+import aspose.slides as slides
+
+with slides.Presentation() as presentation:
+    slide = presentation.slides[0]
+
+    theme = slide.theme_manager.create_theme_effective()
+    scheme = theme.format_scheme
+
+    color_type = type(presentation.master_theme.color_scheme.accent1.color)
+    for style_color in (color_type.red, color_type.blue):
+        print(f"Style color: {style_color.name}")
+
+        for fill in scheme.get_fill_styles(style_color):
+            print(f"Fill type: {fill.fill_type}")
+
+            if fill.fill_type == slides.FillType.SOLID:
+                print(f"  Color: {fill.solid_fill_color}")
+            elif fill.fill_type == slides.FillType.GRADIENT:
+                for stop in fill.gradient_format.gradient_stops:
+                    print(f"  Gradient stop color: {stop.color}")
+
+        for line in scheme.get_line_styles(style_color):
+            fill = line.fill_format
+            print(f"Line width: {line.width} pt, fill type: {fill.fill_type}")
+
+            if fill.fill_type == slides.FillType.SOLID:
+                print(f"  Color: {fill.solid_fill_color}")
+            elif fill.fill_type == slides.FillType.GRADIENT:
+                for stop in fill.gradient_format.gradient_stops:
+                    print(f"  Gradient stop color: {stop.color}")
+```
+
+في الموضوع الافتراضي، التحويل من الأحمر إلى الأزرق يغيّر ألوان التعبئة الصلبة، ألوان وقفات التدرج، وألوان الخط. عرض الخط يبقى نفسه عند 0.75 و2 و3 نقاط. قد تنتج موضوعات أخرى نتائج مختلفة.
+
+هذه الطرائق تفحص أنماط الموضوع الفعّالة دون تغيير الموضوع أو تعيين الأنماط للأشكال. التنسيق المحلي يمكن أن يتجاوز تلك الأنماط. لفحص الشكل النهائي، راجع [Shape Effective Properties](/slides/ar/python-net/shape-effective-properties/).
 
 ## **تغيير ألوان الموضوع**
 
-يمكن للملء، الخطوط، والنص المدرك للموضوع الإشارة إلى لون منطقي من تعداد [SchemeColor](https://reference.aspose.com/slides/python-net/aspose.slides/schemecolor/). عندما تغير المدخل المقابل في [ColorScheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/colorscheme/) الخاص بالموضوع، تُحل جميع الكائنات التي لا تزال تشير إلى ذلك اللون وفقًا للقيمة الجديدة. الكائنات التي تستخدم لون RGB مباشر لا تتغير بتحديث لون الموضوع.
+التعبئات، الخطوط، والنصوص المدركة للموضوع يمكن أن تشير إلى لون منطقي من تعداد [SchemeColor](https://reference.aspose.com/slides/python-net/aspose.slides/schemecolor/). عندما تغير المدخل المقابل في [ColorScheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/colorscheme/) للموضوع، جميع الكائنات التي لا تزال تشير إلى ذلك اللون يتم حلها ضد القيمة الجديدة. الكائنات التي تستخدم لون RGB مباشر لا تتغير بتحديث لون الموضوع.
 
-المثال التالي من البداية إلى النهاية ينشئ شكلًا يستخدم `ACCENT4`، يغير لون `accent4` في الموضوع إلى الأحمر، يحفظ العرض، يعيده فتحه، ويطبع لون الملء الفعّال:
+المثال الشامل التالي ينشئ شكلاً يستخدم `ACCENT4`، يغيّر لون `accent4` في الموضوع إلى الأحمر، يحفظ العرض، يعيده للفتح، ويطبع لون التعبئة الفعّال:
 
 ```python
 import aspose.pydrawing as draw
@@ -87,19 +132,19 @@ with slides.Presentation("theme-color.pptx") as saved_presentation:
     print(f"Effective fill color: {effective_fill.solid_fill_color}")
 ```
 
-لأن المستطيل لا يزال مرتبطًا بـ `ACCENT4`، يصبح لونه المرئي أحمر بعد تغيير الموضوع. إذا استبدلت لون المخطط بلون مباشر على الشكل، فإن التغييرات اللاحقة على `accent4` لن تؤثر بعد الآن على ذلك الملء.
+لأن المستطيل ما يزال مرتبطًا بـ `ACCENT4`، يصبح لونه الظاهر أحمر بعد تغيير الموضوع. إذا استبدلت لون المخطط بلون مباشر على الشكل، فإن التغييرات اللاحقة لـ `accent4` لن تؤثر على تلك التعبئة.
 
 ### **استخدام الألوان من اللوحة الإضافية**
 
-يستخرج PowerPoint متغيرات أفتح وأغمق من لون موضوع عن طريق تطبيق تحولات لونية. تكشف Aspose.Slides عن هذه التحولات من خلال تعداد [ColorTransformOperation](https://reference.aspose.com/slides/python-net/aspose.slides/colortransformoperation/).
+PowerPoint يولد متغيرات أفتح وأغمق من لون الموضوع بتطبيق تحويلات اللون. Aspose.Slides يكشف عن هذه التحويلات عبر تعداد [ColorTransformOperation](https://reference.aspose.com/slides/python-net/aspose.slides/colortransformoperation/).
 
-![الألوان الأساسية للموضوع والألوان الأفتح والأغمق المتولدة من اللوحة الإضافية](additional-palette-colors.png)
+![Main theme colors and lighter and darker colors generated from the additional palette](additional-palette-colors.png)
 
-**1** - الألوان الأساسية للموضوع.
+**1** - ألوان الموضوع الرئيسية.
 
-**2** - المتغيرات الأفتح والأغمق المنتجة من الألوان الأساسية للموضوع.
+**2** - المتغيرات الأفتح والأغمق المنتجة من ألوان الموضوع الرئيسية.
 
-المثال التالي ينشئ ستة مستطيلات تستند إلى `ACCENT4`، يطبق تحولات اللمعان على خمسة منها، ويحفظ النتيجة:
+المثال التالي ينشئ ستة مستطيلات تعتمد على `ACCENT4`، يطبق تحويلات اللمعان على خمسة منها، ويحفظ النتيجة:
 
 ```python
 import aspose.slides as slides
@@ -142,33 +187,33 @@ with slides.Presentation() as presentation:
     presentation.save("theme-color-palette.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-هذه المتغيرات لا تزال مستندة إلى لون الموضوع. إذا تغير `accent4` لاحقًا، تُعاد حساب الألوان المتحولة من القيمة الجديدة لـ `accent4`.
+هذه المتغيرات ما زالت تعتمد على لون الموضوع. إذا تغير `accent4` لاحقًا، تُعاد حساب الألوان المحوّلة من القيمة الجديدة لـ `accent4`.
 
-### **ربط قيم `SchemeColor` بفتحات `ColorScheme`**
+### **تعيين قيم `SchemeColor` إلى خانات `ColorScheme`**
 
-يستخدم تعداد [SchemeColor](https://reference.aspose.com/slides/python-net/aspose.slides/schemecolor/) القيم `TEXT1`، `BACKGROUND1`، `TEXT2`، و`BACKGROUND2`، بينما يكشف [ColorScheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/colorscheme/) عن نفس فتحات الموضوع كـ `dark1`، `light1`، `dark2`، و`light2`. الترابط ثابت:
+تعداد [SchemeColor](https://reference.aspose.com/slides/python-net/aspose.slides/schemecolor/) يستخدم `TEXT1`، `BACKGROUND1`، `TEXT2`، و`BACKGROUND2`، بينما يَظهر [ColorScheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/colorscheme/) نفس خانات الموضوع كـ `dark1`، `light1`, `dark2`, `light2`. التعيين ثابت:
 
 * `TEXT1` = `dark1`
 * `BACKGROUND1` = `light1`
 * `TEXT2` = `dark2`
 * `BACKGROUND2` = `light2`
 
-هذه أسماء بديلة لنفس فتحات الموضوع؛ ليست قيمًا تُحوَّل ديناميكيًا من شكل لآخر.
+هذه أسماء بديلة لنفس خانات الموضوع؛ ليست قيمًا تُحوَّل ديناميكيًا من شكل إلى آخر.
 
 ## **تغيير خطوط الموضوع**
 
-تحتوي مخططات خطوط الموضوع على مجموعة خطوط رئيسية للعناوين ومجموعة خطوط فرعية للنص الأساسي. تكشف خصائص [FontScheme.major](https://reference.aspose.com/slides/python-net/aspose.slides.theme/fontscheme/major/) و[FontScheme.minor](https://reference.aspose.com/slides/python-net/aspose.slides.theme/fontscheme/minor/) عن تلك المجموعات.
+مخطط خطوط الموضوع يحتوي على مجموعة خطوط رئيسية للعناوين ومجموعة خطوط فرعية للنص الأساسي. الخصائص [FontScheme.major](https://reference.aspose.com/slides/python-net/aspose.slides.theme/fontscheme/major/) و[FontScheme.minor](https://reference.aspose.com/slides/python-net/aspose.slides.theme/fontscheme/minor/) تكشف عن تلك المجموعات.
 
-يمكن استخدام معرفات خطوط الموضوع المتوافقة مع PowerPoint في تنسيق النص:
+معرفات خطوط الموضوع المتوافقة مع PowerPoint يمكن استخدامها في تنسيق النص:
 
 * `+mn-lt` - خط النص الأساسي اللاتيني (Minor Latin Font)
 * `+mj-lt` - خط العنوان اللاتيني (Major Latin Font)
 * `+mn-ea` - خط النص الأساسي الآسيوي الشرقي (Minor East Asian Font)
 * `+mj-ea` - خط العنوان الآسيوي الشرقي (Major East Asian Font)
-* `+mn-cs` - خط النص الأساسي للخطوط المركبة (Minor Complex Script Font)
-* `+mj-cs` - خط العنوان للخطوط المركبة (Major Complex Script Font)
+* `+mn-cs` - خط النص الأساسي للخط المعقد (Minor Complex Script Font)
+* `+mj-cs` - خط العنوان للخط المعقد (Major Complex Script Font)
 
-المثال التالي ينشئ عنوانًا يستخدم خط الموضوع اللاتيني الرئيسي وخطًا أساسيًا يستخدم خط الموضوع اللاتيني الفرعي. ثم يغيّر خطوط الموضوع ويحفظ النتيجة:
+المثال التالي ينشئ عنوانًا يستخدم خط الموضوع اللاتيني الرئيسي وسطرًا نصيًا يستخدم خط الموضوع اللاتيني الفرعي. ثم يغيّر خطوط الموضوع ويحفظ النتيجة:
 
 ```python
 import aspose.slides as slides
@@ -190,21 +235,21 @@ with slides.Presentation() as presentation:
     presentation.save("theme-fonts.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-العنوان يتبع الخط الرئيسي والنص الأساسي يتبع الخط الفرعي. النص الذي يحتوي على اسم خط صريح بدلاً من معرف موضوع لن يتحول تلقائيًا عندما يتغيّر مخطط خطوط الموضوع.
+العنوان يتبع الخط الرئيسي والنص الأساسي يتبع الخط الفرعي. النص الذي يحتوي على اسم خط صريح بدلاً من معرف موضوع لن يتبدل تلقائيًا عندما يتغيّر مخطط خطوط الموضوع.
 
-يمكن أن تحتوي مجموعة الخطوط الرئيسة والفرعية أيضًا على تعيينات خطوط لأنظمة كتابة فردية، مثل السيريلية، العربية، اليابانية، الجورجية، والثانائية. لفحص، إضافة، استبدال، أو إزالة هذه التعيينات، انظر [Script-Specific Theme Fonts](/slides/ar/python-net/script-specific-font-mappings/).
+مجموعات الخطوط الرئيسية والفرعية يمكن أن تحتوي أيضًا على تعيينات خطوط لأنظمة كتابة فردية، مثل السيريلي، العربية، اليابانية، الجورجية، والثانا. للفحص أو الإضافة أو الاستبدال أو الإزالة، راجع [Script-Specific Theme Fonts](/slides/ar/python-net/script-specific-font-mappings/).
 
 {{% alert color="info" title="Tip" %}}
-لمزيد من المعلومات حول خطوط العرض التقديمي، انظر [PowerPoint Fonts](/slides/ar/python-net/powerpoint-fonts/).
+لمزيد من المعلومات حول خطوط العرض، شاهد [PowerPoint Fonts](/slides/ar/python-net/powerpoint-fonts/).
 {{% /alert %}}
 
 ### **حل مراجع خطوط الموضوع**
 
-عند فحص النص، قد يحتوي [FontData.font_name](https://reference.aspose.com/slides/python-net/aspose.slides/fontdata/font_name/) على إشارة موضوع مثل `+mn-lt` بدلاً من اسم عائلة الخط. استدعِ [FontData.get_font_name](https://reference.aspose.com/slides/python-net/aspose.slides/fontdata/get_font_name/) مع [IThemeEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides.theme/ithemeeffectivedata/) المناسب لحل تلك الإشارة. تمهيدات `+mj` و `+mn` تختار مجموعات الخطوط الرئيسة والفرعية؛ اللاحقات `-lt`، `-ea`، و `-cs` تختار خطوط اللاتينية، الآسيوية الشرقية، والكتابة المركبة على التوالي.
+عند فحص النص، قد يحتوي [FontData.font_name](https://reference.aspose.com/slides/python-net/aspose.slides/fontdata/font_name/) على مرجع موضوع مثل `+mn-lt` بدلًا من اسم خط عائلة. استدعِ [FontData.get_font_name](https://reference.aspose.com/slides/python-net/aspose.slides/fontdata/get_font_name/) مع [IThemeEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides.theme/ithemeeffectivedata/) المناسب لحل هذا المرجع. البادئات `+mj` و`+mn` تختار مجموعة الخطوط الرئيسية والفرعية؛ واللاحقات `-lt`، `-ea`، و`-cs` تختار خطوط اللاتينية، الآسيوية الشرقية، والخط المعقد على التوالي.
 
-احصل على الموضوع الفعّال عبر [Slide.create_theme_effective](https://reference.aspose.com/slides/python-net/aspose.slides/slide/create_theme_effective/) على الكائن الذي ينطبق عليه الموضوع بالنسبة للنص المفحوص. للنص العادي على شريحة، استخدم `slide.create_theme_effective` حتى يشمل السياق موضوع الشريحة الموروث وتجاوزاتها المحلية. عند فحص تخطيط أو ماستر نفسه، استخدم موضوعه الفعّال الخاص. لا تفترض أن موضوع أول ماستر ينطبق على كل شريحة.
+احصل على الموضوع الفعّال عبر [Slide.create_theme_effective](https://reference.aspose.com/slides/python-net/aspose.slides/slide/create_theme_effective/) على الكائن الذي ينطبق موضوعه على النص المفحوص. للنص العادي على شريحة، استخدم `slide.create_theme_effective` بحيث يتضمن السياق موضوع الشريحة الموروث وتجاوزاته المحلية. عند فحص تخطيط أو ماستر نفسه، استخدم موضوعه الفعّال الخاص. لا تفترض أن موضوع الماستر الأول ينطبق على كل شريحة.
 
-المثال التالي ينشئ جزء نص يشار صراحة إلى الخط اللاتيني الفرعي. يهيئ مخطط خطوط شريحة عبر [OverrideTheme.init_font_scheme_from_inherited](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_font_scheme_from_inherited/) ويضبط عائلتي الخطوط اللاتينية الرئيسة والفرعية إلى `Arial` و`Calibri`، مما يجعل النتيجة قابلة لإعادة الإنتاج دون ملف إدخال.
+المثال التالي ينشئ جزء نص يراجع صراحةً الخط اللاتيني الفرعي. يهيئ مخطط خطوط الشريحة عبر [OverrideTheme.init_font_scheme_from_inherited](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_font_scheme_from_inherited/) ويضبط عائلات الخطوط اللاتينية الرئيسية والفرعية إلى `Arial` و`Calibri`، لجعل النتيجة قابلة لإعادة الإنتاج دون ملف إدخال.
 
 ```python
 import aspose.slides as slides
@@ -231,26 +276,26 @@ with slides.Presentation() as presentation:
     print(f"{explicit_font.font_name} -> {explicit_font.get_font_name(effective_theme)}")
 ```
 
-الناتج هو `+mn-lt -> Calibri` يليه `Verdana -> Verdana`. تظل الإشارة المخزنة دون تغيير، في حين يُرجع اسم العائلة الصريح كما هو. إذا استخدم الجزء `+mj-lt`، لكان يُحل إلى `Arial` في هذا الموضوع.
+الناتج هو `+mn-lt -> Calibri` ثم `Verdana -> Verdana`. المرجع المخزن يبقى دون تغيير، بينما اسم العائلة الصريح يُعاد كما هو. إذا كان الجزء يستخدم `+mj-lt`، لكان يحل إلى `Arial` في هذا الموضوع.
 
-حل إشارة الموضوع يحدّد عائلة الخط التي حدّدها الموضوع. لا يتحقق من توفر الخط أو يحدد ملف الخط النهائي المستخدم بعد الاستبدال أو التراجع عن الحروف أثناء التصيير. انظر [Font Selection Sequence](/slides/ar/python-net/font-selection-sequence/) و[Font Substitution](/slides/ar/python-net/font-substitution/) لتلك الخطوات المنفصلة.
+حل مرجع الموضوع يحدد عائلة الخط المحددة بواسطة الموضوع. لا يتحقق من توفر الخط ولا يحدد ملف الخط الفعلي المستخدم بعد الاستبدال أو fallback أثناء التصيير. راجع [Font Selection Sequence](/slides/ar/python-net/font-selection-sequence/) و[Font Substitution](/slides/ar/python-net/font-substitution/) لتلك الخطوات المنفصلة.
 
 ## **نسخ أو تطبيق موضوع**
 
-تحلّ سير العمل أدناه مشكلات مختلفة متعلقة بالموضوع.
+تُحل تدفقات العمل أدناه مشاكل مختلفة متعلقة بالموضوع.
 
-### **تطبيق موضوع خارجي على الشرائح التابعة للماستر**
+### **تطبيق موضوع خارجي على شرائح تعتمد على ماستر**
 
-استخدم [MasterSlide.apply_external_theme_to_depending_slides](https://reference.aspose.com/slides/python-net/aspose.slides/masterslide/apply_external_theme_to_depending_slides/) عندما يكون لديك ملف موضوع PowerPoint (`.thmx`) وتريد إعادة تصميم كل شريحة تعتمد على ماستر معين. اختر الماستر من مجموعة [Presentation.masters](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/masters/) ([MasterSlideCollection](https://reference.aspose.com/slides/python-net/aspose.slides/masterslidecollection/))، ومرّر مسار ملف الموضوع إلى الطريقة.
+استخدم [MasterSlide.apply_external_theme_to_depending_slides](https://reference.aspose.com/slides/python-net/aspose.slides/masterslide/apply_external_theme_to_depending_slides/) عندما يكون لديك ملف موضوع PowerPoint (`.thmx`) وتريد إعادة تنسيق كل شريحة تعتمد على ماستر معين. اختر الماستر من مجموعة [Presentation.masters](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/masters/) ([MasterSlideCollection](https://reference.aspose.com/slides/python-net/aspose.slides/masterslidecollection/))، ومرّر مسار ملف الموضوع إلى الطريقة.
 
-تُجري الطريقة العمليات التالية:
+تقوم الطريقة بالعمليات التالية:
 
-1. تنشئ ماستر شريحة جديد استنادًا إلى الماستر المختار.
-1. تُطبق الموضوع الخارجي على الماستر الجديد.
-1. تُعيّن الماستر الجديد لجميع الشرائح التي كانت تعتمد سابقًا على الماستر المختار.
+1. تنشئ ماستر شريحة جديد بناءً على الماستر المختار.
+1. تطبق الموضوع الخارجي على الماستر الجديد.
+1. تُعيّن الماستر الجديد لجميع الشرائح التي كانت تعتمد على الماستر المختار.
 1. تُعيد ماستر الشريحة الجديد [MasterSlide](https://reference.aspose.com/slides/python-net/aspose.slides/masterslide/).
 
-المثال التالي يُطبق موضوعًا خارجيًا على الشرائح التي تعتمد على أول ماستر ويحفظ العرض التقديمي:
+المثال التالي يطبق موضوعًا خارجيًا على الشرائح التي تعتمد على الماستر الأول ويحفظ العرض:
 
 ```python
 import aspose.slides as slides
@@ -264,19 +309,19 @@ with slides.Presentation("presentation.pptx") as presentation:
     presentation.save("presentation-with-external-theme.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-قد يسبب موضوع غير صالح أو تالف أو غير مدعوم استثناءً من نوع [PptxException](https://reference.aspose.com/slides/python-net/aspose.slides/pptxexception/) أو أحد فروعه المتعلقة بالتنسيق. تحقق من صحة المسارات التي يُدخلها المستخدمون، وتعامل مع فشل وصول نظام الملفات، واحفظ العرض فقط بعد تطبيق الموضوع بنجاح.
+موضوع غير صالح، فاسد، أو غير مدعوم قد يسبب [PptxException](https://reference.aspose.com/slides/python-net/aspose.slides/pptxexception/) أو أحد فروعه المتعلقة بالتنسيق. تحقق من المسارات التي يزودها المستخدمون، عالج فشل الوصول إلى نظام الملفات، واحفظ العرض فقط بعد تطبيق الموضوع بنجاح.
 
-يُعاد تعيين الشرائح التي كانت تعتمد على الماستر المحدد فقط. الشرائح المرتبطة بماسترات أخرى تحتفظ بماستراتها ومواضيعها الحالية. تُحلّ ألوان، خطوط، ملء، خطوط، خلفيات، وتأثيرات مدركة للموضوع مقابل الموضوع الخارجي. قد تظل الألوان، الخطوط، الملء، والتنسيق الصريح المعين مباشرة دون تغيير. قد تتفوّق تجاوزات المستوى التخطيطي أو المستوى الشريحي على القيم الموروثة من الماستر الجديد.
+فقط الشرائح التي اعتمدت على الماستر المختار تُعاد تعيينها. الشرائح المرتبطة بماسترات أخرى تحتفظ بالماستر والموضوع الحالي. الألوان، الخطوط، التعبئات، الخطوط، الخلفيات، والتأثيرات المدركة للموضوع تُحل ضد الموضوع الخارجي. قد يبقى التنسيق المباشر للألوان، الخطوط، التعبئات، وغيرها دون تغيير. تجاوزات المستوى التخطيطي والمستوى الشريحة قد تتفوق أيضًا على القيم الموروثة من الماستر الجديد.
 
-يمكن أن يشير الموضوع إلى خطوط غير متوفرة في بيئة التشغيل. للحصول على تصيير وتصدير ثابتين، قم بتثبيت الخطوط المطلوبة، ووفّرها عبر [مصادر الخطوط المخصصة](/slides/ar/python-net/custom-font/)، أو اضبط [استبدال الخطوط](/slides/ar/python-net/font-substitution/).
+قد يشير الموضوع إلى خطوط غير متوفرة في بيئة التشغيل. للحصول على تصيير وتصدير متسق، ثبّت الخطوط المطلوبة، قدّمها عبر [custom font sources](/slides/ar/python-net/custom-font/)، أو اضبط [font substitution](/slides/ar/python-net/font-substitution/).
 
-هذا هو سير عمل مباشر على مستوى الماستر: تقبل الطريقة مسار ملف `.thmx` ولا تتطلب إنشاء تجاوزات موضوع على مستوى الشريحة أو التخطيط يدويًا.
+هذا تدفق عمل مباشر على مستوى الماستر: الطريقة تقبل مسار ملف `.thmx` ولا تتطلب إنشاء تجاوزات موضوعية يدوياً على مستوى الشريحة أو التخطيط.
 
-### **تطبيق مواضيع خارجية مختلفة في عرض متعدد الماسترات**
+### **تطبيق موضوعات خارجية مختلفة في عرض متعدد الماسترات**
 
-عندما لا يُعرف الماستر المناسب مسبقًا، احصل عليه من شريحة تمثيلية عبر [Slide.layout_slide](https://reference.aspose.com/slides/python-net/aspose.slides/slide/layout_slide/) و[LayoutSlide.master_slide](https://reference.aspose.com/slides/python-net/aspose.slides/layoutslide/master_slide/). احفظ مراجع الماستر الأصلي قبل تطبيق أي موضوع لأن كل استدعاء يُنشئ ماسترًا آخر في العرض.
+عندما لا يُعرف الماستر المناسب مسبقًا، احصل عليه من شريحة تمثيلية عبر [Slide.layout_slide](https://reference.aspose.com/slides/python-net/aspose.slides/slide/layout_slide/) و[LayoutSlide.master_slide](https://reference.aspose.com/slides/python-net/aspose.slides/layoutslide/master_slide/). احفظ مراجع الماسترات الأصلية قبل تطبيق أي موضوع لأن كل استدعاء يُنشئ ماسترًا آخر في العرض.
 
-المثال التالي يستخدم شرائح من قسمين لتحديد ماستراتهما ويطبق موضوعًا خارجيًا مختلفًا على كل مجموعة:
+المثال التالي يستخدم شرائح من قسمين لتحديد ماستراتهما ويطبق موضوعًا خارجيًا مختلفًا لكل مجموعة:
 
 ```python
 import aspose.slides as slides
@@ -300,11 +345,11 @@ with slides.Presentation("multi-master-presentation.pptx") as presentation:
             presentation.save("multi-master-with-external-themes.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-النداء الأول يؤثر فقط على الشرائح التي كانت تعتمد على `first_group_master`، والنداء الثاني يؤثر فقط على الشرائح التي كانت تعتمد على `second_group_master`. الشرائح المرتبطة بأي ماستر آخر لن تُعاد تصميمها.
+الاستدعاء الأول يؤثر فقط على الشرائح التي تعتمد على `first_group_master`، والثاني يؤثر فقط على الشرائح التي تعتمد على `second_group_master`. الشرائح المرتبطة بأي ماستر آخر لا تُعيد تنسيقها.
 
 ### **الحفاظ على موضوع المصدر عند نقل الشرائح**
 
-إذا رغبت في نقل شريحة إلى عرض آخر مع الحفاظ على تصميمها الأصلي، انسخ الماستر المصدر إلى العرض الهدف باستخدام [MasterSlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/masterslidecollection/add_clone/)، ثم انسخ الشريحة باستخدام [SlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/slidecollection/add_clone/) والماستر المستنسخ. ينقل هذا الماستر وتخطيطاته والموضوع المرتبط معًا.
+إذا رغبت بنقل شريحة إلى عرض آخر مع الحفاظ على تصميمها الأصلي، انسخ الماستر المصدر إلى العرض الهدف باستخدام [MasterSlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/masterslidecollection/add_clone/)، ثم انسخ الشريحة باستخدام [SlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/slidecollection/add_clone/) والماستر المنسوخ. هذا يحمل الماستر، تخطيطاته، والموضوع المرتبط معه معًا.
 
 ```python
 import aspose.slides as slides
@@ -320,11 +365,11 @@ with slides.Presentation("source-theme.pptx") as source:
         target.save("theme-preserved.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-هذا هو سير العمل المفضَّل عندما يجب أن تبدو الشريحة المصدرية نفسها في الوجهة. إن نسخ المحتوى إلى ماستر غير مرتبط قد يغيّر الألوان، الخطوط، الخلفيات، والتأثيرات المدفوعة بالموضوع.
+هذا هو سير العمل المفضّل عندما يجب أن تبدو الشريحة المصدرية نفسها في الوجهة. مجرد نسخ المحتوى إلى ماستر هدف غير مرتبط قد يغيّر الألوان، الخطوط، الخلفيات، والتأثيرات المدفوعة بالموضوع.
 
 ### **تطبيق قيم الموضوع على شريحة موجودة**
 
-إذا كان لابد من بقاء الشريحة الهدف على ماستره وتخطيطه الحاليين، ابدِء تجاوزًا على مستوى الشريحة من الموضوع المصدر. تنسخ الأساليب [OverrideTheme.init_color_scheme_from](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_color_scheme_from/)، [OverrideTheme.init_font_scheme_from](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_font_scheme_from/)، و[OverrideTheme.init_format_scheme_from](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_format_scheme_from/) المكوِّنات الثلاثة الرئيسية للموضوع إلى التجاوز.
+إذا كان من الضروري أن تبقى الشريحة المستهدفة على الماستر والتخطيط الحالي، ابدأ تجاوزًا على مستوى الشريحة من موضوع المصدر. طرق [OverrideTheme.init_color_scheme_from](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_color_scheme_from/)، [OverrideTheme.init_font_scheme_from](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_font_scheme_from/)، و[OverrideTheme.init_format_scheme_from](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_format_scheme_from/) تنسخ المكوّنات الثلاثة الرئيسية للموضوع إلى التجاوز.
 
 ```python
 import aspose.slides as slides
@@ -341,11 +386,11 @@ with slides.Presentation("source-theme.pptx") as source:
         target.save("theme-applied-to-slide.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-هذا يغيّر الموضوع المُستَخدم لتلك الشريحة دون تغيير الموضوع الموروث للشرائح الأخرى. لإزالة التجاوز المحلي والعودة إلى القيم الموروثة، استدعِ [OverrideTheme.clear](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/clear/).
+هذا يغيّر الموضوع المستخدم لتلك الشريحة دون تغيير الموضوع الموروث من الشرائح الأخرى. لإزالة التجاوز المحلي والعودة إلى القيم الموروثة، استدعِ [OverrideTheme.clear](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/clear/).
 
 ### **تطبيق تجاوز موضوع على تخطيط**
 
-يُطبق تجاوز على مستوى التخطيط على الشرائح التي تستخدم ذلك التخطيط، إلا إذا كانت شريحة معينة لديها تجاوز خاص بها. يمكن استخدام نفس أساليب التهيئة عبر [LayoutSlideThemeManager](https://reference.aspose.com/slides/python-net/aspose.slides.theme/layoutslidethememanager/) الخاص بالتخطيط:
+تجاوز على مستوى التخطيط يُطبق على الشرائح التي تستخدم هذا التخطيط، إلا إذا كان للشفرة نفسها تجاوز خاص. يمكن استخدام نفس طرق التهيئة عبر [LayoutSlideThemeManager](https://reference.aspose.com/slides/python-net/aspose.slides.theme/layoutslidethememanager/):
 
 ```python
 import aspose.slides as slides
@@ -362,17 +407,17 @@ with slides.Presentation("source-theme.pptx") as source:
         target.save("theme-applied-to-layout.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-استخدم موضوعًا على مستوى الماستر أو العرض عندما يجب أن تشترك العديد من التخطيطات والشرائح في نفس التصميم الأساسي، واستخدم تجاوز التخطيط عندما تحتاج عائلة تخطيط واحدة إلى تنسيق مختلف، واستخدم تجاوز الشريحة فقط للاستثناءات الحقيقية. تجعل التجاوزات المفرطة على مستوى الشريحة تغييرات الموضوع العامة اللاحقة أصعب في التنبؤ.
+استخدم موضوع على مستوى الماستر أو العرض عندما يجب أن تشترك العديد من التخطيطات والشرائح في نفس التصميم الأساسي، واستخدم تجاوز التخطيط عندما يحتاج عائلة تخطيط واحدة إلى تنسيق مختلف، واستخدم تجاوز الشريحة فقط للاستثناءات الحقيقية. تجاوزات كثيرة على مستوى الشريحة تجعل تغييرات الموضوع العالمية لاحقًا أصعب في التنبؤ.
 
 ## **تحديث أنماط خلفية الموضوع**
 
-تُخزن ملء الخلفيات للموضوع في [FormatScheme.background_fill_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/background_fill_styles/). يمكن لـ PowerPoint تقديم خيارات خلفية أكثر في واجهته مما هو مخزن فعليًا في هذه المجموعة لأن الواجهة يمكنها دمج ملء الموضوع مع ألوان الموضوع وإشارات الأنماط الأخرى.
+أنماط تعبئة الخلفية للموضوع مخزنة في [FormatScheme.background_fill_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/background_fill_styles/). PowerPoint يمكنه تقديم خيارات خلفية أكثر في واجهته مقارنة بعدد تعريفات التعبئة المخزنة فعليًا في هذا التجميع لأن الواجهة يمكنها دمج تعبئات الموضوع مع ألوان الموضوع وإشارات نمط أخرى.
 
-![معرض أنماط خلفية PowerPoint لموضوع عرض تقديمي](presentation-design_8.png)
+![PowerPoint background style gallery for a presentation theme](presentation-design_8.png)
 
-قبل استخدام نمط خلفية، افحص المجموعة المخزنة و[Background.style_index](https://reference.aspose.com/slides/python-net/aspose.slides/background/style_index/) الحالي. يستخدم `style_index` القيمة `0` لعدم وجود ملء موضوع؛ القيم الموجبة تمثل إشارات أنماط خلفية موضوعية. هذا مختلف عن فهرسة مجموعة بايثون مباشرةً، حيث يعني `[0]` العنصر الأول المخزن. لا تفترض أن كل عرض يحتوي على نفس عدد أنماط ملء الخلفية.
+قبل استخدام نمط خلفية، افحص التجميع المخزن و[Background.style_index](https://reference.aspose.com/slides/python-net/aspose.slides/background/style_index/) الحالي. `style_index` يستخدم `0` لعدم وجود تعبئة موضوعية؛ القيم الموجبة تشير إلى مراجع أنماط خلفية الموضوع. هذا يختلف عن فهرسة مجموعة بايثون مباشرةً حيث `[0]` يعني العنصر الأول المخزن. لا تفترض أن كل عرض يحتوي على نفس عدد أنماط تعبئة الخلفية.
 
-المثال التالي يبلغ عن عدد ملء الخلفية المتاح، يعيّن إشارة خلفية موضوعية إلى أول ماستر، ويحفظ العرض:
+المثال التالي يبلغ عن عدد تعبئات الخلفية المتاحة، يعيّن مرجع خلفية موضوعية للماستر الأول، ويحفظ العرض:
 
 ```python
 import aspose.slides as slides
@@ -392,25 +437,25 @@ with slides.Presentation("input.pptx") as presentation:
     presentation.save("theme-background.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-يعتمد النتيجة الظاهرة على مدخل الموضوع الذي يشير إليه الماستر وأي تجاوزات خلفية على مستوى التخطيط أو الشريحة. إذا استخدمت شريحة خلفيتها الخاصة، قد لا يغيّر تغيير خلفية الماستر تلك الشريحة. استخدم [Background.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/background/get_effective/) عندما تحتاج إلى معرفة الخلفية النهائية بعد تطبيق الوراثة.
+النتيجة الظاهرة تعتمد على المدخل الموضوعي الذي يشير إليه الماستر وعلى أي تجاوزات خلفية على مستوى التخطيط أو الشريحة. إذا استخدمت شريحة خلفية خاصة بها، قد لا يغيّر تغيير خلفية الماستر تلك الشريحة. استخدم [Background.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/background/get_effective/) عندما تحتاج معرفة الخلفية النهائية بعد تطبيق الميراث.
 
 {{% alert color="warning" title="Warning" %}}
-لا تعتبـر `style_index` كفهرس مجموعة يبدأ من الصفر. وتجنّب أيضًا ترميز رقم نمط من ملف واحد وافتراض أنه سيظهر بنفس الشكل في ملف آخر؛ تعريفات أنماط الموضوع خاصة بالعرض.
+لا تعتبر `style_index` كفهرس مجموعة يبدأ من الصفر. أيضًا تجنّب ترميز رقم نمط من ملف واحد وافتراض أن له نفس المظهر في ملف آخر؛ تعريفات أنماط الموضوع خاصة بالعرض.
 {{% /alert %}}
 
 {{% alert color="info" title="Tip" %}}
-للتنسيق المباشر للخلفية والوراثة الخلفية، انظر [Presentation Background](/slides/ar/python-net/presentation-background/).
+للتنسيق المباشر للخلفية وميراث الخلفية، راجع [Presentation Background](/slides/ar/python-net/presentation-background/).
 {{% /alert %}}
 
 ## **تحديث تأثيرات الموضوع**
 
-تحتوي مخططات تنسيق الموضوع على مجموعات منفصلة من [FormatScheme.fill_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/fill_styles/)، [FormatScheme.line_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/line_styles/)، و[FormatScheme.effect_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/effect_styles/). غالبًا ما تحتوي مواضيع Office على ثلاثة مدخلات أساسية تمثل بصريًا تنسيقات خفيفة، متوسطة، ومكثفة، لكن ينبغي على الكود فحص كل مجموعة بدلاً من افتراض عدد ثابت.
+مخطط تنسيق الموضوع يحتوي على تجميعات منفصلة لـ [FormatScheme.fill_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/fill_styles/)، [FormatScheme.line_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/line_styles/)، و[FormatScheme.effect_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/effect_styles/). عادةً ما تحتوي موضوعات Office على ثلاث مدخلات نمط رئيسية تمثل بصريًا تنسيق خافت، متوسط، ومكثف، لكن يجب على الكود فحص كل تجميع بدلاً من افتراض عدد ثابت.
 
-![تأثيرات موضوع خفيفة، متوسطة ومكثفة مطبقة على الشكل نفسه](presentation-design_10.png)
+![Subtle, moderate, and intense theme effects applied to the same shape](presentation-design_10.png)
 
-عند الوصول إلى هذه المجموعات في بايثون، يكون فهرس المجموعة صفرًا أساسًا: `[0]` هو أول نمط مخزن و`[2]` هو الثالث. فهارس مراجع الأنماط للشكّل مفهوم منفصل، يتم كشفه عبر [ShapeStyle](https://reference.aspose.com/slides/python-net/aspose.slides/shapestyle/). تعديل نمط موضوع يؤثر على الأشكال التي تشير إلى ذلك النمط؛ قد تظل الأشكال ذات التنسيق المباشر دون تغيير.
+عند الوصول إلى هذه التجميعات في بايثون، الفهرس في التجميع يبدأ من الصفر: `[0]` هو أول نمط مخزن و`[2]` هو الثالث. مؤشرات مرجع النمط للشكل مفهوم منفصل، يُعرَف عبر [ShapeStyle](https://reference.aspose.com/slides/python-net/aspose.slides/shapestyle/). تعديل نمط موضوع يؤثر على الأشكال التي تشير إلى ذلك النمط؛ الأشكال ذات التنسيق المباشر قد تبقى بدون تغيير.
 
-المثال التالي يتأكد من وجود مدخلات النمط المطلوبة، يغيّر أول نمط خط، يغيّر ثالث نمط ملء، يُفعّل ظلًا خارجيًا في ثالث نمط تأثير، ويحفظ النتيجة:
+المثال التالي يتحقق من وجود مدخلات النمط المطلوبة، يغيّر النمط الخط الأول، يغيّر النمط التعبئة الثالث، يُفعِّل ظلًا خارجيًا في النمط التأثير الثالث، ويحفظ النتيجة:
 
 ```python
 import aspose.pydrawing as draw
@@ -431,15 +476,15 @@ with slides.Presentation("Subtle_Moderate_Intense.pptx") as presentation:
     presentation.save("theme-effects.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-للأشكال التي تُشير إلى هذه الفتحات، يصبح أول نمط خط موضوع أحمر، وثالث نمط ملء موضوع أخضر غابي صلب، وثالث نمط تأثير يضيف ظلًا خارجيًا بمسافة 10 نقاط. لا يزال الناتج البصري يعتمد على أي فتحات نمط تشير إليها الأشكال وما إذا كان التنسيق المباشر يتجاوز الموضوع.
+للأشكال التي تشير إلى هذه الخانات، يصبح نمط الخط الموضوعي الأول أحمر، ونمط التعبئة الموضوعي الثالث صلب أخضر غابة، ويضاف ظل خارجي للنمط التأثير الثالث بمسافة 10 نقاط. النتيجة البصرية الدقيقة ما زالت تعتمد على أي خانات نمط كل شكل يشير إليها وما إذا كان التنسيق المباشر يتجاوز الموضوع.
 
-![أنماط تأثير الموضوع بعد تغيير الخط، الملء، وإعدادات الظل](presentation-design_11.png)
+![Theme effect styles after changing line, fill, and shadow settings](presentation-design_11.png)
 
-## **اختيار أنماط ملء وخط موضوع لشكل**
+## **اختيار أنماط تعبئة وخط موضوع لشكل**
 
-يمكن للشكل اختيار ملءه وخطّه بشكل مستقل عبر [ShapeStyle.fill_style_index](https://reference.aspose.com/slides/python-net/aspose.slides/shapestyle/fill_style_index/) و[ShapeStyle.line_style_index](https://reference.aspose.com/slides/python-net/aspose.slides/shapestyle/line_style_index/). لكل من الخاصيتين، يحدد الفهرس `1` أول مدخل في مجموعة الموضوع المقابلة (`fill_styles[0]` أو `line_styles[0]`)، ويحدد الفهرس `2` المدخل الثاني.
+يمكن للشكل اختيار تعبئته وخطه بشكل مستقل عبر [ShapeStyle.fill_style_index](https://reference.aspose.com/slides/python-net/aspose.slides/shapestyle/fill_style_index/) و[ShapeStyle.line_style_index](https://reference.aspose.com/slides/python-net/aspose.slides/shapestyle/line_style_index/). لكل خاصية، الفهرس `1` يختار أول مدخل في التجميع الموضوعي المقابل (`fill_styles[0]` أو `line_styles[0]`)، والفهرس `2` يختار الثاني.
 
-المثال التالي يُعرّف ملءين (ذهبي وأزرق سماوي) وخطّين (أزرق غامق بـ 6 نقاط وأحمر غامق بـ 12 نقطة) في موضوع افتراضي لعرض تقديمي جديد. يحفظ الشريحة في ثلاث مراحل لتتمكن من مقارنة النتائج في PowerPoint.
+المثال التالي يعرّف تعبئتين (ذهب وزرقاء سماوية) وخطين (أزرق داكن بـ 6 pt وأحمر داكن بـ 12 pt) في الموضوع الافتراضي لعرض جديد. يحفظ الشريحة في ثلاث مراحل بحيث يمكنك مقارنة النتائج في PowerPoint.
 
 ```python
 import aspose.slides as slides
@@ -479,23 +524,23 @@ with slides.Presentation() as presentation:
     presentation.save("03-theme-changed.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-| الأنماط الأولية | تغيير الخط الأيمن | تعديل أول ملء موضوع |
+| الأنماط الأولية | تغيير الخط الأيمن | تعديل أول تعبئة موضوع |
 |:---:|:---:|:---:|
-| ![مستطيلات ذهبية وزرقاء سماوية ذات حدود زرقاء داكنة رقيقة مطابقة](theme-style-initial.png) | ![المستطيل الأزرق السماوي الآن له حدود حمراء داكنة سميكة](theme-style-line-changed.png) | ![المستطيل الأيسر الآن أخضر وكلا الحدين لا يزالان دون تغيير](theme-style-fill-changed.png) |
+| ![Gold and sky-blue rectangles with matching thin dark blue outlines](theme-style-initial.png) | ![The sky-blue rectangle now has a thick dark red outline](theme-style-line-changed.png) | ![The left rectangle is now green and both outlines are unchanged](theme-style-fill-changed.png) |
 
-اختيار نمط خط مختلف يغيّر حدود المستطيل الأيمن فقط. تعديل أول ملء موضوع يحدث تحديثًا لكل الأشكال التي تستخدمه. هنا، يتحول المستطيل الأيسر فقط إلى اللون الأخضر.
+اختيار نمط خط مختلف يغيّر فقط حدود المستطيل الأيمن. تعديل أول تعبئة موضوع يحدث كل شكل يستخدمها. هنا، فقط المستطيل الأيسر يصبح أخضر.
 
-على شكل موجود، يمكن للون ملء محلي أو لون أو عرض خط محلي أن يتجاوز جزءًا من نمط الموضوع. إذا لم يُظهر تغيير فهرس النمط أي تأثير مرئي، افحص [التنسيق المباشر](/slides/ar/python-net/shape-formatting/) للشكل.
+على شكل موجود، يمكن للون تعبئة محلي أو لون خط أو عرض خط محلي أن يتجاوز ذلك الجزء من نمط الموضوع. إذا لم ينتج عن تغيير فهرس النمط أي تأثير مرئي، تحقق من [direct formatting](/slides/ar/python-net/shape-formatting/) الخاص بالشكل.
 
-## **تحديد ما إذا كان ملء صلب فعّال يستخدم لون موضوع**
+## **تحديد ما إذا كانت تعبئة صلبة فعّالة تستخدم لون موضوع**
 
-يمكن تخزين ملء إما مباشرة على كائن أو موروث من فقرة، تخطيط، ماستر، نمط موضوع، أو مستوى تنسيق آخر. استدعِ [FillFormat.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/fillformat/get_effective/) لحل تلك الشجرة إلى كائن [IFillFormatEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/) غير قابل للتغيير. أولاً افحص [IFillFormatEffectiveData.fill_type](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/fill_type/). فقط عندما تكون `FillType.SOLID` ينبغي قراءة خصائص الملء الصلب.
+يمكن أن تُخزن التعبئة مباشرةً على كائن أو موروثة من فقرة، تخطيط، ماستر، نمط موضوع، أو مستوى تنسيق آخر. استدعِ [FillFormat.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/fillformat/get_effective/) لحل تلك الهرمية إلى [IFillFormatEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/) غير قابل للتغيير. ابدأ بفحص [IFillFormatEffectiveData.fill_type](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/fill_type/). فقط عندما يكون `FillType.SOLID` يجب قراءة خصائص التعبئة الصلبة.
 
-للملء الصلب، تُعيد [IFillFormatEffectiveData.solid_fill_color](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/solid_fill_color/) قيمة RGB النهائية بعد تطبيق الوراثة، والبحث في الموضوع، وتحويلات اللون. تُعيد [IFillFormatEffectiveData.solid_fill_scheme_color](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/solid_fill_scheme_color/) الفتحة المنطقية من [SchemeColor](https://reference.aspose.com/slides/python-net/aspose.slides/schemecolor/)؛ مثل `TEXT1` أو `ACCENT6`. قيمة `SchemeColor.NOT_DEFINED` تعني أن الملء الصلب الفعّال ليس مستندًا إلى لون مخطط. في سير عمل يكون فيه الملء إما لون موضوع أو لون RGB مباشر، تُحدّد هذه القيمة ملء RGB مباشر.
+للتعبئة الصلبة، يرجع [IFillFormatEffectiveData.solid_fill_color](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/solid_fill_color/) القيمة النهائية RGB بعد الميراث، البحث في الموضوع، وتطبيق تحويلات اللون. يرجع [IFillFormatEffectiveData.solid_fill_scheme_color](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/solid_fill_scheme_color/) الخانة المنطقية [SchemeColor](https://reference.aspose.com/slides/python-net/aspose.slides/schemecolor/) المقابلة، مثل `TEXT1` أو `ACCENT6`. قيمة `SchemeColor.NOT_DEFINED` تعني أن التعبئة الصلبة الفعّالة ليست مبنية على لون مخطط. في سير عمل حيث تكون التعبئات إما ألوان موضوع أو ألوان RGB مباشرة، تُحدد هذه القيمة تعبئة RGB مباشرة.
 
-لا تستخدم قيمة [ColorFormat.scheme_color](https://reference.aspose.com/slides/python-net/aspose.slides/colorformat/scheme_color/) المحلية وحدها لتصنيف ملء. على سبيل المثال، قد لا يحتوي جزء نص على لون مخطط معرف محليًا، لذا تكون قيمته المحلية `NOT_DEFINED`، في حين أن ملءه الفعّال قد يرث لون موضوع ويُحل إلى `TEXT1` أو `ACCENT6`. بالمقابل، تُخبرك `solid_fill_scheme_color` أي فتحة موضوع منطقية أنتجت اللون الفعّال، لكنها لا تُخبرك ما إذا كانت تلك الفتحة جاءت من الكائن، الفقرة، التخطيط، الماستر، أو مستوى آخر من شجرة التنسيق.
+لا تستخدم قيمة [ColorFormat.scheme_color](https://reference.aspose.com/slides/python-net/aspose.slides/colorformat/scheme_color/) المحلية وحدها لتصنيف تعبئة. على سبيل المثال، قد لا يحتوي جزء نص على لون مخطط معرف محليًا، لذا تكون قيمته المحلية `NOT_DEFINED`، بينما تعبئته الفعّالة تورث لون موضوع وتُحل إلى `TEXT1` أو `ACCENT6`. بالمقابل، يُظهر `solid_fill_scheme_color` أي خانة موضوع منطقية أنتجت اللون الفعّال، لكنه لا يُظهر ما إذا كانت تلك الخانة جاءت من الكائن، الفقرة، التخطيط، الماستر، أو مستوى آخر.
 
-المثال التالي يحمل عرضًا تقديميًا، يدقق كل ملء شكل وملء جزء نص، يطبع كل قيمة RGB نهائية واللون المخططي المرتبط، ويُعلّم الملء الصلب الذي لن يتتبع تغييرات ألوان الموضوع:
+المثال التالي يحمل عرضًا، يراجع تعبئات الأشكال وتعبئات أجزاء النص، يطبع كل قيمة RGB نهائية والخطة المرتبطة، ويُعلِّم التعبئات الصلبة التي لن تتبع تغييرات ألوان الموضوع:
 
 ```python
 import aspose.slides as slides
@@ -534,15 +579,15 @@ with slides.Presentation("input.pptx") as presentation:
                         audit_fill(portion_name, portion.portion_format.fill_format)
 ```
 
-يوفر الفرع `NOT_DEFINED` قائمة تدقيق للملء الصلب الذي لن يستجيب لتغييرات فتحات ألوان الموضوع. راجع تلك الكائنات عندما يجب أن يتبع العرض التقديمي لوحة ألوان علامة تجارية جديدة. لا يزال قيمة RGB المُبلغ عنها تُظهر المظهر الحالي، بينما تفسّر قيمة المخطط ما إذا كان ذلك المظهر مرتبطًا بالموضوع.
+فرع `NOT_DEFINED` يقدم قائمة مراجعة للتعبئات الصلبة التي لن تستجيب لتغييرات خانات ألوان الموضوع. راجع هذه الكائنات عندما يجب على العرض اتباع لوحة علامة تجارية جديدة. لا تزال قيمة RGB المعروضة تُظهر المظهر الحالي، بينما تشرح قيمة المخطط ما إذا كان هذا المظهر مرتبطًا بالموضوع.
 
-كائنات الصيغة الفعّالة هي لقطات. بعد تغيير موضوع العرض، أو تجاوز موضوع، أو أي تنسيق موروث، استدعِ `get_effective` مرة أخرى واقرأ كائن `IFillFormatEffectiveData` جديد قبل مقارنة أو الإبلاغ عن الألوان.
+كائنات التنسيق الفعّالة هي لقطات. بعد تغيير موضوع العرض، أو تجاوز موضوع، أو أي تنسيق موروث، استدعِ `get_effective` مرة أخرى واقرأ كائن `IFillFormatEffectiveData` جديد قبل المقارنة أو الإبلاغ عن الألوان.
 
 ## **قراءة قيم الموضوع الفعّالة**
 
-تخبرك كائنات الموضوع الخام بما هو مُعرّف على مستوى معين. تخبرك القيم الفعّالة بما يستخدمه شريحة أو شكل فعليًا بعد حل الوراثة والتجاوزات المحلية. للشريحة، استدعِ [BaseOverrideThemeManager.create_theme_effective](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/create_theme_effective/). للخلفية، استخدم [Background.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/background/get_effective/)، وللملء استخدم [FillFormat.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/fillformat/get_effective/).
+الكائنات الموضوعية الخام تُظهر ما تم تعريفه على مستوى معين. القيم الفعّالة تُظهر ما تستخدمه الشريحة أو الشكل فعليًا بعد حل الميراث والتجاوزات المحلية. لشفرة، استدعِ [BaseOverrideThemeManager.create_theme_effective](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/create_theme_effective/). للخلفية، استخدم [Background.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/background/get_effective/)، وللتعبئة، استخدم [FillFormat.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/fillformat/get_effective/).
 
-المثال التالي يقرأ الموضوع الفعّال، الخلفية، والملء الأول للشكل من شريحة:
+المثال التالي يقرأ الموضوع الفعّال، الخلفية، وتعبئة الشكل الأول من شريحة:
 
 ```python
 import aspose.slides as slides
@@ -564,22 +609,22 @@ with slides.Presentation("input.pptx") as presentation:
             print(f"First shape effective fill color: {effective_fill.solid_fill_color}")
 ```
 
-استخدم البيانات الفعّالة لتشخيصات التصيير، التحقق، والمقارنات. إذا فحصت فقط [Presentation.master_theme](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/master_theme/)، قد تفوتك تجاوزات ماستر، تخطيط، شريحة، أو شكل تغير المظهر النهائي.
+استخدم البيانات الفعّالة للتشخيص، التحقق، والمقارنات. إذا فحصت فقط [Presentation.master_theme](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/master_theme/)، قد تفوتك تجاوزات ماستر، تخطيط، شريحة، أو شكل تُغيّر المظهر النهائي.
 
 ## **الأسئلة المتكررة**
 
-**هل يؤثر تطبيق موضوع خارجي على كل شريحة في العرض التقديمي؟**
+**هل تطبيق موضوع خارجي يؤثر على كل شريحة في العرض؟**
 
-لا. طريقة [MasterSlide.apply_external_theme_to_depending_slides](https://reference.aspose.com/slides/python-net/aspose.slides/masterslide/apply_external_theme_to_depending_slides/) تعيد تعيين الشرائح التي تعتمد فقط على الماستر المحدد. الشرائح التي تستخدم ماسترات أخرى تحتفظ بمواضيعها الحالية.
+لا. [MasterSlide.apply_external_theme_to_depending_slides](https://reference.aspose.com/slides/python-net/aspose.slides/masterslide/apply_external_theme_to_depending_slides/) يعيد تعيين فقط الشرائح التي تعتمد على الماستر المختار. الشرائح التي تستخدم ماسترات أخرى تحتفظ بموضوعاتها الحالية.
 
 **هل يمكنني تطبيق موضوع على شريحة واحدة دون تغيير الماستر؟**
 
-نعم. استخدم [SlideThemeManager](https://reference.aspose.com/slides/python-net/aspose.slides.theme/slidethememanager/) الخاص بالشريحة وابدأ تهيئة موضوع التجاوز الخاص بها. يبقى التغيير محليًا لتلك الشريحة؛ تستمر الشرائح الأخرى في وراثة مواضيعها الحالية.
+نعم. استخدم [SlideThemeManager](https://reference.aspose.com/slides/python-net/aspose.slides.theme/slidethememanager/) للشريحة وابدأ موضوع التجاوز الخاص بها. التغيير يبقى محليًا لتلك الشريحة؛ الشرائح الأخرى تستمر في وراثة موضوعاتها الحالية.
 
-**ما هي الطريقة الأكثر أمانًا لحمل موضوع من عرض إلى آخر؟**
+**ما هي الطريقة الأكثر أمانًا لنقل موضوع من عرض إلى آخر؟**
 
-عند نقل شريحة مع الحفاظ على مظهرها الأصلي، انسخ ماستر المصدر إلى الوجهة ثم انسخ الشريحة مع ذلك الماستر باستخدام [MasterSlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/masterslidecollection/add_clone/) و[SlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/slidecollection/add_clone/). سيحافظ ذلك على ماستر، تخطيطات، وموضوع معًا.
+عند نقل شريحة والحفاظ على مظهرها الأصلي، انسخ ماستر المصدر إلى الوجهة باستخدام [MasterSlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/masterslidecollection/add_clone/) ثم انسخ الشريحة باستخدام [SlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/slidecollection/add_clone/). هذا يحافظ على الماستر، التخطيطات، والموضوع معًا.
 
-**كيف يمكنني رؤية القيم الفعّالة بعد الوراثة والتجاوزات؟**
+**كيف يمكنني رؤية القيم الفعّالة بعد الميراث والتجاوزات؟**
 
-استخدم [BaseOverrideThemeManager.create_theme_effective](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/create_theme_effective/) لموضوع شريحة أو تخطيط، واستخدم الأساليب المقابلة للبيانات الفعّالة لكائنات الصيغة مثل [Background.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/background/get_effective/) و[FillFormat.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/fillformat/get_effective/). تُعيد هذه الواجهات القيم المحلولة بعد تطبيق الوراثة والتجاوزات.
+استخدم [BaseOverrideThemeManager.create_theme_effective](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/create_theme_effective/) لموضوع شريحة أو تخطيط والطرق المقابلة للبيانات الفعّالة لكائنات التنسيق مثل [Background.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/background/get_effective/) و[FillFormat.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/fillformat/get_effective/). تُعيد هذه الـ API القيم المحلولة بعد تطبيق الميراث والتجاوزات.

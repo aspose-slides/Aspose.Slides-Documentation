@@ -1,6 +1,6 @@
 ---
-title: "إضافة معادلات رياضية إلى عروض PowerPoint التقديمية في JavaScript"
-linktitle: "معادلات الرياضيات في PowerPoint"
+title: إضافة معادلات رياضية إلى عروض PowerPoint التقديمية في JavaScript
+linktitle: معادلات رياضية PowerPoint
 type: docs
 weight: 80
 url: /ar/nodejs-java/powerpoint-math-equations/
@@ -18,35 +18,35 @@ keywords:
 - Node.js
 - JavaScript
 - Aspose.Slides
-description: "إدراج وتحرير المعادلات الرياضية في ملفات PowerPoint PPT و PPTX باستخدام Aspose.Slides للـ Node.js عبر Java، مع دعم OMML، التحكم في التنسيق، وعينات شفرة JavaScript واضحة."
+description: "إدراج وتحرير معادلات رياضية في PowerPoint PPT و PPTX باستخدام Aspose.Slides لـ Node.js عبر Java، مع دعم OMML، أدوات تنسيق، وأمثلة شفرة JavaScript واضحة."
 ---
 ## **نظرة عامة**
 
-يخزن PowerPoint المعادلات بصيغة Office Math Markup Language (OMML). باستخدام Aspose.Slides for Node.js via Java، يمكنك إنشاء نفس نوع محتوى الرياضيات برمجياً: الكسور، الجذورات، الدوال، الحدود، المشغلات متعددة الحدود، المصفوفات، الصفيفات، وكتل الرياضيات المنسقة.
+يخزن PowerPoint المعادلات كـ Office Math Markup Language (OMML). باستخدام Aspose.Slides لـ Node.js عبر Java، يمكنك إنشاء نفس نوع محتوى الرياضيات برمجياً: الكسور، الجذور، الدوال، الحدود، المشغلات متعددة الحدود، المصفوفات، المصفوفات، والكتل الرياضية المنسقة.
 
-في PowerPoint، يضيف المستخدمون المعادلات عادةً من **Insert > Equation**:
+في PowerPoint، يضيف المستخدمون المعادلات عادةً من **إدراج > معادلة**:
 
-![PowerPoint Insert tab with the Equation command selected](powerpoint-math-equations_1.png)
+![علامة تبويب إدراج في PowerPoint مع أمر معادلة محدد](powerpoint-math-equations_1.png)
 
 النتيجة هي نص رياضي قابل للتحرير على الشريحة:
 
-![A PowerPoint slide containing an editable math equation](powerpoint-math-equations_2.png)
+![شريحة PowerPoint تحتوي على معادلة رياضية قابلة للتحرير](powerpoint-math-equations_2.png)
 
-يبني Aspose.Slides ذلك النص الرياضي عبر ثلاثة كائنات رئيسية:
+يبني Aspose.Slides هذا النص الرياضي من خلال ثلاثة كائنات رئيسية:
 
-- شكل رياضي، يتم إنشاؤه باستخدام [addMathShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addMathShape)، وهو الشكل الذي يحتوي على المعادلة.
+- شكل رياضي، يتم إنشاؤه باستخدام [addMathShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addMathShape)، هو الشكل الذي يحتوي على المعادلة.
 - [MathPortion](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathportion/) يخزن محتوى الرياضيات داخل إطار نص الشكل.
-- [MathParagraph](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathparagraph/) يحتوي على عنصر أو أكثر من [MathBlock](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathblock/).
+- [MathParagraph](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathparagraph/) يحتوي على كائن أو أكثر من [MathBlock](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathblock/).
 
-معظم الأمثلة أدناه تستخدم [MathematicalText](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathematicaltext/) والطرق السلسة من [MathElementBase](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/) لتقليل طول الكود وجعله مقروءًا.
+تستخدم معظم الأمثلة أدناه [MathematicalText](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathematicaltext/) والطرق المتسلسلة من [MathElementBase](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/) لتقليل طول الكود وجعله مقروءاً.
 
 للحالات التي تتطلب تصدير MathML، راجع [Export Math Equations from Presentations in Node.js via Java](/slides/ar/nodejs-java/exporting-math-equations/).
 
 ## **إنشاء معادلة**
 
-يستخدم هذا المثال [addMathShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addMathShape) لإنشاء شكل رياضي ويضيف نظرية فيثاغورس:
+هذا المثال يستخدم [addMathShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addMathShape) لإنشاء شكل رياضي ويضيف مبدأ فيثاغورس:
 
-![The equation c squared equals a squared plus b squared](powerpoint-math-equations_3.png)
+![المعادلة c² = a² + b²](powerpoint-math-equations_3.png)
 
 ```javascript
 var aspose = aspose || {};
@@ -76,12 +76,12 @@ try {
 ```
 
 {{% alert color="info" title="Note" %}}
-[addMathShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addMathShape) ينشئ شكلًا يحتوي مسبقًا على فقرة رياضية. احصل على أول [MathPortion](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathportion/)، استدعي [getMathParagraph](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathportion/#getMathParagraph)، ثم أضف كتلًا أو عناصر رياضية إليها.
+[addMathShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addMathShape) ينشئ شكلاً يحتوي بالفعل على فقرة رياضية. احصل على أول [MathPortion](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathportion/)، استدعِ [getMathParagraph](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathportion/#getMathParagraph)، وأضف كتل رياضية أو عناصر رياضية إليها.
 {{% /alert %}}
 
 ### **دمج كتل الرياضيات**
 
-عند بناء أجزاء المعادلة بشكل مستقل ككائنات [MathBlock](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathblock/)، استخدم [joinBlock](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathblock/#joinBlock) لدمجها. يبني المثال `c² =` في الكتلة اليسرى و`a² + b²` في الكتلة اليمنى. [setSuperscript](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#setSuperscript) ينشئ أسطرًا رياضية قابلة للتحرير لجميع القوى الثلاث.
+عند بناء أجزاء من معادلة بشكل مستقل ككائنات [MathBlock](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathblock/)، استخدم [joinBlock](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathblock/#joinBlock) لدمجها. يبني المثال `c² =` في الكتلة اليسرى و `a² + b²` في الكتلة اليمنى. [setSuperscript](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#setSuperscript) ينشئ أسطر عليا قابلة للتحرير لجميع القويات الثلاث.
 
 ```javascript
 const slides = require("aspose.slides.via.java");
@@ -112,15 +112,15 @@ try {
 }
 ```
 
-[joinBlock](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathblock/#joinBlock) يُعيد `leftBlock` نفسه، الآن يحتوي على الجزأين بترتيبهما، ويترك `rightBlock` فارغًا. أضف الكتلة المدمجة إلى [MathParagraph](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathparagraph/) مرة واحدة فقط. بعد إعادة فتح `equation.pptx`، تحتوي الفقرة على كتلة واحدة تمثل `c² = a² + b²`، مع الحفاظ على جميع القوى الثلاث كأسطر رياضية.
+[joinBlock](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathblock/#joinBlock) يُعيد `leftBlock` نفسه، الآن يحتوي على الجزأين بالترتيب، ويترك `rightBlock` فارغاً. أضف الكتلة المدمجة إلى [MathParagraph](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathparagraph/) مرة واحدة فقط. بعد إعادة فتح `equation.pptx`، تحتوي الفقرة على كتلة واحدة تمثل `c² = a² + b²`، مع الحفاظ على الأسطر العليا الثلاثة كعناصر رياضية.
 
-استدعاء [add](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathblock/#add) كـ `leftBlock.add(rightBlock)` يحاول أن يضمّ كتلًا داخل بعضها مباشرةً ويسبب الخطأ `InvalidOperationException`.
+استدعاء [add](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathblock/#add) كـ `leftBlock.add(rightBlock)` يحاول إدراج كتلة داخل أخرى مباشرةً ويسبب رمي `InvalidOperationException`.
 
 ## **إضافة كسور**
 
-استخدم [divide](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#divide) لإنشاء كسر. يمكنك اختيار نمط كسر باستخدام [MathFractionTypes](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathfractiontypes/).
+استخدم [divide](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#divide) لإنشاء كسر. يمكنك اختيار نمط للكسر باستخدام [MathFractionTypes](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathfractiontypes/).
 
-![A skewed math fraction showing one divided by x](powerpoint-math-equations_4.png)
+![كسر رياضي مائل يُظهر واحد مقسومًا على x](powerpoint-math-equations_4.png)
 
 ```javascript
 var aspose = aspose || {};
@@ -156,9 +156,9 @@ let stackedFraction = new aspose.slides.MathematicalText("x + 1").divide("y - 1"
 
 ## **إضافة جذور**
 
-استخدم [radical](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#radical) لإنشاء جذر تربيعي، جذر مكعب، أو جذر آخر. العنصر الحالي يصبح القاعدة، والحجة تصبح الدرجة.
+استخدم [radical](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#radical) لإنشاء جذر تربيعي أو تكعيبي أو أي جذر آخر. يصبح العنصر الحالي هو القاعدة، وتصبح الوسيطة هي الدرجة.
 
-![An n-th root radical expression with x under the radical sign](powerpoint-math-equations_5.png)
+![تعبير جذري من الدرجة n مع x تحت علامة الجذر](powerpoint-math-equations_5.png)
 
 ```javascript
 var aspose = aspose || {};
@@ -183,11 +183,11 @@ try {
 }
 ```
 
-### **إظهار أو إخفاء درجة الجذر التربيعي**
+### **عرض أو إخفاء درجة الجذر التربيعي**
 
-يمكن للجذر التربيعي إظهار 2 صريحة أو استخدام الصيغة التقليدية √x. تتحكم طريقة [setHideDegree](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathradical/#setHideDegree) في [MathRadical](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathradical/) في الشكل الظاهر. كلا الشكلين يحتفظان بالدرجة 2 والجدير x في المعادلة القابلة للتحرير.
+يمكن للجذر التربيعي إظهار الرقم 2 صراحةً أو استخدام الصيغة التقليدية √x. طريقة [setHideDegree](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathradical/#setHideDegree) في [MathRadical](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathradical/) تتحكم في أي صيغة تُظهر. كلا الصيغتين تحتفظان بالدرجة 2 والمتجر x في المعادلة القابلة للتحرير.
 
-![The same square root with the degree visible on the left and hidden on the right](square-root-degree.png)
+![نفس الجذر التربيعي مع الدرجة مرئية على اليسار ومخفية على اليمين](square-root-degree.png)
 
 يحفظ المثال الجذر التربيعي نفسه مرتين. في `visible-degree.pptx` تكون الدرجة مرئية. في `hidden-degree.pptx` تكون مخفية.
 
@@ -217,9 +217,9 @@ try {
 
 ## **إضافة دوال وحدود**
 
-استخدم [asArgumentOfFunction](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#asArgumentOfFunction) أو [function](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#function) للدوال مثل `sin(x)`، `log(x)`، أو أسماء دوال مخصصة. للحدود، ضع `lim` في [MathLimit](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathlimit/) أو استخدم [setLowerLimit](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#setLowerLimit).
+استخدم [asArgumentOfFunction](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#asArgumentOfFunction) أو [function](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#function) للدوال مثل `sin(x)`, `log(x)`, أو أسماء دوال مخصصة. للحدود، ضع `lim` في [MathLimit](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathlimit/) أو استخدم [setLowerLimit](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#setLowerLimit).
 
-![The limit of x as x approaches infinity](powerpoint-math-equations_8.png)
+![حد x عندما يقترب x من اللانهاية](powerpoint-math-equations_8.png)
 
 ```javascript
 var aspose = aspose || {};
@@ -245,7 +245,7 @@ try {
 }
 ```
 
-لإنشاء اسم دالة مخصص، اجعل اسم الدالة هو العنصر الحالي واستدعي [function](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#function) مع حجته:
+لإنشاء اسم دالة مخصص، اجعل اسم الدالة هو العنصر الحالي واستدعِ [function](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#function) مع وسيطتها:
 
 ```javascript
 var aspose = aspose || {};
@@ -256,9 +256,9 @@ let customFunction = new aspose.slides.MathematicalText("f").function("x + 1");
 
 ## **إضافة مشغلات متعددة الحدود وتكاملات**
 
-استخدم [nary](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#nary) للجمعيات، الاتحاد، التقاطع، وغيرها من المشغلات الكبيرة. استخدم [integral](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#integral) للتكاملات. تسمح الطريقتان بتحديد الحدود السفلية والعلوية.
+استخدم [nary](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#nary) للجمعيات، الاتحادات، التقاطعات، وغيرها من المشغلات الكبيرة. استخدم [integral](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#integral) للتكاملات. كلتا الطريقتين تسمحان بتحديد الحدود السفلية والعليا.
 
-![A summation with lower and upper limits](powerpoint-math-equations_7.png)
+![جمع مع حدود سفلية وعليا](powerpoint-math-equations_7.png)
 
 ```javascript
 var aspose = aspose || {};
@@ -286,7 +286,7 @@ try {
 }
 ```
 
-المشغلات متعددة الحدود مخصصة للمشغلات الكبيرة مع حدود اختيارية. المشغلات البسيطة مثل `+`، `-`، و`=` تُضاف عادةً كـ [MathematicalText](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathematicaltext/) وتُدمج في التعبير.
+المشغلات المتعددة الحدود مخصصة للمشغلات الكبيرة مع حدود اختيارية. المشغلات البسيطة مثل `+`, `-`, `=` عادةً ما تُضاف كـ [MathematicalText](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathematicaltext/) وتُدمج في التعبير.
 
 لإنشاء تكامل، استخدم [integral](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#integral):
 
@@ -300,9 +300,9 @@ let integral = integralBase.integral(aspose.slides.MathIntegralTypes.Simple, "0"
 
 ## **إنشاء مشغل مركب**
 
-لإستخدام `==` كمشغل واحد بين معاملين، استدعِ [toBox](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#toBox) على [MathematicalText](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathematicaltext/) الذي يحتوي على علامتي اليساوي. على [MathBox](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathbox/) الناتج، استدعِ [setOperatorEmulator](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathbox/#setOperatorEmulator) بقيمة `true` ليعمل التجميع كمشغل رياضي. القيمة الافتراضية هي `false`.
+لإستخدام `==` كمشغل واحد بين معاملين، استدعِ [toBox](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#toBox) على [MathematicalText](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathematicaltext/) التي تحتوي على علامتي التساوي. على [MathBox](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathbox/) الناتج، استدعِ [setOperatorEmulator](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathbox/#setOperatorEmulator) بقيمة `true` لتعامل المجموعة كمشغل رياضي. القيمة الافتراضية هي `false`.
 
-[setNoBreak](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathbox/#setNoBreak) يتحكم في فواصل الأسطر داخل الصندوق. يحدد المثال هذا الخيار صراحةً إلى قيمته الافتراضية `true` لإبقاء علامتي اليساوي معًا. لا يزال بوسع باقي المعادلة الالتفاف.
+[setNoBreak](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathbox/#setNoBreak) يتحكم في كسر السطر داخل الصندوق. يحدد المثال هذه الخاصية صراحةً إلى قيمتها الافتراضية `true` لإبقاء علامتي التساوي معاً. يمكن للمعادلة المتبقية الالتفاف.
 
 ```javascript
 var aspose = aspose || {};
@@ -330,9 +330,9 @@ try {
 
 ## **إضافة مصفوفات**
 
-استخدم [MathMatrix](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathmatrix/) للصفوف والأعمدة. لا تتضمن المصفوفات أقواسًا بشكل افتراضي، لذا احْطِ المصفوفة بأقواس أو أُقواس أو أقواس معقوفة حسب الحاجة.
+استخدم [MathMatrix](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathmatrix/) للصفوف والأعمدة. لا تتضمن المصفوفات أقواسًا بشكل افتراضي، لذا أدرج المصفوفة عندما تحتاج إلى أقواس أو أقواس مربعة أو أقواس معقوفة.
 
-![A two-row math matrix with one empty cell](powerpoint-math-equations_10.png)
+![مصفوفة رياضية ذات صفين مع خلية فارغة واحدة](powerpoint-math-equations_10.png)
 
 ```javascript
 var aspose = aspose || {};
@@ -361,11 +361,11 @@ try {
 }
 ```
 
-### **إظهار أو إخفاء العناصر النائبة في خلايا المصفوفة الفارغة**
+### **عرض أو إخفاء العناصر النائبة في خلايا المصفوفة الفارغة**
 
-افتراضيًا، [MathMatrix.getHidePlaceholders](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathmatrix/#getHidePlaceholders) تُعيد `false`. يعرض PowerPoint مربعًا منقطًا في كل خلية فارغة أثناء التحرير. استدعِ [setHidePlaceholders](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathmatrix/#setHidePlaceholders) بـ `true` لإخفاء تلك المربعات.
+بشكل افتراضي، تُعيد [MathMatrix.getHidePlaceholders](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathmatrix/#getHidePlaceholders) القيمة `false`. يُظهر PowerPoint صندوقًا منقطًا في كل خلية فارغة أثناء التحرير. استدعِ [setHidePlaceholders](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathmatrix/#setHidePlaceholders) مع `true` لإخفاء تلك الصناديق.
 
-المثال التالي يضع مصفوفتين 2×2 جنبًا إلى جنب. كل منهما يحتوي على `a` و`b` على القطر، وتُترك الخلايا الأخرى `null`.
+المثال التالي يضع مصفوفتين 2×2 بجانب بعضهما. كل منهما يحتوي على `a` و `b` على القطر. الخليتان الأخريان يبقيان `null`.
 
 ```javascript
 const slides = require("aspose.slides.via.java");
@@ -391,21 +391,21 @@ try {
 }
 ```
 
-افتح `matrix-placeholders.pptx` في عرض Normal في PowerPoint. انقر داخل أي معادلة لتحريرها، ثم انقر على مساحة فارغة في الشريحة لمقارنة المصفوفتين.
+افتح `matrix-placeholders.pptx` في عرض Normal في PowerPoint. انقر داخل إحدى المعادلات لتحريرها، ثم انقر على مساحة فارغة على الشريحة لمقارنة المصفوفتين.
 
 | `setHidePlaceholders(false)` | `setHidePlaceholders(true)` |
 |:---:|:---:|
-| ![PowerPoint shows dotted boxes in the two empty cells.](matrix-placeholders-visible.png) | ![PowerPoint shows only the diagonal entries, a and b.](matrix-placeholders-hidden.png) |
+| ![PowerPoint يُظهر صناديق منقطة في الخليتين الفارغتين.](matrix-placeholders-visible.png) | ![PowerPoint يُظهر القيم القطرية فقط، a و b.](matrix-placeholders-hidden.png) |
 
-إخفاء العناصر النائبة يحافظ على كل صف وعمود دون تغيير. تظل المصفوفتان 2×2، وتبقى الخلايا الفارغة `null` دون أن تُصبح صفرًا. المربعات المنقطة هي إرشادات تحرير في PowerPoint.
+إخفاء العناصر النائبة يحافظ على كل صف وعمود دون تعديل. كلا المصفوفتين يبقيان 2×2، وتبقى الخلايا الفارغة `null` دون الحصول على قيمة صفرية. الصناديق المنقطة هي إرشادات تحرير في PowerPoint.
 
 ### **تحرير مصفوفة موجودة**
 
-افترض أن درس الجبر الخطي يبدأ بمصفوفة المعاملات في `matrix.pptx`، التي حفظها المثال السابق. للتمرين التالي، احفظ المعادلة الأولى، استبدل الثانية بمعادلتين جديدتين، وعدّل مجموعة المتغيّرات. افتح المصفوفة الموجودة عبر [MathMatrix](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathmatrix/) للحفاظ على المعاملات التي لا تزال صالحة.
+افترض أن درس الجبر الخطي يبدأ بمصفوفة المعاملات في `matrix.pptx`، التي حفظها المثال السابق. للتمرين التالي، احتفظ بالمعادلة الأولى، استبدل الثانية بمعادلتين جديدتين، وعدّل مجموعة المتغيرات. افتح المصفوفة الحالية عبر [MathMatrix](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathmatrix/) للاحتفاظ بالمعاملات التي لا تزال صالحة.
 
-![Original two-row coefficient matrix with entries 1, x, and an empty cell in the first row and x, 2, and y in the second](matrix-before-edit.png)
+![المصفوفة الأصلية ذات الصفين مع القيم 1، x، وخلية فارغة في الصف الأول؛ و x، 2، y في الصف الثاني](matrix-before-edit.png)
 
-تبدأ مؤشرات الصفوف والأعمدة من الصفر وتشير إلى المصفوفة كما هي عند كل استدعاء. إدراج صف قبل الفهرس 1 ينقل الصف الأصلي الثاني إلى الفهرس 2. الإدراج بعد الفهرس 2 يضيف صفًا. حذف الصف 2 يزيل المعادلة الأصلية الثانية ويحرك الصف المضاف لأعلى موضعًا واحدًا. الأعمدة تتحرك بنفس الطريقة.
+تبدأ الفهارس للصفوف والأعمدة من الصفر وتشير إلى المصفوفة كما هي في كل استدعاء. إدراج صف قبل الفهرس 1 ينقل الصف الأصلي الثاني إلى الفهرس 2. الإدراج بعد الفهرس 2 يضيف صفًا. حذف الصف 2 يزيل المعادلة الأصلية الثانية وينقل الصف المضاف لأعلى. الأعمدة تتحرك بنفس الطريقة.
 
 ```javascript
 const slides = require("aspose.slides.via.java");
@@ -424,7 +424,7 @@ try {
     matrix.insertColumnAfter(3);
     matrix.deleteColumn(3);
 
-    // الخلايا الجديدة تكون في البداية null. اضبط المعاملات غير الصفرية أولاً.
+    // الخلايا الجديدة في البداية null. عيّن المعاملات غير الصفرية أولاً.
     matrix.set_Item(1, 0, new slides.MathematicalText("12"));
     matrix.set_Item(1, 1, new slides.MathematicalText("1"));
     matrix.set_Item(2, 2, new slides.MathematicalText("10"));
@@ -446,13 +446,13 @@ try {
 }
 ```
 
-[setColumnAlignment](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathmatrix/#setColumnAlignment) يطابق العمود الأول إلى اليسار. [setColumnsAlignment](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathmatrix/#setColumnsAlignment) يطابق ثلاثة أعمدة متتالية إلى اليمين، بدءًا من الفهرس 1. في `updated-matrix.pptx`، تحتوي المصفوفة على ثلاث معادلات وأربعة متغيّرات. تظهر معاملات الصف الأول الأصلية `1` و`x` الآن في العمودين الأول والثالث.
+[setColumnAlignment](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathmatrix/#setColumnAlignment) يضبط محاذاة العمود الأول إلى اليسار. [setColumnsAlignment](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathmatrix/#setColumnsAlignment) يضبط محاذاة ثلاثة أعمدة متتالية إلى اليمين، بدءًا من الفهرس 1. في `updated-matrix.pptx`، تحتوي المصفوفة على ثلاثة معادلات وأربعة متغيرات. تظهر معاملات الصف الأول الأصلية `1` و `x` الآن في العمودين الأول والثالث.
 
-![Updated three-row matrix showing the rows 1, 0, x, 0; 12, 1, 0, 0; and 0, 0, 10, 1](matrix-after-edit.png)
+![المصفوفة المحدثة ذات الثلاثة صفوف تُظهر الصفوف 1، 0، x، 0؛ 12، 1، 0، 0؛ و 0، 0، 10، 1](matrix-after-edit.png)
 
 ### **تعيين تباعد الصفوف والأعمدة في المصفوفة**
 
-ينشئ المثال مصفوفة 2 × 2 من الكسور بحد أدنى لعرض الأعمدة يبلغ 48 نقطة، وفجوة أعمدة 12 نقطة، وفجوة صفوف 1.5 سطر.
+ينشئ المثال مصفوفة 2 × 2 من الكسور بحد أدنى لعرض العمود يبلغ 48 نقطة، وفجوة عمود 12 نقطة، وفجوة صف 1.5 سطر.
 
 ```javascript
 const slides = require("aspose.slides.via.java");
@@ -485,17 +485,17 @@ try {
 }
 ```
 
-[setMinColumnWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathmatrix/#setMinColumnWidth) يحدد الحد الأدنى لعرض كل عمود بوحدة twip (20 twip = 1 point). [setColumnGap](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathmatrix/#setColumnGap) يضيف مساحة بين الأعمدة المتجاورة. كلاهما يساهم في المسافة من بداية عمود إلى بداية العمود التالي.
+[setMinColumnWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathmatrix/#setMinColumnWidth) يحدد الحد الأدنى لعرض كل عمود بوحدة twips (20 twips = 1 نقطة). [setColumnGap](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathmatrix/#setColumnGap) يضيف مسافة بين الأعمدة المتجاورة. كلاهما يساهم في المسافة من بداية عمود إلى بداية العمود التالي.
 
-[setColumnGapRule](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathmatrix/#setColumnGapRule) و[setRowGapRule](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathmatrix/#setRowGapRule) تحددان قيمة [MathSpacingRules](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathspacingrules/) لكل اتجاه. باستخدام `Exactly` تُقاس القيمتان بـ twip. باستخدام `Multiple` يمثل كل وحدة تُمرَّر إلى `setColumnGap` نصف em، وتمثل كل وحدة تُمرَّر إلى [setRowGap](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathmatrix/#setRowGap) نصف سطر. قواعد الفجوة الأخرى للعمود تتجاهل القيمة الممرَّرة إلى `setColumnGap`.
+[setColumnGapRule](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathmatrix/#setColumnGapRule) و[setRowGapRule](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathmatrix/#setRowGapRule) يحددان قيمة [MathSpacingRules](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathspacingrules/) لكل اتجاه. مع `Exactly` تُقاس قيمتا الفجوة بـ twips. مع `Multiple` كل وحدة تمرّر إلى `setColumnGap` تمثل 0.5 em، وكل وحدة تمرّر إلى [setRowGap](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathmatrix/#setRowGap) تمثل نصف سطر. قواعد التباعد الأخرى للعمود تتجاهل القيمة الممررة إلى `setColumnGap`.
 
-تنطبق هذه الإعدادات داخل المصفوفة. يتحكم تباعد الفقرات في تنسيق النص المحيط. للصفوف داخل مصفوفة معادلات، انظر [Configure Row Spacing](#configure-row-spacing).
+تنطبق هذه الإعدادات داخل المصفوفة. يتحكم تباعد الفقرات في تخطيط النص المحيط. للصفوف داخل مصفوفة المعادلات، راجع [Configure Row Spacing](#configure-row-spacing).
 
-## **إضافة صفيفات معادلات**
+## **إضافة مصفوفات معادلات**
 
-استخدم [toMathArray](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#toMathArray) عندما تحتاج إلى معادلات محاذاة أو صف من التعبيرات العمودية.
+استخدم [toMathArray](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#toMathArray) عندما تحتاج إلى معادلات محاذاة أو مجموعة عمودية من التعبيرات.
 
-![A vertical math array with x above y](powerpoint-math-equations_11.png)
+![مصفوفة رياضية عمودية مع x فوق y](powerpoint-math-equations_11.png)
 
 ```javascript
 var aspose = aspose || {};
@@ -521,11 +521,11 @@ try {
 }
 ```
 
-### **محاذاة صفيف مع العناصر المحيطة**
+### **محاذاة مصفوفة مع العناصر المحيطة**
 
-[setBaseJustification](https://reference.aspose.com/slides/nodejs-java/aspose.slides/matharray/#setBaseJustification) يتحكم في المحاذاة العمودية للصفيف بالنسبة إلى العناصر الرياضية بجانبه. يقارن المثال أدناه بين المحاذاة باستخدام الصف الأول، مركز الصفيف، والصف الأخير.
+[setBaseJustification](https://reference.aspose.com/slides/nodejs-java/aspose.slides/matharray/#setBaseJustification) يتحكم في محاذاة عمودية للمصفوفة بالنسبة للعناصر الرياضية المجاورة لها. يقارن المثال أدناه المحاذاة مع الصف الأول، ومركز المصفوفة، والصف الأخير.
 
-المثال التالي ينشئ ثلاثة صفائف متطابقة، كل منها يحتوي على ثلاثة صفوف والعناصر المجاورة `A=` و`=B`. كل النص الرياضي يستخدم خط Cambria Math بحجم 24 نقطة. يتغير محاذاة الصفيف فقط.
+المثال التالي يُنشئ ثلاث مصفوفات متماثلة، كل واحدة بثلاث صفوف والعناصر المجاورة `A=` و `=B`. يُستخدم خط Cambria Math بحجم 24 نقطة لجميع النصوص الرياضية. يتغير فقط محاذاة المصفوفة.
 
 ```javascript
 const slides = require("aspose.slides.via.java");
@@ -578,17 +578,17 @@ try {
 }
 ```
 
-المقارنة التالية تُظهر العرض المحفوظ في PowerPoint. لاحظ موضع `A=` و`=B` بجانب كل صفيف.
+المقارنة التالية تُظهر العرض المحفوظ في PowerPoint. لاحظ موضع `A=` و `=B` بجانب كل مصفوفة.
 
-![Equation arrays in PowerPoint with Top, Center, and Bottom alignment and identical neighboring elements](equation-array-alignment.png)
+![مصفوفات المعادلات في PowerPoint مع محاذاة أعلى، مركز، وأسفل وتحيطها عناصر متطابقة](equation-array-alignment.png)
 
-### **إعداد تباعد الصفوف**
+### **Configure Row Spacing**
 
-[setRowSpacingRule](https://reference.aspose.com/slides/nodejs-java/aspose.slides/matharray/#setRowSpacingRule) يختار قاعدة التباعد للصفوف داخل الصفيف. [setRowSpacing](https://reference.aspose.com/slides/nodejs-java/aspose.slides/matharray/#setRowSpacing) يحدد قيمة رقمية لقاعدة صريحة ويتم تجاهلها إذا تم اختيار قاعدة مسبقة.
+[setRowSpacingRule](https://reference.aspose.com/slides/nodejs-java/aspose.slides/matharray/#setRowSpacingRule) يحدد قاعدة التباعد للصفوف داخل المصفوفة. [setRowSpacing](https://reference.aspose.com/slides/nodejs-java/aspose.slides/matharray/#setRowSpacing) يُدخل قيمة عددية لقاعدة تباعد صريحة ويُجهَلها القواعد المُحددة مسبقاً.
 
-للتباعد الدقيق، تُقاس القيمة بالنقاط. للتباعد التناسبي، تُقاس بنصف سطر: القيمة `3` في المثال تمثل 1.5 سطر. حدّد الخصيتين معًا عند تحديد قيمة صريحة؛ تعديل القيمة الرقمية وحدها لا يغيّر قاعدة التباعد.
+للتباعد الدقيق تُقاس القيمة بالنقاط. للتباعد النسبي تُقاس بنصف السطر: القيمة `3` في المثال تعني 1.5 سطر. عيّن كلا الخاصيتين عند تحديد قيمة صريحة؛ تغيير القيمة العددية وحدها لا يختار قاعدة التباعد.
 
-يحفظ المثال أدناه خمسة عروض تقديمية بنفس المعادلات، والمحاذاة، وإعدادات الخط. الثلاثة الأولى تستخدم إعدادات مسبقة؛ الأخيران يظهران قيمًا صريحة.
+يحفظ المثال أدناه خمسة عروض تقديمية بنفس المعادلات، والمحاذاة، وإعدادات الخط. الثلاثة الأولى تستخدم إعدادات مسبقة؛ الأخيرة تُظهر قيمًا صريحة.
 
 ```javascript
 const slides = require("aspose.slides.via.java");
@@ -635,13 +635,72 @@ for (let i = 0; i < rules.length; i++) {
 }
 ```
 
-تباعد صفوف الصفيف مستقل عن تباعد الفقرات. يضيف [setSpaceBefore](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/#setSpaceBefore) و[setSpaceAfter](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/#setSpaceAfter) مساحة حول الفقرة المحتواة، وليس بين صفوف الصفيف. بالمثل، [MathParagraph.setJustification](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathparagraph/#setJustification) يضع الفقرة الرياضية بأكملها أفقياً؛ لا يغيّر إعداد المحاذاة العمودية للصفيف.
+تباعد صفوف المصفوفة منفصل عن تباعد الفقرات. [setSpaceBefore](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/#setSpaceBefore) و[setSpaceAfter](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/#setSpaceAfter) يضيفان مساحة حول الفقرة المحتواة، لا بين صفوف المصفوفة. بالمثل، [MathParagraph.setJustification](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathparagraph/#setJustification) يحدد موضع الفقرة الرياضية ككل أفقياً؛ لا يستبدل إعداد المحاذاة العمودية للمصفوفة.
+
+### **Distribute Equation Columns Horizontally**
+
+استخدم [setMaximumDistribution](https://reference.aspose.com/slides/nodejs-java/aspose.slides/matharray/#setMaximumDistribution) لتوسيع مصفوفة المعادلة إلى العرض المتاح داخل حاويها، مثل إطار النص. استخدم [setObjectDistribution](https://reference.aspose.com/slides/nodejs-java/aspose.slides/matharray/#setObjectDistribution) لنشر أعمدة المعادلة إلى حواف المصفوفة نفسها. للمحاذاة العمودية بالنسبة للنص المحيط، استخدم [setBaseJustification](https://reference.aspose.com/slides/nodejs-java/aspose.slides/matharray/#setBaseJustification). للتباعد العمودي بين الصفوف، استخدم [setRowSpacingRule](https://reference.aspose.com/slides/nodejs-java/aspose.slides/matharray/#setRowSpacingRule) و[setRowSpacing](https://reference.aspose.com/slides/nodejs-java/aspose.slides/matharray/#setRowSpacing).
+
+يعرض المثال نفس الثلاث صفوف في أربعة إطارات متساوية الحجم. في `x&=1&y&=2`، يُحاذى أول وثالث `&` علامتي التساوي داخل أعمدتهما الخاصة. الفاصل `&` الأوسط يفرق الأعمدة بحيث يمكن لـ PowerPoint إدخال مساحة بينها. تستخدم جميع المصفوفات الأربعة نفس حجم الخط، وتباعد الصفوف، وتنسيق الفقرة.
+
+```javascript
+const slides = require("aspose.slides.via.java");
+const java = require("java");
+
+function createRow(expression) {
+    const text = new slides.MathematicalText(expression);
+    text.getFormat().setFontHeight(20);
+    return text;
+}
+
+const presentation = new slides.Presentation();
+try {
+    presentation.getSlideSize().setSize(720, 440, slides.SlideSizeScaleType.DoNotScale);
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    const labels = ["Both off", "Maximum only", "Object only", "Both on"];
+    const maximumDistribution = [false, true, false, true];
+    const objectDistribution = [false, false, true, true];
+
+    let y = 5;
+    for (let i = 0; i < labels.length; i++) {
+        const label = shapes.addAutoShape(slides.ShapeType.Rectangle, 5, y, 145, 104);
+        label.getTextFrame().setText(labels[i]);
+        label.getTextFrame().getParagraphs().get_Item(0).getPortions().get_Item(0).getPortionFormat().setFontHeight(17);
+
+        const frame = shapes.addMathShape(155, y, 550, 104);
+        frame.getTextFrame().getTextFrameFormat().setAutofitType(java.newByte(slides.TextAutofitType.None));
+
+        const portion = frame.getTextFrame().getParagraphs().get_Item(0).getPortions().get_Item(0);
+        portion.getMathParagraph().setJustification(slides.MathJustification.LeftJustified);
+
+        const firstRow = createRow("x&=1&y&=2");
+        const secondRow = createRow("a+b+c&=12&z&=u+v");
+        const thirdRow = createRow("k&=0&t&=3");
+        const array = new slides.MathArray(firstRow);
+        array.getArguments().add(secondRow);
+        array.getArguments().add(thirdRow);
+        array.setMaximumDistribution(maximumDistribution[i]);
+        array.setObjectDistribution(objectDistribution[i]);
+
+        portion.getMathParagraph().add(new slides.MathBlock(array));
+        y += 108;
+    }
+    presentation.save("equation-array-distribution.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+في PowerPoint، **Both off** و**Object only** يبدوان متشابهين لأن المصفوفة المدمجة لا تملك عرضًا إضافيًا لتوزيع. مع **Maximum only**، يترك PowerPoint مساحة على كلا الجانبين من محتوى المصفوفة وبين الأعمدة. مع **Both on**، تصل الأعمدة الخارجية إلى حواف العرض المتاح وتُوضع المساحة الزائدة بينها.
+
+![مقارنة في PowerPoint بين أربع إعدادات توزيع، تُظهر أعمدة مدمجة، مساحة حول وبين الأعمدة، وأعمدة موزعة إلى الحواف المتقابلة](equation-array-distribution.png)
 
 ## **إضافة دوال مثلثية**
 
-استخدم [asArgumentOfFunction](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#asArgumentOfFunction) عندما يكون المتغيّر هو العنصر الحالي ويُعرف اسم الدالة.
+استخدم [asArgumentOfFunction](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#asArgumentOfFunction) عندما يكون الوسيط هو العنصر الحالي ويُعرف اسم الدالة.
 
-![The trigonometric function cos applied to 2x](powerpoint-math-equations_6.png)
+![دالة المثلثات cos مطبقة على 2x](powerpoint-math-equations_6.png)
 
 ```javascript
 var aspose = aspose || {};
@@ -666,11 +725,11 @@ try {
 }
 ```
 
-## **إضافة حروف سفلية وعلوية**
+## **إضافة أسفلية وعليا**
 
-استخدم مساعدات الحروف السفلية والعلوية للمؤشرات والأسس. عندما يجب أن تظهر المؤشرات على الجانب الأيسر من القاعدة، استخدم [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#setSubSuperscriptOnTheLeft).
+استخدم المساعدين للكتابة السفلية والعليا للفهارس والقوى. عندما يجب أن تظهر الفهارس على الجانب الأيسر للقاعدة، استخدم [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#setSubSuperscriptOnTheLeft).
 
-![A capital Y with left-side subscript 1 and superscript n](powerpoint-math-equations_9.png)
+![حرف Y كبير مع أسفلية على اليسار 1 وعليا n](powerpoint-math-equations_9.png)
 
 ```javascript
 var aspose = aspose || {};
@@ -695,11 +754,11 @@ try {
 }
 ```
 
-### **محاذاة الحروف السفلية والعلوية اليمنى**
+### **محاذاة الأسفلية والعليا اليمنى**
 
-عند انتماء كلا النوعين إلى نفس القاعدة، استخدم [MathRightSubSuperscriptElement](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathrightsubsuperscriptelement/). تُحدد طريقة [setAlignScripts](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathrightsubsuperscriptelement/#setAlignScripts) موضعهما الأفقي: `false` (الافتراضي) يجعلهما يتبعان شكل القاعدة، بينما `true` يُحاذيهما أفقياً معًا.
+عندما تنتمي كل من الأسطر السفلية والعليا إلى نفس القاعدة، استخدم [MathRightSubSuperscriptElement](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathrightsubsuperscriptelement/). طريقة [setAlignScripts](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathrightsubsuperscriptelement/#setAlignScripts) تتحكم في مواضعها الأفقية: `false` (الإعداد الافتراضي) يجعلها تتبع شكل القاعدة، بينما `true` يضبط الأسطر أفقياً مع بعضها البعض.
 
-يضع هذا المثال نسختين من نفس التعبير القابل للتحرير جنبًا إلى جنب. كلاهما يستخدم الأحرف المائلة الرياضية f (U+1D453)، حرف سفلي 1، حرف علوي 2، وخط Cambria Math بحجم 72 نقطة. تجعل القاعدة المائلة الفرق واضحًا في PowerPoint. ثبّت Cambria Math قبل تشغيل المثال.
+هذا المثال يضع نسختين من نفس التعبير القابل للتحرير جنبًا إلى جنب. كلاهما يستخدم حرف رياضي مائل f (U+1D453)، سطر سفلي 1، سطر علوي 2، وCambria Math بحجم 72 نقطة. القاعدة المائلة تجعل الفرق واضحًا في PowerPoint. ثبّت Cambria Math قبل تشغيل المثال.
 
 ```javascript
 const slides = require("aspose.slides.via.java");
@@ -737,15 +796,15 @@ try {
 }
 ```
 
-![Two editable expressions in PowerPoint with setAlignScripts set to false on the left and true on the right](aligned-scripts.png)
+![تعبيران قابلان للتحرير في PowerPoint مع setAlignScripts = false على اليسار و true على اليمين](aligned-scripts.png)
 
-على اليسار، يبدأ الحرف السفلي أقرب إلى اليسار من العلوي، متبعًا شكل القاعدة. على اليمين، يُحاذى الحرفان أفقياً معًا.
+على اليسار، يبدأ السطر السفلي أقرب إلى اليسار من السطر العلوي، متبعًا شكل القاعدة. على اليمين، يتماشى السطران أفقياً معًا.
 
 ## **إضافة محددات**
 
-استخدم [enclose](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#enclose) لوضع تعبير داخل محددات. يمكنك أيضًا تعيين حرف فاصل لتعبيرات المحدد التي تحتوي على عدة عناصر.
+استخدم [enclose](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#enclose) لتضمين تعبير داخل محددات. يمكنك أيضًا تعيين حرف فاصل لتعبيرات محددات تحتوي على عدة عناصر.
 
-![A delimiter expression containing x, y, and z separated by vertical bars](powerpoint-math-equations_13.png)
+![تعبير محدد يحتوي على x، y، و z مفصولًا بأشرطة عمودية](powerpoint-math-equations_13.png)
 
 ```javascript
 var aspose = aspose || {};
@@ -774,11 +833,9 @@ try {
 }
 ```
 
-### **حجم وتحديد محددات**
+### **حجم ومحاذاة المحددات**
 
-مرّر `true` إلى [setGrowToMatchOperandHeight](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathdelimiter/#setGrowToMatchOperandHeight) لجعل الأقواس تتوسع حول مُعامل طويل، أو `false` لإبقائها بحجمها الطبيعي. استخدم [setDelimiterShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathdelimiter/#setDelimiterShape) مع إحدى قيمتي [MathDelimiterShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathdelimitershape/). `Centered` يوسط الأقواس على محور الرياضيات، الذي يمر عبر وسط علامة المساواة. `Match` يطابقها مع المحتوى المُحاط. كلا الإعدادين يؤثران فقط على المحددات؛ يبقى التعبير الداخلي دون تغيير.
-
-يضع المثال كسرًا في أس سـ`x` بحيث يمتد التعبير أعلى الخط الأساسي أكثر من الأسفل. تستخدم جميع المعادلات الأربع نفس الأقواس وإعدادات الخط.
+مرّر `true` إلى [setGrowToMatchOperandHeight](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathdelimiter/#setGrowToMatchOperandHeight) للسماح للأقواس بالنمو حول عامل طويل، أو مرّر `false` لإبقائها بالحجم الطبيعي. استخدم [setDelimiterShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathdelimiter/#setDelimiterShape) مع أحد قيمتي [MathDelimiterShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathdelimitershape/)؛ `Centered` يوسّط الأقواس على المحور الرياضي (الذي يمر عبر منتصف علامة التساوي)، و`Match` يضبطها لتطابق المحتوى المحاط. كلا الإعدادين يؤثران فقط على المحددات؛ يبقى التعبير الداخلي دون تغيير.
 
 ```javascript
 const slides = require("aspose.slides.via.java");
@@ -808,15 +865,15 @@ try {
 }
 ```
 
-في PowerPoint، قارن الصفوف لترى تأثير التوسيع. في الصف الأعلى، تتوسع الأقواس لتحتوي الأس وتبدو متماثلة لكلا الشكلين. في الصف الأسفل، تم إيقاف التوسيع. الأقواس الأصغر على اليسار (`Centered`) تتوسط علامة المساواة، بينما الأقواس على اليمين (`Match`) تعلو التعبير.
+في PowerPoint، قارن الصفوف لرؤية تأثير النمو. في الصف العلوي، تنمو الأقواس لتحتوي الأسس وتظهر بنفس الشكل لكلا الشكلين. في الصف السفلي، يكون النمو معطّلاً؛ الأقواس الأصغر على اليسار (`Centered`) تُوسّط مع علامة التساوي، بينما الأقواس على اليمين (`Match`) ترتفع حول التعبير.
 
-![Four equations in PowerPoint with delimiter growth enabled above and disabled below, and Centered on the left and Match on the right](delimiter-sizing.png)
+![أربع معادلات في PowerPoint مع تمكين نمو المحددات أعلاه وتعطيلها أدناه، وبين Centered على اليسار وMatch على اليمين](delimiter-sizing.png)
 
-## **إضافة صندوق حدود**
+## **إضافة مربع حد**
 
-استدعِ [toBorderBox](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#toBorderBox) على كسر لتأطير التعبير كاملًا. يُظهر [MathBorderBox](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathborderbox/) الأربعة جوانب بشكل افتراضي. استخدم [setHideTop](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathborderbox/#setHideTop)، [setHideBottom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathborderbox/#setHideBottom)، [setHideLeft](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathborderbox/#setHideLeft)، و[setHideRight](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathborderbox/#setHideRight) لإزالة جوانب محددة.
+استدعِ [toBorderBox](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#toBorderBox) على كسر لتأطير التعبير بأكمله. تُظهر [MathBorderBox](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathborderbox/) الأربعة جوانب افتراضيًا. استخدم [setHideTop](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathborderbox/#setHideTop)، [setHideBottom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathborderbox/#setHideBottom)، [setHideLeft](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathborderbox/#setHideLeft)، و[setHideRight](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathborderbox/#setHideRight) لإزالة جوانب معينة.
 
-يضع المثال ست نسخ من نفس الكسر على شريحة واحدة. لإظهار الإلغاء، أخفِ جميع الجوانب الأربعة ومرّر `true` إلى [setStrikethroughBottomLeftToTopRight](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathborderbox/#setStrikethroughBottomLeftToTopRight) لإنشاء قطر صاعد (↗) أو إلى [setStrikethroughTopLeftToBottomRight](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathborderbox/#setStrikethroughTopLeftToBottomRight) لإنشاء قطر هابط (↘). يمكنك أيضًا استخدام [setStrikethroughHorizontal](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathborderbox/#setStrikethroughHorizontal) أو [setStrikethroughVertical](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathborderbox/#setStrikethroughVertical) مع أي تركيبة من الجوانب المرئية.
+يضع المثال ست نسخ من نفس الكسر على شريحة واحدة. لإظهار الإلغاء، أخفِ جميع الجوانب الأربعة ومرّر `true` إلى [setStrikethroughBottomLeftToTopRight](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathborderbox/#setStrikethroughBottomLeftToTopRight) للحصول على خط مائل صاعد (↗) أو إلى [setStrikethroughTopLeftToBottomRight](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathborderbox/#setStrikethroughTopLeftToBottomRight) لخط مائل هابط (↘). يمكنك أيضًا استخدام [setStrikethroughHorizontal](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathborderbox/#setStrikethroughHorizontal) أو [setStrikethroughVertical](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathborderbox/#setStrikethroughVertical) مع أي تركيبة من الجوانب المرئية.
 
 ```javascript
 const slides = require("aspose.slides.via.java");
@@ -859,24 +916,20 @@ try {
 }
 ```
 
-![Six editable fractions in PowerPoint. Top row: full border, bottom and left sides, rising diagonal. Bottom row: falling diagonal, horizontal strike, vertical strike with a full border](border-box-fractions.png)
+![ستة كسور قابلة للتحرير في PowerPoint. الصف العلوي: حد كامل، الجانبان السفلي واليسار، خط مائل صاعد. الصف السفلي: خط مائل هابط، شطب أفقي، شطب عمودي مع حد كامل.](border-box-fractions.png)
 
-على هذا الكسر، يتقاطع الخط الأفقي مع شريط الكسر. الخط الرأسي يمر عبر البسط والمقام بينما يظل الإطار الخارجي مرئيًا. تُزيّن هذه الخطوط التعبير كاملًا. الخطوط الضاربة العادية تُطبق على الأحرف داخل وحدة النص. بعد إعادة فتح العرض في PowerPoint، لا يزال بإمكانك تحرير البسط والمقام بشكل مستقل.
+## **التحكم في الرؤية والتخطيط باستخدام عناصر الشبح**
 
-## **التحكم في الرؤية والتنسيق باستخدام عناصر شبحية**
+لف حول تعبير باستخدام [MathPhantom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathphantom/) للتحكم في ظهوره والمساحة التي يضيفها إلى المعادلة بشكل مستقل. تتحكم طرق [MathPhantom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathphantom/) في ما يلي:
 
-افصل تعبيرًا داخل [MathPhantom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathphantom/) للتحكم في رؤيته والمساحة التي يُساهم بها في المعادلة بشكل مستقل. تُتحكم طرق [MathPhantom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathphantom/) في التالي:
-
-| Method | Effect |
+| الطريقة | التأثير |
 | --- | --- |
-| [setShow](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathphantom/#setShow) | مرّر `false` لإخفاء التعبير. أبعاده لا تزال تُسهم في التخطيط ما لم تتلقى الطرق المقابلة `true`. |
-| [setZeroWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathphantom/#setZeroWidth) | عالج عرض التعبير الأفقي كصفر، مما يسمح للعناصر المجاورة بالاقتراب. |
-| [setZeroAsc](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathphantom/#setZeroAsc) | عالج الصعود (الارتفاع فوق الخط الأساسي) كصفر. يقلل هذا المسافة المحجوزة فوق العناصر المجاورة. |
-| [setZeroDesc](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathphantom/#setZeroDesc) | عالج النزول (العمق أسفل الخط الأساسي) كصفر. يمكن لهذا أن يقرّب شريط الكسر أو محتوى آخر أسفل التعبير إلى جيرانه. |
+| [setShow](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathphantom/#setShow) | مرّر `false` لإخفاء التعبير. ما زالت أبعاده تُساهم في التخطيط ما لم تُعيّن الطرق المقابلة أدناه إلى `true`. |
+| [setZeroWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathphantom/#setZeroWidth) | اعتبر العرض الأفقي للتعبير صفرًا، مما يسمح للعناصر المجاورة بالاقتراب. |
+| [setZeroAsc](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathphantom/#setZeroAsc) | اعتبر ارتفاعه فوق الخط الأساسي صفرًا، مما قد يقلل المسافة المحجوزة أعلاه. |
+| [setZeroDesc](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathphantom/#setZeroDesc) | اعتبر عمقه تحت الخط الأساسي صفرًا، مما قد يقترب شريط الكسر أو محتوى آخر أسفله من الجيران. |
 
-الخط الأساسي هو الخط المرجعي الذي تُوضَع عليه الأحرف الرياضية العادية. إخفاء المحتوى لا يُزيل أبعاده، ومعالجة بُعد كصفر لا تُحذف التعبير. يظل التعبير الأساسي متاحًا عبر [getBase](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathphantom/#getBase). مرّر `true` إلى [setShow](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathphantom/#setShow) لإظهاره مرة أخرى؛ تظل إعدادات الأبعاد كما هي.
-
-ينشئ المثال أدناه خمس متغيّرات جنبًا إلى جنب: كسر مرئي، كسر مخفي يُحتفظ بالمسافة، وثلاثة كسور مخفية مع معالجة بُعد واحد كصفر. كل متغيّر يستخدم نفس التعبير المحيط وخط Cambria Math بحجم 24 نقطة. جميع أشكال المعادلات لها نفس الموضع العلوي، مُحدَّد بالدليل الرمادي. وضع الشبح في بسط كسر خارجي يجعل تغيّر التخطيط العمودي أكثر وضوحًا.
+الخط الأساسي هو الخط المرجعي الذي تستند إليه الحروف الرياضية العادية. إخفاء المحتوى لا يزيل أبعاده، ومعاملة بعد ما كصفر لا تحذف التعبير. يظل التعبير الأساسي متاحًا عبر [getBase](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathphantom/#getBase). مرّر `true` إلى [setShow](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathphantom/#setShow) لإظهاره مجددًا؛ تظل إعدادات الأبعاد كما هي.
 
 ```javascript
 const slides = require("aspose.slides.via.java");
@@ -942,13 +995,13 @@ try {
 }
 ```
 
-![Five equations in PowerPoint comparing a visible fraction, a hidden fraction that reserves space, and hidden fractions with ZeroWidth, ZeroAsc, or ZeroDesc enabled](math-phantom.png)
+![خمسة معادلات في PowerPoint تقارن كسرًا مرئيًا، كسرًا مخفيًا يحتفظ بالمسافة، وثلاثة كسور مخفية مع ZeroWidth أو ZeroAsc أو ZeroDesc مفعّلين](math-phantom.png)
 
-## **تجميع حدود**
+## **تجميع المصطلحات**
 
-استخدم [group](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#group) لوضع حرف تجميع فوق أو تحت تعبير. أضف حدًا لتسمية الحدود المُجمَّعة.
+استخدم [group](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#group) لوضع حرف تجميع فوق أو تحت تعبير. أضف حدًا لتسمية المصطلحات المجمعة.
 
-![The expression x plus y grouped with the label any text below it](powerpoint-math-equations_15.png)
+![التعبير x + y مُجَمّع مع تسمية أي نص أسفله](powerpoint-math-equations_15.png)
 
 ```javascript
 var aspose = aspose || {};
@@ -977,9 +1030,9 @@ try {
 
 ## **تنسيق عناصر الرياضيات**
 
-استخدم مساعدات التنسيق فقط حيث توضح الصيغة. على سبيل المثال، [overbar](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#overbar) يضع شِعْرة فوق عنصر رياضي.
+استخدم مساعدات التنسيق فقط حيث توضح الصيغة. على سبيل المثال، يضع [overbar](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#overbar) شريطًا فوق عنصر رياضي.
 
-![A math expression ABC with an overbar](powerpoint-math-equations_14.png)
+![تعبير رياضي ABC مع شريط فوقه](powerpoint-math-equations_14.png)
 
 ```javascript
 var aspose = aspose || {};
@@ -1005,9 +1058,9 @@ try {
 
 ### **استخدام خط رمزي في معادلة**
 
-لإدراج سهم Wingdings بين معاملين، أنشئ عنصرًا منفصلًا من [MathematicalText](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathematicaltext/) للسهم. استدعِ [setSymbolFont](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseportionformat/#setSymbolFont) على التنسيق المرجع من [MathematicalText.getFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathematicaltext/#getFormat). سيُطبق خط Wingdings على السهم فقط ويُحافظ على تنسيق كلا المعاملين.
+لإدراج سهم من خطوط Wingdings بين معاملين، أنشئ عنصرًا منفصلًا من [MathematicalText](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathematicaltext/) للسهم. استدعِ [setSymbolFont](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseportionformat/#setSymbolFont) على التنسيق الذي تُعيده [MathematicalText.getFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathematicaltext/#getFormat). ستُطبق الخط Wingdings فقط على السهم وتُحافظ على تنسيق كلا المعاملين.
 
-اختر رمزًا وخطًا رمزيًا معًا. يُظهر Wingdings `U+F0E0` كسهم يميني. قد يُظهر خط آخر رمزًا مختلفًا عند نفس نقطة الشيفرة أو لا يُظهر أي رمز.
+اختر رمز الخط والرمز معًا. يعرض Wingdings `U+F0E0` كسهم إلى اليمين. قد يعرض خط آخر رمزًا مختلفًا عند نفس نقطة الشيفرة أو لا يعرض رمزًا إطلاقًا.
 
 ```javascript
 var aspose = aspose || {};
@@ -1037,17 +1090,17 @@ try {
 }
 ```
 
-يعرض PowerPoint المعادلة المحفوظة كما هو موضح أدناه. جميع العناصر الثلاثة لا تزال قابلة للتحرير.
+يعرض PowerPoint المعادلة المحفوظة كما هو موضح أدناه. تظل جميع العناصر الثلاثة قابلة للتحرير.
 
-![Editable equation with a Wingdings right arrow between A and B](symbol-font-arrow.png)
+![معادلة قابلة للتحرير مع سهم Wingdings إلى اليمين بين A و B](symbol-font-arrow.png)
 
-[LoadOptions.setDefaultSymbolFont](https://reference.aspose.com/slides/nodejs-java/aspose.slides/loadoptions/#setDefaultSymbolFont) يضبط خط الرموز الافتراضي عند تحميل عرض تقديمي. تعيين خط رمزي لعنصر منفرد لا يضمّن الخط داخل العرض. يجب أن يكون Wingdings متاحًا في بيئة العرض.
+[LoadOptions.setDefaultSymbolFont](https://reference.aspose.com/slides/nodejs-java/aspose.slides/loadoptions/#setDefaultSymbolFont) يُكوّن الخط الرمزي الافتراضي عند تحميل عرض تقديمي. تعيين خط رمزي لعنصر فردي لا يُضمّن الخط في العرض. يجب توفر Wingdings في بيئة العرض.
 
 ### **تنسيق النص في معادلة موجودة**
 
-لتنسيق النص في معادلة موجودة، استعرض شجرة عناصر كل كتلة رياضية. تُعيد [MathElementBase.getChildren](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#getChildren) الأطفال المباشرين فقط، لذا استدعها بصورة متكررة للوصول إلى النص داخل الكسور، الأسطر، الجذور، والهياكل المتداخلة الأخرى. افحص العنصر الحالي بالإضافة إلى أطفاله لتضمين العنصر الابتدائي إذا كان [MathematicalText](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathematicaltext/).
+لتنسيق النص عبر معادلة موجودة، تجوّل شجرة عناصر كل كتلة رياضية. تُعيد [MathElementBase.getChildren](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#getChildren) الأطفال المباشرين فقط، لذا استدعِها بصورة متداولة للوصول إلى النص داخل الكسور، الأسطر، الجذور، والهياكل المتداخلة الأخرى. تحقق من العنصر الحالي وكذلك من أبنائه لتضمين العنصر الابتدائي عندما يكون [MathematicalText](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathematicaltext/).
 
-يفترض هذا المثال أن `input.pptx` يحتوي على معادلة مثل `z = xᵢ / ∛y`، حيث يحتوي الكسر على مؤشر سفلي في البسط وجذر في المقام. إن معالجة العناصر العليا للكتلة فقط سيتجاهل النص داخل الكسر. يحدد المثال أجزاء الرياضيات في إطارات نص الشرائح، ويصل إلى كتلها عبر [MathPortion.getMathParagraph](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathportion/#getMathParagraph)، ويستدعي [setFontHeight](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseportionformat/#setFontHeight) لتعيين حجم الخط إلى 28 نقطة عبر طريقة [getFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathematicaltext/#getFormat) لكل عنصر نصي.
+يفترض هذا المثال أن `input.pptx` يحتوي على معادلة مثل `z = xᵢ / ∛y`، حيث يحتوي الكسر على أسفلية في البسط وجذر في المقام. معالجة العناصر العليا فقط سيتخطى النص داخل الكسر. يجد المثال أجزاء رياضية في إطارات نص الشرائح، يصل إلى كتلها عبر [MathPortion.getMathParagraph](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathportion/#getMathParagraph)، ويستخدم [setFontHeight](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseportionformat/#setFontHeight) لتعيين حجم الخط إلى 28 نقطة عبر طريقة [getFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathematicaltext/#getFormat) لكل عنصر نصي.
 
 ```javascript
 var aspose = aspose || {};
@@ -1101,37 +1154,37 @@ try {
 }
 ```
 
-العرض المحفوظ يحتوي على تنسيق نص محدث في كل مستوى من كل معادلة تم معالجتها، مع الحفاظ على محتوى النص والبنية الرياضية.
+يحتوي العرض المحفوظ على تنسيق النص المحدث في كل مستوى من كل معادلة معالجّة، مع الحفاظ على محتوى النص والبنية الرياضية.
 
 ## **مرجع سريع**
 
-| Task | Main API |
+| المهمة | API الرئيسي |
 | --- | --- |
 | إنشاء نص رياضي | [MathematicalText](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathematicaltext/) |
-| دمج عناصر | [join](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/) |
+| دمج العناصر | [join](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/) |
 | إنشاء كسور | [divide](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/) |
-| إضافة أس سُفْلي أو علوي | [setSuperscript](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/), [setSubscript](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/) |
-| إضافة دوال | [function](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/), [asArgumentOfFunction](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/) |
+| إضافة سطر علوي أو سفلي | [setSuperscript](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/)، [setSubscript](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/) |
+| إضافة دوال | [function](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/)، [asArgumentOfFunction](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/) |
 | إضافة جذور | [radical](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/) |
-| إضافة حدود | [setLowerLimit](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/), [setUpperLimit](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/) |
-| إضافة حروف يسارية | [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/) |
-| إضافة جمعيات وتكاملات | [nary](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/), [integral](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/) |
+| إضافة حدود | [setLowerLimit](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/)، [setUpperLimit](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/) |
+| إضافة أسطر على الجانب الأيسر | [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/) |
+| إضافة جمعيات وتكاملات | [nary](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/)، [integral](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/) |
 | إضافة مصفوفات | [MathMatrix](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathmatrix/) |
-| إضافة صفيفات معادلات | [toMathArray](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/) |
+| إضافة مصفوفات معادلات | [toMathArray](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/) |
 | إضافة محددات | [enclose](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/) |
-| إضافة شِعْرات وإطارات | [overbar](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/), [toBorderBox](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/) |
-| تجميع حدود | [group](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/) |
+| إضافة أشرطة وحدود | [overbar](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/)، [toBorderBox](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/) |
+| تجميع المصطلحات | [group](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/) |
 
-## **الأسئلة الشائعة**
+## **الأسئلة المتكررة**
 
-**هل يمكن تحرير معادلة PowerPoint موجودة؟**
+**هل يمكنني تحرير معادلة PowerPoint موجودة؟**
 
-نعم. افتح العرض، ابحث عن الشكل الذي يحتوي على [MathPortion](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathportion/)، استدعِ [getMathParagraph](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathportion/#getMathParagraph)، وحدث كتل الرياضيات في تلك الفقرة.
+نعم. افتح العرض التقديمي، ابحث عن الشكل الذي يحتوي على [MathPortion](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathportion/)، استدعِ [getMathParagraph](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathportion/#getMathParagraph)، وقم بتحديث كتل الرياضيات في تلك الفقرة.
 
 **هل تُحفظ المعادلات كرياضيات PowerPoint قابلة للتحرير؟**
 
-نعم. عند الحفظ إلى PPTX، يكتب Aspose.Slides المعادلة كقيمة Office Math قابلة للتحرير.
+نعم. عند حفظها كـ PPTX، يكتب Aspose.Slides المعادلة كمحتوى Office Math قابل للتحرير.
 
-**هل يمكن تصدير المعادلات إلى LaTeX؟**
+**هل يمكنني تصدير المعادلات إلى LaTeX؟**
 
-نعم. احصل على [MathParagraph](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathparagraph/) من [MathPortion](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathportion/)، واستدعِ [MathParagraph.toLatex](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathparagraph/#toLatex) لتصديرها مباشرة. لمثال كامل، راجع [Export Math Equations from Presentations in Node.js via Java](/slides/ar/nodejs-java/exporting-math-equations/#export-math-equations-to-latex).
+نعم. احصل على [MathParagraph](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathparagraph/) للمعادلة من [MathPortion](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathportion/)، واستدعِ [MathParagraph.toLatex](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathparagraph/#toLatex) لتصديره مباشرة. للحصول على مثال كامل، راجع [Export Math Equations from Presentations in Node.js via Java](/slides/ar/nodejs-java/exporting-math-equations/#export-math-equations-to-latex).

@@ -1,5 +1,5 @@
 ---
-title: Добавление математических уравнений в презентации PowerPoint на PHP
+title: Добавить математические уравнения в презентации PowerPoint в PHP
 linktitle: Математические уравнения PowerPoint
 type: docs
 weight: 80
@@ -17,11 +17,11 @@ keywords:
 - презентация
 - PHP
 - Aspose.Slides
-description: "Вставка и редактирование математических уравнений в PowerPoint PPT и PPTX с помощью Aspose.Slides for PHP via Java, поддержка OMML, управление форматированием и понятные примеры кода на PHP."
+description: "Вставляйте и редактируйте математические уравнения в PowerPoint PPT и PPTX с помощью Aspose.Slides for PHP via Java, поддерживая OMML, управление форматированием и понятные примеры кода на PHP."
 ---
 ## **Обзор**
 
-PowerPoint хранит уравнения в виде Office Math Markup Language (OMML). С помощью Aspose.Slides for PHP via Java вы можете программно создавать такой же тип математического контента: дроби, корни, функции, пределы, N‑арные операторы, матрицы, массивы и форматированные блоки математики.
+PowerPoint хранит уравнения в виде Office Math Markup Language (OMML). С помощью Aspose.Slides for PHP via Java вы можете программно создавать такие же математические элементы: дроби, радикалы, функции, пределы, n‑арные операторы, матрицы, массивы и отформатированные блоки формул.
 
 В PowerPoint пользователи обычно добавляют уравнения через **Insert > Equation**:
 
@@ -31,19 +31,19 @@ PowerPoint хранит уравнения в виде Office Math Markup Langua
 
 ![Слайд PowerPoint, содержащий редактируемое математическое уравнение](powerpoint-math-equations_2.png)
 
-Aspose.Slides формирует этот математический текст с помощью трех основных объектов:
+Aspose.Slides формирует этот математический текст с помощью трёх основных объектов:
 
-- Математическая фигура, создаваемая с помощью [addMathShape](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addMathShape), — это объект, содержащий уравнение.
-- [MathPortion](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/) хранит математическое содержимое внутри текстового кадра фигуры.
+- Math‑shape, создаваемый с помощью [addMathShape](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addMathShape), — это объект, содержащий уравнение.
+- [MathPortion](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/) хранит математическое содержимое внутри текстового фрейма фигуры.
 - [MathParagraph](https://reference.aspose.com/slides/php-java/aspose.slides/mathparagraph/) содержит один или несколько объектов [MathBlock](https://reference.aspose.com/slides/php-java/aspose.slides/mathblock/).
 
-Большинство примеров ниже используют [MathematicalText](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/) и плавные методы из [MathElementBase](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) — это упрощает код и делает его более читаемым.
+Большинство примеров ниже используют [MathematicalText](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/) и «чистые» методы из [MathElementBase](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/), чтобы код был коротким и читабельным.
 
 Для сценариев экспорта в MathML смотрите [Export Math Equations from Presentations in PHP via Java](/slides/ru/php-java/exporting-math-equations/).
 
-## **Создание уравнения**
+## **Создать уравнение**
 
-В этом примере используется [addMathShape](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addMathShape) для создания математической фигуры и добавляется теорема Пифагора:
+В этом примере используется [addMathShape](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addMathShape) для создания математической фигуры и добавления теоремы Пифагора:
 
 ![Уравнение c² = a² + b²](powerpoint-math-equations_3.png)
 
@@ -74,12 +74,12 @@ try {
 ```
 
 {{% alert color="info" title="Note" %}}
-[addMathShape](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addMathShape) создает фигуру, уже содержащую математический абзац. Получите первый [MathPortion](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/), вызовите [getMathParagraph](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/#getMathParagraph) и добавьте в него блоки или элементы математики.
+[addMathShape](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addMathShape) создаёт фигуру, которая уже содержит математический абзац. Получите первый [MathPortion](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/), вызовите [getMathParagraph](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/#getMathParagraph) и добавьте в него блоки‑формулы или математические элементы.
 {{% /alert %}}
 
-### **Объединение MathBlock**
+### **Объединить блоки формул**
 
-Когда части уравнения создаются независимо как объекты [MathBlock](https://reference.aspose.com/slides/php-java/aspose.slides/mathblock/), используйте [joinBlock](https://reference.aspose.com/slides/php-java/aspose.slides/mathblock/#joinBlock) для их объединения. В примере в левом блоке формируется `c² =`, а в правом — `a² + b²`. [setSuperscript](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#setSuperscript) создает редактируемые надстрочные знаки для всех трех степеней.
+Когда части уравнения собираются независимо как объекты [MathBlock](https://reference.aspose.com/slides/php-java/aspose.slides/mathblock/), используйте [joinBlock](https://reference.aspose.com/slides/php-java/aspose.slides/mathblock/#joinBlock) для их объединения. В примере в левый блок помещается `c² =`, а в правый — `a² + b²`. Метод [setSuperscript](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#setSuperscript) создаёт редактируемые математические надстрочные символы для всех трёх степеней.
 
 ```php
 use aspose\slides\MathBlock;
@@ -113,15 +113,15 @@ try {
 }
 ```
 
-[joinBlock](https://reference.aspose.com/slides/php-java/aspose.slides/mathblock/#joinBlock) возвращает сам `$leftBlock`, теперь содержащий обе части в порядке, а `$rightBlock` остаётся пустым. Добавьте объединённый блок в [MathParagraph](https://reference.aspose.com/slides/php-java/aspose.slides/mathparagraph/) только один раз. После повторного открытия `equation.pptx` абзац будет содержать один блок, представляющий `c² = a² + b²`, при этом все три степени сохранятся как надстрочные.
+[joinBlock](https://reference.aspose.com/slides/php-java/aspose.slides/mathblock/#joinBlock) возвращает сам `$leftBlock`, теперь содержащий обе части в порядке, а `$rightBlock` становится пустым. Добавьте объединённый блок в [MathParagraph](https://reference.aspose.com/slides/php-java/aspose.slides/mathparagraph/) только один раз. После повторного открытия `equation.pptx` абзац содержит один блок, представляющий `c² = a² + b²`, при этом все три степени сохраняются как надстрочные.
 
 Вызов [add](https://reference.aspose.com/slides/php-java/aspose.slides/mathblock/#add) как `$leftBlock->add($rightBlock)` пытается вложить один блок непосредственно в другой и вызывает `InvalidOperationException`.
 
-## **Добавление дробей**
+## **Добавить дроби**
 
 Используйте [divide](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#divide) для создания дроби. Вы можете выбрать стиль дроби с помощью [MathFractionTypes](https://reference.aspose.com/slides/php-java/aspose.slides/mathfractiontypes/).
 
-![Наклонная математическая дробь, показывающая 1 / x](powerpoint-math-equations_4.png)
+![Наклонённая математическая дробь, показывающая 1/x](powerpoint-math-equations_4.png)
 
 ```php
 $presentation = new Presentation();
@@ -145,17 +145,17 @@ try {
 }
 ```
 
-Для дроби со штангой используйте [MathFractionTypes::Bar](https://reference.aspose.com/slides/php-java/aspose.slides/mathfractiontypes/#Bar):
+Для «stacked»‑дроби используйте [MathFractionTypes::Bar](https://reference.aspose.com/slides/php-java/aspose.slides/mathfractiontypes/#Bar):
 
 ```php
 $stackedFraction = (new MathematicalText("x + 1"))->divide("y - 1", MathFractionTypes::Bar);
 ```
 
-## **Добавление радикалов**
+## **Добавить радикалы**
 
-Используйте [radical](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#radical) для создания квадратного, кубического или другого корня. Текущий элемент становится основанием, а аргумент — ступенью.
+Используйте [radical](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#radical) для создания квадратного корня, кубического корня или другого корня. Текущий элемент становится основанием, а аргумент — степенью.
 
-![Выражение n‑го корня с x под радикалом](powerpoint-math-equations_5.png)
+![Выражение n‑го корня со знаком радикала и x под ним](powerpoint-math-equations_5.png)
 
 ```php
 $presentation = new Presentation();
@@ -179,13 +179,13 @@ try {
 }
 ```
 
-### **Отображать или скрывать степень квадратного корня**
+### **Показать или скрыть степень квадратного корня**
 
-Квадратный корень может явно показывать степень 2 или использовать традиционное обозначение √x. Метод [setHideDegree](https://reference.aspose.com/slides/php-java/aspose.slides/mathradical/#setHideDegree) класса [MathRadical](https://reference.aspose.com/slides/php-java/aspose.slides/mathradical/) управляет тем, какая форма отображается. Оба варианта сохраняют степень 2 и радиканд x в редактируемом уравнении.
+Квадратный корень может отображать явную 2 или использовать традиционную запись √x. Метод [setHideDegree](https://reference.aspose.com/slides/php-java/aspose.slides/mathradical/#setHideDegree) класса [MathRadical](https://reference.aspose.com/slides/php-java/aspose.slides/mathradical/) управляет тем, какая форма отображается. Обе формы сохраняют степень 2 и радиканд x в редактируемом уравнении.
 
-![Один и тот же квадратный корень: степень видна слева и скрыта справа](square-root-degree.png)
+![Тот же квадратный корень, степень видна слева и скрыта справа](square-root-degree.png)
 
-В примере квадратный корень сохраняется дважды. В `visible-degree.pptx` степень 2 видна. В `hidden-degree.pptx` она скрыта.
+Пример сохраняет один и тот же квадратный корень дважды. В файле `visible-degree.pptx` степень 2 видна. В файле `hidden-degree.pptx` она скрыта.
 
 ```php
 use aspose\slides\MathBlock;
@@ -213,11 +213,11 @@ try {
 }
 ```
 
-## **Добавление функций и пределов**
+## **Добавить функции и пределы**
 
-Для функций, таких как `sin(x)`, `log(x)` или пользовательских имён, используйте [asArgumentOfFunction](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#asArgumentOfFunction) или [function](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#function). Для пределов поместите `lim` в [MathLimit](https://reference.aspose.com/slides/php-java/aspose.slides/mathlimit/) или используйте [setLowerLimit](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#setLowerLimit).
+Для функций используйте [asArgumentOfFunction](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#asArgumentOfFunction) или [function](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#function) (например, `sin(x)`, `log(x)` или пользовательские имена функций). Чтобы задать предел, поместите `lim` в [MathLimit](https://reference.aspose.com/slides/php-java/aspose.slides/mathlimit/) или вызовите [setLowerLimit](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#setLowerLimit).
 
-![Предел x при x → ∞](powerpoint-math-equations_8.png)
+![Предел x при стремлении x к бесконечности](powerpoint-math-equations_8.png)
 
 ```php
 $presentation = new Presentation();
@@ -242,17 +242,17 @@ try {
 }
 ```
 
-Для пользовательского названия функции сделайте её текущим элементом и вызовите [function](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#function) с аргументом:
+Для пользовательского имени функции сделайте имя функции текущим элементом и вызовите [function](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#function) с её аргументом:
 
 ```php
 $customFunction = (new MathematicalText("f"))->function("x + 1");
 ```
 
-## **Добавление N‑арных операторов и интегралов**
+## **Добавить n‑арные операторы и интегралы**
 
-Для сумм, объединений, пересечений и других больших операторов используйте [nary](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#nary). Для интегралов — [integral](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#integral). Оба метода позволяют задавать нижние и верхние пределы.
+Для сумм, объединений, пересечений и других крупных операторов используйте [nary](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#nary). Для интегралов — [integral](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#integral). Оба метода позволяют задавать нижние и верхние пределы.
 
-![Сумма с нижним и верхним пределами](powerpoint-math-equations_7.png)
+![Суммирование с нижними и верхними пределами](powerpoint-math-equations_7.png)
 
 ```php
 $presentation = new Presentation();
@@ -279,7 +279,7 @@ try {
 }
 ```
 
-N‑арные операторы — это крупные операторы с необязательными пределами. Простые операторы, такие как `+`, `-` и `=`, обычно добавляются как [MathematicalText](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/) и соединяются в выражение.
+n‑арные операторы — это крупные операторы с необязательными пределами. Простые операторы, такие как `+`, `-` и `=`, обычно добавляются как [MathematicalText](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/) и объединяются в выражение.
 
 Для интеграла используйте [integral](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#integral):
 
@@ -288,11 +288,11 @@ $integralBase = (new MathematicalText("x"))->join((new MathematicalText("dx"))->
 $integral = $integralBase->integral(MathIntegralTypes::Simple, "0", "1");
 ```
 
-## **Создание составного оператора**
+## **Создать составной оператор**
 
-Чтобы использовать `==` как один оператор между двумя операндами, вызовите [toBox](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#toBox) у [MathematicalText](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/), содержащего оба знака равенства. На полученном [MathBox](https://reference.aspose.com/slides/php-java/aspose.slides/mathbox/) вызовите [setOperatorEmulator](https://reference.aspose.com/slides/php-java/aspose.slides/mathbox/#setOperatorEmulator) со значением `true`, чтобы группа велась как математический оператор. По умолчанию — `false`.
+Чтобы использовать `==` как один оператор между двумя операндами, вызовите [toBox](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#toBox) у [MathematicalText](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/), содержащего оба знака равенства. На полученном [MathBox](https://reference.aspose.com/slides/php-java/aspose.slides/mathbox/) вызовите [setOperatorEmulator](https://reference.aspose.com/slides/php-java/aspose.slides/mathbox/#setOperatorEmulator) со значением `true`, чтобы группа вела себя как математический оператор. По умолчанию значение `false`.
 
-[setNoBreak](https://reference.aspose.com/slides/php-java/aspose.slides/mathbox/#setNoBreak) управляет разрывами строк внутри коробки. В примере явно задаётся значение по умолчанию — `true`, чтобы два знака равенства оставались вместе. Остальная часть уравнения может переноситься.
+[setNoBreak](https://reference.aspose.com/slides/php-java/aspose.slides/mathbox/#setNoBreak) управляет переносами строк внутри коробки. Пример явно задаёт этот параметр со значением `true` (по умолчанию), чтобы два знака равенства оставались вместе. Остальная часть уравнения всё ещё может перенестись.
 
 ```php
 use aspose\slides\MathematicalText;
@@ -319,11 +319,11 @@ try {
 }
 ```
 
-## **Добавление матриц**
+## **Добавить матрицы**
 
-Для строк и столбцов используйте [MathMatrix](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/). По умолчанию матрицы не включают скобки, поэтому обрамляйте их, если нужны круглые, квадратные или фигурные скобки.
+Для работы со строками и столбцами используйте [MathMatrix](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/). По умолчанию в матрицах нет скобок, поэтому при необходимости заключайте матрицу в круглые скобки, квадратные скобки или фигурные скобки.
 
-![Матрица с двумя строками и одной пустой ячейкой](powerpoint-math-equations_10.png)
+![Матрица с двумя строками, одна пустая ячейка](powerpoint-math-equations_10.png)
 
 ```php
 $presentation = new Presentation();
@@ -353,9 +353,9 @@ try {
 
 ### **Показать или скрыть заполнители в пустых ячейках матрицы**
 
-По умолчанию [MathMatrix::getHidePlaceholders](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#getHidePlaceholders) возвращает `false`. PowerPoint показывает пунктирный контур в каждой пустой ячейке во время редактирования. Вызовите [setHidePlaceholders](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setHidePlaceholders) со значением `true`, чтобы скрыть эти контуры.
+По умолчанию [MathMatrix::getHidePlaceholders](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#getHidePlaceholders) возвращает `false`. PowerPoint показывает пунктирную коробку в каждой пустой ячейке во время редактирования. Вызовите [setHidePlaceholders](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setHidePlaceholders) со значением `true`, чтобы скрыть эти коробки.
 
-В следующем примере две матрицы 2×2 размещаются рядом. В каждой диагональ заполнена `a` и `b`. Остальные две ячейки остаются `null`.
+В следующем примере две матрицы 2×2 размещаются рядом. В каждой по диагонали находятся `a` и `b`. Остальные две ячейки остаются `null`.
 
 ```php
 use aspose\slides\MathBlock;
@@ -385,21 +385,21 @@ try {
 }
 ```
 
-Откройте `matrix-placeholders.pptx` в обычном виде PowerPoint. Щёлкните внутри любого уравнения для его редактирования, затем щёлкните пустую область слайда, чтобы сравнить обе матрицы.
+Откройте `matrix-placeholders.pptx` в обычном виде PowerPoint. Щёлкните внутри любого уравнения, чтобы отредактировать его, затем щёлкните пустое место на слайде, чтобы сравнить обе матрицы.
 
 | `setHidePlaceholders(false)` | `setHidePlaceholders(true)` |
 |:---:|:---:|
-| ![PowerPoint показывает пунктирные рамки в двух пустых ячейках.](matrix-placeholders-visible.png) | ![PowerPoint показывает только диагональные элементы — a и b.](matrix-placeholders-hidden.png) |
+| ![PowerPoint показывает пунктирные коробки в двух пустых ячейках.](matrix-placeholders-visible.png) | ![PowerPoint показывает только диагональные элементы — a и b.](matrix-placeholders-hidden.png) |
 
-Скрытие заполнителей сохраняет каждую строку и столбец нетронутыми. Обе матрицы остаются 2×2, а пустые ячейки остаются `null`, не получая нулевого значения. Пунктирные рамки — это лишь вспомогательные линии при редактировании в PowerPoint.
+Скрытие заполнителей сохраняет каждую строку и столбец без изменений. Обе матрицы остаются 2×2, а пустые ячейки продолжают быть `null`, не превращаясь в нули. Пунктирные коробки служат только подсказками при редактировании в PowerPoint.
 
-### **Редактирование существующей матрицы**
+### **Редактировать существующую матрицу**
 
-Предположим, урок линейной алгебры начинается с коэффициентной матрицы в `matrix.pptx`, созданной предыдущим примером. Для следующего упражнения оставьте первое уравнение, замените второе двумя новыми и измените набор переменных. Откройте существующую матрицу через [MathMatrix](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/), чтобы сохранить коэффициенты, которые всё ещё применимы.
+Предположим, в уроке линейной алгебры используется матрица коэффициентов из `matrix.pptx`, сохранённая предыдущим примером. Для следующего упражнения оставьте первое уравнение, замените второе двумя новыми уравнениями и измените набор переменных. Откройте существующую матрицу через [MathMatrix](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/), чтобы сохранить применимые коэффициенты.
 
-![Исходная двухстрочная коэффициентная матрица с элементами 1, x и пустой ячейкой в первой строке, а также x, 2 и y во второй](matrix-before-edit.png)
+![Исходная двумерная матрица коэффициентов с записями 1, x и пустой ячейкой в первой строке; x, 2 и y во второй строке](matrix-before-edit.png)
 
-Индексы строк и столбцов начинаются с нуля и относятся к текущему состоянию матрицы. Вставка строки перед индексом 1 перемещает исходную вторую строку на индекс 2. Вставка после индекса 2 затем добавляет строку. Удаление строки 2 убирает исходное второе уравнение и сдвигает добавленную строку вверх. Столбцы смещаются аналогично.
+Индексы строк и столбцов начинаются с нуля и относятся к текущему состоянию матрицы. Вставка строки перед индексом 1 сдвигает оригинальную вторую строку к индексу 2. Вставка после индекса 2 добавляет ещё одну строку. Удаление строки 2 убирает оригинальное второе уравнение и поднимает добавленную строку на одну позицию. Столбцы сдвигаются аналогично.
 
 ```php
 use aspose\slides\MathematicalText;
@@ -422,7 +422,7 @@ try {
     $matrix->insertColumnAfter(3);
     $matrix->deleteColumn(3);
 
-    // Новые ячейки изначально null. Сначала задайте ненулевые коэффициенты.
+    // Новые ячейки изначально null. Сначала установите ненулевые коэффициенты.
     $matrix->set_Item(1, 0, new MathematicalText("12"));
     $matrix->set_Item(1, 1, new MathematicalText("1"));
     $matrix->set_Item(2, 2, new MathematicalText("10"));
@@ -447,13 +447,13 @@ try {
 }
 ```
 
-[setColumnAlignment](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setColumnAlignment) выравнивает первый столбец по левому краю. [setColumnsAlignment](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setColumnsAlignment) выравнивает три последовательных столбца по правому краю, начиная с индекса 1. В `updated-matrix.pptx` матрица содержит три уравнения и четыре переменных. Исходные коэффициенты первой строки — `1` и `x` — появились в первом и третьем столбцах.
+[setColumnAlignment](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setColumnAlignment) выравнивает первый столбец по левому краю. [setColumnsAlignment](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setColumnsAlignment) выравнивает три последовательных столбца по правому краю, начиная с индекса 1. В `updated-matrix.pptx` матрица содержит три уравнения и четыре переменных. Коэффициенты первой строки `1` и `x` теперь находятся в первом и третьем столбцах.
 
-![Обновлённая трёхстрочная матрица, показывающая строки 1, 0, x, 0; 12, 1, 0, 0; и 0, 0, 10, 1](matrix-after-edit.png)
+![Обновлённая матрица‑три строки с записями 1, 0, x, 0; 12, 1, 0, 0; и 0, 0, 10, 1](matrix-after-edit.png)
 
 ### **Задать интервалы между строками и столбцами матрицы**
 
-В примере создаётся матрица 2 × 2 из дробей с минимальной шириной столбца 48 pt, промежутком между столбцами 12 pt и расстоянием между строками 1,5 линии.
+Пример создаёт матрицу 2 × 2 из дробей с минимальной шириной столбца 48 зубцов, интервалом между столбцами 12 зубцов и интервалом между строками 1,5 линий.
 
 ```php
 use aspose\slides\MathBlock;
@@ -490,17 +490,17 @@ try {
 }
 ```
 
-[setMinColumnWidth](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setMinColumnWidth) задаёт минимальную ширину каждого столбца в твипах (20 twips = 1 pt). [setColumnGap](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setColumnGap) добавляет пространство между соседними столбцами. Оба параметра влияют на расстояние от начала одного столбца до начала следующего.
+[setMinColumnWidth](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setMinColumnWidth) задаёт минимальную ширину каждого столбца в твипсах (20 твипсов = 1 пункт). [setColumnGap](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setColumnGap) добавляет пространство между соседними столбцами. Оба параметра влияют на расстояние от начала одного столбца до начала следующего.
 
-[setColumnGapRule](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setColumnGapRule) и [setRowGapRule](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setRowGapRule) задают значение [MathSpacingRules](https://reference.aspose.com/slides/php-java/aspose.slides/mathspacingrules/) для каждого направления. При значении `Exactly` оба промежутка измеряются в твипах. При `Multiple` каждая единица, передаваемая в `setColumnGap`, представляет 0,5 em, а каждая единица, передаваемая в [setRowGap](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setRowGap), — полу‑линии. Другие правила межстолбцового интервала игнорируют значение, переданное в `setColumnGap`.
+[setColumnGapRule](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setColumnGapRule) и [setRowGapRule](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setRowGapRule) выбирают значение [MathSpacingRules](https://reference.aspose.com/slides/php-java/aspose.slides/mathspacingrules/) для соответствующего направления. При `Exactly` обе величины измеряются в твипсах. При `Multiple` каждый параметр, передаваемый в `setColumnGap`, представляет 0,5 em, а каждый параметр, передаваемый в [setRowGap](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setRowGap), — пол-строки. Остальные правила интервалов столбцов игнорируют значение, передаваемое в `setColumnGap`.
 
-Эти настройки применяются внутри матрицы. Межабзацный интервал управляет расположением окружающего текста. Для строк внутри массива уравнений смотрите раздел [Configure Row Spacing](#configure-row-spacing).
+Эти настройки применяются внутри матрицы. Интервалы абзаца контролируют расположение окружающего текста. Для строк в массиве уравнений см. раздел [Configure Row Spacing](#configure-row-spacing).
 
-## **Добавление массивов уравнений**
+## **Добавить массивы уравнений**
 
-Используйте [toMathArray](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#toMathArray), когда нужны выровненные уравнения или вертикальная стопка выражений.
+Когда нужны выровненные уравнения или вертикальная стекация выражений, используйте [toMathArray](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#toMathArray).
 
-![Вертикальный массив с x над y](powerpoint-math-equations_11.png)
+![Вертикальный массив формул с x над y](powerpoint-math-equations_11.png)
 
 ```php
 $presentation = new Presentation();
@@ -525,11 +525,11 @@ try {
 }
 ```
 
-### **Выровнять массив с соседними элементами**
+### **Выровнять массив относительно окружающих элементов**
 
-[setBaseJustification](https://reference.aspose.com/slides/php-java/aspose.slides/matharray/#setBaseJustification) управляет вертикальным выравниванием массива относительно соседних математических элементов. В примере ниже сравниваются выравнивания по первой строке, центру массива и последней строке.
+[setBaseJustification](https://reference.aspose.com/slides/php-java/aspose.slides/matharray/#setBaseJustification) управляет вертикальным выравниванием массива относительно математических элементов рядом с ним. Ниже пример сравнения выравнивания по первой строке, центру массива и последней строке.
 
-Следующий пример создаёт три одинаковых массива, каждый с тремя строками и соседними элементами `A=` и `=B`. Весь математический текст использует Cambria Math 24 pt. Меняется только выравнивание массива.
+Следующий пример создаёт три одинаковых массива, каждый с тремя строками и соседними элементами `A=` и `=B`. Весь математический текст использует Cambria Math 24 пт. Меняется только выравнивание массива.
 
 ```php
 use aspose\slides\FillType;
@@ -593,17 +593,17 @@ try {
 }
 ```
 
-Сравнение, показанное в PowerPoint, демонстрирует позицию `A=` и `=B` рядом с каждым массивом.
+Сравнение отображает сохранённую презентацию в PowerPoint. Обратите внимание на позицию `A=` и `=B` рядом с каждым массивом.
 
-![Массивы уравнений в PowerPoint с выравниванием Top, Center и Bottom и одинаковыми соседними элементами](equation-array-alignment.png)
+![Массивы уравнений в PowerPoint с выравниванием сверху, по центру и снизу и одинаковыми соседними элементами](equation-array-alignment.png)
 
-### **Настройка межстрочного интервала**
+### **Настроить интервалы между строками массива**
 
 [setRowSpacingRule](https://reference.aspose.com/slides/php-java/aspose.slides/matharray/#setRowSpacingRule) выбирает правило интервала для строк внутри массива. [setRowSpacing](https://reference.aspose.com/slides/php-java/aspose.slides/matharray/#setRowSpacing) задаёт числовое значение для явного правила и игнорируется предустановленными правилами.
 
-Для точного интервала значение измеряется в пунктах. Для пропорционального — в половинах линий: значение `3` в примере означает 1,5 линии. При указании явного значения необходимо задать оба свойства; изменение только числового значения не меняет правило интервала.
+Для точного интервала значение измеряется в пунктах. Для пропорционального интервала оно измеряется в полулинейных единицах: значение `3` в примере означает 1,5 линии. При указании явного значения задайте оба свойства; изменение только числового значения не выбирает правило интервала.
 
-Ниже пример сохраняет пять презентаций с одинаковыми уравнениями, выравниванием и настройками шрифта. Первые три используют предустановки, последние два — явные значения.
+Ниже пример сохраняет пять презентаций с одинаковыми уравнениями, выравниванием и параметрами шрифта. Первые три используют предустановки; последние два — явные значения.
 
 ```php
 use aspose\slides\FontData;
@@ -661,11 +661,77 @@ foreach ($settings as $name => [$rule, $spacing]) {
 }
 ```
 
-Интервал строк массива отличается от интервала абзаца. [setSpaceBefore](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setSpaceBefore) и [setSpaceAfter](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setSpaceAfter) добавляют пространство вокруг содержащего абзаца, а не между строками массива. Аналогично, метод [MathParagraph::setJustification](https://reference.aspose.com/slides/php-java/aspose.slides/mathparagraph/#setJustification) позиционирует весь математический абзац по горизонтали и не заменяет вертикальное выравнивание массива.
+Интервал строк массива отделён от интервала абзаца. [setSpaceBefore](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setSpaceBefore) и [setSpaceAfter](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setSpaceAfter) добавляют пространство вокруг всего абзаца, а не между строками массива. Аналогично, [MathParagraph::setJustification](https://reference.aspose.com/slides/php-java/aspose.slides/mathparagraph/#setJustification) позиционирует весь математический абзац по горизонтали; он не заменяет вертикальное выравнивание массива.
 
-## **Добавление тригонометрических функций**
+### **Распределить столбцы уравнения горизонтально**
 
-Используйте [asArgumentOfFunction](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#asArgumentOfFunction), когда аргумент — текущий элемент, а имя функции известно.
+[setMaximumDistribution](https://reference.aspose.com/slides/php-java/aspose.slides/matharray/#setMaximumDistribution) расширяет массив уравнений до полной ширины контейнера, например, текстового фрейма. [setObjectDistribution](https://reference.aspose.com/slides/php-java/aspose.slides/matharray/#setObjectDistribution) распределяет столбцы уравнения к краям самого массива. Для вертикального выравнивания относительно окружающего текста используйте [setBaseJustification](https://reference.aspose.com/slides/php-java/aspose.slides/matharray/#setBaseJustification). Для вертикального интервала между строками используйте [setRowSpacingRule](https://reference.aspose.com/slides/php-java/aspose.slides/matharray/#setRowSpacingRule) и [setRowSpacing](https://reference.aspose.com/slides/php-java/aspose.slides/matharray/#setRowSpacing).
+
+Пример помещает те же три строки в четыре одинаковых фрейма. В `x&=1&y&=2` первый и третий `&` выравнивают знаки равенства внутри соответствующих столбцов. Средний `&` разделяет столбцы, позволяя PowerPoint вставлять между ними пространство. Все четыре массива используют одинаковый размер шрифта, интервалы строк и параметры абзаца.
+
+```php
+use aspose\slides\MathArray;
+use aspose\slides\MathBlock;
+use aspose\slides\MathJustification;
+use aspose\slides\MathematicalText;
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+use aspose\slides\ShapeType;
+use aspose\slides\SlideSizeScaleType;
+use aspose\slides\TextAutofitType;
+
+$createRow = static function (string $expression) {
+    $text = new MathematicalText($expression);
+    $text->getFormat()->setFontHeight(20);
+    return $text;
+};
+
+$presentation = new Presentation();
+try {
+    $presentation->getSlideSize()->setSize(720, 440, SlideSizeScaleType::DoNotScale);
+    $shapes = $presentation->getSlides()->get_Item(0)->getShapes();
+
+    $labels = ["Both off", "Maximum only", "Object only", "Both on"];
+    $maximumDistribution = [false, true, false, true];
+    $objectDistribution = [false, false, true, true];
+
+    $y = 5;
+    foreach ($labels as $i => $labelText) {
+        $label = $shapes->addAutoShape(ShapeType::Rectangle, 5, $y, 145, 104);
+        $label->getTextFrame()->setText($labelText);
+        $label->getTextFrame()->getParagraphs()->get_Item(0)->getPortions()->get_Item(0)->getPortionFormat()->setFontHeight(17);
+
+        $frame = $shapes->addMathShape(155, $y, 550, 104);
+        $frame->getTextFrame()->getTextFrameFormat()->setAutofitType(TextAutofitType::None);
+
+        $mathParagraph = $frame->getTextFrame()->getParagraphs()->get_Item(0)->getPortions()->get_Item(0)->getMathParagraph();
+        $mathParagraph->setJustification(MathJustification::LeftJustified);
+
+        $firstRow = $createRow("x&=1&y&=2");
+        $secondRow = $createRow("a+b+c&=12&z&=u+v");
+        $thirdRow = $createRow("k&=0&t&=3");
+        $array = new MathArray($firstRow);
+        $array->getArguments()->add($secondRow);
+        $array->getArguments()->add($thirdRow);
+        $array->setMaximumDistribution($maximumDistribution[$i]);
+        $array->setObjectDistribution($objectDistribution[$i]);
+
+        $mathParagraph->add(new MathBlock($array));
+        $y += 108;
+    }
+    $presentation->save("equation-array-distribution.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
+```
+
+В PowerPoint параметры **Both off** и **Object only** выглядят одинаково, потому что компактный массив не имеет дополнительной ширины для распределения. При **Maximum only** PowerPoint оставляет пространство с обеих сторон содержимого массива и между столбцами. При **Both on** внешние столбцы достигают границ доступной ширины, а лишнее пространство оказывается между ними.
+
+![Сравнение четырёх настроек распределения в PowerPoint: компактные столбцы, пространство вокруг и между столбцами, столбцы, растянутые к противоположным краям](equation-array-distribution.png)
+
+## **Добавить тригонометрические функции**
+
+Когда аргумент — текущий элемент, а имя функции известно, используйте [asArgumentOfFunction](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#asArgumentOfFunction).
 
 ![Тригонометрическая функция cos, применённая к 2x](powerpoint-math-equations_6.png)
 
@@ -691,11 +757,11 @@ try {
 }
 ```
 
-## **Добавление нижних и верхних индексов**
+## **Добавить подстроки и надстроки**
 
-Используйте вспомогательные методы для нижних и верхних индексов. Когда индексы должны располагаться слева от основания, применяйте [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#setSubSuperscriptOnTheLeft).
+Для индексов и степеней используйте вспомогательные функции подстрок и надстрок. Когда индексы должны находиться слева от основания, используйте [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#setSubSuperscriptOnTheLeft).
 
-![Буква Y с левым нижним индексом 1 и верхним индексом n](powerpoint-math-equations_9.png)
+![Большая буква Y с левой подстрокой 1 и надстрокой n](powerpoint-math-equations_9.png)
 
 ```php
 $presentation = new Presentation();
@@ -719,11 +785,11 @@ try {
 }
 ```
 
-### **Выровнять правые нижние и верхние индексы**
+### **Выровнять правые подстроки и надстроки**
 
-Когда оба индекса относятся к одному основанию, используйте [MathRightSubSuperscriptElement](https://reference.aspose.com/slides/php-java/aspose.slides/mathrightsubsuperscriptelement/). Его метод [setAlignScripts](https://reference.aspose.com/slides/php-java/aspose.slides/mathrightsubsuperscriptelement/#setAlignScripts) управляет их горизонтальными позициями: `false` (по умолчанию) позволяет им следовать контуру основания, `true` выравнивает индексы горизонтально друг относительно друга.
+Когда обе подстроки относятся к одному основанию, используйте [MathRightSubSuperscriptElement](https://reference.aspose.com/slides/php-java/aspose.slides/mathrightsubsuperscriptelement/). Его метод [setAlignScripts](https://reference.aspose.com/slides/php-java/aspose.slides/mathrightsubsuperscriptelement/#setAlignScripts) управляет их горизонтальными позициями: `false` (по умолчанию) позволяет им следовать контуру основания, а `true` выравнивает их по горизонтали друг относительно друга.
 
-В примере два одинаковых редактируемых выражения размещаются рядом. Оба используют математический курсив f (U+1D453), нижний индекс 1, верхний 2 и Cambria Math 72 pt. Наклонное основание делает различие видимым в PowerPoint. Установите Cambria Math перед запуском примера.
+В примере дважды размещаются одинаковые редактируемые выражения рядом. Оба используют математический курсив f (U+1D453), нижнюю подстроку 1, верхнюю 2 и Cambria Math 72 пт. Наклонное основание делает различие заметным в PowerPoint. Установите Cambria Math перед запуском примера.
 
 ```php
 use aspose\slides\FontData;
@@ -768,13 +834,13 @@ try {
 }
 ```
 
-![Два редактируемых выражения в PowerPoint: слева `setAlignScripts` = false, справа = true](aligned-scripts.png)
+![Два редактируемых выражения в PowerPoint с `setAlignScripts` = false слева и = true справа](aligned-scripts.png)
 
-Слева нижний индекс начинается левее верхнего, следуя контуру основания. Справа оба индекса выровнены горизонтально.
+Слева нижняя подстрока начинается левее верхней, следуя контуру основания. Справа обе подстроки выровнены горизонтально.
 
-## **Добавление ограничителей**
+## **Добавить ограничители**
 
-Используйте [enclose](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#enclose) для помещения выражения внутрь ограничителей. Можно также задать разделительный символ для выражений, содержащих несколько элементов.
+Для помещения выражения в ограничители используйте [enclose](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#enclose). Можно также задать разделительный символ для ограничителей, если выражение содержит несколько элементов.
 
 ![Выражение с ограничителями, содержащими x, y и z, разделённые вертикальными чертами](powerpoint-math-equations_13.png)
 
@@ -805,9 +871,9 @@ try {
 
 ### **Размер и выравнивание ограничителей**
 
-Передайте `true` в [setGrowToMatchOperandHeight](https://reference.aspose.com/slides/php-java/aspose.slides/mathdelimiter/#setGrowToMatchOperandHeight), чтобы скобки увеличивались вокруг высокого операнда, или `false`, чтобы оставить их обычного размера. Используйте [setDelimiterShape](https://reference.aspose.com/slides/php-java/aspose.slides/mathdelimiter/#setDelimiterShape) с одним из двух значений [MathDelimiterShape](https://reference.aspose.com/slides/php-java/aspose.slides/mathdelimitershape/). `Centered` центрирует скобки на математической оси, проходящей через середину знака равенства. `Match` выравнивает их по содержимому. Оба параметра влияют только на ограничители; само выражение остаётся прежним.
+Передайте `true` в [setGrowToMatchOperandHeight](https://reference.aspose.com/slides/php-java/aspose.slides/mathdelimiter/#setGrowToMatchOperandHeight), чтобы скобки увеличивались вокруг высокого операнда, или `false`, чтобы оставить их обычного размера. Используйте [setDelimiterShape](https://reference.aspose.com/slides/php-java/aspose.slides/mathdelimiter/#setDelimiterShape) с одним из значений [MathDelimiterShape](https://reference.aspose.com/slides/php-java/aspose.slides/mathdelimitershape/). `Centered` центрирует скобки относительно математической оси, проходящей через середину знака равенства. `Match` выравнивает их по содержимому. Оба параметра влияют только на ограничители; само выражение остаётся без изменений.
 
-В примере дробь помещена в показатель степени `x`, поэтому выражение выступает выше базовой линии, чем ниже. Все четыре уравнения используют те же скобки и настройки шрифта.
+Пример помещает дробь в степень `x`, поэтому выражение выступает выше базовой линии, чем ниже. Все четыре уравнения используют одинаковые скобки и параметры шрифта.
 
 ```php
 use aspose\slides\MathDelimiterShape;
@@ -841,15 +907,15 @@ try {
 }
 ```
 
-В PowerPoint сравните строки, чтобы увидеть эффект роста. В верхней строке скобки расширяются, охватывая показатель, и выглядят одинаково для обеих форм. В нижней строке рост отключён. Более мелкие скобки слева (`Centered`) выравниваются с знаком равенства, а справа (`Match`) располагются выше вокруг выражения.
+В PowerPoint сравните строки, чтобы увидеть эффект роста. В верхней строке скобки растут, охватывая степень, и выглядят одинаково для обеих форм. В нижней строке рост отключён. Маленькие скобки слева (`Centered`) выравниваются по знаку равенства, а правые (`Match`) находятся выше вокруг выражения.
 
-![Четыре уравнения в PowerPoint: рост ограничителей включён сверху и отключён снизу; `Centered` слева, `Match` справа](delimiter-sizing.png)
+![Четыре уравнения в PowerPoint с включённым ростом ограничителей сверху и отключённым снизу; `Centered` слева и `Match` справа](delimiter-sizing.png)
 
-## **Добавление рамки‑коробки**
+## **Добавить рамку‑коробку**
 
-Вызовите [toBorderBox](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#toBorderBox) у дроби, чтобы обрамить всё выражение. Возвращаемый [MathBorderBox](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/) по умолчанию показывает все четыре стороны. Используйте [setHideTop](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setHideTop), [setHideBottom](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setHideBottom), [setHideLeft](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setHideLeft) и [setHideRight](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setHideRight) для скрытия отдельных сторон.
+Вызовите [toBorderBox](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#toBorderBox) у дроби, чтобы обрамить всё выражение. Возвращаемый [MathBorderBox](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/) по умолчанию отображает все четыре стороны. Используйте [setHideTop](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setHideTop), [setHideBottom](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setHideBottom), [setHideLeft](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setHideLeft) и [setHideRight](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setHideRight) для скрытия отдельных сторон.
 
-В примере шесть копий одной и той же дроби размещаются на одном слайде. Чтобы показать зачёркивание, скрывайте все четыре стороны и вызывайте [setStrikethroughBottomLeftToTopRight](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setStrikethroughBottomLeftToTopRight) со значением `true` для восходящей диагонали (↗) или [setStrikethroughTopLeftToBottomRight](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setStrikethroughTopLeftToBottomRight) для нисходящей (↘). Можно также использовать [setStrikethroughHorizontal](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setStrikethroughHorizontal) или [setStrikethroughVertical](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setStrikethroughVertical) в сочетании с любыми видимыми сторонами.
+Пример размещает шесть копий одной и той же дроби на одном слайде. Чтобы показать отмену, скройте все четыре стороны и передайте `true` в [setStrikethroughBottomLeftToTopRight](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setStrikethroughBottomLeftToTopRight) для восходящей диагонали (↗) или в [setStrikethroughTopLeftToBottomRight](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setStrikethroughTopLeftToBottomRight) для нисходящей (↘). Можно также использовать [setStrikethroughHorizontal](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setStrikethroughHorizontal) или [setStrikethroughVertical](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setStrikethroughVertical) с любой комбинацией видимых сторон.
 
 ```php
 use aspose\slides\MathBlock;
@@ -896,24 +962,24 @@ try {
 }
 ```
 
-![Шесть редактируемых дробей в PowerPoint. Верхняя строка: полная рамка, нижняя и левая стороны, восходящая диагональ. Нижняя строка: нисходящая диагональ, горизонтальное зачёркивание, вертикальное зачёркивание с полной рамкой](border-box-fractions.png)
+![Шесть редактируемых дробей в PowerPoint. Верхняя строка: полная рамка, нижняя и левая стороны, восходящая диагональ. Нижняя строка: нисходящая диагональ, горизонтальная черта, вертикальная черта с полной рамкой.](border-box-fractions.png)
 
-На этой дроби горизонтальное зачёркивание пересекает черту дроби. Вертикальное зачёркивание пересекает и числитель, и знаменатель, при этом окружающая рамка остаётся видимой. Такие линии украшают всё выражение. Обычное зачёркивание текста применяется к символам в текстовом фрагменте. После повторного открытия презентации в PowerPoint вы всё ещё можете редактировать числитель и знаменатель независимо.
+На этой дроби горизонтальная черта пересекает черту дроби. Вертикальная черта проходит через числитель и знаменатель, при этом окружающая рамка остаётся видимой. Эти линии украшают всё выражение. Обычное зачёркивание текста применяется к символам в текстовом фрагменте. После повторного открытия презентации в PowerPoint вы всё ещё можете независимо редактировать числитель и знаменатель.
 
-## **Управление видимостью и размещением с помощью Phantom‑элементов**
+## **Управление видимостью и компоновкой с помощью phantom‑элементов**
 
-Обёрните выражение в [MathPhantom](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/), чтобы контролировать его видимость и пространство, которое оно занимает в уравнении, независимо. Методы [MathPhantom](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/) управляют следующим:
+Обёрните выражение в [MathPhantom](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/), чтобы независимо контролировать его видимость и пространство, которое оно занимает в уравнении. Методы [MathPhantom](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/) управляют следующим:
 
 | Метод | Эффект |
 | --- | --- |
-| [setShow](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#setShow) | Передайте `false`, чтобы скрыть выражение. Его размеры всё равно учитываются в разметке, если ниже не указано `true`. |
-| [setZeroWidth](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#setZeroWidth) | Считать горизонтальную ширину выражения нулевой, позволяя соседним элементам сблизиться. |
-| [setZeroAsc](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#setZeroAsc) | Считать восходящий размер (высоту над базовой линией) нулевым, уменьшая пространство над соседними элементами. |
-| [setZeroDesc](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#setZeroDesc) | Считать нисходящий размер (глубину под базовой линией) нулевым, позволяя, например, дробной черте приблизиться к соседям. |
+| [setShow](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#setShow) | Передайте `false`, чтобы скрыть выражение. Его размеры всё равно учитываются в раскладке, если соответствующие методы ниже не получают `true`. |
+| [setZeroWidth](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#setZeroWidth) | Рассматривать горизонтальную ширину выражения как ноль, позволяя соседним элементам приблизиться друг к другу. |
+| [setZeroAsc](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#setZeroAsc) | Рассматривать восход, высоту над базовой линией, как ноль. Это может уменьшить пространство над соседними элементами. |
+| [setZeroDesc](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#setZeroDesc) | Рассматривать спуск, глубину ниже базовой линии, как ноль. Это может переместить черту дроби или другое содержимое ниже выражения ближе к соседям. |
 
-Базовая линия — это референсная линия, на которой находятся обычные математические символы. Скрытие содержимого не удаляет его размеры, а установка размера в ноль не удаляет выражение. Исходное выражение остаётся доступным через [getBase](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#getBase). Передайте `true` в [setShow](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#setShow), чтобы снова показать его; настройки размеров сохраняются.
+Базовая линия — это ссылка, на которой располагаются обычные математические символы. Скрытие содержимого не удаляет его размеры, а установка размера в ноль не удаляет выражение. Исходное выражение остаётся доступным через [getBase](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#getBase). Передайте `true` в [setShow](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#setShow), чтобы снова отобразить его; параметры размеров останутся прежними.
 
-Ниже пример, создающий пять вариантов рядом: видимая дробь, скрытая дробь, сохраняющая место, и три скрытых дроби, у которых одна из величин считается нулевой. Каждый вариант использует одинаковое окружающее выражение и Cambria Math 24 pt. Все фигуры уравнений находятся на одинаковой вертикальной позиции, отмеченной серой направляющей. Размещение phantom‑элемента в числителе внешней дроби упрощает визуальное сравнение вертикальных изменений.
+Ниже пример создаёт пять вариантов рядом: видимая дробь, скрытая дробь, сохраняющая место, и три скрытые дроби, у которых одна из размеров считается нулём. Каждый вариант использует одинаковое окружающее выражение и Cambria Math 24 пт. Все фигуры уравнений имеют одинаковую высоту, отмеченную серой линией. Помещение phantom‑элемента в числитель внешней дроби облегчает наблюдение за изменениями вертикального расположения.
 
 ```php
 use aspose\slides\FillType;
@@ -989,13 +1055,13 @@ try {
 }
 ```
 
-![Пять уравнений в PowerPoint, сравнивающих видимую дробь, скрытую дробь, сохраняющую место, и скрытые дроби с включёнными ZeroWidth, ZeroAsc или ZeroDesc](math-phantom.png)
+![Пять уравнений в PowerPoint, сравнивающих видимую дробь, скрытую дробь, сохраняющую место, и скрытые дроби с ZeroWidth, ZeroAsc или ZeroDesc](math-phantom.png)
 
-## **Группировка членов**
+## **Группировать термы**
 
-Используйте [group](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#group), чтобы разместить группирующий символ над или под выражением. Добавьте предел, чтобы пометить сгруппированные члены.
+Используйте [group](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#group), чтобы разместить группирующий символ над или под выражением. Добавьте предел, чтобы подписать сгруппированные термы.
 
-![Выражение x + y, сгруппированное с подписью любой текст снизу](powerpoint-math-equations_15.png)
+![Выражение x + y, сгруппированное с подписью любой текст ниже](powerpoint-math-equations_15.png)
 
 ```php
 $presentation = new Presentation();
@@ -1020,11 +1086,11 @@ try {
 }
 ```
 
-## **Форматирование элементов математики**
+## **Форматировать элементы формул**
 
-Применяйте вспомогательные функции форматирования только там, где они делают формулу более понятной. Например, [overbar](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#overbar) помещает черту над математическим элементом.
+Применяйте вспомогательные функции форматирования только там, где они делают формулу более понятной. Например, [overbar](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#overbar) помещает черту над элементом.
 
-![Математическое выражение ABC с надчеркой](powerpoint-math-equations_14.png)
+![Математическое выражение ABC с надчёртой](powerpoint-math-equations_14.png)
 
 ```php
 $presentation = new Presentation();
@@ -1047,11 +1113,11 @@ try {
 }
 ```
 
-### **Использовать символический шрифт в уравнении**
+### **Использовать символный шрифт в уравнении**
 
-Чтобы вставить стрелку Wingdings между двумя операндами, создайте отдельный элемент [MathematicalText](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/) для стрелки. Вызовите [setSymbolFont](https://reference.aspose.com/slides/php-java/aspose.slides/baseportionformat/#setSymbolFont) у формата, полученного через [MathematicalText::getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/#getFormat). Это назначит шрифт Wingdings только стрелке и сохранит форматирование обоих операндов.
+Чтобы вставить стрелку Wingdings между двумя операндами, создайте отдельный элемент [MathematicalText](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/) для стрелки. Вызовите [setSymbolFont](https://reference.aspose.com/slides/php-java/aspose.slides/baseportionformat/#setSymbolFont) у формата, возвращённого [MathematicalText::getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/#getFormat). Так только стрелка получает шрифт Wingdings, а форматирование обоих операндов сохраняется.
 
-Выберите код символа и шрифт вместе. Wingdings отображает `U+F0E0` как правую стрелку. Другие шрифты могут отображать иной глиф по тому же коду либо не иметь глифа вовсе.
+Выберите код символа и шрифт одновременно. Wingdings отображает `U+F0E0` как правую стрелку. Другой шрифт может отобразить иной глиф или вообще не иметь глифа для этой позиции.
 
 ```php
 use aspose\slides\FontData;
@@ -1088,13 +1154,13 @@ PowerPoint отображает сохранённое уравнение, ка�
 
 ![Редактируемое уравнение с правой стрелкой Wingdings между A и B](symbol-font-arrow.png)
 
-[LoadOptions::setDefaultSymbolFont](https://reference.aspose.com/slides/php-java/aspose.slides/loadoptions/#setDefaultSymbolFont) задаёт шрифт символов по умолчанию при загрузке презентации. Присвоение символического шрифта отдельному элементу не встраивает его в презентацию. Wingdings должен быть доступен в окружении рендеринга.
+[LoadOptions::setDefaultSymbolFont](https://reference.aspose.com/slides/php-java/aspose.slides/loadoptions/#setDefaultSymbolFont) задаёт шрифт символов по умолчанию при загрузке презентации. Присвоение символного шрифта отдельному элементу не встраивает шрифт в презентацию. Wingdings должен быть доступен в среде рендеринга.
 
 ### **Форматировать текст в существующем уравнении**
 
-Чтобы отформатировать текст во всём существующем уравнении, пройдите дерево элементов каждого математического блока. [MathElementBase::getChildren](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#getChildren) возвращает только непосредственных детей, поэтому вызывайте его рекурсивно, чтобы достичь текста внутри дробей, индексов, радикалов и других вложенных структур. Проверьте текущий элемент и его детей, чтобы включить начальный элемент, если он является [MathematicalText](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/).
+Чтобы отформатировать текст во всём существующем уравнении, пройдите дерево элементов каждого блока‑формулы. [MathElementBase::getChildren](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#getChildren) возвращает только непосредственных детей, поэтому вызывайте его рекурсивно, чтобы достичь текста внутри дробей, надстрок, радикалов и других вложенных структур. Проверяйте как текущий элемент, так и его детей, чтобы включить начальный элемент, если он является [MathematicalText](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/).
 
-В этом примере предполагается, что `input.pptx` содержит уравнение вида `z = xᵢ / ∛y`, где дробь содержит нижний индекс в числителе и радикал в знаменателе. Обработка только верхнеуровневых элементов блока пропустила бы текст внутри дроби. Пример ищет математические части в текстовых кадрах слайдов, получает их блоки через [MathPortion::getMathParagraph](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/#getMathParagraph) и с помощью [setFontHeight](https://reference.aspose.com/slides/php-java/aspose.slides/baseportionformat/#setFontHeight) задаёт размер шрифта 28 pt каждому текстовому элементу через метод [getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/#getFormat).
+В примере считается, что `input.pptx` содержит уравнение типа `z = xᵢ / ∛y`, где дробь имеет подстроку в числителе и радикал в знаменателе. Обработка только верхнеуровневых элементов блока пропустила бы текст внутри дроби. Пример ищет математические части в текстовых фреймах слайдов, получает их блоки через [MathPortion::getMathParagraph](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/#getMathParagraph) и использует [setFontHeight](https://reference.aspose.com/slides/php-java/aspose.slides/baseportionformat/#setFontHeight), чтобы установить размер шрифта 28 пт у каждого текстового элемента через его метод [getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/#getFormat).
 
 ```php
 use aspose\slides\Presentation;
@@ -1150,37 +1216,37 @@ try {
 }
 ```
 
-Сохранённая презентация содержит обновлённое форматирование текста на всех уровнях каждой обработанной формулы, сохраняя её содержимое и математическую структуру.
+Сохранённая презентация содержит обновлённое форматирование текста на всех уровнях каждого обработанного уравнения, при этом сохраняет исходный текст и математическую структуру.
 
-## **Быстрая справка**
+## **Краткое справочное руководство**
 
 | Задача | Основной API |
 | --- | --- |
 | Создать математический текст | [MathematicalText](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/) |
 | Объединить элементы | [join](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
 | Создать дроби | [divide](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
-| Добавить надстрочный или нижний индекс | [setSuperscript](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/), [setSubscript](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
+| Добавить надстрочный или подстрочный элемент | [setSuperscript](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/), [setSubscript](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
 | Добавить функции | [function](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/), [asArgumentOfFunction](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
 | Добавить радикалы | [radical](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
 | Добавить пределы | [setLowerLimit](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/), [setUpperLimit](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
-| Добавить индексы слева | [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
-| Добавить суммы и интегралы | [nary](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/), [integral](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
+| Добавить левые над‑ и подстроки | [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
+| Добавить суммирование и интегралы | [nary](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/), [integral](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
 | Добавить матрицы | [MathMatrix](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/) |
 | Добавить массивы уравнений | [toMathArray](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
 | Добавить ограничители | [enclose](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
-| Добавить надчерки и рамки | [overbar](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/), [toBorderBox](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
-| Группировать члены | [group](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
+| Добавить черту и рамку | [overbar](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/), [toBorderBox](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
+| Группировать термы | [group](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
 
 ## **FAQ**
 
 **Можно ли редактировать существующее уравнение PowerPoint?**
 
-Да. Откройте презентацию, найдите фигуру, содержащую [MathPortion](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/), вызовите [getMathParagraph](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/#getMathParagraph) и обновите математические блоки в этом абзаце.
+Да. Откройте презентацию, найдите фигуру, содержащую [MathPortion](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/), вызовите [getMathParagraph](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/#getMathParagraph) и обновите блоки‑формулы в этом абзаце.
 
-**Сохраняются ли уравнения как редактируемая математика PowerPoint?**
+**Сохраняются ли уравнения как редактируемый математический контент PowerPoint?**
 
 Да. При сохранении в PPTX Aspose.Slides записывает уравнение как редактируемый Office‑math контент.
 
 **Можно ли экспортировать уравнения в LaTeX?**
 
-Да. Получите [MathParagraph](https://reference.aspose.com/slides/php-java/aspose.slides/mathparagraph/) из его [MathPortion](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/) и вызовите [MathParagraph::toLatex](https://reference.aspose.com/slides/php-java/aspose.slides/mathparagraph/#toLatex) для прямого экспорта. Полный пример см. в [Export Math Equations from Presentations in PHP via Java](/slides/ru/php-java/exporting-math-equations/#export-math-equations-to-latex).
+Да. Получите [MathParagraph](https://reference.aspose.com/slides/php-java/aspose.slides/mathparagraph/) из [MathPortion](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/), затем вызовите [MathParagraph::toLatex](https://reference.aspose.com/slides/php-java/aspose.slides/mathparagraph/#toLatex) для прямого экспорта. Полный пример см. в [Export Math Equations from Presentations in PHP via Java](/slides/ru/php-java/exporting-math-equations/#export-math-equations-to-latex).

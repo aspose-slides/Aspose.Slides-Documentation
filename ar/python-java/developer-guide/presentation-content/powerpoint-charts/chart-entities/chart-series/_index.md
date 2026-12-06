@@ -1,49 +1,49 @@
 ---
-title: إدارة سلاسل بيانات المخطط في العروض التقديمية باستخدام بايثون
+title: إدارة سلاسل بيانات المخطط في العروض التقديمية باستخدام Python
 linktitle: سلسلة البيانات
 type: docs
 url: /ar/python-java/chart-series/
 keywords:
-- سلسلة المخطط
+- سلسلة مخطط
 - تداخل السلسلة
 - لون السلسلة
 - اسم السلسلة
 - نقطة البيانات
 - خلية دفتر العمل
 - فجوة السلسلة
-- قيمة سالبة
+- قيمة سلبية
 - PowerPoint
 - عرض تقديمي
 - Python
 - Java
 - Aspose.Slides
-description: "تعرف على كيفية إدارة سلاسل المخطط، نقاط البيانات، خلايا دفتر العمل، التنسيق، التداخل، عرض الفجوة، والقيم السالبة في العروض التقديمية باستخدام Aspose.Slides لبايثون عبر جافا."
+description: "تعلم كيفية إدارة سلاسل المخطط، نقاط البيانات، خلايا دفتر العمل، التنسيق، التداخل، عرض الفجوة، والقيم السلبية في العروض التقديمية باستخدام Aspose.Slides لPython عبر Java."
 ---
 ## **نظرة عامة**
 
-يمكن للمخطط تخزين القيم المرسومة إما في خلايا دفتر العمل أو مباشرة كقيم عددية ثابتة. يمثل [ChartSeries](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/) مجموعة واحدة من القيم المرتبطة، وكل [ChartDataPoint](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/) يمثل نقطة في تلك السلسلة. توفر كائنات [ChartCategory](https://reference.aspose.com/slides/python-java/aspose.slides/chartcategory/) العلامات أو قيم التجميع المشتركة بين السلاسل. في المخططات التي تم إنشاؤها باستخدام البيانات الافتراضية، تُستخدم كائنات [ChartDataCell](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatacell/) من دفتر عمل المخطط لأسماء السلاسل والفئات وقيم النقاط.
+يمكن للمخطط تخزين القيم المرسومة إما في خلايا دفتر العمل أو مباشرة كقيم عددية ثابتة. يمثل **[ChartSeries](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/)** مجموعة واحدة من القيم المرتبطة، ويمثل كل **[ChartDataPoint](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/)** نقطةً في تلك السلسلة. توفر كائنات **[ChartCategory](https://reference.aspose.com/slides/python-java/aspose.slides/chartcategory/)** التسميات أو قيم التجميع المشتركة بين السلاسل. في المخططات التي تُنشأ ببيانات افتراضية، تُستخدم أسماء السلاسل والفئات وقيم النقاط كائنات **[ChartDataCell](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatacell/)** من دفتر عمل المخطط.
 
-بالنسبة إلى مخطط فئة نمطي، يستخدم دفتر العمل الافتراضي الصف 0 لأسماء السلاسل، والعمود 0 لأسماء الفئات، وبقية الخلايا لقيم السلاسل. الفهارس الخاصة بورقة العمل والصف والعمود التي تُمرّر إلى [ChartDataWorkbook.getCell](https://reference.aspose.com/slides/python-java/aspose.slides/chartdataworkbook/#getCell) تبدأ من الصفر. هذا التخطيط مفيد عندما تنشئ مخططًا بالبيانات الافتراضية، ولكن لا تفترض أن كل مخطط موجود يستخدمه. بالنسبة إلى عرض تقديمي محمّل، تحقق من الخلايا المشار إليها من قبل السلاسل والفئات ونقاط البيانات قبل تغيير قيم دفتر العمل.
+بالنسبة لمخطط الفئات النموذجي، يستخدم دفتر العمل الافتراضي الصف 0 لأسماء السلاسل، والعمود 0 لأسماء الفئات، وتُملأ الخلايا المتبقية بقيم السلاسل. الفهارس الخاصة بالورقة والصف والعمود التي تُمرَّر إلى **[ChartDataWorkbook.getCell](https://reference.aspose.com/slides/python-java/aspose.slides/chartdataworkbook/#getCell)** هي فهارس صفرية. هذا التخطيط مفيد عندما تُنشئ مخططًا ببيانات افتراضية، لكن لا تفترض أن كل مخطط موجود يستخدمه. بالنسبة للعرض التقديمي المحمَّل، تحقق من الخلايا التي تُشير إليها السلاسل والفئات والنقاط قبل تعديل قيم دفتر العمل.
 
 إعدادات المخطط لها ثلاث نطاقات مختلفة:
 
-- إعدادات على مستوى السلسلة، مثل [ChartSeries.getFormat](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getFormat)، توفر الشكل الافتراضي لجميع النقاط في سلسلة واحدة.
-- إعدادات على مستوى نقطة البيانات، مثل [ChartDataPoint.getFormat](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getFormat)، تتجاوز مظهر السلسلة لنقطة واحدة.
-- إعدادات المجموعة تنطبق على السلاسل المتوافقة التي تنتمي إلى نفس [ChartSeriesGroup](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriesgroup/). ادخل المجموعة عبر [ChartSeries.getParentSeriesGroup](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getParentSeriesGroup) عندما تحتاج لتحديد خيارات مثل التداخل أو عرض الفجوة.
+- إعدادات على مستوى السلسلة، مثل **[ChartSeries.getFormat](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getFormat)**، تُحدد المظهر الافتراضي لكل النقاط في سلسلة واحدة.
+- إعدادات على مستوى النقطة، مثل **[ChartDataPoint.getFormat](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getFormat)**، تتجاوز مظهر السلسلة لنقطة واحدة.
+- إعدادات المجموعة تُطبَّق على السلاسل المتوافقة التي تنتمي إلى نفس **[ChartSeriesGroup](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriesgroup/)**. يمكن الوصول إلى المجموعة عبر **[ChartSeries.getParentSeriesGroup](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getParentSeriesGroup)** عندما تحتاج إلى ضبط خيارات مثل التداخل أو عرض الفجوة.
 
-عند عدم تعيين تعبئة صريحة للنقطة أو السلسلة، تحدد نمط المخطط والموضوع المظهر التلقائي. عندما يكون كلاً من تنسيق السلسلة وتنسيق النقطة موجودين، يَسود تنسيق النقطة لتلك النقطة.
+عند عدم تعيين تعبئة صريحة للنقطة أو السلسلة، يحدد نمط المخطط والموضوع المظهر التلقائي. عندما تكون كل من تنسيقات السلسلة والنقطة موجودة، تُعطى تنسيق النقطة الأولوية لتلك النقطة.
 
 ![chart-series-powerpoint](chart-series-powerpoint.png)
 
-في مخطط أسطواني متكتل، راقب كيف يؤثر [changing the 3D series type or bar shape](/slides/ar/python-java/3d-chart/#change-the-3d-series-type-and-bar-shape) على السلسلة الأولى.
+في مخطط الأسطوانة المتجمعة، شاهد كيف يؤثر **[changing the 3D series type or bar shape](/slides/ar/python-java/3d-chart/#change-the-3d-series-type-and-bar-shape)** على السلسلة الأولى.
 
-## **تعيين قيم السلسلة باستخدام القيم العددية الصريحة**
+## **تعيين قيم السلاسل باستخدام قيم عددية ثابتة**
 
-استخدم القيم العددية الصريحة عندما تأتي قيم السلسلة من بيانات التطبيق أو حسابات ولا تحتاج إلى مراجع خلايا ورقة العمل. استدعِ [setDataSourceTypeForValues](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForValues) مع [DataSourceType.DoubleLiterals](https://reference.aspose.com/slides/python-java/aspose.slides/datasourcetype/#DoubleLiterals) قبل تعيين نتيجة [getValue](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getValue) لكل نقطة عبر [setAsLiteralDouble](https://reference.aspose.com/slides/python-java/aspose.slides/doublechartvalue/#setAsLiteralDouble).
+استخدم القيم العددية الثابتة عندما تكون قيم السلسلة ناتجة عن بيانات التطبيق أو حسابات ولا تحتاج إلى مراجع خلايا ورقة العمل. استدعِ **[setDataSourceTypeForValues](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForValues)** مع **[DataSourceType.DoubleLiterals](https://reference.aspose.com/slides/python-java/aspose.slides/datasourcetype/#DoubleLiterals)** قبل تعيين نتيجة **[getValue](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getValue)** لكل نقطة عبر **[setAsLiteralDouble](https://reference.aspose.com/slides/python-java/aspose.slides/doublechartvalue/#setAsLiteralDouble)**.
 
-يتحكم إعداد المجموعة في نوع مصدر جميع قيم النقاط في تلك السلسلة. طريقة [getDataSourceType](https://reference.aspose.com/slides/python-java/aspose.slides/basechartvalue/#getDataSourceType) لكل قيمة نقطة تُعيد النوع المختار؛ غيّره عبر إعداد المجموعة. باستخدام `Worksheet`، استخدم [getAsCell](https://reference.aspose.com/slides/python-java/aspose.slides/doublechartvalue/#getAsCell) للوصول إلى الخلية المشار إليها. باستخدام `DoubleLiterals`، استخدم [getAsLiteralDouble](https://reference.aspose.com/slides/python-java/aspose.slides/doublechartvalue/#getAsLiteralDouble) أو `setAsLiteralDouble` لقراءة أو كتابة الرقم مباشرة.
+تتحكم إعدادات الجمع في نوع المصدر لجميع قيم النقاط في تلك السلسلة. تُظهر طريقة **[getDataSourceType](https://reference.aspose.com/slides/python-java/aspose.slides/basechartvalue/#getDataSourceType)** للبيان قيمة كل نقطة النوع المحدد؛ غيِّره عبر إعدادات الجمع. باستخدام **`Worksheet`**، استخدم **[getAsCell](https://reference.aspose.com/slides/python-java/aspose.slides/doublechartvalue/#getAsCell)** للوصول إلى الخلية المشار إليها. باستخدام **`DoubleLiterals`**، استخدم **[getAsLiteralDouble](https://reference.aspose.com/slides/python-java/aspose.slides/doublechartvalue/#getAsLiteralDouble)** أو **`setAsLiteralDouble`** لقراءة أو كتابة الرقم مباشرة.
 
-المثال التالي ينشئ مخطط أعمدة مع سلاسل وفئات افتراضية، ثم يعيّن القيم المحسوبة 10 و20 وما إلى ذلك للنقاط الموجودة في سلاسلها الأولى. ثم يحفظ العرض التقديمي، يعيده للفتح، ويطبع القيم المخزنة.
+المثال التالي يُنشئ مخطط أعمدة مع سلاسل وفئات افتراضية، ثم يُعيّن القيم المحسوبة 10، 20، إلخ إلى النقاط الموجودة في سلاسلها الأولى. بعد ذلك يُحفظ العرض التقديمي، يُعاد فتحه، ويُطبع القيم المخزَّنة.
 
 ```python
 import jpype
@@ -80,18 +80,18 @@ finally:
     reopened_presentation.dispose()
 ```
 
-نوع مصدر قيمة النقطة منفصل عن [ChartData.getDataSourceType](https://reference.aspose.com/slides/python-java/aspose.slides/chartdata/#getDataSourceType)، الذي يحدد تكوين دفتر العمل الداخلي أو الخارجي للمخطط. استخدام القيم العددية الصريحة لا يزيل دفتر العمل المدمج بحد ذاته. في هذا المثال، يبقى دفتر العمل متاحًا لتسميات الفئات، أسماء السلاسل، والسلاسل الأخرى. راجع [Chart Workbook](/slides/ar/python-java/chart-workbook/) لإدارة دفتر العمل.
+نوع مصدر قيمة النقطة منفصل عن **[ChartData.getDataSourceType](https://reference.aspose.com/slides/python-java/aspose.slides/chartdata/#getDataSourceType)**، الذي يُحدِّد ما إذا كان دفتر العمل داخليًا أو خارجيًا. استخدام القيم العددية الثابتة لا يُزيل دفتر العمل المضمَّن بحد ذاته. في هذا المثال، يظل دفتر العمل متاحًا لتسميات الفئات، وأسماء السلاسل، والسلاسل الأخرى. انظر **[Chart Workbook](/slides/ar/python-java/chart-workbook/)** لإدارة دفتر العمل.
 
-في مخططات التبعثر والفقاعات، استخدم [setDataSourceTypeForXValues](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForXValues) و [setDataSourceTypeForYValues](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForYValues) لاختيار المصادر لـ [getXValue](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getXValue) و [getYValue](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getYValue). كما تستخدم مخططات الفقاعات [setDataSourceTypeForBubbleSizes](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForBubbleSizes) لـ [getBubbleSize](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getBubbleSize). عيّن كل مصدر ملائم إلى `DoubleLiterals` قبل تعيين الأعداد عبر طريقة `setAsLiteralDouble` لتلك القيمة.
+بالنسبة لمخططات التشتت والفقاعات، استخدم **[setDataSourceTypeForXValues](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForXValues)** و**[setDataSourceTypeForYValues](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForYValues)** لاختيار مصادر **[getXValue](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getXValue)** و**[getYValue](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getYValue)**. تستخدم مخططات الفقاعات أيضًا **[setDataSourceTypeForBubbleSizes](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForBubbleSizes)** لـ **[getBubbleSize](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getBubbleSize)**. اضبط كل مصدر مناسب إلى `DoubleLiterals` قبل تعيين الأرقام عبر طريقة **`setAsLiteralDouble`** الخاصة بتلك القيمة.
 
-## **تعيين تداخل سلسلة المخطط**
+## **تعيين تداخل سلاسل المخطط**
 
-[ChartSeries.getOverlap](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getOverlap) يُظهر مقدار تداخل الأشرطة أو الأعمدة في مخطط ثنائي الأبعاد، من -100 إلى 100 بالمائة. هو تمثيل للقراءة فقط للإعداد على مجموعة السلاسل الأب. استخدم [ChartSeriesGroup.setOverlap](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriesgroup/#setOverlap) لتحديث كل السلاسل المتوافقة في تلك المجموعة. هذا الخيار ينطبق على الأنواع التي تُظهر أشرطة أو أعمدة متجمعة؛ ولا يؤثر على مجموعات السلاسل غير المرتبطة في مخطط مركب.
+تُظهر **[ChartSeries.getOverlap](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getOverlap)** مقدار تداخل الأعمدة أو الأشرطة في مخطط ثنائي الأبعاد، من -100 إلى 100 بالمئة. إنها إسقاط للقراءة فقط للإعداد على مجموعة السلاسل الأصلية. استخدم **[ChartSeriesGroup.setOverlap](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriesgroup/#setOverlap)** لتحديث كل السلاسل المتوافقة في تلك المجموعة. يُطبَّق هذا الخيار على أنواع المخططات التي تعرض أشرطة أو أعمدة مجمَّعة؛ ولا يؤثر على مجموعات السلاسل غير المرتبطة في مخطط مركب.
 
-المثال التالي يعيّن التداخل للمجموعة التي تحتوي على السلسلة الأولى:
+المثال التالي يعيّن التداخل للمجموعة التي تحتوي السلسلة الأولى:
 
 ```python
-import jpage
+import jpile
 import asposeslides
 
 if not jpype.isJVMStarted():
@@ -107,7 +107,7 @@ presentation = Presentation()
 try:
     slide = presentation.getSlides().get_Item(first_slide_index)
 
-    # المخطط الجديد يحتوي على سلاسل وعناصر فئة وقيم تجريبية.
+    # المخطط الجديد يحتوي على سلاسل عينة وفئات وقيم.
     chart = slide.getShapes().addChart(ChartType.ClusteredColumn, 20, 20, 500, 200)
 
     series = chart.getChartData().getSeries().get_Item(first_series_index)
@@ -120,13 +120,13 @@ finally:
 
 النتيجة:
 
-![The series overlap](series_overlap.png)
+![تداخل السلاسل](series_overlap.png)
 
 ## **تغيير لون تعبئة السلسلة**
 
-استخدم [ChartSeries.getFormat](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getFormat) لتعيين التعبئة الافتراضية لسلسلة كاملة. إذا كان للنقطة تعبئة صريحة، فإن إعداد [ChartDataPoint.getFormat](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getFormat) يتجاوز تعبئة السلسلة لتلك النقطة.
+استخدم **[ChartSeries.getFormat](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getFormat)** لتعيين التعبئة الافتراضية لسلسلة كاملة. إذا كان للنقطة تعبئة صريحة، فإن إعداد **[ChartDataPoint.getFormat](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getFormat)** يتجاوز تعبئة السلسلة لتلك النقطة.
 
-المثال التالي يطبق تعبئة صلبة زرقاء على السلسلة الأولى:
+المثال التالي يطبِّق تعبئة صلبة زرقاء على السلسلة الأولى:
 
 ```python
 import jpype
@@ -159,11 +159,11 @@ finally:
 
 النتيجة:
 
-![The color of the series](series_color.png)
+![لون السلسلة](series_color.png)
 
 ## **تغيير اسم السلسلة**
 
-يُخزن اسم السلسلة في دفتر عمل بيانات المخطط وعادةً ما يُعرض في وسيلة الإيضاح. في دفتر العمل الافتراضي المُنشأ لمخطط أعمدة متكتل، تكون الخلية B1 في الصف 0، العمود 1 وتحتوي على اسم السلسلة الأولى. المتغيّر المسمّى في المثال التالي يجعل تلك البنية صريحة:
+يُخزَّن اسم السلسلة في دفتر عمل بيانات المخطط ويُعرض عادةً في وسيلة الإيضاح. في دفتر العمل الافتراضي المُنشأ لمخطط أعمدة متجمع، تكون الخلية **B1** في الصف 0، العمود 1 وتحتوي على اسم السلسلة الأولى. المتغيّرات المُسماة في المثال التالي توضح تلك البنية:
 
 ```python
 import jpype
@@ -194,7 +194,7 @@ finally:
     presentation.dispose()
 ```
 
-يمكنك أيضًا تحديث الخلية التي يُشير إليها [ChartSeries.getName](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getName). يَتجنّب هذا النهج الافتراض بوجود صف أو عمود معين في مخطط موجود:
+يمكنك أيضًا تحديث الخلية التي يُشير إليها **[ChartSeries.getName](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getName)**. يَتفادى هذا الأسلوب الافتراض بوجود صف وعمود معينين في مخطط موجود:
 
 ```python
 import jpype
@@ -226,18 +226,18 @@ finally:
 
 النتيجة:
 
-![The series name](series_name.png)
+![اسم السلسلة](series_name.png)
 
-### **إنشاء سلسلة باسم مركب من عدة خلايا**
+### **إنشاء سلسلة باسم مُشتق من عدة خلايا**
 
-اسم سلسلة مركب مفيد عندما يُخزن اسم المنتج وفترة التقرير في خلايا دفتر عمل منفصلة. على سبيل المثال، يمكنك دمج `Product A` في B1 و`2026` في C1 لتكوين اسم سلسلة واحد مع إبقاء الجزأين مرتبطين بخلايا المصدر.
+يكون اسم السلسلة المركَّب مفيدًا عندما يُخزَّن اسم المنتج وفترة التقرير في خلايا دفتر عمل منفصلة. على سبيل المثال، يمكن دمج `Product A` في **B1** و`2026` في **C1** إلى اسم سلسلة واحد مع الحفاظ على ربط كلا الجزأين بخلايا المصدر.
 
-استخدم [ChartDataWorkbook.getCellCollection](https://reference.aspose.com/slides/python-java/aspose.slides/chartdataworkbook/#getCellCollection) لاسترجاع نطاق الاسم، ثم مرّر ذلك التجميع إلى [ChartSeriesCollection.add](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriescollection/#add). المتغيّر `skipHiddenCells` يتحكم فيما إذا كانت الخلايا المخفية تُضمّن: `True` تستثنيها، و`False` تضمّنها. يستخدم هذا المثال `False` لتضمين كل الخلايا في نطاق الاسم.
+استخدم **[ChartDataWorkbook.getCellCollection](https://reference.aspose.com/slides/python-java/aspose.slides/chartdataworkbook/#getCellCollection)** لاسترداد نطاق الاسم، ثم مرّر ذلك الجمع إلى **[ChartSeriesCollection.add](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriescollection/#add)**. يتحكم المتغيّر **skipHiddenCells** فيما إذا كانت الخلايا المخفية تُضمَّن: `True` تُستثنِيها، بينما `False` تُضمِّنها. يستخدم هذا المثال `False` لتضمين كل الخلايا في نطاق الاسم.
 
-المثال التالي ينشئ عرضًا تقديميًا بسلسلة واحدة ونقطتي بيانات. تُزود الخلايا B1:C1 فقط باسم السلسلة؛ A2:A3 تزود علامات الفئات، وB2:B3 تزود القيم العددية.
+المثال التالي يُنشئ عرضًا تقديميًا بسلسلة واحدة ونقطتي بيانات. تُزوِّد الخلايا **B1:C1** اسم السلسلة فقط؛ وتُزوِّد الخلايا **A2:A3** تسميات الفئات، وتُزوِّد **B2:B3** القيم العددية.
 
 ```python
-import jpage
+import jpype
 import asposeslides
 
 if not jpype.isJVMStarted():
@@ -258,13 +258,13 @@ try:
     workbook = chart.getChartData().getChartDataWorkbook()
     workbook.clear(0)
 
-    # هاتان الخليتان تزودان باسم السلسلة.
+    # هاتان الخليتان تزويدان اسم السلسلة.
     workbook.getCell(0, 0, 1, "Product A")
     workbook.getCell(0, 0, 2, "2026")
     name_cells = workbook.getCellCollection("Sheet1!$B$1:$C$1", False)
     series = chart.getChartData().getSeries().add(name_cells, ChartType.ClusteredColumn)
 
-    # خلايا منفصلة تزود الفئات ونقاط البيانات العددية.
+    # خلايا منفصلة تزويد الفئات ونقاط البيانات العددية.
     north_category = workbook.getCell(0, 1, 0, "North")
     south_category = workbook.getCell(0, 2, 0, "South")
     chart.getChartData().getCategories().add(north_category)
@@ -279,13 +279,50 @@ finally:
     presentation.dispose()
 ```
 
-اسم السلسلة الناتج هو `Product A 2026`، مع وجود مسافة بين القيمتين الخلويتين. تُظهر وسيلة الإيضاح ذلك كإدخال واحد لكلا العمودين. الصورة أدناه توضح النتيجة:
+اسم السلسلة الناتج هو `Product A 2026`، مع مسافة بين القيمتين. تُظهر وسيلة الإيضاح ذلك كإدخال واحد للعمودين. تُظهر الصورة أدناه النتيجة:
 
-![Column chart with North and South values and the composite series name Product A 2026 in the legend](composite_series_name.png)
+![مخطط أعمدة مع قيم شمال وجنوب واسم سلسلة مركّب Product A 2026 في وسيلة الإيضاح](composite_series_name.png)
 
-## **الحصول على لون تعبئة السلسلة التلقائي**
+### **الحصول على خلايا المصدر لأسماء السلاسل**
 
-[ChartSeries.getAutomaticSeriesColor](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getAutomaticSeriesColor) يُعيد اللون المحسوب من فهرس السلسلة ونمط المخطط. هذا هو اللون المستخدم عندما لا تُعرّف تعبئة السلسلة صراحة. استدعاء الطريقة يقرأ اللون المحسوب؛ لا يعيّن تعبئة جديدة.
+لمعرفة مصدر اسم السلسلة، اقرأ **[ChartSeries.getName](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getName)** وتفقد **[getDataSourceType](https://reference.aspose.com/slides/python-java/aspose.slides/basechartvalue/#getDataSourceType)** الخاص به. بالنسبة إلى **Worksheet**، تُعيد **[getCellsAddressInWorkbook](https://reference.aspose.com/slides/python-java/aspose.slides/stringchartvalue/#getCellsAddressInWorkbook)** عنوان الخلايا التي تُوفر الاسم. يستثني هذا العنوان القيم العددية للسلسلة ولا يمثل النطاق الكامل لبيانات المخطط.
+
+بالنسبة لأنواع المصادر الأخرى، تُعيد الطريقة سلسلة فارغة. لا تزال السلسلة تستطيع أن يكون لها اسم، مثل سلسلة حرفية، حتى عندما لا يتوفر عنوان ورقة عمل.
+
+المثال التالي يفترض أن الشكل الأول على الشريحة الأولى في **sample.pptx** هو مخطط. بعض أسماء السلاسل تأتي من خلايا ورقة العمل، وإحدى الأسماء هي سلسلة حرفية. يطبع المثال كل اسم، ونوع مصدره، وعنوان ورقة العمل عندما يتوفر.
+
+```python
+import jpype
+import asposeslides
+
+if not jpype.isJVMStarted():
+    jpype.startJVM()
+
+from asposeslides.api import Chart, DataSourceType, Presentation
+
+presentation = Presentation("sample.pptx")
+try:
+    chart = presentation.getSlides().get_Item(0).getShapes().get_Item(0)
+
+    if isinstance(chart, Chart):
+        for series in chart.getChartData().getSeries():
+            name = series.getName()
+            address = name.getCellsAddressInWorkbook()
+            source_type = name.getDataSourceType()
+            source = "Worksheet" if source_type == DataSourceType.Worksheet else "StringLiterals"
+
+            print(f"Series name: {name}")
+            print(f"Data source: {source}")
+            print(f"Worksheet address: {address}" if address else "No worksheet address is available for this source type.")
+    else:
+        print("The first shape is not a chart.")
+finally:
+    presentation.dispose()
+```
+
+## **الحصول على لون التعبئة التلقائي للسلسلة**
+
+تُعيد **[ChartSeries.getAutomaticSeriesColor](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getAutomaticSeriesColor)** اللون المحسوب من فهرس السلسلة ونمط المخطط. هذا هو اللون المستخدم عندما لا تُحدَّد تعبئة السلسلة صراحة. قراءة الطريقة تُعيد اللون المحسوب؛ لا تُعيّن تعبئة جديدة.
 
 المثال التالي يطبع اللون التلقائي لكل سلسلة افتراضية:
 
@@ -315,7 +352,7 @@ finally:
     presentation.dispose()
 ```
 
-مثال الإخراج لنمط المخطط الافتراضي:
+نموذج مخرجات لنمط المخطط الافتراضي:
 
 ```text
 Series 0: java.awt.Color[r=79,g=129,b=189]
@@ -323,13 +360,13 @@ Series 1: java.awt.Color[r=192,g=80,b=77]
 Series 2: java.awt.Color[r=155,g=187,b=89]
 ```
 
-الألوان الدقيقة تعتمد على نمط المخطط والموضوع.
+تعتمد الألوان الدقيقة على نمط المخطط والموضوع.
 
-## **تعيين لون تعبئة معكوس لسلسلة المخطط**
+## **تعيين لون التعبئة العكسية لسلسلة المخطط**
 
-للسلاسل ذات الأشرطة، الأعمدة، والفقاعات، يمكن لـ [ChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#setInvertIfNegative) عرض القيم السالبة بتعبئة مختلفة. عيّن تعبئة السلسلة العادية إلى صلبة، فعل الانعكاس، وعين لون القيمة السالبة عبر [ChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getInvertedSolidFillColor). تُبقى الأرقام السالبة دون تغيير في دفتر العمل؛ يتغيّر لون عرضها فقط.
+بالنسبة لسلاسل الأعمدة، الأشرطة، والفقاعات، يمكن لـ **[ChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#setInvertIfNegative)** عرض القيم السالبة بتعبئة مختلفة. اضبط تعبئة السلسلة العادية إلى صلبة، فعَّل الانعكاس، وعين لون القيم السالبة عبر **[ChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getInvertedSolidFillColor)**. تظل الأرقام السالبة دون تغيير في دفتر العمل؛ يتغيّر لون عرضها فقط.
 
-المثال التالي يستبدل بيانات المخطط الافتراضية بسلسلة واحدة. الصف 0 من ورقة العمل يحتوي اسم السلسلة، العمود 0 يحتوي أسماء الفئات، والعمود 1 يحتوي القيم:
+المثال التالي يستبدل بيانات المخطط الافتراضية بسلسلة واحدة. يحتوي الصف 0 على اسم السلسلة، العمود 0 على أسماء الفئات، والعمود 1 على القيم:
 
 ```python
 import jpype
@@ -391,9 +428,9 @@ finally:
 
 النتيجة:
 
-![The inverted solid fill color](inverted_solid_fill_color.png)
+![لون التعبئة الصلب العكسي](inverted_solid_fill_color.png)
 
-يمكنك تفعيل الانعكاس لنقطة واحدة عبر [ChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#setInvertIfNegative). في المثال التالي يُعطَّل الانعكاس للسلسلة ويُفعَّل فقط للنقطة المختارة. تُعيّن النقطة أيضًا قيمة سالبة لتظهر التأثير:
+يمكنك تمكين الانعكاس لنقطة واحدة عبر **[ChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#setInvertIfNegative)**. في المثال التالي يُعطَّل الانعكاس للسلسلة ويُفعَّل فقط للنقطة المحددة. تُعيّن النقطة أيضًا قيمة سالبة لتوضيح التأثير:
 
 ```python
 import jpype
@@ -433,11 +470,11 @@ finally:
     presentation.dispose()
 ```
 
-## **مسح قيمة نقطة بيانات معينة**
+## **مسح قيمة نقطة بيانات محددة**
 
-لجعل نقطة واحدة فارغة دون إزالة باقي النقاط، عيّن خلية دفتر العمل الداعمة لها إلى `None`. في مخطط أعمدة، تكون القيمة المرسومة متوفرة عبر [ChartDataPoint.getValue](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getValue). تظل نقطة البيانات في نفس موضع الفئة، لكن المخطط يتعامل مع قيمتها كخالية وفقًا لإعدادات قيم الخلايا الفارغة للمخطط.
+لجعل نقطة واحدة فارغة دون إزالة النقاط الأخرى، ضع خلية دفتر العمل الداعمة لها إلى `None`. في مخطط الأعمدة، تُتاح القيمة المرسومة عبر **[ChartDataPoint.getValue](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getValue)**. تبقى نقطة البيانات في نفس موضع الفئة، لكن المخطط يتعامل مع قيمتها كفارغة وفقًا لإعدادات القيم الفارغة في المخطط.
 
-المثال التالي يمسح النقطة الثانية فقط في السلسلة الأولى:
+المثال التالي يمسح فقط النقطة الثانية في السلسلة الأولى:
 
 ```python
 import jpype
@@ -467,17 +504,17 @@ finally:
     presentation.dispose()
 ```
 
-تستخدم مخططات التبعثر خلايا X وY منفصلة، وتستخدم مخططات الفقاعات أيضًا خلية حجم. امسح فقط الخلية التي تمثل القيمة التي تريد إزالتها. لا تستدعِ [ChartDataPointCollection.clear](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapointcollection/#clear) عندما ترغب في الحفاظ على باقي النقاط، لأن هذه الطريقة تُزيل كل نقاط البيانات من التجميع.
+تستخدم مخططات التشتت خلايا X وY منفصلة، وتستخدم مخططات الفقاعات أيضًا خلية حجم. امسح فقط الخلية التي تمثل القيمة التي ترغب في إزالتها. لا تستدعِ **[ChartDataPointCollection.clear](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapointcollection/#clear)** عندما تريد الاحتفاظ بالنقاط الأخرى، لأن هذه الطريقة تُزيل كل نقاط البيانات من التجميع.
 
 ## **التحكم في عرض الخلايا الفارغة**
 
-الخلايا المخفية التي تحتوي على قيم هي حالة منفصلة عن الخلايا الفارغة. لتضمين أو استبعاد البيانات من صفوف وأعمدة ورقة العمل المخفية، راجع [Include Data from Hidden Rows and Columns](/slides/ar/python-java/chart-workbook/#include-data-from-hidden-rows-and-columns).
+الخلايا المخفية التي تحتوي على قيم تُعد حالة منفصلة عن الخلايا الفارغة. لتضمين أو استبعاد البيانات من صفوف وأعمدة ورقة العمل المخفية، انظر **[Include Data from Hidden Rows and Columns](/slides/ar/python-java/chart-workbook/#include-data-from-hidden-rows-and-columns)**.
 
-الخلية الفارغة في دفتر العمل تمثل بيانات مفقودة؛ الخلية التي تحتوي على `0` تمثل قيمة عددية معروفة. استدعِ [ChartDataCell.setValue](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatacell/#setValue) مع `None` لجعل الخلية فارغة. الصفر العددي يبقى صفرًا بغض النظر عن إعداد الخلية الفارغة.
+تمثل الخلية الفارغة في دفتر العمل بيانات مفقودة؛ والخلية التي تحتوي على `0` تمثل قيمة عددية معروفة. استدعِ **[ChartDataCell.setValue](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatacell/#setValue)** مع `None` لجعل الخلية فارغة. يبقى الصفر الرقمي صفرًا بغض النظر عن إعداد الخلية الفارغة.
 
-استخدم [Chart.setDisplayBlanksAs](https://reference.aspose.com/slides/python-java/aspose.slides/chart/#setDisplayBlanksAs) لاختيار كيفية عرض المخطط للخلايا الفارغة. هذا الإعداد ينطبق على المخطط بأكمله. يغيّر طريقة رسم الفراغات دون ملء الخلية الفارغة بالصفر أو قيمة مُق interpolation.
+استخدم **[Chart.setDisplayBlanksAs](https://reference.aspose.com/slides/python-java/aspose.slides/chart/#setDisplayBlanksAs)** لاختيار طريقة عرض الخلايا الفارغة في المخطط. يُطبَّق هذا الإعداد على المخطط بأكمله. يغيّر كيفية رسم الفراغات دون ملء الخلية الفارغة بالصفر أو قيمة مُستنتجة.
 
-المثال التالي المُستقل ينشئ مخطط خط مع سلسلة واحدة، يمسح القيمة لليوم الثالث، ويحفظ المخطط نفسه بكل وضع. لا يلزم ملف إدخال. يستخدم [ChartDataWorkbook](https://reference.aspose.com/slides/python-java/aspose.slides/chartdataworkbook/) ورقة العمل 0، العمود 0 لعلامات الفئات، والعمود 1 للقيم؛ الصف 0 يحمل اسم السلسلة. البيانات النهائية هي `10, 20, empty, 30, 40`.
+المثال التالي المستقل يُنشئ مخططًا خطيًا بسلسلة واحدة، يمسح قيمة اليوم 3، ويُحفظ المخطط نفسه بكل وضع. لا يُطلَب ملف إدخال. يستخدم **[ChartDataWorkbook](https://reference.aspose.com/slides/python-java/aspose.slides/chartdataworkbook/)** ورقة 0، العمود 0 لتسميات الفئات، والعمود 1 للقيم؛ الصف 0 يحمل اسم السلسلة. البيانات النهائية هي `10, 20, empty, 30, 40`.
 
 ```python
 import jpype
@@ -509,7 +546,7 @@ try:
         value_cell = workbook.getCell(0, i + 1, 1, jpype.JInt(value))
         series.getDataPoints().addDataPointForLineSeries(value_cell)
 
-    # اترك اليوم الثالث فارغًا فعليًا، مع الاحتفاظ بالفئة ونقطة البيانات الخاصة به.
+    # اترك اليوم 3 فارغًا فعليًا، مع الاحتفاظ بفئته ونقطة البيانات.
     workbook.getCell(0, 3, 1).setValue(None)
 
     modes = [DisplayBlanksAsType.Gap, DisplayBlanksAsType.Zero, DisplayBlanksAsType.Span]
@@ -521,17 +558,17 @@ finally:
     presentation.dispose()
 ```
 
-كل ملف إخراج يخزّن الوضع المحدد قبل الحفظ: `empty_cells_Gap.pptx`، `empty_cells_Zero.pptx`، و`empty_cells_Span.pptx`. لحفظ نسخة واحدة فقط، عيّن الوضع المطلوب واحفظ العرض التقديمي مرة واحدة بدلًا من التكرار على الأوضاع.
+كل ملف ناتج يُخزّن الوضع المُعيّن قبل الحفظ: `empty_cells_Gap.pptx`، `empty_cells_Zero.pptx`، و`empty_cells_Span.pptx`. لحفظ نسخة واحدة فقط، عيّن الوضع المطلوب واحفظ العرض التقديمي مرة واحدة بدلاً من التكرار على جميع الأوضاع.
 
-المقارنة أدناه تُظهر نفس البيانات في جميع الملفات الثلاثة. اليوم الثالث فارغ في دفتر العمل في كل حالة:
+المقارنة أدناه تُظهر نفس البيانات في جميع الملفات الثلاثة. اليوم 3 فارغ في دفتر العمل في كل الحالات:
 
-![Line charts with identical data: Gap breaks the line at Day 3, Zero drops the line to zero, and Span connects Day 2 to Day 4.](display_blanks_as.png)
+![مخططات خطية ببيانات متطابقة: Gap يقطع الخط عند اليوم 3، Zero يُحوِّل الخط إلى الصفر، وSpan يربط اليوم 2 باليوم 4.](display_blanks_as.png)
 
-التأثير المرئي يعتمد على نوع المخطط. يجعل مخطط الخط الثلاثة أوضاع سهلة المقارنة. لا تمتلك المخططات الشريطية والعمودية خطًا لتوصيل الفئات المفقودة، لذا لا يمكن لـ `Span` إنتاج القطعة المتصلة المعروضة أعلاه؛ يمكن أن يبدو العمود المفقود وعمود الصفر متشابهين. بالمثل، مخطط التبعثر مع العلامات فقط لا يحتوي على خط توصيل. لا تتوقع ثلاثة نتائج متميزة لكل نوع مخطط؛ افحص النتيجة للنوع الذي تستخدمه.
+يعتمد التأثير المرئي على نوع المخطط. يجعل المخطط الخطي الثلاثة أوضاع سهلة المقارنة. المخططات الشريطية والعمودية لا تملك خطًا للربط عبر فئة مفقودة، لذا لا يستطيع وضع **Span** إنتاج الجزء المتصل الموضح أعلاه؛ قد تبدو العمود المفقود والعمود صفر الارتفاع متشابهين. بالمثل، مخطط التشتت مع العلامات فقط لا يحتوي على خط ربط. لا تتوقع ثلاثة نتائج متميزة لكل نوع مخطط؛ تحقق من المخرجات للنوع الذي تستخدمه.
 
 ## **تعيين عرض الفجوة بين السلاسل**
 
-عرض الفجوة هو المسافة بين مجموعات الأشرطة أو الأعمدة المتجاورة، تُعبر كنسبة مئوية من عرض العمود أو الشريط. مثل التداخل، ينتمي إلى مجموعة السلسلة الأب وليس إلى سلسلة واحدة. استدعِ [ChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriesgroup/#setGapWidth) مرة واحدة للمجموعة. القيمة الأكبر تُنشئ مساحة أكبر بين المجموعات؛ والقيمة الأصغر تجعلها أكثر كثافة.
+عرض الفجوة هو المسافة بين مجموعات الأشرطة أو الأعمدة المتجاورة، يُعبر عنها كنسبة مئوية من عرض الشريط أو العمود. مثل التداخل، ينتمي إلى مجموعة السلسلة الأصلية وليس إلى سلسلة واحدة. استدعِ **[ChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriesgroup/#setGapWidth)** مرة واحدة للمجموعة. القيمة الأكبر تُنشئ مساحة أكبر بين المجموعات؛ القيمة الأصغر تجعلها أكثر كثافة.
 
 المثال التالي يُغيّر عرض الفجوة ويحفظ العرض التقديمي النهائي فقط:
 
@@ -564,15 +601,15 @@ finally:
 
 النتيجة:
 
-![The gap width](gap_width.png)
+![عرض الفجوة](gap_width.png)
 
 ## **إظهار أو إخفاء خطوط السلسلة**
 
-خطوط السلسلة تربط بصريًا أجزاءً متعلقة من المخطط. استخدم [ChartSeriesGroup.setSeriesLines](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriesgroup/#setSeriesLines) لإظهارها أو إخفائها في المخططات المدعومة مثل المخططات المكدسة وشكل الفطيرة داخل الفطيرة. في المخططات المكدسة ثنائية الأبعاد، تُربط الحدود المكدسة المقابلة عبر الفئات. في مخططات Pie of Pie وBar of Pie، تُربط الرسم الرئيسي بالرسم الثانوي. هذا الإعداد ليس موصلًا عامًا للأنواع الأخرى من المخططات.
+خطوط السلسلة تُربط بصريًا أجزاء المخطط المرتبطة. استخدم **[ChartSeriesGroup.setSeriesLines](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriesgroup/#setSeriesLines)** لإظهارها أو إخفائها في المخططات المدعومة من أشرطة ومخططات **Pie of Pie**. في المخططات الشريطية والعمودية المتراصة ذات الأبعاد الثنائية، تُربط حدود المكدس المقابلة عبر الفئات. في مخططات **Pie of Pie** و**Bar of Pie**، تُربط المخطط الرئيسي بالمخطط الثانوي. هذا الإعداد ليس موصِّلًا عامًا لأنواع مخططات أخرى.
 
-ادخل المجموعة عبر [ChartSeries.getParentSeriesGroup](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getParentSeriesGroup). ينطبق الإعداد على كل سلسلة في تلك المجموعة. [ChartSeries.hasSeriesLines](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#hasSeriesLines) للقراءة فقط ويعكس إعداد المجموعة؛ استدعِ مُحدد المجموعة لتحديثه.
+الوصول إلى المجموعة يتم عبر **[ChartSeries.getParentSeriesGroup](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getParentSeriesGroup)**. يُطبَّق الإعداد على كل سلسلة في تلك المجموعة. **[ChartSeries.hasSeriesLines](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#hasSeriesLines)** للقراءة فقط ويعكس إعداد المجموعة الأصلية؛ استدعِ المُعيّن للمجموعة لتحديثه.
 
-المثال التالي ينشئ مخطط [PieOfPie](https://reference.aspose.com/slides/python-java/aspose.slides/charttype/#PieOfPie) مع بيانات افتراضية. يحفظ المخطط نفسه مع تمكين خطوط السلسلة ثم تعطيلها، مُنتجًا عرضين تقديميين للمقارنة.
+المثال التالي يُنشئ مخطط **[PieOfPie](https://reference.aspose.com/slides/python-java/aspose.slides/charttype/#PieOfPie)** واحد ببيانات افتراضية. يحفظ المخطط نفسه مع تمكين خطوط السلسلة ثم تعطيلها، منتجًا عرضين تقديميين للمقارنة.
 
 ```python
 import jpype
@@ -602,49 +639,49 @@ finally:
 
 | تمكين خطوط السلسلة | تعطيل خطوط السلسلة |
 | --- | --- |
-| ![Pie of Pie chart with series lines enabled](series_lines_enabled.png) | ![Pie of Pie chart with series lines disabled](series_lines_disabled.png) |
-| الخطان يربطان الفطيرة الرئيسية بالفطيرة الثانوية. | كلا الفطيرتين يظلتا مرئيتين، لكن الخطوط الموصلة مخفية. |
+| ![مخطط Pie of Pie مع تمكين خطوط السلسلة](series_lines_enabled.png) | ![مخطط Pie of Pie مع تعطيل خطوط السلسلة](series_lines_disabled.png) |
+| الخطان يربطان الفطيرة الرئيسية بالفطيرة الثانوية. | تظل الفطائرتان مرئيتين، لكن الخطوط الوصلية مخفية. |
 
-خطوط السلسلة تختلف عن خطوط القادة لتسميات البيانات، التي تربط التسميات بنقاط البيانات؛ وخطوط الشبكة التي تُحدّد الفواصل على محاور المخطط؛ وخطوط مخطط الخط التي تمثل قيم البيانات. هذا الإعداد لا يتحكم في تلك العناصر.
+تختلف خطوط السلسلة عن خطوط القادة لعلامات البيانات، والتي تربط العلامات بنقاط البيانات؛ عن خطوط الشبكة التي تُظهر الفواصل على محاور المخطط؛ وعن الخطوط في مخطط الخط الذي يُمثل القيم. هذا الإعداد لا يتحكم في تلك العناصر.
 
 ## **الأسئلة المتكررة**
 
-**ما أنواع المخططات التي تدعم السلاسل البيانية؟**
+**ما أنواع المخططات التي تدعم سلاسل البيانات؟**
 
-جميع أنواع المخططات الممثلة في تعداد [ChartType](https://reference.aspose.com/slides/python-java/aspose.slides/charttype/) تستخدم بيانات المخطط، ولكن سلاسلها لا تشترك دائمًا في هيكل القيم أو الإعدادات. على سبيل المثال، مخططات الفئات تستخدم الفئات والقيم، ومخططات التبعثر تستخدم قيم X وY، ومخططات الفقاعات تُضيف أحجام الفقاعات. استخدم طريقة إنشاء نقاط البيانات التي تطابق نوع السلسلة. الخيارات مثل التداخل وعرض الفجوة تنطبق فقط على مجموعات الأشرطة أو الأعمدة المتوافقة.
+جميع أنواع المخططات الممثَّلة في تعداد **[ChartType](https://reference.aspose.com/slides/python-java/aspose.slides/charttype/)** تستخدم بيانات المخطط، لكن سلاسِلها لا تشترك دائمًا في هيكل القيم أو الإعدادات. على سبيل المثال، تستخدم المخططات الفئوية فئات وقيم، وتستخدم مخططات التشتت قيم X وY، وتضيف مخططات الفقاعات أحجام الفقاعات. استخدم طريقة إنشاء نقطة البيانات التي تتطابق مع نوع السلسلة. تنطبق خيارات مثل التداخل وعرض الفجوة فقط على مجموعات الأشرطة أو الأعمدة المتوافقة.
 
 **ما هي مجموعة سلاسل المخطط؟**
 
-[ChartSeriesGroup](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriesgroup/) تحتوي على سلاسل متوافقة تشترك في إعدادات رسم على مستوى المجموعة. يمكن لمخطط مركب أن يحتوي على أكثر من مجموعة، لذا تعديل المجموعة عبر إحدى السلاسل لا يغيّر بالضرورة كل السلاسل في المخطط.
+تحتوي **[ChartSeriesGroup](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriesgroup/)** على سلاسل متوافقة تشترك في إعدادات الرسم على مستوى المجموعة. يمكن أن يحتوي مخطط مركب على أكثر من مجموعة، لذا تغيير المجموعة عبر سلسلة واحدة لا يغيّر بالضرورة كل السلاسل في المخطط.
 
-**هل يحتوي المخطط المُنشأ حديثًا على بيانات افتراضية؟**
+**هل يحتوي المخطط الذي يُنشأ حديثًا على بيانات افتراضية؟**
 
-نعم. بشكلٍ افتراضي، تُنشئ [ShapeCollection.addChart](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addChart) سلاسل وعناصر فئة وقيم عينة. يمكنك تعديل تلك الخلايا أو مسح كل من مجموعات السلاسل والفئات قبل إضافة مجموعة بيانات مخصصة تمامًا. يمكن أيضًا استدعاء نسخة مفرطة لإنشاء مخطط بدون بيانات افتراضية.
+نعم. بشكل افتراضي، تُنشئ **[ShapeCollection.addChart](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addChart)** سلاسل، وفئات، وقيم عينة. يمكنك تعديل تلك الخلايا أو مسح كل من تجميعات السلاسل والفئات قبل إضافة مجموعة بيانات مخصصة تمامًا. يمكن أيضًا وجود نسخة تحميل تُنشئ مخططًا بدون بيانات افتراضية.
 
-**كيف ترتبط كائنات المخطط بخلايا دفتر العمل؟**
+**كيف تُربط كائنات المخطط بخلايا دفتر العمل؟**
 
-تُشير أسماء السلاسل، وعلامات الفئات، وقيم نقاط البيانات إلى خلايا في [ChartDataWorkbook](https://reference.aspose.com/slides/python-java/aspose.slides/chartdataworkbook/). تغيير خلية مُشار إليها يُحدّث العنصر المقابل في المخطط. عند بناء بيانات مخصصة، احرص على محاذاة صفوف الفئات وصفوف قيم السلاسل بحيث تُرسم كل نقطة تحت الفئة المقصودة.
+تشير أسماء السلاسل، وتسميات الفئات، وقيم نقاط البيانات إلى خلايا في **[ChartDataWorkbook](https://reference.aspose.com/slides/python-java/aspose.slides/chartdataworkbook/)**. تعديل خلية مشار إليها يُحدِّث العنصر المقابل في المخطط. عند بناء بيانات مخصصة، احرص على محاذاة صفوف الفئات وصفوف قيم السلاسل بحيث يتم رسم كل نقطة تحت الفئة المقصودة.
 
-**كيف أمسح نقطة واحدة بدلاً من مسح السلسلة بالكامل؟**
+**كيف يمكن مسح نقطة واحدة بدلاً من مسح السلسلة بأكملها؟**
 
-عيّن خلية القيمة ذات الصلة إلى `None` للاحتفاظ بموقع الفئة للنقطة كقيمة فارغة. استخدم [ChartDataPointCollection.clear](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapointcollection/#clear) فقط عندما تريد إزالة كل النقاط من تلك السلسلة. إذا أزلت الفئات أيضًا، حدّث كل سلاسل لضمان بقاء قيمها مُحاذاة مع مجموعة الفئات.
+اضبط خلية القيمة المعنية إلى `None` للاحتفاظ بموضع الفئة للنقطة كقيمة فارغة. استخدم **[ChartDataPointCollection.clear](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapointcollection/#clear)** فقط عندما تريد إزالة جميع النقاط من السلسلة، لأن هذه الطريقة تُزيل كل نقاط البيانات من التجميع.
 
-**كيف يتم عرض النقاط الفارغة؟**
+**كيف تُعرَض النقاط الفارغة؟**
 
-النتيجة تعتمد على نوع المخطط والقيمة المُعينة عبر [Chart.setDisplayBlanksAs](https://reference.aspose.com/slides/python-java/aspose.slides/chart/#setDisplayBlanksAs). يمكن للمخططات المدعومة عرض الفراغات كفجوات، كقيم صفرية، أو بربط النقاط المجاورة. اختر الإعداد الذي يتماشى مع معنى البيانات المفقودة في عرضك. راجع [Control the Display of Empty Cells](#control-the-display-of-empty-cells) للحصول على مثال كامل ومقارنة بصرية.
+يعتمد النتيجة على نوع المخطط والقيمة المُكوَّنة عبر **[Chart.setDisplayBlanksAs](https://reference.aspose.com/slides/python-java/aspose.slides/chart/#setDisplayBlanksAs)**. يمكن للمخططات المدعومة عرض الفارغات كفجوات، أو كقيم صفرية، أو بربط النقاط المجاورة. اختر الإعداد الذي يتماشى مع معنى البيانات المفقودة في عرضك التقديمي. اطلع على **[Control the Display of Empty Cells](#control-the-display-of-empty-cells)** للحصول على مثال كامل ومقارنة بصرية.
 
 **كيف يتم تنسيق القيم السالبة؟**
 
-بالنسبة للسلاسل المدعومة من الأشرطة، الأعمدة، والفقاعات، استدعِ [ChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#setInvertIfNegative) وعين اللون المسترجع من [ChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getInvertedSolidFillColor). يمكنك تجاوز السلوك لنقطة فردية عبر [ChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#setInvertIfNegative). هذه الأساليب تؤثر على التنسيق، ليس على القيم العددية المخزنة.
+بالنسبة للسلاسل الشريطية، العمودية، والفقاعية المدعومة، استدعِ **[ChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#setInvertIfNegative)** وقم بتعيين اللون العائد من **[ChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getInvertedSolidFillColor)**. يمكنك تجاوز السلوك لنقطة فردية باستخدام **[ChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#setInvertIfNegative)**. هذه الطرق تؤثر على التنسيق فقط، ولا تُغيّر القيم الرقمية المخزَّنة.
 
 **أي تنسيق ينتصر عندما يتم تنسيق كل من السلسلة والنقطة؟**
 
-تغلب تنسيق نقطة البيانات الصريح على تلك النقطة. تستمر النقاط الأخرى في استخدام تنسيق السلسلة الصريح أو، عندما لا يُعرّف تنسيق السلسلة، النمط والموضوع التلقائي للمخطط. إعدادات المجموعة مثل التداخل وعرض الفجوة تتحكم في التخطيط وليست تجاوزات تنسيق على مستوى النقطة.
+يتفوق تنسيق نقطة البيانات الصريح على النقطة المعنية. تستمر النقاط الأخرى في استخدام تنسيق السلسلة الصريح أو، إذا لم يُحدَّد تنسيق السلسلة، نمط المخطط والموضوع التلقائي. تُتحكم إعدادات المجموعة مثل التداخل وعرض الفجوة في التخطيط ولا تُعدّ تجاوزات تنسيق على مستوى النقطة.
 
 **هل هناك حد لعدد السلاسل التي يمكن أن يحتويها المخطط؟**
 
-Aspose.Slides لا يفرض حدًا ثابتًا منفصلًا لعدد السلاسل. في الممارسة العملية، تحدد قيود ملف العرض التقدمي، الذاكرة المتاحة، وقت التجسيد، وقابلية قراءة المخطط حدًا عمليًا.
+لا تفرض Aspose.Slides حدًا ثابتًا منفصلًا لعدد السلاسل. في الواقع، تحدد قيود ملف العرض التقديمي، والذاكرة المتاحة، ووقت العرض، وقابلية قراءة المخطط حدًا عمليًا.
 
-**ماذا أغير عندما تكون الأعمدة قريبة جدًا أو متباعدة كثيرًا؟**
+**ماذا أفعل عندما تكون الأعمدة قريبة جدًا من بعضها أو متباعدة كثيرًا؟**
 
-استدعِ [ChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriesgroup/#setGapWidth) على مجموعة السلاسل الأب المناسبة. زد القيمة لتوسيع المسافة بين المجموعات، أو قلّها لتقريب المجموعات من بعضها.
+استدعِ **[ChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriesgroup/#setGapWidth)** على مجموعة السلسلة الأصلية المناسبة. زد القيمة لتوسيع المسافة بين المجموعات، أو قللها لتقريبها أكثر.

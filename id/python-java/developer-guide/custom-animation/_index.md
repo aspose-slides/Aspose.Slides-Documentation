@@ -1,5 +1,5 @@
 ---
-title: Membuat dan Memodifikasi Perilaku Animasi Kustom dalam Python via Java
+title: Buat dan Modifikasi Perilaku Animasi Kustom dalam Python melalui Java
 linktitle: Animasi Kustom
 type: docs
 weight: 151
@@ -13,11 +13,11 @@ keywords:
 - Python
 - Java
 - Aspose.Slides
-description: "Membuat, memeriksa, dan memodifikasi perilaku animasi kustom serta jalur gerak yang dapat diedit dalam presentasi PowerPoint dengan Aspose.Slides untuk Python via Java."
+description: "Buat, periksa, dan modifikasi perilaku animasi kustom serta jalur gerak yang dapat diedit dalam presentasi PowerPoint dengan Aspose.Slides untuk Python melalui Java."
 ---
-## **Gambaran Umum**
+## **Ikhtisar**
 
-Perilaku animasi khusus memungkinkan Anda mengendalikan operasi individu dalam efek animasi, seperti mengubah warna, memutar bentuk, atau mengikuti jalur gerak yang dapat diedit. Panduan ini menunjukkan cara membuat dan menggabungkan perilaku, mengonfigurasi penjadwalannya, memeriksa dan mengubah animasi yang ada, serta memverifikasi bahwa propertinya tetap terjaga setelah menyimpan dan membuka kembali presentasi.
+Perilaku animasi khusus memungkinkan Anda mengontrol operasi individual dalam efek animasi, seperti mengubah warna, memutar bentuk, atau mengikuti jalur gerak yang dapat diedit. Panduan ini menunjukkan cara membuat dan menggabungkan perilaku, mengonfigurasi waktunya, memeriksa dan mengubah animasi yang ada, serta memverifikasi bahwa propertinya tetap tersimpan saat menyimpan dan membuka kembali presentasi.
 
 Untuk efek bawaan dan pemicu klik, lihat [Animasi Bentuk](/slides/id/python-java/shape-animation/).
 
@@ -25,22 +25,22 @@ Untuk efek bawaan dan pemicu klik, lihat [Animasi Bentuk](/slides/id/python-java
 
 Animasi disusun sebagai **Timeline → Sequence → Effect → Behaviors**:
 
-- Metode [getTimeline](https://reference.aspose.com/slides/id/python-java/aspose.slides/baseslide/#getTimeline) mengembalikan timeline slide, yang berisi urutan utama dan urutan interaktif.
-- Sebuah [Sequence](https://reference.aspose.com/slides/id/python-java/aspose.slides/sequence/) berisi efek, yang mungkin menargetkan bentuk berbeda.
-- Sebuah [Effect](https://reference.aspose.com/slides/id/python-java/aspose.slides/effect/) mengidentifikasi bentuk target, preset, subtype, dan penjadwalan efek.
-- Koleksi yang dikembalikan oleh [Effect.getBehaviors](https://reference.aspose.com/slides/id/python-java/aspose.slides/effect/#getBehaviors) berisi operasi yang mengimplementasikan efek: mengubah warna, memindahkan, memutar, menetapkan properti, dan sebagainya.
+- Metode [getTimeline](https://reference.aspose.com/slides/python-java/aspose.slides/baseslide/#getTimeline) mengembalikan timeline slide, yang berisi urutan utama dan urutan interaktif.
+- Sebuah [Sequence](https://reference.aspose.com/slides/python-java/aspose.slides/sequence/) berisi efek, yang mungkin menargetkan bentuk berbeda.
+- Sebuah [Effect](https://reference.aspose.com/slides/python-java/aspose.slides/effect/) mengidentifikasi bentuk target, preset, subtipe, dan waktu efek.
+- Koleksi yang dikembalikan oleh [Effect.getBehaviors](https://reference.aspose.com/slides/python-java/aspose.slides/effect/#getBehaviors) berisi operasi yang mengimplementasikan efek: mengubah warna, memindahkan, memutar, menetapkan properti, dan sebagainya.
 
-## **Membuat Perilaku Individu**
+## **Membuat Perilaku Individual**
 
-Panggil [Sequence.addEffect](https://reference.aspose.com/slides/id/python-java/aspose.slides/sequence/#addEffect) untuk membuat efek dan mengakses koleksi [getBehaviors](https://reference.aspose.com/slides/id/python-java/aspose.slides/effect/#getBehaviors). Sebuah preset dapat mengisi koleksi ini secara otomatis. Pertahankan operasinya saat memperluas preset, atau gunakan [clear](https://reference.aspose.com/slides/id/python-java/aspose.slides/behaviorcollection/#clear) ketika sengaja menggantinya.
+Panggil [Sequence.addEffect](https://reference.aspose.com/slides/python-java/aspose.slides/sequence/#addEffect) untuk membuat efek dan mengakses koleksi [getBehaviors](https://reference.aspose.com/slides/python-java/aspose.slides/effect/#getBehaviors). Preset dapat mengisi koleksi ini secara otomatis. Simpan operasinya saat memperluas preset, atau gunakan [clear](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorcollection/#clear) ketika sengaja menggantinya.
 
-[BehaviorFactory](https://reference.aspose.com/slides/id/python-java/aspose.slides/behaviorfactory/) membuat delapan tipe perilaku yang diilustrasikan di bawah ini. Gerakan dibahas pada [Membangun Jalur Gerak](#build-a-motion-path). Setiap cuplikan menyertakan impor dan memulai JVM bila diperlukan. Objek titik dan array Java dibuat melalui JPype bila API memerlukannya. Contoh penyuntingan selanjutnya menyebutkan file output yang digunakan.
+[BehaviorFactory](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/) membuat delapan tipe perilaku yang diilustrasikan di bawah. Gerak dibahas di [Membangun Jalur Gerak](#build-a-motion-path). Setiap potongan kode menyertakan impor dan memulai JVM bila diperlukan. Objek titik dan array Java dibuat melalui JPype bila API memerlukannya. Contoh penyuntingan selanjutnya menyebutkan file output yang digunakan.
 
 ### **Rotasi**
 
-Gunakan [createRotationEffect](https://reference.aspose.com/slides/id/python-java/aspose.slides/behaviorfactory/#createRotationEffect) untuk membuat rotasi. [getBy](https://reference.aspose.com/slides/id/python-java/aspose.slides/rotationeffect/#getBy) menentukan sudut relatif dalam derajat; [getFrom](https://reference.aspose.com/slides/id/python-java/aspose.slides/rotationeffect/#getFrom) dan [getTo](https://reference.aspose.com/slides/id/python-java/aspose.slides/rotationeffect/#getTo) menentukan titik akhir.
+Gunakan [createRotationEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createRotationEffect) untuk membuat rotasi. [getBy](https://reference.aspose.com/slides/python-java/aspose.slides/rotationeffect/#getBy) menentukan sudut relatif dalam derajat; [getFrom](https://reference.aspose.com/slides/python-java/aspose.slides/rotationeffect/#getFrom) dan [getTo](https://reference.aspose.com/slides/python-java/aspose.slides/rotationeffect/#getTo) menentukan titik akhir.
 
-Contoh dimulai dengan efek Spin, mengganti operasi presetnya dengan satu perilaku rotasi, dan memberi operasi tersebut durasi dua detik. Sudut relatif 90 derajat menyatakan seperempat putaran dari orientasi awal bentuk, jadi tidak diperlukan sudut awal yang eksplisit.
+Contoh dimulai dengan efek Spin, mengganti operasi presetnya dengan satu perilaku rotasi, dan memberikan operasi tersebut durasi dua detik. Sudut relatif 90 derajat menyatakan seperempat putaran dari orientasi awal bentuk, sehingga tidak diperlukan sudut awal yang eksplisit.
 
 ```python
 import jpype
@@ -72,13 +72,13 @@ finally:
     presentation.dispose()
 ```
 
-`rotation.pptx` berisi satu bentuk dan satu perilaku rotasi. Koleksi, penjadwalan, dan contoh penyuntingan rotasi di bawah ini menggunakan file tersebut.
+`rotation.pptx` berisi satu bentuk dan satu perilaku rotasi. Koleksi, waktu, dan contoh penyuntingan rotasi di bawah menggunakan file ini.
 
 ### **Skala**
 
-Gunakan [createScaleEffect](https://reference.aspose.com/slides/id/python-java/aspose.slides/behaviorfactory/#createScaleEffect) dengan persentase X/Y: [getFrom](https://reference.aspose.com/slides/id/python-java/aspose.slides/scaleeffect/#getFrom) dan [getTo](https://reference.aspose.com/slides/id/python-java/aspose.slides/scaleeffect/#getTo) menggambarkan ukuran awal dan akhir, sementara [getBy](https://reference.aspose.com/slides/id/python-java/aspose.slides/scaleeffect/#getBy) menggambarkan perubahan relatif. Di sini, 100 berarti ukuran asli.
+Gunakan [createScaleEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createScaleEffect) dengan persentase X/Y: [getFrom](https://reference.aspose.com/slides/python-java/aspose.slides/scaleeffect/#getFrom) dan [getTo](https://reference.aspose.com/slides/python-java/aspose.slides/scaleeffect/#getTo) menjelaskan ukuran awal dan akhir, sementara [getBy](https://reference.aspose.com/slides/python-java/aspose.slides/scaleeffect/#getBy) menjelaskan perubahan relatif. Di sini, 100 berarti ukuran asli.
 
-Contoh memperbesar kedua dimensi dari 100 % ke 125 % selama dua detik. Menggunakan persentase horizontal dan vertikal yang sama menjaga proporsi bentuk; persentase yang berbeda akan meregangkan satu dimensi lebih dari yang lain.
+Contoh memperbesar kedua dimensi dari 100% ke 125% selama dua detik. Menggunakan persentase horizontal dan vertikal yang sama menjaga proporsi bentuk; persentase yang berbeda akan meregangkan satu dimensi lebih dari yang lain.
 
 ```python
 import jpype
@@ -115,9 +115,9 @@ finally:
 
 ### **Warna**
 
-Gunakan [createColorEffect](https://reference.aspose.com/slides/id/python-java/aspose.slides/behaviorfactory/#createColorEffect) untuk mengubah isian dari biru ke oranye. [getFrom](https://reference.aspose.com/slides/id/python-java/aspose.slides/coloreffect/#getFrom) dan [getTo](https://reference.aspose.com/slides/id/python-java/aspose.slides/coloreffect/#getTo) adalah warna; [getBy](https://reference.aspose.com/slides/id/python-java/aspose.slides/coloreffect/#getBy) adalah offset warna. [Behavior.getProperties](https://reference.aspose.com/slides/id/python-java/aspose.slides/behavior/#getProperties) mengidentifikasi atribut yang dianimasikan.
+Pilih cara PowerPoint menginterpolasi antara warna isi [getFrom](https://reference.aspose.com/slides/python-java/aspose.slides/coloreffect/#getFrom) dan [getTo](https://reference.aspose.com/slides/python-java/aspose.slides/coloreffect/#getTo) dengan [ColorEffect.setColorSpace](https://reference.aspose.com/slides/python-java/aspose.slides/coloreffect/#setColorSpace). [ColorSpace.RGB](https://reference.aspose.com/slides/python-java/aspose.slides/colorspace/#RGB) menginterpolasi saluran merah, hijau, dan biru. HSL menggunakan hue, saturasi, dan lightness. Untuk HSL, [ColorEffect.setDirection](https://reference.aspose.com/slides/python-java/aspose.slides/coloreffect/#setDirection) memilih jalur [clockwise or counterclockwise](https://reference.aspose.com/slides/python-java/aspose.slides/colordirection/) di sekitar roda hue. Kedua arah berjalan dari warna awal ke warna akhir sementara bentuk tetap pada tempatnya.
 
-Isian padat bentuk diinisialisasi ke biru, cocok dengan warna awal animasi. Memilih atribut isian-warna memberi tahu perilaku bagian mana dari bentuk yang harus diubah; hanya titik akhir warna tidak mengidentifikasi atribut tersebut. Efek yang disimpan menggambarkan transisi dua detik ke oranye.
+Contoh menggunakan [createColorEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createColorEffect) untuk menganimasikan isi tiga persegi panjang dari merah ke biru. Ketiga persegi mulai bersamaan dan berjalan selama enam detik.
 
 ```python
 import jpype
@@ -126,7 +126,7 @@ import asposeslides
 if not jpype.isJVMStarted():
     jpype.startJVM()
 
-from asposeslides.api import BehaviorFactory, BehaviorProperty, EffectSubtype, EffectTriggerType, EffectType, FillType, Presentation, SaveFormat, ShapeType
+from asposeslides.api import BehaviorFactory, BehaviorProperty, ColorDirection, ColorSpace, EffectSubtype, EffectTriggerType, EffectType, FillType, Presentation, SaveFormat, ShapeType
 
 Color = jpype.JClass("java.awt.Color")
 
@@ -134,32 +134,47 @@ presentation = Presentation()
 try:
     slide = presentation.getSlides().get_Item(0)
 
-    shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, 100, 100, 160, 80)
-    shape.getFillFormat().setFillType(FillType.Solid)
-    shape.getFillFormat().getSolidFillColor().setColor(Color.BLUE)
-
-    effect = slide.getTimeline().getMainSequence().addEffect(shape, EffectType.ChangeFillColor, EffectSubtype.None_, EffectTriggerType.OnClick)
-    effect.getBehaviors().clear()
-
     factory = BehaviorFactory()
-    color = factory.createColorEffect()
-    color.getProperties().add(BehaviorProperty.getFillColor().getValue())
-    color.getFrom().setColor(Color.BLUE)
-    color.getTo().setColor(Color(255, 165, 0))
-    color.getTiming().setDuration(2)
 
-    effect.getBehaviors().add(color)
+    labels = ("RGB", "HSL clockwise", "HSL counterclockwise")
+    spaces = (ColorSpace.RGB, ColorSpace.HSL, ColorSpace.HSL)
+    directions = (ColorDirection.Clockwise, ColorDirection.Clockwise, ColorDirection.CounterClockwise)
 
-    presentation.save("color.pptx", SaveFormat.Pptx)
+    x = 30
+    for label, space, direction in zip(labels, spaces, directions):
+        shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, x, 190, 210, 120)
+        shape.addTextFrame(label)
+        shape.getFillFormat().setFillType(FillType.Solid)
+        shape.getFillFormat().getSolidFillColor().setColor(Color.RED)
+
+        effect = slide.getTimeline().getMainSequence().addEffect(shape, EffectType.ChangeFillColor, EffectSubtype.None_, EffectTriggerType.WithPrevious)
+        effect.getBehaviors().clear()
+
+        color = factory.createColorEffect()
+        color.getProperties().add(BehaviorProperty.getFillColor().getValue())
+        color.getFrom().setColor(Color.RED)
+        color.getTo().setColor(Color.BLUE)
+        color.setColorSpace(space)
+        color.setDirection(direction)
+        color.getTiming().setDuration(6)
+        effect.getBehaviors().add(color)
+
+        x += 225
+
+    presentation.save("color-spaces.pptx", SaveFormat.Pptx)
 finally:
     presentation.dispose()
 ```
 
+Buka `color-spaces.pptx` di PowerPoint dan tekan **F5** untuk memulai pertunjukan slide. Amati isi di tengah transisi. Persegi RGB melewati ungu gelap, persegi HSL searah jarum jam melewati hijau, dan persegi HSL berlawanan arah jarum jam melewati magenta terang.
+
+![Three rectangles changing from red to blue in PowerPoint through dark purple, green, and magenta respectively.](color-spaces.gif)
+
 ### **Filter**
 
-Gunakan [createFilterEffect](https://reference.aspose.com/slides/id/python-java/aspose.slides/behaviorfactory/#createFilterEffect) untuk memilih wipe. [getType](https://reference.aspose.com/slides/id/python-java/aspose.slides/filtereffect/#getType), [getSubtype](https://reference.aspose.com/slides/id/python-java/aspose.slides/filtereffect/#getSubtype), dan [getReveal](https://reference.aspose.com/slides/id/python-java/aspose.slides/filtereffect/#getReveal) menentukan filter, arah, dan apakah mengungkap atau menyembunyikan bentuk.
+Gunakan [createFilterEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createFilterEffect) untuk memilih wipe. [getType](https://reference.aspose.com/slides/python-java/aspose.slides/filtereffect/#getType), [getSubtype](https://reference.aspose.com/slides/python-java/aspose.slides/filtereffect/#getSubtype), dan [getReveal](https://reference.aspose.com/slides/python-java/aspose.slides/filtereffect/#getReveal) menentukan filter, arah, dan apakah mengungkap atau menyembunyikan bentuk.
 
-Contoh ini mengonfigurasi wipe dua detik yang mengungkap bentuk menggunakan subtype arah kanan. Pengaturan filter merupakan bagian dari perilaku di dalam efek, sehingga dikonfigurasi setelah operasi asli preset dihapus.
+Contoh ini mengonfigurasi wipe dua detik yang mengungkap bentuk menggunakan subtipe arah kanan. Pengaturan filter merupakan bagian dari perilaku di dalam efek, sehingga mereka dikonfigurasi setelah operasi asli preset dihapus.
 
 ```python
 import jpype
@@ -195,9 +210,9 @@ finally:
 
 ### **Properti**
 
-Gunakan [createPropertyEffect](https://reference.aspose.com/slides/id/python-java/aspose.slides/behaviorfactory/#createPropertyEffect) untuk menganimasikan opasitas. [getFrom](https://reference.aspose.com/slides/id/python-java/aspose.slides/propertyeffect/#getFrom), [getTo](https://reference.aspose.com/slides/id/python-java/aspose.slides/propertyeffect/#getTo), dan [getBy](https://reference.aspose.com/slides/id/python-java/aspose.slides/propertyeffect/#getBy) adalah string yang diinterpretasikan menggunakan [getValueType](https://reference.aspose.com/slides/id/python-java/aspose.slides/propertyeffect/#getValueType) dan [getCalcMode](https://reference.aspose.com/slides/id/python-java/aspose.slides/propertyeffect/#getCalcMode). Pilih titik akhir atau offset relatif daripada menetapkan ketiganya secara bersamaan.
+Gunakan [createPropertyEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createPropertyEffect) untuk menganimasikan opacity. [getFrom](https://reference.aspose.com/slides/python-java/aspose.slides/propertyeffect/#getFrom), [getTo](https://reference.aspose.com/slides/python-java/aspose.slides/propertyeffect/#getTo), dan [getBy](https://reference.aspose.com/slides/python-java/aspose.slides/propertyeffect/#getBy) adalah string yang ditafsirkan menggunakan [getValueType](https://reference.aspose.com/slides/python-java/aspose.slides/propertyeffect/#getValueType) dan [getCalcMode](https://reference.aspose.com/slides/python-java/aspose.slides/propertyeffect/#getCalcMode). Pilih titik akhir atau offset relatif daripada menetapkan ketiganya sekaligus.
 
-Di sini, atribut yang dipilih adalah opasitas, dan string numerik mewakili perubahan dari 25 % opasitas ke opasitas penuh. Interpolasi linear menggambarkan perubahan bertahap antara nilai tersebut. Saat menyesuaikan contoh ini ke atribut lain, pilih tipe nilai dan nilai titik akhir yang sesuai dengan atribut tersebut.
+Di sini, atribut yang dipilih adalah opacity, dan string numerik mewakili perubahan dari 25% opacity ke opacity penuh. Interpolasi linear menggambarkan perubahan bertahap antara nilai tersebut. Saat menyesuaikan contoh ini untuk atribut lain, pilih tipe nilai dan nilai titik akhir yang sesuai untuk atribut tersebut.
 
 ```python
 import jpype
@@ -235,9 +250,9 @@ finally:
 
 ### **Set**
 
-Gunakan [createSetEffect](https://reference.aspose.com/slides/id/python-java/aspose.slides/behaviorfactory/#createSetEffect) untuk menetapkan visibilitas melalui [getTo](https://reference.aspose.com/slides/id/python-java/aspose.slides/seteffect/#getTo). Perilaku set tidak melakukan interpolasi antara titik akhir.
+Gunakan [createSetEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createSetEffect) untuk menetapkan visibilitas melalui [getTo](https://reference.aspose.com/slides/python-java/aspose.slides/seteffect/#getTo). Perilaku set tidak menginterpolasi antara titik akhir.
 
-Contoh memilih atribut visibilitas dan menetapkan string `visible` ketika perilaku dijalankan. Persegi panjang sudah terlihat dalam presentasi minimal ini, sehingga penetapan mungkin tidak menghasilkan perubahan visual yang jelas dengan sendirinya. Operasi semacam ini berguna sebagai bagian dari efek yang lebih besar yang juga mengontrol kapan bentuk menjadi tersembunyi atau terlihat.
+Contoh memilih atribut visibility dan menetapkan string `visible` ketika perilaku dijalankan. Persegi panjang sudah terlihat dalam presentasi minimal ini, sehingga penetapan mungkin tidak menghasilkan perubahan visual yang jelas dengan sendirinya. Operasi semacam ini berguna sebagai bagian dari efek yang lebih besar yang juga mengontrol kapan bentuk menjadi tersembunyi atau terlihat.
 
 ```python
 import jpype
@@ -269,11 +284,11 @@ finally:
     presentation.dispose()
 ```
 
-### **Perintah**
+### **Command**
 
-Gunakan [createCommandEffect](https://reference.aspose.com/slides/id/python-java/aspose.slides/behaviorfactory/#createCommandEffect) dan konfigurasikan [getType](https://reference.aspose.com/slides/id/python-java/aspose.slides/commandeffect/#getType), [getCommandString](https://reference.aspose.com/slides/id/python-java/aspose.slides/commandeffect/#getCommandString), serta [getShapeTarget](https://reference.aspose.com/slides/id/python-java/aspose.slides/commandeffect/#getShapeTarget). Letakkan rekaman WAV bernama `sample.wav` di direktori kerja. Contoh ini menyematkannya dengan [addAudioFrameEmbedded](https://reference.aspose.com/slides/id/python-java/aspose.slides/shapecollection/#addAudioFrameEmbedded) dan menambahkan perintah putar ke frame audio.
+Gunakan [createCommandEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createCommandEffect) dan konfigurasikan [getType](https://reference.aspose.com/slides/python-java/aspose.slides/commandeffect/#getType), [getCommandString](https://reference.aspose.com/slides/python-java/aspose.slides/commandeffect/#getCommandString), dan [getShapeTarget](https://reference.aspose.com/slides/python-java/aspose.slides/commandeffect/#getShapeTarget). Letakkan rekaman WAV bernama `sample.wav` di direktori kerja. Contoh ini menyematkannya dengan [addAudioFrameEmbedded](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addAudioFrameEmbedded) dan menambahkan perintah play ke audio frame.
 
-Frame audio adalah target efek dan juga target perintah. Ini menghubungkan permintaan putar ke rekaman yang disematkan; string perintah saja tidak mengidentifikasi objek media mana yang dikontrol. Efek dikonfigurasikan untuk dimulai pada klik selama tayangan slide.
+Audio frame adalah target efek sekaligus target perintah. Ini menghubungkan permintaan play ke rekaman yang disematkan; string perintah saja tidak mengidentifikasi objek media mana yang harus dikontrol. Efek dikonfigurasikan untuk dimulai dengan klik selama pertunjukan slide.
 
 ```python
 import jpype
@@ -311,13 +326,13 @@ finally:
     presentation.dispose()
 ```
 
-Menyimpan menaruh perintah dalam `command.pptx`; tidak diputar saat disimpan. Pemutaran memerlukan pemutar tayangan slide yang mendukung perintah dan target medianya.
+Menyimpan menyimpan perintah dalam `command.pptx`; tidak memutar rekaman. Pemutaran memerlukan pemutar slide yang mendukung perintah dan target medianya.
 
 ## **Mengelola Koleksi Perilaku**
 
-[BehaviorCollection](https://reference.aspose.com/slides/id/python-java/aspose.slides/behaviorcollection/) mendukung [add](https://reference.aspose.com/slides/id/python-java/aspose.slides/behaviorcollection/#add), [insert](https://reference.aspose.com/slides/id/python-java/aspose.slides/behaviorcollection/#insert), [remove](https://reference.aspose.com/slides/id/python-java/aspose.slides/behaviorcollection/#remove), dan [removeAt](https://reference.aspose.com/slides/id/python-java/aspose.slides/behaviorcollection/#removeAt). Contoh ini membuka `rotation.pptx`, menambahkan skala, memindahkannya sebelum rotasi, dan menghapus rotasi. Menghapus dan memasukkan kembali objek yang sama mengubah posisi yang tersimpan tanpa membuat salinan.
+[BehaviorCollection](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorcollection/) mendukung [add](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorcollection/#add), [insert](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorcollection/#insert), [remove](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorcollection/#remove), dan [removeAt](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorcollection/#removeAt). Contoh ini membuka `rotation.pptx`, menambahkan skala, memindahkannya sebelum rotasi, dan menghapus rotasi. Menghapus dan menyisipkan kembali objek yang sama mengubah posisi yang disimpan tanpa membuat salinan.
 
-Urutan penyuntingan mengubah koleksi dari rotasi‑skala menjadi skala‑rotasi, lalu menjadi hanya skala. Indeks mengacu pada koleksi saat ini, sehingga penghapusan menggunakan indeks baru rotasi setelah diatur ulang. Enumerasi akhir mengonfirmasi perilaku mana yang akan disimpan.
+Urutan penyuntingan mengubah koleksi dari rotation–scale menjadi scale–rotation, lalu menjadi hanya scale. Indeks mengacu pada koleksi saat ini, sehingga penghapusan menggunakan indeks baru rotasi setelah pengurutan ulang. Enumerasi akhir mengonfirmasi perilaku mana yang akan disimpan.
 
 ```python
 import jpype
@@ -354,17 +369,17 @@ finally:
     presentation.dispose()
 ```
 
-Outputnya adalah `ScaleEffect`: hanya skala yang tersisa. Urutan koleksi tidak, dengan sendirinya, menjadwalkan perilaku satu demi satu. Bersihkan koleksi hanya ketika mengganti semua operasinya.
+Outputnya `ScaleEffect`: hanya skala yang tersisa. Urutan koleksi tidak, dengan sendirinya, menjadwalkan perilaku satu demi satu. Bersihkan koleksi hanya ketika mengganti semua operasinya.
 
-## **Mengonfigurasi Penjadwalan Perilaku**
+## **Mengonfigurasi Waktu Perilaku**
 
-[Behavior.getTiming](https://reference.aspose.com/slides/id/python-java/aspose.slides/behavior/#getTiming) menampilkan [Timing](https://reference.aspose.com/slides/id/python-java/aspose.slides/timing/), terpisah dari [Effect.getTiming](https://reference.aspose.com/slides/id/python-java/aspose.slides/effect/#getTiming). Penjadwalan efek mengatur efek yang mengelilinginya; penjadwalan perilaku menggambarkan operasi di dalamnya.
+[Behavior.getTiming](https://reference.aspose.com/slides/python-java/aspose.slides/behavior/#getTiming) mengekspos [Timing](https://reference.aspose.com/slides/python-java/aspose.slides/timing/), terlepas dari [Effect.getTiming](https://reference.aspose.com/slides/python-java/aspose.slides/effect/#getTiming). Waktu efek menjadwalkan efek yang membungkus; waktu perilaku menjelaskan operasi di dalamnya.
 
-### **Menetapkan Durasi, Penundaan, Pengulangan, dan Akselerasi**
+### **Mengatur Durasi, Delay, Pengulangan, dan Akselerasi**
 
-Buka `rotation.pptx` dan tetapkan durasi ([getDuration](https://reference.aspose.com/slides/id/python-java/aspose.slides/timing/#getDuration)) serta penundaan pemicu ([getTriggerDelayTime](https://reference.aspose.com/slides/id/python-java/aspose.slides/timing/#getTriggerDelayTime)) dalam detik, lalu konfigurasikan jumlah pengulangan melalui [setRepeatCount](https://reference.aspose.com/slides/id/python-java/aspose.slides/timing/#setRepeatCount). [getAccelerate](https://reference.aspose.com/slides/id/python-java/aspose.slides/timing/#getAccelerate) dan [getDecelerate](https://reference.aspose.com/slides/id/python-java/aspose.slides/timing/#getDecelerate) adalah pecahan dari durasi; pastikan jumlahnya tidak lebih dari 1.
+Buka `rotation.pptx` dan atur durasi ([getDuration](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getDuration)) serta delay pemicu ([getTriggerDelayTime](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getTriggerDelayTime)) dalam detik, lalu konfigurasikan jumlah pengulangan melalui [setRepeatCount](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#setRepeatCount). [getAccelerate](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getAccelerate) dan [getDecelerate](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getDecelerate) adalah pecahan dari durasi; pastikan jumlahnya tidak lebih dari 1.
 
-File masukan adalah yang dibuat pada contoh rotasi, di mana perilaku pertama diketahui berupa rotasi. Contoh ini hanya mengubah penjadwalan perilaku itu; sudut 90 derajat tetap tidak berubah. Memisahkan sudut dan penjadwalan memudahkan penyesuaian kecepatan tanpa membangun ulang animasi.
+File input adalah yang dibuat dalam contoh rotasi, di mana perilaku pertama diketahui merupakan rotasi. Contoh ini hanya mengubah waktu perilaku itu; sudut 90 derajat tetap tidak berubah. Memisahkan sudut dan waktu memudahkan penyesuaian kecepatan tanpa membangun ulang animasi.
 
 ```python
 import jpype
@@ -391,33 +406,33 @@ finally:
     presentation.dispose()
 ```
 
-Perilaku menggunakan durasi dua detik, penundaan setengah detik, dan jumlah pengulangan 3. 20 % pertama dan terakhir durasinya dipakai untuk akselerasi dan deselerasi.
+Perilaku ini menggunakan durasi dua detik, delay setengah detik, dan jumlah pengulangan 3. 20% pertama dan terakhir dari durasinya digunakan untuk akselerasi dan deselerasi.
 
-Kebijakan pengulangan lain meliputi [getRepeatDuration](https://reference.aspose.com/slides/id/python-java/aspose.slides/timing/#getRepeatDuration), [getRepeatUntilEndSlide](https://reference.aspose.com/slides/id/python-java/aspose.slides/timing/#getRepeatUntilEndSlide), dan [getRepeatUntilNextClick](https://reference.aspose.com/slides/id/python-java/aspose.slides/timing/#getRepeatUntilNextClick); pilih satu kebijakan daripada mengaktifkan semuanya sekaligus. [getAutoReverse](https://reference.aspose.com/slides/id/python-java/aspose.slides/timing/#getAutoReverse) memutar animasi mundur setelah putaran maju. Akselerasi dan deselerasi berlaku pada perubahan kontinu, bukan pada penetapan diskrit atau perintah.
+Kebijakan pengulangan lain termasuk [getRepeatDuration](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getRepeatDuration), [getRepeatUntilEndSlide](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getRepeatUntilEndSlide), dan [getRepeatUntilNextClick](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getRepeatUntilNextClick); pilih satu kebijakan daripada mengaktifkan semuanya sekaligus. [getAutoReverse](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getAutoReverse) memutar animasi mundur setelah putaran maju. Akselerasi dan deselerasi berlaku untuk perubahan kontinu, bukan penetapan diskrit atau perintah.
 
 ## **Membangun Jalur Gerak**
 
-Gunakan [createMotionEffect](https://reference.aspose.com/slides/id/python-java/aspose.slides/behaviorfactory/#createMotionEffect) untuk membuat gerak. [getFrom](https://reference.aspose.com/slides/id/python-java/aspose.slides/motioneffect/#getFrom), [getTo](https://reference.aspose.com/slides/id/python-java/aspose.slides/motioneffect/#getTo), dan [getBy](https://reference.aspose.com/slides/id/python-java/aspose.slides/motioneffect/#getBy) menggambarkan koordinat atau offset berbasis persentase. Untuk rute yang dapat diedit, buat [MotionPath](https://reference.aspose.com/slides/id/python-java/aspose.slides/motionpath/) dan tetapkan dengan [MotionEffect.setPath](https://reference.aspose.com/slides/id/python-java/aspose.slides/motioneffect/#setPath). [MotionPath](https://reference.aspose.com/slides/id/python-java/aspose.slides/motionpath/) menyimpan perintah jalur.
+Gunakan [createMotionEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createMotionEffect) untuk membuat gerak. [getFrom](https://reference.aspose.com/slides/python-java/aspose.slides/motioneffect/#getFrom), [getTo](https://reference.aspose.com/slides/python-java/aspose.slides/motioneffect/#getTo), dan [getBy](https://reference.aspose.com/slides/python-java/aspose.slides/motioneffect/#getBy) menggambarkan koordinat atau offset berbasis persentase. Untuk jalur yang dapat diedit, buat [MotionPath](https://reference.aspose.com/slides/python-java/aspose.slides/motionpath/) dan tetapkan dengan [MotionEffect.setPath](https://reference.aspose.com/slides/python-java/aspose.slides/motioneffect/#setPath). [MotionPath](https://reference.aspose.com/slides/python-java/aspose.slides/motionpath/) menyimpan perintah jalur.
 
-[MotionCommandPathType](https://reference.aspose.com/slides/id/python-java/aspose.slides/motioncommandpathtype/) memilih operasi:
+[MotionCommandPathType](https://reference.aspose.com/slides/python-java/aspose.slides/motioncommandpathtype/) memilih operasi:
 
-| Perintah | Titik | Arti |
+| Command | Points | Meaning |
 | --- | --- | --- |
-| MoveTo | Satu | Menetapkan posisi awal. |
-| LineTo | Satu | Bergerak lurus ke titik akhir segmen. |
-| CurveTo | Tiga | Mengikuti kurva kubik yang didefinisikan oleh dua titik kontrol dan satu titik akhir. |
-| CloseLoop | Tidak ada | Kembali ke posisi awal. |
-| End | Tidak ada | Mengakhiri jalur. |
+| MoveTo | One | Set the starting position. |
+| LineTo | One | Move along a straight segment to its endpoint. |
+| CurveTo | Three | Follow a cubic curve defined by two control points and an endpoint. |
+| CloseLoop | None | Return to the starting position. |
+| End | None | Finish the path. |
 
-[MotionPathPointsType](https://reference.aspose.com/slides/id/python-java/aspose.slides/motionpathpointstype/) mendeskripsikan karakteristik penyuntingan titik, seperti sudut atau titik halus. Ini tidak menggantikan tipe perintah. Gunakan tipe titik kurva untuk contoh kurva di bawah, dan tipe titik sudut untuk segmen lurus.
+[MotionPathPointsType](https://reference.aspose.com/slides/python-java/aspose.slides/motionpathpointstype/) menjelaskan karakteristik penyuntingan titik, seperti titik sudut atau halus. Ini tidak menggantikan tipe perintah. Gunakan tipe titik kurva untuk contoh kurva di bawah, dan tipe titik sudut untuk segmen lurus.
 
-Koordinat jalur dinormalisasi ke dimensi slide: perpindahan X sebesar 0,25 mewakili seperempat lebar slide, bukan 0,25 poin. Y positif mengarah ke bawah. Perintah absolut menentukan posisi dalam sistem koordinat jalur; perintah relatif menentukan offset dari posisi saat ini. Ini terpisah dari [getOrigin](https://reference.aspose.com/slides/id/python-java/aspose.slides/motioneffect/#getOrigin), yang memilih kerangka referensi jalur, dan [getPathEditMode](https://reference.aspose.com/slides/id/python-java/aspose.slides/motioneffect/#getPathEditMode), yang mengontrol bagaimana jalur bergerak saat bentuk dipindahkan.
+Koordinat jalur dinormalisasi ke dimensi slide: perpindahan X sebesar 0.25 mewakili seperempat lebar slide, bukan 0.25 poin. Y positif mengalir ke bawah. Perintah absolut menentukan posisi dalam sistem koordinat jalur; perintah relatif menentukan offset dari posisi saat ini. Ini terpisah dari [getOrigin](https://reference.aspose.com/slides/python-java/aspose.slides/motioneffect/#getOrigin), yang memilih kerangka referensi jalur, dan [getPathEditMode](https://reference.aspose.com/slides/python-java/aspose.slides/motioneffect/#getPathEditMode), yang mengontrol bagaimana jalur bergerak saat bentuk dipindahkan.
 
 ### **Membuat Jalur Lurus**
 
-Buat perilaku gerak dengan titik awal, satu segmen lurus, dan perintah akhir. [MotionPath.add](https://reference.aspose.com/slides/id/python-java/aspose.slides/motionpath/#add) menerima tipe perintah, titik‑titiknya, tipe titik, dan flag koordinat relatif.
+Buat perilaku gerak dengan titik mulai, satu segmen lurus, dan perintah akhir. [MotionPath.add](https://reference.aspose.com/slides/python-java/aspose.slides/motionpath/#add) menerima tipe perintah, titik‑titiknya, tipe titik, dan flag koordinat relatif.
 
-Perintah awal menetapkan (0, 0), dan garis berakhir di (0.25, 0), memberikan perpindahan horizontal seperempat lebar slide. Perintah akhir tidak memiliki titik koordinat. Setelah jalur ditetapkan, menambahkan perilaku gerak ke efek menghubungkan jalur tersebut ke persegi panjang.
+Perintah mulai menetapkan (0, 0), dan garis berakhir di (0.25, 0), memberikan jalur perpindahan horizontal seperempat lebar slide. Perintah akhir tidak memiliki titik koordinat. Setelah jalur ditetapkan, menambahkan perilaku gerak ke efek menghubungkan jalur itu ke persegi panjang.
 
 ```python
 import jpype
@@ -466,7 +481,7 @@ finally:
 
 Kedua objek jalur ini menggambarkan rute yang sama. Perintah absolut berakhir di (0.3, 0.1); perintah relatif menambahkan (0.1, 0.1) ke posisi saat ini, (0.2, 0).
 
-Kedua jalur mulai dari posisi yang sama. Untuk garis relatif, tambahkan offset X dan Y ke posisi saat ini untuk memperoleh titik akhir; untuk garis absolut, baca titik akhir secara langsung. Mengubah flag tanpa mengkonversi koordinat akan menghasilkan rute yang berbeda.
+Kedua jalur mulai pada posisi yang sama. Untuk garis relatif, tambahkan offset X dan Y ke posisi saat ini untuk mendapatkan titik akhir; untuk garis absolut, baca titik akhir secara langsung. Mengganti flag tanpa mengkonversi koordinat akan menghasilkan rute yang berbeda.
 
 ```python
 import jpype
@@ -492,13 +507,13 @@ path_points_4 = jpype.JArray(Point2DFloat)([Point2DFloat(0.1, 0.1)])
 relative_path.add(MotionCommandPathType.LineTo, path_points_4, MotionPathPointsType.Corner, True)
 ```
 
-Tetapkan salah satu jalur ke perilaku gerak untuk menggunakannya dalam presentasi. Argumen Boolean terakhir memilih koordinat relatif untuk perintah itu.
+Terapkan salah satu jalur ke perilaku gerak untuk menggunakannya dalam presentasi. Argumen Boolean terakhir memilih koordinat relatif untuk perintah tersebut.
 
 ### **Mengganti Garis dengan Kurva**
 
-Buka `motion.pptx` dan ganti perintah garisnya dengan kurva kubik. Berikan dua titik kontrol terlebih dahulu, lalu titik akhir.
+Buka `motion.pptx` dan gantikan perintah garisnya dengan kurva kubik. Berikan dua titik kontrol terlebih dahulu, kemudian titik akhir.
 
-Posisi awal disediakan oleh perintah sebelumnya. Dua titik pertama membentuk kurva, sementara titik ketiga adalah tujuan; mereka bukan tiga tujuan berurutan. Memperbarui tipe perintah, tipe penyuntingan titik, dan array titik secara bersamaan menjaga segmen tetap konsisten dengan geometri barunya.
+Posisi mulai disediakan oleh perintah sebelumnya. Dua titik pertama membentuk kurva, sementara titik ketiga adalah destinasi; mereka bukan tiga tujuan berurutan. Memperbarui tipe perintah, tipe penyuntingan titik, dan array titik bersamaan menjaga segmen konsisten dengan geometri barunya.
 
 ```python
 import jpype
@@ -527,17 +542,24 @@ finally:
     presentation.dispose()
 ```
 
-Jalur dalam `curve.pptx` masih memiliki tiga perintah; perintah tengah kini mendefinisikan kurva.
+Jalur dalam `curve.pptx` masih memiliki tiga perintah; perintah tengahnya kini mendefinisikan sebuah kurva.
+
+
+<!-- visual-explanation:custom-animation:start -->
+[![Orange straight segment ends at .25,0; its blue cubic replacement uses two labelled control points and ends at .3,.1.](visual-custom-animation-b1f00ab59d82.svg)](visual-custom-animation-b1f00ab59d82.svg)
+
+*The original line ends at (0.25, 0). Its cubic replacement uses control points (0.1, 0) and (0.2, 0.1), then ends at (0.3, 0.1). The preceding command supplies the start; control points are not successive destinations.*
+<!-- visual-explanation:custom-animation:end -->
 
 ## **Memeriksa dan Menyunting Jalur yang Disimpan**
 
-Setiap [MotionCmdPath](https://reference.aspose.com/slides/id/python-java/aspose.slides/motioncmdpath/) menampilkan [getPoints](https://reference.aspose.com/slides/id/python-java/aspose.slides/motioncmdpath/#getPoints), [getCommandType](https://reference.aspose.com/slides/id/python-java/aspose.slides/motioncmdpath/#getCommandType), [getPointsType](https://reference.aspose.com/slides/id/python-java/aspose.slides/motioncmdpath/#getPointsType), dan [isRelative](https://reference.aspose.com/slides/id/python-java/aspose.slides/motioncmdpath/#isRelative). Contoh berikut menggunakan jalur tiga perintah yang diketahui dalam `motion.pptx`. Untuk masukan arbitrer, temukan efek yang dimaksud dan periksa tipe perintah serta jumlah titik sebelum menyunting berdasarkan indeks.
+Setiap [MotionCmdPath](https://reference.aspose.com/slides/python-java/aspose.slides/motioncmdpath/) mengekspos [getPoints](https://reference.aspose.com/slides/python-java/aspose.slides/motioncmdpath/#getPoints), [getCommandType](https://reference.aspose.com/slides/python-java/aspose.slides/motioncmdpath/#getCommandType), [getPointsType](https://reference.aspose.com/slides/python-java/aspose.slides/motioncmdpath/#getPointsType), dan [isRelative](https://reference.aspose.com/slides/python-java/aspose.slides/motioncmdpath/#isRelative). Contoh berikut menggunakan jalur tiga perintah yang diketahui dalam `motion.pptx`. Untuk input arbitrer, temukan efek yang dimaksud dan periksa tipe perintah serta jumlah titik sebelum menyunting berdasarkan indeks.
 
 ### **Membaca Perintah dan Koordinat**
 
-Baca jalur tanpa mengubahnya. Perintah akhir dan tutup‑loop tidak memerlukan titik, jadi sediakan array titik null bila perlu.
+Baca jalur tanpa mengubahnya. Perintah end dan close‑loop tidak memerlukan titik, jadi sediakan array titik null.
 
-Output menggabungkan setiap tipe perintah numerik dengan flag koordinat relatifnya sebelum menampilkan titik‑titiknya. Ini memungkinkan Anda membedakan titik akhir dari offset sebelum memodifikasi jalur. Kurva akan menampilkan tiga titik, sedangkan garis lurus dalam file ini hanya satu.
+Output menggabungkan tiap tipe perintah numerik dengan flag koordinat relatif sebelum menampilkan titik‑titiknya. Ini memungkinkan Anda membedakan antara titik akhir dan offset sebelum memodifikasi jalur. Kurva akan menampilkan tiga titik, sedangkan garis lurus dalam file ini hanya menampilkan satu.
 
 ```python
 import jpype
@@ -563,13 +585,13 @@ finally:
     presentation.dispose()
 ```
 
-Daftar berisi titik awal, garis absolut yang berakhir di (0.25, 0), dan perintah akhir.
+Daftar berisi titik mulai, garis absolut yang berakhir di (0.25, 0), dan perintah end.
 
 ### **Mengubah Titik Akhir**
 
-Buka `motion.pptx` dan ganti array titik garis untuk memindahkan titik akhirnya.
+Buka `motion.pptx` dan gantikan array titik garis untuk memindahkan titik akhirnya.
 
-Dalam file masukan, indeks 0 adalah perintah awal dan indeks 1 adalah garis. Mengganti satu titik garis mengubah tujuan tanpa mengubah tipe perintah, penjadwalan, atau posisi dalam koleksi. Karena perintah menggunakan koordinat absolut, pasangan baru menentukan posisi, bukan offset tambahan.
+Dalam file input, indeks 0 adalah perintah mulai dan indeks 1 adalah garis. Mengganti satu titik garis mengubah destinasi tanpa mengubah tipe perintah, waktunya, atau posisinya dalam koleksi. Karena perintah menggunakan koordinat absolut, pasangan baru menentukan posisi, bukan offset tambahan.
 
 ```python
 import jpype
@@ -595,13 +617,13 @@ finally:
     presentation.dispose()
 ```
 
-Garis dalam `motion-endpoint.pptx` berakhir di (0.4, 0.1); file asli tetap tidak berubah.
+Garis dalam `motion-endpoint.pptx` berakhir di (0.4, 0.1); file asli tidak berubah.
 
 ### **Mengganti Segmen**
 
-Gunakan [insert](https://reference.aspose.com/slides/id/python-java/aspose.slides/motionpath/#insert) dan [removeAt](https://reference.aspose.com/slides/id/python-java/aspose.slides/motionpath/#removeAt) untuk mengganti garis dalam `motion.pptx`. Penyisipan menggeser garis lama ke indeks 2.
+Gunakan [insert](https://reference.aspose.com/slides/python-java/aspose.slides/motionpath/#insert) dan [removeAt](https://reference.aspose.com/slides/python-java/aspose.slides/motionpath/#removeAt) untuk mengganti garis dalam `motion.pptx`. Penyisipan memindahkan garis lama ke indeks 2.
 
-Ini mendemonstrasikan penggantian objek perintah daripada menyunting koordinat yang ada. Setelah penyisipan, koleksi sementara berisi perintah awal, garis baru, garis lama, dan perintah akhir. Menghapus indeks 2 membuang garis lama dan meninggalkan rute baru di tempatnya.
+Ini mendemonstrasikan penggantian objek perintah daripada menyunting koordinatnya yang ada. Setelah penyisipan, koleksi sementara berisi perintah mulai, garis baru, garis lama, dan perintah end. Menghapus indeks 2 membuang garis lama dan meninggalkan rute baru di tempatnya.
 
 ```python
 import jpype
@@ -629,13 +651,13 @@ finally:
     presentation.dispose()
 ```
 
-Jalur yang disimpan masih memiliki tiga perintah, dengan garis baru berakhir di (0.2, 0.1) dan perintah akhir terakhir.
+Jalur yang disimpan tetap memiliki tiga perintah, dengan garis baru berakhir di (0.2, 0.1) dan perintah end terakhir.
 
-## **Memodifikasi dan Memverifikasi Perilaku yang Ada**
+## **Mengubah dan Memverifikasi Perilaku yang Ada**
 
-Ketika indeks perilaku tidak diketahui, pilih berdasarkan tipe. Contoh ini membuka `rotation.pptx`, menemukan [RotationEffect](https://reference.aspose.com/slides/id/python-java/aspose.slides/rotationeffect/), mengubah sudut, dan memeriksa nilai yang disimpan setelah membuka kembali.
+Ketika indeks perilaku tidak diketahui, pilih berdasarkan tipe. Contoh ini membuka `rotation.pptx`, menemukan [RotationEffect](https://reference.aspose.com/slides/python-java/aspose.slides/rotationeffect/), mengubah sudut, dan memeriksa nilai yang disimpan setelah membuka kembali.
 
-Pemeriksaan tipe memungkinkan loop melewati perilaku yang bukan rotasi. Muatan kedua membaca file yang disimpan ke objek presentasi terpisah, sehingga perbandingan memeriksa data yang dipertahankan bukan nilai yang masih di memori. Contoh ini masih mengasumsikan efek yang diketahui berada pertama dalam urutan utama; memilih perilaku berdasarkan tipe tidak menjamin menemukan efek yang tepat dalam presentasi arbitrer.
+Pemeriksaan tipe memungkinkan loop melewati perilaku yang bukan rotasi. Pembacaan kedua memuat file yang disimpan ke objek presentasi terpisah, sehingga perbandingan memeriksa data yang dipertahankan, bukan nilai yang masih berada di memori. Contoh ini masih mengasumsikan efek yang diketahui berada pertama dalam urutan utama; memilih perilaku berdasarkan tipe tidak selalu menemukan efek yang tepat dalam presentasi arbitrer.
 
 ```python
 import jpype
@@ -671,13 +693,13 @@ finally:
     presentation.dispose()
 ```
 
-Outputnya `Rotation preserved: True`. Terapkan pola pemeriksaan tipe yang sama pada perilaku lain. Untuk pemeriksaan preservasi lengkap, bandingkan bentuk target, efek, tipe dan urutan perilaku, penjadwalan, serta perintah jalur. Gunakan toleransi numerik untuk nilai floating‑point. Untuk presentasi dengan tata letak animasi yang tidak diketahui, lihat [Membaca Animasi Bentuk](/slides/id/python-java/shape-animation/#read-shape-animations) untuk menelusuri urutan utama dan urutan interaktif.
+Outputnya `Rotation preserved: True`. Terapkan pola pemeriksaan tipe yang sama untuk perilaku lain. Untuk pemeriksaan kelengkapan, bandingkan bentuk target, efek, tipe dan urutan perilaku, waktu, serta perintah jalur. Gunakan toleransi numerik untuk nilai floating‑point. Untuk presentasi dengan tata letak animasi yang tidak diketahui, lihat [Read Shape Animations](/slides/id/python-java/shape-animation/#read-shape-animations) untuk penelusuran urutan utama dan interaktif.
 
 ## **Urutan Perilaku, Preset, dan Pemutaran**
 
-Urutan dalam [BehaviorCollection](https://reference.aspose.com/slides/id/python-java/aspose.slides/behaviorcollection/) adalah urutan tersimpan operasi efek. Itu bukan playlist di mana setiap perilaku otomatis menunggu yang sebelumnya. Penjadwalan dan efek yang mengelilinginya menentukan urutan. Perilaku dapat tumpang tindih, dan operasi pada properti yang sama dapat berinteraksi melalui [getAdditive](https://reference.aspose.com/slides/id/python-java/aspose.slides/behavior/#getAdditive) dan [getAccumulate](https://reference.aspose.com/slides/id/python-java/aspose.slides/behavior/#getAccumulate). Jangan gunakan pengurutan koleksi saja untuk menjadwalkan “pindah, lalu putar”; gunakan penjadwalan eksplisit atau efek terpisah seperti yang dijelaskan di [Animasi Bentuk](/slides/id/python-java/shape-animation/).
+Urutan dalam [BehaviorCollection](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorcollection/) adalah urutan penyimpanan operasi efek. Itu bukan playlist di mana setiap perilaku otomatis menunggu yang sebelumnya. Waktu dan efek yang membungkus menentukan penjadwalan. Perilaku dapat tumpang tindih, dan operasi pada properti yang sama dapat berinteraksi melalui [getAdditive](https://reference.aspose.com/slides/python-java/aspose.slides/behavior/#getAdditive) dan [getAccumulate](https://reference.aspose.com/slides/python-java/aspose.slides/behavior/#getAccumulate). Jangan gunakan pengurutan ulang koleksi saja untuk menjadwalkan “pindah, lalu putar”; gunakan waktu eksplisit atau efek terpisah seperti dijelaskan di [Animasi Bentuk](/slides/id/python-java/shape-animation/).
 
-[getType](https://reference.aspose.com/slides/id/python-java/aspose.slides/effect/#getType) dan [getSubtype](https://reference.aspose.com/slides/id/python-java/aspose.slides/effect/#getSubtype) efek mendeskripsikan presetnya. Mereka bukan deskripsi lengkap dari pohon perilaku yang disunting. Pilih preset dan subtype sebelum menyesuaikan perilaku: mengubah preset dapat membangun kembali koleksi dan membuang operasi khusus Anda. Misalnya, mengubah efek Spin yang disesuaikan menjadi Fade dapat menggantikan perilaku rotasi dengan perilaku set dan filter. Periksa koleksi lagi setelah mengubah preset atau subtype. Menghapus perilaku preset juga dapat menghilangkan operasi visibilitas atau inisialisasi yang diperlukan preset. Contoh sengaja menggunakan bentuk yang terlihat dan mengganti perilaku; mereka tidak membangun ulang implementasi setiap preset.
+[getType](https://reference.aspose.com/slides/python-java/aspose.slides/effect/#getType) dan [getSubtype](https://reference.aspose.com/slides/python-java/aspose.slides/effect/#getSubtype) efek mendeskripsikan presetnya. Mereka bukan deskripsi lengkap dari pohon perilaku yang disunting. Pilih preset dan subtipe sebelum menyesuaikan perilaku: mengubah preset dapat membangun kembali koleksi dan membuang operasi khusus Anda. Misalnya, mengubah efek Spin yang disesuaikan menjadi Fade dapat mengganti perilaku rotasi dengan perilaku set dan filter. Periksa kembali koleksi setelah mengubah preset atau subtipe. Menghapus perilaku preset juga dapat menghilangkan operasi visibilitas atau inisialisasi yang diperlukan preset. Contoh sengaja menggunakan bentuk yang terlihat dan mengganti perilakunya; mereka tidak membangun ulang implementasi setiap preset.
 
 ## **Kompatibilitas Format**
 
@@ -685,27 +707,27 @@ Pohon perilaku yang dipertahankan tidak menjamin pemutaran identik di setiap pen
 
 | Format atau output | Hal yang harus diverifikasi |
 | --- | --- |
-| PPTX | Gunakan sebagai format utama untuk contoh ini. Buka kembali untuk memverifikasi pohon perilaku yang dapat diedit, lalu periksa pemutaran di versi PowerPoint yang dimaksud. |
-| PPT | Representasi biner legacy dapat berbeda dari PPTX. Lakukan siklus simpan‑buka‑ulang terpisah serta pemutaran; jangan menyimpulkan dukungan untuk setiap kombinasi khusus hanya dari output PPTX yang berhasil. |
-| PDF, PNG, JPEG, dan gambar slide statis lainnya | Berisi representasi slide statis, bukan timeline perilaku yang dapat diputar atau frame animasi akhir yang dijamin. |
+| PPTX | Gunakan sebagai format utama untuk contoh ini. Buka kembali untuk memverifikasi pohon perilaku yang dapat disunting, lalu periksa pemutaran di versi PowerPoint yang dituju. |
+| PPT | Representasi biner lama dapat berbeda dari PPTX. Uji siklus simpan‑buka‑ulang terpisah dan pemutaran; jangan menyimpulkan dukungan untuk setiap kombinasi khusus dari output PPTX yang berhasil. |
+| PDF, PNG, JPEG, dan gambar slide statis lainnya | Memuat representasi slide statis, bukan timeline perilaku yang dapat diputar atau frame animasi final yang dijamin. |
 | [HTML5](/slides/id/python-java/export-to-html5/) | Dapat memutar animasi yang didukung ketika animasi bentuk diaktifkan dalam opsi ekspor. Uji kombinasi khusus di peramban. |
-| [Animated GIF](/slides/id/python-java/convert-powerpoint-to-animated-gif/) | Menyimpan frame yang dirender, bukan perilaku yang dapat diedit atau interaksi yang dipicu klik. Periksa gerak yang sebenarnya dirender. |
-| [Video](/slides/id/python-java/convert-powerpoint-to-video/) | Merender frame animasi dan mengenkode menjadi video. Dukungan terbatas pada [animasi dan efek yang didukung](/slides/id/python-java/convert-powerpoint-to-video/#supported-animations-and-effects); perintah dan acara interaktif tidak menjadi timeline yang dapat diedit. |
+| [Animated GIF](/slides/id/python-java/convert-powerpoint-to-animated-gif/) | Menyimpan frame yang dirender, bukan perilaku yang dapat disunting atau interaksi klik. Periksa gerakan yang benar-benar dirender. |
+| [Video](/slides/id/python-java/convert-powerpoint-to-video/) | Merender frame animasi dan mengenkodenya sebagai video. Dukungan terbatas pada [animasi dan efek yang didukung](/slides/id/python-java/convert-powerpoint-to-video/#supported-animations-and-effects) renderer; perintah dan peristiwa interaktif tidak menjadi timeline yang dapat disunting. |
 
 ## **FAQ**
 
 **Mengapa efek saya berisi perilaku sebelum saya menambahkan apa pun?**
 
-Membuat efek yang telah ditentukan dapat membuat operasi dasarnya. Periksa sebelum memutuskan memperluas preset atau mengganti perilakunya.
+Membuat efek yang telah dipra‑definisikan dapat membuat operasi dasarnya. Periksa mereka sebelum memutuskan apakah akan memperluas preset atau mengganti perilakunya.
 
-**Apakah memindahkan perilaku ke awal membuatnya diputar pertama?**
+**Apakah memindahkan perilaku ke awal membuatnya diputar duluan?**
 
-Tidak selalu. Urutan koleksi bukan pengganti penjadwalan. Periksa penundaan, durasi, dan interaksi antara operasi pada properti yang sama.
+Tidak selalu. Urutan koleksi bukan pengganti waktu. Periksa delay, durasi, dan interaksi antara operasi pada properti yang sama.
 
-**Mengapa perintah akhir tidak memiliki titik?**
+**Mengapa perintah end tidak memiliki titik?**
 
-Itu menandai akhir jalur dan tidak memerlukan koordinat. Periksa array titik null saat memeriksa jalur yang dibaca dari file.
+Ia menandai akhir jalur dan tidak memerlukan koordinat. Periksa array titik null saat memeriksa jalur yang dibaca dari file.
 
-**Apakah putaran berhasil cukup untuk mengonfirmasi pemutaran?**
+**Apakah perjalanan bolak‑balik yang berhasil cukup untuk mengonfirmasi pemutaran?**
 
-Tidak. Membuka kembali mengonfirmasi preservasi properti yang Anda periksa. Uji pemutar tayangan slide atau ekspor animasi secara terpisah untuk memastikan perilaku visualnya.
+Tidak. Membuka kembali mengonfirmasi pelestarian properti yang Anda periksa. Uji pemutar slide atau ekspor animasi secara terpisah untuk mengonfirmasi perilaku visualnya.

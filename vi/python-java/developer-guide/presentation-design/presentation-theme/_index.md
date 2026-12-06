@@ -1,46 +1,46 @@
 ---
-title: Quản lý Theme Bản Trình Chiếu trong Python qua Java
-linktitle: Theme Bản Trình Chiếu
+title: Quản lý Theme Bài thuyết trình trong Python qua Java
+linktitle: Theme Bài thuyết trình
 type: docs
 weight: 10
 url: /vi/python-java/presentation-theme/
 keywords:
-- theme PowerPoint
-- theme bản trình chiếu
-- theme slide
-- đặt theme
-- thay đổi theme
-- quản lý theme
-- theme bên ngoài
+- Theme PowerPoint
+- Theme bài thuyết trình
+- Theme slide
+- Đặt theme
+- Thay đổi theme
+- Quản lý theme
+- Theme bên ngoài
 - THMX
-- màu theme
-- bảng màu bổ sung
-- phông theme
-- kiểu theme
-- hiệu ứng theme
+- Màu theme
+- Bảng màu bổ sung
+- Phông chữ theme
+- Kiểu theme
+- Hiệu ứng theme
 - PowerPoint
 - OpenDocument
-- bản trình chiếu
+- Bài thuyết trình
 - Python
 - Java
 - Aspose.Slides
-description: "Quản lý theme bản trình chiếu trong Aspose.Slides cho Python qua Java để tạo, tùy chỉnh và chuyển đổi tệp PowerPoint với thương hiệu nhất quán."
+description: "Quản lý các theme bài thuyết trình trong Aspose.Slides cho Python qua Java để tạo, tùy chỉnh và chuyển đổi tệp PowerPoint với thương hiệu nhất quán."
 ---
 ## **Giới thiệu**
 
-Một chủ đề bản trình chiếu (presentation theme) xác định một tập hợp phối hợp gồm các màu sắc, phông chữ, kiểu nền, tô màu, đường nét và hiệu ứng. Các đối tượng nhận thức theme tham chiếu đến các định nghĩa chung này thay vì lưu trữ mỗi thuộc tính trực quan dưới dạng giá trị cố định, vì vậy việc thay đổi theme có thể cập nhật nhiều đối tượng cùng lúc.
+A presentation theme defines a coordinated set of colors, fonts, background styles, fills, lines, and effects. Theme-aware objects refer to these shared definitions instead of storing every visual property as a fixed value, so a theme change can update many objects at once.
 
-Trong Aspose.Slides, theme ở mức bản trình chiếu có sẵn qua [Presentation.getMasterTheme](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/#getMasterTheme). Một bản trình chiếu cũng có thể chứa các ghi đè theme ở mức thấp hơn. Một master có thể ghi đè theme của bản trình chiếu qua [MasterThemeManager.getOverrideTheme](https://reference.aspose.com/slides/python-java/aspose.slides/masterthememanager/#getOverrideTheme), trong khi một layout hoặc một slide riêng lẻ có thể ghi đè theme được kế thừa qua [BaseOverrideThemeManager.getOverrideTheme](https://reference.aspose.com/slides/python-java/aspose.slides/baseoverridethememanager/#getOverrideTheme). Thực tế, theme hiệu quả cho một slide được giải quyết qua chuỗi kế thừa này: theme của bản trình chiếu, ghi đè master, ghi đè layout và ghi đè slide.
+In Aspose.Slides, the presentation-level theme is available through [Presentation.getMasterTheme](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/#getMasterTheme). A presentation can also contain theme overrides at lower levels. A master can override the presentation theme through [MasterThemeManager.getOverrideTheme](https://reference.aspose.com/slides/python-java/aspose.slides/masterthememanager/#getOverrideTheme), while a layout or an individual slide can override its inherited theme through [BaseOverrideThemeManager.getOverrideTheme](https://reference.aspose.com/slides/python-java/aspose.slides/baseoverridethememanager/#getOverrideTheme). In practice, the effective theme for a slide is resolved through this inheritance chain: presentation theme, master override, layout override, and slide override.
 
-![Theme components: colors, fonts, background styles, and effects](theme-constituents.png)
+![Các thành phần của Theme: màu sắc, phông chữ, kiểu nền và hiệu ứng](theme-constituents.png)
 
-Các phần dưới đây trình bày các quy trình làm việc với theme phổ biến nhất: kiểm tra một theme, đổi màu và phông chữ, sao chép hoặc áp dụng một theme, cập nhật kiểu nền và hiệu ứng, và đọc các giá trị hiệu quả sau khi kế thừa và ghi đè đã được giải quyết.
+The sections below show the most common theme workflows: inspect a theme, change colors and fonts, copy or apply a theme, update background and effect styles, and read effective values after inheritance and overrides have been resolved.
 
-## **Kiểm tra một Theme**
+## **Kiểm tra Theme**
 
-Đối tượng [MasterTheme](https://reference.aspose.com/slides/python-java/aspose.slides/mastertheme/) cung cấp các sơ đồ màu, phông chữ và định dạng của theme qua [MasterTheme.getColorScheme](https://reference.aspose.com/slides/python-java/aspose.slides/mastertheme/#getColorScheme), [MasterTheme.getFontScheme](https://reference.aspose.com/slides/python-java/aspose.slides/mastertheme/#getFontScheme) và [MasterTheme.getFormatScheme](https://reference.aspose.com/slides/python-java/aspose.slides/mastertheme/#getFormatScheme). Kiểm tra những bộ sưu tập này trước khi thay đổi chúng đặc biệt hữu ích khi bản trình chiếu đến từ nguồn bên ngoài vì số lượng và nội dung của các mục kiểu có thể khác nhau.
+The [MasterTheme](https://reference.aspose.com/slides/python-java/aspose.slides/mastertheme/) object exposes the theme's color scheme, font scheme, and format scheme through [MasterTheme.getColorScheme](https://reference.aspose.com/slides/python-java/aspose.slides/mastertheme/#getColorScheme), [MasterTheme.getFontScheme](https://reference.aspose.com/slides/python-java/aspose.slides/mastertheme/#getFontScheme), and [MasterTheme.getFormatScheme](https://reference.aspose.com/slides/python-java/aspose.slides/mastertheme/#getFormatScheme). Inspecting these collections before changing them is especially useful when a presentation comes from an external source because the number and content of style entries can vary.
 
-Ví dụ sau đọc các thuộc tính chính của theme và báo cáo số lượng kiểu nền, tô, đường nét và hiệu ứng được lưu trong theme:
+The following example reads the main theme properties and reports how many background, fill, line, and effect styles are stored in the theme:
 
 ```python
 import jpype
@@ -67,13 +67,67 @@ finally:
     presentation.dispose()
 ```
 
-Nếu tệp sử dụng nhiều master, đừng cho rằng mọi slide đều có cùng theme hiệu quả. Kiểm tra master liên kết với slide, và sử dụng quy trình theme‑hiệu‑quả được mô tả sau trong bài viết khi có thể có ghi đè ở layout hoặc slide.
+If a file uses multiple masters, do not assume that every slide has the same effective theme. Inspect the master associated with the slide, and use the effective‑theme workflow shown later in this article when layout or slide overrides may be present.
+
+### **Lấy Fill và Line Style Hiệu quả cho Màu Cụ thể**
+
+To compare theme styles without applying them to shapes, call [createThemeEffective](https://reference.aspose.com/slides/python-java/aspose.slides/baseoverridethememanager/#createThemeEffective) on the slide's theme manager. Use the resulting theme's `getFormatScheme` to call `getFillStyles` and `getLineStyles`.
+
+Both methods use `style_color` to resolve colors that depend on the supplied value. The theme can apply transformations to produce lighter or darker shades. Fixed colors can remain unchanged.
+
+The following example compares the fill and line styles of a new presentation's default theme using red and blue.
+
+```python
+import jpype
+import asposeslides
+
+if not jpype.isJVMStarted():
+    jpype.startJVM()
+
+from asposeslides.api import FillType, Presentation
+from java.awt import Color
+
+presentation = Presentation()
+try:
+    slide = presentation.getSlides().get_Item(0)
+
+    theme = slide.getThemeManager().createThemeEffective()
+    scheme = theme.getFormatScheme()
+
+    for style_color in (Color.RED, Color.BLUE):
+        print(f"Style color: {style_color}")
+
+        for fill in scheme.getFillStyles(style_color):
+            print(f"Fill type: {fill.getFillType()}")
+
+            if fill.getFillType() == FillType.Solid:
+                print(f"  Color: {fill.getSolidFillColor()}")
+            elif fill.getFillType() == FillType.Gradient:
+                for stop in fill.getGradientFormat().getGradientStops():
+                    print(f"  Gradient stop color: {stop.getColor()}")
+
+        for line in scheme.getLineStyles(style_color):
+            fill = line.getFillFormat()
+            print(f"Line width: {line.getWidth()} pt, fill type: {fill.getFillType()}")
+
+            if fill.getFillType() == FillType.Solid:
+                print(f"  Color: {fill.getSolidFillColor()}")
+            elif fill.getFillType() == FillType.Gradient:
+                for stop in fill.getGradientFormat().getGradientStops():
+                    print(f"  Gradient stop color: {stop.getColor()}")
+finally:
+    presentation.dispose()
+```
+
+In the default theme, switching from red to blue changes the solid fill colors, gradient stop colors, and line colors. The line widths stay the same at 0.75, 2, and 3 points. Other themes may produce different results.
+
+These methods inspect effective theme styles without changing the theme or assigning styles to shapes. Local formatting can override those styles. To inspect a shape's final appearance, see [Shape Effective Properties](/slides/vi/python-java/shape-effective-properties/).
 
 ## **Thay đổi Màu Theme**
 
-Các tô, đường và văn bản nhận thức theme có thể tham chiếu đến một màu logic từ enumeration [SchemeColor](https://reference.aspose.com/slides/python-java/aspose.slides/schemecolor/). Khi bạn thay đổi mục tương ứng trong [ColorScheme](https://reference.aspose.com/slides/python-java/aspose.slides/colorscheme/), tất cả các đối tượng vẫn tham chiếu tới màu theme đó sẽ được giải quyết dựa trên giá trị mới. Các đối tượng sử dụng màu RGB trực tiếp sẽ không bị thay đổi bởi cập nhật màu theme.
+Theme-aware fills, lines, and text can refer to a logical color from the [SchemeColor](https://reference.aspose.com/slides/python-java/aspose.slides/schemecolor/) enumeration. When you change the corresponding entry in the [ColorScheme](https://reference.aspose.com/slides/python-java/aspose.slides/colorscheme/), all objects that still reference that theme color are resolved against the new value. Objects that use a direct RGB color are not changed by a theme‑color update.
 
-Ví dụ toàn diện sau tạo một hình dạng sử dụng `Accent4`, đổi màu `Accent4` của theme thành màu đỏ, lưu bản trình chiếu, mở lại và in ra màu tô hiệu quả:
+The following end‑to‑end example creates a shape that uses `Accent4`, changes the theme's `Accent4` color to red, saves the presentation, reopens it, and prints the effective fill color:
 
 ```python
 import jpype
@@ -109,19 +163,19 @@ finally:
     saved_presentation.dispose()
 ```
 
-Vì hình chữ nhật vẫn liên kết với `Accent4`, màu hiển thị của nó sẽ chuyển sang đỏ sau khi theme được đổi. Nếu bạn thay thế màu scheme bằng màu trực tiếp trên hình dạng, các thay đổi sau này đối với `Accent4` sẽ không còn ảnh hưởng tới tô đó.
+Because the rectangle remains linked to `Accent4`, its visible color becomes red after the theme is changed. If you replace the scheme color with a direct color on the shape, later changes to `Accent4` will no longer affect that fill.
 
-### **Sử dụng Màu từ Bảng Màu Bổ Sung**
+### **Sử dụng Màu từ Bảng Màu Bổ sung**
 
-PowerPoint tạo các biến thể sáng hơn và tối hơn từ một màu theme bằng cách áp dụng các phép biến đổi màu. Aspose.Slides cung cấp các phép biến đổi này qua enumeration [ColorTransformOperation](https://reference.aspose.com/slides/python-java/aspose.slides/colortransformoperation/).
+PowerPoint derives lighter and darker variants from a theme color by applying color transformations. Aspose.Slides exposes these transformations through the [ColorTransformOperation](https://reference.aspose.com/slides/python-java/aspose.slides/colortransformoperation/) enumeration.
 
-![Main theme colors and lighter and darker colors generated from the additional palette](additional-palette-colors.png)
+![Màu theme chính và các màu sáng hơn và tối hơn được tạo từ bảng màu bổ sung](additional-palette-colors.png)
 
-**1** - Các màu theme chính.
+**1** - Màu theme chính.
 
-**2** - Các biến thể sáng hơn và tối hơn được tạo ra từ các màu theme chính.
+**2** - Các biến thể sáng hơn và tối hơn được tạo từ các màu theme chính.
 
-Ví dụ sau tạo sáu hình chữ nhật dựa trên `Accent4`, áp dụng các phép biến đổi độ sáng cho năm trong số chúng, và lưu kết quả:
+The following example creates six rectangles based on `Accent4`, applies luminance transformations to five of them, and saves the result:
 
 ```python
 import jpype
@@ -173,33 +227,33 @@ finally:
     presentation.dispose()
 ```
 
-Các biến thể này vẫn dựa trên màu theme. Nếu `Accent4` thay đổi sau này, các màu đã biến đổi sẽ được tính lại từ giá trị `Accent4` mới.
+These variants remain based on the theme color. If `Accent4` changes later, the transformed colors are recalculated from the new `Accent4` value.
 
-### **Ánh xạ Giá trị `SchemeColor` tới Các Khe `ColorScheme`**
+### **Ánh xạ Giá trị `SchemeColor` sang Các vị trí `ColorScheme`**
 
-Enumeration [SchemeColor](https://reference.aspose.com/slides/python-java/aspose.slides/schemecolor/) sử dụng `Text1`, `Background1`, `Text2` và `Background2`, trong khi [ColorScheme](https://reference.aspose.com/slides/python-java/aspose.slides/colorscheme/) cung cấp cùng các khe theme dưới dạng `Dark1`, `Light1`, `Dark2` và `Light2`. Ánh xạ là cố định:
+The [SchemeColor](https://reference.aspose.com/slides/python-java/aspose.slides/schemecolor/) enumeration uses `Text1`, `Background1`, `Text2`, and `Background2`, while the [ColorScheme](https://reference.aspose.com/slides/python-java/aspose.slides/colorscheme/) exposes the same theme slots as `Dark1`, `Light1`, `Dark2`, and `Light2`. The mapping is fixed:
 
 * `Text1` = `Dark1`
 * `Background1` = `Light1`
 * `Text2` = `Dark2`
 * `Background2` = `Light2`
 
-Đây là các tên thay thế cho cùng các khe theme; chúng không phải là giá trị được chuyển đổi động từ dạng này sang dạng khác.
+These are alternate names for the same theme slots; they are not values that are dynamically converted from one form to another.
 
 ## **Thay đổi Phông chữ Theme**
 
-Một sơ đồ phông chữ theme chứa một bộ phông chữ chính cho tiêu đề và một bộ phụ cho nội dung. Các phương thức [FontScheme.getMajor](https://reference.aspose.com/slides/python-java/aspose.slides/fontscheme/#getMajor) và [FontScheme.getMinor](https://reference.aspose.com/slides/python-java/aspose.slides/fontscheme/#getMinor) cung cấp các bộ này.
+A theme font scheme contains a major font set for headings and a minor font set for body text. The [FontScheme.getMajor](https://reference.aspose.com/slides/python-java/aspose.slides/fontscheme/#getMajor) and [FontScheme.getMinor](https://reference.aspose.com/slides/python-java/aspose.slides/fontscheme/#getMinor) methods expose those sets.
 
-Các định danh phông chữ theme tương thích PowerPoint có thể được dùng trong định dạng văn bản:
+PowerPoint‑compatible theme font identifiers can be used in text formatting:
 
-* `+mn-lt` - Phông chữ Body Latin (Phông chữ Latin phụ)
-* `+mj-lt` - Phông chữ Heading Latin (Phông chữ Latin chính)
-* `+mn-ea` - Phông chữ Body East Asian (Phông chữ East Asian phụ)
-* `+mj-ea` - Phông chữ Heading East Asian (Phông chữ East Asian chính)
-* `+mn-cs` - Phông chữ Body Complex Script (Phông chữ Complex Script phụ)
-* `+mj-cs` - Phông chữ Heading Complex Script (Phông chữ Complex Script chính)
+* `+mn‑lt` - Body Font Latin (Minor Latin Font)
+* `+mj‑lt` - Heading Font Latin (Major Latin Font)
+* `+mn‑ea` - Body Font East Asian (Minor East Asian Font)
+* `+mj‑ea` - Heading Font East Asian (Major East Asian Font)
+* `+mn‑cs` - Body Font Complex Script (Minor Complex Script Font)
+* `+mj‑cs` - Heading Font Complex Script (Major Complex Script Font)
 
-Ví dụ sau tạo một tiêu đề sử dụng phông chữ Latin chính và một dòng nội dung sử dụng phông chữ Latin phụ. Sau đó đổi các phông chữ theme và lưu kết quả:
+The following example creates one heading that uses the major Latin theme font and one body line that uses the minor Latin theme font. It then changes the theme fonts and saves the result:
 
 ```python
 import jpype
@@ -233,23 +287,23 @@ finally:
     presentation.dispose()
 ```
 
-Tiêu đề tuân theo phông chữ chính và nội dung tuân theo phông chữ phụ. Văn bản có tên phông chữ rõ ràng thay vì định danh theme sẽ không tự động chuyển khi sơ đồ phông chữ theme thay đổi.
+The heading follows the major font and the body text follows the minor font. Text that has an explicit font name instead of a theme identifier will not automatically switch when the theme font scheme changes.
 
-Các bộ phông chữ chính và phụ cũng có thể chứa ánh xạ phông chữ cho các hệ thống viết riêng lẻ, chẳng hạn như Cyrillic, Arabic, Japanese, Georgian và Thaana. Để kiểm tra, thêm, thay thế hoặc xóa các ánh xạ này, xem [Script-Specific Theme Fonts](/slides/vi/python-java/script-specific-font-mappings/).
+The major and minor font collections can also contain font mappings for individual writing systems, such as Cyrillic, Arabic, Japanese, Georgian, and Thaana. To inspect, add, replace, or remove these mappings, see [Script‑Specific Theme Fonts](/slides/vi/python-java/script-specific-font-mappings/).
 
 {{% alert color="success" title="Tip" %}}
 
-Để biết thêm thông tin về phông chữ trong bản trình chiếu, xem [PowerPoint Fonts](/slides/vi/python-java/powerpoint-fonts/).
+For more information about presentation fonts, see [PowerPoint Fonts](/slides/vi/python-java/powerpoint-fonts/).
 
 {{% /alert %}}
 
 ### **Giải quyết Tham chiếu Phông chữ Theme**
 
-Khi kiểm tra văn bản, [FontData.getFontName](https://reference.aspose.com/slides/python-java/aspose.slides/fontdata/#getFontName) có thể trả về một tham chiếu theme như `+mn-lt` thay vì tên họ phông chữ. Gọi [FontData.getFontName](https://reference.aspose.com/slides/python-java/aspose.slides/fontdata/#getFontName) với dữ liệu theme hiệu quả phù hợp để giải quyết tham chiếu đó. Các tiền tố `+mj` và `+mn` chọn bộ phông chữ chính và phụ; các hậu tố `-lt`, `-ea` và `-cs` chọn các phông chữ Latin, East Asian và Complex Script tương ứng.
+When inspecting text, [FontData.getFontName](https://reference.aspose.com/slides/python-java/aspose.slides/fontdata/#getFontName) can return a theme reference such as `+mn‑lt` instead of a font family name. Call [FontData.getFontName](https://reference.aspose.com/slides/python-java/aspose.slides/fontdata/#getFontName) with the appropriate effective theme data to resolve that reference. The `+mj` and `+mn` prefixes select the major and minor font sets; the `-lt`, `-ea`, and `-cs` suffixes select their Latin, East Asian, and Complex Script fonts, respectively.
 
-Lấy theme hiệu quả qua [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/python-java/aspose.slides/baseoverridethememanager/#createThemeEffective) trên trình quản lý theme của đối tượng mà theme áp dụng cho văn bản được kiểm tra. Đối với văn bản thông thường trên một slide, sử dụng trình quản lý theme của slide để ngữ cảnh bao gồm theme kế thừa của slide và các ghi đè địa phương. Khi kiểm tra một layout hoặc master, sử dụng theme hiệu quả của chính nó. Đừng cho rằng theme của master đầu tiên áp dụng cho mọi slide.
+Obtain the effective theme through [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/python-java/aspose.slides/baseoverridethememanager/#createThemeEffective) on the theme manager of the object whose theme applies to the inspected text. For ordinary text on a slide, use the slide's theme manager so the context includes that slide's inherited theme and local overrides. When inspecting a layout or master itself, use its own effective theme. Do not assume that the first master's theme applies to every slide.
 
-Ví dụ sau tạo một đoạn văn bản tham chiếu rõ ràng tới phông chữ Latin phụ. Nó khởi tạo sơ đồ phông chữ slide qua [OverrideTheme.initFontSchemeFromInherited](https://reference.aspose.com/slides/python-java/aspose.slides/overridetheme/#initFontSchemeFromInherited) và đặt họ phông chữ Latin chính và phụ thành `Arial` và `Calibri`, giúp kết quả có thể tái tạo mà không cần tệp đầu vào.
+The following example creates a text portion that explicitly references the minor Latin font. It initializes a slide font scheme through [OverrideTheme.initFontSchemeFromInherited](https://reference.aspose.com/slides/python-java/aspose.slides/overridetheme/#initFontSchemeFromInherited) and sets the major and minor Latin families to `Arial` and `Calibri`, making the result reproducible without an input file.
 
 ```python
 import jpype
@@ -288,26 +342,26 @@ finally:
     presentation.dispose()
 ```
 
-Kết quả là `+mn-lt -> Calibri` tiếp theo là `Verdana -> Verdana`. Tham chiếu đã lưu vẫn không thay đổi, trong khi một họ phông chữ rõ ràng được trả về nguyên trạng. Nếu đoạn văn bản dùng `+mj-lt`, nó sẽ giải quyết thành `Arial` trong theme này.
+The output is `+mn‑lt -> Calibri` followed by `Verdana -> Verdana`. The stored reference remains unchanged, while an explicit family name is returned as‑is. If the portion used `+mj‑lt`, it would resolve to `Arial` in this theme.
 
-Giải quyết một tham chiếu theme xác định họ phông chữ do theme chỉ định. Nó không kiểm tra khả năng có sẵn của phông chữ hay xác định tệp phông chữ thực tế được dùng sau khi thay thế hoặc fallback glyph trong quá trình render. Xem [Font Selection Sequence](/slides/vi/python-java/font-selection-sequence/) và [Font Substitution](/slides/vi/python-java/font-substitution/) để biết các bước riêng biệt này.
+Resolving a theme reference identifies the font family specified by the theme. It does not check font availability or determine the font file ultimately used after substitution or glyph fallback during rendering. See [Font Selection Sequence](/slides/vi/python-java/font-selection-sequence/) and [Font Substitution](/slides/vi/python-java/font-substitution/) for those separate steps.
 
-## **Sao chép hoặc Áp dụng một Theme**
+## **Sao chép hoặc Áp dụng Theme**
 
-Các quy trình dưới đây giải quyết các vấn đề liên quan đến theme khác nhau.
+The workflows below solve different theme‑related problems.
 
-### **Áp dụng Theme Ngoài vào Các Slide Phụ Thuộc Master**
+### **Áp dụng Theme Ngoài vào Các Slide Phụ Thuộc vào Master**
 
-Sử dụng [MasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/python-java/aspose.slides/masterslide/#applyExternalThemeToDependingSlides) khi bạn có tệp theme PowerPoint (`.thmx`) và muốn thay đổi kiểu dáng mọi slide phụ thuộc vào một master cụ thể. Chọn master từ bộ sưu tập [Presentation.getMasters](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/#getMasters), đại diện bởi [MasterSlideCollection](https://reference.aspose.com/slides/python-java/aspose.slides/masterslidecollection/), và truyền đường dẫn tệp theme vào phương thức.
+Use [MasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/python-java/aspose.slides/masterslide/#applyExternalThemeToDependingSlides) when you have a PowerPoint theme file (`.thmx`) and want to restyle every slide that depends on a particular master. Select the master from the [Presentation.getMasters](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/#getMasters) collection, represented by [MasterSlideCollection](https://reference.aspose.com/slides/python-java/aspose.slides/masterslidecollection/), and pass the theme file path to the method.
 
-Phương thức thực hiện các thao tác sau:
+The method performs the following operations:
 
-1. Tạo một master slide mới dựa trên master đã chọn.
-1. Áp dụng theme ngoài vào master mới.
-1. Gán master mới cho tất cả các slide trước đây phụ thuộc vào master đã chọn.
-1. Trả về đối tượng [MasterSlide](https://reference.aspose.com/slides/python-java/aspose.slides/masterslide/) mới được tạo.
+1. Creates a new master slide based on the selected master.
+1. Applies the external theme to the new master.
+1. Assigns the new master to all slides that previously depended on the selected master.
+1. Returns the newly created [MasterSlide](https://reference.aspose.com/slides/python-java/aspose.slides/masterslide/).
 
-Ví dụ sau áp dụng theme ngoài vào các slide phụ thuộc vào master đầu tiên và lưu bản trình chiếu:
+The following example applies an external theme to the slides that depend on the first master and saves the presentation:
 
 ```python
 import jpype
@@ -329,19 +383,19 @@ finally:
     presentation.dispose()
 ```
 
-Một theme không hợp lệ, bị hỏng hoặc không được hỗ trợ có thể gây ra [PptxReadException](https://reference.aspose.com/slides/python-java/aspose.slides/pptxreadexception/). Hãy xác thực các đường dẫn do người dùng cung cấp, xử lý lỗi truy cập hệ thống tệp, và chỉ lưu bản trình chiếu sau khi theme đã được áp dụng thành công.
+An invalid, corrupted, or unsupported theme can cause [PptxReadException](https://reference.aspose.com/slides/python-java/aspose.slides/pptxreadexception/). Validate paths supplied by users, handle file‑system access failures, and save the presentation only after the theme has been applied successfully.
 
-Chỉ những slide phụ thuộc vào master đã chọn mới được gán lại. Các slide liên kết với master khác giữ nguyên master và theme hiện tại. Các màu, phông chữ, tô, đường, nền và hiệu ứng nhận thức theme sẽ được giải quyết dựa trên theme ngoài. Các định dạng màu, phông chữ, tô và các định dạng rõ ràng khác có thể không thay đổi. Các ghi đè ở mức layout và slide cũng có thể có ưu tiên hơn các giá trị kế thừa từ master mới.
+Only the slides that depended on the selected master are reassigned. Slides associated with other masters retain their existing masters and themes. Theme‑aware colors, fonts, fills, lines, backgrounds, and effects are resolved against the external theme. Directly assigned colors, fonts, fills, and other explicit formatting may remain unchanged. Layout‑level and slide‑level overrides can also take precedence over values inherited from the new master.
 
-Theme có thể tham chiếu đến các phông chữ không có trong môi trường runtime. Để đảm bảo render và xuất đồng nhất, hãy cài đặt các phông chữ cần thiết, cung cấp chúng qua [custom font sources](/slides/vi/python-java/custom-font/), hoặc cấu hình [font substitution](/slides/vi/python-java/font-substitution/).
+The theme can reference fonts that are not available in the runtime environment. For consistent rendering and export, install the required fonts, provide them through [custom font sources](/slides/vi/python-java/custom-font/), or configure [font substitution](/slides/vi/python-java/font-substitution/).
 
-Đây là quy trình cấp độ master trực tiếp: phương thức nhận một đường dẫn tệp `.thmx` và không yêu cầu tạo thủ công các ghi đè theme ở mức slide hoặc layout.
+This is a direct master‑level workflow: the method accepts a file path to a `.thmx` file and does not require manually creating slide‑level or layout‑level theme overrides.
 
-### **Áp dụng Các Theme Ngoài Khác Nhau trong Bản Trình Chiếu Đa‑Master**
+### **Áp dụng Các Theme Ngoài Khác nhau trong Bản Trình Chiếu Nhiều Master**
 
-Khi master liên quan chưa được biết trước, lấy nó từ một slide đại diện qua [Slide.getLayoutSlide](https://reference.aspose.com/slides/python-java/aspose.slides/slide/#getLayoutSlide) và [LayoutSlide.getMasterSlide](https://reference.aspose.com/slides/python-java/aspose.slides/layoutslide/#getMasterSlide). Lưu lại các tham chiếu master gốc trước khi áp dụng bất kỳ theme nào vì mỗi lần gọi sẽ tạo thêm một master mới trong bản trình chiếu.
+When the relevant master is not known in advance, obtain it from a representative slide through [Slide.getLayoutSlide](https://reference.aspose.com/slides/python-java/aspose.slides/slide/#getLayoutSlide) and [LayoutSlide.getMasterSlide](https://reference.aspose.com/slides/python-java/aspose.slides/layoutslide/#getMasterSlide). Store the original master references before applying any themes because each call creates another master in the presentation.
 
-Ví dụ sau sử dụng slide từ hai phần để xác định master và áp dụng một theme ngoài khác nhau cho mỗi nhóm:
+The following example uses slides from two sections to locate their masters and applies a different external theme to each group:
 
 ```python
 import jpype
@@ -374,11 +428,11 @@ finally:
     presentation.dispose()
 ```
 
-Lần gọi đầu tiên chỉ ảnh hưởng tới các slide phụ thuộc vào `first_group_master`, còn lần gọi thứ hai chỉ ảnh hưởng tới các slide phụ thuộc vào `second_group_master`. Các slide thuộc bất kỳ master nào khác sẽ không bị thay đổi kiểu.
+The first call affects only slides that depended on `first_group_master`, and the second call affects only slides that depended on `second_group_master`. Slides belonging to any other master are not restyled.
 
-### **Bảo tồn Theme Nguồn Khi Di chuyển Slides**
+### **Giữ Theme Nguồn Khi Di chuyển Slides**
 
-Nếu bạn muốn di chuyển một slide sang bản trình chiếu khác và giữ nguyên thiết kế gốc, hãy sao chép master nguồn vào bản trình chiếu đích bằng [MasterSlideCollection.addClone](https://reference.aspose.com/slides/python-java/aspose.slides/masterslidecollection/#addClone), sau đó sao chép slide bằng [SlideCollection.addClone](https://reference.aspose.com/slides/python-java/aspose.slides/slidecollection/#addClone) và master đã sao chép. Điều này mang master, các layout và theme liên quan cùng nhau.
+If you want to move a slide to another presentation and preserve its original design, clone the source master into the target presentation with [MasterSlideCollection.addClone](https://reference.aspose.com/slides/python-java/aspose.slides/masterslidecollection/#addClone), then clone the slide with [SlideCollection.addClone](https://reference.aspose.com/slides/python-java/aspose.slides/slidecollection/#addClone) and the cloned master. This carries the master, its layouts, and the associated theme together.
 
 ```python
 import jpype
@@ -406,11 +460,11 @@ finally:
     source.dispose()
 ```
 
-Đây là quy trình ưu tiên khi slide nguồn phải trông giống hệt ở đích. Chỉ sao chép nội dung vào một master đích không liên quan có thể làm thay đổi các màu, phông chữ, nền và hiệu ứng dựa trên theme.
+This is the preferred workflow when the source slide must look the same in the destination. Simply cloning content onto an unrelated destination master can change theme‑driven colors, fonts, backgrounds, and effects.
 
-### **Áp dụng Giá trị Theme cho Slide hiện có**
+### **Áp dụng Giá trị Theme cho Slide Đã Tồn tại**
 
-Nếu slide đích phải ở lại master và layout hiện tại, khởi tạo một ghi đè cấp slide từ theme nguồn. Các phương thức [OverrideTheme.initColorSchemeFrom](https://reference.aspose.com/slides/python-java/aspose.slides/overridetheme/#initColorSchemeFrom), [OverrideTheme.initFontSchemeFrom](https://reference.aspose.com/slides/python-java/aspose.slides/overridetheme/#initFontSchemeFrom) và [OverrideTheme.initFormatSchemeFrom](https://reference.aspose.com/slides/python-java/aspose.slides/overridetheme/#initFormatSchemeFrom) sao chép ba thành phần chính của theme vào ghi đè.
+If the target slide must stay on its current master and layout, initialize a slide‑level override from the source theme. The [OverrideTheme.initColorSchemeFrom](https://reference.aspose.com/slides/python-java/aspose.slides/overridetheme/#initColorSchemeFrom), [OverrideTheme.initFontSchemeFrom](https://reference.aspose.com/slides/python-java/aspose.slides/overridetheme/#initFontSchemeFrom), and [OverrideTheme.initFormatSchemeFrom](https://reference.aspose.com/slides/python-java/aspose.slides/overridetheme/#initFormatSchemeFrom) methods copy the three main theme components into the override.
 
 ```python
 import jpype
@@ -439,11 +493,11 @@ finally:
     source.dispose()
 ```
 
-Điều này thay đổi theme được slide sử dụng mà không thay đổi theme mà các slide khác kế thừa. Để xóa ghi đè cục bộ và quay lại các giá trị kế thừa, gọi [OverrideTheme.clear](https://reference.aspose.com/slides/python-java/aspose.slides/overridetheme/#clear).
+This changes the theme used by that slide without changing the theme inherited by other slides. To remove the local override and return to inherited values, call [OverrideTheme.clear](https://reference.aspose.com/slides/python-java/aspose.slides/overridetheme/#clear).
 
-### **Áp dụng Ghi đè Theme cho Layout**
+### **Áp dụng Theme Override cho Layout**
 
-Một ghi đè cấp layout áp dụng cho các slide dùng layout đó, trừ khi một slide cụ thể có ghi đè riêng. Các phương thức khởi tạo tương tự có thể được sử dụng qua [LayoutSlideThemeManager](https://reference.aspose.com/slides/python-java/aspose.slides/layoutslidethememanager/):
+A layout‑level override applies to slides that use that layout, unless a particular slide has its own override. The same initialization methods can be used through the [LayoutSlideThemeManager](https://reference.aspose.com/slides/python-java/aspose.slides/layoutslidethememanager/):
 
 ```python
 import jpype
@@ -473,23 +527,24 @@ finally:
     source.dispose()
 ```
 
-Sử dụng theme cấp master hoặc bản trình chiếu khi nhiều layout và slide cần chia sẻ cùng một thiết kế nền, sử dụng ghi đè layout khi một nhóm layout cần kiểu dáng khác, và chỉ dùng ghi đè slide cho các ngoại lệ thực sự. Quá nhiều ghi đè cấp slide sẽ làm cho các thay đổi theme toàn cục sau này khó dự đoán.
+Use a master or presentation‑level theme when many layouts and slides should share the same base design, a layout override when one layout family needs different styling, and a slide override only for true exceptions. Excessive slide‑level overrides make later global theme changes harder to predict.
+
 
 <!-- visual-explanation:presentation-theme:start -->
 [![A master theme feeds two layouts; a layout override affects its slides except a slide with a more local override.](visual-presentation-theme-20ad12f2193b.svg)](visual-presentation-theme-20ad12f2193b.svg)
 
-*Một ghi đè layout áp dụng cho các slide sử dụng layout đó trừ khi một slide có ghi đè riêng hơn. Các giá trị dựa trên theme tuân theo sơ đồ đã giải quyết; các đối tượng được định dạng rõ ràng có thể giữ ngoại hình cục bộ của chúng. Giữ ghi đè hẹp đúng mức ngoại lệ thiết kế dự định.*
+*A layout override applies to slides using that layout unless a slide supplies its own override. Theme‑based values follow their resolved scheme; explicitly formatted objects can retain their local appearance. Keep overrides as narrow as the intended design exception.*
 <!-- visual-explanation:presentation-theme:end -->
 
 ## **Cập nhật Kiểu Nền Theme**
 
-Các tô nền của theme được lưu trong [FormatScheme.getBackgroundFillStyles](https://reference.aspose.com/slides/python-java/aspose.slides/formatscheme/#getBackgroundFillStyles). PowerPoint có thể hiển thị nhiều lựa chọn nền hơn so với số lượng định nghĩa tô thực tế trong bộ sưu tập này vì giao diện người dùng có thể kết hợp các tô theme với màu theme và các tham chiếu kiểu khác.
+The theme's background fills are stored in [FormatScheme.getBackgroundFillStyles](https://reference.aspose.com/slides/python-java/aspose.slides/formatscheme/#getBackgroundFillStyles). PowerPoint can present more background choices in its UI than the number of fill definitions physically stored in this collection because the UI can combine theme fills with theme colors and other style references.
 
 ![PowerPoint background style gallery for a presentation theme](presentation-design_8.png)
 
-Trước khi sử dụng một kiểu nền, kiểm tra bộ sưu tập đã lưu và [Background.getStyleIndex](https://reference.aspose.com/slides/python-java/aspose.slides/background/#getStyleIndex) hiện tại. Một chỉ mục kiểu `0` có nghĩa là không có tô theme; các giá trị dương là các tham chiếu kiểu nền theme. Điều này khác với việc chỉ mục trực tiếp bộ sưu tập, trong đó `get_Item(0)` là mục đầu tiên được lưu. Đừng cho rằng mọi bản trình chiếu đều chứa cùng số lượng kiểu tô nền.
+Before using a background style, inspect the stored collection and the current [Background.getStyleIndex](https://reference.aspose.com/slides/python-java/aspose.slides/background/#getStyleIndex). A style index of `0` means no themed fill; positive values are theme background‑style references. This is different from indexing the collection directly, where `get_Item(0)` means the first stored item. Do not assume that every presentation contains the same number of background fill styles.
 
-Ví dụ sau báo cáo số lượng tô nền khả dụng, gán một tham chiếu nền theme cho master đầu tiên, và lưu bản trình chiếu:
+The following example reports the available background fill count, assigns a themed background reference to the first master, and saves the presentation:
 
 ```python
 import jpype
@@ -516,29 +571,29 @@ finally:
     presentation.dispose()
 ```
 
-Kết quả hiển thị phụ thuộc vào mục theme mà master tham chiếu và bất kỳ ghi đè nền nào ở cấp layout hoặc slide. Nếu một slide sử dụng nền riêng, chỉ thay đổi nền master có thể không ảnh hưởng tới slide đó. Sử dụng [Background.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/background/#getEffective) khi bạn cần biết nền cuối cùng sau khi kế thừa đã được áp dụng.
+The visible result depends on the theme entry referenced by the master and on any background overrides at the layout or slide level. If a slide uses its own background, changing only the master background may not change that slide. Use [Background.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/background/#getEffective) when you need to know the final background after inheritance has been applied.
 
 {{% alert color="warning" title="Warning" %}}
 
-Đừng xem chỉ mục kiểu như một chỉ mục bộ sưu tập dựa trên chỉ số 0. Cũng tránh việc hard‑code một số kiểu từ một tệp và cho rằng nó sẽ có cùng diện mạo trong tệp khác; các định nghĩa kiểu theme là đặc thù cho từng bản trình chiếu.
+Do not treat the style index as a zero‑based collection index. Also avoid hard‑coding a style number from one file and assuming it has the same appearance in another file; theme style definitions are presentation‑specific.
 
 {{% /alert %}}
 
 {{% alert color="success" title="Tip" %}}
 
-Đối với việc định dạng nền trực tiếp và kế thừa nền, xem [Presentation Background](/slides/vi/python-java/presentation-background/).
+For direct background formatting and background inheritance, see [Presentation Background](/slides/vi/python-java/presentation-background/).
 
 {{% /alert %}}
 
-## **Cập nhật Hiệu Ứng Theme**
+## **Cập nhật Hiệu ứng Theme**
 
-Một sơ đồ định dạng theme chứa các bộ sưu tập riêng biệt cho tô, đường và hiệu ứng được mở ra qua [FormatScheme.getFillStyles](https://reference.aspose.com/slides/python-java/aspose.slides/formatscheme/#getFillStyles), [FormatScheme.getLineStyles](https://reference.aspose.com/slides/python-java/aspose.slides/formatscheme/#getLineStyles) và [FormatScheme.getEffectStyles](https://reference.aspose.com/slides/python-java/aspose.slides/formatscheme/#getEffectStyles). Các theme Office thường chứa ba mục kiểu chính tương ứng với định dạng nhẹ, vừa và mạnh, nhưng mã nên kiểm tra từng bộ sưu tập thay vì giả định một số lượng cố định.
+A theme format scheme contains separate fill, line, and effect style collections exposed through [FormatScheme.getFillStyles](https://reference.aspose.com/slides/python-java/aspose.slides/formatscheme/#getFillStyles), [FormatScheme.getLineStyles](https://reference.aspose.com/slides/python-java/aspose.slides/formatscheme/#getLineStyles), and [FormatScheme.getEffectStyles](https://reference.aspose.com/slides/python-java/aspose.slides/formatscheme/#getEffectStyles). Typical Office themes often contain three principal style entries that correspond visually to subtle, moderate, and intense formatting, but code should inspect each collection instead of assuming a fixed count.
 
 ![Subtle, moderate, and intense theme effects applied to the same shape](presentation-design_10.png)
 
-Khi truy cập các bộ sưu tập này trong Python qua Java, chỉ mục bộ sưu tập bắt đầu từ 0: `get_Item(0)` là kiểu đầu tiên được lưu và `get_Item(2)` là kiểu thứ ba. Các chỉ số tham chiếu kiểu của hình dạng là một khái niệm riêng, được mở ra qua [ShapeStyle](https://reference.aspose.com/slides/python-java/aspose.slides/shapestyle/). Thay đổi một style theme ảnh hưởng tới các hình dạng tham chiếu style đó; các hình dạng có định dạng trực tiếp có thể không thay đổi.
+When you access these collections in Python via Java, the collection index is zero‑based: `get_Item(0)` is the first stored style and `get_Item(2)` is the third. A shape's style‑reference indexes are a separate concept, exposed through [ShapeStyle](https://reference.aspose.com/slides/python-java/aspose.slides/shapestyle/). Modifying a theme style affects shapes that reference that theme style; shapes with direct formatting may remain unchanged.
 
-Ví dụ sau kiểm tra sự tồn tại của các mục style cần thiết, thay đổi style đường thứ nhất, thay đổi style tô thứ ba, bật bóng đổ ngoài trong style hiệu ứng thứ ba, và lưu kết quả:
+The following example checks that the required style entries exist, changes the first line style, changes the third fill style, enables an outer shadow in the third effect style, and saves the result:
 
 ```python
 import jpype
@@ -570,15 +625,15 @@ finally:
     presentation.dispose()
 ```
 
-Đối với các hình dạng tham chiếu các khe này, style đường theme đầu tiên sẽ chuyển sang màu đỏ, style tô theme thứ ba sẽ thành màu xanh rừng đặc, và style hiệu ứng thứ ba sẽ có bóng đổ ngoài với khoảng cách 10 điểm. Kết quả hình ảnh chính xác vẫn phụ thuộc vào mỗi hình dạng tham chiếu khe nào và liệu định dạng trực tiếp có ghi đè theme hay không.
+For shapes that reference these slots, the first theme line style becomes red, the third theme fill style becomes solid forest green, and the third effect style gains an outer shadow with a distance of 10 points. The exact visual result still depends on which style slots each shape references and whether direct formatting overrides the theme.
 
 ![Theme effect styles after changing line, fill, and shadow settings](presentation-design_11.png)
 
-## **Chọn Kiểu Tô và Đường cho Một Shape**
+## **Chọn Fill và Line Style Theme cho Shape**
 
-Một shape có thể chọn tô và viền một cách độc lập qua [ShapeStyle.setFillStyleIndex](https://reference.aspose.com/slides/python-java/aspose.slides/shapestyle/#setFillStyleIndex) và [ShapeStyle.setLineStyleIndex](https://reference.aspose.com/slides/python-java/aspose.slides/shapestyle/#setLineStyleIndex). Đối với cả hai phương thức, chỉ mục `1` chọn mục đầu tiên trong bộ sưu tập theme tương ứng (`get_Item(0)`), và chỉ mục `2` chọn mục thứ hai (`get_Item(1)`).
+A shape can select its fill and outline independently through [ShapeStyle.setFillStyleIndex](https://reference.aspose.com/slides/python-java/aspose.slides/shapestyle/#setFillStyleIndex) and [ShapeStyle.setLineStyleIndex](https://reference.aspose.com/slides/python-java/aspose.slides/shapestyle/#setLineStyleIndex). For either method, index `1` selects the first entry in the corresponding theme collection (`get_Item(0)`), and index `2` selects the second (`get_Item(1)`).
 
-Ví dụ sau thiết lập hai kiểu tô (vàng và xanh da trời) và hai kiểu đường (xanh đậm 6 pt và đỏ đậm 12 pt) trong theme mặc định của một bản trình chiếu mới. Nó lưu slide ở ba giai đoạn để bạn có thể so sánh kết quả trong PowerPoint.
+The following example sets up two fill styles (gold and sky blue) and two line styles (dark blue at 6 pt and dark red at 12 pt) in the default theme of a new presentation. It saves the slide at three stages so you can compare the results in PowerPoint.
 
 ```python
 import jpype
@@ -628,23 +683,23 @@ finally:
     presentation.dispose()
 ```
 
-| Kiểu ban đầu | Thay đổi viền bên phải | Chỉnh sửa lớp tô theme đầu tiên |
+| Initial styles | Change the right outline | Edit the first theme fill |
 |:---:|:---:|:---:|
-| ![Gold and sky-blue rectangles with matching thin dark blue outlines](theme-style-initial.png) | ![The sky-blue rectangle now has a thick dark red outline](theme-style-line-changed.png) | ![The left rectangle is now green and both outlines are unchanged](theme-style-fill-changed.png) |
+| ![Gold and sky‑blue rectangles with matching thin dark blue outlines](theme-style-initial.png) | ![The sky‑blue rectangle now has a thick dark red outline](theme-style-line-changed.png) | ![The left rectangle is now green and both outlines are unchanged](theme-style-fill-changed.png) |
 
-Chọn một kiểu đường khác chỉ thay đổi viền của hình chữ nhật bên phải. Chỉnh sửa lớp tô theme đầu tiên cập nhật mọi shape sử dụng nó. Ở đây, chỉ hình chữ nhật bên trái chuyển sang màu xanh lá.
+Selecting a different line style changes only the right rectangle's outline. Editing the first theme fill updates every shape that uses it. Here, only the left rectangle turns green.
 
-Trên một shape đã tồn tại, màu tô cục bộ, màu đường hoặc độ dày đường có thể ghi đè phần đó của style theme. Nếu việc thay đổi chỉ mục style không có hiệu ứng trực quan, hãy kiểm tra [direct formatting](/slides/vi/python-java/shape-formatting/).
+On an existing shape, a local fill color, line color, or line width can override that part of the theme style. If changing a style index has no visible effect, check the shape's [direct formatting](/slides/vi/python-java/shape-formatting/).
 
-## **Xác định Liệu Một Fill Rắn Hiệu Quả Có Sử Dụng Màu Theme Hay Không**
+## **Xác định Fill Rắn hiệu quả có sử dụng Màu Theme không**
 
-Một fill có thể được lưu trực tiếp trên đối tượng hoặc kế thừa từ đoạn văn, layout, master, style theme hoặc một mức định dạng khác. Gọi [FillFormat.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/fillformat/#getEffective) để giải quyết chuỗi phân cấp này thành dữ liệu fill hiệu quả bất biến. Đầu tiên kiểm tra `getFillType` trên đối tượng dữ liệu hiệu quả. Chỉ khi nó là `FillType.Solid` mới đọc các thuộc tính fill rắn.
+A fill can be stored directly on an object or inherited from a paragraph, layout, master, theme style, or another formatting level. Call [FillFormat.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/fillformat/#getEffective) to resolve that hierarchy into immutable effective fill data. First check `getFillType` on the effective data object. Only when it is `FillType.Solid` should you read the solid‑fill properties.
 
-Đối với một fill rắn, `getSolidFillColor` trả về giá trị RGB cuối cùng sau khi kế thừa, tra cứu theme và áp dụng các biến đổi màu. `getSolidFillSchemeColor` trả về khe logic [SchemeColor](https://reference.aspose.com/slides/python-java/aspose.slides/schemecolor/) tương ứng, chẳng hạn `Text1` hoặc `Accent6`. Giá trị `SchemeColor.NotDefined` có nghĩa là fill rắn hiệu quả không dựa trên màu scheme. Trong một quy trình mà các fill chỉ là màu theme hoặc màu RGB trực tiếp, giá trị này xác định một fill RGB trực tiếp.
+For a solid fill, `getSolidFillColor` returns the final rendered RGB value after inheritance, theme lookup, and color transformations are applied. `getSolidFillSchemeColor` returns the corresponding logical [SchemeColor](https://reference.aspose.com/slides/python-java/aspose.slides/schemecolor/) slot, such as `Text1` or `Accent6`. A value of `SchemeColor.NotDefined` means that the effective solid fill is not based on a scheme color. In a workflow where fills are either theme colors or direct RGB colors, this value identifies a direct RGB fill.
 
-Đừng chỉ dựa vào giá trị địa phương [ColorFormat.getSchemeColor](https://reference.aspose.com/slides/python-java/aspose.slides/colorformat/#getSchemeColor) để phân loại một fill. Ví dụ, một đoạn văn bản có thể không có màu scheme được định nghĩa cục bộ, vì vậy giá trị địa phương là `NotDefined`, trong khi fill hiệu quả của nó kế thừa một màu theme và giải quyết thành `Text1` hoặc `Accent6`. Ngược lại, `getSolidFillSchemeColor` cho biết khe theme logic đã tạo ra màu hiệu quả, nhưng không cho biết khe đó đến từ đối tượng, đoạn văn, layout, master hay mức định dạng nào.
+Do not use the local [ColorFormat.getSchemeColor](https://reference.aspose.com/slides/python-java/aspose.slides/colorformat/#getSchemeColor) value alone to classify a fill. For example, a text portion can have no locally defined scheme color, so its local value is `NotDefined`, while its effective fill inherits a theme color and resolves to `Text1` or `Accent6`. Conversely, `getSolidFillSchemeColor` tells you which logical theme slot produced the effective color, but it does not tell you whether that slot came from the object, paragraph, layout, master, or another level of the formatting hierarchy.
 
-Ví dụ sau tải một bản trình chiếu, kiểm tra cả fill của shape và fill của đoạn văn bản, in ra mỗi giá trị RGB cuối cùng và scheme color liên quan, và đánh dấu các fill rắn sẽ không theo dõi thay đổi màu theme:
+The following example loads a presentation, audits both shape fills and text‑portion fills, prints each final RGB value and associated scheme color, and flags solid fills that will not track theme color changes:
 
 ```python
 import jpype
@@ -687,15 +742,15 @@ finally:
     presentation.dispose()
 ```
 
-Nhánh `NotDefined` cung cấp danh sách audit các fill rắn sẽ không phản hồi với các thay đổi trong các khe màu theme. Xem xét các đối tượng này khi bản trình chiếu phải tuân theo bảng màu thương hiệu mới. Giá trị RGB được báo vẫn hiển thị ngoại hình hiện tại, trong khi giá trị scheme giải thích liệu ngoại hình đó có được kết nối với theme hay không.
+The `NotDefined` branch provides an audit list of solid fills that will not respond to changes in theme color slots. Review those objects when a presentation must follow a new brand palette. The reported RGB value still shows the current appearance, while the scheme value explains whether that appearance is connected to the theme.
 
-Các đối tượng định dạng‑hiệu‑quả là ảnh chụp. Sau khi thay đổi theme bản trình chiếu, một ghi đè theme hoặc bất kỳ định dạng kế thừa nào, gọi lại `getEffective` và đọc đối tượng dữ liệu fill hiệu quả mới trước khi so sánh hoặc báo cáo màu.
+Effective‑format objects are snapshots. After changing the presentation theme, a theme override, or any inherited formatting, call `getEffective` again and read a new effective fill data object before comparing or reporting colors.
 
-## **Đọc Các Giá Trị Theme Hiệu Quả**
+## **Đọc Giá trị Theme Hiệu quả**
 
-Các đối tượng theme thô cho bạn biết những gì được định nghĩa ở mức nhất định. Các giá trị hiệu quả cho bạn biết slide hoặc shape thực sự sử dụng gì sau khi kế thừa và ghi đè địa phương được giải quyết. Đối với một slide, gọi [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/python-java/aspose.slides/baseoverridethememanager/#createThemeEffective). Đối với nền, dùng [Background.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/background/#getEffective), và đối với fill, dùng [FillFormat.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/fillformat/#getEffective).
+Raw theme objects tell you what is defined at a particular level. Effective values tell you what a slide or shape actually uses after inheritance and local overrides are resolved. For a slide, call [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/python-java/aspose.slides/baseoverridethememanager/#createThemeEffective). For a background, use [Background.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/background/#getEffective), and for a fill, use [FillFormat.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/fillformat/#getEffective).
 
-Ví dụ sau đọc theme hiệu quả, nền và fill của shape đầu tiên từ một slide:
+The following example reads the effective theme, background, and first shape fill from a slide:
 
 ```python
 import jpype
@@ -725,22 +780,22 @@ finally:
     presentation.dispose()
 ```
 
-Sử dụng dữ liệu hiệu quả cho chẩn đoán render, xác thực và so sánh. Nếu bạn chỉ kiểm tra [Presentation.getMasterTheme](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/#getMasterTheme), bạn có thể bỏ lỡ một master, layout, slide hoặc shape có ghi đè thay đổi ngoại hình cuối cùng.
+Use effective data for rendering diagnostics, validation, and comparisons. If you inspect only [Presentation.getMasterTheme](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/#getMasterTheme), you can miss a master, layout, slide, or shape override that changes the final appearance.
 
-## **Câu Hỏi Thường Gặp**
+## **FAQ**
 
 **Áp dụng theme ngoài có ảnh hưởng tới mọi slide trong bản trình chiếu không?**
 
-Không. [MasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/python-java/aspose.slides/masterslide/#applyExternalThemeToDependingSlides) chỉ gán lại các slide phụ thuộc vào master đã chọn. Các slide dùng các master khác giữ theme hiện có.
+No. [MasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/python-java/aspose.slides/masterslide/#applyExternalThemeToDependingSlides) reassigns only the slides that depend on the selected master. Slides that use other masters retain their existing themes.
 
-**Tôi có thể áp dụng một theme cho một slide duy nhất mà không thay đổi master không?**
+**Tôi có thể áp dụng theme cho một slide duy nhất mà không thay đổi master không?**
 
-Có. Sử dụng [SlideThemeManager](https://reference.aspose.com/slides/python-java/aspose.slides/slidethememanager/) của slide và khởi tạo theme ghi đè của nó. Thay đổi sẽ chỉ tồn tại cục bộ trên slide đó; các slide khác vẫn kế thừa theme hiện tại.
+Yes. Use the slide's [SlideThemeManager](https://reference.aspose.com/slides/python-java/aspose.slides/slidethememanager/) and initialize its override theme. The change remains local to that slide; other slides continue to inherit their existing themes.
 
 **Cách an toàn nhất để mang theme từ một bản trình chiếu sang bản khác là gì?**
 
-Khi di chuyển một slide và giữ nguyên ngoại hình nguồn, sao chép master nguồn vào đích và sao chép slide với master đó bằng [MasterSlideCollection.addClone](https://reference.aspose.com/slides/python-java/aspose.slides/masterslidecollection/#addClone) và [SlideCollection.addClone](https://reference.aspose.com/slides/python-java/aspose.slides/slidecollection/#addClone). Điều này giữ nguyên master, layout và theme cùng nhau.
+When moving a slide and preserving its source appearance, clone the source master into the destination and clone the slide with that master using [MasterSlideCollection.addClone](https://reference.aspose.com/slides/python-java/aspose.slides/masterslidecollection/#addClone) and [SlideCollection.addClone](https://reference.aspose.com/slides/python-java/aspose.slides/slidecollection/#addClone). This keeps the master, layouts, and theme together.
 
 **Làm sao tôi có thể xem các giá trị hiệu quả sau khi kế thừa và ghi đè?**
 
-Sử dụng [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/python-java/aspose.slides/baseoverridethememanager/#createThemeEffective) cho một slide hoặc layout theme và các phương thức dữ liệu‑hiệu‑quả tương ứng cho các đối tượng định dạng như [Background.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/background/#getEffective) và [FillFormat.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/fillformat/#getEffective). Các API này trả về các giá trị đã giải quyết sau khi kế thừa và ghi đè được áp dụng.
+Use [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/python-java/aspose.slides/baseoverridethememanager/#createThemeEffective) for a slide or layout theme and the corresponding effective‑data methods for format objects such as [Background.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/background/#getEffective) and [FillFormat.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/fillformat/#getEffective). These APIs return the resolved values after inheritance and overrides are applied.

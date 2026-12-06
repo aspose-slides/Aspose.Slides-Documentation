@@ -24,23 +24,23 @@ keywords:
 - .NET
 - C#
 - Aspose.Slides
-description: "تحكم في سمات العروض التقديمية في Aspose.Slides لـ .NET لإنشاء وتخصيص وتحويل ملفات PowerPoint مع الحفاظ على العلامة التجارية المتسقة."
+description: "تحكم في سمات العروض التقديمية باستخدام Aspose.Slides لـ .NET لإنشاء وتخصيص وتحويل ملفات PowerPoint مع الحفاظ على هوية العلامة التجارية المتسقة."
 ---
 ## **المقدمة**
 
-يحدد سمة العرض مجموعة منسقة من الألوان والخطوط وأنماط الخلفية والملء والخطوط والتأثيرات. تشير الكائنات الواعية بالسمة إلى هذه التعريفات المشتركة بدلاً من تخزين كل خاصية بصرية كقيمة ثابتة، لذا يمكن لتغيير السمة تحديث العديد من الكائنات مرة واحدة.
+يمثل سمة العرض مجموعة منسقة من الألوان والخطوط وأنماط الخلفية والملء والخطوط والتأثيرات. تشير الكائنات المتوافقة مع السمة إلى هذه التعريفات المشتركة بدلاً من تخزين كل خاصية بصرية كقيمة ثابتة، وبالتالي يمكن لتغيير السمة تحديث العديد من الكائنات دفعة واحدة.
 
-في Aspose.Slides، تتوفر سمة مستوى العرض عبر خاصية [Presentation.MasterTheme](https://reference.aspose.com/slides/net/aspose.slides/presentation/mastertheme/). يمكن للعرض أيضًا أن يحتوي على تجاوزات سمة على مستويات أدنى. يمكن للماستر تجاوز سمة العرض عبر [MasterThemeManager.OverrideTheme](https://reference.aspose.com/slides/net/aspose.slides.theme/masterthememanager/overridetheme/)، ويمكن للتخطيط تجاوز سمة الماستر الموروثة عبر [BaseOverrideThemeManager.OverrideTheme](https://reference.aspose.com/slides/net/aspose.slides.theme/baseoverridethememanager/overridetheme/)، ويمكن للشرائح الفردية القيام بالمثل. عمليًا، يتم حل السمة الفعالة لشريحة ما عبر سلسلة الوراثة هذه: سمة العرض، تجاوز الماستر، تجاوز التخطيط، وتجاوز الشريحة.
+في Aspose.Slides، تتوفر سمة مستوى العرض من خلال الخاصية [Presentation.MasterTheme](https://reference.aspose.com/slides/net/aspose.slides/presentation/mastertheme/). يمكن للعرض أيضًا أن يحتوي على تجاوزات سمة في مستويات أدنى. يمكن للماستر أن يتجاوز سمة العرض عبر [MasterThemeManager.OverrideTheme](https://reference.aspose.com/slides/net/aspose.slides.theme/masterthememanager/overridetheme/)، ويمكن للتخطيط أن يتجاوز سمة الموروثة عبر [BaseOverrideThemeManager.OverrideTheme](https://reference.aspose.com/slides/net/aspose.slides.theme/baseoverridethememanager/overridetheme/)، ويمكن للشريحة الفردية أن تفعل الشيء نفسه. عمليًا، تُحل السمة الفعّالة لشريحة ما من خلال سلسلة الوراثة هذه: سمة العرض، تجاوز الماستر، تجاوز التخطيط، وتجاوز الشريحة.
 
 ![مكونات السمة: الألوان، الخطوط، أنماط الخلفية، والتأثيرات](theme-constituents.png)
 
-الأقسام أدناه تُظهر أكثر سير عمل شائع للسمة: فحص السمة، تغيير الألوان والخطوط، نسخ أو تطبيق سمة، تحديث أنماط الخلفية والتأثيرات، وقراءة القيم الفعالة بعد حل الوراثة والتجاوزات.
+تُظهر الأقسام أدناه أكثر سير عمل السمة شيوعًا: فحص السمة، تغيير الألوان والخطوط، نسخ أو تطبيق سمة، تحديث أنماط الخلفية والتأثير، وقراءة القيم الفعّالة بعد حل الوراثة والتجاوزات.
 
 ## **فحص سمة**
 
-الكائن [MasterTheme](https://reference.aspose.com/slides/net/aspose.slides.theme/mastertheme/) يعرض [ColorScheme](https://reference.aspose.com/slides/net/aspose.slides.theme/mastertheme/colorscheme/)، [FontScheme](https://reference.aspose.com/slides/net/aspose.slides.theme/mastertheme/fontscheme/)، و[FormatScheme](https://reference.aspose.com/slides/net/aspose.slides.theme/mastertheme/formatscheme/) الخاصة بالسمة. فحص هذه التجميعات قبل تعديلها مفيد بشكل خاص عندما يأتي العرض من مصدر خارجي لأن عدد ومحتوى مدخلات الأنماط قد يتفاوت.
+الكائن [MasterTheme](https://reference.aspose.com/slides/net/aspose.slides.theme/mastertheme/) يكشف عن سمة العرض’s [ColorScheme](https://reference.aspose.com/slides/net/aspose.slides.theme/mastertheme/colorscheme/)، [FontScheme](https://reference.aspose.com/slides/net/aspose.slides.theme/mastertheme/fontscheme/)، و[FormatScheme](https://reference.aspose.com/slides/net/aspose.slides.theme/mastertheme/formatscheme/). يكون فحص هذه التجمعات قبل تعديلها مفيدًا بشكل خاص عندما يأتي العرض من مصدر خارجي لأن عدد ومحتوى مداخل الأنماط قد يختلف.
 
-المثال التالي يقرأ خصائص السمة الرئيسية ويبلغ عن عدد أنماط الخلفية، والملء، والخط، والتأثير المخزنة في السمة:
+المثال التالي يقرأ خصائص السمة الرئيسية ويُبلغ عن عدد أنماط الخلفية والملء والخط والتأثير المخزنة في السمة:
 
 ```csharp
 using System;
@@ -59,13 +59,69 @@ Console.WriteLine($"Line styles: {theme.FormatScheme.LineStyles.Count}");
 Console.WriteLine($"Effect styles: {theme.FormatScheme.EffectStyles.Count}");
 ```
 
-إذا كان الملف يستخدم عدة ماستر، لا تفترض أن كل شريحة لها نفس السمة الفعالة. افحص الماستر المرتبط بالشريحة، واستخدم سير عمل السمة الفعالة الموضح لاحقًا في هذه المقالة عندما تكون هناك تجاوزات للتخطيط أو الشريحة.
+إذا كان الملف يستخدم عدة ماسترات، لا تُفترض أن كل شريحة لديها نفس السمة الفعّالة. افحص الماستر المرتبط بالشريحة، واستخدم سير عمل السمة الفعّالة الموضح لاحقًا في هذه المقالة عندما قد تكون هناك تجاوزات تخطيط أو شريحة.
+
+### **الحصول على أنماط الملء والخط الفعّالة للون محدد**
+
+لمقارنة أنماط السمة دون تطبيقها على الأشكال، استدعِ [CreateThemeEffective](https://reference.aspose.com/slides/net/aspose.slides.theme/baseoverridethememanager/createthemeeffective/) على مدير سمة الشريحة. استخدم [FormatScheme](https://reference.aspose.com/slides/net/aspose.slides.theme/ithemeeffectivedata/formatscheme/) للسمة الناتجة لاستدعاء [GetFillStyles](https://reference.aspose.com/slides/net/aspose.slides.theme/iformatschemeeffectivedata/getfillstyles/) و[GetLineStyles](https://reference.aspose.com/slides/net/aspose.slides.theme/iformatschemeeffectivedata/getlinestyles/).
+
+كلا الطريقتين تستخدمان `styleColor` لحل الألوان التي تعتمد على القيمة المُزودة. يمكن للسمة أن تُطبق تحولات لإنتاج درجات أفتح أو أغمق. الألوان الثابتة يمكن أن تظل دون تغيير.
+
+المثال التالي يقارن أنماط الملء والخط لسمة العرض الافتراضية الجديدة باستخدام الأحمر والأزرق.
+
+```csharp
+using System;
+using System.Drawing;
+using Aspose.Slides;
+
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
+
+var theme = slide.ThemeManager.CreateThemeEffective();
+var scheme = theme.FormatScheme;
+
+foreach (var styleColor in new[] { Color.Red, Color.Blue })
+{
+    Console.WriteLine($"Style color: {styleColor.Name}");
+
+    foreach (var fill in scheme.GetFillStyles(styleColor))
+    {
+        Console.WriteLine($"Fill type: {fill.FillType}");
+
+        if (fill.FillType == FillType.Solid)
+            Console.WriteLine($"  Color: {fill.SolidFillColor}");
+        else if (fill.FillType == FillType.Gradient)
+        {
+            foreach (var stop in fill.GradientFormat.GradientStops)
+                Console.WriteLine($"  Gradient stop color: {stop.Color}");
+        }
+    }
+
+    foreach (var line in scheme.GetLineStyles(styleColor))
+    {
+        var fill = line.FillFormat;
+        Console.WriteLine($"Line width: {line.Width} pt, fill type: {fill.FillType}");
+
+        if (fill.FillType == FillType.Solid)
+            Console.WriteLine($"  Color: {fill.SolidFillColor}");
+        else if (fill.FillType == FillType.Gradient)
+        {
+            foreach (var stop in fill.GradientFormat.GradientStops)
+                Console.WriteLine($"  Gradient stop color: {stop.Color}");
+        }
+    }
+}
+```
+
+في السمة الافتراضية، التحويل من الأحمر إلى الأزرق يغيّر ألوان الملء الصلبة، ألوان توقف التدرج، وألوان الخط. تبقى سماكات الخط ثابتة عند 0.75 و2 و3 نقاط. قد تُنتج سمات أخرى نتائج مختلفة.
+
+هذه الطرق تفحص أنماط السمة الفعّالة دون تغيير السمة أو تعيين أنماط للأشكال. يمكن للتنسيق المحلي أن يتجاوز تلك الأنماط. لفحص المظهر النهائي لشكل، راجع [Shape Effective Properties](/slides/ar/net/shape-effective-properties/).
 
 ## **تغيير ألوان السمة**
 
-الملء، الخطوط، والنصوص الواعية بالسمة يمكن أن تشير إلى لون منطقي من تعداد [SchemeColor](https://reference.aspose.com/slides/net/aspose.slides/schemecolor/). عندما تغير المدخل المقابل في [IColorScheme](https://reference.aspose.com/slides/net/aspose.slides.theme/icolorscheme/)، يتم حل جميع الكائنات التي لا تزال تشير إلى ذلك اللون السمة مقابل القيمة الجديدة. الكائنات التي تستخدم لون RGB مباشر لا يتم تغييرها بواسطة تحديث لون السمة.
+الملء، الخط، والنص المتوافق مع السمة يمكن أن يشير إلى لون منطقي من تعداد [SchemeColor](https://reference.aspose.com/slides/net/aspose.slides/schemecolor/). عندما تُغيّر الإدخال المقابل في [IColorScheme](https://reference.aspose.com/slides/net/aspose.slides.theme/icolorscheme/)، تُحل جميع الكائنات التي لا تزال تشير إلى ذلك اللون السُمِّي ضد القيمة الجديدة. الكائنات التي تستخدم لون RGB مباشر لا تتأثر بتحديث لون السمة.
 
-المثال الشامل التالي ينشئ شكلًا يستخدم `Accent4`، يغير لون السمة لـ `Accent4` إلى الأحمر، يحفظ العرض، يعيده فتحه، ويطبع لون الملء الفعال:
+المثال المتكامل التالي ينشئ شكلاً يستخدم `Accent4`، يغيّر لون السمة `Accent4` إلى أحمر، يحفظ العرض، يعيد فتحه، ويطبع لون الملء الفعّالي:
 
 ```csharp
 using System;
@@ -90,19 +146,19 @@ var effectiveFill = savedShape.FillFormat.GetEffective();
 Console.WriteLine($"Effective fill color: {effectiveFill.SolidFillColor}");
 ```
 
-لأن المستطيل ما زال مرتبطًا بـ `Accent4`، يصبح لونه المرئي أحمر بعد تغيير السمة. إذا استبدلت لون المخطط بلون مباشر على الشكل، فإن التغييرات اللاحقة على `Accent4` لن تؤثر بعد ذلك على ذلك الملء.
+لأن المستطيل لا يزال مرتبطًا بـ `Accent4`، يصبح لونه المرئي أحمر بعد تغيير السمة. إذا استبدلت لون المخطط بلون مباشر على الشكل، فإن التغييرات اللاحقة على `Accent4` لن تؤثر على ذلك الملء.
 
-### **استخدام الألوان من لوحة الألوان الإضافية**
+### **استخدام الألوان من اللوحة الإضافية**
 
-يستخرج PowerPoint متغيرات أفتح وأغمق من لون السمة بتطبيق عمليات تحويل اللون. يتيح Aspose.Slides هذه التحويلات عبر [ColorTransformOperation](https://reference.aspose.com/slides/net/aspose.slides/colortransformoperation/).
+يستخرج PowerPoint تدرجات أفتح وأغمق من لون السمة بتطبيق تحولات لونية. تُظهر Aspose.Slides هذه التحولات عبر [ColorTransformOperation](https://reference.aspose.com/slides/net/aspose.slides/colortransformoperation/).
 
-![الألوان الرئيسية للسمة والألوان الأفتح والأغمق المولدة من لوحة الألوان الإضافية](additional-palette-colors.png)
+![الألوان الرئيسية للسمة والألوان الأفتح والأغمق المولدة من اللوحة الإضافية](additional-palette-colors.png)
 
-**1** - الألوان الرئيسية للسمة.
+**1** - ألوان السمة الرئيسية.
 
-**2** - المتغيرات الأفتح والأغمق المنتجة من الألوان الرئيسية للسمة.
+**2** - تدرجات أفتح وأغمق مُنتجة من ألوان السمة الرئيسية.
 
-المثال التالي ينشئ ستة مستطيلات تستند إلى `Accent4`، يطبق تحويلات الإضاءة على خمسة منها، ويحفظ النتيجة:
+المثال التالي ينشئ ستة مستطيلات تستند إلى `Accent4`، يطبّق تحولات الإضاءة على خمسة منها، ويحفظ النتيجة:
 
 ```csharp
 using Aspose.Slides;
@@ -146,33 +202,33 @@ shape6.FillFormat.SolidFillColor.ColorTransform.Add(ColorTransformOperation.Mult
 presentation.Save("theme-color-palette.pptx", SaveFormat.Pptx);
 ```
 
-تظل هذه المتغيرات قائمة على لون السمة. إذا تغير `Accent4` لاحقًا، تُعاد حساب الألوان المحوَّلة من القيمة الجديدة لـ `Accent4`.
+هذه المتغيرات تبقى مستندة إلى لون السمة. إذا تغيّر `Accent4` لاحقًا، تُعاد حساب الألوان المُحوَّلة من القيمة الجديدة لـ `Accent4`.
 
-### **ربط قيم `SchemeColor` بفتحات `IColorScheme`**
+### **تعيين قيم `SchemeColor` إلى فواصل `IColorScheme`**
 
-يستخدم تعداد [SchemeColor](https://reference.aspose.com/slides/net/aspose.slides/schemecolor/) القيم `Text1`، `Background1`، `Text2`، و`Background2`، بينما يعرض [IColorScheme](https://reference.aspose.com/slides/net/aspose.slides.theme/icolorscheme/) نفس فتحات السمة كـ `Dark1`، `Light1`، `Dark2`، و`Light2`. الربط ثابت:
+يستخدم تعداد [SchemeColor](https://reference.aspose.com/slides/net/aspose.slides/schemecolor/) القيم `Text1` و`Background1` و`Text2` و`Background2`، بينما يُظهر [IColorScheme](https://reference.aspose.com/slides/net/aspose.slides.theme/icolorscheme/) نفس فواصل السمة كـ `Dark1` و`Light1` و`Dark2` و`Light2`. التعيين ثابت:
 
 * `Text1` = `Dark1`
 * `Background1` = `Light1`
 * `Text2` = `Dark2`
 * `Background2` = `Light2`
 
-هذه أسماء بديلة لنفس فتحات السمة؛ ليست قيمًا تُحوَّل ديناميكيًا من شكل إلى آخر.
+هذه أسماء بديلة لنفس فواصل السمة؛ ليست قيمًا تُحوَّل ديناميكيًا من شكل إلى آخر.
 
 ## **تغيير خطوط السمة**
 
-تحتوي سمة الخطوط على مجموعة خطوط رئيسية للعناوين ومجموعة خطوط ثانوية للنص الأساسي. تعرض خصائص [FontScheme.Major](https://reference.aspose.com/slides/net/aspose.slides.theme/fontscheme/major/) و[FontScheme.Minor](https://reference.aspose.com/slides/net/aspose.slides.theme/fontscheme/minor/) تلك المجموعات.
+يتضمن مخطط خطوط السمة مجموعة خطوط رئيسية للعناوين ومجموعة خطوط فرعية للنص الأساسي. تُظهر الخصائص [FontScheme.Major](https://reference.aspose.com/slides/net/aspose.slides.theme/fontscheme/major/) و[FontScheme.Minor](https://reference.aspose.com/slides/net/aspose.slides.theme/fontscheme/minor/) تلك المجموعات.
 
-يمكن استخدام معرفات خطوط السمة المتوافقة مع PowerPoint في تنسيق النص:
+يمكن استخدام معرفات خطوط سمة متوافقة مع PowerPoint في تنسيق النص:
 
 * `+mn-lt` - خط النص الأساسي اللاتيني (Minor Latin Font)
 * `+mj-lt` - خط العنوان اللاتيني (Major Latin Font)
 * `+mn-ea` - خط النص الأساسي الآسيوي الشرقي (Minor East Asian Font)
 * `+mj-ea` - خط العنوان الآسيوي الشرقي (Major East Asian Font)
-* `+mn-cs` - خط النص الأساسي للنص المعقّد (Minor Complex Script Font)
-* `+mj-cs` - خط العنوان للنص المعقّد (Major Complex Script Font)
+* `+mn-cs` - خط النص الأساسي للكتابة المعقدة (Minor Complex Script Font)
+* `+mj-cs` - خط العنوان للكتابة المعقدة (Major Complex Script Font)
 
-المثال التالي ينشئ عنوانًا يستخدم خط السمة اللاتيني الرئيسي وخطًا أساسيًا يستخدم خط السمة اللاتيني الثانوي. ثم يغيّر خطوط السمة ويحفظ النتيجة:
+المثال التالي ينشئ عنوانًا واحدًا يستخدم خط السمة اللاتيني الرئيسي وخطًا أساسيًا يستخدم الخط اللاتيني الفرعي. ثم يغيّر خطوط السمة ويحفظ النتيجة:
 
 ```csharp
 using Aspose.Slides;
@@ -195,21 +251,21 @@ presentation.MasterTheme.FontScheme.Minor.LatinFont = new FontData("Arial");
 presentation.Save("theme-fonts.pptx", SaveFormat.Pptx);
 ```
 
-العنوان يتبع الخط الرئيسي والنص الأساسي يتبع الخط الثانوي. النص الذي يحتوي على اسم خط صريح بدلاً من معرف سمة لن يتبدل تلقائيًا عندما تتغير سمة الخطوط.
+العنوان يتبع الخط الرئيسي والنص الأساسي يتبع الخط الفرعي. النص الذي يحتوي على اسم خط صريح بدلاً من معرف سمة لن يتبدل تلقائيًا عندما تتغيّر مخططات خطوط السمة.
 
-يمكن لمجموعات الخطوط الرئيسية والثانوية أيضًا أن تحتوي على خرائط خطوط لأنظمة كتابة فردية، مثل السيريليكية، العربية، اليابانية، الجورجية، والثعاني. لفحص، إضافة، استبدال، أو إزالة هذه الخرائط، راجع [Script-Specific Theme Fonts](/slides/ar/net/script-specific-font-mappings/).
+يمكن لمجموعات الخطوط الرئيسية والفرعية أيضًا أن تحتوي على تعيينات خطوط لأنظمة كتابة فردية، مثل السيريلية والعربية واليابانية والجورجية والثاانا. لفحص هذه التعيينات أو إضافتها أو استبدالها أو إزالتها، راجع [Script-Specific Theme Fonts](/slides/ar/net/script-specific-font-mappings/).
 
 {{% alert color="info" title="Tip" %}}
-لمزيد من المعلومات حول خطوط العروض، راجع [خطوط PowerPoint](/slides/ar/net/powerpoint-fonts/).
+لمزيد من المعلومات حول خطوط العرض، راجع [PowerPoint Fonts](/slides/ar/net/powerpoint-fonts/).
 {{% /alert %}}
 
 ### **حل مراجع خطوط السمة**
 
-عند فحص النص، قد يحتوي [IFontData.FontName](https://reference.aspose.com/slides/net/aspose.slides/ifontdata/fontname/) على مرجع سمة مثل `+mn-lt` بدلًا من اسم عائلة الخط. استدعِ [IFontData.GetFontName](https://reference.aspose.com/slides/net/aspose.slides/ifontdata/getfontname/) مع [IThemeEffectiveData](https://reference.aspose.com/slides/net/aspose.slides.theme/ithemeeffectivedata/) المناسب لحل ذلك المرجع. تحدد البادئات `+mj` و`+mn` مجموعات الخطوط الرئيسة والثانوية؛ تحدد اللاحقات `-lt`، `-ea`، و`-cs` الخطوط اللاتينية، الآسيوية الشرقية، والنص المعقّد على التوالي.
+عند فحص النص، قد يحتوي [IFontData.FontName](https://reference.aspose.com/slides/net/aspose.slides/ifontdata/fontname/) على إشارة سمة مثل `+mn-lt` بدلًا من اسم عائلة الخط. استدعِ [IFontData.GetFontName](https://reference.aspose.com/slides/net/aspose.slides/ifontdata/getfontname/) مع [IThemeEffectiveData](https://reference.aspose.com/slides/net/aspose.slides.theme/ithemeeffectivedata/) المناسب لحل تلك الإشارة. تُحدد البادئات `+mj` و`+mn` مجموعات الخطوط الرئيسة والفرعية؛ وتحدد اللواحق `-lt` و`-ea` و`-cs` خطوط اللاتينية والآسيوية الشرقية والكتابة المعقدة على التوالي.
 
-احصل على السمة الفعالة عبر [IThemeable.CreateThemeEffective](https://reference.aspose.com/slides/net/aspose.slides.theme/ithemeable/createthemeeffective/) على الكائن الذي تنطبق سمة عليه النص المفحوص. للنص العادي على شريحة، استخدم `slide.CreateThemeEffective()` لتشمل السمة الموروثة لتلك الشريحة وتجاوزاتها المحلية. عند فحص تخطيط أو ماستر بحد ذاته، استخدم سمةه الفعالة. لا تفترض أن سمة أول ماستر تنطبق على كل الشرائح.
+احصل على السمة الفعّالة عبر [IThemeable.CreateThemeEffective](https://reference.aspose.com/slides/net/aspose.slides.theme/ithemeable/createthemeeffective/) على الكائن الذي تُطبق سمة عليه النص المفحوص. للنص العادي على شريحة، استخدم `slide.CreateThemeEffective()` بحيث يتضمن السياق السمة الموروثة لتلك الشريحة وتجاوزاتها المحلية. عند فحص تخطيط أو ماستر نفسه، استخدم سمةه الفعّالة. لا تُفترض أن سمة الماستر الأول تنطبق على كل شريحة.
 
-المثال التالي ينشئ جزء نص يمرجع صراحةً الخط اللاتيني الثانوي. يهيئ مخطط خطوط الشريحة عبر [IOverrideTheme.InitFontSchemeFromInherited](https://reference.aspose.com/slides/net/aspose.slides.theme/ioverridetheme/initfontschemefrominherited/) ويضبط عائلتي الخطوط اللاتينية الرئيسة والثانوية إلى `Arial` و`Calibri`، مما يجعل النتيجة قابلة لإعادة الإنتاج دون ملف إدخال.
+المثال التالي ينشئ جزء نص يُشير صراحةً إلى الخط اللاتيني الفرعي. يهيئ مخطط خطوط شريحة عبر [IOverrideTheme.InitFontSchemeFromInherited](https://reference.aspose.com/slides/net/aspose.slides.theme/ioverridetheme/initfontschemefrominherited/) ويضبط عائلات الخطوط اللاتينية الرئيسة والفرعية إلى `Arial` و`Calibri`، مما يجعل النتيجة قابلة لإعادة الإنتاج دون ملف إدخال.
 
 ```csharp
 using System;
@@ -237,26 +293,26 @@ var explicitFont = new FontData("Verdana");
 Console.WriteLine($"{explicitFont.FontName} -> {explicitFont.GetFontName(effectiveTheme)}");
 ```
 
-الناتج هو `+mn-lt -> Calibri` متبوعًا بـ `Verdana -> Verdana`. يظل المرجع المخزن دون تغيير، بينما يُعاد إرجاع اسم العائلة الصريح كما هو. إذا استخدم الجزء `+mj-lt`، فسيتم حله إلى `Arial` في هذه السمة.
+الناتج هو `+mn-lt -> Calibri` متبوعًا بـ `Verdana -> Verdana`. تبقى الإشارة المخزنة دون تغيير، بينما يُعاد إرجاع اسم العائلة الصريح كما هو. إذا كان الجزء يستخدم `+mj-lt`، لكان قد حُل إلى `Arial` في هذه السمة.
 
-يُحدد حل مرجع السمة عائلة الخط التي حددتها السمة. لا يتحقق من توفّر الخط ولا يحدد ملف الخط المستخدم نهائيًا بعد الاستبدال أو اللجوء إلى بدائل الحروف أثناء العرض. راجع [Font Selection Sequence](/slides/ar/net/font-selection-sequence/) و[Font Substitution](/slides/ar/net/font-substitution/) لتلك الخطوات المنفصلة.
+حل إشارة السمة يُحدِّد عائلة الخط التي حددتها السمة. لا يتحقق من توفر الخط أو يحدد ملف الخط الفعلي المستخدم بعد الاستبدال أو اللجوء إلى خط بديل أثناء العرض. راجع [Font Selection Sequence](/slides/ar/net/font-selection-sequence/) و[Font Substitution](/slides/ar/net/font-substitution/) لتلك الخطوات المنفصلة.
 
 ## **نسخ أو تطبيق سمة**
 
-تحل سير العمل أدناه مشكلات مختلفة متعلقة بالسمة.
+تحل سير عمل الأسفل مشاكل مختلفة متعلقة بالسمة.
 
-### **تطبيق سمة خارجية على الشرائح التابعة للماستر**
+### **تطبيق سمة خارجية على شرائح تعتمد على ماستر**
 
-استخدم [IMasterSlide.ApplyExternalThemeToDependingSlides](https://reference.aspose.com/slides/net/aspose.slides/imasterslide/applyexternalthemetodependingslides/) عندما يكون لديك ملف سمة PowerPoint (`.thmx`) وتريد إعادة تنسيق كل شريحة تعتمد على ماستر معين. حدد الماستر من تجميع [Presentation.Masters](https://reference.aspose.com/slides/net/aspose.slides/presentation/masters/) الذي يطبق [IMasterSlideCollection](https://reference.aspose.com/slides/net/aspose.slides/imasterslidecollection/)، ومرّر مسار ملف السمة إلى الطريقة.
+استخدم [IMasterSlide.ApplyExternalThemeToDependingSlides](https://reference.aspose.com/slides/net/aspose.slides/imasterslide/applyexternalthemetodependingslides/) عندما يكون لديك ملف سمة PowerPoint (`.thmx`) وتريد إعادة تنسيق كل شريحة تعتمد على ماستر معين. اختر الماستر من مجموعة [Presentation.Masters](https://reference.aspose.com/slides/net/aspose.slides/presentation/masters/) التي تُطبق [IMasterSlideCollection](https://reference.aspose.com/slides/net/aspose.slides/imasterslidecollection/)، ومرّر مسار ملف السمة إلى الطريقة.
 
-تقوم الطريقة بالعمليات التالية:
+تنفّذ الطريقة العمليات التالية:
 
 1. تنشئ ماستر شريحة جديد بناءً على الماستر المحدد.
-1. تطبق السمة الخارجية على الماستر الجديد.
-1. تُعيّن الماستر الجديد لجميع الشرائح التي كانت تعتمد مسبقًا على الماستر المحدد.
-1. تُعيد كائن [IMasterSlide](https://reference.aspose.com/slides/net/aspose.slides/imasterslide/) المُنشأ حديثًا.
+1. تُطبق السمة الخارجية على الماستر الجديد.
+1. تُعيّن الماستر الجديد لجميع الشرائح التي كانت تعتمد على الماستر المحدد مسبقًا.
+1. تُعيد ماستر الشريحة الجديد [IMasterSlide](https://reference.aspose.com/slides/net/aspose.slides/imasterslide/).
 
-المثال التالي يطبق سمة خارجية على الشرائح التي تعتمد على أول ماستر، يحفظ العرض، ويعيد فتح النتيجة:
+المثال التالي يُطبق سمة خارجية على الشرائح التي تعتمد على الماستر الأول، يحفظ العرض، ويعيد فتح النتيجة:
 
 ```csharp
 using System;
@@ -272,19 +328,19 @@ Console.WriteLine($"Created master: {themedMaster.Name}");
 presentation.Save("presentation-with-external-theme.pptx", SaveFormat.Pptx);
 ```
 
-قد تتسبب سمة غير صالحة أو تالفة أو غير مدعومة في حدوث [PptxException](https://reference.aspose.com/slides/net/aspose.slides/pptxexception/) أو أحد الفئات الفرعية المتعلقة بالتنسيق. تحقق من صحة المسارات التي يقدمها المستخدمون، وتعامل مع فشل الوصول إلى نظام الملفات، واحفظ العرض فقط بعد تطبيق السمة بنجاح.
+قد يتسبب سمة غير صالحة أو تالفة أو غير مدعومة في رفع استثناء [PptxException](https://reference.aspose.com/slides/net/aspose.slides/pptxexception/) أو أحد الفئات الفرعية المتعلقة بالتنسيق. تحقق من صحة المسارات التي يقدمها المستخدمون، وتعامل مع فشل الوصول إلى نظام الملفات، واحفظ العرض فقط بعد تطبيق السمة بنجاح.
 
-يُعاد تعيين الشرائح التي كانت تعتمد على الماستر المحدد فقط. الشرائح المرتبطة بماسترات أخرى تحتفظ بالماسترات والسيمات الحالية. تُحل ألوان، خطوط، ملء، خطوط، خلفيات، وتأثيرات واعية بالسمة مقابل السمة الخارجية. قد تبقى الألوان، الخطوط، الملء، وتنسيقات الصيغة الصريحة غير متغيّرة. يمكن لتجاوزات المستوى التخطيطي وتجاوزات المستوى الشريحة أيضًا أن تتفوق على القيم الموروثة من الماستر الجديد.
+يُعاد تعيين الشرائح التي كانت تعتمد على الماستر المحدد فقط. تحتفظ الشرائح المرتبطة بماسترات أخرى بماستراتها الحالية وسياقها السمة. تُحل الألوان، الخطوط، الملء، الخطوط، الخلفيات، والتأثيرات المتوافقة مع السمة مقابل السمة الخارجية. قد تظل الألوان، الخطوط، الملء، وتنسيق آخر مخصصًة غير متغيّرة. يمكن لتجاوزات مستوى التخطيط أو الشريحة أن تتفوّق أيضًا على القيم الموروثة من الماستر الجديد.
 
-قد تُشير السمة إلى خطوط غير متوفرة في بيئة التشغيل. لضمان عرض وتصدير ثابتين، ثبت الخطوط المطلوبة، وفّرها من خلال [مصادر الخطوط المخصصة](/slides/ar/net/custom-font/)، أو اضبط [استبدال الخطوط](/slides/ar/net/font-substitution/).
+قد تُشير السمة إلى خطوط غير متوفرة في بيئة التشغيل. لضمان عرض وتصدير متسق، ثبّت الخطوط المطلوبة، قدّمها عبر [مصادر الخطوط المخصصة](/slides/ar/net/custom-font/)، أو اضبط [استبدال الخطوط](/slides/ar/net/font-substitution/).
 
-هذا سير عمل مباشر على مستوى الماستر: تقبل الطريقة مسار ملف `.thmx` ولا تتطلب إنشاء تجاوزات سمة على مستوى الشريحة أو التخطيط يدويًا.
+هذا سير عمل مباشر على مستوى الماستر: الطريقة تقبل مسار ملف `.thmx` ولا تتطلب إنشاء تجاوزات سمة يدوية على مستوى الشريحة أو التخطيط.
 
 ### **تطبيق سمات خارجية مختلفة في عرض متعدد ماسترات**
 
-عند عدم معرفة الماستر المناسب مسبقًا، احصل عليه من شريحة تمثيلية عبر [ISlide.LayoutSlide](https://reference.aspose.com/slides/net/aspose.slides/islide/layoutslide/) و[ILayoutSlide.MasterSlide](https://reference.aspose.com/slides/net/aspose.slides/ilayoutslide/masterslide/). احفظ مراجع الماسترات الأصلية قبل تطبيق أي سمات لأن كل استدعاء ينشئ ماسترًا آخر في العرض.
+عندما لا يُعرف الماستر المناسب مسبقًا، احصل عليه من شريحة تمثيلية عبر [ISlide.LayoutSlide](https://reference.aspose.com/slides/net/aspose.slides/islide/layoutslide/) و[ILayoutSlide.MasterSlide](https://reference.aspose.com/slides/net/aspose.slides/ilayoutslide/masterslide/). احفظ مراجع الماسترات الأصلية قبل تطبيق أي سمات لأن كل استدعاء يخلق ماسترًا آخر في العرض.
 
-المثال التالي يستخدم شرائح من قسمين لتحديد ماستراتهما ويطبق سمة خارجية مختلفة على كل مجموعة:
+المثال التالي يستخدم شرائح من قسمين لتحديد ماستراتهما ويُطبق سمة خارجية مختلفة على كل مجموعة:
 
 ```csharp
 using System;
@@ -323,7 +379,7 @@ else
 
 ### **الحفاظ على سمة المصدر عند نقل الشرائح**
 
-إذا أردت نقل شريحة إلى عرض آخر مع الحفاظ على تصميمها الأصلي، استنسخ الماستر المصدر إلى العرض الهدف باستخدام [IMasterSlideCollection.AddClone](https://reference.aspose.com/slides/net/aspose.slides/imasterslidecollection/addclone/)، ثم استنسخ الشريحة باستخدام [ISlideCollection.AddClone](https://reference.aspose.com/slides/net/aspose.slides/islidecollection/addclone/) والماستر المستنسخ. ينقل هذا الماستر وتخطيطاته والسمة المرتبطة به معًا.
+إذا رغبت في نقل شريحة إلى عرض آخر مع الحفاظ على تصميمها الأصلي، استنسخ الماستر المصدر إلى العرض الهدف باستخدام [IMasterSlideCollection.AddClone](https://reference.aspose.com/slides/net/aspose.slides/imasterslidecollection/addclone/)، ثم استنسخ الشريحة باستخدام [ISlideCollection.AddClone](https://reference.aspose.com/slides/net/aspose.slides/islidecollection/addclone/) والماستر المستنسخ. يحمل ذلك الماستر، تخطيطاته، والسمة المرتبطة معًا.
 
 ```csharp
 using Aspose.Slides;
@@ -341,11 +397,11 @@ target.Slides.AddClone(sourceSlide, clonedMaster, true);
 target.Save("theme-preserved.pptx", SaveFormat.Pptx);
 ```
 
-هذا هو سير العمل المفضل عندما يجب أن تبدو الشريحة المصدرية كما هي في الوجهة. مجرد استنساخ المحتوى إلى ماستر هدف غير مرتبط قد يغيّر ألوان، خطوط، خلفيات، وتأثيرات مدفوعة بالسمة.
+هذا هو سير العمل المفضَّل عندما يجب أن تبدو الشريحة المصدرية نفسها في الوجهة. مجرد استنساخ المحتوى على ماستر هدف غير مرتبط قد يغيّر الألوان، الخطوط، الخلفيات، والتأثيرات المدفوعة بالسمة.
 
 ### **تطبيق قيم السمة على شريحة موجودة**
 
-إذا كان يجب أن تبقى الشريحة الهدف على الماستر والتخطيط الحاليين، ابدأ تجاوزًا على مستوى الشريحة من سمة المصدر. تنسخ الطرق [OverrideTheme.InitColorSchemeFrom](https://reference.aspose.com/slides/net/aspose.slides.theme/overridetheme/initcolorschemefrom/)، [OverrideTheme.InitFontSchemeFrom](https://reference.aspose.com/slides/net/aspose.slides.theme/overridetheme/initfontschemefrom/)، و[OverrideTheme.InitFormatSchemeFrom](https://reference.aspose.com/slides/net/aspose.slides.theme/overridetheme/initformatschemefrom/) المكونات الثلاثة الرئيسية للسمة إلى التجاوز.
+إذا كان يجب أن تظل الشريحة الهدف على ماسترها وتخطيطها الحالي، ابدء تجاوز مستوى الشريحة من السمة المصدر. تنسخ طرق [OverrideTheme.InitColorSchemeFrom](https://reference.aspose.com/slides/net/aspose.slides.theme/overridetheme/initcolorschemefrom/)، [OverrideTheme.InitFontSchemeFrom](https://reference.aspose.com/slides/net/aspose.slides.theme/overridetheme/initfontschemefrom/)، و[OverrideTheme.InitFormatSchemeFrom](https://reference.aspose.com/slides/net/aspose.slides.theme/overridetheme/initformatschemefrom/) المكوّنات الثلاث الرئيسية للسمة إلى التجاوز.
 
 ```csharp
 using Aspose.Slides;
@@ -363,11 +419,11 @@ overrideTheme.InitFormatSchemeFrom(source.MasterTheme.FormatScheme);
 target.Save("theme-applied-to-slide.pptx", SaveFormat.Pptx);
 ```
 
-يُغيّر ذلك السمة المستخدمة لتلك الشريحة دون تغيير السمة الموروثة للشرائح الأخرى. لإزالة التجاوز المحلي والعودة إلى القيم الموروثة، استدعِ [OverrideTheme.Clear](https://reference.aspose.com/slides/net/aspose.slides.theme/overridetheme/clear/).
+يغيّر ذلك السمة المستخدمة لتلك الشريحة دون تغيير السمة الموروثة للشرائح الأخرى. لإزالة التجاوز المحلي والعودة إلى القيم الموروثة، استدعِ [OverrideTheme.Clear](https://reference.aspose.com/slides/net/aspose.slides.theme/overridetheme/clear/).
 
 ### **تطبيق تجاوز سمة على تخطيط**
 
-تطبق التجاوزات على مستوى التخطيط على الشرائح التي تستخدم ذلك التخطيط، ما لم تكن شريحة معينة لها تجاوز خاص بها. يمكن استعمال نفس طرق التهيئة عبر مدير سمة التخطيط [LayoutSlideThemeManager](https://reference.aspose.com/slides/net/aspose.slides.theme/layoutslidethememanager/):
+تجاوز مستوى التخطيط يُطبق على الشرائح التي تستخدم ذلك التخطيط، ما لم يكن لشريحة معينة تجاوزها الخاص. يمكن استخدام نفس طرق التهيئة عبر مدير سمة التخطيط [LayoutSlideThemeManager](https://reference.aspose.com/slides/net/aspose.slides.theme/layoutslidethememanager/):
 
 ```csharp
 using Aspose.Slides;
@@ -385,17 +441,17 @@ overrideTheme.InitFormatSchemeFrom(source.MasterTheme.FormatScheme);
 target.Save("theme-applied-to-layout.pptx", SaveFormat.Pptx);
 ```
 
-استخدم سمة ماستر أو سمة على مستوى العرض عندما يجب أن تشترك العديد من التخطيطات والشرائح في نفس التصميم الأساسي، واستخدم تجاوز التخطيط عندما تحتاج مجموعة تخطيط واحدة إلى تنسيق مختلف، واستخدم تجاوز الشريحة فقط للاستثناءات الحقيقية. تجعل التجاوزات المفرطة على مستوى الشريحة تغييرات السمة العالمية لاحقًا أكثر صعوبة في التنبؤ.
+استخدم سمة ماستر أو سمة مستوى العرض عندما يجب أن تشترك العديد من التخطيطات والشرائح في نفس التصميم الأساسي، واستخدم تجاوز التخطيط عندما تحتاج عائلة تخطيطات واحدة إلى تنسيق مختلف، واستخدم تجاوز الشريحة فقط للاستثناءات الحقيقية. تجعل التجاوزات الكثيفة على مستوى الشريحة تغييرات السمة العامة المستقبلية أصعب في التنبؤ.
 
 ## **تحديث أنماط خلفية السمة**
 
-تُخزن ملء خلفيات السمة في [FormatScheme.BackgroundFillStyles](https://reference.aspose.com/slides/net/aspose.slides.theme/formatscheme/backgroundfillstyles/). يمكن لـ PowerPoint عرض خيارات خلفية أكثر في واجهته مما هو مخزن فعليًا في هذا التجميع لأن الواجهة يمكنها دمج ملء السمة مع ألوان السمة ومراجع الأنماط الأخرى.
+تُخزن خلفيات السمة في [FormatScheme.BackgroundFillStyles](https://reference.aspose.com/slides/net/aspose.slides.theme/formatscheme/backgroundfillstyles/). يمكن لبرنامج PowerPoint عرض خيارات خلفية أكثر في واجهته مقارنة بعدد تعريفات الملء المخزنة فعليًا في هذا التجمع لأن الواجهة يمكنها دمج ملء السمة مع ألوان السمة ومراجع نمط أخرى.
 
-![معرض أنماط خلفية PowerPoint لسمة عرض](presentation-design_8.png)
+![معرض أنماط الخلفية في PowerPoint لسمة عرض](presentation-design_8.png)
 
-قبل استخدام نمط خلفية، افحص التجميع المخزن و[Background.StyleIndex](https://reference.aspose.com/slides/net/aspose.slides/background/styleindex/) الحالي. يستخدم `StyleIndex` القيمة `0` لعدم وجود ملء سمة؛ القيم الموجبة هي مراجع أنماط خلفية السمة. هذا مختلف عن فهرسة التجميع .NET مباشرةً، حيث يعني `[0]` العنصر الأول المخزن. لا تفترض أن كل عرض يحتوي على نفس عدد أنماط ملء الخلفية.
+قبل استخدام نمط خلفية، افحص التجمع المخزن و[Background.StyleIndex](https://reference.aspose.com/slides/net/aspose.slides/background/styleindex/) الحالي. يستخدم `StyleIndex` القيمة `0` لعدم وجود ملء سمة؛ القيم الموجبة هي مراجع أنماط خلفية سمة. هذا يختلف عن فهرسة التجمع .NET مباشرةً، حيث يعني `[0]` أول عنصر مخزن. لا تُفترض أن كل عرض يحتوي على نفس عدد أنماط الملء الخلفية.
 
-المثال التالي يبلغ عن عدد ملء الخلفية المتاحة، يعيّن مرجع خلفية سمة إلى أول ماستر، ويحفظ العرض:
+المثال التالي يُبلغ عن عدد خلفيات الملء المتاحة، يعيّن مرجع خلفية سمة إلى الماستر الأول، ويحفظ العرض:
 
 ```csharp
 using System;
@@ -418,10 +474,10 @@ presentation.Masters[0].Background.StyleIndex = 1;
 presentation.Save("theme-background.pptx", SaveFormat.Pptx);
 ```
 
-النتيجة المرئية تعتمد على مدخل السمة المشار إليه من قبل الماستر وعلى أي تجاوزات خلفية على مستوى التخطيط أو الشريحة. إذا استخدمت شريحة خلفيتها الخاصة، فقد لا يغيّر تغيير خلفية الماستر تلك الشريحة. استخدم [Background.GetEffective](https://reference.aspose.com/slides/net/aspose.slides/background/geteffective/) عندما تحتاج إلى معرفة الخلفية النهائية بعد تطبيق الوراثة.
+النتيجة المرئية تعتمد على مدخل السمة الذي يُشير إليه الماستر وعلى أي تجاوزات خلفية في التخطيط أو مستوى الشريحة. إذا كانت شريحة تستخدم خلفيتها الخاصة، قد لا يغيّر تغيير خلفية الماستر تلك الشريحة. استخدم [Background.GetEffective](https://reference.aspose.com/slides/net/aspose.slides/background/geteffective/) عندما تحتاج إلى معرفة الخلفية النهائية بعد تطبيق الوراثة.
 
 {{% alert color="warning" title="Warning" %}}
-لاTreat `StyleIndex` كفهرس تجميع يبدأ من الصفر. تجنب أيضًا ترميز رقم نمط من ملف واحد وافتراض أن له نفس المظهر في ملف آخر؛ تعريفات أنماط السمة خاصة بالعرض.
+لا تُعامل `StyleIndex` كفهرس مجموعة يبدأ من الصفر. كذلك تجنّب ترميز رقم نمط من ملف واحد والافتراض بأنه سيظهر بنفس الشكل في ملف آخر؛ تعريفات أنماط السمة تكون خاصة بالعرض.
 {{% /alert %}}
 
 {{% alert color="info" title="Tip" %}}
@@ -430,13 +486,13 @@ presentation.Save("theme-background.pptx", SaveFormat.Pptx);
 
 ## **تحديث تأثيرات السمة**
 
-يحتوي مخطط تنسيق السمة على تجميعات منفصلة لـ[FillStyles](https://reference.aspose.com/slides/net/aspose.slides.theme/formatscheme/fillstyles/)، [LineStyles](https://reference.aspose.com/slides/net/aspose.slides.theme/formatscheme/linestyles/)، و[EffectStyles](https://reference.aspose.com/slides/net/aspose.slides.theme/formatscheme/effectstyles/). غالبًا ما تحتوي سمات Office على ثلاثة مداخل نمط رئيسية تمثل بصريًا تنسيق دقيق، متوسط، ومكثف، لكن ينبغي على الشيفرة فحص كل تجميع بدلاً من افتراض عدد ثابت.
+يحتوي مخطط تنسيق السمة على تجميعات منفصلة لـ [FillStyles](https://reference.aspose.com/slides/net/aspose.slides.theme/formatscheme/fillstyles/)، [LineStyles](https://reference.aspose.com/slides/net/aspose.slides.theme/formatscheme/linestyles/)، و[EffectStyles](https://reference.aspose.com/slides/net/aspose.slides.theme/formatscheme/effectstyles/). غالبًا ما تحتوي السمات المكتبية على ثلاث مداخل نمط رئيسية تمثل بصريًا تنسيقات دقيقة، معتدلة، ومكثفة، لكن يجب على الشيفرة فحص كل تجميع بدلاً من افتراض عدد ثابت.
 
-![تأثيرات سمة دقيقة، متوسطة، ومكثفة مطبقة على الشكل نفسه](presentation-design_10.png)
+![تأثيرات سمة دقيقة، معتدلة، ومكثفة مطبقة على نفس الشكل](presentation-design_10.png)
 
-عند الوصول إلى هذه التجميعات في C#، يكون فهرس التجميع صفريًا: `[0]` هو النمط الأول المخزن و`[2]` هو الثالث. فهارس مراجع النمط للشكل مفهوم منفصل، يتم عرضه عبر [IShapeStyle](https://reference.aspose.com/slides/net/aspose.slides/ishapestyle/). تعديل نمط سمة يؤثر على الأشكال التي تشير إلى ذلك النمط؛ قد تبقى الأشكال ذات التنسيق المباشر دون تغيير.
+عند الوصول إلى هذه التجميعات في C#، يكون فهرس التجميع صفرًا أساسًا: `[0]` هو أول نمط مخزن و`[2]` هو الثالث. فهارس مراجع نمط الشكل مفهوم منفصل، يُعرض عبر [IShapeStyle](https://reference.aspose.com/slides/net/aspose.slides/ishapestyle/). تعديل نمط سمة يؤثر على الأشكال التي تشير إلى ذلك النمط؛ قد تظل الأشكال ذات تنسيق مباشر دون تغيير.
 
-المثال التالي يتحقق من وجود مداخل الأنماط المطلوبة، يغيّر أول نمط خط، يغيّر ثالث نمط ملء، يفعّل ظلًا خارجيًا في ثالث نمط تأثير، ويحفظ النتيجة:
+المثال التالي يتحقق من وجود مداخل النمط المطلوبة، يغيّر أول نمط خط، يغيّر ثالث نمط ملء، يُفعّل ظلًا خارجيًا في ثالث نمط تأثير، ويحفظ النتيجة:
 
 ```csharp
 using System;
@@ -462,15 +518,15 @@ formatScheme.EffectStyles[2].EffectFormat.OuterShadowEffect.Distance = 10f;
 presentation.Save("theme-effects.pptx", SaveFormat.Pptx);
 ```
 
-للأشكال التي تشير إلى هذه الفتحات، يصبح أول خط سمة سمةً باللون الأحمر، ويصبح ثالث ملء سمةً أخضرًا غامقًا صلبًا، ويكتسب ثالث تأثير سمةً ظلًا خارجيًا بمسافة 10 نقاط. لا يزال النتيجة البصرية الدقيقة تعتمد على أي فترات نمط يشير إليها كل شكل وما إذا كان التنسيق المباشر يتجاوز السمة.
+للأشكال التي تشير إلى هذه الفواصل، يصبح أول نمط خط سمة أحمر، ويصبح ثالث نمط ملء سمة أخضر غامق صلب، وتضيف الظل الخارجي للثالث تأثيرًا بمسافة 10 نقاط. لا يزال الناتج البصري يعتمد على الفواصل التي تُشير إليها كل شكل وما إذا كان التنسيق المباشر يتجاوز السمة.
 
 ![أنماط تأثير السمة بعد تغيير الخط، الملء، وإعدادات الظل](presentation-design_11.png)
 
-## **اختيار أنماط ملء وخط سمة لشكل**
+## **اختيار أنماط ملء وخط السمة لشكل**
 
-يمكن للشكل اختيار ملءه وحدوده بشكل مستقل عبر [FillStyleIndex](https://reference.aspose.com/slides/net/aspose.slides/ishapestyle/fillstyleindex/) و[LineStyleIndex](https://reference.aspose.com/slides/net/aspose.slides/ishapestyle/linestyleindex/). لكل من الخاصيتين، الفهرس `1` يختار أول مدخل في التجميع السمة المقابل (`FillStyles[0]` أو `LineStyles[0]`)، والفهرس `2` يختار المدخل الثاني.
+يمكن للشكل اختيار ملءه وحدوده بشكل مستقل عبر [FillStyleIndex](https://reference.aspose.com/slides/net/aspose.slides/ishapestyle/fillstyleindex/) و[LineStyleIndex](https://reference.aspose.com/slides/net/aspose.slides/ishapestyle/linestyleindex/). لكل من الخاصيتين، يُحدد الفهرس `1` أول إدخال في التجميع السمة المقابل (`FillStyles[0]` أو `LineStyles[0]`)، ويُحدد الفهرس `2` الإدخال الثاني.
 
-المثال التالي يهيء نمطي ملء (ذهب وأزرق سماوي) ونمطي خط (أزرق داكن بـ6 pt وأحمر داكن بـ12 pt) في السمة الافتراضية لعرض جديد. يحفظ الشريحة في ثلاث مراحل لتتمكن من مقارنة النتائج في PowerPoint.
+المثال التالي يُعدّ نمطي ملء (ذهبي وأزرق سماوي) ونمطين خط (أزرق داكن 6 pt وأحمر داكن 12 pt) في السمة الافتراضية لعروض تقديمية جديدة. يحفظ الشريحة في ثلاث مراحل حتى تتمكن من مقارنة النتائج في PowerPoint.
 
 ```csharp
 using System.Drawing;
@@ -512,23 +568,23 @@ goldFill.SolidFillColor.Color = Color.SeaGreen;
 presentation.Save("03-theme-changed.pptx", SaveFormat.Pptx);
 ```
 
-| الأنماط الأولية | تغيير الحد الأيمن | تحرير أول ملء سمة |
+| الأنماط الأولية | تغيير المخطط الأيمن | تحرير أول ملء سمة |
 |:---:|:---:|:---:|
-| ![مستطيلات ذهبية وزرقاء سماوية مع حدود رقيقة زرقاء داكنة متطابقة](theme-style-initial.png) | ![المستطيل الأزرق السماوي الآن له حد سميك أحمر داكن](theme-style-line-changed.png) | ![المستطيل الأيسر الآن أخضر وكلا الحدين دون تغيير](theme-style-fill-changed.png) |
+| ![مستطيلات ذهبية وزرقاء سماوية مع حدود رقيقة زرقاء داكنة متطابقة](theme-style-initial.png) | ![المستطيل الأزرق السماوي الآن يملك حدًا أحمرًا سميكًا](theme-style-line-changed.png) | ![المستطيل الأيسر الآن أخضر وكلا الحدين دون تغيير](theme-style-fill-changed.png) |
 
-اختيار نمط خط مختلف يغيّر حدود المستطيل الأيمن فقط. تعديل أول ملء سمة يحدّث كل شكل يستخدمه. هنا، يتحول المستطيل الأيسر إلى اللون الأخضر فقط.
+اختيار نمط خط مختلف يغيّر فقط حد المستطيل الأيمن. تحرير أول ملء سمة يُحدّث كل شكل يستخدمه. هنا، يتحول المستطيل الأيسر إلى اللون الأخضر فقط.
 
-على شكل موجود، يمكن للون ملء محلي، لون خط، أو عرض خط أن يتجاوز ذلك الجزء من نمط السمة. إذا لم يطرأ أي تأثير مرئي عند تغيير فهرس النمط، فافحص [التنسيق المباشر](/slides/ar/net/shape-formatting/) للشكل.
+على شكل موجود، يمكن للون ملء محلي أو لون خط أو سمك خط أن يتجاوز ذلك الجزء من نمط السمة. إذا لم يُظهر تغيير فهرس النمط أي تأثير مرئي، فافحص [التنسيق المباشر](/slides/ar/net/shape-formatting/) للشكل.
 
-## **تحديد ما إذا كان ملء صلب فعال يستخدم لون سمة**
+## **تحديد ما إذا كان الملء الصلب الفعّالي يستخدم لون سمة**
 
-يمكن أن يُخزّن الملء مباشرةً على كائن أو يُورث من فقرة، أو تخطيط، أو ماستر، أو نمط سمة، أو مستوى تنسيق آخر. استدعِ [IFillFormat.GetEffective](https://reference.aspose.com/slides/net/aspose.slides/ifillformat/geteffective/) لحل تلك السلسلة إلى [IFillFormatEffectiveData](https://reference.aspose.com/slides/net/aspose.slides/ifillformateffectivedata/) غير قابل للتغيير. أولًا تحقق من [IFillFormatEffectiveData.FillType](https://reference.aspose.com/slides/net/aspose.slides/ifillformateffectivedata/filltype/). فقط عندما تكون `FillType.Solid` يجب قراءة خصائص الملء الصلب.
+يمكن تخزين ملء مباشرة على كائن أو وراثته من فقرة أو تخطيط أو ماستر أو نمط سمة أو مستوى تنسيق آخر. استدعِ [IFillFormat.GetEffective](https://reference.aspose.com/slides/net/aspose.slides/ifillformat/geteffective/) لحل تلك السلسلة إلى [IFillFormatEffectiveData](https://reference.aspose.com/slides/net/aspose.slides/ifillformateffectivedata/) غير قابل للتغيير. أولًا تحقق من [IFillFormatEffectiveData.FillType](https://reference.aspose.com/slides/net/aspose.slides/ifillformateffectivedata/filltype/). فقط عندما تكون `FillType.Solid` يجب قراءة خصائص الملء الصلب.
 
-لملء صلب، تُرجع [IFillFormatEffectiveData.SolidFillColor](https://reference.aspose.com/slides/net/aspose.slides/ifillformateffectivedata/solidfillcolor/) القيمة النهائية RGB بعد الوراثة، وإطلاع السمة، وتطبيق تحويلات اللون. تُرجع [IFillFormatEffectiveData.SolidFillSchemeColor](https://reference.aspose.com/slides/net/aspose.slides/ifillformateffectivedata/solidfillschemecolor/) الفتحة المنطقية لـ [SchemeColor](https://reference.aspose.com/slides/net/aspose.slides/schemecolor/) المقابلة، مثل `Text1` أو `Accent6`. قيمة `SchemeColor.NotDefined` تعني أن الملء الصلب الفعّال ليس مبنيًا على لون مخطط. في سير عمل حيث تكون الملء إما ألوان سمة أو ألوان RGB مباشرة، تحدد هذه القيمة ملء RGB مباشر.
+للملء الصلب، تُعيد [IFillFormatEffectiveData.SolidFillColor](https://reference.aspose.com/slides/net/aspose.slides/ifillformateffectivedata/solidfillcolor/) القيمة النهائية RGB بعد الوراثة، بحث السمة، وتطبيق تحولات اللون. تُعيد [IFillFormatEffectiveData.SolidFillSchemeColor](https://reference.aspose.com/slides/net/aspose.slides/ifillformateffectivedata/solidfillschemecolor/) الفتحة المنطقية لـ [SchemeColor](https://reference.aspose.com/slides/net/aspose.slides/schemecolor/) المقابلة، مثل `Text1` أو `Accent6`. قيمة `SchemeColor.NotDefined` تعني أن الملء الصلب الفعّالي ليس مبنيًا على لون مخطط. في سير عمل يكون فيه الملء إما ألوان سمة أو ألوان RGB مباشرة، تُحدِّد هذه القيمة ملء RGB مباشر.
 
-لا تستخدم قيمة [IColorFormat.SchemeColor](https://reference.aspose.com/slides/net/aspose.slides/icolorformat/schemecolor/) المحلية وحدها لتصنيف ملء. على سبيل المثال، قد لا يحتوي جزء نص على لون مخطط محدد محليًا، لذا تكون قيمته المحلية `NotDefined`، بينما يرث ملءه الفعّال لون سمة ويحل إلى `Text1` أو `Accent6`. بالمقابل، يخبرك `SolidFillSchemeColor` أي فتحة سمة منطقية أنتجت اللون الفعّال، لكنه لا يخبرك ما إذا كانت تلك الفتحة جاءت من الكائن، الفقرة، التخطيط، الماستر، أو مستوى آخر من تسلسل التنسيق.
+لا تُستخدم قيمة [IColorFormat.SchemeColor](https://reference.aspose.com/slides/net/aspose.slides/icolorformat/schemecolor/) المحلية وحدها لتصنيف ملء. على سبيل المثال، قد لا يحتوي جزء نص على لون مخطط محلي، لذا تكون قيمته المحلية `NotDefined`، بينما يرث ملءه الفعّالي لون سمة ويُحل إلى `Text1` أو `Accent6`. بالمقابل، تُظهر `SolidFillSchemeColor` أي فتحة منطقية أنتجت اللون الفعّالي، لكنها لا تُخبرك ما إذا كانت تلك الفتحة جاءت من الكائن أو الفقرة أو التخطيط أو الماستر أو مستوى آخر من هرمية التنسيق.
 
-المثال التالي يحمل عرضًا، يدقق كل ملء أشكال وملء أجزاء النص، يطبع كل قيمة RGB نهائية واللون المخطط المرتبط، ويُعلِّم الملء الصلب الذي لن يتتبع تغييرات ألوان السمة:
+المثال التالي يحمل عرضًا، يدقّق كل من ملء الأشكال وملء أجزاء النص، يطبع كل قيمة RGB نهائية واللون المخطط المرتبط، ويحدد الملء الصلب الذي لن يتتبع تغيّر ألوان السمة:
 
 ```csharp
 using System;
@@ -595,15 +651,15 @@ static void AuditFill(string objectName, IFillFormat localFill)
 }
 ```
 
-الفَرع `NotDefined` يقدم قائمة تدقيق للملء الصلب الذي لن يستجيب لتغييرات فتحات ألوان السمة. راجع تلك الكائنات عندما يجب أن يتبع العرض لوحة ألوان علامة تجارية جديدة. لا يزال قيم RGB المبلغ عنها تظهر المظهر الحالي، بينما يوضح قيمة المخطط ما إذا كان ذلك المظهر مرتبطًا بالسمة.
+يُوفر الفرع `NotDefined` قائمة تدقيق للملء الصلب الذي لن يستجيب لتغيّر فواصل ألوان السمة. راجع تلك الكائنات عندما يجب أن يتبع العرض لوحة ألوان علامة تجارية جديدة. لا يزال قيمة RGB المعروضة تُظهر المظهر الحالي، بينما يوضح قيمة المخطط ما إذا كان هذا المظهر مرتبطًا بالسمة.
 
-كائنات الصيغة الفعّالة هي لقطات. بعد تغيير سمة العرض، أو تجاوز سمة، أو أي تنسيق موروث، استدعِ `GetEffective` مرة أخرى واقرأ كائن `IFillFormatEffectiveData` جديد قبل المقارنة أو الإبلاغ عن الألوان.
+كائنات التنسيق الفعّال هي لقطات. بعد تغيير سمة العرض أو تجاوز سمة أو أي تنسيق مُورّث، استدعِ `GetEffective` مرة أخرى واطلّع على كائن `IFillFormatEffectiveData` جديد قبل المقارنة أو الإبلاغ عن الألوان.
 
-## **قراءة قيم السمة الفعالة**
+## **قراءة قيم السمة الفعّالة**
 
-تُظهر كائنات السمة الخام ما هو معرف على مستوى معين. القيم الفعّالة تُظهر ما يستخدمه الشريحة أو الشكل فعليًا بعد حل الوراثة والتجاوزات المحلية. لشريحة، استدعِ [BaseOverrideThemeManager.CreateThemeEffective](https://reference.aspose.com/slides/net/aspose.slides.theme/baseoverridethememanager/createthemeeffective/). للخلفية، استخدم [Background.GetEffective](https://reference.aspose.com/slides/net/aspose.slides/background/geteffective/)، وللملء استخدم [FillFormat.GetEffective](https://reference.aspose.com/slides/net/aspose.slides/fillformat/geteffective/).
+الكائنات السمة الأولية تُخبرك بما هو مُعرَّف على مستوى معين. القيم الفعّالة تُخبرك بما تستخدمه شريحة أو شكل فعليًا بعد حل الوراثة والتجاوزات المحلية. لشريحة، استدعِ [BaseOverrideThemeManager.CreateThemeEffective](https://reference.aspose.com/slides/net/aspose.slides.theme/baseoverridethememanager/createthemeeffective/). للخلفية، استخدم [Background.GetEffective](https://reference.aspose.com/slides/net/aspose.slides/background/geteffective/)، وللملء، استخدم [FillFormat.GetEffective](https://reference.aspose.com/slides/net/aspose.slides/fillformat/geteffective/).
 
-المثال التالي يقرأ السمة الفعالة، الخلفية، وملء الشكل الأول من شريحة:
+المثال التالي يقرأ السمة الفعّالة، الخلفية، وأول ملء شكل من شريحة:
 
 ```csharp
 using System;
@@ -630,22 +686,22 @@ if (slide.Shapes.Count > 0)
 }
 ```
 
-استخدم البيانات الفعالة لتشخيص العرض، التحقق، والمقارنات. إذا فحصت فقط [Presentation.MasterTheme](https://reference.aspose.com/slides/net/aspose.slides/presentation/mastertheme/)، قد تفوتك تجاوزات ماستر، تخطيط، شريحة، أو شكل تُغيّر المظهر النهائي.
+استخدم البيانات الفعّالة لتشخيص العرض، التحقق، والمقارنات. إذا فحصت فقط [Presentation.MasterTheme](https://reference.aspose.com/slides/net/aspose.slides/presentation/mastertheme/)، قد تفوتك تجاوزات ماستر أو تخطيط أو شريحة أو شكل تُغيّر المظهر النهائي.
 
 ## **الأسئلة المتكررة**
 
-**هل يؤثر تطبيق سمة خارجية على كل الشرائح في العرض؟**
+**هل تطبيق سمة خارجية يؤثر على كل شريحة في العرض؟**
 
-لا. [IMasterSlide.ApplyExternalThemeToDependingSlides](https://reference.aspose.com/slides/net/aspose.slides/imasterslide/applyexternalthemetodependingslides/) يعيد تعيين فقط الشرائح التي تعتمد على الماستر المحدد. الشرائح التي تستخدم ماسترات أخرى تحتفظ بسيماتها الحالية.
+لا. [IMasterSlide.ApplyExternalThemeToDependingSlides](https://reference.aspose.com/slides/net/aspose.slides/imasterslide/applyexternalthemetodependingslides/) يُعيد تعيين الشرائح التي تعتمد فقط على الماستر المحدد. الشرائح التي تستخدم ماسترات أخرى تحتفظ بسماتها الحالية.
 
 **هل يمكنني تطبيق سمة على شريحة واحدة دون تغيير الماستر؟**
 
-نعم. استخدم [SlideThemeManager](https://reference.aspose.com/slides/net/aspose.slides.theme/slidethememanager/) للشريحة وابدأ سمة تجاوزها. يظل التغيير محليًا لتلك الشريحة؛ تواصل الشرائح الأخرى وراثة سماتها الحالية.
+نعم. استخدم [SlideThemeManager](https://reference.aspose.com/slides/net/aspose.slides.theme/slidethememanager/) للشريحة وابدأ سمة التجاوز الخاصة بها. يبقى التغيير محليًا لتلك الشريحة؛ تستمر الشرائح الأخرى في وراثة سماتها الحالية.
 
 **ما هي الطريقة الأكثر أمانًا لنقل سمة من عرض إلى آخر؟**
 
-عند نقل شريحة والحفاظ على مظهرها الأصلي، استنسخ الماستر المصدر إلى الوجهة واستنسخ الشريحة باستخدام [IMasterSlideCollection.AddClone](https://reference.aspose.com/slides/net/aspose.slides/imasterslidecollection/addclone/) و[ISlideCollection.AddClone](https://reference.aspose.com/slides/net/aspose.slides/islidecollection/addclone/). هذا يحافظ على الماستر، التخطيطات، والسمة معًا.
+عند نقل شريحة مع الحفاظ على مظهرها الأصلي، استنسخ الماستر المصدر إلى الوجهة ثم استنسخ الشريحة مع ذلك الماستر باستخدام [IMasterSlideCollection.AddClone](https://reference.aspose.com/slides/net/aspose.slides/imasterslidecollection/addclone/) و[ISlideCollection.AddClone](https://reference.aspose.com/slides/net/aspose.slides/islidecollection/addclone/). هذا يحافظ على الماستر، التخطيطات، والسمة معًا.
 
-**كيف يمكنني رؤية القيم الفعالة بعد الوراثة والتجاوزات؟**
+**كيف يمكنني رؤية القيم الفعّالة بعد الوراثة والتجاوزات؟**
 
-استخدم [BaseOverrideThemeManager.CreateThemeEffective](https://reference.aspose.com/slides/net/aspose.slides.theme/baseoverridethememanager/createthemeeffective/) لسمة شريحة أو تخطيط والطُرق المقابلة للبيانات الفعالة لكائنات الصيغة مثل [Background.GetEffective](https://reference.aspose.com/slides/net/aspose.slides/background/geteffective/) و[FillFormat.GetEffective](https://reference.aspose.com/slides/net/aspose.slides/fillformat/geteffective/). تُعيد هذه الـ API القيم المحلولة بعد تطبيق الوراثة والتجاوزات.
+استخدم [BaseOverrideThemeManager.CreateThemeEffective](https://reference.aspose.com/slides/net/aspose.slides.theme/baseoverridethememanager/createthemeeffective/) لسمة شريحة أو تخطيط، واستخدم طرق البيانات الفعّالة المقابلة لكائنات التنسيق مثل [Background.GetEffective](https://reference.aspose.com/slides/net/aspose.slides/background/geteffective/) و[FillFormat.GetEffective](https://reference.aspose.com/slides/net/aspose.slides/fillformat/geteffective/). تُعيد هذه الـ API القيم المحلولة بعد تطبيق الوراثة والتجاوزات.

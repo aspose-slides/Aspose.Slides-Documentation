@@ -1,5 +1,5 @@
 ---
-title: Vytvoření a úprava vlastních animačních chování v Pythonu přes Java
+title: Vytvořte a upravujte vlastní animační chování v Pythonu přes Java
 linktitle: Vlastní animace
 type: docs
 weight: 151
@@ -7,40 +7,40 @@ url: /cs/python-java/custom-animation/
 keywords:
 - vlastní animace
 - animační chování
-- pohybová dráha
+- dráha pohybu
 - PowerPoint
 - prezentace
 - Python
 - Java
 - Aspose.Slides
-description: "Vytvořte, prohlédněte a upravte vlastní animační chování a editovatelné pohybové dráhy v prezentacích PowerPoint pomocí Aspose.Slides pro Python přes Java."
+description: "Vytvořte, prohlédněte a upravte vlastní animační chování a editovatelné dráhy pohybu v PowerPoint prezentacích s Aspose.Slides pro Python přes Java."
 ---
 ## **Přehled**
 
-Vlastní animační chování vám umožňují řídit jednotlivé operace v rámci animačního efektu, jako je změna barvy, otáčení tvaru nebo sledování upravitelných pohybových drah. Tento návod ukazuje, jak vytvářet a kombinovat chování, konfigurovat jejich načasování, prohlížet a upravovat existující animace a ověřit, že jejich vlastnosti přetrvávají po uložení a opětovném otevření prezentace.
+Vlastní animační chování vám umožňují řídit jednotlivé operace v rámci animačního efektu, jako je změna barvy, otáčení tvaru nebo sledování editovatelné dráhy pohybu. Tento průvodce ukazuje, jak vytvářet a kombinovat chování, konfigurovat jejich časování, prohlížet a upravovat existující animace a ověřovat, že jejich vlastnosti přetrvají po uložení a znovuotevření prezentace.
 
-Pro předdefinované efekty a spouštěče kliknutí viz [Shape Animation](/slides/cs/python-java/shape-animation/).
+Pro předdefinované efekty a spouštěče kliknutím viz [Animace tvaru](/slides/cs/python-java/shape-animation/).
 
-## **Pochopení modelu animace**
+## **Porozumění modelu animace**
 
-Animace je uspořádána jako **Timeline → Sequence → Effect → Behaviors**:
+Animace je organizována jako **Timeline → Sequence → Effect → Behaviors**:
 
-- Metoda [getTimeline](https://reference.aspose.com/slides/cs/python-java/aspose.slides/baseslide/#getTimeline) vrací časovou osu snímku, která obsahuje hlavní sekvenci a interaktivní sekvence.
-- [Sequence](https://reference.aspose.com/slides/cs/python-java/aspose.slides/sequence/) obsahuje efekty, které mohou cílit na různé tvary.
-- [Effect](https://reference.aspose.com/slides/cs/python-java/aspose.slides/effect/) identifikuje cílový tvar, předvolbu, podtyp a časování efektu.
-- Kolekce vrácená metodou [Effect.getBehaviors](https://reference.aspose.com/slides/cs/python-java/aspose.slides/effect/#getBehaviors) obsahuje operace, které implementují efekt: změna barvy, přesun, otáčení, nastavení vlastnosti atd.
+- Metoda [getTimeline](https://reference.aspose.com/slides/python-java/aspose.slides/baseslide/#getTimeline) vrací časovou osu snímku, která obsahuje její hlavní sekvenci a interaktivní sekvence.
+- [Sequence](https://reference.aspose.com/slides/python-java/aspose.slides/sequence/) obsahuje efekty, které mohou cílit na různé tvary.
+- [Effect](https://reference.aspose.com/slides/python-java/aspose.slides/effect/) určuje cílový tvar, předvolbu, podtyp a časování efektu.
+- Kolekce vrácená metodou [Effect.getBehaviors](https://reference.aspose.com/slides/python-java/aspose.slides/effect/#getBehaviors) obsahuje operace, které implementují efekt: změna barvy, posun, otáčení, nastavení vlastnosti atd.
 
-## **Vytvoření jednotlivých chování**
+## **Vytváření jednotlivých chování**
 
-Zavolejte [Sequence.addEffect](https://reference.aspose.com/slides/cs/python-java/aspose.slides/sequence/#addEffect) pro vytvoření efektu a přístup ke kolekci [getBehaviors](https://reference.aspose.com/slides/cs/python-java/aspose.slides/effect/#getBehaviors). Předvolba může tuto kolekci naplnit automaticky. Ponechte její operace při rozšiřování předvolby, nebo použijte [clear](https://reference.aspose.com/slides/cs/python-java/aspose.slides/behaviorcollection/#clear) při úmyslné náhradě.
+Zavolejte [Sequence.addEffect](https://reference.aspose.com/slides/python-java/aspose.slides/sequence/#addEffect) pro vytvoření efektu a přístup ke kolekci [getBehaviors](https://reference.aspose.com/slides/python-java/aspose.slides/effect/#getBehaviors). Předvolba může tuto kolekci naplnit automaticky. Zachovejte její operace při rozšiřování předvolby, nebo použijte [clear](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorcollection/#clear) při záměrném nahrazení.
 
-[BehaviorFactory](https://reference.aspose.com/slides/cs/python-java/aspose.slides/behaviorfactory/) vytváří osm typů chování ilustrovaných níže. Pohyb je popsán v [Build a Motion Path](#build-a-motion-path). Každý úryvek zahrnuje své importy a v případě potřeby spouští JVM. Java objekty bodů a pole jsou vytvářeny přes JPype tam, kde API vyžaduje. Příklady pozdější úpravy uvádějí, který výstupní soubor používají.
+[BehaviorFactory](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/) vytváří osm typů chování ilustrovaných níže. Pohyb je popsán v [Vytvoření dráhy pohybu](#build-a-motion-path). Každý úryvek obsahuje své importy a spustí JVM, pokud je to nutné. Java objekty bodů a pole jsou vytvářeny pomocí JPype tam, kde API vyžaduje. Příklady pro pozdější úpravy uvádějí, který výstupní soubor používají.
 
-### **Otáčení**
+### **Rotace**
 
-Použijte [createRotationEffect](https://reference.aspose.com/slides/cs/python-java/aspose.slides/behaviorfactory/#createRotationEffect) pro vytvoření otáčení. [getBy](https://reference.aspose.com/slides/cs/python-java/aspose.slides/rotationeffect/#getBy) určuje relativní úhel ve stupních; [getFrom](https://reference.aspose.com/slides/cs/python-java/aspose.slides/rotationeffect/#getFrom) a [getTo](https://reference.aspose.com/slides/cs/python-java/aspose.slides/rotationeffect/#getTo) určují koncové body.
+Použijte [createRotationEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createRotationEffect) pro vytvoření rotace. [getBy](https://reference.aspose.com/slides/python-java/aspose.slides/rotationeffect/#getBy) určuje relativní úhel ve stupních; [getFrom](https://reference.aspose.com/slides/python-java/aspose.slides/rotationeffect/#getFrom) a [getTo](https://reference.aspose.com/slides/python-java/aspose.slides/rotationeffect/#getTo) určují koncové body.
 
-Příklad začíná efektem Spin, nahradí jeho operace předvolby jedním otáčovacím chováním a nastaví tomuto chování dvousekundovou dobu trvání. Relativní úhel 90 stupňů představuje čtvrt otáčky od výchozí orientace tvaru, takže není potřeba explicitní výchozí úhel.
+Příklad začíná efektem Spin, nahradí jeho operace předvolby jedním chováním rotace a této operaci přiřadí dvousekundovou dobu trvání. Relativní úhel 90 stupňů představuje čtvrtotočivý pohyb od výchozí orientace tvaru, takže není potřeba explicitně nastavit počáteční úhel.
 
 ```python
 import jpype
@@ -72,13 +72,13 @@ finally:
     presentation.dispose()
 ```
 
-`rotation.pptx` obsahuje jeden tvar a jedno otáčovací chování. Kolekce, časování a příklady úprav otáčení níže používají tento soubor.
+`rotation.pptx` obsahuje jeden tvar a jedno chování rotace. Kolekce, časování a příklady úprav rotace níže používají tento soubor.
 
-### **Měřítko**
+### **Škálování**
 
-Použijte [createScaleEffect](https://reference.aspose.com/slides/cs/python-java/aspose.slides/behaviorfactory/#createScaleEffect) s procenty X/Y: [getFrom](https://reference.aspose.com/slides/cs/python-java/aspose.slides/scaleeffect/#getFrom) a [getTo](https://reference.aspose.com/slides/cs/python-java/aspose.slides/scaleeffect/#getTo) popisují výchozí a koncovou velikost, zatímco [getBy](https://reference.aspose.com/slides/cs/python-java/aspose.slides/scaleeffect/#getBy) popisuje relativní změnu. Zde 100 % znamená původní velikost.
+Použijte [createScaleEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createScaleEffect) s procenty X/Y: [getFrom](https://reference.aspose.com/slides/python-java/aspose.slides/scaleeffect/#getFrom) a [getTo](https://reference.aspose.com/slides/python-java/aspose.slides/scaleeffect/#getTo) popisují počáteční a koncovou velikost, zatímco [getBy](https://reference.aspose.com/slides/python-java/aspose.slides/scaleeffect/#getBy) popisuje relativní změnu. Zde 100 znamená původní velikost.
 
-Příklad zvětšuje oba rozměry z 100 % na 125 % během dvou sekund. Použití stejných horizontálních i vertikálních procent zachovává proporce tvaru; rozdílná procenta by rozměr natáhla více v jedné ose.
+Příklad zvětší oba rozměry z 100 % na 125 % během dvou sekund. Použití stejných horizontálních a vertikálních procent zachovává proporce tvaru; odlišná procenta by roztahla jeden rozměr více než druhý.
 
 ```python
 import jpype
@@ -115,9 +115,9 @@ finally:
 
 ### **Barva**
 
-Použijte [createColorEffect](https://reference.aspose.com/slides/cs/python-java/aspose.slides/behaviorfactory/#createColorEffect) pro změnu výplně z modré na oranžovou. [getFrom](https://reference.aspose.com/slides/cs/python-java/aspose.slides/coloreffect/#getFrom) a [getTo](https://reference.aspose.com/slides/cs/python-java/aspose.slides/coloreffect/#getTo) jsou barvy; [getBy](https://reference.aspose.com/slides/cs/python-java/aspose.slides/coloreffect/#getBy) je posun barvy. [Behavior.getProperties](https://reference.aspose.com/slides/cs/python-java/aspose.slides/behavior/#getProperties) určuje atribut, který se animuje.
+Zvolte, jak PowerPoint interpoluje mezi výchozími [getFrom](https://reference.aspose.com/slides/python-java/aspose.slides/coloreffect/#getFrom) a koncovými [getTo](https://reference.aspose.com/slides/python-java/aspose.slides/coloreffect/#getTo) výplňovými barvami pomocí [ColorEffect.setColorSpace](https://reference.aspose.com/slides/python-java/aspose.slides/coloreffect/#setColorSpace). [ColorSpace.RGB](https://reference.aspose.com/slides/python-java/aspose.slides/colorspace/#RGB) interpoluje červený, zelený a modrý kanál. HSL používá odstín, sytost a světlost. Pro HSL [ColorEffect.setDirection](https://reference.aspose.com/slides/python-java/aspose.slides/coloreffect/#setDirection) vybírá [ve směru hodinových ručiček nebo proti směru hodinových ručiček](https://reference.aspose.com/slides/python-java/aspose.slides/colordirection/) po kolečku odstínů. Oba směry probíhají od výchozí barvy k koncové barvě, zatímco tvar zůstává na místě.
 
-Výplň tvaru je inicializována na modrou, což odpovídá výchozí barvě animace. Výběrem atributu výplně barvy říkáte chování, kterou část tvaru má měnit; samotné koncové barvy atribut neurčují. Uložený efekt popisuje dvousekundový přechod na oranžovou.
+Příklad používá [createColorEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createColorEffect) k animaci výplně tří obdélníků od červené k modré. Všechny tři začnou současně a běží šest sekund.
 
 ```python
 import jpype
@@ -126,7 +126,7 @@ import asposeslides
 if not jpype.isJVMStarted():
     jpype.startJVM()
 
-from asposeslides.api import BehaviorFactory, BehaviorProperty, EffectSubtype, EffectTriggerType, EffectType, FillType, Presentation, SaveFormat, ShapeType
+from asposeslides.api import BehaviorFactory, BehaviorProperty, ColorDirection, ColorSpace, EffectSubtype, EffectTriggerType, EffectType, FillType, Presentation, SaveFormat, ShapeType
 
 Color = jpype.JClass("java.awt.Color")
 
@@ -134,32 +134,47 @@ presentation = Presentation()
 try:
     slide = presentation.getSlides().get_Item(0)
 
-    shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, 100, 100, 160, 80)
-    shape.getFillFormat().setFillType(FillType.Solid)
-    shape.getFillFormat().getSolidFillColor().setColor(Color.BLUE)
-
-    effect = slide.getTimeline().getMainSequence().addEffect(shape, EffectType.ChangeFillColor, EffectSubtype.None_, EffectTriggerType.OnClick)
-    effect.getBehaviors().clear()
-
     factory = BehaviorFactory()
-    color = factory.createColorEffect()
-    color.getProperties().add(BehaviorProperty.getFillColor().getValue())
-    color.getFrom().setColor(Color.BLUE)
-    color.getTo().setColor(Color(255, 165, 0))
-    color.getTiming().setDuration(2)
 
-    effect.getBehaviors().add(color)
+    labels = ("RGB", "HSL clockwise", "HSL counterclockwise")
+    spaces = (ColorSpace.RGB, ColorSpace.HSL, ColorSpace.HSL)
+    directions = (ColorDirection.Clockwise, ColorDirection.Clockwise, ColorDirection.CounterClockwise)
 
-    presentation.save("color.pptx", SaveFormat.Pptx)
+    x = 30
+    for label, space, direction in zip(labels, spaces, directions):
+        shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, x, 190, 210, 120)
+        shape.addTextFrame(label)
+        shape.getFillFormat().setFillType(FillType.Solid)
+        shape.getFillFormat().getSolidFillColor().setColor(Color.RED)
+
+        effect = slide.getTimeline().getMainSequence().addEffect(shape, EffectType.ChangeFillColor, EffectSubtype.None_, EffectTriggerType.WithPrevious)
+        effect.getBehaviors().clear()
+
+        color = factory.createColorEffect()
+        color.getProperties().add(BehaviorProperty.getFillColor().getValue())
+        color.getFrom().setColor(Color.RED)
+        color.getTo().setColor(Color.BLUE)
+        color.setColorSpace(space)
+        color.setDirection(direction)
+        color.getTiming().setDuration(6)
+        effect.getBehaviors().add(color)
+
+        x += 225
+
+    presentation.save("color-spaces.pptx", SaveFormat.Pptx)
 finally:
     presentation.dispose()
 ```
 
+Otevřete `color-spaces.pptx` v PowerPointu a stiskněte **F5** pro spuštění prezentace. Sledujte výplně v polovině přechodu. Obdélník RGB prochází tmavě fialovou, obdélník HSL ve směru hodinových ručiček zelenou a obdélník HSL proti směru hodinových ručiček jasnou magentou.
+
+![Tři obdélníky měnící barvu z červené na modrou v PowerPointu přes tmavě fialovou, zelenou a magentu.](color-spaces.gif)
+
 ### **Filtr**
 
-Použijte [createFilterEffect](https://reference.aspose.com/slides/cs/python-java/aspose.slides/behaviorfactory/#createFilterEffect) pro výběr setření. [getType](https://reference.aspose.com/slides/cs/python-java/aspose.slides/filtereffect/#getType), [getSubtype](https://reference.aspose.com/slides/cs/python-java/aspose.slides/filtereffect/#getSubtype) a [getReveal](https://reference.aspose.com/slides/cs/python-java/aspose.slides/filtereffect/#getReveal) určují filtr, směr a zda má tvar odhalit nebo skrýt.
+Použijte [createFilterEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createFilterEffect) pro výběr wipe. [getType](https://reference.aspose.com/slides/python-java/aspose.slides/filtereffect/#getType), [getSubtype](https://reference.aspose.com/slides/python-java/aspose.slides/filtereffect/#getSubtype) a [getReveal](https://reference.aspose.com/slides/python-java/aspose.slides/filtereffect/#getReveal) určují filtr, směr a zda se má tvar odhalit nebo skrýt.
 
-Tento příklad konfiguruje dvousekundové setření, které odhalí tvar pomocí podtypu pravý směr. Nastavení filtru patří k chování uvnitř efektu, takže jsou konfigurována po odstranění původních operací předvolby.
+Tento příklad konfiguruje dvousekundový wipe, který odhaluje tvar pomocí podtypu směřujícího doprava. Nastavení filtru patří k chování uvnitř efektu, takže jsou konfigurována po odstranění původních operací předvolby.
 
 ```python
 import jpype
@@ -195,9 +210,9 @@ finally:
 
 ### **Vlastnost**
 
-Použijte [createPropertyEffect](https://reference.aspose.com/slides/cs/python-java/aspose.slides/behaviorfactory/#createPropertyEffect) pro animaci neprůhlednosti. [getFrom](https://reference.aspose.com/slides/cs/python-java/aspose.slides/propertyeffect/#getFrom), [getTo](https://reference.aspose.com/slides/cs/python-java/aspose.slides/propertyeffect/#getTo) a [getBy](https://reference.aspose.com/slides/cs/python-java/aspose.slides/propertyeffect/#getBy) jsou řetězce interpretované pomocí [getValueType](https://reference.aspose.com/slides/cs/python-java/aspose.slides/propertyeffect/#getValueType) a [getCalcMode](https://reference.aspose.com/slides/cs/python-java/aspose.slides/propertyeffect/#getCalcMode). Zvolte koncové body nebo relativní posun místo nastavení všech tří najednou.
+Použijte [createPropertyEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createPropertyEffect) k animaci průhlednosti. [getFrom](https://reference.aspose.com/slides/python-java/aspose.slides/propertyeffect/#getFrom), [getTo](https://reference.aspose.com/slides/python-java/aspose.slides/propertyeffect/#getTo) a [getBy](https://reference.aspose.com/slides/python-java/aspose.slides/propertyeffect/#getBy) jsou řetězce interpretované pomocí [getValueType](https://reference.aspose.com/slides/python-java/aspose.slides/propertyeffect/#getValueType) a [getCalcMode](https://reference.aspose.com/slides/python-java/aspose.slides/propertyeffect/#getCalcMode). Zvolte koncové body nebo relativní posun místo nastavení všech tří najednou.
 
-Zde je vybraná vlastnost neprůhlednost a číselné řetězce představují změnu z 25 % neprůhlednosti na plnou neprůhlednost. Lineární interpolace popisuje plynulou změnu mezi těmito hodnotami. Při adaptaci příkladu na jinou vlastnost zvolte typ hodnoty a koncové hodnoty odpovídající této vlastnosti.
+Zde je vybraná vlastnost průhlednost a číselné řetězce představují změnu z 25 % průhlednosti na plnou průhlednost. Lineární interpolace popisuje plynulou změnu mezi těmito hodnotami. Při adaptaci tohoto příkladu na jinou vlastnost zvolte typ hodnoty a koncové hodnoty vhodné pro danou vlastnost.
 
 ```python
 import jpype
@@ -235,9 +250,9 @@ finally:
 
 ### **Nastavení**
 
-Použijte [createSetEffect](https://reference.aspose.com/slides/cs/python-java/aspose.slides/behaviorfactory/#createSetEffect) pro přiřazení viditelnosti pomocí [getTo](https://reference.aspose.com/slides/cs/python-java/aspose.slides/seteffect/#getTo). Chování nastavení neinterpoluje mezi koncovými body.
+Použijte [createSetEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createSetEffect) k přiřazení viditelnosti pomocí [getTo](https://reference.aspose.com/slides/python-java/aspose.slides/seteffect/#getTo). Chování typu set neinterpoluje mezi koncovými body.
 
-Příklad vybere atribut viditelnosti a při běhu chování přiřadí řetězec `visible`. Obdélník je v této minimální prezentaci již viditelný, takže přiřazení nemusí samo o sobě způsobit zřetelnou vizuální změnu. Taková operace je užitečná jako součást většího efektu, který také řídí, kdy se tvar skryje či zobrazí.
+Příklad vybere vlastnost viditelnosti a přiřadí řetězec `visible` při spuštění chování. Obdélník je v této minimální prezentaci již viditelný, takže přiřazení nemusí samo o sobě vytvořit zřejmou vizuální změnu. Taková operace je užitečná jako součást většího efektu, který také řídí, kdy se tvar skryje nebo zobrazí.
 
 ```python
 import jpype
@@ -271,9 +286,9 @@ finally:
 
 ### **Příkaz**
 
-Použijte [createCommandEffect](https://reference.aspose.com/slides/cs/python-java/aspose.slides/behaviorfactory/#createCommandEffect) a nakonfigurujte [getType](https://reference.aspose.com/slides/cs/python-java/aspose.slides/commandeffect/#getType), [getCommandString](https://reference.aspose.com/slides/cs/python-java/aspose.slides/commandeffect/#getCommandString) a [getShapeTarget](https://reference.aspose.com/slides/cs/python-java/aspose.slides/commandeffect/#getShapeTarget). V pracovní složce umístěte zvukový záznam WAV pojmenovaný `sample.wav`. Tento příklad jej vloží pomocí [addAudioFrameEmbedded](https://reference.aspose.com/slides/cs/python-java/aspose.slides/shapecollection/#addAudioFrameEmbedded) a připojí příkaz přehrát k audio rámci.
+Použijte [createCommandEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createCommandEffect) a nakonfigurujte [getType](https://reference.aspose.com/slides/python-java/aspose.slides/commandeffect/#getType), [getCommandString](https://reference.aspose.com/slides/python-java/aspose.slides/commandeffect/#getCommandString) a [getShapeTarget](https://reference.aspose.com/slides/python-java/aspose.slides/commandeffect/#getShapeTarget). Umístěte WAV nahrávku pojmenovanou `sample.wav` do pracovního adresáře. Tento příklad ji vkládá pomocí [addAudioFrameEmbedded](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addAudioFrameEmbedded) a připojuje příkaz přehrání k audio rámci.
 
-Audio rám je zároveň cílem efektu i cílem příkazu. Tím se spojí požadavek na přehrání s vloženým záznamem; samotný řetězec příkazu neurčuje, který mediální objekt má ovládat. Efekt je nastaven tak, aby se spustil kliknutím během prezentace.
+Audio rámec je jak cílem efektu, tak cílem příkazu. Tím se propojí požadavek na přehrání s vloženou nahrávkou; samotný řetězec příkazu neidentifikuje, který mediální objekt má být ovládán. Efekt je nastaven tak, aby se spustil kliknutím během prezentace.
 
 ```python
 import jpype
@@ -311,13 +326,13 @@ finally:
     presentation.dispose()
 ```
 
-Uložení ukládá příkaz do `command.pptx`; záznam se nepřehraje. Přehrávání vyžaduje přehrávač prezentací, který podporuje příkaz a jeho mediální cíl.
+Uložení uloží příkaz do `command.pptx`; nahrávka se neprehraje. Přehrávání vyžaduje přehrávač prezentací, který podporuje příkaz a jeho mediální cíl.
 
 ## **Správa kolekce chování**
 
-[BehaviorCollection](https://reference.aspose.com/slides/cs/python-java/aspose.slides/behaviorcollection/) podporuje [add](https://reference.aspose.com/slides/cs/python-java/aspose.slides/behaviorcollection/#add), [insert](https://reference.aspose.com/slides/cs/python-java/aspose.slides/behaviorcollection/#insert), [remove](https://reference.aspose.com/slides/cs/python-java/aspose.slides/behaviorcollection/#remove) a [removeAt](https://reference.aspose.com/slides/cs/python-java/aspose.slides/behaviorcollection/#removeAt). Tento příklad otevře `rotation.pptx`, přidá měřítko, přesune jej před otáčení a odstraní otáčení. Odstranění a opětovné vložení stejného objektu mění jeho uloženou pozici, aniž by vznikla kopie.
+[BehaviorCollection](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorcollection/) podporuje [add](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorcollection/#add), [insert](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorcollection/#insert), [remove](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorcollection/#remove) a [removeAt](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorcollection/#removeAt). Tento příklad otevře `rotation.pptx`, přidá škálování, přesune jej před rotaci a odstraní rotaci. Odstranění a opětovné vložení stejného objektu mění jeho uloženou pozici bez vytvoření kopie.
 
-Pořadí úprav mění kolekci z otáčení‑měřítka na měřítko‑otáčení a nakonec jen na měřítko. Indexy odkazují na aktuální kolekci, takže odstranění používá nový index otáčení po přeuspořádání. Konečné výčty potvrzují, které chování bude uloženo.
+Pořadí úprav mění kolekci z rotace–škálování na škálování–rotaci a nakonec jen na škálování. Indexy odkazují na aktuální kolekci, takže odstranění používá nový index rotace po přeuspořádání. Konečný výpis potvrzuje, které chování bude uloženo.
 
 ```python
 import jpype
@@ -354,17 +369,17 @@ finally:
     presentation.dispose()
 ```
 
-Výstup je `ScaleEffect`: zůstává jen měřítko. Pořadí v kolekci samo o sobě neplánuje chování za sebou. Vyprázdněte kolekci pouze při nahrazení všech jejích operací.
+Výstup je `ScaleEffect`: zůstává jen škálování. Pořadí v kolekci samo o sobě neschraňuje chování jedno po druhém. Vymažte kolekci pouze při nahrazování všech jejích operací.
 
-## **Konfigurace načasování chování**
+## **Konfigurace časování chování**
 
-[Behavior.getTiming](https://reference.aspose.com/slides/cs/python-java/aspose.slides/behavior/#getTiming) odhaluje [Timing](https://reference.aspose.com/slides/cs/python-java/aspose.slides/timing/), nezávisle na [Effect.getTiming](https://reference.aspose.com/slides/cs/python-java/aspose.slides/effect/#getTiming). Časování efektu plánuje zahrnující efekt; časování chování popisuje operaci uvnitř něj.
+[Behavior.getTiming](https://reference.aspose.com/slides/python-java/aspose.slides/behavior/#getTiming) odhaluje [Timing](https://reference.aspose.com/slides/python-java/aspose.slides/timing/), nezávisle na [Effect.getTiming](https://reference.aspose.com/slides/python-java/aspose.slides/effect/#getTiming). Časování efektu plánuje obklopující efekt; časování chování popisuje operaci uvnitř něj.
 
-### **Nastavení trvání, prodlevy, opakování a akcelerace**
+### **Nastavení doby trvání, zpoždění, opakování a akcelerace**
 
-Otevřete `rotation.pptx` a nastavte trvání ([getDuration](https://reference.aspose.com/slides/cs/python-java/aspose.slides/timing/#getDuration)) a zpoždění spouštění ([getTriggerDelayTime](https://reference.aspose.com/slides/cs/python-java/aspose.slides/timing/#getTriggerDelayTime)) v sekundách, pak konfigurujte počet opakování pomocí [setRepeatCount](https://reference.aspose.com/slides/cs/python-java/aspose.slides/timing/#setRepeatCount). [getAccelerate](https://reference.aspose.com/slides/cs/python-java/aspose.slides/timing/#getAccelerate) a [getDecelerate](https://reference.aspose.com/slides/cs/python-java/aspose.slides/timing/#getDecelerate) jsou zlomky trvání; jejich součet udržujte nejvýše na 1.
+Otevřete `rotation.pptx` a nastavte dobu trvání ([getDuration](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getDuration)) a zpoždění spouštěče ([getTriggerDelayTime](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getTriggerDelayTime)) v sekundách, poté nakonfigurujte počet opakování pomocí [setRepeatCount](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#setRepeatCount). [getAccelerate](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getAccelerate) a [getDecelerate](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getDecelerate) jsou zlomky doby trvání; jejich součet udržujte maximálně na 1.
 
-Vstupní soubor je ten vytvořený v příkladu otáčení, kde je první chování známo jako otáčení. Tento příklad mění pouze časování toho chování; úhel 90 stupňů zůstává nedotčen. Oddělený úhel a časování usnadňuje úpravu tempa bez nutnosti přestavovat animaci.
+Vstupní soubor je ten vytvořený v příkladu rotace, kde je první chování známé jako rotace. Tento příklad mění jen časování tohoto chování; jeho úhel 90 ° zůstává zachován. Udržování úhlu a časování odděleně usnadňuje úpravu tempa bez přestavování animace.
 
 ```python
 import jpype
@@ -391,33 +406,33 @@ finally:
     presentation.dispose()
 ```
 
-Chování používá dvousekundové trvání, půlsekundovou prodlevu a počet opakování 3. Prvních a posledních 20 % trvání jsou vyhrazeny pro akceleraci a deakceleraci.
+Chování používá dvousekundovou dobu trvání, půlsekundové zpoždění a opakování 3 krát. Prvních a posledních 20 % jeho doby jsou použity na akceleraci a deakceleraci.
 
-Další politiky opakování zahrnují [getRepeatDuration](https://reference.aspose.com/slides/cs/python-java/aspose.slides/timing/#getRepeatDuration), [getRepeatUntilEndSlide](https://reference.aspose.com/slides/cs/python-java/aspose.slides/timing/#getRepeatUntilEndSlide) a [getRepeatUntilNextClick](https://reference.aspose.com/slides/cs/python-java/aspose.slides/timing/#getRepeatUntilNextClick); vyberte jednu politiku místo jejich současného zapnutí. [getAutoReverse](https://reference.aspose.com/slides/cs/python-java/aspose.slides/timing/#getAutoReverse) přehraje animaci pozpátku po dopředu. Akcelerace a deakcelerace se vztahují na plynulé změny, nikoli na diskrétní přiřazení nebo příkazy.
+Další politiky opakování zahrnují [getRepeatDuration](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getRepeatDuration), [getRepeatUntilEndSlide](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getRepeatUntilEndSlide) a [getRepeatUntilNextClick](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getRepeatUntilNextClick); vyberte jednu politiku místo povolení všech najednou. [getAutoReverse](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getAutoReverse) přehrává animaci pozpátku po dopředu. Akcelerace a deakcelerace se vztahují na plynulé změny, ne na diskrétní přiřazení nebo příkazy.
 
-## **Vytvoření pohybové dráhy**
+## **Vytvoření dráhy pohybu**
 
-Použijte [createMotionEffect](https://reference.aspose.com/slides/cs/python-java/aspose.slides/behaviorfactory/#createMotionEffect) pro vytvoření pohybu. Jeho [getFrom](https://reference.aspose.com/slides/cs/python-java/aspose.slides/motioneffect/#getFrom), [getTo](https://reference.aspose.com/slides/cs/python-java/aspose.slides/motioneffect/#getTo) a [getBy](https://reference.aspose.com/slides/cs/python-java/aspose.slides/motioneffect/#getBy) popisují souřadnice nebo posuny v procentech. Pro upravitelnou trasu vytvořte [MotionPath](https://reference.aspose.com/slides/cs/python-java/aspose.slides/motionpath/) a přiřaďte ji pomocí [MotionEffect.setPath](https://reference.aspose.com/slides/cs/python-java/aspose.slides/motioneffect/#setPath). [MotionPath](https://reference.aspose.com/slides/cs/python-java/aspose.slides/motionpath/) ukládá příkazy dráhy.
+Použijte [createMotionEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createMotionEffect) pro vytvoření pohybu. Jeho [getFrom](https://reference.aspose.com/slides/python-java/aspose.slides/motioneffect/#getFrom), [getTo](https://reference.aspose.com/slides/python-java/aspose.slides/motioneffect/#getTo) a [getBy](https://reference.aspose.com/slides/python-java/aspose.slides/motioneffect/#getBy) popisují souřadnice nebo offsety ve formě procent. Pro editovatelnou trasu vytvořte [MotionPath](https://reference.aspose.com/slides/python-java/aspose.slides/motionpath/) a přiřaďte ji pomocí [MotionEffect.setPath](https://reference.aspose.com/slides/python-java/aspose.slides/motioneffect/#setPath). [MotionPath](https://reference.aspose.com/slides/python-java/aspose.slides/motionpath/) ukládá příkazy cesty.
 
-[MotionCommandPathType](https://reference.aspose.com/slides/cs/python-java/aspose.slides/motioncommandpathtype/) vybírá operaci:
+[MotionCommandPathType](https://reference.aspose.com/slides/python-java/aspose.slides/motioncommandpathtype/) vybírá operaci:
 
 | Příkaz | Body | Význam |
 | --- | --- | --- |
-| MoveTo | Jeden | Nastaví výchozí pozici. |
-| LineTo | Jeden | Přesune se po přímém úseku na jeho koncový bod. |
-| CurveTo | Tři | Následuje kubickou křivku definovanou dvěma řídicími body a koncovým bodem. |
-| CloseLoop | Žádné | Vrátí se na výchozí pozici. |
-| End | Žádné | Ukončí dráhu. |
+| MoveTo | One | Nastaví výchozí pozici. |
+| LineTo | One | Přesune se po přímém úseku k jeho koncovému bodu. |
+| CurveTo | Three | Následuje kubickou křivku definovanou dvěma kontrolními body a koncovým bodem. |
+| CloseLoop | None | Vrátí se na výchozí pozici. |
+| End | None | Dokončí cestu. |
 
-[MotionPathPointsType](https://reference.aspose.com/slides/cs/python-java/aspose.slides/motionpathpointstype/) popisuje charakteristiky úprav bodů, např. rohové nebo hladké body. Nepřepisuje typ příkazu. Použijte typ bodu křivky pro příklad níže a typ rohového bodu pro přímé úseky.
+[MotionPathPointsType](https://reference.aspose.com/slides/python-java/aspose.slides/motionpathpointstype/) popisuje charakteristiky úprav bodů, jako jsou rohové nebo hladké body. Nenahrazuje typ příkazu. Použijte typ bodu křivky pro příklad křivky níže a typ rohového bodu pro přímé úseky.
 
-Souřadnice dráhy jsou normalizovány na rozměry snímku: posun X 0.25 představuje čtvrtinu šířky snímku, ne 0.25 bodu. Kladné Y běží dolů. Absolutní příkazy udávají pozice v souřadnicovém systému dráhy; relativní příkazy udávají posuny od aktuální pozice. Toto je oddělené od [getOrigin](https://reference.aspose.com/slides/cs/python-java/aspose.slides/motioneffect/#getOrigin), který vybírá referenční rámec dráhy, a od [getPathEditMode](https://reference.aspose.com/slides/cs/python-java/aspose.slides/motioneffect/#getPathEditMode), který řídí, jak se dráha pohybuje při přesunu tvaru.
+Souřadnice cesty jsou normalizovány na rozměry snímku: posun X 0,25 představuje čtvrtinu šířky snímku, ne 0,25 bodu. Kladné Y běží dolů. Absolutní příkazy určují pozice v souřadnicovém systému cesty; relativní příkazy určují offsety od aktuální pozice. To je oddělené od [getOrigin](https://reference.aspose.com/slides/python-java/aspose.slides/motioneffect/#getOrigin), který volí referenční rámec cesty, a [getPathEditMode](https://reference.aspose.com/slides/python-java/aspose.slides/motioneffect/#getPathEditMode), který řídí, jak se cesta pohybuje, když se tvar přesouvá.
 
-### **Vytvoření přímé dráhy**
+### **Vytvoření přímé cesty**
 
-Vytvořte pohybové chování s výchozím bodem, jedním přímým segmentem a koncovým příkazem. [MotionPath.add](https://reference.aspose.com/slides/cs/python-java/aspose.slides/motionpath/#add) přijímá typ příkazu, jeho body, typ bodu a příznak relativních souřadnic.
+Vytvořte chování pohybu s výchozím bodem, jedním úsekem a koncovým příkazem. [MotionPath.add](https://reference.aspose.com/slides/python-java/aspose.slides/motionpath/#add) přijímá typ příkazu, jeho body, typ bodu a příznak relativních souřadnic.
 
-Počáteční příkaz stanoví (0, 0) a čára končí v (0.25, 0), což dává trase horizontální posun o čtvrt šířky snímku. Koncový příkaz nemá žádné bodové souřadnice. Po přiřazení dráhy se přidáním pohybového chování k efektu propojí tato trasa s obdélníkem.
+Výchozí příkaz nastaví (0, 0) a úsek končí v (0.25, 0), což dává trase vodorovný posun o čtvrtinu šířky snímku. Konečný příkaz nemá žádné souřadnice. Po přiřazení cesty se přidání chování pohybu k efektu propojí tuto trasu s obdélníkem.
 
 ```python
 import jpype
@@ -460,13 +475,13 @@ finally:
     presentation.dispose()
 ```
 
-`motion.pptx` obsahuje jedno pohybové chování se třemi příkazy dráhy. Následující příklady úprav souboru používají tuto známou strukturu.
+`motion.pptx` obsahuje jedno chování pohybu se třemi příkazy cesty. Následující příklady úprav souboru používají tuto známou strukturu.
 
 ### **Porovnání absolutních a relativních souřadnic**
 
-Tyto dva objekty dráhy popisují stejnou trasu. Absolutní příkaz končí v (0.3, 0.1); relativní příkaz přičte (0.1, 0.1) k aktuální pozici, tedy (0.2, 0).
+Tyto dva objekty cesty popisují stejnou trasu. Absolutní příkaz končí v (0.3, 0.1); relativní příkaz přidá (0.1, 0.1) k aktuální pozici, tedy (0.2, 0).
 
-Obě dráhy začínají na stejné pozici. Pro relativní čáru přičtěte její X a Y offsety k aktuální pozici, abyste získali koncový bod; pro absolutní čáru přečtěte koncový bod přímo. Přepnutí příznaku bez konverze souřadnic by popisovalo jinou trasu.
+Obě cesty začínají na stejné pozici. Pro relativní úsek přičtěte jeho offsety X a Y k aktuální pozici, abyste získali koncový bod; pro absolutní úsek čtěte koncový bod přímo. Přepnutí příznaku bez konverze souřadnic by popisovalo jinou trasu.
 
 ```python
 import jpype
@@ -492,13 +507,13 @@ path_points_4 = jpype.JArray(Point2DFloat)([Point2DFloat(0.1, 0.1)])
 relative_path.add(MotionCommandPathType.LineTo, path_points_4, MotionPathPointsType.Corner, True)
 ```
 
-Přiřaďte kteroukoliv dráhu pohybovému chování, aby se použila v prezentaci. Poslední logický argument volí relativní souřadnice pro daný příkaz.
+Přiřaďte libovolnou cestu chování pohybu a použijte ji v prezentaci. Poslední boolean argument volí relativní souřadnice pro tento příkaz.
 
-### **Nahrazení čáry křivkou**
+### **Nahrazení úseku křivkou**
 
-Otevřete `motion.pptx` a nahraďte jeho čárový příkaz kubickou křivkou. Nejprve zadejte dva řídicí body, následovaný koncovým bodem.
+Otevřete `motion.pptx` a nahraďte jeho příkaz úseku kubickou křivkou. Nejprve zadejte dva kontrolní body, následované koncovým bodem.
 
-Výchozí pozice je dána předchozím příkazem. První dva body určují tvar křivky, třetí je její cíl; nejsou to tři po sobě jdoucí cíle. Aktualizace typu příkazu, typu úpravy bodů a pole bodů najednou udržuje segment v souladu s novou geometrií.
+Výchozí pozice je poskytnuta předchozím příkazem. První dva body vytvářejí tvar křivky, třetí je její cílový bod; nejsou to tři po sobě jdoucí cíle. Aktualizace typu příkazu, typu úprav bodů a pole bodů najednou udržuje úsek v souladu s novou geometrií.
 
 ```python
 import jpype
@@ -527,17 +542,24 @@ finally:
     presentation.dispose()
 ```
 
-Dráha v `curve.pptx` má stále tři příkazy; její prostřední příkaz nyní definuje křivku.
+Cesta v `curve.pptx` stále má tři příkazy; její prostřední příkaz nyní definuje křivku.
 
-## **Prohlížení a úprava uložené dráhy**
 
-Každý [MotionCmdPath](https://reference.aspose.com/slides/cs/python-java/aspose.slides/motioncmdpath/) odhaluje [getPoints](https://reference.aspose.com/slides/cs/python-java/aspose.slides/motioncmdpath/#getPoints), [getCommandType](https://reference.aspose.com/slides/cs/python-java/aspose.slides/motioncmdpath/#getCommandType), [getPointsType](https://reference.aspose.com/slides/cs/python-java/aspose.slides/motioncmdpath/#getPointsType) a [isRelative](https://reference.aspose.com/slides/cs/python-java/aspose.slides/motioncmdpath/#isRelative). Následující příklady používají známou třípříkazovou dráhu v `motion.pptx`. Pro libovolný vstup nejprve najděte zamýšlený efekt a před úpravou indexu zkontrolujte typy příkazů a počet bodů.
+<!-- visual-explanation:custom-animation:start -->
+[![Oranžový přímý úsek končí v .25,0; jeho modrá kubická náhrada používá dva označené kontrolní body a končí v .3,.1.](visual-custom-animation-b1f00ab59d82.svg)](visual-custom-animation-b1f00ab59d82.svg)
+
+*Původní úsek končí v (0.25, 0). Jeho kubická náhrada používá kontrolní body (0.1, 0) a (0.2, 0.1), pak končí v (0.3, 0.1). Předchozí příkaz dodává start; kontrolní body nejsou po sobě jdoucí cíle.*
+<!-- visual-explanation:custom-animation:end -->
+
+## **Prohlížení a úprava uložené cesty**
+
+Každý [MotionCmdPath](https://reference.aspose.com/slides/python-java/aspose.slides/motioncmdpath/) vystavuje [getPoints](https://reference.aspose.com/slides/python-java/aspose.slides/motioncmdpath/#getPoints), [getCommandType](https://reference.aspose.com/slides/python-java/aspose.slides/motioncmdpath/#getCommandType), [getPointsType](https://reference.aspose.com/slides/python-java/aspose.slides/motioncmdpath/#getPointsType) a [isRelative](https://reference.aspose.com/slides/python-java/aspose.slides/motioncmdpath/#isRelative). Následující příklady používají známou třípříkazovou cestu v `motion.pptx`. Pro libovolný vstup najděte zamýšlený efekt a před úpravou podle indexu zkontrolujte typy příkazů a počet bodů.
 
 ### **Čtení příkazů a souřadnic**
 
-Přečtěte dráhu bez změny. Příkazy end a close‑loop nepotřebují body, takže počítejte s null polem bodů.
+Přečtěte cestu bez změny. Příkazy konce a uzavření smyčky nepotřebují body, takže umožněte nulové pole bodů.
 
-Výstup spojuje každý číselný typ příkazu s jeho příznakem relativních souřadnic před výpisem jeho bodů. To vám umožní rozlišit koncový bod od offsetu před úpravou dráhy. Křivka by vypsala tři body, zatímco přímá čára v tomto souboru pouze jeden.
+Výstup spojuje každý číselný typ příkazu s jeho příznakem relativních souřadnic před výpisem bodů. To vám umožní rozlišit koncový bod od offsetu před úpravou cesty. Křivka by vypsala tři body, zatímco přímý úsek v tomto souboru vypíše jen jeden.
 
 ```python
 import jpype
@@ -563,13 +585,13 @@ finally:
     presentation.dispose()
 ```
 
-Výpis obsahuje výchozí bod, absolutní čáru končící v (0.25, 0) a koncový příkaz.
+Výpis obsahuje výchozí bod, absolutní úsek končící v (0.25, 0) a příkaz konce.
 
 ### **Změna koncového bodu**
 
-Otevřete `motion.pptx` a nahraďte pole bodů čáry, aby se změnil její koncový bod.
+Otevřete `motion.pptx` a nahraďte pole bodů úseku, abyste posunuli jeho koncový bod.
 
-Ve vstupním souboru je index 0 výchozí příkaz a index 1 je čára. Nahrazením jediného bodu čáry změníte její cíl, aniž byste změnili typ příkazu, časování nebo pozici v kolekci. Protože příkaz používá absolutní souřadnice, nový pár určuje pozici, nikoli přidaný offset.
+Ve vstupním souboru je index 0 výchozí příkaz a index 1 úsek. Nahrazení jediného bodu úseku změní jeho cíl bez změny typu příkazu, časování nebo pozice v kolekci. Protože příkaz používá absolutní souřadnice, nový pár určuje pozici, nikoli přidaný offset.
 
 ```python
 import jpype
@@ -595,13 +617,13 @@ finally:
     presentation.dispose()
 ```
 
-Čára v `motion-endpoint.pptx` končí v (0.4, 0.1); původní soubor zůstává nezměněn.
+Úsek v `motion-endpoint.pptx` končí v (0.4, 0.1); původní soubor zůstává nezměněn.
 
 ### **Nahrazení segmentu**
 
-Použijte [insert](https://reference.aspose.com/slides/cs/python-java/aspose.slides/motionpath/#insert) a [removeAt](https://reference.aspose.com/slides/cs/python-java/aspose.slides/motionpath/#removeAt) k nahrazení čáry v `motion.pptx`. Vložení posune starou čáru na index 2.
+Použijte [insert](https://reference.aspose.com/slides/python-java/aspose.slides/motionpath/#insert) a [removeAt](https://reference.aspose.com/slides/python-java/aspose.slides/motionpath/#removeAt) pro nahrazení úseku v `motion.pptx`. Vložení posune starý úsek na index 2.
 
-Tím se ukazuje nahrazení objektu příkazu místo editace jeho stávajících souřadnic. Po vložení kolekce dočasně obsahuje výchozí příkaz, novou čáru, starou čáru a koncový příkaz. Odebráním indexu 2 se stará čára odstraní a nová trasa zůstane.
+Tím se ukazuje nahrazení objektu příkazu místo úpravy jeho existujících souřadnic. Po vložení kolekce dočasně obsahuje výchozí příkaz, nový úsek, starý úsek a příkaz konce. Odstraněním indexu 2 se starý úsek zahodí a nová trasa zůstane na místě.
 
 ```python
 import jpype
@@ -629,13 +651,13 @@ finally:
     presentation.dispose()
 ```
 
-Uložená dráha má stále tři příkazy, přičemž nová čára končí v (0.2, 0.1) a koncový příkaz zůstává poslední.
+Uložená cesta má stále tři příkazy, přičemž nový úsek končí v (0.2, 0.1) a příkaz konce je poslední.
 
 ## **Úprava a ověření existujícího chování**
 
-Když není znám index chování, vyberte jej podle typu. Tento příklad otevře `rotation.pptx`, najde jeho [RotationEffect](https://reference.aspose.com/slides/cs/python-java/aspose.slides/rotationeffect/), změní úhel a po opětovném otevření zkontroluje uloženou hodnotu.
+Když není index chování známý, vyberte jej podle typu. Tento příklad otevírá `rotation.pptx`, nachází jeho [RotationEffect](https://reference.aspose.com/slides/python-java/aspose.slides/rotationeffect/), mění úhel a kontroluje uloženou hodnotu po opětovném otevření.
 
-Kontrola typu umožňuje smyčce přeskočit chování, která nejsou otáčení. Druhé načtení načte uložený soubor do samostatného objektu prezentace, takže porovnání kontroluje perzistentní data místo hodnoty stále držené v paměti. Tento příklad stále předpokládá, že známý efekt je první v hlavní sekvenci; výběr chování podle typu nevyhledá správný efekt v libovolné prezentaci.
+Kontrola typu umožňuje smyčce přeskočit chování, která nejsou rotace. Druhé načtení přečte uložený soubor do samostatného objektu prezentace, takže porovnání kontroluje přetrvávající data, nikoli hodnotu stále drženou v paměti. Tento příklad stále předpokládá, že známý efekt je první v hlavní sekvenci; výběr chování podle typu nevyhledá správný efekt v libovolné prezentaci.
 
 ```python
 import jpype
@@ -671,41 +693,41 @@ finally:
     presentation.dispose()
 ```
 
-Výstup je `Rotation preserved: True`. Použijte stejný vzor kontroly typu i pro další chování. Pro úplnou kontrolu zachování porovnejte cílový tvar, efekt, typy a pořadí chování, časování i příkazy dráhy. Použijte číselnou toleranci pro hodnoty s plovoucí desetinnou čárkou. Pro prezentaci s neznámým uspořádáním animací viz [Read Shape Animations](/slides/cs/python-java/shape-animation/#read-shape-animations) pro průchod hlavními i interaktivními sekvencemi.
+Výstup je `Rotation preserved: True`. Použijte stejný vzor kontroly typu i pro ostatní chování. Pro úplnou kontrolu zachování porovnejte cílový tvar, efekt, typy a pořadí chování, časování a příkazy cesty. Použijte numerickou toleranci pro hodnoty s plovoucí desetinnou čárkou. Pro prezentaci s neznámým rozložením animací viz [Read Shape Animations](/slides/cs/python-java/shape-animation/#read-shape-animations) pro procházení hlavních i interaktivních sekvencí.
 
 ## **Pořadí chování, předvolby a přehrávání**
 
-Pořadí v [BehaviorCollection](https://reference.aspose.com/slides/cs/python-java/aspose.slides/behaviorcollection/) je uložené pořadí operací efektu. Není to playlist, ve kterém každé chování automaticky čeká na předchozí. Načasování a zahrnující efekt určují plánování. Chování se mohou překrývat a operace na stejné vlastnosti mohou navzájem interagovat pomocí [getAdditive](https://reference.aspose.com/slides/cs/python-java/aspose.slides/behavior/#getAdditive) a [getAccumulate](https://reference.aspose.com/slides/cs/python-java/aspose.slides/behavior/#getAccumulate). Nepoužívejte samotné přeuspořádání kolekce k plánování „přesun, pak otáčení“; použijte explicitní časování nebo oddělené efekty, jak je popsáno v [Shape Animation](/slides/cs/python-java/shape-animation/).
+Pořadí v [BehaviorCollection](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorcollection/) je uložené pořadí operací efektu. Není to playlist, ve kterém každé chování automaticky čeká na předchozí. Časování a obklopující efekt určují plánování. Chování se mohou překrývat a operace na stejné vlastnosti mohou interagovat přes [getAdditive](https://reference.aspose.com/slides/python-java/aspose.slides/behavior/#getAdditive) a [getAccumulate](https://reference.aspose.com/slides/python-java/aspose.slides/behavior/#getAccumulate). Nepoužívejte pouhé přeuspořádání kolekce k naplánování „posunout, pak otočit“; použijte explicitní časování nebo oddělené efekty, jak je popsáno v [Animace tvaru](/slides/cs/python-java/shape-animation/).
 
-[Effect.getType](https://reference.aspose.com/slides/cs/python-java/aspose.slides/effect/#getType) a [Effect.getSubtype](https://reference.aspose.com/slides/cs/python-java/aspose.slides/effect/#getSubtype) popisují jeho předvolbu. Nejsou však úplným popisem upraveného stromu chování. Zvolte předvolbu a podtyp před přizpůsobením chování: změna předvolby může přestavět kolekci a zahodit vaše vlastní operace. Například změna přizpůsobeného Spin efektu na Fade může nahradit otáčovací chování chováním set a filter. Po změně předvolby nebo podtypu kolekci znovu prozkoumejte. Vyprázdnění přednastavených chování může také odstranit operace viditelnosti nebo inicializace, které předvolba potřebuje. Příklady úmyslně používají viditelné tvary a nahrazují chování; nepřestavují kompletní implementaci každé předvolby.
+[Effect.getType](https://reference.aspose.com/slides/python-java/aspose.slides/effect/#getType) a [Effect.getSubtype](https://reference.aspose.com/slides/python-java/aspose.slides/effect/#getSubtype) popisují jeho předvolbu. Nejsou kompletním popisem upraveného stromu chování. Zvolte předvolbu a podtyp před vlastním přizpůsobením chování: změna předvolby může přestavět kolekci a zrušit vaše vlastní operace. Například změna přizpůsobeného efektu Spin na Fade může nahradit jeho chování rotace nastavením a filtrem. Po změně předvolby nebo podtypu znovu prohlédněte kolekci. Vymazání předvolených chování může také odstranit operace viditelnosti nebo inicializace, které předvolba potřebuje. Příklady úmyslně používají viditelné tvary a nahrazují chování; nepřestavují implementaci každé předvolby.
 
 ## **Kompatibilita formátů**
 
-Uchovaný strom chování nezaručuje identické přehrávání ve všech prohlížečích nebo exportních rendererech. Zkontrolujte uložená data a renderovaný výstup samostatně.
+Uložený strom chování negarantuje identické přehrávání ve všech prohlížečích nebo exportních rendererech. Zkontrolujte uložená data a renderovaný výstup zvlášť.
 
 | Formát nebo výstup | Co ověřit |
 | --- | --- |
-| PPTX | Použijte jako primární formát pro tyto příklady. Otevřete jej znovu pro ověření editovatelného stromu chování, pak zkontrolujte přehrávání v cílové verzi PowerPointu. |
-| PPT | Děděný binární formát se může lišit od PPTX. Otestujte samostatný cyklus uložení‑opětovného‑otevření a přehrávání; nevyvozuji podporu každé vlastní kombinace z úspěšného výstupu PPTX. |
-| PDF, PNG, JPEG a další statické obrázky snímků | Obsahují statickou reprezentaci snímku, nikoli přehratelnou časovou osu chování nebo garantovaný konečný animační snímek. |
-| [HTML5](/slides/cs/python-java/export-to-html5/) | Může přehrávat podporované animace, pokud je v exportních možnostech povolena animace tvaru. Otestujte vlastní kombinace v prohlížeči. |
-| [Animated GIF](/slides/cs/python-java/convert-powerpoint-to-animated-gif/) | Ukládá vykreslené snímky, ne editovatelné chování ani interakci spouštěnou kliknutím. Zkontrolujte skutečný vykreslený pohyb. |
-| [Video](/slides/cs/python-java/convert-powerpoint-to-video/) | Vykreslí animační snímky a zakóduje je jako video. Podpora je omezena na [supported animations and effects](/slides/cs/python-java/convert-powerpoint-to-video/#supported-animations-and-effects) rendereru; příkazy a interaktivní události se nepromění v editovatelnou časovou osu. |
+| PPTX | Používejte jako primární formát pro tyto příklady. Znovu otevřete a ověřte editovatelný strom chování, poté zkontrolujte přehrávání v cílené verzi PowerPointu. |
+| PPT | Starší binární reprezentace se může lišit od PPTX. Otestujte samostatný cyklus uložení‑a‑znovu‑otevření a přehrávání; nevyvozuje se podpora každé vlastní kombinace z úspěšného výstupu PPTX. |
+| PDF, PNG, JPEG a další statické snímky | Obsahují statickou reprezentaci snímku, ne přehratelnou časovou osu chování ani garantovaný konečný animační snímek. |
+| [HTML5](/slides/cs/python-java/export-to-html5/) | Může přehrávat podporované animace, když je v možnostech exportu povolena animace tvaru. Otestujte vlastní kombinace v prohlížeči. |
+| [Animovaný GIF](/slides/cs/python-java/convert-powerpoint-to-animated-gif/) | Ukládá vykreslené snímky, ne editovatelné chování ani interakci spouštěnou kliknutím. Zkontrolujte skutečný vykreslený pohyb. |
+| [Video](/slides/cs/python-java/convert-powerpoint-to-video/) | Vykresluje animační snímky a kóduje je jako video. Podpora je omezena na [podporované animace a efekty](/slides/cs/python-java/convert-powerpoint-to-video/#supported-animations-and-effects) renderovacího nástroje; příkazy a interaktivní události se nestanou editovatelnou časovou osou. |
 
 ## **Často kladené otázky**
 
-**Proč můj efekt obsahuje chování předtím, než něco přidám?**
+**Proč můj efekt obsahuje chování, než jsem přidal jakékoli?**
 
-Vytvoření předdefinovaného efektu může vytvořit jeho podkladové operace. Prozkoumejte je před tím, než se rozhodnete rozšířit předvolbu nebo nahradit její chování.
+Vytvoření předdefinovaného efektu může vytvořit jeho podkladové operace. Prohlédněte je, než se rozhodnete rozšířit předvolbu nebo nahradit její chování.
 
-**Zda přesunutí chování na začátek způsobí, že se přehraje jako první?**
+**Způsobí přesunutí chování na začátek, že se přehraje jako první?**
 
-Ne nutně. Pořadí v kolekci nenahrazuje časování. Zkontrolujte prodlevy, trvání a interakce mezi operacemi na stejné vlastnosti.
+Ne nutně. Pořadí v kolekci nenahrazuje časování. Zkontrolujte zpoždění, doby trvání a interakce mezi operacemi na stejné vlastnosti.
 
-**Proč má příkaz end žádné body?**
+**Proč má příkaz konce žádné body?**
 
-Označuje konec dráhy a nepotřebuje souřadnice. Při prohlížení dráhy načtené ze souboru kontrolujte null pole bodů.
+Označuje konec cesty a nepotřebuje žádné souřadnice. Při prohlížení cesty načtené ze souboru kontrolujte nulové pole bodů.
 
-**Je úspěšný round‑trip dostačující k potvrzení přehrávání?**
+**Je úspěšný round‑trip dostatečný pro potvrzení přehrávání?**
 
-Ne. Opětovné otevření potvrzuje zachování kontrolovaných vlastností. Animaci v prezentačním přehrávači nebo animovaný export otestujte zvlášť, abyste potvrdili její vizuální chování.
+Ne. Opětovné otevření potvrzuje zachování vlastností, které jste zkontrolovali. Otestujte samostatně přehrávač prezentací nebo animovaný export, abyste potvrdili jeho vizuální chování.

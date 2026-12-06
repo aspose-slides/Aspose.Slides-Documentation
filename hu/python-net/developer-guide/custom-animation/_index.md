@@ -7,39 +7,39 @@ url: /hu/python-net/custom-animation/
 keywords:
 - egyéni animáció
 - animációs viselkedés
-- mozgási útvonal
+- mozgatási útvonal
 - PowerPoint
 - prezentáció
 - Python
 - Aspose.Slides
-description: "Egyéni animációs viselkedések és szerkeszthető mozgási útvonalak létrehozása, ellenőrzése és módosítása PowerPoint prezentációkban az Aspose.Slides for Python segítségével .NET környezetben."
+description: "Egyéni animációs viselkedések és szerkeszthető mozgási útvonalak létrehozása, megtekintése és módosítása PowerPoint prezentációkban az Aspose.Slides for Python segítségével .NET-en keresztül."
 ---
 ## **Áttekintés**
 
-Az egyéni animációs viselkedések lehetővé teszik egy animációs hatás egyes műveleteinek vezérlését, például szín módosítását, alakzat forgatását vagy egy szerkeszthető mozgási útvonal követését. Ez az útmutató bemutatja, hogyan hozhatók létre és kombinálhatók a viselkedések, hogyan állítható be az időzítésük, hogyan ellenőrizhetők és módosíthatók a meglévő animációk, valamint hogyan ellenőrizhető, hogy a tulajdonságaik megmaradnak-e a bemutató mentése és újra megnyitása után.
+Az egyéni animációs viselkedések lehetővé teszik egy animációs hatás egyedi műveleteinek vezérlését, például egy szín módosítását, egy alakzat elforgatását vagy egy szerkeszthető mozgási útvonal követését. Ez az útmutató bemutatja, hogyan hozhatók létre és kombinálhatók a viselkedések, hogyan állítható be azok időzítése, hogyan vizsgálhatók és módosíthatók a meglévő animációk, valamint hogyan ellenőrizhető, hogy a tulajdonságaik megmaradnak-e a prezentáció mentése és újranyitása után.
 
-For predefined effects and click triggers, see [Alakzat animáció](/slides/hu/python-net/shape-animation/).
+Az előre definiált hatások és kattintási indítók leírását lásd a [Shape Animation](/slides/hu/python-net/shape-animation/) oldalon.
 
-## **Ismerje meg az animációs modellt**
+## **Értsd meg az animációs modellt**
 
-Az animáció a következőképpen van szervezve: **Timeline → Sequence → Effect → Behaviors**:
+Az animáció felépítése: **Timeline → Sequence → Effect → Behaviors**:
 
-- Az dián található [timeline](https://reference.aspose.com/slides/hu/python-net/aspose.slides/baseslide/timeline/) tartalmazza a fő sorrendet és az interaktív sorozatokat.
-- Egy [Sequence](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/sequence/) tartalmazza a hatásokat, amelyek különböző alakzatokat célozhatnak.
-- Egy [Effect](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/effect/) meghatározza a célt alakzatot, az előbeállítást, az al‑típust és az animáció időzítését.
-- [Effect.behaviors](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/effect/behaviors/) tartalmazza a műveleteket, amelyek megvalósítják a hatást: szín módosítása, mozgatás, forgatás, tulajdonság beállítása, stb.
+- A dia [timeline](https://reference.aspose.com/slides/python-net/aspose.slides/baseslide/timeline/) tartalmazza a fő sorozatot és az interaktív sorozatokat.
+- Egy [Sequence](https://reference.aspose.com/slides/python-net/aspose.slides.animation/sequence/) hatásokat tartalmaz, amelyek különböző alakzatokra célozhatnak.
+- Egy [Effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/effect/) meghatározza a célt alakzatot, az előre beállított típust, az al-típust és a hatás időzítését.
+- Az [Effect.behaviors](https://reference.aspose.com/slides/python-net/aspose.slides.animation/effect/behaviors/) tartalmazza azokat a műveleteket, amelyek megvalósítják a hatást: színváltoztatás, mozgatás, forgatás, tulajdonság beállítása stb.
 
-## **Egyéni viselkedések létrehozása**
+## **Egyedi viselkedések létrehozása**
 
-Hívja meg a [Sequence.add_effect](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/sequence/add_effect/) metódust egy hatás létrehozásához, és érje el annak [behaviors](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/effect/behaviors/) gyűjteményét. Egy előbeállítás automatikusan feltöltheti ezt a gyűjteményt. Tartsa meg a műveleteket, ha kibővíti az előbeállítást, vagy használja a [clear](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/behaviorcollection/clear/) metódust szándékosan történő helyettesítéskor.
+Hívja meg a [Sequence.add_effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/sequence/add_effect/) metódust egy hatás létrehozásához, és érje el annak [behaviors](https://reference.aspose.com/slides/python-net/aspose.slides.animation/effect/behaviors/) gyűjteményét. Egy előre beállított hatás automatikusan feltöltheti ezt a gyűjteményt. Bővítésekor tartsuk meg a műveleteket, vagy használjuk a [clear](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorcollection/clear/) metódust, ha szándékosan felül akarjuk őket írni.
 
-[BehaviorFactory](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/behaviorfactory/) létrehozza az alább illusztrált nyolc viselkedéstípust. A mozgásról a [Build a Motion Path](#build-a-motion-path) részben olvashat. Minden létrehozási példa teljes program; a későbbi szerkesztési példák jelzik, melyik kimeneti fájlt használják.
+A [BehaviorFactory](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorfactory/) nyolc viselkedéstípusát hozza létre, amelyeket az alábbiakban illusztrálunk. A mozgás részletesen a [Build a Motion Path](#build-a-motion-path) szakaszban található. Minden létrehozási példa egy teljes program; a későbbi szerkesztési példák megadják, melyik kimeneti fájlt használják.
 
 ### **Forgatás**
 
-Használja a [create_rotation_effect](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/behaviorfactory/create_rotation_effect/) metódust forgatás létrehozásához. A [by](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/rotationeffect/by/) relatív szöget ad meg fokban; a [from_address](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/rotationeffect/from_address/) és a [to](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/rotationeffect/to/) a végpontokat definiálják.
+Használja a [create_rotation_effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorfactory/create_rotation_effect/) metódust forgatás létrehozásához. A [by](https://reference.aspose.com/slides/python-net/aspose.slides.animation/rotationeffect/by/) relatív szöget ad meg fokban; a [from_](https://reference.aspose.com/slides/python-net/aspose.slides.animation/rotationeffect/from_/) és a [to](https://reference.aspose.com/slides/python-net/aspose.slides.animation/rotationeffect/to/) a kezdő és végpontot jelölik.
 
-A példa egy Spin hatással kezd, lecseréli annak előbeállított műveleteit egy forgatási viselkedésre, és két másodperces időtartamot ad ennek. A 90 fokos relatív szög egy negyedfordulatot jelent a alakzat kiindulási tájolásához képest, ezért nincs szükség kifejezett kezdőszögre.
+A példa egy Spin hatással indul, lecseréli annak előre beállított műveleteit egy forgatási viselkedésre, és kétmásodperces időtartamot ad a műveletnek. A 90 fokos relatív szög egy negyedfordulatot jelent a alakzat kiinduló tájolásához képest, így nincs szükség kifejezett kezdőszögre.
 
 ```python
 import aspose.slides as slides
@@ -62,16 +62,15 @@ with slides.Presentation() as presentation:
     presentation.save("rotation.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-`rotation.pptx` egy alakzatot és egy forgatási viselkedést tartalmaz. Az alábbi gyűjtemény‑, időzítés‑ és forgatás‑szerkesztési példák ezt a fájlt használják.
+`rotation.pptx` egy alakzatot és egy forgatási viselkedést tartalmaz. Az alább látható gyűjtemény‑, időzítés‑ és forgatási‑szerkesztési példák ezt a fájlt használják.
 
 ### **Méretezés**
 
-Használja a [create_scale_effect](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/behaviorfactory/create_scale_effect/) metódust X/Y százalékokkal: a [from_address](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/scaleeffect/from_address/) és a [to](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/scaleeffect/to/) a kezdeti és végső méretet írja le, míg a [by](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/scaleeffect/by/) egy relatív változást határoz meg. Itt a 100 az eredeti méretet jelenti.
+Használja a [create_scale_effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorfactory/create_scale_effect/) metódust X/Y százalékokkal: a [from_](https://reference.aspose.com/slides/python-net/aspose.slides.animation/scaleeffect/from_/) és a [to](https://reference.aspose.com/slides/python-net/aspose.slides.animation/scaleeffect/to/) a kezdeti és végső méretet írja le, míg a [by](https://reference.aspose.com/slides/python-net/aspose.slides.animation/scaleeffect/by/) relatív változást ad meg. Itt a 100 az eredeti méretet jelenti.
 
-A példa mindkét dimenziót 100 %‑ról 125 %‑ra növeli két másodperc alatt. Egyenlő vízszintes és függőleges százalékok megőrzik az alakzat arányait; eltérő százalékok egy dimenziót jobban nyújtanak, mint a másikat.
+A példa a két dimenziót 100 %‑ról 125 %‑ra növeli két másodperc alatt. Azonos vízszintes és függőleges százalékok megőrzik az alakzat arányait; eltérő százalékok az egyik dimenziót nagyobbra nyújtják, mint a másikat.
 
 ```python
-import aspose.pydrawing as draw
 import aspose.slides as slides
 
 with slides.Presentation() as presentation:
@@ -84,8 +83,8 @@ with slides.Presentation() as presentation:
 
     factory = slides.animation.BehaviorFactory()
     scale = factory.create_scale_effect()
-    scale.from_address = draw.PointF(100, 100)
-    scale.to = draw.PointF(125, 125)
+    scale.from_ = slides.PointF(100, 100)
+    scale.to = slides.PointF(125, 125)
     scale.timing.duration = 2
 
     effect.behaviors.add(scale)
@@ -95,41 +94,57 @@ with slides.Presentation() as presentation:
 
 ### **Szín**
 
-Használja a [create_color_effect](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/behaviorfactory/create_color_effect/) metódust a kitöltés kékből narancssárgára változtatásához. A [from_address](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/coloreffect/from_address/) és a [to](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/coloreffect/to/) színek, a [by](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/coloreffect/by/) színeltolás. A [Behavior.properties](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/behavior/properties/) határozza meg az animált attribútumot.
+Válassza ki, hogyan interpolál a PowerPoint a [from_](https://reference.aspose.com/slides/python-net/aspose.slides.animation/coloreffect/from_/) és a [to](https://reference.aspose.com/slides/python-net/aspose.slides.animation/coloreffect/to/) kitöltőszínek között a [ColorEffect.color_space](https://reference.aspose.com/slides/python-net/aspose.slides.animation/coloreffect/color_space/) beállítással. A [ColorSpace.RGB](https://reference.aspose.com/slides/python-net/aspose.slides.animation/colorspace/) interpolálja a piros, zöld és kék csatornákat. A HSL a színárnyalatot, a telítettséget és a fényességet használja. HSL‑nél a [ColorEffect.direction](https://reference.aspose.com/slides/python-net/aspose.slides.animation/coloreffect/direction/) a [óra járásával vagy az óramutató járásával ellentétesen](https://reference.aspose.com/slides/python-net/aspose.slides.animation/colordirection/) haladó útvonalat választja a színkeréken. Mindkét irány a kezdő színből a végső szín felé halad, miközben az alakzat helyben marad.
 
-Az alakzat szilárd kitöltése kék színre van inicializálva, ami megegyezik az animáció kezdeti színével. A kitöltés‑szín attribútum kiválasztása azt mondja meg a viselkedésnek, melyik részt kell változtatni; a szín‑végpontok önmagukban nem határozzák meg az attribútumot. A mentett hatás egy két másodperces átmenetet ír le a narancssárga felé.
+A példa a [create_color_effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorfactory/create_color_effect/) metódussal animálja három téglalap kitöltését pirosról kékre. Mindhárom egyszerre indul, és hat másodpercig tart.
 
 ```python
-import aspose.pydrawing as draw
 import aspose.slides as slides
 
 with slides.Presentation() as presentation:
     slide = presentation.slides[0]
 
-    shape = slide.shapes.add_auto_shape(slides.ShapeType.RECTANGLE, 100, 100, 160, 80)
-    shape.fill_format.fill_type = slides.FillType.SOLID
-    shape.fill_format.solid_fill_color.color = draw.Color.blue
-
-    effect = slide.timeline.main_sequence.add_effect(shape, slides.animation.EffectType.CHANGE_FILL_COLOR, slides.animation.EffectSubtype.NONE, slides.animation.EffectTriggerType.ON_CLICK)
-    effect.behaviors.clear()
-
     factory = slides.animation.BehaviorFactory()
-    color = factory.create_color_effect()
-    color.properties.add(slides.animation.BehaviorProperty.fill_color.value)
-    color.from_address.color = draw.Color.blue
-    color.to.color = draw.Color.orange
-    color.timing.duration = 2
 
-    effect.behaviors.add(color)
+    settings = [
+        ("RGB", slides.animation.ColorSpace.RGB, slides.animation.ColorDirection.CLOCKWISE),
+        ("HSL clockwise", slides.animation.ColorSpace.HSL, slides.animation.ColorDirection.CLOCKWISE),
+        ("HSL counterclockwise", slides.animation.ColorSpace.HSL, slides.animation.ColorDirection.COUNTER_CLOCKWISE),
+    ]
 
-    presentation.save("color.pptx", slides.export.SaveFormat.PPTX)
+    x = 30
+    for label, space, direction in settings:
+        shape = slide.shapes.add_auto_shape(slides.ShapeType.RECTANGLE, x, 190, 210, 120)
+        shape.add_text_frame(label)
+        shape.fill_format.fill_type = slides.FillType.SOLID
+        shape.fill_format.solid_fill_color.color = slides.Color.red
+
+        effect = slide.timeline.main_sequence.add_effect(shape, slides.animation.EffectType.CHANGE_FILL_COLOR, slides.animation.EffectSubtype.NONE, slides.animation.EffectTriggerType.WITH_PREVIOUS)
+        effect.behaviors.clear()
+
+        color = factory.create_color_effect()
+        color.properties.add(slides.animation.BehaviorProperty.fill_color.value)
+        color.from_.color = slides.Color.red
+        color.to.color = slides.Color.blue
+        color.color_space = space
+        color.direction = direction
+        color.timing.duration = 6
+        effect.behaviors.add(color)
+
+        x += 225
+
+    presentation.save("color-spaces.pptx", slides.export.SaveFormat.PPTX)
 ```
+
+Nyissa meg a `color-spaces.pptx` fájlt a PowerPointban, és nyomja meg az **F5**‑öt a diavetítés indításához. Figyelje meg a kitöltéseket az átmenet közepén. Az RGB téglalap sötét lila, a óramutató járásával megegyező HSL téglalap zöld, a ellentétesen forgó HSL téglalap pedig élénk magenta színen megy keresztül.
+
+![Három téglalap, amelyek pirosról kékre változnak a PowerPointban sötét lila, zöld és magenta színeken keresztül.](color-spaces.gif)
 
 ### **Szűrő**
 
-Használja a [create_filter_effect](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/behaviorfactory/create_filter_effect/) metódust egy törlés (wipe) kiválasztásához. A [type](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/filtereffect/type/), a [subtype](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/filtereffect/subtype/) és a [reveal](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/filtereffect/reveal/) határozzák meg a szűrőt, az irányt és hogy a alakzatot felfedje vagy elrejtse.
+Használja a [create_filter_effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorfactory/create_filter_effect/) metódust egy törlés (wipe) kiválasztásához. A [type](https://reference.aspose.com/slides/python-net/aspose.slides.animation/filtereffect/type/), a [subtype](https://reference.aspose.com/slides/python-net/aspose.slides.animation/filtereffect/subtype/) és a [reveal](https://reference.aspose.com/slides/python-net/aspose.slides.animation/filtereffect/reveal/) határozza meg a szűrőt, az irányt és hogy a forma megjelenjen vagy elrejtődjön.
 
-Ez a példa két másodperces törlést konfigurál, amely a jobb‑irányú al‑típussal fedi fel az alakzatot. A szűrő beállításai a hatáson belüli viselkedéshez tartoznak, ezért az előbeállított eredeti műveletek eltávolítása után kerülnek beállításra.
+Ez a példa egy kétmásodperces törlést konfigurál, amely a jobb irányú al-típussal jeleníti meg a formát. A szűrőbeállítások a viselkedés részei az effektuson belül, ezért a preset eredeti műveletei eltávolítása után állítjuk be őket.
 
 ```python
 import aspose.slides as slides
@@ -156,9 +171,9 @@ with slides.Presentation() as presentation:
 
 ### **Tulajdonság**
 
-Használja a [create_property_effect](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/behaviorfactory/create_property_effect/) metódust az átlátszatlanság (opacity) animálásához. A [from_address](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/propertyeffect/from_address/), a [to](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/propertyeffect/to/) és a [by](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/propertyeffect/by/) sztringek, amelyeket a [value_type](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/propertyeffect/value_type/) és a [calc_mode](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/propertyeffect/calc_mode/) értelmez. Válasszon végpontokat vagy relatív eltolást, ahelyett, hogy mindhárom paramétert egyszerre állítaná be.
+Használja a [create_property_effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorfactory/create_property_effect/) metódust az átlátszóság (opacity) animálásához. A [from_](https://reference.aspose.com/slides/python-net/aspose.slides.animation/propertyeffect/from_/), a [to](https://reference.aspose.com/slides/python-net/aspose.slides.animation/propertyeffect/to/) és a [by](https://reference.aspose.com/slides/python-net/aspose.slides.animation/propertyeffect/by/) karakterláncok a [value_type](https://reference.aspose.com/slides/python-net/aspose.slides.animation/propertyeffect/value_type/) és a [calc_mode](https://reference.aspose.com/slides/python-net/aspose.slides.animation/propertyeffect/calc_mode/) alapján kerülnek értelmezésre. Válasszon végpontokat vagy egy relatív eltolást, a három paraméter egyszerre történő beállítása helytelen.
 
-Itt a kiválasztott attribútum az átlátszatlanság, és a numerikus sztringek egy 25 %‑os átlátszatlanságból a teljes átlátszatlanságba történő változást jelentik. A lineáris interpoláció fokozatos változást ír le ezek között az értékek között. Ha a példát más attribútumra adaptálja, válasszon megfelelő értéktípust és végpont értékeket az adott attribútumhoz.
+Itt a kiválasztott attribútum az átlátszóság, a numerikus karakterláncok pedig a 25 % átlátszóságról a teljes átlátszóságra történő változást jelentik. A lineáris interpoláció fokozatos változást ír le ezek között az értékek között. Ha ezt a példát egy másik attribútumra adaptálja, válasszon megfelelő értéktípust és végpontiértékeket az adott attribútumhoz.
 
 ```python
 import aspose.slides as slides
@@ -176,7 +191,7 @@ with slides.Presentation() as presentation:
     property_behavior.properties.add(slides.animation.BehaviorProperty.style_opacity.value)
     property_behavior.value_type = slides.animation.PropertyValueType.NUMBER
     property_behavior.calc_mode = slides.animation.PropertyCalcModeType.LINEAR
-    property_behavior.from_address = "0.25"
+    property_behavior.from_ = "0.25"
     property_behavior.to = "1"
     property_behavior.timing.duration = 2
 
@@ -187,9 +202,9 @@ with slides.Presentation() as presentation:
 
 ### **Beállítás**
 
-Használja a [create_set_effect](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/behaviorfactory/create_set_effect/) metódust láthatóság hozzárendeléséhez a [to](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/seteffect/to/) segítségével. A set viselkedés nem interpolál a végpontok között.
+Használja a [create_set_effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorfactory/create_set_effect/) metódust a láthatóság [to](https://reference.aspose.com/slides/python-net/aspose.slides.animation/seteffect/to/) értékével történő hozzárendeléséhez. A set viselkedés nem interpolál a végpontok között.
 
-A példa a láthatóság attribútumát választja, és a viselkedés futásakor a `visible` sztringet rendeli hozzá. Az egyenes prezentációban a téglalap már látható, így a hozzárendelés önmagában nem feltétlenül eredményez nyilvánvaló vizuális változást. Az ilyen művelet nagyobb hatás részeként hasznos, amely egyúttal szabályozza, hogy az alakzat mikor válik rejtetté vagy láthatóvá.
+A példa a láthatóság attribútumot választja, és a viselkedés futása során a `visible` karakterláncot rendeli hozzá. A téglalap már látható ebben a minimális prezentációban, így a hozzárendelés önmagában nem biztos, hogy nyilvánvaló vizuális változást eredményez. Ez a művelet hasznos lehet egy nagyobb hatás részeként, amely egyúttal szabályozza, mikor válik a forma rejtetté vagy láthatóvá.
 
 ```python
 import aspose.slides as slides
@@ -214,9 +229,9 @@ with slides.Presentation() as presentation:
 
 ### **Parancs**
 
-Használja a [create_command_effect](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/behaviorfactory/create_command_effect/) metódust, és állítsa be a [type](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/commandeffect/type/), a [command_string](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/commandeffect/command_string/) és a [shape_target](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/commandeffect/shape_target/) paramétereket. Helyezzen egy `sample.wav` nevű WAV felvételt a munkakönyvtárba. Ez a példa a [add_audio_frame_embedded](https://reference.aspose.com/slides/hu/python-net/aspose.slides/shapecollection/add_audio_frame_embedded/) segítségével ágyazza be, majd lejátszási parancsot csatol az audio kerethez.
+Használja a [create_command_effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorfactory/create_command_effect/) metódust, és állítsa be a [type](https://reference.aspose.com/slides/python-net/aspose.slides.animation/commandeffect/type/), a [command_string](https://reference.aspose.com/slides/python-net/aspose.slides.animation/commandeffect/command_string/) és a [shape_target](https://reference.aspose.com/slides/python-net/aspose.slides.animation/commandeffect/shape_target/) attribútumokat. Helyezzen egy `sample.wav` nevű WAV felvételt a munkakönyvtárba. A példa a [add_audio_frame_embedded](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_audio_frame_embedded/) metódussal ágyazza be, és egy lejátszási parancsot csatol az audio kerethez.
 
-Az audio keret egyszerre a hatás és a parancs célja. Ez összekapcsolja a lejátszási kérést a beágyazott felvétellel; egy parancssztring önmagában nem határozza meg, melyik médiaobjektumot kell vezérelni. A hatás úgy van konfigurálva, hogy a diavetítés során kattintásra induljon.
+Az audio keret egyszerre a hatás és a parancs célja. Ez összekapcsolja a lejátszási kérelmet a beágyazott felvétellel; egy parancs karakterlánc önmagában nem határozza meg, melyik médiaobjektumot kell vezérelni. A hatást úgy konfiguráljuk, hogy kattintásra induljon a diavetítés során.
 
 ```python
 import aspose.slides as slides
@@ -241,13 +256,13 @@ with slides.Presentation() as presentation:
     presentation.save("command.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-A mentés a `command.pptx` fájlba tárolja a parancsot; nem játsza le a felvételt. A lejátszáshoz olyan diavetítő‑lejátszóra van szükség, amely támogatja a parancsot és a hozzá tartozó médiacélpontot.
+A mentés a `command.pptx` fájlban tárolja a parancsot; a felvételt nem játssza le. A lejátszáshoz olyan diavetítés‑lejátszóra van szükség, amely támogatja a parancsot és a hozzá tartozó média‑célpontot.
 
 ## **A viselkedésgyűjtemény kezelése**
 
-[BehaviorCollection](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/behaviorcollection/) támogatja a [add](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/behaviorcollection/add/), [insert](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/behaviorcollection/insert/), [remove](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/behaviorcollection/remove/) és a [remove_at](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/behaviorcollection/remove_at/) műveleteket. Ez a példa megnyitja a `rotation.pptx` fájlt, hozzáad egy méretezést, a forgatás elé helyezi, majd eltávolítja a forgatást. Ugyanannak az objektumnak a eltávolítása és újra‑beszúrása megváltoztatja a tárolt pozíciót anélkül, hogy másolat jönne létre.
+A [BehaviorCollection](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorcollection/) támogatja az [add](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorcollection/add/), [insert](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorcollection/insert/), [remove](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorcollection/remove/) és a [remove_at](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorcollection/remove_at/) metódusokat. Ez a példa megnyitja a `rotation.pptx` fájlt, hozzáad egy méretezést, a forgatás előtt helyezi el, majd eltávolítja a forgatást. Egy objektum eltávolítása és újra‑beszúrása a tárolt pozíciót módosítja anélkül, hogy másolatot hozna létre.
 
-A szerkesztések sorozata a gyűjteményt a forgatás‑méretezés → méretezés‑forgatás → csak méretezés állapotra változtatja. Az indexek az aktuális gyűjteményre vonatkoznak, így az eltávolítás a forgatás új indexét használja a rendezés után. A végső felsorolás megerősíti, melyik viselkedés lesz mentve.
+A szerkesztési sorozat a gyűjteményt forgatás–méretezés → méretezés–forgatás → csak méretezés sorrendjévé változtatja. Az indexek az aktuális gyűjteményre vonatkoznak, ezért a törlés a forgatás új indexét használja az átrendezés után. A végső felsorolás megerősíti, hogy melyik viselkedés kerül mentésre.
 
 ```python
 import aspose.pydrawing as draw
@@ -273,17 +288,17 @@ with slides.Presentation("rotation.pptx") as presentation:
     presentation.save("collection-edited.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-A kimenet `ScaleEffect`: csak a méretezés maradt meg. A gyűjtemény sorrendje önmagában nem ütemezi a viselkedéseket egymás után. A gyűjteményt csak akkor törölje, ha minden műveletet helyettesít.
+A kimenet `ScaleEffect`: csak a méretezés marad meg. A gyűjtemény sorrendje önmagában nem ütemezi a viselkedéseket egymás után. A gyűjteményt csak akkor törölje, ha az összes műveletet ki akarja cserélni.
 
-## **A viselkedés időzítésének beállítása**
+## **Viselkedés időzítésének beállítása**
 
-[Behavior.timing](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/behavior/timing/) felfedi a [Timing](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/timing/)-et, függetlenül az [Effect.timing](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/effect/timing/)-től. Az effektus időzítése a körülvevő hatást ütemezi; a viselkedés időzítése egy műveletet ír le benne.
+A [Behavior.timing](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behavior/timing/) a [Timing](https://reference.aspose.com/slides/python-net/aspose.slides.animation/timing/) objektumot teszi elérhetővé, függetlenül a [Effect.timing](https://reference.aspose.com/slides/python-net/aspose.slides.animation/effect/timing/)-től. Az effektus időzítése az egész hatást ütemezi; a viselkedés időzítése egy adott műveletet ír le benne.
 
-### **Időtartam, késleltetés, ismétlés és gyorsulás beállítása**
+### **Időtartam, késleltetés, ismétlés és gyorsítás beállítása**
 
-Nyissa meg a `rotation.pptx` fájlt, és állítsa be a [duration](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/timing/duration/) és a [trigger_delay_time](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/timing/trigger_delay_time/) értékeket másodpercben, majd konfigurálja a [repeat_count](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/timing/repeat_count/)-ot. A [accelerate](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/timing/accelerate/) és a [decelerate](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/timing/decelerate/) az időtartam töredékei; összegük legfeljebb 1 legyen.
+Nyissa meg a `rotation.pptx` fájlt, és állítsa be a [duration](https://reference.aspose.com/slides/python-net/aspose.slides.animation/timing/duration/) és a [trigger_delay_time](https://reference.aspose.com/slides/python-net/aspose.slides.animation/timing/trigger_delay_time/) értékét másodpercben, majd konfigurálja a [repeat_count](https://reference.aspose.com/slides/python-net/aspose.slides.animation/timing/repeat_count/)-ot. A [accelerate](https://reference.aspose.com/slides/python-net/aspose.slides.animation/timing/accelerate/) és a [decelerate](https://reference.aspose.com/slides/python-net/aspose.slides.animation/timing/decelerate/) a teljes időtartam hányadát adják meg; összege legfeljebb 1 legyen.
 
-A bemeneti fájl a forgatás‑példában létrehozott, ahol az első viselkedés biztosan forgatás. Ez a példa csak annak a viselkedésnek az időzítését módosítja; a 90‑°‑os szög változatlan marad. A szög és az időzítés különválasztása könnyebbé teszi a tempó finomhangolását a hatás újraépítése nélkül.
+A bemeneti fájl a forgatási példában létrehozott fájl, ahol az első viselkedés ismert, hogy forgatás. Ez a példa csak ennek a viselkedésnek az időzítését változtatja; a 90 fokos szög érintetlen marad. A szög és az időzítés szétválasztása egyszerűbbé teszi a sebesség módosítását anélkül, hogy újra fel kellene építeni az animációt.
 
 ```python
 import aspose.slides as slides
@@ -301,33 +316,33 @@ with slides.Presentation("rotation.pptx") as presentation:
     presentation.save("timing.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-A viselkedés két másodperces időtartamot, fél másodperces késleltetést és 3‑as ismétlésszámot használ. Az időtartam első és utolsó 20 %-a a gyorsulásra és lassulásra van fenntartva.
+A viselkedés két másodperces időtartamot, fél másodperces késleltetést és 3‑as ismétlésszámot használ. Az időtartam első és utolsó 20 %-a a gyorsításra és a lassításra van fenntartva.
 
-Egyéb ismétlési szabályok: [repeat_duration](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/timing/repeat_duration/), [repeat_until_end_slide](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/timing/repeat_until_end_slide/), és [repeat_until_next_click](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/timing/repeat_until_next_click/); válasszon egy szabályt, ahelyett, hogy mindet egyszerre engedélyezné. Az [auto_reverse](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/timing/auto_reverse/) a forward áthaladást követően visszafelé játssza le az animációt. A gyorsulás és lassulás folytonos változásokra vonatkozik, nem pedig diszkrét hozzárendelésekre vagy parancsokra.
+Egyéb ismétlési szabályok: [repeat_duration](https://reference.aspose.com/slides/python-net/aspose.slides.animation/timing/repeat_duration/), [repeat_until_end_slide](https://reference.aspose.com/slides/python-net/aspose.slides.animation/timing/repeat_until_end_slide/) és [repeat_until_next_click](https://reference.aspose.com/slides/python-net/aspose.slides.animation/timing/repeat_until_next_click/); válasszon egy szabályt, ahelyett, hogy mindet egyszerre engedélyezné. Az [auto_reverse](https://reference.aspose.com/slides/python-net/aspose.slides.animation/timing/auto_reverse/) a forward áthaladás után visszafelé játssza le az animációt. A gyorsítás és lassítás folytonos változásokra vonatkozik, nem pedig diszkrét hozzárendelésekre vagy parancsokra.
 
 ## **Mozgási útvonal létrehozása**
 
-Használja a [create_motion_effect](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/behaviorfactory/create_motion_effect/) metódust mozgás létrehozásához. A [from_address](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/motioneffect/from_address/), a [to](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/motioneffect/to/) és a [by](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/motioneffect/by/) százalékos koordinátákat vagy eltolásokat ír le. Szerkeszthető útvonalhoz hozza létre a [MotionPath](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/motionpath/)-t, és rendelje hozzá a [MotionEffect.path](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/motioneffect/path/)-hez. A [MotionPath](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/motionpath/) tárolja az útvonalparancsokat.
+Használja a [create_motion_effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorfactory/create_motion_effect/) metódust mozgás létrehozásához. A [from_](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioneffect/from_/), a [to](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioneffect/to/) és a [by](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioneffect/by/) százalékos koordinátákat vagy eltolásokat ír le. Szerkeszthető útvonalhoz hozzon létre egy [MotionPath](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motionpath/)-t, és rendelje hozzá a [MotionEffect.path](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioneffect/path/)-hez. A [MotionPath](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motionpath/) tárolja az útvonalkommandókat.
 
-[MotionCommandPathType](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/motioncommandpathtype/) a műveletet választja:
+A [MotionCommandPathType](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioncommandpathtype/) a műveletet választja ki:
 
 | Parancs | Pontok | Jelentés |
 | --- | --- | --- |
 | MOVE_TO | Egy | A kezdőpozíció beállítása. |
-| LINE_TO | Egy | Egyenes szakaszon mozgatás a végpontjáig. |
-| CURVE_TO | Három | Követ egy köbös görbét, amelyet két irányító pont és egy végpont határoz meg. |
+| LINE_TO | Egy | Egy egyenes szegmens mentén mozog a végpontjáig. |
+| CURVE_TO | Három | Egy köbös görbe követése két vezérlőponttal és egy végponttal. |
 | CLOSE_LOOP | Nincs | Visszatérés a kezdőpozícióba. |
 | END | Nincs | Az útvonal befejezése. |
 
-[MotionPathPointsType](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/motionpathpointstype/) leírja a pont‑szerkesztés jellemzőit, például sarkos vagy sima pontokat. Nem helyettesíti a parancs‑típust. Görbe példa esetén használjon curve ponttípust, egyenes szegmenseknél corner ponttípust.
+A [MotionPathPointsType](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motionpathpointstype/) a pontszerkesztési jellemzőket írja le, például a sarok‑ vagy sima pontokat. Nem helyettesíti a parancstípust. Az alábbi görbe példához használjon görbepont‑típust, a egyenes szegmensekhez pedig sarok‑típust.
 
-Az útvonal koordinátái a dia méreteihez vannak normalizálva: egy 0,25‑os X‑eltolás a dia szélességének egy négyedét jelenti, nem 0,25 pontot. A pozitív Y lefelé fut. Az abszolút parancsok pozíciókat adnak meg az útvonal‑koordináta‑rendszerben; a relatív parancsok az aktuális pozícióhoz képest definiálnak eltolásokat. Ez külön van az [origin](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/motioneffect/origin/)-tól, amely az útvonal referenciarendszerét választja, és a [path_edit_mode](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/motioneffect/path_edit_mode/)-tól, amely azt szabályozza, hogy az útvonal hogyan mozdul a forma mozgatásakor.
+Az útvonal koordinátái a dia méreteihez vannak normalizálva: a 0.25‑os X‑eltolás a dia szélességének egynegyedét jelenti, nem 0.25 pontot. A pozitív Y lefelé fut. Az abszolút parancsok a koordinátarendszerben adják meg a pozíciókat, a relatív parancsok a jelenlegi pozíciótól számított eltolásokat. Ez különbözik a [origin](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioneffect/origin/)-tól, amely az útvonal referenciakeretét választja, és a [path_edit_mode](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioneffect/path_edit_mode/)-tól, amely szabályozza, hogyan mozog az útvonal, ha a forma elmozdul.
 
 ### **Egyenes útvonal létrehozása**
 
-Hozzon létre egy mozgási viselkedést egy kiindulási ponttal, egy egyenes szegmenssel és egy END parancssal. A [MotionPath.add](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/motionpath/add/) a parancstípust, a pontokat, a ponttípust és egy relatív‑koordináta‑jelzőt veszi át.
+Hozzon létre egy mozgási viselkedést egy kezdőponttal, egy egyenes szegmenssel és egy befejező paranccsal. A [MotionPath.add](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motionpath/add/) a parancstípust, annak pontjait, a ponttípust és a relatív‑koordináta‑jelzőt veszi át.
 
-A kezdőparancs (0, 0)-t állít be, a vonal (0,25, 0)-ra végződik, így a út egy vízszintes eltolást kap a dia szélességének egy négyedével. Az befejező parancsnak nincs koordinátapontja. Miután az út be lett rendelve, a mozgási viselkedés hozzáadása a hatáshoz összeköti ezt az útvonalat a téglalappal.
+A kezdőparancs (0, 0)-t állít be, a vonal pedig (0.25, 0)-ban végződik, így az útvonal vízszintes eltolása a dia szélességének egynegyedét teszi ki. A befejező parancsnak nincsenek koordináta‑pontjai. Miután az útvonal hozzá van rendelve, a mozgási viselkedés hozzáadása az effektushoz összekapcsolja ezt az útvonalat a téglalappal.
 
 ```python
 import aspose.pydrawing as draw
@@ -357,13 +372,13 @@ with slides.Presentation() as presentation:
     presentation.save("motion.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-`motion.pptx` egy mozgási viselkedést és három útparancsot tartalmaz. A következő fájlszerkesztési példák ezt a felépítést használják.
+A `motion.pptx` egy mozgási viselkedést három útvonalkommandóval tartalmaz. Az alábbi fájlszerkesztési példák ezt a struktúrát használják.
 
 ### **Abszolút és relatív koordináták összehasonlítása**
 
-Ezek a két útobjektum ugyanazt az útvonalat írja le. Az abszolút parancs (0,3, 0,1)-nél ér véget; a relatív parancs (0,1, 0,1)-t ad az aktuális pozícióhoz, (0,2, 0)-hoz.
+Ezek a két útvonal‑objektum ugyanazt az útvonalat írja le. Az abszolút parancs (0.3, 0.1)-ben végződik; a relatív parancs (0.1, 0.1)-et ad a jelenlegi pozícióhoz, (0.2, 0)-hoz.
 
-Mindkét út ugyanabban a pontban kezdődik. A relatív vonal esetén adja hozzá az X‑ és Y‑eltolást az aktuális pozícióhoz a végpont meghatározásához; az abszolút vonalnál a végpontot közvetlenül olvassa. A jelző átváltása a koordináták átalakítása nélkül másik útvonalat eredményezne.
+Mindkét útvonal ugyanazon a helyen kezdődik. Relatív vonal esetén a X és Y eltolásokat hozzáadja a jelenlegi pozícióhoz, hogy megkapja a végpontot; abszolút vonal esetén a végpontot közvetlenül olvassa. A jelző megváltoztatása a koordináták átalakítása nélkül másik útvonalat hozna létre.
 
 ```python
 import aspose.pydrawing as draw
@@ -378,13 +393,20 @@ relative_path.add(slides.animation.MotionCommandPathType.MOVE_TO, [draw.PointF(0
 relative_path.add(slides.animation.MotionCommandPathType.LINE_TO, [draw.PointF(0.1, 0.1)], slides.animation.MotionPathPointsType.CORNER, True)
 ```
 
-Rendeljen bármelyik útvonalat egy mozgási viselkedéshez a prezentációban. A záró Boolean argumentum a relatív koordinátákat választja ki az adott parancshoz.
+Rendeljen az egyik útvonalat egy mozgási viselkedéshez, hogy prezentációban használja. A végső logikai argumentum a relatív koordinátákat választja az adott parancshoz.
 
-### **Vonal helyettesítése görbével**
 
-Nyissa meg a `motion.pptx` fájlt, és cserélje le a vonalparancsot egy köbös görbére. Először adja meg a két irányító pontot, majd a végpontot.
+<!-- visual-explanation:custom-animation:start -->
+[![Azonos útvonalak 0.2,0‑ból indulnak és 0.3,0.1‑nél érnek véget, akár abszolút végponttal, akár relatív 0.1,0.1 eltolással.](visual-custom-animation-2b5c03cbaedf.svg)](visual-custom-animation-2b5c03cbaedf.svg)
 
-A kezdőpozíciót az előző parancs biztosítja. Az első két pont alakítja a görbét, míg a harmadik a célpont; nem három egymást követő célpontról van szó. A parancstípus, a pont‑szerkesztési típus és a ponttömb egyszerre történő frissítése következetesé teszi a szegmenst az új geometriával.
+*Mindkét útvonalparancs a (0.3, 0.1)-nél ér véget. Az abszolút parancs ezt a végpontot adja meg; a relatív parancs a (0.1, 0.1) eltolást adja a jelenlegi (0.2, 0) pozícióhoz. A diagramok az útvonalkoordináta‑aritmetikát mutatják, nem a dia pixeljeinek mérését.*
+<!-- visual-explanation:custom-animation:end -->
+
+### **Vonal cseréje görbére**
+
+Nyissa meg a `motion.pptx` fájlt, és cserélje le a vonalparancsot egy köbös görbére. Először adja meg a két vezérlőpontot, majd a végpontot.
+
+A kezdőpozíciót a megelőző parancs adja. Az első két pont formálja a görbét, a harmadik pedig a célpont; nem három egymást követő célpontról van szó. A parancstípus, a pontszerkesztési típus és a ponttömb egyidejű frissítése biztosítja, hogy a szegmens összhangban legyen az új geometriával.
 
 ```python
 import aspose.pydrawing as draw
@@ -402,17 +424,17 @@ with slides.Presentation("motion.pptx") as presentation:
     presentation.save("curve.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-A `curve.pptx` útvonalában még mindig három parancs van; a középső parancs most egy görbét definiál.
+A `curve.pptx` útvonalban továbbra is három parancs van; a középső parancs most egy görbét definiál.
 
-## **Mentett útvonal ellenőrzése és szerkesztése**
+## **Mentett útvonal vizsgálata és szerkesztése**
 
-Minden [MotionCmdPath](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/motioncmdpath/) a [points](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/motioncmdpath/points/), a [command_type](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/motioncmdpath/command_type/), a [points_type](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/motioncmdpath/points_type/) és az [is_relative](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/motioncmdpath/is_relative/) attribútumokat teszi elérhetővé. Az alábbi példák a `motion.pptx` háromparancsos útvonalát használják. Tetszőleges bemenet esetén helyezze a kívánt hatást, és ellenőrizze a parancstípusokat és a pontszámokat, mielőtt index alapján szerkesztené.
+Minden [MotionCmdPath](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioncmdpath/) a [points](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioncmdpath/points/), a [command_type](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioncmdpath/command_type/), a [points_type](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioncmdpath/points_type/) és az [is_relative](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioncmdpath/is_relative/) tulajdonságokat teszi elérhetővé. Az alábbi példák a `motion.pptx` ismert háromparancsos útvonalát használják. Általános bemenet esetén előbb keresse meg a kívánt hatást, és ellenőrizze a parancstípusokat és a pontszámokat, mielőtt index alapján szerkesztené.
 
 ### **Parancsok és koordináták olvasása**
 
-Olvassa be az útvonalat módosítás nélkül. A END és a CLOSE_LOOP parancsok nem igényelnek pontokat, ezért engedélyezzen egy `None` ponttömböt.
+Olvassa be az útvonalat anélkül, hogy módosítaná. Az end és a close-loop parancsok nem igényelnek pontokat, ezért engedélyezze a `None` ponttömböt.
 
-A kimenet minden parancshoz párosítja a relatív‑koordináta‑jelzőt, mielőtt a pontjait felsoroznátja. Ez lehetővé teszi, hogy a módosítás előtt megkülönböztesse a végpontot az eltolástól. A görbe három pontot sorol fel, míg a jelen fájlban a egyenes vonal csak egy pontot tartalmaz.
+A kimenet minden parancshoz kiírja a relatív‑koordináta‑jelzőt, majd felsorolja a pontjait. Ez lehetővé teszi, hogy a módosítás előtt megkülönböztesse a végpontot az eltolástól. A görbe három pontot listázna, míg a jelenlegi egyenes szegmens csak egy pontot.
 
 ```python
 import aspose.slides as slides
@@ -428,13 +450,13 @@ with slides.Presentation("motion.pptx") as presentation:
                 print(f"X={point.x}, Y={point.y}")
 ```
 
-A felsorolás egy kezdőpontot, egy abszolút vonalat (0,25, 0) végződéssel és egy END parancsot tartalmaz.
+A felsorolás egy kezdőpontot, egy abszolút vonalat (0.25, 0) végponttal és egy end parancsot tartalmaz.
 
 ### **Végpont módosítása**
 
-Nyissa meg a `motion.pptx` fájlt, és cserélje le a vonal ponttömbjét a végpont áthelyezéséhez.
+Nyissa meg a `motion.pptx` fájlt, és cserélje le a vonal ponttömbjét, hogy megváltoztassa a végpontját.
 
-A bemeneti fájlban az index 0 a kezdőparancs, az index 1 a vonal. A vonal egyetlen pontjának cseréje a célpontot változtatja meg, anélkül, hogy a parancstípust, az időzítést vagy a gyűjteményben betöltött pozíciót módosítaná. Mivel a parancs abszolút koordinátákat használ, az új pár egy pozíciót jelöl, nem egy hozzáadott eltolást.
+A bemeneti fájlban a 0‑s index a kezdőparancs, az 1‑es index a vonal. A vonal egyetlen pontjának cseréje a célpontot módosítja, anélkül, hogy a parancstípust, az időzítést vagy a gyűjteményben betöltött helyét változtatná. Mivel a parancs abszolút koordinátákat használ, az új pár egy pozíciót ad meg, nem egy hozzáadott eltolást.
 
 ```python
 import aspose.pydrawing as draw
@@ -449,13 +471,13 @@ with slides.Presentation("motion.pptx") as presentation:
     presentation.save("motion-endpoint.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-A `motion-endpoint.pptx` fájlban a vonal (0,4, 0,1)-nél ér véget; az eredeti fájl változatlan.
+A `motion-endpoint.pptx` fájlban a vonal (0.4, 0.1)-ben végződik; az eredeti fájl változatlan maradt.
 
 ### **Szegmens cseréje**
 
-Használja a [insert](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/motionpath/insert/) és a [remove_at](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/motionpath/remove_at/) metódusokat a `motion.pptx` vonalának helyettesítéséhez. Beszúráskor a régi vonal az index 2‑re tolódik.
+Használja a [insert](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motionpath/insert/) és a [remove_at](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motionpath/remove_at/) metódusokat a `motion.pptx` vonalának cseréjéhez. Az insert eltolja a régi vonalat a 2‑es indexre.
 
-Ez azt mutatja, hogyan cserélhetünk egy parancsobjektumot a meglévő koordináták szerkesztése helyett. Beszúrás után a gyűjtemény ideiglenesen a kezdőparancsot, az új vonalat, a régi vonalat és az END parancsot tartalmazza. A 2‑es index eltávolítása eldobja a régi vonalat, és a új útvonal marad a helyén.
+Ez azt mutatja be, hogy egy parancsobjektumot cserélünk, a meglévő koordináták szerkesztése helyett. Az insertion után a gyűjtemény ideiglenesen a kezdőparancsot, az új vonalat, a régi vonalat és az end parancsot tartalmazza. A 2‑es index eltávolítása a régi vonalat eldobja, és az új útvonal marad.
 
 ```python
 import aspose.pydrawing as draw
@@ -472,13 +494,13 @@ with slides.Presentation("motion.pptx") as presentation:
     presentation.save("motion-edited.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-A mentett útvonal továbbra is három parancsot tartalmaz, a új vonal (0,2, 0,1)-nél ér véget, az END parancs az utolsó.
+A mentett útvonal továbbra is három parancsot tartalmaz, az új vonal (0.2, 0.1)-ben végződik, az end parancs marad utolsó.
 
 ## **Meglévő viselkedés módosítása és ellenőrzése**
 
-Amikor a viselkedés indexe ismeretlen, válassza ki típus szerint. Ez a példában megnyitja a `rotation.pptx` fájlt, megtalálja a [RotationEffect](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/rotationeffect/)-et, megváltoztatja a szöget, majd újra megnyitás után ellenőrzi a mentett értéket.
+Ha a viselkedés indexe ismeretlen, válassza ki típusa szerint. Ez a példa megnyitja a `rotation.pptx` fájlt, megtalálja a [RotationEffect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/rotationeffect/)-et, módosítja a szöget, és a megnyitás után ellenőrzi a mentett értéket.
 
-A típusellenőrzés lehetővé teszi, hogy a ciklus átugorja a nem forgatás típusú viselkedéseket. A második betöltés a mentett fájlt egy külön prezentációobjektumba olvassa be, így az összehasonlítás a perszisztált adatokat vizsgálja, nem a memóriában még élő értéket. Ez a példa továbbra is azt feltételezi, hogy a ismert hatás az első a fő sorozatban; típus szerinti kiválasztás nem feltétlenül helyezi el a helyes hatást egy tetszőleges prezentációban.
+A típusellenőrzés lehetővé teszi, hogy a ciklus kihagyja a nem forgatás típusú viselkedéseket. A második betöltés a mentett fájlt egy külön prezentációobjektumba olvassa be, így a összehasonlítás a perzisztált adatot ellenőrzi, nem a már memóriában lévő értéket. Ez a példa továbbra is azt feltételezi, hogy a known hatás az első a fő sorozatban; típus szerinti kiválasztás nem biztos, hogy megtalálja a megfelelő hatást egy tetszőleges prezentációban.
 
 ```python
 import aspose.slides as slides
@@ -500,41 +522,41 @@ with slides.Presentation("rotation-edited.pptx") as reopened:
             print(f"Rotation preserved: {abs(behavior.by - 180) < 0.001}")
 ```
 
-A kimenet `Rotation preserved: True`. Alkalmazza ugyanazt a típus‑ellenőrző mintát más viselkedésekre is. A teljes megőrzés ellenőrzéséhez hasonlítsa össze a célt alakzatot, a hatást, a viselkedéstípusokat és sorrendet, az időzítést, valamint az útparancsokat. Használjon numerikus toleranciát a lebegőpontos értékekhez. Ismeretlen animációs elrendezésű bemutató esetén tekintse meg a [Read Shape Animations](/slides/hu/python-net/shape-animation/#read-shape-animations) oldalt a fő és interaktív sorozatok bejárásához.
+A kimenet: `Rotation preserved: True`. Alkalmazza ugyanezt a típusellenőrző mintát más viselkedésekre is. Teljes megőrzés ellenőrzéséhez hasonlítsa össze a célalakzatot, az effektust, a viselkedéstípusokat és sorrendet, az időzítést, valamint az útvonalparancsokat. Lebegőpontos értékekhez használjon numerikus toleranciát. Ismeretlen animációs elrendezésű prezentáció esetén lásd a [Read Shape Animations](/slides/hu/python-net/shape-animation/#read-shape-animations) szakaszt a fő és interaktív sorozatok bejárásához.
 
-## **Viselkedés sorrendje, előbeállítások és lejátszás**
+## **Viselkedési sorrend, presetek és lejátszás**
 
-A [BehaviorCollection](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/behaviorcollection/) sorrendje a hatás műveleteinek tárolt sorrendje. Nem egy lejátszási lista, ahol minden viselkedés automatikusan a megelőzőre vár. Az időzítés és a körülvevő hatás határozza meg a menetrendet. A viselkedések átfedhetnek, és egyazon tulajdonságon végzett műveletek kölcsönhatásba léphetnek az [additive](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/behavior/additive/) és [accumulate](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/behavior/accumulate/) segítségével. Ne használja a gyűjtemény újrarendezését egy “mozgatás, majd forgatás” ütemezéshez; használjon explicit időzítést vagy külön hatásokat, ahogyan a [Alakzat animáció](/slides/hu/python-net/shape-animation/) leírja.
+A [BehaviorCollection](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorcollection/) sorrendje a hatás műveleteinek tárolt sorrendje. Nem egy lejátszási lista, amelyben minden viselkedés automatikusan megvárja az előzőt. Az időzítés és a körülvevő effektus határozza meg a ütemezést. A viselkedések átfedhetnek, és ugyanazon tulajdonságra vonatkozó műveletek kölcsönhatásba léphetnek az [additive](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behavior/additive/) és [accumulate](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behavior/accumulate/) módon. Ne használja a gyűjtemény újrarendezését kizárólag a „mozgas, majd forgatas” ütemezésére; használjon explicit időzítést vagy külön effektusokat, ahogy a [Shape Animation](/slides/hu/python-net/shape-animation/) leírásában szerepel.
 
-A hatás [type](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/effect/type/) és [subtype](https://reference.aspose.com/slides/hu/python-net/aspose.slides.animation/effect/subtype/) az előbeállítást írja le. Ezek nem adnak teljes leírást egy szerkesztett viselkedésfáról. Válassza ki a presetet és az al‑típust a viselkedések testreszabása előtt: a preset megváltoztatása újraépítheti a gyűjteményt és eldobhatja az egyedi műveleteket. Például egy testreszabott Spin hatás Fade‑re változtatása helyettesítheti a forgatási viselkedést set és filter viselkedésekkel. A preset vagy al‑típus megváltoztatása után ellenőrizze újra a gyűjteményt. A preset viselkedések törlése eltávolíthatja a láthatóság vagy inicializálás műveleteket, amelyekre a presetnek szüksége van. A példák szándékosan látható alakzatokat használnak, és a viselkedéseket helyettesítik; nem rekonstruálják minden preset megvalósítását.
+Az effektus [type](https://reference.aspose.com/slides/python-net/aspose.slides.animation/effect/type/) és [subtype](https://reference.aspose.com/slides/python-net/aspose.slides.animation/effect/subtype/) leírja a presetet. Ezek nem adják meg egy szerkesztett viselkedési fa teljes leírását. Válassza ki a presetet és al‑típust, mielőtt testreszabná a viselkedéseket: a preset módosítása újraépítheti a gyűjteményt, és eldobhatja az egyéni műveleteket. Például egy testreszabott Spin hatás Fade‑re változtatása helyettesítheti a forgatási viselkedést set‑ és filter‑viselkedésekkel. A preset vagy al‑típus módosítása után ellenőrizze újra a gyűjteményt. A preset viselkedéseinek törlése eltávolíthatja olyan láthatósági vagy inicializációs műveleteket, amelyekre a presetnek szüksége van. A példák szándékosan látható alakzatokat használnak, és a viselkedéseket lecserélik; nem építik újra minden preset implementációját.
 
 ## **Formátum kompatibilitás**
 
-Egy megőrzött viselkedésfa nem garantálja az azonos lejátszást minden megjelenítőben vagy export‑renderelőben. A mentett adatokat és a renderelt kimenetet külön ellenőrizze.
+A megőrzött viselkedési fa önmagában nem garantálja a pontos lejátszást minden néző vagy exportálási renderelő esetén. Ellenőrizze a mentett adatokat és a renderelt kimenetet külön‑külön.
 
 | Formátum vagy kimenet | Mit kell ellenőrizni |
 | --- | --- |
-| PPTX | Használja elsődleges formátumként a példákhoz. Nyissa újra, hogy ellenőrizze a szerkeszthető viselkedésfát, majd tesztelje a lejátszást a kívánt PowerPoint verzióval. |
-| PPT | A régi bináris reprezentáció eltérhet a PPTX‑től. Végezzen külön mentés‑újra‑megnyitás ciklust és lejátszási tesztet; ne vonjon le következtetéseket minden egyedi kombináció támogatottságáról a sikeres PPTX‑kimenetből. |
-| PDF, PNG, JPEG és egyéb statikus diaképek | Statikus dia reprezentációt tartalmaznak, nem lejátszható animációs idővonalat vagy garantált véganimációs képkockát. |
-| [HTML5](/slides/hu/python-net/export-to-html5/) | Képes lejátszani a támogatott animációkat, ha az export beállításokban engedélyezve van a shape animation. Tesztelje az egyedi kombinációkat a böngészőben. |
-| [Animated GIF](/slides/hu/python-net/convert-powerpoint-to-animated-gif/) | Renderelt képkockákat tárol, nem szerkeszthető viselkedéseket vagy kattintás‑indított interakciót. Ellenőrizze a tényleges renderelt mozgást. |
-| [Video](/slides/hu/python-net/convert-powerpoint-to-video/) | Rendereli az animációs képkockákat és videóvá kódolja őket. A támogatás korlátozott a renderelő [supported animations and effects](/slides/hu/python-net/convert-powerpoint-to-video/#supported-animations-and-effects) listájára; a parancsok és interaktív események nem válnak szerkeszthető idővonalra. |
+| PPTX | Használja elsődleges formátumként a példákhoz. Nyissa meg újból, hogy ellenőrizze a szerkeszthető viselkedési fát, majd tesztelje a lejátszást a kívánt PowerPoint‑verzióban. |
+| PPT | A régi bináris reprezentáció eltérhet a PPTX‑től. Végezzen külön mentés‑újra‑nyitás ciklust és lejátszási tesztet; ne következtessen minden egyéni kombináció támogatottságára a sikeres PPTX‑kimenet alapján. |
+| PDF, PNG, JPEG és egyéb statikus dia‑képek | Statikus dia‑ábrázolást tartalmaznak, nem lejátszható viselkedési idővonalat vagy garantált végső animációs képkockát. |
+| [HTML5](/slides/hu/python-net/export-to-html5/) | Képes lejátszani a támogatott animációkat, ha a forma‑animáció engedélyezve van az exportálási beállításokban. Tesztelje az egyéni kombinációkat a böngészőben. |
+| [Animated GIF](/slides/hu/python-net/convert-powerpoint-to-animated-gif/) | Renderelt képkockákat tárol, nem szerkeszthető viselkedéseket vagy kattintás‑indította interakciókat. Ellenőrizze a ténylegesen renderelt mozgást. |
+| [Video](/slides/hu/python-net/convert-powerpoint-to-video/) | Rendereli az animációs képkockákat és videóvá kódolja őket. A támogatás a renderelő [supported animations and effects](/slides/hu/python-net/convert-powerpoint-to-video/#supported-animations-and-effects) listájára korlátozódik; parancsok és interaktív események nem válnak szerkeszthető idővonallá. |
 
 ## **GYIK**
 
-**Miért tartalmaz az effektusom viselkedéseket, mielőtt hozzáadnék bármilyet?**
+**Miért tartalmaz a hatás viselkedéseket, mielőtt hozzáadnék valamit?**
 
-Az előre definiált hatás létrehozása a mögöttes műveleteket is generálhatja. Ellenőrizze ezeket, mielőtt eldöntené, hogy kibővíti a presetet vagy helyettesíti a viselkedéseket.
+Előre definiált hatás létrehozása során létrejöhetnek a mögöttes műveletek. Vizsgálja meg őket, mielőtt eldöntené, hogy kiterjeszti‑e a presetet vagy lecseréli‑e a viselkedéseket.
 
-**A viselkedés elejére helyezése azt eredményezi, hogy először játszódik le?**
+**Ha egy viselkedést a lista elejére helyezek, először lejátszódik?**
 
-Nem feltétlenül. A gyűjtemény sorrendje nem helyettesíti az időzítést. Ellenőrizze a késleltetéseket, az időtartamokat és az ugyanazon tulajdonságon végzett műveletek közötti kölcsönhatásokat.
+Nem feltétlenül. A gyűjtemény sorrendje nem helyettesíti az időzítést. Ellenőrizze a késleltetéseket, időtartamokat és a ugyanazon tulajdonságon végzett műveletek kölcsönhatásait.
 
-**Miért nem tartalmaz pontokat egy END parancs?**
+**Miért nincs pontok a end‑parancsnál?**
 
-Az END a útvonal végét jelöli, és nem igényel koordinátákat. Ellenőrizze, hogy `None` ponttömb van‑e, amikor egy fájlból beolvasott útvonalat vizsgál.
+Ez az útvonal végét jelöli, és nem igényel koordinátákat. Ellenőrizze, hogy a fájlból beolvasott útvonal ponttömbje `None`‑e. 
 
-**Elégséges egy sikeres round‑trip a lejátszás megerősítéséhez?**
+**Elég egy sikeres körútfeldolgozás a lejátszás megerősítéséhez?**
 
-Nem. Az újra‑megnyitás csak a vizsgált tulajdonságok megmaradását igazolja. Tesztelje a diavetítő‑lejátszót vagy az animált exportot külön, hogy megerősítse a vizuális viselkedést.
+Nem. A megnyitás csak a ellenőrzött tulajdonságok megmaradását igazolja. A diavetítő‑lejátszót vagy az animált exportot külön kell tesztelni, hogy megbizonyosodjon a vizuális viselkedésről.

@@ -1,46 +1,46 @@
 ---
-title: Python के माध्यम से Java में कस्टम एनीमेशन बिहेवियर्स बनाएं और संशोधित करें
+title: Python के माध्यम से Java में कस्टम एनीमेशन व्यवहार बनाएं और संशोधित करें
 linktitle: कस्टम एनीमेशन
 type: docs
 weight: 151
 url: /hi/python-java/custom-animation/
 keywords:
 - कस्टम एनीमेशन
-- एनीमेशन बिहेवियर
-- मोशन पाथ
+- एनीमेशन व्यवहार
+- गति पथ
 - PowerPoint
-- प्रेजेंटेशन
+- प्रस्तुति
 - Python
 - Java
 - Aspose.Slides
-description: "PowerPoint प्रेज़ेंटेशन में Aspose.Slides for Python via Java का उपयोग करके कस्टम एनीमेशन बिहेवियर्स और संपादन योग्य मोशन पाथ बनाएं, निरीक्षण करें और संशोधित करें।"
+description: "Aspose.Slides for Python via Java के साथ PowerPoint प्रस्तुतियों में कस्टम एनीमेशन व्यवहार और संपादनीय गति पथ बनाएं, निरीक्षण करें और संशोधित करें।"
 ---
 ## **अवलोकन**
 
-कस्टम एनीमेशन बिहेवियर्स आपको एनीमेशन इफ़ेक्ट के भीतर व्यक्तिगत ऑपरेशन्स को नियंत्रित करने की सुविधा देते हैं, जैसे रंग बदलना, आकार को घुमाना, या संपादन योग्य मोशन पाथ का अनुसरण करना। यह गाइड दिखाता है कि कैसे बिहेवियर्स बनाएँ और संयोजित करें, उनका टाइमिंग कॉन्फ़िगर करें, मौजूदा एनीमेशन्स का निरीक्षण और संशोधन करें, और यह सत्यापित करें कि उनके गुण सहेजने और प्रेज़ेंटेशन को फिर से खोलने पर भी बना रहें।
+कस्टम एनीमेशन व्यवहार आपको एनीमेशन प्रभाव के भीतर व्यक्तिगत संचालन को नियंत्रित करने की अनुमति देते हैं, जैसे रंग बदलना, आकृति को घुमाना, या संपादनीय मोशन पाथ का पालन करना। यह गाइड दिखाता है कि व्यवहार कैसे बनाएं और मिलाएँ, उनका टाइमिंग कैसे कॉन्फ़िगर करें, मौजूदा एनीमेशन को कैसे निरीक्षण और संशोधित करें, और यह सत्यापित करें कि उनके गुण सहेजने और प्रस्तुति को फिर से खोलने के बाद भी बने रहें।
 
-परिभाषित इफ़ेक्ट्स और क्लिक ट्रिगर्स के लिए देखें [शेप एनीमेशन](/slides/hi/python-java/shape-animation/)।
+प्री-डिफ़ाइंड प्रभाव और क्लिक ट्रिगर के लिए देखें [Shape Animation](/slides/hi/python-java/shape-animation/)।
 
-## **एनीमेशन मॉडल को समझें**
+## **एनिमेशन मॉडल को समझें**
 
-एनीमेशन का क्रम **Timeline → Sequence → Effect → Behaviors** है:
+एक एनीमेशन इस क्रम में व्यवस्थित होता है **Timeline → Sequence → Effect → Behaviors**:
 
-- [getTimeline](https://reference.aspose.com/slides/hi/python-java/aspose.slides/baseslide/#getTimeline) मेथड स्लाइड टाइमलाइन लौटाता है, जिसमें मुख्य सीक्वेंस और इंटरैक्टिव सीक्वेंस होते हैं।
-- एक [Sequence](https://reference.aspose.com/slides/hi/python-java/aspose.slides/sequence/) में इफ़ेक्ट्स होते हैं, जो विभिन्न शैप्स को लक्ष्य बना सकते हैं।
-- एक [Effect](https://reference.aspose.com/slides/hi/python-java/aspose.slides/effect/) लक्ष्य शैप, प्रीसेट, सबटाइप और इफ़ेक्ट टाइमिंग को पहचानता है।
-- [Effect.getBehaviors](https://reference.aspose.com/slides/hi/python-java/aspose.slides/effect/#getBehaviors) द्वारा लौटाई गई कलेक्शन उन ऑपरेशन्स को समाहित करती है जो इफ़ेक्ट को लागू करती हैं: रंग बदलना, मूव करना, घुमाना, प्रॉपर्टी सेट करना, आदि।
+- The [getTimeline](https://reference.aspose.com/slides/python-java/aspose.slides/baseslide/#getTimeline) method returns the slide timeline, which contains its main sequence and interactive sequences.
+- A [Sequence](https://reference.aspose.com/slides/python-java/aspose.slides/sequence/) contains effects, potentially targeting different shapes.
+- An [Effect](https://reference.aspose.com/slides/python-java/aspose.slides/effect/) identifies a target shape, preset, subtype, and effect timing.
+- The collection returned by [Effect.getBehaviors](https://reference.aspose.com/slides/python-java/aspose.slides/effect/#getBehaviors) contains the operations that implement the effect: changing color, moving, rotating, setting a property, and so on.
 
-## **व्यक्तिगत बिहेवियर्स बनाएं**
+## **व्यक्तिगत व्यवहार बनाएं**
 
-[Sequence.addEffect](https://reference.aspose.com/slides/hi/python-java/aspose.slides/sequence/#addEffect) को कॉल करके इफ़ेक्ट बनाएं और [getBehaviors](https://reference.aspose.com/slides/hi/python-java/aspose.slides/effect/#getBehaviors) कलेक्शन तक पहुँचें। प्रीसेट इस कलेक्शन को स्वचालित रूप से भर सकता है। प्रीसेट का विस्तार करते समय उसके ऑपरेशन्स रखें, या जानबूझकर उन्हें बदलते समय [clear](https://reference.aspose.com/slides/hi/python-java/aspose.slides/behaviorcollection/#clear) का उपयोग करें।
+Call [Sequence.addEffect](https://reference.aspose.com/slides/python-java/aspose.slides/sequence/#addEffect) to create an effect and access the [getBehaviors](https://reference.aspose.com/slides/python-java/aspose.slides/effect/#getBehaviors) collection. A preset can populate this collection automatically. Keep its operations when extending the preset, or use [clear](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorcollection/#clear) when deliberately replacing them.
 
-[BehaviorFactory](https://reference.aspose.com/slides/hi/python-java/aspose.slides/behaviorfactory/) नीचे दर्शाए गए आठ बिहेवियर प्रकार बनाता है। मोशन को [बिल्ड ए मोशन पाथ](#build-a-motion-path) में कवर किया गया है। प्रत्येक स्निपेट अपनी इम्पोर्ट्स को शामिल करता है और आवश्यकता होने पर JVM को शुरू करता है। जहाँ API को आवश्यकता होती है, Java पॉइंट ऑब्जेक्ट्स और एरेज़ JPype के माध्यम से बनाए जाते हैं। बाद के एडिटिंग उदाहरण बताते हैं कि कौन सी आउटपुट फ़ाइल उपयोग की गई है।
+[BehaviorFactory](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/) creates the eight behavior types illustrated below. Motion is covered in [Build a Motion Path](#build-a-motion-path). Each snippet includes its imports and starts the JVM if necessary. Java point objects and arrays are created through JPype where the API requires them. Later editing examples state which output file they use.
 
-### **घूर्णन**
+### **Rotation**
 
-[createRotationEffect](https://reference.aspose.com/slides/hi/python-java/aspose.slides/behaviorfactory/#createRotationEffect) का उपयोग करके घूर्णन इफ़ेक्ट बनाएं। [getBy](https://reference.aspose.com/slides/hi/python-java/aspose.slides/rotationeffect/#getBy) डिग्री में रिलेटिव एंगल निर्धारित करता है; [getFrom](https://reference.aspose.com/slides/hi/python-java/aspose.slides/rotationeffect/#getFrom) और [getTo](https://reference.aspose.com/slides/hi/python-java/aspose.slides/rotationeffect/#getTo) एंडपॉइंट्स को निर्दिष्ट करते हैं।
+Use [createRotationEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createRotationEffect) to create a rotation. [getBy](https://reference.aspose.com/slides/python-java/aspose.slides/rotationeffect/#getBy) specifies a relative angle in degrees; [getFrom](https://reference.aspose.com/slides/python-java/aspose.slides/rotationeffect/#getFrom) and [getTo](https://reference.aspose.com/slides/python-java/aspose.slides/rotationeffect/#getTo) specify endpoints.
 
-उदाहरण एक Spin इफ़ेक्ट से शुरू करता है, उसके प्रीसेट ऑपरेशन्स को एक घूर्णन बिहेवियर से बदलता है, और उस ऑपरेशन को दो‑सेकंड की अवधि देता है। 90 डिग्री का रिलेटिव एंगल शैप की प्रारंभिक ओरिएंटेशन से चौथाई घुमाव दर्शाता है, इसलिए स्पष्ट प्रारंभिक एंगल की आवश्यकता नहीं है।
+The example starts with a Spin effect, replaces its preset operations with one rotation behavior, and gives that operation a two-second duration. A relative angle of 90 degrees expresses a quarter-turn from the shape's starting orientation, so no explicit starting angle is needed.
 
 ```python
 import jpype
@@ -72,13 +72,13 @@ finally:
     presentation.dispose()
 ```
 
-`rotation.pptx` में एक शैप और एक घूर्णन बिहेवियर है। नीचे दी गई कलेक्शन, टाइमिंग, और घूर्णन‑एडिटिंग उदाहरण इस फ़ाइल का उपयोग करते हैं।
+`rotation.pptx` contains one shape and one rotation behavior. The collection, timing, and rotation-editing examples below use this file.
 
-### **स्केल**
+### **Scale**
 
-[X/Y प्रतिशत] के साथ [createScaleEffect](https://reference.aspose.com/slides/hi/python-java/aspose.slides/behaviorfactory/#createScaleEffect) का उपयोग करें: [getFrom](https://reference.aspose.com/slides/hi/python-java/aspose.slides/scaleeffect/#getFrom) और [getTo](https://reference.aspose.com/slides/hi/python-java/aspose.slides/scaleeffect/#getTo) प्रारंभिक और अंतिम आकार का वर्णन करते हैं, जबकि [getBy](https://reference.aspose.com/slides/hi/python-java/aspose.slides/scaleeffect/#getBy) रिलेटिव परिवर्तन बताता है। यहाँ, 100 का अर्थ मूल आकार है।
+Use [createScaleEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createScaleEffect) with X/Y percentages: [getFrom](https://reference.aspose.com/slides/python-java/aspose.slides/scaleeffect/#getFrom) and [getTo](https://reference.aspose.com/slides/python-java/aspose.slides/scaleeffect/#getTo) describe the starting and ending size, while [getBy](https://reference.aspose.com/slides/python-java/aspose.slides/scaleeffect/#getBy) describes a relative change. Here, 100 means the original size.
 
-उदाहरण दोनों आयामों को 100 % से 125 % तक दो सेकंड में बढ़ाता है। समान क्षैतिज और लंबवत प्रतिशत रखने से शैप के अनुपात बरकरार रहते हैं; अलग-अलग प्रतिशत एक आयाम को अधिक स्टेच करेंगे।
+The example grows both dimensions from 100% to 125% over two seconds. Using equal horizontal and vertical percentages keeps the shape's proportions; different percentages would stretch one dimension more than the other.
 
 ```python
 import jpype
@@ -113,11 +113,11 @@ finally:
     presentation.dispose()
 ```
 
-### **रंग**
+### **Color**
 
-[createColorEffect](https://reference.aspose.com/slides/hi/python-java/aspose.slides/behaviorfactory/#createColorEffect) का उपयोग करके फ़िल को नीले से नारंगी में बदलें। [getFrom](https://reference.aspose.com/slides/hi/python-java/aspose.slides/coloreffect/#getFrom) और [getTo](https://reference.aspose.com/slides/hi/python-java/aspose.slides/coloreffect/#getTo) रंग हैं; [getBy](https://reference.aspose.com/slides/hi/python-java/aspose.slides/coloreffect/#getBy) रंग का ऑफ़सेट है। [Behavior.getProperties](https://reference.aspose.com/slides/hi/python-java/aspose.slides/behavior/#getProperties) एनिमेट किए जा रहे एट्रिब्यूट को पहचानता है।
+Choose how PowerPoint interpolates between the [getFrom](https://reference.aspose.com/slides/python-java/aspose.slides/coloreffect/#getFrom) and [getTo](https://reference.aspose.com/slides/python-java/aspose.slides/coloreffect/#getTo) fill colors with [ColorEffect.setColorSpace](https://reference.aspose.com/slides/python-java/aspose.slides/coloreffect/#setColorSpace). [ColorSpace.RGB](https://reference.aspose.com/slides/python-java/aspose.slides/colorspace/#RGB) interpolates the red, green, and blue channels. HSL uses hue, saturation, and lightness. For HSL, [ColorEffect.setDirection](https://reference.aspose.com/slides/python-java/aspose.slides/coloreffect/#setDirection) selects the [clockwise or counterclockwise](https://reference.aspose.com/slides/python-java/aspose.slides/colordirection/) path around the hue wheel. Both directions play from the starting color to the ending color while the shape stays in place.
 
-शैप का सॉलिड फ़िल नीला है, जो एनीमेशन की प्रारंभिक रंग से मेल खाता है। फ़िल‑कलर एट्रिब्यूट चुनने से बिहेवियर को पता चलता है कि शैप के किस भाग को बदलना है; केवल रंग एंडपॉइंट्स इस एट्रिब्यूट को नहीं दर्शाते। सहेजा गया इफ़ेक्ट दो‑सेकंड की ट्रांज़िशन को नारंगी में दर्शाता है।
+The example uses [createColorEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createColorEffect) to animate the fill of three rectangles from red to blue. All three start together and run for six seconds.
 
 ```python
 import jpype
@@ -126,7 +126,7 @@ import asposeslides
 if not jpype.isJVMStarted():
     jpype.startJVM()
 
-from asposeslides.api import BehaviorFactory, BehaviorProperty, EffectSubtype, EffectTriggerType, EffectType, FillType, Presentation, SaveFormat, ShapeType
+from asposeslides.api import BehaviorFactory, BehaviorProperty, ColorDirection, ColorSpace, EffectSubtype, EffectTriggerType, EffectType, FillType, Presentation, SaveFormat, ShapeType
 
 Color = jpype.JClass("java.awt.Color")
 
@@ -134,32 +134,47 @@ presentation = Presentation()
 try:
     slide = presentation.getSlides().get_Item(0)
 
-    shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, 100, 100, 160, 80)
-    shape.getFillFormat().setFillType(FillType.Solid)
-    shape.getFillFormat().getSolidFillColor().setColor(Color.BLUE)
-
-    effect = slide.getTimeline().getMainSequence().addEffect(shape, EffectType.ChangeFillColor, EffectSubtype.None_, EffectTriggerType.OnClick)
-    effect.getBehaviors().clear()
-
     factory = BehaviorFactory()
-    color = factory.createColorEffect()
-    color.getProperties().add(BehaviorProperty.getFillColor().getValue())
-    color.getFrom().setColor(Color.BLUE)
-    color.getTo().setColor(Color(255, 165, 0))
-    color.getTiming().setDuration(2)
 
-    effect.getBehaviors().add(color)
+    labels = ("RGB", "HSL clockwise", "HSL counterclockwise")
+    spaces = (ColorSpace.RGB, ColorSpace.HSL, ColorSpace.HSL)
+    directions = (ColorDirection.Clockwise, ColorDirection.Clockwise, ColorDirection.CounterClockwise)
 
-    presentation.save("color.pptx", SaveFormat.Pptx)
+    x = 30
+    for label, space, direction in zip(labels, spaces, directions):
+        shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, x, 190, 210, 120)
+        shape.addTextFrame(label)
+        shape.getFillFormat().setFillType(FillType.Solid)
+        shape.getFillFormat().getSolidFillColor().setColor(Color.RED)
+
+        effect = slide.getTimeline().getMainSequence().addEffect(shape, EffectType.ChangeFillColor, EffectSubtype.None_, EffectTriggerType.WithPrevious)
+        effect.getBehaviors().clear()
+
+        color = factory.createColorEffect()
+        color.getProperties().add(BehaviorProperty.getFillColor().getValue())
+        color.getFrom().setColor(Color.RED)
+        color.getTo().setColor(Color.BLUE)
+        color.setColorSpace(space)
+        color.setDirection(direction)
+        color.getTiming().setDuration(6)
+        effect.getBehaviors().add(color)
+
+        x += 225
+
+    presentation.save("color-spaces.pptx", SaveFormat.Pptx)
 finally:
     presentation.dispose()
 ```
 
-### **फ़िल्टर**
+Open `color-spaces.pptx` in PowerPoint and press **F5** to start the slide show. Watch the fills halfway through the transition. The RGB rectangle passes through dark purple, the clockwise HSL rectangle through green, and the counterclockwise HSL rectangle through bright magenta.
 
-[createFilterEffect](https://reference.aspose.com/slides/hi/python-java/aspose.slides/behaviorfactory/#createFilterEffect) का उपयोग करके एक वाइप चुनें। [getType](https://reference.aspose.com/slides/hi/python-java/aspose.slides/filtereffect/#getType), [getSubtype](https://reference.aspose.com/slides/hi/python-java/aspose.slides/filtereffect/#getSubtype), और [getReveal](https://reference.aspose.com/slides/hi/python-java/aspose.slides/filtereffect/#getReveal) क्रमशः फ़िल्टर, दिशा, और शैप को दिखाना या छिपाना निर्धारित करते हैं।
+![Three rectangles changing from red to blue in PowerPoint through dark purple, green, and magenta respectively.](color-spaces.gif)
 
-यह उदाहरण दो‑सेकंड की वाइप को कॉन्फ़िगर करता है जो दाएँ‑दिशा सबटाइप का उपयोग करके शैप को प्रकट करती है। फ़िल्टर सेटिंग्स इफ़ेक्ट के भीतर बिहेवियर से संबंधित हैं, इसलिए प्रीसेट की मूल ऑपरेशन्स हटाने के बाद इन्हें कॉन्फ़िगर किया जाता है।
+### **Filter**
+
+Use [createFilterEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createFilterEffect) to select a wipe. [getType](https://reference.aspose.com/slides/python-java/aspose.slides/filtereffect/#getType), [getSubtype](https://reference.aspose.com/slides/python-java/aspose.slides/filtereffect/#getSubtype), and [getReveal](https://reference.aspose.com/slides/python-java/aspose.slides/filtereffect/#getReveal) specify the filter, direction, and whether to reveal or hide the shape.
+
+This example configures a two-second wipe that reveals the shape using the right-direction subtype. The filter settings belong to the behavior inside the effect, so they are configured after the preset's original operations have been removed.
 
 ```python
 import jpype
@@ -193,11 +208,11 @@ finally:
     presentation.dispose()
 ```
 
-### **प्रॉपर्टी**
+### **Property**
 
-[createPropertyEffect](https://reference.aspose.com/slides/hi/python-java/aspose.slides/behaviorfactory/#createPropertyEffect) का उपयोग करके अपारदर्शिता (opacity) को एनीमेट करें। [getFrom](https://reference.aspose.com/slides/hi/python-java/aspose.slides/propertyeffect/#getFrom), [getTo](https://reference.aspose.com/slides/hi/python-java/aspose.slides/propertyeffect/#getTo), और [getBy](https://reference.aspose.com/slides/hi/python-java/aspose.slides/propertyeffect/#getBy) स्ट्रिंग्स हैं जिन्हें [getValueType](https://reference.aspose.com/slides/hi/python-java/aspose.slides/propertyeffect/#getValueType) और [getCalcMode](https://reference.aspose.com/slides/hi/python-java/aspose.slides/propertyeffect/#getCalcMode) द्वारा व्याख्यायित किया जाता है। सभी तीन को एक साथ सेट करने के बजाय एंडपॉइंट्स या रिलेटिव ऑफ़सेट चुनें।
+Use [createPropertyEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createPropertyEffect) to animate opacity. [getFrom](https://reference.aspose.com/slides/python-java/aspose.slides/propertyeffect/#getFrom), [getTo](https://reference.aspose.com/slides/python-java/aspose.slides/propertyeffect/#getTo), and [getBy](https://reference.aspose.com/slides/python-java/aspose.slides/propertyeffect/#getBy) are strings interpreted using [getValueType](https://reference.aspose.com/slides/python-java/aspose.slides/propertyeffect/#getValueType) and [getCalcMode](https://reference.aspose.com/slides/python-java/aspose.slides/propertyeffect/#getCalcMode). Choose endpoints or a relative offset rather than setting all three indiscriminately.
 
-यहाँ चयनित एट्रिब्यूट opacity है, और संख्यात्मक स्ट्रिंग्स 25 % opacity से पूर्ण opacity तक परिवर्तन दर्शाती हैं। रैखिक इंटरपोलेशन इन मानों के बीच क्रमिक परिवर्तन का वर्णन करता है। इसे किसी अन्य एट्रिब्यूट पर लागू करते समय उपयुक्त वैल्यू टाइप और एंडपॉइंट वैल्यू चुनें।
+Here, the selected attribute is opacity, and the numeric strings represent a change from 25% opacity to full opacity. Linear interpolation describes a gradual change between those values. When adapting this example to another attribute, choose a value type and endpoint values appropriate to that attribute.
 
 ```python
 import jpype
@@ -233,11 +248,11 @@ finally:
     presentation.dispose()
 ```
 
-### **सेट**
+### **Set**
 
-[createSetEffect](https://reference.aspose.com/slides/hi/python-java/aspose.slides/behaviorfactory/#createSetEffect) का उपयोग करके [getTo](https://reference.aspose.com/slides/hi/python-java/aspose.slides/seteffect/#getTo) द्वारा दृश्यता (visibility) सेट करें। सेट बिहेवियर एंडपॉइंट्स के बीच इंटरपोलेशन नहीं करता।
+Use [createSetEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createSetEffect) to assign visibility through [getTo](https://reference.aspose.com/slides/python-java/aspose.slides/seteffect/#getTo). A set behavior does not interpolate between endpoints.
 
-उदाहरण दृश्यता एट्रिब्यूट चुनता है और बिहेवियर चलने पर स्ट्रिंग `visible` असाइन करता है। इस न्यूनतम प्रेज़ेंटेशन में आयत पहले से ही दृश्य है, इसलिए असाइनमेंट अकेले स्पष्ट दृश्य परिवर्तन नहीं दिखा सकता। यह ऑपरेशन बड़े इफ़ेक्ट का हिस्सा बनाकर उपयोगी होता है जो शैप को छिपाने या दिखाने का समय भी नियंत्रित करता है।
+The example selects the visibility attribute and assigns the string `visible` when the behavior runs. The rectangle is already visible in this minimal presentation, so the assignment may not produce an obvious visual change on its own. Such an operation is useful as part of a larger effect that also controls when the shape becomes hidden or visible.
 
 ```python
 import jpype
@@ -269,11 +284,11 @@ finally:
     presentation.dispose()
 ```
 
-### **कमांड**
+### **Command**
 
-[createCommandEffect](https://reference.aspose.com/slides/hi/python-java/aspose.slides/behaviorfactory/#createCommandEffect) का उपयोग करके [getType](https://reference.aspose.com/slides/hi/python-java/aspose.slides/commandeffect/#getType), [getCommandString](https://reference.aspose.com/slides/hi/python-java/aspose.slides/commandeffect/#getCommandString), और [getShapeTarget](https://reference.aspose.com/slides/hi/python-java/aspose.slides/commandeffect/#getShapeTarget) कॉन्फ़िगर करें। कार्य निर्देशिका में `sample.wav` नामक WAV रिकॉर्डिंग रखें। यह उदाहरण इसे [addAudioFrameEmbedded](https://reference.aspose.com/slides/hi/python-java/aspose.slides/shapecollection/#addAudioFrameEmbedded) के साथ एम्बेड करता है और ऑडियो फ्रेम पर प्ले कमांड जोड़ता है।
+Use [createCommandEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createCommandEffect) and configure [getType](https://reference.aspose.com/slides/python-java/aspose.slides/commandeffect/#getType), [getCommandString](https://reference.aspose.com/slides/python-java/aspose.slides/commandeffect/#getCommandString), and [getShapeTarget](https://reference.aspose.com/slides/python-java/aspose.slides/commandeffect/#getShapeTarget). Place a WAV recording named `sample.wav` in the working directory. This example embeds it with [addAudioFrameEmbedded](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addAudioFrameEmbedded) and attaches a play command to the audio frame.
 
-ऑडियो फ्रेम इफ़ेक्ट का टार्गेट और कमांड का टार्गेट दोनों है। यह प्ले अनुरोध को एम्बेडेड रिकॉर्डिंग से जोड़ता है; कमांड स्ट्रिंग अकेले यह निर्धारित नहीं करती कि कौनसे मीडिया ऑब्जेक्ट को नियंत्रित करना है। इफ़ेक्ट स्लाइडशो के दौरान क्लिक पर शुरू होने के लिए कॉन्फ़िगर किया गया है।
+The audio frame is both the effect's target and the command's target. This connects the play request to the embedded recording; a command string by itself does not identify which media object to control. The effect is configured to start on a click during the slideshow.
 
 ```python
 import jpype
@@ -311,13 +326,13 @@ finally:
     presentation.dispose()
 ```
 
-सेव करने पर कमांड `command.pptx` में संग्रहीत होती है; यह रिकॉर्डिंग नहीं चलाती। प्लेबैक को ऐसे स्लाइडशो प्लेयर की आवश्यकता है जो कमांड और उसके मीडिया टार्गेट को सपोर्ट करता हो।
+Saving stores the command in `command.pptx`; it does not play the recording. Playback requires a slideshow player that supports the command and its media target.
 
-## **बिहेवियर कलेक्शन का प्रबंधन**
+## **व्यवहार संग्रह को प्रबंधित करें**
 
-[BehaviorCollection](https://reference.aspose.com/slides/hi/python-java/aspose.slides/behaviorcollection/) [add](https://reference.aspose.com/slides/hi/python-java/aspose.slides/behaviorcollection/#add), [insert](https://reference.aspose.com/slides/hi/python-java/aspose.slides/behaviorcollection/#insert), [remove](https://reference.aspose.com/slides/hi/python-java/aspose.slides/behaviorcollection/#remove), और [removeAt](https://reference.aspose.com/slides/hi/python-java/aspose.slides/behaviorcollection/#removeAt) को सपोर्ट करता है। यह उदाहरण `rotation.pptx` को खोलता है, स्केलिंग जोड़ता है, उसे घूर्णन से पहले रखता है, और घूर्णन को हटाता है। समान ऑब्जेक्ट को हटाकर फिर पुनःइन्सर्ट करने से उसकी स्टोर्ड पोज़िशन बदलती है, बिना कॉपी बनाए।
+[BehaviorCollection](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorcollection/) supports [add](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorcollection/#add), [insert](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorcollection/#insert), [remove](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorcollection/#remove), and [removeAt](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorcollection/#removeAt). This example opens `rotation.pptx`, adds scaling, moves it before rotation, and removes the rotation. Removing and reinserting the same object changes its stored position without making a copy.
 
-संपादन की श्रृंखला कलेक्शन को rotation–scale → scale–rotation → केवल scale में बदलती है। इंडेक्स वर्तमान कलेक्शन को दर्शाते हैं, इसलिए रीऑर्डरिंग के बाद घूर्णन का नया इंडेक्स हटाया जाता है। अंतिम एनेमरेशन यह पुष्टि करता है कि कौनसा बिहेवियर सहेजा जाएगा।
+The sequence of edits changes the collection from rotation–scale to scale–rotation, then to scale only. Indices refer to the current collection, so the removal uses the rotation's new index after reordering. The final enumeration confirms which behavior will be saved.
 
 ```python
 import jpype
@@ -354,17 +369,17 @@ finally:
     presentation.dispose()
 ```
 
-आउटपुट `ScaleEffect` है: केवल स्केलिंग शेष रहती है। कलेक्शन का क्रम स्वयं बिहेवियर्स को क्रमिक रूप से चलाने की गारंटी नहीं देता। सभी ऑपरेशन्स को बदलते समय ही कलेक्शन को क्लियर करें।
+The output is `ScaleEffect`: only scaling remains. Collection order does not, by itself, schedule behaviors one after another. Clear the collection only when replacing all its operations.
 
-## **बिहेवियर टाइमिंग कॉन्फ़िगर करना**
+## **व्यवहार टाइमिंग को कॉन्फ़िगर करें**
 
-[Behavior.getTiming](https://reference.aspose.com/slides/hi/python-java/aspose.slides/behavior/#getTiming) [Timing](https://reference.aspose.com/slides/hi/python-java/aspose.slides/timing/) को उजागर करता है, जो [Effect.getTiming](https://reference.aspose.com/slides/hi/python-java/aspose.slides/effect/#getTiming) से स्वतंत्र है। इफ़ेक्ट टाइमिंग बाहरी इफ़ेक्ट को शेड्यूल करती है; बिहेवियर टाइमिंग उसके अंदर के ऑपरेशन को वर्णित करती है।
+[Behavior.getTiming](https://reference.aspose.com/slides/python-java/aspose.slides/behavior/#getTiming) exposes [Timing](https://reference.aspose.com/slides/python-java/aspose.slides/timing/), independently of [Effect.getTiming](https://reference.aspose.com/slides/python-java/aspose.slides/effect/#getTiming). Effect timing schedules the enclosing effect; behavior timing describes an operation inside it.
 
-### **अवधि, देरी, पुनरावृत्ति और एक्सेलेरेशन सेट करना**
+### **अवधि, देरी, दोहराव और त्वरण सेट करें**
 
-`rotation.pptx` खोलें और अवधि ([getDuration](https://reference.aspose.com/slides/hi/python-java/aspose.slides/timing/#getDuration)) तथा ट्रिगर देरी ([getTriggerDelayTime](https://reference.aspose.com/slides/hi/python-java/aspose.slides/timing/#getTriggerDelayTime)) सेकण्ड में सेट करें, फिर [setRepeatCount](https://reference.aspose.com/slides/hi/python-java/aspose.slides/timing/#setRepeatCount) से रिपीट काउंट कॉन्फ़िगर करें। [getAccelerate](https://reference.aspose.com/slides/hi/python-java/aspose.slides/timing/#getAccelerate) और [getDecelerate](https://reference.aspose.com/slides/hi/python-java/aspose.slides/timing/#getDecelerate) अवधि के अंश होते हैं; उनका योग अधिकतम 1 रखें।
+Open `rotation.pptx` and set the duration ([getDuration](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getDuration)) and trigger delay ([getTriggerDelayTime](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getTriggerDelayTime)) in seconds, then configure the repeat count through [setRepeatCount](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#setRepeatCount). [getAccelerate](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getAccelerate) and [getDecelerate](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getDecelerate) are fractions of the duration; keep their sum at most 1.
 
-इनपुट फ़ाइल वह है जो घूर्णन उदाहरण में बनाई गई थी, जहाँ पहला बिहेवियर घूर्णन है। यह उदाहरण केवल उस बिहेवियर की टाइमिंग बदलता है; उसका 90‑डिग्री एंगल अपरिवर्तित रहता है। एंगल और टाइमिंग को अलग‑अलग रखने से गति को पुनः‑निर्माण किए बिना समायोजित करना आसान होता है।
+The input file is the one created in the rotation example, where the first behavior is known to be a rotation. This example changes only that behavior's timing; its 90-degree angle remains intact. Keeping the angle and timing separate makes it easier to adjust the pace without rebuilding the animation.
 
 ```python
 import jpype
@@ -391,33 +406,33 @@ finally:
     presentation.dispose()
 ```
 
-बिहेवियर दो‑सेकंड की अवधि, आधे‑सेकंड की देरी, और 3 की रिपीट काउंट उपयोग करता है। उसकी अवधि के पहले और आख़िरी 20 % क्रमशः एक्सेलेरेशन और डीसेलेरेशन के लिए प्रयोग होते हैं।
+The behavior uses a two-second duration, a half-second delay, and a repeat count of 3. The first and last 20% of its duration are used for acceleration and deceleration.
 
-अन्य रिपीट नीतियों में [getRepeatDuration](https://reference.aspose.com/slides/hi/python-java/aspose.slides/timing/#getRepeatDuration), [getRepeatUntilEndSlide](https://reference.aspose.com/slides/hi/python-java/aspose.slides/timing/#getRepeatUntilEndSlide), और [getRepeatUntilNextClick](https://reference.aspose.com/slides/hi/python-java/aspose.slides/timing/#getRepeatUntilNextClick) शामिल हैं; सभी को एक साथ सक्षम करने के बजाय एक नीति चुनें। [getAutoReverse](https://reference.aspose.com/slides/hi/python-java/aspose.slides/timing/#getAutoReverse) फॉरवर्ड पास के बाद एनीमेशन को पीछे की ओर चलाता है। एक्सेलेरेशन और डीसेलेरेशन निरंतर परिवर्तन पर लागू होते हैं, डिस्क्रीट असाइनमेंट या कमांड पर नहीं।
+Other repeat policies include [getRepeatDuration](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getRepeatDuration), [getRepeatUntilEndSlide](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getRepeatUntilEndSlide), and [getRepeatUntilNextClick](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getRepeatUntilNextClick); choose a policy rather than enabling them all together. [getAutoReverse](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getAutoReverse) plays the animation backwards after the forward pass. Acceleration and deceleration apply to continuous changes, not discrete assignments or commands.
 
-## **मोशन पाथ बनाना**
+## **एक मोशन पाथ बनाएं**
 
-[createMotionEffect](https://reference.aspose.com/slides/hi/python-java/aspose.slides/behaviorfactory/#createMotionEffect) का उपयोग करके मोशन बनाएं। इसके [getFrom](https://reference.aspose.com/slides/hi/python-java/aspose.slides/motioneffect/#getFrom), [getTo](https://reference.aspose.com/slides/hi/python-java/aspose.slides/motioneffect/#getTo), और [getBy](https://reference.aspose.com/slides/hi/python-java/aspose.slides/motioneffect/#getBy) प्रतिशत‑आधारित कोऑर्डिनेट्स या ऑफ़सेट्स का वर्णन करते हैं। संपादन योग्य मार्ग के लिए, एक [MotionPath](https://reference.aspose.com/slides/hi/python-java/aspose.slides/motionpath/) बनाएं और उसे [MotionEffect.setPath](https://reference.aspose.com/slides/hi/python-java/aspose.slides/motioneffect/#setPath) के साथ असाइन करें। [MotionPath](https://reference.aspose.com/slides/hi/python-java/aspose.slides/motionpath/) पाथ कमांड्स को संग्रहीत करता है।
+Use [createMotionEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createMotionEffect) to create motion. Its [getFrom](https://reference.aspose.com/slides/python-java/aspose.slides/motioneffect/#getFrom), [getTo](https://reference.aspose.com/slides/python-java/aspose.slides/motioneffect/#getTo), and [getBy](https://reference.aspose.com/slides/python-java/aspose.slides/motioneffect/#getBy) describe percentage-based coordinates or offsets. For an editable route, create a [MotionPath](https://reference.aspose.com/slides/python-java/aspose.slides/motionpath/) and assign it with [MotionEffect.setPath](https://reference.aspose.com/slides/python-java/aspose.slides/motioneffect/#setPath). [MotionPath](https://reference.aspose.com/slides/python-java/aspose.slides/motionpath/) stores the path commands.
 
-[MotionCommandPathType](https://reference.aspose.com/slides/hi/python-java/aspose.slides/motioncommandpathtype/) ऑपरेशन चुनता है:
+[MotionCommandPathType](https://reference.aspose.com/slides/python-java/aspose.slides/motioncommandpathtype/) selects the operation:
 
-| Command | Points | Meaning |
+| कमांड | बिंदु | अर्थ |
 | --- | --- | --- |
-| MoveTo | One | शुरुआती स्थिति सेट करें। |
-| LineTo | One | सीधी रेखा के साथ उसके एंडपॉइंट तक जाएँ। |
-| CurveTo | Three | दो नियंत्रण बिंदुओं और एक एंडपॉइंट द्वारा परिभाषित क्यूबिक कर्व फ़ॉलो करें। |
-| CloseLoop | None | शुरुआती स्थिति पर लौटें। |
-| End | None | पाथ समाप्त करें। |
+| MoveTo | One | Set the starting position. |
+| LineTo | One | Move along a straight segment to its endpoint. |
+| CurveTo | Three | Follow a cubic curve defined by two control points and an endpoint. |
+| CloseLoop | None | Return to the starting position. |
+| End | None | Finish the path. |
 
-[MotionPathPointsType](https://reference.aspose.com/slides/hi/python-java/aspose.slides/motionpathpointstype/) बिंदु‑एडिटिंग विशेषताओं जैसे कॉर्नर या स्मूथ पॉइंट्स को दर्शाता है। यह कमांड टाइप को प्रतिस्थापित नहीं करता। नीचे की कर्व उदाहरण में कर्व पॉइंट टाइप, और सीधी रेखा सेगमेंट में कॉर्नर पॉइंट टाइप उपयोग करें।
+[MotionPathPointsType](https://reference.aspose.com/slides/python-java/aspose.slides/motionpathpointstype/) describes point-editing characteristics, such as corner or smooth points. It does not replace the command type. Use a curve point type for the curve example below, and a corner point type for the straight segments.
 
-पाथ कोऑर्डिनेट्स स्लाइड आयामों के सापेक्ष सामान्यीकृत होते हैं: X में 0.25 का विस्थापन स्लाइड की चौड़ाई का एक चौथाई दर्शाता है, 0.25 पॉइंट नहीं। सकारात्मक Y नीचे की ओर चलता है। एब्सोल्यूट कमांड पाथ कोऑर्डिनेट सिस्टम में स्थितियों को बताता है; रिलेटिव कमांड वर्तमान स्थिति से ऑफ़सेट बताता है। यह [getOrigin](https://reference.aspose.com/slides/hi/python-java/aspose.slides/motioneffect/#getOrigin) से अलग है जो पाथ के रेफ़रेंस फ्रेम को चुनता है, और [getPathEditMode](https://reference.aspose.com/slides/hi/python-java/aspose.slides/motioneffect/#getPathEditMode) जो शैप के मूव होने पर पाथ के मूव होने को नियंत्रित करता है।
+Path coordinates are normalized to slide dimensions: an X displacement of 0.25 represents one quarter of the slide width, not 0.25 points. Positive Y runs downward. Absolute commands specify positions in the path coordinate system; relative commands specify offsets from the current position. This is separate from [getOrigin](https://reference.aspose.com/slides/python-java/aspose.slides/motioneffect/#getOrigin), which selects the path's reference frame, and [getPathEditMode](https://reference.aspose.com/slides/python-java/aspose.slides/motioneffect/#getPathEditMode), which controls how the path moves when the shape is moved.
 
-### **सीधी पाथ बनाना**
+### **स्ट्रेट पाथ बनाएं**
 
-एक मोशन बिहेवियर बनाएं जिसमें एक शुरुआती बिंदु, एक सीधा सेगमेंट, और एक एंड कमांड हो। [MotionPath.add](https://reference.aspose.com/slides/hi/python-java/aspose.slides/motionpath/#add) कमांड टाइप, उसके बिंदु, बिंदु टाइप, और रिलेटिव‑कोऑर्डिनेट फ़्लैग लेता है।
+Create a motion behavior with a starting point, one straight segment, and an end command. [MotionPath.add](https://reference.aspose.com/slides/python-java/aspose.slides/motionpath/#add) takes the command type, its points, the point type, and a relative-coordinate flag.
 
-शुरुआती कमांड (0, 0) सेट करता है, और लाइन (0.25, 0) पर समाप्त होती है, जिससे पाथ स्लाइड चौड़ाई का एक चौथा क्षैतिज विस्थापन बनाता है। एंड कमांड के कोई बिंदु नहीं होते। पाथ असाइन करने के बाद, मोशन बिहेवियर को इफ़ेक्ट में जोड़ने से वह रेक्टैंगल से जुड़ जाता है।
+The starting command establishes (0, 0), and the line ends at (0.25, 0), giving the route a horizontal displacement of one quarter of the slide width. The ending command has no coordinate points. Once the path is assigned, adding the motion behavior to the effect connects that route to the rectangle.
 
 ```python
 import jpype
@@ -460,13 +475,13 @@ finally:
     presentation.dispose()
 ```
 
-`motion.pptx` में तीन पाथ कमांड वाले एक मोशन बिहेवियर है। नीचे के फ़ाइल‑एडिटिंग उदाहरण इस ज्ञात संरचना का उपयोग करते हैं।
+`motion.pptx` contains one motion behavior with three path commands. The following file-editing examples use this known structure.
 
-### **एब्सोल्यूट और रिलेटिव कोऑर्डिनेट्स की तुलना**
+### **Absolute और Relative कॉर्डिनेट्स की तुलना करें**
 
-ये दो पाथ ऑब्जेक्ट्स समान मार्ग को दर्शाते हैं। एब्सोल्यूट कमांड (0.3, 0.1) पर समाप्त होता है; रिलेटिव कमांड वर्तमान स्थिति में (0.1, 0.1) जोड़कर (0.2, 0) बनाता है।
+These two path objects describe the same route. The absolute command ends at (0.3, 0.1); the relative command adds (0.1, 0.1) to the current position, (0.2, 0).
 
-दोनों पाथ एक ही प्रारंभिक बिंदु से शुरू होते हैं। रिलेटिव लाइन के लिए, वर्तमान स्थिति में X और Y ऑफ़सेट जोड़कर एंडपॉइंट प्राप्त करें; एब्सोल्यूट लाइन के लिए, सीधे एंडपॉइंट पढ़ें। फ़्लैग को बदले बिना कोऑर्डिनेट्स को न बदलें तो मार्ग अलग होगा।
+Both paths start at the same position. For the relative line, add its X and Y offsets to the current position to obtain the endpoint; for the absolute line, read the endpoint directly. Switching the flag without converting the coordinates would describe a different route.
 
 ```python
 import jpype
@@ -492,13 +507,13 @@ path_points_4 = jpype.JArray(Point2DFloat)([Point2DFloat(0.1, 0.1)])
 relative_path.add(MotionCommandPathType.LineTo, path_points_4, MotionPathPointsType.Corner, True)
 ```
 
-किसी भी पाथ को मोशन बिहेवियर को असाइन करें और प्रेज़ेंटेशन में उपयोग करें। अंतिम Boolean आर्ग्यूमेंट उस कमांड के लिए रिलेटिव कोऑर्डिनेट्स चुनता है।
+Assign either path to a motion behavior to use it in a presentation. The final Boolean argument selects relative coordinates for that command.
 
-### **लाइन को कर्व से बदलना**
+### **लाइन को कर्व से बदलें**
 
-`motion.pptx` खोलें और उसकी लाइन कमांड को एक क्यूबिक कर्व से बदलें। पहले दो नियंत्रण बिंदु दें, फिर एंडपॉइंट।
+Open `motion.pptx` and replace its line command with a cubic curve. Supply the two control points first, followed by the endpoint.
 
-शुरुआती स्थिति पहले की कमांड से आती है। पहले दो बिंदु कर्व को आकार देते हैं, तीसरा उसका गंतव्य है; ये क्रमिक गंतव्य नहीं हैं। कमांड टाइप, पॉइंट‑एडिटिंग टाइप, और पॉइंट एरे को साथ‑साथ अपडेट करने से सेगमेंट नई ज्यामिति के साथ सुसंगत रहता है।
+The starting position is supplied by the preceding command. The first two points shape the curve, while the third is its destination; they are not three successive destinations. Updating the command type, point-editing type, and point array together keeps the segment consistent with its new geometry.
 
 ```python
 import jpype
@@ -527,17 +542,24 @@ finally:
     presentation.dispose()
 ```
 
-`curve.pptx` की पाथ में अभी भी तीन कमांड हैं; उसका मध्य कमांड अब कर्व परिभाषित करता है।
+The path in `curve.pptx` still has three commands; its middle command now defines a curve.
 
-## **सहेजे गए पाथ का निरीक्षण और संपादन**
 
-प्रत्येक [MotionCmdPath](https://reference.aspose.com/slides/hi/python-java/aspose.slides/motioncmdpath/) [getPoints](https://reference.aspose.com/slides/hi/python-java/aspose.slides/motioncmdpath/#getPoints), [getCommandType](https://reference.aspose.com/slides/hi/python-java/aspose.slides/motioncmdpath/#getCommandType), [getPointsType](https://reference.aspose.com/slides/hi/python-java/aspose.slides/motioncmdpath/#getPointsType), और [isRelative](https://reference.aspose.com/slides/hi/python-java/aspose.slides/motioncmdpath/#isRelative) को उजागर करता है। नीचे के उदाहरण `motion.pptx` में ज्ञात तीन‑कमांड पाथ का उपयोग करते हैं। मनचाहा इनपुट होने पर, प्रभाव को ढूँढें और इंडेक्स द्वारा संपादन से पहले कमांड टाइप्स और बिंदु संख्या की जाँच करें।
+<!-- visual-explanation:custom-animation:start -->
+[![ऑरेंज सीधा खंड .25,0 पर समाप्त होता है; उसका नीला क्यूबिक प्रतिस्थापन दो लेबल वाले नियंत्रण बिंदुओं का उपयोग करता है और .3,.1 पर समाप्त होता है.](visual-custom-animation-b1f00ab59d82.svg)](visual-custom-animation-b1f00ab59d82.svg)
 
-### **कमांड्स और कोऑर्डिनेट्स पढ़ना**
+*The original line ends at (0.25, 0). Its cubic replacement uses control points (0.1, 0) and (0.2, 0.1), then ends at (0.3, 0.1). The preceding command supplies the start; control points are not successive destinations.*
+<!-- visual-explanation:custom-animation:end -->
 
-पाथ को बिना बदले पढ़ें। एंड और क्लोज‑लूप कमांड्स को बिंदुओं की आवश्यकता नहीं होती, इसलिए null बिंदु एरे की अनुमति रखें।
+## **सेव्ड पाथ को निरीक्षण और संपादित करें**
 
-आउटपुट प्रत्येक संख्यात्मक कमांड टाइप को उसके रिलेटिव‑कोऑर्डिनेट फ़्लैग के साथ जोड़ता है, फिर बिंदुओं की सूची देता है। यह आपको बिंदु को ऑफ़सेट या एंडपॉइंट के रूप में पहचानने में मदद करता है, इससे पहले कि आप पाथ बदलें। कर्व तीन बिंदु दिखाएगा, जबकि इस फ़ाइल की सीधी लाइन केवल एक दिखाएगी।
+Each [MotionCmdPath](https://reference.aspose.com/slides/python-java/aspose.slides/motioncmdpath/) exposes [getPoints](https://reference.aspose.com/slides/python-java/aspose.slides/motioncmdpath/#getPoints), [getCommandType](https://reference.aspose.com/slides/python-java/aspose.slides/motioncmdpath/#getCommandType), [getPointsType](https://reference.aspose.com/slides/python-java/aspose.slides/motioncmdpath/#getPointsType), and [isRelative](https://reference.aspose.com/slides/python-java/aspose.slides/motioncmdpath/#isRelative). The following examples use the known three-command path in `motion.pptx`. For arbitrary input, locate the intended effect and check command types and point counts before editing by index.
+
+### **कमांड और कॉर्डिनेट्स पढ़ें**
+
+Read the path without changing it. End and close-loop commands need no points, so allow for a null point array.
+
+The output pairs each numeric command type with its relative-coordinate flag before listing its points. This lets you distinguish an endpoint from an offset before modifying the path. A curve would list three points, whereas the straight line in this file lists only one.
 
 ```python
 import jpype
@@ -563,13 +585,13 @@ finally:
     presentation.dispose()
 ```
 
-सूची में एक शुरुआती बिंदु, (0.25, 0) पर समाप्त एब्सोल्यूट लाइन, और एक एंड कमांड है।
+The listing contains a starting point, an absolute line ending at (0.25, 0), and an end command.
 
-### **एक एंडपॉइंट बदलना**
+### **एंडपॉइंट बदलें**
 
-`motion.pptx` खोलें और लाइन के पॉइंट एरे को बदलकर उसके एंडपॉइंट को स्थानांतरित करें।
+Open `motion.pptx` and replace the line's point array to move its endpoint.
 
-इनपुट फ़ाइल में, इंडेक्स 0 शुरुआती कमांड है और इंडेक्स 1 लाइन है। लाइन के एकल बिंदु को बदलने से उसका गंतव्य बदलेगा, लेकिन कमांड टाइप, टाइमिंग, या कलेक्शन में उसकी स्थिति नहीं बदलेगी। चूँकि कमांड एब्सोल्यूट कोऑर्डिनेट्स का उपयोग करता है, नया जोड़ा गया जोड़ा एक पोज़िशन निर्दिष्ट करता है, न कि अतिरिक्त ऑफ़सेट।
+In the input file, index 0 is the starting command and index 1 is the line. Replacing the line's single point changes its destination without changing its command type, timing, or position in the collection. Because the command uses absolute coordinates, the new pair specifies a position rather than an added offset.
 
 ```python
 import jpype
@@ -595,13 +617,13 @@ finally:
     presentation.dispose()
 ```
 
-`motion-endpoint.pptx` की लाइन (0.4, 0.1) पर समाप्त होती है; मूल फ़ाइल अपरिवर्तित रहती है।
+The line in `motion-endpoint.pptx` ends at (0.4, 0.1); the original file is unchanged.
 
-### **सेगमेंट बदलना**
+### **सेगमेंट बदलें**
 
-[insert](https://reference.aspose.com/slides/hi/python-java/aspose.slides/motionpath/#insert) और [removeAt](https://reference.aspose.com/slides/hi/python-java/aspose.slides/motionpath/#removeAt) का उपयोग करके `motion.pptx` में लाइन को बदलें। इन्सर्ट करने से पुरानी लाइन इंडेक्स 2 पर शिफ्ट हो जाएगी।
+Use [insert](https://reference.aspose.com/slides/python-java/aspose.slides/motionpath/#insert) and [removeAt](https://reference.aspose.com/slides/python-java/aspose.slides/motionpath/#removeAt) to replace the line in `motion.pptx`. Inserting shifts the old line to index 2.
 
-यह कमांड ऑब्जेक्ट को बदलने को दर्शाता है, न कि उसके मौजूदा कोऑर्डिनेट्स को संपादित करने को। इन्सर्शन के बाद कलेक्शन अस्थायी रूप से शुरुआती कमांड, नई लाइन, पुरानी लाइन, और एंड कमांड रखता है। इंडेक्स 2 को हटाने से पुरानी लाइन गायब हो जाती है और नई रूट जगह पर रहती है।
+This demonstrates replacing a command object rather than editing its existing coordinates. After insertion, the collection temporarily contains the starting command, the new line, the old line, and the end command. Removing index 2 discards the old line and leaves the new route in place.
 
 ```python
 import jpype
@@ -629,13 +651,13 @@ finally:
     presentation.dispose()
 ```
 
-सहेजा गया पाथ अभी भी तीन कमांड रखता है, नई लाइन (0.2, 0) पर समाप्त होती है और एंड कमांड आख़िरी है।
+The saved path still has three commands, with the new line ending at (0.2, 0.1) and the end command last.
 
-## **मौजूदा बिहेवियर को संशोधित और सत्यापित करना**
+## **मौजूद व्यवहार को संशोधित और सत्यापित करें**
 
-जब बिहेवियर का इंडेक्स अज्ञात हो, तो प्रकार द्वारा चुनें। यह उदाहरण `rotation.pptx` खोलता है, उसका [RotationEffect](https://reference.aspose.com/slides/hi/python-java/aspose.slides/rotationeffect/) ढूँढता है, एंगल बदलता है, और पुनः खोलने के बाद सहेजे गये मान की जाँच करता है।
+When the behavior's index is unknown, select it by type. This example opens `rotation.pptx`, finds its [RotationEffect](https://reference.aspose.com/slides/python-java/aspose.slides/rotationeffect/), changes the angle, and checks the saved value after reopening.
 
-प्रकार जाँच लूप को उन बिहेवियर्स को स्किप करने देती है जो घूर्णन नहीं हैं। दूसरा लोड फ़ाइल को अलग प्रेज़ेंटेशन ऑब्जेक्ट में पढ़ता है, इसलिए तुलना सहेजे गये डेटा की होती है, न कि मेमोरी में अभी भी मौजूद मान की। यह उदाहरण अभी भी मानता है कि ज्ञात इफ़ेक्ट मुख्य सीक्वेंस में पहला है; प्रकार द्वारा चयन मनमाने प्रेज़ेंटेशन में सही इफ़ेक्ट नहीं खोज सकता।
+The type check allows the loop to skip behaviors that are not rotations. The second load reads the saved file into a separate presentation object, so the comparison checks persisted data rather than the value still held in memory. This example still assumes the known effect is first in the main sequence; selecting a behavior by type does not locate the correct effect in an arbitrary presentation.
 
 ```python
 import jpype
@@ -671,41 +693,41 @@ finally:
     presentation.dispose()
 ```
 
-आउटपुट `Rotation preserved: True` है। समान प्रकार‑जाँच पैटर्न को अन्य बिहेवियर्स पर लागू करें। पूर्ण संरक्षण जाँच के लिए लक्ष्य शैप, इफ़ेक्ट, बिहेवियर प्रकार और क्रम, टाइमिंग, तथा पाथ कमांड्स की तुलना करें। फ्लोटिंग‑पॉइंट मानों के लिए संख्यात्मक सहनशीलता उपयोग करें। अनजान एनीमेशन लेआउट वाले प्रेज़ेंटेशन के लिए, देखें [Read Shape Animations](/slides/hi/python-java/shape-animation/#read-shape-animations)।
+The output is `Rotation preserved: True`. Apply the same type-checking pattern to other behaviors. For a complete preservation check, compare the target shape, effect, behavior types and order, timing, and path commands. Use a numeric tolerance for floating-point values. For a presentation with an unknown animation layout, see [Read Shape Animations](/slides/hi/python-java/shape-animation/#read-shape-animations) for traversal of main and interactive sequences.
 
-## **बिहेवियर क्रम, प्रीसेट्स, और प्लेबैक**
+## **व्यवहार क्रम, प्रीसेट और प्लेबैक**
 
-[BehaviorCollection](https://reference.aspose.com/slides/hi/python-java/aspose.slides/behaviorcollection/) में क्रम प्रभाव के ऑपरेशन्स का संग्रहित क्रम है। यह हर बिहेवियर के स्वचालित रूप से पिछले का इंतज़ार करने वाले प्लेलिस्ट नहीं है। टाइमिंग और enclosing इफ़ेक्ट शेड्युलिंग तय करते हैं। बिहेवियर्स ओवरलैप हो सकते हैं, और समान प्रॉपर्टी पर ऑपरेशन्स [getAdditive](https://reference.aspose.com/slides/hi/python-java/aspose.slides/behavior/#getAdditive) और [getAccumulate](https://reference.aspose.com/slides/hi/python-java/aspose.slides/behavior/#getAccumulate) के माध्यम से आपस में इंटरैक्ट कर सकते हैं। केवल कलेक्शन रीऑर्डरिंग से “move, then rotate” शेड्यूल न करें; जैसा कि [Shape Animation](/slides/hi/python-java/shape-animation/) में बताया गया है, स्पष्ट टाइमिंग या अलग‑अलग इफ़ेक्ट्स का उपयोग करें।
+The order in [BehaviorCollection](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorcollection/) is the stored order of an effect's operations. It is not a playlist in which every behavior automatically waits for the preceding one. Timing and the enclosing effect determine scheduling. Behaviors can overlap, and operations on the same property may interact through [getAdditive](https://reference.aspose.com/slides/python-java/aspose.slides/behavior/#getAdditive) and [getAccumulate](https://reference.aspose.com/slides/python-java/aspose.slides/behavior/#getAccumulate). Do not use collection reordering alone to schedule “move, then rotate”; use explicit timing or separate effects as described in [Shape Animation](/slides/hi/python-java/shape-animation/)।
 
-इफ़ेक्ट का [getType](https://reference.aspose.com/slides/hi/python-java/aspose.slides/effect/#getType) और [getSubtype](https://reference.aspose.com/slides/hi/python-java/aspose.slides/effect/#getSubtype) उसका प्रीसेट वर्णित करते हैं। ये संपादित बिहेवियर ट्री का पूर्ण विवरण नहीं हैं। बिहेवियर्स को कस्टमाइज़ करने से पहले प्रीसेट और सबटाइप चुनें: प्रीसेट बदलने से कलेक्शन पुनर्निर्मित हो सकता है और आपके कस्टम ऑपरेशन्स हट सकते हैं। उदाहरण के लिए, कस्टमाइज़्ड Spin इफ़ेक्ट को Fade में बदलने से उसके घूर्णन बिहेवियर को सेट और फ़िल्टर बिहेवियर्स से बदल दिया जा सकता है। प्रीसेट या सबटाइप बदलने के बाद कलेक्शन को फिर से जांचें। प्रीसेट बिहेवियर्स को क्लियर करने से वह विजिबिलिटी या इनिशियलाइज़ेशन ऑपरेशन भी हट सकता है जो प्रीसेट को आवश्यक हैं। उदाहरण स्पष्ट रूप से विज़िबल शैप्स का उपयोग करके बिहेवियर्स को बदलते हैं; वे हर प्रीसेट की पूरी इम्प्लीमेंटेशन को पुनः‑निर्मित नहीं करते।
+The effect's [getType](https://reference.aspose.com/slides/python-java/aspose.slides/effect/#getType) and [getSubtype](https://reference.aspose.com/slides/python-java/aspose.slides/effect/#getSubtype) describe its preset. They are not a complete description of an edited behavior tree. Choose the preset and subtype before customizing behaviors: changing the preset can rebuild the collection and discard your custom operations. For example, changing a customized Spin effect to Fade can replace its rotation behavior with set and filter behaviors. Inspect the collection again after changing a preset or subtype. Clearing preset behaviors can also remove visibility or initialization operations that the preset needs. The examples deliberately use visible shapes and replace the behaviors; they do not reconstruct every preset's implementation.
 
 ## **फ़ॉर्मेट संगतता**
 
-संरक्षित बिहेवियर ट्री हर व्यूअर या एक्सपोर्ट रेंडरर में समान प्लेबैक की गारंटी नहीं देता। सहेजे गये डेटा और रेंडर किया गया आउटपुट अलग‑अलग जाँचें।
+एक संरक्षित व्यवहार वृक्ष यह गारंटी नहीं देता कि हर व्यूअर या एक्सपोर्ट रेंडरर में समान प्लेबैक हो। सहेजे गए डेटा और रेंडर किए गए आउटपुट को अलग‑अलग जांचें।
 
-| फ़ॉर्मेट या आउटपुट | क्या जाँचें |
+| फ़ॉर्मेट या आउटपुट | क्या सत्यापित करें |
 | --- | --- |
-| PPTX | इन उदाहरणों के लिए प्राथमिक फ़ॉर्मेट के रूप में उपयोग करें। पुनः खोलें, एडिटेबल बिहेवियर ट्री की पुष्टि करें, फिर इच्छित PowerPoint संस्करण में प्लेबैक जाँचें। |
-| PPT | लेगेसी बाइनरी प्रतिनिधित्व PPTX से भिन्न हो सकता है। अलग‑सेव‑और‑पुनः‑ओपन साइकिल और प्लेबैक टेस्ट करें; PPTX आउटपुट की सफलता से सभी कस्टम संयोजनों का समर्थन मानें नहीं। |
-| PDF, PNG, JPEG, और अन्य स्थैतिक स्लाइड इमेज | स्थैतिक स्लाइड प्रतिनिधित्व रखता है, न कि प्ले‑एबल बिहेवियर टाइमलाइन या अंतिम एनीमेशन फ्रेम की गारंटी। |
-| [HTML5](/slides/hi/python-java/export-to-html5/) | यदि एक्सपोर्ट विकल्पों में शैप एनीमेशन सक्षम हो तो सपोर्टेड एनीमेशन चल सकता है। ब्राउज़र में कस्टम संयोजनों को टेस्ट करें। |
-| [Animated GIF](/slides/hi/python-java/convert-powerpoint-to-animated-gif/) | रेंडर किए गए फ्रेम्स को संग्रहीत करता है, एडिटेबल बिहेवियर्स या क्लिक‑ट्रिगर्ड इंटरैक्शन नहीं। वास्तविक रेंडर किया गया मोशन जाँचें। |
-| [Video](/slides/hi/python-java/convert-powerpoint-to-video/) | एनीमेशन फ़्रेम्स को रेंडर करके वीडियो में एन्कोड करता है। समर्थन सीमित है रेंडरर के [supported animations and effects](/slides/hi/python-java/convert-powerpoint-to-video/#supported-animations-and-effects) तक; कमांड्स और इंटरैक्टिव इवेंट्स एडिटेबल टाइमलाइन नहीं बनते। |
+| PPTX | इन उदाहरणों के लिए मुख्य फ़ॉर्मेट के रूप में उपयोग करें। इसे फिर से खोलें ताकि संपादनीय व्यवहार वृक्ष की पुष्टि हो, फिर इच्छित PowerPoint संस्करण में प्लेबैक जांचें। |
+| PPT | लेगेसी बाइनरी प्रतिनिधित्व PPTX से अलग हो सकता है। अलग सहेज‑और‑फ़िर‑खोल चक्र और प्लेबैक का परीक्षण करें; सफल PPTX आउटपुट से सभी कस्टम संयोजनों के समर्थन का अनुमान न लगाएँ। |
+| PDF, PNG, JPEG, और अन्य स्थिर स्लाइड छवियाँ | केवल स्थिर स्लाइड प्रतिनिधित्व होते हैं, न कि चलाने योग्य व्यवहार टाइमलाइन या गारंटीकृत अंतिम एनीमेशन फ्रेम। |
+| [HTML5](/slides/hi/python-java/export-to-html5/) | एक्सपोर्ट विकल्पों में shape animation सक्षम होने पर समर्थित एनीमेशन चला सकता है। ब्राउज़र में कस्टम संयोजनों का परीक्षण करें। |
+| [Animated GIF](/slides/hi/python-java/convert-powerpoint-to-animated-gif/) | रेंडर किए गए फ्रेम संग्रहीत करता है, न कि संपादनीय व्यवहार या क्लिक‑ट्रिगर इंटरेक्शन। वास्तविक रेंडरेड मोशन जांचें। |
+| [Video](/slides/hi/python-java/convert-powerpoint-to-video/) | एनीमेशन फ्रेम को रेंडर करके वीडियो के रूप में एन्कोड करता है। समर्थन केवल रेंडरर के [supported animations and effects](/slides/hi/python-java/convert-powerpoint-to-video/#supported-animations-and-effects) तक सीमित है; कमांड और इंटरैक्टिव इवेंट्स संपादनीय टाइमलाइन में नहीं बदलते। |
 
-## **अक्सर पूछे जाने वाले प्रश्न**
+## **FAQ**
 
-**मेरे इफ़ेक्ट में बिहेवियर्स क्यों मौजूद हैं जब मैंने अभी कुछ नहीं जोड़ा?**
+**मेरे प्रभाव में व्यवहार क्यों मौजूद हैं जबकि मैंने कुछ नहीं जोड़ा?**
 
-प्रीडिफाइंड इफ़ेक्ट बनाते समय उसके अन्तर्निहित ऑपरेशन्स बन सकते हैं। विस्तार या प्रतिस्थापन से पहले उन्हें निरीक्षण करें।
+प्री‑डिफ़ाइंड प्रभाव बनाते समय उसके अंतर्निहित संचालन भी बन सकते हैं। उन्हें निरीक्षण करें इससे पहले कि आप तय करें कि प्रीसेट को विस्तारित करें या उसके व्यवहार को बदलें।
 
-**बिहेवियर को शुरुआत में ले जाने से क्या वह पहले चलेगा?**
+**क्या व्यवहार को शुरू में ले जाने से वह पहले चलेगा?**
 
-ज़रूरी नहीं। कलेक्शन क्रम टाइमिंग का विकल्प नहीं है। देरी, अवधि, और समान प्रॉपर्टी पर ऑपरेशन्स के बीच इंटरैक्शन की जाँच करें।
+ज़रूरी नहीं। संग्रह क्रम टाइमिंग का विकल्प नहीं है। देरी, अवधि, और समान प्रॉपर्टी पर संचालन के बीच परस्पर क्रिया की जांच करें।
 
-**एंड कमांड के कोई बिंदु क्यों नहीं होते?**
+**एंड कमांड में कोई बिंदु क्यों नहीं होते?**
 
-यह पाथ के अंत को दर्शाता है और इसके लिए कोऑर्डिनेट्स की आवश्यकता नहीं होती। फ़ाइल से पढ़े गए पाथ का निरीक्षण करते समय null बिंदु एरे की जाँच करें।
+यह पाथ के अंत को चिह्नित करता है और इसके लिए कोई कॉर्डिनेट की आवश्यकता नहीं होती। फ़ाइल से पाथ पढ़ते समय नल पॉइंट ऐरे की जाँच करें।
 
 **क्या सफल राउंड‑ट्रिप प्लेबैक की पुष्टि के लिए पर्याप्त है?**
 
-नहीं। पुनः‑ओपन केवल उन प्रॉपर्टीज़ की संरक्षकता की पुष्टि करता है जिन्हें आपने जाँचा। स्लाइडशो प्लेयर या एनीमेटेड एक्सपोर्ट को अलग‑से टेस्ट करके दृश्य व्यवहार की पुष्टि करें।
+नहीं। पुनः खोलना उन गुणों के संरक्षित होने की पुष्टि करता है जिन्हें आप जांचते हैं। विज़ुअल व्यवहार की पुष्टि के लिए स्लाइडशो प्लेयर या एनीमेटेड एक्सपोर्ट को अलग‑अलग परीक्षण करें।

@@ -1,6 +1,6 @@
 ---
-title: Diagram sorozatok kezelése prezentációkban Pythonban
-linktitle: Adatsorozatok
+title: Diagram adatsorok kezelése előadásokban Pythonban
+linktitle: Adatsorok
 type: docs
 url: /hu/python-net/chart-series/
 keywords:
@@ -8,40 +8,40 @@ keywords:
 - sorozat átfedés
 - sorozat szín
 - kategória szín
-- sorozat neve
+- sorozat név
 - adatpont
 - sorozat hézag
 - PowerPoint
-- prezentáció
+- előadás
 - Python
 - Aspose.Slides
-description: "Ismerje meg, hogyan kezelheti a diagram sorozatokat, adatpontokat, munkafüzet cellákat, formázást, átfedést, hézag szélességet és negatív értékeket a prezentációkban Python segítségével."
+description: "Ismerje meg, hogyan kezelheti a diagram sorozatokat, adatpontokat, munkafüzet cellákat, formázást, átfedést, hézag szélességet és negatív értékeket előadásokban Python segítségével."
 ---
 ## **Áttekintés**
 
-Egy diagram tárolhatja a megjelenített értékeket a munkafüzet celláiban vagy közvetlenül numerikus literálokként. A [ChartSeries](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/) egy kapcsolódó értékkészletet képvisel, és minden [ChartDataPoint](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/) egy pontot jelent ebben a sorozatban. A [ChartCategory](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartcategory/) objektumok biztosítják a címkéket vagy a sorozatok által megosztott csoportosítási értékeket. Az alapértelmezett adatokkal létrehozott diagramokban a sorozatnevek, kategóriák és pontértékek a diagram munkafüzetéből származó [ChartDataCell](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatacell/) objektumokat használják.
+A diagram tárolhatja a rajzolt értékeit munkafüzet cellákban vagy közvetlenül numerikus literálokként. Egy [ChartSeries](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/) egy kapcsolódó értékek halmazát képviseli, és minden [ChartDataPoint](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/) egy pontot jelöl ebben a sorozatban. A [ChartCategory](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartcategory/) objektumok biztosítják a sorozatok által megosztott címkéket vagy csoportosítási értékeket. Az alapértelmezett adatokkal létrehozott diagramokban a sorozatnevek, kategóriák és pontértékek a diagram munkafüzetéből származó [ChartDataCell](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatacell/) objektumokat használják.
 
-Egy tipikus kategóriadiagram esetén az alapértelmezett munkafüzet a 0. sort használja a sorozatneveknek, a 0. oszlopot a kategórianévnek, a maradék cellákat pedig a sorozatértékeknek. A [ChartDataWorkbook.get_cell](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/get_cell/) számára átadott munkalap‑, sor‑ és oszlopt indexek nulla‑alapúak. Ez a felépítés hasznos, ha alapértelmezett adatokkal hoz létre egy diagramot, de ne feltételezze, hogy minden meglévő diagram ezt használja. Betöltött prezentáció esetén ellenőrizze a sorozatok, kategóriák és adatpontok által hivatkozott cellákat, mielőtt a munkafüzet értékeit megváltoztatná.
+Egy tipikus kategória-diagram esetén az alapértelmezett munkafüzet a 0‑s sort használja a sorozatneveknek, a 0‑s oszlopot a kategórianévnek, a maradék cellákat pedig a sorozatértékeknek. A [ChartDataWorkbook.get_cell](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/get_cell/)‑nek átadott munkalap-, sor- és oszlopindexek nullával kezdődnek. Ez a felépítés hasznos, ha alapértelmezett adatokkal hoz létre diagramot, de ne feltételezze, hogy minden meglévő diagram ezt használja. Egy betöltött előadás esetén ellenőrizze a sorozatok, kategóriák és adatpontok által hivatkozott cellákat, mielőtt a munkafüzet értékeit megváltoztatná.
 
-A diagram beállításai három különböző hatókörben érvényesülnek:
+A diagrambeállítások három különböző körhatáskörben léteznek:
 
-- Sorozat‑szintű beállítások, például a [ChartSeries.format](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/format/), az alapértelmezett megjelenést biztosítják az összes pont számára egy sorozatban.
-- Adatpont‑szintű beállítások, például a [ChartDataPoint.format](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/format/), felülírják a sorozat megjelenését egy adott pontnál.
-- Csoportbeállítások a kompatibilis sorozatokra vonatkoznak, amelyek ugyanahhoz a [ChartSeriesGroup](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/) tartoznak. A csoportot a [ChartSeries.parent_series_group](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/parent_series_group/) segítségével érheti el, ha például átfedés vagy hézag szélesség beállítására van szükség.
+- Sorozatszintű beállítások, például a [ChartSeries.format](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/format/) adja meg az alapértelmezett megjelenést egy sorozat összes pontjának.
+- Adatpontbeállítások, például a [ChartDataPoint.format](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/format/) felülírja a sorozat megjelenését egy pont esetén.
+- Csoportbeállítások alkalmazandók kompatibilis sorozatokra, amelyek ugyanahhoz a [ChartSeriesGroup](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/) tartoznak. A csoporthoz a [ChartSeries.parent_series_group](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/parent_series_group/) segítségével férhet hozzá, ha például átfedés vagy részsávszélesség beállítására van szükség.
 
-Ha nincs kifejezetten beállítva pont‑ vagy sorozat‑kitöltés, a diagramstílus és a téma határozza meg az automatikus megjelenést. Ha mind a sorozat, mind a pont formázása meg van adva, a pont formázása elsőbbséget élvez az adott pontnál.
+Ha nincs kifejezetten beállítva pont- vagy sorozatkitöltés, a diagram stílusa és témája határozza meg az automatikus megjelenést. Ha a sorozat és a pont formázása egyaránt meg van adva, a pont formázása él az adott pontnál.
 
-![diagram-sorozat-powerpoint](chart-series-powerpoint.png)
+![chart-series-powerpoint](chart-series-powerpoint.png)
 
-Csoportos hengerdiagram esetén tekintse meg, hogy a [changing the 3D series type or bar shape](/slides/hu/python-net/3d-chart/#change-the-3d-series-type-and-bar-shape) hogyan befolyásolja az első sorozatot.
+Csoportos hengerdiagram esetén nézze meg, hogy a [a 3D sorozattípus vagy oszlop alakjának módosítása](/slides/hu/python-net/3d-chart/#change-the-3d-series-type-and-bar-shape) hogyan befolyásolja az első sorozatot.
 
-## **Sorozatértékek beállítása numerikus literálokkal**
+## **Sorozatértékek beállítása numerikus literálok használatával**
 
-Használjon numerikus literálokat, ha a sorozatértékek az alkalmazás adataiból vagy számításaiból származnak, és nincs szükség munkalap‑cellahivatkozásra. Állítsa a [data_source_type_for_values](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/data_source_type_for_values/) értékét [DataSourceType.DOUBLE_LITERALS](https://reference.aspose.com/slides/python-net/aspose.slides.charts/datasourcetype/)‑re, mielőtt minden pont [value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/value/) tulajdonságát a [as_literal_double](https://reference.aspose.com/slides/python-net/aspose.slides.charts/doublechartvalue/as_literal_double/) segítségével rendeli hozzá.
+Használjon numerikus literálokat, amikor a sorozatértékek alkalmazásadatokból vagy számításokból származnak, és nem igényelnek munkafüzet cellahivatkozásokat. Állítsa be a [data_source_type_for_values](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/data_source_type_for_values/) értékét [DataSourceType.DOUBLE_LITERALS](https://reference.aspose.com/slides/python-net/aspose.slides.charts/datasourcetype/)‑re, mielőtt minden pont [value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/value/) tulajdonságát a [as_literal_double](https://reference.aspose.com/slides/python-net/aspose.slides.charts/doublechartvalue/as_literal_double/) segítségével rendeli.
 
-A gyűjteménybeállítás vezérli az összes pont értékének forrástípusát az adott sorozatban. Minden pont [value.data_source_type](https://reference.aspose.com/slides/python-net/aspose.slides.charts/basechartvalue/data_source_type/) a kiválasztott típust jelzi; a gyűjteménybeállítással módosítható. `WORKSHEET` esetén a [as_cell](https://reference.aspose.com/slides/python-net/aspose.slides.charts/doublechartvalue/as_cell/) segítségével érheti el a hivatkozott cellát. `DOUBLE_LITERALS` esetén az `as_literal_double` használatával olvashatja vagy írhatja a számot közvetlenül.
+A gyűjtemény beállítása szabályozza az összes pont értékének forrás típusát az adott sorozatban. Minden pont [value.data_source_type](https://reference.aspose.com/slides/python-net/aspose.slides.charts/basechartvalue/data_source_type/) a kiválasztott típust jelzi; a gyűjtemény beállításával módosítható. `WORKSHEET` esetén a [as_cell](https://reference.aspose.com/slides/python-net/aspose.slides.charts/doublechartvalue/as_cell/) segítségével érheti el a hivatkozott cellát. `DOUBLE_LITERALS` esetén az `as_literal_double` segítségével olvashat vagy írhat számot közvetlenül.
 
-Az alábbi példa egy oszlopdiagramot hoz létre alapértelmezett sorozatokkal és kategóriákkal, majd a számított 10, 20 stb. értékeket rendeli az első sorozat meglévő pontjaihoz. Elmenti a prezentációt, újra megnyitja, és kiírja a tárolt értékeket.
+Az alábbi példa egy oszlopdiagramot hoz létre alapértelmezett sorozatokkal és kategóriákkal, majd a számított 10, 20, … értékeket rendeli az első sorozat meglévő pontjaihoz. Elmenti az előadást, újra megnyitja, és kiírja a tárolt értékeket.
 
 ```py
 import aspose.slides as slides
@@ -67,13 +67,13 @@ with slides.Presentation("numeric_literals.pptx") as reopened_presentation:
         print(point.value.as_literal_double)
 ```
 
-A pontérték forrástípus különálló a [ChartData.data_source_type](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdata/data_source_type/)-tól, amely a diagram belső vagy külső munkafüzet‑konfigurációját azonosítja. A numerikus literálok használata önmagában nem távolítja el a beágyazott munkafüzetet. Ebben a példában a munkafüzet továbbra is elérhető a kategóriacímkék, sorozatnevek és a többi sorozat számára. Lásd a [Chart Workbook](/slides/hu/python-net/chart-workbook/)‑t a munkafüzet‑kezeléshez.
+A pontérték forrástípusa elkülönül a [ChartData.data_source_type](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdata/data_source_type/)‑tól, amely a diagram belső vagy külső munkafüzet konfigurációját határozza meg. A numerikus literálok használata önmagában nem távolítja el a beágyazott munkafüzetet. Ebben a példában a munkafüzet továbbra is elérhető a kategóriacímkék, sorozatnevek és a többi sorozat számára. Lásd a [Chart Workbook](/slides/hu/python-net/chart-workbook/) oldalt a munkafüzet kezeléséhez.
 
-Szórt és buborékdiagramok esetén állítsa a [data_source_type_for_x_values](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/data_source_type_for_x_values/) és a [data_source_type_for_y_values](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/data_source_type_for_y_values/) értékét a [x_value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/x_value/) és [y_value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/y_value/) forrásainak kiválasztásához. A buborékdiagramok a [data_source_type_for_bubble_sizes](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/data_source_type_for_bubble_sizes/) segítségével határozzák meg a [bubble_size](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/bubble_size/) forrását. Minden alkalmazandó forrást állítson `DOUBLE_LITERALS`‑re, mielőtt a számokat a `as_literal_double` tulajdonsággal rendeli hozzá.
+Szórt és buborék diagramok esetén állítsa be a [data_source_type_for_x_values](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/data_source_type_for_x_values/) és a [data_source_type_for_y_values](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/data_source_type_for_y_values/) értékét a [x_value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/x_value/) és [y_value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/y_value/) forrásának kiválasztásához. A buborék diagramok továbbá a [data_source_type_for_bubble_sizes](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/data_source_type_for_bubble_sizes/)‑t használják a [bubble_size](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/bubble_size/) meghatározásához. Az összes érintett forrást állítsa `DOUBLE_LITERALS`‑re, mielőtt a megfelelő `as_literal_double` tulajdonsággal számokat rendelne.
 
-## **A diagram sorozat átfedésének beállítása**
+## **A diagram sorozatának átfedésének beállítása**
 
-A [ChartSeries.overlap](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/overlap/) azt jelzi, hogy a sávok vagy oszlopok mennyire fedik át egymást egy 2D diagramon, -100 és 100 százalék között. Ez a beállítás csak olvasható, és a szülő sorozatcsoport beállításának kivetítése. A [ChartSeriesGroup.overlap](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/overlap/) módosításával frissítheti az összes kompatibilis sorozatot az adott csoportban. Ez a lehetőség azokra a diagramtípusokra vonatkozik, amelyek csoportos sávokat vagy oszlopokat jelenítenek meg; nem érinti a kombinációs diagramok nem kapcsolódó sorozatcsoportjait.
+A [ChartSeries.overlap](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/overlap/) megadja, hogy a 2D diagram oszlopai vagy sávjai mennyire átfednek, -100 és 100 százalék között. Ez a beállítás csak olvasható, mivel a szülő sorozatcsoport beállítását tükrözi. A [ChartSeriesGroup.overlap](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/overlap/) beállításával frissítheti az adott csoport minden kompatibilis sorozatát. Ez a lehetőség olyan diagramtípusokra vonatkozik, amelyek csoportos oszlopokat vagy sávokat jelenítenek meg; kombinált diagramok esetén a nem kapcsolódó sorozatcsoportokat nem érinti.
 
 Az alábbi példa beállítja az átfedést az első sorozatot tartalmazó csoportra:
 
@@ -99,13 +99,13 @@ with slides.Presentation() as presentation:
 
 Az eredmény:
 
-![A sorozat átfedése](series_overlap.png)
+![The series overlap](series_overlap.png)
 
 ## **A sorozat kitöltőszínének módosítása**
 
-Használja a [ChartSeries.format](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/format/)‑t az egész sorozat alapértelmezett kitöltésének beállításához. Ha egy pont már rendelkezik kifejezett kitöltéssel, annak a [ChartDataPoint.format](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/format/) beállítása felülírja a sorozat kitöltését az adott pontnál.
+Használja a [ChartSeries.format](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/format/) metódust a teljes sorozat alapértelmezett kitöltésének beállításához. Ha egy pont már rendelkezik kifejezett kitöltéssel, akkor annak a [ChartDataPoint.format](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/format/) beállítása felülírja a sorozat kitöltését az adott pontnál.
 
-Az alábbi példa egy egységes kék kitöltést alkalmaz az első sorozatra:
+Az alábbi példa szilárd kék kitöltést alkalmaz az első sorozatra:
 
 ```py
 import aspose.pydrawing as drawing
@@ -129,11 +129,11 @@ with slides.Presentation() as presentation:
 
 Az eredmény:
 
-![A sorozat színe](series_color.png)
+![The color of the series](series_color.png)
 
 ## **A sorozat nevének módosítása**
 
-A sorozat neve a diagram adat‑munkafüzetben van tárolva, és általában a jelmagyarázatban jelenik meg. Egy csoportosított oszlopdiagram alapértelmezett munkafüzetében a B1 cella (0‑sor, 1‑oszlop) tartalmazza az első sorozat nevét. Az alábbi példában a névkonstansok egyértelművé teszik ezt a struktúrát:
+A sorozat neve a diagram adatmunkafüzetben van tárolva, és általában a jelmagyarázatban jelenik meg. Az alapértelmezett munkafüzet egy csoportos oszlopdiagram esetén a B1 cella (0‑s sor, 1‑s oszlop) tartalmazza az első sorozat nevét. Az alábbi példában a megnevezett állandók egyértelművé teszik ezt a struktúrát:
 
 ```py
 import aspose.slides as slides
@@ -156,7 +156,7 @@ with slides.Presentation() as presentation:
     presentation.save("series_name.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-A [ChartSeries.name](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/name/) által már hivatkozott cellát is frissítheti. Ez a megközelítés elkerüli, hogy egy adott sorra és oszlopra feltételezést tegyen egy már létező diagram esetén:
+Frissítheti azt a cellát is, amelyet a [ChartSeries.name](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/name/) már hivatkozik. Ez a megközelítés elkerüli, hogy egy meglévő diagram egy meghatározott sorra és oszlopra való feltételezéssel dolgozzon:
 
 ```py
 import aspose.slides as slides
@@ -180,15 +180,15 @@ with slides.Presentation() as presentation:
 
 Az eredmény:
 
-![A sorozat neve](series_name.png)
+![The series name](series_name.png)
 
-### **Sorozat létrehozása több cellából származó névvel**
+### **Sorozat létrehozása több cella nevével**
 
-Összetett sorozatnév hasznos, ha a termék neve és a jelentési időszak külön cellákban van tárolva. Például a `Product A` értéket a B1‑ben és a `2026` értéket a C1‑ben egyetlen sorozatnévvé egyesítheti, miközben mindkét rész továbbra is a forráscellához kapcsolódik.
+Összetett sorozatnév akkor hasznos, ha a termék neve és a jelentési időszak külön munkafüzetcellákban van tárolva. Például a `Product A` értéket a B1‑ben és a `2026` értéket a C1‑ben egyetlen sorozatnévvé kombinálhatja, miközben mindkét rész hivatkozva marad a forráscellákra.
 
-Használja a [ChartDataWorkbook.get_cell_collection](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/get_cell_collection/)‑t a névtartomány lekéréséhez, majd adja át ezt a gyűjteményt a [ChartSeriesCollection.add](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriescollection/add/)‑nak. A `skip_hidden_cells` argumentum szabályozza, hogy a rejtett cellák bele legyenek-e foglalva: `True` kizárja őket, míg `False` belefoglalja. Ez a példa `False`‑t használ, hogy minden cellát belevegyen a névtartományba.
+Használja a [ChartDataWorkbook.get_cell_collection](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/get_cell_collection/) metódust a névtartomány lekérdezéséhez, majd adja át a gyűjteményt a [ChartSeriesCollection.add](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriescollection/add/)‑nek. A `skip_hidden_cells` paraméter határozza meg, hogy a rejtett cellák szerepelnek‑e: `True` kizárja őket, `False` pedig beleveszi. Ebben a példában `False`‑t használunk, hogy a névtartomány minden celláját belevegye.
 
-Az alábbi példa egy prezentációt hoz létre egy sorozattal és két adatponttal. A B1:C1 cellák csak a sorozatnevét szolgáltatják; az A2:A3 a kategóriacímkéket, a B2:B3 a numerikus értékeket adja.
+Az alábbi példa egy előadást hoz létre egy sorozattal és két adatponttal. A B1:C1 cellák csak a sorozat nevét tartalmazzák; az A2:A3 a kategóriacímkéket, a B2:B3 pedig a numerikus értékeket szolgáltatják.
 
 ```py
 import aspose.slides as slides
@@ -206,13 +206,13 @@ with slides.Presentation() as presentation:
     workbook = chart.chart_data.chart_data_workbook
     workbook.clear(0)
 
-    # Ez a két cella adja meg a sorozat nevét.
+    # Ez a két cella biztosítja a sorozat nevét.
     workbook.get_cell(0, 0, 1, "Product A")
     workbook.get_cell(0, 0, 2, "2026")
     name_cells = workbook.get_cell_collection("Sheet1!$B$1:$C$1", False)
     series = chart.chart_data.series.add(name_cells, charts.ChartType.CLUSTERED_COLUMN)
 
-    # Külön cellák adják meg a kategóriákat és a numerikus adatpontokat.
+    # Különálló cellák biztosítják a kategóriákat és a numerikus adatpontokat.
     north_category = workbook.get_cell(0, 1, 0, "North")
     south_category = workbook.get_cell(0, 2, 0, "South")
     chart.chart_data.categories.add(north_category)
@@ -225,15 +225,38 @@ with slides.Presentation() as presentation:
     presentation.save("composite_series_name.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Az eredményül kapott sorozatnév `Product A 2026`, egy szóközzel a két cellaérték között. A jelmagyarázat egy bejegyzésként jeleníti meg mindkét oszlopot. Az alábbi kép a mentett prezentációból lett renderelve:
+Az eredményül kapott sorozatnév `Product A 2026`, a két cellaérték között szóközzel. A jelmagyarázat egy bejegyzésként jeleníti meg mindkét oszlopot. Az alább látható kép a mentett előadásból lett renderelve:
 
-![Oszlopdiagram északi és déli értékekkel, valamint a `Product A 2026` összetett sorozatnévvel a jelmagyarázatban](composite_series_name.png)
+![Column chart with North and South values and the composite series name Product A 2026 in the legend](composite_series_name.png)
 
-## **Az automatikus sorozat‑kitöltőszín lekérdezése**
+### **A sorozatnevek forráscelláinak lekérése**
 
-A [ChartSeries.get_automatic_series_color](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/get_automatic_series_color/) visszaadja a sorozat indexéből és a diagramstílusból számított színt. Ez a szín akkor használatos, ha a sorozat kitöltése nem lett kifejezetten definiálva. A metódus hívása csak a számított színt olvassa; nem állít be új kitöltést.
+Az, hogy egy sorozat neve honnan származik, a [ChartSeries.name](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/name/) és a [data_source_type](https://reference.aspose.com/slides/python-net/aspose.slides.charts/basechartvalue/data_source_type/) vizsgálatával deríthető ki. `WORKSHEET` esetén a [get_cells_address_in_workbook](https://reference.aspose.com/slides/python-net/aspose.slides.charts/stringchartvalue/get_cells_address_in_workbook/) visszaadja a nevet szolgáltató cellák címét. Ez a cím kizárja a sorozat numerikus értékeit, és nem jelenti a diagram teljes adatközépét.
 
-Az alábbi példa kiírja minden alapértelmezett sorozat automatikus színét:
+Más forrástípusok esetén a metódus üres karakterláncot ad vissza. A sorozat továbbra is rendelkezhet névvel, például egy karakterlánc‑literállal, ha nincs elérhető munkalapcím.
+
+Az alábbi példa feltételezi, hogy a `sample.pptx` első diáján található első alakzat egy diagram. Néhány sorozatnév munkalapcellákból származik, míg egy másik karakterlánc‑literál. A példa kiírja minden név, forrástípus és munkalapcím (ha elérhető) adatait.
+
+```py
+import aspose.slides as slides
+
+with slides.Presentation("sample.pptx") as presentation:
+    chart = presentation.slides[0].shapes[0]
+
+    for series in chart.chart_data.series:
+        name = series.name
+        address = name.get_cells_address_in_workbook()
+
+        print(f"Series name: {name}")
+        print(f"Data source: {name.data_source_type.name}")
+        print(f"Worksheet address: {address}" if address else "No worksheet address is available for this source type.")
+```
+
+## **Az automatikus sorozatkitöltőszín lekérése**
+
+A [ChartSeries.get_automatic_series_color](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/get_automatic_series_color/) visszaadja a sorozat indexéből és a diagram stílusából számított színt. Ez a szín akkor használatos, ha a sorozat kitöltése nincs kifejezetten definiálva. A metódus csak a számított színt olvassa ki; nem állít be új kitöltést.
+
+Az alábbi példa kiírja az alapértelmezett sorozatok automatikus színét:
 
 ```py
 import aspose.slides as slides
@@ -253,7 +276,7 @@ with slides.Presentation() as presentation:
         print(f"Series {series_index}: {automatic_color.name}")
 ```
 
-Példa kimenet az alapértelmezett diagramstílusra:
+Példa kimenet az alapértelmezett diagramstílushoz:
 
 ```text
 Series 0: ff4f81bd
@@ -261,13 +284,13 @@ Series 1: ffc0504d
 Series 2: ff9bbb59
 ```
 
-A pontos színek a diagramstílustól és a témától függenek.
+A pontos színek a diagram stílusától és témájától függnek.
 
-## **Invertált kitöltőszín beállítása egy diagram sorozathoz**
+## **Negatív kitöltőszín beállítása diagram sorozathoz**
 
-Sáv-, oszlop- és buborék‑sorozatok esetén a [ChartSeries.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/invert_if_negative/) negatív értékeket másik kitöltéssel jeleníthet meg. Állítsa be a szabályos sorozatkitöltést szilárdra, engedélyezze az invertálást, és adja meg a negatív érték színét a [ChartSeries.inverted_solid_fill_color](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/inverted_solid_fill_color/) segítségével. A negatív számok a munkafüzetben változatlanok maradnak; csak a megjelenítési színük változik.
+Oszlop-, sáv- és buborék-sorozatok esetén a [ChartSeries.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/invert_if_negative/) megjelenítheti a negatív értékeket egy külön kitöltéssel. Állítsa be a szabályos sorozatkitöltést szilárdra, engedélyezze az invertálást, és adja meg a negatív érték színét a [ChartSeries.inverted_solid_fill_color](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/inverted_solid_fill_color/)‑nel. A negatív számok a munkafüzetben változatlanok maradnak; csak a megjelenített színük változik.
 
-Az alábbi példa egy sorozattal helyettesíti az alapértelmezett diagramadatokat. Az 0. munkalap sorában a sorozat neve, az 0. oszlopban a kategórianevek, az 1. oszlopban pedig az értékek találhatók:
+Az alábbi példa egy sorozattal helyettesíti az alapértelmezett diagramadatot. A munkalap 0‑s sora tartalmazza a sorozatnevét, az 0‑s oszlop a kategória neveket, az 1‑s oszlop pedig az értékeket:
 
 ```py
 import aspose.pydrawing as drawing
@@ -320,9 +343,9 @@ with slides.Presentation() as presentation:
 
 Az eredmény:
 
-![Az invertált szilárd kitöltőszín](inverted_solid_fill_color.png)
+![The inverted solid fill color](inverted_solid_fill_color.png)
 
-Inverziót egy pontnál a [ChartDataPoint.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/invert_if_negative/) segítségével is aktiválhatja. Az alábbi példában az inverzió a sorozatnál le van tiltva, csak a kiválasztott pontnál van engedélyezve. A pontnak negatív értéket is adunk, hogy a hatás látható legyen:
+Egy pont invertálását a [ChartDataPoint.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/invert_if_negative/) segítségével is beállíthatja. Az alábbi példában a sorozatra vonatkozó invertálás le van tiltva, és csak a kiválasztott pontra van bekapcsolva. A pontnak negatív értéket is adunk, hogy a hatás látható legyen:
 
 ```py
 import aspose.pydrawing as drawing
@@ -355,7 +378,7 @@ with slides.Presentation() as presentation:
 
 ## **Egy adott adatpont értékének törlése**
 
-Egy pont üresen hagyásához anélkül, hogy a többi pontot eltávolítaná, állítsa a háttér‑munkafüzet‑cellát `None`‑ra. Oszlopdiagram esetén a megjelenített érték a [ChartDataPoint.value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/value/)‑n keresztül érhető el. Az adatpont a ugyanazon kategóriapozícióban marad, de a diagram a beállított üres‑érték szabályok szerint üresként kezeli.
+Egy pont üresnek jelöléséhez, anélkül hogy a többi pontot eltávolítaná, állítsa a mögöttes munkafüzetcellát `None`‑ra. Oszlopdiagram esetén a rajzolt érték a [ChartDataPoint.value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/value/)‑n keresztül érhető el. Az adatpont ugyanazon kategóriapozícióban marad, de a diagram a beállításai szerint üresként kezeli az értéket.
 
 Az alábbi példa csak a második pontot törli az első sorozatban:
 
@@ -379,17 +402,17 @@ with slides.Presentation() as presentation:
     presentation.save("clear_data_point_value.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-A szórt diagramok X és Y cellákat, a buborékdiagramok pedig egy méretcellát használnak. Csak azt a cellát törölje, amely az eltávolítandó értéket tartalmazza. Ne hívja a [ChartDataPointCollection.clear](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/clear/)‑t, ha a többi pontot meg szeretné tartani, mivel ez a metódus minden adatpontot eltávolít a gyűjteményből.
+A szórt diagramok külön X és Y cellákat, a buborék diagramok pedig egy méretcellát használnak. Törölje csak azt a cellát, amely az eltávolítandó értéket képviseli. Ne hívja a [ChartDataPointCollection.clear](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/clear/)‑t, ha a többi pontot meg szeretné tartani, mivel ez a metódus az összes adatpontot eltávolítja a gyűjteményből.
 
-## **Üres cellák megjelenésének szabályozása**
+## **Az üres cellák megjelenésének szabályozása**
 
-A rejtett, értéket tartalmazó cellák külön esetet képeznek az üres celláktól. A rejtett munkalapsorok és -oszlopok adatainak fel‑ vagy kizárásához tekintse meg a [Include Data from Hidden Rows and Columns](/slides/hu/python-net/chart-workbook/#include-data-from-hidden-rows-and-columns) oldalt.
+A rejtett cellák, amelyek értéket tartalmaznak, külön esetet képeznek az üres celláktól. A rejtett munkalap‑sorok és -oszlopok adatainak bele- vagy kizárásához lássa a [Include Data from Hidden Rows and Columns](/slides/hu/python-net/chart-workbook/#include-data-from-hidden-rows-and-columns) oldalát.
 
-Egy üres munkafüzet‑cellát hiányzó adatnak tekintünk; a `0` értéket tartalmazó cella ismert numerikus értéket jelent. A [ChartDataCell.value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatacell/value/)‑t `None`‑ra állítva üressé teheti a cellát. A numerikus nulla minden esetben megmarad, függetlenül az üres‑cellás beállítástól.
+Az üres munkafüzetcellák hiányzó adatot jelentenek; a `0` értékű cella ismert numerikus értéket jelent. A [ChartDataCell.value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatacell/value/) beállításával `None`‑ra teheti a cellát üresnek. A numerikus nulla marad nulla, függetlenül az üres‑cellás beállítástól.
 
-Használja a [Chart.display_blanks_as](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chart/display_blanks_as/)‑t, hogy kiválassza, a diagram hogyan jeleníti meg az üres cellákat. Ez a beállítás az egész diagramra vonatkozik. Megváltoztatja, hogyan kerülnek a hiányzó helyek ábrázolásra, anélkül, hogy az üres munkafüzet‑cellát nullával vagy interpolált értékkel töltené fel.
+A [Chart.display_blanks_as](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chart/display_blanks_as/)‑vel választhatja ki, hogyan jelenítse meg a diagram az üres cellákat. Ez a beállítás a teljes diagramra vonatkozik, és anélkül módosítja a hiányzó pontok megjelenését, hogy az üres munkafüzetcellát nullával vagy interpolált értékkel töltse fel.
 
-Az alábbi önálló példa egy vonaldiagramot hoz létre egy sorozattal, a 3. nap értékét törli, és minden mód esetén elmenti ugyanazt a diagramot. Nem szükséges bemeneti fájl. A [ChartDataWorkbook](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/) a 0‑as munkalapon, 0‑as oszlopban a kategóriacímkéket, 1‑es oszlopban az értékeket használja; a 0‑as sor a sorozat nevét tartalmazza. A végső adatok: `10, 20, empty, 30, 40`.
+Az alábbi önálló példa egy vonaldiagramot hoz létre egy sorozattal, kitörli a 3. nap értékét, és minden módot külön fájlba ment. Nem szükséges bemeneti fájl. A [ChartDataWorkbook](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/) a 0‑s munkalapot, 0‑s oszlopot használja a kategóriacímkékhez, az 1‑s oszlopot az értékekhez; a 0‑s sor a sorozatnevet tartalmazza. A végső adatsor `10, 20, empty, 30, 40`.
 
 ```py
 import aspose.slides as slides
@@ -415,7 +438,7 @@ with slides.Presentation() as presentation:
         value_cell = workbook.get_cell(0, i + 1, 1, value)
         series.data_points.add_data_point_for_line_series(value_cell)
 
-    # Hagyd a 3. napot valódi üresen, miközben megtartod a kategóriáját és adatpontját.
+    # Hagyja a 3. napot valóban üresen, miközben megtartja a kategóriát és az adatpontot.
     workbook.get_cell(0, 3, 1).value = None
 
     modes = [("Gap", charts.DisplayBlanksAsType.GAP), ("Zero", charts.DisplayBlanksAsType.ZERO), ("Span", charts.DisplayBlanksAsType.SPAN)]
@@ -424,19 +447,19 @@ with slides.Presentation() as presentation:
         presentation.save(f"empty_cells_{mode_name}.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Minden kimeneti fájl a mentés előtt beállított módot tárolja: `empty_cells_Gap.pptx`, `empty_cells_Zero.pptx` és `empty_cells_Span.pptx`. Ha csak egy verziót szeretne menteni, állítsa be a kívánt módot, és egyszer mentse el a prezentációt a módok iterálása helyett.
+Minden kimeneti fájl a mentés előtt beállított módot tárolja: `empty_cells_Gap.pptx`, `empty_cells_Zero.pptx` és `empty_cells_Span.pptx`. Ha csak egy verziót szeretne menteni, állítsa be a kívánt módot, és egyszer mentse az előadást a módok iterálása helyett.
 
 Az alábbi összehasonlítás ugyanazt az adatot mutatja mindhárom fájlban. A 3. nap minden esetben üres a munkafüzetben:
 
-![Vonaldiagramok azonos adatokkal: Gap szünetet okoz a vonalon a 3. napnál, Zero a vonalat nullára viszi, a Span összeköti a 2. és 4. napot.](display_blanks_as.png)
+![Line charts with identical data: Gap breaks the line at Day 3, Zero drops the line to zero, and Span connects Day 2 to Day 4.](display_blanks_as.png)
 
-A látható hatás a diagramtípustól függ. A vonaldiagram három módot könnyen összehasonlíthatóvá tesz. Oszlop- és sávdiagramok esetén nincs vonal a hiányzó kategória áthidalásához, így a `SPAN` nem tudja előállítani a fenti összekötő szegmenst; egy hiányzó oszlop és egy nulla‑magasságú oszlop is hasonlónak tűnhet. Hasonlóképp, egy csak jelölőkkel rendelkező szórt diagramnak nincs összekötő vonala. Ne várjon három különálló eredményt minden diagramtípusnál; ellenőrizze a kimenetet az adott típusnál.
+A látható hatás a diagramtípustól függ. Egy vonaldiagram esetén a három mód egyszerűen összehasonlítható. Oszlop- és sávdiagramok esetén nincs vonal, amely összekötné a hiányzó kategóriát, így a `SPAN` nem hoz létre összekötő szegmenst; egy hiányzó oszlop és egy nulla magasságú oszlop is hasonlóan nézhet ki. Hasonlóképpen, egy csupán jelölőkkel rendelkező szórt diagramnak nincs összekötő vonala. Ne várjon három különböző eredményt minden diagramtípusnál; ellenőrizze a kimenetet a saját típusánál.
 
-## **A sorozat hézag szélességének beállítása**
+## **A sorozat részsávszélességének beállítása**
 
-A hézag szélesség a szomszédos sáv‑ vagy oszlopklaszterek közötti térköz, a sáv vagy oszlop szélességének százalékában kifejezve. Az átfedéshez hasonlóan ez a szülő sorozatcsoporthoz tartozik, nem egyetlen sorozathoz. Állítsa be egyszer a [ChartSeriesGroup.gap_width](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/gap_width/)‑t a csoportra. A nagyobb érték nagyobb térközt hoz létre a klaszterek között; a kisebb érték sűrűbbé teszi azokat.
+A részsávszélesség a szomszédos oszlop‑ vagy sáv‑csoportok közötti térköz, a sáv vagy oszlop szélességének százalékában kifejezve. Az átfedéshez hasonlóan ez a beállítás a szülő sorozatcsoporthoz tartozik, nem egyetlen sorozathoz. Állítsa be egyszer a [ChartSeriesGroup.gap_width](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/gap_width/)‑t a csoporton. Nagyobb érték nagyobb helyet hoz létre a csoportok között; kisebb érték sűrűbb csoportokat eredményez.
 
-Az alábbi példa módosítja a hézag szélességét, és csak a végső prezentációt menti el:
+Az alábbi példa módosítja a részsávszélességet, és csak a végleges előadást menti:
 
 ```py
 import aspose.slides as slides
@@ -459,15 +482,15 @@ with slides.Presentation() as presentation:
 
 Az eredmény:
 
-![A hézag szélessége](gap_width.png)
+![The gap width](gap_width.png)
 
-## **Sorozatvonalak megjelenítése vagy elrejtése**
+## **Sorozati vonalak megjelenítése vagy elrejtése**
 
-A sorozatvonalak vizuálisan összekötik a diagram kapcsolódó részeit. Használja a [ChartSeriesGroup.has_series_lines](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/has_series_lines/)‑t a támogatott halmozott sáv‑ és OfPie diagramokon való megjelenítésük vagy elrejtésük érdekében. Két dimenziós halmozott sáv‑ és oszlopdiagramokban a sorozatvonalak a megfelelő halmozási határokat kötik össze a kategóriák között. Pie of Pie és Bar of Pie diagramokban a fő ábrát kötik össze a másodlagos ábrával. Ez a beállítás nem általános összekötő más diagramtípusokhoz.
+A sorozati vonalak vizuálisan összekötik a diagram kapcsolódó részeit. Használja a [ChartSeriesGroup.has_series_lines](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/has_series_lines/)‑t a támogatott halmozott sáv‑ és OfPie diagramokban történő megjelenítéshez vagy elrejtéshez. Két dimenziós halmozott sáv‑ és oszlopdiagramokban a vonalak a megfelelő halmozott határokat kapcsolják össze a kategóriák között. Pie of Pie és Bar of Pie diagramoknál a fő diagramot kapcsolják a másodlagos diagramhoz. Ez a beállítás nem általános összekötő más diagramtípusokhoz.
 
-A csoportot a [ChartSeries.parent_series_group](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/parent_series_group/) segítségével érheti el. A beállítás minden sorozatra vonatkozik ebben a csoportban. A [ChartSeries.has_series_lines](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/has_series_lines/) csak olvasható, és a szülőcsoport beállítását tükrözi; a csoport tulajdonságának módosításával frissíthető.
+A csoporthoz a [ChartSeries.parent_series_group](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/parent_series_group/) segítségével férhet hozzá. A beállítás a csoport minden sorozatára vonatkozik. A [ChartSeries.has_series_lines](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/has_series_lines/) csak olvasható, és a szülőcsoport beállítását tükrözi; a csoport tulajdonságának módosításával frissíthető.
 
-Az alábbi példa egy [ChartType.PIE_OF_PIE](https://reference.aspose.com/slides/python-net/aspose.slides.charts/charttype/) diagramot hoz létre alapértelmezett adatokkal. Elmenti ugyanazt a diagramot sorozatvonalakkal engedélyezve, majd letiltva, így két prezentációt kap összehasonlításra.
+Az alábbi példa egy [ChartType.PIE_OF_PIE](https://reference.aspose.com/slides/python-net/aspose.slides.charts/charttype/) diagramot hoz létre alapértelmezett adatokkal. Elmenti ugyanazt a diagramot a sorozati vonalakkal engedélyezve, majd letiltva, így két előadást kap összehasonlításra.
 
 ```py
 import aspose.slides as slides
@@ -487,51 +510,51 @@ with slides.Presentation() as presentation:
     presentation.save("series_lines_disabled.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-| Sorozatvonalak engedélyezve | Sorozatvonalak letiltva |
+| Sorozati vonalak engedélyezve | Sorozati vonalak letiltva |
 | --- | --- |
-| ![Pie of Pie diagram sorozatvonalakkal](series_lines_enabled.png) | ![Pie of Pie diagram sorozatvonalak nélkül](series_lines_disabled.png) |
-| A két vonal a fő kördiagramot köti össze a másodlagos kördiagrammal. | Mindkét kördiagram látható, de a csatlakozó vonalak rejtve vannak. |
+| ![Pie of Pie chart with series lines enabled](series_lines_enabled.png) | ![Pie of Pie chart with series lines disabled](series_lines_disabled.png) |
+| A két vonal összeköti a fő tortát a másodlagos tortával. | Mindkét torta látható, de a összekötő vonalak rejtve vannak. |
 
-A sorozatvonalak különböznek az adatcímke vezetővonalaitól, amely címkéket köt a data pontjaikhoz; a rácsvonalaktól, amelyek a diagram tengelye mentén jelölik az intervallumokat; valamint a vonaldiagram vonalaitól, amelyek az adatértékeket reprezentálják. Ez a beállítás nem szabályozza ezeket az elemeket.
+A sorozati vonalak különböznek az adatcímke‑vezető vonalaktól, amelyek a címkéket kötik az adatpontokhoz; a rácsvonalaktól, amelyek a diagramtengelyek mentén jelölik az intervallumokat; és a vonaldiagram vonalai, amelyek az adatértékeket ábrázolják. Ez a beállítás nem szabályozza ezeket az elemeket.
 
 ## **GYIK**
 
 **Mely diagramtípusok támogatják az adat sorozatokat?**
 
-Az összes diagramtípus, amelyet a [ChartType](https://reference.aspose.com/slides/python-net/aspose.slides.charts/charttype/) felsorolja, használ diagramadatokat, de sorozataik nem mindegyiküknek ugyanaz a értékszerkezete vagy beállításai. Például a kategóriadiagramok kategóriákat és értékeket használnak, a szórt diagramok X és Y értékeket, a buborékdiagramok pedig buborékméreteket. Használja a sorozattípusnak megfelelő adat‑pont létrehozási módszert. Az olyan opciók, mint az átfedés és a hézag szélesség, csak a kompatibilis sáv‑ vagy oszlopsorozatokra vonatkoznak.
+Az összes, a [ChartType](https://reference.aspose.com/slides/python-net/aspose.slides.charts/charttype/) felsorolásban szereplő diagramtípus használ diagram adatot, de sorozataik nem mindegyiknek ugyanaz a értékstruktúrája vagy beállítása. Például a kategória-diagramok kategóriákat és értékeket, a szórt diagramok X és Y értékeket, a buborék diagramok pedig buborék‑méreteket használnak. Használja a sorozattípusnak megfelelő adatpont‑létrehozó metódust. Az olyan opciók, mint az átfedés és a részsávszélesség, csak kompatibilis sáv‑ vagy oszlopsorozatokra vonatkoznak.
 
 **Mi az a diagram sorozatcsoport?**
 
-A [ChartSeriesGroup](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/) kompatibilis sorozatokat tartalmaz, amelyek közös csoport‑szintű ábrázolási beállításokat osztanak meg. Egy kombinációs diagram több mint egy csoportot is tartalmazhat, így egy sorozaton keresztül elért csoport módosítása nem feltétlenül változtatja meg a diagram minden sorozatát.
+A [ChartSeriesGroup](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/) kompatibilis sorozatokat tartalmaz, amelyek csoport‑szintű ábrázolási beállításokat osztanak meg. Egy kombinált diagram több csoportot is tartalmazhat, így egy sorozaton keresztül elérhető csoport módosítása nem feltétlenül változtatja meg a diagram minden sorozatát.
 
-**Tartalmaz egy újonnan létrehozott diagram alapértelmezett adatokat?**
+**Tartalmaz egy újonnan létrehozott diagram alapértelmezett adatot?**
 
-Igen. Alapértelmezés szerint a [ShapeCollection.add_chart](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_chart/) mintasorozatokat, kategóriákat és értékeket hoz létre. Ezeket a cellákat szerkesztheti, vagy a sorozat‑ és kategóriagyűjteményeket is kiürítheti egy teljesen egyedi adatkészlet hozzáadása előtt. Egy overload segítségével létrehozható diagram alapértelmezett adatok nélkül is.
+Igen. Alapértelmezés szerint a [ShapeCollection.add_chart](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_chart/) mintasorozatokat, kategóriákat és értékeket hoz létre. Ezeket a cellákat szerkesztheti, vagy törölheti mind a sorozatot, mind a kategória‑gyűjteményt, mielőtt teljesen egyedi adatkészletet adna hozzá. Egy túltöltés is létrehozhat diagramot alapértelmezett adat nélkül.
 
-**Hogyan kapcsolódnak a diagram objektumok a munkafüzet‑cellákhoz?**
+**Hogyan kapcsolódnak a diagram objektumok a munkafüzet cellákhoz?**
 
-A sorozatnevek, kategóriacímkék és adat‑pont‑értékek a [ChartDataWorkbook](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/) celláira hivatkoznak. Egy hivatkozott cella módosítása frissíti a megfelelő diagram elemet. Egyedi adat létrehozásakor tartsa összehangoltan a kategória‑sorokat és a sorozat‑érték‑sorokat, hogy minden pont a megfelelő kategória alatt jelenjen meg.
+A sorozatnevek, kategóriacímkék és adatpont‑értékek a [ChartDataWorkbook](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/) celláira hivatkoznak. Egy hivatkozott cella módosítása frissíti a megfelelő diagramelemét. Ha egyedi adatot épít, tartsa a kategória‑sorokat és a sorozat‑érték‑sorokat összehangoltan, hogy minden pont a megfelelő kategória alá kerüljön.
 
-**Hogyan törölhetek egy pontot a teljes sorozat helyett?**
+**Hogyan töröljek egy pontot a teljes sorozat helyett?**
 
-Állítsa a megfelelő értékcellát `None`‑ra, hogy a pont kategóriapozíciója üres pontként maradjon. A [ChartDataPointCollection.clear](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/clear/) csak akkor használatos, ha az összes pontot el kívánja távolítani az adott sorozatból, mivel ez a metódus minden adatpontot eltávolít a gyűjteményből.
+Állítsa a releváns érték‑cellát `None`‑ra, hogy a pont kategóriapozíciója üres pontként megmaradjon. A [ChartDataPointCollection.clear](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/clear/)‑t csak akkor használja, ha az adott sorozat összes pontját el akarja távolítani. Ha a kategóriákat is eltávolítja, frissítse minden sorozatot, hogy értékeik a kategória‑gyűjteménnyel továbbra is össze legyenek hangolva.
 
 **Hogyan jelennek meg az üres pontok?**
 
-Az eredmény a diagramtípustól és a [Chart.display_blanks_as](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chart/display_blanks_as/)-tól függ. A támogatott diagramok üres értékeket jeleníthetnek meg hézagokként, nullákként vagy a szomszédos pontok összekapcsolásával. Válassza ki a saját prezentációja adatcéljának megfelelő beállítást. Tekintse meg a [Control the Display of Empty Cells](#control-the-display-of-empty-cells) részt a teljes példáért és vizuális összehasonlításért.
+Az eredmény a diagramtípustól és a [Chart.display_blanks_as](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chart/display_blanks_as/) beállítástól függ. A támogatott diagramok megjeleníthetik a hiányzó helyeket szünetként, nullaként vagy szomszédos pontok összekötésével. Válassza ki a beállítást a hiányzó adat jelentésének megfelelően. Lásd a [Control the Display of Empty Cells](#control-the-display-of-empty-cells) részt a teljes példáért és vizuális összehasonlításért.
 
 **Hogyan formázódnak a negatív értékek?**
 
-A támogatott sáv‑, oszlop‑ és buborék‑sorozatok esetén engedélyezze a [ChartSeries.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/invert_if_negative/) beállítást, és adja meg a [ChartSeries.inverted_solid_fill_color](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/inverted_solid_fill_color/) színét. Egyetlen pontnál a [ChartDataPoint.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/invert_if_negative/) felülbírálhatja a viselkedést. Ezek a tulajdonságok a formázást érintik, nem a tárolt numerikus értékeket.
+A támogatott sáv‑, oszlop‑ és buborék‑sorozatoknál engedélyezze a [ChartSeries.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/invert_if_negative/)‑et, és állítsa be a [ChartSeries.inverted_solid_fill_color](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/inverted_solid_fill_color/)‑t. Egyedi pont esetén a [ChartDataPoint.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/invert_if_negative/) felülírhatja a viselkedést. Ezek a tulajdonságok a formázást érintik, nem a tárolt numerikus értékeket.
 
-**Melyik formázás nyer, ha a sorozat és a pont is formázva van?**
+**Melyik formázás élvez elsőbbséget, ha egy sorozat és egy pont is formázva van?**
 
-A kifejezett adat‑pont formázás előnyben részesül az adott pontnál. A többi pont továbbra is az explicit sorozat‑formázást vagy, ha az nincs definiálva, az automatikus diagramstílust és témát használja. A csoport‑tulajdonságok, mint az átfedés és a hézag szélesség, az elrendezést szabályozzák, és nem pont‑szintű formázási felülírások.
+Az explicit adatpont‑formázás él az adott pontnál. A többi pont továbbra is a sorozat explicit formátumát vagy – ha a sorozat formátuma nincs definiálva – az automatikus diagramstílust és témát használja. A csoport‑tulajdonságok, mint az átfedés és a részsávszélesség, a elrendezést szabályozzák, nem pont‑szintű formázási felülírások.
 
-**Van korlátozás arra, hogy hány sorozatot tartalmazhat egy diagram?**
+**Van korlátozás a diagramban szereplő sorozatok számára?**
 
-Az Aspose.Slides nem határoz meg külön álló fix sorozatszám‑korlátot. Gyakorlatban a prezentáció‑fájl korlátai, a rendelkezésre álló memória, a renderelési idő és a diagram olvashatósága határozza meg a hasznos felső határt.
+Az Aspose.Slides nem alkalmaz külön rögzített sorozatszám‑korlátot. Gyakorlatban a prezentációs fájl korlátai, a rendelkezésre álló memória, a renderelési idő és a diagram olvashatósága határozzák meg a hasznos felső határt.
 
-**Mit kell módosítanom, ha az oszlopok túl közel vagy túl messze vannak egymástól?**
+**Mit kell módosítanom, ha a oszlopok túl közel vagy túl távol vannak egymástól?**
 
-Állítsa be a megfelelő szülő sorozatcsoporton a [ChartSeriesGroup.gap_width](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/gap_width/)‑t. Növelje az értéket a klaszterek közötti térköz növeléséhez, vagy csökkentse, ha a klasztereket közelebb szeretné hozni.
+Állítsa be a [ChartSeriesGroup.gap_width](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/gap_width/)‑t a megfelelő szülő sorozatcsoporton. A nagyobb érték nagyobb térközt hoz létre a csoportok között, a kisebb érték sűrűbb elrendezést eredményez.

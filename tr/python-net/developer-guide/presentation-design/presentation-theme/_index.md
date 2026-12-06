@@ -1,6 +1,6 @@
 ---
-title: Python'da PowerPoint Sunum Temalarını Yönetme
-linktitle: Sunum Teması
+title: "Python'da PowerPoint Sunum Temalarını Yönetme"
+linktitle: "Sunum Teması"
 type: docs
 weight: 10
 url: /tr/python-net/presentation-theme/
@@ -9,8 +9,8 @@ keywords:
 - sunum teması
 - slayt teması
 - tema ayarla
-- tema değiştir
-- tema yönet
+- temayı değiştir
+- temayı yönet
 - harici tema
 - THMX
 - tema rengi
@@ -23,23 +23,23 @@ keywords:
 - sunum
 - Python
 - Aspose.Slides
-description: "Aspose.Slides for Python via .NET kullanarak PowerPoint dosyalarını tutarlı marka kimliğiyle oluşturmak, özelleştirmek ve dönüştürmek için ana sunum temalarını yönetin."
+description: ".NET üzerinden Python için Aspose.Slides'te ana sunum temalarını yöneterek, tutarlı marka kimliği ile PowerPoint dosyalarını oluşturun, özelleştirin ve dönüştürün."
 ---
 ## **Giriş**
 
-Bir sunum teması, koordineli bir renk, yazı tipi, arka plan stili, dolgu, çizgi ve efekt kümesi tanımlar. Tema‑bilinçli nesneler, her görsel özelliği sabit bir değer olarak depolamak yerine bu ortak tanımlara başvurur; bu sayede bir tema değişikliği bir kerede birçok nesneyi güncelleyebilir.
+Bir sunum teması, renkler, yazı tipleri, arka plan stilleri, doldurucular, çizgiler ve efektlerden oluşan koordineli bir set tanımlar. Tema‑bilgili nesneler, her görsel özelliği sabit bir değer olarak saklamak yerine bu ortak tanımlara başvurur; böylece bir tema değişikliği bir anda birçok nesneyi güncelleyebilir.
 
-Aspose.Slides içinde, sunum düzeyindeki tema, [Presentation.master_theme](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/master_theme/) özelliği aracılığıyla kullanılabilir. Bir sunum ayrıca daha alt seviyelerde tema geçersiz kılmaları içerebilir. Bir master, temayı [MasterThemeManager.override_theme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/masterthememanager/override_theme/) üzerinden geçersiz kılabilir, bir düzen, miras aldığı temayı [BaseOverrideThemeManager.override_theme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/override_theme/) ile geçersiz kılabilir ve bireysel bir slayt da aynı şeyi yapabilir. Pratikte, bir slayt için etkili tema, şu kalıtım zinciri üzerinden çözülür: sunum teması, master geçersiz kılması, düzen geçersiz kılması ve slayt geçersiz kılması.
+Aspose.Slides içinde, sunum‑seviyesindeki tema, [Presentation.master_theme](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/master_theme/) özelliği aracılığıyla kullanılabilir. Bir sunum ayrıca daha düşük seviyelerde tema geçersiz kılmaları içerebilir. Bir master, [MasterThemeManager.override_theme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/masterthememanager/override_theme/) aracılığıyla sunum temasını geçersiz kılabilir, bir yerleşim (layout) kendi devralınan temasını [BaseOverrideThemeManager.override_theme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/override_theme/) ile geçersiz kılabilir ve bireysel bir slayt aynı şeyi yapabilir. Pratikte, bir slayt için etkili tema, bu kalıtım zinciri üzerinden çözülür: sunum teması, master geçersiz kılma, yerleşim geçersiz kılma ve slayt geçersiz kılma.
 
 ![Tema bileşenleri: renkler, yazı tipleri, arka plan stilleri ve efektler](theme-constituents.png)
 
-Aşağıdaki bölümler, en yaygın tema iş akışlarını gösterir: bir temayı incelemek, renk ve yazı tiplerini değiştirmek, bir temayı kopyalamak veya uygulamak, arka plan ve efekt stillerini güncellemek ve kalıtım ve geçersiz kılmalar çözüldükten sonra etkili değerleri okumak.
+Aşağıdaki bölümler en yaygın tema iş akışlarını gösterir: bir temayı inceleme, renk ve yazı tiplerini değiştirme, temayı kopyalama veya uygulama, arka plan ve efekt stillerini güncelleme ve kalıtım ve geçersiz kılmalar çözülürken etkili değerleri okuma.
 
-## **Temayı İnceleme**
+## **Bir Temayı İnceleme**
 
-[MasterTheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/) nesnesi, temanın [color_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/color_scheme/), [font_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/font_scheme/) ve [format_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/format_scheme/) özelliklerini ortaya çıkarır. Bu koleksiyonları değiştirmeden önce incelemek, sunum dış bir kaynaktan geldiğinde stil girdilerinin sayısı ve içeriği değişebileceği için özellikle faydalıdır.
+[MasterTheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/) nesnesi, temanın [color_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/color_scheme/), [font_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/font_scheme/) ve [format_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/format_scheme/) özelliklerini ortaya çıkarır. Bu koleksiyonları değiştirmeden önce incelemek, sunum harici bir kaynaktan geldiğinde stil girişlerinin sayısı ve içeriği değişebileceği için özellikle yararlıdır.
 
-Aşağıdaki örnek, ana tema özelliklerini okur ve temada kaç adet arka plan, dolgu, çizgi ve efekt stilinin depolandığını rapor eder:
+Aşağıdaki örnek ana tema özelliklerini okur ve temada saklanan arka plan, doldurucu, çizgi ve efekt stillerinin sayısını raporlar:
 
 ```python
 import aspose.slides as slides
@@ -57,13 +57,58 @@ with slides.Presentation("input.pptx") as presentation:
     print(f"Effect styles: {len(theme.format_scheme.effect_styles)}")
 ```
 
-Bir dosya birden fazla master kullanıyorsa, her slaytın aynı etkili temaya sahip olduğunu varsaymayın. Slayt ile ilişkili masterı inceleyin ve düzen veya slayt geçersiz kılmaları olabileceğinde makalenin ilerleyen kısmında gösterilen etkili tema iş akışını kullanın.
+Bir dosya birden fazla master kullanıyorsa, her slaytın aynı etkili temaya sahip olduğunu varsaymayın. Slaytla ilişkili masterı inceleyin ve yerleşim veya slayt geçersiz kılmaları mevcut olduğunda bu makalede daha sonra gösterilen etkili‑tema iş akışını kullanın.
+
+### **Belirli Bir Renk İçin Etkili Doldurma ve Çizgi Stilllerini Almak**
+
+Tema stillerini şekillere uygulamadan karşılaştırmak için slaytın tema yöneticisinde [create_theme_effective](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/create_theme_effective/) çağırın. Ortaya çıkan temanın [format_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/ithemeeffectivedata/format_scheme/) özelliğini kullanarak [get_fill_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/iformatschemeeffectivedata/get_fill_styles/) ve [get_line_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/iformatschemeeffectivedata/get_line_styles/) çağırın.
+
+Her iki yöntem de, sağlanan değere bağlı renkleri çözmek için `style_color` kullanır. Tema, daha açık veya daha koyu tonlar üretmek için dönüşümler uygulayabilir. Sabit renkler değişmeden kalabilir.
+
+Aşağıdaki örnek, yeni bir sunumun varsayılan temasının kırmızı ve mavi ile doldurma ve çizgi stillerini karşılaştırır:
+
+```python
+import aspose.slides as slides
+
+with slides.Presentation() as presentation:
+    slide = presentation.slides[0]
+
+    theme = slide.theme_manager.create_theme_effective()
+    scheme = theme.format_scheme
+
+    color_type = type(presentation.master_theme.color_scheme.accent1.color)
+    for style_color in (color_type.red, color_type.blue):
+        print(f"Style color: {style_color.name}")
+
+        for fill in scheme.get_fill_styles(style_color):
+            print(f"Fill type: {fill.fill_type}")
+
+            if fill.fill_type == slides.FillType.SOLID:
+                print(f"  Color: {fill.solid_fill_color}")
+            elif fill.fill_type == slides.FillType.GRADIENT:
+                for stop in fill.gradient_format.gradient_stops:
+                    print(f"  Gradient stop color: {stop.color}")
+
+        for line in scheme.get_line_styles(style_color):
+            fill = line.fill_format
+            print(f"Line width: {line.width} pt, fill type: {fill.fill_type}")
+
+            if fill.fill_type == slides.FillType.SOLID:
+                print(f"  Color: {fill.solid_fill_color}")
+            elif fill.fill_type == slides.FillType.GRADIENT:
+                for stop in fill.gradient_format.gradient_stops:
+                    print(f"  Gradient stop color: {stop.color}")
+```
+
+Varsayılan temada, kırmızıdan maviye geçiş, katı doldurma renklerini, degrade durma renklerini ve çizgi renklerini değiştirir. Çizgi kalınlıkları 0.75, 2 ve 3 puanda aynı kalır. Diğer temalar farklı sonuçlar üretebilir.
+
+Bu yöntemler, temayı değiştirmeden veya stilleri şekillere atamadan etkili tema stillerini inceler. Yerel biçimlendirme bu stilleri geçersiz kılabilir. Bir şeklin nihai görünümünü incelemek için [Şekil Etkili Özellikler](/slides/tr/python-net/shape-effective-properties/) bölümüne bakın.
 
 ## **Tema Renklerini Değiştirme**
 
-Tema‑bilinçli dolgular, çizgiler ve metinler, [SchemeColor](https://reference.aspose.com/slides/python-net/aspose.slides/schemecolor/) numaralandırmasından mantıksal bir renge başvurabilir. Temanın [ColorScheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/colorscheme/) içindeki ilgili girdiyi değiştirdiğinizde, o tema rengine hâlen başvuran tüm nesneler yeni değere göre çözümlenir. Doğrudan RGB rengi kullanan nesneler, tema‑rengi güncellemesinden etkilenmez.
+Tema‑bilgili doldurmalar, çizgiler ve metin, [SchemeColor](https://reference.aspose.com/slides/python-net/aspose.slides/schemecolor/) enumarasyonundan mantıksal bir renge referans verebilir. Tema’nın [ColorScheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/colorscheme/) içindeki ilgili girdiyi değiştirdiğinizde, hâlâ o tema rengini referans veren tüm nesneler yeni değere göre çözülür. Doğrudan RGB rengi kullanan nesneler tema‑renk güncellemesinden etkilenmez.
 
-Aşağıdaki uçtan uca örnek, `ACCENT4` kullanan bir şekil oluşturur, temanın `accent4` rengini kırmızıya değiştirir, sunumu kaydeder, yeniden açar ve etkili dolgu rengini yazdırır:
+Aşağıdaki uçtan uca örnek, `ACCENT4` kullanan bir şekil oluşturur, temanın `accent4` rengini kırmızıya değiştirir, sunumu kaydeder, yeniden açar ve etkili doldurma rengini yazdırır:
 
 ```python
 import aspose.pydrawing as draw
@@ -87,19 +132,19 @@ with slides.Presentation("theme-color.pptx") as saved_presentation:
     print(f"Effective fill color: {effective_fill.solid_fill_color}")
 ```
 
-Dikdörtgen `ACCENT4` ile bağlantılı kaldığı için tema değiştirildiğinde görünür rengi kırmızı olur. Şekildeki şema rengini doğrudan bir renk ile değiştirirseniz, `accent4` üzerindeki sonraki değişiklikler artık bu dolguyu etkilemez.
+Dikdörtgen `ACCENT4` ile bağlı kaldığı için, tema değiştirildiğinde görünen rengi kırmızı olur. Şekilde şema rengini doğrudan bir renkle değiştirirseniz, sonraki `accent4` değişiklikleri o doldurmayı etkilemez.
 
-### **Ek Paletten Renkleri Kullanma**
+### **Ek Paletten Renk Kullanma**
 
-PowerPoint, bir tema renginden daha açık ve daha koyu varyantları renk dönüşümleri uygulayarak türetir. Aspose.Slides bu dönüşümleri [ColorTransformOperation](https://reference.aspose.com/slides/python-net/aspose.slides/colortransformoperation/) numaralandırması aracılığıyla ortaya çıkarır.
+PowerPoint, bir tema renginden daha açık ve daha koyu varyantlar üretmek için renk dönüşümleri uygular. Aspose.Slides bu dönüşümleri [ColorTransformOperation](https://reference.aspose.com/slides/python-net/aspose.slides/colortransformoperation/) enumarasyonu aracılığıyla sunar.
 
-![Ana tema renkleri ve ek paletten oluşturulan daha açık ve daha koyu renkler](additional-palette-colors.png)
+![Ana tema renkleri ve ek paletten üretilen daha açık ve daha koyu renkler](additional-palette-colors.png)
 
 **1** - Ana tema renkleri.
 
 **2** - Ana tema renklerinden üretilen daha açık ve daha koyu varyantlar.
 
-Aşağıdaki örnek, `ACCENT4` temelli altı dikdörtgen oluşturur, beşine parlaklık dönüşümleri uygular ve sonucu kaydeder:
+Aşağıdaki örnek, `ACCENT4` temelinde altı dikdörtgen oluşturur, beş tanesine parlaklık dönüşümleri uygular ve sonucu kaydeder:
 
 ```python
 import aspose.slides as slides
@@ -142,24 +187,24 @@ with slides.Presentation() as presentation:
     presentation.save("theme-color-palette.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Bu varyantlar tema rengine dayalı kalır. `accent4` daha sonra değişirse, dönüştürülmüş renkler yeni `accent4` değerinden yeniden hesaplanır.
+Bu varyantlar tema rengine dayanır. `accent4` daha sonra değişirse, dönüştürülmüş renkler yeni `accent4` değerinden yeniden hesaplanır.
 
 ### **`SchemeColor` Değerlerini `ColorScheme` Yuvalarına Eşleme**
 
-[SchemeColor](https://reference.aspose.com/slides/python-net/aspose.slides/schemecolor/) numaralandırması `TEXT1`, `BACKGROUND1`, `TEXT2` ve `BACKGROUND2` değerlerini kullanırken, [ColorScheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/colorscheme/) aynı tema yuvalarını `dark1`, `light1`, `dark2` ve `light2` olarak ortaya çıkarır. Eşleme sabittir:
+[SchemeColor](https://reference.aspose.com/slides/python-net/aspose.slides/schemecolor/) enumarasyonu `TEXT1`, `BACKGROUND1`, `TEXT2` ve `BACKGROUND2` kullanırken, [ColorScheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/colorscheme/) aynı tema yuvalarını `dark1`, `light1`, `dark2` ve `light2` olarak ortaya çıkarır. Eşleme sabittir:
 
 * `TEXT1` = `dark1`
 * `BACKGROUND1` = `light1`
 * `TEXT2` = `dark2`
 * `BACKGROUND2` = `light2`
 
-Bunlar aynı tema yuvaları için alternatif adlardır; bir formdan diğerine dinamik olarak dönüştürülen değerler değildir.
+Bunlar aynı tema yuvalarının alternatif adlarıdır; bir formdan diğerine dinamik olarak dönüştürülen değerler değildir.
 
 ## **Tema Yazı Tiplerini Değiştirme**
 
-Bir tema yazı tipi şeması, başlıklar için bir ana yazı tipi kümesi ve gövde metni için bir yan (minor) yazı tipi kümesi içerir. [FontScheme.major](https://reference.aspose.com/slides/python-net/aspose.slides.theme/fontscheme/major/) ve [FontScheme.minor](https://reference.aspose.com/slides/python-net/aspose.slides.theme/fontscheme/minor/) özellikleri bu kümeleri ortaya çıkarır.
+Bir tema yazı tipi şeması, başlıklar için bir ana yazı tipi seti ve gövde metni için bir yan yazı tipi seti içerir. [FontScheme.major](https://reference.aspose.com/slides/python-net/aspose.slides.theme/fontscheme/major/) ve [FontScheme.minor](https://reference.aspose.com/slides/python-net/aspose.slides.theme/fontscheme/minor/) özellikleri bu setleri ortaya çıkarır.
 
-PowerPoint‑uyumlu tema yazı tipi tanımlayıcıları, metin biçimlendirmesinde şu şekilde kullanılabilir:
+PowerPoint‑uyumlu tema yazı tipi tanımlayıcıları metin biçimlendirmesinde kullanılabilir:
 
 * `+mn-lt` - Gövde Yazı Tipi Latin (Minor Latin Font)
 * `+mj-lt` - Başlık Yazı Tipi Latin (Major Latin Font)
@@ -190,21 +235,23 @@ with slides.Presentation() as presentation:
     presentation.save("theme-fonts.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Başlık ana yazı tipini, gövde metni ise yan yazı tipini izler. Tema tanımlayıcısı yerine açık bir yazı tipi adı belirten metin, tema yazı tipi şeması değiştiğinde otomatik olarak değişmez.
+Başlık ana yazı tipini, gövde metni yan yazı tipini izler. Açık bir yazı tipi adı içeren metin, tema yazı tipi şeması değiştiğinde otomatik olarak değişmez.
 
-Ana ve yan yazı tipi koleksiyonları, Kiril, Arapça, Japonca, Gürcüce ve Thaana gibi bireysel yazı sistemleri için yazı tipi eşlemelerini de içerebilir. Bu eşlemeleri incelemek, eklemek, değiştirmek veya kaldırmak için [Script-Specific Theme Fonts](/slides/tr/python-net/script-specific-font-mappings/) sayfasına bakın.
+Ana ve yan yazı tipi koleksiyonları, Kiril, Arapça, Japonca, Gürcüce ve Thaana gibi bireysel yazı sistemleri için yazı tipi eşlemeleri de içerebilir. Bu eşlemeleri incelemek, eklemek, değiştirmek veya kaldırmak için [Senaryo‑Özel Tema Yazı Tipleri](/slides/tr/python-net/script-specific-font-mappings/) bölümüne bakın.
 
 {{% alert color="info" title="Tip" %}}
-Sunum yazı tipleri hakkında daha fazla bilgi için [PowerPoint Fonts](/slides/tr/python-net/powerpoint-fonts/) sayfasına bakın.
+
+Sunum yazı tipleri hakkında daha fazla bilgi için [PowerPoint Yazı Tipleri](/slides/tr/python-net/powerpoint-fonts/) bölümüne bakın.
+
 {{% /alert %}}
 
-### **Tema Yazı Tipi Referanslarını Çözme**
+### **Tema Yazı Tipi Referanslarını Çözümleme**
 
-Metni incelerken, [FontData.font_name](https://reference.aspose.com/slides/python-net/aspose.slides/fontdata/font_name/) bir yazı tipi ailesi adı yerine `+mn-lt` gibi bir tema referansı içerebilir. Bu referansı çözmek için uygun [IThemeEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides.theme/ithemeeffectivedata/) ile [FontData.get_font_name](https://reference.aspose.com/slides/python-net/aspose.slides/fontdata/get_font_name/) çağırın. `+mj` ve `+mn` ön ekleri ana ve yan yazı tipi setlerini seçer; `-lt`, `-ea` ve `-cs` ekleri sırasıyla Latin, Doğu Asya ve Karmaşık Betik yazı tiplerini seçer.
+Metni incelerken, [FontData.font_name](https://reference.aspose.com/slides/python-net/aspose.slides/fontdata/font_name/) bir tema referansı (ör. `+mn-lt`) içerebilir. Bu referansı çözümlemek için uygun bir [IThemeEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides.theme/ithemeeffectivedata/) ile [FontData.get_font_name](https://reference.aspose.com/slides/python-net/aspose.slides/fontdata/get_font_name/) çağırın. `+mj` ve `+mn` önekleri ana ve yan yazı tipi setlerini seçer; `-lt`, `-ea` ve `-cs` ekleri sırasıyla Latin, Doğu Asya ve Karmaşık Betik yazı tiplerini seçer.
 
-İncelenen metne temasını uygulayan nesne üzerinde [Slide.create_theme_effective](https://reference.aspose.com/slides/python-net/aspose.slides/slide/create_theme_effective/) aracılığıyla etkili temayı elde edin. Bir slayttaki sıradan metin için, bağlamın slaydın miras aldığı teması ve yerel geçersiz kılmaları içermesi için `slide.create_theme_effective` kullanın. Bir düzeni veya masterı incelerken, kendi etkili temasını kullanın. İlk masterın temasının her slayta uygulandığını varsaymayın.
+Etkili temayı, temanın uygulandığı nesnenin üzerinde [Slide.create_theme_effective](https://reference.aspose.com/slides/python-net/aspose.slides/slide/create_theme_effective/) çağırarak elde edin. Bir slayttaki normal metin için, `slide.create_theme_effective` kullanın; böylece bağlam, o slaytın devralınan teması ve yerel geçersiz kılmaları içerir. Bir yerleşim veya master kendisini incelerken, kendi etkili temasını kullanın. İlk masterın temasının her slayta uygulandığını varsamıyın.
 
-Aşağıdaki örnek, yan Latin yazı tipine açıkça başvuran bir metin bölümü oluşturur. [OverrideTheme.init_font_scheme_from_inherited](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_font_scheme_from_inherited/) aracılığıyla bir slayt yazı tipi şeması başlatır ve ana ve yan Latin ailelerini `Arial` ve `Calibri` olarak ayarlar; böylece sonuç giriş dosyası olmadan tekrar üretilebilir.
+Aşağıdaki örnek, yan Latin yazı tipine açıkça referans veren bir metin bölümü oluşturur. [OverrideTheme.init_font_scheme_from_inherited](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_font_scheme_from_inherited/) ile bir slayt yazı tipi şeması başlatır ve ana ve yan Latin ailelerini `Arial` ve `Calibri` olarak ayarlar; böylece sonuç giriş dosyası olmadan yinelemeli olur.
 
 ```python
 import aspose.slides as slides
@@ -231,26 +278,26 @@ with slides.Presentation() as presentation:
     print(f"{explicit_font.font_name} -> {explicit_font.get_font_name(effective_theme)}")
 ```
 
-Çıktı, `+mn-lt -> Calibri` ardından `Verdana -> Verdana` şeklindedir. Depolanan referans değişmeden kalır, açık bir aile adı olduğu gibi döndürülür. Bölüm `+mj-lt` kullansaydı, bu temada `Arial` olarak çözülürdü.
+Çıktı `+mn-lt -> Calibri` ardından `Verdana -> Verdana` şeklindedir. Saklanan referans değişmeden kalır, açık aile adı olduğu gibi döndürülür. Bölüm `+mj-lt` kullanmış olsaydı, bu temada `Arial` olarak çözülürdü.
 
-Bir tema referansını çözmek, tema tarafından belirtilen yazı tipi ailesini tanımlar. Yazı tipinin kullanılabilirliğini kontrol etmez veya render sırasında ikame veya glif geri dönüşümünden sonra nihai olarak kullanılan yazı tipi dosyasını belirlemez. Bu ayrı adımlar için [Font Selection Sequence](/slides/tr/python-net/font-selection-sequence/) ve [Font Substitution](/slides/tr/python-net/font-substitution/) sayfalarına bakın.
+Bir tema referansının çözülmesi, tema tarafından belirtilen yazı tipi ailesini tanımlar. Yazı tipi bulunabilirliğini veya render sırasında ikame ya da glif geri dönüşü sırasında kullanılan dosyayı kontrol etmez. Bu ayrı adımlar için [Yazı Tipi Seçim Sırası](/slides/tr/python-net/font-selection-sequence/) ve [Yazı Tipi İkamesi](/slides/tr/python-net/font-substitution/) bölümlerine bakın.
 
-## **Tema Kopyalama veya Uygulama**
+## **Bir Temayı Kopyalama veya Uygulama**
 
-Aşağıdaki iş akışları, farklı tema ile ilgili sorunları çözer.
+Aşağıdaki iş akışları farklı tema‑ilişkili sorunları çözer.
 
-### **Harici Bir Temayı Bir Master'ın Bağımlı Slaytlarına Uygulama**
+### **Bir Master’ın Bağlı Slaytlarına Harici Tema Uygulama**
 
-[MasterSlide.apply_external_theme_to_depending_slides](https://reference.aspose.com/slides/python-net/aspose.slides/masterslide/apply_external_theme_to_depending_slides/) yöntemini, bir PowerPoint tema dosyanız (`.thmx`) olduğunda ve belirli bir master'a bağlı tüm slaytların stilini değiştirmek istediğinizde kullanın. Master'ı [Presentation.masters](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/masters/) koleksiyonundan ([MasterSlideCollection](https://reference.aspose.com/slides/python-net/aspose.slides/masterslidecollection/)) seçin ve tema dosyası yolunu metoda iletin.
+Bir PowerPoint tema dosyanız (`.thmx`) var ve belirli bir master’a bağlı tüm slaytların stilini değiştirmek istiyorsanız, [MasterSlide.apply_external_theme_to_depending_slides](https://reference.aspose.com/slides/python-net/aspose.slides/masterslide/apply_external_theme_to_depending_slides/) kullanın. [Presentation.masters](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/masters/) koleksiyonundan ([MasterSlideCollection](https://reference.aspose.com/slides/python-net/aspose.slides/masterslidecollection/)) masterı seçin ve tema dosyasının yolunu metoda geçirin.
 
-Yöntem aşağıdaki işlemleri gerçekleştirir:
+Metod şu işlemleri yapar:
 
-1. Seçilen master temel alınarak yeni bir master slayt oluşturur.
-2. Harici temayı yeni mastera uygular.
-3. Yeni masterı daha önce seçilen mastera bağlı olan tüm slaytlara atar.
-4. Yeni oluşturulan [MasterSlide](https://reference.aspose.com/slides/python-net/aspose.slides/masterslide/) nesnesini döndürür.
+1. Seçilen master temelinde yeni bir master slaytı oluşturur.
+1. Harici temayı yeni mastera uygular.
+1. Daha önce seçilen mastera bağlı tüm slaytlara yeni masterı atar.
+1. Yeni oluşturulan [MasterSlide](https://reference.aspose.com/slides/python-net/aspose.slides/masterslide/) nesnesini döndürür.
 
-Aşağıdaki örnek, ilk mastera bağımlı slaytlara harici bir tema uygular ve sunumu kaydeder:
+Aşağıdaki örnek, ilk mastera bağlı slaytlara harici bir tema uygular ve sunumu kaydeder:
 
 ```python
 import aspose.slides as slides
@@ -264,19 +311,19 @@ with slides.Presentation("presentation.pptx") as presentation:
     presentation.save("presentation-with-external-theme.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Geçersiz, bozuk veya desteklenmeyen bir tema, [PptxException](https://reference.aspose.com/slides/python-net/aspose.slides/pptxexception/) veya onun format‑ile ilgili bir alt sınıfına neden olabilir. Kullanıcıların sağladığı yolları doğrulayın, dosya sistemi erişim hatalarını yönetin ve temayı başarıyla uyguladıktan sonra sunumu kaydedin.
+Geçersiz, bozuk veya desteklenmeyen bir tema, [PptxException](https://reference.aspose.com/slides/python-net/aspose.slides/pptxexception/) ya da ona ait format‑ilişkili alt sınıflardan birine neden olabilir. Kullanıcıların sağladığı yolları doğrulayın, dosya sistemi erişim hatalarını yönetin ve temayı başarıyla uyguladıktan sonra sunumu kaydedin.
 
-Yalnızca seçilen mastera bağımlı slaytlar yeniden atanır. Diğer masterlarla ilişkili slaytlar mevcut master ve temalarını korur. Tema‑bilinçli renkler, yazı tipleri, dolgular, çizgiler, arka planlar ve efektler harici temaya göre çözülür. Doğrudan atanmış renkler, yazı tipleri, dolgular ve diğer açık biçimlendirmeler değişmeden kalabilir. Düzen‑seviyesi ve slayt‑seviyesi geçersiz kılmalar da yeni masterdan miras alınan değerlere üstünlük sağlayabilir.
+Yalnızca seçilen mastera bağlı slaytlar yeniden atanır. Diğer masterlar ile ilişkili slaytlar mevcut master ve temalarını korur. Tema‑bilgili renkler, yazı tipleri, doldurmalar, çizgiler, arka planlar ve efektler harici temaya göre çözülür. Doğrudan atanmış renkler, yazı tipleri, doldurmalar ve diğer açık biçimlendirmeler değişmemiş kalabilir. Yerleşim‑seviyesi ve slayt‑seviyesi geçersiz kılmalar, yeni masterdan devralınan değerler üzerinde öncelik kazanabilir.
 
-Tema, çalışma zamanı ortamında bulunmayan yazı tiplerine başvurabilir. Tutarlı render ve dışa aktarma için gereken yazı tiplerini kurun, onları [custom font sources](/slides/tr/python-net/custom-font/) aracılığıyla sağlayın veya [font substitution](/slides/tr/python-net/font-substitution/) yapılandırın.
+Tema, çalışma ortamında bulunmayan yazı tiplerine referans verebilir. Tutarlı render ve dışa aktarma için gerekli yazı tiplerini kurun, [özel yazı tipi kaynakları](/slides/tr/python-net/custom-font/) aracılığıyla sağlayın veya [yazı tipi ikamesi](/slides/tr/python-net/font-substitution/) yapılandırın.
 
-Bu, doğrudan master‑seviyesi bir iş akışıdır: yöntem bir `.thmx` dosya yolunu kabul eder ve slayt‑seviyesi veya düzen‑seviyesi tema geçersiz kılmaları manuel olarak oluşturmayı gerektirmez.
+Bu doğrudan master‑seviyesi bir iş akışıdır: metod bir `.thmx` dosya yolunu alır ve slayt‑seviyesi ya da yerleşim‑seviyesi tema geçersiz kılmaları elle oluşturmayı gerektirmez.
 
-### **Çok‑Masterli Sunumda Farklı Harici Temalar Uygulama**
+### **Çok‑Masterlı Bir Sunumda Farklı Harici Temalar Uygulama**
 
-İlgili master önceden bilinmiyorsa, onu temsilci bir slayttan [Slide.layout_slide](https://reference.aspose.com/slides/python-net/aspose.slides/slide/layout_slide/) ve [LayoutSlide.master_slide](https://reference.aspose.com/slides/python-net/aspose.slides/layoutslide/master_slide/) aracılığıyla elde edin. Tema uygulamadan önce orijinal master referanslarını saklayın; çünkü her çağrı sunumda yeni bir master oluşturur.
+İlgili master önceden bilinmiyorsa, [Slide.layout_slide](https://reference.aspose.com/slides/python-net/aspose.slides/slide/layout_slide/) ve [LayoutSlide.master_slide](https://reference.aspose.com/slides/python-net/aspose.slides/layoutslide/master_slide/) aracılığıyla temsili bir slayttan alın. Tema uygulamadan önce özgün master referanslarını saklayın; çünkü her çağrı sunumda başka bir master oluşturur.
 
-Aşağıdaki örnek, iki bölümden slaytları kullanarak masterlarını bulur ve her gruba farklı bir harici tema uygular:
+Aşağıdaki örnek, iki bölümden slaytları alır, masterlarını bulur ve her grup için farklı bir harici tema uygular:
 
 ```python
 import aspose.slides as slides
@@ -300,11 +347,11 @@ with slides.Presentation("multi-master-presentation.pptx") as presentation:
             presentation.save("multi-master-with-external-themes.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-İlk çağrı yalnızca `first_group_master`a bağımlı slaytları etkiler, ikinci çağrı ise yalnızca `second_group_master`a bağımlı slaytları etkiler. Diğer masterlara ait slaytların stili değiştirilmez.
+İlk çağrı yalnızca `first_group_master`a bağlı slaytları etkiler, ikinci çağrı yalnızca `second_group_master`a bağlı slaytları etkiler. Diğer masterlara bağlı slaytlar yeniden stil verilmez.
 
 ### **Slaytları Taşırken Kaynak Temasını Korumak**
 
-Bir slaytı başka bir sunuma taşımak ve özgün tasarımını korumak istiyorsanız, kaynak masterı hedef sunuma [MasterSlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/masterslidecollection/add_clone/) ile klonlayın, ardından slaytı [SlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/slidecollection/add_clone/) ve klonlanmış master ile klonlayın. Bu, masterı, düzenlerini ve ilişkili temayı birlikte taşır.
+Bir slaytı başka bir sunuma taşımak ve özgün tasarımını korumak istiyorsanız, kaynak masterı hedef sunuma [MasterSlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/masterslidecollection/add_clone/) ile klonlayın, ardından klonlanmış master ile birlikte slaytı [SlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/slidecollection/add_clone/) kullanarak klonlayın. Bu, masterı, yerleşimlerini ve ilişkili temayı birlikte taşır.
 
 ```python
 import aspose.slides as slides
@@ -320,11 +367,11 @@ with slides.Presentation("source-theme.pptx") as source:
         target.save("theme-preserved.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Bu, kaynak slaytın hedefte aynı görünmesi gerektiğinde tercih edilen iş akışıdır. İçeriği ilgisiz bir hedef mastera klonlamak, tema‑tabanlı renkleri, yazı tiplerini, arka planları ve efektleri değiştirebilir.
+Bu, kaynak slaytın hedefte aynı görünmesi gerektiğinde tercih edilen iş akışıdır. İçeriği ilişkili olmayan bir hedef mastera klonlamak, tema‑temelli renkleri, yazı tiplerini, arka planları ve efektleri değiştirebilir.
 
-### **Mevcut Bir Slayta Tema Değerlerini Uygulama**
+### **Mevcut Bir Slayta Tema Değerleri Uygulama**
 
-Hedef slayt mevcut master ve düzeninde kalacaksa, kaynak temadan bir slayt‑seviyesi geçersiz kılma başlatın. [OverrideTheme.init_color_scheme_from](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_color_scheme_from/), [OverrideTheme.init_font_scheme_from](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_font_scheme_from/) ve [OverrideTheme.init_format_scheme_from](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_format_scheme_from/) yöntemleri üç ana tema bileşenini geçersiz kılmaya kopyalar.
+Hedef slayt mevcut master ve yerleşiminde kalmalıysa, kaynak temadan bir slayt‑seviyesi geçersiz kılma başlatın. [OverrideTheme.init_color_scheme_from](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_color_scheme_from/), [OverrideTheme.init_font_scheme_from](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_font_scheme_from/) ve [OverrideTheme.init_format_scheme_from](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_format_scheme_from/) yöntemleri üç ana tema bileşenini geçersiz kılamaya kopyalar.
 
 ```python
 import aspose.slides as slides
@@ -341,11 +388,11 @@ with slides.Presentation("source-theme.pptx") as source:
         target.save("theme-applied-to-slide.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Bu, o slaytın kullandığı temayı diğer slaytların miras aldığı temayı değiştirmeden değiştirir. Yerel geçersiz kılmayı kaldırmak ve miras alınan değerlere dönmek için [OverrideTheme.clear](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/clear/) çağırın.
+Bu, o slaytın kullandığı temayı diğer slaytların devraldığı temayı değiştirmeden değiştirir. Yerel geçersiz kılmayı kaldırmak ve devralınan değerlere dönmek için [OverrideTheme.clear](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/clear/) metodunu çağırın.
 
-### **Bir Düzeni Tema Geçersiz Kılmasıyla Uygulama**
+### **Bir Yerleşime Tema Geçersiz Kılması Uygulama**
 
-Düzen‑seviyesi bir geçersiz kılma, o düzeni kullanan slaytlara uygulanır; belirli bir slaytın kendi geçersiz kılması varsa bu durum değişir. Aynı başlatma yöntemleri, düzenin [LayoutSlideThemeManager](https://reference.aspose.com/slides/python-net/aspose.slides.theme/layoutslidethememanager/) aracılığıyla kullanılabilir:
+Yerleşim‑seviyesi bir geçersiz kılma, o yerleşimi kullanan slaytlara uygulanır; ancak belirli bir slaytın kendi geçersiz kılması varsa o geçerli olur. Aynı başlatma yöntemleri, yerleşimin [LayoutSlideThemeManager](https://reference.aspose.com/slides/python-net/aspose.slides.theme/layoutslidethememanager/) üzerinden kullanılabilir:
 
 ```python
 import aspose.slides as slides
@@ -362,17 +409,17 @@ with slides.Presentation("source-theme.pptx") as source:
         target.save("theme-applied-to-layout.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Birçok düzen ve slaytın aynı temel tasarımı paylaşması gerektiğinde master veya sunum‑seviyesi tema kullanın; bir düzen ailesinin farklı stil ihtiyacı olduğunda düzen geçersiz kılmasını, yalnızca gerçek istisnalar için slayt geçersiz kılmasını kullanın. Aşırı slayt‑seviyesi geçersiz kılmalar, sonraki genel tema değişikliklerini tahmin etmeyi zorlaştırır.
+Birçok yerleşim ve slayt aynı temel tasarımı paylaşmalıysa master ya da sunum‑seviyesi tema kullanın; bir yerleşim ailesi farklı stil istiyorsa yerleşim geçersiz kılması; yalnızca gerçek istisnalar için slayt geçersiz kılması kullanın. Aşırı slayt‑seviyesi geçersiz kılmalar, daha sonraki global tema değişikliklerini tahmin etmeyi zorlaştırır.
 
 ## **Tema Arka Plan Stillerini Güncelleme**
 
-Temanın arka plan dolguları, [FormatScheme.background_fill_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/background_fill_styles/) içinde depolanır. PowerPoint, UI'da bu koleksiyonda fiziksel olarak depolanan dolgu tanımlarının sayısından daha fazla arka plan seçeneği sunabilir; çünkü UI tema dolgularını tema renkleri ve diğer stil referanslarıyla birleştirebilir.
+Temanın arka plan doldurmaları, [FormatScheme.background_fill_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/background_fill_styles/) içinde saklanır. PowerPoint, UI’da fiziksel olarak bu koleksiyonda saklanan doldurma tanımlarından daha fazla arka plan seçeneği sunabilir; çünkü UI tema doldurmalarını tema renkleri ve diğer stil referanslarıyla birleştirebilir.
 
-![Sunum teması için PowerPoint arka plan stil galerisii](presentation-design_8.png)
+![PowerPoint sunum teması için arka plan stil galerisii](presentation-design_8.png)
 
-Bir arka plan stili kullanmadan önce, depolanmış koleksiyonu ve mevcut [Background.style_index](https://reference.aspose.com/slides/python-net/aspose.slides/background/style_index/) değerini inceleyin. `style_index`, temalı dolgu yoksa `0` kullanır; pozitif değerler tema arka plan‑stil referanslarıdır. Bu, Python koleksiyonuna doğrudan indeksleme yaparken `[0]` ilk depolanmış öğeyi ifade etmesinden farklıdır. Her sunumun aynı sayıda arka plan dolgu stiline sahip olduğunu varsaymayın.
+Bir arka plan stilini kullanmadan önce, saklanan koleksiyonu ve geçerli [Background.style_index](https://reference.aspose.com/slides/python-net/aspose.slides/background/style_index/) değerini inceleyin. `style_index` temalı bir doldurma olmadığında `0` kullanır; pozitif değerler tema arka plan‑stil referanslarıdır. Bu, Python koleksiyonunu doğrudan indekslemekten (`[0]` ilk saklanan öğe demektir) farklıdır. Her sunumun aynı sayıda arka plan doldurma stiline sahip olduğunu varsaymayın.
 
-Aşağıdaki örnek, kullanılabilir arka plan dolgu sayısını rapor eder, ilk mastera temalı bir arka plan referansı atar ve sunumu kaydeder:
+Aşağıdaki örnek kullanılabilir arka plan doldurma sayısını raporlar, ilk mastera temalı bir arka plan referansı atar ve sunumu kaydeder:
 
 ```python
 import aspose.slides as slides
@@ -392,25 +439,29 @@ with slides.Presentation("input.pptx") as presentation:
     presentation.save("theme-background.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Görünür sonuç, master tarafından referans verilen tema girişine ve düzen veya slayt seviyesindeki arka plan geçersiz kılmalarına bağlıdır. Bir slayt kendi arka planını kullanıyorsa, yalnızca master arka planını değiştirmek o slaytı etkilemeyebilir. Kalıtım uygulandıktan sonra nihai arka planı öğrenmek için [Background.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/background/get_effective/) kullanın.
+Görünür sonuç, masterın referans verdiği tema girişi ve yerleşim ya da slayt seviyesindeki arka plan geçersiz kılmalarına bağlıdır. Bir slayt kendi arka planını kullanıyorsa, yalnızca master arka planını değiştirmek o slaytı etkilemez. Kalıtım uygulandıktan sonra nihai arka planı öğrenmek için [Background.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/background/get_effective/) kullanın.
 
-{{% alert color="warning" title="Warning" %}}
-`style_index`'i sıfır‑tabanlı bir koleksiyon indeksi gibi işlemeyin. Ayrıca bir dosyadan stil numarasını sabit kodlamaktan ve başka bir dosyada aynı görünümde olacağını varsaymaktan kaçının; tema stil tanımları sunuma özgüdür.
+{{% alert color="warning" title="Uyarı" %}}
+
+`style_index`i sıfır‑tabanlı bir koleksiyon indeksi gibi işlemeyin. Ayrıca bir dosyadan bir stil numarasını sabit kodlamak ve başka bir dosyada aynı görünüme sahip olacağını varsaymak da yanlıştır; tema stil tanımları sunuma özgüdür.
+
 {{% /alert %}}
 
 {{% alert color="info" title="Tip" %}}
-Doğrudan arka plan biçimlendirme ve arka plan kalıtımı için [Presentation Background](/slides/tr/python-net/presentation-background/) sayfasına bakın.
+
+Doğrudan arka plan biçimlendirme ve arka plan kalıtımı için [Sunum Arka Planı](/slides/tr/python-net/presentation-background/) bölümüne bakın.
+
 {{% /alert %}}
 
 ## **Tema Efektlerini Güncelleme**
 
-Bir tema biçim şeması, ayrı ayrı [FormatScheme.fill_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/fill_styles/), [FormatScheme.line_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/line_styles/) ve [FormatScheme.effect_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/effect_styles/) koleksiyonlarını içerir. Tipik Office temaları genellikle görsel olarak hafif, orta ve yoğun biçimlendirmeye karşılık gelen üç ana stil girişi içerir, ancak kod sabit bir sayı varsaymak yerine her koleksiyonu incelemelidir.
+Bir tema format şeması, ayrı [FormatScheme.fill_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/fill_styles/), [FormatScheme.line_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/line_styles/) ve [FormatScheme.effect_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/effect_styles/) koleksiyonlarını içerir. Tipik Office temaları, görsel olarak ince, orta ve yoğun biçimlendirmelere karşılık gelen üç temel stil girişi içerir; ancak kod sabit bir sayıyı varsaymak yerine her koleksiyonu incelemelidir.
 
-![Aynı şekle uygulanan hafif, orta ve yoğun tema efektleri](presentation-design_10.png)
+![Aynı şekle uygulanan ince, orta ve yoğun tema efektleri](presentation-design_10.png)
 
-Python'da bu koleksiyonlara eriştiğinizde, koleksiyon indeksi sıfır‑tabanlıdır: `[0]` ilk depolanmış stil, `[2]` üçüncüdür. Bir şeklin stil‑referans indeksleri ayrı bir kavramdır ve [ShapeStyle](https://reference.aspose.com/slides/python-net/aspose.slides/shapestyle/) aracılığıyla ortaya çıkar. Bir tema stilini değiştirmek, o tema stiline başvuran şekilleri etkiler; doğrudan biçimlendirilmiş şekiller değişmeden kalabilir.
+Python’da bu koleksiyonlara eriştiğinizde, koleksiyon indeksi sıfır‑tabanlıdır: `[0]` ilk saklanan stil, `[2]` üçüncüdür. Bir şeklin stil‑referans indeksleri ayrı bir kavramdır ve [ShapeStyle](https://reference.aspose.com/slides/python-net/aspose.slides/shapestyle/) aracılığıyla ortaya çıkar. Bir tema stilini değiştirmek, o tema stiline referans veren şekilleri etkiler; doğrudan biçimlendirilmiş şekiller değişmeden kalabilir.
 
-Aşağıdaki örnek, gerekli stil girişlerinin mevcut olduğunu kontrol eder, ilk çizgi stilini değiştirir, üçüncü dolgu stilini değiştirir, üçüncü efekt stilinde dış gölgeyi etkinleştirir ve sonucu kaydeder:
+Aşağıdaki örnek, gerekli stil girişlerinin varlığını denetler, ilk çizgi stilini değiştirir, üçüncü doldurma stilini değiştirir, üçüncü efekt stilinde dış gölgeyi etkinleştirir ve sonucu kaydeder:
 
 ```python
 import aspose.pydrawing as draw
@@ -431,15 +482,15 @@ with slides.Presentation("Subtle_Moderate_Intense.pptx") as presentation:
     presentation.save("theme-effects.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Bu yuvalara başvuran şekiller için, ilk tema çizgi stili kırmızı, üçüncü tema dolgu stili katı orman yeşili ve üçüncü efekt stili 10 puan mesafeli bir dış gölge kazanır. Tam görsel sonuç, her şeklin hangi stil yuvalarına başvurduğuna ve doğrudan biçimlendirme temayı geçersiz kılıyor mu olduğuna bağlıdır.
+Bu slotlara referans veren şekillerde, ilk tema çizgi stili kırmızı, üçüncü tema doldurma stili katı orman yeşili ve üçüncü efekt stili 10 puan uzaklıkta bir dış gölge kazanır. Tam görsel sonuç hâlâ hangi stil slotlarının her şekil tarafından referans alındığına ve doğrudan biçimlendirmelerin temayı geçersiz kılıp kılmadığına bağlıdır.
 
-![Çizgi, dolgu ve gölge ayarları değiştirildikten sonra tema efekt stilleri](presentation-design_11.png)
+![Çizgi, doldurma ve gölge ayarları değiştirildikten sonra tema efekt stilleri](presentation-design_11.png)
 
-## **Bir Şekil İçin Tema Dolgu ve Çizgi Stillerini Seçme**
+## **Bir Şekil İçin Tema Doldurma ve Çizgi Stilini Seçme**
 
-Bir şekil, [ShapeStyle.fill_style_index](https://reference.aspose.com/slides/python-net/aspose.slides/shapestyle/fill_style_index/) ve [ShapeStyle.line_style_index](https://reference.aspose.com/slides/python-net/aspose.slides/shapestyle/line_style_index/) aracılığıyla dolgu ve dış hatlarını bağımsız olarak seçebilir. Her iki özellik için, indeks `1` karşılık gelen tema koleksiyonundaki ilk girdiyi (`fill_styles[0]` veya `line_styles[0]`) seçer, indeks `2` ikinci girdiyi seçer.
+Bir şekil, doldurma ve dış kenarını [ShapeStyle.fill_style_index](https://reference.aspose.com/slides/python-net/aspose.slides/shapestyle/fill_style_index/) ve [ShapeStyle.line_style_index](https://reference.aspose.com/slides/python-net/aspose.slides/shapestyle/line_style_index/) aracılığıyla bağımsız olarak seçebilir. Her iki özellik için `1` indeksi, ilgili tema koleksiyonundaki (`fill_styles[0]` veya `line_styles[0]`) ilk girişi seçer; `2` indeksi ikinci girişi seçer.
 
-Aşağıdaki örnek, yeni bir sunumun varsayılan temasında iki dolgu (altın ve gökyüzü mavisi) ve iki dış hat (6 pt'de koyu mavi ve 12 pt'de koyu kırmızı) tanımlar. Sonuçları PowerPoint'te karşılaştırabilmeniz için slaytı üç aşamada kaydeder.
+Aşağıdaki örnek, yeni bir sunumun varsayılan temasında iki doldurma (altın ve gökyüzü mavisi) ve iki dış kenar (6 pt’de koyu mavi ve 12 pt’de koyu kırmızı) tanımlar. Sonuçları üç aşamada slayta kaydeder, böylece PowerPoint’te karşılaştırabilirsiniz.
 
 ```python
 import aspose.slides as slides
@@ -479,23 +530,23 @@ with slides.Presentation() as presentation:
     presentation.save("03-theme-changed.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-| İlk stiller | Sağ dış hatı değiştir | İlk tema dolgusunu düzenle |
+| İlk stiller | Sağ dış kenarı değiştir | İlk tema doldurmasını düzenle |
 |:---:|:---:|:---:|
-| ![Altın ve gökyüzü mavisi dikdörtgenler, eşleşen ince koyu mavi dış hatlarla](theme-style-initial.png) | ![Gökyüzü mavisi dikdörtgen şimdi kalın koyu kırmızı dış hat var](theme-style-line-changed.png) | ![Sol dikdörtgen şimdi yeşil ve her iki dış hat da değişmedi](theme-style-fill-changed.png) |
+| ![Altın ve gökyüzü‑mavisi dikdörtgenler, eşleşen ince koyu mavi dış kenarlar](theme-style-initial.png) | ![Gökyüzü‑mavi dikdörtgen şimdi kalın koyu kırmızı dış kenara sahip](theme-style-line-changed.png) | ![Sol dikdörtgen şimdi yeşil, dış kenarlar değişmedi](theme-style-fill-changed.png) |
 
-Farklı bir çizgi stili seçmek yalnızca sağ dikdörtgenin dış hattını değiştirir. İlk tema dolgusunu düzenlemek, onu kullanan tüm şekilleri günceller. Burada, yalnızca sol dikdörtgen yeşile döner.
+Farklı bir çizgi stili seçmek yalnızca sağ dikdörtgenin dış kenarını değiştirir. İlk tema doldurmasını düzenlemek, onu kullanan her şekli günceller. Bu örnekte yalnızca sol dikdörtgen yeşile döner.
 
-Mevcut bir şekil üzerinde, yerel bir dolgu rengi, çizgi rengi veya çizgi genişliği, tema stilinin o bölümünü geçersiz kılabilir. Stil indeksini değiştirmenin görünür bir etkisi yoksa, şeklin [direct formatting](/slides/tr/python-net/shape-formatting/) ayarlarını kontrol edin.
+Varolan bir şekil üzerinde, yerel bir doldurma rengi, çizgi rengi veya çizgi kalınlığı, tema stilinin o kısmını geçersiz kılabilir. Stil indeksi değiştirmek görünür bir etki yaratmazsa, şeklin [doğrudan biçimlendirmesini](/slides/tr/python-net/shape-formatting/) kontrol edin.
 
-## **Etkili Katı Dolgunun Tema Rengi Kullanıp Kullanmadığını Belirleme**
+## **Etkili Katı Doldurmanın Tema Rengini Kullanıp Kullandığını Belirleme**
 
-Bir dolgu, doğrudan bir nesne üzerinde depolanabilir veya paragraftan, düzenden, masterdan, tema stilinden veya başka bir biçimlendirme seviyesinden miras alınabilir. Bu hiyerarşiyi değişmez [IFillFormatEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/) nesnesine çözmek için [FillFormat.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/fillformat/get_effective/) çağırın. Önce [IFillFormatEffectiveData.fill_type](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/fill_type/) kontrol edin. Yalnızca `FillType.SOLID` olduğunda katı dolgu özelliklerini okuyun.
+Bir doldurma nesne üzerinde doğrudan saklanabilir veya bir paragraftan, yerleşimden, masterdan, tema stilinden veya başka bir biçimlendirme seviyesinden devralınabilir. Bu hiyerarşiyi değişmez bir [IFillFormatEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/) nesnesine dönüştürmek için [FillFormat.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/fillformat/get_effective/) çağırın. İlk olarak [IFillFormatEffectiveData.fill_type](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/fill_type/) kontrol edin. Yalnızca `FillType.SOLID` olduğunda katı‑doldurma özelliklerini okuyun.
 
-Katı bir dolgu için, [IFillFormatEffectiveData.solid_fill_color](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/solid_fill_color/) kalıtım, tema araması ve renk dönüşümleri uygulandıktan sonra son işlenmiş RGB değerini döndürür. [IFillFormatEffectiveData.solid_fill_scheme_color](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/solid_fill_scheme_color/) karşılık gelen mantıksal [SchemeColor](https://reference.aspose.com/slides/python-net/aspose.slides/schemecolor/) yuvasını (örneğin `TEXT1` veya `ACCENT6`) döndürür. `SchemeColor.NOT_DEFINED` değeri, etkili katı dolgunun bir şema rengine dayalı olmadığını gösterir. Dolguların tema renkleri veya doğrudan RGB renkleri olduğu bir iş akışında, bu değer doğrudan RGB dolgu olduğunu belirler.
+Katı bir doldurma için, [IFillFormatEffectiveData.solid_fill_color](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/solid_fill_color/) kalıtım, tema araması ve renk dönüşümleri uygulandıktan sonra ortaya çıkan nihai RGB değerini döndürür. [IFillFormatEffectiveData.solid_fill_scheme_color](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/solid_fill_scheme_color/) ilgili mantıksal [SchemeColor](https://reference.aspose.com/slides/python-net/aspose.slides/schemecolor/) yuvasını döndürür; örneğin `TEXT1` veya `ACCENT6`. `SchemeColor.NOT_DEFINED` değeri, etkili katı doldurmanın bir şema rengine dayanmadığını gösterir. Tema renkleri veya doğrudan RGB renkleri kullanan bir iş akışında, bu değer doğrudan RGB doldurmayı tanımlar.
 
-Bir dolguyu sınıflandırmak için yalnızca yerel [ColorFormat.scheme_color](https://reference.aspose.com/slides/python-net/aspose.slides/colorformat/scheme_color/) değerini kullanmayın. Örneğin, bir metin bölümü yerel olarak tanımlı bir şema rengine sahip olmayabilir; bu yüzden yerel değeri `NOT_DEFINED` olur, ancak etkili dolgusu bir tema rengini miras alır ve `TEXT1` veya `ACCENT6` olarak çözülür. Öte yandan, `solid_fill_scheme_color` size etkili rengi üreten mantıksal tema yuvasını söyler, ancak bu yavanın nesneden, paragraftan, düzenden, masterdan ya da başka bir biçimlendirme seviyesinden gelip gelmediğini söylemez.
+Yerel [ColorFormat.scheme_color](https://reference.aspose.com/slides/python-net/aspose.slides/colorformat/scheme_color/) değerine yalnızca bakarak bir doldurmayı sınıflandırmayın. Örneğin, bir metin bölümü yerel olarak şema rengi tanımlamıyorsa, yerel değeri `NOT_DEFINED` olur; ancak etkili doldurması bir tema rengine devralınır ve `TEXT1` ya da `ACCENT6` olarak çözülür. Öte yandan, `solid_fill_scheme_color` hangi mantıksal tema yuvasının etkili rengi ürettiğini söyler, ancak bu yuvanın nesneden, paragraftan, yerleşimden, masterdan ya da başka bir seviyeden gelip gelmediğini göstermez.
 
-Aşağıdaki örnek bir sunumu yükler, şekil dolgularını ve metin bölümü dolgularını denetler, her birinin son RGB değerini ve ilgili şema rengini yazdırır ve tema renk değişikliklerini takip etmeyecek katı dolguları işaretler:
+Aşağıdaki örnek bir sunumu yükler, hem şekil doldurmalarını hem de metin‑parça doldurmalarını denetler, her bir son RGB değerini ve ilişkili şema rengini yazdırır ve tema rengi değişikliklerini takip etmeyecek katı doldurmaları işaretler:
 
 ```python
 import aspose.slides as slides
@@ -534,15 +585,15 @@ with slides.Presentation("input.pptx") as presentation:
                         audit_fill(portion_name, portion.portion_format.fill_format)
 ```
 
-`NOT_DEFINED` dalı, tema renk yuvalarındaki değişikliklere yanıt vermeyecek katı dolguların bir denetim listesini sağlar. Sunumun yeni bir marka paletine uyması gerektiğinde bu nesneleri gözden geçirin. Bildirilen RGB değeri hâlâ mevcut görünümü gösterir, şema değeri ise bu görünümün temayla bağlantılı olup olmadığını açıklar.
+`NOT_DEFINED` dalı, tema renk yuvalarındaki değişikliklere yanıt vermeyecek katı doldurmaların bir denetim listesini sağlar. Sunumun yeni bir marka paletine uyması gerektiğinde bu nesneleri gözden geçirin. Raporlanan RGB değeri hâlâ geçerli görünümü gösterirken, şema değeri bu görünümün tema ile bağlantılı olup olmadığını açıklar.
 
-Etkili‑format nesneleri anlık görüntülerdir. Sunum temasını, bir tema geçersiz kılmasını veya herhangi bir miras alınan biçimlendirmeyi değiştirdikten sonra, karşılaştırma veya raporlama yapmadan önce `get_effective` tekrar çağırın ve yeni bir `IFillFormatEffectiveData` nesnesi okuyun.
+Etkili‑format nesneleri anlık görüntüdür. Sunum temasını, bir tema geçersiz kılmasını veya herhangi bir devralınan biçimlendirmeyi değiştirdikten sonra, `get_effective`i tekrar çağırın ve yeni bir `IFillFormatEffectiveData` nesnesi okuyun; ardından renkleri karşılaştırın veya raporlayın.
 
 ## **Etkili Tema Değerlerini Okuma**
 
-Ham tema nesneleri, belirli bir seviyede neyin tanımlı olduğunu söyler. Etkili değerler, kalıtım ve yerel geçersiz kılmalar çözüldükten sonra bir slayt ya da şeklin gerçekte ne kullandığını gösterir. Bir slayt için [BaseOverrideThemeManager.create_theme_effective](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/create_theme_effective/) çağırın. Bir arka plan için [Background.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/background/get_effective/), bir dolgu için ise [FillFormat.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/fillformat/get_effective/) kullanın.
+Ham tema nesneleri belirli bir seviyede tanımlananları gösterir. Etkili değerler ise kalıtım ve yerel geçersiz kılmalar çözülürken bir slayt ya da şeklin gerçekte ne kullandığını gösterir. Bir slayt için, [BaseOverrideThemeManager.create_theme_effective](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/create_theme_effective/) çağırın. Bir arka plan için [Background.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/background/get_effective/), bir doldurma için ise [FillFormat.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/fillformat/get_effective/) kullanın.
 
-Aşağıdaki örnek, bir slayttan etkili temayı, arka planı ve ilk şekil dolgusunu okur:
+Aşağıdaki örnek bir slayttan etkili temayı, arka planı ve ilk şekil doldurmasını okur:
 
 ```python
 import aspose.slides as slides
@@ -564,18 +615,22 @@ with slides.Presentation("input.pptx") as presentation:
             print(f"First shape effective fill color: {effective_fill.solid_fill_color}")
 ```
 
-Render teşhisleri, doğrulama ve karşılaştırmalar için etkili verileri kullanın. Yalnızca [Presentation.master_theme](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/master_theme/) incelemeniz, final görüntüyü değiştiren bir master, düzen, slayt veya şekil geçersiz kılmasını kaçırmanıza neden olabilir.
+Render teşhisleri, doğrulama ve karşılaştırmalar için etkili verileri kullanın. Yalnızca [Presentation.master_theme](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/master_theme/) inceleyerek, final görünümü değiştiren bir master, yerleşim, slayt veya şekil geçersiz kılmasını kaçırabilirsiniz.
 
 ## **SSS**
 
-**Does applying an external theme affect every slide in the presentation?**  
-Hayır. [MasterSlide.apply_external_theme_to_depending_slides](https://reference.aspose.com/slides/python-net/aspose.slides/masterslide/apply_external_theme_to_depending_slides/) yalnızca seçilen mastera bağımlı slaytları yeniden atar. Diğer masterları kullanan slaytlar mevcut temalarını korur.
+**Harici bir tema uygulamak sunumdaki her slaytı etkiler mi?**
 
-**Can I apply a theme to a single slide without changing the master?**  
-Evet. Slaydın [SlideThemeManager](https://reference.aspose.com/slides/python-net/aspose.slides.theme/slidethememanager/) kullanın ve geçersiz kılma temasını başlatın. Değişiklik sadece o slayda yerel kalır; diğer slaytlar mevcut temalarını miras almaya devam eder.
+Hayır. [MasterSlide.apply_external_theme_to_depending_slides](https://reference.aspose.com/slides/python-net/aspose.slides/masterslide/apply_external_theme_to_depending_slides/) yalnızca seçili mastera bağlı slaytları yeniden atar. Diğer masterları kullanan slaytlar mevcut temalarını korur.
 
-**What is the safest way to carry a theme from one presentation to another?**  
-Bir slaytı taşırken ve kaynak görünümünü korurken, kaynak masterı hedefe klonlayın ve slaytı o master ile [MasterSlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/masterslidecollection/add_clone/) ve [SlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/slidecollection/add_clone/) kullanarak klonlayın. Bu, masterı, düzenleri ve temayı bir arada tutar.
+**Bir temayı sadece tek bir slayta, masterı değiştirmeden uygulayabilir miyim?**
 
-**How can I see the effective values after inheritance and overrides?**  
-[BaseOverrideThemeManager.create_theme_effective](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/create_theme_effective/) yöntemini bir slayt veya düzen temasında ve format nesneleri için ilgili etkili‑veri yöntemlerini ([Background.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/background/get_effective/) ve [FillFormat.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/fillformat/get_effective/) gibi) kullanın. Bu API'ler, kalıtım ve geçersiz kılmalar uygulandıktan sonraki çözümlenmiş değerleri döndürür.
+Evet. Slaydın [SlideThemeManager](https://reference.aspose.com/slides/python-net/aspose.slides.theme/slidethememanager/) kullanın ve onun geçersiz kılma temasını başlatın. Değişiklik yalnızca o slayta yerel kalır; diğer slaytlar mevcut temalarını devralmaya devam eder.
+
+**Bir temayı bir sunumdan diğerine taşırken en güvenli yöntem nedir?**
+
+Bir slaytı taşırken ve kaynak görünümünü korurken, kaynak masterı hedefe klonlayın ve ardından slaytı o masterla birlikte [MasterSlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/masterslidecollection/add_clone/) ve [SlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/slidecollection/add_clone/) kullanarak klonlayın. Bu, masterı, yerleşimleri ve temayı birlikte tutar.
+
+**Kalıtım ve geçersiz kılmalardan sonra etkili değerleri nasıl görebilirim?**
+
+Bir slayt veya yerleşim teması için [BaseOverrideThemeManager.create_theme_effective](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/create_theme_effective/) ve format nesneleri için ilgili etkili‑veri metodlarını (ör. [Background.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/background/get_effective/) ve [FillFormat.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/fillformat/get_effective/)) kullanın. Bu API’ler, kalıtım ve geçersiz kılmalar uygulandıktan sonra çözülmüş değerleri döndürür.

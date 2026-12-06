@@ -1,11 +1,11 @@
 ---
-title: Quản lý series dữ liệu biểu đồ trong bản trình chiếu bằng PHP
+title: Quản lý series dữ liệu biểu đồ trong các bản trình chiếu bằng PHP
 linktitle: Series dữ liệu
 type: docs
 url: /vi/php-java/chart-series/
 keywords:
 - series biểu đồ
-- chồng lấn series
+- đè series
 - màu series
 - tên series
 - điểm dữ liệu
@@ -16,33 +16,33 @@ keywords:
 - bản trình chiếu
 - PHP
 - Aspose.Slides
-description: "Tìm hiểu cách quản lý series biểu đồ, điểm dữ liệu, ô workbook, định dạng, chồng lấn, khoảng cách giữa các series và giá trị âm trong bản trình chiếu bằng PHP."
+description: "Tìm hiểu cách quản lý series biểu đồ, các điểm dữ liệu, ô workbook, định dạng, độ chồng chập, khoảng cách, và các giá trị âm trong các bản trình chiếu bằng PHP."
 ---
 ## **Tổng quan**
 
-A chart can store its plotted values in workbook cells or directly as numeric literals. A [ChartSeries](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/) represents one set of related values, and each [ChartDataPoint](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/) represents a point in that series. [ChartCategory](https://reference.aspose.com/slides/php-java/aspose.slides/chartcategory/) objects provide the labels or grouping values shared by the series. In charts created with default data, series names, categories, and point values use [ChartDataCell](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatacell/) objects from the chart workbook.
+Một biểu đồ có thể lưu trữ các giá trị đã vẽ trong các ô workbook hoặc trực tiếp dưới dạng các literal số. Một [ChartSeries](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/) đại diện cho một tập hợp các giá trị liên quan, và mỗi [ChartDataPoint](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/) đại diện cho một điểm trong tập đó. Các đối tượng [ChartCategory](https://reference.aspose.com/slides/php-java/aspose.slides/chartcategory/) cung cấp các nhãn hoặc giá trị nhóm được chia sẻ bởi các series. Trong các biểu đồ được tạo với dữ liệu mặc định, tên series, các category và giá trị điểm sử dụng các đối tượng [ChartDataCell](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatacell/) từ workbook của biểu đồ.
 
-For a typical category chart, the default workbook uses row 0 for series names, column 0 for category names, and the remaining cells for series values. Worksheet, row, and column indexes passed to [ChartDataWorkbook::getCell](https://reference.aspose.com/slides/php-java/aspose.slides/chartdataworkbook/getcell/) are zero-based. This layout is useful when you create a chart with default data, but do not assume that every existing chart uses it. For a loaded presentation, inspect the cells referenced by the series, categories, and data points before changing workbook values.
+Đối với một biểu đồ category điển hình, workbook mặc định sử dụng hàng 0 cho tên series, cột 0 cho tên category và các ô còn lại cho giá trị series. Các chỉ mục worksheet, hàng và cột được truyền vào [ChartDataWorkbook::getCell](https://reference.aspose.com/slides/php-java/aspose.slides/chartdataworkbook/#getCell) là chỉ mục bắt đầu từ 0. Bố cục này hữu ích khi bạn tạo một biểu đồ với dữ liệu mặc định, nhưng không nên giả định rằng mọi biểu đồ hiện có đều sử dụng nó. Đối với một bản trình chiếu đã tải, hãy kiểm tra các ô được series, category và data point tham chiếu trước khi thay đổi giá trị workbook.
 
-Chart settings have three different scopes:
+Cài đặt biểu đồ có ba phạm vi khác nhau:
 
-- Series-level settings, such as [ChartSeries::getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/getformat/), provide the default appearance for all points in one series.
-- Data-point settings, such as [ChartDataPoint::getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/getformat/), override the series appearance for one point.
-- Group settings apply to compatible series that belong to the same [ChartSeriesGroup](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/). Access the group through [ChartSeries::getParentSeriesGroup](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/getparentseriesgroup/) when you need to set options such as overlap or gap width.
+- Cài đặt ở mức Series, chẳng hạn như [ChartSeries::getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getFormat), cung cấp giao diện mặc định cho tất cả các điểm trong một series.
+- Cài đặt ở mức Data-point, chẳng hạn như [ChartDataPoint::getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/#getFormat), ghi đè giao diện series cho một điểm.
+- Cài đặt ở mức Group áp dụng cho các series tương thích thuộc cùng một [ChartSeriesGroup](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/). Truy cập group thông qua [ChartSeries::getParentSeriesGroup](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getParentSeriesGroup) khi cần đặt các tùy chọn như overlap hoặc gap width.
 
-When no explicit point or series fill is set, the chart style and theme determine the automatic appearance. When both series and point formatting are present, the point formatting takes precedence for that point.
+Khi không có fill point hoặc series nào được đặt một cách rõ ràng, kiểu biểu đồ và theme sẽ xác định giao diện tự động. Khi cả formatting cho series và point đều tồn tại, formatting cho point sẽ có ưu tiên đối với point đó.
 
 ![chart-series-powerpoint](chart-series-powerpoint.png)
 
-For a clustered cylinder chart, see how [changing the 3D series type or bar shape](/slides/vi/php-java/3d-chart/#change-the-3d-series-type-and-bar-shape) affects the first series.
+Đối với một biểu đồ cylinder gom nhóm, xem cách [changing the 3D series type or bar shape](/slides/vi/php-java/3d-chart/#change-the-3d-series-type-and-bar-shape) ảnh hưởng đến series đầu tiên.
 
-## **Đặt Giá Trị Dòng Dữ Liệu Bằng Các Literal Số**
+## **Đặt giá trị Series bằng các literal số**
 
-Use numeric literals when series values come from application data or calculations and do not need worksheet cell references. Call [setDataSourceTypeForValues](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/setdatasourcetypeforvalues/) with [DataSourceType::DoubleLiterals](https://reference.aspose.com/slides/php-java/aspose.slides/datasourcetype/) before assigning each point's [getValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/getvalue/) result through [setAsLiteralDouble](https://reference.aspose.com/slides/php-java/aspose.slides/doublechartvalue/setasliteraldouble/).
+Sử dụng các literal số khi giá trị series đến từ dữ liệu hoặc tính toán của ứng dụng và không cần tham chiếu tới ô worksheet. Gọi [setDataSourceTypeForValues](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForValues) với [DataSourceType::DoubleLiterals](https://reference.aspose.com/slides/php-java/aspose.slides/datasourcetype/) trước khi gán kết quả [getValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/#getValue) của mỗi point thông qua [setAsLiteralDouble](https://reference.aspose.com/slides/php-java/aspose.slides/doublechartvalue/#setAsLiteralDouble).
 
-The collection setting controls the source type of all point values in that series. Each point value's [getDataSourceType](https://reference.aspose.com/slides/php-java/aspose.slides/basechartvalue/) method reports the selected type; change it through the collection setting. With `Worksheet`, use [getAsCell](https://reference.aspose.com/slides/php-java/aspose.slides/doublechartvalue/getascell/) to access the referenced cell. With `DoubleLiterals`, use [getAsLiteralDouble](https://reference.aspose.com/slides/php-java/aspose.slides/doublechartvalue/getasliteraldouble/) or `setAsLiteralDouble` to read or write the number directly.
+Cài đặt collection kiểm soát loại nguồn của tất cả các giá trị point trong series đó. Phương thức [getDataSourceType](https://reference.aspose.com/slides/php-java/aspose.slides/basechartvalue/) của mỗi giá trị point báo cáo loại đã chọn; thay đổi nó qua cài đặt collection. Với `Worksheet`, sử dụng [getAsCell](https://reference.aspose.com/slides/php-java/aspose.slides/doublechartvalue/#getAsCell) để truy cập ô được tham chiếu. Với `DoubleLiterals`, sử dụng [getAsLiteralDouble](https://reference.aspose.com/slides/php-java/aspose.slides/doublechartvalue/#getAsLiteralDouble) hoặc `setAsLiteralDouble` để đọc hoặc ghi số trực tiếp.
 
-The following example creates a column chart with default series and categories, then assigns calculated values of 10, 20, and so on to the existing points of its first series. It saves the presentation, reopens it, and prints the stored values.
+Ví dụ sau tạo một biểu đồ cột với series và category mặc định, sau đó gán các giá trị tính toán 10, 20, … cho các point hiện có của series đầu tiên. Nó lưu bản trình chiếu, mở lại và in các giá trị đã lưu.
 
 ```php
 use aspose\slides\ChartType;
@@ -83,15 +83,15 @@ try {
 }
 ```
 
-The point value source type is separate from [ChartData::getDataSourceType](https://reference.aspose.com/slides/php-java/aspose.slides/chartdata/getdatasourcetype/), which identifies the chart's internal or external workbook configuration. Using numeric literals does not, by itself, remove the embedded workbook. In this example, the workbook remains available for category labels, series names, and the other series. See [Chart Workbook](/slides/vi/php-java/chart-workbook/) for workbook management.
+Kiểu nguồn giá trị point tách biệt khỏi [ChartData::getDataSourceType](https://reference.aspose.com/slides/php-java/aspose.slides/chartdata/#getDataSourceType), phương thức này xác định cấu hình workbook nội bộ hoặc ngoại vi của biểu đồ. Việc sử dụng các literal số không tự động loại bỏ workbook nhúng. Trong ví dụ này, workbook vẫn khả dụng cho nhãn category, tên series và các series khác. Xem [Chart Workbook](/slides/vi/php-java/chart-workbook/) để quản lý workbook.
 
-For scatter and bubble charts, use [setDataSourceTypeForXValues](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/setdatasourcetypeforxvalues/) and [setDataSourceTypeForYValues](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/setdatasourcetypeforyvalues/) to choose the sources for [getXValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/getxvalue/) and [getYValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/getyvalue/). Bubble charts also use [setDataSourceTypeForBubbleSizes](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/setdatasourcetypeforbubblesizes/) for [getBubbleSize](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/getbubblesize/). Set each applicable source to `DoubleLiterals` before assigning numbers through that value's `setAsLiteralDouble` method.
+Đối với các biểu đồ scatter và bubble, sử dụng [setDataSourceTypeForXValues](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForXValues) và [setDataSourceTypeForYValues](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForYValues) để chọn nguồn cho [getXValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/#getXValue) và [getYValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/#getYValue). Các biểu đồ bubble cũng sử dụng [setDataSourceTypeForBubbleSizes](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForBubbleSizes) cho [getBubbleSize](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/#getBubbleSize). Đặt mỗi nguồn phù hợp thành `DoubleLiterals` trước khi gán số qua phương thức `setAsLiteralDouble` của giá trị đó.
 
-## **Đặt Độ Chồng Lên Nhau Của Series Trong Biểu Đồ**
+## **Đặt Overlap cho Series của Biểu đồ**
 
-[ChartSeries::getOverlap](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/getoverlap/) reports how much bars or columns overlap in a 2D chart, from -100 through 100 percent. It is a read-only projection of the setting on the parent series group. Use [ChartSeriesGroup::setOverlap](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/setoverlap/) to update every compatible series in that group. This option applies to chart types that display grouped bars or columns; it does not affect unrelated series groups in a combination chart.
+[ChartSeries::getOverlap](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getOverlap) báo cáo mức độ các thanh hoặc cột chồng lên nhau trong biểu đồ 2D, từ -100 tới 100 phần trăm. Đây là một phép chiếu chỉ đọc của cài đặt trên parent series group. Sử dụng [ChartSeriesGroup::setOverlap](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/#setOverlap) để cập nhật mọi series tương thích trong group đó. Tùy chọn này áp dụng cho các loại biểu đồ hiển thị các thanh hoặc cột được gom nhóm; nó không ảnh hưởng đến các series group không liên quan trong biểu đồ kết hợp.
 
-The following example sets the overlap for the group that contains the first series:
+Ví dụ sau đặt overlap cho group chứa series đầu tiên:
 
 ```php
 $firstSlideIndex = 0;
@@ -102,7 +102,7 @@ $presentation = new Presentation();
 try {
     $slide = $presentation->getSlides()->get_Item($firstSlideIndex);
 
-    // Biểu đồ mới chứa các series mẫu, danh mục và giá trị.
+    // Biểu đồ mới chứa các series mẫu, các category và các giá trị.
     $chart = $slide->getShapes()->addChart(ChartType::ClusteredColumn, 20, 20, 500, 200);
 
     $series = $chart->getChartData()->getSeries()->get_Item($firstSeriesIndex);
@@ -116,15 +116,15 @@ try {
 }
 ```
 
-The result:
+Kết quả:
 
 ![The series overlap](series_overlap.png)
 
-## **Thay Đổi Màu Đổ Nhận Dạng Của Series**
+## **Thay đổi màu Fill cho Series**
 
-Use [ChartSeries::getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/getformat/) to set the default fill for an entire series. If a point already has an explicit fill, its [ChartDataPoint::getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/getformat/) setting overrides the series fill for that point.
+Sử dụng [ChartSeries::getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getFormat) để đặt fill mặc định cho toàn bộ một series. Nếu một point đã có fill rõ ràng, cài đặt [ChartDataPoint::getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/#getFormat) của nó sẽ ghi đè fill của series cho point đó.
 
-The following example applies a solid blue fill to the first series:
+Ví dụ sau áp dụng màu xanh đậm đặc cho series đầu tiên:
 
 ```php
 $firstSlideIndex = 0;
@@ -149,13 +149,13 @@ try {
 }
 ```
 
-The result:
+Kết quả:
 
 ![The color of the series](series_color.png)
 
-## **Thay Đổi Tên Series**
+## **Thay đổi Tên Series**
 
-A series name is stored in the chart data workbook and is normally displayed in the legend. In the default workbook created for a clustered column chart, cell B1 is at row 0, column 1 and contains the name of the first series. The named variables in the following example make that structure explicit:
+Tên series được lưu trong workbook dữ liệu của biểu đồ và thường được hiển thị trong legend. Trong workbook mặc định được tạo cho một biểu đồ cột gom nhóm, ô B1 nằm ở hàng 0, cột 1 và chứa tên của series đầu tiên. Các biến được đặt tên trong ví dụ dưới đây làm cho cấu trúc này rõ ràng:
 
 ```php
 $firstSlideIndex = 0;
@@ -181,7 +181,7 @@ try {
 }
 ```
 
-You can also update the cell already referenced by [ChartSeries::getName](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/getname/). This approach avoids assuming a particular row and column in an existing chart:
+Bạn cũng có thể cập nhật ô đã được [ChartSeries::getName](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getName) tham chiếu. Cách này tránh việc giả định một hàng và cột cụ thể trong một biểu đồ hiện có:
 
 ```php
 $firstSlideIndex = 0;
@@ -206,17 +206,17 @@ try {
 }
 ```
 
-The result:
+Kết quả:
 
 ![The series name](series_name.png)
 
-### **Tạo Series Với Tên Từ Nhiều Ô**
+### **Tạo một Series với Tên từ Nhiều Ô**
 
-A composite series name is useful when a product name and a reporting period are stored in separate workbook cells. For example, you can combine `Product A` in B1 and `2026` in C1 into a single series name while keeping both parts linked to their source cells.
+Tên series tổng hợp hữu ích khi tên sản phẩm và kỳ báo cáo được lưu trong các ô workbook riêng biệt. Ví dụ, bạn có thể kết hợp `Product A` trong B1 và `2026` trong C1 thành một tên series duy nhất trong khi vẫn giữ cả hai phần liên kết tới ô nguồn của chúng.
 
-Use [ChartDataWorkbook::getCellCollection](https://reference.aspose.com/slides/php-java/aspose.slides/chartdataworkbook/getcellcollection/) to retrieve the name range, then pass that collection to [ChartSeriesCollection::add](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriescollection/add/). The `skipHiddenCells` argument controls whether hidden cells are included: `true` excludes them, while `false` includes them. This example uses `false` to include every cell in the name range.
+Sử dụng [ChartDataWorkbook::getCellCollection](https://reference.aspose.com/slides/php-java/aspose.slides/chartdataworkbook/#getCellCollection) để lấy dải tên, sau đó truyền collection đó cho [ChartSeriesCollection::add](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriescollection/#add). Tham số `skipHiddenCells` điều khiển có bao gồm các ô ẩn hay không: `true` loại bỏ chúng, `false` bao gồm chúng. Ví dụ này sử dụng `false` để bao gồm mọi ô trong dải tên.
 
-The following example creates a presentation with one series and two data points. Cells B1:C1 supply only the series name; A2:A3 supply the category labels, and B2:B3 supply the numeric values.
+Ví dụ sau tạo một bản trình chiếu với một series và hai data point. Các ô B1:C1 chỉ cung cấp tên series; A2:A3 cung cấp nhãn category, và B2:B3 cung cấp các giá trị số.
 
 ```php
 use aspose\slides\ChartType;
@@ -242,7 +242,7 @@ try {
     $nameCells = $workbook->getCellCollection('Sheet1!$B$1:$C$1', false);
     $series = $chart->getChartData()->getSeries()->add($nameCells, ChartType::ClusteredColumn);
 
-    // Các ô riêng biệt cung cấp danh mục và các điểm dữ liệu số.
+    // Các ô riêng cung cấp các category và các điểm dữ liệu số.
     $northCategory = $workbook->getCell(0, 1, 0, "North");
     $southCategory = $workbook->getCell(0, 2, 0, "South");
     $chart->getChartData()->getCategories()->add($northCategory);
@@ -258,15 +258,48 @@ try {
 }
 ```
 
-The resulting series name is `Product A 2026`, with a space between the two cell values. The legend displays this as one entry for both columns. The image below illustrates the result:
+Tên series kết quả là `Product A 2026`, có một dấu cách giữa hai giá trị ô. Legend hiển thị điều này như một mục cho cả hai cột. Hình ảnh dưới đây minh họa kết quả:
 
 ![Column chart with North and South values and the composite series name Product A 2026 in the legend](composite_series_name.png)
 
-## **Lấy Màu Đổ Tự Động Của Series**
+### **Lấy các Ô Nguồn của Tên Series**
 
-[ChartSeries::getAutomaticSeriesColor](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/getautomaticseriescolor/) returns the color calculated from the series index and the chart style. This is the color used when the series fill has not been explicitly defined. Calling the method reads the calculated color; it does not assign a new fill.
+Để biết tên series xuất phát từ đâu, đọc [ChartSeries::getName](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getName) và kiểm tra [getDataSourceType](https://reference.aspose.com/slides/php-java/aspose.slides/basechartvalue/#getDataSourceType). Đối với `Worksheet`, [getCellsAddressInWorkbook](https://reference.aspose.com/slides/php-java/aspose.slides/stringchartvalue/#getCellsAddressInWorkbook) trả về địa chỉ của các ô cung cấp tên. Địa chỉ này không bao gồm các giá trị số của series và không đại diện cho toàn bộ phạm vi dữ liệu của biểu đồ.
 
-The following example prints the automatic color of each default series:
+Đối với các kiểu nguồn khác, phương thức trả về một chuỗi rỗng. Một series vẫn có thể có tên, chẳng hạn như một literal chuỗi, ngay cả khi không có địa chỉ worksheet nào.
+
+Ví dụ sau giả định rằng hình dạng đầu tiên trên slide đầu tiên của `sample.pptx` là một biểu đồ. Một số tên series đến từ ô worksheet, và một tên là literal chuỗi. Ví dụ in ra mỗi tên, kiểu nguồn và địa chỉ worksheet (nếu có).
+
+```php
+use aspose\slides\DataSourceType;
+use aspose\slides\Presentation;
+
+$presentation = new Presentation("sample.pptx");
+try {
+    $chart = $presentation->getSlides()->get_Item(0)->getShapes()->get_Item(0);
+
+    $seriesCollection = $chart->getChartData()->getSeries();
+    $seriesCount = java_values($seriesCollection->size());
+    for ($i = 0; $i < $seriesCount; $i++) {
+        $name = $seriesCollection->get_Item($i)->getName();
+        $address = java_values($name->getCellsAddressInWorkbook());
+        $sourceType = java_values($name->getDataSourceType());
+        $source = $sourceType == DataSourceType::Worksheet ? "Worksheet" : "StringLiterals";
+
+        echo "Series name: ", $name, PHP_EOL;
+        echo "Data source: ", $source, PHP_EOL;
+        echo ($address === null || $address === "" ? "No worksheet address is available for this source type." : "Worksheet address: " . $address), PHP_EOL;
+    }
+} finally {
+    $presentation->dispose();
+}
+```
+
+## **Lấy màu Fill tự động cho Series**
+
+[ChartSeries::getAutomaticSeriesColor](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getAutomaticSeriesColor) trả về màu được tính dựa trên chỉ số series và kiểu biểu đồ. Đây là màu được sử dụng khi fill của series chưa được xác định một cách rõ ràng. Gọi phương thức này chỉ đọc màu đã tính; nó không gán fill mới.
+
+Ví dụ sau in màu tự động của mỗi series mặc định:
 
 ```php
 $firstSlideIndex = 0;
@@ -293,7 +326,7 @@ try {
 }
 ```
 
-Example output for the default chart style:
+Kết quả mẫu cho kiểu biểu đồ mặc định:
 
 ```text
 Series 0: java.awt.Color[r=79,g=129,b=189]
@@ -301,13 +334,13 @@ Series 1: java.awt.Color[r=192,g=80,b=77]
 Series 2: java.awt.Color[r=155,g=187,b=89]
 ```
 
-The exact colors depend on the chart style and theme.
+Màu chính xác phụ thuộc vào kiểu biểu đồ và theme.
 
-## **Đặt Màu Đảo Ngược Cho Series Trong Biểu Đồ**
+## **Đặt màu Fill đảo ngược cho Series**
 
-For bar, column, and bubble series, [ChartSeries::setInvertIfNegative](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/setinvertifnegative/) can display negative values with a different fill. Set the regular series fill to solid, enable inversion, and assign the negative-value color through [ChartSeries::getInvertedSolidFillColor](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/getinvertedsolidfillcolor/). Negative numbers remain unchanged in the workbook; only their display color changes.
+Đối với các series thanh, cột và bubble, [ChartSeries::setInvertIfNegative](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#setInvertIfNegative) có thể hiển thị các giá trị âm bằng một màu fill khác. Đặt fill series thông thường thành màu đặc, bật tính năng đảo ngược, và gán màu cho giá trị âm qua [ChartSeries::getInvertedSolidFillColor](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getInvertedSolidFillColor). Các số âm vẫn không thay đổi trong workbook; chỉ màu hiển thị của chúng thay đổi.
 
-The following example replaces the default chart data with one series. Worksheet row 0 contains the series name, column 0 contains category names, and column 1 contains the values:
+Ví dụ sau thay thế dữ liệu biểu đồ mặc định bằng một series. Hàng 0 của worksheet chứa tên series, cột 0 chứa tên category và cột 1 chứa các giá trị:
 
 ```php
 $firstSlideIndex = 0;
@@ -363,11 +396,11 @@ try {
 }
 ```
 
-The result:
+Kết quả:
 
 ![The inverted solid fill color](inverted_solid_fill_color.png)
 
-You can enable inversion for one point through [ChartDataPoint::setInvertIfNegative](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/setinvertifnegative/). In the following example, inversion is disabled for the series and enabled only for the selected point. The point is also assigned a negative value so that the effect is visible:
+Bạn có thể bật đảo ngược cho một point thông qua [ChartDataPoint::setInvertIfNegative](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/#setInvertIfNegative). Trong ví dụ sau, đảo ngược bị tắt cho toàn bộ series và chỉ bật cho point đã chọn. Point này cũng được gán một giá trị âm để hiệu ứng hiển thị:
 
 ```php
 $firstSlideIndex = 0;
@@ -401,11 +434,11 @@ try {
 }
 ```
 
-## **Xóa Giá Trị Của Một Điểm Dữ Liệu Cụ Thể**
+## **Xóa giá trị Data Point cụ thể**
 
-To make one point empty without removing the other points, set its backing workbook cell to `null`. For a column chart, the plotted value is available through [ChartDataPoint::getValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/getvalue/). The data point stays at the same category position, but the chart treats its value as blank according to the chart's blank-value settings.
+Để làm cho một point trống mà không xóa các point khác, đặt ô workbook hỗ trợ nó thành `null`. Đối với biểu đồ cột, giá trị đã vẽ có sẵn qua [ChartDataPoint::getValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/#getValue). Data point vẫn ở cùng vị trí category, nhưng biểu đồ sẽ coi giá trị của nó là trống theo cài đặt blank-value của biểu đồ.
 
-The following example clears only the second point in the first series:
+Ví dụ sau chỉ xóa point thứ hai trong series đầu tiên:
 
 ```php
 $firstSlideIndex = 0;
@@ -430,17 +463,17 @@ try {
 }
 ```
 
-Scatter charts use separate X and Y cells, and bubble charts also use a size cell. Clear only the cell that represents the value you intend to remove. Do not call [ChartDataPointCollection::clear](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/clear/) when you want to keep the other points, because that method removes every data point from the collection.
+Biểu đồ scatter sử dụng các ô X và Y riêng biệt, còn biểu đồ bubble cũng sử dụng một ô kích thước. Chỉ xóa ô đại diện cho giá trị bạn muốn bỏ. Không gọi [ChartDataPointCollection::clear](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/#clear) khi bạn muốn giữ lại các point khác, vì phương thức này sẽ xóa mọi data point trong collection.
 
-## **Kiểm Soát Việc Hiển Thị Các Ô Trống**
+## **Kiểm soát hiển thị các ô trống**
 
-Hidden cells that contain values are a separate case from empty cells. To include or exclude data from hidden worksheet rows and columns, see [Include Data from Hidden Rows and Columns](/slides/vi/php-java/chart-workbook/#include-data-from-hidden-rows-and-columns).
+Các ô ẩn chứa giá trị là một trường hợp riêng so với các ô trống. Để bao gồm hoặc loại bỏ dữ liệu từ các hàng và cột worksheet ẩn, xem [Include Data from Hidden Rows and Columns](/slides/vi/php-java/chart-workbook/#include-data-from-hidden-rows-and-columns).
 
-An empty workbook cell represents missing data; a cell containing `0` represents a known numeric value. Call [ChartDataCell::setValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatacell/setvalue/) with `null` to make a cell empty. A numeric zero remains a zero regardless of the blank-cell setting.
+Một ô workbook trống biểu thị dữ liệu thiếu; một ô chứa `0` biểu thị một giá trị số đã biết. Gọi [ChartDataCell::setValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatacell/#setValue) với `null` để làm ô trống. Số 0 vẫn giữ giá trị 0 bất kể cài đặt blank-cell.
 
-Use [Chart::setDisplayBlanksAs](https://reference.aspose.com/slides/php-java/aspose.slides/chart/setdisplayblanksas/) to choose how the chart displays empty cells. This setting applies to the whole chart. It changes how blanks are plotted, without filling the empty workbook cell with zero or an interpolated value.
+Sử dụng [Chart::setDisplayBlanksAs](https://reference.aspose.com/slides/php-java/aspose.slides/chart/#setDisplayBlanksAs) để chọn cách biểu đồ hiển thị các ô trống. Cài đặt này áp dụng cho toàn bộ biểu đồ. Nó thay đổi cách blanks được vẽ, mà không điền ô workbook trống bằng 0 hay một giá trị nội suy.
 
-The following self-contained example creates a line chart with one series, clears the value for Day 3, and saves the same chart with each mode. No input file is required. The [ChartDataWorkbook](https://reference.aspose.com/slides/php-java/aspose.slides/chartdataworkbook/) uses worksheet 0, column 0 for category labels, and column 1 for values; row 0 holds the series name. The final data is `10, 20, empty, 30, 40`.
+Ví dụ tự chứa sau tạo một biểu đồ đường với một series, xóa giá trị cho Ngày 3, và lưu cùng một biểu đồ với mỗi chế độ. Không cần tệp nhập. [ChartDataWorkbook](https://reference.aspose.com/slides/php-java/aspose.slides/chartdataworkbook/) sử dụng worksheet 0, cột 0 cho nhãn category và cột 1 cho giá trị; hàng 0 giữ tên series. Dữ liệu cuối cùng là `10, 20, empty, 30, 40`.
 
 ```php
 use aspose\slides\ChartType;
@@ -484,19 +517,19 @@ try {
 }
 ```
 
-Each output file stores the mode assigned before saving: `empty_cells_Gap.pptx`, `empty_cells_Zero.pptx`, and `empty_cells_Span.pptx`. To save only one version, assign the desired mode and save the presentation once instead of iterating over the modes.
+Mỗi tệp đầu ra lưu chế độ đã gán trước khi lưu: `empty_cells_Gap.pptx`, `empty_cells_Zero.pptx`, và `empty_cells_Span.pptx`. Để lưu chỉ một phiên bản, gán chế độ mong muốn và lưu bản trình chiếu một lần thay vì lặp qua các chế độ.
 
-The comparison below shows the same data in all three files. Day 3 is empty in the workbook in every case:
+Bảng so sánh dưới đây cho thấy cùng một dữ liệu trong ba tệp. Ngày 3 trống trong workbook trong mọi trường hợp:
 
 ![Line charts with identical data: Gap breaks the line at Day 3, Zero drops the line to zero, and Span connects Day 2 to Day 4.](display_blanks_as.png)
 
-The visible effect depends on the chart type. A line chart makes all three modes easy to compare. Bar and column charts have no line to connect across a missing category, so `Span` cannot produce the connecting segment shown above; a missing column and a zero-height column can also look alike. Similarly, a scatter chart with markers only has no connecting line. Do not expect three distinct results for every chart type; check the output for the type you use.
+Hiệu ứng hiển thị phụ thuộc vào loại biểu đồ. Một biểu đồ đường làm cho ba chế độ dễ so sánh. Biểu đồ thanh và cột không có đường để nối qua một category thiếu, vì vậy `Span` không thể tạo đoạn nối như trên; một cột thiếu và một cột độ cao 0 cũng có thể trông giống nhau. Tương tự, một biểu đồ scatter chỉ có marker sẽ không có đường nối. Không mong đợi ba kết quả riêng biệt cho mọi loại biểu đồ; hãy kiểm tra đầu ra cho loại bạn đang dùng.
 
-## **Đặt Độ Rộng Khoảng Cách Giữa Các Series**
+## **Đặt Gap Width cho Series**
 
-Gap width is the space between adjacent bar or column clusters, expressed as a percentage of the bar or column width. Like overlap, it belongs to the parent series group rather than to one series. Call [ChartSeriesGroup::setGapWidth](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/setgapwidth/) once for the group. A larger value creates more space between clusters; a smaller value makes them denser.
+Gap width là khoảng cách giữa các cụm thanh hoặc cột liền kề, biểu thị bằng phần trăm của chiều rộng thanh hoặc cột. Giống như overlap, nó thuộc về parent series group chứ không phải một series đơn lẻ. Gọi [ChartSeriesGroup::setGapWidth](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/#setGapWidth) một lần cho group. Giá trị lớn hơn tạo nhiều không gian hơn giữa các cụm; giá trị nhỏ hơn làm chúng dày đặc hơn.
 
-The following example changes the gap width and saves only the final presentation:
+Ví dụ sau thay đổi gap width và chỉ lưu bản trình chiếu cuối cùng:
 
 ```php
 $firstSlideIndex = 0;
@@ -520,17 +553,17 @@ try {
 }
 ```
 
-The result:
+Kết quả:
 
 ![The gap width](gap_width.png)
 
-## **Hiển Thị Hoặc Ẩn Đường Nối Series**
+## **Hiển thị hoặc ẩn Series Lines**
 
-Series lines visually connect related parts of a chart. Use [ChartSeriesGroup::setSeriesLines](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/setserieslines/) to show or hide them in supported stacked bar and OfPie charts. In two-dimensional stacked bar and column charts, they connect corresponding stack boundaries across categories. In Pie of Pie and Bar of Pie charts, they connect the main plot to the secondary plot. This setting is not a general-purpose connector for other chart types.
+Series lines nối trực quan các phần liên quan của một biểu đồ. Sử dụng [ChartSeriesGroup::setSeriesLines](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/#setSeriesLines) để hiển thị hoặc ẩn chúng trong các biểu đồ stacked bar và OfPie được hỗ trợ. Trong các biểu đồ stacked bar và column hai chiều, chúng nối các ranh giới stack tương ứng qua các category. Trong Pie of Pie và Bar of Pie, chúng nối plot chính với plot phụ. Cài đặt này không phải là một connector chung cho các loại biểu đồ khác.
 
-Access the group through [ChartSeries::getParentSeriesGroup](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/getparentseriesgroup/). The setting applies to every series in that group. [ChartSeries::hasSeriesLines](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/hasserieslines/) is read-only and reflects the parent group's setting; call the group's setter to update it.
+Truy cập group qua [ChartSeries::getParentSeriesGroup](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getParentSeriesGroup). Cài đặt áp dụng cho mọi series trong group đó. [ChartSeries::hasSeriesLines](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#hasSeriesLines) là read‑only và phản ánh cài đặt của parent group; gọi setter của group để cập nhật.
 
-The following example creates one [ChartType::PieOfPie](https://reference.aspose.com/slides/php-java/aspose.slides/charttype/) chart with default data. It saves the same chart with series lines enabled and then disabled, producing two presentations for comparison.
+Ví dụ sau tạo một biểu đồ [ChartType::PieOfPie](https://reference.aspose.com/slides/php-java/aspose.slides/charttype/) với dữ liệu mặc định. Nó lưu cùng một biểu đồ với series lines được bật và sau đó tắt, tạo hai bản trình chiếu để so sánh.
 
 ```php
 use aspose\slides\ChartType;
@@ -555,51 +588,51 @@ try {
 }
 ```
 
-| Dòng series được bật | Dòng series bị tắt |
+| Series lines enabled | Series lines disabled |
 | --- | --- |
 | ![Pie of Pie chart with series lines enabled](series_lines_enabled.png) | ![Pie of Pie chart with series lines disabled](series_lines_disabled.png) |
-| The two lines connect the main pie to the secondary pie. | Both pies remain visible, but the connecting lines are hidden. |
+| Hai đường kết nối pie chính với pie phụ. | Cả hai pie vẫn hiển thị, nhưng các đường kết nối bị ẩn. |
 
-Series lines differ from data label leader lines, which connect labels to their data points; gridlines, which mark intervals along chart axes; and the lines in a line chart, which represent data values. This setting does not control those elements.
+Series lines khác với leader lines của data label (nối nhãn với point), gridlines (đánh dấu các khoảng trên trục), và các đường trong line chart (biểu thị giá trị dữ liệu). Cài đặt này không điều khiển các yếu tố trên.
 
-## **Câu Hỏi Thường Gặp**
+## **FAQ**
 
-**Which chart types support data series?**
+**Các loại biểu đồ nào hỗ trợ series dữ liệu?**
 
-All chart types represented by the [ChartType](https://reference.aspose.com/slides/php-java/aspose.slides/charttype/) enumeration use chart data, but their series do not all have the same value structure or settings. For example, category charts use categories and values, scatter charts use X and Y values, and bubble charts add bubble sizes. Use the data-point creation method that matches the series type. Options such as overlap and gap width apply only to compatible bar or column groups.
+Tất cả các loại biểu đồ được liệt kê trong enumeration [ChartType](https://reference.aspose.com/slides/php-java/aspose.slides/charttype/) sử dụng dữ liệu biểu đồ, nhưng series của chúng không phải lúc nào cũng có cùng cấu trúc giá trị hoặc cùng cài đặt. Ví dụ, biểu đồ category dùng category và giá trị, biểu đồ scatter dùng giá trị X và Y, còn biểu đồ bubble thêm kích thước bubble. Sử dụng phương pháp tạo data‑point phù hợp với loại series. Các tùy chọn như overlap và gap width chỉ áp dụng cho các nhóm thanh hoặc cột tương thích.
 
-**What is a chart series group?**
+**Series group là gì?**
 
-A [ChartSeriesGroup](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/) contains compatible series that share group-level plotting settings. A combination chart can contain more than one group, so changing the group reached through one series does not necessarily change every series in the chart.
+Một [ChartSeriesGroup](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/) chứa các series tương thích chia sẻ các cài đặt vẽ ở mức group. Một biểu đồ kết hợp có thể chứa hơn một group, vì vậy việc thay đổi group thông qua một series không nhất thiết thay đổi mọi series trong biểu đồ.
 
-**Does a newly created chart contain default data?**
+**Biểu đồ mới tạo có chứa dữ liệu mặc định không?**
 
-Yes. By default, [ShapeCollection::addChart](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/addchart/) creates sample series, categories, and values. You can edit those cells or clear both the series and category collections before adding a completely custom data set. An overload can also create a chart without default data.
+Có. Theo mặc định, [ShapeCollection::addChart](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addChart) tạo các series, category và giá trị mẫu. Bạn có thể chỉnh sửa các ô đó hoặc xóa cả collection series và category trước khi thêm một bộ dữ liệu tùy chỉnh hoàn toàn. Một overload cũng có thể tạo biểu đồ không có dữ liệu mặc định.
 
-**How are chart objects connected to workbook cells?**
+**Các đối tượng biểu đồ được nối tới các ô workbook như thế nào?**
 
-Series names, category labels, and data-point values reference cells in a [ChartDataWorkbook](https://reference.aspose.com/slides/php-java/aspose.slides/chartdataworkbook/). Changing a referenced cell updates the corresponding chart element. When you build custom data, keep category rows and series-value rows aligned so that each point is plotted under the intended category.
+Tên series, nhãn category và giá trị data‑point tham chiếu tới các ô trong một [ChartDataWorkbook](https://reference.aspose.com/slides/php-java/aspose.slides/chartdataworkbook/). Thay đổi một ô được tham chiếu sẽ cập nhật phần tử biểu đồ tương ứng. Khi bạn xây dựng dữ liệu tùy chỉnh, hãy giữ các hàng category và hàng giá trị series đồng bộ để mỗi point được vẽ dưới đúng category.
 
-**How do I clear one point instead of the whole series?**
+**Làm sao để xóa một point mà không xóa toàn bộ series?**
 
-Set the relevant value cell to `null` to retain the point's category position as an empty point. Use [ChartDataPointCollection::clear](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/clear/) only when you intend to remove all points from that series. If you also remove categories, update every series so their values remain aligned with the category collection.
+Đặt ô giá trị liên quan thành `null` để giữ vị trí category của point dưới dạng một point trống. Chỉ sử dụng [ChartDataPointCollection::clear](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/#clear) khi bạn muốn xóa tất cả các point trong series đó. Nếu bạn cũng xóa các category, hãy cập nhật mọi series để giá trị của chúng vẫn phù hợp với collection category.
 
-**How are empty points displayed?**
+**Các point trống được hiển thị như thế nào?**
 
-The result depends on the chart type and the value configured through [Chart::setDisplayBlanksAs](https://reference.aspose.com/slides/php-java/aspose.slides/chart/setdisplayblanksas/). Supported charts can display blanks as gaps, as zero values, or by connecting neighboring points. Choose the setting that matches the meaning of missing data in your presentation. See [Control the Display of Empty Cells](#control-the-display-of-empty-cells) for a complete example and visual comparison.
+Kết quả phụ thuộc vào loại biểu đồ và giá trị được cấu hình qua [Chart::setDisplayBlanksAs](https://reference.aspose.com/slides/php-java/aspose.slides/chart/#setDisplayBlanksAs). Các biểu đồ hỗ trợ có thể hiển thị blanks dưới dạng gaps, zero values, hoặc bằng cách nối các point lân cận. Chọn cài đặt phù hợp với ý nghĩa của dữ liệu thiếu trong bản trình chiếu của bạn. Xem [Control the Display of Empty Cells](#control-the-display-of-empty-cells) để xem ví dụ đầy đủ và so sánh hình ảnh.
 
-**How are negative values formatted?**
+**Giá trị âm được định dạng như thế nào?**
 
-For supported bar, column, and bubble series, call [ChartSeries::setInvertIfNegative](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/setinvertifnegative/) and set the color returned by [ChartSeries::getInvertedSolidFillColor](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/getinvertedsolidfillcolor/). You can override the behavior for an individual point with [ChartDataPoint::setInvertIfNegative](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/setinvertifnegative/). These methods affect formatting, not the stored numeric values.
+Đối với các series thanh, cột và bubble được hỗ trợ, gọi [ChartSeries::setInvertIfNegative](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#setInvertIfNegative) và đặt màu trả về bởi [ChartSeries::getInvertedSolidFillColor](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getInvertedSolidFillColor). Bạn có thể ghi đè hành vi cho một point riêng lẻ bằng [ChartDataPoint::setInvertIfNegative](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/#setInvertIfNegative). Các phương thức này ảnh hưởng tới định dạng, không phải giá trị số đã lưu.
 
-**Which formatting wins when both a series and a point are formatted?**
+**Định dạng nào thắng khi cả series và point đều được định dạng?**
 
-Explicit data-point formatting takes precedence for that point. Other points continue to use the explicit series format or, when the series format is not defined, the automatic chart style and theme. Group settings such as overlap and gap width control layout and are not point-level formatting overrides.
+Định dạng explicit của data‑point có ưu tiên cho point đó. Các point khác vẫn sử dụng định dạng explicit của series hoặc, khi series không có định dạng, sử dụng style và theme tự động của biểu đồ. Các cài đặt group như overlap và gap width kiểm soát bố cục và không phải là các override ở mức point.
 
-**Is there a limit to how many series a chart can contain?**
+**Có giới hạn số series mà một biểu đồ có thể chứa không?**
 
-Aspose.Slides does not impose a separate fixed series-count limit. In practice, presentation file constraints, available memory, rendering time, and chart readability determine a useful limit.
+Aspose.Slides không đặt một giới hạn cố định cho số series. Trong thực tế, các ràng buộc của tệp presentation, bộ nhớ khả dụng, thời gian render và tính dễ đọc của biểu đồ sẽ quyết định một giới hạn thực tế.
 
-**What should I change when columns are too close together or too far apart?**
+**Nên thay đổi gì khi các cột quá gần nhau hoặc quá xa?**
 
-Call [ChartSeriesGroup::setGapWidth](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/setgapwidth/) on the appropriate parent series group. Increase the value to widen the space between clusters, or decrease it to bring the clusters closer together.
+Gọi [ChartSeriesGroup::setGapWidth](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/#setGapWidth) trên parent series group phù hợp. Tăng giá trị để mở rộng khoảng cách giữa các cụm, hoặc giảm giá trị để đưa các cụm lại gần nhau hơn.

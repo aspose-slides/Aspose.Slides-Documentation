@@ -23,23 +23,23 @@ keywords:
 - prezentáció
 - Python
 - Aspose.Slides
-description: "Mester prezentációs témák az Aspose.Slides for Python .NET-en keresztül, PowerPoint fájlok létrehozásához, testreszabásához és átalakításához konzisztens márkázással."
+description: "A fő prezentációs témákat az Aspose.Slides for Python .NET-en keresztül kezelheti, hogy PowerPoint fájlokat hozzon létre, testre szabjon és konvertáljon egységes márkaarculattal."
 ---
 ## **Bevezetés**
 
-Egy prezentációs sablon koordinált szín-, betűtípus-, háttérstílus-, kitöltés-, vonal- és effektuskészletet határoz meg. A sablonra érzékeny objektumok ezekre a megosztott definíciókra hivatkoznak ahelyett, hogy minden vizuális tulajdonságot rögzített értékként tárolnának, így egy sablonváltoztatás egyszerre több objektumot is frissíthet.
+A prezentációs sablon koordinált szín-, betűtípus-, háttérstílus-, kitöltés-, vonal- és effektuskészletet határoz meg. A sablonra érzékeny objektumok ezekre a megosztott definíciókra hivatkoznak ahelyett, hogy minden vizuális tulajdonságot rögzített értékként tárolnának, így egy sablonváltás egyszerre sok objektumot frissíthet.
 
-Az Aspose.Slides-ban a prezentáció szintű sablon a [Presentation.master_theme](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/master_theme/) tulajdonságnál érhető el. A prezentáció alacsonyabb szinteken is tartalmazhat sablon felülírásokat. Egy master felülírhatja a prezentáció sablonját a [MasterThemeManager.override_theme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/masterthememanager/override_theme/) segítségével, egy elrendezés felülírhatja az örökölt sablont a [BaseOverrideThemeManager.override_theme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/override_theme/) segítségével, és egy egyedi dia is ugyanígy tehet. Gyakorlatban a dia hatékony sablonja ezen öröklődési lánc mentén kerül feloldásra: prezentációs sablon, master felülírás, elrendezés felülírás és dia felülírás.
+Az Aspose.Slides-ben a prezentáció‑szintű sablon a [Presentation.master_theme](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/master_theme/) tulajdonságon keresztül érhető el. A prezentáció alacsonyabb szinteken is tartalmazhat sablon‑felülírásokat. Egy master felülírhatja a prezentáció sablonját a [MasterThemeManager.override_theme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/masterthememanager/override_theme/) segítségével, egy elrendezés felülírhatja az örökölt sablont a [BaseOverrideThemeManager.override_theme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/override_theme/) segítségével, és egyetlen diára is alkalmazható ez a mechanizmus. Gyakorlatilag egy dia hatékony sablonja ezen öröklődési láncon keresztül kerül feloldásra: prezentációs sablon, master felülírás, elrendezés felülírás és dia felülírás.
 
-![A sablon összetevői: színek, betűtípusok, háttérstílusok és effektek](theme-constituents.png)
+![Theme components: colors, fonts, background styles, and effects](theme-constituents.png)
 
-Az alábbi szakaszok a leggyakoribb sablon-munkafolyamatokat mutatják be: sablon ellenőrzése, színek és betűtípusok módosítása, sablon másolása vagy alkalmazása, háttér- és effektusstílusok frissítése, valamint az öröklődés és felülírások feloldása után a hatékony értékek olvasása.
+Az alábbi szakaszok a leggyakoribb sablon‑munkafolyamatokat mutatják be: sablon vizsgálata, színek és betűtípusok módosítása, sablon másolása vagy alkalmazása, háttér‑ és effektus‑stílusok frissítése, valamint a hatékony értékek kiolvasása az öröklődés és felülírások feloldása után.
 
-## **Sablon ellenőrzése**
+## **Sablon vizsgálata**
 
-A [MasterTheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/) objektum a sablon [color_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/color_scheme/), [font_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/font_scheme/) és [format_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/format_scheme/) tulajdonságait teszi elérhetővé. Ezeknek a gyűjteményeknek az ellenőrzése a módosítás előtt különösen hasznos, amikor a prezentáció külső forrásból származik, mivel a stíluselemek száma és tartalma változhat.
+A [MasterTheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/) objektum a sablon [color_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/color_scheme/), [font_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/font_scheme/) és [format_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/format_scheme/) tulajdonságait teszi közzé. Ezeknek a gyűjteményeknek a vizsgálata különösen hasznos, ha egy prezentáció külső forrásból származik, mivel a stílusbejegyzések száma és tartalma változhat.
 
-Az alábbi példa beolvassa a fő sablon tulajdonságait, és beszámol arról, hány háttér-, kitöltés-, vonal- és effektusstílus van a sablonban tárolva:
+Az alábbi példában beolvasuk a fő sablon‑tulajdonságokat, és jelentést készítünk arról, hány háttér‑, kitöltés‑, vonal‑ és effektus‑stílus van elmentve a sablonban:
 
 ```python
 import aspose.slides as slides
@@ -57,13 +57,58 @@ with slides.Presentation("input.pptx") as presentation:
     print(f"Effect styles: {len(theme.format_scheme.effect_styles)}")
 ```
 
-Ha egy fájl több masterrel dolgozik, ne feltételezze, hogy minden dia ugyanazzal a hatékony sablonnal rendelkezik. Ellenőrizze a diával társított mastert, és használja a később ebben a cikkben bemutatott hatékony-sablon munkafolyamatot, ha elrendezés- vagy diafelülírások lehetnek jelen.
+Ha egy fájl több master‑t használ, ne feltételezzük, hogy minden dia ugyanazzal a hatékony sablonnal rendelkezik. Vizsgáljuk meg a diához tartozó master‑t, és a később bemutatott hatékony‑sablon‑munkafolyamatot használjuk, amikor elrendezés‑ vagy diaszintű felülírások lehetnek jelen.
+
+### **Az adott színhez tartozó hatékony kitöltés‑ és vonal‑stílusok lekérése**
+
+A sablon‑stílusok összehasonlításához anélkül, hogy alakzatra alkalmaznánk őket, hívjuk meg a [create_theme_effective](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/create_theme_effective/) metódust a dia sablonkezelőjén. A kapott sablon [format_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/ithemeeffectivedata/format_scheme/) segítségével hívjuk meg a [get_fill_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/iformatschemeeffectivedata/get_fill_styles/) és a [get_line_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/iformatschemeeffectivedata/get_line_styles/) metódusokat.
+
+Mindkét metódus a `style_color`‑t használja a színek feloldásához, amelyek a megadott értéktől függenek. A sablon átalakításokat alkalmazhat, hogy világosabb vagy sötétebb árnyalatokat állítson elő. A rögzített színek változatlanul maradhatnak.
+
+Az alábbi példa összehasonlítja egy új prezentáció alapértelmezett sablonjának kitöltés‑ és vonal‑stílusait pirossal és kékkel:
+
+```python
+import aspose.slides as slides
+
+with slides.Presentation() as presentation:
+    slide = presentation.slides[0]
+
+    theme = slide.theme_manager.create_theme_effective()
+    scheme = theme.format_scheme
+
+    color_type = type(presentation.master_theme.color_scheme.accent1.color)
+    for style_color in (color_type.red, color_type.blue):
+        print(f"Style color: {style_color.name}")
+
+        for fill in scheme.get_fill_styles(style_color):
+            print(f"Fill type: {fill.fill_type}")
+
+            if fill.fill_type == slides.FillType.SOLID:
+                print(f"  Color: {fill.solid_fill_color}")
+            elif fill.fill_type == slides.FillType.GRADIENT:
+                for stop in fill.gradient_format.gradient_stops:
+                    print(f"  Gradient stop color: {stop.color}")
+
+        for line in scheme.get_line_styles(style_color):
+            fill = line.fill_format
+            print(f"Line width: {line.width} pt, fill type: {fill.fill_type}")
+
+            if fill.fill_type == slides.FillType.SOLID:
+                print(f"  Color: {fill.solid_fill_color}")
+            elif fill.fill_type == slides.FillType.GRADIENT:
+                for stop in fill.gradient_format.gradient_stops:
+                    print(f"  Gradient stop color: {stop.color}")
+```
+
+Az alapértelmezett sablonban a pirosról kékre váltás megváltoztatja a szilárd kitöltés színeit, a színátmenet‑állomás színeit és a vonalszíneket. A vonalvastagságok változatlanul 0.75, 2 és 3 pont maradnak. Más sablonok más eredményt adhatnak.
+
+Ezek a metódusok a hatékony sablon‑stílusokat vizsgálják anélkül, hogy módosítanák a sablont vagy stílusokat rendelnének alakzatokra. A helyi formázás felülírhatja ezeket a stílusokat. Egy alakzat végső megjelenésének vizsgálatához lásd a [Shape Effective Properties](/slides/hu/python-net/shape-effective-properties/) oldalt.
 
 ## **Sablon színeinek módosítása**
 
-A sablonra érzékeny kitöltések, vonalak és szöveg logikai színre hivatkozhat a [SchemeColor](https://reference.aspose.com/slides/python-net/aspose.slides/schemecolor/) felsorolásból. Ha módosítja a megfelelő bejegyzést a sablon [ColorScheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/colorscheme/) gyűjteményében, minden, még a sablon színére hivatkozó objektum az új értékre kerül feloldásra. Azok az objektumok, amelyek közvetlen RGB-színt használnak, nem változnak meg a sablonszín frissítésekor.
+A sablon‑érzékeny kitöltések, vonalak és szövegek hivatkozhatnak egy logikai színre a [SchemeColor](https://reference.aspose.com/slides/python-net/aspose.slides/schemecolor/) enumerációból. Amikor a sablon [ColorScheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/colorscheme/) megfelelő bejegyzését módosítja, minden olyan objektum, amely még mindig erre a sablon‑színre hivatkozik, az új értékhez lesz feloldva. Azok az objektumok, amelyek közvetlen RGB‑színt használnak, nem változnak meg a sablon‑szín frissítésekor.
 
-Az alábbi teljes körű példa egy `ACCENT4` színű alakzatot hoz létre, megváltoztatja a sablon `accent4` színét vörösre, elmenti a prezentációt, újra megnyitja, és kiírja a hatékony kitöltőszínt:
+Az alábbi vég‑teljes példában egy olyan alakzatot hozunk létre, amely `ACCENT4`‑et használ, módosítjuk a sablon `accent4` színét pirosra, elmentjük a prezentációt, újra megnyitjuk, és kiírjuk a hatékony kitöltés‑színt:
 
 ```python
 import aspose.pydrawing as draw
@@ -87,19 +132,19 @@ with slides.Presentation("theme-color.pptx") as saved_presentation:
     print(f"Effective fill color: {effective_fill.solid_fill_color}")
 ```
 
-Mivel a téglalap továbbra is az `ACCENT4` színhez van kapcsolva, a látható szín vörösre változik a sablon módosítása után. Ha a sémaszínt közvetlen színre cseréli az alakzaton, a későbbi `accent4` változások már nem befolyásolják azt a kitöltést.
+Mivel a téglalap továbbra is `ACCENT4`‑hez van kapcsolva, a látható színe a sablon módosítása után piros lesz. Ha a séma‑színt közvetlen színre cseréli az alakzaton, a későbbi `accent4` változások már nem befolyásolják azt a kitöltést.
 
-### **Színek használata a kiegészítő palettáról**
+### **A kiegészítő palettából színek használata**
 
-A PowerPoint világosabb és sötétebb változatokat hoz létre egy sablonszínből színtranszformációk alkalmazásával. Az Aspose.Slides ezeket a transzformációkat a [ColorTransformOperation](https://reference.aspose.com/slides/python-net/aspose.slides/colortransformoperation/) felsorolásban teszi elérhetővé.
+A PowerPoint a sablon‑színből világosabb és sötétebb változatokat származtat a színátalakítások alkalmazásával. Az Aspose.Slides ezeket az átalakításokat a [ColorTransformOperation](https://reference.aspose.com/slides/python-net/aspose.slides/colortransformoperation/) enumeráción keresztül teszi elérhetővé.
 
-![A fő sablon színei és a kiegészítő palettáról generált világosabb és sötétebb színek](additional-palette-colors.png)
+![Main theme colors and lighter and darker colors generated from the additional palette](additional-palette-colors.png)
 
-**1** – A fő sablon színei.
+**1** – A fő sablon‑színek.
 
-**2** – A fő sablon színeiből előállított világosabb és sötétebb változatok.
+**2** – A fő sablon‑színekből előállított világosabb és sötétebb változatok.
 
-Az alábbi példa hat téglalapot hoz létre `ACCENT4` alapján, ötön luminancia-transzformációkat alkalmaz, és elmenti az eredményt:
+Az alábbi példa hat téglalapot hoz létre `ACCENT4` alapján, ötötön luminancia‑átalakítást alkalmaz, majd elmenti az eredményt:
 
 ```python
 import aspose.slides as slides
@@ -142,33 +187,33 @@ with slides.Presentation() as presentation:
     presentation.save("theme-color-palette.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Ezek a változatok továbbra is a sablonszínen alapulnak. Ha később megváltozik az `accent4`, a transzformált színek újraszámításra kerülnek az új `accent4` értékből.
+Ezek a változatok a sablon‑színen maradnak alapul. Ha később `accent4` megváltozik, az átalakított színek az új `accent4` értékből lesznek újraszámolva.
 
 ### **A `SchemeColor` értékek leképezése a `ColorScheme` helyekre**
 
-A [SchemeColor](https://reference.aspose.com/slides/python-net/aspose.slides/schemecolor/) felsorolás a `TEXT1`, `BACKGROUND1`, `TEXT2` és `BACKGROUND2` elemeket használja, míg a [ColorScheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/colorscheme/) ugyanezeket a sablonhelyeket `dark1`, `light1`, `dark2` és `light2` néven teszi elérhetővé. A leképezés rögzített:
+A [SchemeColor](https://reference.aspose.com/slides/python-net/aspose.slides/schemecolor/) enumeráció a `TEXT1`, `BACKGROUND1`, `TEXT2` és `BACKGROUND2` értékeket használja, míg a [ColorScheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/colorscheme/) ugyanazokat a sablonhelyeket `dark1`, `light1`, `dark2` és `light2` néven teszi közzé. A leképezés rögzített:
 
 * `TEXT1` = `dark1`
 * `BACKGROUND1` = `light1`
 * `TEXT2` = `dark2`
 * `BACKGROUND2` = `light2`
 
-Ezek ugyanazoknak a sablonhelyeknek a különböző nevei; nem dinamikusan konvertált értékek.
+Ezek ugyanazon sablonhelyek alternatív nevei; nem dinamikusan konvertált értékek.
 
-## **Sablon betűtípusaiban való módosítás**
+## **Sablon betűtípusainak módosítása**
 
-A sablon betűtípus-sémája egy fő betűtípus-készletet tartalmaz a címsorokhoz és egy kisebb betűtípus-készletet a törzsszöveghez. A [FontScheme.major](https://reference.aspose.com/slides/python-net/aspose.slides.theme/fontscheme/major/) és a [FontScheme.minor](https://reference.aspose.com/slides/python-net/aspose.slides.theme/fontscheme/minor/) tulajdonságok ezeket a készleteket teszik elérhetővé.
+A sablon betűtípus‑sémája egy fő betűkészletet tartalmaz a címsorokhoz és egy kisebb betűkészletet a törzsszöveghez. A [FontScheme.major](https://reference.aspose.com/slides/python-net/aspose.slides.theme/fontscheme/major/) és a [FontScheme.minor](https://reference.aspose.com/slides/python-net/aspose.slides.theme/fontscheme/minor/) tulajdonságok teszik közzé ezeket a készleteket.
 
-PowerPoint‑kompatibilis sablon betűtípus-azonosítók használhatók a szövegformázásban:
+PowerPoint‑kompatibilis sablon‑betűtípus‑azonosítók használhatók a szövegformázásban:
 
-* `+mn-lt` – Body Font Latin (Minor Latin Font)
-* `+mj-lt` – Heading Font Latin (Major Latin Font)
-* `+mn-ea` – Body Font East Asian (Minor East Asian Font)
-* `+mj-ea` – Heading Font East Asian (Major East Asian Font)
-* `+mn-cs` – Body Font Complex Script (Minor Complex Script Font)
-* `+mj-cs` – Heading Font Complex Script (Major Complex Script Font)
+* `+mn‑lt` – Body Font Latin (Minor Latin Font)
+* `+mj‑lt` – Heading Font Latin (Major Latin Font)
+* `+mn‑ea` – Body Font East Asian (Minor East Asian Font)
+* `+mj‑ea` – Heading Font East Asian (Major East Asian Font)
+* `+mn‑cs` – Body Font Complex Script (Minor Complex Script Font)
+* `+mj‑cs` – Heading Font Complex Script (Major Complex Script Font)
 
-Az alábbi példa egy címsort hoz létre, amely a fő Latin sablon betűtípust használ, és egy törzssort, amely a kisebb Latin sablon betűtípust használja. Ezután módosítja a sablon betűtípusait és elmenti az eredményt:
+Az alábbi példa egy címsort hoz létre, amely a fő Latin sablon‑betűtípust használ, és egy törzssort, amely a kisebb Latin sablon‑betűtípust használ. Ezután módosítja a sablon betűtípusait, és elmenti az eredményt:
 
 ```python
 import aspose.slides as slides
@@ -190,21 +235,21 @@ with slides.Presentation() as presentation:
     presentation.save("theme-fonts.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-A címsor a fő betűtípust, a törzsszöveg pedig a kisebb betűtípust követi. Azok a szövegek, amelyek explicit betűtárgy nevet tartalmaznak a sablonazonosító helyett, nem váltanak automatikusan, ha a sablon betűtípus-sémája megváltozik.
+A cím a fő betűtípust, a törzsszöveg pedig a kisebb betűtípust követi. A kifejezetten megadott betűtípus‑névvel rendelkező szöveg nem vált automatikusan, amikor a sablon betűtípussémája változik.
 
-A fő és a kisebb betűtípus-gyűjtemények tartalmazhatnak betűtípus-leképezéseket egyedi írásrendszerekhez, például cirill, arab, japán, grúz és thaana. Ezek ellenőrzéséhez, hozzáadásához, cseréjéhez vagy eltávolításához tekintse meg a [Script‑Specific Theme Fonts](/slides/hu/python-net/script-specific-font-mappings/) oldalt.
+A fő és a kisebb betűtípus‑gyűjtemények tartalmazhatnak betűtípus‑leképezéseket egyéni írásrendszerekhez, például cirill, arab, japán, grúz és thaana. A leképezések vizsgálatához, hozzáadásához, cseréjéhez vagy eltávolításához lásd a [Script‑Specific Theme Fonts](/slides/hu/python-net/script-specific-font-mappings/) oldalt.
 
 {{% alert color="info" title="Tip" %}}
-További információk a prezentációs betűtípusokról a [PowerPoint betűtípusok](/slides/hu/python-net/powerpoint-fonts/) oldalon.
+További információért a prezentáció‑betűtípusokról lásd a [PowerPoint Fonts](/slides/hu/python-net/powerpoint-fonts/) oldalt.
 {{% /alert %}}
 
-### **Sablon betűtípus hivatkozások feloldása**
+### **A sablon betűtípus‑referenciák feloldása**
 
-Szöveg ellenőrzésekor a [FontData.font_name](https://reference.aspose.com/slides/python-net/aspose.slides/fontdata/font_name/) tartalmazhat sablonhivatkozást, például `+mn-lt`, ahelyett, hogy betűcsaládnevet tartalmazna. Hívja meg a [FontData.get_font_name](https://reference.aspose.com/slides/python-net/aspose.slides/fontdata/get_font_name/) metódust a megfelelő [IThemeEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides.theme/ithemeeffectivedata/) objektummal a hivatkozás feloldásához. A `+mj` és `+mn` előtagok a fő és a kisebb betűtípus-készleteket választják; a `-lt`, `-ea` és `-cs` utótagok a Latin, East Asian és Complex Script betűtípusokat jelölik.
+Szöveg vizsgálatakor a [FontData.font_name](https://reference.aspose.com/slides/python-net/aspose.slides/fontdata/font_name/) tartalmazhat sablon‑referenciát, például `+mn‑lt`‑t a betűcsaládnév helyett. Hívja a [FontData.get_font_name](https://reference.aspose.com/slides/python-net/aspose.slides/fontdata/get_font_name/) metódust a megfelelő [IThemeEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides.theme/ithemeeffectivedata/) segítségével a referencia feloldásához. A `+mj` és `+mn` előtagok a fő és a kisebb betűkészletet választják; a `-lt`, `-ea` és `-cs` utótagok a Latin, East Asian és Complex Script betűtípusokat jelölik.
 
-A hatékony sablont a [Slide.create_theme_effective](https://reference.aspose.com/slides/python-net/aspose.slides/slide/create_theme_effective/) metódussal szerezheti meg azon objektumon, amelyiknek a sablonja a vizsgált szövegre vonatkozik. Általános diaszöveghez használja a `slide.create_theme_effective` metódust, így a kontextus tartalmazza a dia örökölt sablonját és a helyi felülírásokat. Elrendezés vagy master ellenőrzésekor használja annak saját hatékony sablonját. Ne feltételezze, hogy az első master sablonja minden diára vonatkozik.
+Szerezze be a hatékony sablont a [Slide.create_theme_effective](https://reference.aspose.com/slides/python-net/aspose.slides/slide/create_theme_effective/) metódus segítségével azon objektumra, amelynek a sablonja a vizsgált szövegre vonatkozik. Általános dia‑szöveg esetén használja a `slide.create_theme_effective`‑et, így a kontextus magában foglalja a dia örökölt sablonját és a helyi felülírásokat. Elrendezés vagy master vizsgálatakor használja a saját hatékony sablonját. Ne tételezze, hogy az első master sablonja minden diára érvényes.
 
-Az alábbi példa egy szövegrészt hoz létre, amely explicit módon a kisebb Latin betűtípust hivatkozza. Egy diabetűtípus-sémát inicializál a [OverrideTheme.init_font_scheme_from_inherited](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_font_scheme_from_inherited/) metódussal, és a fő és kisebb Latin családokat `Arial`‑ra és `Calibri`‑ra állítja, így az eredmény reprodukálható bemeneti fájl nélkül.
+Az alábbi példa egy szövegrészt hoz létre, amely kifejezetten a kisebb Latin betűtípust hivatkozza. Egy diára vonatkozó betűtípus‑sémát inicializál a [OverrideTheme.init_font_scheme_from_inherited](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_font_scheme_from_inherited/) segítségével, és a fő és kisebb Latin családokat `Arial`‑ra és `Calibri`‑ra állítja, így az eredmény reprodukálható bemeneti fájl nélkül:
 
 ```python
 import aspose.slides as slides
@@ -231,26 +276,26 @@ with slides.Presentation() as presentation:
     print(f"{explicit_font.font_name} -> {explicit_font.get_font_name(effective_theme)}")
 ```
 
-A kimenet `+mn-lt -> Calibri`, majd `Verdana -> Verdana`. A tárolt hivatkozás változatlan marad, míg az explicit családnév változatlanul visszatér. Ha a rész `+mj-lt`‑t használna, ebben a sablonban `Arial`‑ra oldódna fel.
+A kimenet `+mn‑lt -> Calibri`, majd `Verdana -> Verdana`. A tárolt referencia változatlan marad, míg a kifejezett családnév változatlanul visszaadódik. Ha a rész `+mj‑lt`‑t használt volna, akkor ebben a sablonban az `Arial` értékre lenne feloldva.
 
-A sablonhivatkozás feloldása meghatározza a sablon által megadott betűcsaládot. Nem ellenőrzi a betűtípus elérhetőségét vagy a renderelés során végrehajtott betűcserét vagy glif helyettesítést. Erről olvashat a [Font Selection Sequence](/slides/hu/python-net/font-selection-sequence/) és a [Font Substitution](/slides/hu/python-net/font-substitution/) oldalakon.
+A sablon‑referencia feloldása meghatározza a sablon által meghatározott betűcsaládot. Nem ellenőrzi a betűtípus‑elérhetőséget, és nem határozza meg a végső betűtípus‑fájlt, amely a helyettesítés vagy a glif‑fallback után használatos a megjelenítés során. Lásd a [Font Selection Sequence](/slides/hu/python-net/font-selection-sequence/) és a [Font Substitution](/slides/hu/python-net/font-substitution/) oldalakat az ezekhez tartozó lépésekért.
 
 ## **Sablon másolása vagy alkalmazása**
 
-Az alábbi munkafolyamatok különböző sablon‑kapcsolt problémákat oldanak meg.
+Az alábbi munkafolyamatok különböző sablon‑kapcsolódó problémákat oldanak meg.
 
 ### **Külső sablon alkalmazása egy mesterhez tartozó diákra**
 
-Használja a [MasterSlide.apply_external_theme_to_depending_slides](https://reference.aspose.com/slides/python-net/aspose.slides/masterslide/apply_external_theme_to_depending_slides/) metódust, ha van egy PowerPoint sablonfájlja (`.thmx`), és minden, egy adott masterhez tartozó diát újra szeretne stilizálni. Válassza ki a mastert a [Presentation.masters](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/masters/) gyűjteményből ([MasterSlideCollection](https://reference.aspose.com/slides/python-net/aspose.slides/masterslidecollection/)), és adja át a sablonfájl elérési útját a metódusnak.
+Használja a [MasterSlide.apply_external_theme_to_depending_slides](https://reference.aspose.com/slides/python-net/aspose.slides/masterslide/apply_external_theme_to_depending_slides/) metódust, ha rendelkezik egy PowerPoint sablonfájllal (`.thmx`), és minden olyan diát újraszeretne formázni, amely egy adott master‑hez tartozik. Válassza ki a master‑t a [Presentation.masters](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/masters/) gyűjteményből ([MasterSlideCollection](https://reference.aspose.com/slides/python-net/aspose.slides/masterslidecollection/)), és adja át a sablonfájl elérési útját a metódusnak.
 
 A metódus a következő műveleteket hajtja végre:
 
-1. Létrehoz egy új masterdiát a kiválasztott master alapján.
-2. Alkalmazza a külső sablont az új masterre.
-3. Az új mastert hozzárendeli minden diához, amely korábban a kiválasztott masterhez tartozott.
-4. Visszaadja a frissen létrehozott [MasterSlide](https://reference.aspose.com/slides/python-net/aspose.slides/masterslide/)-t.
+1. Létrehoz egy új master‑diát a kiválasztott master alapján.
+1. Alkalmazza a külső sablont az új masterre.
+1. Hozzárendeli az új master‑t azokhoz a diákhoz, amelyek korábban a kiválasztott master‑hez tartoztak.
+1. Visszaadja az újonnan létrehozott [MasterSlide](https://reference.aspose.com/slides/python-net/aspose.slides/masterslide/) objektumot.
 
-Az alábbi példa egy külső sablont alkalmaz az első masterhez tartozó diákra, majd elmenti a prezentációt:
+Az alábbi példa külső sablont alkalmaz az első master‑hez tartozó diákra, majd elmenti a prezentációt:
 
 ```python
 import aspose.slides as slides
@@ -264,19 +309,19 @@ with slides.Presentation("presentation.pptx") as presentation:
     presentation.save("presentation-with-external-theme.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Egy érvénytelen, sérült vagy nem támogatott sablon [PptxException](https://reference.aspose.com/slides/python-net/aspose.slides/pptxexception/) vagy valamelyik formátum‑szerű alosztályát válthatja ki. Ellenőrizze a felhasználók által megadott útvonalakat, kezelje a fájlrendszer‑hozzáférési hibákat, és csak a sablon sikeres alkalmazása után mentse a prezentációt.
+Érvénytelen, sérült vagy nem támogatott sablon [PptxException](https://reference.aspose.com/slides/python-net/aspose.slides/pptxexception/) vagy annak formátum‑specifikus alosztályát eredményezheti. Ellenőrizze a felhasználók által megadott útvonalakat, kezelje a fájlrendszer‑hozzáférési hibákat, és csak a sablon sikeres alkalmazása után mentse el a prezentációt.
 
-Csak a kiválasztott masterhez tartozó diákok kerülnek átállításra. Más masterhez tartozó diákok megtartják meglévő masterüket és sablonjaikat. A sablonra érzékeny színek, betűtípusok, kitöltések, vonalak, háttér‑ és effektek a külső sablonra kerülnek feloldásra. A közvetlenül hozzárendelt színek, betűtípusok, kitöltések és egyéb explicit formázások változatlanok maradhatnak. Az elrendezés‑ és dia‑szintű felülírások is felülbírálhatják az új master‑öröklődött értékeket.
+Csak azok a diák kerülnek újbóli hozzárendelésre, amelyek a kiválasztott master‑hez tartoztak. Más master‑hez tartozó diákok megtartják meglévő master‑jeiket és sablonjaikat. A sablon‑érzékeny színek, betűtípusok, kitöltések, vonalak, háttér és effektusok a külső sablonhoz lesznek feloldva. A közvetlenül hozzárendelt színek, betűtípusok, kitöltések és egyéb explicit formázások változatlanok maradhatnak. Az elrendezés‑ és diaszintű felülírások is felülbírálhatják az új master‑től örökölt értékeket.
 
-A sablon hivatkozhat olyan betűtípusokra, amelyek nincsenek telepítve a futásidő‑környezetben. A következetes megjelenítés és export érdekében telepítse a szükséges betűtípusokat, biztosítsa őket a [custom font sources](/slides/hu/python-net/custom-font/) segítségével, vagy konfigurálja a [font substitution](/slides/hu/python-net/font-substitution/) beállítást.
+A sablon hivatkozhat olyan betűtípusokra, amelyek nincsenek jelen a futtatási környezetben. A következetes megjelenítéshez és exportáláshoz telepítse a szükséges betűtípusokat, biztosítsa őket a [custom font sources](/slides/hu/python-net/custom-font/) útján, vagy konfigurálja a [font substitution](/slides/hu/python-net/font-substitution/) beállításait.
 
-Ez egy közvetlen master‑szintű munkafolyamat: a metódus egy `.thmx` fájl elérési útját várja, és nem igényel manuális diaszintű vagy elrendezés‑szintű sablonfelülírások létrehozását.
+Ez egy közvetlen master‑szintű munkafolyamat: a metódus egy `.thmx` fájl elérési útját várja, és nem igényel manuális diaszintű vagy elrendezés‑szintű sablon‑felülírások létrehozását.
 
-### **Különböző külső sablonok alkalmazása több‑masteres prezentációban**
+### **Különböző külső sablonok alkalmazása egy több‑masteres prezentációban**
 
-Ha a releváns master előre nem ismert, szerezze be azt egy reprezentatív dia segítségével a [Slide.layout_slide](https://reference.aspose.com/slides/python-net/aspose.slides/slide/layout_slide/) és a [LayoutSlide.master_slide](https://reference.aspose.com/slides/python-net/aspose.slides/layoutslide/master_slide/) metódusokkal. Tárolja el az eredeti master hivatkozásokat a sablonok alkalmazása előtt, mivel minden hívás egy új mastert hoz létre a prezentációban.
+Ha a releváns master előre nem ismert, szerezze be azt egy reprezentatív diáról a [Slide.layout_slide](https://reference.aspose.com/slides/python-net/aspose.slides/slide/layout_slide/) és a [LayoutSlide.master_slide](https://reference.aspose.com/slides/python-net/aspose.slides/layoutslide/master_slide/) segítségével. A témák alkalmazása előtt tárolja el az eredeti master‑referenciákat, mivel minden hívás egy újabb master‑t hoz létre a prezentációban.
 
-Az alábbi példa két szekcióból származó diák mastereinek meghatározásával külön külső sablont alkalmaz az egyes csoportokra:
+Az alábbi példa két szakaszból származó diákat használ a master‑ek megtalálásához, és különböző külső sablonokat alkalmaz az egyes csoportokra:
 
 ```python
 import aspose.slides as slides
@@ -300,11 +345,11 @@ with slides.Presentation("multi-master-presentation.pptx") as presentation:
             presentation.save("multi-master-with-external-themes.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Az első hívás csak a `first_group_master`‑hez tartozó diákokra hat, a második hívás csak a `second_group_master`‑hez tartozó diákokra. Más masterhez tartozó diákok nem kapnak új stílust.
+Az első hívás csak a `first_group_master`‑hez tartozó diákokra hat, a második hívás csak a `second_group_master`‑hez tartozó diákokra. A többi master‑hez tartozó diákok nincsenek újraszerkesztve.
 
-### **Forrás sablon megőrzése diák áthelyezésekor**
+### **Forrás‑sablon megőrzése diák áthelyezésekor**
 
-Ha egy diát egy másik prezentációba kíván áthelyezni, miközben meg akarja őrizni az eredeti megjelenését, klónozza a forrás mastert a célprezentációba a [MasterSlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/masterslidecollection/add_clone/) segítségével, majd klónozza a diát a [SlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/slidecollection/add_clone/) és a klónozott master használatával. Így a master, annak elrendezései és a kapcsolódó sablon együtt kerül átvitelre.
+Ha egy diát egy másik prezentációba szeretne áthelyezni, miközben megőrzi az eredeti kinézetét, klónozza a forrás‑master‑t a cél‑prezentációba a [MasterSlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/masterslidecollection/add_clone/) segítségével, majd klónozza a diát a [SlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/slidecollection/add_clone/) és a klónozott master segítségével. Ezzel együtt kerül át a master, az elrendezései és a hozzájuk tartozó sablon is.
 
 ```python
 import aspose.slides as slides
@@ -320,11 +365,11 @@ with slides.Presentation("source-theme.pptx") as source:
         target.save("theme-preserved.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Ez az ajánlott munkafolyamat, ha a forrásdia megjelenésének azonosnak kell maradnia a célhelyen. A tartalom egyszerű klónozása egy nem kapcsolódó cél‑masterre megváltoztathatja a sablon‑vezérelt színeket, betűtípusokat, háttereket és effekteket.
+Ez a preferált munkafolyamat, ha a forrás‑dia megjelenésének azonosnak kell lennie a cél‑dianál. A tartalom egyszerű klónozása egy nem kapcsolódó cél‑masterre megváltoztathatja a sablon‑alapú színeket, betűtípusokat, háttereket és effektusokat.
 
-### **Sablon értékek alkalmazása egy meglévő diára**
+### **Témaértékek alkalmazása egy meglévő diára**
 
-Ha a céldia a saját masterén és elrendezésén marad, inicializáljon egy diaszintű felülírást a forrás sablonból. A [OverrideTheme.init_color_scheme_from](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_color_scheme_from/), a [OverrideTheme.init_font_scheme_from](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_font_scheme_from/) és a [OverrideTheme.init_format_scheme_from](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_format_scheme_from/) metódusok a három fő sablonkomponenst másolják a felülírásba.
+Ha a cél‑diának meg kell maradnia a jelenlegi master‑én és elrendezésén, inicializáljon egy diaszintű felülírást a forrás‑sablon alapján. A [OverrideTheme.init_color_scheme_from](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_color_scheme_from/), a [OverrideTheme.init_font_scheme_from](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_font_scheme_from/) és a [OverrideTheme.init_format_scheme_from](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_format_scheme_from/) metódusok a három fő sablon‑komponenst másolják a felülírásba.
 
 ```python
 import aspose.slides as slides
@@ -341,11 +386,11 @@ with slides.Presentation("source-theme.pptx") as source:
         target.save("theme-applied-to-slide.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Ez megváltoztatja az adott dia által használt sablont anélkül, hogy más diák örökölt sablonját módosítaná. A helyi felülírás eltávolításához, és az örökölt értékek visszaállításához hívja a [OverrideTheme.clear](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/clear/) metódust.
+Ez megváltoztatja az adott dia által használt sablont anélkül, hogy a többi dia örökölt sablonját módosítaná. A helyi felülírás eltávolításához és az örökölt értékek visszaállításához hívja a [OverrideTheme.clear](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/clear/) metódust.
 
 ### **Sablon felülírás alkalmazása egy elrendezésre**
 
-Az elrendezés‑szintű felülírás azokat a diákot érinti, amelyek az adott elrendezést használják, kivéve, ha egy konkrét dia saját felülírást tartalmaz. Ugyanezeket az inicializálási metódusokat a layout [LayoutSlideThemeManager](https://reference.aspose.com/slides/python-net/aspose.slides.theme/layoutslidethememanager/) segítségével is használhatja:
+Az elrendezés‑szintű felülírás az arra épülő diákra vonatkozik, hacsak egy adott dia nem rendelkezik saját felülírással. Ugyanezeket az inicializáló metódusokat használhatja az elrendezés [LayoutSlideThemeManager](https://reference.aspose.com/slides/python-net/aspose.slides.theme/layoutslidethememanager/) segítségével:
 
 ```python
 import aspose.slides as slides
@@ -362,17 +407,17 @@ with slides.Presentation("source-theme.pptx") as source:
         target.save("theme-applied-to-layout.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Használjon master‑ vagy prezentáció‑szintű sablont, ha sok elrendezésnek és diának közös alap‑designra van szüksége; alkalmazzon elrendezésfelülírást, ha egy elrendezéscsoportnak eltérő stílusra van szüksége; és csak diafelülírást használjon valódi kivételek esetén. A túl sok diaszintű felülírás megnehezíti a későbbi globális sablonváltozások előrejelzését.
+Használjon master‑ vagy prezentáció‑szintű sablont, ha sok elrendezés és dia ugyanazt az alapdizájnt kell, hogy használja; használjon elrendezés‑felülírást, ha egy elrendezéscsaládnak más stílusra van szüksége; és csak a diáknál alkalmazzon felülírást, ha valódi kivételről van szó. A túlzott diaszintű felülírások megnehezítik a későbbi globális sablon‑változások előrejelzését.
 
-## **Sablon háttérstílusok frissítése**
+## **Sablon háttér‑stílusok frissítése**
 
-A sablon háttér‑kitöltései a [FormatScheme.background_fill_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/background_fill_styles/) gyűjteményben tárolódnak. A PowerPoint a felhasználói felületen több háttér‑választási lehetőséget mutathat, mint a ténylegesen tárolt kitöltés‑definíciók száma, mivel a felület a sablon‑kitöltéseket sablon‑színekkel és egyéb stílus‑hivatkozásokkal kombinálhatja.
+A sablon háttér‑kitöltései a [FormatScheme.background_fill_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/background_fill_styles/) gyűjteményben vannak tárolva. A PowerPoint a felhasználói felületén több háttér‑választási lehetőséget jeleníthet meg, mint amennyi kitöltés‑definíció fizikailag tárolva van ebben a gyűjteményben, mivel a felület kombinálhatja a sablon‑kitöltéseket a sablon‑színekkel és egyéb stílus‑referenciákkal.
 
-![PowerPoint háttérstílus galéria egy prezentációs sablonhoz](presentation-design_8.png)
+![PowerPoint background style gallery for a presentation theme](presentation-design_8.png)
 
-Mielőtt háttérstílust használna, ellenőrizze a tárolt gyűjteményt és az aktuális [Background.style_index](https://reference.aspose.com/slides/python-net/aspose.slides/background/style_index/) értéket. A `style_index` `0`‑t használ, ha nincs sablon‑kitöltés; pozitív értékek a sablon‑háttér‑stílus‑hivatkozásokat jelentik. Ez eltér a Python‑gyűjtemények közvetlen indexelésétől, ahol a `[0]` az első elemet jelenti. Ne feltételezze, hogy minden prezentáció ugyanannyi háttér‑kitöltés‑stílussal rendelkezik.
+Mielőtt háttér‑stílust alkalmazna, vizsgálja meg a tárolt gyűjteményt és az aktuális [Background.style_index](https://reference.aspose.com/slides/python-net/aspose.slides/background/style_index/) értéket. A `style_index` a `0`‑t használja a sablon‑kitöltés hiányára; a pozitív értékek a sablon háttér‑stílus‑referenciákat jelölik. Ez eltér a Python‑gyűjtemények közvetlen indexelésétől, ahol a `[0]` az első tárolt elemet jelenti. Ne feltételezze, hogy minden prezentáció ugyanannyi háttér‑kitöltés‑stílussal rendelkezik.
 
-Az alábbi példa bejelenti a rendelkezésre álló háttér‑kitöltések számát, egy sablon‑háttér‑hivatkozást rendel az első masterhez, és elmenti a prezentációt:
+Az alábbi példa jelenti a rendelkezésre álló háttér‑kitöltések számát, egy sablon‑hivatkozást rendel az első master‑hez, majd elmenti a prezentációt:
 
 ```python
 import aspose.slides as slides
@@ -392,25 +437,25 @@ with slides.Presentation("input.pptx") as presentation:
     presentation.save("theme-background.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-A látható eredmény a master‑sablon által hivatkozott sablonbejegyzéstől, valamint az elrendezés‑ vagy diaszintű háttér‑felülírásoktól függ. Ha egy dia saját háttérrel rendelkezik, csak a master‑háttér módosítása nem feltétlenül változtatja meg azt a diát. Használja a [Background.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/background/get_effective/) metódust, ha a végleges háttérre van szüksége az öröklődés után.
+A látható eredmény a master‑ által hivatkozott sablon‑bejegyzéstől, valamint az elrendezés‑ vagy diaszintű háttér‑felülírásoktól függ. Ha egy dia saját háttérrel rendelkezik, a master‑ háttér módosítása nem feltétlenül változtatja meg azt a diát. Használja a [Background.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/background/get_effective/) metódust, ha a végső háttérre van szüksége az öröklődés után.
 
 {{% alert color="warning" title="Warning" %}}
-Ne kezelje a `style_index`‑et nulláral kezdődő gyűjteményindexként. Kerülje továbbá egy fájlból származó stílus számának kódba írását, és feltételezést, hogy ugyanazzal a megjelenéssel rendelkezik egy másik fájlban; a sablon‑stílusdefiníciók prezentációnként eltérőek.
+Ne kezelje a `style_index`‑et nullával kezdődő gyűjtemény‑indexként. Kerülje a stílus‑számok kemény kódolását egy fájlból, és azt feltételezve, hogy ugyanazt a megjelenést adja egy másik fájlban; a sablon‑stílus‑definíciók prezentációnként eltérőek.
 {{% /alert %}}
 
 {{% alert color="info" title="Tip" %}}
-A közvetlen háttérformázás és háttér‑öröklődés részletei a [Presentation Background](/slides/hu/python-net/presentation-background/) oldalon találhatók.
+Közvetlen háttér‑formázáshoz és háttér‑öröklődéshez lásd a [Presentation Background](/slides/hu/python-net/presentation-background/) oldalt.
 {{% /alert %}}
 
 ## **Sablon effektusok frissítése**
 
-A sablon formátum‑sémája különálló [FormatScheme.fill_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/fill_styles/), [FormatScheme.line_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/line_styles/) és [FormatScheme.effect_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/effect_styles/) gyűjteményeket tartalmaz. A tipikus Office‑sablonok gyakran három fő stílusbejegyzést tartalmaznak, amelyek vizuálisan a finom, közepes és intenzív formázásnak felelnek meg, de a kódnak minden gyűjteményt ellenőriznie kell, ahelyett, hogy egy rögzített számot feltételezne.
+A sablon formátum‑sémája külön [FormatScheme.fill_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/fill_styles/), [FormatScheme.line_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/line_styles/) és [FormatScheme.effect_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/effect_styles/) gyűjteményeket tartalmaz. A tipikus Office‑sablonok gyakran három fő stílus‑bejegyzést tartalmaznak, amelyek vizuálisan a finom, közepes és intenzív formázásnak felelnek meg, de a kódnak minden gyűjteményt vizsgálnia kell, ahelyett, hogy fix számot feltételezne.
 
-![Finom, közepes és intenzív sablon‑effektek ugyanazon alakzaton](presentation-design_10.png)
+![Subtle, moderate, and intense theme effects applied to the same shape](presentation-design_10.png)
 
-Python‑ban a gyűjteményindexek nullával kezdődnek: a `[0]` az első tárolt stílus, a `[2]` a harmadik. Az alakzat‑stílus‑hivatkozási indexek külön fogalom, amely a [ShapeStyle](https://reference.aspose.com/slides/python-net/aspose.slides/shapestyle/)‑ben jelenik meg. Egy sablon‑stílus módosítása olyan alakzatokat érint, amelyek arra a sablon‑stílusra hivatkoznak; a közvetlen formázású alakzatok változatlanok maradhatnak.
+Python‑ban ezeknek a gyűjteményeknek az indexelése nullával indul: `[0]` az első tárolt stílus, `[2]` a harmadik. Egy alakzat stílus‑referencia‑indexei külön fogalom, amelyet a [ShapeStyle](https://reference.aspose.com/slides/python-net/aspose.slides/shapestyle/) tesz közzé. Egy sablon‑stílus módosítása a arra hivatkozó alakzatokat érinti; a közvetlen formázással rendelkező alakzatok változatlanok maradhatnak.
 
-Az alábbi példa ellenőrzi, hogy a szükséges stílusbejegyzések léteznek-e, megváltoztatja az első vonal‑stílust, a harmadik kitöltés‑stílust, engedélyezi egy külső árnyékot a harmadik effektus‑stílusban, és elmenti az eredményt:
+Az alábbi példa ellenőrzi, hogy a szükséges stílus‑bejegyzések léteznek-e, megváltoztatja az első vonal‑stílust, a harmadik kitöltés‑stílust, engedélyezi a külső árnyékot a harmadik effektus‑stílusban, és elmenti az eredményt:
 
 ```python
 import aspose.pydrawing as draw
@@ -431,15 +476,15 @@ with slides.Presentation("Subtle_Moderate_Intense.pptx") as presentation:
     presentation.save("theme-effects.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-A megfelelő slotokra hivatkozó alakzatok esetén az első sablon‑vonal‑stílus piros lesz, a harmadik sablon‑kitöltés‑stílus szilárd erdei zöld, a harmadik effektus‑stílus pedig külső árnyékot kap 10 pont távolsággal. A pontos vizuális eredmény továbbra is attól függ, hogy mely slotra hivatkozik az adott alakzat, és hogy a közvetlen formázás felülírja-e a sablont.
+Az ezekre a helyekre hivatkozó alakzatok esetén az első sablon‑vonal‑stílus pirosra, a harmadik sablon‑kitöltés‑stílus szilárd erdei zöldre, a harmadik effektus‑stílus pedig egy 10 pont távolságú külső árnyékra vált. A pontos vizuális eredmény továbbra is attól függ, hogy mely stílus‑helyekre hivatkozik az egyes alakzat, és hogy a közvetlen formázás felülírja-e a sablont.
 
-![Sablon‑effektus‑stílusok módosítása után: vonal, kitöltés és árnyék beállítások](presentation-design_11.png)
+![Theme effect styles after changing line, fill, and shadow settings](presentation-design_11.png)
 
-## **Kitöltés‑ és vonal‑stílusok kiválasztása egy alakzatra**
+## **Alakzat számára a sablon kitöltés‑ és vonal‑stílusainak kiválasztása**
 
-Egy alakzat a [ShapeStyle.fill_style_index](https://reference.aspose.com/slides/python-net/aspose.slides/shapestyle/fill_style_index/) és a [ShapeStyle.line_style_index](https://reference.aspose.com/slides/python-net/aspose.slides/shapestyle/line_style_index/) tulajdonságok segítségével függetlenül választhatja ki a kitöltést és a körvonalat. Mindkét tulajdonságnál az `1` index a sablon megfelelő gyűjteményének első elemét (`fill_styles[0]` vagy `line_styles[0]`) jelöli, a `2` index a második elemet.
+Egy alakzat önállóan választhatja ki a kitöltését és körvonalát a [ShapeStyle.fill_style_index](https://reference.aspose.com/slides/python-net/aspose.slides/shapestyle/fill_style_index/) és a [ShapeStyle.line_style_index](https://reference.aspose.com/slides/python-net/aspose.slides/shapestyle/line_style_index/) segítségével. Mindkét tulajdonságnál az `1` index az adott sablongyűjtemény első bejegyzését (`fill_styles[0]` vagy `line_styles[0]`) választja, a `2` index a második bejegyzést.
 
-Az alábbi példa két kitöltést (arany és égkék) és két körvonalat (sötétkék 6 pt‑ben és sötétvörös 12 pt‑ben) definiál egy új prezentáció alapértelmezett sablonjában. A diát három szakaszban menti, hogy PowerPoint‑ban össze tudja hasonlítani az eredményeket.
+Az alábbi példa két kitöltést (arany és égkék) és két körvonalat (sötétkék 6 pt és sötétvörös 12 pt) definiál az új prezentáció alapértelmezett sablonjában. Három állapotban menti a diát, hogy összehasonlíthassa az eredményeket a PowerPointban:
 
 ```python
 import aspose.slides as slides
@@ -481,21 +526,21 @@ with slides.Presentation() as presentation:
 
 | Kezdeti stílusok | Jobb körvonal módosítása | Első sablon‑kitöltés szerkesztése |
 |:---:|:---:|:---:|
-| ![Arany és égkék téglalapok, melyekhez vékony sötétkék körvonal tartozik](theme-style-initial.png) | ![Az égkék téglalap most vastag sötétvörös körvonallal rendelkezik](theme-style-line-changed.png) | ![A bal téglalap most zöld, a körvonalak változatlanok](theme-style-fill-changed.png) |
+| ![Gold and sky‑blue rectangles with matching thin dark blue outlines](theme-style-initial.png) | ![The sky‑blue rectangle now has a thick dark red outline](theme-style-line-changed.png) | ![The left rectangle is now green and both outlines are unchanged](theme-style-fill-changed.png) |
 
-Egy másik vonal‑stílus kiválasztása csak a jobb téglalap körvonalát változtatja. Az első sablon‑kitöltés szerkesztése minden, azt használó alakzatot frissít. Itt csak a bal téglalap válik zöldre.
+Másik vonal‑stílus kiválasztása csak a jobb téglalap körvonalát változtatja meg. Az első sablon‑kitöltés szerkesztése minden, azt használó alakzatot frissít. Itt csak a bal téglalap lesz zöld.
 
-Egy meglévő alakzatnál egy helyi kitöltő‑szín, vonal‑szín vagy vonal‑szélesség felülírhatja a sablon‑stílus azon részét. Ha egy stílus‑index módosítása nem hoz látható változást, ellenőrizze az alakzat [direct formatting](/slides/hu/python-net/shape-formatting/) beállításait.
+Egy meglévő alakzaton egy helyi kitöltő‑szín, vonalszín vagy vonalvastagság felülírhatja a sablon‑stílusnak ezt a részét. Ha egy stílus‑index módosítása nincs hatással, ellenőrizze az alakzat [direct formatting](/slides/hu/python-net/shape-formatting/) beállításait.
 
 ## **Annak meghatározása, hogy egy hatékony szilárd kitöltés sablon‑színt használ‑e**
 
-Egy kitöltés tárolható közvetlenül egy objektumon vagy öröklődhet egy bekezdésből, elrendezésből, masterből, sablon‑stílusból vagy más formázási szintből. Hívja meg a [FillFormat.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/fillformat/get_effective/) metódust, hogy az öröklődési hierarchiát egy változtathatatlan [IFillFormatEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/) objektummá alakítsa. Először ellenőrizze a [IFillFormatEffectiveData.fill_type](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/fill_type/) értékét. Csak akkor olvassa a szilárd‑kitöltés tulajdonságait, ha az `FillType.SOLID`.
+Egy kitöltés tárolható közvetlenül egy objektumon vagy öröklődhet bekezdésből, elrendezésből, master‑ból, sablon‑stílusból vagy egy másik formázási szintből. Hívja a [FillFormat.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/fillformat/get_effective/) metódust, hogy ezt a hierarchiát átalakítsa változtathatatlan [IFillFormatEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/) objektummá. Először ellenőrizze a [IFillFormatEffectiveData.fill_type](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/fill_type/) értékét. Csak akkor olvassa a szilárd‑kitöltés tulajdonságait, ha az `FillType.SOLID`.
 
-Szilárd kitöltés esetén a [IFillFormatEffectiveData.solid_fill_color](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/solid_fill_color/) visszaadja a végső RGB‑értéket, miután az öröklődés, a sablon‑keresés és a színtranszformációk alkalmazásra kerültek. A [IFillFormatEffectiveData.solid_fill_scheme_color](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/solid_fill_scheme_color/) visszaadja a megfelelő logikai [SchemeColor](https://reference.aspose.com/slides/python-net/aspose.slides/schemecolor/) slotot, például `TEXT1` vagy `ACCENT6`. A `SchemeColor.NOT_DEFINED` érték azt jelenti, hogy a hatékony szilárd kitöltés nem egy sémaszínből származik. Egy olyan munkafolyamatban, ahol a kitöltések csak sablon‑színek vagy közvetlen RGB‑színek, ez az érték egy közvetlen RGB‑kitöltést azonosít.
+Szilárd kitöltés esetén a [IFillFormatEffectiveData.solid_fill_color](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/solid_fill_color/) adja vissza a végleges renderelt RGB‑értéket az öröklődés, a sablonkeresés és a színátalakítások alkalmazása után. A [IFillFormatEffectiveData.solid_fill_scheme_color](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/solid_fill_scheme_color/) a megfelelő logikai [SchemeColor](https://reference.aspose.com/slides/python-net/aspose.slides/schemecolor/) slotot adja vissza, például `TEXT1` vagy `ACCENT6`. A `SchemeColor.NOT_DEFINED` érték azt jelenti, hogy a hatékony szilárd kitöltés nem egy séma‑szín alapján jött létre. Olyan munkafolyamatban, ahol a kitöltések vagy sablon‑színek vagy közvetlen RGB‑színek, ez az érték azonosítja a közvetlen RGB‑kitöltést.
 
-Ne csak a helyi [ColorFormat.scheme_color](https://reference.aspose.com/slides/python-net/aspose.slides/colorformat/scheme_color/) értéket használja a kitöltés osztályozásához. Például egy szövegrésznek nincs helyi sémaszíne, így a helyi értéke `NOT_DEFINED`, miközben a hatékony kitöltés örökölt sablon‑színt kap, és `TEXT1` vagy `ACCENT6`‑ra oldódik. Ezzel szemben a `solid_fill_scheme_color` megmutatja, mely logikai sablon‑hely hozta létre a hatékony színt, de nem mondja meg, hogy ez a hely a objektumból, bekezdésből, elrendezésből, masterből vagy más szintből származik.
+Ne csak a helyi [ColorFormat.scheme_color](https://reference.aspose.com/slides/python-net/aspose.slides/colorformat/scheme_color/) értéket használja a kitöltés osztályozásához. Például egy szövegrésznek lehet, hogy nincs helyi séma‑színe, így a helyi értéke `NOT_DEFINED`, míg a hatékony kitöltése egy sablon‑színt örököl és `TEXT1` vagy `ACCENT6`‑ra oldódik. Ezzel szemben a `solid_fill_scheme_color` megmondja, mely logikai sablon‑slot hozta létre a hatékony színt, de nem mondja meg, hogy ez a slot az objektum, bekezdés, elrendezés, master vagy egy másik szintből származik‑e.
 
-Az alábbi példa betölti egy prezentációt, auditálja a forma‑ és szövegrész‑kitöltéseket, kiírja minden végső RGB‑értéket és a hozzájuk tartozó sémaszínt, és megjelöli azokat a szilárd kitöltéseket, amelyek nem követik a sablon‑szín változását:
+Az alábbi példa betölti egy prezentációt, auditálja a forma‑ és szövegrész‑kitöltéseket, kiírja minden végleges RGB‑értéket és a hozzá tartozó séma‑színt, és megjelöli azokat a szilárd kitöltéseket, amelyek nem követik a sablon‑szín‑változásokat:
 
 ```python
 import aspose.slides as slides
@@ -534,15 +579,15 @@ with slides.Presentation("input.pptx") as presentation:
                         audit_fill(portion_name, portion.portion_format.fill_format)
 ```
 
-A `NOT_DEFINED` ág egy auditlistát ad a szilárd kitöltésekről, amelyek nem reagálnak a sablon‑színhelyek változására. Ezeket az objektumokat vizsgálja meg, ha a prezentációnak egy új márka‑palettát kell követnie. A jelentett RGB‑érték továbbra is az aktuális megjelenést mutatja, míg a sémabeli érték magyarázza, hogy a megjelenés kapcsolódik‑e a sablonhoz.
+A `NOT_DEFINED` ág egy auditlistát nyújt a szilárd kitöltésekről, amelyek nem reagálnak a sablon‑szín‑helyek változásaira. Ezeket az objektumokat vizsgálja meg, amikor egy prezentációnak új márkaarculat‑palettát kell követnie. A jelentett RGB‑érték még mindig a jelenlegi megjelenést mutatja, míg a séma‑érték magyarázza, hogy ez a megjelenés kapcsolódik‑e a sablonhoz.
 
-A hatékony‑formátum objektumok egy pillanatfelvétel. A prezentáció sablonjának, egy sablon‑felülírásnak vagy bármely örökölt formázásnak a módosítása után hívja újra a `get_effective`‑et, és olvassa ki az új `IFillFormatEffectiveData` objektumot a színek összehasonlítása vagy jelentése előtt.
+A hatékony‑formátum objektumok pillanatfelvételek. A prezentációs sablon, egy sablon‑felülírás vagy bármely örökölt formázás módosítása után hívja újra a `get_effective`‑et, és olvassa ki az új `IFillFormatEffectiveData` objektumot, mielőtt összehasonlítaná vagy jelentést készítene a színekről.
 
-## **Hatékony sablonértékek olvasása**
+## **Hatékony sablonértékek kiolvasása**
 
-A nyers sablonobjektumok megmutatják, mi van egy adott szinten definiálva. A hatékony értékek megmutatják, mit használ egy dia vagy forma az öröklődés és a helyi felülírások feloldása után. Diára a [BaseOverrideThemeManager.create_theme_effective](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/create_theme_effective/) metódust hívja. Háttérhez használja a [Background.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/background/get_effective/)‑t, kitöltéshez pedig a [FillFormat.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/fillformat/get_effective/)‑t.
+A nyers sablonobjektumok megmutatják, mi van definiálva egy adott szinten. A hatékony értékek megmutatják, hogy egy dia vagy alakzat valójában mit használ az öröklődés és a helyi felülírások feloldása után. Egy dia esetén hívja a [BaseOverrideThemeManager.create_theme_effective](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/create_theme_effective/) metódust. Háttér esetén használja a [Background.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/background/get_effective/)‑t, kitöltés esetén a [FillFormat.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/fillformat/get_effective/)‑t.
 
-Az alábbi példa beolvassa a hatékony sablont, a háttért és az első forma kitöltését egy diárról:
+Az alábbi példa beolvassa a hatékony sablont, a háttért és egy dia első alakzatának kitöltését:
 
 ```python
 import aspose.slides as slides
@@ -564,22 +609,22 @@ with slides.Presentation("input.pptx") as presentation:
             print(f"First shape effective fill color: {effective_fill.solid_fill_color}")
 ```
 
-Használja a hatékony adatokat megjelenítési diagnosztikához, validáláshoz és összehasonlításokhoz. Ha csak a [Presentation.master_theme](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/master_theme/) objektumot ellenőrizze, lemaradhat egy master, elrendezés, dia vagy forma felülírásáról, amely megváltoztatja a végső megjelenést.
+Használja a hatékony adatokat a megjelenítési diagnosztikához, érvényesítéshez és összehasonlításokhoz. Ha csak a [Presentation.master_theme](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/master_theme/)‑t vizsgálja, akkor kihagyhat egy master‑, elrendezés‑, dia‑ vagy alakzat‑felülírást, amely megváltoztatja a végső megjelenést.
 
 ## **GYIK**
 
-**Az külső sablon alkalmazása minden diára hat a prezentációban?**
+**Érint-e egy külső sablon alkalmazása minden diát a prezentációban?**
 
-Nem. A [MasterSlide.apply_external_theme_to_depending_slides](https://reference.aspose.com/slides/python-net/aspose.slides/masterslide/apply_external_theme_to_depending_slides/) csak azoknak a diáknak a masterét változtatja meg, amelyek az adott masterhez tartoznak. A más masterekhez tartozó diák megtartják meglévő sablonjaikat.
+Nem. A [MasterSlide.apply_external_theme_to_depending_slides](https://reference.aspose.com/slides/python-net/aspose.slides/masterslide/apply_external_theme_to_depending_slides/) csak azokat a diákat rendeli újra, amelyek a kiválasztott master‑hez tartoztak. A többi master‑t használó dia megtartja a meglévő sablonját.
 
-**Alkalmazhatok sablont egyetlen diára a master módosítása nélkül?**
+**Alkalmazhatok egy sablont egyetlen diára anélkül, hogy a master‑t változtatnám?**
 
-Igen. Használja a dia [SlideThemeManager](https://reference.aspose.com/slides/python-net/aspose.slides.theme/slidethememanager/)‑t, és inicializálja a felülírási sablont. A változtatás csak azon a dián marad lokálisan; a többi dia a meglévő sablonját örökli.
+Igen. Használja a dia [SlideThemeManager](https://reference.aspose.com/slides/python-net/aspose.slides.theme/slidethememanager/)‑ját, és inicializálja annak felülírás‑sablonját. A módosítás csak arra a diara marad helyi; a többi dia továbbra is a meglévő sablonjait örökli.
 
-**Mi a legbiztonságosabb módja egy sablon átvitelének egy prezentációból a másikba?**
+**Mi a legbiztonságosabb módja a sablon egyik prezentációról a másikra való átvitelének?**
 
-Diák áthelyezésekor és eredeti megjelenésük megőrzésekor klónozza a forrás‑mastert a célba, majd a diát a klónozott masterrel klónozza a [MasterSlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/masterslidecollection/add_clone/) és a [SlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/slidecollection/add_clone/) segítségével. Így a master, az elrendezések és a sablon együtt marad.
+Amikor egy diát áthelyez és meg akarja őrizni a forrás‑megjelenését, klónozza a forrás‑master‑t a célba, majd klónozza a diát azzal a master‑rel a [MasterSlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/masterslidecollection/add_clone/) és a [SlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/slidecollection/add_clone/) segítségével. Ez a master‑t, az elrendezéseket és a sablont együtt tartja.
 
 **Hogyan tekinthetem meg a hatékony értékeket az öröklődés és felülírások után?**
 
-Használja a [BaseOverrideThemeManager.create_theme_effective](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/create_theme_effective/)‑t egy dia vagy elrendezés sablonjához, valamint a megfelelő hatékony‑adat metódusokat a formátumobjektumokhoz, például a [Background.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/background/get_effective/) és a [FillFormat.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/fillformat/get_effective/). Ezek az API‑k a öröklődés és felülírások után feloldott értékeket adják vissza.
+Használja a [BaseOverrideThemeManager.create_theme_effective](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/create_theme_effective/)‑t egy dia vagy elrendezés sablonjához, valamint a megfelelő hatékony‑adat metódusokat a formátumobjektumokhoz, például a [Background.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/background/get_effective/) és a [FillFormat.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/fillformat/get_effective/)‑t. Ezek az API‑k a hierarchia feloldása és a felülírások alkalmazása után visszaadják a feloldott értékeket.

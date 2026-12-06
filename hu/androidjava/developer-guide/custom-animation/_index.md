@@ -1,11 +1,11 @@
 ---
-title: Egyedi animációs viselkedések létrehozása és módosítása Androidon
-linktitle: Egyedi animáció
+title: Egyéni animációs viselkedések létrehozása és módosítása Androidon
+linktitle: Egyéni animáció
 type: docs
 weight: 151
 url: /hu/androidjava/custom-animation/
 keywords:
-- egyedi animáció
+- egyéni animáció
 - animációs viselkedés
 - mozgási útvonal
 - PowerPoint
@@ -13,34 +13,34 @@ keywords:
 - Android
 - Java
 - Aspose.Slides
-description: "Egyedi animációs viselkedések és szerkeszthető mozgási útvonalak létrehozása, ellenőrzése és módosítása PowerPoint prezentációkban az Aspose.Slides for Android for Java segítségével."
+description: "Egyéni animációs viselkedések és szerkeszthető mozgási útvonalak létrehozása, ellenőrzése és módosítása PowerPoint prezentációkban az Aspose.Slides for Android Java használatával."
 ---
 ## **Áttekintés**
 
-Az egyedi animációs viselkedések lehetővé teszik egy animációs hatás egyedi műveleteinek vezérlését, például egy szín megváltoztatását, egy alakzat forgatását vagy egy szerkeszthető mozgási útvonal követését. Ez az útmutató bemutatja, hogyan hozhatók létre és kombinálhatók a viselkedések, hogyan állítható be az időzítésük, hogyan ellenőrizhetők és módosíthatók a meglévő animációk, valamint hogyan ellenőrizhető, hogy a tulajdonságaik megmaradnak a prezentáció mentése és újranyitása után.
+Az egyedi animációs viselkedések lehetővé teszik, hogy egy animációs hatáson belül egyedi műveleteket irányítsunk, például színváltást, alakzat forgatását, vagy egy szerkeszthető mozgásútvonal követését. Ez az útmutató bemutatja, hogyan hozhatunk létre és kombinálhatunk viselkedéseket, hogyan állíthatjuk be az időzítésüket, hogyan vizsgálhatjuk és módosíthatjuk a meglévő animációkat, valamint hogyan ellenőrizhetjük, hogy a tulajdonságaik megmaradnak a bemutató mentése és újranyitása után.
 
-Az előre definiált hatások és kattintásindítók tekinthetők a [Shape Animation](/slides/hu/androidjava/shape-animation/) cikkben.
+Előre definiált hatások és kattintási indítók tekintetében lásd a [Shape Animation](/slides/hu/androidjava/shape-animation/) oldalt.
 
-## **Ismerje meg az animációs modellt**
+## **Értsd meg az animációmodellt**
 
-Egy animáció a **Timeline → Sequence → Effect → Behaviors** módon van szervezve:
+Egy animáció a **Timeline → Sequence → Effect → Behaviors** struktúrában szerveződik:
 
-- A [getTimeline](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/ibaseslide/#getTimeline--) metódus visszaadja a dia idővonalát, amely tartalmazza a fő szekvenciát és az interaktív szekvenciákat.
-- Az [ISequence](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/isequence/) hatásokat tartalmaz, amelyek esetleg különböző alakzatokra irányulnak.
-- Az [IEffect](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/ieffect/) meghatározza a célalakzatot, előbeállítást, altípust és a hatás időzítését.
-- Az [IEffect.getBehaviors](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/ieffect/#getBehaviors--) által visszaadott gyűjtemény tartalmazza a hatást megvalósító műveleteket: színváltoztatás, mozgatás, forgatás, tulajdonság beállítása stb.
+- A [getTimeline](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibaseslide/#getTimeline--) metódus visszaadja a dia idővonalát, amely tartalmazza a fő szekvenciát és az interaktív szekvenciákat.
+- Egy [ISequence](https://reference.aspose.com/slides/androidjava/com.aspose.slides/isequence/) tartalmaz hatásokat, amelyek esetleg különböző alakzatokra céloznak.
+- Egy [IEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffect/) meghatározza a célalakzatot, az előre beállított sablont, az altípust és a hatás időzítését.
+- Az [IEffect.getBehaviors](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffect/#getBehaviors--) által visszaadott gyűjtemény tartalmazza azokat a műveleteket, amelyek megvalósítják a hatást: színváltás, mozgás, forgatás, tulajdonság beállítása stb.
 
-## **Egyéni viselkedések létrehozása**
+## **Egyedi viselkedések létrehozása**
 
-Hívja a [ISequence.addEffect](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/isequence/#addEffect-com.aspose.slides.IShape-int-int-int-) metódust egy hatás létrehozásához, és érje el a [getBehaviors](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/ieffect/#getBehaviors--) gyűjteményt. Egy előbeállítás automatikusan feltöltheti ezt a gyűjteményt. Tartsa meg a műveleteit, ha a presetet kibővíti, vagy használja a [clear](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/ibehaviorcollection/#clear--) metódust, ha szándékosan helyettesíti őket.
+Hívja a [ISequence.addEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/isequence/#addEffect-com.aspose.slides.IShape-int-int-int-) metódust egy hatás létrehozásához, és érje el a [getBehaviors](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffect/#getBehaviors--) gyűjteményt. Egy előre beállított sablon automatikusan feltöltheti ezt a gyűjteményt. Tartsa meg a műveleteket a sablon kibővítésekor, vagy használja a [clear](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorcollection/#clear--) metódust, ha szándékosan felül szeretné írni őket.
 
-[IBehaviorFactory](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/ibehaviorfactory/) nyolc viselkedéstípust hoz létre az alább illusztráltak szerint. A mozgás részletezve van a [Build a Motion Path](#build-a-motion-path) szakaszban. Minden kódrészlet tartalmazza az importokat; helyezze a végrehajtható utasításokat egy metódusba. A későbbi szerkesztési példák megadják, melyik kimeneti fájlt használják. Androidon cserélje le a mintafájlok neveit teljes útvonalakra egy alkalmazás számára elérhető könyvtárban, például az alkalmazás fájlok könyvtárában.
+[IBehaviorFactory](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorfactory/) nyolc viselkedéstípust hoz létre, az alább illusztráltak szerint. A mozgással kapcsolatos rész a [Build a Motion Path](#build-a-motion-path) cikkben található. Minden kódrészlet tartalmazza az importokat; a végrehajtható utasításokat helyezze egy metódusba. A későbbi szerkesztési példák megadják, melyik kimeneti fájlt használják. Androidon helyettesítse a mintafájlneveket a program által elérhető könyvtárban lévő teljes elérési úttal, például az alkalmazás fájlok könyvtárával.
 
 ### **Forgatás**
 
-Használja a [createRotationEffect](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/ibehaviorfactory/#createRotationEffect--) metódust forgatás létrehozásához. A [getBy](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/irotationeffect/#getBy--) fokban megadott relatív szöget jelöl; a [getFrom](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/irotationeffect/#getFrom--) és a [getTo](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/irotationeffect/#getTo--) a végpontokat határozza meg.
+Használja a [createRotationEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorfactory/#createRotationEffect--) metódust forgatás létrehozásához. A [getBy](https://reference.aspose.com/slides/androidjava/com.aspose.slides/irotationeffect/#getBy--) relatív szöget ad meg fokban; a [getFrom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/irotationeffect/#getFrom--) és a [getTo](https://reference.aspose.com/slides/androidjava/com.aspose.slides/irotationeffect/#getTo--) a végpontokat határozza meg.
 
-A példa egy Spin hatással indul, lecseréli a preset műveleteit egy forgatási viselkedésre, és a műveletnek két másodperces időtartamot ad meg. A 90 fokos relatív szög egy negyed fordulatot jelent a forma kiinduló tájolásából, így külön induló szög nem szükséges.
+A példa egy Spin hatással kezd, felülírja annak előre beállított műveleteit egy forgatási viselkedéssel, és két másodperces időtartamot ad neki. A 90 fokos relatív szög egy negyedfordulatot jelent a kiinduló tájoláshoz képest, így nem szükséges a kezdőszöget külön megadni.
 
 ```java
 import com.aspose.slides.*;
@@ -67,13 +67,13 @@ try {
 }
 ```
 
-`rotation.pptx` egy alakzatot és egy forgatási viselkedést tartalmaz. Az alábbi példák a gyűjteményt, az időzítést és a forgatás szerkesztését használják ezzel a fájlval.
+`rotation.pptx` egy alakzatot és egy forgatási viselkedést tartalmaz. Az alább látható gyűjtemény, időzítés és forgatási szerkesztési példák ezt a fájlt használják.
 
 ### **Méretezés**
 
-Használja a [createScaleEffect](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/ibehaviorfactory/#createScaleEffect--) metódust X/Y százalékokkal: a [getFrom](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/iscaleeffect/#getFrom--) és a [getTo](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/iscaleeffect/#getTo--) a kezdeti és a végső méretet írja le, míg a [getBy](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/iscaleeffect/#getBy--) egy relatív változást ad meg. Itt a 100 az eredeti méretet jelenti.
+Használja a [createScaleEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorfactory/#createScaleEffect--) metódust X/Y százalékokkal: a [getFrom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iscaleeffect/#getFrom--) és a [getTo](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iscaleeffect/#getTo--) a kezdő és végső méretet írja le, míg a [getBy](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iscaleeffect/#getBy--) relatív változást ad meg. Itt a 100 a kiinduló méretet jelenti.
 
-A példa mindkét dimenziót 100 %-ról 125 %-ra növeli két másodperc alatt. Az egyenlő vízszintes és függőleges százalékok megőrzik az alakzat arányait; eltérő százalékok egy dimenziót jobban nyújtanak, mint a másikat.
+A példa két másodperc alatt 100 %‑ról 125 %-ra növeli mindkét dimenziót. Az azonos vízszintes és függőleges százalékok megtartják az alakzat arányait; különböző százalékok esetén az egyik dimenzió jobban nyúlik, mint a másik.
 
 ```java
 import com.aspose.slides.*;
@@ -104,9 +104,9 @@ try {
 
 ### **Szín**
 
-Használja a [createColorEffect](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/ibehaviorfactory/#createColorEffect--) metódust a kitöltés kékből narancssárgára változtatásához. A [getFrom](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/icoloreffect/#getFrom--) és a [getTo](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/icoloreffect/#getTo--) színek; a [getBy](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/icoloreffect/#getBy--) színeltolás. Az [IBehavior.getProperties](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/ibehavior/#getProperties--) az animált tulajdonságot azonosítja.
+Válassza ki, hogyan interpolál a PowerPoint a [getFrom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icoloreffect/#getFrom--) és a [getTo](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icoloreffect/#getTo--) kitöltőszínek között a [IColorEffect.setColorSpace](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icoloreffect/#setColorSpace-int-) segítségével. A [ColorSpace.RGB](https://reference.aspose.com/slides/androidjava/com.aspose.slides/colorspace/#RGB) a vörös, zöld és kék csatornákat interpolálja. Az HSL a színárnyalatot, telítettséget és fényességet használja. HSL esetén a [IColorEffect.setDirection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icoloreffect/#setDirection-int-) a [clockwise or counterclockwise](https://reference.aspose.com/slides/androidjava/com.aspose.slides/colordirection/) útvonalat választja a színkerék körül. Mindkét irány a kiinduló színből a végső szín felé halad, miközben az alakzat helyben marad.
 
-Az alakzat szilárd kitöltése kék, ami egyezik az animáció kezdőszínével. A kitöltés-szín attribútum kiválasztása megmondja a viselkedésnek, hogy az alakzat mely részét kell változtatni; a színvégpontok egyedül nem határozzák meg ezt az attribútumot. A mentett hatás egy kétszsekundumos átmenetet ír le a narancssárga felé.
+A példa a [createColorEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorfactory/#createColorEffect--) metódust használja három téglalap kitöltésének pirosról kékre animálásához. Mindhárom egyszerre indul, és hat másodpercig fut.
 
 ```java
 import com.aspose.slides.*;
@@ -116,34 +116,49 @@ Presentation presentation = new Presentation();
 try {
     ISlide slide = presentation.getSlides().get_Item(0);
 
-    IAutoShape shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, 100, 100, 160, 80);
-    shape.getFillFormat().setFillType(FillType.Solid);
-    shape.getFillFormat().getSolidFillColor().setColor(Color.BLUE);
-
-    IEffect effect = slide.getTimeline().getMainSequence().addEffect(shape, EffectType.ChangeFillColor, EffectSubtype.None, EffectTriggerType.OnClick);
-    effect.getBehaviors().clear();
-
     IBehaviorFactory factory = new BehaviorFactory();
-    IColorEffect color = factory.createColorEffect();
-    color.getProperties().add(BehaviorProperty.getFillColor().getValue());
-    color.getFrom().setColor(Color.BLUE);
-    int orange = Color.rgb(255, 165, 0);
-    color.getTo().setColor(orange);
-    color.getTiming().setDuration(2f);
 
-    effect.getBehaviors().add(color);
+    String[] labels = { "RGB", "HSL clockwise", "HSL counterclockwise" };
+    int[] spaces = { ColorSpace.RGB, ColorSpace.HSL, ColorSpace.HSL };
+    int[] directions = { ColorDirection.Clockwise, ColorDirection.Clockwise, ColorDirection.CounterClockwise };
 
-    presentation.save("color.pptx", SaveFormat.Pptx);
+    int x = 30;
+    for (int i = 0; i < labels.length; i++) {
+        IAutoShape shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, x, 190, 210, 120);
+        shape.addTextFrame(labels[i]);
+        shape.getFillFormat().setFillType(FillType.Solid);
+        shape.getFillFormat().getSolidFillColor().setColor(Color.RED);
+
+        IEffect effect = slide.getTimeline().getMainSequence().addEffect(shape, EffectType.ChangeFillColor, EffectSubtype.None, EffectTriggerType.WithPrevious);
+        effect.getBehaviors().clear();
+
+        IColorEffect color = factory.createColorEffect();
+        color.getProperties().add(BehaviorProperty.getFillColor().getValue());
+        color.getFrom().setColor(Color.RED);
+        color.getTo().setColor(Color.BLUE);
+        color.setColorSpace(spaces[i]);
+        color.setDirection(directions[i]);
+        color.getTiming().setDuration(6f);
+        effect.getBehaviors().add(color);
+
+        x += 225;
+    }
+
+    presentation.save("color-spaces.pptx", SaveFormat.Pptx);
 } finally {
     presentation.dispose();
 }
 ```
 
+Nyissa meg a `color-spaces.pptx` fájlt a PowerPointban, és nyomja meg az **F5**‑öt a diavetítés indításához. Figyelje a kitöltéseket a váltás közepén. Az RGB téglalap sötét lila árnyalaton megy keresztül, a óramutató járásával megegyező HSL téglalap zölden, a ellentétes irányú HSL téglalap pedig élénk magentán.
+
+![Három téglalap változik pirosról kékre a PowerPointban, sötét lila, zöld és magenta színeken keresztül.](color-spaces.gif)
+
 ### **Szűrő**
 
-Használja a [createFilterEffect](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/ibehaviorfactory/#createFilterEffect--) metódust a wipe kiválasztásához. A [getType](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/ifiltereffect/#getType--) , a [getSubtype](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/ifiltereffect/#getSubtype--) és a [getReveal](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/ifiltereffect/#getReveal--) a szűrőt, az irányt és azt határozza meg, hogy a forma megjelenik-e vagy elrejtődik.
+Használja a [createFilterEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorfactory/#createFilterEffect--) metódust egy letapogatás kiválasztásához. A [getType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifiltereffect/#getType--), a [getSubtype](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifiltereffect/#getSubtype--) és a [getReveal](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifiltereffect/#getReveal--) a szűrőt, az irányt és azt határozza meg, hogy a forma megjelenjen vagy elrejtődjön.
 
-Ez a példa egy kétmásodperces wipe-et konfigurál, amely a jobb irányú altípussal jeleníti meg a formát. A szűrő beállításai a viselkedéshez tartoznak a hatáson belül, ezért a preset eredeti műveletei eltávolítása után kerülnek beállításra.
+Ez a példa egy két másodperces letapogatást konfigurál, amely a jobb irányú altípussal jeleníti meg a formát. A szűrőbeállítások a hatáson belüli viselkedéshez tartoznak, ezért az eredeti előre beállított műveletek eltávolítása után kerülnek beállításra.
 
 ```java
 import com.aspose.slides.*;
@@ -174,9 +189,9 @@ try {
 
 ### **Tulajdonság**
 
-Használja a [createPropertyEffect](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/ibehaviorfactory/#createPropertyEffect--) metódust az átlátszóság animálásához. A [getFrom](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/ipropertyeffect/#getFrom--) , a [getTo](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/ipropertyeffect/#getTo--) és a [getBy](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/ipropertyeffect/#getBy--) karakterláncok, amelyeket a [getValueType](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/ipropertyeffect/#getValueType--) és a [getCalcMode](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/ipropertyeffect/#getCalcMode--) értelmez. Válasszon végpontokat vagy relatív eltolást a három érték egyidejű beállítása helyett.
+Használja a [createPropertyEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorfactory/#createPropertyEffect--) metódust az átlátszóság animálásához. A [getFrom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ipropertyeffect/#getFrom--), a [getTo](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ipropertyeffect/#getTo--) és a [getBy](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ipropertyeffect/#getBy--) karakterláncok, amelyeket a [getValueType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ipropertyeffect/#getValueType--) és a [getCalcMode](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ipropertyeffect/#getCalcMode--) értelmez. Válasszon végpontokat vagy relatív eltolást, ahelyett, hogy mindháromat egyszerre állítaná be.
 
-Itt a kiválasztott attribútum az átlátszóság, és a numerikus karakterláncok 25 %-os átlátszóságból a teljes átlátszóságra változást jelentenek. A lineáris interpoláció fokozatos változást ír le ezen értékek között. Ha más attribútumra adaptálja a példát, válasszon megfelelő értéktípust és végpont értékeket.
+Itt a kiválasztott attribútum az átlátszóság, a numerikus karakterláncok pedig a 25 % átlátszóságtól a teljes átlátszóságig terjedő változást jelentik. A lineáris interpoláció fokozatos változást ír le ezen értékek között. Ha a példát más attribútumra alkalmazza, válasszon megfelelő értéktípust és végponti értékeket az adott attribútumhoz.
 
 ```java
 import com.aspose.slides.*;
@@ -209,9 +224,9 @@ try {
 
 ### **Beállítás**
 
-Használja a [createSetEffect](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/ibehaviorfactory/#createSetEffect--) metódust a láthatóság hozzárendeléséhez a [getTo](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/iseteffect/#getTo--) segítségével. A set viselkedés nem interpolál a végpontok között.
+Használja a [createSetEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorfactory/#createSetEffect--) metódust a láthatóság hozzárendeléséhez a [getTo](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iseteffect/#getTo--) segítségével. A set viselkedés nem interpolál a végpontok között.
 
-A példa a láthatósági attribútumot választja, és a viselkedés futásakor a `visible` karakterláncot rendeli hozzá. A téglalap már látható ebben a minimális prezentációban, így a hozzárendelés önmagában nem feltétlenül eredményez nyilvánvaló vizuális változást. Az ilyen művelet hasznos egy nagyobb hatás részeként, amely szabályozza, mikor válik a forma rejtetté vagy láthatóvá.
+A példa a láthatósági attribútumot választja, és a viselkedés futásakor a `visible` karakterláncot rendeli hozzá. A téglalap már eleve látható ebben a minimális bemutatóban, így a hozzárendelés önmagában nem biztos, hogy nyilvánvaló vizuális változást eredményez. Ilyen művelet hasznos lehet egy nagyobb hatás részeként, amely szabályozza, mikor legyen a forma rejtve vagy látható.
 
 ```java
 import com.aspose.slides.*;
@@ -240,9 +255,9 @@ try {
 
 ### **Parancs**
 
-Használja a [createCommandEffect](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/ibehaviorfactory/#createCommandEffect--) metódust, és konfigurálja a [getType](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/icommandeffect/#getType--), a [getCommandString](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/icommandeffect/#getCommandString--) és a [getShapeTarget](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/icommandeffect/#getShapeTarget--) beállításait. Helyezzen egy `sample.wav` nevű WAV felvételt a munkakönyvtárba. Ez a példa a [addAudioFrameEmbedded](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/ishapecollection/#addAudioFrameEmbedded-float-float-float-float-java.io.InputStream-) segítségével beágyazza, és egy lejátszási parancsot csatol az audio kerethez.
+Használja a [createCommandEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorfactory/#createCommandEffect--) metódust, és állítsa be a [getType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icommandeffect/#getType--), a [getCommandString](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icommandeffect/#getCommandString--) és a [getShapeTarget](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icommandeffect/#getShapeTarget--) értékeket. Helyezzen egy `sample.wav` nevű WAV felvételt a munkakönyvtárba. Ez a példa a [addAudioFrameEmbedded](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapecollection/#addAudioFrameEmbedded-float-float-float-float-java.io.InputStream-) segítségével ágyazza be, és egy lejátszási parancsot csatol a hangkerethez.
 
-Az audio keret egyszerre a hatás és a parancs célja. Ez a lejátszási kérést az beágyazott felvételhez kapcsolja; egy parancs karakterlánc önmagában nem határozza meg, melyik médiaobjektumot kell vezérelni. A hatást úgy állítják be, hogy a diavetítés során egy kattintásra induljon.
+A hangkeret egyszerre a hatás és a parancs célja. Így a lejátszási kérés a beágyazott felvételhez kapcsolódik; egy önmagában álló parancskarakterlánc önmagában nem határozza meg, mely médiatárgyat kell vezérelni. A hatás úgy van beállítva, hogy a diavetítés során kattintásra induljon.
 
 ```java
 import com.aspose.slides.*;
@@ -280,9 +295,9 @@ A mentés a `command.pptx` fájlba tárolja a parancsot; a felvételt nem játss
 
 ## **A viselkedésgyűjtemény kezelése**
 
-[IBehaviorCollection](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/ibehaviorcollection/) támogatja a [add](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/ibehaviorcollection/#add-com.aspose.slides.IBehavior-), [insert](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/ibehaviorcollection/#insert-int-com.aspose.slides.IBehavior-), [remove](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/ibehaviorcollection/#remove-com.aspose.slides.IBehavior-), és a [removeAt](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/ibehaviorcollection/#removeAt-int-) metódusokat. Ez a példa megnyitja a `rotation.pptx`‑t, hozzáad egy skálázást, a forgatás előtt helyezi el, majd eltávolítja a forgatást. Azonos objektum eltávolítása és újbóli beszúrása megváltoztatja a tárolt pozíciót anélkül, hogy másolatot készítene.
+[IBehaviorCollection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorcollection/) támogatja a [add](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorcollection/#add-com.aspose.slides.IBehavior-), [insert](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorcollection/#insert-int-com.aspose.slides.IBehavior-), [remove](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorcollection/#remove-com.aspose.slides.IBehavior-), és a [removeAt](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorcollection/#removeAt-int-) metódusokat. Ez a példa megnyitja a `rotation.pptx` fájlt, hozzáad egy méretezést, a forgatás előtt helyezi el, majd eltávolítja a forgatást. Ugyanazon objektum eltávolítása és újbóli beszúrása megváltoztatja a tárolt pozíciót anélkül, hogy másolatot készítene.
 
-A szerkesztések sorozata a gyűjmtényt a forgatás‑skálázás sorrendjéről skálázás‑forgatásra, majd csak skálázásra változtatja. Az indexek a jelenlegi gyűjteményre vonatkoznak, ezért a törlés a forgatás új indexét használja az átrendezés után. A végső felsorolás megmutatja, melyik viselkedés kerül mentésre.
+A szerkesztési sorozat a gyűjteményt a rotation–scale kombinációról scale–rotation-ra, majd csak scale-ra módosítja. Az indexek az aktuális gyűjteményhez viszonyulnak, így az eltávolítás a forgatás új indexét használja az átrendezés után. A végső felsorolás megerősíti, mely viselkedés lesz elmentve.
 
 ```java
 import com.aspose.slides.*;
@@ -313,17 +328,17 @@ try {
 }
 ```
 
-A kimenet `ScaleEffect`: csak a skálázás marad meg. A gyűjtemény sorrendje önmagában nem ütemezi a viselkedéseket egymás után. A gyűjteményt csak akkor ürítse, ha az összes műveletet cseréli le.
+A kimenet `ScaleEffect`: csak a méretezés maradt meg. Maga a gyűjtemény sorrendje önmagában nem ütemezi a viselkedéseket egymás után. A gyűjteményt csak akkor ürítse, ha az összes műveletet felcseréli.
 
-## **A viselkedés időzítésének beállítása**
+## **Viselkedés időzítésének beállítása**
 
-[IBehavior.getTiming](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/ibehavior/#getTiming--) az [ITiming](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/itiming/) objektumot adja vissza, függetlenül az [IEffect.getTiming](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/ieffect/#getTiming--)‑tól. A hatás időzítése ütemezi a környező hatást; a viselkedés időzítése egy műveletet ír le benne.
+[IBehavior.getTiming](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehavior/#getTiming--) a [ITiming](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itiming/) objektumot teszi elérhetővé, függetlenül a [IEffect.getTiming](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffect/#getTiming--) beállításaitól. A hatás időzítése ütemezi a környező hatást; a viselkedés időzítése pedig a benne lévő műveletet.
 
-### **Állítsa be a hosszt, késleltetést, ismétlést és gyorsulást**
+### **Állítsa be az időtartamot, késleltetést, ismétlést és gyorsulást**
 
-Nyissa meg a `rotation.pptx`‑t, és állítsa be a hosszt ([getDuration](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/itiming/#getDuration--)), valamint a trigger késleltetési időt ([getTriggerDelayTime](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/itiming/#getTriggerDelayTime--)) másodpercben, majd a ismétlésszámot a [setRepeatCount](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/itiming/#setRepeatCount-float-) metódussal. A [getAccelerate](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/itiming/#getAccelerate--) és a [getDecelerate](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/itiming/#getDecelerate--) a teljes időtartam hányadosát adják meg; összegük legfeljebb 1 legyen.
+Nyissa meg a `rotation.pptx` fájlt, és állítsa be a [getDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itiming/#getDuration--) által visszaadott időtartamot és a [getTriggerDelayTime](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itiming/#getTriggerDelayTime--) indítási késleltetést másodpercben, majd a [setRepeatCount](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itiming/#setRepeatCount-float-) segítségével adja meg az ismétlésszámot. A [getAccelerate](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itiming/#getAccelerate--) és a [getDecelerate](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itiming/#getDecelerate--) a teljes időtartam töredékei; összegüket legfeljebb 1‑re korlátozza.
 
-A bemeneti fájl a forgatás példában létrehozott fájl, ahol az első viselkedés ismert, hogy forgatás. Ez a példa csak ennek a viselkedésnek az időzítését változtatja; a 90 fokos szög változatlan marad. A szög és az időzítés elkülönítése könnyebbé teszi a tempó módosítását anélkül, hogy újjáépítené az animációt.
+A bemeneti fájl a forgatási példában létrehozott, ahol az első viselkedés ismert, hogy forgatás. Ez a példa csak ennek a viselkedésnek az időzítését módosítja; a 90  fokos szög változatlan marad. A szög és az időzítés szétválasztása egyszerűbbé teszi a tempó állítását anélkül, hogy újra kellene építeni az animációt.
 
 ```java
 import com.aspose.slides.*;
@@ -345,31 +360,33 @@ try {
 }
 ```
 
-A viselkedés két másodperces időtartamot, fél másodperces késleltetést és 3‑as ismétlésszámot használ. Időtartamának első és utolsó 20 %-a gyorsulásra és lassulásra szolgál.
+A viselkedés két másodperces időtartamot, fél másodperces késleltetést és 3‑as ismétlésszámot használ. Az időtartam első és utolsó 20 %-a gyorsulásra és lassulásra van fenntartva.
 
-Egyéb ismétlési szabályok: [getRepeatDuration](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/itiming/#getRepeatDuration--), [getRepeatUntilEndSlide](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/itiming/#getRepeatUntilEndSlide--), és [getRepeatUntilNextClick](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/itiming/#getRepeatUntilNextClick--); válasszon egy szabályt, ahelyett, hogy mindet egyszerre engedélyezné. A [getAutoReverse](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/itiming/#getAutoReverse--) a forwards áthaladás után visszafelé játssza le az animációt. A gyorsulás és lassulás folyamatos változásokra vonatkozik, nem pedig diszkrét hozzárendelésekre vagy parancsokra.
+Egyéb ismétlési szabályok: [getRepeatDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itiming/#getRepeatDuration--), [getRepeatUntilEndSlide](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itiming/#getRepeatUntilEndSlide--), és [getRepeatUntilNextClick](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itiming/#getRepeatUntilNextClick--); válasszon egy politkát, ahelyett, hogy mindet egyszerre engedélyezné. A [getAutoReverse](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itiming/#getAutoReverse--) a animációt visszafelé játssza le a előrehaladás után. A gyorsulás és lassulás folyamatos változásokra vonatkozik, nem pedig diszkrét értékadásra vagy parancsokra.
 
-## **Mozgási útvonal létrehozása**
+## **Mozgásútvonal építése**
 
-Használja a [createMotionEffect](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/ibehaviorfactory/#createMotionEffect--) metódust mozgás létrehozásához. A [getFrom](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/imotioneffect/#getFrom--), a [getTo](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/imotioneffect/#getTo--), és a [getBy](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/imotioneffect/#getBy--) százalékos koordinátákat vagy eltolásokat ír le. Egy szerkeszthető útvonalhoz hozza létre a [MotionPath](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/motionpath/) objektumot, és rendelje hozzá az [IMotionEffect.setPath](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/imotioneffect/#setPath-com.aspose.slides.IMotionPath-) metódussal. A [IMotionPath](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/imotionpath/) tárolja az útvonalkommandókat.
+Használja a [createMotionEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorfactory/#createMotionEffect--) metódust mozgás létrehozásához. A [getFrom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotioneffect/#getFrom--), a [getTo](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotioneffect/#getTo--), és a [getBy](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotioneffect/#getBy--) százalékos koordinátákat vagy eltolásokat ír le. Szerkeszthető útvonalhoz hozza létre a [MotionPath](https://reference.aspose.com/slides/androidjava/com.aspose.slides/motionpath/) objektumot, és rendelje hozzá a [IMotionEffect.setPath](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotioneffect/#setPath-com.aspose.slides.IMotionPath-) segítségével. A [IMotionPath](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotionpath/) tárolja az út parancsait.
 
-| Parancs | Pontok | Jelentés |
+[MotionCommandPathType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/motioncommandpathtype/) a műveletet választja:
+
+| Command | Points | Meaning |
 | --- | --- | --- |
-| MoveTo | Egy | Állítsa be a kezdőpozíciót. |
-| LineTo | Egy | Mozgassa egy egyenes szegmenst a végpontjáig. |
-| CurveTo | Három | Kövesse a két vezérlőponttal és egy végponttal definiált köbös görbét. |
-| CloseLoop | Nincs | Visszatér a kezdőpozícióba. |
-| End | Nincs | Befejezi az útvonalat. |
+| MoveTo | Egy | A kezdő pozíció beállítása. |
+| LineTo | Egy | Mozgás egy egyenes szakaszon a végpontjáig. |
+| CurveTo | Három | Két vezérlőponttal és egy végponttal definiált köbös görbe követése. |
+| CloseLoop | Egyik sem | Visszatérés a kezdő pozícióba. |
+| End | Egyik sem | Az útvonal befejezése. |
 
-A [MotionPathPointsType](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/motionpathpointstype/) a pontok szerkesztési jellemzőit írja le, például sarok vagy sima pontok. Nem helyettesíti a parancstípust. Görbépont típust használjon a lentebb látható görbe példához, és sarokpont típust az egyenes szegmensekhez.
+[MotionPathPointsType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/motionpathpointstype/) leírja a pontok szerkesztési jellemzőit, például sarkos vagy sima pontokat. Nem helyettesíti a parancstípust. Görbe ponttípust használjon az alábbi görbe példahoz, sarkos ponttípust a egyenes szakaszokhoz.
 
-Az útvonal koordinátái a dia dimenzióihoz vannak normalizálva: egy 0.25‑es X eltolás a dia szélességének egynegyedét jelenti, nem 0.25 pontot. A pozitív Y lefelé mutat. Az abszolút parancsok a koordinátrendszerben határozzák meg a pozíciókat; a relatív parancsok a jelenlegi pozícióhoz képest eltolásokat adnak meg. Ez különbözik a [getOrigin](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/imotioneffect/#getOrigin--)‑tól, amely az útvonal referenciakeretét választja, illetve a [getPathEditMode](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/imotioneffect/#getPathEditMode--)‑tól, amely azt irányítja, hogyan mozog az útvonal a forma mozgatásakor.
+Az útvonal koordinátái a dia méreteihez vannak normalizálva: a 0.25‑es X‑eltolás a dia szélességének egy negyedét jelenti, nem 0.25 pontot. A pozitív Y lefelé fut. Az abszolút parancsok a koordináta‑rendszerben adják meg a pozíciókat; a relatív parancsok a jelenlegi pozícióhoz képest adnak eltolást. Ez különbözik a [getOrigin](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotioneffect/#getOrigin--)‑tól, amely az útvonal referenciakeretét választja, és a [getPathEditMode](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotioneffect/#getPathEditMode--)‑től, amely szabályozza, hogyan mozog az útvonal, ha az alakzatot mozgatják.
 
 ### **Egyenes útvonal létrehozása**
 
-Hozzon létre egy mozgási viselkedést kiindulási ponttal, egy egyenes szegmenssel és egy befejező paranccsal. Az [IMotionPath.add](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/imotionpath/#add-int-android.graphics.PointF---int-boolean-) a parancs típusát, pontjait, ponttípusát és egy relatív‑koordináta jelzőt várja.
+Hozzon létre egy mozgásviselkedést egy induló ponttal, egy egyenes szegmenssel és egy végparancsal. Az [IMotionPath.add](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotionpath/#add-int-android.graphics.PointF---int-boolean-) a parancstípust, annak pontjait, a ponttípust és egy relatív‑koordináta‑jelzőt veszi fel.
 
-A kezdőparancs (0, 0)-t állít be, a vonal (0.25, 0)-ra végződik, így a útvonal a dia szélességének egynegyedével vízszintesen eltolódik. A befejező parancsnak nincs koordinátapontja. Az útvonal hozzárendelése után a mozgási viselkedés hozzáadása a hatáshoz összeköti a útvonalat a téglalappal.
+Az induló parancs (0, 0)-t állít be, a vonal (0.25, 0)-ra végződik, így a útvonal a dia szélességének egy negyedével vízszintesen eltolódik. A végparancsnak nincsenek koordinátapontjai. Miután a útvonalat hozzárendeltük, a mozgásviselkedés hozzáadása az effektushoz összekapcsolja ezt az útvonalat a téglalappal.
 
 ```java
 import com.aspose.slides.*;
@@ -403,13 +420,13 @@ try {
 }
 ```
 
-`motion.pptx` egy mozgási viselkedést tartalmaz három útvonalkommandóval. Az alábbi fájlszerkesztő példák ezt a struktúrát használják.
+`motion.pptx` egy mozgásviselkedést és három útvonalkommandót tartalmaz. Az alábbi fájlszerkesztési példák ezt a szerkezetet használják.
 
 ### **Abszolút és relatív koordináták összehasonlítása**
 
-Ez a két útvonal-objektum ugyanazt az útvonalat írja le. Az abszolút parancs (0.3, 0.1)-nél ér véget; a relatív parancs (0.1, 0.1)-et ad hozzá a jelenlegi pozícióhoz, így (0.2, 0)-t eredményez.
+Ez a két útvonalobjektum ugyanazt az útvonalat írja le. Az abszolút parancs (0.3, 0.1)-nél ér véget; a relatív parancs (0.1, 0.1)-et ad a jelenlegi pozícióhoz, így (0.2, 0)-ra jön.
 
-Mindkét útvonal ugyanazon a pozíción indul. A relatív vonal esetén a X és Y eltolásokat a jelenlegi pozícióhoz adva kapjuk a végpontot; az abszolút vonal esetén a végpont közvetlenül leolvasható. A jelző megváltoztatása konverzió nélkül másik útvonalat eredményezne.
+Mindkét útvonal ugyanazzal a kiindulási pozícióval kezdődik. A relatív vonal esetén a X és Y eltolásokat hozzá kell adni a jelenlegi pozícióhoz a végpont meghatározásához; az abszolút vonal esetén a végpontot közvetlenül olvassuk. A jelző megváltoztatása anélkül, hogy a koordinátákat konvertáljuk, egy másik útvonalat eredményez.
 
 ```java
 import com.aspose.slides.*;
@@ -424,13 +441,13 @@ relativePath.add(MotionCommandPathType.MoveTo, new PointF[] { new PointF(0.2f, 0
 relativePath.add(MotionCommandPathType.LineTo, new PointF[] { new PointF(0.1f, 0.1f) }, MotionPathPointsType.Corner, true);
 ```
 
-Rendelje hozzá valamelyik útvonalat egy mozgási viselkedéshez, hogy a prezentációban használja. Az utolsó logikai argumentum a relatív koordinátákat választja ki az adott parancshoz.
+Rendelje hozzá az egyik útvonalat a mozgásviselkedéshez a prezentációban való használathoz. Az utolsó Boolean argumentum a relatív koordinátákat választja ki az adott parancshoz.
 
 ### **Vonal cseréje görbére**
 
-Nyissa meg a `motion.pptx`‑t és cserélje le a vonalparancsot egy köbös görbére. Először adja meg a két vezérlőpontot, majd a végpontot.
+Nyissa meg a `motion.pptx` fájlt, és cserélje le a vonalparancsot egy köbös görbére. Először adja meg a két vezérlőpontot, majd a végpontot.
 
-A kiindulási pozíciót az előző parancs biztosítja. Az első két pont alakítja a görbét, a harmadik pedig a célpont; nem három egymást követő célpontokról van szó. A parancstípus, a pontszerkesztő típus és a ponttömb egyidejű frissítése biztosítja, hogy a szegmens összhangban legyen az új geometriával.
+A kezdő pozíciót az előző parancs adja. Az első két pont a görbe alakját határozza meg, a harmadik a célpont; ezek nem három egymást követő célpontok. A parancstípus, a pont‑szerkesztési típus és a ponttömb egyidejű frissítése biztosítja, hogy a szegmens összhangban legyen az új geometriával.
 
 ```java
 import com.aspose.slides.*;
@@ -452,17 +469,23 @@ try {
 }
 ```
 
-A `curve.pptx`‑ben lévő útvonal továbbra is három parancsot tartalmaz; középső parancsa most egy görbét definiál.
+A `curve.pptx` útvonalban továbbra is három parancs van; a középső parancs most egy görbét definiál.
+
+<!-- visual-explanation:custom-animation:start -->
+[![Narancssárga egyenes szegmens végződik .25,0‑nál; kék köbös helyettesítője két jelölt vezérlőpontot használ és .3,.1‑nél ér véget.](visual-custom-animation-b1f00ab59d82.svg)](visual-custom-animation-b1f00ab59d82.svg)
+
+*Az eredeti vonal .25, 0‑nél ér véget. A köbös helyettesítő vezérlőpontjai (0.1, 0) és (0.2, 0.1), majd .3, 0.1‑nél fejeződik be. Az előző parancs biztosítja a kiindulási pontot; a vezérlőpontok nem egymást követő célpontok.* 
+<!-- visual-explanation:custom-animation:end -->
 
 ## **Mentett útvonal ellenőrzése és szerkesztése**
 
-Az [IMotionCmdPath](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/imotioncmdpath/) a [getPoints](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/imotioncmdpath/#getPoints--), a [getCommandType](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/imotioncmdpath/#getCommandType--), a [getPointsType](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/imotioncmdpath/#getPointsType--), és az [isRelative](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/imotioncmdpath/#isRelative--) információkat nyújtja. Az alábbi példák a `motion.pptx`‑ben ismert háromparancsos útvonalat használják. Tetszőleges bemenetre először keresse meg a kívánt hatást, és a szerkesztés előtt ellenőrizze a parancstípusokat és a pontszámot index szerint.
+Minden [IMotionCmdPath](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotioncmdpath/) a [getPoints](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotioncmdpath/#getPoints--), [getCommandType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotioncmdpath/#getCommandType--), [getPointsType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotioncmdpath/#getPointsType--) és az [isRelative](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotioncmdpath/#isRelative--) metódusokkal járul hozzá az információkhoz. Az alábbi példák a `motion.pptx` három‑parancsos útvonalát használják. Tetszőleges bemenet esetén először keresse meg a kívánt hatást, és ellenőrizze a parancstípusokat és a pontszámot, mielőtt index szerint szerkesztené.
 
 ### **Parancsok és koordináták olvasása**
 
-Olvassa be az útvonalat módosítás nélkül. Az end és close‑loop parancsok nem igényelnek pontokat, ezért engedélyezzen null ponttömböt.
+Olvassa be az útvonalat változtatás nélkül. Az End és CloseLoop parancsoknak nincs szükségük pontokra, így engedélyezze a null ponttömböt.
 
-A kimenet minden numerikus parancstípust párosít a relatív‑koordináta jelzővel, mielőtt felsorolja a pontokat. Ez segít megkülönböztetni a végpontot az eltolástól a módosítás előtt. Egy görbe három pontot sorol fel, míg ebben a fájlban az egyenes vonal csak egyet tartalmaz.
+A kimenet minden numerikus parancstípust párosít a relatív‑koordináta‑jelzővel, mielőtt megjelenítené a pontokat. Ez lehetővé teszi, hogy a végpontot az eltolástól megkülönböztesse a módosítás előtt. A görbe három pontot listáz, míg a jelen fájl egyenes vonala csak egyet.
 
 ```java
 import com.aspose.slides.*;
@@ -486,13 +509,13 @@ try {
 }
 ```
 
-A listában egy kiindulási pont, egy abszolút vonal (0.25, 0) végponttal, és egy end parancs szerepel.
+A listázás egy kezdőpontot, egy abszolút vonalat (0.25, 0) és egy End parancsot tartalmaz.
 
 ### **Végpont módosítása**
 
-Nyissa meg a `motion.pptx`‑t és cserélje le a vonal ponttömbjét, hogy megváltoztassa a végpontot.
+Nyissa meg a `motion.pptx` fájlt, és cserélje le a vonal ponttömbjét a végpont eltolásához.
 
-A bemeneti fájlban a 0‑s index a kezdőparancs, az 1‑s index a vonal. A vonal egyetlen pontjának cseréje a célpontot módosítja anélkül, hogy a parancstípust, az időzítést vagy a gyűjteményben elfoglalt helyét változtatná. Mivel a parancs abszolút koordinátákat használ, az új pár egy pozíciót ad meg, nem egy eltolást.
+A bemeneti fájlban a 0‑s index a kezdő parancsot, az 1‑es index a vonalat jelöli. A vonal egyetlen pontjának cseréje a célpontot módosítja, anélkül, hogy a parancstípust, az időzítést vagy a gyűjteményben betöltött pozíciót megváltoztatná. Mivel a parancs abszolút koordinátákat használ, az új pár egy pozíciót jelöl, nem egy hozzáadott eltolást.
 
 ```java
 import com.aspose.slides.*;
@@ -511,13 +534,13 @@ try {
 }
 ```
 
-A `motion-endpoint.pptx`‑ben a vonal (0.4, 0.1)‑nél ér véget; az eredeti fájl változatlan marad.
+A `motion-endpoint.pptx` fájlban a vonal (0.4, 0.1)-nél ér véget; az eredeti fájl változatlan marad.
 
 ### **Szegmens cseréje**
 
-Használja a [insert](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/imotionpath/#insert-int-int-android.graphics.PointF---int-boolean-) és a [removeAt](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/imotionpath/#removeAt-int-) metódusokat a `motion.pptx` vonalának cseréjéhez. A beszúrás eltolja a régi vonalat a 2‑es indexre.
+Használja a [insert](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotionpath/#insert-int-int-android.graphics.PointF---int-boolean-) és a [removeAt](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotionpath/#removeAt-int-) metódusokat a `motion.pptx` vonalának cseréjéhez. Az beszúrás eltolja a régi vonalat a 2‑es indexre.
 
-Ez bemutatja egy parancsobjektum cseréjét a meglévő koordináták szerkesztése helyett. Beszúrás után a gyűjtemény ideiglenesen a kezdőparancsot, az új vonalat, a régi vonalat és az end parancsot tartalmazza. A 2‑es index eltávolítása eldobja a régi vonalat, és a új útvonal marad helyben.
+Ez a módszer egy parancsobjektus cseréjét mutatja be a meglévő koordináták szerkesztése helyett. Az beszúrás után a gyűjtemény ideiglenesen tartalmazza a kezdő parancsot, az új vonalat, a régi vonalat és az End parancsot. A 2‑es index eltávolítása eldobja a régi vonalat, és az új útvonal marad helyben.
 
 ```java
 import com.aspose.slides.*;
@@ -538,13 +561,13 @@ try {
 }
 ```
 
-A mentett útvonal továbbra is három parancsot tartalmaz, az új vonal (0.2, 0.1)‑nél végződik, az end parancs az utolsó.
+A mentett útvonal továbbra is három parancsot tartalmaz, az új vonal (0.2, 0.1)-nél ér véget, az End parancs pedig az utolsó.
 
 ## **Meglévő viselkedés módosítása és ellenőrzése**
 
-Amikor a viselkedés indexe ismeretlen, válassza ki típus alapján. Ez a példa megnyitja a `rotation.pptx`‑t, megtalálja az [IRotationEffect](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/irotationeffect/)‑et, megváltoztatja a szöget, és újra megnyitás után ellenőrzi a mentett értéket.
+Amikor a viselkedés indexe ismeretlen, válassza ki típusa alapján. Ez a példa megnyitja a `rotation.pptx` fájlt, megtalálja az [IRotationEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/irotationeffect/) objektumot, megváltoztatja a szöget, majd a újranyitás után ellenőrzi a mentett értéket.
 
-A típusellenőrzés lehetővé teszi, hogy a ciklus átugorja a nem forgatásos viselkedéseket. A második betöltés egy külön prezentációs objektumba olvassa be a mentett fájlt, így a összehasonlítás a megmaradt adatot ellenőrzi, nem a memóriában lévő értéket. Ez a példa továbbra is feltételezi, hogy a ismert hatás az első a fő szekvenciában; típus szerinti kiválasztás nem biztos, hogy egy tetszőleges prezentációban a helyes hatást találja meg.
+A típusellenőrzés lehetővé teszi, hogy a ciklus átugorja a nem forgatási viselkedéseket. A második betöltés egy külön prezentációobjektumba olvassa be a mentett fájlt, így az összehasonlítás a ténylegesen tárolt adatot vizsgálja, nem a memóriában lévő értéket. Ez a példa továbbra is azt feltételezi, hogy az ismert hatás az első a fő szekvenciában; típus szerinti kiválasztás nem feltétlenül találja meg a megfelelő hatást egy tetszőleges prezentációban.
 
 ```java
 import com.aspose.slides.*;
@@ -582,41 +605,37 @@ try {
 }
 ```
 
-A kimenet: `Rotation preserved: true`. Alkalmazza ugyanezt a típusellenőrzési mintát más viselkedésekre is. Teljes megőrzési ellenőrzéshez hasonlítsa össze a célalakzatot, a hatást, a viselkedéstípusokat és sorrendet, az időzítést, valamint az útvonalparancsokat. Lebegőpontos értékekhez használjon numerikus toleranciát. Ismeretlen animációs elrendezésű prezentációkhoz lásd a [Read Shape Animations](/slides/hu/androidjava/shape-animation/#read-shape-animations) oldalt a fő és interaktív szekvenciák bejárásához.
+A kimenet `Rotation preserved: true`. Alkalmazza ugyanazt a típusellenőrző mintát a többi viselkedésre is. Egy teljes megőrzési ellenőrzéshez hasonlítsa össze a célalakzatot, a hatást, a viselkedéstípusokat és sorrendet, az időzítést és az útparancsokat. Használjon numerikus tűrést a lebegőpontos értékekhez. Ismeretlen animációs felépítésű prezentáció esetén lásd a [Read Shape Animations](/slides/hu/androidjava/shape-animation/#read-shape-animations) cikket a fő és interaktív szekvenciák bejárásához.
 
 ## **Viselkedés sorrend, előbeállítások és lejátszás**
 
-Az [IBehaviorCollection](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/ibehaviorcollection/) sorrendje egy hatás műveleteinek tárolt sorrendje. Nem egy lejátszási lista, ahol minden viselkedés automatikusan megvárja az előzőt. Az időzítés és a körülölelő hatás határozza meg az ütemezést. A viselkedések átfedhetnek, és ugyanazon tulajdonság műveletei kölcsönhatásba léphetnek a [getAdditive](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/ibehavior/#getAdditive--) és a [getAccumulate](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/ibehavior/#getAccumulate--) segítségével. Ne csak a gyűjtemény átrendezésével ütemezze a „mozgatás, majd forgatás” folyamatot; használjon explicit időzítést vagy külön hatásokat, ahogy a [Shape Animation](/slides/hu/androidjava/shape-animation/) leírja.
+Az [IBehaviorCollection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorcollection/) sorrendje egy hatás műveleteinek tárolt sorrendje. Nem egy lejátszási lista, ahol minden viselkedés automatikusan vár a megelőzőre. Az időzítés és a környező hatás határozza meg az ütemezést. A viselkedések átfedhetnek, és ugyanazon tulajdonságon végzett műveletek kölcsönhatásba léphetnek a [getAdditive](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehavior/#getAdditive--) és a [getAccumulate](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehavior/#getAccumulate--) segítségével. Ne csak a gyűjtemény újrarendezését használja a “mozgatás, majd forgatás” ütemezéséhez; használja a kifejezett időzítést vagy külön hatásokat, ahogyan azt a [Shape Animation](/slides/hu/androidjava/shape-animation/) leírja.
 
-A hatás [getType](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/ieffect/#getType--) és [getSubtype](https://reference.aspose.com/slides/hu/androidjava/com.aspose.slides/ieffect/#getSubtype--) a presetet írja le. Nem egy komplett leírása a szerkesztett viselkedési fának. Válassza ki a presetet és az altípust a viselkedések testreszabása előtt: a preset módosítása újraépítheti a gyűjteményt és eldobhatja az egyedi műveleteket. Például egy testreszabott Spin hatás Fade‑re váltása felcserélheti a forgatási viselkedést set és filter viselkedésekkel. Ellenőrizze újra a gyűjteményt a preset vagy altípus módosítása után. A preset viselkedések törlése eltávolíthatja a láthatóságot vagy inicializálási műveleteket, amelyekre a presetnek szüksége van. A példák látható alakzatokat használnak, és a viselkedéseket lecserélik; nem építik újra minden preset implementációját.
+A hatás [getType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffect/#getType--) és [getSubtype](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffect/#getSubtype--) leírja az előre beállított sablont. Ez nem egy teljes leírás a szerkesztett viselkedési fáról. Válassza ki a sablont és az altípust, mielőtt testre szabná a viselkedéseket: a sablon módosítása újraépítheti a gyűjteményt és eldobhatja az egyedi műveleteket. Például egy testreszabott Spin hatás Fade‑re változtatása felülírhatja a forgatási viselkedést set és filter viselkedésekkel. A gyűjteményt ellenőrizze újra a sablon vagy altípus módosítása után. A sablon viselkedéseinek törlése szintén eltávolíthatja a láthatóságot vagy inicializálást igénylő műveleteket. A példák szándékosan látható alakzatokat használnak és felcserélik a viselkedéseket; nem rekonstruálják minden sablon megvalósítását.
 
 ## **Formátum kompatibilitás**
 
-Egy megőrzött viselkedésfa nem garantálja az azonos lejátszást minden nézőben vagy exportálási renderelőben. Ellenőrizze külön a mentett adatokat és a megjelenített kimenetet.
+Egy megőrzött viselkedési fa nem garantálja az azonos lejátszást minden megjelenítőben vagy exportálási renderelőben. Ellenőrizze a mentett adatokat és a renderelt kimenetet külön-külön.
 
-| Formátum vagy kimenet | Mit kell ellenőrizni |
+| Formátum/kimenet | Mit kell ellenőrizni |
 | --- | --- |
-| PPTX | Elsődleges formátumként használja ezeket a példákat. Nyissa meg újra a szerkeszthető viselkedésfát, majd ellenőrizze a lejátszást a cél PowerPoint verzióban. |
-| PPT | A régi bináris ábrázolás eltérhet a PPTX‑től. Tesztelje a külön mentés‑újranyitás ciklust és a lejátszást; ne vonjon le támogatást minden egyéni kombinációra a sikeres PPTX kimenet alapján. |
-| PDF, PNG, JPEG és egyéb statikus diaképek | Statikus diaképet tartalmaznak, nem lejátszható viselkedési idővonalat vagy garantált végső animációs képkockát. |
-| [HTML5](/slides/hu/androidjava/export-to-html5/) | Képes lejátszani a támogatott animációkat, ha a shape animation be van kapcsolva az export beállításokban. Tesztelje az egyedi kombinációkat a böngészőben. |
-| [Animated GIF](/slides/hu/androidjava/convert-powerpoint-to-animated-gif/) | Renderelt képkockákat tárol, nem szerkeszthető viselkedéseket vagy kattintás‑indukált interakciót. Ellenőrizze a tényleges renderelt mozgást. |
-| [Video](/slides/hu/androidjava/convert-powerpoint-to-video/) | Rendereli az animációs képkockákat és videóként kódolja. A támogatás korlátozott a renderelő [supported animations and effects](/slides/hu/androidjava/convert-powerpoint-to-video/#supported-animations-and-effects) szerint; a parancsok és interaktív események nem válnak szerkeszthető idővonalra. |
+| PPTX | Elsődleges formátumként használja ezeket a példákat. Nyissa meg újra a fájlt a szerkeszthető viselkedési fa ellenőrzéséhez, majd ellenőrizze a lejátszást a célzott PowerPoint verzióban. |
+| PPT | Az örökölt bináris reprezentáció eltérhet a PPTX‑től. Teszteljen egy külön mentés‑újranyitás ciklust és a lejátszást; ne vonjon le támogatási következtetést minden egyedi kombinációról a sikeres PPTX kimenet alapján. |
+| PDF, PNG, JPEG és egyéb statikus dia képek | Statikus diaábrázolást tartalmaznak, nem lejátszható viselkedési idővonalat vagy garantált végső animációs képkockát. |
+| [HTML5](/slides/hu/androidjava/export-to-html5/) | Le tud játszani támogatott animációkat, ha a kimeneti opciókban engedélyezett a Shape Animation. Tesztelje az egyedi kombinációkat a böngészőben. |
+| [Animated GIF](/slides/hu/androidjava/convert-powerpoint-to-animated-gif/) | Renderelt képkockákat tárol, nem szerkeszthető viselkedéseket vagy kattintás‑indított interakciót. Ellenőrizze a ténylegesen renderelt mozgást. |
+| [Video](/slides/hu/androidjava/convert-powerpoint-to-video/) | Animációs képkockákat renderel és videóként kódolja. A támogatás a renderelő [supported animations and effects](/slides/hu/androidjava/convert-powerpoint-to-video/#supported-animations-and-effects) listájára korlátozódik; a parancsok és interaktív események nem válnak szerkeszthető idővonallá. |
 
 ## **GYIK**
 
-**Miért tartalmaz a hatásom viselkedéseket, mielőtt bármilyen hozzáadnám?**
+**Miért tartalmaz a hatásom viselkedéseket, mielőtt hozzáadnék bármilyet?**  
+Egy előre definiált hatás létrehozhatja a háttérben lévő műveleteket. Ellenőrizze ezeket, mielőtt eldöntené, hogy a sablont kibővíti vagy a viselkedéseit lecseréli.
 
-Az előre definiált hatás létrehozása előállíthatja az alatta lévő műveleteket. Ellenőrizze ezeket, mielőtt eldöntené, hogy a presetet kiterjeszti vagy helyettesíti a viselkedéseket.
+**A viselkedés elejére helyezése biztosan elsőként játszódik le?**  
+Nem feltétlenül. A gyűjtemény sorrendje nem helyettesíti az időzítést. Ellenőrizze a késleltetéseket, az időtartamokat és a műveletek közti kölcsönhatást ugyanazon tulajdonságon.
 
-**Az, hogy egy viselkedést az elejére helyezek, elsőként lejátszódik?**
+**Miért nincs pontokkal a End parancs?**  
+Az End jelöli az útvonal végét, és nem igényel koordinátákat. A fájlból beolvasott útvonal ellenőrzésekor számoljon egy null ponttömbbel.
 
-Nem feltétlenül. A gyűjtemény sorrendje nem helyettesíti az időzítést. Ellenőrizze a késleltetéseket, időtartamokat és a ugyanazon tulajdonság műveletei közti kölcsönhatásokat.
-
-**Miért nem tartalmaz pontokat egy end parancs?**
-
-Az end parancs az útvonal végét jelöli, és koordinátákat nem igényel. A fájlból beolvasott útvonal ellenőrzésekor keresgéljen null ponttömböt.
-
-**Elégséges-e egy sikeres körút a lejátszás megerősítéséhez?**
-
-Nem. Az újranyitás csak a vizsgált tulajdonságok megőrzését erősíti meg. A diavetítő vagy az animált export külön tesztelése szükséges a vizuális viselkedés megerősítéséhez.
+**Elég egy sikeres körkörös mentés a lejátszás megerősítéséhez?**  
+Nem. A újbóli megnyitás csak a ellenőrzött tulajdonságok megmaradását igazolja. A diavetítő vagy az animált export önálló tesztelése szükséges a vizuális viselkedés megerősítéséhez.

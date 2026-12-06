@@ -12,34 +12,34 @@ keywords:
 - عرض تقديمي
 - Java
 - Aspose.Slides
-description: "إنشاء وفحص وتعديل سلوكيات الرسوم المتحركة المخصصة ومسارات الحركة القابلة للتحرير في عروض PowerPoint باستخدام Aspose.Slides for Java."
+description: "إنشاء، فحص، وتعديل سلوكيات الرسوم المتحركة المخصصة ومسارات الحركة القابلة للتحرير في عروض PowerPoint باستخدام Aspose.Slides for Java."
 ---
 ## **نظرة عامة**
 
-تسمح سلوكيات الرسوم المتحركة المخصصة بالتحكم في العمليات الفردية داخل تأثير الرسوم المتحركة، مثل تغيير اللون، تدوير الشكل، أو اتباع مسار حركة قابل للتحرير. يوضح هذا الدليل كيفية إنشاء السلوكيات وت组合ها، وتكوين توقيتها، وفحص الرسوم المتحركة الحالية وتعديلها، والتحقق من بقاء خصائصها عند حفظ وإعادة فتح العرض التقديمي.
+السلوكيات المخصصة للرسوم المتحركة تسمح لك بالتحكم في عمليات فردية داخل تأثير الرسوم المتحركة، مثل تغيير اللون، دوران الشكل، أو اتباع مسار حركة قابل للتحرير. يوضح هذا الدليل كيفية إنشاء السلوكيات ودمجها، وتكوين توقيتها، وفحص وتعديل الرسوم المتحركة الحالية، والتحقق من بقاء خصائصها بعد حفظ وإعادة فتح العرض التقديمي.
 
-للأثر المسبق ومُشغلات النقر، انظر [رسوم المتحركة الشكلية](/slides/ar/java/shape-animation/).
+للتعرف على التأثيرات المسبقة ومحفزات النقر، راجع [رسوم متحركة الشكل](/slides/ar/java/shape-animation/).
 
 ## **فهم نموذج الرسوم المتحركة**
 
-تنظم الرسوم المتحركة كـ **الجدول الزمني → التسلسل → التأثير → السلوكيات**:
+يتم تنظيم الرسوم المتحركة كـ **Timeline → Sequence → Effect → Behaviors**:
 
-- تُعيد طريقة [getTimeline](https://reference.aspose.com/slides/ar/java/com.aspose.slides/ibaseslide/#getTimeline--) جدول زمني للشريحة، والذي يحتوي على التسلسل الرئيسي والتسلسلات التفاعلية.
-- يحتوي [ISequence](https://reference.aspose.com/slides/ar/java/com.aspose.slides/isequence/) على تأثيرات، قد تستهدف أشكالًا مختلفة.
-- يحدد [IEffect](https://reference.aspose.com/slides/ar/java/com.aspose.slides/ieffect/) شكل الهدف، والإعداد المسبق، والنوع الفرعي، وتوقيت التأثير.
-- المجموعة التي تُرجعها [IEffect.getBehaviors](https://reference.aspose.com/slides/ar/java/com.aspose.slides/ieffect/#getBehaviors--) تحتوي على العمليات التي تُنفّذ التأثير: تغيير اللون، التحريك، الدوران، ضبط خاصية، إلخ.
+- الطريقة [getTimeline](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseslide/#getTimeline--) تُعيد جدول زمني للشرائح، والذي يحتوي على السلسلة الرئيسية والسلاسل التفاعلية.
+- تُحتوي [ISequence](https://reference.aspose.com/slides/java/com.aspose.slides/isequence/) على تأثيرات، وقد تستهدف أشكالًا مختلفة.
+- تُحدد [IEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffect/) شكل الهدف، الإعداد المسبق، النوع الفرعي، وتوقيت التأثير.
+- المجموعة التي تُرجعها [IEffect.getBehaviors](https://reference.aspose.com/slides/java/com.aspose.slides/ieffect/#getBehaviors--) تحتوي على العمليات التي تُنفّذ التأثير: تغيير اللون، التحريك، الدوران، ضبط خاصية، وما إلى ذلك.
 
 ## **إنشاء سلوكيات فردية**
 
-استدعِ [ISequence.addEffect](https://reference.aspose.com/slides/ar/java/com.aspose.slides/isequence/#addEffect-com.aspose.slides.IShape-int-int-int-) لإنشاء تأثير والوصول إلى مجموعة [getBehaviors](https://reference.aspose.com/slides/ar/java/com.aspose.slides/ieffect/#getBehaviors--). يمكن أن يملأ إعداد مسبق هذه المجموعة تلقائيًا. احتفظ بعملياتها عند تمديد الإعداد المسبق، أو استخدم [clear](https://reference.aspose.com/slides/ar/java/com.aspose.slides/ibehaviorcollection/#clear--) عند استبدالها عمدًا.
+استدعِ [ISequence.addEffect](https://reference.aspose.com/slides/java/com.aspose.slides/isequence/#addEffect-com.aspose.slides.IShape-int-int-int-) لإنشاء تأثير والوصول إلى مجموعة [getBehaviors](https://reference.aspose.com/slides/java/com.aspose.slides/ieffect/#getBehaviors--). يمكن للإعداد المسبق ملء هذه المجموعة تلقائيًا. احفظ عملياته عند توسيع الإعداد المسبق، أو استخدم [clear](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorcollection/#clear--) عند استبدالها عمدًا.
 
-[IBehaviorFactory](https://reference.aspose.com/slides/ar/java/com.aspose.slides/ibehaviorfactory/) ينشئ الأنواع الثمانية للسلوك الموضحة أدناه. يُغطي الحركة في [إنشاء مسار حركة](#build-a-motion-path). يتضمن كل مقطع استيراداته؛ ضع عبارات التنفيذ داخل طريقة. تحدد أمثلة التحرير اللاحقة ملف الإخراج الذي تستخدمه.
+[IBehaviorFactory](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorfactory/) تُنشئ الأنواع الثمانية للسلوكيات الموضحة أدناه. يتم شرح الحركة في [Build a Motion Path](#build-a-motion-path). يحتوي كل مقطع شفرة على الاستيرادات الخاصة به؛ ضع عبارات التنفيذ داخل طريقة. تُشير أمثلة التحرير اللاحقة إلى ملف الإخراج الذي تُستخدمه.
 
-### **الدوران**
+### **دوران**
 
-استخدم [createRotationEffect](https://reference.aspose.com/slides/ar/java/com.aspose.slides/ibehaviorfactory/#createRotationEffect--) لإنشاء دوران. يحدد [getBy](https://reference.aspose.com/slides/ar/java/com.aspose.slides/irotationeffect/#getBy--) زاوية نسبية بالدرجات؛ يحدِّد [getFrom](https://reference.aspose.com/slides/ar/java/com.aspose.slides/irotationeffect/#getFrom--) و[getTo](https://reference.aspose.com/slides/ar/java/com.aspose.slides/irotationeffect/#getTo--) نقاط النهاية.
+استخدم [createRotationEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorfactory/#createRotationEffect--) لإنشاء دوران. تُحدد [getBy](https://reference.aspose.com/slides/java/com.aspose.slides/irotationeffect/#getBy--) زاوية نسبية بالدرجات؛ تُحدد [getFrom](https://reference.aspose.com/slides/java/com.aspose.slides/irotationeffect/#getFrom--) و[getTo](https://reference.aspose.com/slides/java/com.aspose.slides/irotationeffect/#getTo--) نقاط النهاية.
 
-يبدأ المثال بتأثير Spin، يستبدل عمليات الإعداد المسبق بدورة دوران واحدة، ويعطي تلك العملية مدة ثانيتين. تعبر الزاوية النسبية 90 درجة عن ربع دورة من اتجاه الشكل الأصلي، لذا لا يلزم تحديد زاوية بدء صريحة.
+يبدأ المثال بتأثير Spin، يستبدل عملياته الخاصة بالإعداد المسبق بسلوك دوران واحد، ويُعطي هذا السلوك مدة ثانيتين. زاوية نسبية مقدارها 90 درجة تمثل ربع دورة من توجيه الشكل الابتدائي، لذا لا يلزم تحديد زاوية بدء صريحة.
 
 ```java
 import com.aspose.slides.*;
@@ -66,13 +66,13 @@ try {
 }
 ```
 
-`rotation.pptx` يحتوي على شكل واحد وسلوك دوران واحد. تُستخدم المجموعة، التوقيت، وأمثلة تعديل الدوران أدناه هذا الملف.
+`rotation.pptx` يحتوي على شكل واحد وسلوك دوران واحد. تُستخدم المجموعة، التوقيت، وأمثلة تحرير الدوران أدناه هذا الملف.
 
-### **التحجيم**
+### **تحجيم**
 
-استخدم [createScaleEffect](https://reference.aspose.com/slides/ar/java/com.aspose.slides/ibehaviorfactory/#createScaleEffect--) مع نسب X/Y: يصف [getFrom](https://reference.aspose.com/slides/ar/java/com.aspose.slides/iscaleeffect/#getFrom--) و[getTo](https://reference.aspose.com/slides/ar/java/com.aspose.slides/iscaleeffect/#getTo--) الحجم الابتدائي والنهائي، بينما يصف [getBy](https://reference.aspose.com/slides/ar/java/com.aspose.slides/iscaleeffect/#getBy--) تغييرًا نسبيًا. هنا، 100 تعني الحجم الأصلي.
+استخدم [createScaleEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorfactory/#createScaleEffect--) مع نسب X/Y: تُصفّف [getFrom](https://reference.aspose.com/slides/java/com.aspose.slides/iscaleeffect/#getFrom--) و[getTo](https://reference.aspose.com/slides/java/com.aspose.slides/iscaleeffect/#getTo--) حجم البداية والنهاية، بينما تُصفّف [getBy](https://reference.aspose.com/slides/java/com.aspose.slides/iscaleeffect/#getBy--) تغييرًا نسبيًا. هنا، 100 تعني الحجم الأصلي.
 
-ينمو المثال البعدين من 100% إلى 125% خلال ثانيتين. الحفاظ على النسب الأفقية والعمودية المتساوية يحافظ على نسب الشكل؛ النسب المختلفة ستمدد بُعدًا أكثر من الآخر.
+ينمو المثال البعدين من 100% إلى 125% خلال ثانيتين. استخدام نسب أفقية ورأسية متساوية يحافظ على نسب الشكل؛ النسب المختلفة ستمدد بعدًا أكثر من الآخر.
 
 ```java
 import com.aspose.slides.*;
@@ -101,11 +101,11 @@ try {
 }
 ```
 
-### **اللون**
+### **لون**
 
-استخدم [createColorEffect](https://reference.aspose.com/slides/ar/java/com.aspose.slides/ibehaviorfactory/#createColorEffect--) لتغيير التعبئة من الأزرق إلى البرتقالي. [getFrom](https://reference.aspose.com/slides/ar/java/com.aspose.slides/icoloreffect/#getFrom--) و[getTo](https://reference.aspose.com/slides/ar/java/com.aspose.slides/icoloreffect/#getTo--) هما ألوان؛ [getBy](https://reference.aspose.com/slides/ar/java/com.aspose.slides/icoloreffect/#getBy--) هو إزاحة لونية. يحدد [IBehavior.getProperties](https://reference.aspose.com/slides/ar/java/com.aspose.slides/ibehavior/#getProperties--) الخاصية التي تُحرك.
+اختر طريقة interpolating PowerPoint بين ألوان التعبئة [getFrom](https://reference.aspose.com/slides/java/com.aspose.slides/icoloreffect/#getFrom--) و[getTo](https://reference.aspose.com/slides/java/com.aspose.slides/icoloreffect/#getTo--) باستخدام [IColorEffect.setColorSpace](https://reference.aspose.com/slides/java/com.aspose.slides/icoloreffect/#setColorSpace-int-). [ColorSpace.RGB](https://reference.aspose.com/slides/java/com.aspose.slides/colorspace/#RGB) يُدخل القنوات الحمراء والخضراء والزرقاء. HSL يستخدم الصبغة، التشبع، والإضاءة. بالنسبة إلى HSL، يحدد [IColorEffect.setDirection](https://reference.aspose.com/slides/java/com.aspose.slides/icoloreffect/#setDirection-int-) المسار [clockwise or counterclockwise](https://reference.aspose.com/slides/java/com.aspose.slides/colordirection/) حول عجلة الصبغة. كلا الاتجاهين ينتقلان من اللون الابتدائي إلى اللون النهائي بينما يبقى الشكل في مكانه.
 
-يُهيأ تعبئة الشكل الصلبة إلى اللون الأزرق، مطابقةً لون البداية في الرسوم المتحركة. يحدد اختيار خاصية تعبئة اللون السلوك ما الجزء الذي يغيّر؛ لا تُحدد نقاط النهاية اللونية الخاصية نفسها. يصف التأثير المُحفظ انتقالًا إلى البرتقالي خلال ثانيتين.
+يستخدم المثال [createColorEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorfactory/#createColorEffect--) لتحريك تعبئة ثلاثة مستطيلات من الأحمر إلى الأزرق. يبدأ الثلاثة معًا وتستمر لمدة ست ثوانٍ.
 
 ```java
 import com.aspose.slides.*;
@@ -115,34 +115,49 @@ Presentation presentation = new Presentation();
 try {
     ISlide slide = presentation.getSlides().get_Item(0);
 
-    IAutoShape shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, 100, 100, 160, 80);
-    shape.getFillFormat().setFillType(FillType.Solid);
-    shape.getFillFormat().getSolidFillColor().setColor(Color.BLUE);
-
-    IEffect effect = slide.getTimeline().getMainSequence().addEffect(shape, EffectType.ChangeFillColor, EffectSubtype.None, EffectTriggerType.OnClick);
-    effect.getBehaviors().clear();
-
     IBehaviorFactory factory = new BehaviorFactory();
-    IColorEffect color = factory.createColorEffect();
-    color.getProperties().add(BehaviorProperty.getFillColor().getValue());
-    color.getFrom().setColor(Color.BLUE);
-    Color orange = new Color(255, 165, 0);
-    color.getTo().setColor(orange);
-    color.getTiming().setDuration(2f);
 
-    effect.getBehaviors().add(color);
+    String[] labels = { "RGB", "HSL clockwise", "HSL counterclockwise" };
+    int[] spaces = { ColorSpace.RGB, ColorSpace.HSL, ColorSpace.HSL };
+    int[] directions = { ColorDirection.Clockwise, ColorDirection.Clockwise, ColorDirection.CounterClockwise };
 
-    presentation.save("color.pptx", SaveFormat.Pptx);
+    int x = 30;
+    for (int i = 0; i < labels.length; i++) {
+        IAutoShape shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, x, 190, 210, 120);
+        shape.addTextFrame(labels[i]);
+        shape.getFillFormat().setFillType(FillType.Solid);
+        shape.getFillFormat().getSolidFillColor().setColor(Color.RED);
+
+        IEffect effect = slide.getTimeline().getMainSequence().addEffect(shape, EffectType.ChangeFillColor, EffectSubtype.None, EffectTriggerType.WithPrevious);
+        effect.getBehaviors().clear();
+
+        IColorEffect color = factory.createColorEffect();
+        color.getProperties().add(BehaviorProperty.getFillColor().getValue());
+        color.getFrom().setColor(Color.RED);
+        color.getTo().setColor(Color.BLUE);
+        color.setColorSpace(spaces[i]);
+        color.setDirection(directions[i]);
+        color.getTiming().setDuration(6f);
+        effect.getBehaviors().add(color);
+
+        x += 225;
+    }
+
+    presentation.save("color-spaces.pptx", SaveFormat.Pptx);
 } finally {
     presentation.dispose();
 }
 ```
 
-### **الفلتر**
+افتح `color-spaces.pptx` في PowerPoint واضغط **F5** لبدء العرض. راقب التعبئات في منتصف الانتقال. المستطيل RGB يمر عبر أرجواني داكن، مستطيل HSL باتجاه عقرب الساعة عبر أخضر، ومستطيل HSL باتجاه عكس عقرب الساعة عبر أرجواني ساطع.
 
-استخدم [createFilterEffect](https://reference.aspose.com/slides/ar/java/com.aspose.slides/ibehaviorfactory/#createFilterEffect--) لتحديد مسح. يحدد [getType](https://reference.aspose.com/slides/ar/java/com.aspose.slides/ifiltereffect/#getType--)، [getSubtype](https://reference.aspose.com/slides/ar/java/com.aspose.slides/ifiltereffect/#getSubtype--)، و[getReveal](https://reference.aspose.com/slides/ar/java/com.aspose.slides/ifiltereffect/#getReveal--) الفلتر، الاتجاه، وما إذا كان سيُظهر أو يُخفي الشكل.
+![Three rectangles changing from red to blue in PowerPoint through dark purple, green, and magenta respectively.](color-spaces.gif)
 
-يضبط هذا المثال مسحًا لمدة ثانيتين يُظهر الشكل باستخدام النوع الفرعي للاتجاه إلى اليمين. تنتمي إعدادات الفلتر إلى السلوك داخل التأثير، لذا تُضبط بعد إزالة عمليات الإعداد المسبق الأصلية.
+### **مرشح**
+
+استخدم [createFilterEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorfactory/#createFilterEffect--) لتحديد مسح. تُحدد [getType](https://reference.aspose.com/slides/java/com.aspose.slides/ifiltereffect/#getType--)، [getSubtype](https://reference.aspose.com/slides/java/com.aspose.slides/ifiltereffect/#getSubtype--)، و[getReveal](https://reference.aspose.com/slides/java/com.aspose.slides/ifiltereffect/#getReveal--) الفلتر، الاتجاه، وما إذا كان يجب إظهار أو إخفاء الشكل.
+
+يُكوّن هذا المثال مسحًا مدته ثانيتان يكشف الشكل باستخدام النوع الفرعي باتجاه اليمين. تنتمي إعدادات الفلتر إلى السلوك داخل التأثير، لذا تُكوَّن بعد إزالة عمليات الإعداد المسبق الأصلية.
 
 ```java
 import com.aspose.slides.*;
@@ -171,11 +186,11 @@ try {
 }
 ```
 
-### **الخاصية**
+### **خاصية**
 
-استخدم [createPropertyEffect](https://reference.aspose.com/slides/ar/java/com.aspose.slides/ibehaviorfactory/#createPropertyEffect--) لتحريك الشفافية. [getFrom](https://reference.aspose.com/slides/ar/java/com.aspose.slides/ipropertyeffect/#getFrom--)، [getTo](https://reference.aspose.com/slides/ar/java/com.aspose.slides/ipropertyeffect/#getTo--)، و[getBy](https://reference.aspose.com/slides/ar/java/com.aspose.slides/ipropertyeffect/#getBy--) هي سلاسل تُفسَّر باستخدام [getValueType](https://reference.aspose.com/slides/ar/java/com.aspose.slides/ipropertyeffect/#getValueType--) و[getCalcMode](https://reference.aspose.com/slides/ar/java/com.aspose.slides/ipropertyeffect/#getCalcMode--). اختر نقاط النهاية أو إزاحة نسبية بدلاً من ضبط الثلاثة معًا دون تمييز.
+استخدم [createPropertyEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorfactory/#createPropertyEffect--) لتحريك الشفافية. تُفسَّر [getFrom](https://reference.aspose.com/slides/java/com.aspose.slides/ipropertyeffect/#getFrom--)، [getTo](https://reference.aspose.com/slides/java/com.aspose.slides/ipropertyeffect/#getTo--)، و[getBy](https://reference.aspose.com/slides/java/com.aspose.slides/ipropertyeffect/#getBy--) كسلاسل نصية باستخدام [getValueType](https://reference.aspose.com/slides/java/com.aspose.slides/ipropertyeffect/#getValueType--) و[getCalcMode](https://reference.aspose.com/slides/java/com.aspose.slides/ipropertyeffect/#getCalcMode--). اختر نقاط النهاية أو إزاحة نسبية بدلاً من تعيين الثلاثة جميعًا دون تمييز.
 
-في هذا المثال، الخاصية المختارة هي الشفافية، والسلاسل الرقمية تُمثل تغييرًا من شفافية 25% إلى شفافية كاملة. يصف الاستيفاء الخطي تغييرًا تدريجيًا بين القيم. عند تعديل المثال لخاصية أخرى، اختر نوع قيمة وقيم نهائية مناسبة لتلك الخاصية.
+في هذا المثال، الخاصية المختارة هي الشفافية، والسلاسل الرقمية تمثل تغييرًا من شفافية 25% إلى شفافية كاملة. يصف الاستيفاء الخطي تغييرًا تدريجيًا بين تلك القيم. عند تكييف المثال لخاصية أخرى، اختر نوع قيمة وقيم نقطية مناسبة لتلك الخاصية.
 
 ```java
 import com.aspose.slides.*;
@@ -206,11 +221,11 @@ try {
 }
 ```
 
-### **التعيين**
+### **تعيين**
 
-استخدم [createSetEffect](https://reference.aspose.com/slides/ar/java/com.aspose.slides/ibehaviorfactory/#createSetEffect--) لتعيين الرؤية عبر [getTo](https://reference.aspose.com/slides/ar/java/com.aspose.slides/iseteffect/#getTo--). لا يُجري سلوك التعيين استيفاءً بين نقاط النهاية.
+استخدم [createSetEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorfactory/#createSetEffect--) لتعيين الظهور عبر [getTo](https://reference.aspose.com/slides/java/com.aspose.slides/iseteffect/#getTo--). سلوك التعيين لا يُجري استيفاءً بين نقطتي النهاية.
 
-يختار المثال خاصية الرؤية ويُعيّن السلسلة `visible` عندما يُنفّذ السلوك. المستطيل مرئي بالفعل في هذا العرض التقديمي البسيط، لذا قد لا ينتج عن التعيين تغييرًا بصريًا واضحًا بمفرده. تُعد هذه العملية مفيدة كجزء من تأثير أكبر يتحكم أيضًا في وقت إخفاء أو إظهار الشكل.
+يختار المثال خاصية الظهور ويُعيّن السلسلة `visible` عند تشغيل السلوك. المستطيل مرئي بالفعل في هذا العرض التقديمي البسيط، لذا قد لا يُظهر التعيين تغييرًا مرئيًا واضحًا بمفرده. تُعد هذه العملية مفيدة كجزء من تأثير أكبر يتحكم أيضًا في توقيت إخفاء أو إظهار الشكل.
 
 ```java
 import com.aspose.slides.*;
@@ -237,11 +252,11 @@ try {
 }
 ```
 
-### **الأمر**
+### **أمر**
 
-استخدم [createCommandEffect](https://reference.aspose.com/slides/ar/java/com.aspose.slides/ibehaviorfactory/#createCommandEffect--) وضع ضبط [getType](https://reference.aspose.com/slides/ar/java/com.aspose.slides/icommandeffect/#getType--)، [getCommandString](https://reference.aspose.com/slides/ar/java/com.aspose.slides/icommandeffect/#getCommandString--)، و[getShapeTarget](https://reference.aspose.com/slides/ar/java/com.aspose.slides/icommandeffect/#getShapeTarget--). ضع ملف تسجيل WAV باسم `sample.wav` في دليل العمل. يدمج هذا المثال الملف باستخدام [addAudioFrameEmbedded](https://reference.aspose.com/slides/ar/java/com.aspose.slides/ishapecollection/#addAudioFrameEmbedded-float-float-float-float-java.io.InputStream-) ويربط أمر تشغيل بالإطار الصوتي.
+استخدم [createCommandEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorfactory/#createCommandEffect--) و‑ configure [getType](https://reference.aspose.com/slides/java/com.aspose.slides/icommandeffect/#getType--), [getCommandString](https://reference.aspose.com/slides/java/com.aspose.slides/icommandeffect/#getCommandString--), و[getShapeTarget](https://reference.aspose.com/slides/java/com.aspose.slides/icommandeffect/#getShapeTarget--). ضع تسجيل صوتي بصيغة WAV باسم `sample.wav` في دليل العمل. يدمجه هذا المثال باستخدام [addAudioFrameEmbedded](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addAudioFrameEmbedded-float-float-float-float-java.io.InputStream-) ويُلحق أمر تشغيل بإطار الصوت.
 
-إطار الصوت هو هدف التأثير وأيضًا هدف الأمر. يربط ذلك طلب التشغيل بالتسجيل المدمج؛ لا تُحدِّد سلسلة الأمر نفسها أي كائن وسائط يتحكم فيه. يُضبط التأثير للبدء عند النقر أثناء عرض الشرائح.
+إطار الصوت هو كل من هدف التأثير وهدف الأمر. يربط هذا طلب التشغيل بالتسجيل المدمج؛ السلسلة الأمرية وحدها لا تُحدِّد أي كائن وسائط يجب التحكم فيه. يُكوَّن التأثير للبدء عند النقر أثناء عرض الشرائح.
 
 ```java
 import com.aspose.slides.*;
@@ -275,13 +290,13 @@ try {
 }
 ```
 
-يحفظ الأمر في `command.pptx`؛ ولا يُشغل التسجيل. يتطلب تشغيل التسجيل مشغِّل عرض شرائح يدعم الأمر وهدف وسائطه.
+يخزن الحفظ الأمر في `command.pptx`؛ لا يتم تشغيل التسجيل. يتطلب التشغيل مشغل عرض شرائح يدعم الأمر وهدف وسائطه.
 
 ## **إدارة مجموعة السلوكيات**
 
-[IBehaviorCollection](https://reference.aspose.com/slides/ar/java/com.aspose.slides/ibehaviorcollection/) يدعم [add](https://reference.aspose.com/slides/ar/java/com.aspose.slides/ibehaviorcollection/#add-com.aspose.slides.IBehavior-)، [insert](https://reference.aspose.com/slides/ar/java/com.aspose.slides/ibehaviorcollection/#insert-int-com.aspose.slides.IBehavior-)، [remove](https://reference.aspose.com/slides/ar/java/com.aspose.slides/ibehaviorcollection/#remove-com.aspose.slides.IBehavior-)، و[removeAt](https://reference.aspose.com/slides/ar/java/com.aspose.slides/ibehaviorcollection/#removeAt-int-). يفتح هذا المثال `rotation.pptx`، يضيف تحجيمًا، ينقله قبل الدوران، ويزيل الدوران. يغيّر إزالة وإعادة إدخال نفس الكائن موقعه المخزن دون إنشاء نسخة.
+[IBehaviorCollection](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorcollection/) تدعم [add](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorcollection/#add-com.aspose.slides.IBehavior-), [insert](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorcollection/#insert-int-com.aspose.slides.IBehavior-), [remove](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorcollection/#remove-com.aspose.slides.IBehavior-), و[removeAt](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorcollection/#removeAt-int-). يفتح هذا المثال `rotation.pptx`، يضيف تحجيمًا، يضعه قبل الدوران، ثم يزيل الدوران. يغيّر إزالة وإعادة إدخال نفس الكائن موقعه المخزن دون إنشاء نسخة.
 
-تغيّر تسلسل التعديلات المجموعة من دوران‑تحجيم إلى تحجيم‑دوران، ثم إلى تحجيم فقط. تشير الفهارس إلى المجموعة الحالية، لذا يستخدم الإزالة الفهرس الجديد للدوران بعد إعادة الترتيب. يؤكّد العد النهائي أي سلوك سيُحفظ.
+تغيّر تسلسل التعديلات المجموعة من دوران‑تحجيم إلى تحجيم‑دوران، ثم إلى تحجيم فقط. تشير الفهارس إلى المجموعة الحالية، لذا يستخدم الإزالة فهرس الدوران الجديد بعد إعادة الترتيب. يؤكد التعداد النهائي أي سلوك سيتم حفظه.
 
 ```java
 import com.aspose.slides.*;
@@ -312,17 +327,17 @@ try {
 }
 ```
 
-الناتج هو `ScaleEffect`: يبقى التحجيم فقط. لا يُسبب ترتيب المجموعة بمفرده جدولة السلوكيات واحدًا بعد الآخر. امسح المجموعة فقط عند استبدال جميع عملياتها.
+الناتج هو `ScaleEffect`: يبقى فقط التحجيم. لا يُحدد ترتيب المجموعة بذاته جدولة السلوكيات واحدًا بعد الآخر. احذف المجموعة فقط عند استبدال جميع عملياتها.
 
-## **تكوين توقيت السلوك**
+## **تهيئة توقيت السلوك**
 
-[IBehavior.getTiming](https://reference.aspose.com/slides/ar/java/com.aspose.slides/ibehavior/#getTiming--) يُظهر [ITiming](https://reference.aspose.com/slides/ar/java/com.aspose.slides/itiming/)، مستقلًا عن [IEffect.getTiming](https://reference.aspose.com/slides/ar/java/com.aspose.slides/ieffect/#getTiming--). يحدد توقيت التأثير الجدولة العامة للتأثير؛ يصف توقيت السلوك عملية داخل ذلك.
+[IBehavior.getTiming](https://reference.aspose.com/slides/java/com.aspose.slides/ibehavior/#getTiming--) يُظهر [ITiming](https://reference.aspose.com/slides/java/com.aspose.slides/itiming/)، بصورة مستقلة عن [IEffect.getTiming](https://reference.aspose.com/slides/java/com.aspose.slides/ieffect/#getTiming--). يحدد توقيت التأثير الجدولة للتأثير المُحيط؛ يصف توقيت السلوك عملية داخل ذلك التأثير.
 
 ### **تعيين المدة، التأخير، التكرار، والتسارع**
 
-افتح `rotation.pptx` واضبط المدة باستخدام [getDuration](https://reference.aspose.com/slides/ar/java/com.aspose.slides/itiming/#getDuration--) وتأخير المشغل باستخدام [getTriggerDelayTime](https://reference.aspose.com/slides/ar/java/com.aspose.slides/itiming/#getTriggerDelayTime--) بالثواني، ثم ضبط عدد التكرارات عبر [setRepeatCount](https://reference.aspose.com/slides/ar/java/com.aspose.slides/itiming/#setRepeatCount-float-). [getAccelerate](https://reference.aspose.com/slides/ar/java/com.aspose.slides/itiming/#getAccelerate--) و[getDecelerate](https://reference.aspose.com/slides/ar/java/com.aspose.slides/itiming/#getDecelerate--) هما كسور من المدة؛ حافظ على مجموعهما لا يتجاوز 1.
+افتح `rotation.pptx` وحدد المدة ([getDuration](https://reference.aspose.com/slides/java/com.aspose.slides/itiming/#getDuration--)) وتأخير المشغل ([getTriggerDelayTime](https://reference.aspose.com/slides/java/com.aspose.slides/itiming/#getTriggerDelayTime--)) بالثواني، ثم اضبط عدد التكرارات عبر [setRepeatCount](https://reference.aspose.com/slides/java/com.aspose.slides/itiming/#setRepeatCount-float-). [getAccelerate](https://reference.aspose.com/slides/java/com.aspose.slides/itiming/#getAccelerate--) و[getDecelerate](https://reference.aspose.com/slides/java/com.aspose.slides/itiming/#getDecelerate--) هما كسور من المدة؛ حافظ على مجموعهما لا يتجاوز 1.
 
-ملف الإدخال هو الملف المُنشأ في مثال الدوران، حيث يُعرف أن السلوك الأول هو دوران. يغيّر هذا المثال توقيت ذلك السلوك فقط؛ يظل زاويته 90 درجة محفوظة. يسهّل فصل الزاوية عن التوقيت تعديل الوتيرة دون إعادة بناء الرسوم المتحركة.
+ملف الإدخال هو نفس الملف المُنشأ في مثال الدوران، حيث يُعرف أن السلوك الأول هو دوران. يغيّر هذا المثال توقيت ذلك السلوك فقط؛ يظل زاوية الـ 90 درجة دون تغيير. الحفاظ على الفصل بين الزاوية والتوقيت يُسهل تعديل السرعة دون إعادة بناء الرسوم المتحركة.
 
 ```java
 import com.aspose.slides.*;
@@ -344,33 +359,33 @@ try {
 }
 ```
 
-يستخدم السلوك مدة ثانيتين، تأخيرًا نصف ثانية، وعدد تكرار 3. يُستَخدم أول 20٪ وآخر 20٪ من المدة للتسارع والتباطؤ.
+يستخدم السلوك مدة ثانيتين، وتأخيرًا نصف ثانية، وعدد تكرارات يساوي 3. تُستَخدم أول 20% وآخر 20% من مدته للتسارع وإبطاء الحركة.
 
-سياسات التكرار الأخرى تشمل [getRepeatDuration](https://reference.aspose.com/slides/ar/java/com.aspose.slides/itiming/#getRepeatDuration--)، [getRepeatUntilEndSlide](https://reference.aspose.com/slides/ar/java/com.aspose.slides/itiming/#getRepeatUntilEndSlide--)، و[getRepeatUntilNextClick](https://reference.aspose.com/slides/ar/java/com.aspose.slides/itiming/#getRepeatUntilNextClick--); اختر سياسةً واحدةً بدلًا من تفعيل كلهن معًا. تُعيد [getAutoReverse](https://reference.aspose.com/slides/ar/java/com.aspose.slides/itiming/#getAutoReverse--) تشغيل الرسوم المتحركة بالعكس بعد المرور للأمام. ينطبق التسارع والتباطؤ على التغييرات المستمرة، وليس على التعيينات المتقطعة أو الأوامر.
+تتضمن سياسات التكرار الأخرى [getRepeatDuration](https://reference.aspose.com/slides/java/com.aspose.slides/itiming/#getRepeatDuration--), [getRepeatUntilEndSlide](https://reference.aspose.com/slides/java/com.aspose.slides/itiming/#getRepeatUntilEndSlide--), و[getRepeatUntilNextClick](https://reference.aspose.com/slides/java/com.aspose.slides/itiming/#getRepeatUntilNextClick--); اختر سياسةً واحدةً بدلاً من تمكينها جميعًا. يُشغل [getAutoReverse](https://reference.aspose.com/slides/java/com.aspose.slides/itiming/#getAutoReverse--) الرسوم المتحركة عكسيًا بعد المرور الأمامي. ينطبق التسارع والإبطاء على التغييرات المستمرة، وليس على الإسنادات أو الأوامر المتقطعة.
 
 ## **إنشاء مسار حركة**
 
-استخدم [createMotionEffect](https://reference.aspose.com/slides/ar/java/com.aspose.slides/ibehaviorfactory/#createMotionEffect--) لإنشاء حركة. تصف [getFrom](https://reference.aspose.com/slides/ar/java/com.aspose.slides/imotioneffect/#getFrom--) و[getTo](https://reference.aspose.com/slides/ar/java/com.aspose.slides/imotioneffect/#getTo--) و[getBy](https://reference.aspose.com/slides/ar/java/com.aspose.slides/imotioneffect/#getBy--) إحداثيات أو إزاحات مبنية على النسب المئوية. لإنشاء مسار قابل للتحرير، أنشئ [MotionPath](https://reference.aspose.com/slides/ar/java/com.aspose.slides/motionpath/) وعيّنها عبر [IMotionEffect.setPath](https://reference.aspose.com/slides/ar/java/com.aspose.slides/imotioneffect/#setPath-com.aspose.slides.IMotionPath-). تخزن [IMotionPath](https://reference.aspose.com/slides/ar/java/com.aspose.slides/imotionpath/) أوامر المسار.
+استخدم [createMotionEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorfactory/#createMotionEffect--) لإنشاء حركة. تُصفّف [getFrom](https://reference.aspose.com/slides/java/com.aspose.slides/imotioneffect/#getFrom--), [getTo](https://reference.aspose.com/slides/java/com.aspose.slides/imotioneffect/#getTo--), و[getBy](https://reference.aspose.com/slides/java/com.aspose.slides/imotioneffect/#getBy--) إحداثيات أو إزاحات بنسية مئوية. لإنشاء مسار قابل للتحرير، أنشئ كائنًا من نوع [MotionPath](https://reference.aspose.com/slides/java/com.aspose.slides/motionpath/) وعيّنه عبر [IMotionEffect.setPath](https://reference.aspose.com/slides/java/com.aspose.slides/imotioneffect/#setPath-com.aspose.slides.IMotionPath-). تُخزن [IMotionPath](https://reference.aspose.com/slides/java/com.aspose.slides/imotionpath/) أوامر المسار.
 
-[MotionCommandPathType](https://reference.aspose.com/slides/ar/java/com.aspose.slides/motioncommandpathtype/) يحدد العملية:
+[MotionCommandPathType](https://reference.aspose.com/slides/java/com.aspose.slides/motioncommandpathtype/) يحدِّد العملية:
 
-| الأمر | النقاط | المعنى |
+| Command | Points | Meaning |
 | --- | --- | --- |
-| MoveTo | واحدة | تعيين موضع البداية. |
-| LineTo | واحدة | التحرك على مقطع مستقيم إلى نقطته النهائية. |
-| CurveTo | ثلاث | اتباع منحنى مكعّب يُحدَّد بنقطتي تحكم ونقطة نهائية. |
-| CloseLoop | لا شيء | العودة إلى موضع البداية. |
-| End | لا شيء | إنهاء المسار. |
+| MoveTo | One | تعيين موضع البداية. |
+| LineTo | One | التحرك على مقطع مستقيم إلى نقطته النهائية. |
+| CurveTo | Three | اتباع منحنى مكعب يُحدَّد بنقطتي تحكم ونقطة نهائية. |
+| CloseLoop | None | العودة إلى موضع البداية. |
+| End | None | إنهاء المسار. |
 
-[MotionPathPointsType](https://reference.aspose.com/slides/ar/java/com.aspose.slides/motionpathpointstype/) يصف خصائص تحرير النقاط، مثل نقاط الزاوية أو النقاط الملساء. لا يُستبدل بنوع الأمر. استخدم نوع نقطة المنحنى للمثال المنحني أدناه، ونوع نقطة الزاوية للقطاعات المستقيمة.
+[MotionPathPointsType](https://reference.aspose.com/slides/java/com.aspose.slides/motionpathpointstype/) يصف خصائص تحرير النقاط، مثل الزوايا الحادة أو السلسة. لا يحل محل نوع الأمر. استخدم نوع نقطة المنحنى لمثال المنحنى أدناه، ونوع نقطة الزاوية للقطاعات المستقيمة.
 
-إحداثيات المسار مُطبَّقة على أبعاد الشريحة: إزاحة X بقيمة 0.25 تمثل ربع عرض الشريحة، وليس 0.25 نقطة. Y الموجبة تتجه إلى الأسفل. تُحدد الأوامر المطلقة المواضع في نظام إحداثيات المسار؛ وتُحدد الأوامر النسبية الإزاحات من الموضع الحالي. هذا منفصل عن [getOrigin](https://reference.aspose.com/slides/ar/java/com.aspose.slides/imotioneffect/#getOrigin--) الذي يختار إطار مرجعي للمسار، و[getPathEditMode](https://reference.aspose.com/slides/ar/java/com.aspose.slides/imotioneffect/#getPathEditMode--) الذي يتحكم في كيفية تحرك المسار عند تحريك الشكل.
+إحداثيات المسار مُطابقة لأبعاد الشريحة: إزاحة X مقدارها 0.25 تمثل ربع عرض الشريحة، ليست 0.25 نقطة. Y الموجبة تتجه إلى الأسفل. الأوامر المطلقة تُحدِّد مواضعًا في نظام إحداثيات المسار؛ الأوامر النسبية تُحدِّد إزاحات من الموضع الحالي. يختلف ذلك عن [getOrigin](https://reference.aspose.com/slides/java/com.aspose.slides/imotioneffect/#getOrigin--) الذي يختار إطار مرجعي للمسار، و[getPathEditMode](https://reference.aspose.com/slides/java/com.aspose.slides/imotioneffect/#getPathEditMode--) الذي يتحكم في طريقة تحرك المسار عندما يتحرك الشكل.
 
 ### **إنشاء مسار مستقيم**
 
-أنشئ سلوك حركة بنقطة بدء، قطعة مستقيمة واحدة، وأمر نهاية. تتلقى [IMotionPath.add](https://reference.aspose.com/slides/ar/java/com.aspose.slides/imotionpath/#add-int-java.awt.geom.Point2D.Float---int-boolean-) نوع الأمر، نقاطه، نوع النقطة، وعلم إحداثيات نسبية.
+أنشئ سلوك حركة بنقطة بداية، مقطع مستقيم واحد، وأمر النهاية. يأخذ [IMotionPath.add](https://reference.aspose.com/slides/java/com.aspose.slides/imotionpath/#add-int-java.awt.geom.Point2D.Float---int-boolean-) نوع الأمر، نقاطه، نوع النقطة، وعلم إحداثيات نسبية.
 
-يؤسس أمر البداية (0, 0)، وينتهي الخط عند (0.25, 0)، مما يمنح المسار إزاحة أفقية بربع عرض الشريحة. لا يحتوي أمر النهاية على نقاط إحداثيات. بمجرد تعيين المسار، يربط إضافة سلوك الحركة إلى التأثير ذلك المسار بالمستطيل.
+يُنشئ الأمر الأولي (0, 0)، وتنتهي الخط إلى (0.25, 0) مما يضيف إزاحة أفقية قدرها ربع عرض الشريحة. لا يحتوي أمر النهاية على نقاط إحداثية. بمجرد تعيين المسار، يضيف سلوك الحركة إلى التأثير ويربط هذا المسار بالمستطيل.
 
 ```java
 import com.aspose.slides.*;
@@ -404,13 +419,13 @@ try {
 }
 ```
 
-`motion.pptx` يحتوي على سلوك حركة واحد بثلاثة أوامر مسار. تُستخدم أمثلة تحرير الملفات التالية هذا الهيكل المعروف.
+`motion.pptx` يحتوي على سلوك حركة واحد بثلاث أوامر مسار. تُستخدم أمثلة تحرير الملفات التالية هذا الهيكل المعروف.
 
 ### **مقارنة الإحداثيات المطلقة والنسبية**
 
-هذان الكائنان يصفان نفس المسار. ينتهي الأمر المطلق عند (0.3, 0.1)؛ يضيف الأمر النسبي (0.1, 0.1) إلى الموضع الحالي، لينتهي عند (0.2, 0).
+هذان كائكان مسار يصفان نفس المسار. الأمر المطلق ينتهي عند (0.3, 0.1)؛ الأمر النسبي يضيف (0.1, 0.1) إلى الموضع الحالي، (0.2, 0).
 
-كلا المسارين يبدأان من نفس الموضع. للخط النسبي، أضف إزاحات X وY إلى الموضع الحالي للحصول على نقطة النهاية؛ للخط المطلق، اقرأ نقطة النهاية مباشرة. سيتغيّر المسار إذا غيرت العلم دون تحويل الإحداثيات.
+كلا المسارين يبدآن من نفس الموضع. بالنسبة إلى الخط النسبي، أضف إزاحات X وY إلى الموضع الحالي للحصول على نقطة النهاية؛ بالنسبة إلى الخط المطلق، اقرأ نقطة النهاية مباشرة. تبديل العلم دون تحويل الإحداثيات سيؤدي إلى وصف مسار مختلف.
 
 ```java
 import com.aspose.slides.*;
@@ -425,13 +440,13 @@ relativePath.add(MotionCommandPathType.MoveTo, new Point2D.Float[] { new Point2D
 relativePath.add(MotionCommandPathType.LineTo, new Point2D.Float[] { new Point2D.Float(0.1f, 0.1f) }, MotionPathPointsType.Corner, true);
 ```
 
-عيّن أي من المسارين إلى سلوك حركة لاستخدامه في عرض تقديمي. يختار الوسيط البولياني الأخير الإحداثيات النسبية لذلك الأمر.
+عيّن أي من المسارين إلى سلوك حركة لاستخدامه في عرض تقديمي. تُحدِّد الوسيطة البوليانية الأخيرة الإحداثيات النسبية لذلك الأمر.
 
 ### **استبدال خط بمنحنى**
 
-افتح `motion.pptx` واستبدل أمر الخط بمنحنى مكعّب. زوِّد نقطتي التحكم أولًا، ثم نقطة النهاية.
+افتح `motion.pptx` واستبدل أمر الخط بمنحنى مكعب. قدِّم نقطتي التحكم أولًا، ثم نقطة النهاية.
 
-توفر الأوامر السابقة الموضع الابتدائي. تشكِّل النقطتان الأوليان المنحنى، بينما تمثّل الثالثة وجهته؛ ليست ثلاث نقاط وجهات متتابعة. يُحافظ تحديث نوع الأمر، نوع تحرير النقاط، ومصفوفة النقاط معًا على تناسق القطعة مع الهندسة الجديدة.
+الموضع الابتدائي يُقدَّم بالأمر السابق. تشكِّل النقطتان الأوليتان المنحنى، بينما النقطة الثالثة هي وجهته؛ ليست ثلاث وجهات متتابعة. يضمن تحديث نوع الأمر، نوع تحرير النقطة، ومصفوفة النقاط معًا احتفاظ القطعة باتساق الهندسة الجديدة.
 
 ```java
 import com.aspose.slides.*;
@@ -453,17 +468,23 @@ try {
 }
 ```
 
-المسار في `curve.pptx` لا يزال يحتوي على ثلاثة أوامر؛ الآن يعرّف الأمر الأوسط منحنى.
+المسار في `curve.pptx` لا يزال يحتوي على ثلاثة أوامر؛ الآن يُعرِّف الأمر الأوسط منحنى.
+
+<!-- visual-explanation:custom-animation:start -->
+[![Orange straight segment ends at .25,0; its blue cubic replacement uses two labelled control points and ends at .3,.1.](visual-custom-animation-b1f00ab59d82.svg)](visual-custom-animation-b1f00ab59d82.svg)
+
+*الخط الأصلي ينتهي عند (0.25, 0). الاستبدال المنحني يستخدم نقطتي تحكم (0.1, 0) و(0.2, 0.1)، ثم ينتهي عند (0.3, 0.1). الأمر السابق يوفِّر البداية؛ نقاط التحكم ليست وجهات متتابعة.*
+<!-- visual-explanation:custom-animation:end -->
 
 ## **فحص وتحرير مسار محفوظ**
 
-كل [IMotionCmdPath](https://reference.aspose.com/slides/ar/java/com.aspose.slides/imotioncmdpath/) يُظهر [getPoints](https://reference.aspose.com/slides/ar/java/com.aspose.slides/imotioncmdpath/#getPoints--)، [getCommandType](https://reference.aspose.com/slides/ar/java/com.aspose.slides/imotioncmdpath/#getCommandType--)، [getPointsType](https://reference.aspose.com/slides/ar/java/com.aspose.slides/imotioncmdpath/#getPointsType--)، و[isRelative](https://reference.aspose.com/slides/ar/java/com.aspose.slides/imotioncmdpath/#isRelative--). تستخدم الأمثلة التالية المسار ذو الثلاث أوامر في `motion.pptx`. للمدخلات العشوائية، حدِّد التأثير المقصود وتحقق من أنواع الأوامر وعدد النقاط قبل التحرير عبر الفهرس.
+كل [IMotionCmdPath](https://reference.aspose.com/slides/java/com.aspose.slides/imotioncmdpath/) يُظهر [getPoints](https://reference.aspose.com/slides/java/com.aspose.slides/imotioncmdpath/#getPoints--), [getCommandType](https://reference.aspose.com/slides/java/com.aspose.slides/imotioncmdpath/#getCommandType--), [getPointsType](https://reference.aspose.com/slides/java/com.aspose.slides/imotioncmdpath/#getPointsType--), و[isRelative](https://reference.aspose.com/slides/java/com.aspose.slides/imotioncmdpath/#isRelative--). تستخدم الأمثلة التالية المسار الثلاثي الأوامر المعروف في `motion.pptx`. بالنسبة إلى إدخال عشوائي، حدِّد التأثير المقصود وتحقق من أنواع الأوامر وعدد النقاط قبل التحرير حسب الفهرس.
 
 ### **قراءة الأوامر والإحداثيات**
 
-اقرأ المسار دون تغييره. لا تحتاج أوامر النهاية وإغلاق الحلقة إلى نقاط، لذا قد تحتاج إلى مصفوفة نقاط فارغة.
+اقرأ المسار دون تغييره. لا تحتاج أوامر النهاية وإغلاق الحلقة إلى نقاط، لذا احرص على إمكانية وجود مصفوفة نقاط null.
 
-تُظهر المخرجات كل نوع أمر رقمي مع علم الإحداثيات النسبية قبل سرد نقاطه. يُتيح لك ذلك التفريق بين نقطة نهائية وإزاحة قبل تعديل المسار. سيُظهر منحنى ثلاث نقاط، بينما يذكر الخط المستقيم في هذا الملف نقطة واحدة فقط.
+تُظهر النتيجة كل نوع أمر رقمي مع علم الإحداثيات النسبية قبل سرد نقاطه. يتيح لك ذلك التفريق بين نقطة نهائية وإزاحة قبل تعديل المسار. يُظهر المنحنى ثلاث نقاط، بينما يُظهر الخط المستقيم في هذا الملف نقطة واحدة فقط.
 
 ```java
 import com.aspose.slides.*;
@@ -487,13 +508,13 @@ try {
 }
 ```
 
-تتضمن القائمة نقطة بدء، وخطًا مطلقًا ينتهي عند (0.25, 0)، وأمر النهاية.
+تحتوي القائمة على نقطة بداية، خط مطلق ينتهي عند (0.25, 0)، وأمر انتهاء.
 
 ### **تغيير نقطة النهاية**
 
 افتح `motion.pptx` واستبدل مصفوفة نقاط الخط لتحريك نقطة النهاية.
 
-في ملف الإدخال، الفهرس 0 هو أمر البداية والفهرس 1 هو الخط. استبدال النقطة الوحيدة للخط يغيّر وجهته دون تغيير نوع الأمر أو توقيته أو موقعه في المجموعة. بما أن الأمر يستخدم إحداثيات مطلقة، فإن الزوج الجديد يحدد موضعًا وليس إزاحةً مضافة.
+في ملف الإدخال، الفهرس 0 هو الأمر الابتدائي والفهرس 1 هو الخط. استبدال النقطة الوحيدة للخط يغيّر وجهته دون تغيير نوع الأمر أو توقيته أو موقعه في المجموعة. لأن الأمر يستخدم إحداثيات مطلقة، تُحدِّد الزوج الجديد موضعًا وليس إزاحة مضافة.
 
 ```java
 import com.aspose.slides.*;
@@ -512,13 +533,13 @@ try {
 }
 ```
 
-الخط في `motion-endpoint.pptx` ينتهي عند (0.4, 0.1)؛ الملف الأصلي يبقى دون تغيير.
+الخط في `motion-endpoint.pptx` ينتهي عند (0.4, 0.1)؛ الملف الأصلي لم يتغير.
 
-### **استبدال مقطع**
+### **استبدال جزء**
 
-استخدم [insert](https://reference.aspose.com/slides/ar/java/com.aspose.slides/imotionpath/#insert-int-int-java.awt.geom.Point2D.Float---int-boolean-) و[removeAt](https://reference.aspose.com/slides/ar/java/com.aspose.slides/imotionpath/#removeAt-int-) لاستبدال الخط في `motion.pptx`. يُعيد الإدراج إزاحة الخط القديم إلى الفهرس 2.
+استخدم [insert](https://reference.aspose.com/slides/java/com.aspose.slides/imotionpath/#insert-int-int-java.awt.geom.Point2D.Float---int-boolean-) و[removeAt](https://reference.aspose.com/slides/java/com.aspose.slides/imotionpath/#removeAt-int-) لاستبدال الخط في `motion.pptx`. يدفع الإدراج الخط القديم إلى الفهرس 2.
 
-يوضح هذا استبدال كائن أمر بدلاً من تحرير إحداثياته الحالية. بعد الإدراج، تحتوي المجموعة مؤقتًا على أمر البداية، الخط الجديد، الخط القديم، وأمر النهاية. حذف الفهرس 2 يتخلّص من الخط القديم ويترك المسار الجديد في مكانه.
+يوضح هذا استبدال كائن الأمر بدلاً من تحرير إحداثياته الحالية. بعد الإدراج، تحتوي المجموعة مؤقتًا على الأمر الابتدائي، الخط الجديد، الخط القديم، وأمر النهاية. يزيل حذف الفهرس 2 الخط القديم ويترك المسار الجديد في مكانه.
 
 ```java
 import com.aspose.slides.*;
@@ -539,13 +560,13 @@ try {
 }
 ```
 
-المسار المحفوظ لا يزال يحتوي على ثلاثة أوامر، والخط الجديد ينتهي عند (0.2, 0.1) وأمر النهاية يبقى آخرًا.
+المسار المحفوظ لا يزال يحتوي على ثلاثة أوامر، مع الخط الجديد ينتهي عند (0.2, 0.1) وأمر النهاية في الأخير.
 
 ## **تعديل والتحقق من سلوك موجود**
 
-عند عدم معرفة فهرس السلوك، حدِّده بالنوع. يفتح هذا المثال `rotation.pptx`، يجد [IRotationEffect](https://reference.aspose.com/slides/ar/java/com.aspose.slides/irotationeffect/)، يغيّر الزاوية، ويتحقق من القيمة المحفوظة بعد إعادة الفتح.
+عند عدم معرفة فهرس السلوك، حدده حسب النوع. يفتح هذا المثال `rotation.pptx`، يجد [IRotationEffect](https://reference.aspose.com/slides/java/com.aspose.slides/irotationeffect/)، يغيّر الزاوية، ويتحقق من القيمة المحفوظة بعد إعادة الفتح.
 
-يتيح فحص النوع تخطي السلوكيات التي ليست دورانات. يقرأ التحميل الثاني الملف المحفوظ إلى كائن عرض تقديمي منفصل، لذا تتحقق المقارنة من البيانات المستمرة وليس من القيمة المتواجدة في الذاكرة. لا يزال هذا المثال يفترض أن التأثير المعروف هو الأول في التسلسل الرئيسي؛ لا يضمن اختيار سلوك بالنوع تحديد التأثير الصحيح في عرض تقديمي عشوائي.
+يسمح الفحص بالنوع لتخطي السلوكيات التي ليست دورانات. القراءة الثانية تُحمِّل الملف المحفوظ في كائن عرض تقديمي منفصل، لذا تتحقق المقارنة من البيانات المستمرة وليس من القيمة التي لا تزال في الذاكرة. لا يزال هذا المثال يفترض أن التأثير المعروف هو الأول في السلسلة الرئيسية؛ لا يضمن اختيار سلوك حسب النوع العثور على التأثير الصحيح في عرض تقديمي عشوائي.
 
 ```java
 import com.aspose.slides.*;
@@ -583,41 +604,41 @@ try {
 }
 ```
 
-الناتج هو `Rotation preserved: true`. طبّق نمط فحص النوع نفسه على سلوكيات أخرى. للتحقق الكامل من الحفظ، قارن شكل الهدف، التأثير، أنواع السلوكيات وترتيبها، التوقيت، وأوامر المسار. استخدم تسامحًا عدديًا للقيم ذات الفاصلة العائمة. لعروض تقديمية ذات تخطيط رسوم متحركة غير معروف، راجع [قراءة رسوم المتحركة للأشكال](/slides/ar/java/shape-animation/#read-shape-animations) لتجوال التسلسلات الرئيسية والتفاعلية.
+الناتج هو `Rotation preserved: true`. طبِّق نمط الفحص نفسه على سلوكيات أخرى. للتحقق الكامل من الحفظ، قارن شكل الهدف، التأثير، أنواع السلوكيات وترتيبها، التوقيت، وأوامر المسار. استخدم تسامحًا رقميًا للقيم العائمة. لعرض تقديمي يحتوي على تخطيط رسوم متحركة غير معروف، راجع [Read Shape Animations](/slides/ar/java/shape-animation/#read-shape-animations) لاستعراض السلاسل الرئيسية والتفاعلية.
 
 ## **ترتيب السلوكيات، الإعدادات المسبقة، والتشغيل**
 
-ترتيب السلوكيات في [IBehaviorCollection](https://reference.aspose.com/slides/ar/java/com.aspose.slides/ibehaviorcollection/) هو الترتيب المخزن لعمليات التأثير. ليس قائمة تشغيل ينتظر فيها كل سلوك تلقائيًا السلوك السابق. يحدد التوقيت والتأثير المحيط الجدولة. يمكن أن تتداخل السلوكيات، وقد تتفاعل العمليات على نفس الخاصية عبر [getAdditive](https://reference.aspose.com/slides/ar/java/com.aspose.slides/ibehavior/#getAdditive--) و[getAccumulate](https://reference.aspose.com/slides/ar/java/com.aspose.slides/ibehavior/#getAccumulate--). لا تستخدم إعادة ترتيب المجموعة وحدها لجدولة "تحريك، ثم دوران"؛ استخدم توقيتًا صريحًا أو تأثيرات منفصلة كما هو موضح في [رسوم المتحركة الشكلية](/slides/ar/java/shape-animation/).
+الترتيب في [IBehaviorCollection](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorcollection/) هو ترتيب التخزين لعمليات التأثير. ليس قائمة تشغيلٍ تجعل كل سلوك ينتظر تلقائيًا السلوك السابق. يحدد التوقيت والتأثير المُحيط الجدولة. يمكن للسلوكيات التداخل، وقد تتفاعل العمليات على نفس الخاصية عبر [getAdditive](https://reference.aspose.com/slides/java/com.aspose.slides/ibehavior/#getAdditive--) و[getAccumulate](https://reference.aspose.com/slides/java/com.aspose.slides/ibehavior/#getAccumulate--). لا تستخدم إعادة ترتيب المجموعة وحده لجدولة “تحريك، ثم دوران”؛ استخدم توقيتًا صريحًا أو تأثيرات منفصلة كما هو موضح في [رسوم متحركة الشكل](/slides/ar/java/shape-animation/).
 
-يصف [getType](https://reference.aspose.com/slides/ar/java/com.aspose.slides/ieffect/#getType--) و[getSubtype](https://reference.aspose.com/slides/ar/java/com.aspose.slides/ieffect/#getSubtype--) في التأثير الإعداد المسبق. لا يقدمان وصفًا كاملاً لشجرة سلوكيات مُعدَّلة. اختر الإعداد المسبق والنوع الفرعي قبل تخصيص السلوكيات: قد يؤدي تغيير الإعداد المسبق إلى إعادة بناء المجموعة وإلغاء عملياتك المخصصة. على سبيل المثال، قد يستبدل تغيير تأثير Spin المخصَّص إلى Fade سلوك الدوران بسلوكيات تعيين وفلتر. افحص المجموعة مرة أخرى بعد تغيير إعداد مسبق أو نوع فرعي. قد يؤدي مسح سلوكيات الإعداد المسبق أيضًا إلى إزالة عمليات الرؤية أو التهيئة التي يحتاجها الإعداد المسبق. تستخدم الأمثلة أشكالًا مرئية وتستبدل السلوكيات؛ لا تعيد بناء كل تنفيذ لإعداد مسبق.
+يصف [getType](https://reference.aspose.com/slides/java/com.aspose.slides/ieffect/#getType--) و[getSubtype](https://reference.aspose.com/slides/java/com.aspose.slides/ieffect/#getSubtype--) للتأثير إعداداته المسبقة. لا يُعدان وصفًا كاملاً لشجرة سلوكيات مُعدَّلة. اختر الإعداد المسبق والنوع الفرعي قبل تخصيص السلوكيات: قد يُعيد تغيير الإعداد المسبق بناء المجموعة ويُزيل عملياتك المخصصة. على سبيل المثال، قد يستبدل تغيير تأثير Spin المخصص إلى Fade سلوك الدوران بـ سلوكيات تعيين ومرشح. افحص المجموعة مرة أخرى بعد تغيير إعداد مسبق أو نوع فرعي. قد يؤدي مسح سلوكيات الإعداد المسبق أيضًا إلى إزالة عمليات الرؤية أو التهيئة التي يحتاجها الإعداد المسبق. تُظهر الأمثلة صراحةً أشكالًا مرئية وتستبدل السلوكيات؛ لا تُعيد بناء تنفيذ كل إعداد مسبق.
 
 ## **توافق الصيغ**
 
-شجرة السلوكيات المحفوظة لا تضمن تشغيلًا متطابقًا في كل عارض أو مترجم تصدير. افحص البيانات المحفوظة والإخراج المرسوم بشكل منفصل.
+شجرة سلوكيات مُحافظة لا تضمن تشغيلًا متطابقًا في كل عارض أو مُصدِّر. تحقق من البيانات المحفوظة والإخراج المرسوم بشكل منفصل.
 
-| الصيغة أو المخرج | ما الذي يجب التحقق منه |
+| الصيغة أو المخرجات | ما الذي يجب التحقق منه |
 | --- | --- |
-| PPTX | استخدمها كالصيغة الأساسية لهذه الأمثلة. أعد فتحها للتحقق من شجرة السلوكيات القابلة للتحرير، ثم افحص التشغيل في نسخة PowerPoint المستهدفة. |
-| PPT | يمكن أن يختلف التمثيل الثنائي القديم عن PPTX. اختبر دورة حفظ‑إعادة فتح منفصلة وتشغيل؛ لا تستنتج دعم كل تركيبة مخصصة من نجاح مخرجات PPTX. |
-| PDF, PNG, JPEG، وصور الشرائح الثابتة الأخرى | تحتوي على تمثيل شريحة ثابت، لا خط زمني تشغيل قابل للتشغيل أو إطار نهائي للرسوم المتحركة مضمَّن. |
-| [HTML5](/slides/ar/java/export-to-html5/) | يمكنه تشغيل الرسوم المتحركة المدعومة عندما يُفعَّل رسم متحركة الشكل في خيارات التصدير. اختبر تركيبات مخصصة في المتصفح. |
-| [GIF متحرك](/slides/ar/java/convert-powerpoint-to-animated-gif/) | يخزن إطارات مُرسَّمة، لا سلوكيات قابلة للتحرير أو تفاعلات بنقر. افحص الحركة المرسومة فعليًا. |
-| [فيديو](/slides/ar/java/convert-powerpoint-to-video/) | يرسُم إطارات الرسوم المتحركة ويشفرها كفيديو. يدعم فقط [الرسوم المتحركة والتأثيرات المدعومة](/slides/ar/java/convert-powerpoint-to-video/#supported-animations-and-effects)؛ لا تتحول الأوامر والأحداث التفاعلية إلى خط زمني قابل للتحرير. |
+| PPTX | استخدمه كالصيغة الأساسية لهذه الأمثلة. أعد فتحه للتحقق من شجرة السلوكيات القابلة للتحرير، ثم تحقق من التشغيل في نسخة PowerPoint المقصودة. |
+| PPT | قد تختلف التمثيلات الثنائية القديمة عن PPTX. اختبر دورة حفظ‑إعادة فتح منفصلة وتشغيل؛ لا تستنتج دعم كل تركيبة مخصصة بناءً على نجاح إخراج PPTX فقط. |
+| PDF, PNG, JPEG, وغيرها من صور الشرائح الثابتة | تحتوي على تمثيل ثابت للشرائح، وليس جدولة سلوكيات قابلة للتشغيل أو إطار نهائي للرسوم المتحركة مضمون. |
+| [HTML5](/slides/ar/java/export-to-html5/) | يمكنه تشغيل الرسوم المتحركة المدعومة عندما يُفعَّل رسوم متحركة الشكل في خيارات التصدير. اختبر التركيبات المخصصة في المتصفح. |
+| [Animated GIF](/slides/ar/java/convert-powerpoint-to-animated-gif/) | يخزن الإطارات المرسومة، وليس السلوكيات القابلة للتحرير أو التفاعل عند النقر. تحقق من الحركة المرسومة فعليًا. |
+| [Video](/slides/ar/java/convert-powerpoint-to-video/) | يرسم إطارات الرسوم المتحركة ويحوِّلها إلى فيديو. يقتصر الدعم على [الرسوم المتحركة والتأثيرات المدعومة](/slides/ar/java/convert-powerpoint-to-video/#supported-animations-and-effects)؛ لا تُصبح الأوامر والأحداث التفاعلية جدولًا زمنيًا قابلًا للتحرير. |
 
-## **الأسئلة الشائعة**
+## **الأسئلة المتكررة**
 
 **لماذا يحتوي التأثير على سلوكيات قبل أن أضيف أي شيء؟**
 
-إنشاء تأثير مُعد مسبقًا قد يُنشئ عملياته الأساسية. افحصها قبل اتخاذ قرار إما بتمديد الإعداد المسبق أو استبدال سلوكياته.
+إنشاء تأثير مُسبق قد يُنشئ عملياته الأساسية. افحصها قبل اتخاذ قرار إما بتمديد الإعداد المسبق أو استبدال سلوكياته.
 
 **هل يجعل نقل سلوك إلى البداية تشغيله أولًا؟**
 
-ليس بالضرورة. ترتيب المجموعة ليس بديلاً عن التوقيت. افحص التأخيرات، والمدة، والتفاعلات بين عمليات الخصائص نفسها.
+ليس بالضرورة. ترتيب المجموعة ليس بديلاً للتوقيت. تحقق من التأخيرات، المدد، والتفاعلات بين العمليات على نفس الخاصية.
 
 **لماذا لا يحتوي أمر النهاية على نقاط؟**
 
-يُشير إلى نهاية المسار ولا يحتاج إلى إحداثيات. تحقق من مصفوفة نقاط فارغة عند فحص مسار مقروء من ملف.
+إنه يُشير إلى نهاية المسار ولا يحتاج إحداثيات. تحقق من وجود مصفوفة نقاط null عند فحص مسار مأخوذ من ملف.
 
-**هل يكفي جولة حفظ‑إعادة فتح ناجحة لتأكيد التشغيل؟**
+**هل يكفي نجاح دورة حفظ‑إعادة فتح لتأكيد التشغيل؟**
 
-لا. تؤكد إعادة الفتح حفظ الخصائص التي فحصتها. اختبر مشغِّل عرض الشرائح أو تصدير الرسوم المتحركة بشكل منفصل لتأكيد سلوكه البصري.
+لا. يؤكد فتح الملف مرة أخرى حفظ الخصائص التي فحصتها. اختبر مشغل عرض الشرائح أو التصدير المتحرك بشكل منفصل لتأكيد سلوكه البصري.

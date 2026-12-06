@@ -1,15 +1,15 @@
 ---
-title: Správa datových řad v grafech v prezentacích pomocí JavaScriptu
+title: Spravujte řady dat diagramů v prezentacích pomocí JavaScriptu
 linktitle: Datové řady
 type: docs
 url: /cs/nodejs-java/chart-series/
 keywords:
-- řada grafu
+- řada diagramu
 - překrytí řad
 - barva řady
 - název řady
 - datový bod
-- buňka sešitu
+- buňka pracovního sešitu
 - mezera řady
 - záporná hodnota
 - PowerPoint
@@ -17,31 +17,33 @@ keywords:
 - Node.js
 - JavaScript
 - Aspose.Slides
-description: "Naučte se, jak spravovat řady grafu, datové body, buňky sešitu, formátování, překrytí, šířku mezery a záporné hodnoty v prezentacích pomocí JavaScriptu."
+description: "Naučte se, jak spravovat řady diagramů, datové body, buňky pracovního sešitu, formátování, překrytí, šířku mezery a záporné hodnoty v prezentacích pomocí JavaScriptu."
 ---
 ## **Přehled**
 
-Graf může ukládat své vykreslené hodnoty v buňkách sešitu nebo přímo jako číselné literály. A [ChartSeries](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/) představuje jeden soubor souvisejících hodnot a každý [ChartDataPoint](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/) představuje bod v této řadě. Objekt [ChartCategory](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartcategory/) poskytuje popisky nebo hodnoty seskupení sdílené řadami. V grafech vytvořených s výchozími daty používají názvy řad, kategorie a hodnoty bodů objekty [ChartDataCell](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatacell/) ze sešitu grafu.
+Diagram může uložit své vykreslené hodnoty buď v buňkách sešitu, nebo přímo jako číselné literály. [ChartSeries](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/) představuje jednu sadu souvisejících hodnot a každý [ChartDataPoint](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/) představuje bod v této sérii. Objekt [ChartCategory](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartcategory/) poskytuje štítky nebo hodnoty seskupení sdílené sériemi. V diagramech vytvořených s výchozími daty používají názvy sérií, kategorie a hodnoty bodů objekty [ChartDataCell](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatacell/) z pracovního sešitu diagramu.
 
-U typického kategoriálního grafu výchozí sešit používá řádek 0 pro názvy řad, sloupec 0 pro názvy kategorií a zbylé buňky pro hodnoty řad. Indexy listu, řádku a sloupce předávané metodě [ChartDataWorkbook.getCell](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdataworkbook/getcell/) jsou nulové. Toto uspořádání je užitečné, když vytvoříte graf s výchozími daty, ale nepředpokládejte, že každý existující graf jej používá. Pro načtenou prezentaci si před změnou hodnot sešitu prohlédněte buňky odkazované řadami, kategoriemi a datovými body.
+Pro typický sloupcový diagram s kategoriemi používá výchozí sešit řádek 0 pro názvy sérií, sloupec 0 pro názvy kategorií a zbývající buňky pro hodnoty sérií. Indexy listu, řádku a sloupce předávané metodě [ChartDataWorkbook.getCell](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdataworkbook/#getCell) jsou nulové. Toto uspořádání je užitečné, když vytvoříte diagram s výchozími daty, ale ne předpokládejte, že každý existující diagram jej používá. Pro načtenou prezentaci si před změnou hodnot v sešitu prohlédněte buňky, na které odkazují série, kategorie a datové body.
 
-Nastavení grafu mají tři různé úrovně:
+Nastavení diagramu mají tři různé úrovně:
 
-- Nastavení na úrovni řady, jako je [ChartSeries.getFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/getformat/), poskytuje výchozí vzhled pro všechny body v jedné řadě.
-- Nastavení datových bodů, jako je [ChartDataPoint.getFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/getformat/), přepisuje vzhled řady pro jeden bod.
-- Skupinová nastavení se vztahují na kompatibilní řady, které patří do stejné [ChartSeriesGroup](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseriesgroup/). Přístup ke skupině získáte pomocí [ChartSeries.getParentSeriesGroup](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/getparentseriesgroup/), když potřebujete nastavit možnosti jako překrytí nebo šířku mezery.
+- Nastavení na úrovni série, například [ChartSeries.getFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/#getFormat), poskytují výchozí vzhled pro všechny body v jedné sérii.
+- Nastavení datových bodů, například [ChartDataPoint.getFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/#getFormat), přepíší vzhled série pro jeden bod.
+- Skupinová nastavení se vztahují na kompatibilní série, které patří do stejné [ChartSeriesGroup](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseriesgroup/). Přístup ke skupině získáte pomocí [ChartSeries.getParentSeriesGroup](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/#getParentSeriesGroup), když potřebujete nastavit možnosti, jako je překrytí nebo šířka mezery.
 
-Když není explicitně nastaveno vyplnění bodu nebo řady, určují automatický vzhled styl grafu a téma. Když jsou přítomna jak formátování řady, tak bodu, má přednost formátování bodu.
+Když není nastaven žádný explicitní výplň bodu nebo série, určuje automatický vzhled styl a motiv diagramu. Když jsou přítomny oba formátování série i bodu, formátování bodu má přednost pro tento bod.
 
-![graf-serie-powerpoint](chart-series-powerpoint.png)
+![graf-série-powerpoint](chart-series-powerpoint.png)
 
-## **Nastavení hodnot řady pomocí číselných literálů**
+U seskupeného válcového diagramu viz, jak [změna 3D typu série nebo tvaru pruhu](/slides/cs/nodejs-java/3d-chart/#change-the-3d-series-type-and-bar-shape) ovlivňuje první sérii.
 
-Používejte číselné literály, když hodnoty řad pocházejí z aplikačních dat nebo výpočtů a nepotřebují odkazy na buňky listu. Zavolejte [setDataSourceTypeForValues](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapointcollection/setdatasourcetypeforvalues/) s [DataSourceType.DoubleLiterals](https://reference.aspose.com/slides/nodejs-java/aspose.slides/datasourcetype/) před přiřazením výsledku [getValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/getvalue/) každého bodu pomocí [setAsLiteralDouble](https://reference.aspose.com/slides/nodejs-java/aspose.slides/doublechartvalue/setasliteraldouble/).
+## **Nastavení hodnot sérií pomocí číselných literálů**
 
-Nastavení kolekce řídí typ zdroje všech hodnot bodů v dané řadě. Metoda [getDataSourceType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/basechartvalue/) každé hodnoty bodu vrací vybraný typ; změňte jej prostřednictvím nastavení kolekce. S `Worksheet` použijte [getAsCell](https://reference.aspose.com/slides/nodejs-java/aspose.slides/doublechartvalue/getascell/) k přístupu k odkazované buňce. S `DoubleLiterals` použijte [getAsLiteralDouble](https://reference.aspose.com/slides/nodejs-java/aspose.slides/doublechartvalue/getasliteraldouble/) nebo `setAsLiteralDouble` k přímému čtení nebo zápisu čísla.
+Používejte číselné literály, když hodnoty sérií pocházejí z aplikačních dat nebo výpočtů a nepotřebují odkazy na buňky listu. Zavolejte [setDataSourceTypeForValues](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForValues) s [DataSourceType.DoubleLiterals](https://reference.aspose.com/slides/nodejs-java/aspose.slides/datasourcetype/) před přiřazením výsledku [getValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/#getValue) každého bodu pomocí [setAsLiteralDouble](https://reference.aspose.com/slides/nodejs-java/aspose.slides/doublechartvalue/#setAsLiteralDouble).
 
-Následující příklad vytvoří sloupcový graf s výchozími řadami a kategoriemi a poté přiřadí vypočítané hodnoty 10, 20 atd. k existujícím bodům první řady. Uloží prezentaci, znovu ji otevře a vytiskne uložené hodnoty.
+Nastavení kolekce řídí typ zdroje všech hodnot bodů v dané sérii. Metoda [getDataSourceType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/basechartvalue/#getDataSourceType) každé hodnoty bodu vrací vybraný typ; změňte jej přes nastavení kolekce. S `Worksheet` použijte [getAsCell](https://reference.aspose.com/slides/nodejs-java/aspose.slides/doublechartvalue/#getAsCell) pro přístup k odkazované buňce. S `DoubleLiterals` použijte [getAsLiteralDouble](https://reference.aspose.com/slides/nodejs-java/aspose.slides/doublechartvalue/#getAsLiteralDouble) nebo `setAsLiteralDouble` pro přímé čtení či zápis čísla.
+
+Následující příklad vytvoří sloupcový diagram s výchozími sériemi a kategoriemi a přiřadí vypočtené hodnoty 10, 20 atd. k existujícím bodům první série. Uloží prezentaci, znovu ji otevře a vytiskne uložené hodnoty.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -77,15 +79,15 @@ try {
 }
 ```
 
-Typ zdroje hodnoty bodu je oddělený od [ChartData.getDataSourceType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdata/getdatasourcetype/), který určuje interní nebo externí konfiguraci sešitu grafu. Použití číselných literálů samo o sobě neodstraňuje vložený sešit. V tomto příkladu zůstává sešit dostupný pro popisky kategorií, názvy řad a ostatní řady. Viz [Chart Workbook](/slides/cs/nodejs-java/chart-workbook/) pro správu sešitu.
+Typ zdroje hodnoty bodu je oddělený od [ChartData.getDataSourceType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdata/#getDataSourceType), který identifikuje interní nebo externí konfiguraci pracovního sešitu diagramu. Používání číselných literálů samo o sobě neodstraňuje vložený sešit. V tomto příkladu sešit zůstává dostupný pro štítky kategorií, názvy sérií a ostatní série. Viz [Chart Workbook](/slides/cs/nodejs-java/chart-workbook/) pro správu sešitu.
 
-Pro rozptylové a bublinové grafy použijte [setDataSourceTypeForXValues](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapointcollection/setdatasourcetypeforxvalues/) a [setDataSourceTypeForYValues](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapointcollection/setdatasourcetypeforyvalues/) k výběru zdrojů pro [getXValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/getxvalue/) a [getYValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/getyvalue/). Bublinové grafy také používají [setDataSourceTypeForBubbleSizes](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapointcollection/setdatasourcetypeforbubblesizes/) pro [getBubbleSize](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/getbubblesize/). Nastavte každý příslušný zdroj na `DoubleLiterals` před přiřazením čísel pomocí metody `setAsLiteralDouble` dané hodnoty.
+Pro rozptylové a bublinové diagramy použijte [setDataSourceTypeForXValues](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForXValues) a [setDataSourceTypeForYValues](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForYValues) pro výběr zdrojů pro [getXValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/#getXValue) a [getYValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/#getYValue). Bublinové diagramy také používají [setDataSourceTypeForBubbleSizes](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForBubbleSizes) pro [getBubbleSize](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/#getBubbleSize). Nastavte každý příslušný zdroj na `DoubleLiterals` před přiřazením čísel pomocí metody `setAsLiteralDouble` dané hodnoty.
 
-## **Nastavení překrytí řady v grafu**
+## **Nastavení překrytí sérií diagramu**
 
-[ChartSeries.getOverlap](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/getoverlap/) udává, jak moc se překrývají pruhy nebo sloupce v 2D grafu, v rozmezí -100 až 100 procent. Jedná se o jen‑read‑only projekci nastavení ve skupině nadřazených řad. Použijte [ChartSeriesGroup.setOverlap](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseriesgroup/setoverlap/) pro aktualizaci každé kompatibilní řady ve skupině. Tato možnost se vztahuje na typy grafů, které zobrazují seskupené pruhy nebo sloupce; neovlivní nesouvisející skupiny řad v kombinovaném grafu.
+[ChartSeries.getOverlap](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/#getOverlap) uvádí, jak moc se přetínají pruhy nebo sloupce v 2D diagramu, v rozmezí –100 % až 100 %. Jedná se o pouze‑ke‑čtení projekci nastavení na rodičovskou skupinu sérií. Použijte [ChartSeriesGroup.setOverlap](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseriesgroup/#setOverlap) pro aktualizaci všech kompatibilních sérií v této skupině. Tato volba se vztahuje na typy diagramů, které zobrazují seskupené pruhy nebo sloupce; neovlivňuje nesouvisející skupiny sérií v kombinovaném diagramu.
 
-Následující příklad nastaví překrytí pro skupinu, která obsahuje první řadu:
+Následující příklad nastaví překrytí pro skupinu, která obsahuje první sérii:
 
 ```javascript
 const aspose = {};
@@ -100,7 +102,7 @@ const presentation = new aspose.slides.Presentation();
 try {
     const slide = presentation.getSlides().get_Item(firstSlideIndex);
 
-    // Nový graf obsahuje ukázkové řady, kategorie a hodnoty.
+    // Nový diagram obsahuje ukázkové řady, kategorie a hodnoty.
     const chart = slide.getShapes().addChart(aspose.slides.ChartType.ClusteredColumn, 20, 20, 500, 200);
 
     const series = chart.getChartData().getSeries().get_Item(firstSeriesIndex);
@@ -114,13 +116,13 @@ try {
 
 Výsledek:
 
-![Překrytí řad](series_overlap.png)
+![Překrytí sérií](series_overlap.png)
 
-## **Změna barvy výplně řady**
+## **Změna barvy výplně série**
 
-Použijte [ChartSeries.getFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/getformat/) k nastavení výchozí výplně pro celou řadu. Pokud má bod již explicitní výplň, jeho nastavení [ChartDataPoint.getFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/getformat/) přepíše výplň řady pro tento bod.
+Použijte [ChartSeries.getFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/#getFormat) pro nastavení výchozí výplně celé série. Pokud má bod již explicitní výplň, jeho nastavení [ChartDataPoint.getFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/#getFormat) přepíše výplň série pro tento bod.
 
-Následující příklad použije plnou modrou výplň na první řadu:
+Následující příklad použije jednotnou modrou výplň na první sérii:
 
 ```javascript
 const aspose = {};
@@ -150,11 +152,11 @@ try {
 
 Výsledek:
 
-![Barva řady](series_color.png)
+![Barva série](series_color.png)
 
-## **Změna názvu řady**
+## **Změna názvu série**
 
-Název řady je uložen v sešitu grafu a obvykle se zobrazuje v legendě. Ve výchozím sešitu vytvořeném pro seskupený sloupcový graf je buňka B1 v řádku 0, sloupci 1 a obsahuje název první řady. Následující pojmenované konstanty dělají tuto strukturu explicitní:
+Název série je uložen v pracovním sešitu diagramu a obvykle se zobrazuje v legendě. Ve výchozím sešitu vytvořeném pro seskupený sloupcový diagram je buňka B1 v řádku 0, sloupci 1 a obsahuje název první série. Následující pojmenované konstanty v příkladu tuto strukturu explicitně znázorňují:
 
 ```javascript
 const aspose = {};
@@ -181,7 +183,7 @@ try {
 }
 ```
 
-Můžete také aktualizovat buňku již odkazovanou metodou [ChartSeries.getName](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/getname/). Tento přístup se vyhýbá předpokladu konkrétního řádku a sloupce v existujícím grafu:
+Můžete také aktualizovat buňku již odkazovanou metodou [ChartSeries.getName](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/#getName). Tento přístup se vyhýbá předpokladu konkrétního řádku a sloupce v existujícím diagramu:
 
 ```javascript
 const aspose = {};
@@ -209,15 +211,15 @@ try {
 
 Výsledek:
 
-![Název řady](series_name.png)
+![Název série](series_name.png)
 
-### **Vytvoření řady s názvem ze více buněk**
+### **Vytvoření série s názvem z více buněk**
 
-Složený název řady je užitečný, když je název produktu a vykazovací období uloženo v samostatných buňkách sešitu. Například můžete zkombinovat `Product A` v B1 a `2026` v C1 do jediného názvu řady a přitom zachovat obě části propojené s jejich zdrojovými buňkami.
+Kompozitní název série je užitečný, když je název produktu a období reportování uloženy v samostatných buňkách sešitu. Například můžete zkombinovat `Product A` v B1 a `2026` v C1 do jediného názvu série a přitom zachovat oba díly propojené na jejich zdrojové buňky.
 
-Použijte [ChartDataWorkbook.getCellCollection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdataworkbook/getcellcollection/) pro získání rozsahu názvu a poté předávejte tuto kolekci metodě [ChartSeriesCollection.add](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseriescollection/add/). Argument `skipHiddenCells` určuje, zda jsou zahrnuty skryté buňky: `true` je vyloučí, `false` zahrne. Tento příklad používá `false` k zahrnutí všech buněk v rozsahu názvu.
+Použijte [ChartDataWorkbook.getCellCollection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdataworkbook/#getCellCollection) pro získání rozsahu názvů a poté předáte tuto kolekci metodě [ChartSeriesCollection.add](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseriescollection/#add). Argument `skipHiddenCells` určuje, zda jsou skryté buňky zahrnuty: `true` je vyloučí, `false` zahrne. Tento příklad používá `false` pro zahrnutí všech buněk v rozsahu názvu.
 
-Následující příklad vytvoří prezentaci s jednou řadou a dvěma datovými body. Buňky B1:C1 poskytují jen název řady; A2:A3 poskytují popisky kategorií a B2:B3 číselné hodnoty.
+Následující příklad vytvoří prezentaci s jednou sérií a dvěma datovými body. Buňky B1:C1 poskytují pouze název série; A2:A3 poskytují štítky kategorií a B2:B3 číselné hodnoty.
 
 ```javascript
 const aspose = {};
@@ -258,15 +260,48 @@ try {
 }
 ```
 
-Výsledný název řady je `Product A 2026` s mezerou mezi dvěma hodnotami buněk. Legenda jej zobrazuje jako jeden záznam pro oba sloupce. Obrázek níže ukazuje výsledek:
+Výsledný název série je `Product A 2026`, s mezerou mezi dvěma hodnotami buněk. Legenda jej zobrazuje jako jednu položku pro oba sloupce. Obrázek níže ukazuje výsledek:
 
-![Sloupcový graf s hodnotami North a South a složeným názvem řady Product A 2026 v legendě](composite_series_name.png)
+![Sloupcový diagram s hodnotami North a South a kompozitním názvem série Product A 2026 v legendě](composite_series_name.png)
 
-## **Získání automatické barvy výplně řady**
+### **Získání zdrojových buněk názvů sérií**
 
-[ChartSeries.getAutomaticSeriesColor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/getautomaticseriescolor/) vrací barvu vypočtenou z indexu řady a stylu grafu. Jedná se o barvu použité, když výplň řady není explicitně definována. Volání metody pouze čte vypočtenou barvu; nepřiřazují se nové výplně.
+Chcete‑li zjistit, odkud název série pochází, přečtěte [ChartSeries.getName](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/#getName) a ověřte jeho [getDataSourceType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/basechartvalue/#getDataSourceType). Pro `Worksheet` metoda [getCellsAddressInWorkbook](https://reference.aspose.com/slides/nodejs-java/aspose.slides/stringchartvalue/#getCellsAddressInWorkbook) vrací adresu buněk, které název poskytují. Tato adresa vylučuje číselné hodnoty série a nepředstavuje celý datový rozsah diagramu.
 
-Následující příklad vytiskne automatickou barvu každé výchozí řady:
+Pro jiné typy zdrojů metoda vrací prázdný řetězec. Série může mít i nadále název, například řetězcový literál, i když není k dispozici adresa listu.
+
+Následující příklad předpokládá, že první tvar na první snímku `sample.pptx` je diagram. Některé názvy sérií pocházejí z buněk listu a jeden je řetězcový literál. Příklad vytiskne každý název, jeho typ zdroje a adresu listu, pokud je dostupná.
+
+```javascript
+const aspose = {};
+aspose.slides = require("aspose.slides.via.java");
+
+const presentation = new aspose.slides.Presentation("sample.pptx");
+try {
+    const chart = presentation.getSlides().get_Item(0).getShapes().get_Item(0);
+    const seriesCollection = chart.getChartData().getSeries();
+
+    for (let i = 0; i < seriesCollection.size(); i++) {
+        const series = seriesCollection.get_Item(i);
+        const name = series.getName();
+        const address = name.getCellsAddressInWorkbook();
+        const sourceType = name.getDataSourceType();
+        const source = sourceType === aspose.slides.DataSourceType.Worksheet ? "Worksheet" : "StringLiterals";
+
+        console.log("Series name: " + name.toString());
+        console.log("Data source: " + source);
+        console.log(!address ? "No worksheet address is available for this source type." : "Worksheet address: " + address);
+    }
+} finally {
+    presentation.dispose();
+}
+```
+
+## **Získání automatické barvy výplně série**
+
+[ChartSeries.getAutomaticSeriesColor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/#getAutomaticSeriesColor) vrací barvu vypočtenou z indexu série a stylu diagramu. Jedná se o barvu použitou, když výplň série není explicitně definována. Zavolání metody pouze načte vypočtenou barvu; ne přiřazuje novou výplň.
+
+Následující příklad vytiskne automatickou barvu každé výchozí série:
 
 ```javascript
 const aspose = {};
@@ -292,7 +327,7 @@ try {
 }
 ```
 
-Ukázkový výstup pro výchozí styl grafu:
+Výstup pro výchozí styl diagramu:
 
 ```text
 Series 0: java.awt.Color[r=79,g=129,b=189]
@@ -300,13 +335,13 @@ Series 1: java.awt.Color[r=192,g=80,b=77]
 Series 2: java.awt.Color[r=155,g=187,b=89]
 ```
 
-Přesné barvy závisí na stylu grafu a tématu.
+Přesné barvy závisí na stylu a motivu diagramu.
 
-## **Nastavení invertované výplně pro řadu grafu**
+## **Nastavení inverzní výplně pro sérii diagramu**
 
-Pro pruhové, sloupcové a bublinové řady může [ChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/setinvertifnegative/) zobrazovat záporné hodnoty jinou výplní. Nastavte běžnou výplň řady na plnou, povolte inverzi a přiřaďte barvu záporné hodnoty pomocí [ChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/getinvertedsolidfillcolor/). Záporná čísla zůstávají v sešitu beze změny; mění se jen jejich zobrazovaná barva.
+U pruhových, sloupcových a bublinových sérií může [ChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/#setInvertIfNegative) zobrazit záporné hodnoty jinou výplní. Nastavte běžnou výplň série na jednotnou, povolte inverzi a přiřaďte barvu záporných hodnot pomocí [ChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/#getInvertedSolidFillColor). Záporná čísla zůstávají v sešitu nezměněna; mění se jen jejich zobrazovaná barva.
 
-Následující příklad nahradí výchozí data grafu jednou řadou. Řádek 0 listu obsahuje název řady, sloupec 0 názvy kategorií a sloupec 1 hodnoty:
+Následující příklad nahradí výchozí data diagramu jednou sérií. Řádek 0 listu obsahuje název série, sloupec 0 obsahuje názvy kategorií a sloupec 1 obsahuje hodnoty:
 
 ```javascript
 const aspose = {};
@@ -366,9 +401,9 @@ try {
 
 Výsledek:
 
-![Invertovaná plná výplň](inverted_solid_fill_color.png)
+![Inverzní jednotná výplň](inverted_solid_fill_color.png)
 
-Inverzi můžete povolit jen pro jeden bod pomocí [ChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/setinvertifnegative/). V následujícím příkladu je inverze zakázána pro řadu a povolena pouze pro vybraný bod. Bod je také přiřazen zápornou hodnotou, aby byl efekt viditelný:
+Inverzi můžete povolit i pro jeden bod pomocí [ChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/#setInvertIfNegative). V následujícím příkladu je inverze vypnuta pro sérii a povolena jen pro vybraný bod. Bod také získá zápornou hodnotu, aby byl efekt viditelný:
 
 ```javascript
 const aspose = {};
@@ -407,9 +442,9 @@ try {
 
 ## **Vymazání konkrétní hodnoty datového bodu**
 
-Pro vyprázdnění jednoho bodu bez odstranění ostatních bodů nastavte jeho podporující buňku sešitu na `null`. U sloupcového grafu je vykreslená hodnota dostupná přes [ChartDataPoint.getValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/getvalue/). Datový bod zůstává na stejné pozici kategorie, ale graf ho podle nastavení prázdných hodnot interpretuje jako prázdný.
+Chcete‑li učinit jeden bod prázdným, aniž byste odstraňovali ostatní body, nastavte buňku v sešitu, na kterou odkazuje, na `null`. U sloupcového diagramu je vykreslená hodnota dostupná přes [ChartDataPoint.getValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/#getValue). Datový bod zůstane ve stejné pozici kategorie, ale diagram jej podle nastavení prázdných hodnot bude považovat za prázdný.
 
-Následující příklad vymaže pouze druhý bod v první řadě:
+Následující příklad vymaže pouze druhý bod v první sérii:
 
 ```javascript
 const aspose = {};
@@ -435,17 +470,17 @@ try {
 }
 ```
 
-Rozptylové grafy používají samostatné buňky X a Y a bublinové grafy také buňku velikosti. Vymažte jen buňku, která představuje hodnotu, kterou chcete odstranit. Nevolajte [ChartDataPointCollection.clear](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapointcollection/clear/) pokud chcete zachovat ostatní body, protože tato metoda odstraní všechny datové body z kolekce.
+Rozptylové diagramy používají samostatné buňky X a Y a bublinové diagramy také buňku pro velikost. Vymažte jen buňku, která představuje hodnotu, kterou chcete odstranit. Nepoužívejte [ChartDataPointCollection.clear](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapointcollection/#clear), pokud chcete zachovat ostatní body, protože tato metoda odstraní všechny datové body z kolekce.
 
-## **Ovládání zobrazení prázdných buněk**
+## **Řízení zobrazování prázdných buněk**
 
-Skryté buňky, které obsahují hodnoty, jsou odlišné od prázdných buněk. Pro zahrnutí nebo vyloučení dat ze skrytých řádků a sloupců listu viz [Include Data from Hidden Rows and Columns](/slides/cs/nodejs-java/chart-workbook/#include-data-from-hidden-rows-and-columns).
+Skryté buňky obsahující hodnoty jsou jiný případ než prázdné buňky. Pro zahrnutí nebo vyloučení dat ze skrytých řádků a sloupců listu viz [Include Data from Hidden Rows and Columns](/slides/cs/nodejs-java/chart-workbook/#include-data-from-hidden-rows-and-columns).
 
-Prázdná buňka sešitu představuje chybějící data; buňka obsahující `0` představuje známou číselnou hodnotu. Zavolejte [ChartDataCell.setValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatacell/setvalue/) s `null` pro vyprázdnění buňky. Číselná nula zůstává nulou bez ohledu na nastavení prázdných buněk.
+Prázdná buňka sešitu představuje chybějící data; buňka obsahující `0` představuje známou číselnou hodnotu. Zavolejte [ChartDataCell.setValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatacell/#setValue) s `null` pro označení buňky jako prázdné. Číselná nula zůstane nulou bez ohledu na nastavení prázdných buněk.
 
-Použijte [Chart.setDisplayBlanksAs](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chart/setdisplayblanksas/) pro volbu, jak má graf zobrazovat prázdné buňky. Toto nastavení se vztahuje na celý graf. Mění způsob, jakým jsou prázdná místa vykreslována, aniž by prázdná buňka byla zaplněna nulou nebo interpolovanou hodnotou.
+Použijte [Chart.setDisplayBlanksAs](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chart/#setDisplayBlanksAs) pro volbu, jak má diagram zobrazovat prázdné buňky. Toto nastavení se vztahuje na celý diagram. Mění, jak jsou prázdná místa vykreslena, aniž by vyplnilo prázdnou buňku nulou nebo interpolovanou hodnotou.
 
-Následující samostatně fungující příklad vytvoří čárový graf s jednou řadou, vymaže hodnotu pro den 3 a uloží stejný graf ve všech režimech. Vstupní soubor není potřeba. [ChartDataWorkbook](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdataworkbook/) používá list 0, sloupec 0 pro popisky kategorií a sloupec 1 pro hodnoty; řádek 0 obsahuje název řady. Konečná data jsou `10, 20, empty, 30, 40`.
+Následující samostatný příklad vytvoří čárový diagram s jednou sérií, vymaže hodnotu pro den 3 a uloží diagram ve všech třech režimech. Vstupní soubor není potřeba. [ChartDataWorkbook](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdataworkbook/) používá list 0, sloupec 0 pro štítky kategorií a sloupec 1 pro hodnoty; řádek 0 obsahuje název série. Výsledná data jsou `10, 20, empty, 30, 40`.
 
 ```javascript
 const aspose = {};
@@ -473,7 +508,7 @@ try {
         series.getDataPoints().addDataPointForLineSeries(valueCell);
     }
 
-    // Nechte den 3 skutečně prázdný, při zachování jeho kategorie a datového bodu.
+    // Nechte den 3. den skutečně prázdný, přičemž zachováte jeho kategorii a datový bod.
     workbook.getCell(0, 3, 1).setValue(null);
 
     const modes = [aspose.slides.DisplayBlanksAsType.Gap, aspose.slides.DisplayBlanksAsType.Zero, aspose.slides.DisplayBlanksAsType.Span];
@@ -487,19 +522,19 @@ try {
 }
 ```
 
-Každý výstupní soubor ukládá režim nastavený před uložením: `empty_cells_Gap.pptx`, `empty_cells_Zero.pptx` a `empty_cells_Span.pptx`. Pro uložení jen jedné verze nastavte požadovaný režim a prezentaci uložte jednou místo opakovaného iterování přes režimy.
+Každý výstupní soubor ukládá režim přiřazený před uložením: `empty_cells_Gap.pptx`, `empty_cells_Zero.pptx` a `empty_cells_Span.pptx`. Pro uložení jen jedné verze přiřaďte požadovaný režim a prezentaci uložte jednou místo iterace přes režimy.
 
-Porovnání níže ukazuje stejná data ve všech třech souborech. Den 3 je v sešitu v každém případě prázdný:
+Srovnání níže ukazuje stejná data ve všech třech souborech. Den 3 je ve všech případech v sešitu prázdný:
 
-![Čárové grafy se stejnými daty: Gap přeruší čáru v den 3, Zero spustí čáru na nulu, a Span spojí den 2 s dnem 4.](display_blanks_as.png)
+![Čárové diagramy se stejnými daty: Gap přeruší čáru v den 3, Zero snižuje čáru na nulu a Span spojuje den 2 s dnem 4.](display_blanks_as.png)
 
-Viditelný efekt závisí na typu grafu. Čárový graf usnadňuje porovnání všech tří režimů. Pruhové a sloupcové grafy nemají čáru, kterou by bylo možné propojit přes chybějící kategorii, takže `Span` nemůže vytvořit ukázaný spojující úsek; chybějící sloupec a sloupec o výšce nula mohou také vypadat podobně. Podobně u rozptylových grafů pouze s markery neexistuje spojující čára. Neočekávejte tři odlišné výsledky pro každý typ grafu; ověřte výstup pro typ, který používáte.
+Viditelný efekt závisí na typu diagramu. Čárový diagram usnadňuje porovnání všech tří režimů. Pruhové a sloupcové diagramy nemají čáru, kterou by se dalo spojit přes chybějící kategorii, takže `Span` nemůže vytvořit spojený úsek zobrazený výše; chybějící sloupec a sloupec nulové výšky mohou také vypadat podobně. Podobně rozptylový diagram pouze s body nemá spojovací čáru. Neočekávejte tři odlišné výsledky u každého typu diagramu; zkontrolujte výstup pro typ, který používáte.
 
-## **Nastavení šířky mezery řad**
+## **Nastavení šířky mezery mezi sériemi**
 
-Šířka mezery udává prostor mezi sousedními shluky pruhů nebo sloupců, vyjádřený v procentech šířky pruhu nebo sloupce. Stejně jako překrytí patří k nadřazené skupině řad, nikoli k jedné řadě. Zavolejte [ChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseriesgroup/setgapwidth/) jednou pro skupinu. Větší hodnota vytvoří více prostoru mezi shluky; menší hodnota je učiní hustšími.
+Šířka mezery je prostor mezi sousedními shluky pruhů nebo sloupců, udávaný jako procento šířky pruhu nebo sloupce. Stejně jako překrytí patří rodičovské skupině sérií, nikoli jedné sérii. Zavolejte [ChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseriesgroup/#setGapWidth) jednou pro skupinu. Větší hodnota vytvoří více prostoru mezi shluky; menší hodnota je učiní hustšími.
 
-Následující příklad změní šířku mezery a uloží pouze finální prezentaci:
+Následující příklad změní šířku mezery a uloží jen finální prezentaci:
 
 ```javascript
 const aspose = {};
@@ -528,44 +563,80 @@ Výsledek:
 
 ![Šířka mezery](gap_width.png)
 
+## **Zobrazení nebo skrytí čar sérií**
+
+Čáry sérií vizuálně spojují související části diagramu. Použijte [ChartSeriesGroup.setSeriesLines](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseriesgroup/#setSeriesLines) pro zobrazení nebo skrytí v podporovaných vrstvených sloupcových a pruhových diagramoch a v diagramech Pie of Pie. Ve dvourozměrných vrstvených sloupcových a pruhových diagramech spojují odpovídající hranice vrstev napříč kategoriemi. V diagramech Pie of Pie a Bar of Pie spojují hlavní výseč se sekundární výsečí. Toto nastavení není obecný konektor pro jiné typy diagramů.
+
+Přístup ke skupině získáte přes [ChartSeries.getParentSeriesGroup](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/#getParentSeriesGroup). Nastavení se vztahuje na každou sérii v této skupině. [ChartSeries.hasSeriesLines](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/#hasSeriesLines) je pouze‑ke‑čtení a odráží nastavení rodičovské skupiny; použijte setter skupiny pro jeho aktualizaci.
+
+Následující příklad vytvoří jeden diagram [PieOfPie](https://reference.aspose.com/slides/nodejs-java/aspose.slides/charttype/) s výchozími daty. Uloží stejný diagram se zapnutými čarami sérií a poté se zakázanými, čímž vytvoří dvě prezentace pro porovnání.
+
+```javascript
+const aspose = { slides: require("aspose.slides.via.java") };
+
+const presentation = new aspose.slides.Presentation();
+try {
+    const slide = presentation.getSlides().get_Item(0);
+
+    const chart = slide.getShapes().addChart(aspose.slides.ChartType.PieOfPie, 50, 50, 600, 400);
+    const series = chart.getChartData().getSeries().get_Item(0);
+    const seriesGroup = series.getParentSeriesGroup();
+
+    seriesGroup.setSeriesLines(true);
+    presentation.save("series_lines_enabled.pptx", aspose.slides.SaveFormat.Pptx);
+
+    seriesGroup.setSeriesLines(false);
+    presentation.save("series_lines_disabled.pptx", aspose.slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+| Čáry sérií zapnuté | Čáry sérií vypnuté |
+| --- | --- |
+| ![Diagram Pie of Pie s čarami sérií zapnutými](series_lines_enabled.png) | ![Diagram Pie of Pie s čarami sérií vypnutými](series_lines_disabled.png) |
+| Dvě čáry spojují hlavní výseč se sekundární výsečí. | Obě výseče zůstávají viditelné, ale spojující čáry jsou skryté. |
+
+Čáry sérií se liší od vodicích čar popisků dat, které spojují popisky s jejich datovými body; od mřížkových čar, které označují intervaly podél os diagramu; a od čar v čárovém diagramu, které představují datové hodnoty. Toto nastavení neovlivňuje tyto elementy.
+
 ## **Často kladené otázky**
 
-**Které typy grafů podporují datové řady?**
+**Které typy diagramů podporují datové série?**
 
-Všechny typy grafů reprezentované výčtem [ChartType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/charttype/) používají data grafu, ale jejich řady nemají vždy stejnou strukturu hodnot ani nastavení. Například kategoriální grafy používají kategorie a hodnoty, rozptylové grafy používají X a Y hodnoty a bublinové grafy přidávají velikosti bublin. Používejte metodu vytváření datových bodů, která odpovídá typu řady. Volby jako překrytí a šířka mezery se vztahují pouze na kompatibilní skupiny pruhů nebo sloupců.
+Všechny typy diagramů reprezentované výčtem [ChartType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/charttype/) používají data diagramu, ale jejich série nemají vždy stejnou strukturu hodnot nebo nastavení. Například kategorické diagramy používají kategorie a hodnoty, rozptylové diagramy používají hodnoty X a Y a bublinové diagramy přidávají velikosti bublin. Použijte metodu pro vytváření datových bodů, která odpovídá typu série. Volby jako překrytí a šířka mezery platí jen pro kompatibilní skupiny pruhů nebo sloupců.
 
-**Co je skupina řad grafu?**
+**Co je skupina sérií diagramu?**
 
-[ChartSeriesGroup](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseriesgroup/) obsahuje kompatibilní řady, které sdílejí nastavení úrovně skupiny. Kombinovaný graf může obsahovat více než jednu skupinu, takže změna skupiny získaná přes jednu řadu nemusí nutně změnit každou řadu v grafu.
+[ChartSeriesGroup](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseriesgroup/) obsahuje kompatibilní série, které sdílejí nastavení úrovně skupiny. Kombinovaný diagram může obsahovat více než jednu skupinu, takže změna skupiny získaná přes jednu sérii nutně neovlivní všechny série v diagramu.
 
-**Obsahuje nově vytvořený graf výchozí data?**
+**Obsahuje nově vytvořený diagram výchozí data?**
 
-Ano. Ve výchozím nastavení metoda [ShapeCollection.addChart](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/addchart/) vytvoří ukázkové řady, kategorie a hodnoty. Tyto buňky můžete upravit nebo před přidáním zcela vlastního datového souboru vymazat kolekce řad i kategorií. Přetížená verze může také vytvořit graf bez výchozích dat.
+Ano. Ve výchozím nastavení metoda [ShapeCollection.addChart](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addChart) vytváří ukázkové série, kategorie a hodnoty. Můžete upravit tyto buňky nebo vymazat jak kolekce sérií, tak kolekce kategorií před přidáním zcela vlastního datového souboru. Přetížená metoda může také vytvořit diagram bez výchozích dat.
 
-**Jak jsou objekty grafu propojeny s buňkami sešitu?**
+**Jak jsou objekty diagramu propojeny s buňkami sešitu?**
 
-Názvy řad, popisky kategorií a hodnoty datových bodů odkazují na buňky v [ChartDataWorkbook](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdataworkbook/). Změna odkazované buňky aktualizuje odpovídající prvek grafu. Při vytváření vlastních dat udržujte řádky kategorií a řádky hodnot řad zarovnané, aby byl každý bod vykreslen pod zamýšlenou kategorií.
+Názvy sérií, štítky kategorií a hodnoty datových bodů odkazují na buňky v [ChartDataWorkbook](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdataworkbook/). Změna odkazované buňky aktualizuje odpovídající element diagramu. Při tvorbě vlastních dat udržujte řádky kategorií a řádky hodnot sérií zarovnané, aby každý bod byl vykreslen pod zamýšlenou kategorií.
 
-**Jak vymazat jeden bod místo celé řady?**
+**Jak vymazat jeden bod místo celé série?**
 
-Nastavte příslušnou buňku hodnoty na `null`, aby bod zachoval svou pozici v kategorii jako prázdný bod. Používejte [ChartDataPointCollection.clear](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapointcollection/clear/) pouze tehdy, když chcete odstranit všechny body z řady. Pokud odstraňujete i kategorie, aktualizujte všechny řady tak, aby jejich hodnoty zůstaly zarovnané s kolekcí kategorií.
+Nastavte příslušnou buňku hodnoty na `null`, aby byl bod zachován na své pozici kategorie jako prázdný bod. Používejte [ChartDataPointCollection.clear](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapointcollection/#clear) jen tehdy, když chcete odstranit všechny body ze série. Pokud odstraňujete i kategorie, aktualizujte všechny série, aby jejich hodnoty zůstaly zarovnané s kolekcí kategorií.
 
-**Jak jsou prázdné body zobrazovány?**
+**Jak jsou zobrazovány prázdné body?**
 
-Výsledek závisí na typu grafu a hodnotě nastavené metodou [Chart.setDisplayBlanksAs](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chart/setdisplayblanksas/). Podporované grafy mohou zobrazovat prázdná místa jako mezery, jako nulové hodnoty nebo propojením sousedních bodů. Zvolte nastavení, které odpovídá významu chybějících dat ve vaší prezentaci. Viz [Ovládání zobrazení prázdných buněk](#control-the-display-of-empty-cells) pro kompletní příklad a vizuální srovnání.
+Výsledek závisí na typu diagramu a na hodnotě nastavené pomocí [Chart.setDisplayBlanksAs](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chart/#setDisplayBlanksAs). Podporované diagramy mohou zobrazovat prázdná místa jako mezery, jako nulové hodnoty nebo propojením sousedních bodů. Zvolte nastavení, které odpovídá významu chybějících dat ve vaší prezentaci. Viz [Řízení zobrazování prázdných buněk](#control-the-display-of-empty-cells) pro úplný příklad a vizuální srovnání.
 
 **Jak jsou formátovány záporné hodnoty?**
 
-Pro podporované pruhové, sloupcové a bublinové řady zavolejte [ChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/setinvertifnegative/) a nastavte barvu vrácenou metodou [ChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/getinvertedsolidfillcolor/). Chování můžete přepsat pro jednotlivý bod pomocí [ChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/setinvertifnegative/). Tyto metody ovlivňují formátování, ne uložené číselné hodnoty.
+U podporovaných pruhových, sloupcových a bublinových sérií zavolejte [ChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/#setInvertIfNegative) a nastavte barvu vrácenou metodou [ChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/#getInvertedSolidFillColor). Chování můžete přepsat pro jednotlivý bod pomocí [ChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/#setInvertIfNegative). Tyto metody ovlivňují formátování, ne uložené číselné hodnoty.
 
-**Které formátování má přednost, když je řada i bod formátován?**
+**Které formátování má přednost, když je formátována jak série, tak bod?**
 
-Explicitní formátování datového bodu má přednost pro tento bod. Ostatní body nadále používají explicitní formát řady nebo, pokud není definován, automatický styl a téma grafu. Skupinová nastavení jako překrytí a šířka mezery řídí rozložení a nejsou přepisem formátování na úrovni bodu.
+Explicitní formátování datového bodu má přednost pro tento bod. Ostatní body nadále používají explicitní formátování série nebo, když není formát série definován, automatický styl a motiv diagramu. Skupinová nastavení jako překrytí a šířka mezery řídí rozvržení a nejsou přepisovány formátováním na úrovni bodu.
 
-**Existuje limit počtu řad, které může graf obsahovat?**
+**Existuje limit počtu sérií, které může diagram obsahovat?**
 
-Aspose.Slides neukládá pevný limit počtu řad. V praxi určují omezení souboru prezentace, dostupná paměť, doba vykreslování a přehlednost grafu praktické limity.
+Aspose.Slides neukládá zvláštní pevný limit počtu sérií. V praxi limit určuje omezení souboru prezentace, dostupná paměť, doba vykreslování a čitelnost diagramu.
 
 **Co změnit, když jsou sloupce příliš blízko nebo příliš daleko od sebe?**
 
-Zavolejte [ChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseriesgroup/setgapwidth/) na příslušné nadřazené skupině řad. Zvyšte hodnotu pro rozšíření prostoru mezi shluky nebo ji snižte pro jejich přiblížení.
+Zavolejte [ChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseriesgroup/#setGapWidth) na příslušné rodičovské skupině sérií. Zvýšte hodnotu pro zvětšení prostoru mezi shluky nebo ji snižte, aby se shluky přiblížily.

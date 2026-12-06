@@ -1,5 +1,5 @@
 ---
-title: Управление сериями данных диаграммы в презентациях на C++
+title: Управление наборами данных диаграммы в презентациях на C++
 linktitle: Серии данных
 type: docs
 url: /ru/cpp/chart-series/
@@ -10,38 +10,38 @@ keywords:
 - цвет категории
 - имя серии
 - точка данных
-- зазор серии
+- промежуток между сериями
 - PowerPoint
 - презентация
 - C++
 - Aspose.Slides
-description: "Узнайте, как управлять сериями диаграмм, точками данных, ячейками рабочей книги, форматированием, перекрытием, шириной промежутка и отрицательными значениями в презентациях с C++."
+description: "Узнайте, как управлять сериями диаграмм, точками данных, ячейками рабочей книги, форматированием, перекрытием, шириной зазора и отрицательными значениями в презентациях с помощью C++."
 ---
 ## **Обзор**
 
-Диаграмма может хранить построенные значения в ячейках рабочей книги или напрямую как числовые литералы. Объект [IChartSeries](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/) представляет один набор связанных значений, а каждый [IChartDataPoint](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapoint/) представляет точку в этом наборе. Объекты [IChartCategory](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartcategory/) предоставляют метки или группы значений, общие для всех наборов. В диаграммах, созданных с данными по умолчанию, имена наборов, категории и значения точек используют объекты [IChartDataCell](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatacell/) из рабочей книги диаграммы.
+Диаграмма может хранить построенные значения в ячейках рабочей книги или непосредственно как числовые литералы. [IChartSeries](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/) представляет один набор связанных значений, а каждый [IChartDataPoint](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapoint/) представляет точку в этом наборе. Объекты [IChartCategory](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartcategory/) предоставляют метки или группирующие значения, общие для наборов. В диаграммах, созданных с данными по умолчанию, имена наборов, категории и значения точек используют объекты [IChartDataCell](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatacell/) из рабочей книги диаграммы.
 
-Для типичной диаграммы категорий рабочая книга по умолчанию использует строку 0 для имён наборов, столбец 0 для имён категорий и оставшиеся ячейки — для значений наборов. Индексы листа, строки и столбца, передаваемые в [IChartDataWorkbook::GetCell](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdataworkbook/getcell/), являются нулевыми. Такое расположение удобно, когда вы создаёте диаграмму с данными по умолчанию, но не следует предполагать, что каждая существующая диаграмма использует его. Для загруженной презентации проверьте ячейки, на которые ссылаются наборы, категории и точки данных, прежде чем изменять значения в рабочей книге.
+Для типичной категориальной диаграммы рабочая книга по умолчанию использует строку 0 для имен наборов, столбец 0 для имен категорий и остальные ячейки для значений наборов. Индексы листа, строки и столбца, передаваемые в [IChartDataWorkbook::GetCell](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdataworkbook/getcell/), начинаются с нуля. Такой макет полезен, когда вы создаёте диаграмму с данными по умолчанию, но не следует считать, что каждая существующая диаграмма использует его. Для загруженной презентации проверьте ячейки, на которые ссылаются наборы, категории и точки данных, прежде чем изменять значения в рабочей книге.
 
 Настройки диаграммы имеют три уровня области действия:
 
-- Настройки уровня набора, такие как [IChartSeries::get_Format](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/get_format/), задают внешний вид по умолчанию для всех точек в наборе.
-- Настройки точки данных, такие как [IChartDataPoint::get_Format](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapoint/get_format/), переопределяют внешний вид набора для одной точки.
-- Групповые настройки применяются к совместимым наборам, принадлежащим одному [IChartSeriesGroup](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseriesgroup/). Обратитесь к группе через [IChartSeries::get_ParentSeriesGroup](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/get_parentseriesgroup/), когда нужно задать параметры, такие как перекрытие или ширина промежутка.
+- Настройки уровня набора, такие как [IChartSeries::get_Format](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/get_format/), задают внешний вид всех точек в одном наборе.
+- Настройки отдельной точки, такие как [IChartDataPoint::get_Format](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapoint/get_format/), переопределяют внешний вид набора для одной точки.
+- Настройки группы применяются к совместимым наборам, принадлежащим одному [IChartSeriesGroup](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseriesgroup/). Доступ к группе осуществляется через [IChartSeries::get_ParentSeriesGroup](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/get_parentseriesgroup/), когда необходимо задать параметры, такие как перекрытие или ширина зазора.
 
-Если явное заполнение точки или набора не задано, стиль и тема диаграммы определяют автоматический внешний вид. Когда присутствуют как форматирование набора, так и точечного форматирования, точечное форматирование имеет приоритет для этой точки.
+Если явное заполнение точки или набора не задано, стиль и тема диаграммы определяют автоматический вид. Когда присутствуют оба формата — набор и точка — формат точки имеет приоритет для этой точки.
 
 ![chart-series-powerpoint](chart-series-powerpoint.png)
 
-Для кластеризованной цилиндрической диаграммы посмотрите, как [changing the 3D series type or bar shape](/slides/ru/cpp/3d-chart/#change-the-3d-series-type-and-bar-shape) влияет на первый набор.
+Для сгруппированной цилиндрической диаграммы посмотрите, как [changing the 3D series type or bar shape](/slides/ru/cpp/3d-chart/#change-the-3d-series-type-and-bar-shape) влияет на первый набор.
 
-## **Установка значений набора с помощью числовых литералов**
+## **Установка значений набора с использованием числовых литералов**
 
-Используйте числовые литералы, когда значения набора получаются из данных приложения или вычислений и не требуют ссылок на ячейки листа. Вызовите [set_DataSourceTypeForValues](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapointcollection/set_datasourcetypeforvalues/) с [DataSourceType::DoubleLiterals](https://reference.aspose.com/slides/cpp/aspose.slides.charts/datasourcetype/) перед тем как присвоить значение, полученное через [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapoint/get_value/) каждого пункта, с помощью [set_AsLiteralDouble](https://reference.aspose.com/slides/cpp/aspose.slides.charts/idoublechartvalue/set_asliteraldouble/).
+Используйте числовые литералы, когда значения набора приходят из данных приложения или расчётов и не требуют ссылок на ячейки листа. Вызовите [set_DataSourceTypeForValues](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapointcollection/set_datasourcetypeforvalues/) с [DataSourceType::DoubleLiterals](https://reference.aspose.com/slides/cpp/aspose.slides.charts/datasourcetype/) перед присвоением значения, возвращаемого методом [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapoint/get_value/) каждой точки через [set_AsLiteralDouble](https://reference.aspose.com/slides/cpp/aspose.slides.charts/idoublechartvalue/set_asliteraldouble/).
 
-Настройка коллекции управляет типом источника всех значений точек в этом наборе. Каждый пункт возвращает свой тип через [IBaseChartValue::get_DataSourceType](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ibasechartvalue/get_datasourcetype/); измените его через настройку коллекции. При `Worksheet` используйте [get_AsCell](https://reference.aspose.com/slides/cpp/aspose.slides.charts/isinglecellchartvalue/get_ascell/) для доступа к ссылочной ячейке. При `DoubleLiterals` используйте [get_AsLiteralDouble](https://reference.aspose.com/slides/cpp/aspose.slides.charts/idoublechartvalue/get_asliteraldouble/) или `set_AsLiteralDouble` для чтения или записи числа напрямую.
+Настройка коллекции управляет типом источника всех значений точек в данном наборе. Каждый метод [IBaseChartValue::get_DataSourceType](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ibasechartvalue/get_datasourcetype/) возвращает выбранный тип; измените его через настройку коллекции. При `Worksheet` используйте [get_AsCell](https://reference.aspose.com/slides/cpp/aspose.slides.charts/isinglecellchartvalue/get_ascell/) для доступа к ссылочной ячейке. При `DoubleLiterals` используйте [get_AsLiteralDouble](https://reference.aspose.com/slides/cpp/aspose.slides.charts/idoublechartvalue/get_asliteraldouble/) или `set_AsLiteralDouble` для прямого чтения/записи числа.
 
-В следующем примере создаётся столбчатая диаграмма с наборами и категориями по умолчанию, после чего вычисленные значения 10, 20 и т.д. присваиваются существующим точкам первого набора. Пример сохраняет презентацию, открывает её заново и выводит сохранённые значения.
+Следующий пример создаёт столбчатую диаграмму с набором и категориями по умолчанию, затем присваивает рассчитанные значения 10, 20 и т.д. существующим точкам первого набора. Затем он сохраняет презентацию, повторно открывает её и выводит сохранённые значения.
 
 ```cpp
 #include <DOM/Chart/ChartType.h>
@@ -93,15 +93,15 @@ for (auto i = 0; i < reopenedSeries->get_DataPoints()->get_Count(); i++)
 reopenedPresentation->Dispose();
 ```
 
-Тип источника значения точки отдельный от [IChartData::get_DataSourceType](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdata/get_datasourcetype/), который определяет внутреннюю или внешнюю конфигурацию рабочей книги диаграммы. Использование числовых литералов само по себе не удаляет внедрённую рабочую книгу. В данном примере рабочая книга остаётся доступной для меток категорий, имён наборов и остальных наборов. См. [Chart Workbook](/slides/ru/cpp/chart-workbook/) для управления рабочими книгами.
+Тип источника значения точки отличается от [IChartData::get_DataSourceType](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdata/get_datasourcetype/), который указывает конфигурацию внутренней или внешней рабочей книги диаграммы. Использование числовых литералов само по себе не удаляет встроенную рабочую книгу. В этом примере рабочая книга остаётся доступной для меток категорий, имён наборов и других наборов. См. [Chart Workbook](/slides/ru/cpp/chart-workbook/) для управления рабочей книгой.
 
-Для точечных и пузырьковых диаграмм вызовите [set_DataSourceTypeForXValues](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapointcollection/set_datasourcetypeforxvalues/) и [set_DataSourceTypeForYValues](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapointcollection/set_datasourcetypeforyvalues/) чтобы выбрать источники для [get_XValue](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapoint/get_xvalue/) и [get_YValue](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapoint/get_yvalue/). Пузырьковые диаграммы также используют [set_DataSourceTypeForBubbleSizes](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapointcollection/set_datasourcetypeforbubblesizes/) для [get_BubbleSize](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapoint/get_bubblesize/). Установите каждый соответствующий источник в `DoubleLiterals` перед присвоением чисел через метод `set_AsLiteralDouble` данного значения.
+Для точечных и пузырьковых диаграмм вызовите [set_DataSourceTypeForXValues](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapointcollection/set_datasourcetypeforxvalues/) и [set_DataSourceTypeForYValues](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapointcollection/set_datasourcetypeforyvalues/) чтобы выбрать источники для [get_XValue](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapoint/get_xvalue/) и [get_YValue](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapoint/get_yvalue/). Пузырьковые диаграммы также используют [set_DataSourceTypeForBubbleSizes](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapointcollection/set_datasourcetypeforbubblesizes/) для [get_BubbleSize](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapoint/get_bubblesize/). Установите каждый применимый источник в `DoubleLiterals` перед присвоением чисел через метод `set_AsLiteralDouble`.
 
 ## **Установка перекрытия наборов диаграммы**
 
-[IChartSeries::get_Overlap](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/get_overlap/) возвращает, насколько бары или столбцы перекрываются в 2‑D диаграмме, от -100 до 100 процентов. Это только проекция настройки в родительской группе наборов. Вызовите [IChartSeriesGroup::set_Overlap](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseriesgroup/set_overlap/) для обновления всех совместимых наборов в этой группе. Параметр применяется к типам диаграмм, отображающих сгруппированные бары или столбцы; он не влияет на несвязанные группы наборов в комбинированной диаграмме.
+[IChartSeries::get_Overlap](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/get_overlap/) показывает, насколько столбцы или полосы перекрываются в 2D‑диаграмме, от ‑100 до 100 процентов. Это только чтение проекции настройки родительской группы наборов. Вызовите [IChartSeriesGroup::set_Overlap](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseriesgroup/set_overlap/) для обновления всех совместимых наборов в этой группе. Эта опция применяется к типам диаграмм, отображающим сгруппированные столбцы или полосы; она не влияет на независимые группы наборов в комбинированных диаграммах.
 
-В следующем примере задаётся перекрытие для группы, содержащей первый набор:
+Следующий пример задаёт перекрытие для группы, содержащей первый набор:
 
 ```cpp
 #include <cstdint>
@@ -128,7 +128,7 @@ const int8_t overlapPercent = 30;
 auto presentation = System::MakeObject<Presentation>();
 auto slide = presentation->get_Slide(firstSlideIndex);
 
-// Новая диаграмма содержит примерные серии, категории и значения.
+// Новая диаграмма содержит образцы серий, категорий и значений.
 auto chart = slide->get_Shapes()->AddChart(ChartType::ClusteredColumn, 20.0f, 20.0f, 500.0f, 200.0f);
 
 auto seriesCollection = chart->get_ChartData()->get_Series();
@@ -141,13 +141,13 @@ presentation->Dispose();
 
 Результат:
 
-![Перекрытие наборов](series_overlap.png)
+![The series overlap](series_overlap.png)
 
 ## **Изменение цвета заливки набора**
 
-Используйте [IChartSeries::get_Format](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/get_format/) для задания заливки по умолчанию для всего набора. Если у точки уже задана явная заливка, её настройка [IChartDataPoint::get_Format](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapoint/get_format/) переопределит заливку набора для этой точки.
+Используйте [IChartSeries::get_Format](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/get_format/) для задания заливки по умолчанию для всего набора. Если у точки уже есть явная заливка, её настройка [IChartDataPoint::get_Format](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapoint/get_format/) переопределяет заливку набора для этой точки.
 
-В следующем примере применяется сплошная синяя заливка к первому набору:
+Следующий пример применяет сплошную синюю заливку к первому набору:
 
 ```cpp
 #include <DOM/Chart/ChartType.h>
@@ -192,11 +192,11 @@ presentation->Dispose();
 
 Результат:
 
-![Цвет набора](series_color.png)
+![The color of the series](series_color.png)
 
 ## **Изменение имени набора**
 
-Имя набора хранится в рабочей книге данных диаграммы и обычно отображается в легенде. В рабочей книге по умолчанию для кластеризованной столбчатой диаграммы ячейка B1 находится в строке 0, столбце 1 и содержит имя первого набора. Именованные константы в следующем примере делают эту структуру явной:
+Имя набора хранится в рабочей книге диаграммы и обычно отображается в легенде. В рабочей книге по умолчанию для сгруппированной столбчатой диаграммы ячейка B1 находится в строке 0, столбце 1 и содержит имя первого набора. Именованные константы в следующем примере делают эту структуру явной:
 
 ```cpp
 #include <DOM/Chart/ChartType.h>
@@ -237,7 +237,7 @@ presentation->Save(u"series_name.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-Вы также можете обновить ячейку, уже используемую [IChartSeries::get_Name](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/get_name/). Этот подход избавляет от предположения о конкретных строке и столбце в существующей диаграмме:
+Вы также можете обновить ячейку, уже используемую [IChartSeries::get_Name](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/get_name/). Этот подход позволяет не полагаться на фиксированные строки и столбцы в существующей диаграмме:
 
 ```cpp
 #include <DOM/Chart/ChartType.h>
@@ -284,15 +284,15 @@ presentation->Dispose();
 
 Результат:
 
-![Имя набора](series_name.png)
+![The series name](series_name.png)
 
 ### **Создание набора с именем из нескольких ячеек**
 
-Составное имя набора полезно, когда название продукта и период отчёта хранятся в разных ячейках рабочей книги. Например, можно объединить `Product A` из B1 и `2026` из C1 в одно имя набора, при этом обе части останутся привязанными к своим исходным ячейкам.
+Составное имя набора удобно, когда название продукта и отчетный период хранятся в разных ячейках рабочей книги. Например, можно объединить `Product A` в B1 и `2026` в C1 в одно имя набора, при этом обе части остаются связанными со своими исходными ячейками.
 
-Используйте [IChartDataWorkbook::GetCellCollection](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdataworkbook/getcellcollection/) для получения диапазона имён, затем передайте эту коллекцию в [IChartSeriesCollection::Add](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseriescollection/add/). Параметр `skipHiddenCells` определяет, включать ли скрытые ячейки: `true` — исключает, `false` — включает. В этом примере используется `false`, чтобы включить все ячейки диапазона имён.
+Вызовите [IChartDataWorkbook::GetCellCollection](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdataworkbook/getcellcollection/) для получения диапазона имён, затем передайте эту коллекцию в [IChartSeriesCollection::Add](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseriescollection/add/). Параметр `skipHiddenCells` определяет, включать ли скрытые ячейки: `true` — исключить, `false` — включить. В этом примере используется `false`, чтобы включить все ячейки диапазона имён.
 
-В следующем примере создаётся презентация с одним набором и двумя точками данных. Ячейки B1:C1 содержат только имя набора; A2:A3 — метки категорий, B2:B3 — числовые значения.
+Следующий пример создаёт презентацию с одним набором и двумя точками данных. Ячейки B1:C1 содержат только имя набора; A2:A3 — метки категорий, а B2:B3 — числовые значения.
 
 ```cpp
 #include <DOM/Chart/ChartType.h>
@@ -358,15 +358,56 @@ presentation->Save(u"composite_series_name.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-Получившееся имя набора — `Product A 2026` (пробел между значениями двух ячеек). Легенда отображает его как одну запись для обоих столбцов. Ниже показан результат:
+Полученное имя набора — `Product A 2026`, между двумя значениями ячеек вставлен пробел. Легенда отображает его как одну запись для обоих столбцов. Ниже показан результат:
 
-![Столбчатая диаграмма с названиями Север и Юг и составным именем набора Product A 2026 в легенде](composite_series_name.png)
+![Column chart with North and South values and the composite series name Product A 2026 in the legend](composite_series_name.png)
+
+### **Получение исходных ячеек имён наборов**
+
+Чтобы узнать, откуда берётся имя набора, прочтите [IChartSeries::get_Name](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/get_name/) и проверьте его [get_DataSourceType](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ibasechartvalue/get_datasourcetype/). Для `Worksheet` метод [GetCellsAddressInWorkbook](https://reference.aspose.com/slides/cpp/aspose.slides.charts/istringchartvalue/getcellsaddressinworkbook/) возвращает адрес ячеек, поставляющих имя. Этот адрес не включает числовые значения набора и не представляет полный диапазон данных диаграммы.
+
+Для остальных типов источников метод возвращает пустую строку. Набор может иметь имя, например строковый литерал, даже если адрес ячейки листа недоступен.
+
+Следующий пример предполагает, что первая фигура на первом слайде `sample.pptx` является диаграммой. Некоторые имена наборов берутся из ячеек листа, а одно — из строкового литерала. Пример выводит каждое имя, его тип источника и адрес листа (если доступен).
+
+```cpp
+#include <DOM/Chart/DataSourceType.h>
+#include <DOM/Chart/IChartData.h>
+#include <DOM/Chart/IChartSeries.h>
+#include <DOM/Chart/IChartSeriesCollection.h>
+#include <DOM/Chart/IStringChartValue.h>
+#include <DOM/IChart.h>
+#include <DOM/ISlide.h>
+#include <DOM/Presentation.h>
+#include <system/console.h>
+#include <system/enum.h>
+#include <system/shared_ptr.h>
+#include <system/string.h>
+
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Charts;
+using namespace System;
+
+auto presentation = MakeObject<Presentation>(u"sample.pptx");
+auto chart = AsCast<IChart>(presentation->get_Slide(0)->get_Shape(0));
+
+auto series = chart->get_ChartData()->get_Series();
+for (auto i = 0; i < series->get_Count(); ++i)
+{
+    auto name = series->idx_get(i)->get_Name();
+    auto address = name->GetCellsAddressInWorkbook();
+
+    Console::WriteLine(u"Series name: " + name->ToString());
+    Console::WriteLine(u"Data source: " + Enum<DataSourceType>::GetName(name->get_DataSourceType()));
+    Console::WriteLine(String::IsNullOrEmpty(address) ? u"No worksheet address is available for this source type." : u"Worksheet address: " + address);
+}
+```
 
 ## **Получение автоматического цвета заливки набора**
 
-[IChartSeries::GetAutomaticSeriesColor](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/getautomaticseriescolor/) возвращает цвет, вычисленный на основе индекса набора и стиля диаграммы. Это цвет, используемый, когда заливка набора не задана явно. Вызов метода только считывает вычисленный цвет; он не назначает новую заливку.
+[IChartSeries::GetAutomaticSeriesColor](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/getautomaticseriescolor/) возвращает цвет, вычисленный из индекса набора и стиля диаграммы. Это цвет, используемый, когда заливка набора не задана явно. Вызов метода только читает вычисленный цвет; он не задаёт новую заливку.
 
-В следующем примере выводится автоматический цвет каждого набора по умолчанию:
+Следующий пример выводит автоматический цвет каждого набора по умолчанию:
 
 ```cpp
 #include <DOM/Chart/ChartType.h>
@@ -418,11 +459,11 @@ Series 2: ff9bbb59
 
 Точные цвета зависят от стиля и темы диаграммы.
 
-## **Установка инверсной заливки для набора диаграммы**
+## **Установка инверсии цвета заливки для набора диаграммы**
 
-Для наборов типа бар, столбец и пузырёк [IChartSeries::set_InvertIfNegative](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/set_invertifnegative/) может отображать отрицательные значения другой заливкой. Задайте обычную заливку набора сплошной, включите инверсию и укажите цвет отрицательных значений через [IChartSeries::get_InvertedSolidFillColor](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/get_invertedsolidfillcolor/). Отрицательные числа в рабочей книге остаются без изменений; меняется только их цвет отображения.
+Для наборов столбцов, полос и пузырей [IChartSeries::set_InvertIfNegative](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/set_invertifnegative/) позволяет отображать отрицательные значения другим цветом. Задайте обычную заливку набора как сплошную, включите инверсию и задайте цвет отрицательных значений через [IChartSeries::get_InvertedSolidFillColor](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/get_invertedsolidfillcolor/). Отрицательные числа в рабочей книге остаются неизменными; меняется только их цвет отображения.
 
-В следующем примере заменяется набор данных диаграммы одним набором. Строка 0 листа содержит имя набора, столбец 0 — имена категорий, столбец 1 — значения:
+Следующий пример заменяет данные диаграммы одним набором. Строка листа 0 содержит имя набора, столбец 0 — имена категорий, столбец 1 — значения:
 
 ```cpp
 #include <DOM/Chart/ChartType.h>
@@ -510,9 +551,9 @@ presentation->Dispose();
 
 Результат:
 
-![Инвертированный сплошной цвет заливки](inverted_solid_fill_color.png)
+![The inverted solid fill color](inverted_solid_fill_color.png)
 
-Инверсию можно включить для отдельной точки через [IChartDataPoint::set_InvertIfNegative](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapoint/set_invertifnegative/). В следующем примере инверсия отключена для набора и включена только для выбранной точки, которой также присвоено отрицательное значение, чтобы эффект был видим:
+Инверсию можно включить для отдельной точки через [IChartDataPoint::set_InvertIfNegative](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapoint/set_invertifnegative/). В следующем примере инверсия отключена для набора и включена только для выбранной точки. Точке также задаётся отрицательное значение, чтобы эффект был видим:
 
 ```cpp
 #include <DOM/Chart/ChartType.h>
@@ -572,9 +613,9 @@ presentation->Dispose();
 
 ## **Очистка конкретного значения точки данных**
 
-Чтобы сделать точку пустой, не удаляя остальные точки, задайте её ячейку рабочей книги `nullptr`. Для столбчатой диаграммы построенное значение доступно через [IChartDataPoint::get_YValue](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapoint/get_yvalue/). Точка остаётся на той же позиции категории, но диаграмма рассматривает её значение как пустое в соответствии с настройками отображения пустых значений.
+Чтобы сделать одну точку пустой, не удаляя остальные, установите её ячейку в рабочей книге в `nullptr`. Для столбчатой диаграммы значение доступно через [IChartDataPoint::get_YValue](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapoint/get_yvalue/). Точка остаётся на той же позиции категории, но диаграмма рассматривает её значение как пустое согласно настройкам отображения пустых значений.
 
-В следующем примере очищается только вторая точка первого набора:
+Следующий пример очищает только вторую точку первого набора:
 
 ```cpp
 #include <DOM/Chart/ChartType.h>
@@ -613,17 +654,17 @@ presentation->Save(u"clear_data_point_value.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-Точечные диаграммы используют отдельные ячейки X и Y, а пузырьковые — ещё и ячейку размера. Очищайте только ту ячейку, которая представляет значение, которое нужно удалить. Не вызывайте [IChartDataPointCollection::Clear](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapointcollection/clear/) если нужно оставить остальные точки, поскольку этот метод удаляет все точки из коллекции.
+Точечные диаграммы используют отдельные ячейки X и Y, а пузырьковые — ещё ячейку размера. Очищайте только ту ячейку, которая представляет удаляемое значение. Не вызывайте [IChartDataPointCollection::Clear](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapointcollection/clear/) если хотите оставить остальные точки, потому что этот метод удаляет все точки из коллекции.
 
 ## **Управление отображением пустых ячеек**
 
-Скрытые ячейки, содержащие значения, — отдельный случай от пустых ячеек. Чтобы включать или исключать данные из скрытых строк и столбцов листа, см. [Include Data from Hidden Rows and Columns](/slides/ru/cpp/chart-workbook/#include-data-from-hidden-rows-and-columns).
+Скрытые ячейки с данными — отдельный случай от пустых ячеек. Чтобы включать или исключать данные из скрытых строк и столбцов листа, см. [Include Data from Hidden Rows and Columns](/slides/ru/cpp/chart-workbook/#include-data-from-hidden-rows-and-columns).
 
-Пустая ячейка рабочей книги представляет отсутствие данных; ячейка, содержащая `0`, — известное числовое значение. Вызовите [IChartDataCell::set_Value](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatacell/set_value/) с `nullptr`, чтобы сделать ячейку пустой. Числовой ноль остаётся нулём независимо от настройки пустой ячейки.
+Пустая ячейка рабочей книги обозначает отсутствие данных; ячейка со значением `0` обозначает известное числовое значение. Вызовите [IChartDataCell::set_Value](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatacell/set_value/) с `nullptr`, чтобы сделать ячейку пустой. Числовой ноль остаётся нулём независимо от настройки пустой ячейки.
 
-Используйте [IChart::set_DisplayBlanksAs](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichart/set_displayblanksas/) для выбора способа отображения пустых ячеек диаграммой. Эта настройка применяется ко всей диаграмме. Она меняет способ построения пустот, не заполняя пустую ячейку нулём или интерполированным значением.
+Используйте [IChart::set_DisplayBlanksAs](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichart/set_displayblanksas/) для выбора способа отображения пустых ячеек. Эта настройка применяется ко всей диаграмме. Она меняет способ построения пустот, не заполняя пустую ячейку нулём или интерполированным значением.
 
-В следующем автономном примере создаётся линейная диаграмма с одним набором, очищается значение для Дня 3 и сохраняется диаграмма в каждом режиме. Входной файл не требуется. [IChartDataWorkbook](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdataworkbook/) использует лист 0, столбец 0 для меток категорий и столбец 1 для значений; строка 0 хранит имя набора. Итоговые данные — `10, 20, empty, 30, 40`.
+Следующий автономный пример создаёт линейную диаграмму с одним набором, очищает значение для дня 3 и сохраняет одну и ту же диаграмму в каждом режиме. Входной файл не требуется. [IChartDataWorkbook](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdataworkbook/) использует лист 0, столбец 0 для меток категорий и столбец 1 для значений; строка 0 хранит имя набора. Итоговые данные: `10, 20, empty, 30, 40`.
 
 ```cpp
 #include <array>
@@ -677,7 +718,7 @@ for (auto i = 0; i < values.size(); i++)
     series->get_DataPoints()->AddDataPointForLineSeries(valueCell);
 }
 
-// Оставить День 3 действительно пустым, сохранив его категорию и точку данных.
+// Оставьте день 3 действительно пустым, при этом сохранив его категорию и точку данных.
 workbook->GetCell(0, 3, 1)->set_Value(nullptr);
 
 auto modes = std::array<DisplayBlanksAsType, 3>{DisplayBlanksAsType::Gap, DisplayBlanksAsType::Zero, DisplayBlanksAsType::Span};
@@ -691,19 +732,20 @@ for (auto mode : modes)
 presentation->Dispose();
 ```
 
-Каждый выходной файл сохраняет режим, выбранный перед сохранением: `empty_cells_Gap.pptx`, `empty_cells_Zero.pptx` и `empty_cells_Span.pptx`. Чтобы сохранить только одну версию, задайте нужный режим и сохраните презентацию один раз вместо итерации по режимам.
 
-Сравнение ниже показывает одинаковые данные во всех трёх файлах. День 3 пуст в рабочей книге в любом случае:
+Каждый файл результата хранит режим, выбранный перед сохранением: `empty_cells_Gap.pptx`, `empty_cells_Zero.pptx` и `empty_cells_Span.pptx`. Чтобы сохранить только одну версию, задайте нужный режим и сохраните презентацию один раз вместо цикла по режимам.
 
-![Линейные диаграммы с одинаковыми данными: Gap разрывает линию в Дне 3, Zero опускает её к нулю, а Span соединяет День 2 с Днём 4.](display_blanks_as.png)
+Сравнение ниже показывает одинаковые данные во всех трёх файлах. День 3 пуст во всех случаях:
 
-Видимый эффект зависит от типа диаграммы. Линейная диаграмма делает сравнение всех трёх режимов наглядным. Бар‑ и столбчатые диаграммы не имеют линии, соединяющей отсутствующую категорию, поэтому `Span` не может создать соединительный сегмент, показанный выше; отсутствующий столбец и столбец нулевой высоты могут выглядеть одинаково. Аналогично, точечная диаграмма только с маркерами не имеет соединительной линии. Не ожидайте трёх разных результатов для каждого типа диаграммы; проверьте вывод для вашего типа.
+![Line charts with identical data: Gap breaks the line at Day 3, Zero drops the line to zero, and Span connects Day 2 to Day 4.](display_blanks_as.png)
 
-## **Установка ширины промежутка между наборами**
+Видимый эффект зависит от типа диаграммы. Линейная диаграмма позволяет легко сравнивать все три режима. У столбчатых и колонных диаграмм нет линии, соединяющей отсутствующую категорию, поэтому `Span` не может создать соединительный сегмент, как выше; недостающий столбец и столбец нулевой высоты могут выглядеть одинаково. Аналогично, точечная диаграмма только с маркерами не имеет соединительной линии. Не ожидайте трех разных результатов для каждого типа диаграммы; проверьте вывод для используемого типа.
 
-Ширина промежутка — это пространство между соседними кластерами баров или столбцов, выраженное в процентах от ширины бара или столбца. Как и перекрытие, она относится к родительской группе наборов, а не к отдельному набору. Вызовите [IChartSeriesGroup::set_GapWidth](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseriesgroup/set_gapwidth/) один раз для группы. Большое значение создаёт больше пространства между кластерами; небольшое — делает их плотнее.
+## **Установка ширины зазора между наборами**
 
-В следующем примере меняется ширина промежутка и сохраняется только окончательная презентация:
+Ширина зазора — это пространство между соседними кластерами столбцов или полос, выраженное в процентах от их ширины. Как и перекрытие, она относится к родительской группе наборов, а не к отдельному набору. Вызовите [IChartSeriesGroup::set_GapWidth](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseriesgroup/set_gapwidth/) один раз для группы. Большое значение создаёт больше пространства между кластерами; меньшее — делает их плотнее.
+
+Следующий пример меняет ширину зазора и сохраняет только окончательную презентацию:
 
 ```cpp
 #include <cstdint>
@@ -742,15 +784,15 @@ presentation->Dispose();
 
 Результат:
 
-![Ширина промежутка](gap_width.png)
+![The gap width](gap_width.png)
 
-## **Показать или скрыть линии наборов**
+## **Показ или скрытие линий наборов**
 
-Линии наборов визуально соединяют связанные части диаграммы. Используйте [IChartSeriesGroup::set_HasSeriesLines](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseriesgroup/set_hasserieslines/) для их отображения или скрытия в поддерживаемых составных бар‑ и Pie‑of‑Pie диаграммах. В двумерных составных бар‑ и столбчатых диаграммах они соединяют соответствующие границы стека по категориям. В Pie‑of‑Pie и Bar‑of‑Pie диаграммах они соединяют основной график со вторичным. Эта настройка не является универсальным коннектором для остальных типов диаграмм.
+Линии наборов визуально соединяют связанные части диаграммы. Используйте [IChartSeriesGroup::set_HasSeriesLines](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseriesgroup/set_hasserieslines/) для их отображения или скрытия в поддерживаемых диаграммах сложенных полос и PieOfPie. В двумерных сложенных полосах и колоннах они соединяют соответствующие границы стеков по категориям. В диаграммах Pie of Pie и Bar of Pie они соединяют основную диаграмму со вторичной. Эта настройка не является универсальным соединителем для других типов диаграмм.
 
-Обратитесь к группе через [IChartSeries::get_ParentSeriesGroup](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/get_parentseriesgroup/). Настройка применяется ко всем наборам в этой группе. [IChartSeries::get_HasSeriesLines](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/get_hasserieslines/) только читает значение и отражает настройку родительской группы; вызывайте сеттер группы для её изменения.
+Доступ к группе осуществляется через [IChartSeries::get_ParentSeriesGroup](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/get_parentseriesgroup/). Настройка применяется ко всем наборам в этой группе. [IChartSeries::get_HasSeriesLines](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/get_hasserieslines/) только читает значение и отражает настройку родительской группы; вызывайте сеттер группы для её изменения.
 
-В следующем примере создаётся одна диаграмма [ChartType::PieOfPie](https://reference.aspose.com/slides/cpp/aspose.slides.charts/charttype/) с данными по умолчанию. Затем сохраняются две презентации: с включёнными линиями наборов и с их отключением, для сравнения.
+Следующий пример создаёт одну диаграмму [ChartType::PieOfPie](https://reference.aspose.com/slides/cpp/aspose.slides.charts/charttype/) с данными по умолчанию. Он сохраняет одну и ту же диаграмму с включёнными линиями наборов, а затем с отключёнными, получая две презентации для сравнения.
 
 ```cpp
 #include <DOM/Chart/ChartType.h>
@@ -786,49 +828,49 @@ presentation->Dispose();
 
 | Линии наборов включены | Линии наборов отключены |
 | --- | --- |
-| ![Диаграмма Pie of Pie с включёнными линиями наборов](series_lines_enabled.png) | ![Диаграмма Pie of Pie с отключёнными линиями наборов](series_lines_disabled.png) |
+| ![Pie of Pie chart with series lines enabled](series_lines_enabled.png) | ![Pie of Pie chart with series lines disabled](series_lines_disabled.png) |
 | Две линии соединяют главный круг со вторичным. | Оба круга остаются видимыми, но соединительные линии скрыты. |
 
-Линии наборов отличаются от «лидирующих линий» меток данных, которые соединяют подписи с их точками, от сеток, отмечающих интервалы по осям, и от линий в линейных диаграммах, представляющих значения. Эта настройка не управляет этими элементами.
+Линии наборов отличаются от лидирующих линий меток данных, которые соединяют метки с их точками; от сеток, отмечающих интервалы осей; и от линий в линейных диаграммах, представляющих сами значения. Эта настройка не управляет перечисленными элементами.
 
-## **FAQ**
+## **ЧАВО**
 
 **Какие типы диаграмм поддерживают наборы данных?**
 
-Все типы диаграмм, представленные перечислением [ChartType](https://reference.aspose.com/slides/cpp/aspose.slides.charts/charttype/), используют данные диаграммы, но их наборы не имеют одинаковой структуры значений и настроек. Например, категориальные диаграммы используют категории и значения, точечные — X и Y, а пузырьковые — также размеры пузырей. Используйте метод создания точек данных, соответствующий типу набора. Параметры, такие как перекрытие и ширина промежутка, применимы только к совместимым группам баров или столбцов.
+Все типы диаграмм, представленные перечислением [ChartType](https://reference.aspose.com/slides/cpp/aspose.slides.charts/charttype/), используют данные диаграммы, но их наборы не всегда имеют одинаковую структуру значений или настройки. Например, категориальные диаграммы используют категории и значения, точечные — X и Y, а пузырьковые — добавляют размеры пузырей. Используйте метод создания точек, соответствующий типу набора. Параметры, такие как перекрытие и ширина зазора, применяются только к совместимым группам полос или столбцов.
 
 **Что такое группа наборов диаграммы?**
 
-[IChartSeriesGroup](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseriesgroup/) содержит совместимые наборы, которые делят общие настройки построения. Комбинированная диаграмма может содержать более одной группы, поэтому изменение группы через один набор не обязательно изменит все наборы в диаграмме.
+[IChartSeriesGroup](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseriesgroup/) содержит совместимые наборы, которые используют групповые настройки построения. Комбинированная диаграмма может содержать более одной группы, поэтому изменение группы, полученной через один набор, не обязательно изменит все наборы в диаграмме.
 
 **Создаётся ли в новой диаграмме набор данных по умолчанию?**
 
-Да. По умолчанию [IShapeCollection::AddChart](https://reference.aspose.com/slides/cpp/aspose.slides/ishapecollection/addchart/) создаёт примерные наборы, категории и значения. Вы можете отредактировать эти ячейки или очистить обе коллекции наборов и категорий перед добавлением полностью пользовательского набора данных. Перегрузка метода также позволяет создать диаграмму без данных по умолчанию.
+Да. По умолчанию [IShapeCollection::AddChart](https://reference.aspose.com/slides/cpp/aspose.slides/ishapecollection/addchart/) создаёт образцы наборов, категорий и значений. Вы можете отредактировать эти ячейки или очистить как наборы, так и коллекции категорий перед добавлением полностью пользовательского набора данных. Существует перегрузка, позволяющая создать диаграмму без данных по умолчанию.
 
 **Как объекты диаграммы связаны с ячейками рабочей книги?**
 
-Имена наборов, метки категорий и значения точек данных ссылаются на ячейки в [IChartDataWorkbook](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdataworkbook/). Изменение ссылки ячейки обновляет соответствующий элемент диаграммы. При построении пользовательских данных поддерживайте выравнивание строк категорий и строк значений наборов, чтобы каждая точка отображалась под нужной категорией.
+Имена наборов, метки категорий и значения точек данных ссылаются на ячейки в [IChartDataWorkbook](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdataworkbook/). Изменение ссылочной ячейки обновляет соответствующий элемент диаграммы. При построении пользовательских данных поддерживайте выравнивание строк категорий и строк значений наборов, чтобы каждая точка отображалась под нужной категорией.
 
 **Как очистить одну точку, а не весь набор?**
 
-Задайте соответствующей ячейке значение `nullptr`, чтобы сохранить позицию категории точки как пустой. Вызывайте [IChartDataPointCollection::Clear](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapointcollection/clear/) только тогда, когда планируете удалить все точки из набора, потому что этот метод удаляет каждую точку из коллекции.
+Установите соответствующую ячейку значения в `nullptr`, чтобы точка сохранила позицию категории как пустую. Вызывайте [IChartDataPointCollection::Clear](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapointcollection/clear/) только когда планируете удалить все точки из набора, так как этот метод удаляет каждую точку из коллекции.
 
 **Как отображаются пустые точки?**
 
-Результат зависит от типа диаграммы и [IChart::get_DisplayBlanksAs](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichart/get_displayblanksas/). Поддерживаемые диаграммы могут показывать пустоты как разрывы, как нулевые значения или соединять соседние точки. Выберите настройку, соответствующую смыслу отсутствующих данных в вашей презентации. См. раздел [Control the Display of Empty Cells](#control-the-display-of-empty-cells) для полного примера и визуального сравнения.
+Результат зависит от типа диаграммы и [IChart::get_DisplayBlanksAs](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichart/get_displayblanksas/). Поддерживаемые диаграммы могут показывать пустоты как разрывы, как нулевые значения или соединять соседние точки. Выберите настройку, соответствующую смыслу отсутствующих данных в вашей презентации. См. [Control the Display of Empty Cells](#control-the-display-of-empty-cells) для полного примера и визуального сравнения.
 
-**Как формируется отображение отрицательных значений?**
+**Как форматируются отрицательные значения?**
 
-Для поддерживаемых наборов баров, столбцов и пузырьков вызовите [IChartSeries::set_InvertIfNegative](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/set_invertifnegative/) и задайте цвет через [IChartSeries::get_InvertedSolidFillColor](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/get_invertedsolidfillcolor/). Поведение можно переопределить для отдельной точки с помощью [IChartDataPoint::set_InvertIfNegative](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapoint/set_invertifnegative/). Эти методы влияют только на форматирование, а не на сохранённые числовые значения.
+Для поддерживаемых наборов полос, столбцов и пузырей вызовите [IChartSeries::set_InvertIfNegative](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/set_invertifnegative/) и задайте цвет через [IChartSeries::get_InvertedSolidFillColor](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/get_invertedsolidfillcolor/). Для отдельной точки можно переопределить поведение с помощью [IChartDataPoint::set_InvertIfNegative](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapoint/set_invertifnegative/). Эти методы влияют на форматирование, а не на сохранённые числовые значения.
 
-**Какое форматирование имеет приоритет, если заданы и набор, и точка?**
+**Какой формат выигрывает, когда набор и точка оба отформатированы?**
 
-Явное форматирование точки данных имеет приоритет для этой точки. Другие точки продолжают использовать явный формат набора или, если формат набора не задан, автоматический стиль и тему диаграммы. Групповые настройки, такие как перекрытие и ширина промежутка, управляют расположением и не являются переопределениями точечного форматирования.
+Явное форматирование точки имеет приоритет для этой точки. Другие точки продолжают использовать явный формат набора или, если формат набора не задан, автоматический стиль и тему диаграммы. Групповые настройки, такие как перекрытие и ширина зазора, управляют расположением и не являются переопределением формата на уровне точки.
 
 **Есть ли ограничение на количество наборов в диаграмме?**
 
-Aspose.Slides не накладывает отдельного фиксированного ограничения на количество наборов. На практике ограничения файлов презентации, доступная память, время рендеринга и читаемость диаграммы определяют практический предел.
+Aspose.Slides не накладывает отдельного фиксированного лимита на количество наборов. На практике ограничения файлов презентации, доступная память, время рендеринга и читаемость диаграммы определяют практический предел.
 
 **Что менять, если столбцы слишком близко или слишком далеко друг от друга?**
 
-Вызовите [IChartSeriesGroup::set_GapWidth](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseriesgroup/set_gapwidth/) для соответствующей родительской группы наборов. Увеличьте значение, чтобы расширить пространство между кластерами, или уменьшите его, чтобы сблизить кластеры.
+Вызовите [IChartSeriesGroup::set_GapWidth](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseriesgroup/set_gapwidth/) для соответствующей родительской группы наборов. Увеличьте значение, чтобы расширить пространство между кластерами, или уменьшите его, чтобы собрать кластеры ближе.

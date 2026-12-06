@@ -7,40 +7,40 @@ url: /zh-hant/androidjava/custom-animation/
 keywords:
 - 自訂動畫
 - 動畫行為
-- 移動路徑
+- 運動路徑
 - PowerPoint
 - 簡報
 - Android
 - Java
 - Aspose.Slides
-description: "使用 Aspose.Slides for Android (Java) 在 PowerPoint 簡報中建立、檢查與修改自訂動畫行為及可編輯的移動路徑。"
+description: "使用 Aspose.Slides for Android（透過 Java）在 PowerPoint 簡報中建立、檢查與修改自訂動畫行為及可編輯的運動路徑。"
 ---
 ## **概觀**
 
-自訂動畫行為讓您能控制動畫效果內的單一操作，例如變更顏色、旋轉圖形或沿可編輯的移動路徑前進。本指南說明如何建立與結合行為、設定它們的時間、檢查與修改現有動畫，並驗證其屬性在儲存與重新開啟簡報後仍能保留。
+Custom animation behaviors 讓您能控制動畫效果內的個別操作，例如變更顏色、旋轉圖形或跟隨可編輯的運動路徑。本指南說明如何建立與組合行為、設定其時間、檢查與修改現有動畫，以及驗證其屬性在儲存與重新開啟簡報後仍能保留。
 
-如需預設效果與點擊觸發器，請參閱[形狀動畫](/slides/zh-hant/androidjava/shape-animation/)。
+若欲了解預先定義的效果與點擊觸發器，請參閱 [Shape Animation](/slides/zh-hant/androidjava/shape-animation/)。
 
 ## **了解動畫模型**
 
-動畫的組織結構為 **時間軸 → 序列 → 效果 → 行為**：
+動畫的組織結構為 **Timeline → Sequence → Effect → Behaviors**：
 
-- [getTimeline](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/ibaseslide/#getTimeline--) 方法會傳回投影片的時間軸，其中包含主要序列與互動序列。
-- [ISequence](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/isequence/) 包含效果，可能針對不同圖形。
-- [IEffect](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/ieffect/) 定義目標圖形、預設、子類型與效果時間。
-- 由 [IEffect.getBehaviors](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/ieffect/#getBehaviors--) 回傳的集合包含實作效果的操作：變更顏色、移動、旋轉、設定屬性等。
+- The [getTimeline](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibaseslide/#getTimeline--) method returns the slide timeline, which contains its main sequence and interactive sequences.
+- An [ISequence](https://reference.aspose.com/slides/androidjava/com.aspose.slides/isequence/) contains effects, potentially targeting different shapes.
+- An [IEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffect/) identifies a target shape, preset, subtype, and effect timing.
+- The collection returned by [IEffect.getBehaviors](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffect/#getBehaviors--) contains the operations that implement the effect: changing color, moving, rotating, setting a property, and so on.
 
-## **建立單一行為**
+## **建立個別行為**
 
-呼叫 [ISequence.addEffect](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/isequence/#addEffect-com.aspose.slides.IShape-int-int-int-) 以建立效果並存取 [getBehaviors](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/ieffect/#getBehaviors--) 集合。預設可以自動填滿此集合。延伸預設時保留其操作，或在有意取代時使用 [clear](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/ibehaviorcollection/#clear--)。
+Call [ISequence.addEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/isequence/#addEffect-com.aspose.slides.IShape-int-int-int-) to create an effect and access the [getBehaviors](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffect/#getBehaviors--) collection. A preset can populate this collection automatically. Keep its operations when extending the preset, or use [clear](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorcollection/#clear--) when deliberately replacing them.
 
-[IBehaviorFactory](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/ibehaviorfactory/) 會建立下列八種行為類型。移動路徑請參考[建立移動路徑](#build-a-motion-path)。每個程式碼片段皆包含其 import；請將可執行語句放入方法內。稍後的編輯範例會說明使用哪個輸出檔案。於 Android 上，請以可由應用程式存取的完整路徑取代範例檔名，例如應用程式的檔案目錄。
+[IBehaviorFactory](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorfactory/) creates the eight behavior types illustrated below. Motion is covered in [Build a Motion Path](#build-a-motion-path). Each snippet includes its imports; place its executable statements inside a method. Later editing examples state which output file they use. On Android, replace the sample file names with full paths in an app-accessible directory, such as your app's files directory.
 
 ### **旋轉**
 
-使用 [createRotationEffect](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/ibehaviorfactory/#createRotationEffect--) 建立旋轉。[getBy](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/irotationeffect/#getBy--) 指定相對角度（度）；[getFrom](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/irotationeffect/#getFrom--) 與 [getTo](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/irotationeffect/#getTo--) 指定端點。
+Use [createRotationEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorfactory/#createRotationEffect--) to create a rotation. [getBy](https://reference.aspose.com/slides/androidjava/com.aspose.slides/irotationeffect/#getBy--) specifies a relative angle in degrees; [getFrom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/irotationeffect/#getFrom--) and [getTo](https://reference.aspose.com/slides/androidjava/com.aspose.slides/irotationeffect/#getTo--) specify endpoints.
 
-範例從 Spin 效果開始，將其預設操作以單一旋轉行為取代，並將該操作的持續時間設定為兩秒。90 度的相對角度表示圖形起始方向的四分之一旋轉，故不需要明確的起始角度。
+The example starts with a Spin effect, replaces its preset operations with one rotation behavior, and gives that operation a two-second duration. A relative angle of 90 degrees expresses a quarter-turn from the shape's starting orientation, so no explicit starting angle is needed.
 
 ```java
 import com.aspose.slides.*;
@@ -67,13 +67,13 @@ try {
 }
 ```
 
-`rotation.pptx` 包含一個圖形與一個旋轉行為。以下的集合、時間與旋轉編輯範例皆使用此檔案。
+`rotation.pptx` contains one shape and one rotation behavior. The collection, timing, and rotation-editing examples below use this file.
 
 ### **縮放**
 
-使用 [createScaleEffect](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/ibehaviorfactory/#createScaleEffect--) 搭配 X/Y 百分比：[getFrom](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/iscaleeffect/#getFrom--) 與 [getTo](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/iscaleeffect/#getTo--) 描述起始與結束尺寸，而 [getBy](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/iscaleeffect/#getBy--) 描述相對變化。此處 100 代表原始大小。
+Use [createScaleEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorfactory/#createScaleEffect--) with X/Y percentages: [getFrom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iscaleeffect/#getFrom--) and [getTo](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iscaleeffect/#getTo--) describe the starting and ending size, while [getBy](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iscaleeffect/#getBy--) describes a relative change. Here, 100 means the original size.
 
-範例在兩秒內將兩個維度從 100% 增長至 125%。使用相同的水平與垂直百分比可保持圖形比例；使用不同的百分比則會拉伸某一維度。
+The example grows both dimensions from 100% to 125% over two seconds. Using equal horizontal and vertical percentages keeps the shape's proportions; different percentages would stretch one dimension more than the other.
 
 ```java
 import com.aspose.slides.*;
@@ -104,9 +104,9 @@ try {
 
 ### **顏色**
 
-使用 [createColorEffect](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/ibehaviorfactory/#createColorEffect--) 將填色從藍色變為橙色。[getFrom](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/icoloreffect/#getFrom--) 與 [getTo](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/icoloreffect/#getTo--) 為顏色；[getBy](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/icoloreffect/#getBy--) 為顏色偏移。[IBehavior.getProperties](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/ibehavior/#getProperties--) 會指出被動畫化的屬性。
+Choose how PowerPoint interpolates between the [getFrom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icoloreffect/#getFrom--) and [getTo](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icoloreffect/#getTo--) fill colors with [IColorEffect.setColorSpace](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icoloreffect/#setColorSpace-int-). [ColorSpace.RGB](https://reference.aspose.com/slides/androidjava/com.aspose.slides/colorspace/#RGB) interpolates the red, green, and blue channels. HSL uses hue, saturation, and lightness. For HSL, [IColorEffect.setDirection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icoloreffect/#setDirection-int-) selects the [clockwise or counterclockwise](https://reference.aspose.com/slides/androidjava/com.aspose.slides/colordirection/) path around the hue wheel. Both directions play from the starting color to the ending color while the shape stays in place.
 
-圖形的實心填色初始化為藍色，與動畫的起始顏色相符。選取填色屬性告訴行為要變更圖形的哪一部份；僅有顏色端點並不會指明該屬性。儲存的效果描述兩秒內過渡至橙色。
+The example uses [createColorEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorfactory/#createColorEffect--) to animate the fill of three rectangles from red to blue. All three start together and run for six seconds.
 
 ```java
 import com.aspose.slides.*;
@@ -116,34 +116,49 @@ Presentation presentation = new Presentation();
 try {
     ISlide slide = presentation.getSlides().get_Item(0);
 
-    IAutoShape shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, 100, 100, 160, 80);
-    shape.getFillFormat().setFillType(FillType.Solid);
-    shape.getFillFormat().getSolidFillColor().setColor(Color.BLUE);
-
-    IEffect effect = slide.getTimeline().getMainSequence().addEffect(shape, EffectType.ChangeFillColor, EffectSubtype.None, EffectTriggerType.OnClick);
-    effect.getBehaviors().clear();
-
     IBehaviorFactory factory = new BehaviorFactory();
-    IColorEffect color = factory.createColorEffect();
-    color.getProperties().add(BehaviorProperty.getFillColor().getValue());
-    color.getFrom().setColor(Color.BLUE);
-    int orange = Color.rgb(255, 165, 0);
-    color.getTo().setColor(orange);
-    color.getTiming().setDuration(2f);
 
-    effect.getBehaviors().add(color);
+    String[] labels = { "RGB", "HSL clockwise", "HSL counterclockwise" };
+    int[] spaces = { ColorSpace.RGB, ColorSpace.HSL, ColorSpace.HL };
+    int[] directions = { ColorDirection.Clockwise, ColorDirection.Clockwise, ColorDirection.CounterClockwise };
 
-    presentation.save("color.pptx", SaveFormat.Pptx);
+    int x = 30;
+    for (int i = 0; i < labels.length; i++) {
+        IAutoShape shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, x, 190, 210, 120);
+        shape.addTextFrame(labels[i]);
+        shape.getFillFormat().setFillType(FillType.Solid);
+        shape.getFillFormat().getSolidFillColor().setColor(Color.RED);
+
+        IEffect effect = slide.getTimeline().getMainSequence().addEffect(shape, EffectType.ChangeFillColor, EffectSubtype.None, EffectTriggerType.WithPrevious);
+        effect.getBehaviors().clear();
+
+        IColorEffect color = factory.createColorEffect();
+        color.getProperties().add(BehaviorProperty.getFillColor().getValue());
+        color.getFrom().setColor(Color.RED);
+        color.getTo().setColor(Color.BLUE);
+        color.setColorSpace(spaces[i]);
+        color.setDirection(directions[i]);
+        color.getTiming().setDuration(6f);
+        effect.getBehaviors().add(color);
+
+        x += 225;
+    }
+
+    presentation.save("color-spaces.pptx", SaveFormat.Pptx);
 } finally {
     presentation.dispose();
 }
 ```
 
+Open `color-spaces.pptx` in PowerPoint and press **F5** to start the slide show. Watch the fills halfway through the transition. The RGB rectangle passes through dark purple, the clockwise HSL rectangle through green, and the counterclockwise HSL rectangle through bright magenta.
+
+![三個矩形在 PowerPoint 中從紅色變為藍色，分別經過深紫色、綠色和洋紅色。](color-spaces.gif)
+
 ### **濾鏡**
 
-使用 [createFilterEffect](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/ibehaviorfactory/#createFilterEffect--) 選擇抹除效果。[getType](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/ifiltereffect/#getType--)、[getSubtype](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/ifiltereffect/#getSubtype--) 與 [getReveal](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/ifiltereffect/#getReveal--) 分別指定濾鏡、方向以及是顯示或隱藏圖形。
+Use [createFilterEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorfactory/#createFilterEffect--) to select a wipe. [getType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifiltereffect/#getType--), [getSubtype](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifiltereffect/#getSubtype--), and [getReveal](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifiltereffect/#getReveal--) specify the filter, direction, and whether to reveal or hide the shape.
 
-此範例設定兩秒的抹除效果，以右方向子類別顯示圖形。濾鏡設定屬於效果內的行為，因此在移除預設的原始操作後再進行設定。
+This example configures a two-second wipe that reveals the shape using the right-direction subtype. The filter settings belong to the behavior inside the effect, so they are configured after the preset's original operations have been removed.
 
 ```java
 import com.aspose.slides.*;
@@ -174,9 +189,9 @@ try {
 
 ### **屬性**
 
-使用 [createPropertyEffect](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/ibehaviorfactory/#createPropertyEffect--) 動畫化不透明度。[getFrom](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/ipropertyeffect/#getFrom--)、[getTo](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/ipropertyeffect/#getTo--) 與 [getBy](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/ipropertyeffect/#getBy--) 為字串，會透過 [getValueType](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/ipropertyeffect/#getValueType--) 與 [getCalcMode](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/ipropertyeffect/#getCalcMode--) 進行解釋。請選擇端點或相對偏移，而非同時設定三者。
+Use [createPropertyEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorfactory/#createPropertyEffect--) to animate opacity. [getFrom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ipropertyeffect/#getFrom--), [getTo](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ipropertyeffect/#getTo--), and [getBy](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ipropertyeffect/#getBy--) are strings interpreted using [getValueType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ipropertyeffect/#getValueType--) and [getCalcMode](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ipropertyeffect/#getCalcMode--). Choose endpoints or a relative offset rather than setting all three indiscriminately.
 
-此處選取的屬性為不透明度，字串數值表示從 25% 不透明度變為完全不透明。線性插值描述在這兩個值之間的漸變。若將此範例套用至其他屬性，請為該屬性選擇合適的值類型與端點值。
+Here, the selected attribute is opacity, and the numeric strings represent a change from 25% opacity to full opacity. Linear interpolation describes a gradual change between those values. When adapting this example to another attribute, choose a value type and endpoint values appropriate to that attribute.
 
 ```java
 import com.aspose.slides.*;
@@ -209,9 +224,9 @@ try {
 
 ### **設定**
 
-使用 [createSetEffect](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/ibehaviorfactory/#createSetEffect--) 透過 [getTo](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/iseteffect/#getTo--) 指定可見性。設定行為不會在端點之間插值。
+Use [createSetEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorfactory/#createSetEffect--) to assign visibility through [getTo](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iseteffect/#getTo--). A set behavior does not interpolate between endpoints.
 
-範例選取可見性屬性，並在行為執行時指派字串 `visible`。在此最小簡報中矩形已預設為可見，因此僅此指派不會產生明顯的視覺變化。此類操作在同時控制圖形何時隱藏或顯示的較大效果中會很有用。
+The example selects the visibility attribute and assigns the string `visible` when the behavior runs. The rectangle is already visible in this minimal presentation, so the assignment may not produce an obvious visual change on its own. Such an operation is useful as part of a larger effect that also controls when the shape becomes hidden or visible.
 
 ```java
 import com.aspose.slides.*;
@@ -240,9 +255,9 @@ try {
 
 ### **指令**
 
-使用 [createCommandEffect](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/ibehaviorfactory/#createCommandEffect--) 並設定 [getType](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/icommandeffect/#getType--)、[getCommandString](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/icommandeffect/#getCommandString--) 與 [getShapeTarget](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/icommandeffect/#getShapeTarget--)。將名為 `sample.wav` 的 WAV 錄音檔放在工作目錄中。此範例使用 [addAudioFrameEmbedded](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/ishapecollection/#addAudioFrameEmbedded-float-float-float-float-java.io.InputStream-) 將其嵌入，並將播放指令附加至音訊框架。
+Use [createCommandEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorfactory/#createCommandEffect--) and configure [getType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icommandeffect/#getType--), [getCommandString](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icommandeffect/#getCommandString--), and [getShapeTarget](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icommandeffect/#getShapeTarget--). Place a WAV recording named `sample.wav` in the working directory. This example embeds it with [addAudioFrameEmbedded](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapecollection/#addAudioFrameEmbedded-float-float-float-float-java.io.InputStream-) and attaches a play command to the audio frame.
 
-音訊框架同時是效果的目標與指令的目標。這樣即把播放請求連結到嵌入的錄音檔；單純的指令字串本身不會指明要控制哪個媒體物件。效果設定為在投影片放映期間點擊時啟動。
+The audio frame is both the effect's target and the command's target. This connects the play request to the embedded recording; a command string by itself does not identify which media object to control. The effect is configured to start on a click during the slideshow.
 
 ```java
 import com.aspose.slides.*;
@@ -276,13 +291,13 @@ try {
 }
 ```
 
-儲存會將指令存入 `command.pptx`；不會自動播放錄音。播放必須使用支援該指令與媒體目標的投影片播放器。
+Saving stores the command in `command.pptx`; it does not play the recording. Playback requires a slideshow player that supports the command and its media target.
 
 ## **管理行為集合**
 
-[IBehaviorCollection](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/ibehaviorcollection/) 支援 [add](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/ibehaviorcollection/#add-com.aspose.slides.IBehavior-)、[insert](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/ibehaviorcollection/#insert-int-com.aspose.slides.IBehavior-)、[remove](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/ibehaviorcollection/#remove-com.aspose.slides.IBehavior-)、以及 [removeAt](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/ibehaviorcollection/#removeAt-int-)。此範例開啟 `rotation.pptx`，加入縮放，將其插入至旋轉之前，並移除旋轉。移除後再重新插入同一物件會改變其儲存位置而不會產生副本。
+[IBehaviorCollection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorcollection/) supports [add](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorcollection/#add-com.aspose.slides.IBehavior-), [insert](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorcollection/#insert-int-com.aspose.slides.IBehavior-), [remove](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorcollection/#remove-com.aspose.slides.IBehavior-), and [removeAt](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorcollection/#removeAt-int-). This example opens `rotation.pptx`, adds scaling, moves it before rotation, and removes the rotation. Removing and reinserting the same object changes its stored position without making a copy.
 
-編輯順序會將集合從「旋轉→縮放」變為「縮放→旋轉」，最後僅剩縮放。索引指向當前集合，所以在重新排序後的旋轉新索引被用於移除。最終列舉確認哪個行為會被儲存。
+The sequence of edits changes the collection from rotation–scale to scale–rotation, then to scale only. Indices refer to the current collection, so the removal uses the rotation's new index after reordering. The final enumeration confirms which behavior will be saved.
 
 ```java
 import com.aspose.slides.*;
@@ -313,17 +328,17 @@ try {
 }
 ```
 
-輸出為 `ScaleEffect`：僅保留縮放。僅因集合順序本身不會排程行為依序執行。若要取代所有操作才清除集合。
+The output is `ScaleEffect`: only scaling remains. Collection order does not, by itself, schedule behaviors one after another. Clear the collection only when replacing all its operations.
 
 ## **設定行為時間**
 
-[IBehavior.getTiming](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/ibehavior/#getTiming--) 會公開 [ITiming](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/itiming/)，與 [IEffect.getTiming](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/ieffect/#getTiming--) 獨立。效果時間排程整個效果；行為時間則描述其內部的單一操作。
+[IBehavior.getTiming](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehavior/#getTiming--) exposes [ITiming](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itiming/), independently of [IEffect.getTiming](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffect/#getTiming--). Effect timing schedules the enclosing effect; behavior timing describes an operation inside it.
 
 ### **設定持續時間、延遲、重複與加速**
 
-開啟 `rotation.pptx`，以秒為單位設定持續時間 ([getDuration](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/itiming/#getDuration--)) 與觸發延遲 ([getTriggerDelayTime](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/itiming/#getTriggerDelayTime--))，再透過 [setRepeatCount](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/itiming/#setRepeatCount-float-) 設定重複次數。[getAccelerate](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/itiming/#getAccelerate--) 與 [getDecelerate](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/itiming/#getDecelerate--) 為持續時間的比例；其總和請勿超過 1。
+Open `rotation.pptx` and set the duration ([getDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itiming/#getDuration--)) and trigger delay ([getTriggerDelayTime](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itiming/#getTriggerDelayTime--)) in seconds, then configure the repeat count through [setRepeatCount](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itiming/#setRepeatCount-float-). [getAccelerate](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itiming/#getAccelerate--) and [getDecelerate](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itiming/#getDecelerate--) are fractions of the duration; keep their sum at most 1.
 
-輸入檔案為旋轉範例中所建立的檔案，第一個行為已知為旋轉。本範例僅變更該行為的時間設定；其 90 度角度保持不變。將角度與時間分開，可在不重新建立動畫的情況下調整節奏。
+The input file is the one created in the rotation example, where the first behavior is known to be a rotation. This example changes only that behavior's timing; its 90-degree angle remains intact. Keeping the angle and timing separate makes it easier to adjust the pace without rebuilding the animation.
 
 ```java
 import com.aspose.slides.*;
@@ -345,33 +360,33 @@ try {
 }
 ```
 
-此行為使用兩秒持續時間、半秒延遲，且重複次數為 3。前後各 20% 的持續時間用於加速與減速。
+The behavior uses a two-second duration, a half-second delay, and a repeat count of 3. The first and last 20% of its duration are used for acceleration and deceleration.
 
-其他重複政策包括 [getRepeatDuration](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/itiming/#getRepeatDuration--)、[getRepeatUntilEndSlide](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/itiming/#getRepeatUntilEndSlide--) 以及 [getRepeatUntilNextClick](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/itiming/#getRepeatUntilNextClick--)；請只選擇其中一種，而非同時啟用。 [getAutoReverse](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/itiming/#getAutoReverse--) 會在正向播放後倒回播放。加速與減速僅適用於連續變化，不適用於離散的賦值或指令。
+Other repeat policies include [getRepeatDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itiming/#getRepeatDuration--), [getRepeatUntilEndSlide](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itiming/#getRepeatUntilEndSlide--), and [getRepeatUntilNextClick](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itiming/#getRepeatUntilNextClick--); choose a policy rather than enabling them all together. [getAutoReverse](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itiming/#getAutoReverse--) plays the animation backwards after the forward pass. Acceleration and deceleration apply to continuous changes, not discrete assignments or commands.
 
-## **建立移動路徑**
+## **建立運動路徑**
 
-使用 [createMotionEffect](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/ibehaviorfactory/#createMotionEffect--) 建立移動。其 [getFrom](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/imotioneffect/#getFrom--)、[getTo](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/imotioneffect/#getTo--) 與 [getBy](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/imotioneffect/#getBy--) 說明以百分比為基礎的座標或偏移量。若要建立可編輯的路徑，請建立 [MotionPath](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/motionpath/) 並以 [IMotionEffect.setPath](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/imotioneffect/#setPath-com.aspose.slides.IMotionPath-) 指派。 [IMotionPath](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/imotionpath/) 會儲存路徑指令。
+Use [createMotionEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorfactory/#createMotionEffect--) to create motion. Its [getFrom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotioneffect/#getFrom--), [getTo](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotioneffect/#getTo--), and [getBy](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotioneffect/#getBy--) describe percentage-based coordinates or offsets. For an editable route, create a [MotionPath](https://reference.aspose.com/slides/androidjava/com.aspose.slides/motionpath/) and assign it with [IMotionEffect.setPath](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotioneffect/#setPath-com.aspose.slides.IMotionPath-). [IMotionPath](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotionpath/) stores the path commands.
 
-[MotionCommandPathType](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/motioncommandpathtype/) 用於選擇操作：
+[MotionCommandPathType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/motioncommandpathtype/) selects the operation:
 
-| 指令 | 點數 | 含義 |
+| 指令 | 點數 | 說明 |
 | --- | --- | --- |
-| MoveTo | One | 設定起始位置。 |
-| LineTo | One | 沿直線段移動至端點。 |
-| CurveTo | Three | 依兩個控制點與端點形成的三次曲線前進。 |
-| CloseLoop | None | 回到起始位置。 |
-| End | None | 結束路徑。 |
+| MoveTo | One | Set the starting position. |
+| LineTo | One | Move along a straight segment to its endpoint. |
+| CurveTo | Three | Follow a cubic curve defined by two control points and an endpoint. |
+| CloseLoop | None | Return to the starting position. |
+| End | None | Finish the path. |
 
-[MotionPathPointsType](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/motionpathpointstype/) 說明點的編輯特性，如拐角點或平滑點。它不會取代指令類型。曲線範例請使用曲線點類型，直線段請使用拐角點類型。
+[MotionPathPointsType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/motionpathpointstype/) describes point-editing characteristics, such as corner or smooth points. It does not replace the command type. Use a curve point type for the curve example below, and a corner point type for the straight segments.
 
-路徑座標會正規化為投影片尺寸：X 位移 0.25 代表投影片寬度的四分之一，而非 0.25 點。正向 Y 向下。絕對指令以路徑座標系統的絕對位置指定；相對指令則以相對於目前位置的偏移量指定。這與 [getOrigin](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/imotioneffect/#getOrigin--)（選擇路徑參照框）以及 [getPathEditMode](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/imotioneffect/#getPathEditMode--)（控制圖形移動時路徑如何移動）分開。
+Path coordinates are normalized to slide dimensions: an X displacement of 0.25 represents one quarter of the slide width, not 0.25 points. Positive Y runs downward. Absolute commands specify positions in the path coordinate system; relative commands specify offsets from the current position. This is separate from [getOrigin](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotioneffect/#getOrigin--), which selects the path's reference frame, and [getPathEditMode](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotioneffect/#getPathEditMode--), which controls how the path moves when the shape is moved.
 
 ### **建立直線路徑**
 
-建立一個包含起始點、一段直線與結束指令的移動行為。[IMotionPath.add](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/imotionpath/#add-int-android.graphics.PointF---int-boolean-) 需要指令類型、點陣列、點類型與相對座標旗標。
+Create a motion behavior with a starting point, one straight segment, and an end command. [IMotionPath.add](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotionpath/#add-int-android.graphics.PointF---int-boolean-) takes the command type, its points, the point type, and a relative-coordinate flag.
 
-起始指令設定 (0, 0)，線段終點為 (0.25, 0)，使路徑在水平方向位移投影片寬度的四分之一。結束指令不帶座標點。將路徑指派後，將移動行為加入效果即會將此路徑套用至矩形。
+The starting command establishes (0, 0), and the line ends at (0.25, 0), giving the route a horizontal displacement of one quarter of the slide width. The ending command has no coordinate points. Once the path is assigned, adding the motion behavior to the effect connects that route to the rectangle.
 
 ```java
 import com.aspose.slides.*;
@@ -405,13 +420,13 @@ try {
 }
 ```
 
-`motion.pptx` 包含一個具有三個路徑指令的移動行為。以下的檔案編輯範例皆以此已知結構為基礎。
+`motion.pptx` contains one motion behavior with three path commands. The following file-editing examples use this known structure.
 
-### **比較絕對與相對座標**
+### **比較絕對坐標與相對坐標**
 
-以下兩個路徑物件描述相同的路徑。絕對指令的終點為 (0.3, 0.1)；相對指令則在目前位置 (0.2, 0) 上加上 (0.1, 0.1)。
+These two path objects describe the same route. The absolute command ends at (0.3, 0.1); the relative command adds (0.1, 0.1) to the current position, (0.2, 0).
 
-兩條路徑皆從相同位置開始。對於相對線，將其 X 與 Y 偏移量加至目前位置即可得到端點；對於絕對線，直接讀取端點。若未轉換座標而僅切換旗標，會產生不同的路徑。
+Both paths start at the same position. For the relative line, add its X and Y offsets to the current position to obtain the endpoint; for the absolute line, read the endpoint directly. Switching the flag without converting the coordinates would describe a different route.
 
 ```java
 import com.aspose.slides.*;
@@ -426,13 +441,13 @@ relativePath.add(MotionCommandPathType.MoveTo, new PointF[] { new PointF(0.2f, 0
 relativePath.add(MotionCommandPathType.LineTo, new PointF[] { new PointF(0.1f, 0.1f) }, MotionPathPointsType.Corner, true);
 ```
 
-將任一路徑指派給移動行為即可在簡報中使用。最後的布林值參數決定該指令使用相對座標。
+Assign either path to a motion behavior to use it in a presentation. The final Boolean argument selects relative coordinates for that command.
 
-### **將直線取代為曲線**
+### **以曲線取代直線**
 
-開啟 `motion.pptx`，將其線段指令取代為三次曲線。先提供兩個控制點，最後提供端點。
+Open `motion.pptx` and replace its line command with a cubic curve. Supply the two control points first, followed by the endpoint.
 
-起始位置由前一指令提供。前兩個點決定曲線形狀，第三個點為目的地；它們並非三個連續的目的地。同步更新指令類型、點編輯類型與點陣列，可確保段落與新幾何形狀一致。
+The starting position is supplied by the preceding command. The first two points shape the curve, while the third is its destination; they are not three successive destinations. Updating the command type, point-editing type, and point array together keeps the segment consistent with its new geometry.
 
 ```java
 import com.aspose.slides.*;
@@ -454,17 +469,24 @@ try {
 }
 ```
 
-`curve.pptx` 中的路徑仍有三個指令；其中間的指令現在定義為曲線。
+The path in `curve.pptx` still has three commands; its middle command now defines a curve.
+
+
+<!-- visual-explanation:custom-animation:start -->
+[![橙色直線段結束於 .25,0；其藍色立方曲線取代使用兩個標記控制點，結束於 .3,.1.](visual-custom-animation-b1f00ab59d82.svg)](visual-custom-animation-b1f00ab59d82.svg)
+
+*原始直線結束於 (0.25, 0)。其藍色立方曲線取代使用控制點 (0.1, 0) 與 (0.2, 0.1)，然後結束於 (0.3, 0.1)。前一個指令提供起點；控制點並非連續的目的地。*
+<!-- visual-explanation:custom-animation:end -->
 
 ## **檢查與編輯已儲存的路徑**
 
-每個 [IMotionCmdPath](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/imotioncmdpath/) 會公開 [getPoints](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/imotioncmdpath/#getPoints--)、[getCommandType](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/imotioncmdpath/#getCommandType--)、[getPointsType](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/imotioncmdpath/#getPointsType--) 與 [isRelative](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/imotioncmdpath/#isRelative--)。以下範例使用 `motion.pptx` 中已知的三指令路徑。若處理任意輸入，請先定位目標效果，並在依索引編輯前檢查指令類型與點數量。
+Each [IMotionCmdPath](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotioncmdpath/) exposes [getPoints](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotioncmdpath/#getPoints--), [getCommandType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotioncmdpath/#getCommandType--), [getPointsType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotioncmdpath/#getPointsType--), and [isRelative](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotioncmdpath/#isRelative--). The following examples use the known three-command path in `motion.pptx`. For arbitrary input, locate the intended effect and check command types and point counts before editing by index.
 
-### **讀取指令與座標**
+### **讀取指令與坐標**
 
-在不變更路徑的情況下讀取。結束與閉合指令不需要點，因此需允許 null 點陣列。
+Read the path without changing it. End and close-loop commands need no points, so allow for a null point array.
 
-輸出會先列出每個數值指令類型與其相對座標旗標，然後列出其點。這讓您在修改路徑前能區分端點與偏移量。曲線會列出三個點，而此檔案中的直線僅列出一個點。
+The output pairs each numeric command type with its relative-coordinate flag before listing its points. This lets you distinguish an endpoint from an offset before modifying the path. A curve would list three points, whereas the straight line in this file lists only one.
 
 ```java
 import com.aspose.slides.*;
@@ -488,13 +510,13 @@ try {
 }
 ```
 
-列舉內容包含起始點、絕對線段終點 (0.25, 0) 與結束指令。
+The listing contains a starting point, an absolute line ending at (0.25, 0), and an end command.
 
 ### **變更端點**
 
-開啟 `motion.pptx`，取代線段的點陣列以移動其端點。
+Open `motion.pptx` and replace the line's point array to move its endpoint.
 
-在輸入檔案中，索引 0 為起始指令，索引 1 為線段。取代線段的單一點會改變其目的地，而不會改變指令類型、時間或在集合中的位置。因為指令使用絕對座標，新點會指定位置而非加上偏移量。
+In the input file, index 0 is the starting command and index 1 is the line. Replacing the line's single point changes its destination without changing its command type, timing, or position in the collection. Because the command uses absolute coordinates, the new pair specifies a position rather than an added offset.
 
 ```java
 import com.aspose.slides.*;
@@ -513,13 +535,13 @@ try {
 }
 ```
 
-`motion-endpoint.pptx` 中的線段終點為 (0.4, 0.1)；原始檔案未變更。
+The line in `motion-endpoint.pptx` ends at (0.4, 0.1); the original file is unchanged.
 
-### **取代段落**
+### **取代線段**
 
-使用 [insert](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/imotionpath/#insert-int-int-android.graphics.PointF---int-boolean-) 與 [removeAt](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/imotionpath/#removeAt-int-) 取代 `motion.pptx` 中的線段。插入會將舊線段往後移至索引 2。
+Use [insert](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotionpath/#insert-int-int-android.graphics.PointF---int-boolean-) and [removeAt](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotionpath/#removeAt-int-) to replace the line in `motion.pptx`. Inserting shifts the old line to index 2.
 
-此示範說明取代指令物件，而非編輯其現有座標。插入後，集合暫時包含起始指令、新線段、舊線段與結束指令。移除索引 2 後，即捨棄舊線段，留下新路徑。
+This demonstrates replacing a command object rather than editing its existing coordinates. After insertion, the collection temporarily contains the starting command, the new line, the old line, and the end command. Removing index 2 discards the old line and leaves the new route in place.
 
 ```java
 import com.aspose.slides.*;
@@ -540,13 +562,13 @@ try {
 }
 ```
 
-儲存的路徑仍有三個指令，新的線段終點為 (0.2, 0.1)，結束指令仍在最後。
+The saved path still has three commands, with the new line ending at (0.2, 0.1) and the end command last.
 
-## **修改並驗證現有行為**
+## **修改與驗證現有行為**
 
-當行為的索引未知時，可依類型選取。本範例開啟 `rotation.pptx`，找到其 [IRotationEffect](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/irotationeffect/)，變更角度，並在重新開啟後檢查儲存的值。
+When the behavior's index is unknown, select it by type. This example opens `rotation.pptx`, finds its [IRotationEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/irotationeffect/), changes the angle, and checks the saved value after reopening.
 
-類型檢查允許迴圈跳過非旋轉的行為。第二次載入會將已儲存的檔案讀入另一個簡報物件，以確保比較的是持久化資料，而非仍留在記憶體中的值。本範例仍假設已知效果位於主要序列的第一個位置；以類型選取行為無法在任意簡報中定位正確的效果。
+The type check allows the loop to skip behaviors that are not rotations. The second load reads the saved file into a separate presentation object, so the comparison checks persisted data rather than the value still held in memory. This example still assumes the known effect is first in the main sequence; selecting a behavior by type does not locate the correct effect in an arbitrary presentation.
 
 ```java
 import com.aspose.slides.*;
@@ -584,41 +606,37 @@ try {
 }
 ```
 
-輸出為 `Rotation preserved: true`。對其他行為也可套用相同的類型檢查模式。若要完整驗證保留情況，請比較目標圖形、效果、行為類型與順序、時間與路徑指令。對於不明動畫布局的簡報，請參閱[讀取圖形動畫](/slides/zh-hant/androidjava/shape-animation/#read-shape-animations)以遍歷主要與互動序列。
+The output is `Rotation preserved: true`. Apply the same type-checking pattern to other behaviors. For a complete preservation check, compare the target shape, effect, behavior types and order, timing, and path commands. Use a numeric tolerance for floating-point values. For a presentation with an unknown animation layout, see [Read Shape Animations](/slides/zh-hant/androidjava/shape-animation/#read-shape-animations) for traversal of main and interactive sequences.
 
 ## **行為順序、預設與播放**
 
-[IBehaviorCollection](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/ibehaviorcollection/) 中的順序即為效果操作的儲存順序。它不是播放清單，並不會自動讓每個行為等候前一個完成。時間與其所屬效果決定排程。行為可以重疊，同一屬性的操作可能透過 [getAdditive](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/ibehavior/#getAdditive--) 與 [getAccumulate](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/ibehavior/#getAccumulate--) 互動。請勿僅靠重新排序集合來安排「先移動再旋轉」；請使用明確的時間設定或如[形狀動畫](/slides/zh-hant/androidjava/shape-animation/)所述的分開效果。
+The order in [IBehaviorCollection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorcollection/) is the stored order of an effect's operations. It is not a playlist in which every behavior automatically waits for the preceding one. Timing and the enclosing effect determine scheduling. Behaviors can overlap, and operations on the same property may interact through [getAdditive](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehavior/#getAdditive--) and [getAccumulate](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehavior/#getAccumulate--). Do not use collection reordering alone to schedule “move, then rotate”; use explicit timing or separate effects as described in [Shape Animation](/slides/zh-hant/androidjava/shape-animation/).
 
-效果的 [getType](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/ieffect/#getType--) 與 [getSubtype](https://reference.aspose.com/slides/zh-hant/androidjava/com.aspose.slides/ieffect/#getSubtype--) 描述其預設。它們不是已編輯行為樹的完整描述。請先選定預設與子類型，再自訂行為：變更預設可能會重建集合並捨棄您的自訂操作。例如，將自訂的 Spin 效果改為 Fade 可能會以 set 與 filter 行為取代其旋轉行為。變更預設或子類型後，請再次檢查集合。清除預設行為也可能移除預設所需的可見性或初始化操作。範例故意使用可見圖形並取代行為，未重新建構每個預設的實作。
+The effect's [getType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffect/#getType--) and [getSubtype](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffect/#getSubtype--) describe its preset. They are not a complete description of an edited behavior tree. Choose the preset and subtype before customizing behaviors: changing the preset can rebuild the collection and discard your custom operations. For example, changing a customized Spin effect to Fade can replace its rotation behavior with set and filter behaviors. Inspect the collection again after changing a preset or subtype. Clearing preset behaviors can also remove visibility or initialization operations that the preset needs. The examples deliberately use visible shapes and replace the behaviors; they do not reconstruct every preset's implementation.
 
 ## **格式相容性**
 
-即使行為樹被保留，也不保證在所有檢視器或匯出渲染器中有相同的播放效果。請分別檢查已儲存的資料與渲染輸出。
+A preserved behavior tree does not guarantee identical playback in every viewer or export renderer. Check the saved data and the rendered output separately.
 
 | 格式或輸出 | 驗證項目 |
 | --- | --- |
-| PPTX | 使用此格式作為本範例的主要格式。重新開啟以驗證可編輯的行為樹，然後在目標 PowerPoint 版本中檢查播放效果。 |
-| PPT | 舊版二進位表示法可能與 PPTX 不同。請另行執行保存——重新開啟循環與播放測試；不要僅以 PPTX 成功輸出推斷支援所有自訂組合。 |
-| PDF、PNG、JPEG 以及其他靜態投影片影像 | 只包含靜態投影片表示，並非可播放的行為時間軸或保證的最終動畫幀。 |
-| [HTML5](/slides/zh-hant/androidjava/export-to-html5/) | 在匯出選項中啟用形狀動畫時，可播放支援的動畫。請在瀏覽器中測試自訂組合。 |
-| [Animated GIF](/slides/zh-hant/androidjava/convert-powerpoint-to-animated-gif/) | 儲存的是渲染的幀，而非可編輯的行為或點擊觸發的互動。請檢查實際渲染的移動。 |
-| [Video](/slides/zh-hant/androidjava/convert-powerpoint-to-video/) | 渲染動畫幀並編碼為影片。支援範圍受渲染器的[支援動畫與效果](/slides/zh-hant/androidjava/convert-powerpoint-to-video/#supported-animations-and-effects)限制；指令與互動事件不會成為可編輯的時間軸。 |
+| PPTX | Use as the primary format for these examples. Reopen it to verify the editable behavior tree, then check playback in the intended PowerPoint version. |
+| PPT | Legacy binary representation can differ from PPTX. Test a separate save-and-reopen cycle and playback; do not infer support for every custom combination from successful PPTX output. |
+| PDF, PNG, JPEG, and other static slide images | Contain a static slide representation, not a playable behavior timeline or a guaranteed final animation frame. |
+| [HTML5](/slides/zh-hant/androidjava/export-to-html5/) | Can play supported animations when shape animation is enabled in the export options. Test custom combinations in the browser. |
+| [Animated GIF](/slides/zh-hant/androidjava/convert-powerpoint-to-animated-gif/) | Stores rendered frames, not editable behaviors or click-triggered interaction. Check the actual rendered motion. |
+| [Video](/slides/zh-hant/androidjava/convert-powerpoint-to-video/) | Render animation frames and encode them as video. Support is limited to the renderer's [supported animations and effects](/slides/zh-hant/androidjava/convert-powerpoint-to-video/#supported-animations-and-effects); commands and interactive events do not become an editable timeline. |
 
-## **常見問題集**
+## **常見問題**
 
-**為什麼我的效果在我加入任何行為之前就已包含行為？**
+**Why does my effect contain behaviors before I add any?**  
+Creating a predefined effect can create its underlying operations. Inspect them before deciding whether to extend the preset or replace its behaviors.
 
-建立預設效果時可能會同時建立其底層操作。請先檢查它們，再決定是要延伸預設還是取代其行為。
+**Does moving a behavior to the beginning make it play first?**  
+Not necessarily. Collection order is not a substitute for timing. Check delays, durations, and interactions between operations on the same property.
 
-**將行為移至開頭會使它先播放嗎？**
+**Why does an end command have no points?**  
+It marks the end of the path and needs no coordinates. Check for a null point array when inspecting a path read from a file.
 
-未必。集合順序並非時間的替代品。請檢查延遲、持續時間以及同屬性操作之間的互動。
-
-**為什麼結束指令沒有點？**
-
-結束指令標示路徑的結尾，不需要座標。檢查從檔案讀取的路徑時，請留意點陣列可能為 null。
-
-**僅成功的往返儲存即足以確認播放嗎？**
-
-不夠。重新開啟只確認您檢查的屬性是否被保留。仍需在投影片放映播放器或動畫匯出中另行測試，以確認實際的視覺行為。
+**Is a successful round trip sufficient to confirm playback?**  
+No. Reopening confirms preservation of the properties you checked. Test the slideshow player or animated export separately to confirm its visual behavior.

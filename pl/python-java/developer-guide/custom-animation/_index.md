@@ -1,6 +1,6 @@
 ---
-title: Utwórz i modyfikuj niestandardowe zachowania animacji w Pythonie za pomocą Javy
-linktitle: Niestandardowa animacja
+title: Tworzenie i modyfikowanie niestandardowych zachowań animacji w Pythonie przy użyciu Javy
+linktitle: Animacja niestandardowa
 type: docs
 weight: 151
 url: /pl/python-java/custom-animation/
@@ -13,34 +13,34 @@ keywords:
 - Python
 - Java
 - Aspose.Slides
-description: "Twórz, przeglądaj i modyfikuj niestandardowe zachowania animacji oraz edytowalne ścieżki ruchu w prezentacjach PowerPoint przy użyciu Aspose.Slides dla Pythona za pośrednictwem Javy."
+description: "Twórz, przeglądaj i modyfikuj niestandardowe zachowania animacji oraz edytowalne ścieżki ruchu w prezentacjach PowerPoint przy użyciu Aspose.Slides dla Pythona przez Javę."
 ---
 ## **Przegląd**
 
-Niestandardowe zachowania animacji pozwalają kontrolować poszczególne operacje w ramach efektu animacji, takie jak zmiana koloru, obrót kształtu lub podążanie edytowalną ścieżką ruchu. Ten przewodnik pokazuje, jak tworzyć i łączyć zachowania, konfigurować ich timing, przeglądać i modyfikować istniejące animacje oraz weryfikować, że ich właściwości przetrwają zapis i ponowne otwarcie prezentacji.
+Niestandardowe zachowania animacji pozwalają kontrolować poszczególne operacje w efekcie animacji, takie jak zmiana koloru, obrót kształtu lub podążanie za edytowalną ścieżką ruchu. Ten przewodnik pokazuje, jak tworzyć i łączyć zachowania, konfigurować ich czas, przeglądać i modyfikować istniejące animacje oraz weryfikować, czy ich właściwości przetrwają zapis i ponowne otwarcie prezentacji.
 
-For predefined effects and click triggers, see [Animacje Kształtów](/slides/pl/python-java/shape-animation/).
+Dla predefiniowanych efektów i wyzwalaczy kliknięcia zobacz [Animację kształtu](/slides/pl/python-java/shape-animation/).
 
-## **Zrozumienie Modelu Animacji**
+## **Zrozumienie modelu animacji**
 
-An animation is organized as **Timeline → Sequence → Effect → Behaviors**:
+Animacja jest organizowana jako **Timeline → Sequence → Effect → Behaviors**:
 
-- Metoda [getTimeline](https://reference.aspose.com/slides/pl/python-java/aspose.slides/baseslide/#getTimeline) zwraca oś czasu slajdu, która zawiera jego główną sekwencję i sekwencje interaktywne.
-- [Sequence](https://reference.aspose.com/slides/pl/python-java/aspose.slides/sequence/) zawiera efekty, potencjalnie skierowane do różnych kształtów.
-- [Effect](https://reference.aspose.com/slides/pl/python-java/aspose.slides/effect/) określa docelowy kształt, preset, podtyp i timing efektu.
-- Kolekcja zwracana przez [Effect.getBehaviors](https://reference.aspose.com/slides/pl/python-java/aspose.slides/effect/#getBehaviors) zawiera operacje realizujące efekt: zmianę koloru, przemieszczanie, obrót, ustawianie właściwości i tak dalej.
+- Metoda [getTimeline](https://reference.aspose.com/slides/python-java/aspose.slides/baseslide/#getTimeline) zwraca oś czasu slajdu, która zawiera główną sekwencję i sekwencje interaktywne.
+- [Sequence](https://reference.aspose.com/slides/python-java/aspose.slides/sequence/) zawiera efekty, które mogą dotyczyć różnych kształtów.
+- [Effect](https://reference.aspose.com/slides/python-java/aspose.slides/effect/) określa docelowy kształt, preset, podtyp i czas trwania efektu.
+- Kolekcja zwracana przez [Effect.getBehaviors](https://reference.aspose.com/slides/python-java/aspose.slides/effect/#getBehaviors) zawiera operacje implementujące efekt: zmianę koloru, przemieszczenie, obrót, ustawienie właściwości itp.
 
-## **Tworzenie Pojedynczych Zachowań**
+## **Tworzenie pojedynczych zachowań**
 
-Wywołaj [Sequence.addEffect](https://reference.aspose.com/slides/pl/python-java/aspose.slides/sequence/#addEffect), aby utworzyć efekt i uzyskać dostęp do kolekcji [getBehaviors](https://reference.aspose.com/slides/pl/python-java/aspose.slides/effect/#getBehaviors). Preset może automatycznie wypełnić tę kolekcję. Zachowaj jego operacje przy rozszerzaniu presetu lub użyj [clear](https://reference.aspose.com/slides/pl/python-java/aspose.slides/behaviorcollection/#clear), gdy zamierzasz je zastąpić.
+Wywołaj [Sequence.addEffect](https://reference.aspose.com/slides/python-java/aspose.slides/sequence/#addEffect), aby utworzyć efekt i uzyskać dostęp do kolekcji [getBehaviors](https://reference.aspose.com/slides/python-java/aspose.slides/effect/#getBehaviors). Preset może automatycznie wypełnić tę kolekcję. Zachowaj jego operacje przy rozszerzaniu presetu lub użyj [clear](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorcollection/#clear), gdy zamierzasz je wymienić.
 
-BehaviorFactory tworzy osiem typów zachowań przedstawionych poniżej. Ruch jest opisany w sekcji [Build a Motion Path](#build-a-motion-path). Każdy fragment kodu zawiera importy i uruchamia JVM, jeśli to konieczne. Obiekty punktów i tablice Java są tworzone przez JPype tam, gdzie API tego wymaga. Przykłady późniejszej edycji podają, którego pliku wyjściowego używują.
+[BehaviorFactory](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/) tworzy osiem typów zachowań zilustrowanych poniżej. Ruch jest opisany w sekcji [Tworzenie ścieżki ruchu](#build-a-motion-path). Każdy fragment kodu zawiera potrzebne importy i uruchamia JVM, jeśli to konieczne. Obiekty punktowe i tablice w Javie są tworzone przez JPype tam, gdzie API tego wymaga. Przykłady późniejszej edycji podają, który plik wyjściowy jest używany.
 
-### **Obrót**
+### **Rotacja**
 
-Użyj [createRotationEffect](https://reference.aspose.com/slides/pl/python-java/aspose.slides/behaviorfactory/#createRotationEffect), aby utworzyć obrót. [getBy](https://reference.aspose.com/slides/pl/python-java/aspose.slides/rotationeffect/#getBy) określa kąt względny w stopniach; [getFrom](https://reference.aspose.com/slides/pl/python-java/aspose.slides/rotationeffect/#getFrom) i [getTo](https://reference.aspose.com/slides/pl/python-java/aspose.slides/rotationeffect/#getTo) określają punkty końcowe.
+Użyj [createRotationEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createRotationEffect), aby utworzyć rotację. [getBy](https://reference.aspose.com/slides/python-java/aspose.slides/rotationeffect/#getBy) określa kąt względny w stopniach; [getFrom](https://reference.aspose.com/slides/python-java/aspose.slides/rotationeffect/#getFrom) i [getTo](https://reference.aspose.com/slides/python-java/aspose.slides/rotationeffect/#getTo) określają punkty końcowe.
 
-Przykład zaczyna się od efektu Spin, zastępuje jego operacje presetowe jednym zachowaniem obrotu i nadaje temu zachowaniu dwusekundową długość. Relative kąt 90 stopni oznacza ćwiartkowy obrót względem początkowej orientacji kształtu, więc nie jest potrzebny jawny kąt początkowy.
+Przykład rozpoczyna się od efektu Spin, zastępuje jego operacje presetowe jedną zachowaniem rotacji i nadaje tej operacji dwusekundowy czas trwania. Kąt względny 90 stopni oznacza ćwierćobrotu względem początkowej orientacji kształtu, więc nie jest potrzebny explicite początkowy kąt.
 
 ```python
 import jpype
@@ -72,13 +72,13 @@ finally:
     presentation.dispose()
 ```
 
-`rotation.pptx` zawiera jeden kształt i jedno zachowanie obrotu. Kolekcja, timing i przykłady edycji obrotu poniżej używają tego pliku.
+`rotation.pptx` zawiera jeden kształt i jedną zachowanie rotacji. Kolekcja, czas i przykłady edycji rotacji poniżej używają tego pliku.
 
 ### **Skalowanie**
 
-Użyj [createScaleEffect](https://reference.aspose.com/slides/pl/python-java/aspose.slides/behaviorfactory/#createScaleEffect) z procentami X/Y: [getFrom](https://reference.aspose.com/slides/pl/python-java/aspose.slides/scaleeffect/#getFrom) i [getTo](https://reference.aspose.com/slides/pl/python-java/aspose.slides/scaleeffect/#getTo) opisują początkowy i końcowy rozmiar, natomiast [getBy](https://reference.aspose.com/slides/pl/python-java/aspose.slides/scaleeffect/#getBy) opisuje zmianę względną. Tutaj 100 oznacza oryginalny rozmiar.
+Użyj [createScaleEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createScaleEffect) z procentami X/Y: [getFrom](https://reference.aspose.com/slides/python-java/aspose.slides/scaleeffect/#getFrom) i [getTo](https://reference.aspose.com/slides/python-java/aspose.slides/scaleeffect/#getTo) opisują początkowy i końcowy rozmiar, natomiast [getBy](https://reference.aspose.com/slides/python-java/aspose.slides/scaleeffect/#getBy) opisuje zmianę względną. Tutaj 100 oznacza pierwotny rozmiar.
 
-Przykład zwiększa oba wymiary z 100 % do 125 % w ciągu dwóch sekund. Użycie równych procentów w poziomie i pionie zachowuje proporcje kształtu; różne procenty rozciągną jedną płaszczyznę bardziej niż drugą.
+Przykład zwiększa oba wymiary z 100 % do 125 % w ciągu dwóch sekund. Użycie równych wartości poziomych i pionowych utrzymuje proporcje kształtu; różne procenty rozciągną jedną ze stron bardziej niż drugą.
 
 ```python
 import jpype
@@ -115,9 +115,9 @@ finally:
 
 ### **Kolor**
 
-Użyj [createColorEffect](https://reference.aspose.com/slides/pl/python-java/aspose.slides/behaviorfactory/#createColorEffect), aby zmienić wypełnienie z niebieskiego na pomarańczowy. [getFrom](https://reference.aspose.com/slides/pl/python-java/aspose.slides/coloreffect/#getFrom) i [getTo](https://reference.aspose.com/slides/pl/python-java/aspose.slides/coloreffect/#getTo) są kolorami; [getBy](https://reference.aspose.com/slides/pl/python-java/aspose.slides/coloreffect/#getBy) jest przesunięciem koloru. [Behavior.getProperties](https://reference.aspose.com/slides/pl/python-java/aspose.slides/behavior/#getProperties) identyfikuje atrybut animowany.
+Wybierz, jak PowerPoint interpoluje pomiędzy [getFrom](https://reference.aspose.com/slides/python-java/aspose.slides/coloreffect/#getFrom) i [getTo](https://reference.aspose.com/slides/python-java/aspose.slides/coloreffect/#getTo) kolorami wypełnienia, używając [ColorEffect.setColorSpace](https://reference.aspose.com/slides/python-java/aspose.slides/coloreffect/#setColorSpace). [ColorSpace.RGB](https://reference.aspose.com/slides/python-java/aspose.slides/colorspace/#RGB) interpoluje kanały czerwony, zielony i niebieski. HSL używa odcienia, nasycenia i jasności. Dla HSL, [ColorEffect.setDirection](https://reference.aspose.com/slides/python-java/aspose.slides/coloreffect/#setDirection) wybiera [clockwise or counterclockwise](https://reference.aspose.com/slides/python-java/aspose.slides/colordirection/) ścieżkę wokół koła odcieni. Obie drogi przechodzą od koloru początkowego do końcowego, przy czym kształt pozostaje na miejscu.
 
-Stałe wypełnienie kształtu jest zainicjowane na niebiesko, co odpowiada początkowemu kolorowi animacji. Wybranie atrybutu wypełnienia kolorem informuje zachowanie, którą część kształtu zmienić; same kolory końcowe nie określają tego atrybutu. Zapisany efekt opisuje dwusekundowe przejście do pomarańczowego.
+Przykład używa [createColorEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createColorEffect) do animacji wypełnienia trzech prostokątów od czerwonego do niebieskiego. Wszystkie trzy zaczynają jednocześnie i trwają sześć sekund.
 
 ```python
 import jpype
@@ -126,7 +126,7 @@ import asposeslides
 if not jpype.isJVMStarted():
     jpype.startJVM()
 
-from asposeslides.api import BehaviorFactory, BehaviorProperty, EffectSubtype, EffectTriggerType, EffectType, FillType, Presentation, SaveFormat, ShapeType
+from asposeslides.api import BehaviorFactory, BehaviorProperty, ColorDirection, ColorSpace, EffectSubtype, EffectTriggerType, EffectType, FillType, Presentation, SaveFormat, ShapeType
 
 Color = jpype.JClass("java.awt.Color")
 
@@ -134,32 +134,49 @@ presentation = Presentation()
 try:
     slide = presentation.getSlides().get_Item(0)
 
-    shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, 100, 100, 160, 80)
-    shape.getFillFormat().setFillType(FillType.Solid)
-    shape.getFillFormat().getSolidFillColor().setColor(Color.BLUE)
-
-    effect = slide.getTimeline().getMainSequence().addEffect(shape, EffectType.ChangeFillColor, EffectSubtype.None_, EffectTriggerType.OnClick)
-    effect.getBehaviors().clear()
-
     factory = BehaviorFactory()
-    color = factory.createColorEffect()
-    color.getProperties().add(BehaviorProperty.getFillColor().getValue())
-    color.getFrom().setColor(Color.BLUE)
-    color.getTo().setColor(Color(255, 165, 0))
-    color.getTiming().setDuration(2)
 
-    effect.getBehaviors().add(color)
+    labels = ("RGB", "HSL clockwise", "HSL counterclockwise")
+    spaces = (ColorSpace.RGB, ColorSpace.HSL, ColorSpace.HSL)
+    directions = (ColorDirection.Clockwise, ColorDirection.Clockwise, ColorDirection.CounterClockwise)
 
-    presentation.save("color.pptx", SaveFormat.Pptx)
+    x = 30
+    for label, space, direction in zip(labels, spaces, directions):
+        shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, x, 190, 210, 120)
+        shape.addTextFrame(label)
+        shape.getFillFormat().setFillType(FillType.Solid)
+        shape.getFillFormat().getSolidFillColor().setColor(Color.RED)
+
+        effect = slide.getTimeline().getMainSequence().addEffect(shape, EffectType.ChangeFillColor, EffectSubtype.None_, EffectTriggerType.WithPrevious)
+        effect.getBehaviors().clear()
+
+        color = factory.createColorEffect()
+        color.getProperties().add(BehaviorProperty.getFillColor().getValue())
+        color.getFrom().setColor(Color.RED)
+        color.getTo().setColor(Color.BLUE)
+        color.setColorSpace(space)
+        color.setDirection(direction)
+        color.getTiming().setDuration(6)
+        effect.getBehaviors().add(color)
+
+        x += 225
+
+    presentation.save("color-spaces.pptx", SaveFormat.Pptx)
 finally:
     presentation.dispose()
 ```
 
+Otwórz `color-spaces.pptx` w PowerPoint i naciśnij **F5**, aby uruchomić pokaz slajdów. Obserwuj wypełnienia w połowie przejścia. Prostokąt RGB przechodzi przez ciemny fiolet, prostokąt HSL zgodny z ruchem wskazówek zegara przez zielony, a prostokąt HSL przeciwny do ruchu przez jasny magentowy.
+
+![Pomarańczowy prosty odcinek kończy się w .25,0; jego niebieska krzywa zamieniona używa dwóch oznaczonych punktów kontrolnych i kończy się w .3,.1.](color-spaces.gif)
+
+*Oryginalna linia kończy się w (0.25, 0). Jej krzywa zamieniona używa punktów kontrolnych (0.1, 0) i (0.2, 0.1), a następnie kończy się w (0.3, 0.1). Poprzednie polecenie dostarcza startu; punkty kontrolne nie są kolejnymi celami.*
+
 ### **Filtr**
 
-Użyj [createFilterEffect](https://reference.aspose.com/slides/pl/python-java/aspose.slides/behaviorfactory/#createFilterEffect), aby wybrać wycieranie. [getType](https://reference.aspose.com/slides/pl/python-java/aspose.slides/filtereffect/#getType), [getSubtype](https://reference.aspose.com/slides/pl/python-java/aspose.slides/filtereffect/#getSubtype) i [getReveal](https://reference.aspose.com/slides/pl/python-java/aspose.slides/filtereffect/#getReveal) określają filtr, kierunek i czy ujawnić lub ukryć kształt.
+Użyj [createFilterEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createFilterEffect), aby wybrać wycieranie. [getType](https://reference.aspose.com/slides/python-java/aspose.slides/filtereffect/#getType), [getSubtype](https://reference.aspose.com/slides/python-java/aspose.slides/filtereffect/#getSubtype) i [getReveal](https://reference.aspose.com/slides/python-java/aspose.slides/filtereffect/#getReveal) określają filtr, kierunek oraz to, czy ujawnić czy ukryć kształt.
 
-Ten przykład konfiguruje dwusekundowe wycieranie, które ujawnia kształt przy użyciu podtypu kierunku w prawo. Ustawienia filtru należą do zachowania wewnątrz efektu, więc są konfigurowane po usunięciu oryginalnych operacji presetu.
+Ten przykład konfiguruje dwusekundowe wycieranie, które ujawnia kształt przy podtypie kierunku w prawo. Ustawienia filtru należą do zachowania wewnątrz efektu, więc są konfigurowane po usunięciu oryginalnych operacji presetu.
 
 ```python
 import jpype
@@ -195,9 +212,9 @@ finally:
 
 ### **Właściwość**
 
-Użyj [createPropertyEffect](https://reference.aspose.com/slides/pl/python-java/aspose.slides/behaviorfactory/#createPropertyEffect), aby animować przezroczystość. [getFrom](https://reference.aspose.com/slides/pl/python-java/aspose.slides/propertyeffect/#getFrom), [getTo](https://reference.aspose.com/slides/pl/python-java/aspose.slides/propertyeffect/#getTo) i [getBy](https://reference.aspose.com/slides/pl/python-java/aspose.slides/propertyeffect/#getBy) są łańcuchami znaków interpretowanymi przy użyciu [getValueType](https://reference.aspose.com/slides/pl/python-java/aspose.slides/propertyeffect/#getValueType) i [getCalcMode](https://reference.aspose.com/slides/pl/python-java/aspose.slides/propertyeffect/#getCalcMode). Wybierz końcowe punkty lub przesunięcie względne zamiast ustawiać wszystkie trzy niepostrzeżenie.
+Użyj [createPropertyEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createPropertyEffect), aby animować krycie. [getFrom](https://reference.aspose.com/slides/python-java/aspose.slides/propertyeffect/#getFrom), [getTo](https://reference.aspose.com/slides/python-java/aspose.slides/propertyeffect/#getTo) i [getBy](https://reference.aspose.com/slides/python-java/aspose.slides/propertyeffect/#getBy) są ciągami interpretowanymi przy użyciu [getValueType](https://reference.aspose.com/slides/python-java/aspose.slides/propertyeffect/#getValueType) i [getCalcMode](https://reference.aspose.com/slides/python-java/aspose.slides/propertyeffect/#getCalcMode). Wybierz punkty końcowe lub offset względny zamiast ustawiać wszystkie trzy jednocześnie.
 
-Tutaj wybraną właściwością jest przezroczystość, a numeryczne łańcuchy reprezentują zmianę z 25 % przezroczystości do pełnej nieprzezroczystości. Interpolacja liniowa opisuje stopniową zmianę pomiędzy tymi wartościami. Przy adaptacji tego przykładu do innej właściwości wybierz typ wartości i wartości końcowe odpowiednie dla tej właściwości.
+Tutaj wybraną atrybutem jest krycie, a ciągi liczbowe oznaczają zmianę z 25 % krycia do pełnego krycia. Liniowa interpolacja opisuje stopniową zmianę między tymi wartościami. Przy adaptacji tego przykładu do innego atrybutu wybierz typ wartości i odpowiednie wartości końcowe.
 
 ```python
 import jpype
@@ -235,9 +252,9 @@ finally:
 
 ### **Ustawienie**
 
-Użyj [createSetEffect](https://reference.aspose.com/slides/pl/python-java/aspose.slides/behaviorfactory/#createSetEffect), aby przypisać widoczność przy użyciu [getTo]. Zachowanie set nie interpoluje pomiędzy punktami końcowymi.
+Użyj [createSetEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createSetEffect), aby przypisać widoczność poprzez [getTo](https://reference.aspose.com/slides/python-java/aspose.slides/seteffect/#getTo). Zachowanie typu set nie interpoluje między punktami końcowymi.
 
-Przykład wybiera atrybut widoczności i przypisuje łańcuch `visible` podczas działania zachowania. Prostokąt jest już widoczny w tej minimalnej prezentacji, więc przypisanie może nie wywołać oczywistej zmiany wizualnej. Taka operacja jest użyteczna jako część większego efektu, który również kontroluje, kiedy kształt ma być ukryty lub widoczny.
+Przykład wybiera atrybut widoczności i przypisuje ciąg `visible`, gdy zachowanie jest uruchamiane. Prostokąt jest już widoczny w tej minimalnej prezentacji, więc przypisanie może nie powodować widocznej zmiany samo w sobie. Tego rodzaju operacja jest przydatna jako część większego efektu, który także kontroluje, kiedy kształt zostaje ukryty lub widoczny.
 
 ```python
 import jpype
@@ -269,11 +286,11 @@ finally:
     presentation.dispose()
 ```
 
-### **Polecenie**
+### **Komenda**
 
-Użyj [createCommandEffect](https://reference.aspose.com/slides/pl/python-java/aspose.slides/behaviorfactory/#createCommandEffect) i skonfiguruj [getType](https://reference.aspose.com/slides/pl/python-java/aspose.slides/commandeffect/#getType), [getCommandString](https://reference.aspose.com/slides/pl/python-java/aspose.slides/commandeffect/#getCommandString) oraz [getShapeTarget](https://reference.aspose.com/slides/pl/python-java/aspose.slides/commandeffect/#getShapeTarget). Umieść nagranie WAV o nazwie `sample.wav` w katalogu roboczym. Ten przykład osadza je przy pomocy [addAudioFrameEmbedded](https://reference.aspose.com/slides/pl/python-java/aspose.slides/shapecollection/#addAudioFrameEmbedded) i dołącza polecenie odtwarzania do ramki audio.
+Użyj [createCommandEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createCommandEffect) i skonfiguruj [getType](https://reference.aspose.com/slides/python-java/aspose.slides/commandeffect/#getType), [getCommandString](https://reference.aspose.com/slides/python-java/aspose.slides/commandeffect/#getCommandString) oraz [getShapeTarget](https://reference.aspose.com/slides/python-java/aspose.slides/commandeffect/#getShapeTarget). Umieść nagranie WAV o nazwie `sample.wav` w katalogu roboczym. Ten przykład osadza je za pomocą [addAudioFrameEmbedded](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addAudioFrameEmbedded) i dołącza polecenie odtwarzania do ramki audio.
 
-Rama audio jest jednocześnie celem efektu i celem polecenia. Łączy to żądanie odtworzenia z osadzonym nagraniem; sam ciąg polecenia nie identyfikuje, który obiekt multimedialny kontrolować. Efekt jest skonfigurowany, by rozpocząć się po kliknięciu podczas pokazu slajdów.
+Rama audio jest zarówno celem efektu, jak i celem komendy. Łączy to żądanie odtworzenia z osadzonym nagraniem; sam ciąg komendy nie określa, które media mają być kontrolowane. Efekt jest skonfigurowany tak, aby rozpocząć się po kliknięciu podczas pokazu slajdów.
 
 ```python
 import jpype
@@ -311,13 +328,13 @@ finally:
     presentation.dispose()
 ```
 
-Zapis zapisuje polecenie w `command.pptx`; nie odtwarza nagrania. Odtwarzanie wymaga odtwarzacza pokazu slajdów, który obsługuje polecenie i jego docelowy plik multimedialny.
+Zapis zapisuje komendę w `command.pptx`; nie odtwarza ona nagrania. Odtwarzanie wymaga odtwarzacza pokazu slajdów, który obsługuje komendę i jej docelowy plik multimedialny.
 
-## **Zarządzanie Kolekcją Zachowań**
+## **Zarządzanie kolekcją zachowań**
 
-Kolekcja [BehaviorCollection](https://reference.aspose.com/slides/pl/python-java/aspose.slides/behaviorcollection/) obsługuje [add](https://reference.aspose.com/slides/pl/python-java/aspose.slides/behaviorcollection/#add), [insert](https://reference.aspose.com/slides/pl/python-java/aspose.slides/behaviorcollection/#insert), [remove](https://reference.aspose.com/slides/pl/python-java/aspose.slides/behaviorcollection/#remove) i [removeAt](https://reference.aspose.com/slides/pl/python-java/aspose.slides/behaviorcollection/#removeAt). Ten przykład otwiera `rotation.pptx`, dodaje skalowanie, przesuwa je przed obrót i usuwa obrót. Usunięcie i ponowne wstawienie tego samego obiektu zmienia jego zapisane położenie bez tworzenia kopii.
+[BehaviorCollection](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorcollection/) obsługuje [add](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorcollection/#add), [insert](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorcollection/#insert), [remove](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorcollection/#remove) i [removeAt](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorcollection/#removeAt). Ten przykład otwiera `rotation.pptx`, dodaje skalowanie, przenosi je przed rotację i usuwa rotację. Usunięcie i ponowne wstawienie tego samego obiektu zmienia jego pozycję w kolekcji bez tworzenia kopii.
 
-Sekwencja edycji zmienia kolekcję z obrót‑skalowanie na skalowanie‑obrót, a następnie tylko skalowanie. Indeksy odnoszą się do bieżącej kolekcji, więc usunięcie używa nowego indeksu obrotu po przestawieniu. Ostateczna enumeracja potwierdza, które zachowanie zostanie zapisane.
+Kolejność edycji zmienia kolekcję z rotacja–skalowanie na skalowanie–rotacja, a następnie pozostawia tylko skalowanie. Indeksy odnoszą się do bieżącej kolekcji, więc usunięcie używa nowego indeksu rotacji po przestawieniu. Ostateczne wyliczenie potwierdza, które zachowanie zostanie zapisane.
 
 ```python
 import jpype
@@ -354,17 +371,17 @@ finally:
     presentation.dispose()
 ```
 
-Wyjściem jest `ScaleEffect`: pozostaje tylko skalowanie. Kolejność w kolekcji sama w sobie nie planuje zachowań jedno po drugim. Czyść kolekcję tylko wtedy, gdy zamierzasz zastąpić wszystkie jej operacje.
+Wynik to `ScaleEffect`: pozostaje tylko skalowanie. Sama kolejność w kolekcji nie planuje zachowań jeden po drugim. Czyść kolekcję tylko wtedy, gdy zamierzasz zastąpić wszystkie jej operacje.
 
-## **Konfiguracja Timingów Zachowań**
+## **Konfiguracja czasu zachowań**
 
-[Behavior.getTiming](https://reference.aspose.com/slides/pl/python-java/aspose.slides/behavior/#getTiming) udostępnia [Timing](https://reference.aspose.com/slides/pl/python-java/aspose.slides/timing/), niezależnie od [Effect.getTiming](https://reference.aspose.com/slides/pl/python-java/aspose.slides/effect/#getTiming). Timing efektu planuje otaczający go efekt; timing zachowania opisuje operację wewnątrz niego.
+[Behavior.getTiming](https://reference.aspose.com/slides/python-java/aspose.slides/behavior/#getTiming) udostępnia [Timing](https://reference.aspose.com/slides/python-java/aspose.slides/timing/), niezależnie od [Effect.getTiming](https://reference.aspose.com/slides/python-java/aspose.slides/effect/#getTiming). Czas efektu planuje otaczający efekt; czas zachowania opisuje operację wewnątrz niego.
 
-### **Ustawienie Czasu Trwania, Opóźnienia, Powtórzeń i Przyspieszenia**
+### **Ustaw czas trwania, opóźnienie, powtórzenia i przyspieszenie**
 
-Otwórz `rotation.pptx` i ustaw czas trwania ([getDuration](https://reference.aspose.com/slides/pl/python-java/aspose.slides/timing/#getDuration)) oraz opóźnienie wyzwalacza ([getTriggerDelayTime](https://reference.aspose.com/slides/pl/python-java/aspose.slides/timing/#getTriggerDelayTime)) w sekundach, a następnie skonfiguruj liczbę powtórzeń przy pomocy [setRepeatCount](https://reference.aspose.com/slides/pl/python-java/aspose.slides/timing/#setRepeatCount). [getAccelerate](https://reference.aspose.com/slides/pl/python-java/aspose.slides/timing/#getAccelerate) i [getDecelerate](https://reference.aspose.com/slides/pl/python-java/aspose.slides/timing/#getDecelerate) są ułamkami czasu trwania; ich suma nie powinna przekraczać 1.
+Otwórz `rotation.pptx` i ustaw czas trwania ([getDuration](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getDuration)) oraz opóźnienie wyzwalania ([getTriggerDelayTime](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getTriggerDelayTime)) w sekundach, a następnie skonfiguruj liczbę powtórzeń za pomocą [setRepeatCount](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#setRepeatCount). [getAccelerate](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getAccelerate) i [getDecelerate](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getDecelerate) są ułamkami czasu trwania; ich suma nie powinna przekraczać 1.
 
-Plik wejściowy to ten utworzony w przykładzie obrotu, gdzie pierwsze zachowanie jest obrotem. Ten przykład zmienia tylko timing tego zachowania; kąt 90 stopni pozostaje niezmieniony. Trzymanie kąta i timingu osobno ułatwia regulację tempa bez przebudowywania animacji.
+Plik wejściowy to ten utworzony w przykładzie rotacji, w którym pierwsze zachowanie jest znane jako rotacja. Ten przykład zmienia wyłącznie timing tego zachowania; jego kąt 90° pozostaje niezmieniony. Rozdzielenie kąta i timing'u ułatwia regulację tempa bez przebudowywania animacji.
 
 ```python
 import jpype
@@ -391,33 +408,33 @@ finally:
     presentation.dispose()
 ```
 
-Zachowanie używa dwusekundowego czasu trwania, półsekundowego opóźnienia oraz trzykrotnego powtórzenia. Pierwsze i ostatnie 20 % jego czasu trwania służy przyspieszeniu i zwolnieniu.
+Zachowanie używa dwusekundowego czasu trwania, półsekundowego opóźnienia i liczby powtórzeń równej 3. Pierwsze i ostatnie 20 % czasu trwania jest przeznaczone na przyspieszenie i zwolnienie.
 
-Inne polityki powtórzeń obejmują [getRepeatDuration](https://reference.aspose.com/slides/pl/python-java/aspose.slides/timing/#getRepeatDuration), [getRepeatUntilEndSlide](https://reference.aspose.com/slides/pl/python-java/aspose.slides/timing/#getRepeatUntilEndSlide) i [getRepeatUntilNextClick](https://reference.aspose.com/slides/pl/python-java/aspose.slides/timing/#getRepeatUntilNextClick); wybierz jedną politykę zamiast włączania ich wszystkich jednocześnie. [getAutoReverse](https://reference.aspose.com/slides/pl/python-java/aspose.slides/timing/#getAutoReverse) odtwarza animację od tyłu po przejściu w przód. Przyspieszenie i zwolnienie mają zastosowanie do ciągłych zmian, a nie do dyskretnych przypisań lub poleceń.
+Inne polityki powtórzeń obejmują [getRepeatDuration](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getRepeatDuration), [getRepeatUntilEndSlide](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getRepeatUntilEndSlide) i [getRepeatUntilNextClick](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getRepeatUntilNextClick); wybierz jedną politykę zamiast aktywować je wszystkie jednocześnie. [getAutoReverse](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getAutoReverse) odtwarza animację wstecz po przejściu w przód. Przyspieszenie i zwolnienie mają zastosowanie do ciągłych zmian, nie do dyskretnych przypisań czy komend.
 
-## **Tworzenie Ścieżki Ruchu**
+## **Tworzenie ścieżki ruchu**
 
-Użyj [createMotionEffect](https://reference.aspose.com/slides/pl/python-java/aspose.slides/behaviorfactory/#createMotionEffect), aby utworzyć ruch. Jego [getFrom](https://reference.aspose.com/slides/pl/python-java/aspose.slides/motioneffect/#getFrom), [getTo](https://reference.aspose.com/slides/pl/python-java/aspose.slides/motioneffect/#getTo) i [getBy](https://reference.aspose.com/slides/pl/python-java/aspose.slides/motioneffect/#getBy) opisują współrzędne lub przesunięcia oparte na procentach. Aby uzyskać edytowalną trasę, utwórz [MotionPath](https://reference.aspose.com/slides/pl/python-java/aspose.slides/motionpath/) i przypisz go przy pomocy [MotionEffect.setPath](https://reference.aspose.com/slides/pl/python-java/aspose.slides/motioneffect/#setPath). [MotionPath](https://reference.aspose.com/slides/pl/python-java/aspose.slides/motionpath/) przechowuje polecenia ścieżki.
+Użyj [createMotionEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createMotionEffect), aby utworzyć ruch. Jego [getFrom](https://reference.aspose.com/slides/python-java/aspose.slides/motioneffect/#getFrom), [getTo](https://reference.aspose.com/slides/python-java/aspose.slides/motioneffect/#getTo) i [getBy](https://reference.aspose.com/slides/python-java/aspose.slides/motioneffect/#getBy) opisują współrzędne lub offsety oparte na procentach. Dla edytowalnej trasy utwórz [MotionPath](https://reference.aspose.com/slides/python-java/aspose.slides/motionpath/) i przypisz ją przy pomocy [MotionEffect.setPath](https://reference.aspose.com/slides/python-java/aspose.slides/motioneffect/#setPath). [MotionPath](https://reference.aspose.com/slides/python-java/aspose.slides/motionpath/) przechowuje polecenia ścieżki.
 
-[MotionCommandPathType](https://reference.aspose.com/slides/pl/python-java/aspose.slides/motioncommandpathtype/) wybiera operację:
+[MotionCommandPathType](https://reference.aspose.com/slides/python-java/aspose.slides/motioncommandpathtype/) wybiera operację:
 
-| Komenda | Punkty | Znaczenie |
+| Polecenie | Punkty | Znaczenie |
 | --- | --- | --- |
-| MoveTo | One | Ustaw początkową pozycję. |
-| LineTo | One | Przesuń wzdłuż prostej do punktu końcowego. |
-| CurveTo | Three | Śledź krzywą sześcienną zdefiniowaną przez dwa punkty kontrolne i punkt końcowy. |
+| MoveTo | One | Ustaw pozycję początkową. |
+| LineTo | One | Przemieść się wzdłuż prostej do jej punktu końcowego. |
+| CurveTo | Three | Podążaj za krzywą sześcienną określoną dwoma punktami kontrolnymi i punktem końcowym. |
 | CloseLoop | None | Powróć do pozycji początkowej. |
 | End | None | Zakończ ścieżkę. |
 
-[MotionPathPointsType](https://reference.aspose.com/slides/pl/python-java/aspose.slides/motionpathpointstype/) opisuje cechy edycji punktów, takie jak punkty narożne lub wygładzone. Nie zastępuje typu komendy. Użyj typu punktu krzywej dla przykładu krzywej poniżej, oraz typu punktu narożnego dla segmentów prostych.
+[MotionPathPointsType](https://reference.aspose.com/slides/python-java/aspose.slides/motionpathpointstype/) opisuje cechy edycji punktów, takie jak narożnik lub punkt gładki. Nie zastępuje to typu polecenia. Użyj typu punktu krzywej w przykładzie krzywej poniżej oraz typu punktu narożnika dla segmentów prostych.
 
-Współrzędne ścieżki są znormalizowane do wymiarów slajdu: przemieszczenie X o 0,25 odpowiada jednej czwartej szerokości slajdu, nie 0,25 punktu. Dodatni Y biegnie w dół. Polecenia bezwzględne określają pozycje w systemie współrzędnych ścieżki; polecenia względne określają przesunięcia od bieżącej pozycji. To jest oddzielne od [getOrigin](https://reference.aspose.com/slides/pl/python-java/aspose.slides/motioneffect/#getOrigin), które wybiera ramkę odniesienia ścieżki, oraz [getPathEditMode](https://reference.aspose.com/slides/pl/python-java/aspose.slides/motioneffect/#getPathEditMode), które kontroluje, jak ścieżka przemieszcza się przy ruchu kształtu.
+Współrzędne ścieżki są znormalizowane względem wymiarów slajdu: przesunięcie X = 0.25 oznacza jedną czwartą szerokości slajdu, nie 0.25 punktu. Pozytywne Y rośnie w dół. Polecenia bezwzględne określają pozycje w systemie współrzędnych ścieżki; polecenia względne określają offsety od bieżącej pozycji. To jest oddzielne od [getOrigin](https://reference.aspose.com/slides/python-java/aspose.slides/motioneffect/#getOrigin), który wybiera ramę odniesienia ścieżki, oraz [getPathEditMode](https://reference.aspose.com/slides/python-java/aspose.slides/motioneffect/#getPathEditMode), który kontroluje, jak ścieżka porusza się przy przesuwaniu kształtu.
 
-### **Utworzenie Prostej Ścieżki**
+### **Utworzenie prostej ścieżki**
 
-Utwórz zachowanie ruchu z punktem początkowym, jednym prostym segmentem i poleceniem końcowym. [MotionPath.add](https://reference.aspose.com/slides/pl/python-java/aspose.slides/motionpath/#add) przyjmuje typ polecenia, jego punkty, typ punktu i flagę współrzędnych względnych.
+Utwórz zachowanie ruchu z punktem początkowym, jedną prostą sekcją i poleceniem końcowym. [MotionPath.add](https://reference.aspose.com/slides/python-java/aspose.slides/motionpath/#add) przyjmuje typ polecenia, jego punkty, typ punktu oraz flagę współrzędnych względnych.
 
-Początkowe polecenie ustawia (0, 0), a linia kończy się w (0.25, 0), dając trasę przemieszczenie poziome o jedną czwartą szerokości slajdu. Polecenie końcowe nie ma punktów współrzędnych. Po przypisaniu ścieżki, dodanie zachowania ruchu do efektu łączy tę trasę z prostokątem.
+Polecenie początkowe ustanawia (0, 0), a linia kończy się w (0.25, 0), dając trasę przesunięcia poziomego o jedną czwartą szerokości slajdu. Polecenie końcowe nie ma punktów współrzędnych. Po przypisaniu ścieżki, dodanie zachowania ruchu do efektu łączy tę trasę z prostokątem.
 
 ```python
 import jpype
@@ -460,13 +477,13 @@ finally:
     presentation.dispose()
 ```
 
-`motion.pptx` zawiera jedno zachowanie ruchu z trzema poleceniami ścieżki. Następujące przykłady edycji plików używają tej znanej struktury.
+`motion.pptx` zawiera jedno zachowanie ruchu z trzema poleceniami ścieżki. Poniższe przykłady edycji plików używają tej znanej struktury.
 
-### **Porównanie Współrzędnych Bezwzględnych i Względnych**
+### **Porównanie współrzędnych bezwzględnych i względnych**
 
-Te dwa obiekty ścieżki opisują tę samą trasę. Polecenie bezwzględne kończy się w (0.3, 0.1); polecenie względne dodaje (0.1, 0.1) do bieżącej pozycji, (0.2, 0).
+Te dwa obiekty ścieżki opisują tę samą trasę. Polecenie bezwzględne kończy się w (0.3, 0.1); polecenie względne dodaje (0.1, 0.1) do bieżącej pozycji, czyli (0.2, 0).
 
-Obie ścieżki zaczynają się w tej samej pozycji. Dla linii względnej dodaj jej przesunięcia X i Y do bieżącej pozycji, aby uzyskać punkt końcowy; dla linii bezwzględnej odczytaj punkt końcowy bezpośrednio. Zmiana flagi bez konwersji współrzędnych opisałaby inną trasę.
+Obie ścieżki zaczynają się w tej samej pozycji. Dla linii względnej dodaj jej offsety X i Y do bieżącej pozycji, aby uzyskać punkt końcowy; dla linii bezwzględnej odczytaj punkt końcowy bezpośrednio. Przełączenie flagi bez konwersji współrzędnych opisałoby inną trasę.
 
 ```python
 import jpype
@@ -492,13 +509,13 @@ path_points_4 = jpype.JArray(Point2DFloat)([Point2DFloat(0.1, 0.1)])
 relative_path.add(MotionCommandPathType.LineTo, path_points_4, MotionPathPointsType.Corner, True)
 ```
 
-Przypisz jedną z ścieżek do zachowania ruchu, aby użyć jej w prezentacji. Ostatni argument Boolean wybiera współrzędne względne dla tego polecenia.
+Przypisz jedną z ścieżek do zachowania ruchu, aby wykorzystać ją w prezentacji. Ostatni argument logiczny wybiera współrzędne względne dla tego polecenia.
 
-### **Zastąpienie Linii Krzywą**
+### **Zastąpienie linii krzywą**
 
 Otwórz `motion.pptx` i zamień jego polecenie linii na krzywą sześcienną. Najpierw podaj dwa punkty kontrolne, a następnie punkt końcowy.
 
-Pozycja początkowa jest dostarczona przez poprzednie polecenie. Pierwsze dwa punkty kształtują krzywą, a trzeci jest jej celem; nie są to trzy kolejne cele. Aktualizacja typu polecenia, typu edycji punktów i tablicy punktów razem utrzymuje segment spójny z nową geometrią.
+Pozycja początkowa jest dostarczana przez poprzednie polecenie. Pierwsze dwa punkty kształtują krzywą, a trzeci jest jej docelowym miejscem; nie są to trzy kolejne cele. Aktualizacja typu polecenia, typu edycji punktów i tablicy punktów jednocześnie utrzymuje segment spójny z nową geometrią.
 
 ```python
 import jpype
@@ -529,15 +546,21 @@ finally:
 
 Ścieżka w `curve.pptx` nadal ma trzy polecenia; jej środkowe polecenie teraz definiuje krzywą.
 
-## **Inspekcja i Edycja Zapisanej Ścieżki**
+<!-- visual-explanation:custom-animation:start -->
+[![Pomarańczowy prosty odcinek kończy się w .25,0; jego niebieska krzywa zamieniona używa dwóch oznaczonych punktów kontrolnych i kończy się w .3,.1.](visual-custom-animation-b1f00ab59d82.svg)](visual-custom-animation-b1f00ab59d82.svg)
 
-Każdy [MotionCmdPath](https://reference.aspose.com/slides/pl/python-java/aspose.slides/motioncmdpath/) udostępnia [getPoints](https://reference.aspose.com/slides/pl/python-java/aspose.slides/motioncmdpath/#getPoints), [getCommandType](https://reference.aspose.com/slides/pl/python-java/aspose.slides/motioncmdpath/#getCommandType), [getPointsType](https://reference.aspose.com/slides/pl/python-java/aspose.slides/motioncmdpath/#getPointsType) i [isRelative](https://reference.aspose.com/slides/pl/python-java/aspose.slides/motioncmdpath/#isRelative). Poniższe przykłady używają znanej ścieżki z trzema poleceniami w `motion.pptx`. Dla dowolnego wejścia odnajdź docelowy efekt i sprawdź typy poleceń oraz liczbę punktów przed edycją według indeksu.
+*Oryginalna linia kończy się w (0.25, 0). Jej krzywa zamieniona używa punktów kontrolnych (0.1, 0) i (0.2, 0.1), a następnie kończy się w (0.3, 0.1). Poprzednie polecenie dostarcza startu; punkty kontrolne nie są kolejnymi celami.*
+<!-- visual-explanation:custom-animation:end -->
 
-### **Odczyt Poleceń i Współrzędnych**
+## **Inspekcja i edycja zapisanej ścieżki**
 
-Odczytaj ścieżkę bez jej modyfikacji. Polecenia End i CloseLoop nie wymagają punktów, więc należy uwzględnić możliwość nullowej tablicy punktów.
+Każdy [MotionCmdPath](https://reference.aspose.com/slides/python-java/aspose.slides/motioncmdpath/) udostępnia [getPoints](https://reference.aspose.com/slides/python-java/aspose.slides/motioncmdpath/#getPoints), [getCommandType](https://reference.aspose.com/slides/python-java/aspose.slides/motioncmdpath/#getCommandType), [getPointsType](https://reference.aspose.com/slides/python-java/aspose.slides/motioncmdpath/#getPointsType) i [isRelative](https://reference.aspose.com/slides/python-java/aspose.slides/motioncmdpath/#isRelative). Poniższe przykłady używają znanej trójpoleceniowej ścieżki w `motion.pptx`. Dla dowolnego wejścia zlokalizuj docelowy efekt i sprawdź typy poleceń oraz liczbę punktów przed edycją według indeksu.
 
-Wyjście łączy każdy numeryczny typ polecenia z jego flagą współrzędnych względnych przed wypisaniem punktów. Pozwala to odróżnić punkt końcowy od offsetu przed modyfikacją ścieżki. Krzywa wypisze trzy punkty, podczas gdy prosta linia w tym pliku wypisuje tylko jeden.
+### **Odczyt poleceń i współrzędnych**
+
+Odczytaj ścieżkę bez jej modyfikacji. Polecenia końcowe i zamykające pętlę nie wymagają punktów, więc należy uwzględnić możliwość null w tablicy punktów.
+
+Wynik łączy każdy numeryczny typ polecenia ze znacznikiem współrzędnych względnych przed wymienieniem jego punktów. Dzięki temu możesz odróżnić punkt końcowy od offsetu przed modyfikacją ścieżki. Krzywa wymieniłaby trzy punkty, natomiast prosta linia w tym pliku wymienia tylko jeden.
 
 ```python
 import jpype
@@ -563,13 +586,13 @@ finally:
     presentation.dispose()
 ```
 
-Lista zawiera punkt początkowy, bezwzględną linię kończącą się w (0.25, 0) oraz polecenie end.
+Lista zawiera punkt początkowy, bezwzględną linię kończącą się w (0.25, 0) oraz polecenie końcowe.
 
-### **Zmiana Punktu Końcowego**
+### **Zmiana punktu końcowego**
 
 Otwórz `motion.pptx` i zamień tablicę punktów linii, aby przesunąć jej punkt końcowy.
 
-W pliku wejściowym indeks 0 to polecenie początkowe, a indeks 1 to linia. Zastąpienie jednego punktu linii zmienia jej docelową pozycję bez zmiany typu polecenia, timingu lub pozycji w kolekcji. Ponieważ polecenie używa współrzędnych bezwzględnych, nowa para określa pozycję, a nie dodany offset.
+W pliku wejściowym indeks 0 to polecenie początkowe, a indeks 1 to linia. Zamiana jedynego punktu linii zmienia jej docelową pozycję bez zmiany typu polecenia, timing'u ani pozycji w kolekcji. Ponieważ polecenie używa współrzędnych bezwzględnych, nowa para określa pozycję, a nie dodatkowy offset.
 
 ```python
 import jpype
@@ -597,11 +620,11 @@ finally:
 
 Linia w `motion-endpoint.pptx` kończy się w (0.4, 0.1); oryginalny plik pozostaje niezmieniony.
 
-### **Zastąpienie Segmentu**
+### **Zastąpienie segmentu**
 
-Użyj [insert](https://reference.aspose.com/slides/pl/python-java/aspose.slides/motionpath/#insert) i [removeAt](https://reference.aspose.com/slides/pl/python-java/aspose.slides/motionpath/#removeAt), aby zastąpić linię w `motion.pptx`. Wstawienie przesuwa starą linię do indeksu 2.
+Użyj [insert](https://reference.aspose.com/slides/python-java/aspose.slides/motionpath/#insert) i [removeAt](https://reference.aspose.com/slides/python-java/aspose.slides/motionpath/#removeAt), aby zastąpić linię w `motion.pptx`. Wstawienie przesuwa starą linię na indeks 2.
 
-To pokazuje zamianę obiektu polecenia zamiast edycji jego istniejących współrzędnych. Po wstawieniu kolekcja tymczasowo zawiera polecenie startowe, nową linię, starą linię i polecenie end. Usunięcie indeksu 2 usuwa starą linię i pozostawia nową trasę.
+To demonstruje zamianę obiektu polecenia zamiast edycji istniejących współrzędnych. Po wstawieniu kolekcja tymczasowo zawiera polecenie początkowe, nową linię, starą linię i polecenie końcowe. Usunięcie indeksu 2 usuwa starą linię i pozostawia nową trasę w miejscu.
 
 ```python
 import jpype
@@ -629,13 +652,13 @@ finally:
     presentation.dispose()
 ```
 
-Zapisana ścieżka nadal ma trzy polecenia, przy czym nowa linia kończy się w (0.2, 0.1), a polecenie end jest ostatnie.
+Zapisana ścieżka nadal ma trzy polecenia, przy czym nowa linia kończy się w (0.2, 0.1), a polecenie końcowe jest ostatnie.
 
-## **Modyfikacja i Weryfikacja Istniejącego Zachowania**
+## **Modyfikacja i weryfikacja istniejącego zachowania**
 
-Gdy indeks zachowania jest nieznany, wybierz je według typu. Ten przykład otwiera `rotation.pptx`, znajduje jego [RotationEffect](https://reference.aspose.com/slides/pl/python-java/aspose.slides/rotationeffect/), zmienia kąt i sprawdza zapisaną wartość po ponownym otwarciu.
+Gdy indeks zachowania jest nieznany, wybierz je według typu. Ten przykład otwiera `rotation.pptx`, znajduje jego [RotationEffect](https://reference.aspose.com/slides/python-java/aspose.slides/rotationeffect/), zmienia kąt i sprawdza zapisaną wartość po ponownym otwarciu.
 
-Sprawdzenie typu pozwala pętli pominąć zachowania, które nie są obrotami. Drugi odczyt wczytuje zapisany plik do osobnego obiektu prezentacji, więc porównanie sprawdza utrwalone dane, a nie wartość wciąż trzymaną w pamięci. Ten przykład nadal zakłada, że znany efekt jest pierwszy w głównej sekwencji; wybór zachowania według typu nie znajduje właściwego efektu w dowolnej prezentacji.
+Sprawdzenie typu pozwala pętli pominąć zachowania, które nie są rotacjami. Drugi odczyt wczytuje zapisany plik do oddzielnego obiektu prezentacji, więc porównanie dotyczy trwałych danych, a nie wartości wciąż trzymanej w pamięci. Ten przykład nadal zakłada, że znany efekt jest pierwszy w głównej sekwencji; wybór zachowania według typu nie znajduje właściwego efektu w dowolnej prezentacji.
 
 ```python
 import jpype
@@ -671,41 +694,41 @@ finally:
     presentation.dispose()
 ```
 
-Wyjściem jest `Rotation preserved: True`. Zastosuj ten sam schemat sprawdzania typu do innych zachowań. Aby przeprowadzić pełną weryfikację zachowania, porównaj docelowy kształt, efekt, typy i kolejność zachowań, timing oraz polecenia ścieżki. Użyj tolerancji numerycznej dla wartości zmiennoprzecinkowych. Dla prezentacji o nieznanej strukturze animacji, zobacz [Read Shape Animations](/slides/pl/python-java/shape-animation/#read-shape-animations) aby przejść przez główne i interaktywne sekwencje.
+Wynik to `Rotation preserved: True`. Zastosuj ten sam wzorzec sprawdzania typu do innych zachowań. Dla pełnej weryfikacji zachowania porównaj docelowy kształt, efekt, typy i kolejność zachowań, timing, oraz polecenia ścieżki. Użyj tolerancji liczbowej dla wartości zmiennoprzecinkowych. Dla prezentacji o nieznanym układzie animacji zobacz [Read Shape Animations](/slides/pl/python-java/shape-animation/#read-shape-animations) dla przeglądu głównych i interaktywnych sekwencji.
 
-## **Kolejność Zachowań, Presety i Odtwarzanie**
+## **Kolejność zachowań, presety i odtwarzanie**
 
-Kolejność w [BehaviorCollection](https://reference.aspose.com/slides/pl/python-java/aspose.slides/behaviorcollection/) jest zapisaną kolejnością operacji efektu. Nie jest to lista odtwarzania, w której każde zachowanie automatycznie czeka na poprzednie. Timing i otaczający efekt określają planowanie. Zachowania mogą się nakładać, a operacje na tej samej właściwości mogą współdziałać poprzez [getAdditive](https://reference.aspose.com/slides/pl/python-java/aspose.slides/behavior/#getAdditive) i [getAccumulate](https://reference.aspose.com/slides/pl/python-java/aspose.slides/behavior/#getAccumulate). Nie używaj samodzielnie przestawiania kolekcji, aby zaplanować „przesuń, a potem obróć”; użyj wyraźnego timingu lub oddzielnych efektów, jak opisano w [Animacje Kształtów](/slides/pl/python-java/shape-animation/).
+Kolejność w [BehaviorCollection](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorcollection/) jest zapisaną kolejnością operacji efektu. Nie jest to playlista, w której każde zachowanie automatycznie czeka na poprzednie. Timing i otaczający efekt określają planowanie. Zachowania mogą nakładać się, a operacje na tej samej właściwości mogą współdziałać poprzez [getAdditive](https://reference.aspose.com/slides/python-java/aspose.slides/behavior/#getAdditive) i [getAccumulate](https://reference.aspose.com/slides/python-java/aspose.slides/behavior/#getAccumulate). Nie używaj samego przestawiania kolekcji, aby zaplanować „przesuń, a potem obróć”; użyj wyraźnego timing'u lub oddzielnych efektów, jak opisano w [Animacji kształtu](/slides/pl/python-java/shape-animation/).
 
-Typ efektu [getType] i [getSubtype] opisują jego preset. Nie stanowią pełnego opisu edytowanego drzewa zachowań. Wybierz preset i podtyp przed dostosowywaniem zachowań: zmiana presetu może odbudować kolekcję i odrzucić twoje niestandardowe operacje. Na przykład zmiana spersonalizowanego efektu Spin na Fade może zastąpić jego zachowanie rotacji zachowaniami set i filter. Ponownie sprawdź kolekcję po zmianie presetu lub podtypu. Czyszczenie zachowań presetu może także usunąć operacje widoczności lub inicjalizacji, które preset wymaga. Przykłady celowo używają widocznych kształtów i zastępują zachowania; nie odtwarzają pełnej implementacji każdego presetu.
+[Effect.getType](https://reference.aspose.com/slides/python-java/aspose.slides/effect/#getType) i [Effect.getSubtype](https://reference.aspose.com/slides/python-java/aspose.slides/effect/#getSubtype) opisują preset. Nie są one pełnym opisem edytowanego drzewa zachowań. Wybierz preset i podtyp przed dostosowaniem zachowań: zmiana presetu może odbudować kolekcję i odrzucić Twoje niestandardowe operacje. Na przykład zmiana spersonalizowanego efektu Spin na Fade może zastąpić zachowanie rotacji zachowaniami set i filter. Przejrzyj kolekcję ponownie po zmianie presetu lub podtypu. Czyszczenie zachowań presetu może także usunąć operacje widoczności lub inicjalizacji, które preset wymaga. Przykłady celowo używają widocznych kształtów i zastępują zachowania; nie rekonstruują pełnej implementacji każdego presetu.
 
-## **Kompatybilność Formatu**
+## **Zgodność formatów**
 
-Zachowane drzewo zachowań nie gwarantuje identycznego odtwarzania w każdym przeglądarce ani rendererze eksportu. Sprawdź osobno zapisane dane i wygenerowany wynik.
+Zachowane drzewo zachowań nie gwarantuje identycznego odtwarzania w każdym przeglądarce ani rendererze eksportu. Sprawdzaj osobno zapisane dane i renderowany wynik.
 
-| Format lub wynik | Co zweryfikować |
+| Format lub wyjście | Co zweryfikować |
 | --- | --- |
-| PPTX | Używaj jako głównego formatu w tych przykładach. Otwórz ponownie, aby zweryfikować edytowalne drzewo zachowań, następnie sprawdź odtwarzanie w docelowej wersji PowerPoint. |
-| PPT | Legacy binary representation może różnić się od PPTX. Przetestuj oddzielny cykl zapisu‑odczytu i odtwarzanie; nie wnioskować o wsparciu każdej niestandardowej kombinacji na podstawie udanego wyniku PPTX. |
-| PDF, PNG, JPEG i inne statyczne obrazy slajdów | Zawierają statyczną reprezentację slajdu, nie odtwarzalną oś czasu zachowań ani gwarantowaną finalną klatkę animacji. |
-| HTML5 | Może odtwarzać obsługiwane animacje, gdy animacja kształtu jest włączona w opcjach eksportu. Przetestuj własne kombinacje w przeglądarce. |
-| Animated GIF | Przechowuje wyrenderowane klatki, nie edytowalne zachowania ani interakcje wyzwalane kliknięciem. Sprawdź rzeczywisty wyrenderowany ruch. |
-| Video | Renderuje klatki animacji i koduje je jako wideo. Wsparcie jest ograniczone do [supported animations and effects](/slides/pl/python-java/convert-to-video/#supported-animations-and-effects); polecenia i zdarzenia interaktywne nie stają się edytowalną osią czasu. |
+| PPTX | Używaj jako głównego formatu dla tych przykładów. Otwórz ponownie, aby zweryfikować edytowalne drzewo zachowań, a następnie sprawdź odtwarzanie w docelowej wersji PowerPoint. |
+| PPT | Starsza reprezentacja binarna może różnić się od PPTX. Przeprowadź osobny cykl zapisu‑odczytu i odtwarzania; nie wyciągaj wniosków o wsparciu każdego niestandardowego połączenia na podstawie sukcesu PPTX. |
+| PDF, PNG, JPEG i inne statyczne obrazy slajdów | Zawierają statyczną reprezentację slajdu, a nie odtwarzalną oś czasu zachowań ani gwarantowaną końcową klatkę animacji. |
+| [HTML5](/slides/pl/python-java/export-to-html5/) | Może odtwarzać obsługiwane animacje, gdy animacja kształtu jest włączona w opcjach eksportu. Testuj własne kombinacje w przeglądarce. |
+| [Animated GIF](/slides/pl/python-java/convert-powerpoint-to-animated-gif/) | Przechowuje wyrenderowane klatki, nie edytowalne zachowania ani interakcje wywoływane kliknięciem. Sprawdź rzeczywisty wyrenderowany ruch. |
+| [Video](/slides/pl/python-java/convert-powerpoint-to-video/) | Renderuje klatki animacji i koduje je jako wideo. Wsparcie jest ograniczone do [obsługiwanych animacji i efektów](/slides/pl/python-java/convert-powerpoint-to-video/#supported-animations-and-effects); komendy i zdarzenia interaktywne nie stają się edytowalną osią czasu. |
 
 ## **FAQ**
 
-**Dlaczego mój efekt zawiera zachowania zanim je dodam?**
+**Dlaczego mój efekt zawiera zachowania, zanim coś dodam?**
 
-Tworzenie predefiniowanego efektu może utworzyć jego podstawowe operacje. Przejrzyj je zanim zdecydujesz, czy rozszerzyć preset, czy zastąpić jego zachowania.
+Tworzenie predefiniowanego efektu może utworzyć jego podstawowe operacje. Przejrzyj je, zanim zdecydujesz, czy rozszerzyć preset, czy zastąpić jego zachowania.
 
-**Czy przeniesienie zachowania na początek powoduje, że odtwarza się jako pierwsze?**
+**Czy przeniesienie zachowania na początek sprawi, że odtworzy się jako pierwsze?**
 
-Niekoniecznie. Kolejność w kolekcji nie zastępuje timingu. Sprawdź opóźnienia, czasy trwania i interakcje między operacjami na tej samej właściwości.
+Niekoniecznie. Kolejność w kolekcji nie zastępuje timing'u. Sprawdź opóźnienia, czasy trwania i interakcje między operacjami na tej samej właściwości.
 
-**Dlaczego polecenie end nie ma punktów?**
+**Dlaczego polecenie końcowe nie ma punktów?**
 
-Oznacza koniec ścieżki i nie wymaga współrzędnych. Sprawdź, czy tablica punktów nie jest null podczas przeglądania ścieżki odczytanej z pliku.
+Oznacza koniec ścieżki i nie wymaga współrzędnych. Podczas przeglądania ścieżki odczytywanej z pliku sprawdzaj, czy tablica punktów jest null.
 
-**Czy udany round‑trip wystarczy, aby potwierdzić odtwarzanie?**
+**Czy udany cykl zapisu‑odczytu wystarczy, by potwierdzić odtwarzanie?**
 
-Nie. Ponowne otwarcie potwierdza zachowanie sprawdzonych właściwości. Przetestuj odtwarzacz pokazu slajdów lub eksport animacji osobno, aby potwierdzić jego zachowanie wizualne.
+Nie. Otworzenie ponownie potwierdza zachowanie właściwości, które sprawdziłeś. Przetestuj odtwarzacz pokazu slajdów lub eksport animacji oddzielnie, aby potwierdzić zachowanie wizualne.

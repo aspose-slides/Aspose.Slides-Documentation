@@ -5,12 +5,12 @@ type: docs
 weight: 10
 url: /tr/php-java/presentation-theme/
 keywords:
-- PowerPoint teması
+- PowerPoint tema
 - sunum teması
 - slayt teması
 - tema ayarla
-- tema değiştir
-- tema yönet
+- temayı değiştir
+- temayı yönet
 - harici tema
 - THMX
 - tema rengi
@@ -23,23 +23,23 @@ keywords:
 - sunum
 - PHP
 - Aspose.Slides
-description: "Java aracılığıyla PHP için Aspose.Slides'te ana sunum temalarını kullanarak PowerPoint dosyalarını tutarlı marka kimliğiyle oluşturma, özelleştirme ve dönüştürme."
+description: "Aspose.Slides for PHP ile Java üzerinden ana sunum temalarını yöneterek, PowerPoint dosyalarını tutarlı bir markalaşma ile oluşturun, özelleştirin ve dönüştürün."
 ---
 ## **Giriş**
 
-Bir sunum teması, renkler, yazı tipleri, arka plan stilleri, doldurmalar, çizgiler ve efektlerden oluşan koordineli bir küme tanımlar. Tema farkında nesneler, her görsel özelliği sabit bir değer olarak depolamak yerine bu paylaşılan tanımlara başvurur, böylece bir tema değişikliği birçok nesneyi aynı anda güncelleyebilir.
+Bir sunum teması, renkler, yazı tipleri, arka plan stilleri, doldurmalar, çizgiler ve efektlerden oluşan koordineli bir set tanımlar. Tema‑bilgili nesneler, her görsel özelliği sabit bir değer olarak depolamak yerine bu ortak tanımlara başvurur, böylece bir tema değişikliği birçok nesneyi aynı anda güncelleyebilir.
 
-Aspose.Slides'ta, sunum seviyesindeki tema, [Presentation::getMasterTheme](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/) aracılığıyla kullanılabilir. Bir sunum ayrıca daha alt seviyelerde tema geçersiz kılmaları içerebilir. Bir master, sunum temasını [MasterThemeManager::getOverrideTheme](https://reference.aspose.com/slides/php-java/aspose.slides/masterthememanager/) ile geçersiz kılabilir, bir yerleşim veya tek bir slayt ise kalıtılmış temasını [BaseOverrideThemeManager::getOverrideTheme](https://reference.aspose.com/slides/php-java/aspose.slides/baseoverridethememanager/) ile geçersiz kılabilir. Pratikte, bir slayt için etkili tema bu kalıtım zinciri üzerinden çözülür: sunum teması, master geçersiz kılma, yerleşim geçersiz kılma ve slayt geçersiz kılma.
+Aspose.Slides içinde, sunum‑seviyesindeki tema [Presentation::getMasterTheme](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/) aracılığıyla kullanılabilir. Bir sunum ayrıca alt seviyelerde tema geçersiz kılmalarına da sahip olabilir. Bir master, [MasterThemeManager::getOverrideTheme](https://reference.aspose.com/slides/php-java/aspose.slides/masterthememanager/) aracılığıyla sunum temasını geçersiz kılabilir, bir düzen veya bireysel bir slayt ise kalıtılan temasını [BaseOverrideThemeManager::getOverrideTheme](https://reference.aspose.com/slides/php-java/aspose.slides/baseoverridethememanager/) ile geçersiz kılabilir. Pratikte, bir slayt için etkili tema bu kalıtım zinciri üzerinden çözülür: sunum teması, master geçersiz kılma, düzen geçersiz kılma ve slayt geçersiz kılma.
 
-![Tema öğeleri: renkler, yazı tipleri, arka plan stilleri ve efektler](theme-constituents.png)
+![Tema bileşenleri: renkler, yazı tipleri, arka plan stilleri ve efektler](theme-constituents.png)
 
-Aşağıdaki bölümler en yaygın tema iş akışlarını gösterir: bir temayı incelemek, renk ve yazı tiplerini değiştirmek, bir temayı kopyalamak veya uygulamak, arka plan ve efekt stillerini güncellemek ve kalıtım ve geçersiz kılmalar çözüldükten sonra etkili değerleri okumak.
+Aşağıdaki bölümler en yaygın tema iş akışlarını gösterir: temayı inceleme, renk ve yazı tiplerini değiştirme, temayı kopyalama veya uygulama, arka plan ve efekt stillerini güncelleme ve kalıtım ve geçersiz kılmalar çözüldükten sonra etkili değerleri okuma.
 
 ## **Temayı İnceleme**
 
-[MasterTheme](https://reference.aspose.com/slides/php-java/aspose.slides/mastertheme/) nesnesi, temanın renk şemasını, yazı tipi şemasını ve format şemasını [MasterTheme::getColorScheme](https://reference.aspose.com/slides/php-java/aspose.slides/mastertheme/), [MasterTheme::getFontScheme](https://reference.aspose.com/slides/php-java/aspose.slides/mastertheme/) ve [MasterTheme::getFormatScheme](https://reference.aspose.com/slides/php-java/aspose.slides/mastertheme/) aracılığıyla ortaya koyar. Bu koleksiyonları değiştirmeden önce incelemek, sunum dış bir kaynaktan geldiğinde stil girişlerinin sayısı ve içeriği değişebileceği için özellikle faydalıdır.
+[MasterTheme](https://reference.aspose.com/slides/php-java/aspose.slides/mastertheme/) nesnesi, temanın renk şemasını, yazı tipi şemasını ve biçim şemasını [MasterTheme::getColorScheme](https://reference.aspose.com/slides/php-java/aspose.slides/mastertheme/), [MasterTheme::getFontScheme](https://reference.aspose.com/slides/php-java/aspose.slides/mastertheme/), ve [MasterTheme::getFormatScheme](https://reference.aspose.com/slides/php-java/aspose.slides/mastertheme/) aracılığıyla ortaya çıkar. Bu koleksiyonları değiştirmeden önce incelemek, bir sunum harici bir kaynaktan geldiğinde özellikle işe yarar çünkü stil girişlerinin sayısı ve içeriği değişebilir.
 
-Aşağıdaki örnek ana tema özelliklerini okur ve temada kaç tane arka plan, doldurma, çizgi ve efekt stilinin saklandığını raporlar:
+Aşağıdaki örnek ana tema özelliklerini okur ve temada kaç tane arka plan, doldurma, çizgi ve efekt stilinin depolandığını raporlar:
 
 ```php
 use aspose\slides\Presentation;
@@ -61,13 +61,79 @@ try {
 }
 ```
 
-Bir dosya birden fazla master kullanıyorsa, her slaytın aynı etkili temaya sahip olduğunu varsaymayın. Slayt ile ilişkili masterı inceleyin ve yerleşim veya slayt geçersiz kılmaları mevcut olduğunda bu makalenin ilerleyen kısmında gösterilen etkili tema iş akışını kullanın.
+Bir dosya birden fazla master kullanıyorsa, her slaytın aynı etkili temaya sahip olduğunu varsaymayın. Slaytla ilişkili master'ı inceleyin ve düzen veya slayt geçersiz kılmaları mevcut olduğunda bu makalede daha sonra gösterilen etkili-tema iş akışını kullanın.
+
+### **Belirli Bir Renk için Etkili Doldurma ve Çizgi Stillerini Al**
+
+Tema stillerini şekillere uygulamadan karşılaştırmak için, slaytın tema yöneticisinde [createThemeEffective](https://reference.aspose.com/slides/php-java/aspose.slides/baseoverridethememanager/#createThemeEffective) metodunu çağırın. Oluşan temanın `getFormatScheme` metodunu kullanarak `getFillStyles` ve `getLineStyles` metodlarını çağırın.
+
+Her iki metod da, sağlanan değere bağlı renkleri çözmek için `styleColor` kullanır. Tema, daha açık veya daha koyu tonlar üretmek için dönüşümler uygulayabilir. Sabit renkler değişmeden kalabilir.
+
+Aşağıdaki örnek yeni bir sunumun varsayılan temasının doldurma ve çizgi stillerini kırmızı ve mavi ile karşılaştırır.
+
+```php
+use aspose\slides\FillType;
+use aspose\slides\Presentation;
+
+$presentation = new Presentation();
+try {
+    $slide = $presentation->getSlides()->get_Item(0);
+
+    $theme = $slide->getThemeManager()->createThemeEffective();
+    $scheme = $theme->getFormatScheme();
+
+    foreach ([java("java.awt.Color")->RED, java("java.awt.Color")->BLUE] as $styleColor) {
+        echo "Style color: " . $styleColor . PHP_EOL;
+
+        $fillIterator = $scheme->getFillStyles($styleColor)->iterator();
+        while (java_values($fillIterator->hasNext())) {
+            $fill = $fillIterator->next();
+            $fillType = java_values($fill->getFillType());
+            echo "Fill type: " . $fillType . PHP_EOL;
+
+            if ($fillType == FillType::Solid) {
+                echo "  Color: " . $fill->getSolidFillColor() . PHP_EOL;
+            } elseif ($fillType == FillType::Gradient) {
+                $stopIterator = $fill->getGradientFormat()->getGradientStops()->iterator();
+                while (java_values($stopIterator->hasNext())) {
+                    $stop = $stopIterator->next();
+                    echo "  Gradient stop color: " . $stop->getColor() . PHP_EOL;
+                }
+            }
+        }
+
+        $lineIterator = $scheme->getLineStyles($styleColor)->iterator();
+        while (java_values($lineIterator->hasNext())) {
+            $line = $lineIterator->next();
+            $fill = $line->getFillFormat();
+            $fillType = java_values($fill->getFillType());
+            echo "Line width: " . java_values($line->getWidth()) . " pt, fill type: " . $fillType . PHP_EOL;
+
+            if ($fillType == FillType::Solid) {
+                echo "  Color: " . $fill->getSolidFillColor() . PHP_EOL;
+            } elseif ($fillType == FillType::Gradient) {
+                $stopIterator = $fill->getGradientFormat()->getGradientStops()->iterator();
+                while (java_values($stopIterator->hasNext())) {
+                    $stop = $stopIterator->next();
+                    echo "  Gradient stop color: " . $stop->getColor() . PHP_EOL;
+                }
+            }
+        }
+    }
+} finally {
+    $presentation->dispose();
+}
+```
+
+Varsayılan temada kırmızıdan maviye geçmek katı doldurma renklerini, degrade durak renklerini ve çizgi renklerini değiştirir. Çizgi kalınlıkları 0.75, 2 ve 3 puanda aynı kalır. Diğer temalar farklı sonuçlar üretebilir.
+
+Bu metodlar temayı değiştirmeden veya stilleri şekillere atamadan etkili tema stillerini inceler. Yerel biçimlendirme bu stilleri geçersiz kılabilir. Bir şeklin son görünümünü incelemek için [Şekil Etkin Özellikleri](/slides/tr/php-java/shape-effective-properties/) sayfasına bakın.
 
 ## **Tema Renklerini Değiştirme**
 
-Tema farkında doldurmalar, çizgiler ve metin, [SchemeColor](https://reference.aspose.com/slides/php-java/aspose.slides/schemecolor/) enum'undan mantıksal bir renge başvurabilir. [ColorScheme](https://reference.aspose.com/slides/php-java/aspose.slides/colorscheme/)'deki ilgili girişi değiştirirseniz, hâlâ o tema rengini başvuran tüm nesneler yeni değere göre çözülür. Doğrudan bir RGB rengi kullanan nesneler bir tema rengi güncellemesiyle değişmez.
+Tema‑bilgili doldurmalar, çizgiler ve metin, [SchemeColor](https://reference.aspose.com/slides/php-java/aspose.slides/schemecolor/) enum'undan mantıksal bir renge başvurabilir. [ColorScheme](https://reference.aspose.com/slides/php-java/aspose.slides/colorscheme/) içinde ilgili girişi değiştirdiğinizde, hâlâ o tema rengine başvuran tüm nesneler yeni değer üzerinden çözülür. Doğrudan bir RGB rengi kullanan nesneler tema‑renk güncellemesinden etkilenmez.
 
-Aşağıdaki uçtan uca örnek `Accent4` kullanan bir şekil oluşturur, temanın `Accent4` rengini kırmızıya değiştirir, sunumu kaydeder, yeniden açar ve etkili doldurma rengini yazdırır:
+Aşağıdaki uçtan‑uza örnek `Accent4` kullanan bir şekil oluşturur, temanın `Accent4` rengini kırmızıya değiştirir, sunumu kaydeder, yeniden açar ve etkili doldurma rengini yazdırır:
 
 ```php
 use aspose\slides\FillType;
@@ -103,19 +169,19 @@ try {
 }
 ```
 
-Dikdiköşe `Accent4`e bağlı kalmaya devam ettiğinden, tema değiştirildiğinde görünür rengi kırmızı olur. Şekilde şema rengini doğrudan bir renkle değiştirirseniz, `Accent4`teki sonraki değişiklikler artık o doldurmayı etkilemez.
+Dikdörtgen `Accent4`'e bağlı kalmaya devam ettiğinden, tema değiştirildiğinde görünür rengi kırmızı olur. Şekildeki şema rengini doğrudan bir renkle değiştirirseniz, `Accent4`'te sonraki değişiklikler o doldurmayı etkilemez.
 
-### **Ek Paletten Renk Kullanma**
+### **Ek Paletten Renkleri Kullanma**
 
-PowerPoint, bir tema renginden daha açık ve daha koyu varyantlar türetmek için renk dönüşümleri uygular. Aspose.Slides bu dönüşümleri [ColorTransformOperation](https://reference.aspose.com/slides/php-java/aspose.slides/colortransformoperation/) enum'ı aracılığıyla açığa çıkarır.
+PowerPoint, bir tema renginden daha açık ve daha koyu varyantları renk dönüşümleri uygulayarak türetir. Aspose.Slides bu dönüşümleri [ColorTransformOperation](https://reference.aspose.com/slides/php-java/aspose.slides/colortransformoperation/) enum'ı aracılığıyla sunar.
 
-![Ana tema renkleri ve ek paletten üretilen daha açık ve daha koyu renkler](additional-palette-colors.png)
+![Ana tema renkleri ve ek paletten oluşturulan daha açık ve daha koyu renkler](additional-palette-colors.png)
 
 **1** - Ana tema renkleri.
 
 **2** - Ana tema renklerinden üretilen daha açık ve daha koyu varyantlar.
 
-Aşağıdaki örnek `Accent4` temelli altı dikdörtgen oluşturur, beş tanesine parlaklık dönüşümleri uygular ve sonucu kaydeder:
+Aşağıdaki örnek `Accent4` temelli altı dikdörtgen oluşturur, beşine parlaklık dönüşümleri uygular ve sonucu kaydeder:
 
 ```php
 use aspose\slides\ColorTransformOperation;
@@ -169,7 +235,7 @@ try {
 
 Bu varyantlar tema rengine dayalı kalır. `Accent4` daha sonra değişirse, dönüştürülmüş renkler yeni `Accent4` değerinden yeniden hesaplanır.
 
-### **`SchemeColor` Değerlerini `ColorScheme` Yuvalarına Eşleme**
+### **SchemeColor Değerlerini ColorScheme Yuvalarına Eşleme**
 
 [SchemeColor](https://reference.aspose.com/slides/php-java/aspose.slides/schemecolor/) enum'ı `Text1`, `Background1`, `Text2` ve `Background2` kullanırken, [ColorScheme](https://reference.aspose.com/slides/php-java/aspose.slides/colorscheme/) aynı tema yuvalarını `Dark1`, `Light1`, `Dark2` ve `Light2` olarak sunar. Eşleme sabittir:
 
@@ -182,18 +248,18 @@ Bunlar aynı tema yuvalarının alternatif adlarıdır; bir formdan diğerine di
 
 ## **Tema Yazı Tiplerini Değiştirme**
 
-Bir tema yazı tipi şeması, başlıklar için bir ana yazı tipi seti ve gövde metni için bir yan (minor) yazı tipi seti içerir. [FontScheme::getMajor](https://reference.aspose.com/slides/php-java/aspose.slides/fontscheme/) ve [FontScheme::getMinor](https://reference.aspose.com/slides/php-java/aspose.slides/fontscheme/) yöntemleri bu setleri ortaya koyar.
+Bir tema yazı tipi şeması, başlıklar için büyük bir yazı tipi seti ve gövde metni için küçük bir yazı tipi seti içerir. [FontScheme::getMajor](https://reference.aspose.com/slides/php-java/aspose.slides/fontscheme/) ve [FontScheme::getMinor](https://reference.aspose.com/slides/php-java/aspose.slides/fontscheme/) metodları bu setleri ortaya çıkarır.
 
-PowerPoint uyumlu tema yazı tipi tanımlayıcıları metin biçimlendirmesinde kullanılabilir:
+PowerPoint‑uyumlu tema yazı tipi tanımlayıcıları metin biçimlendirmesinde kullanılabilir:
 
-* `+mn-lt` - Gövde Yazı Tipi Latin (Minor Latin Font)
-* `+mj-lt` - Başlık Yazı Tipi Latin (Major Latin Font)
-* `+mn-ea` - Gövde Yazı Tipi Doğu Asya (Minor East Asian Font)
-* `+mj-ea` - Başlık Yazı Tipi Doğu Asya (Major East Asian Font)
-* `+mn-cs` - Gövde Yazı Tipi Karmaşık Betik (Minor Complex Script Font)
-* `+mj-cs` - Başlık Yazı Tipi Karmaşık Betik (Major Complex Script Font)
+* `+mn‑lt` - Gövde Yazı Tipi Latin (Küçük Latin Yazı Tipi)
+* `+mj‑lt` - Başlık Yazı Tipi Latin (Büyük Latin Yazı Tipi)
+* `+mn‑ea` - Gövde Yazı Tipi Doğu Asya (Küçük Doğu Asya Yazı Tipi)
+* `+mj‑ea` - Başlık Yazı Tipi Doğu Asya (Büyük Doğu Asya Yazı Tipi)
+* `+mn‑cs` - Gövde Yazı Tipi Karmaşık Betik (Küçük Karmaşık Betik Yazı Tipi)
+* `+mj‑cs` - Başlık Yazı Tipi Karmaşık Betik (Büyük Karmaşık Betik Yazı Tipi)
 
-Aşağıdaki örnek bir başlık oluşturur; bu başlık büyük Latin tema yazı tipini, bir gövde satırı ise küçük Latin tema yazı tipini kullanır. Ardından tema yazı tiplerini değiştirir ve sonucu kaydeder:
+Aşağıdaki örnek, büyük Latin tema yazı tipini kullanan bir başlık ve küçük Latin tema yazı tipini kullanan bir gövde satırı oluşturur. Ardından tema yazı tiplerini değiştirir ve sonucu kaydeder:
 
 ```php
 use aspose\slides\FontData;
@@ -222,23 +288,21 @@ try {
 }
 ```
 
-Başlık büyük (major) yazı tipini, gövde metni ise küçük (minor) yazı tipini izler. Açık bir yazı tipi adı içeren metin, tema tanımlayıcısı yerine, tema yazı tipi şeması değiştiğinde otomatik olarak değişmez.
+Başlık büyük yazı tipini, gövde metni ise küçük yazı tipini izler. Açık bir yazı tipi adı içeren metin, tema yazı tipi şeması değiştiğinde otomatik olarak değişmez.
 
-Büyük ve küçük yazı tipi koleksiyonları ayrıca Kiril, Arapça, Japonca, Gürcüce ve Thaana gibi bireysel yazı sistemleri için yazı tipi eşlemeleri içerebilir. Bu eşlemeleri incelemek, eklemek, değiştirmek veya kaldırmak için [Script-Specific Theme Fonts](/slides/tr/php-java/script-specific-font-mappings/) bölümüne bakın.
+Büyük ve küçük yazı tipi koleksiyonları ayrıca Kiril, Arapça, Japonca, Gürcüce ve Thaana gibi bireysel yazı sistemleri için yazı tipi eşlemeleri içerebilir. Bu eşlemeleri incelemek, eklemek, değiştirmek veya kaldırmak için [Senaryo‑Özel Tema Yazı Tipleri](/slides/tr/php-java/script-specific-font-mappings/) sayfasına bakın.
 
 {{% alert color="info" title="Tip" %}}
-
-Sunum yazı tipleri hakkında daha fazla bilgi için [PowerPoint Fonts](/slides/tr/php-java/powerpoint-fonts/) bölümüne bakın.
-
+Daha fazla bilgi için [PowerPoint Yazı Tipleri](/slides/tr/php-java/powerpoint-fonts/) sayfasına bakın.
 {{% /alert %}}
 
-### **Tema Yazı Tipi Referanslarını Çözümleme**
+### **Tema Yazı Tipi Referanslarını Çözme**
 
-Metni incelerken, [FontData::getFontName](https://reference.aspose.com/slides/php-java/aspose.slides/fontdata/) bir tema referansı (ör. `+mn-lt`) yerine bir yazı tipi adı döndürebilir. Bu referansı çözümlemek için uygun etkili tema verisiyle [FontData::getFontName](https://reference.aspose.com/slides/php-java/aspose.slides/fontdata/) çağırın. `+mj` ve `+mn` ön ekleri büyük ve küçük yazı tipi setlerini seçerken, `-lt`, `-ea` ve `-cs` sonekleri bunların Latin, Doğu Asya ve Karmaşık Betik yazı tiplerini seçer.
+Metni incelerken, [FontData::getFontName](https://reference.aspose.com/slides/php-java/aspose.slides/fontdata/) tema referansı olarak `+mn‑lt` gibi bir değer döndürebilir. Bu referansı çözmek için uygun etkili tema verisiyle [FontData::getFontName](https://reference.aspose.com/slides/php-java/aspose.slides/fontdata/) çağırın. `+mj` ve `+mn` önekleri büyük ve küçük yazı tipi setlerini seçer; `-lt`, `-ea` ve `-cs` son ekleri sırasıyla Latin, Doğu Asya ve Karmaşık Betik yazı tiplerini seçer.
 
-Etkili temayı, temanın uygulandığı nesnenin üzerinden [Slide::createThemeEffective](https://reference.aspose.com/slides/php-java/aspose.slides/slide/) ile alın. Normal bir slayttaki metin için bu yöntemi slayt üzerinde çağırın; böylece bağlam slaydın kalıtılmış temasını ve yerel geçersiz kılmalarını içerir. Bir yerleşim veya master kendisini incelerken kendi etkili temasını kullanın. İlk masterın temasının her slayta uygulandığını varsaymayın.
+Tema uygulanan nesnenin etkili temasını, temanın uygulandığı nesnede [Slide::createThemeEffective](https://reference.aspose.com/slides/php-java/aspose.slides/slide/) ile elde edin. Normal bir slayt üzerindeki metin için bu metodu slayt üzerinde çağırın, böylece bağlam slaytın kalıtılan temasını ve yerel geçersiz kılmalarını içerir. Bir düzen veya master inceleniyorsa, kendi etkili temasını kullanın. İlk master'ın teması her slayta uygulanır gibi varsaymayın.
 
-Aşağıdaki örnek, açıkça küçük Latin yazı tipine referans veren bir metin bölümü oluşturur. [OverrideTheme::initFontSchemeFromInherited](https://reference.aspose.com/slides/php-java/aspose.slides/overridetheme/) aracılığıyla bir slayt yazı tipi şeması başlatır ve büyük ve küçük Latin ailelerini `Arial` ve `Calibri` olarak ayarlar; böylece girdi dosyası olmadan sonuç tekrarlanabilir.
+Aşağıdaki örnek, küçük Latin yazı tipine açıkça başvuran bir metin bölümü oluşturur. [OverrideTheme::initFontSchemeFromInherited](https://reference.aspose.com/slides/php-java/aspose.slides/overridetheme/) ile bir slayt yazı tipi şeması başlatır ve büyük ve küçük Latin ailelerini `Arial` ve `Calibri` olarak ayarlar; böylece girdi dosyası olmadan sonuç tekrarlanabilir.
 
 ```php
 use aspose\slides\FontData;
@@ -271,26 +335,26 @@ try {
 }
 ```
 
-Çıktı `+mn-lt -> Calibri` ardından `Verdana -> Verdana` şeklindedir. Saklanan referans değişmezken, açık bir aile adı olduğu gibi döndürülür. Bölüm `+mj-lt` kullanmış olsaydı bu tema içinde `Arial` olarak çözülürdü.
+Çıktı `+mn‑lt -> Calibri` ve ardından `Verdana -> Verdana` şeklindedir. Saklanan referans aynı kalır, açık bir aile adı olduğu gibi döndürülür. Bölüm `+mj‑lt` kullanmış olsaydı bu temada `Arial` olarak çözülürdü.
 
-Tema referansını çözümlemek, tema tarafından belirtilen yazı tipi ailesini tanımlar. Bu, yazı tipi kullanılabilirliğini kontrol etmez veya render sırasında ikame ya da glif geri dönüşü sonrası kullanılan yazı tipi dosyasını belirlemez. Bu ayrı adımlar için [Font Selection Sequence](/slides/tr/php-java/font-selection-sequence/) ve [Font Substitution](/slides/tr/php-java/font-substitution/) bölümlerine bakın.
+Bir tema referansını çözmek, tema tarafından belirtilen yazı tipi ailesini tanımlar. Bu, fontun kullanılabilirliğini kontrol etmez veya render sırasında gölgeleme ya da font takasından sonra kullanılan dosyayı belirlemez. Bu ayrı adımlar için [Yazı Tipi Seçim Sırası](/slides/tr/php-java/font-selection-sequence/) ve [Yazı Tipi Takası](/slides/tr/php-java/font-substitution/) sayfalarına bakın.
 
-## **Bir Temayı Kopyalama veya Uygulama**
+## **Tema Kopyalama veya Uygulama**
 
-Aşağıdaki iş akışları farklı tema ile ilgili problemleri çözer.
+Aşağıdaki iş akışları farklı tema ile ilgili sorunları çözer.
 
-### **Harici Bir Temayı Master’a Bağlı Slaytlara Uygulama**
+### **Dış Tema'yı Master'ın Bağımlı Slaytlarına Uygulama**
 
-Bir PowerPoint tema dosyanız (`.thmx`) varsa ve belirli bir mastera bağlı tüm slaytlara yeni stil vermek istiyorsanız, [MasterSlide::applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/php-java/aspose.slides/masterslide/) kullanın. [Presentation::getMasters](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/) koleksiyonundan masterı seçin; bu koleksiyon [MasterSlideCollection](https://reference.aspose.com/slides/php-java/aspose.slides/masterslidecollection/) ile temsil edilir ve tema dosyasının yolu metoda aktarılır.
+Bir PowerPoint tema dosyası (`.thmx`) elinizde ve belirli bir master'a bağlı tüm slaytların stilini yeniden oluşturmak istiyorsanız [MasterSlide::applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/php-java/aspose.slides/masterslide/) kullanın. [Presentation::getMasters](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/) koleksiyonundan, [MasterSlideCollection](https://reference.aspose.com/slides/php-java/aspose.slides/masterslidecollection/) ile temsil edilen master'ı seçin ve tema dosya yolunu metoda geçirin.
 
-Yöntem aşağıdaki işlemleri yapar:
+Metod aşağıdaki işlemleri yapar:
 
-1. Seçilen mastera dayanarak yeni bir master slayt oluşturur.
-1. Harici temayı yeni mastera uygular.
-1. Daha önce seçilen mastera bağlı tüm slaytlara yeni masterı atar.
-1. Yeni oluşturulan [MasterSlide](https://reference.aspose.com/slides/php-java/aspose.slides/masterslide/)'ı döndürür.
+1. Seçilen master temel alınarak yeni bir master slayt oluşturur.
+1. Dış temayı yeni master'a uygular.
+1. Önceden seçilen master'a bağlı tüm slaytlara yeni master'ı atar.
+1. Yeni oluşturulan [MasterSlide](https://reference.aspose.com/slides/php-java/aspose.slides/masterslide/) nesnesini döndürür.
 
-Aşağıdaki örnek, ilk mastera bağlı slaytlara harici bir tema uygular ve sunumu kaydeder:
+Aşağıdaki örnek, dış temayı ilk master'a bağlı slaytlara uygular ve sunumu kaydeder:
 
 ```php
 use aspose\slides\Presentation;
@@ -309,19 +373,19 @@ try {
 }
 ```
 
-Geçersiz, bozuk veya desteklenmeyen bir tema, [PptxReadException](https://reference.aspose.com/slides/php-java/aspose.slides/pptxreadexception/) oluşturabilir. Kullanıcıların sağladığı yolları doğrulayın, dosya sistemi erişim hatalarını yönetin ve temayı başarıyla uyguladıktan sonra sunumu kaydedin.
+Geçersiz, bozuk veya desteklenmeyen bir tema [PptxReadException](https://reference.aspose.com/slides/php-java/aspose.slides/pptxreadexception/) oluşturabilir. Kullanıcıların verdiği yolları doğrulayın, dosya sistemi erişim hatalarını yönetin ve tema başarıyla uygulandıktan sonra sunumu kaydedin.
 
-Sadece seçilen mastera bağlı slaytlar yeniden atanır. Diğer masterlara bağlı slaytlar mevcut masterlarını ve temalarını korur. Tema farkında renkler, yazı tipleri, doldurmalar, çizgiler, arka planlar ve efektler harici tema karşısında çözülür. Doğrudan atanmış renkler, yazı tipleri, doldurmalar ve diğer açık biçimlendirmeler değişmemiş kalabilir. Yerleşim‑seviyesindeki ve slayt‑seviyesindeki geçersiz kılmalar da yeni masterdan kalıtılan değerlerin üzerine geçebilir.
+Yalnızca seçilen master'a bağlı slaytlar yeniden atanır. Diğer master'larla ilişkili slaytlar mevcut master ve temalarını korur. Tema‑bilgili renkler, yazı tipleri, doldurmalar, çizgiler, arka planlar ve efektler dış tema karşısında çözülür. Doğrudan atanmış renkler, yazı tipleri, doldurmalar ve diğer açık biçimlendirmeler değişmeden kalabilir. Düzen‑seviyesi ve slayt‑seviyesi geçersiz kılmalar da yeni master'dan gelen kalıtımın önüne geçebilir.
 
-Tema, çalışma zamanında mevcut olmayan yazı tiplerine referans verebilir. Tutarlı render ve dışa aktarım için gerekli yazı tiplerini kurun, [özel yazı tipi kaynakları](/slides/tr/php-java/custom-font/) aracılığıyla sağlayın veya [yazı tipi ikamesi](/slides/tr/php-java/font-substitution/) yapılandırın.
+Tema, çalışma zamanında bulunmayan yazı tiplerine başvurabilir. Tutarlı render ve dışa aktarma için gerekli yazı tiplerini kurun, [özel yazı tipi kaynakları](/slides/tr/php-java/custom-font/) aracılığıyla sağlayın veya [yazı tipi takası](/slides/tr/php-java/font-substitution/) yapılandırın.
 
-Bu doğrudan master‑seviyesi bir iş akışıdır: yöntem bir `.thmx` dosyasının yolunu alır ve slayt‑seviyesi ya da yerleşim‑seviyesi tema geçersiz kılmalarını manuel olarak oluşturmayı gerektirmez.
+Bu doğrudan master‑seviyesi bir iş akışı: metod bir `.thmx` dosya yolu alır ve slayt‑seviyesi veya düzen‑seviyesi tema geçersiz kılmaları elle oluşturmayı gerektirmez.
 
-### **Çok‑Masterlı Bir Sunumda Farklı Harici Temalar Uygulama**
+### **Çok‑Masterli Bir Sunumda Farklı Dış Temalar Uygulama**
 
-İlgili master önceden bilinmiyorsa, onu bir temsilci slayttan [Slide::getLayoutSlide](https://reference.aspose.com/slides/php-java/aspose.slides/slide/) ve [LayoutSlide::getMasterSlide](https://reference.aspose.com/slides/php-java/aspose.slides/layoutslide/) aracılığıyla alın. Her temayı uygulamadan önce orijinal master referanslarını saklayın; çünkü her çağrı sunumda yeni bir master oluşturur.
+İlgili master önceden bilinmiyorsa, [Slide::getLayoutSlide](https://reference.aspose.com/slides/php-java/aspose.slides/slide/) ve [LayoutSlide::getMasterSlide](https://reference.aspose.com/slides/php-java/aspose.slides/layoutslide/) aracılığıyla temsilci bir slayttan elde edin. Tema uygulamadan önce orijinal master referanslarını saklayın; çünkü her çağrı sunumda yeni bir master oluşturur.
 
-Aşağıdaki örnek iki bölümden slaytları alır, masterlarını bulur ve her grup için farklı bir harici tema uygular:
+Aşağıdaki örnek iki bölümden slaytları alır, masterlarını bulur ve her grup için farklı bir dış tema uygular:
 
 ```php
 use aspose\slides\Presentation;
@@ -352,11 +416,11 @@ try {
 }
 ```
 
-İlk çağrı sadece `$firstGroupMaster`e bağlı slaytları etkiler, ikinci çağrı sadece `$secondGroupMaster`e bağlı slaytları etkiler. Diğer masterlara bağlı slaytlar yeniden tasarlanmaz.
+İlk çağrı yalnızca `$firstGroupMaster`'a bağlı slaytları etkiler, ikinci çağrı yalnızca `$secondGroupMaster`'a bağlı slaytları etkiler. Başka bir master'a ait slaytlar yeniden stil almaz.
 
-### **Slaytları Taşırken Kaynak Temasını Korumak**
+### **Kaynak Temayı Slaytları Taşırken Koruma**
 
-Bir slaytı başka bir sunuma taşımak ve orijinal tasarımını korumak istiyorsanız, kaynak masterı hedef sunuma [MasterSlideCollection::addClone](https://reference.aspose.com/slides/php-java/aspose.slides/masterslidecollection/) ile kopyalayın, ardından slaytı ve kopyalanan masterı [SlideCollection::addClone](https://reference.aspose.com/slides/php-java/aspose.slides/slidecollection/) ile klonlayın. Bu, masterı, yerleşimlerini ve ilişkili temayı birlikte taşır.
+Bir slaytı başka bir sunuma taşımak ve özgün tasarımını korumak istiyorsanız, kaynak master'ı hedef sunuma [MasterSlideCollection::addClone](https://reference.aspose.com/slides/php-java/aspose.slides/masterslidecollection/) ile klonlayın, ardından slaytı [SlideCollection::addClone](https://reference.aspose.com/slides/php-java/aspose.slides/slidecollection/) ve klonlanmış master ile klonlayın. Böylece master, düzenleri ve ilişkili tema birlikte taşınır.
 
 ```php
 use aspose\slides\Presentation;
@@ -382,11 +446,11 @@ try {
 }
 ```
 
-Bu, kaynak slaytın hedefte aynı görünmesini istediğinizde tercih edilen iş akışıdır. İçeriği bağımsız bir hedef mastera klonlamak tema‑tabanlı renkleri, yazı tiplerini, arka planları ve efektleri değiştirebilir.
+Bu, kaynak slaytın hedefte aynı görünmesi gerektiğinde tercih edilen iş akışıdır. Bağlantısız bir hedef master üzerine içerik kopyalamak tema‑türü renkleri, yazı tiplerini, arka planları ve efektleri değiştirebilir.
 
 ### **Mevcut Bir Slayta Tema Değerlerini Uygulama**
 
-Hedef slayt mevcut master ve yerleşimde kalmalıysa, kaynak temadan bir slayt‑seviyesi geçersiz kılma başlatın. [OverrideTheme::initColorSchemeFrom](https://reference.aspose.com/slides/php-java/aspose.slides/overridetheme/), [OverrideTheme::initFontSchemeFrom](https://reference.aspose.com/slides/php-java/aspose.slides/overridetheme/) ve [OverrideTheme::initFormatSchemeFrom](https://reference.aspose.com/slides/php-java/aspose.slides/overridetheme/) yöntemleri üç ana tema bileşenini geçersiz kılmaya kopyalar.
+Hedef slayt mevcut master ve düzeninde kalmalıysa, kaynak temadan bir slayt‑seviyesi geçersiz kılma başlatın. [OverrideTheme::initColorSchemeFrom](https://reference.aspose.com/slides/php-java/aspose.slides/overridetheme/), [OverrideTheme::initFontSchemeFrom](https://reference.aspose.com/slides/php-java/aspose.slides/overridetheme/) ve [OverrideTheme::initFormatSchemeFrom](https://reference.aspose.com/slides/php-java/aspose.slides/overridetheme/) metodları üç ana tema bileşenini geçersiz kılmaya kopyalar.
 
 ```php
 use aspose\slides\Presentation;
@@ -412,11 +476,11 @@ try {
 }
 ```
 
-Bu, o slaytın kullandığı temayı diğer slaytların kalıtım teması değiştirilmeden değiştirir. Yerel geçersiz kılmayı kaldırmak ve kalıtılan değerlere geri dönmek için [OverrideTheme::clear](https://reference.aspose.com/slides/php-java/aspose.slides/overridetheme/) çağırın.
+Bu, diğer slaytların kalıtım aldığı temayı değiştirmeden o slaytın kullandığı temayı değiştirir. Yerel geçersiz kılmayı kaldırıp kalıtılan değerlere dönmek için [OverrideTheme::clear](https://reference.aspose.com/slides/php-java/aspose.slides/overridetheme/) metodunu çağırın.
 
-### **Bir Yerleşime Tema Geçersiz Kılması Uygulama**
+### **Bir Düzeni Tema Geçersiz Kılma ile Uygulama**
 
-Yerleşim‑seviyesi bir geçersiz kılma, o yerleşimi kullanan slaytlara uygulanır; yalnızca belirli bir slayt kendi geçersiz kılmasını yapmazsa. Aynı başlatma yöntemleri [LayoutSlideThemeManager](https://reference.aspose.com/slides/php-java/aspose.slides/layoutslidethememanager/) aracılığıyla kullanılabilir:
+Düzen‑seviyesi geçersiz kılma, o düzeni kullanan slaytlara uygulanır; ancak belirli bir slayt kendi geçersiz kılmasını yapmadıysa. Aynı başlatma metodları [LayoutSlideThemeManager](https://reference.aspose.com/slides/php-java/aspose.slides/layoutslidethememanager/) üzerinden kullanılabilir:
 
 ```php
 use aspose\slides\Presentation;
@@ -442,17 +506,17 @@ try {
 }
 ```
 
-Birden çok yerleşim ve slayt aynı temel tasarımı paylaşmalıysa master veya sunum‑seviyesi tema kullanın; bir yerleşim ailesi farklı bir stil gerektiriyorsa yerleşim geçersiz kılmasını; yalnızca gerçek istisnalar için slayt geçersiz kılmasını tercih edin. Aşırı slayt‑seviyesi geçersiz kılmalar, sonraki küresel tema değişikliklerini tahmin etmeyi zorlaştırır.
+Birçok düzen ve slayt aynı temel tasarımı paylaşmalıysa master veya sunum‑seviyesi tema kullanın, bir düzen ailesi farklı bir stil istiyorsa düzen geçersiz kılmasını, yalnızca gerçekten istisna durumları için slayt geçersiz kılmasını tercih edin. Aşırı slayt‑seviyesi geçersiz kılmalar, sonraki global tema değişikliklerini tahmin etmeyi zorlaştırır.
 
 ## **Tema Arka Plan Stillerini Güncelleme**
 
-Temanın arka plan doldurmaları [FormatScheme::getBackgroundFillStyles](https://reference.aspose.com/slides/php-java/aspose.slides/formatscheme/) içinde saklanır. PowerPoint, UI’da temanın doldurmalarını tema renkleri ve diğer stil referanslarıyla birleştirerek, bu koleksiyonda fiziksel olarak saklanan doldurma tanımlarından daha fazla arka plan seçeneği sunabilir.
+Temanın arka plan doldurmaları [FormatScheme::getBackgroundFillStyles](https://reference.aspose.com/slides/php-java/aspose.slides/formatscheme/) içinde depolanır. PowerPoint, UI'da temalı doldurmaları tema renkleri ve diğer stil referanslarıyla birleştirerek, bu koleksiyonda fiziksel olarak depolanan doldurma tanımlarından daha fazla arka plan seçeneği sunabilir.
 
-![PowerPoint arka plan stil galerisinde bir sunum teması](presentation-design_8.png)
+![PowerPoint sunum temasına ait arka plan stil galerisinin görüntüsü](presentation-design_8.png)
 
-Bir arka plan stili kullanmadan önce, saklanan koleksiyonu ve geçerli [Background::getStyleIndex](https://reference.aspose.com/slides/php-java/aspose.slides/background/) değerini inceleyin. `0` stil indeksi temalı bir doldurma olmadığını, pozitif değerler tema arka plan‑stil referanslarını gösterir. Bu, PHP koleksiyonunu doğrudan indekslemekten (ör. `get_Item(0)` ilk saklanan öğe) farklıdır. Her sunumun aynı sayıdaki arka plan doldurma stiline sahip olduğunu varsaymayın.
+Arka plan stilini kullanmadan önce, depolanmış koleksiyonu ve mevcut [Background::getStyleIndex](https://reference.aspose.com/slides/php-java/aspose.slides/background/) değerini inceleyin. `0` stil indeksi temalı bir doldurma olmadığını, pozitif değerlerin tema arka plan‑stil referansları olduğunu gösterir. Bu, PHP koleksiyonunu doğrudan indekslemeden (örnek: `get_Item(0)` ilk öğeyi verir) farklıdır. Her sunumun aynı sayıda arka plan doldurma stiline sahip olduğunu varsaymayın.
 
-Aşağıdaki örnek mevcut arka plan doldurma sayısını raporlar, ilk mastera temalı bir arka plan referansı atar ve sunumu kaydeder:
+Aşağıdaki örnek kullanılabilir arka plan doldurma sayısını raporlar, ilk master'a temalı bir arka plan referansı atar ve sunumu kaydeder:
 
 ```php
 use aspose\slides\BackgroundType;
@@ -477,29 +541,25 @@ try {
 }
 ```
 
-Görünür sonuç, masterın referans verdiği tema girişine ve yerleşim ya da slayt seviyesindeki olası arka plan geçersiz kılmalarına bağlıdır. Sadece master arka planını değiştirirseniz, kendi arka planını kullanan bir slayt değişmeyebilir. Kalıtım uygulandıktan sonra nihai arka planı öğrenmek için [Background::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/background/) kullanın.
+Görünür sonuç, master'ın referans verdiği tema girişine ve düzen veya slayt seviyesindeki olası arka plan geçersiz kılmalarına bağlıdır. Bir slayt kendi arka planını kullanıyorsa, yalnızca master arka planını değiştirmek o slaytı etkilemez. Kalıtım uygulandıktan sonra nihai arka planı öğrenmek istiyorsanız [Background::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/background/) kullanın.
 
 {{% alert color="warning" title="Uyarı" %}}
-
-Stil indeksini sıfır‑tabanlı bir koleksiyon indeksi gibi kullanmayın. Ayrıca bir dosyadan alınan bir stil numarasını diğer bir dosyada aynı görünüme sahip olduğunu varsaymayın; tema stil tanımları sunuma özgüdür.
-
+Stil indeksini sıfır tabanlı bir koleksiyon indeksi gibi değerlendirmeyin. Ayrıca bir dosyadan stil numarasını sabit kodlamayın ve başka bir dosyada aynı görünüme sahip olacağını varsaymayın; tema stil tanımları sunuma özgüdür.
 {{% /alert %}}
 
 {{% alert color="info" title="Tip" %}}
-
-Doğrudan arka plan biçimlendirme ve arka plan kalıtımı için [Presentation Background](/slides/tr/php-java/presentation-background/) bölümüne bakın.
-
+Doğrudan arka plan biçimlendirme ve arka plan kalıtımı için [Sunum Arka Planı](/slides/tr/php-java/presentation-background/) sayfasına bakın.
 {{% /alert %}}
 
 ## **Tema Efektlerini Güncelleme**
 
-Tema format şeması, [FormatScheme::getFillStyles](https://reference.aspose.com/slides/php-java/aspose.slides/formatscheme/), [FormatScheme::getLineStyles](https://reference.aspose.com/slides/php-java/aspose.slides/formatscheme/) ve [FormatScheme::getEffectStyles](https://reference.aspose.com/slides/php-java/aspose.slides/formatscheme/) aracılığıyla sunulan ayrı doldurma, çizgi ve efekt stil koleksiyonlarını içerir. Tipik Office temaları genellikle görsel olarak ince, orta ve yoğun biçimlendirmelere karşılık gelen üç ana stil girdisi içerir; ancak kod, sabit bir sayıya varsayımda bulunmak yerine her koleksiyonu incelemelidir.
+Bir tema biçim şeması, ayrı doldurma, çizgi ve efekt stil koleksiyonlarını [FormatScheme::getFillStyles](https://reference.aspose.com/slides/php-java/aspose.slides/formatscheme/), [FormatScheme::getLineStyles](https://reference.aspose.com/slides/php-java/aspose.slides/formatscheme/) ve [FormatScheme::getEffectStyles](https://reference.aspose.com/slides/php-java/aspose.slides/formatscheme/) aracılığıyla ortaya çıkarır. Tipik Office temaları, görsel olarak ince, orta ve yoğun biçimlendirmeye karşılık gelen üç ana stil girdisi içerir, ancak kod sabit bir sayıyı varsaymadan her koleksiyonu incelemelidir.
 
-![Aynı şekle uygulanmış ince, orta ve yoğun tema efektleri](presentation-design_10.png)
+![Aynı şekle uygulanan hafif, orta ve yoğun tema efektleri](presentation-design_10.png)
 
-PHP’de bu koleksiyonlara eriştiğinizde, koleksiyon indeksi sıfır‑tabanlıdır: `get_Item(0)` ilk saklanan stili, `get_Item(2)` üçüncüyü gösterir. Bir şeklin stil‑referans indeksleri ayrı bir kavramdır ve [ShapeStyle](https://reference.aspose.com/slides/php-java/aspose.slides/shapestyle/) aracılığıyla açığa çıkar. Bir tema stilini değiştirmek, o tema stiline başvuran şekilleri etkiler; doğrudan biçimlendirilmiş şekiller değişmeden kalabilir.
+PHP'de bu koleksiyonlara erişirken indeks sıfır tabanlıdır: `get_Item(0)` ilk depolanmış stili, `get_Item(2)` üçüncüyü verir. Bir şeklin stil‑referans indeksleri ayrı bir kavramdır ve [ShapeStyle](https://reference.aspose.com/slides/php-java/aspose.slides/shapestyle/) aracılığıyla ortaya çıkar. Bir tema stilini değiştirmek, o tema stilini referans veren şekilleri etkiler; doğrudan biçimlendirme kullanan şekiller değişmeden kalabilir.
 
-Aşağıdaki örnek, gerekli stil girişlerinin mevcut olduğunu doğrular, ilk çizgi stilini değiştirir, üçüncü doldurma stilini değiştirir, üçüncü efekt stiline bir dış gölge ekler ve sonucu kaydeder:
+Aşağıdaki örnek gerekli stil girdilerinin var olduğunu kontrol eder, ilk çizgi stilini değiştirir, üçüncü doldurma stilini değiştirir, üçüncü efekt stiline 10 puan uzaklıkta dış gölge ekler ve sonucu kaydeder:
 
 ```php
 use aspose\slides\FillType;
@@ -527,15 +587,15 @@ try {
 }
 ```
 
-Bu stil yuvalarına başvuran şekillerde, ilk tema çizgi stili kırmızı, üçüncü tema doldurma stili katı orman yeşili ve üçüncü efekt stili 10 puan uzaklıkta bir dış gölge kazanır. Tam görsel sonuç, her şeklin hangi stil yuvasına başvurduğuna ve doğrudan biçimlendirme temasının üzerine yazıp yazmadığına bağlıdır.
+Bu yuvalara başvuran şekillerde, ilk tema çizgi stili kırmızı, üçüncü tema doldurma stili katı orman yeşili, üçüncü efekt stili ise 10 puan uzaklıkta bir dış gölge kazanır. Görsel sonuç hâlâ hangi stil yuvalarının hangi şekiller tarafından referans alındığına ve doğrudan biçimlendirmenin temayı geçersiz kılıp kılmadığına bağlıdır.
 
 ![Satır, doldurma ve gölge ayarları değiştirildikten sonra tema efekt stilleri](presentation-design_11.png)
 
-## **Bir Şekil İçin Tema Doldurma ve Çizgi Stillerini Seçme**
+## **Bir Şekil için Tema Doldurma ve Çizgi Stillerini Seçme**
 
-Bir şekil, doldurma ve kenarını bağımsız olarak [ShapeStyle::setFillStyleIndex](https://reference.aspose.com/slides/php-java/aspose.slides/shapestyle/#setFillStyleIndex) ve [ShapeStyle::setLineStyleIndex](https://reference.aspose.com/slides/php-java/aspose.slides/shapestyle/#setLineStyleIndex) ile seçebilir. Her iki yöntemde de indeks `1` ilgili tema koleksiyonundaki ilk girişi (`get_Item(0)`) seçerken, indeks `2` ikinci girişi (`get_Item(1)`) seçer.
+Bir şekil, [ShapeStyle::setFillStyleIndex](https://reference.aspose.com/slides/php-java/aspose.slides/shapestyle/#setFillStyleIndex) ve [ShapeStyle::setLineStyleIndex](https://reference.aspose.com/slides/php-java/aspose.slides/shapestyle/#setLineStyleIndex) aracılığıyla doldurma ve dış çizgisini bağımsız olarak seçebilir. Her iki metod için indeks `1` ilgili tema koleksiyonundaki ilk girişi (`get_Item(0)`) seçer, indeks `2` ikinci girişi (`get_Item(1)`) seçer.
 
-Aşağıdaki örnek, yeni bir sunumun varsayılan temasında iki doldurma stili (altın ve gökyüzü mavisi) ve iki çizgi stili (6 pt koyu mavi ve 12 pt koyu kırmızı) ayarlar. Sonucu üç aşamada kaydeder, böylece PowerPoint’te sonuçları karşılaştırabilirsiniz.
+Aşağıdaki örnek, yeni bir sunumun varsayılan temasında iki doldurma stili (altın ve gökyüzü mavisi) ve iki çizgi stili (6 pt koyu mavi ve 12 pt koyu kırmızı) ayarlar. Sonucu üç aşamada slayta kaydeder, böylece PowerPoint'te sonuçları karşılaştırabilirsiniz.
 
 ```php
 use aspose\slides\FillType;
@@ -582,23 +642,23 @@ try {
 }
 ```
 
-| İlk stiller | Sağ kenarı değiştir | İlk tema doldurmasını düzenle |
+| İlk stiller | Sağ dış çizgiyi değiştir | İlk tema doldurmasını düzenle |
 |:---:|:---:|:---:|
-| ![Altın ve gökyüzü-mavi dikdörtgenler, eşleşen ince koyu mavi kenarlıklar](theme-style-initial.png) | ![Gökyüzü-mavi dikdörtgen şimdi kalın koyu kırmızı bir kenarlığa sahip](theme-style-line-changed.png) | ![Sol dikdörtgen şimdi yeşil ve her iki kenarlık da değişmedi](theme-style-fill-changed.png) |
+| ![Altın ve gökyüzü mavisi dikdörtgenler, eşleşen ince koyu mavi dış çizgilerle](theme-style-initial.png) | ![Gökyüzü mavisi dikdörtgen artık kalın koyu kırmızı dış çizgiye sahip](theme-style-line-changed.png) | ![Sol dikdörtgen artık yeşil ve iki dış çizgi de değişmedi](theme-style-fill-changed.png) |
 
-Farklı bir çizgi stili seçmek sadece sağ dikdörtgenin kenarlığını değiştirir. İlk tema doldurmasını düzenlemek, onu kullanan her şekli günceller; bu örnekte sadece sol dikdörtgen yeşile döner.
+Farklı bir çizgi stilini seçmek yalnızca sağ dikdörtgenin dış çizgisini değiştirir. İlk tema doldurmasını düzenlemek, onu kullanan her şekli günceller. Burada yalnızca sol dikdörtgen yeşile döner.
 
-Mevcut bir şekil üzerinde, yerel bir doldurma rengi, çizgi rengi veya çizgi kalınlığı, tema stilinin o kısmını geçersiz kılabilir. Stil indeksi değişikliği görünür bir etki yaratmazsa, şeklin [direct formatting](/slides/tr/php-java/shape-formatting/) kısmını kontrol edin.
+Mevcut bir şekil üzerinde, yerel bir doldurma rengi, çizgi rengi veya çizgi kalınlığı tema stilinin o bölümünü geçersiz kılabilir. Stil indeksi değiştiğinde görünür bir etki gözükmüyorsa, şeklin [doğrudan biçimlendirmesini](/slides/tr/php-java/shape-formatting/) kontrol edin.
 
-## **Etkili Katı Doldurmanın Tema Rengini Kullandığını Belirleme**
+## **Etkili Katı Doldurmanın Tema Rengi Kullanıp Kullanmadığını Belirleme**
 
-Bir doldurma, nesne üzerinde doğrudan depolanabilir ya da bir paragraftan, yerleşimden, masterdan, tema stilinden veya başka bir biçimlendirme seviyesinden kalıtılabilir. Bu hiyerarşiyi değiştirilemez bir etkili doldurma verisine dönüştürmek için [FillFormat::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/fillformat/) çağırın. İlk olarak `getFillType` sonucunu kontrol edin. Yalnızca `FillType::Solid` olduğunda katı doldurma özelliklerini okuyun.
+Bir doldurma, doğrudan bir nesne üzerinde depolanabilir veya bir paragraf, düzen, master, tema stili veya başka bir biçimlendirme seviyesinden kalıtılmış olabilir. Bu hiyerarşiyi değişmez etkili doldurma verisine dönüştürmek için [FillFormat::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/fillformat/) metodunu çağırın. İlk olarak `getFillType` sonucunu kontrol edin. Yalnızca `FillType::Solid` olduğunda katı doldurma özelliklerini okuyun.
 
-Katı bir doldurma için `getSolidFillColor` kalıtım, tema araması ve renk dönüşümleri uygulandıktan sonraki nihai RGB değerini döndürür. `getSolidFillSchemeColor` yöntemi, ilgili mantıksal [SchemeColor](https://reference.aspose.com/slides/php-java/aspose.slides/schemecolor/) yuvasını (ör. `Text1` veya `Accent6`) verir. `SchemeColor::NotDefined` değeri, etkili katı doldurmanın bir şema rengine dayanmadığını gösterir. Tema renkleri yerine doğrudan RGB renkleri kullanan bir iş akışında bu değer, doğrudan RGB doldurmayı tanımlar.
+Katı doldurma için `getSolidFillColor` kalıtım, tema bakışı ve renk dönüşümleri uygulandıktan sonra render edilen son RGB değerini döndürür. `getSolidFillSchemeColor` yöntemi ilgili mantıksal [SchemeColor](https://reference.aspose.com/slides/php-java/aspose.slides/schemecolor/) yuvasını, örneğin `Text1` veya `Accent6` döndürür. `SchemeColor::NotDefined` değeri, etkili katı doldurmanın bir şema rengine dayalı olmadığını gösterir. Renkler yalnızca tema renkleri ya da doğrudan RGB renkleri olduğunda bu değer doğrudan bir RGB doldurmayı tanımlar.
 
-Yalnızca yerel [ColorFormat::getSchemeColor](https://reference.aspose.com/slides/php-java/aspose.slides/colorformat/) değerine dayanarak bir doldurmayı sınıflandırmayın. Örneğin, bir metin bölümü yerel olarak bir şema rengi tanımlamamış olabilir; bu nedenle yerel değeri `NotDefined` iken etkili doldurma bir tema rengini miras alıp `Text1` ya da `Accent6` olarak çözümlenebilir. Öte yandan, `getSolidFillSchemeColor` hangi mantıksal tema yuvasının etkili rengi ürettiğini söyler, ancak bu yuvanın nesneden, paragraftan, yerleşimden, masterdan ya da başka bir seviyeden geldiğini söylemez.
+Yerel [ColorFormat::getSchemeColor](https://reference.aspose.com/slides/php-java/aspose.slides/colorformat/) değerine yalnızca bakarak bir doldurmayı sınıflandırmayın. Örneğin bir metin bölümü yerel olarak bir şema rengi tanımlamaz, bu yüzden yerel değeri `NotDefined` olur, ancak etkili doldurması bir tema rengi kalıtabilir ve `Text1` ya da `Accent6` olarak çözülür. Öte yandan `getSolidFillSchemeColor` hangi mantıksal tema yuvasının etkili rengi ürettiğini söyler, ancak o yuvanın nesneden, paragraftan, düzen, master veya başka bir seviyeden geldiğini göstermez.
 
-Aşağıdaki örnek bir sunumu yükler, şekil doldurmalarını ve metin‑parça doldurmalarını denetler, her birinin son RGB değerini ve ilişkili şema rengini yazdırır ve tema rengi değişikliklerini takip etmeyecek katı doldurmaları işaretler:
+Aşağıdaki örnek bir sunumu yükler, hem şekil doldurmalarını hem de metin bölümü doldurmalarını denetler, her final RGB değerini ve ilişkili şema rengini yazdırır, ve tema rengi değişimlerini izlemeyecek katı doldurmaları işaretler:
 
 ```php
 use aspose\slides\FillType;
@@ -660,13 +720,13 @@ try {
 }
 ```
 
-`NotDefined` dalı, tema rengi yuvalarındaki değişikliklere yanıt vermeyecek katı doldurmaların bir denetim listesini verir. Sunumun yeni bir marka paletine uyması gerektiğinde bu nesneleri gözden geçirin. Raporlanan RGB değeri hâlâ mevcut görünümü gösterirken, şema değeri bu görünümün tema ile bağlantılı olup olmadığını açıklar.
+`NotDefined` dalı, tema rengi yuvalarındaki değişikliklere yanıt vermeyecek katı doldurmaların bir denetim listesini sağlar. Sunumun yeni bir marka paletine geçmesi gerektiğinde bu nesneleri gözden geçirin. Raporlanan RGB değeri hâlâ mevcut görünümü gösterir, şema değeri ise bu görünümün tema ile bağlantılı olup olmadığını açıklar.
 
-Etkili‑format nesneleri bir anlık görüntüdür. Sunum temasını, bir tema geçersiz kılmasını ya da kalıtılmış herhangi bir biçimlendirmeyi değiştirdikten sonra `getEffective` yeniden çağırın ve yeni etkili doldurma verilerini okuyun; böylece renkleri karşılaştırıp raporlayabilirsiniz.
+Etkili‑format nesneleri bir anlık görünümdür. Sunum temasını, bir tema geçersiz kılmasını veya herhangi bir kalıtılmış biçimlendirmeyi değiştirdikten sonra `getEffective` metodunu tekrar çağırın ve yeni etkili doldurma verilerini okuyun; ardından renkleri karşılaştırın veya raporlayın.
 
 ## **Etkili Tema Değerlerini Okuma**
 
-Ham tema nesneleri belirli bir seviyede neyin tanımlandığını gösterir. Etkili değerler, kalıtım ve yerel geçersiz kılmalar çözüldükten sonra bir slayt ya da şeklin gerçekte ne kullandığını söyler. Bir slayt için [BaseOverrideThemeManager::createThemeEffective](https://reference.aspose.com/slides/php-java/aspose.slides/baseoverridethememanager/) çağırın. Arka plan için [Background::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/background/), doldurma için ise [FillFormat::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/fillformat/) kullanın.
+Ham tema nesneleri belirli bir seviyede tanımlananları gösterir. Etkili değerler, kalıtım ve yerel geçersiz kılmalar çözüldükten sonra bir slayt ya da şeklin gerçekte ne kullandığını gösterir. Bir slayt için [BaseOverrideThemeManager::createThemeEffective](https://reference.aspose.com/slides/php-java/aspose.slides/baseoverridethememanager/) metodunu çağırın. Arka plan için [Background::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/background/), doldurma için ise [FillFormat::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/fillformat/) kullanın.
 
 Aşağıdaki örnek bir slayttan etkili temayı, arka planı ve ilk şekil doldurmasını okur:
 
@@ -698,22 +758,22 @@ try {
 }
 ```
 
-Render tanılamaları, doğrulama ve karşılaştırmalar için etkili verileri kullanın. Yalnızca [Presentation::getMasterTheme](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/) incelerseniz, master, yerleşim, slayt veya şekil geçersiz kılmalarını kaçırabilirsiniz; bunlar nihai görünümü değiştirir.
+Etkili verileri render tanılamaları, doğrulama ve karşılaştırmalar için kullanın. Yalnızca [Presentation::getMasterTheme](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/) incelerseniz, final görünümü değiştiren bir master, düzen, slayt veya şekil geçersiz kılmasını kaçırabilirsiniz.
 
 ## **SSS**
 
-**Harici bir temayı uygulamak sunumdaki her slaytı etkiler mi?**
+**Harici bir tema uygulamak sunumdaki tüm slaytları etkiler mi?**
 
-Hayır. [MasterSlide::applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/php-java/aspose.slides/masterslide/) sadece seçilen mastera bağlı slaytları yeniden atar. Diğer masterları kullanan slaytlar mevcut temalarını korur.
+Hayır. [MasterSlide::applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/php-java/aspose.slides/masterslide/) yalnızca seçilen master'a bağlı slaytları yeniden atar. Diğer master kullanan slaytlar mevcut temalarını korur.
 
-**Masterı değiştirmeden tek bir slayta tema uygulayabilir miyim?**
+**Master'ı değiştirmeden bir slayta tema uygulayabilir miyim?**
 
-Evet. Slaytın [SlideThemeManager](https://reference.aspose.com/slides/php-java/aspose.slides/slidethememanager/) kullanın ve geçersiz kılma temasını başlatın. Değişiklik sadece o slayta yerel kalır; diğer slaytlar mevcut temalarını miras almaya devam eder.
+Evet. Slaytın [SlideThemeManager](https://reference.aspose.com/slides/php-java/aspose.slides/slidethememanager/) kullanın ve geçersiz kılma temasını başlatın. Değişiklik yalnızca o slayta yerel kalır; diğer slaytlar mevcut temalarını kullanmaya devam eder.
 
 **Bir temayı bir sunumdan diğerine taşımanın en güvenli yolu nedir?**
 
-Bir slaytı taşırken ve kaynağının görünümünü korurken, kaynak masterı hedefe klonlayın ve ardından slaytı bu masterla birlikte [MasterSlideCollection::addClone](https://reference.aspose.com/slides/php-java/aspose.slides/masterslidecollection/) ve [SlideCollection::addClone](https://reference.aspose.com/slides/php-java/aspose.slides/slidecollection/) kullanarak klonlayın. Bu, masterı, yerleşimleri ve temayı birlikte tutar.
+Bir slaytı taşırken ve kaynak görünümünü korurken, kaynak master'ı hedefe [MasterSlideCollection::addClone](https://reference.aspose.com/slides/php-java/aspose.slides/masterslidecollection/) ile klonlayın, ardından slaytı [SlideCollection::addClone](https://reference.aspose.com/slides/php-java/aspose.slides/slidecollection/) ve klonlanan master ile klonlayın. Böylece master, düzenler ve tema birlikte tutulur.
 
 **Kalıtım ve geçersiz kılmalardan sonra etkili değerleri nasıl görebilirim?**
 
-Bir slayt veya yerleşim teması için [BaseOverrideThemeManager::createThemeEffective](https://reference.aspose.com/slides/php-java/aspose.slides/baseoverridethememanager/) ve format nesneleri için ilgili etkili‑veri yöntemlerini (ör. [Background::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/background/) ve [FillFormat::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/fillformat/)) kullanın. Bu API’ler kalıtım ve geçersiz kılmalar uygulandıktan sonraki çözülmüş değerleri döndürür.
+Bir slayt veya düzen teması için [BaseOverrideThemeManager::createThemeEffective](https://reference.aspose.com/slides/php-java/aspose.slides/baseoverridethememanager/) metodunu, format nesneleri için ise [Background::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/background/) ve [FillFormat::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/fillformat/) gibi ilgili etkili‑veri metodlarını kullanın. Bu API'lar kalıtım ve geçersiz kılmalar uygulandıktan sonraki çözümlenmiş değerleri döndürür.

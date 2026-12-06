@@ -1,45 +1,45 @@
 ---
-title: Hantera presentationsteman i PHP
-linktitle: Presentationstema
+title: "Hantera presentationsteman i PHP"
+linktitle: "Presentationstema"
 type: docs
 weight: 10
 url: /sv/php-java/presentation-theme/
 keywords:
-- PowerPoint-tema
-- presentationstema
-- bildtema
-- sätt tema
-- ändra tema
-- hantera tema
-- externt tema
-- THMX
-- temafärg
-- extra palett
-- tematypsnitt
-- temastil
-- temaeffekt
-- PowerPoint
-- OpenDocument
-- presentation
-- PHP
-- Aspose.Slides
+- "PowerPoint-tema"
+- "presentationstema"
+- "bildtema"
+- "ange tema"
+- "ändra tema"
+- "hantera tema"
+- "externt tema"
+- "THMX"
+- "temafärg"
+- "extra palett"
+- "temateckensnitt"
+- "temastil"
+- "temaeffekt"
+- "PowerPoint"
+- "OpenDocument"
+- "presentation"
+- "PHP"
+- "Aspose.Slides"
 description: "Behärska presentationsteman i Aspose.Slides för PHP via Java för att skapa, anpassa och konvertera PowerPoint-filer med konsekvent varumärkesprofil."
 ---
 ## **Introduktion**
 
-Ett presentationstema definierar en koordinerad uppsättning färger, typsnitt, bakgrundsstilar, fyllningar, linjer och effekter. Tema‑medvetna objekt refererar till dessa delade definitioner istället för att lagra varje visuellt egenskap som ett fast värde, så en temabyte kan uppdatera många objekt på en gång.
+Ett presentationstema definierar en samordnad uppsättning färger, teckensnitt, bakgrundsstilar, fyllningar, linjer och effekter. Temaberoende objekt refererar till dessa delade definitioner istället för att lagra varje visuell egenskap som ett fast värde, så att en temaförändring kan uppdatera många objekt på en gång.
 
-I Aspose.Slides finns presentationsnivåns tema tillgängligt via [Presentation::getMasterTheme](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/). En presentation kan också innehålla temaundantag på lägre nivåer. En master kan åsidosätta presentations‑temat via [MasterThemeManager::getOverrideTheme](https://reference.aspose.com/slides/php-java/aspose.slides/masterthememanager/), medan en layout eller en enskild bild kan åsidosätta dess ärvda tema via [BaseOverrideThemeManager::getOverrideTheme](https://reference.aspose.com/slides/php-java/aspose.slides/baseoverridethememanager/). I praktiken löses det faktiska temat för en bild genom denna arvskedja: presentations‑tema, master‑åsidosättning, layout‑åsidosättning och bild‑åsidosättning.
+I Aspose.Slides är presentationens temanivå tillgänglig via [Presentation::getMasterTheme](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/). En presentation kan också innehålla temaunderskridanden på lägre nivåer. En master kan åsidosätta presentationstemat via [MasterThemeManager::getOverrideTheme](https://reference.aspose.com/slides/php-java/aspose.slides/masterthememanager/), medan en layout eller en enskild bild kan åsidosätta sitt ärvda tema via [BaseOverrideThemeManager::getOverrideTheme](https://reference.aspose.com/slides/php-java/aspose.slides/baseoverridethememanager/). I praktiken löses det effektiva temat för en bild genom denna arvskedja: presentationstema, master‑åsåsidosättning, layout‑åsåsidosättning och bild‑åsåsidosättning.
 
-![Temakomponenter: färger, typsnitt, bakgrundsstilar och effekter](theme-constituents.png)
+![Temakomponenter: färger, teckensnitt, bakgrundsstilar och effekter](theme-constituents.png)
 
-Avsnitten nedan visar de vanligaste temaarbetssätten: inspektera ett tema, ändra färger och typsnitt, kopiera eller tillämpa ett tema, uppdatera bakgrunds‑ och effekts‑stilar samt läsa av effektiva värden efter att arv och åsidosättningar har lösts.
+Avsnitten nedan visar de vanligaste temaarbetsflödena: inspektera ett tema, ändra färger och teckensnitt, kopiera eller tillämpa ett tema, uppdatera bakgrunds‑ och effektstilar samt läsa effektiva värden efter att arv och åsåsidosättningar har lösts.
 
 ## **Inspektera ett tema**
 
-[MasterTheme](https://reference.aspose.com/slides/php-java/aspose.slides/mastertheme/)‑objektet exponerar temats färgschema, typsnittsschema och format‑schema via [MasterTheme::getColorScheme](https://reference.aspose.com/slides/php-java/aspose.slides/mastertheme/), [MasterTheme::getFontScheme](https://reference.aspose.com/slides/php-java/aspose.slides/mastertheme/) och [MasterTheme::getFormatScheme](https://reference.aspose.com/slides/php-java/aspose.slides/mastertheme/). Att inspektera dessa samlingar innan de ändras är särskilt användbart när en presentation kommer från en extern källa eftersom antalet och innehållet i stil‑poster kan variera.
+Objektet [MasterTheme](https://reference.aspose.com/slides/php-java/aspose.slides/mastertheme/) exponerar temats färgschema, teckensnittsschema och format-schema via [MasterTheme::getColorScheme](https://reference.aspose.com/slides/php-java/aspose.slides/mastertheme/), [MasterTheme::getFontScheme](https://reference.aspose.com/slides/php-java/aspose.slides/mastertheme/) och [MasterTheme::getFormatScheme](https://reference.aspose.com/slides/php-java/aspose.slides/mastertheme/). Att inspektera dessa samlingar innan de ändras är särskilt användbart när en presentation kommer från en extern källa eftersom antalet och innehållet i stilposterna kan variera.
 
-Följande exempel läser huvudtema‑egenskaperna och rapporterar hur många bakgrunds‑, fyllnings‑, linje‑ och effektstilar som lagras i temat:
+Följande exempel läser huvudtemats egenskaper och rapporterar hur många bakgrunds‑, fyllnings‑, linje‑ och effektstilar som lagras i temat:
 
 ```php
 use aspose\slides\Presentation;
@@ -61,11 +61,77 @@ try {
 }
 ```
 
-Om en fil använder flera masterar, anta inte att varje bild har samma faktiska tema. Inspektera den master som är kopplad till bilden och använd arbetsflödet för effektiva teman som visas senare i den här artikeln när layout‑ eller bild‑åsidosättningar kan finnas.
+Om en fil använder flera masters får du inte anta att varje bild har samma effektiva tema. Inspektera den master som är associerad med bilden och använd arbetsflödet för effektiva teman som visas senare i denna artikel när layout‑ eller bildåsåsidosättningar kan finnas.
+
+### **Hämta effektiva fyllnings‑ och linjestilar för en specifik färg**
+
+För att jämföra temastilar utan att tillämpa dem på former, anropa [createThemeEffective](https://reference.aspose.com/slides/php-java/aspose.slides/baseoverridethememanager/#createThemeEffective) på bildens temahanterare. Använd temats `getFormatScheme` för att anropa `getFillStyles` och `getLineStyles`.
+
+Båda metoderna använder `styleColor` för att lösa färger som beror på det angivna värdet. Temat kan applicera transformationer för att producera ljusare eller mörkare nyanser. Fasta färger kan förbli oförändrade.
+
+Följande exempel jämför fyllnings‑ och linjestilarna för ett nytt presentationsstandardtema med röd och blå färg.
+
+```php
+use aspose\slides\FillType;
+use aspose\slides\Presentation;
+
+$presentation = new Presentation();
+try {
+    $slide = $presentation->getSlides()->get_Item(0);
+
+    $theme = $slide->getThemeManager()->createThemeEffective();
+    $scheme = $theme->getFormatScheme();
+
+    foreach ([java("java.awt.Color")->RED, java("java.awt.Color")->BLUE] as $styleColor) {
+        echo "Style color: " . $styleColor . PHP_EOL;
+
+        $fillIterator = $scheme->getFillStyles($styleColor)->iterator();
+        while (java_values($fillIterator->hasNext())) {
+            $fill = $fillIterator->next();
+            $fillType = java_values($fill->getFillType());
+            echo "Fill type: " . $fillType . PHP_EOL;
+
+            if ($fillType == FillType::Solid) {
+                echo "  Color: " . $fill->getSolidFillColor() . PHP_EOL;
+            } elseif ($fillType == FillType::Gradient) {
+                $stopIterator = $fill->getGradientFormat()->getGradientStops()->iterator();
+                while (java_values($stopIterator->hasNext())) {
+                    $stop = $stopIterator->next();
+                    echo "  Gradient stop color: " . $stop->getColor() . PHP_EOL;
+                }
+            }
+        }
+
+        $lineIterator = $scheme->getLineStyles($styleColor)->iterator();
+        while (java_values($lineIterator->hasNext())) {
+            $line = $lineIterator->next();
+            $fill = $line->getFillFormat();
+            $fillType = java_values($fill->getFillType());
+            echo "Line width: " . java_values($line->getWidth()) . " pt, fill type: " . $fillType . PHP_EOL;
+
+            if ($fillType == FillType::Solid) {
+                echo "  Color: " . $fill->getSolidFillColor() . PHP_EOL;
+            } elseif ($fillType == FillType::Gradient) {
+                $stopIterator = $fill->getGradientFormat()->getGradientStops()->iterator();
+                while (java_values($stopIterator->hasNext())) {
+                    $stop = $stopIterator->next();
+                    echo "  Gradient stop color: " . $stop->getColor() . PHP_EOL;
+                }
+            }
+        }
+    }
+} finally {
+    $presentation->dispose();
+}
+```
+
+I standardtemat ändrar ett byte från röd till blå de solida fyllningsfärgerna, gradientstoppens färger och linjefärgerna. Linjebreddarna förblir desamma på 0,75, 2 och 3 punkter. Andra teman kan ge olika resultat.
+
+Dessa metoder inspekterar effektiva temastilar utan att ändra temat eller tilldela stilar till former. Lokal formatering kan åsidosätta dessa stilar. För att inspektera en forms slutgiltiga utseende, se [Shape Effective Properties](/slides/sv/php-java/shape-effective-properties/).
 
 ## **Ändra temafärger**
 
-Tema‑medvetna fyllningar, linjer och text kan referera till en logisk färg från [SchemeColor](https://reference.aspose.com/slides/php-java/aspose.slides/schemecolor/)-enumerationen. När du ändrar motsvarande post i [ColorScheme](https://reference.aspose.com/slides/php-java/aspose.slides/colorscheme/), löses alla objekt som fortfarande refererar till den temafärgen mot det nya värdet. Objekt som använder en direkt RGB‑färg förändras inte av en temafärgsuppdatering.
+Temaberoende fyllningar, linjer och text kan referera till en logisk färg från uppräkningen [SchemeColor](https://reference.aspose.com/slides/php-java/aspose.slides/schemecolor/). När du ändrar motsvarande post i [ColorScheme](https://reference.aspose.com/slides/php-java/aspose.slides/colorscheme/), löses alla objekt som fortfarande refererar till den temafärgen mot det nya värdet. Objekt som använder en direkt RGB‑färg ändras inte av en temafärgsuppdatering.
 
 Följande end‑to‑end‑exempel skapar en form som använder `Accent4`, ändrar temats `Accent4`‑färg till röd, sparar presentationen, öppnar den igen och skriver ut den effektiva fyllningsfärgen:
 
@@ -103,18 +169,19 @@ try {
 }
 ```
 
-Eftersom rektangeln fortfarande är länkad till `Accent4` blir dess synliga färg röd efter att temat har ändrats. Om du ersätter schema‑färgen med en direkt färg på formen kommer senare förändringar av `Accent4` inte längre påverka den fyllningen.
+Eftersom rektangeln förblir länkad till `Accent4` blir dess synliga färg röd efter temaförändringen. Om du ersätter schemafärgen med en direkt färg på formen påverkas den senare ändringen av `Accent4` inte längre den fyllningen.
 
 ### **Använd färger från den extra paletten**
 
-PowerPoint härleder ljusare och mörkare varianter från en temafärg genom att tillämpa färgtransformeringar. Aspose.Slides exponerar dessa transformeringar via [ColorTransformOperation](https://reference.aspose.com/slides/php-java/aspose.slides/colortransformoperation/)-enumerationen.
+PowerPoint härleder ljusare och mörkare varianter från en temafärg genom att applicera färgtransformeringar. Aspose.Slides exponerar dessa transformationer via uppräkningen [ColorTransformOperation](https://reference.aspose.com/slides/php-java/aspose.slides/colortransformoperation/).
 
-![Huvudtemafärger samt ljusare och mörkare färger genererade från den extra paletten](additional-palette-colors.png)
+![Huvudtemafärger och ljusare samt mörkare färger genererade från den extra paletten](additional-palette-colors.png)
 
-**1** – Huvudtemafärger.  
-**2** – Ljusare och mörkare varianter framtagna från huvudtemafärgerna.
+**1** – Huvudtemafärger.
 
-Följande exempel skapar sex rektanglar baserade på `Accent4`, tillämpar luminans‑transformeringar på fem av dem och sparar resultatet:
+**2** – Ljusare och mörkare varianter producerade från huvudtemafärgerna.
+
+Följande exempel skapar sex rektanglar baserade på `Accent4`, applicerar luminans‑transformeringar på fem av dem och sparar resultatet:
 
 ```php
 use aspose\slides\ColorTransformOperation;
@@ -166,11 +233,11 @@ try {
 }
 ```
 
-Dessa varianter förblir baserade på temafärgen. Om `Accent4` ändras senare räknas de transformerade färgerna om utifrån det nya `Accent4`‑värdet.
+Dessa varianter förblir baserade på temafärgen. Om `Accent4` ändras senare beräknas de transformerade färgerna om från det nya `Accent4`‑värdet.
 
-### **Karta `SchemeColor`‑värden till `ColorScheme`‑platser**
+### **Mappa `SchemeColor`‑värden till `ColorScheme`‑platser**
 
-[SchemeColor](https://reference.aspose.com/slides/php-java/aspose.slides/schemecolor/)-enumerationen använder `Text1`, `Background1`, `Text2` och `Background2`, medan [ColorScheme](https://reference.aspose.com/slides/php-java/aspose.slides/colorscheme/)-klassen exponerar samma temaplacers som `Dark1`, `Light1`, `Dark2` och `Light2`. Mappningen är fast:
+Uppräkningen [SchemeColor](https://reference.aspose.com/slides/php-java/aspose.slides/schemecolor/) använder `Text1`, `Background1`, `Text2` och `Background2`, medan [ColorScheme](https://reference.aspose.com/slides/php-java/aspose.slides/colorscheme/) exponerar samma temaplatser som `Dark1`, `Light1`, `Dark2` och `Light2`. Mappningen är fast:
 
 * `Text1` = `Dark1`
 * `Background1` = `Light1`
@@ -179,20 +246,20 @@ Dessa varianter förblir baserade på temafärgen. Om `Accent4` ändras senare r
 
 Detta är alternativa namn för samma temaplatser; de är inte värden som dynamiskt konverteras från en form till en annan.
 
-## **Ändra tematypsnitt**
+## **Ändra temateckensnitt**
 
-Ett tematypsnittsschema innehåller en huvudtypsnittssamling för rubriker och en mindre typsnittssamling för brödtext. Metoderna [FontScheme::getMajor](https://reference.aspose.com/slides/php-java/aspose.slides/fontscheme/) och [FontScheme::getMinor](https://reference.aspose.com/slides/php-java/aspose.slides/fontscheme/) exponerar dessa samlingar.
+Ett temateckensnittsschema innehåller ett huvudteckensnitt för rubriker och ett mindre teckensnitt för brödtext. Metoderna [FontScheme::getMajor](https://reference.aspose.com/slides/php-java/aspose.slides/fontscheme/) och [FontScheme::getMinor](https://reference.aspose.com/slides/php-java/aspose.slides/fontscheme/) exponerar dessa uppsättningar.
 
-PowerPoint‑kompatibla tematypsnittsidenterare kan användas i textformatering:
+PowerPoint‑kompatibla temateckensnittsid‑identifierare kan användas i textformatering:
 
-* `+mn‑lt` – Brödtext Latin (Minor Latin Font)
-* `+mj‑lt` – Rubrik Latin (Major Latin Font)
-* `+mn‑ea` – Brödtext Östasiatisk (Minor East Asian Font)
-* `+mj‑ea` – Rubrik Östasiatisk (Major East Asian Font)
-* `+mn‑cs` – Brödtext Komplex Skript (Minor Complex Script Font)
-* `+mj‑cs` – Rubrik Komplex Skript (Major Complex Script Font)
+* `+mn-lt` – Brödtext Latin (Minor Latin Font)
+* `+mj-lt` – Rubrik Latin (Major Latin Font)
+* `+mn-ea` – Brödtext Östasiatisk (Minor East Asian Font)
+* `+mj-ea` – Rubrik Östasiatisk (Major East Asian Font)
+* `+mn-cs` – Brödtext Komplex Skript (Minor Complex Script Font)
+* `+mj-cs` – Rubrik Komplex Skript (Major Complex Script Font)
 
-Följande exempel skapar en rubrik som använder huvud‑Latin‑tematypsnittet och en brödtext‑rad som använder det mindre Latin‑tematypsnittet. Därefter ändras tematypsnitten och resultatet sparas:
+Följande exempel skapar en rubrik som använder huvud‑Latin‑temateckensnittet och en brödtextlinje som använder det mindre Latin‑temateckensnittet. Därefter ändras temateckensnitten och resultatet sparas:
 
 ```php
 use aspose\slides\FontData;
@@ -221,21 +288,21 @@ try {
 }
 ```
 
-Rubriken följer huvudtypsnittet och brödtexten följer det mindre typsnittet. Text som har ett explicit typsnittsnamn istället för en temaidentifierare kommer inte automatiskt att bytas när tematypsnittsschemat ändras.
+Rubriken följer huvudteckensnittet och brödtexten följer det mindre teckensnittet. Text som har ett explicit teckensnittsnamn istället för en temaid‑identifierare byter inte automatiskt när temateckensnittsschemat ändras.
 
-De stora och små typsnittssamlingarna kan också innehålla typsnittskartläggningar för enskilda skriftsystem, såsom kyrilliska, arabiska, japanska, georgiska och thaana. För att inspektera, lägga till, ersätta eller ta bort dessa kartläggningar, se [Script‑Specific Theme Fonts](/slides/sv/php-java/script-specific-font-mappings/).
+De stora och små teckensnittssamlingarna kan även innehålla teckensnittsmappningar för enskilda skriftsystem, såsom kyrilliska, arabiska, japanska, georgiska och thaana. För att inspektera, lägga till, ersätta eller ta bort dessa mappningar, se [Script‑Specific Theme Fonts](/slides/sv/php-java/script-specific-font-mappings/).
 
-{{% alert color="info" title="Tips" %}}
-För mer information om presentations‑typsnitt, se [PowerPoint Fonts](/slides/sv/php-java/powerpoint-fonts/).
+{{% alert color="info" title="Tip" %}}
+För mer information om presentationsteckensnitt, se [PowerPoint Fonts](/slides/sv/php-java/powerpoint-fonts/).
 {{% /alert %}}
 
-### **Lös tematypsnittsreferenser**
+### **Lös temateckensnittsreferenser**
 
-När du inspekterar text kan [FontData::getFontName](https://reference.aspose.com/slides/php-java/aspose.slides/fontdata/) returnera en temareferens såsom `+mn‑lt` i stället för ett typsnittsfamiljenamn. Anropa [FontData::getFontName](https://reference.aspose.com/slides/php-java/aspose.slides/fontdata/) med lämpliga effektiva temadata för att lösa den referensen. Prefixen `+mj` och `+mn` väljer huvud‑ respektive mindre typsnittssamling; suffixen `-lt`, `-ea` och `-cs` väljer deras Latin‑, Östasiatiska‑ och Komplex‑Skript‑typsnitt.
+När du inspekterar text kan [FontData::getFontName](https://reference.aspose.com/slides/php-java/aspose.slides/fontdata/) returnera en temareferens såsom `+mn-lt` istället för ett teckensnittsnamn. Anropa [FontData::getFontName](https://reference.aspose.com/slides/php-java/aspose.slides/fontdata/) med lämplig effektiv temadata för att lösa den referensen. Prefixen `+mj` och `+mn` väljer huvud‑ respektive mindre teckensnittssatser; suffixen `-lt`, `-ea` och `-cs` väljer deras Latin‑, Östasiatiska‑ och Komplex‑Skript‑teckensnitt.
 
-Hämta det effektiva temat via [Slide::createThemeEffective](https://reference.aspose.com/slides/php-java/aspose.slides/slide/) på det objekt vars tema gäller för den inspekterade texten. För vanlig text på en bild, anropa den här metoden på bilden så att sammanhanget inkluderar bildens ärvda tema och lokala åsidosättningar. När du inspekterar en layout eller master, använd dess eget effektiva tema. Anta inte att den första masterns tema gäller för varje bild.
+Hämta det effektiva temat via [Slide::createThemeEffective](https://reference.aspose.com/slides/php-java/aspose.slides/slide/) på objektet vars tema gäller för den inspekterade texten. För vanlig text på en bild, anropa metoden på bilden så att kontexten inkluderar bildens ärvda tema och lokala åsåsidosättningar. När du inspekterar en layout eller master använder du dess eget effektiva tema. Anta inte att den första masterens tema gäller för alla bilder.
 
-Följande exempel skapar en textdel som uttryckligt refererar till det mindre Latin‑typsnittet. Det initierar ett bild‑typsnittsschema via [OverrideTheme::initFontSchemeFromInherited](https://reference.aspose.com/slides/php-java/aspose.slides/overridetheme/) och sätter huvud‑ och mindre Latin‑familjer till `Arial` respektive `Calibri`, vilket gör resultatet reproducerbart utan en inmatningsfil.
+Följande exempel skapar en textdel som uttryckligen refererar till det mindre Latin‑teckensnittet. Det initierar ett bildteckensnittsschema via [OverrideTheme::initFontSchemeFromInherited](https://reference.aspose.com/slides/php-java/aspose.slides/overridetheme/) och sätter huvud‑ och mindre Latin‑familjer till `Arial` respektive `Calibri`, vilket gör resultatet reproducerbart utan en indatafil.
 
 ```php
 use aspose\slides\FontData;
@@ -268,9 +335,9 @@ try {
 }
 ```
 
-Utdata är `+mn‑lt -> Calibri` följt av `Verdana -> Verdana`. Den lagrade referensen förblir oförändrad, medan ett explicit familjenamn returneras som det är. Om delen hade använt `+mj‑lt` skulle den lösas till `Arial` i detta tema.
+Utdata blir `+mn-lt -> Calibri` följt av `Verdana -> Verdana`. Den lagrade referensen förblir oförändrad, medan ett explicit familjenamn returneras oförändrat. Om delen hade använt `+mj-lt` skulle den ha lösts till `Arial` i detta tema.
 
-Att lösa en temareferens identifierar den typsnittsfamilj som temats schema specificerar. Den kontrollerar inte tillgänglighet eller avgör vilken typsnittsfil som slutligen används efter ersättning eller glyf‑fallback vid rendering. Se [Font Selection Sequence](/slides/sv/php-java/font-selection-sequence/) och [Font Substitution](/slides/sv/php-java/font-substitution/) för dessa separata steg.
+Att lösa en temareferens identifierar den teckensnittsfamilj som specificerats av temat. Det kontrollerar inte teckensnittstillgänglighet eller bestämmer vilken teckensnittsfil som slutligen används efter ersättning eller glyf‑fallback under rendering. Se [Font Selection Sequence](/slides/sv/php-java/font-selection-sequence/) och [Font Substitution](/slides/sv/php-java/font-substitution/) för dessa separata steg.
 
 ## **Kopiera eller tillämpa ett tema**
 
@@ -278,16 +345,16 @@ Arbetsflödena nedan löser olika temarelaterade problem.
 
 ### **Tillämpa ett externt tema på en masters beroende bilder**
 
-Använd [MasterSlide::applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/php-java/aspose.slides/masterslide/) när du har en PowerPoint‑temafil (`.thmx`) och vill omstyla varje bild som beror på en viss master. Välj master från [Presentation::getMasters](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/)-samlingen, som representeras av [MasterSlideCollection](https://reference.aspose.com/slides/php-java/aspose.slides/masterslidecollection/), och skicka temafilens sökväg till metoden.
+Använd [MasterSlide::applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/php-java/aspose.slides/masterslide/) när du har en PowerPoint‑temafil (`.thmx`) och vill omstyla varje bild som beror på en viss master. Välj master från samlingen [Presentation::getMasters](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/) som representeras av [MasterSlideCollection](https://reference.aspose.com/slides/php-java/aspose.slides/masterslidecollection/), och skicka temafilens sökväg till metoden.
 
-Metoden utför följande steg:
+Metoden utför följande operationer:
 
-1. Skapar en ny master‑bild baserad på den valda mastern.  
-1. Tillämpa det externa temat på den nya mastern.  
-1. Tilldela den nya mastern till alla bilder som tidigare berodde på den valda mastern.  
-1. Returnerar den nyss skapade [MasterSlide](https://reference.aspose.com/slides/php-java/aspose.slides/masterslide/).
+1. Skapar en ny master‑bild baserad på den valda masteren.
+1. Tillämpa det externa temat på den nya masteren.
+1. Tilldela den nya masteren till alla bilder som tidigare berodde på den valda masteren.
+1. Returnerar den nyskapade [MasterSlide](https://reference.aspose.com/slides/php-java/aspose.slides/masterslide/).
 
-Följande exempel tillämpar ett externt tema på de bilder som beror på den första mastern och sparar presentationen:
+Följande exempel tillämpar ett externt tema på de bilder som beror på den första masteren och sparar presentationen:
 
 ```php
 use aspose\slides\Presentation;
@@ -306,19 +373,19 @@ try {
 }
 ```
 
-Ett ogiltigt, korrupt eller ej stött tema kan orsaka [PptxReadException](https://reference.aspose.com/slides/php-java/aspose.slides/pptxreadexception/). Validera sökvägar som ges av användare, hantera filsystem‑fel och spara presentationen först när temat har tillämpats framgångsrikt.
+Ett ogiltigt, korrupt eller ej stödt tema kan orsaka [PptxReadException](https://reference.aspose.com/slides/php-java/aspose.slides/pptxreadexception/). Validera sökvägar som användare anger, hantera fel vid filsystemåtkomst och spara presentationen först när temat har tillämpats framgångsrikt.
 
-Endast de bilder som berodde på den valda mastern omfördelas. Bilder som är kopplade till andra masterar behåller sina befintliga masterar och teman. Tema‑medvetna färger, typsnitt, fyllningar, linjer, bakgrunder och effekter löses mot det externa temat. Direkt tilldelade färger, typsnitt, fyllningar och annan explicit formatering kan förbli oförändrade. Åsidosättningar på layout‑ och bildnivå kan också ha företräde framför värden ärvda från den nya mastern.
+Endast de bilder som berodde på den valda masteren återtilldelas. Bilder som är associerade med andra masters behåller sina befintliga masters och teman. Temaberoende färger, teckensnitt, fyllningar, linjer, bakgrunder och effekter löses mot det externa temat. Direkt tilldelade färger, teckensnitt, fyllningar och annan explicit formatering kan förbli oförändrade. Åsåsidosättningar på layout‑ och bildnivå kan också ha företräde framför värden som ärvts från den nya masteren.
 
-Temat kan referera till typsnitt som inte är tillgängliga i körmiljön. För konsekvent rendering och export, installera de nödvändiga typsnitten, tillhandahåll dem via [custom font sources](/slides/sv/php-java/custom-font/), eller konfigurera [font substitution](/slides/sv/php-java/font-substitution/).
+Temat kan referera till teckensnitt som inte finns tillgängliga i körningsmiljön. För konsekvent rendering och export, installera de erforderliga teckensnitten, tillhandahåll dem via [custom font sources](/slides/sv/php-java/custom-font/), eller konfigurera [font substitution](/slides/sv/php-java/font-substitution/).
 
-Detta är ett direkt master‑nivå‑arbetsflöde: metoden accepterar en filsökväg till en `.thmx`‑fil och kräver inte att man manuellt skapar bild‑ eller layout‑åsidostättningar.
+Detta är ett direkt master‑nivå‑arbetsflöde: metoden accepterar en filsökväg till en `.thmx`‑fil och kräver ingen manuell skapelse av bild‑ eller layout‑temaåsåsidosättningar.
 
 ### **Tillämpa olika externa teman i en multi‑master‑presentation**
 
-När den relevanta mastern inte är känd i förväg, hämta den från en representativ bild via [Slide::getLayoutSlide](https://reference.aspose.com/slides/php-java/aspose.slides/slide/) och [LayoutSlide::getMasterSlide](https://reference.aspose.com/slides/php-java/aspose.slides/layoutslide/). Spara de ursprungliga masterreferenserna innan du tillämpar några teman eftersom varje anrop skapar en ny master i presentationen.
+När den relevanta masteren inte är känd i förväg, hämta den från en representativ bild via [Slide::getLayoutSlide](https://reference.aspose.com/slides/php-java/aspose.slides/slide/) och [LayoutSlide::getMasterSlide](https://reference.aspose.com/slides/php-java/aspose.slides/layoutslide/). Spara de ursprungliga master‑referenserna innan du tillämpar några teman eftersom varje anrop skapar en ny master i presentationen.
 
-Följande exempel använder bilder från två sektioner för att lokalisera deras masterar och tillämpar ett annat externt tema på varje grupp:
+Följande exempel använder bilder från två sektioner för att lokalisera deras masters och tillämpar ett annorlunda externt tema på varje grupp:
 
 ```php
 use aspose\slides\Presentation;
@@ -349,11 +416,11 @@ try {
 }
 ```
 
-Det första anropet påverkar bara de bilder som berodde på `$firstGroupMaster`, och det andra anropet påverkar bara de bilder som berodde på `$secondGroupMaster`. Bilder som tillhör någon annan master omstylnas inte.
+Det första anropet påverkar bara de bilder som berodde på `$firstGroupMaster`, och det andra anropet påverkar bara de bilder som berodde på `$secondGroupMaster`. Bilder som tillhör någon annan master omstilas inte.
 
-### **Bevara ett källtema när bilder flyttas**
+### **Bevara ett källtema när du flyttar bilder**
 
-Om du vill flytta en bild till en annan presentation och bevara dess ursprungliga design, klona käll‑mastern till mål‑presentationen med [MasterSlideCollection::addClone](https://reference.aspose.com/slides/php-java/aspose.slides/masterslidecollection/), klona sedan bilden med [SlideCollection::addClone](https://reference.aspose.com/slides/php-java/aspose.slides/slidecollection/) och den klonade mastern. Detta för med master, dess layouter och det associerade temat tillsammans.
+Om du vill flytta en bild till en annan presentation och bevara dess ursprungliga design, klona käll‑mastern in i mål‑presentationen med [MasterSlideCollection::addClone](https://reference.aspose.com/slides/php-java/aspose.slides/masterslidecollection/), och klona därefter bilden med [SlideCollection::addClone](https://reference.aspose.com/slides/php-java/aspose.slides/slidecollection/) och den klonade masteren. Detta överför master, dess layouter och tillhörande tema tillsammans.
 
 ```php
 use aspose\slides\Presentation;
@@ -379,11 +446,11 @@ try {
 }
 ```
 
-Detta är det föredragna arbetsflödet när källbilden måste se likadan ut i destinationen. Att bara klona innehåll på en orelaterad destinationsmaster kan ändra temadrivna färger, typsnitt, bakgrunder och effekter.
+Detta är det föredragna arbetsflödet när källbilden måste se likadan ut i destinationen. Att bara klona innehåll på en orelaterad mål‑master kan ändra temabaserade färger, teckensnitt, bakgrunder och effekter.
 
 ### **Tillämpa temavärden på en befintlig bild**
 
-Om mål‑bilden måste stanna på sin nuvarande master och layout, initiera en bild‑nivå‑åsidosättning från källtemat. Metoderna [OverrideTheme::initColorSchemeFrom](https://reference.aspose.com/slides/php-java/aspose.slides/overridetheme/), [OverrideTheme::initFontSchemeFrom](https://reference.aspose.com/slides/php-java/aspose.slides/overridetheme/) och [OverrideTheme::initFormatSchemeFrom](https://reference.aspose.com/slides/php-java/aspose.slides/overridetheme/) kopierar de tre huvudtema‑komponenterna till åsidosättningen.
+Om mål‑bilden måste förbli på sin nuvarande master och layout, initiera ett bild‑nivå‑åsåsidosättning från källtemat. Metoderna [OverrideTheme::initColorSchemeFrom](https://reference.aspose.com/slides/php-java/aspose.slides/overridetheme/), [OverrideTheme::initFontSchemeFrom](https://reference.aspose.com/slides/php-java/aspose.slides/overridetheme/) och [OverrideTheme::initFormatSchemeFrom](https://reference.aspose.com/slides/php-java/aspose.slides/overridetheme/) kopierar de tre huvudtemakomponenterna till åsåsidosättningen.
 
 ```php
 use aspose\slides\Presentation;
@@ -409,11 +476,11 @@ try {
 }
 ```
 
-Detta ändrar temat som används av den bilden utan att ändra temat som ärvt av andra bilder. För att ta bort den lokala åsidosättningen och återgå till ärvda värden, anropa [OverrideTheme::clear](https://reference.aspose.com/slides/php-java/aspose.slides/overridetheme/).
+Detta ändrar temat som används av den bilden utan att ändra temat som ärvs av andra bilder. För att ta bort den lokala åsåsidosättningen och återgå till ärvda värden, anropa [OverrideTheme::clear](https://reference.aspose.com/slides/php-java/aspose.slides/overridetheme/).
 
-### **Tillämpa ett temåsidosättning på en layout**
+### **Tillämpa ett temåsåsidosättning på en layout**
 
-En layout‑nivå‑åsidosättning gäller för bilder som använder den layouten, såvida inte en viss bild har sin egen åsidosättning. Samma initieringsmetoder kan användas via [LayoutSlideThemeManager](https://reference.aspose.com/slides/php-java/aspose.slides/layoutslidethememanager/):
+En layout‑nivå‑åsåsidosättning gäller för bilder som använder den layouten, såvida inte en viss bild har sin egen åsåsidosättning. Samma initieringsmetoder kan användas via [LayoutSlideThemeManager](https://reference.aspose.com/slides/php-java/aspose.slides/layoutslidethememanager/):
 
 ```php
 use aspose\slides\Presentation;
@@ -439,17 +506,17 @@ try {
 }
 ```
 
-Använd ett master‑ eller presentations‑tema när många layouter och bilder ska dela samma basdesign, en layout‑åsidosättning när en layout‑familj behöver annan styling, och en bild‑åsidosättning endast för egentliga undantag. Överdrivna bild‑åsidosättningar gör senare globala temaförändringar svårare att förutsäga.
+Använd ett master‑ eller presentations‑tema när många layouter och bilder ska dela samma basdesign, en layout‑åsåsidosättning när en layoutfamilj behöver annan stil, och en bild‑åsåsidosättning endast för verkliga undantag. Överdrivna bild‑åsåsidosättningar gör senare globala temaförändringar svårare att förutsäga.
 
 ## **Uppdatera temats bakgrundsstilar**
 
-Temats bakgrundsfyllningar lagras i [FormatScheme::getBackgroundFillStyles](https://reference.aspose.com/slides/php-java/aspose.slides/formatscheme/). PowerPoint kan visa fler bakgrundsalternativ i sitt UI än antalet fyllningsdefinitioner som faktiskt lagras i denna samling, eftersom UI kan kombinera temafyllningar med temafärger och andra stilreferenser.
+Temats bakgrundsfyllningar lagras i [FormatScheme::getBackgroundFillStyles](https://reference.aspose.com/slides/php-java/aspose.slides/formatscheme/). PowerPoint kan presentera fler bakgrundsalternativ i sitt UI än antalet fyllningsdefinitioner som faktiskt lagras i denna samling, eftersom UI kan kombinera temafyllningar med temafärger och andra stilreferenser.
 
-![PowerPoint‑bakgrundsgalleri för en presentations‑tema](presentation-design_8.png)
+![PowerPoint‑bakgrundsgalleri för en presentationstema](presentation-design_8.png)
 
-Innan du använder en bakgrundsstil, inspektera den lagrade samlingen och den aktuella [Background::getStyleIndex](https://reference.aspose.com/slides/php-java/aspose.slides/background/). En stil‑index på `0` betyder ingen temafyllning; positiva värden är temabakgrund‑stilreferenser. Detta skiljer sig från att indexera PHP‑samlingen direkt, där `get_Item(0)` betyder det första lagrade objektet. Anta inte att varje presentation innehåller samma antal bakgrundsfyllningsstilar.
+Innan du använder en bakgrundsstil, inspektera den lagrade samlingen och den aktuella [Background::getStyleIndex](https://reference.aspose.com/slides/php-java/aspose.slides/background/). Ett stilindex på `0` betyder ingen temafylld bakgrund; positiva värden är temabaserade bakgrundsstilsreferenser. Detta skiljer sig från att indexera PHP‑samlingen direkt, där `get_Item(0)` betyder det första lagrade objektet. Anta inte att varje presentation innehåller samma antal bakgrundsfyllningsstilar.
 
-Följande exempel rapporterar antalet tillgängliga bakgrundsfyllningar, tilldelar en temabakgrundsreferens till den första mastern och sparar presentationen:
+Följande exempel rapporterar antalet tillgängliga bakgrundsfyllningar, tilldelar en temabaserad bakgrundsreferens till den första masteren och sparar presentationen:
 
 ```php
 use aspose\slides\BackgroundType;
@@ -474,25 +541,25 @@ try {
 }
 ```
 
-Det synliga resultatet beror på temaposten som refereras av mastern och på eventuella bakgrundsåsidosättningar på layout‑ eller bildnivå. Om en bild använder sin egen bakgrund kan en ändring av endast master‑bakgrunden vara utan effekt på den bilden. Använd [Background::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/background/) när du behöver veta den slutgiltiga bakgrunden efter att arv har tillämpats.
+Det synliga resultatet beror på temaposten som refereras av masteren och på eventuella bakgrundsåsåsidosättningar på layout‑ eller bildnivå. Om en bild använder sin egen bakgrund kan enbart ändring av master‑bakgrunden eventuellt inte påverka den bilden. Använd [Background::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/background/) när du behöver veta den slutgiltiga bakgrunden efter att arv har tillämpats.
 
-{{% alert color="warning" title="Varning" %}}
-Behandla inte stil‑indexet som ett nollbaserat samlingsindex. Undvik också att hårdkoda ett stilnummer från en fil och anta att det har samma utseende i en annan fil; temastilsdefinitioner är presentationsspecifika.
+{{% alert color="warning" title="Warning" %}}
+Tolka inte stilindexet som ett nollbaserat samlingsindex. Undvik också att hårdkoda ett stilnummer från en fil och anta att det har samma utseende i en annan fil; temastildefinitioner är presentationsspecifika.
 {{% /alert %}}
 
-{{% alert color="info" title="Tips" %}}
+{{% alert color="info" title="Tip" %}}
 För direkt bakgrundsformatering och bakgrundsarv, se [Presentation Background](/slides/sv/php-java/presentation-background/).
 {{% /alert %}}
 
-## **Uppdatera temats effekter**
+## **Uppdatera temaeffekter**
 
-Ett temaförmát‑schema innehåller separata samlingar för fyllning, linje och effektstilar som exponeras via [FormatScheme::getFillStyles](https://reference.aspose.com/slides/php-java/aspose.slides/formatscheme/), [FormatScheme::getLineStyles](https://reference.aspose.com/slides/php-java/aspose.slides/formatscheme/) och [FormatScheme::getEffectStyles](https://reference.aspose.com/slides/php-java/aspose.slides/formatscheme/). Typiska Office‑teman innehåller ofta tre huvudsakliga stilposter som visuellt motsvarar subtil, måttlig och intensiv formatering, men kod bör inspektera varje samling i stället för att anta ett fast antal.
+Ett temaförmatschema innehåller separata samlingar för fyllning, linje och effektstil som exponeras via [FormatScheme::getFillStyles](https://reference.aspose.com/slides/php-java/aspose.slides/formatscheme/), [FormatScheme::getLineStyles](https://reference.aspose.com/slides/php-java/aspose.slides/formatscheme/) och [FormatScheme::getEffectStyles](https://reference.aspose.com/slides/php-java/aspose.slides/formatscheme/). Vanliga Office‑teman innehåller ofta tre huvudsakliga stilposter som visuellt motsvarar subtil, måttlig och intensiv formatering, men kod bör inspektera varje samling istället för att anta ett fast antal.
 
-![Subtila, måttliga och intensiva temaeffekter tillämpade på samma form](presentation-design_10.png)
+![Subtila, måttliga och intensiva temaeffekter applicerade på samma form](presentation-design_10.png)
 
 När du får åtkomst till dessa samlingar i PHP är samlingsindexet nollbaserat: `get_Item(0)` är den första lagrade stilen och `get_Item(2)` är den tredje. En forms stil‑referensindex är ett separat koncept, exponerat via [ShapeStyle](https://reference.aspose.com/slides/php-java/aspose.slides/shapestyle/). Att modifiera en temastil påverkar former som refererar till den temastilen; former med direkt formatering kan förbli oförändrade.
 
-Följande exempel kontrollerar att de nödvändiga stilposterna finns, ändrar den första linjestilen, ändrar den tredje fyllningsstilen, aktiverar ett yttre skugga i den tredje effektstilen och sparar resultatet:
+Följande exempel kontrollerar att de nödvändiga stilposterna finns, ändrar den första linjestilen, ändrar den tredje fyllningsstilen, aktiverar en yttre skugga i den tredje effektstilen och sparar resultatet:
 
 ```php
 use aspose\slides\FillType;
@@ -520,15 +587,15 @@ try {
 }
 ```
 
-För former som refererar till dessa platser blir den första temalinjestilen röd, den tredje temafyllningsstilen solid skoggrön, och den tredje effektstilen får en yttre skugga med ett avstånd på 10 punkter. Det exakta visuella resultatet beror fortfarande på vilka stilplatser varje form refererar till och huruvida direkt formatering åsidosätter temat.
+För former som refererar till dessa platser blir den första temalinjestilen röd, den tredje temafyllningsstilen blir solid skoggrön, och den tredje effektstilen får en yttre skugga med ett avstånd på 10 punkter. Det exakta visuella resultatet beror fortfarande på vilka stilplatser varje form refererar till och om direkt formatering åsåsidosätter temat.
 
-![Temaeffektstilar efter ändring av linje, fyllning och skugga](presentation-design_11.png)
+![Temaeffektstilar efter att linje, fyllning och skugga ändrats](presentation-design_11.png)
 
 ## **Välj temafyllnings‑ och linjestilar för en form**
 
-En form kan välja sin fyllning och kontur oberoende via [ShapeStyle::setFillStyleIndex](https://reference.aspose.com/slides/php-java/aspose.slides/shapestyle/#setFillStyleIndex) och [ShapeStyle::setLineStyleIndex](https://reference.aspose.com/slides/php-java/aspose.slides/shapestyle/#setLineStyleIndex). För båda metoderna väljer index `1` det första elementet i motsvarande temasamling (`get_Item(0)`), och index `2` väljer det andra (`get_Item(1)`).
+En form kan välja sin fyllning och kontur oberoende via [ShapeStyle::setFillStyleIndex](https://reference.aspose.com/slides/php-java/aspose.slides/shapestyle/#setFillStyleIndex) och [ShapeStyle::setLineStyleIndex](https://reference.aspose.com/slides/php-java/aspose.slides/shapestyle/#setLineStyleIndex). För båda metoderna väljer index `1` den första posten i motsvarande temasamling (`get_Item(0)`), och index `2` väljer den andra (`get_Item(1)`).
 
-Följande exempel ställer in två fyllningsstilar (guld och himmelsblå) och två linjestilar (mörkblå 6 pt och mörkröd 12 pt) i standardtemat för en ny presentation. Det sparar bilden i tre steg så att du kan jämföra resultaten i PowerPoint.
+Följande exempel sätter upp två fyllningsstilar (guld och himmelblå) och två linjestilar (mörkblå på 6 pt och mörkröd på 12 pt) i standardtemat för en ny presentation. Det sparar bilden i tre steg så att du kan jämföra resultaten i PowerPoint.
 
 ```php
 use aspose\slides\FillType;
@@ -575,23 +642,23 @@ try {
 }
 ```
 
-| Initiala stilar | Ändra högra konturen | Redigera den första temafyllningen |
+| Ursprungliga stilar | Ändra höger kontur | Redigera den första temafyllningen |
 |:---:|:---:|:---:|
-| ![Guld‑ och himmelsblå rektanglar med matchande tunna mörkblå konturer](theme-style-initial.png) | ![Den himmelsblå rektangeln har nu en tjock mörkröd kontur](theme-style-line-changed.png) | ![Den vänstra rektangeln är nu grön och båda konturerna är oförändrade](theme-style-fill-changed.png) |
+| ![Guld‑ och himmelblå rektanglar med matchande tunna mörkblå konturer](theme-style-initial.png) | ![Den himmelblå rektangeln har nu en tjock mörkröd kontur](theme-style-line-changed.png) | ![Den vänstra rektangeln är nu grön och båda konturerna är oförändrade](theme-style-fill-changed.png) |
 
 Att välja en annan linjestil ändrar endast den högra rektangelns kontur. Att redigera den första temafyllningen uppdaterar varje form som använder den. Här blir endast den vänstra rektangeln grön.
 
-På en befintlig form kan en lokal fyllningsfärg, linjefärg eller linjebredd åsidosätta den delen av temastilen. Om ett stil‑indexbyte inte ger någon synlig effekt, kontrollera formens [direct formatting](/slides/sv/php-java/shape-formatting/).
+På en befintlig form kan en lokal fyllningsfärg, linjefärg eller linjebredd åsåsidosätta den delen av temastilen. Om ett stilindexbyten inte ger någon synlig effekt, kontrollera formens [direct formatting](/slides/sv/php-java/shape-formatting/).
 
-## **Bestäm om en effektiv solid fyllning använder en temafärg**
+## **Avgör om en effektiv solid fyllning använder en temafärg**
 
-En fyllning kan lagras direkt på ett objekt eller ärvas från ett stycke, layout, master, temastil eller en annan formateringsnivå. Anropa [FillFormat::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/fillformat/) för att lösa den hierarkin till oföränderlig effektiv fyllningsdata. Kontrollera först resultatet av `getFillType`. Endast när det är `FillType::Solid` bör du läsa de solida fyllningsegenskaperna.
+En fyllning kan lagras direkt på ett objekt eller ärvas från ett stycke, en layout, en master, en temastil eller en annan formateringsnivå. Anropa [FillFormat::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/fillformat/) för att lösa hierarkin till oföränderlig effektiv fyllningsdata. Kontrollera först resultatet av `getFillType`. Endast när det är `FillType::Solid` bör du läsa de solida fyllningsegenskaperna.
 
-För en solid fyllning returnerar `getSolidFillColor` det slutgiltiga renderade RGB‑värdet efter arv, temauppslag och färgtransformeringar. Metoden `getSolidFillSchemeColor` returnerar motsvarande logiska [SchemeColor](https://reference.aspose.com/slides/php-java/aspose.slides/schemecolor/)-slot, så som `Text1` eller `Accent6`. Värdet `SchemeColor::NotDefined` betyder att den effektiva solida fyllningen inte är baserad på en scheme‑färg. I ett arbetsflöde där fyllningar antingen är temafärger eller direkta RGB‑färger identifierar detta värde en direkt RGB‑fyllning.
+För en solid fyllning returnerar `getSolidFillColor` det slutliga RGB‑värdet efter arv, temauppslagning och färgtransformationer. Metoden `getSolidFillSchemeColor` returnerar motsvarande logiska [SchemeColor](https://reference.aspose.com/slides/php-java/aspose.slides/schemecolor/)‑plats, t.ex. `Text1` eller `Accent6`. Värdet `SchemeColor::NotDefined` betyder att den effektiva solida fyllningen inte är baserad på en schemafärg. I ett arbetsflöde där fyllningar antingen är temafärger eller direkta RGB‑färger identifierar detta värde en direkt RGB‑fyllning.
 
-Använd inte bara det lokala värdet från [ColorFormat::getSchemeColor](https://reference.aspose.com/slides/php-java/aspose.slides/colorformat/) för att klassificera en fyllning. Till exempel kan en textdel sakna en lokalt definierad scheme‑färg, så dess lokala värde är `NotDefined`, medan dess effektiva fyllning ärvs från ett temafärg och löser till `Text1` eller `Accent6`. Omvänt berättar `getSolidFillSchemeColor` vilken logisk temaplatts som producerade den effektiva färgen, men den säger inte om den plattan kom från objektet, stycket, layout, master eller en annan nivå i formateringshierarkin.
+Använd inte enbart det lokala värdet från [ColorFormat::getSchemeColor](https://reference.aspose.com/slides/php-java/aspose.slides/colorformat/) för att klassificera en fyllning. Till exempel kan en textdel sakna en lokalt definierad schemafärg, så dess lokala värde är `NotDefined`, medan dess effektiva fyllning ärvd från ett tema och löser till `Text1` eller `Accent6`. Omvänt visar `getSolidFillSchemeColor` vilken logisk temaplatsslot som skapade den effektiva färgen, men inte var den kom ifrån i hierarkin.
 
-Följande exempel laddar en presentation, granskar både form‑fyllningar och text‑del‑fyllningar, skriver ut varje slutgiltigt RGB‑värde och associerad scheme‑färg, och markerar solida fyllningar som inte kommer att följa temafärgsändringar:
+Följande exempel laddar en presentation, granskar både form‑ och text‑del‑fyllningar, skriver ut varje slutgiltigt RGB‑värde samt tillhörande schemafärg och markerar solida fyllningar som inte kommer att följa temafärgsändringar:
 
 ```php
 use aspose\slides\FillType;
@@ -653,13 +720,13 @@ try {
 }
 ```
 
-Grenen `NotDefined` ger en granskningslista över solida fyllningar som inte kommer att svara på förändringar i temafärgs‑slotar. Granska dessa objekt när en presentation måste följa en ny varumärkes‑palett. Det rapporterade RGB‑värdet visar fortfarande det aktuella utseendet, medan scheme‑värdet förklarar om det utseendet är kopplat till temat.
+Grenen `NotDefined` ger en granskningslista över solida fyllningar som inte kommer att reagera på förändringar i temafärgs‑platser. Granska dessa objekt när en presentation måste följa en ny varumärkespalett. Det rapporterade RGB‑värdet visar fortfarande det aktuella utseendet, medan schema‑värdet förklarar huruvida detta utseende är kopplat till temat.
 
-Effektiva‑format‑objekt är ögonblicksbilder. Efter att temat i presentationen, en tema‑åsidosättning eller någon ärvd formatering har ändrats, anropa `getEffective` igen och läs nya effektiva fyllningsdata innan du jämför eller rapporterar färger.
+Effektiva‑format‑objekt är ögonblicksbilder. Efter att ha ändrat presentationstemat, en temåsåsidosättning eller någon ärvd formatering, anropa `getEffective` igen och läs ny effektiv fyllningsdata innan du jämför eller rapporterar färger.
 
 ## **Läs effektiva temavärden**
 
-Råa temaobjekt visar vad som är definierat på en viss nivå. Effektiva värden visar vad en bild eller form faktiskt använder efter att arv och lokala åsidosättningar har lösts. För en bild, anropa [BaseOverrideThemeManager::createThemeEffective](https://reference.aspose.com/slides/php-java/aspose.slides/baseoverridethememanager/). För en bakgrund, använd [Background::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/background/), och för en fyllning, använd [FillFormat::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/fillformat/).
+Råa temobjekt visar vad som är definierat på en viss nivå. Effektiva värden visar vad en bild eller form faktiskt använder efter att arv och lokala åsåsidosättningar har lösts. För en bild, anropa [BaseOverrideThemeManager::createThemeEffective](https://reference.aspose.com/slides/php-java/aspose.slides/baseoverridethememanager/). För en bakgrund, använd [Background::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/background/), och för en fyllning, använd [FillFormat::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/fillformat/).
 
 Följande exempel läser det effektiva temat, bakgrunden och den första formens fyllning från en bild:
 
@@ -691,18 +758,22 @@ try {
 }
 ```
 
-Använd effektiva data för renderingsdiagnostik, validering och jämförelser. Om du endast inspekterar [Presentation::getMasterTheme](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/), kan du missa en master, layout, bild eller form‑åsidosättning som förändrar det slutliga utseendet.
+Använd effektiva data för renderingsdiagnostik, validering och jämförelser. Om du bara inspekterar [Presentation::getMasterTheme](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/), kan du missa en master‑, layout‑, bild‑ eller form‑åsåsidosättning som ändrar det slutgiltiga utseendet.
 
 ## **FAQ**
 
-**Påverkar tillämpning av ett externt tema varje bild i presentationen?**  
-Nej. [MasterSlide::applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/php-java/aspose.slides/masterslide/) omfördelar endast de bilder som beror på den valda mastern. Bilder som använder andra masterar behåller sina befintliga teman.
+**Påverkar tillämpning av ett externt tema varje bild i presentationen?**
 
-**Kan jag tillämpa ett tema på en enskild bild utan att ändra master?**  
-Ja. Använd bildens [SlideThemeManager](https://reference.aspose.com/slides/php-java/aspose.slides/slidethememanager/) och initiera dess åsidosättande tema. Ändringen förblir lokal för den bilden; andra bilder fortsätter att ärva sina befintliga teman.
+Nej. [MasterSlide::applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/php-java/aspose.slides/masterslide/) återtilldelar endast de bilder som beror på den valda masteren. Bilder som använder andra masters behåller sina befintliga teman.
 
-**Vad är det säkraste sättet att föra över ett tema från en presentation till en annan?**  
-När du flyttar en bild och bevarar dess källutseende, klona käll‑mastern till destinationen och klona bilden med den mastern med hjälp av [MasterSlideCollection::addClone](https://reference.aspose.com/slides/php-java/aspose.slides/masterslidecollection/) och [SlideCollection::addClone](https://reference.aspose.com/slides/php-java/aspose.slides/slidecollection/). Detta behåller master, layouter och tema tillsammans.
+**Kan jag tillämpa ett tema på en enskild bild utan att ändra masteren?**
 
-**Hur kan jag se de effektiva värdena efter arv och åsidosättningar?**  
-Använd [BaseOverrideThemeManager::createThemeEffective](https://reference.aspose.com/slides/php-java/aspose.slides/baseoverridethememanager/) för en bild‑ eller layout‑tema samt motsvarande effektiva‑data‑metoder för formatobjekt som [Background::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/background/) och [FillFormat::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/fillformat/). Dessa API:er returnerar de lösta värdena efter att arv och åsidosättningar har tillämpats.
+Ja. Använd bildens [SlideThemeManager](https://reference.aspose.com/slides/php-java/aspose.slides/slidethememanager/) och initiera dess åsåsidosättning. Ändringen förblir lokal för den bilden; andra bilder fortsätter att ärva sina befintliga teman.
+
+**Vad är det säkraste sättet att föra ett tema från en presentation till en annan?**
+
+När du flyttar en bild och bevarar dess källutseende, klona käll‑mastern till destinationen och klona bilden med den mastern via [MasterSlideCollection::addClone](https://reference.aspose.com/slides/php-java/aspose.slides/masterslidecollection/) och [SlideCollection::addClone](https://reference.aspose.com/slides/php-java/aspose.slides/slidecollection/). Detta behåller master, layouter och tema tillsammans.
+
+**Hur kan jag se de effektiva värdena efter arv och åsåsidosättningar?**
+
+Använd [BaseOverrideThemeManager::createThemeEffective](https://reference.aspose.com/slides/php-java/aspose.slides/baseoverridethememanager/) för en bild eller layout‑tema samt motsvarande effektiva‑datametoder för formatobjekt såsom [Background::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/background/) och [FillFormat::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/fillformat/). Dessa API‑er returnerar de lösta värdena efter att arv och åsåsidosättningar har tillämpats.

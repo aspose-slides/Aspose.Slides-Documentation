@@ -1,49 +1,49 @@
 ---
-title: مدیریت سری‌های داده نمودار در ارائه‌ها بر روی Android
-linktitle: سری داده‌ها
+title: مدیریت مجموعه داده‌های نمودار در ارائه‌ها بر روی Android
+linktitle: مجموعه داده‌ها
 type: docs
 url: /fa/androidjava/chart-series/
 keywords:
-- سری نمودار
-- همپوشانی سری
-- رنگ سری
-- نام سری
+- مجموعه نمودار
+- همپوشانی مجموعه
+- رنگ مجموعه
+- نام مجموعه
 - نقطه داده
-- سلول کتاب کار
-- فاصله سری
+- سلول ورک‌بوک
+- فاصله مجموعه
 - مقدار منفی
 - PowerPoint
 - ارائه
 - Android
 - Java
 - Aspose.Slides
-description: "یاد بگیرید چگونه در ارائه‌های Android سری‌های نمودار، نقاط داده، سلول‌های کتاب کار، قالب‌بندی، همپوشانی، عرض فاصله و مقادیر منفی را مدیریت کنید."
+description: "یاد بگیرید چگونه مجموعه‌های نمودار، نقاط داده، سلول‌های ورک‌بوک، قالب‌بندی، همپوشانی، عرض فاصله و مقادیر منفی را در ارائه‌ها بر روی Android مدیریت کنید."
 ---
-## **بررسی کلی**
+## **نمای کلی**
 
-یک نمودار می‌تواند مقادیر رسم‌شده خود را در سلول‌های کتاب کار ذخیره کند یا به‌صورت literals عددی مستقیم. یک [IChartSeries](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/) نمایانگر یک مجموعه از مقادیر مرتبط است و هر [IChartDataPoint](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/) نمایانگر یک نقطه در آن مجموعه است. اشیاء [IChartCategory](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartcategory/) برچسب‌ها یا مقادیر گروه‌بندی را که بین مجموعه‌ها مشترک است، فراهم می‌کنند. در نمودارهای ایجاد شده با داده‌های پیش‌فرض، نام مجموعه‌ها، دسته‌ها و مقادیر نقاط از اشیاء [IChartDataCell](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatacell/) در کتاب کار نمودار استفاده می‌کنند.
+یک نمودار می‌تواند مقادیر ترسیم‌شده‌ی خود را در سلول‌های ورک‌بوک یا به‌صورت مستقیم به‌عنوان مقادیر عددی ذخیره کند. یک [IChartSeries](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/) یک مجموعه از مقادیر مرتبط را نشان می‌دهد و هر [IChartDataPoint](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/) یک نقطه در آن مجموعه را نمایان می‌سازد. اشیای [IChartCategory](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartcategory/) برچسب‌ها یا مقادیر گروه‌بندی‌شده‌ای را که بین مجموعه‌ها مشترک است فراهم می‌کنند. در نمودارهای ایجاد‑شده با داده‌های پیش‌فرض، نام‌های مجموعه، دسته‌ها و مقادیر نقاط از اشیای [IChartDataCell](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatacell/) موجود در ورک‌بوک نمودار استفاده می‌کند.
 
-برای یک نمودار دسته‌ای معمولی، کتاب کار پیش‌فرض از ردیف 0 برای نام‌های سری، ستون 0 برای نام‌های دسته و سلول‌های باقی‌مانده برای مقادیر سری استفاده می‌کند. اندیس‌های Worksheet، row و column که به متد [IChartDataWorkbook.getCell](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdataworkbook/#getCell-int-int-int-) پاس داده می‌شوند، صفر‑پایه هستند. این چیدمان زمانی مفید است که نموداری را با داده‌های پیش‌فرض ایجاد می‌کنید، اما فرض نکنید که هر نمودار موجود از آن استفاده می‌کند. برای یک ارائه بارگذاری‌شده، قبل از تغییر مقادیر کتاب کار، سلول‌های ارجاع‌داده‌شده توسط سری‌ها، دسته‌ها و نقاط داده را بررسی کنید.
+برای یک نمودار دسته‌ای معمول، ورک‌بوک پیش‌فرض از ردیف 0 برای نام‌های مجموعه، ستون 0 برای نام‌های دسته و سلول‌های باقی‌مانده برای مقادیر مجموعه استفاده می‌کند. شاخص‌های Worksheet، ردیف و ستون که به متد [IChartDataWorkbook.getCell](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdataworkbook/#getCell-int-int-int-) پاس داده می‌شوند، صفر‑پایه هستند. این طرح‌بندی زمانی مفید است که نموداری را با داده‌های پیش‌فرض ایجاد می‌کنید، اما فرض نکنید که هر نمودار موجود از آن استفاده می‌کند. برای یک ارائه بارگذاری‌شده، قبل از تغییر مقادیر ورک‌بوک، سلول‌های مرجع توسط مجموعه‌ها، دسته‌ها و نقاط داده را بررسی کنید.
 
-تنظیمات نمودار دارای سه حوزه متفاوت هستند:
+تنظیمات نمودار در سه سطح مختلف وجود دارند:
 
-- تنظیمات سطح سری، مانند [IChartSeries.getFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getFormat--)، ظاهر پیش‌فرض برای تمام نقاط یک سری را فراهم می‌کند.
-- تنظیمات نقطه‑داده، مانند [IChartDataPoint.getFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/#getFormat--)، ظاهر سری را برای یک نقطه بازنویسی می‌کند.
-- تنظیمات گروه بر روی مجموعه‌های سری سازگاری که به یک [IChartSeriesGroup](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseriesgroup/) تعلق دارند، اعمال می‌شود. برای تنظیم گزینه‌هایی مانند overlap یا gap width، از [IChartSeries.getParentSeriesGroup](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getParentSeriesGroup--) استفاده کنید.
+- تنظیمات در سطح مجموعه، مانند [IChartSeries.getFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getFormat--)، ظاهر پیش‌فرض تمام نقاط یک مجموعه را تعیین می‌کند.
+- تنظیمات نقطه‑داده، مانند [IChartDataPoint.getFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/#getFormat--)، ظاهر مجموعه را برای یک نقطه خاص بازنویسی می‌کند.
+- تنظیمات گروهی بر روی مجموعه‌های سازگاری که به همان [IChartSeriesGroup](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseriesgroup/) تعلق دارند اعمال می‌شود. برای تنظیم گزینه‌هایی مانند overlap یا gap width، گروه را از طریق [IChartSeries.getParentSeriesGroup](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getParentSeriesGroup--) دریافت کنید.
 
-وقتی هیچ پر کردن صریحی برای نقطه یا سری تنظیم نشده باشد، سبک و تم نمودار ظاهر خودکار را تعیین می‌کند. وقتی هم تنظیمات سری و هم نقطه موجود باشد، تنظیمات نقطه برای آن نقطه اولویت دارد.
+زمانی که هیچ پر کردن صریح برای نقطه یا مجموعه تنظیم نشده باشد، سبک و تم نمودار ظاهر خودکار را تعیین می‌کند. وقتی هر دو قالب‌بندی مجموعه و نقطه موجود باشد، قالب‌بندی نقطه بر نقطهٔ مورد نظر اولویت دارد.
 
 ![chart-series-powerpoint](chart-series-powerpoint.png)
 
-برای یک نمودار سیلندر خوشه‌ای، ببینید چگونه [تغییر نوع سری 3D یا شکل میله](/slides/fa/androidjava/3d-chart/#change-the-3d-series-type-and-bar-shape) بر سری اول تاثیر می‌گذارد.
+برای یک نمودار استوانه‌ای خوشه‌ای، مشاهده کنید که چگونه [changing the 3D series type or bar shape](/slides/fa/androidjava/3d-chart/#change-the-3d-series-type-and-bar-shape) بر اولین مجموعه تأثیر می‌گذارد.
 
-## **تنظیم مقادیر سری با literals عددی**
+## **تنظیم مقادیر مجموعه با استفاده از مقادیر عددی ثابت**
 
-از literals عددی هنگامی استفاده کنید که مقادیر سری از داده‌های برنامه یا محاسبات می‌آیند و نیازی به ارجاع به سلول‌های Worksheet ندارند. قبل از اختصاص مقدار برای هر نقطه، متد [setDataSourceTypeForValues](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapointcollection/#setDataSourceTypeForValues-int-) را با مقدار [DataSourceType.DoubleLiterals](https://reference.aspose.com/slides/androidjava/com.aspose.slides/datasourcetype/#DoubleLiterals) صدا بزنید و سپس نتیجهٔ [getValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/#getValue--) هر نقطه را از طریق [setAsLiteralDouble](https://reference.aspose.com/slides/androidjava/com.aspose.slides/idoublechartvalue/#setAsLiteralDouble-double-) تنظیم کنید.
+زمانی که مقادیر مجموعه از داده‌های برنامه یا محاسبات می‌آیند و نیازی به ارجاع به سلول‌های Worksheet ندارند، از مقادیر عددی ثابت استفاده کنید. قبل از اختصاص مقدار هر نقطه، متد [setDataSourceTypeForValues](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapointcollection/#setDataSourceTypeForValues-int-) را با مقدار `[DataSourceType.DoubleLiterals](https://reference.aspose.com/slides/androidjava/com.aspose.slides/datasourcetype/#DoubleLiterals)` فراخوانی کنید و سپس نتیجهٔ متد `[getValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/#getValue--)` هر نقطه را از طریق `[setAsLiteralDouble](https://reference.aspose.com/slides/androidjava/com.aspose.slides/idoublechartvalue/#setAsLiteralDouble-double-)` تنظیم کنید.
 
-تنظیم مجموعه نوع منبع تمام مقادیر نقاط در آن سری را کنترل می‌کند. متد [getDataSourceType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibasechartvalue/#getDataSourceType--) برای هر مقدار نقطه نوع انتخابی را گزارش می‌دهد؛ آن را از طریق تنظیمات مجموعه تغییر دهید. برای دسترسی به سلول ارجاع‌شده با `Worksheet`، از [getAsCell](https://reference.aspose.com/slides/androidjava/com.aspose.slides/isinglecellchartvalue/#getAsCell--) استفاده کنید. برای `DoubleLiterals`، از [getAsLiteralDouble](https://reference.aspose.com/slides/androidjava/com.aspose.slides/idoublechartvalue/#getAsLiteralDouble--) یا `setAsLiteralDouble` برای خواندن یا نوشتن مستقیم عدد استفاده کنید.
+تنظیم مجموعه، نوع منبع تمام مقادیر نقطه‌ها در آن مجموعه را کنترل می‌کند. هر نقطهٔ مقدار با متد `[getDataSourceType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibasechartvalue/#getDataSourceType--)` نوع انتخابی خود را گزارش می‌دهد؛ برای تغییر آن از تنظیم مجموعه استفاده کنید. با `Worksheet`، از `[getAsCell](https://reference.aspose.com/slides/androidjava/com.aspose.slides/isinglecellchartvalue/#getAsCell--)` برای دسترسی به سلول مرجع استفاده کنید. با `DoubleLiterals`، از `[getAsLiteralDouble](https://reference.aspose.com/slides/androidjava/com.aspose.slides/idoublechartvalue/#getAsLiteralDouble--)` یا `setAsLiteralDouble` برای خواندن یا نوشتن مستقیم عدد استفاده کنید.
 
-مثال زیر یک نمودار ستونی با سری‌ها و دسته‌های پیش‌فرض ایجاد می‌کند، سپس مقادیر محاسبه‌شده ۱۰، ۲۰ و به‌این‌سابقه را به نقاط موجود اولین سری اختصاص می‌دهد. سپس ارائه را ذخیره، باز می‌کند و مقادیر ذخیره‌شده را چاپ می‌کند.
+مثال زیر یک نمودار ستون با مجموعه‌ها و دسته‌های پیش‌فرض ایجاد می‌کند، سپس مقادیر محاسبه‌شدهٔ 10، 20 و به این ترتیب را به نقاط موجود اولین مجموعه اختصاص می‌دهد. سپس ارائه را ذخیره، باز می‌کند و مقادیر ذخیره‌شده را چاپ می‌کند.
 
 ```java
 import com.aspose.slides.*;
@@ -78,15 +78,15 @@ try {
 }
 ```
 
-نوع منبع مقدار نقطه مستقلاً از [IChartData.getDataSourceType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdata/#getDataSourceType--) است که پیکربندی کتاب کار داخلی یا خارجی نمودار را شناسایی می‌کند. استفاده از literals عددی به‌تنهایی کتاب کار توکار را حذف نمی‌کند. در این مثال، کتاب کار برای برچسب‌های دسته، نام‌های سری و سری‌های دیگر در دسترس می‌ماند. برای مدیریت کتاب کار به [Chart Workbook](/slides/fa/androidjava/chart-workbook/) مراجعه کنید.
+نوع منبع مقدار نقطه جدا از `[IChartData.getDataSourceType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdata/#getDataSourceType--)` است که پیکربندی داخلی یا خارجی ورک‌بوک نمودار را شناسایی می‌کند. استفاده از مقادیر عددی ثابت به تنهایی ورک‌بوک جاسازی‌شده را حذف نمی‌کند. در این مثال، ورک‌بوک برای برچسب‌های دسته، نام‌های مجموعه و سایر مجموعه‌ها در دسترس می‌ماند. برای مدیریت ورک‌بوک، به صفحهٔ [Chart Workbook](/slides/fa/androidjava/chart-workbook/) مراجعه کنید.
 
-برای نمودارهای پراکنده و حبابی، از [setDataSourceTypeForXValues](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapointcollection/#setDataSourceTypeForXValues-int-) و [setDataSourceTypeForYValues](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapointcollection/#setDataSourceTypeForYValues-int-) برای انتخاب منابع [getXValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/#getXValue--) و [getYValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/#getYValue--) استفاده کنید. نمودارهای حبابی همچنین از [setDataSourceTypeForBubbleSizes](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapointcollection/#setDataSourceTypeForBubbleSizes-int-) برای [getBubbleSize](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/#getBubbleSize--) بهره می‌برند. هر منبع مربوطه را پیش از اختصاص اعداد با متد `setAsLiteralDouble` به `DoubleLiterals` تنظیم کنید.
+برای نمودارهای پراکندگی و حبابی، برای انتخاب منابع `[getXValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/#getXValue--)` و `[getYValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/#getYValue--)` به ترتیب از متدهای `[setDataSourceTypeForXValues](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapointcollection/#setDataSourceTypeForXValues-int-)` و `[setDataSourceTypeForYValues](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapointcollection/#setDataSourceTypeForYValues-int-)` استفاده کنید. برای نمودارهای حبابی نیز از `[setDataSourceTypeForBubbleSizes](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapointcollection/#setDataSourceTypeForBubbleSizes-int-)` برای `[getBubbleSize](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/#getBubbleSize--)` استفاده می‌شود. هر منبع قابل اعمال را به `DoubleLiterals` تنظیم کنید و سپس اعداد را از طریق متد `setAsLiteralDouble` مقداردهی کنید.
 
-## **تنظیم overlap سری نمودار**
+## **تنظیم Overlap مجموعهٔ نمودار**
 
-[IChartSeries.getOverlap](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getOverlap--) گزارش می‌دهد که نوارها یا ستون‌ها در یک نمودار ۲‑بعدی تا چه حد هم‌پوشانی دارند، در بازهٔ ‑۱۰۰ تا ۱۰۰ درصد. این مقدار تنها یک تصویر فقط‑خواندنی از تنظیمات گروه سری والد است. برای به‌روزرسانی همه سری‌های سازگار در آن گروه، از [IChartSeriesGroup.setOverlap](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseriesgroup/#setOverlap-byte-) استفاده کنید. این گزینه برای نوع نمودارهایی که نوارها یا ستون‌های گروهی را نشان می‌دهند اعمال می‌شود و بر گروه‌های سری نامرتبط در یک نمودار ترکیبی تأثیری ندارد.
+متد `[IChartSeries.getOverlap](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getOverlap--)` میزان هم‌پوشانی نوارها یا ستون‌ها را در یک نمودار دو‑بعدی از ‎‑100 تا 100 درصد گزارش می‌دهد. این مقدار یک نمای فقط‑خواندنی از تنظیمات گروه والد است. برای به‌روزرسانی همهٔ مجموعه‌های سازگار در آن گروه، از `[IChartSeriesGroup.setOverlap](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseriesgroup/#setOverlap-byte-)` استفاده کنید. این گزینه فقط برای انواع نمودارهایی که نوارهای گروهی یا ستون‌های گروهی نمایش می‌دهند اعمال می‌شود و بر گروه‌های مجموعهٔ غیرمرتبط در یک ترکیب نمودار تأثیری ندارد.
 
-مثال زیر overlap گروهی که شامل اولین سری است را تنظیم می‌کند:
+مثال زیر overlap گروهی را که اولین مجموعه را شامل می‌شود تنظیم می‌کند:
 
 ```java
 import com.aspose.slides.*;
@@ -99,7 +99,7 @@ Presentation presentation = new Presentation();
 try {
     ISlide slide = presentation.getSlides().get_Item(firstSlideIndex);
 
-    // نمودار جدید شامل سری‌های نمونه، دسته‌ها و مقادیر است.
+    // نمودار جدید شامل مجموعه‌های نمونه، دسته‌ها و مقادیر است.
     IChart chart = slide.getShapes().addChart(ChartType.ClusteredColumn, 20, 20, 500, 200);
 
     IChartSeries series = chart.getChartData().getSeries().get_Item(firstSeriesIndex);
@@ -115,11 +115,11 @@ try {
 
 ![The series overlap](series_overlap.png)
 
-## **تغییر رنگ پر کردن سری**
+## **تغییر رنگ پرکنش مجموعه**
 
-از [IChartSeries.getFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getFormat--) برای تنظیم پر کردن پیش‌فرض کل یک سری استفاده کنید. اگر یک نقطه قبلاً پر کردن صریح داشته باشد، تنظیمات [IChartDataPoint.getFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/#getFormat--) آن، پر کردن سری را برای آن نقطه بازنویسی می‌کند.
+از `[IChartSeries.getFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getFormat--)` برای تنظیم پرکنش پیش‌فرض کل یک مجموعه استفاده کنید. اگر یک نقطه پیشاپیش پرکنش صریح داشته باشد، تنظیمات `[IChartDataPoint.getFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/#getFormat--)` آن نقطه را بازنویسی می‌کند.
 
-مثال زیر پر کردن صلب آبی را به اولین سری اعمال می‌کند:
+مثال زیر یک پرکنش آبی یکدسته برای اولین مجموعه اعمال می‌کند:
 
 ```java
 import com.aspose.slides.*;
@@ -148,9 +148,9 @@ try {
 
 ![The color of the series](series_color.png)
 
-## **تغییر نام سری**
+## **تغییر نام مجموعه**
 
-نام سری در کتاب کار دادهٔ نمودار ذخیره می‌شود و معمولاً در legend نمایش داده می‌شود. در کتاب کار پیش‌فرض ایجاد شده برای یک نمودار ستونی خوشه‌ای، سلول B1 در ردیف 0، ستون 1 قرار دارد و نام اولین سری را داراست. ثابت‌های نام‌گذاری در مثال زیر این ساختار را به‌صورت صریح نشان می‌دهند:
+نام مجموعه در ورک‌بوک دادهٔ نمودار ذخیره می‌شود و معمولاً در legend نمایش داده می‌شود. در ورک‌بوک پیش‌فرض ایجاد‑شده برای یک نمودار ستون خوشه‌ای، سلول B1 در ردیف 0، ستون 1 قرار دارد و نام اولین مجموعه را شامل می‌شود. ثابت‌های نام‌گذاری شده در مثال زیر این ساختار را صریح می‌کند:
 
 ```java
 import com.aspose.slides.*;
@@ -176,7 +176,7 @@ try {
 }
 ```
 
-همچنین می‌توانید سلولی که توسط [IChartSeries.getName](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getName--) ارجاع شده است، به‌روزرسانی کنید. این روش از فرض ردیف و ستون خاصی در یک نمودار موجود جلوگیری می‌کند:
+همچنین می‌توانید سلولی را که توسط `[IChartSeries.getName](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getName--)` ارجاع داده شده است، به‌روزرسانی کنید. این روش از فرض کردن ردیف و ستون خاصی در یک نمودار موجود جلوگیری می‌کند:
 
 ```java
 import com.aspose.slides.*;
@@ -205,13 +205,13 @@ try {
 
 ![The series name](series_name.png)
 
-### **ایجاد سری با نامی از چند سلول**
+### **ایجاد یک مجموعه با نام از چندین سلول**
 
-نام ترکیبی سری زمانی مفید است که نام محصول و دورهٔ گزارش در سلول‌های جداگانه کتاب کار ذخیره شده باشند. به عنوان مثال می‌توانید `Product A` در B1 و `2026` در C1 را به یک نام سری ترکیب کنید در حالی که هر دو بخش به سلول‌های منبع خود مرتبط می‌مانند.
+یک نام مجموعه ترکیبی زمانی مفید است که نام محصول و دورهٔ گزارش در سلول‌های جداگانهٔ ورک‌بوک ذخیره شوند. برای مثال می‌توانید `Product A` در B1 و `2026` در C1 را به یک نام مجموعه ترکیبی ترکیب کنید در حالی که هر دو بخش به سلول‌های منبع خود مرتبط باقی می‌مانند.
 
-از [IChartDataWorkbook.getCellCollection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdataworkbook/#getCellCollection-java.lang.String-boolean-) برای دریافت محدودهٔ نام استفاده کنید، سپس آن مجموعه را به متد [IChartSeriesCollection.add](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseriescollection/#add-com.aspose.slides.IChartCellCollection-int-) پاس دهید. آرگومان `skipHiddenCells` تعیین می‌کند که سلول‌های مخفی گنجانده شوند یا نه: `true` آن‌ها را مستثنی می‌کند، در حالی که `false` شامل می‌کند. این مثال از `false` برای گنجاندن تمام سلول‌های محدودهٔ نام استفاده می‌کند.
+از `[IChartDataWorkbook.getCellCollection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdataworkbook/#getCellCollection-java.lang.String-boolean-)` برای دریافت بازهٔ نام استفاده کنید، سپس آن مجموعه را به `[IChartSeriesCollection.add](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseriescollection/#add-com.aspose.slides.IChartCellCollection-int-)` پاس دهید. پارامتر `skipHiddenCells` تعیین می‌کند سلول‌های پنهان گنجانده شوند یا نه: `true` آنها را حذف می‌کند، `false` شامل می‌کند. این مثال از `false` برای شامل کردن تمام سلول‌های بازهٔ نام استفاده می‌کند.
 
-مثال زیر یک ارائه با یک سری و دو نقطه داده ایجاد می‌کند. سلول‌های B1:C1 فقط نام سری را فراهم می‌کنند؛ A2:A3 برچسب‌های دسته را، و B2:B3 مقادیر عددی را فراهم می‌کنند.
+مثال زیر یک ارائه با یک مجموعه و دو نقطه داده ایجاد می‌کند. سلول‌های B1:C1 فقط نام مجموعه را تامین می‌کنند؛ A2:A3 برچسب‌های دسته و B2:B3 مقادیر عددی را تامین می‌کنند.
 
 ```java
 import com.aspose.slides.*;
@@ -229,13 +229,13 @@ try {
     IChartDataWorkbook workbook = chart.getChartData().getChartDataWorkbook();
     workbook.clear(0);
 
-    // این دو سلول نام سری را تأمین می‌کنند.
+    // این دو سلول نام مجموعه را تامین می‌کنند.
     workbook.getCell(0, 0, 1, "Product A");
     workbook.getCell(0, 0, 2, "2026");
     IChartCellCollection nameCells = workbook.getCellCollection("Sheet1!$B$1:$C$1", false);
     IChartSeries series = chart.getChartData().getSeries().add(nameCells, ChartType.ClusteredColumn);
 
-    // سلول‌های جداگانه دسته‌ها و نقاط داده عددی را تأمین می‌کنند.
+    // سلول‌های جداگانه دسته‌ها و نقاط داده عددی را تامین می‌کنند.
     IChartDataCell northCategory = workbook.getCell(0, 1, 0, "North");
     IChartDataCell southCategory = workbook.getCell(0, 2, 0, "South");
     chart.getChartData().getCategories().add(northCategory);
@@ -251,15 +251,45 @@ try {
 }
 ```
 
-نام سری حاصل `Product A 2026` است که بین دو مقدار سلولی یک فاصله دارد. legend این را به عنوان یک مورد برای هر دو ستون نشان می‌دهد. تصویر زیر نتیجه را نشان می‌دهد:
+نام مجموعهٔ حاصل `Product A 2026` است، با یک فاصله بین دو مقدار سلولی. legend این را به‌عنوان یک ورودی برای هر دو ستون نشان می‌دهد. تصویر زیر نتیجه را نشان می‌دهد:
 
 ![Column chart with North and South values and the composite series name Product A 2026 in the legend](composite_series_name.png)
 
-## **دریافت رنگ پر خودکار سری**
+### **دریافت سلول‌های منبع نام‌های مجموعه**
 
-[IChartSeries.getAutomaticSeriesColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getAutomaticSeriesColor--) مقدار رنگ ARGB اندروید محاسبه‌شده از اندیس سری و سبک نمودار را برمی‌گرداند. این رنگ زمانی استفاده می‌شود که پر کردن سری صریحاً تعریف نشده باشد. فراخوانی این متد رنگ محاسبه‌شده را می‌خواند؛ رنگ جدیدی را اختصاص نمی‌دهد.
+برای کشف منبع نام یک مجموعه، `[IChartSeries.getName](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getName--)` را بخوانید و `[getDataSourceType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibasechartvalue/#getDataSourceType--)` آن را بررسی کنید. برای `Worksheet`، متد `[getCellsAddressInWorkbook](https://reference.aspose.com/slides/androidjava/com.aspose.slides/istringchartvalue/#getCellsAddressInWorkbook--)` آدرس سلول‌هایی را که نام را تامین می‌کنند باز می‌گرداند. این آدرس مقادیر عددی مجموعه را شامل نمی‌شود و نمای کلی دادهٔ نمودار را توصیف نمی‌کند.
 
-مثال زیر مقدار عددی رنگ خودکار هر سری پیش‌فرض را چاپ می‌کند:
+برای سایر انواع منبع، این متد یک رشتهٔ خالی بر می‌گرداند. حتی بدون آدرس Worksheet نیز می‌تواند یک مجموعه نام داشته باشد، مثلاً به‌صورت یک رشتهٔ ثابت.
+
+مثال زیر فرض می‌کند که اولین شکل در اولین اسلاید `sample.pptx` یک نمودار است. برخی نام‌های مجموعه از سلول‌های Worksheet می‌آیند و یکی رشتهٔ ثابت است. این مثال هر نام، نوع منبع آن و آدرس Worksheet (در صورت وجود) را چاپ می‌کند.
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation("sample.pptx");
+try {
+    IChart chart = (IChart) presentation.getSlides().get_Item(0).getShapes().get_Item(0);
+
+    for (IChartSeries series : chart.getChartData().getSeries()) {
+        IStringChartValue name = series.getName();
+        String address = name.getCellsAddressInWorkbook();
+        int sourceType = name.getDataSourceType();
+        String source = sourceType == DataSourceType.Worksheet ? "Worksheet" : "StringLiterals";
+
+        System.out.println("Series name: " + name);
+        System.out.println("Data source: " + source);
+        System.out.println(address == null || address.isEmpty() ? "No worksheet address is available for this source type." : "Worksheet address: " + address);
+    }
+} finally {
+    presentation.dispose();
+}
+```
+
+## **دریافت رنگ خودکار پرکنش مجموعه**
+
+متد `[IChartSeries.getAutomaticSeriesColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getAutomaticSeriesColor--)` رنگ محاسبه‌شده بر پایهٔ اندیس مجموعه و سبک نمودار را به‌صورت یک عدد صحیح Android ARGB برمی‌گرداند. این رنگ وقتی استفاده می‌شود که پرکنش مجموعه به‌صورت صریح تعریف نشده باشد. فراخوانی این متد فقط مقدار رنگ محاسبه‌شده را می‌خواند؛ پرکنش جدیدی اعمال نمی‌کند.
+
+مثال زیر عدد رنگ خودکار هر مجموعه پیش‌فرض را چاپ می‌کند:
 
 ```java
 import com.aspose.slides.*;
@@ -285,11 +315,11 @@ try {
 
 مقادیر عددی دقیق بسته به سبک و تم نمودار متفاوت است.
 
-## **تنظیم رنگ پر معکوس برای یک سری نمودار**
+## **تنظیم رنگ پرکنش معکوس برای یک مجموعهٔ نمودار**
 
-برای سری‌های بار، ستون و حباب، می‌توانید با [IChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#setInvertIfNegative-boolean-) مقادیر منفی را با پر کردن متفاوت نشان دهید. پر کردن معمولی سری را به حالت صلب تنظیم کنید، معکوس‌سازی را فعال کنید و رنگ مقدار منفی را از طریق [IChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getInvertedSolidFillColor--) اختصاص دهید. اعداد منفی در کتاب کار بدون تغییر می‌مانند؛ فقط رنگ نمایش آن‌ها تغییر می‌کند.
+برای مجموعه‌های نوار، ستون و حباب، متد `[IChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#setInvertIfNegative-boolean-)` می‌تواند مقادیر منفی را با پرکنشی متفاوت نمایش دهد. پرکنش معمولی مجموعه را به‌صورت جامد تنظیم کنید، معکوس‌سازی را فعال کنید و رنگ مقدار منفی را از طریق `[IChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getInvertedSolidFillColor--)` اختصاص دهید. اعداد منفی در ورک‌بوک بدون تغییر می‌مانند؛ فقط رنگ نمایش آن‌ها تغییر می‌کند.
 
-مثال زیر داده‌های پیش‌فرض نمودار را با یک سری جایگزین می‌کند. ردیف 0 Worksheet نام سری را دارد، ستون 0 نام‌های دسته و ستون 1 مقادیر را در بر دارد:
+مثال زیر دادهٔ پیش‌فرض نمودار را با یک مجموعه جایگزین می‌کند. ردیف 0 ورک‌بوک نام مجموعه را دارد، ستون 0 نام‌های دسته و ستون 1 مقادیر را دارد:
 
 ```java
 import com.aspose.slides.*;
@@ -348,7 +378,7 @@ try {
 
 ![The inverted solid fill color](inverted_solid_fill_color.png)
 
-می‌توانید برای یک نقطهٔ خاص معکوس‌سازی را از طریق [IChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/#setInvertIfNegative-boolean-) فعال کنید. در مثال زیر معکوس‌سازی برای سری غیرفعال و فقط برای نقطهٔ انتخاب‌شده فعال می‌شود. همچنین به نقطه مقدار منفی اختصاص می‌دهیم تا اثر قابل مشاهده باشد:
+می‌توانید برای یک نقطه تنها از `[IChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/#setInvertIfNegative-boolean-)` استفاده کنید. در مثال زیر، معکوس‌سازی برای مجموعه غیرفعال و فقط برای نقطهٔ انتخابی فعال می‌شود؛ همچنین به نقطه یک مقدار منفی اختصاص داده می‌شود تا اثر قابل مشاهده باشد:
 
 ```java
 import com.aspose.slides.*;
@@ -382,11 +412,11 @@ try {
 }
 ```
 
-## **پاک‌سازی مقدار نقطه دادهٔ خاص**
+## **پاک‌سازی مقدار یک نقطهٔ داده خاص**
 
-برای خالی کردن یک نقطه بدون حذف سایر نقاط، سلول کتاب کار مربوطه را به `null` تنظیم کنید. برای یک نمودار ستونی، مقدار رسم‌شده از طریق [IChartDataPoint.getValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/#getValue--) در دسترس است. نقطه داده همچنان در موقعیت دستهٔ خود باقی می‌ماند، اما نمودار مقدار آن را بر اساس تنظیمات خالی‑مقدار نمودار به‌صورت خالی در نظر می‌گیرد.
+برای خالی کردن یک نقطه بدون حذف سایر نقاط، سلول پشتیبان آن را به `null` تنظیم کنید. برای یک نمودار ستون، مقدار ترسیم‌شده از طریق `[IChartDataPoint.getValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/#getValue--)` قابل دسترسی است. نقطه در همان موقعیت دسته باقی می‌ماند، اما نمودار مقدار را به‌عنوان خالی طبق تنظیمات خالی‑مقدار نمودار درنظر می‌گیرد.
 
-مثال زیر تنها نقطه دوم سری اول را پاک می‌کند:
+مثال زیر فقط نقطه دوم در اولین مجموعه را پاک می‌کند:
 
 ```java
 import com.aspose.slides.*;
@@ -411,17 +441,17 @@ try {
 }
 ```
 
-نمودارهای پراکنده از سلول‌های X و Y جداگانه استفاده می‌کنند و نمودارهای حبابی نیز سلول اندازه دارند. فقط سلولی را که نمایانگر مقداری است که می‌خواهید حذف کنید پاک کنید. هنگام تمایل به حفظ سایر نقاط، از فراخوانی [IChartDataPointCollection.clear](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapointcollection/#clear--) خودداری کنید، زیرا این متد تمام نقاط مجموعه را حذف می‌کند.
+نمودارهای پراکندگی از سلول‌های جداگانهٔ X و Y استفاده می‌کنند و نمودارهای حبابی نیز یک سلول اندازه دارند. فقط سلولی را که نمایانگر مقداری است که می‌خواهید حذف کنید، پاک کنید. برای حذف همهٔ نقاط از مجموعه، متد `[IChartDataPointCollection.clear](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapointcollection/#clear--)` را فراخوانی کنید؛ برای نگه داشتن سایر نقاط از این متد استفاده نکنید.
 
 ## **کنترل نمایش سلول‌های خالی**
 
-سلول‌های مخفی که حاوی مقادیر هستند موردی جدا از سلول‌های خالی هستند. برای گنجاندن یا حذف داده‌ها از ردیف‌ها و ستون‌های مخفی Worksheet، به [Include Data from Hidden Rows and Columns](/slides/fa/androidjava/chart-workbook/#include-data-from-hidden-rows-and-columns) مراجعه کنید.
+سلول‌های پنهانی که مقدار دارند موردی متفاوت از سلول‌های خالی هستند. برای گنجاندن یا حذف داده‌ها از ردیف‌ها و ستون‌های پنهان Worksheet، به صفحهٔ [Include Data from Hidden Rows and Columns](/slides/fa/androidjava/chart-workbook/#include-data-from-hidden-rows-and-columns) مراجعه کنید.
 
-یک سلول خالی کتاب کار نمایانگر دادهٔ گمشده است؛ سلولی که `0` دارد نمایانگر یک مقدار عددی شناخته‌شده است. برای خالی کردن سلول، متد [IChartDataCell.setValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatacell/#setValue-java.lang.Object-) را با `null` فراخوانی کنید. صفر عددی به‌عنوان صفر باقی می‌ماند، صرف‌نظر از تنظیمات سلول خالی.
+یک سلول خالی در ورک‌بوک نشان‌دهندهٔ دادهٔ گمشده است؛ سلولی که مقدار `0` دارد نشان‌دهندهٔ یک مقدار عددی شناخته‌شده است. برای خالی کردن یک سلول، متد `[IChartDataCell.setValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatacell/#setValue-java.lang.Object-)` را با `null` صدا بزنید. صفر عددی صرفاً صفر می‌ماند بدون توجه به تنظیم خالی‑سلول.
 
-از [IChart.setDisplayBlanksAs](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichart/#setDisplayBlanksAs-int-) برای انتخاب نحوه نمایش سلول‌های خالی استفاده کنید. این تنظیم برای کل نمودار اعمال می‌شود و نحوهٔ رسم خالی‌ها را تغییر می‌دهد، بدون این‌که سلول خالی کتاب کار را با صفر یا مقدار درون‌خطی پر کند.
+از `[IChart.setDisplayBlanksAs](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichart/#setDisplayBlanksAs-int-)` برای انتخاب نحوهٔ نمایش سلول‌های خالی در کل نمودار استفاده کنید. این تنظیم نحوهٔ ترسیم خالی‌ها را تغییر می‌دهد، بدون اینکه سلول خالی را با صفر یا مقدار درونی‌سازی‌شده پر کند.
 
-مثال زیر یک نمودار خطی با یک سری ایجاد می‌کند، مقدار روز ۳ را پاک می‌کند و همان نمودار را با هر حالت ذخیره می‌کند. نیازی به فایل ورودی نیست. [IChartDataWorkbook](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdataworkbook/) از Worksheet 0، ستون 0 برای برچسب‌های دسته و ستون 1 برای مقادیر استفاده می‌کند؛ ردیف 0 نام سری را در خود دارد. دادهٔ نهایی `10, 20, empty, 30, 40` است.
+مثال زیر یک نمودار خطی با یک مجموعه ایجاد می‌کند، مقدار روز ۳ را خالی می‌کند و همان نمودار را با هر حالت ذخیره می‌کند. نیازی به فایل ورودی نیست. `[IChartDataWorkbook](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdataworkbook/)` از Worksheet 0، ستون 0 برای برچسب‌های دسته و ستون 1 برای مقادیر استفاده می‌کند؛ ردیف 0 نام مجموعه را دارد. دادهٔ نهایی `10, 20, empty, 30, 40` است.
 
 ```java
 import com.aspose.slides.*;
@@ -448,7 +478,7 @@ try {
         series.getDataPoints().addDataPointForLineSeries(valueCell);
     }
 
-    // روز ۳ را واقعاً خالی بگذارید در حالی که دسته و نقطه دادهٔ آن را حفظ می‌کنید.
+    // روز ۳ را به‌صورت واقعی خالی بگذارید، در حالی که دسته و نقطه‌دادهٔ آن را حفظ می‌کنید.
     workbook.getCell(0, 3, 1).setValue(null);
 
     int[] modes = { DisplayBlanksAsType.Gap, DisplayBlanksAsType.Zero, DisplayBlanksAsType.Span };
@@ -462,19 +492,19 @@ try {
 }
 ```
 
-هر فایل خروجی حالت تنظیم‌شده پیش از ذخیره‌سازی را نشان می‌دهد: `empty_cells_Gap.pptx`، `empty_cells_Zero.pptx` و `empty_cells_Span.pptx`. برای ذخیرهٔ تنها یک نسخه، حالت دلخواه را تنظیم و یک‌بار ارائه را ذخیره کنید.
+هر فایل خروجی حالت اختصاص‑دهنده پیش از ذخیره‌سازی را نشان می‌دهد: `empty_cells_Gap.pptx`، `empty_cells_Zero.pptx` و `empty_cells_Span.pptx`. برای ذخیرهٔ یک نسخه کافی است حالت مطلوب را تنظیم کرده و یکبار ارائه را ذخیره کنید به‌جای تکرار بر روی همهٔ حالت‌ها.
 
-مقایسهٔ زیر همان داده‌ها را در هر سه فایل نشان می‌دهد. روز ۳ در کتاب کار در هر حالت خالی است:
+مقایسهٔ زیر همان داده را در هر سه فایل نشان می‌دهد. روز ۳ در همهٔ موارد در ورک‌بوک خالی است:
 
 ![Line charts with identical data: Gap breaks the line at Day 3, Zero drops the line to zero, and Span connects Day 2 to Day 4.](display_blanks_as.png)
 
-اثر قابل مشاهده بسته به نوع نمودار متفاوت است. یک نمودار خطی سه حالت را به‌راحتی مقایسه می‌کند. نمودارهای بار و ستون خطی برای متصل کردن بین دستهٔ گمشده ندارند، بنابراین `Span` نمی‌تواند بخش متصل‌شده را تولید کند؛ یک ستون گمشده و یک ستون صفر‑ارتفاع می‌توانند شبیه هم به‌نظر برسند. به‌طور مشابه، یک نمودار پراکندهٔ فقط با نشانگرها خطی برای اتصال ندارد. انتظار نتایج سه‌گانهٔ متمایز برای هر نوع نمودار را نداشته باشید؛ خروجی را برای نوع استفاده‌شده بررسی کنید.
+اثر قابل مشاهده بسته به نوع نمودار متفاوت است. یک نمودار خطی سه حالت را به‌راحتی مقایسه می‌کند. نمودارهای نوار و ستون خطی برای اتصال بین دسته‌های گمشده ندارند، بنابراین `Span` نمی‌تواند قطعهٔ اتصال نشان‌داده‌شده را تولید کند؛ یک ستون گمشده و یک ستون صفر‑ارتفاع ممکن است مشابه به‌نظر برسند. به‌طور مشابه، یک نمودار پراکندگی فقط با نشانگرها خط اتصال ندارد. انتظار نتایج متمایز برای هر نوع نمودار را نداشته باشید؛ خروجی را برای نوع مورد استفاده‌تان بررسی کنید.
 
-## **تنظیم عرض فاصلهٔ سری**
+## **تنظیم عرض فاصلهٔ مجموعه**
 
-عرض فاصله (gap width) فضای بین خوشه‌های میله یا ستون مجاور است که به‌صورت درصدی از عرض میله یا ستون بیان می‌شود. مانند overlap، این تنظیم متعلق به گروه سری والد است نه به یک سری منفرد. یک بار متد [IChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseriesgroup/#setGapWidth-int-) را برای گروه صدا بزنید. مقدار بزرگتر فضای بیشتری بین خوشه‌ها ایجاد می‌کند؛ مقدار کوچک‌تر آن‌ها را متراکم‌تر می‌سازد.
+عرض فاصله (Gap width) فضایی است بین خوشه‌های نوار یا ستون مجاور، به‌صورت درصدی از عرض نوار یا ستون. مشابه overlap، این تنظیم به گروه والد مجموعه تعلق دارد نه به یک مجموعهٔ واحد. برای گروه یکبار متد `[IChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseriesgroup/#setGapWidth-int-)` را فراخوانی کنید. مقدار بزرگتر فضا بین خوشه‌ها را افزایش می‌دهد، مقدار کوچکتر آن‌ها را متراکم می‌کند.
 
-مثال زیر عرض فاصله را تغییر داده و تنها ارائهٔ نهایی را ذخیره می‌کند:
+مثال زیر عرض فاصله را تغییر می‌دهد و فقط ارائهٔ نهایی را ذخیره می‌کند:
 
 ```java
 import com.aspose.slides.*;
@@ -502,13 +532,13 @@ try {
 
 ![The gap width](gap_width.png)
 
-## **نمایش یا مخفی‌سازی خطوط سری**
+## **نمایش یا مخفی‌سازی خطوط مجموعه**
 
-خطوط سری بخش‌های مرتبط یک نمودار را به‌صورت بصری به هم وصل می‌کند. برای نمایش یا مخفی‌سازی آن‌ها در نمودارهای پشته‌ای بار و OfPie پشتیبانی‌شده، از [IChartSeriesGroup.setSeriesLines](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseriesgroup/#setSeriesLines-boolean-) استفاده کنید. در نمودارهای پشته‌ای دو‑بعدی بار و ستون، این خطوط مرزهای پشتهٔ متناظر را در میان دسته‌ها متصل می‌کنند. در نمودارهای Pie of Pie و Bar of Pie، این خطوط نمودار اصلی را به نمودار ثانویه وصل می‌کنند. این تنظیم یک اتصال عمومی برای سایر انواع نمودار نیست.
+خطوط مجموعه به‌صورت بصری بخش‌های مرتبط یک نمودار را به‌هم متصل می‌کنند. برای نمایش یا مخفی‌سازی آن‌ها در نمودارهای stacked bar و OfPie پشتیبانی‑شده از `[IChartSeriesGroup.setSeriesLines](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseriesgroup/#setSeriesLines-boolean-)` استفاده کنید. در نمودارهای stacked bar و column دو‑بعدی، این خطوط مرزهای استک متناظر را در میان دسته‌ها به‑هم متصل می‌کنند. در نمودارهای Pie of Pie و Bar of Pie، خطوط، طرح اصلی را به طرح ثانویه متصل می‌کنند. این تنظیم یک اتصال عمومی برای سایر انواع نمودارها نیست.
 
-گروه را از طریق [IChartSeries.getParentSeriesGroup](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getParentSeriesGroup--) دسترسی پیدا کنید. این تنظیم برای هر سری در آن گروه اعمال می‌شود. [IChartSeries.hasSeriesLines](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#hasSeriesLines--) فقط‑خواندنی است و تنظیمات گروه والد را منعکس می‌کند؛ برای به‌روزرسانی از متد setter گروه استفاده کنید.
+گروه را از طریق `[IChartSeries.getParentSeriesGroup](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getParentSeriesGroup--)` به‑دست آورید. این تنظیم برای هر مجموعهٔ داخل آن گروه اعمال می‌شود. متد `[IChartSeries.hasSeriesLines](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#hasSeriesLines--)` فقط‑خواندنی است و تنظیمات گروه والد را نشان می‌دهد؛ برای به‌روزرسانی، setter گروه را فراخوانی کنید.
 
-مثال زیر یک نمودار [PieOfPie](https://reference.aspose.com/slides/androidjava/com.aspose.slides/charttype/#PieOfPie) با داده‌های پیش‌فرض ایجاد می‌کند. همان نمودار را ابتدا با خطوط سری فعال و سپس غیرفعال ذخیره می‌کند تا دو ارائه برای مقایسه تولید شود.
+مثال زیر یک نمودار [PieOfPie](https://reference.aspose.com/slides/androidjava/com.aspose.slides/charttype/#PieOfPie) با داده‌های پیش‌فرض ایجاد می‌کند. سپس همان نمودار را یک‌بار با خطوط مجموعه فعال و یک‌بار غیرفعال ذخیره می‌کند تا دو ارائه برای مقایسه داشته باشید.
 
 ```java
 import com.aspose.slides.*;
@@ -531,51 +561,51 @@ try {
 }
 ```
 
-| خطوط سری فعال | خطوط سری غیرفعال |
+| خطوط مجموعه فعال | خطوط مجموعه غیرفعال |
 | --- | --- |
 | ![Pie of Pie chart with series lines enabled](series_lines_enabled.png) | ![Pie of Pie chart with series lines disabled](series_lines_disabled.png) |
-| دو خط اصلی پای را به پای ثانویه متصل می‌کنند. | هر دو پای قابل مشاهده‌اند، اما خطوط اتصال مخفی هستند. |
+| دو خط اصلی را به‌هم متصل می‌کنند. | هر دو پای چارت دیده می‌شوند، اما خطوط متصل‌کننده مخفی هستند. |
 
-خطوط سری با خطوط راهنمای برچسب داده، که برچسب‌ها را به نقاط داده متصل می‌کند؛ خطوط شبکه، که بازه‌های محورهای نمودار را نشان می‌دهند؛ و خطوط در یک نمودار خطی، که مقادیر داده را نشان می‌دهند، متفاوت است. این تنظیم آن‌ها را کنترل نمی‌کند.
+خطوط مجموعه با خطوط راهنمای برچسب داده، خطوط شبکه، و خطوط یک نمودار خطی متفاوت هستند؛ این تنظیم آن‌ها را کنترل نمی‌کند.
 
-## **سوالات متداول**
+## **سؤال‌های متداول**
 
-**کدام نوع نمودارها از داده‌های سری پشتیبانی می‌کنند؟**
+**کدام انواع نمودار از مجموعه داده پشتیبانی می‌کنند؟**
 
-همهٔ نوع‌های نموداری که توسط شمارندهٔ [ChartType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/charttype/) تعریف شده‌اند از داده‌های نمودار استفاده می‌کنند، اما سری‌های آن‌ها ساختار مقدار یا تنظیمات یکسانی ندارند. به‌عنوان مثال، نمودارهای دسته‌ای از دسته‌ها و مقادیر استفاده می‌کنند، نمودارهای پراکنده از مقادیر X و Y، و نمودارهای حبابی از اندازهٔ حباب‌ها بهره می‌برند. از متد ایجاد نقطه‑دادهٔ متناسب با نوع سری استفاده کنید. گزینه‌هایی نظیر overlap و gap width فقط برای گروه‌های بار یا ستون سازگار اعمال می‌شوند.
+تمامی انواع نمودارهایی که توسط شمارش‌گر [ChartType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/charttype/) تعریف شده‌اند از داده‌های نمودار استفاده می‌کنند، اما ساختار مقدار یا تنظیمات مجموعه‌ها برای هر کدام یکسان نیست. به‌عنوان مثال، نمودارهای دسته‌ای از دسته‌ها و مقادیر استفاده می‌کنند، نمودارهای پراکندگی از مقادیر X و Y، و نمودارهای حبابی همچنین اندازهٔ حباب را دارند. از روش ایجاد نقطه‑داده‌ای که با نوع مجموعه سازگار است استفاده کنید. گزینه‌هایی مانند overlap و gap width تنها برای گروه‌های نوار یا ستون سازگار اعمال می‌شوند.
 
-**گروه سری نمودار چیست؟**
+**گروه مجموعهٔ نمودار چیست؟**
 
-[IChartSeriesGroup](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseriesgroup/) شامل سری‌های سازگاری است که تنظیمات رسم سطح‑گروه را به‌اشتراک می‌گذارند. یک نمودار ترکیبی می‌تواند بیش از یک گروه داشته باشد، بنابراین تغییر گروهی که از طریق یک سری دسترسی می‌شود، لزوماً تمام سری‌های نمودار را تغییر نمی‌دهد.
+یک [IChartSeriesGroup](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseriesgroup/) شامل مجموعه‌های سازگاری است که تنظیمات رسم سطح‑گروه را به‌اشتراک می‌گذارند. یک نمودار ترکیبی می‌تواند بیش از یک گروه داشته باشد، بنابراین تغییر گروهی که از یک مجموعه به‌دست می‌آید لزوماً همهٔ مجموعه‌های نمودار را تغییر نمی‌دهد.
 
-**آیا یک نمودار تازه‑ساخته داده‌های پیش‌فرض دارد؟**
+**آیا یک نمودار تازه‌ساخته شامل داده‌های پیش‌فرض است؟**
 
-بله. به‌صورت پیش‌فرض، [IShapeCollection.addChart](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapecollection/#addChart-int-float-float-float-float-) سری‌ها، دسته‌ها و مقادیر نمونه ایجاد می‌کند. می‌توانید این سلول‌ها را ویرایش کنید یا قبل از افزودن یک مجموعه دادهٔ کاملاً سفارشی، هر دو مجموعه سری و دسته را پاک کنید. یک overload نیز می‌تواند نموداری بدون داده پیش‌فرض ایجاد کند.
+بله. به‌صورت پیش‌فرض، متد `[IShapeCollection.addChart](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapecollection/#addChart-int-float-float-float-float-)` مجموعه‌ها، دسته‌ها و مقادیر نمونه ایجاد می‌کند. می‌توانید این سلول‌ها را ویرایش کنید یا قبل از افزودن یک مجموعهٔ داده کاملاً سفارشی، هر دو مجموعه و دسته را پاک کنید. یک overload نیز می‌تواند نموداری بدون داده‌های پیش‌فرض ایجاد کند.
 
-**نمودارها چگونه به سلول‌های کتاب کار متصل می‌شوند؟**
+**نمودارها چگونه به سلول‌های ورک‌بوک متصل می‌شوند؟**
 
-نام‌های سری، برچسب‌های دسته و مقادیر نقاط داده به سلول‌های یک [IChartDataWorkbook](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdataworkbook/) ارجاع می‌دهند. تغییر یک سلول ارجاع‌شده، عنصر متناظر نمودار را به‌روزرسانی می‌کند. هنگام ساخت دادهٔ سفارشی، ردیف‌های دسته و ردیف‌های مقادیر سری را هم‌راستا نگه دارید تا هر نقطه زیر دستهٔ موردنظر رسم شود.
+نام‌های مجموعه، برچسب‌های دسته و مقادیر نقطه‑داده به سلول‌های یک [IChartDataWorkbook](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdataworkbook/) ارجاع می‌دهند. تغییر یک سلول مرجع عنصر مربوطه در نمودار را به‌روزرسانی می‌کند. هنگام ساخت داده‌های سفارشی، سطرهای دسته و سطرهای مقدار مجموعه را هم‌راستا نگه دارید تا هر نقطه زیر دستهٔ مورد نظر رسم شود.
 
-**چگونه یک نقطه را به‌جای سری کامل پاک کنم؟**
+**چگونه یک نقطه را به‌جای تمام مجموعه پاک کنم؟**
 
-سلول مقدار مربوطه را به `null` تنظیم کنید تا موقعیت دستهٔ نقطه به‌عنوان یک نقطهٔ خالی حفظ شود. از [IChartDataPointCollection.clear](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapointcollection/#clear--) فقط زمانی استفاده کنید که قصد حذف همهٔ نقاط آن سری را داشته باشید، زیرا این متد تمام نقاط مجموعه را حذف می‌کند.
+سلول مقدار مربوطه را به `null` تنظیم کنید تا موقعیت دستهٔ نقطه به‌عنوان نقطهٔ خالی حفظ شود. فقط از `[IChartDataPointCollection.clear](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapointcollection/#clear--)` زمانی استفاده کنید که قصد حذف تمام نقاط یک مجموعه را دارید؛ برای نگه داشتن سایر نقاط از این متد استفاده نکنید. اگر دسته‌ها را هم حذف می‌کنید، تمام مجموعه‌ها را طوری به‌روزرسانی کنید که مقادیرشان با مجموعهٔ دسته‌ها هم‌راستا بماند.
 
 **نقاط خالی چگونه نمایش داده می‌شوند؟**
 
-نتیجه به نوع نمودار و مقداری که از طریق [IChart.setDisplayBlanksAs](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichart/#setDisplayBlanksAs-int-) تنظیم می‌شود، بستگی دارد. نمودارهای پشتیبانی‌شده می‌توانند خالی‌ها را به‌صورت فاصله، مقدار صفر یا با اتصال نقاط همسایه نمایش دهند. تنظیمی را انتخاب کنید که معنای دادهٔ گمشده را در ارائهٔ شما منعکس کند. برای مثال کامل و مقایسهٔ تصویری به بخش [Control the Display of Empty Cells](#control-the-display-of-empty-cells) مراجعه کنید.
+نتیجه به نوع نمودار و مقدار تنظیم‌شده توسط `[IChart.setDisplayBlanksAs](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichart/#setDisplayBlanksAs-int-)` بستگی دارد. نمودارهای پشتیبانی‌شده می‌توانند خالی‌ها را به‌صورت فاصله، به‌صورت مقدار صفر یا با اتصال نقاط همسایه نمایش دهند. تنظیمی را انتخاب کنید که معنای دادهٔ گمشده در ارائهٔ شما را منعکس کند. برای مثال کامل و مقایسهٔ تصویری، به بخش [Control the Display of Empty Cells](#control-the-display-of-empty-cells) مراجعه کنید.
 
-**مقادیر منفی چگونه قالب‌بندی می‌شوند؟**
+**مقدارهای منفی چگونه قالب‌بندی می‌شوند؟**
 
-برای سری‌های بار، ستون و حباب پشتیبانی‌شده، متد [IChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#setInvertIfNegative-boolean-) را فراخوانی کنید و رنگی که از [IChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getInvertedSolidFillColor--) برمی‌گردد، تنظیم کنید. می‌توانید رفتار را برای یک نقطهٔ جداگانه با [IChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/#setInvertIfNegative-boolean-) بازنویسی کنید. این روش‌ها قالب‌بندی را تحت تأثیر قرار می‌دهند، نه مقادیر عددی ذخیره‌شده.
+برای مجموعه‌های نوار، ستون و حبابی پشتیبانی‌شده، متد `[IChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#setInvertIfNegative-boolean-)` را فراخوانی کنید و رنگی که توسط `[IChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getInvertedSolidFillColor--)` برگردانده می‌شود تنظیم کنید. می‌توانید این رفتار را برای یک نقطهٔ خاص با `[IChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/#setInvertIfNegative-boolean-)` بازنویسی کنید. این متدها فقط قالب‌بندی را تحت‌تأثیر قرار می‌دهند، نه مقادیر عددی ذخیره‌شده.
 
-**وقتی هم سری و هم نقطه قالب‌بندی شوند، کدام برنده می‌شود؟**
+**زمانی که هم مجموعه و هم نقطه قالب‌بندی شوند، کدام یک برتری دارد؟**
 
-قالب‌بندی صریح نقطه‑داده برای آن نقطه اولویت دارد. سایر نقاط همچنان از قالب‌بندی صریح سری استفاده می‌کنند یا، اگر قالب‌بندی سری تعریف نشده باشد، از سبک و تم خودکار نمودار. تنظیمات گروهی مانند overlap و gap width مربوط به چیدمان هستند و به‌عنوان بازنویسی سطح نقطه اعمال نمی‌شوند.
+قالب‌بندی صریح نقطه‑داده برای همان نقطه اولویت دارد. نقاط دیگر به قالب‌بندی صریح مجموعه یا، در نبود قالب‌بندی مجموعه، به سبک و تم خودکار نمودار ادامه می‌دهند. تنظیمات گروهی مانند overlap و gap width بر چیدمان تاثیر می‌گذارند و بازنویسی قالب‌بندی سطح‑نقطه نیستند.
 
-**آیا محدودیتی برای تعداد سری‌های یک نمودار وجود دارد؟**
+**آیا محدودیتی برای تعداد مجموعه‌های یک نمودار وجود دارد؟**
 
-Aspose.Slides محدودیتی ثابت برای تعداد سری‌ها اعمال نمی‌کند. در عمل، محدودیت‌های فایل ارائه، حافظهٔ موجود، زمان رندر و خوانایی نمودار تعیین‌کنندهٔ حد مفید هستند.
+Aspose.Slides محدودیت ثابت جداگانه‌ای برای تعداد مجموعه‌ها اعمال نمی‌کند. در عمل، محدودیت‌های فایل ارائه، حافظه موجود، زمان رندر و خوانایی نمودار تعیین‌کنندهٔ حد عملی هستند.
 
-**چه کاری باید انجام دهم وقتی ستون‌ها بیش از حد نزدیک یا دور از یکدیگر هستند؟**
+**چه کاری باید انجام دهم وقتی ستون‌ها بیش از حد نزدیک یا دور هستند؟**
 
-متد [IChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseriesgroup/#setGapWidth-int-) را بر روی گروه سری والد مناسب صدا بزنید. مقدار را افزایش دهید تا فضای بین خوشه‌ها گسترده‌تر شود یا کاهش دهید تا خوشه‌ها به‌یکدیگر نزدیک‌تر شوند.
+متد `[IChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseriesgroup/#setGapWidth-int-)` را بر روی گروه والد مناسب صدا بزنید. مقدار را بزرگ کنید تا فاصله بین خوشه‌ها افزایش یابد یا کوچک کنید تا خوشه‌ها به‌هم نزدیک‌تر شوند.

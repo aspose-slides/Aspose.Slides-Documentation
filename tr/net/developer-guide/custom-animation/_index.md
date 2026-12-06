@@ -17,30 +17,30 @@ description: "Aspose.Slides for .NET ile PowerPoint sunumlarında özel animasyo
 ---
 ## **Genel Bakış**
 
-Özel animasyon davranışları, bir renk değişikliği, bir şeklin döndürülmesi veya düzenlenebilir bir hareket yolu izlenmesi gibi bir animasyon etkisi içindeki bireysel işlemleri kontrol etmenizi sağlar. Bu kılavuz, davranışların nasıl oluşturulup birleştirileceğini, zamanlamalarının nasıl yapılandırılacağını, mevcut animasyonların nasıl inceleneceğini ve değiştirileceğini ve özelliklerinin bir sunumun kaydedilip yeniden açılması sırasında korunup korunmadığını gösterir.
+Özel animasyon davranışları, bir renk değiştirme, bir şekli döndürme veya düzenlenebilir bir hareket yolu izleme gibi bir animasyon etkisi içindeki bireysel işlemleri kontrol etmenizi sağlar. Bu kılavuz, davranışların nasıl oluşturulup birleştirileceğini, zamanlamalarının nasıl yapılandırılacağını, mevcut animasyonların nasıl inceleneceğini ve değiştirileceğini ve bu özelliklerin bir sunumu kaydedip yeniden açtıktan sonra korunup korunmadığını gösterir.
 
-Önceden tanımlı efektler ve tıklama tetikleyicileri için [Şekil Animasyonu](/slides/tr/net/shape-animation/) bölümüne bakın.
+Önceden tanımlanmış efektler ve tıklama tetikleyicileri için [Şekil Animasyonu](/slides/tr/net/shape-animation/) bölümüne bakın.
 
-## **Animasyon Modelini Anlama**
+## **Animasyon Modelini Anlayın**
 
-Bir animasyon **Zaman Çizelgesi → Dizi → Efekt → Davranışlar** şeklinde düzenlenir:
+Bir animasyon **Zaman Çizelgesi → Sıra → Etki → Davranışlar** şeklinde düzenlenir:
 
-- Slaytın [Timeline](https://reference.aspose.com/slides/tr/net/aspose.slides/ibaseslide/timeline/) içinde ana dizi ve etkileşimli diziler bulunur.
-- Bir [ISequence](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/isequence/) efektleri içerir; bu efektler farklı şekilleri hedefleyebilir.
-- Bir [IEffect](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/ieffect/) hedef şekli, hazır ayarı, alt tipini ve efekt zamanlamasını tanımlar.
-- [IEffect.Behaviors](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/ieffect/behaviors/) etkili işlemleri içerir: renk değiştirme, taşıma, döndürme, özellik ayarlama vb.
+- Slaydın [Timeline](https://reference.aspose.com/slides/net/aspose.slides/ibaseslide/timeline/) ana sırasını ve etkileşimli sıraları içerir.
+- Bir [ISequence](https://reference.aspose.com/slides/net/aspose.slides.animation/isequence/) farklı şekillere yönelik etkileri barındırabilir.
+- Bir [IEffect](https://reference.aspose.com/slides/net/aspose.slides.animation/ieffect/) hedef şekli, ön ayarı, alt tipini ve etki zamanlamasını tanımlar.
+- [IEffect.Behaviors](https://reference.aspose.com/slides/net/aspose.slides.animation/ieffect/behaviors/) efekti uygulayan işlemleri (renk değiştirme, taşıma, döndürme, özellik ayarlama vb.) içerir.
 
-## **Tek Tek Davranışlar Oluşturma**
+## **Tek Tek Davranışlar Oluşturun**
 
-Bir efekt oluşturmak ve onun [Behaviors](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/ieffect/behaviors/) koleksiyonuna erişmek için [ISequence.AddEffect](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/isequence/addeffect/) çağırın. Bir hazır ayar bu koleksiyonu otomatik olarak doldurabilir. Hazır ayarı genişletirken operasyonlarını koruyun veya kasıtlı olarak değiştirmek istiyorsanız [Clear](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/ibehaviorcollection/clear/) kullanın.
+Bir etki oluşturmak ve onun [Behaviors](https://reference.aspose.com/slides/net/aspose.slides.animation/ieffect/behaviors/) koleksiyonuna erişmek için [ISequence.AddEffect](https://reference.aspose.com/slides/net/aspose.slides.animation/isequence/addeffect/) çağırın. Bir ön ayar bu koleksiyonu otomatik olarak doldurabilir. Ön ayarı genişletirken işlemlerini koruyun veya kasıtlı olarak değiştirmek istediğinizde [Clear](https://reference.aspose.com/slides/net/aspose.slides.animation/ibehaviorcollection/clear/) kullanın.
 
-[IBehaviorFactory](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/ibehaviorfactory/) aşağıda gösterilen sekiz davranış türünü oluşturur. Hareket, [Bir Hareket Yolu Oluşturma](#build-a-motion-path) bölümünde ele alınır. Her oluşturma örneği tam bir programdır; sonraki düzenleme örnekleri hangi çıktı dosyasını kullandıklarını belirtir.
+[IBehaviorFactory](https://reference.aspose.com/slides/net/aspose.slides.animation/ibehaviorfactory/) aşağıda gösterilen sekiz davranış türünü oluşturur. Hareket, [Bir Hareket Yolu Oluşturun](#build-a-motion-path) bölümünde ele alınır. Her oluşturma örneği tam bir programdır; sonraki düzenleme örnekleri hangi çıktı dosyasını kullandıklarını belirtir.
 
 ### **Döndürme**
 
-Bir döndürme oluşturmak için [CreateRotationEffect](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/ibehaviorfactory/createrotationeffect/) kullanın. [By](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/irotationeffect/by/) derece cinsinden göreceli bir açı belirtir; [From](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/irotationeffect/from/) ve [To](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/irotationeffect/to/) uç noktaları tanımlar.
+Bir döndürme oluşturmak için [CreateRotationEffect](https://reference.aspose.com/slides/net/aspose.slides.animation/ibehaviorfactory/createrotationeffect/) kullanın. [By](https://reference.aspose.com/slides/net/aspose.slides.animation/irotationeffect/by/) açıları derece cinsinden göreli olarak belirtir; [From](https://reference.aspose.com/slides/net/aspose.slides.animation/irotationeffect/from/) ve [To](https://reference.aspose.com/slides/net/aspose.slides.animation/irotationeffect/to/) uç noktaları tanımlar.
 
-Örnek bir Spin etkisiyle başlar, hazır ayarın işlemlerini bir döndürme davranışıyla değiştirir ve bu işleme iki saniyelik bir süre verir. 90 derecelik göreceli bir açı, şeklin başlangıç yönünden bir çeyrek dönüş anlamına gelir; bu yüzden açık bir başlangıç açısına gerek yoktur.
+Örnek bir Spin etkisi ile başlar, ön ayar işlemlerini tek bir döndürme davranışıyla değiştirir ve bu işleme iki saniyelik bir süre verir. 90 derece göreli açı, şeklin başlangıç yönünden bir çeyrek dönüş anlamına gelir; bu nedenle açık bir başlangıç açısına gerek yoktur.
 
 ```csharp
 using Aspose.Slides;
@@ -67,11 +67,11 @@ presentation.Save("rotation.pptx", SaveFormat.Pptx);
 
 `rotation.pptx` bir şekil ve bir döndürme davranışı içerir. Aşağıdaki koleksiyon, zamanlama ve döndürme‑düzenleme örnekleri bu dosyayı kullanır.
 
-### **Ölçeklendirme**
+### **Ölçek**
 
-[X/Y] yüzde değerleriyle [CreateScaleEffect](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/ibehaviorfactory/createscaleeffect/) kullanın: [From](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/iscaleeffect/from/) ve [To](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/iscaleeffect/to/) başlangıç ve bitiş boyutlarını tanımlar, [By](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/iscaleeffect/by/) ise göreceli bir değişikliği tanımlar. Burada 100 orijinal boyutu ifade eder.
+[X/Y yüzde] değerleriyle [CreateScaleEffect](https://reference.aspose.com/slides/net/aspose.slides.animation/ibehaviorfactory/createscaleeffect/) kullanın: [From](https://reference.aspose.com/slides/net/aspose.slides.animation/iscaleeffect/from/) ve [To](https://reference.aspose.com/slides/net/aspose.slides.animation/iscaleeffect/to/) başlangıç ve bitiş boyutunu, [By](https://reference.aspose.com/slides/net/aspose.slides.animation/iscaleeffect/by/) ise göreli değişikliği tanımlar. Burada 100 orijinal boyutu ifade eder.
 
-Örnek iki saniye içinde hem yatay hem de düşey boyutları %100'den %125'e çıkarır. Yatay ve düşey yüzde değerlerini eşit tutmak şeklin en/boy oranını korur; farklı yüzde değerleri bir boyutu diğerinden daha fazla uzatır.
+Örnek iki saniye içinde her iki boyutu da %100’den %125’e büyütür. Yatay ve dikey yüzde değerlerinin eşit olması şeklin orantılarını korur; farklı yüzde değerleri bir boyutu diğerinden daha çok uzatır.
 
 ```csharp
 using System.Drawing;
@@ -100,9 +100,9 @@ presentation.Save("scale.pptx", SaveFormat.Pptx);
 
 ### **Renk**
 
-[CreateColorEffect](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/ibehaviorfactory/createcoloreffect/) ile dolgu rengini mavi → turuncu olarak değiştirin. [From](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/icoloreffect/from/) ve [To](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/icoloreffect/to/) renklerdir; [By](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/icoloreffect/by/) bir renk ofsetidir. [IBehavior.Properties](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/ibehavior/properties/) animasyonun hangi özelliği etkilediğini belirler.
+[From](https://reference.aspose.com/slides/net/aspose.slides.animation/icoloreffect/from/) ve [To](https://reference.aspose.com/slides/net/aspose.slides.animation/icoloreffect/to/) doldurma renkleri arasında PowerPoint’in nasıl ara değer alacağını [IColorEffect.ColorSpace](https://reference.aspose.com/slides/net/aspose.slides.animation/icoloreffect/colorspace/) ile seçin. [ColorSpace.RGB](https://reference.aspose.com/slides/net/aspose.slides.animation/colorspace/) kırmızı, yeşil ve mavi kanalları ara değerleştirir. HSL ise ton, doygunluk ve açıklık kullanır. HSL için [IColorEffect.Direction](https://reference.aspose.com/slides/net/aspose.slides.animation/icoloreffect/direction/) saat yönünde veya saat yönünün tersinde [clockwise or counterclockwise](https://reference.aspose.com/slides/net/aspose.slides.animation/colordirection/) rotayı seçer. Her iki yön de şekil yerinde dururken başlangıç rengine göre bitiş rengine doğru ilerler.
 
-Şeklin katı dolgusu mavi olarak başlatılır; bu, animasyonun başlangıç rengine uyar. Dolgu‑renk özelliğini seçmek davranışa hangi kısımların değişeceğini söyler; sadece renk uç noktaları bu özelliği tanımlamaz. Kaydedilen efekt, iki saniyelik bir turuncuya geçişi tanımlar.
+Örnek, üç dikdörtgenin doldurulmasını kırmızıdan maviye animasyonlamak için [CreateColorEffect](https://reference.aspose.com/slides/net/aspose.slides.animation/ibehaviorfactory/createcoloreffect/) kullanır. Üçü aynı anda başlar ve altı saniye sürer.
 
 ```csharp
 using System.Drawing;
@@ -113,30 +113,50 @@ using Aspose.Slides.Export;
 using var presentation = new Presentation();
 var slide = presentation.Slides[0];
 
-var shape = slide.Shapes.AddAutoShape(ShapeType.Rectangle, 100, 100, 160, 80);
-shape.FillFormat.FillType = FillType.Solid;
-shape.FillFormat.SolidFillColor.Color = Color.Blue;
-
-var effect = slide.Timeline.MainSequence.AddEffect(shape, EffectType.ChangeFillColor, EffectSubtype.None, EffectTriggerType.OnClick);
-effect.Behaviors.Clear();
-
 IBehaviorFactory factory = new BehaviorFactory();
-var color = factory.CreateColorEffect();
-color.Properties.Add(BehaviorProperty.FillColor);
-color.From.Color = Color.Blue;
-color.To.Color = Color.Orange;
-color.Timing.Duration = 2f;
 
-effect.Behaviors.Add(color);
+var settings = new[]
+{
+    ("RGB", ColorSpace.RGB, ColorDirection.Clockwise),
+    ("HSL clockwise", ColorSpace.HSL, ColorDirection.Clockwise),
+    ("HSL counterclockwise", ColorSpace.HSL, ColorDirection.CounterClockwise)
+};
 
-presentation.Save("color.pptx", SaveFormat.Pptx);
+int x = 30;
+foreach (var (label, space, direction) in settings)
+{
+    var shape = slide.Shapes.AddAutoShape(ShapeType.Rectangle, x, 190, 210, 120);
+    shape.AddTextFrame(label);
+    shape.FillFormat.FillType = FillType.Solid;
+    shape.FillFormat.SolidFillColor.Color = Color.Red;
+
+    var effect = slide.Timeline.MainSequence.AddEffect(shape, EffectType.ChangeFillColor, EffectSubtype.None, EffectTriggerType.WithPrevious);
+    effect.Behaviors.Clear();
+
+    var color = factory.CreateColorEffect();
+    color.Properties.Add(BehaviorProperty.FillColor);
+    color.From.Color = Color.Red;
+    color.To.Color = Color.Blue;
+    color.ColorSpace = space;
+    color.Direction = direction;
+    color.Timing.Duration = 6f;
+    effect.Behaviors.Add(color);
+    
+    x += 225;
+}
+
+presentation.Save("color-spaces.pptx", SaveFormat.Pptx);
 ```
+
+`color-spaces.pptx` dosyasını PowerPoint’te açın ve **F5** tuşuna basarak slayt gösterisini başlatın. Geçişin ortasındaki doldurma renklerine bakın. RGB dikdörtgeni koyu mor, saat yönünde HSL dikdörtgeni yeşil, saat yönünün tersindeki HSL dikdörtgeni ise parlak magenta üzerinden geçer.
+
+![Üç dikdörtgenin kırmızıdan maviye geçişi; sırasıyla koyu mor, yeşil ve magenta renklerine dönüşür.](color-spaces.gif)
 
 ### **Filtre**
 
-[CreateFilterEffect](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/ibehaviorfactory/createfiltereffect/) ile bir süpürme (wipe) seçin. [Type](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/ifiltereffect/type/), [Subtype](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/ifiltereffect/subtype/) ve [Reveal](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/ifiltereffect/reveal/) sırasıyla filtreyi, yönü ve şeklin gösterilip gizleneceğini belirler.
+Bir silme (wipe) seçmek için [CreateFilterEffect](https://reference.aspose.com/slides/net/aspose.slides.animation/ibehaviorfactory/createfiltereffect/) kullanın. [Type](https://reference.aspose.com/slides/net/aspose.slides.animation/ifiltereffect/type/), [Subtype](https://reference.aspose.com/slides/net/aspose.slides.animation/ifiltereffect/subtype/) ve [Reveal](https://reference.aspose.com/slides/net/aspose.slides.animation/ifiltereffect/reveal/) filtreyi, yönü ve şeklin açığa çıkıp çıkmayacağını belirler.
 
-Bu örnek, sağ‑yön alt tipini kullanarak şekli gösterecek iki saniyelik bir süpürme ayarlar. Filtre ayarları, efekt içindeki davranışa ait olduğundan, hazır ayarın orijinal işlemleri kaldırıldıktan sonra yapılandırılır.
+Bu örnek, sağ‑yön alt tipini kullanarak şekli iki saniyede açığa çıkaran bir silme ayarlar. Filtre ayarları etki içindeki davranışa aittir; bu nedenle ön ayarın orijinal operasyonları kaldırıldıktan sonra yapılandırılır.
 
 ```csharp
 using Aspose.Slides;
@@ -165,9 +185,9 @@ presentation.Save("filter.pptx", SaveFormat.Pptx);
 
 ### **Özellik**
 
-[CreatePropertyEffect](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/ibehaviorfactory/createpropertyeffect/) ile saydamlığı animasyonlayın. [From](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/ipropertyeffect/from/), [To](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/ipropertyeffect/to/) ve [By](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/ipropertyeffect/by/) dizeleri, sırasıyla [ValueType](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/ipropertyeffect/valuetype/) ve [CalcMode](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/ipropertyeffect/calcmode/) ile yorumlanır. Üç değeri de rastgele ayarlamak yerine uç noktaları ya da göreceli bir ofseti seçin.
+Şeffaflığı animasyonlamak için [CreatePropertyEffect](https://reference.aspose.com/slides/net/aspose.slides.animation/ibehaviorfactory/createpropertyeffect/) kullanın. [From](https://reference.aspose.com/slides/net/aspose.slides.animation/ipropertyeffect/from/), [To](https://reference.aspose.com/slides/net/aspose.slides.animation/ipropertyeffect/to/) ve [By](https://reference.aspose.com/slides/net/aspose.slides.animation/ipropertyeffect/by/) değerleri, [ValueType](https://reference.aspose.com/slides/net/aspose.slides.animation/ipropertyeffect/valuetype/) ve [CalcMode](https://reference.aspose.com/slides/net/aspose.slides.animation/ipropertyeffect/calcmode/) tarafından yorumlanan dize biçimindedir. Üçünü de rastgele ayarlamak yerine uç noktaları ya da göreli bir kaydırma seçin.
 
-Burada seçilen özellik saydamlık; sayısal dizeler %25 saydamlıktan tam saydamlığa bir değişimi temsil eder. Doğrusal içbükeylik, bu değerler arasındaki kademeli değişimi tanımlar. Başka bir özellik için bu örneği uyarlarken, o özelliğe uygun bir değer türü ve uç değerler seçin.
+Burada seçilen öznitelik şeffaflık olup, sayısal dizeler %25 şeffaflıktan tam şeffaflığa bir değişimi temsil eder. Lineer ara değerleme bu iki değer arasında kademeli bir değişim tanımlar. Başka bir öznitelik için örneği uyarlarken, o özniteliğe uygun bir değer türü ve uç değerlerini seçin.
 
 ```csharp
 using Aspose.Slides;
@@ -196,11 +216,11 @@ effect.Behaviors.Add(property);
 presentation.Save("property.pptx", SaveFormat.Pptx);
 ```
 
-### **Ayarlama (Set)**
+### **Ayarla**
 
-[CreateSetEffect](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/ibehaviorfactory/createseteffect/) ile [To](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/iseteffect/to/) aracılığıyla görünürlüğü belirleyin. Bir set davranışı uç noktalar arasında ara değer üretmez.
+Görünürlüğü [To](https://reference.aspose.com/slides/net/aspose.slides.animation/iseteffect/to/) aracılığıyla atamak için [CreateSetEffect](https://reference.aspose.com/slides/net/aspose.slides.animation/ibehaviorfactory/createseteffect/) kullanın. Bir set davranışı uç noktalar arasında ara değerlemez.
 
-Örnek görünürlük özelliğini seçer ve davranış çalıştığında `visible` dizisini atar. Dikdörtgen bu minimal sunumda zaten görünür olduğundan, atama tek başına belirgin bir görsel değişiklik yaratmayabilir. Bu işlem, aynı zamanda şeklin ne zaman gizleneceğini ya da görünür hâle geleceğini kontrol eden daha büyük bir etkinin parçası olarak faydalıdır.
+Örnek, görünürlük özniteliğini seçer ve davranış çalıştığında dize `visible` atar. Bu minimal sunumda dikdörtgen zaten görünür olduğundan, atama tek başına belirgin bir görsel değişiklik üretmeyebilir. Bu işlem, şeklin ne zaman gizleneceğini ya da görüneceğini kontrol eden daha büyük bir etkinin parçası olarak faydalıdır.
 
 ```csharp
 using Aspose.Slides;
@@ -227,9 +247,9 @@ presentation.Save("set.pptx", SaveFormat.Pptx);
 
 ### **Komut**
 
-[CreateCommandEffect](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/ibehaviorfactory/createcommandeffect/) kullanın ve [Type](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/icommandeffect/type/), [CommandString](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/icommandeffect/commandstring/) ile [ShapeTarget](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/icommandeffect/shapetarget/) ayarlayın. Çalışma dizinine `sample.wav` adlı bir WAV kaydı koyun. Bu örnek, [AddAudioFrameEmbedded](https://reference.aspose.com/slides/tr/net/aspose.slides/ishapecollection/addaudioframeembedded/) ile kaydı gömer ve ses çerçevesine bir oynatma komutu ekler.
+[CreateCommandEffect](https://reference.aspose.com/slides/net/aspose.slides.animation/ibehaviorfactory/createcommandeffect/) kullanın ve [Type](https://reference.aspose.com/slides/net/aspose.slides.animation/icommandeffect/type/), [CommandString](https://reference.aspose.com/slides/net/aspose.slides.animation/icommandeffect/commandstring/) ve [ShapeTarget](https://reference.aspose.com/slides/net/aspose.slides.animation/icommandeffect/shapetarget/) yapılandırın. Çalışma dizinine `sample.wav` adlı bir WAV kaydı yerleştirin. Bu örnek, [AddAudioFrameEmbedded](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addaudioframeembedded/) ile kaydı gömer ve ses çerçevesine bir oynatma komutu ekler.
 
-Ses çerçevesi hem efektin hem de komutun hedefidir. Bu, oynatma isteğini yerleşik kayda bağlar; yalnız bir komut dizisi hangi medya nesnesinin kontrol edileceğini belirtmez. Efekt, slayt gösterisi sırasında bir tıklamayla başlaması için yapılandırılır.
+Ses çerçevesi hem etkinin hem de komutun hedefidir. Bu, oynatma isteğini gömülü kayda bağlar; yalnız bir komut dizesi hangi medya nesnesinin kontrol edileceğini belirtmez. Etki, slayt gösterisi sırasında bir tıklamayla başlaması için ayarlanır.
 
 ```csharp
 using System.IO;
@@ -257,13 +277,13 @@ effect.Behaviors.Add(command);
 presentation.Save("command.pptx", SaveFormat.Pptx);
 ```
 
-Kaydetme, komutu `command.pptx` içinde saklar; kaydı otomatik olarak çalmaz. Çalma, komutu ve medya hedefini destekleyen bir slayt gösterisi oynatıcı gerektirir.
+Kaydetme, komutu `command.pptx` içinde saklar; kaydı oynatmaz. Çalma, komutu ve medya hedefini destekleyen bir slayt gösterisi oynatıcı gerektirir.
 
 ## **Davranış Koleksiyonunu Yönetme**
 
-[IBehaviorCollection](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/ibehaviorcollection/) [Add](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/ibehaviorcollection/add/), [Insert](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/ibehaviorcollection/insert/), [Remove](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/ibehaviorcollection/remove/), ve [RemoveAt](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/ibehaviorcollection/removeat/) metodlarını destekler. Bu örnek `rotation.pptx` dosyasını açar, ölçeklendirme ekler, döndürmeden önce taşır ve döndürmeyi kaldırır. Aynı nesneyi kaldırıp yeniden eklemek, kopya oluşturmadan konumunu değiştirir.
+[IBehaviorCollection](https://reference.aspose.com/slides/net/aspose.slides.animation/ibehaviorcollection/) [Add](https://reference.aspose.com/slides/net/aspose.slides.animation/ibehaviorcollection/add/), [Insert](https://reference.aspose.com/slides/net/aspose.slides.animation/ibehaviorcollection/insert/), [Remove](https://reference.aspose.com/slides/net/aspose.slides.animation/ibehaviorcollection/remove/) ve [RemoveAt](https://reference.aspose.com/slides/net/aspose.slides.animation/ibehaviorcollection/removeat/) yöntemlerini destekler. Bu örnek `rotation.pptx` dosyasını açar, ölçekleme ekler, bunu döndürmeden önce taşır ve döndürmeyi kaldırır. Aynı nesneyi kaldırıp yeniden eklemek, kopya oluşturmadan saklanan konumunu değiştirir.
 
-Düzenleme sırası koleksiyonu döndürme–ölçeklendirme’den ölçeklendirme–döndürme’ye, ardından yalnız ölçeklendirmeye değiştirir. Dizinler mevcut koleksiyona göre değerlendirilir; kaldırma işlemi yeniden sıralamadan sonra döndürmenin yeni dizinini kullanır. Son sıralama, hangi davranışın kaydedileceğini doğrular.
+Düzenleme sırası koleksiyonu döndürme‑ölçeklemeden ölçek‑dönmeye, ardından yalnız ölçeğe değiştirir. İndeksler geçerli koleksiyona göre değerlendirilir; kaldırma, yeniden sıralamadan sonra döndürmenin yeni indeksini kullanır. Son enum, kaydedilecek davranışı onaylar.
 
 ```csharp
 using System;
@@ -293,17 +313,17 @@ foreach (var behavior in behaviors)
 presentation.Save("collection-edited.pptx", SaveFormat.Pptx);
 ```
 
-Çıktı `ScaleEffect` olur: yalnız ölçeklendirme kalır. Koleksiyon sırası tek başına davranışları birbiri ardına zamanlamak için kullanılmaz. Tüm işlemleri değiştirdiğinizde koleksiyonu [Clear](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/ibehaviorcollection/clear/) edin.
+Çıktı `ScaleEffect` olur: yalnız ölçekleme kalır. Koleksiyon sırası tek başına davranışları birbiri ardına zamanlamaz. Tüm işlemleri değiştirmek istediğinizde koleksiyonu temizleyin.
 
 ## **Davranış Zamanlamasını Yapılandırma**
 
-[IBehavior.Timing](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/ibehavior/timing/) [ITiming](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/itiming/) nesnesini, [IEffect.Timing](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/ieffect/timing/) bağımsız olarak ortaya koyar. Efekt zamanlaması içinde bulunduğu efekti planlarken, davranış zamanlaması onun içindeki bir işlemi tanımlar.
+[IBehavior.Timing](https://reference.aspose.com/slides/net/aspose.slides.animation/ibehavior/timing/) [IEffect.Timing](https://reference.aspose.com/slides/net/aspose.slides.animation/ieffect/timing/)’den bağımsız olarak [ITiming](https://reference.aspose.com/slides/net/aspose.slides.animation/itiming/) sunar. Etki zamanlaması çevreleyen etkiyi planlarken, davranış zamanlaması içinde bir işlemi tanımlar.
 
-### **Süre, Gecikme, Tekrar ve Hızlanma Ayarlama**
+### **Süre, Gecikme, Tekrar ve İvme Ayarlama**
 
-`rotation.pptx` dosyasını açın ve saniye cinsinden [Duration](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/itiming/duration/) ile [TriggerDelayTime](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/itiming/triggerdelaytime/) ayarlayın; ardından [RepeatCount](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/itiming/repeatcount/) yapılandırın. [Accelerate](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/itiming/accelerate/) ve [Decelerate](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/itiming/decelerate/) süreye oran olarak verilirdir; toplamları en fazla 1 olmalıdır.
+`rotation.pptx` dosyasını açın ve saniye cinsinden [Duration](https://reference.aspose.com/slides/net/aspose.slides.animation/itiming/duration/) ve [TriggerDelayTime](https://reference.aspose.com/slides/net/aspose.slides.animation/itiming/triggerdelaytime/) ayarlayın, ardından [RepeatCount](https://reference.aspose.com/slides/net/aspose.slides.animation/itiming/repeatcount/) yapılandırın. [Accelerate](https://reference.aspose.com/slides/net/aspose.slides.animation/itiming/accelerate/) ve [Decelerate](https://reference.aspose.com/slides/net/aspose.slides.animation/itiming/decelerate/) süre içinde kesirlerdir; toplamları en fazla 1 olmalıdır.
 
-Girdi dosyası, döndürme örneğinde oluşturulan dosyadır; ilk davranışın bir döndürme olduğu bilinir. Bu örnek yalnız o davranışın zamanlamasını değiştirir; 90 derecelik açı aynı kalır. Açıyı ve zamanlamayı ayrı tutmak, animasyonu yeniden oluşturmadan hızı ayarlamayı kolaylaştırır.
+Girdi dosyası, döndürme örneğinde oluşturulan dosyadır; ilk davranışın bir döndürme olduğu bilinmektedir. Bu örnek yalnız bu davranışın zamanlamasını değiştirir; 90‑derecelik açı aynı kalır. Açıyı ve zamanlamayı ayrı tutmak, animasyonu yeniden oluşturmak zorunda kalmadan hızı ayarlamayı kolaylaştırır.
 
 ```csharp
 using Aspose.Slides;
@@ -323,33 +343,33 @@ rotation.Timing.Decelerate = 0.2f;
 presentation.Save("timing.pptx", SaveFormat.Pptx);
 ```
 
-Davranış iki saniyelik bir süre, yarım saniyelik bir gecikme ve 3 tekrar sayısı kullanır. Süresinin ilk ve son %20'si hızlanma ve yavaşlamaya ayrılmıştır.
+Davranış iki saniyelik bir süre, yarım saniyelik gecikme ve 3 tekrar sayısı kullanır. Süresinin ilk ve son %20’lik kısmı ivme ve yavaşlama için ayrılmıştır.
 
-Diğer tekrar politikaları arasında [RepeatDuration](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/itiming/repeatduration/), [RepeatUntilEndSlide](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/itiming/repeatuntilendslide/), ve [RepeatUntilNextClick](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/itiming/repeatuntilnextclick/) bulunur; hepsini aynı anda etkinleştirmek yerine birini seçin. [AutoReverse](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/itiming/autoreverse/) animasyonu ileri geçişin ardından geriye oynatır. Hızlanma ve yavaşlama, sürekli değişimlere uygulanır; ayrı atamalar ya da komutlar bu etkiye tabi değildir.
+Diğer tekrar politikaları arasında [RepeatDuration](https://reference.aspose.com/slides/net/aspose.slides.animation/itiming/repeatduration/), [RepeatUntilEndSlide](https://reference.aspose.com/slides/net/aspose.slides.animation/itiming/repeatuntilendslide/), ve [RepeatUntilNextClick](https://reference.aspose.com/slides/net/aspose.slides.animation/itiming/repeatuntilnextclick/) bulunur; hepsini aynı anda etkinleştirmek yerine birini seçin. [AutoReverse](https://reference.aspose.com/slides/net/aspose.slides.animation/itiming/autoreverse/) animasyonu ileri geçişten sonra geriye doğru oynatır. İvme ve yavaşlama sürekli değişikliklere uygulanır; kesikli atamalara veya komutlara uygulanmaz.
 
-## **Bir Hareket Yolu Oluşturma**
+## **Bir Hareket Yolu Oluşturun**
 
-[CreateMotionEffect](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/ibehaviorfactory/createmotioneffect/) ile hareket oluşturun. [From](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/imotioneffect/from/), [To](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/imotioneffect/to/) ve [By](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/imotioneffect/by/) yüzde tabanlı koordinatları veya ofsetleri tanımlar. Düzenlenebilir bir rota için bir [MotionPath](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/motionpath/) oluşturun ve bunu [IMotionEffect.Path](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/imotioneffect/path/) özelliğine atayın. [IMotionPath](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/imotionpath/) yol komutlarını depolar.
+[CreateMotionEffect](https://reference.aspose.com/slides/net/aspose.slides.animation/ibehaviorfactory/createmotioneffect/) ile hareket oluşturun. [From](https://reference.aspose.com/slides/net/aspose.slides.animation/imotioneffect/from/), [To](https://reference.aspose.com/slides/net/aspose.slides.animation/imotioneffect/to/) ve [By](https://reference.aspose.com/slides/net/aspose.slides.animation/imotioneffect/by/) yüzde tabanlı koordinatları veya kaydırmaları tanımlar. Düzenlenebilir bir rota için bir [MotionPath](https://reference.aspose.com/slides/net/aspose.slides.animation/motionpath/) oluşturun ve bunu [IMotionEffect.Path](https://reference.aspose.com/slides/net/aspose.slides.animation/imotioneffect/path/) ögesine atayın. [IMotionPath](https://reference.aspose.com/slides/net/aspose.slides.animation/imotionpath/) yol komutlarını saklar.
 
-[MotionCommandPathType](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/motioncommandpathtype/) aşağıdaki işlemi seçer:
+[MotionCommandPathType](https://reference.aspose.com/slides/net/aspose.slides.animation/motioncommandpathtype/) işlemi seçer:
 
-| Command | Points | Meaning |
+| Komut | Nokta Sayısı | Anlam |
 | --- | --- | --- |
-| MoveTo | One | Başlangıç konumunu ayarlar. |
-| LineTo | One | Düz bir segment boyunca uç noktasına hareket eder. |
-| CurveTo | Three | İki kontrol noktası ve bir uç nokta ile tanımlı kübik eğriyi izler. |
-| CloseLoop | None | Başlangıç konumuna geri döner. |
-| End | None | Yolu tamamlar. |
+| MoveTo | Bir | Başlangıç konumunu ayarlar. |
+| LineTo | Bir | Düz bir segment boyunca uç noktasına taşınır. |
+| CurveTo | Üç | İki denetim noktası ve bir uç nokta ile tanımlanan kübik eğriyi izler. |
+| CloseLoop | Yok | Başlangıç konumuna geri döner. |
+| End | Yok | Yolu sonlandırır. |
 
-[MotionPathPointsType](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/motionpathpointstype/) nokta düzenleme özelliklerini (köşe ya da pürüzsüz nokta gibi) tanımlar; komut tipini değiştirmez. Aşağıdaki eğri örneği için bir curve point type, düz segmentler için ise bir corner point type kullanın.
+[MotionPathPointsType](https://reference.aspose.com/slides/net/aspose.slides.animation/motionpathpointstype/) köşe ya da pürüzsüz nokta gibi nokta‑düzenleme özelliklerini tanımlar; komut tipini değiştirmez. Aşağıdaki eğri örneği için bir eğri nokta tipi, düz segmentler için bir köşe nokta tipi kullanın.
 
-Yol koordinatları slayt boyutlarına göre normalize edilir: X ekseninde 0.25 kayma slayt genişliğinin dörtte birini temsil eder, 0.25 puan değil. Y ekseni pozitif yönde aşağı doğru ilerler. Mutlak komutlar yol koordinat sistemindeki konumları, göreceli komutlar ise mevcut konuma olan ofsetleri belirtir. Bu, [Origin](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/imotioneffect/origin/) ile seçilen referans çerçevesi ve [PathEditMode](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/imotioneffect/patheditmode/) ile şekil taşındığında yolun nasıl hareket edeceği ayarlarından ayrıdır.
+Yol koordinatları slayt boyutlarına göre normalleştirilir: X‑de 0.25 kaydırma, slayt genişliğinin dörtte birine eşittir, 0.25 nokta değildir. Pozitif Y aşağı doğru gider. Mutlak komutlar yol koordinat sistemindeki konumu belirtirken, göreli komutlar mevcut konuma göre kaydırma verir. Bu, yolu referans çerçevesi olarak seçen [Origin](https://reference.aspose.com/slides/net/aspose.slides.animation/imotioneffect/origin/) ve şekil taşındığında yolun nasıl hareket edeceğini kontrol eden [PathEditMode](https://reference.aspose.com/slides/net/aspose.slides.animation/imotioneffect/patheditmode/)’den ayrı bir kavramdır.
 
-### **Düz Bir Yol Oluşturma**
+### **Düz Bir Yol Oluşturun**
 
-Başlangıç noktasına, bir düz segmente ve bir son komuta sahip bir hareket davranışı oluşturun. [IMotionPath.Add](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/imotionpath/add/) komut tipini, noktalarını, nokta tipini ve göreceli‑koordinat bayrağını alır.
+Başlangıç noktası, tek bir düz segment ve bir bitiş komutu içeren bir hareket davranışı oluşturun. [IMotionPath.Add](https://reference.aspose.com/slides/net/aspose.slides.animation/imotionpath/add/) komut tipini, noktalarını, nokta tipini ve göreli‑koordinat bayrağını alır.
 
-Başlangıç komutu (0, 0) konumunu belirler ve çizgi (0.25, 0)’da sona erer; bu, slayt genişliğinin dörtte birine yatay bir kayma verir. Son komutun koordinat noktası yoktur. Yol atandığında, hareket davranışı bu rotayı dikdörtgene bağlar.
+Başlangıç komutu (0, 0) konumunu belirler ve çizgi (0.25, 0)’da sona erer; bu, slayt genişliğinin dörtte birine eşit yatay bir kaydırma oluşturur. Bitiş komutunun koordinat noktası yoktur. Yol atandıktan sonra hareket davranışı etkime eklenir ve bu rota dikdörtgene bağlanır.
 
 ```csharp
 using System;
@@ -382,13 +402,13 @@ effect.Behaviors.Add(motion);
 presentation.Save("motion.pptx", SaveFormat.Pptx);
 ```
 
-`motion.pptx` üç yol komutu içeren bir hareket davranışı barındırır. Aşağıdaki dosya‑düzenleme örnekleri bu yapıyı varsayar.
+`motion.pptx` üç yol komutu içeren bir hareket davranışı içerir. Aşağıdaki dosya‑düzenleme örnekleri bu yapıyı varsayar.
 
-### **Mutlak ve Göreceli Koordinatları Karşılaştırma**
+### **Mutlak ve Göreli Koordinatları Karşılaştırma**
 
-Bu iki yol nesnesi aynı rotayı tanımlar. Mutlak komut (0.3, 0.1)’de biter; göreceli komut mevcut konuma (0.1, 0.1) ekleyerek (0.2, 0)’e ulaşır.
+Bu iki yol nesnesi aynı rotayı tanımlar. Mutlak komut (0.3, 0.1)’de sona ererken, göreli komut mevcut konuma (0.1, 0.1) ekler ve (0.2, 0) konumundan başlar.
 
-Her iki yol da aynı konumdan başlar. Göreceli çizgi için X ve Y ofsetlerini mevcut konuma ekleyerek uç nokta elde edilir; mutlak çizgi için uç nokta doğrudan okunur. Bayrağı koordinatları dönüştürmeden değiştirirseniz farklı bir rota tanımlanır.
+Her iki yol da aynı konumda başlar. Göreli çizgi için, X ve Y kaydırmalarını mevcut konuma ekleyerek uç noktayı elde edersiniz; mutlak çizgi için ise uç nokta doğrudan okunur. Bayrağı koordinatları dönüştürmeden değiştirirseniz farklı bir rota tarif edersiniz.
 
 ```csharp
 using System.Drawing;
@@ -403,13 +423,19 @@ relativePath.Add(MotionCommandPathType.MoveTo, new[] { new PointF(0.2f, 0) }, Mo
 relativePath.Add(MotionCommandPathType.LineTo, new[] { new PointF(0.1f, 0.1f) }, MotionPathPointsType.Corner, true);
 ```
 
-Her iki yolu da bir hareket davranışına atayarak sunumda kullanabilirsiniz. Son Boolean argüman, o komut için göreceli koordinatları seçer.
+Bu yollardan birini bir hareket davranışına atayarak sunumda kullanabilirsiniz. Son Boolean argüman, bu komut için göreli koordinatların kullanılmasını seçer.
 
-### **Bir Çizgiyi Eğriyle Değiştirme**
+<!-- visual-explanation:custom-animation:start -->
+[![Eşdeğer rotalar .2,0 konumunda başlayıp .3,.1’de biter; bir mutlak uç nokta ya da göreli .1,.1 kaydırma kullanılabilir.](visual-custom-animation-2b5c03cbaedf.svg)](visual-custom-animation-2b5c03cbaedf.svg)
 
-`motion.pptx` dosyasını açın ve çizgi komutunu bir kübik eğriyle değiştirin. Önce iki kontrol noktasını, ardından uç noktayı sağlayın.
+*Her iki yol komutu da (0.3, 0.1)’de sona erer. Mutlak komut bu uç noktayı belirtir; göreli komut mevcut konuma (0.2, 0) (0.1, 0.1) ekler. Şemalar yol‑koordinat aritmetiğini, ölçülmüş slayt pikselini değil, gösterir.*
+<!-- visual-explanation:custom-animation:end -->
 
-Başlangıç konumu önceki komut tarafından belirlenir. İlk iki nokta eğriyi şekillendirirken üçüncüsü varış noktasını belirler; bunlar ardışık üç hedef değildir. Komut tipini, nokta‑düzenleme tipini ve nokta dizisini birlikte güncellemek, segmenti yeni geometrisiyle tutarlı tutar.
+### **Bir Çizgiyi Eğriyle Değiştirin**
+
+`motion.pptx` dosyasını açın ve çizgi komutunu bir kübik eğriyle değiştirin. Önce iki denetim noktasını, ardından uç noktayı sağlayın.
+
+Başlangıç konumu önceki komut tarafından belirlenir. İlk iki nokta eğriyi şekillendirirken üçüncü nokta hedefidir; üç ardışık hedef değildir. Komut tipini, nokta‑düzenleme tipini ve nokta dizisini birlikte güncellemek, segmentin yeni geometrisiyle tutarlı kalmasını sağlar.
 
 ```csharp
 using System.Drawing;
@@ -429,17 +455,17 @@ path[1].Points = new[] { new PointF(0.1f, 0), new PointF(0.2f, 0.1f), new PointF
 presentation.Save("curve.pptx", SaveFormat.Pptx);
 ```
 
-`curve.pptx` içindeki yol hâlâ üç komuta sahiptir; orta komut şimdi bir eğri tanımlar.
+`curve.pptx` içindeki yol hâlâ üç komut içerir; orta komut artık bir eğri tanımlar.
 
 ## **Kaydedilmiş Bir Yolu İnceleme ve Düzenleme**
 
-Her [IMotionCmdPath](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/imotioncmdpath/) [Points](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/imotioncmdpath/points/), [CommandType](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/imotioncmdpath/commandtype/), [PointsType](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/imotioncmdpath/pointstype/) ve [IsRelative](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/imotioncmdpath/isrelative/) özelliklerini sunar. Aşağıdaki örnekler `motion.pptx` içinde bilinen üç‑komutlu yolu kullanır. Rastgele bir girdi için önce hedef efekti bulun, komut tiplerini ve nokta sayılarını indeksle düzenlemeden önce kontrol edin.
+Her [IMotionCmdPath](https://reference.aspose.com/slides/net/aspose.slides.animation/imotioncmdpath/) [Points](https://reference.aspose.com/slides/net/aspose.slides.animation/imotioncmdpath/points/), [CommandType](https://reference.aspose.com/slides/net/aspose.slides.animation/imotioncmdpath/commandtype/), [PointsType](https://reference.aspose.com/slides/net/aspose.slides.animation/imotioncmdpath/pointstype/) ve [IsRelative](https://reference.aspose.com/slides/net/aspose.slides.animation/imotioncmdpath/isrelative/) sunar. Aşağıdaki örnekler `motion.pptx` içindeki bilinen üç‑komutluk yolu kullanır. Rastgele bir giriş için, düzenlemeden önce etkileri ve nokta sayılarını kontrol edip komut tiplerini doğrulayın.
 
 ### **Komutları ve Koordinatları Okuma**
 
-Yolu değişmeden okuyun. End ve close‑loop komutları nokta gerektirmez; bu yüzden null bir nokta dizisine izin verin.
+Yolu değiştirmeden okuyun. Bitiş ve kapatma‑döngü komutları nokta gerektirmez; bu yüzden null nokta dizisine izin verin.
 
-Çıktı, her komutu ilgili göreceli‑koordinat bayrağıyla eşleştirir, ardından noktalarını listeler. Bu, yolu değiştirmeden önce bir uç noktayı ofsetten ayırmanıza olanak tanır. Eğri üç nokta listeler; bu dosyadaki düz çizgi yalnız bir nokta listeler.
+Çıktı, her komutu onun göreli‑koordinat bayrağıyla birlikte listeler, ardından noktalarını gösterir. Bu, yolu değiştirmeden önce bir uç nokta mı yoksa bir kaydırma mı olduğunu ayırt etmenizi sağlar. Bir eğri üç nokta listelerken, bu dosyadaki düz çizgi yalnız bir nokta listeler.
 
 ```csharp
 using System;
@@ -460,13 +486,13 @@ foreach (var segment in path)
 }
 ```
 
-Liste bir başlangıç noktası, (0.25, 0)’de biten mutlak bir çizgi ve bir end komutu içerir.
+Liste bir başlangıç noktası, (0.25, 0)’da sona eren mutlak bir çizgi ve bir bitiş komutu içerir.
 
 ### **Uç Noktayı Değiştirme**
 
 `motion.pptx` dosyasını açın ve çizginin nokta dizisini değiştirerek uç noktasını taşıyın.
 
-Girdi dosyasında indeks 0 başlangıç komutu, indeks 1 çizgidir. Çizginin tek noktasını değiştirerek hedefi, komut tipini, zamanlamasını veya koleksiyondaki konumunu etkilemeden değiştirirsiniz. Komut mutlak koordinat kullandığından, yeni çift bir konumu temsil eder; ofset eklemez.
+Girdi dosyasında, indeks 0 başlangıç komutu, indeks 1 çizgidir. Çizginin tek noktasını değiştirmek, komut tipini, zamanlamasını ya da koleksiyondaki konumunu etkilemeden hedefini değiştirir. Komut mutlak koordinat kullandığından, yeni çift bir konumu belirtir, ek bir kaydırma değil.
 
 ```csharp
 using System.Drawing;
@@ -487,9 +513,9 @@ presentation.Save("motion-endpoint.pptx", SaveFormat.Pptx);
 
 ### **Bir Segmenti Değiştirme**
 
-[Insert](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/imotionpath/insert/) ve [RemoveAt](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/imotionpath/removeat/) kullanarak `motion.pptx` içindeki çizgiyi değiştirin. Ekleme, eski çizgiyi indeks 2’ye kaydırır.
+[Insert](https://reference.aspose.com/slides/net/aspose.slides.animation/imotionpath/insert/) ve [RemoveAt](https://reference.aspose.com/slides/net/aspose.slides.animation/imotionpath/removeat/) kullanarak `motion.pptx` içindeki çizgiyi değiştirin. Ekleme, eski çizgiyi indeks 2’ye kaydırır.
 
-Bu, mevcut koordinatları düzenlemek yerine bir komut nesnesini değiştirmenin gösterimidir. Eklemeden sonra koleksiyon geçici olarak başlangıç komutu, yeni çizgi, eski çizgi ve end komutu içerir. İndeks 2’yi kaldırmak eski çizgiyi atar ve yeni rotayı yerinde bırakır.
+Bu, mevcut koordinatları düzenlemek yerine bir komut nesnesini değiştirmeyi gösterir. Eklemeden sonra koleksiyon geçici olarak başlangıç komutu, yeni çizgi, eski çizgi ve bitiş komutu içerir. İndeks 2‑yi kaldırmak eski çizgiyi atar ve yeni rotayı yerinde bırakır.
 
 ```csharp
 using System.Drawing;
@@ -508,13 +534,13 @@ path.RemoveAt(2);
 presentation.Save("motion-edited.pptx", SaveFormat.Pptx);
 ```
 
-Kaydedilen yol hâlâ üç komuta sahiptir; yeni çizgi (0.2, 0.1)’de biter ve end komutu son sıradadır.
+Kaydedilen yol hâlâ üç komut içerir; yeni çizgi (0.2, 0.1)’de biter ve bitiş komutu son sıradadır.
 
-## **Mevcut Bir Davranışı Değiştirme ve Doğrulama**
+## **Mevcut Bir Davranışı Değiştirin ve Doğrulayın**
 
-Davranışın indeksi bilinmiyorsa, türüne göre seçin. Bu örnek `rotation.pptx` dosyasını açar, [IRotationEffect](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/irotationeffect/) bulur, açıyı değiştirir ve dosyayı yeniden açtıktan sonra kaydedilen değeri kontrol eder.
+Davranışın indeksi bilinmiyorsa, tipiyle seçin. Bu örnek `rotation.pptx` dosyasını açar, [IRotationEffect](https://reference.aspose.com/slides/net/aspose.slides.animation/irotationeffect/) bulur, açıyı değiştirir ve dosyayı yeniden açtıktan sonra kaydedilen değeri kontrol eder.
 
-Tür kontrolü, döndürme olmayan davranışları döngüde atlamanızı sağlar. İkinci yükleme, kaydedilen dosyayı ayrı bir sunum nesnesine okur; böylece karşılaştırma bellekte hâlâ tutulan değer yerine kalıcı veriyi inceler. Bu örnek, bilinen etkinin ana dizide ilk olduğu varsayımına dayanır; türüne göre davranış seçmek rastgele bir sunumda doğru etkiyi bulmayabilir.
+Tip kontrolü, döndürme olmayan davranışları döngünün atlamasını sağlar. İkinci yükleme, kaydedilen dosyayı ayrı bir sunum nesnesine okur; böylece karşılaştırma bellekte hâlâ tutulan değeri değil, kalıcı veriyi denetler. Bu örnek hâlâ bilinen etkinin ana sıralamanın ilkinde olduğunu varsayar; tip ile seçim, rastgele bir sunumda doğru etkiyi bulmayabilir.
 
 ```csharp
 using System;
@@ -543,41 +569,41 @@ foreach (var behavior in savedEffect.Behaviors)
 }
 ```
 
-Çıktı `Rotation preserved: True` olur. Aynı tür‑kontrol desenini diğer davranışlar için de uygulayın. Tam bir koruma kontrolü için hedef şekil, efekt, davranış türleri ve sırası, zamanlama ve yol komutlarını karşılaştırın. Ondalıklı değerler için sayısal bir tolerans kullanın. Animasyon düzeni bilinmeyen bir sunum için, ana ve etkileşimli dizileri dolaşmak üzere [Şekil Animasyonlarını Oku](/slides/tr/net/shape-animation/#read-shape-animations) bölümüne bakın.
+Çıktı `Rotation preserved: True` olur. Aynı tip‑kontrol kalıplarını diğer davranışlar için de uygulayın. Tam bir koruma kontrolü için hedef şekil, etki, davranış tipleri ve sırası, zamanlama ve yol komutları karşılaştırılmalıdır. Sayısal değerlerde kayan nokta toleransı kullanın. Animasyon düzeni bilinmeyen bir sunum için ana ve etkileşimli sıraların gezintisi hakkında [Şekil Animasyonlarını Oku](/slides/tr/net/shape-animation/#read-shape-animations) bölümüne bakın.
 
-## **Davranış Sırası, Hazır Ayarlar ve Oynatma**
+## **Davranış Sırası, Ön Ayarlar ve Oynatma**
 
-[IBehaviorCollection](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/ibehaviorcollection/) içindeki sıra, bir efektin işlemlerinin depolanma sırasıdır. Bu, her davranışın otomatik olarak öncekini bekleyeceği bir çalma listesi değildir. Zamanlama ve kapsayan efekt planlamayı belirler. Davranışlar örtüşebilir ve aynı özelliğe ait işlemler [Additive](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/ibehavior/additive/) ve [Accumulate](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/ibehavior/accumulate/) yoluyla etkileşebilir. “Taşı, sonra döndür” gibi bir zamanlama elde etmek için sadece koleksiyon sırasını değiştirmeyin; [Şekil Animasyonu](/slides/tr/net/shape-animation/) bölümünde açıklandığı gibi açık zamanlama veya ayrı efektler kullanın.
+[IBehaviorCollection](https://reference.aspose.com/slides/net/aspose.slides.animation/ibehaviorcollection/) içindeki sıra, bir etkinin operasyonlarının saklanan sırasıdır. Bu, her davranışın otomatik olarak bir öncekinin bitmesini beklediği bir oynatma listesi değildir. Zamanlama ve çevreleyen etki planlamayı belirler. Davranışlar çakışabilir ve aynı özelliğe yönelik işlemler [Additive](https://reference.aspose.com/slides/net/aspose.slides.animation/ibehavior/additive/) ve [Accumulate](https://reference.aspose.com/slides/net/aspose.slides.animation/ibehavior/accumulate/) aracılığıyla etkileşebilir. “Taşı, ardından döndür” gibi bir sıralamayı sadece koleksiyon yeniden sıralamasıyla elde etmeyin; zamanlamayı açıkça ayarlayın veya [Şekil Animasyonu](/slides/tr/net/shape-animation/) bölümünde açıklandığı gibi ayrı etkiler kullanın.
 
-Efektin [Type](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/ieffect/type/) ve [Subtype](https://reference.aspose.com/slides/tr/net/aspose.slides.animation/ieffect/subtype/) hazır ayarı tanımlar; bu, düzenlenmiş bir davranış ağacının tam bir tanımı değildir. Özelleştirilmiş davranışları özelleştirmeden önce hazır ayar ve alt tipini seçin: hazır ayarı değiştirmek koleksiyonu yeniden oluşturur ve özel işlemlerinizi silebilir. Örneğin, özelleştirilmiş bir Spin etkisini Fade’a değiştirirseniz, döndürme davranışı set ve filter davranışlarıyla değiştirilir. Hazır ayar veya alt tip değiştirildikten sonra koleksiyonu tekrar inceleyin. Hazır ayar davranışlarını temizlemek, hazır ayarın ihtiyaç duyduğu görünürlük veya başlatma işlemlerini de kaldırabilir. Örnekler, görünür şekiller kullanır ve davranışları değiştirir; her hazır ayarın tüm uygulamasını yeniden oluşturmaz.
+Etkinin [Type](https://reference.aspose.com/slides/net/aspose.slides.animation/ieffect/type/) ve [Subtype](https://reference.aspose.com/slides/net/aspose.slides.animation/ieffect/subtype/) ön ayarını tanımlar. Bunlar, düzenlenmiş bir davranış ağacının tam bir tanımı değildir. Davranışları özelleştirmeden önce ön ayarı ve alt tipi seçin: ön ayarı değiştirmek koleksiyonu yeniden oluşturabilir ve özel işlemlerinizi kaybedebilir. Örneğin, özelleştirilmiş bir Spin etkisini Fade’a değiştirirseniz, döndürme davranışı set ve filter davranışlarıyla değiştirilebilir. Ön ayar ya da alt tip değiştirildikten sonra koleksiyonu tekrar inceleyin. Ön ayar davranışlarını temizlemek, ön ayarın ihtiyaç duyduğu görünürlük ya da başlatma işlemlerini de kaldırabilir. Örneklerde kasıtlı olarak görünür şekiller kullanılmış ve davranışlar değiştirilmiştir; bütün bir ön ayarın iç uygulaması yeniden oluşturulmamıştır.
 
 ## **Biçim Uyumluluğu**
 
-Korunan bir davranış ağacı, her izleyici veya dışa aktarım motorunda aynı oynatımı garanti etmez. Kaydedilen veriyi ve oluşturulan çıktıyı ayrı ayrı kontrol edin.
+Korunan bir davranış ağacı, her görüntüleyicide ya da dışa aktarma motorunda aynı oynatımı garantilemez. Kaydedilen veriyi ve işlenen çıktıyı ayrı ayrı kontrol edin.
 
-| Biçim veya çıktı | Kontrol Edilecekler |
+| Biçim veya çıktı | Kontrol Edilmesi Gereken |
 | --- | --- |
-| PPTX | Bu örneklerde birincil biçim olarak kullanın. Düzenlenebilir davranış ağacını doğrulamak için yeniden açın, ardından hedef PowerPoint sürümünde oynatımı test edin. |
-| PPT | Eski ikili temsil PPTX’den farklılık gösterebilir. Ayrı bir kaydet‑yeniden‑aç döngüsü ve oynatım testi yapın; PPTX çıktısının başarılı olması, her özel kombinasyonun desteklendiğini göstermez. |
-| PDF, PNG, JPEG ve diğer statik slayt görselleri | Statik slayt temsili içerir; oynatılabilir bir davranış zaman çizelgesi veya garantili bir son animasyon karesi yoktur. |
-| [HTML5](/slides/tr/net/export-to-html5/) | Dışa aktarma seçeneklerinde şekil animasyonu etkinleştirildiğinde desteklenen animasyonları oynatabilir. Tarayıcıda özel kombinasyonları test edin. |
-| [Animasyonlu GIF](/slides/tr/net/convert-powerpoint-to-animated-gif/) | Oluşturulmuş kareleri saklar; düzenlenebilir davranışları veya tıklama‑tetiklenen etkileşimi içermez. Gerçek hareketi kontrol edin. |
-| [Video](/slides/tr/net/convert-powerpoint-to-video/) | Animasyon karelerini işleyip videoya kodlar. Destek, renderlayıcının [desteklenen animasyon ve efektleri](/slides/tr/net/convert-powerpoint-to-video/#supported-animations-and-effects) ile sınırlıdır; komutlar ve etkileşimli olaylar düzenlenebilir bir zaman çizelgesine dönüşmez. |
+| PPTX | Bu örnekler için birincil biçim olarak kullanın. Düzenlenebilir davranış ağacını doğrulamak için yeniden açın, ardından hedef PowerPoint sürümünde oynatımı kontrol edin. |
+| PPT | Eski ikili temsili PPTX’ten farklı olabilir. Ayrı bir kaydet‑yeniden‑aç döngüsü ve oynatım testi yapın; başarılı PPTX çıktısına dayanarak her özel kombinasyonun desteklendiğini varsaymayın. |
+| PDF, PNG, JPEG ve diğer statik slayt görselleri | Statik slayt temsili sağlar; oynatılabilir bir davranış zaman çizelgesi ya da garantili bir son animasyon karesi içermez. |
+| [HTML5](/slides/tr/net/export-to-html5/) | Dışa aktarım seçeneklerinde şekil animasyonu etkinleştirildiğinde desteklenen animasyonları oynatabilir. Tarayıcıda özel kombinasyonları test edin. |
+| [Animasyonlu GIF](/slides/tr/net/convert-powerpoint-to-animated-gif/) | İşlenmiş kareleri saklar; düzenlenebilir davranışlar ya da tıklama‑tetiklemeli etkileşim içermez. Gerçek render edilen hareketi kontrol edin. |
+| [Video](/slides/tr/net/convert-powerpoint-to-video/) | Animasyon karelerini render eder ve video olarak kodlar. Destek, renderlayıcının [desteklenen animasyon ve efektleri](/slides/tr/net/convert-powerpoint-to-video/#supported-animations-and-effects) ile sınırlıdır; komutlar ve etkileşimli olaylar düzenlenebilir bir zaman çizelgesi haline gelmez. |
 
 ## **SSS**
 
-**Efektime bir davranış eklemeden önce neden zaten davranışlar var?**
+**Neden bir etki, ek bir davranış eklemeden önce zaten davranışlar içeriyor?**
 
-Önceden tanımlı bir efekt, temel işlemlerini otomatik olarak oluşturabilir. Hazır ayarı genişletmek mi yoksa davranışlarını değiştirmek mi istediğinize karar vermeden önce onları inceleyin.
+Önceden tanımlanmış bir etki, temel operasyonlarını oluşturabilir. Ön ayarı genişletmek mi yoksa davranışlarını değiştirmek mi istediğinize karar vermeden önce bunları inceleyin.
 
-**Bir davranışı başa taşısam önce mi oynatılır?**
+**Bir davranışı başa taşıdığımda önce mi oynatılır?**
 
-Zorunlu değildir. Koleksiyon sırası zamanlamanın yerini tutmaz. Gecikmeleri, süreleri ve aynı özellik üzerindeki işlemlerin etkileşimini kontrol edin.
+Mutlaka değil. Koleksiyon sırası zamanlamanın yerini tutmaz. Gecikmeleri, süreleri ve aynı özelliğe yönelik işlemler arasındaki etkileşimleri kontrol edin.
 
 **Neden bir end komutunun noktası yok?**
 
-Yolun sonunu işaret eder ve koordinat gerektirmez. Dosyadan okunan bir yolda null bir nokta dizisi olup olmadığını kontrol edin.
+Bu, yolun sonunu işaret eder ve koordinat gerektirmez. Dosyadan okunan bir yolu incelerken null nokta dizisi olup olmadığını kontrol edin.
 
-**Başarılı bir tur (round‑trip) oynatımı teyit etmek için yeterli mi?**
+**Başarılı bir yuvarlak dönüş (round‑trip) oynatımı doğrulamak için yeterli mi?**
 
-Hayır. Yeniden açma, kontrol ettiğiniz özelliklerin korunup korunmadığını gösterir. Görsel davranışı teyit etmek için slayt gösterisi oynatıcı veya animasyonlu dışa aktarımı ayrı ayrı test edin.
+Hayır. Yeniden açma, kontrol ettiğiniz özelliklerin korunup korunmadığını doğrular. Görsel davranışı onaylamak için slayt gösterisi oynatıcı ya da animasyonlu dışa aktarımı ayrıca test edin.

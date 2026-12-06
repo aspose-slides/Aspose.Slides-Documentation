@@ -12,34 +12,34 @@ keywords:
 - sunum
 - PHP
 - Aspose.Slides
-description: "Aspose.Slides for PHP via Java kullanarak PowerPoint sunumlarında özel animasyon davranışlarını ve düzenlenebilir hareket yollarını oluşturun, inceleyin ve değiştirin."
+description: "Aspose.Slides for PHP via Java ile PowerPoint sunumlarında özel animasyon davranışlarını ve düzenlenebilir hareket yollarını oluşturun, inceleyin ve değiştirin."
 ---
 ## **Genel Bakış**
 
-Özel animasyon davranışları, bir renk değişikliği, bir şeklin döndürülmesi veya düzenlenebilir bir hareket yolu izlenmesi gibi bir animasyon etkisinin bireysel işlemlerini kontrol etmenizi sağlar. Bu kılavuz, davranışları oluşturma ve birleştirme, zamanlamalarını yapılandırma, mevcut animasyonları inceleme ve değiştirme ve özelliklerinin bir sunum kaydedilip tekrar açıldıktan sonra korunup korunmadığını doğrulama konularını gösterir.
+Özel animasyon davranışları, bir animasyon etkisi içinde renk değiştirme, şekil döndürme veya düzenlenebilir bir hareket yolu izleme gibi bireysel işlemleri kontrol etmenizi sağlar. Bu kılavuz, davranışları nasıl oluşturup birleştireceğinizi, zamanlamalarını nasıl yapılandıracağınızı, mevcut animasyonları nasıl inceleyeceğinizi ve değiştireceğinizi ve özelliklerinin bir sunumu kaydedip yeniden açtıktan sonra da korunup korunmadığını nasıl doğrulayacağınızı gösterir.
 
-Önceden tanımlanmış etkiler ve tıklama tetikleyicileri için, **[Şekil Animasyonu](/slides/tr/php-java/shape-animation/)** bölümüne bakın.
+Önceden tanımlı efektler ve tıklama tetikleyicileri için **[Şekil Animasyonu](/slides/tr/php-java/shape-animation/)** bölümüne bakın.
 
-## **Animasyon Modelini Anlama**
+## **Animasyon Modelini Anlayın**
 
-Bir animasyon, **Zaman Çizelgesi → Dizi → Etki → Davranışlar** şeklinde düzenlenir:
+Bir animasyon **Zaman Çizelgesi → Sıra → Etki → Davranışlar** olarak düzenlenir:
 
-- Her slayt, ana dizisini ve etkileşimli dizilerini içeren bir zaman çizelgesine sahiptir.
-- Bir [Sequence](https://reference.aspose.com/slides/tr/php-java/aspose.slides/sequence/) birden çok şekle yönelik etkiler içerir.
-- Bir [Effect](https://reference.aspose.com/slides/tr/php-java/aspose.slides/effect/) hedef şekli, ön ayarı, alt tipini ve etki zamanlamasını tanımlar.
-- [Effect::getBehaviors](https://reference.aspose.com/slides/tr/php-java/aspose.slides/effect/getbehaviors/) tarafından döndürülen koleksiyon, rengi değiştirme, hareket ettirme, döndürme, bir özelliği ayarlama vb. gibi etkiyi uygulayan işlemleri içerir.
+- Her slayt, ana sırasını ve etkileşimli sıralarını içeren bir zaman çizelgesine sahiptir.
+- Bir [Sequence](https://reference.aspose.com/slides/php-java/aspose.slides/sequence/) etkileri içerir; bu etkiler farklı şekilleri hedefleyebilir.
+- Bir [Effect](https://reference.aspose.com/slides/php-java/aspose.slides/effect/) hedef şekli, ön ayarı, alt türü ve etki zamanlamasını tanımlar.
+- [Effect::getBehaviors](https://reference.aspose.com/slides/php-java/aspose.slides/effect/#getBehaviors) tarafından döndürülen koleksiyon, rengi değiştirme, taşıma, döndürme, özellik ayarlama gibi etkiyi uygulayan işlemleri içerir.
 
-## **Bireysel Davranışlar Oluşturma**
+## **Tek Tek Davranışları Oluşturun**
 
-Bir etki oluşturmak ve [getBehaviors](https://reference.aspose.com/slides/tr/php-java/aspose.slides/effect/getbehaviors/) koleksiyonuna erişmek için [Sequence::addEffect](https://reference.aspose.com/slides/tr/php-java/aspose.slides/sequence/addeffect/) yöntemini çağırın. Bir ön ayar bu koleksiyonu otomatik olarak doldurabilir. Ön ayarı genişletirken işlemlerini koruyun veya kasıtlı olarak değiştirmek istediğinizde [clear](https://reference.aspose.com/slides/tr/php-java/aspose.slides/behaviorcollection/clear/) kullanın.
+Bir etki yaratmak ve [getBehaviors](https://reference.aspose.com/slides/php-java/aspose.slides/effect/#getBehaviors) koleksiyonuna erişmek için [Sequence::addEffect](https://reference.aspose.com/slides/php-java/aspose.slides/sequence/#addEffect) çağırın. Bir ön ayar bu koleksiyonu otomatik olarak doldurabilir. Ön ayarı genişletirken işlemlerini tutun veya kasıtlı olarak değiştirecekseniz [clear](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorcollection/#clear) kullanın.
 
-[BehaviorFactory](https://reference.aspose.com/slides/tr/php-java/aspose.slides/behaviorfactory/) aşağıda gösterilen sekiz davranış türünü oluşturur. Hareket, **[Bir Hareket Yolu Oluştur](#build-a-motion-path)** bölümünde ele alınır. Her alıntı, gerekli importları içerir ve PHP/Java Bridge ile Aspose.Slides PHP kitaplığının yüklendiğini varsayar. Sonraki düzenleme örnekleri hangi çıktı dosyasını kullandıklarını belirtir.
+[BehaviorFactory](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/) aşağıda gösterilen sekiz davranış türünü oluşturur. Hareket, **[Bir Hareket Yolu Oluştur](#build-a-motion-path)** bölümünde ele alınır. Her kod parçacığı gerekli `use` ifadelerini içerir ve PHP/Java Bridge ile Aspose.Slides PHP kitaplığının yüklendiğini varsayar. Sonraki düzenleme örnekleri hangi çıktı dosyasını kullandıklarını belirtir.
 
-### **Dönme**
+### **Döndürme**
 
-Bir dönüş oluşturmak için [createRotationEffect](https://reference.aspose.com/slides/tr/php-java/aspose.slides/behaviorfactory/createrotationeffect/) yöntemini kullanın. [getBy](https://reference.aspose.com/slides/tr/php-java/aspose.slides/rotationeffect/getby/) derece cinsinden göreli bir açı belirler; [getFrom](https://reference.aspose.com/slides/tr/php-java/aspose.slides/rotationeffect/getfrom/) ve [getTo](https://reference.aspose.com/slides/tr/php-java/aspose.slides/rotationeffect/getto/) uç noktaları tanımlar.
+Bir döndürme oluşturmak için [createRotationEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createRotationEffect) kullanın. [getBy](https://reference.aspose.com/slides/php-java/aspose.slides/rotationeffect/#getBy) derece cinsinden göreceli bir açı belirtir; [getFrom](https://reference.aspose.com/slides/php-java/aspose.slides/rotationeffect/#getFrom) ve [getTo](https://reference.aspose.com/slides/php-java/aspose.slides/rotationeffect/#getTo) uç noktaları tanımlar.
 
-Örnek, bir Spin etkisiyle başlar, ön ayar işlemlerini tek bir dönüş davranışıyla değiştirir ve bu işleme iki saniyelik bir süre verir. 90 derecelik bir göreli açı, şeklin başlangıç yönünden bir çeyrek dönüş anlamına gelir; bu yüzden açık bir başlangıç açısına gerek yoktur.
+Örnek, bir Spin etkisiyle başlar, ön ayar işlemlerini bir döndürme davranışıyla değiştirir ve bu işleme iki saniyelik bir süre verir. 90 derecelik göreceli açı, şeklin başlangıç yönünden çeyrek dönüş anlamına gelir; bu yüzden açık bir başlangıç açısına gerek yoktur.
 
 ```php
 use aspose\slides\BehaviorFactory;
@@ -74,13 +74,13 @@ try {
 }
 ```
 
-`rotation.pptx` bir şekil ve bir dönüş davranışı içerir. Aşağıdaki koleksiyon, zamanlama ve dönüş‑düzenleme örnekleri bu dosyayı kullanır.
+`rotation.pptx` bir şekil ve bir döndürme davranışı içerir. Aşağıdaki koleksiyon, zamanlama ve döndürme‑düzenleme örnekleri bu dosyayı kullanır.
 
 ### **Ölçeklendirme**
 
-X/Y yüzde değerleriyle [createScaleEffect](https://reference.aspose.com/slides/tr/php-java/aspose.slides/behaviorfactory/createscaleeffect/) kullanın: [getFrom](https://reference.aspose.com/slides/tr/php-java/aspose.slides/scaleeffect/getfrom/) ve [getTo](https://reference.aspose.com/slides/tr/php-java/aspose.slides/scaleeffect/getto/) başlangıç ve bitiş boyutlarını tanımlarken, [getBy](https://reference.aspose.com/slides/tr/php-java/aspose.slides/scaleeffect/getby/) göreli bir değişikliği belirtir. Burada 100, orijinal boyutu ifade eder.
+X/Y yüzde değerleriyle [createScaleEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createScaleEffect) kullanın: [getFrom](https://reference.aspose.com/slides/php-java/aspose.slides/scaleeffect/#getFrom) ve [getTo](https://reference.aspose.com/slides/php-java/aspose.slides/scaleeffect/#getTo) başlangıç ve bitiş boyutlarını tanımlarken, [getBy](https://reference.aspose.com/slides/php-java/aspose.slides/scaleeffect/#getBy) göreceli bir değişikliği tanımlar. Burada 100, özgün boyutu temsil eder.
 
-Örnek, iki saniye içinde her iki ekseni de %100’den %125’e kadar büyütür. Yatay ve dikey yüzde değerleri eşit olduğunda şeklin oranı korunur; farklı yüzde değerleri bir ekseni diğerinden daha fazla uzatır.
+Örnek, iki saniye içinde her iki boyutu %100'den %125'e yükseltir. Yatay ve düşey yüzde değerlerinin eşit olması şeklin oranını korur; farklı yüzde değerleri bir boyutu diğerine göre daha fazla uzatır.
 
 ```php
 use aspose\slides\BehaviorFactory;
@@ -121,13 +121,15 @@ try {
 
 ### **Renk**
 
-Dolgu rengini mavi’den turuncuya değiştirmek için [createColorEffect](https://reference.aspose.com/slides/tr/php-java/aspose.slides/behaviorfactory/createcoloreffect/) kullanın. [getFrom](https://reference.aspose.com/slides/tr/php-java/aspose.slides/coloreffect/getfrom/) ve [getTo](https://reference.aspose.com/slides/tr/php-java/aspose.slides/coloreffect/getto/) renklerdir; [getBy](https://reference.aspose.com/slides/tr/php-java/aspose.slides/coloreffect/getby/) bir renk ofsetidir. Davranışın [BehaviorPropertyCollection](https://reference.aspose.com/slides/tr/php-java/aspose.slides/behaviorpropertycollection/) animasyonu yapılan özelliği tanımlar.
+[ColorEffect::setColorSpace](https://reference.aspose.com/slides/php-java/aspose.slides/coloreffect/#setColorSpace) ile [getFrom](https://reference.aspose.com/slides/php-java/aspose.slides/coloreffect/#getFrom) ve [getTo](https://reference.aspose.com/slides/php-java/aspose.slides/coloreffect/#getTo) dolgu renkleri arasındaki geçişi PowerPoint'in nasıl yorumlayacağını seçin. [ColorSpace::RGB](https://reference.aspose.com/slides/php-java/aspose.slides/colorspace/) kırmızı, yeşil ve mavi kanalları ara değer olarak alır. HSL, ton, doygunluk ve açıklık kullanır. HSL için [ColorEffect::setDirection](https://reference.aspose.com/slides/php-java/aspose.slides/coloreffect/#setDirection) [saat yönünde veya saat yönünün tersinde](https://reference.aspose.com/slides/php-java/aspose.slides/colordirection/) renk çarkı etrafındaki yolu seçer. Her iki yön de şekil yerinde kalırken başlangıç renginden bitiş rengine doğru oynar.
 
-Şeklin katı dolgusu başlangıçta mavi olarak ayarlanır; bu, animasyonun başlangıç rengine eşdeğerdir. Dolgu‑renk özelliğini seçmek, davranışa şeklin hangi kısmının değişeceğini söyler; yalnızca renk uç noktaları bu özelliği tanımlamaz. Kaydedilen etki, turuncuya iki saniyelik bir geçişi tanımlar.
+Örnek, üç dikdörtgenin dolgusunu kırmızıdan maviye animasyonlamak için [createColorEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createColorEffect) kullanır. Üçü aynı anda başlar ve altı saniye sürer.
 
 ```php
 use aspose\slides\BehaviorFactory;
 use aspose\slides\BehaviorProperty;
+use aspose\slides\ColorDirection;
+use aspose\slides\ColorSpace;
 use aspose\slides\EffectSubtype;
 use aspose\slides\EffectTriggerType;
 use aspose\slides\EffectType;
@@ -138,40 +140,56 @@ use aspose\slides\ShapeType;
 
 $baseDirectory = getcwd();
 
+$red = new Java("java.awt.Color", 255, 0, 0);
 $blue = new Java("java.awt.Color", 0, 0, 255);
 
 $presentation = new Presentation();
 try {
     $slide = $presentation->getSlides()->get_Item(0);
 
-    $shape = $slide->getShapes()->addAutoShape(ShapeType::Rectangle, 100, 100, 160, 80);
-    $shape->getFillFormat()->setFillType(FillType::Solid);
-    $shape->getFillFormat()->getSolidFillColor()->setColor($blue);
-
-    $effect = $slide->getTimeline()->getMainSequence()->addEffect($shape, EffectType::ChangeFillColor, EffectSubtype::None, EffectTriggerType::OnClick);
-    $effect->getBehaviors()->clear();
-
     $factory = new BehaviorFactory();
-    $color = $factory->createColorEffect();
-    $color->getProperties()->add(BehaviorProperty::getFillColor()->getValue());
-    $color->getFrom()->setColor($blue);
-    $orange = new Java("java.awt.Color", 255, 165, 0);
-    $color->getTo()->setColor($orange);
-    $color->getTiming()->setDuration(2);
 
-    $effect->getBehaviors()->add($color);
+    $labels = ["RGB", "HSL clockwise", "HSL counterclockwise"];
+    $spaces = [ColorSpace::RGB, ColorSpace::HSL, ColorSpace::HSL];
+    $directions = [ColorDirection::Clockwise, ColorDirection::Clockwise, ColorDirection::CounterClockwise];
 
-    $presentation->save($baseDirectory . DIRECTORY_SEPARATOR . "color.pptx", SaveFormat::Pptx);
+    $x = 30;
+    foreach ($labels as $i => $label) {
+        $shape = $slide->getShapes()->addAutoShape(ShapeType::Rectangle, $x, 190, 210, 120);
+        $shape->addTextFrame($label);
+        $shape->getFillFormat()->setFillType(FillType::Solid);
+        $shape->getFillFormat()->getSolidFillColor()->setColor($red);
+
+        $effect = $slide->getTimeline()->getMainSequence()->addEffect($shape, EffectType::ChangeFillColor, EffectSubtype::None, EffectTriggerType::WithPrevious);
+        $effect->getBehaviors()->clear();
+
+        $color = $factory->createColorEffect();
+        $color->getProperties()->add(BehaviorProperty::getFillColor()->getValue());
+        $color->getFrom()->setColor($red);
+        $color->getTo()->setColor($blue);
+        $color->setColorSpace($spaces[$i]);
+        $color->setDirection($directions[$i]);
+        $color->getTiming()->setDuration(6);
+        $effect->getBehaviors()->add($color);
+
+        $x += 225;
+    }
+
+    $presentation->save($baseDirectory . DIRECTORY_SEPARATOR . "color-spaces.pptx", SaveFormat::Pptx);
 } finally {
     $presentation->dispose();
 }
 ```
 
+`color-spaces.pptx` dosyasını PowerPoint'te açın ve slayt gösterisini başlatmak için **F5** tuşuna basın. Dönüşüm ortasında dolgulara bakın. RGB dikdörtgeni koyu mor, saat yönündeki HSL dikdörtgeni yeşil ve saat yönünün tersindeki HSL dikdörtgeni parlak magenta üzerinden geçer.
+
+![Üç dikdörtgenin PowerPoint'te sırasıyla koyu mor, yeşil ve magenta üzerinden kırmızıdan maviye değişmesi.](color-spaces.gif)
+
 ### **Filtre**
 
-Bir silme (wipe) seçmek için [createFilterEffect](https://reference.aspose.com/slides/tr/php-java/aspose.slides/behaviorfactory/createfiltereffect/) kullanın. [getType](https://reference.aspose.com/slides/tr/php-java/aspose.slides/filtereffect/gettype/), [getSubtype](https://reference.aspose.com/slides/tr/php-java/aspose.slides/filtereffect/getsubtype/) ve [getReveal](https://reference.aspose.com/slides/tr/php-java/aspose.slides/filtereffect/getreveal/) sırasıyla filtreyi, yönü ve şeklin gösterilip gizleneceğini belirler.
+Bir silme (wipe) seçmek için [createFilterEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createFilterEffect) kullanın. [getType](https://reference.aspose.com/slides/php-java/aspose.slides/filtereffect/#getType), [getSubtype](https://reference.aspose.com/slides/php-java/aspose.slides/filtereffect/#getSubtype) ve [getReveal](https://reference.aspose.com/slides/php-java/aspose.slides/filtereffect/#getReveal) filtreyi, yönü ve şekli ortaya çıkarıp gizleyeceğini belirler.
 
-Bu örnek, sağ‑yön alt tipini kullanarak şekli gösteren iki saniyelik bir silme etkisi ayarlar. Filtre ayarları, etki içindeki davranışa aittir; bu nedenle ön ayarın orijinal işlemleri kaldırıldıktan sonra yapılandırılır.
+Bu örnek, sağ yön alt türünü kullanarak şekli ortaya çıkaran iki saniyelik bir silme efekti yapılandırır. Filtre ayarları etki içindeki davranışa aittir; bu nedenle ön ayarın orijinal işlemleri kaldırıldıktan sonra ayarlanırlar.
 
 ```php
 use aspose\slides\BehaviorFactory;
@@ -213,9 +231,9 @@ try {
 
 ### **Özellik**
 
-Şeffaflığı (opacity) animasyonlamak için [createPropertyEffect](https://reference.aspose.com/slides/tr/php-java/aspose.slides/behaviorfactory/createpropertyeffect/) kullanın. [getFrom](https://reference.aspose.com/slides/tr/php-java/aspose.slides/propertyeffect/getfrom/), [getTo](https://reference.aspose.com/slides/tr/php-java/aspose.slides/propertyeffect/getto/) ve [getBy](https://reference.aspose.com/slides/tr/php-java/aspose.slides/propertyeffect/getby/) dizgileri, [getValueType](https://reference.aspose.com/slides/tr/php-java/aspose.slides/propertyeffect/getvaluetype/) ve [getCalcMode](https://reference.aspose.com/slides/tr/php-java/aspose.slides/propertyeffect/getcalcmode/) ile yorumlanır. Üçünü de rastgele ayarlamaktan kaçının; uç noktaları ya da göreli bir ofseti seçin.
+Şeffaflığı animasyonlamak için [createPropertyEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createPropertyEffect) kullanın. [getFrom](https://reference.aspose.com/slides/php-java/aspose.slides/propertyeffect/#getFrom), [getTo](https://reference.aspose.com/slides/php-java/aspose.slides/propertyeffect/#getTo) ve [getBy](https://reference.aspose.com/slides/php-java/aspose.slides/propertyeffect/#getBy) üçü de [getValueType](https://reference.aspose.com/slides/php-java/aspose.slides/propertyeffect/#getValueType) ve [getCalcMode](https://reference.aspose.com/slides/php-java/aspose.slides/propertyeffect/#getCalcMode) tarafından yorumlanan dize değerleridir. Üçünü de rastgele ayarlamaktan kaçının; uç noktaları ya da bir göreceli kaydırma seçin.
 
-Burada seçilen özellik şeffaflıktır ve sayısal dizgiler %25 şeffaflıktan tam şeffaflığa bir değişikliği gösterir. Doğrusal ara değerleme (linear interpolation), bu değerler arasında kademeli bir değişim tanımlar. Başka bir özellik için bu örneği uyarlarken, uygun bir değer türü ve uç değerler seçin.
+Burada seçilen özellik şeffaflıktır ve sayısal dizeler %25 şeffaflıktan tam şeffaflığa bir değişimi temsil eder. Doğrusal ara değer, bu değerler arasındaki yavaşça değişimi tanımlar. Başka bir özelliğe uyarlarken, o özelliğe uygun bir değer türü ve uç nokta değerleri seçin.
 
 ```php
 use aspose\slides\BehaviorFactory;
@@ -257,11 +275,11 @@ try {
 }
 ```
 
-### **Ayarla (Set)**
+### **Ata**
 
-Görünürlüğü atamak için [createSetEffect](https://reference.aspose.com/slides/tr/php-java/aspose.slides/behaviorfactory/createseteffect/) ve [getTo](https://reference.aspose.com/slides/tr/php-java/aspose.slides/seteffect/getto/) kullanın. Bir set davranışı uç noktalar arasında ara değerleme yapmaz.
+Görünürlüğü atamak için [createSetEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createSetEffect) kullanın ve [getTo](https://reference.aspose.com/slides/php-java/aspose.slides/seteffect/#getTo) ile değer atayın. Bir set davranışı uç noktalar arasında ara değer üretmez.
 
-Örnek, görünürlük özelliğini seçer ve davranış çalıştığında `visible` dizgisini atar. Bu minimal sunumda dikdörtgen zaten görünür olduğundan atama tek başına belirgin bir görsel değişim oluşturmayabilir. Bu tür bir işlem, şeklin ne zaman gizleneceği veya gösterileceği kontrol eden daha büyük bir etkinin parçası olarak yararlıdır.
+Örnek, görünürlük özelliğini seçer ve davranış çalıştığında dize `visible` atar. Dikdörtgen bu minimal sunumda zaten görünür olduğundan, atama tek başına belirgin bir görsel değişiklik üretmeyebilir. Bu tür bir işlem, şeklin ne zaman gizleneceğini ya da görüneceğini kontrol eden daha büyük bir etkinin parçası olarak faydalıdır.
 
 ```php
 use aspose\slides\BehaviorFactory;
@@ -299,9 +317,9 @@ try {
 
 ### **Komut**
 
-[createCommandEffect](https://reference.aspose.com/slides/tr/php-java/aspose.slides/behaviorfactory/createcommandeffect/) kullanın ve [getType](https://reference.aspose.com/slides/tr/php-java/aspose.slides/commandeffect/gettype/), [getCommandString](https://reference.aspose.com/slides/tr/php-java/aspose.slides/commandeffect/getcommandstring/) ve [getShapeTarget](https://reference.aspose.com/slides/tr/php-java/aspose.slides/commandeffect/getshapetarget/) ayarlarını yapın. Çalışma dizinine `sample.wav` adlı bir WAV kaydı koyun. Bu örnek, [addAudioFrameEmbedded](https://reference.aspose.com/slides/tr/php-java/aspose.slides/shapecollection/addaudioframeembedded/) ile kaydı ekler ve ses çerçevesine bir oynatma komutu ekler.
+[createCommandEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createCommandEffect) kullanın ve [getType](https://reference.aspose.com/slides/php-java/aspose.slides/commandeffect/#getType), [getCommandString](https://reference.aspose.com/slides/php-java/aspose.slides/commandeffect/#getCommandString) ve [getShapeTarget](https://reference.aspose.com/slides/php-java/aspose.slides/commandeffect/#getShapeTarget) özelliklerini yapılandırın. Çalışma dizinine `sample.wav` adlı bir WAV kaydı koyun. Bu örnek, [addAudioFrameEmbedded](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addAudioFrameEmbedded) ile gömülmüş ses çerçevesi ekler ve çalma komutunu bu çerçeveye bağlar.
 
-Ses çerçevesi hem etkinin hem de komutun hedefidir. Bu, oynatma isteğini gömülü kayda bağlar; yalnız bir komut dizgisi, hangi medya nesnesinin kontrol edileceğini belirtmez. Etki, slayt gösterisi sırasında bir tıklamayla başlaması için ayarlanmıştır.
+Ses çerçevesi hem etkinin hem de komutun hedefidir. Bu, çalma isteğini gömülü kayda bağlar; yalnız bir komut dizesi hangi ortam nesnesinin kontrol edileceğini belirtmez. Etkin, slayt gösterisi sırasında bir tıklama ile başlayacak şekilde ayarlanır.
 
 ```php
 use aspose\slides\BehaviorFactory;
@@ -343,13 +361,13 @@ try {
 }
 ```
 
-Kaydetme, komutu `command.pptx` dosyasına yazar; kaydı otomatik olarak çalmaz. Oynatma, komutu ve medya hedefini destekleyen bir slayt gösterisi oynatıcı gerektirir.
+Kaydetme, komutu `command.pptx` dosyasına yazar; kaydı oynatmaz. Oynatma, komutu ve medya hedefini destekleyen bir slayt gösterisi oynatıcı gerektirir.
 
 ## **Davranış Koleksiyonunu Yönetme**
 
-[BehaviorCollection](https://reference.aspose.com/slides/tr/php-java/aspose.slides/behaviorcollection/) **add**, **insert**, **remove** ve **removeAt** yöntemlerini destekler. Bu örnek `rotation.pptx` dosyasını açar, ölçeklendirme ekler, döndürmeden önce konumlandırır ve döndürmeyi kaldırır. Aynı nesneyi kaldırıp yeniden eklemek, kopya oluşturmadan depolanan konumu değiştirir.
+[BehaviorCollection](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorcollection/) **[add](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorcollection/#add)**, **[insert](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorcollection/#insert)**, **[remove](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorcollection/#remove)** ve **[removeAt](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorcollection/#removeAt)** metodlarını destekler. Bu örnek, `rotation.pptx` dosyasını açar, ölçekleme ekler, döndürmeden önce taşır ve döndürmeyi kaldırır. Aynı nesneyi kaldırıp yeniden eklemek, bir kopya oluşturmaz; sadece saklanan konumu değiştirir.
 
-Düzenleme sırası koleksiyonu **döndürme‑ölçekleme** → **ölçekleme‑döndürme** → **yalnız ölçekleme** şeklinde değiştirir. İndeksler mevcut koleksiyona göre değerlendirilir; kaldırma işlemi yeniden sıralamadan sonra döndürmenin yeni indeksini kullanır. Son sayım, hangi davranışın kaydedileceğini gösterir.
+Düzenlemeler dizisi koleksiyonu `rotation–scale`tan `scale–rotation`a, ardından yalnızca `scale`a dönüştürür. Dizindeki indisler mevcut koleksiyona göre değerlendirilir; kaldırma işlemi yeniden sıralamadan sonra döndürmenin yeni indeksini kullanır. Son sayma, hangi davranışın kaydedileceğini onaylar.
 
 ```php
 use aspose\slides\BehaviorFactory;
@@ -388,17 +406,17 @@ try {
 }
 ```
 
-Çıktı `ScaleEffect` olur: yalnız ölçeklendirme kalır. Koleksiyon sırası tek başına davranışları ard arda zamanlamaz. Tüm işlemleri değiştirmek istediğinizde koleksiyonu **clear** edin.
+Çıktı `ScaleEffect` olur: yalnızca ölçekleme kalır. Koleksiyon sırası tek başına davranışları birbiri ardına zamanlamaz. Tüm operasyonları değiştirdiğinizde koleksiyonu temizleyin.
 
 ## **Davranış Zamanlamasını Yapılandırma**
 
-Bir davranışın **Timing** nesnesi, **Effect::getTiming** tarafından döndürülen zamanlamadan bağımsızdır. Etki zamanlaması, kapsayıcı etkiyi planlarken; davranış zamanlaması, içindeki bir işlemi tanımlar.
+Bir davranış, **[Timing](https://reference.aspose.com/slides/php-java/aspose.slides/timing/)** nesnesi aracılığıyla kendi zamanlamasına sahiptir; bu zamanlama, [Effect::getTiming](https://reference.aspose.com/slides/php-java/aspose.slides/effect/#getTiming) tarafından döndürülen zamanlamadan bağımsızdır. Etki zamanlaması, kapsayan etkiyi planlarken; davranış zamanlaması, içinde gerçekleşen bir işlemi tanımlar.
 
 ### **Süre, Gecikme, Tekrar ve Hızlanma Ayarlama**
 
-`rotation.pptx` dosyasını açın ve **getDuration** ile saniye cinsinden süreyi, **getTriggerDelayTime** ile tetikleme gecikmesini ayarlayın. Tekrar sayısını **setRepeatCount** ile belirleyin. **getAccelerate** ve **getDecelerate** değerleri sürenin kesirleridir; toplamları en fazla 1 olmalıdır.
+`rotation.pptx` dosyasını açın ve saniye cinsinden süreyi ([getDuration](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getDuration)) ve tetikleme gecikmesini ([getTriggerDelayTime](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getTriggerDelayTime)) ayarlayın; ardından **[setRepeatCount](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#setRepeatCount)** ile tekrar sayısını belirleyin. **[getAccelerate](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getAccelerate)** ve **[getDecelerate](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getDecelerate)**, sürenin kesirleridir; toplamları en fazla 1 olmalıdır.
 
-Girdi dosyası, dönme davranışı içeren örnek rotasyon dosyasıdır. Bu örnek sadece o davranışın zamanlamasını değiştirir; 90 derece açı aynı kalır. Açıyı ve zamanlamayı ayrı tutmak, animasyonu yeniden oluşturmadan hızı ayarlamayı kolaylaştırır.
+Giriş dosyası, döndürme örneğinde oluşturulan dosyadır; ilk davranışın bir döndürme olduğu bilinir. Bu örnek yalnızca o davranışın zamanlamasını değiştirir; 90‑derecelik açı aynı kalır. Açıyı ve zamanlamayı ayrı tutmak, animasyonu yeniden oluşturmak zorunda kalmadan hızı ayarlamayı kolaylaştırır.
 
 ```php
 use aspose\slides\Presentation;
@@ -423,33 +441,33 @@ try {
 }
 ```
 
-Davranış iki saniyelik bir süre, yarım saniyelik bir gecikme ve 3 tekrar sayısı kullanır. Sürenin ilk ve son %20’si hızlanma ve yavaşlama için ayrılmıştır.
+Davranış iki saniyelik bir süre, yarım saniyelik bir gecikme ve 3 tekrar sayısı kullanır. Süresinin ilk ve son %20’lik kısmı hızlanma ve yavaşlama için ayrılmıştır.
 
-Diğer tekrar politikaları **getRepeatDuration**, **getRepeatUntilEndSlide**, **getRepeatUntilNextClick** gibi yöntemlerle seçilir; hepsini aynı anda etkinleştirmek yerine birini tercih edin. **getAutoReverse** ileri geçişten sonra animasyonu tersine oynatır. Hızlanma ve yavaşlama yalnız sürekli değişimlerde geçerlidir; kesikli atamalar ya da komutlar etkilenmez.
+Diğer tekrar politikaları arasında **[getRepeatDuration](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getRepeatDuration)**, **[getRepeatUntilEndSlide](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getRepeatUntilEndSlide)** ve **[getRepeatUntilNextClick](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getRepeatUntilNextClick)** bulunur; hepsini aynı anda etkinleştirmek yerine bir tanesini seçin. **[getAutoReverse](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getAutoReverse)**, ileri geçişten sonra animasyonu tersine oynatır. Hızlanma ve yavaşlama, sürekli değişikliklere uygulanır; ayrık atamalar veya komutlar için geçerli değildir.
 
 ## **Bir Hareket Yolu Oluşturma**
 
-[createMotionEffect](https://reference.aspose.com/slides/tr/php-java/aspose.slides/behaviorfactory/createmotioneffect/) ile hareket oluşturun. **getFrom**, **getTo** ve **getBy** yüzde tabanlı koordinatları veya ofsetleri tanımlar. Düzenlenebilir bir rota için bir [MotionPath](https://reference.aspose.com/slides/tr/php-java/aspose.slides/motionpath/) oluşturun ve **MotionEffect::setPath** ile atayın. **MotionPath** yol komutlarını depolar.
+[createMotionEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createMotionEffect) kullanarak hareket oluşturun. **[getFrom](https://reference.aspose.com/slides/php-java/aspose.slides/motioneffect/#getFrom)**, **[getTo](https://reference.aspose.com/slides/php-java/aspose.slides/motioneffect/#getTo)** ve **[getBy](https://reference.aspose.com/slides/php-java/aspose.slides/motioneffect/#getBy)**, yüzde tabanlı koordinatlar ya da ofsetler tanımlar. Düzenlenebilir bir rota için bir **[MotionPath](https://reference.aspose.com/slides/php-java/aspose.slides/motionpath/)** oluşturun ve **[MotionEffect::setPath](https://reference.aspose.com/slides/php-java/aspose.slides/motioneffect/#setPath)** ile atayın. **[MotionPath](https://reference.aspose.com/slides/php-java/aspose.slides/motionpath/)**, yol komutlarını saklar.
 
-[MotionCommandPathType](https://reference.aspose.com/slides/tr/php-java/aspose.slides/motioncommandpathtype/) işlemi seçer:
+**[MotionCommandPathType](https://reference.aspose.com/slides/php-java/aspose.slides/motioncommandpathtype/)** işlemi seçer:
 
-| Komut | Nokta Sayısı | Anlam |
+| Komut | Noktalar | Anlam |
 | --- | --- | --- |
 | MoveTo | One | Başlangıç konumunu ayarlar. |
-| LineTo | One | Düz bir segment boyunca uç noktasına hareket eder. |
+| LineTo | One | Düz bir segment boyunca uç noktasına taşır. |
 | CurveTo | Three | İki kontrol noktası ve bir uç nokta ile tanımlanan kübik eğriyi izler. |
-| CloseLoop | None | Başlangıç konumuna döner. |
+| CloseLoop | None | Başlangıç konumuna geri döner. |
 | End | None | Yolu sonlandırır. |
 
-[MotionPathPointsType](https://reference.aspose.com/slides/tr/php-java/aspose.slides/motionpathpointstype/) köşe ya da yumuşak noktalar gibi nokta‑düzenleme özelliklerini tanımlar; komut tipini değiştirmez. Eğri örneği için eğri nokta tipini, düz segmentler için köşe nokta tipini kullanın.
+**[MotionPathPointsType](https://reference.aspose.com/slides/php-java/aspose.slides/motionpathpointstype/)** nokta düzenleme özelliklerini tanımlar; örneğin köşe veya yumuşak noktalar. Bu, komut türünün yerini almaz. Aşağıdaki eğri örneği için eğri nokta türü, düz segmentler için köşe nokta türü kullanın.
 
-Yol koordinatları slayt boyutlarına göre normalize edilmiştir: X = 0.25, slayt genişliğinin çeyreğini temsil eder, 0.25 puan değildir. Pozitif Y aşağı doğru gider. Mutlak komutlar yol koordinat sisteminde pozisyon belirler; göreli komutlar geçerli konumdan ofset ekler. Bu, **getOrigin** (yolun referans çerçevesi) ve **getPathEditMode** (şekil taşındığında yolun nasıl hareket edeceği) ayarlarından ayrı bir kavramdır.
+Yol koordinatları slayt boyutlarına göre normalize edilir: X yer değişimi 0.25, slayt genişliğinin çeyreğini temsil eder, 0.25 puan değildir. Y pozitif ise aşağı yönlüdür. Mutlak komutlar yol koordinat sistemindeki konumları belirtirken, göreceli komutlar mevcut konuma ofset ekler. Bu, **[getOrigin](https://reference.aspose.com/slides/php-java/aspose.slides/motioneffect/#getOrigin)** ile yolun referans çerçevesini, **[getPathEditMode](https://reference.aspose.com/slides/php-java/aspose.slides/motioneffect/#getPathEditMode)** ile şekil hareket ettirildiğinde yolun nasıl hareket edeceğini kontrol eder.
 
 ### **Düz Bir Yol Oluşturma**
 
-Başlangıç noktası, bir düz segment ve bir bitiş komutu içeren bir hareket davranışı yaratın. **MotionPath::add** komut tipini, noktaları, nokta tipini ve göreli‑koordinat bayrağını alır.
+Başlangıç noktası, bir düz segment ve bir bitiş komutu içeren bir hareket davranışı oluşturun. **[MotionPath::add](https://reference.aspose.com/slides/php-java/aspose.slides/motionpath/#add)**, komut türünü, noktalarını, nokta türünü ve göreceli‑koordinat bayrağını alır.
 
-Başlangıç komutu (0, 0) oluşturur; çizgi (0.25, 0)’da sona erer, bu da slayt genişliğinin çeyreği kadar yatay bir kayma demektir. Bitiş komutunun koordinat noktası yoktur. Yol atandıktan sonra, hareket davranışı efekti rectangle’a bağlar.
+Başlangıç komutu (0, 0) konumunu kurar; çizgi (0.25, 0)’da sona erer ve rotaya slayt genişliğinin çeyreği kadar yatay bir yer değiştirme verir. Bitiş komutunun koordinat noktası yoktur. Yol atandıktan sonra hareket davranışı etkine eklenirse, bu rota dikdörtgene bağlanır.
 
 ```php
 use aspose\slides\BehaviorFactory;
@@ -497,13 +515,13 @@ try {
 }
 ```
 
-`motion.pptx` üç yol komutu içeren bir hareket davranışı barındırır. Aşağıdaki dosya‑düzenleme örnekleri bu yapıyı temel alır.
+`motion.pptx` üç yol komutlu bir hareket davranışı içerir. Aşağıdaki dosya‑düzenleme örnekleri bu yapıyı varsayar.
 
-### **Mutlak ve Göreli Koordinatları Karşılaştırma**
+### **Mutlak ve Göreceli Koordinatları Karşılaştırma**
 
-Bu iki yol nesnesi aynı rotayı tanımlar. Mutlak komut (0.3, 0.1)’de biter; göreli komut (0.1, 0.1) ofsetini mevcut konuma ekler, böylece (0.2, 0) elde edilir.
+Bu iki yol nesnesi aynı rotayı tanımlar. Mutlak komut (0.3, 0.1)’de sona ererken, göreceli komut (0.1, 0.1)’i mevcut konuma (0.2, 0) ekler.
 
-Her iki yol da aynı konumda başlar. Göreli çizgi için, X ve Y ofsetlerini mevcut konuma ekleyerek uç noktayı bulursunuz; mutlak çizgi için doğrudan uç noktayı okursunuz. Bayrağı dönüştürmeden koordinatları değiştirmek farklı bir rota tanımlar.
+Her iki yol da aynı konumda başlar. Göreceli çizgi için X ve Y ofsetlerini mevcut konuma ekleyerek uç noktayı elde edin; mutlak çizgi için doğrudan uç noktayı okuyun. Bayrağı koordinatları dönüştürmeden değiştirmek farklı bir rota tanımlamaya yol açar.
 
 ```php
 use aspose\slides\MotionCommandPathType;
@@ -524,13 +542,20 @@ $relativeOffset = [new Point2DFloat(0.1, 0.1)];
 $relativePath->add(MotionCommandPathType::LineTo, $relativeOffset, MotionPathPointsType::Corner, true);
 ```
 
-Bu yolları bir hareket davranışına atayarak sunumda kullanabilirsiniz. Son Boolean argüman, o komut için göreli koordinatları seçer.
+Her iki yolu da bir hareket davranışına atayarak sunumda kullanın. Son Boolean argüman, o komut için göreceli koordinatları seçer.
+
+
+<!-- visual-explanation:custom-animation:start -->
+[![Eşdeğer rotalar .2,0 noktasında başlayıp .3,.1 noktasında biter; biri mutlak uç nokta, diğeri göreceli .1,.1 ofset kullanır.](visual-custom-animation-2b5c03cbaedf.svg)](visual-custom-animation-2b5c03cbaedf.svg)
+
+*Her iki yol komutu da (0.3, 0.1)’de sona erer. Mutlak komut o uç noktayı belirtirken, göreceli komut (0.1, 0.1)’i mevcut konuma (0.2, 0) ekler. Diyagramlar yol‑koordinat aritmetiğini gösterir, slayt piksel ölçüsünü değil.*
+<!-- visual-explanation:custom-animation:end -->
 
 ### **Bir Çizgiyi Eğriyle Değiştirme**
 
-`motion.pptx` dosyasını açın ve çizgi komutunu bir kübik eğriyle değiştirin. İki kontrol noktasını, ardından uç noktayı verin.
+`motion.pptx` dosyasını açın ve çizgi komutunu bir kübik eğriyle değiştirin. Önce iki kontrol noktasını, ardından uç noktayı sağlayın.
 
-Başlangıç konumu, önceki komut tarafından sağlanır. İlk iki nokta eğriyi şekillendirirken, üçüncü nokta hedefi belirler; üçü de ardışık hedefler değildir. Komut tipini, nokta‑düzenleme tipini ve nokta dizisini birlikte güncellemek, segmentin yeni geometrisiyle tutarlı kalmasını sağlar.
+Başlangıç konumu önceki komut tarafından sağlanır. İlk iki nokta eğriyi şekillendirirken üçüncü nokta hedefidir; üç ardışık hedef değildir. Komut türünü, nokta‑düzenleme türünü ve nokta dizisini birlikte güncellemek, segmentin yeni geometrisiyle tutarlı kalmasını sağlar.
 
 ```php
 use aspose\slides\MotionCommandPathType;
@@ -558,17 +583,17 @@ try {
 }
 ```
 
-`curve.pptx` hâlâ üç komuta sahiptir; orta komut artık bir eğriyi tanımlar.
+`curve.pptx` içindeki yol hâlâ üç komuta sahiptir; ortadaki komut artık bir eğri tanımlar.
 
 ## **Kaydedilmiş Bir Yolu İnceleme ve Düzenleme**
 
-Her [MotionCmdPath](https://reference.aspose.com/slides/tr/php-java/aspose.slides/motioncmdpath/) **getPoints**, **getCommandType**, **getPointsType** ve **isRelative** metodlarını sunar. Aşağıdaki örnekler, `motion.pptx` içindeki üç‑komutluk yolu kullanır. Rastgele bir girdi dosyasıyla çalışırken, önce ilgili efekti bulun, komut tiplerini ve nokta sayılarını indekslemeden önce kontrol edin.
+Her **[MotionCmdPath](https://reference.aspose.com/slides/php-java/aspose.slides/motioncmdpath/)**, **[getPoints](https://reference.aspose.com/slides/php-java/aspose.slides/motioncmdpath/#getPoints)**, **[getCommandType](https://reference.aspose.com/slides/php-java/aspose.slides/motioncmdpath/#getCommandType)**, **[getPointsType](https://reference.aspose.com/slides/php-java/aspose.slides/motioncmdpath/#getPointsType)** ve **[isRelative](https://reference.aspose.com/slides/php-java/aspose.slides/motioncmdpath/#isRelative)** metodlarını açığa çıkar. Aşağıdaki örnekler `motion.pptx` içindeki bilinen üç‑komutlu yolu kullanır. Rastgele bir giriş dosyası için, düzenlemeden önce istenen etkiyi bulun ve komut türlerini ve nokta sayısını kontrol edin.
 
 ### **Komutları ve Koordinatları Okuma**
 
-Yolu değiştirmeden okuyun. Bitiş ve kapama‑döngü komutlarının noktası olmadığından, null bir nokta dizisine izin verin.
+Yolu değiştirmeden okuyun. Bitiş ve kapanış‑döngü komutları nokta gerektirmez; bu yüzden boş bir nokta dizisine izin verin.
 
-Çıktı, her sayısal komut tipini göreli‑koordinat bayrağıyla eşleştirir, ardından noktalarını listeler. Bu, yolu değiştirmeden önce bir ofset ile bir uç noktayı ayırt etmenizi sağlar. Eğri üç nokta listeler; bu dosyadaki düz çizgi sadece bir nokta listeler.
+Çıktı, her sayısal komut türünü göreceli‑koordinat bayrağıyla eşleştirir ve ardından noktalarını listeler. Bu, bir uç nokta mı yoksa bir ofset mi olduğunu değişiklik yapmadan önce ayırt etmenizi sağlar. Eğri üç nokta listeler; bu dosyadaki düz çizgi yalnız bir nokta listeler.
 
 ```php
 use aspose\slides\Presentation;
@@ -599,13 +624,13 @@ try {
 }
 ```
 
-Liste, bir başlangıç noktası, (0.25, 0)’da biten mutlak bir çizgi ve bir bitiş komutu içerir.
+Liste, bir başlangıç noktası, (0.25, 0)’da sona eren mutlak bir çizgi ve bir bitiş komutu içerir.
 
 ### **Bir Uç Noktayı Değiştirme**
 
 `motion.pptx` dosyasını açın ve çizginin nokta dizisini değiştirerek uç noktasını taşıyın.
 
-Girdi dosyasında, indeks 0 başlangıç komutu, indeks 1 çizgidir. Çizginin tek noktasını değiştirmek, komut tipini, zamanlamasını veya koleksiyondaki konumunu etkilemeden hedef konumu değiştirir. Komut mutlak koordinat kullandığı için yeni çift bir konum tanımlar; ofset eklemez.
+Girdi dosyasında indeks 0 başlangıç komutu, indeks 1 ise çizgidir. Çizginin tek noktasını değiştirmek, komut türünü, zamanlamasını veya koleksiyondaki konumunu etkilemeden hedefini değiştirir. Komut mutlak koordinatlar kullandığı için yeni çift bir konum belirtir, ek bir ofset değil.
 
 ```php
 use aspose\slides\Point2DFloat;
@@ -628,13 +653,13 @@ try {
 }
 ```
 
-`motion-endpoint.pptx` dosyasındaki çizgi (0.4, 0.1)’de biter; orijinal dosya değişmemiştir.
+`motion-endpoint.pptx` içindeki çizgi (0.4, 0.1)’de biter; orijinal dosya değişmemiştir.
 
 ### **Bir Segmenti Değiştirme**
 
-[insert](https://reference.aspose.com/slides/tr/php-java/aspose.slides/motionpath/insert/) ve [removeAt](https://reference.aspose.com/slides/tr/php-java/aspose.slides/motionpath/removeat/) kullanarak `motion.pptx` içindeki çizgiyi değiştirin. Ekleme, eski çizgiyi indeks 2’ye kaydırır.
+[insert](https://reference.aspose.com/slides/php-java/aspose.slides/motionpath/#insert) ve [removeAt](https://reference.aspose.com/slides/php-java/aspose.slides/motionpath/#removeAt) kullanarak `motion.pptx` içindeki çizgiyi değiştirin. Ekleme, eski çizgiyi indeks 2’ye kaydırır.
 
-Bu, mevcut koordinatları düzenlemek yerine bir komut nesnesini değiştirmenin örneğidir. Eklemeden sonra koleksiyon geçici olarak: başlangıç komutu, yeni çizgi, eski çizgi ve bitiş komutu içerir. İndeks 2’yi kaldırmak eski çizgiyi siler ve yeni rotayı bırakır.
+Bu, mevcut koordinatları düzenlemek yerine bir komut nesnesini değiştirmeyi gösterir. Eklemeden sonra koleksiyon geçici olarak başlangıç komutu, yeni çizgi, eski çizgi ve bitiş komutunu içerir. İndeks 2‑yi kaldırmak eski çizgiyi siler ve yeni rotayı yerinde bırakır.
 
 ```php
 use aspose\slides\MotionCommandPathType;
@@ -663,11 +688,11 @@ try {
 
 Kaydedilen yol hâlâ üç komuta sahiptir; yeni çizgi (0.2, 0.1)’de biter ve bitiş komutu son konumdadır.
 
-## **Mevcut Bir Davranışı Değiştirme ve Doğrulama**
+## **Mevcut Bir Davranışı Değiştir ve Doğrula**
 
-Davranış indeksi bilinmiyorsa, türüne göre seçin. Bu örnek `rotation.pptx` dosyasını açar, [RotationEffect](https://reference.aspose.com/slides/tr/php-java/aspose.slides/rotationeffect/) bulur, açıyı değiştirir ve yeniden açtıktan sonra kaydedilen değeri kontrol eder.
+Davranışın indeksi bilinmiyorsa, türüne göre seçin. Bu örnek, `rotation.pptx` dosyasını açar, **[RotationEffect](https://reference.aspose.com/slides/php-java/aspose.slides/rotationeffect/)** nesnesini bulur, açıyı değiştirir ve yeniden açtıktan sonra kaydedilmiş değeri kontrol eder.
 
-Tür kontrolü, döndürme olmayan davranışların döngüde atlanmasını sağlar. İkinci yükleme, kaydedilen dosyayı ayrı bir sunum nesnesine okur; böylece karşılaştırma, hafızada tutulan değer yerine kalıcı veriyi test eder. Bu örnek, bilinen etkinin ana dizide ilk olduğunu varsayar; tür‑bazlı seçim, rastgele bir sunumda doğru etkiyi bulmayabilir.
+Tür kontrolü, döndürme olmayan davranışları atlamayı sağlar. İkinci yükleme, kaydedilmiş dosyayı ayrı bir sunum nesnesine okur; böylece karşılaştırma, bellekte hâlâ tutulan değerden ziyade kalıcı veriyi denetler. Bu örnek, bilinen etkinin ana sırada ilk olduğu varsayımını sürdürür; türüne göre davranış seçmek, rastgele bir sunumda doğru etkiyi bulmayabilir.
 
 ```php
 use aspose\slides\Presentation;
@@ -715,41 +740,41 @@ try {
 }
 ```
 
-Çıktı `Rotation preserved: true` olur. Aynı tür‑kontrol desenini diğer davranışlar için de uygulayın. Tam bir korunma kontrolü için hedef şekil, etki, davranış türleri ve sırası, zamanlama ve yol komutları karşılaştırılmalıdır. Nokta‑sayısı değerleri için kayan‑nokta toleransı kullanın. Animasyon düzeni bilinmeyen bir sunum için, **[Şekil Animasyonlarını Oku](/slides/tr/php-java/shape-animation/#read-shape-animations)** bölümüne bakın.
+Çıktı `Rotation preserved: true` olur. Aynı tür‑kontrol desenini diğer davranışlara da uygulayın. Tam bir koruma kontrolü için hedef şekil, etki, davranış türleri ve sırası, zamanlama ve yol komutları karşılaştırılmalı; kayan‑nokta değerleri için sayısal bir tolerans kullanılmalıdır. Animasyon yerleşimi bilinmeyen bir sunum için **[Şekil Animasyonlarını Oku](/slides/tr/php-java/shape-animation/#read-shape-animations)** bölümüne bakın.
 
 ## **Davranış Sırası, Ön Ayarlar ve Oynatma**
 
-[BehaviorCollection](https://reference.aspose.com/slides/tr/php-java/aspose.slides/behaviorcollection/) içindeki sıra, bir etkinin işlemlerinin depolanma sırasıdır. Bu, her davranışın otomatik olarak öncekini beklediği bir çalma listesi değildir; zamanlama ve kapsayıcı etki planlamayı belirler. Davranışlar çakışabilir ve aynı özelliğe yönelik işlemler, **[additive](https://reference.aspose.com/slides/tr/php-java/aspose.slides/behavioradditivetype/)** ve **[accumulation](https://reference.aspose.com/slides/tr/php-java/aspose.slides/behavioraccumulatetype/)** ayarlarıyla etkileşime girebilir. “Taşı, sonra döndür” gibi bir sıralamayı yalnız koleksiyon yeniden düzenlemesiyle yapmayın; açık zamanlama veya ayrı etkiler kullanın (bkz. **[Şekil Animasyonu](/slides/tr/php-java/shape-animation/)**).
+**[BehaviorCollection](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorcollection/)** içindeki sıra, bir etkinin işlemlerinin saklanan sırasıdır. Bu, her davranışın otomatik olarak öncekini beklediği bir çalma listesi değildir. Zamanlama ve kapsayan etki planlamayı belirler. Davranışlar çakışabilir ve aynı özelliğe yönelik işlemler **[additive](https://reference.aspose.com/slides/php-java/aspose.slides/behavioradditivetype/)** ve **[accumulation](https://reference.aspose.com/slides/php-java/aspose.slides/behavioraccumulatetype/)** ayarlarıyla etkileşebilir. “Taşı, sonra döndür” gibi bir zamanlamayı yalnızca koleksiyon sırası ile sağlamaya çalışmayın; **[Şekil Animasyonu](/slides/tr/php-java/shape-animation/)** bölümünde açıklandığı gibi açık zamanlama veya ayrı etkiler kullanın.
 
-Etkinin **getType** ve **getSubtype** ön ayarını tanımlar; bu, düzenlenmiş bir davranış ağacının tam tanımı değildir. Davranışları özelleştirmeden önce ön ayar ve alt tipi seçin: ön ayarı değiştirmek koleksiyonu yeniden oluşturur ve özel işlemlerinizi silebilir. Örneğin, özelleştirilmiş bir Spin etkisini Fade’a değiştirmek, döndürme davranışını set ve filter davranışlarıyla değiştirebilir. Bir ön ayar veya alt tipi değiştirdikten sonra koleksiyonu yeniden inceleyin. Ön ayar davranışlarını temizlemek, ön ayarın ihtiyaç duyduğu görünürlük ya da başlatma işlemlerini de kaldırabilir. Örneklerde görünür şekiller kullanılmakta ve davranışlar değiştirilmekte; her ön ayarın iç uygulaması yeniden inşa edilmemiştir.
+Etkinin **[getType](https://reference.aspose.com/slides/php-java/aspose.slides/effect/#getType)** ve **[getSubtype](https://reference.aspose.com/slides/php-java/aspose.slides/effect/#getSubtype)** ön ayarını tanımlar; bunlar düzenlenmiş bir davranış ağacının tam açıklaması değildir. Ön ayar ve alt türü, davranışları özelleştirmeden önce seçin: ön ayarı değiştirmek koleksiyonu yeniden oluşturabilir ve özel işlemlerinizi silebilir. Örneğin, özelleştirilmiş bir Spin etkisini Fade’a değiştirirseniz, döndürme davranışı set ve filter davranışlarıyla değiştirilebilir. Bir ön ayar veya alt tür değiştirdikten sonra koleksiyonu yeniden inceleyin. Ön ayar davranışlarını temizlemek, ön ayarın ihtiyaç duyduğu görünürlük veya başlatma işlemlerini de kaldırabilir. Örneklerde kasıtlı olarak görünür şekiller kullanılmış ve davranışlar değiştirilmiştir; her ön ayarın tüm uygulamasını yeniden oluşturmazlar.
 
 ## **Biçim Uyumluluğu**
 
-Korunmuş bir davranış ağacı, her görüntüleyici ya da dışa aktarma render’ında aynı oynatımı garanti etmez. Kaydedilen verileri ve render edilen çıktıyı ayrı ayrı kontrol edin.
+Korunan bir davranış ağacı, her görüntüleyici veya dışa aktarma motorunda aynı oynatımı garanti etmez. Kaydedilen veriyi ve oluşturulan çıktıyı ayrı ayrı kontrol edin.
 
-| Biçim veya çıktı | Kontrol Edilecekler |
+| Format veya çıktı | Ne doğrulanmalı |
 | --- | --- |
-| PPTX | Bu örneklerde birincil biçim olarak kullanın. Açıp düzenlenebilir davranış ağacını doğruladıktan sonra hedef PowerPoint sürümünde oynatımı test edin. |
-| PPT | Eski ikili temsil PPTX’ten farklı olabilir. Ayrı bir kaydet‑aç‑oynat döngüsü yapın; PPTX başarısını tüm özel kombinasyonların desteklenmesi olarak yorumlamayın. |
-| PDF, PNG, JPEG ve diğer statik slayt görüntüleri | Statik slayt temsili içerir; oynatılabilir bir davranış zaman çizelgesi ya da kesin bir animasyon karesi sağlamaz. |
+| PPTX | Bu örnekler için birincil biçim olarak kullanın. Düzenlenebilir davranış ağacını doğrulamak için yeniden açın, ardından hedef PowerPoint sürümünde oynatımı kontrol edin. |
+| PPT | Eski ikili temsili PPTX’den farklı olabilir. Ayrı bir kaydet‑aç‑oynat döngüsü test edin; PPTX çıktısının başarılı olması, her özel kombinasyonun desteklendiği anlamına gelmez. |
+| PDF, PNG, JPEG ve diğer statik slayt görselleri | Statik slayt temsili içerir; oynatılabilir bir davranış zaman çizelgesi veya kesin bir animasyon karesi garanti etmez. |
 | [HTML5](/slides/tr/php-java/export-to-html5/) | Dışa aktarma seçeneklerinde şekil animasyonu etkinleştirildiğinde desteklenen animasyonları oynatabilir. Tarayıcıda özel kombinasyonları test edin. |
-| [Animasyonlu GIF](/slides/tr/php-java/convert-powerpoint-to-animated-gif/) | İşlenmiş kareleri saklar; düzenlenebilir davranışlar ya da tıklama‑tetiklenen etkileşimler içermez. Gerçekleşen hareketi kontrol edin. |
-| [Video](/slides/tr/php-java/convert-powerpoint-to-video/) | Animasyon karelerini render eder ve video olarak kodlar. Destek, render’ın **[desteklenen animasyon ve efektleri](/slides/tr/php-java/convert-powerpoint-to-video/#supported-animations-and-effects)** ile sınırlıdır; komutlar ve etkileşimli olaylar düzenlenebilir bir zaman çizelgesine dönüşmez. |
+| [Animated GIF](/slides/tr/php-java/convert-powerpoint-to-animated-gif/) | Oluşturulmuş kareleri saklar; düzenlenebilir davranışları veya tıklama‑tetiklenen etkileşimleri içermez. Gerçek render edilmiş hareketi kontrol edin. |
+| [Video](/slides/tr/php-java/convert-powerpoint-to-video/) | Animasyon karelerini render eder ve video olarak kodlar. Destek, renderlayıcının **[desteklediği animasyonlar ve efektler](/slides/tr/php-java/convert-powerpoint-to-video/#supported-animations-and-effects)** ile sınırlıdır; komutlar ve etkileşimli olaylar düzenlenebilir bir zaman çizelgesi oluşturmaz. |
 
 ## **SSS**
 
 **Neden bir etki eklemeden önce davranışlar içeriyor?**
 
-Önceden tanımlı bir etki, altında yatan işlemleri oluşturabilir. Ön ayarı genişletmek mi yoksa davranışları değiştirmek mi istediğinize karar vermeden önce bunları inceleyin.
+Önceden tanımlı bir etki, temel işlemlerini oluşturabilir. Ön ayarı genişletmek mi yoksa davranışlarını değiştirmek mi istediğinize karar vermeden önce bunları inceleyin.
 
-**Bir davranışı başa taşıdığımda önce mi oynatılır?**
+**Bir davranışı başa taşımak, önce oynatılmasını sağlar mı?**
 
-Zorunlu değildir. Koleksiyon sırası zamanlama yerine geçmez. Gecikmeleri, süreleri ve aynı özelliğe yönelik işlemlerin etkileşimini kontrol edin.
+Zorunlu değil. Koleksiyon sırası zamanlamanın yerini tutmaz. Gecikmeleri, süreleri ve aynı özelliğe yönelik işlemler arasındaki etkileşimleri kontrol edin.
 
 **Neden bir bitiş komutunun noktası yok?**
 
-Yolun sonunu işaret eder ve koordinat gerekmez. Dosyadan okunan bir yolu incelerken nokta dizisinin null olup olmadığını kontrol edin.
+Yolun sonunu işaret eder ve koordinat gerekmez. Bir dosyadan okunan yolu incelerken boş bir nokta dizisi olup olmadığını kontrol edin.
 
-**Başarılı bir yuvarlak dönüş (round‑trip) oynatımı onaylamak için yeterli mi?**
+**Başarılı bir tur dönüşü, oynatımı onaylamak için yeterli mi?**
 
-Hayır. Yeniden açma, kontrol ettiğiniz özelliklerin korunmasını kanıtlar. Görsel davranışı doğrulamak için slayt gösterisi oynatıcı ya da animasyonlu dışa aktarımı ayrı ayrı test edin.
+Hayır. Yeniden açmak, kontrol ettiğiniz özelliklerin korunmasını teyit eder. Görsel davranışı doğrulamak için slayt gösterisi oynatıcısını ya da animasyonlu dışa aktarımı ayrı ayrı test edin.

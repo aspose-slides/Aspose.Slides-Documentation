@@ -17,7 +17,7 @@ keywords:
 - zusätzliche Palette
 - Themen-Schriftart
 - Themenstil
-- Themaeffekt
+- Themen-Effekt
 - PowerPoint
 - OpenDocument
 - Präsentation
@@ -28,19 +28,19 @@ description: "Master-Präsentationsthemen in Aspose.Slides für .NET, um PowerPo
 ---
 ## **Einleitung**
 
-Ein Präsentationsthema definiert einen koordinierten Satz von Farben, Schriftarten, Hintergrundstilen, Füllungen, Linien und Effekten. Themenbewusste Objekte verweisen auf diese gemeinsamen Definitionen, anstatt jede visuelle Eigenschaft als festen Wert zu speichern, sodass eine Themenänderung viele Objekte gleichzeitig aktualisieren kann.
+Ein Präsentationsthema definiert ein abgestimmtes Set aus Farben, Schriftarten, Hintergrundstilen, Füllungen, Linien und Effekten. Thema‑bewusste Objekte verweisen auf diese gemeinsamen Definitionen, anstatt jede visuelle Eigenschaft als festen Wert zu speichern, sodass ein Themenwechsel viele Objekte auf einmal aktualisieren kann.
 
-In Aspose.Slides ist das Präsentation‑Ebene‑Thema über die Eigenschaft [Presentation.MasterTheme](https://reference.aspose.com/slides/net/aspose.slides/presentation/mastertheme/) verfügbar. Eine Präsentation kann außerdem Themen‑Überschreibungen auf niedrigeren Ebenen enthalten. Ein Master kann das Präsentationsthema über [MasterThemeManager.OverrideTheme](https://reference.aspose.com/slides/net/aspose.slides.theme/masterthememanager/overridetheme/) überschreiben, ein Layout kann sein geerbtes Thema über [BaseOverrideThemeManager.OverrideTheme](https://reference.aspose.com/slides/net/aspose.slides.theme/baseoverridethememanager/overridetheme/) überschreiben, und eine einzelne Folie kann dasselbe tun. In der Praxis wird das effektive Thema einer Folie über diese Vererbungskette aufgelöst: Präsentationsthema, Master‑Überschreibung, Layout‑Überschreibung und Folien‑Überschreibung.
+In Aspose.Slides ist das themenbezogene Präsentations‑Level über die Eigenschaft [Presentation.MasterTheme](https://reference.aspose.com/slides/net/aspose.slides/presentation/mastertheme/) verfügbar. Eine Präsentation kann zudem thematische Überschreibungen auf niedrigeren Ebenen enthalten. Ein Master kann das Präsentationsthema über [MasterThemeManager.OverrideTheme](https://reference.aspose.com/slides/net/aspose.slides.theme/masterthememanager/overridetheme/) überschreiben, ein Layout kann sein vererbtes Thema über [BaseOverrideThemeManager.OverrideTheme](https://reference.aspose.com/slides/net/aspose.slides.theme/baseoverridethememanager/overridetheme/) überschreiben, und eine einzelne Folie kann dasselbe tun. In der Praxis wird das effektive Thema einer Folie über diese Vererbungskette ermittelt: Präsentationsthema, Master‑Überschreibung, Layout‑Überschreibung und Folien‑Überschreibung.
 
-![Themenkomponenten: Farben, Schriftarten, Hintergrundstile und Effekte](theme-constituents.png)
+![Themenbestandteile: Farben, Schriftarten, Hintergrundstile und Effekte](theme-constituents.png)
 
-Die folgenden Abschnitte zeigen die gebräuchlichsten Themen‑Workflows: ein Thema untersuchen, Farben und Schriftarten ändern, ein Thema kopieren oder anwenden, Hintergrund‑ und Effektstile aktualisieren und effektive Werte nach Auflösung von Vererbung und Überschreibungen lesen.
+Die nachfolgenden Abschnitte zeigen die häufigsten Themen‑Workflows: ein Thema untersuchen, Farben und Schriftarten ändern, ein Thema kopieren oder anwenden, Hintergrund‑ und Effektstile aktualisieren und effektive Werte nach Auflösung von Vererbung und Überschreibungen auslesen.
 
-## **Thema untersuchen**
+## **Ein Thema untersuchen**
 
-Das Objekt [MasterTheme](https://reference.aspose.com/slides/net/aspose.slides.theme/mastertheme/) stellt das [ColorScheme](https://reference.aspose.com/slides/net/aspose.slides.theme/mastertheme/colorscheme/), das [FontScheme](https://reference.aspose.com/slides/net/aspose.slides.theme/mastertheme/fontscheme/) und das [FormatScheme](https://reference.aspose.com/slides/net/aspose.slides.theme/mastertheme/formatscheme/) des Themas bereit. Diese Sammlungen zu untersuchen, bevor sie geändert werden, ist besonders hilfreich, wenn eine Präsentation aus einer externen Quelle stammt, weil die Anzahl und der Inhalt der Stileinträge variieren können.
+Das Objekt [MasterTheme](https://reference.aspose.com/slides/net/aspose.slides.theme/mastertheme/) stellt das [ColorScheme](https://reference.aspose.com/slides/net/aspose.slides.theme/mastertheme/colorscheme/), das [FontScheme](https://reference.aspose.com/slides/net/aspose.slides.theme/mastertheme/fontscheme/) und das [FormatScheme](https://reference.aspose.com/slides/net/aspose.slides.theme/mastertheme/formatscheme/) des Themas bereit. Diese Sammlungen zu untersuchen, bevor sie geändert werden, ist besonders nützlich, wenn eine Präsentation aus einer externen Quelle stammt, da Anzahl und Inhalt der Stileinträge variieren können.
 
-Das folgende Beispiel liest die Haupteigenschaften des Themas und gibt an, wie viele Hintergrund‑, Füll‑, Linien‑ und Effektstile im Thema gespeichert sind:
+Das folgende Beispiel liest die Haupteigenschaften des Themas und gibt an, wie viele Hintergrund‑, Füll‑, Linien‑ und Effekts­stile im Thema gespeichert sind:
 
 ```csharp
 using System;
@@ -59,11 +59,67 @@ Console.WriteLine($"Line styles: {theme.FormatScheme.LineStyles.Count}");
 Console.WriteLine($"Effect styles: {theme.FormatScheme.EffectStyles.Count}");
 ```
 
-Wenn eine Datei mehrere Master verwendet, darf man nicht annehmen, dass jede Folie dasselbe effektive Thema hat. Untersuchen Sie den dem jeweiligen Slide zugeordneten Master und verwenden Sie den im weiteren Verlauf dieses Artikels gezeigten effektiven‑Thema‑Workflow, wenn Layout‑ oder Folien‑Überschreibungen vorhanden sein können.
+Verwendet eine Datei mehrere Master, darf man nicht davon ausgehen, dass jede Folie dasselbe effektive Thema hat. Untersuchen Sie den Master, der der Folie zugeordnet ist, und nutzen Sie den später im Artikel gezeigten Workflow für das effektive Thema, wenn Layout‑ oder Folien‑Überschreibungen vorhanden sein können.
+
+### **Effektive Füll‑ und Linienstile für eine bestimmte Farbe erhalten**
+
+Um Themenstile zu vergleichen, ohne sie auf Formen anzuwenden, rufen Sie [CreateThemeEffective](https://reference.aspose.com/slides/net/aspose.slides.theme/baseoverridethememanager/createthemeeffective/) im Themen‑Manager der Folie auf. Verwenden Sie das resultierende Thema‑[FormatScheme](https://reference.aspose.com/slides/net/aspose.slides.theme/ithemeeffectivedata/formatscheme/) und rufen Sie [GetFillStyles](https://reference.aspose.com/slides/net/aspose.slides.theme/iformatschemeeffectivedata/getfillstyles/) sowie [GetLineStyles](https://reference.aspose.com/slides/net/aspose.slides.theme/iformatschemeeffectivedata/getlinestyles/) auf.
+
+Beide Methoden nutzen `styleColor`, um Farben zu ermitteln, die vom übergebenen Wert abhängen. Das Thema kann Transformationen anwenden, um hellere oder dunklere Schattierungen zu erzeugen. Feste Farben bleiben unverändert.
+
+Das folgende Beispiel vergleicht die Füll‑ und Linienstile des Standards‑Themas einer neuen Präsentation mit Rot und Blau:
+
+```csharp
+using System;
+using System.Drawing;
+using Aspose.Slides;
+
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
+
+var theme = slide.ThemeManager.CreateThemeEffective();
+var scheme = theme.FormatScheme;
+
+foreach (var styleColor in new[] { Color.Red, Color.Blue })
+{
+    Console.WriteLine($"Style color: {styleColor.Name}");
+
+    foreach (var fill in scheme.GetFillStyles(styleColor))
+    {
+        Console.WriteLine($"Fill type: {fill.FillType}");
+
+        if (fill.FillType == FillType.Solid)
+            Console.WriteLine($"  Color: {fill.SolidFillColor}");
+        else if (fill.FillType == FillType.Gradient)
+        {
+            foreach (var stop in fill.GradientFormat.GradientStops)
+                Console.WriteLine($"  Gradient stop color: {stop.Color}");
+        }
+    }
+
+    foreach (var line in scheme.GetLineStyles(styleColor))
+    {
+        var fill = line.FillFormat;
+        Console.WriteLine($"Line width: {line.Width} pt, fill type: {fill.FillType}");
+
+        if (fill.FillType == FillType.Solid)
+            Console.WriteLine($"  Color: {fill.SolidFillColor}");
+        else if (fill.FillType == FillType.Gradient)
+        {
+            foreach (var stop in fill.GradientFormat.GradientStops)
+                Console.WriteLine($"  Gradient stop color: {stop.Color}");
+        }
+    }
+}
+```
+
+Im Standards‑Thema wechseln die einfarbigen Füllungen, die Farbverläufe und die Linienfarben von Rot zu Blau. Die Linienstärken bleiben bei 0,75, 2 und 3 Punkten gleich. Andere Themen können abweichende Ergebnisse liefern.
+
+Diese Methoden untersuchen effektive Themenstile, ohne das Thema zu verändern oder Stile Formen zuzuweisen. Lokale Formatierungen können diese Stile überschreiben. Um das endgültige Aussehen einer Form zu prüfen, siehe [Shape Effective Properties](/slides/de/net/shape-effective-properties/).
 
 ## **Themenfarben ändern**
 
-Themenbewusste Füllungen, Linien und Texte können auf eine logische Farbe aus der Aufzählung [SchemeColor](https://reference.aspose.com/slides/net/aspose.slides/schemecolor/) verweisen. Wenn Sie den entsprechenden Eintrag im [IColorScheme](https://reference.aspose.com/slides/net/aspose.slides.theme/icolorscheme/) des Themas ändern, werden alle Objekte, die noch auf diese Themenfarbe verweisen, gegen den neuen Wert aufgelöst. Objekte, die eine direkte RGB‑Farbe verwenden, werden durch eine Themenfarb‑Aktualisierung nicht geändert.
+Thema‑bewusste Füllungen, Linien und Texte können auf eine logische Farbe aus der Aufzählung [SchemeColor](https://reference.aspose.com/slides/net/aspose.slides/schemecolor/) verweisen. Ändert man den entsprechenden Eintrag im [IColorScheme](https://reference.aspose.com/slides/net/aspose.slides.theme/icolorscheme/) des Themas, werden alle Objekte, die noch auf diese Themenfarbe verweisen, gegen den neuen Wert aufgelöst. Objekte, die eine direkte RGB‑Farbe verwenden, werden durch ein Thema‑Farbupdate nicht geändert.
 
 Das folgende End‑to‑End‑Beispiel erstellt eine Form, die `Accent4` verwendet, ändert die Themenfarbe `Accent4` zu Rot, speichert die Präsentation, öffnet sie erneut und gibt die effektive Füllfarbe aus:
 
@@ -90,19 +146,18 @@ var effectiveFill = savedShape.FillFormat.GetEffective();
 Console.WriteLine($"Effective fill color: {effectiveFill.SolidFillColor}");
 ```
 
-Da das Rechteck weiterhin mit `Accent4` verknüpft ist, wird seine sichtbare Farbe nach der Themenänderung Rot. Wenn Sie die Schema‑Farbe durch eine direkte Farbe auf der Form ersetzen, wirken spätere Änderungen an `Accent4` nicht mehr auf diese Füllung.
+Da das Rechteck weiterhin mit `Accent4` verknüpft ist, wird seine sichtbare Farbe nach dem Themenwechsel rot. Ersetzt man die Schema‑Farbe durch eine direkte Farbe in der Form, beeinflussen spätere Änderungen von `Accent4` diese Füllung nicht mehr.
 
 ### **Farben aus der zusätzlichen Palette verwenden**
 
-PowerPoint leitet hellere und dunklere Varianten von einer Themenfarbe ab, indem Farb‑Transformationen angewendet werden. Aspose.Slides stellt diese Transformationen über [ColorTransformOperation](https://reference.aspose.com/slides/net/aspose.slides/colortransformoperation/) bereit.
+PowerPoint leitet hellere und dunklere Varianten von einer Themenfarbe ab, indem es Farb­transformationen anwendet. Aspose.Slides stellt diese Transformationen über [ColorTransformOperation](https://reference.aspose.com/slides/net/aspose.slides/colortransformoperation/) bereit.
 
-![Hauptthemenfarben und aus der zusätzlichen Palette erzeugte hellere und dunklere Farben](additional-palette-colors.png)
+![Haupt‑Themenfarben und aus der zusätzlichen Palette erzeugte hellere und dunklere Farben](additional-palette-colors.png)
 
-**1** – Hauptthemenfarben.
+**1** – Haupt‑Themenfarben.  
+**2** – Hellere und dunklere Varianten, die aus den Haupt‑Themenfarben erzeugt werden.
 
-**2** – Hellere und dunklere Varianten, die aus den Hauptthemenfarben erzeugt wurden.
-
-Das folgende Beispiel erstellt sechs Rechtecke, die auf `Accent4` basieren, wendet Luminanz‑Transformationen auf fünf davon an und speichert das Ergebnis:
+Das folgende Beispiel erstellt sechs Rechtecke, die auf `Accent4` basieren, wendet auf fünf davon Luminanz‑Transformationen an und speichert das Ergebnis:
 
 ```csharp
 using Aspose.Slides;
@@ -146,33 +201,33 @@ shape6.FillFormat.SolidFillColor.ColorTransform.Add(ColorTransformOperation.Mult
 presentation.Save("theme-color-palette.pptx", SaveFormat.Pptx);
 ```
 
-Diese Varianten bleiben auf der Themenfarbe basierend. Wenn `Accent4` später geändert wird, werden die transformierten Farben aus dem neuen `Accent4`‑Wert neu berechnet.
+Diese Varianten bleiben an die Themenfarbe gebunden. Ändert sich `Accent4` später, werden die transformierten Farben aus dem neuen `Accent4`‑Wert neu berechnet.
 
 ### **`SchemeColor`‑Werte den `IColorScheme`‑Plätzen zuordnen**
 
-Die Aufzählung [SchemeColor](https://reference.aspose.com/slides/net/aspose.slides/schemecolor/) verwendet `Text1`, `Background1`, `Text2` und `Background2`, während [IColorScheme](https://reference.aspose.com/slides/net/aspose.slides.theme/icolorscheme/) dieselben Themenplätze als `Dark1`, `Light1`, `Dark2` und `Light2` bereitstellt. Die Zuordnung ist fest:
+Die Aufzählung [SchemeColor](https://reference.aspose.com/slides/net/aspose.slides/schemecolor/) verwendet `Text1`, `Background1`, `Text2` und `Background2`, während [IColorScheme](https://reference.aspose.com/slides/net/aspose.slides.theme/icolorscheme/) dieselben Themenplätze als `Dark1`, `Light1`, `Dark2` und `Light2` exposeiert. Die Zuordnung ist fest:
 
 * `Text1` = `Dark1`
 * `Background1` = `Light1`
 * `Text2` = `Dark2`
 * `Background2` = `Light2`
 
-Dies sind alternative Bezeichnungen für dieselben Themenplätze; es handelt sich nicht um Werte, die dynamisch von einer Form in die andere konvertiert werden.
+Dies sind alternative Namen für dieselben Themenplätze; sie sind keine Werte, die dynamisch von einer Form in die andere konvertiert werden.
 
 ## **Themen‑Schriftarten ändern**
 
-Ein Themen‑Schriftart‑Schema enthält einen Hauptschriftart‑Satz für Überschriften und einen Neben‑Schriftart‑Satz für Fließtext. Die Eigenschaften [FontScheme.Major](https://reference.aspose.com/slides/net/aspose.slides.theme/fontscheme/major/) und [FontScheme.Minor](https://reference.aspose.com/slides/net/aspose.slides.theme/fontscheme/minor/) stellen diese Sätze bereit.
+Ein Themen‑Schriftartenschema enthält ein Hauptschrift‑Set für Überschriften und ein Neben‑Set für Fließtext. Die Eigenschaften [FontScheme.Major](https://reference.aspose.com/slides/net/aspose.slides.theme/fontscheme/major/) und [FontScheme.Minor](https://reference.aspose.com/slides/net/aspose.slides.theme/fontscheme/minor/) geben diese Sets frei.
 
 PowerPoint‑kompatible Themen‑Schriftart‑Kennungen können in der Textformatierung verwendet werden:
 
-* `+mn-lt` – Fließtext‑Schriftart Lateinisch (Minor Latin Font)
-* `+mj-lt` – Überschrifts‑Schriftart Lateinisch (Major Latin Font)
-* `+mn-ea` – Fließtext‑Schriftart Ostasiatisch (Minor East Asian Font)
-* `+mj-ea` – Überschrifts‑Schriftart Ostasiatisch (Major East Asian Font)
-* `+mn-cs` – Fließtext‑Schriftart Komplexes Skript (Minor Complex Script Font)
-* `+mj-cs` – Überschrifts‑Schriftart Komplexes Skript (Major Complex Script Font)
+* `+mn‑lt` – Body‑Font Latin (Minor Latin Font)
+* `+mj‑lt` – Heading‑Font Latin (Major Latin Font)
+* `+mn‑ea` – Body‑Font East Asian (Minor East Asian Font)
+* `+mj‑ea` – Heading‑Font East Asian (Major East Asian Font)
+* `+mn‑cs` – Body‑Font Complex Script (Minor Complex Script Font)
+* `+mj‑cs` – Heading‑Font Complex Script (Major Complex Script Font)
 
-Das folgende Beispiel erstellt eine Überschrift, die die Haupt‑Latein‑Themen‑Schriftart verwendet, und eine Zeile Fließtext, die die Neben‑Latein‑Themen‑Schriftart verwendet. Anschließend werden die Themen‑Schriftarten geändert und das Ergebnis gespeichert:
+Das folgende Beispiel erstellt eine Überschrift, die die Haupt‑Latin‑Themen‑Schriftart verwendet, und eine Textzeile, die die Neben‑Latin‑Themen‑Schriftart nutzt. Anschließend werden die Themen‑Schriftarten geändert und das Ergebnis gespeichert:
 
 ```csharp
 using Aspose.Slides;
@@ -195,21 +250,21 @@ presentation.MasterTheme.FontScheme.Minor.LatinFont = new FontData("Arial");
 presentation.Save("theme-fonts.pptx", SaveFormat.Pptx);
 ```
 
-Die Überschrift folgt der Hauptschriftart und der Fließtext folgt der Neben‑Schriftart. Text, der einen expliziten Schriftartnamen anstelle einer Themen‑Kennung hat, wird nicht automatisch umgeschaltet, wenn das Themen‑Schriftart‑Schema geändert wird.
+Die Überschrift folgt der Hauptschriftart, der Fließtext der Neben‑schriftart. Text, der einen expliziten Schriftartnamen anstelle einer Themen‑Kennung enthält, wechselt nicht automatisch, wenn das Themen‑Schriftartenschema geändert wird.
 
-Die Haupt‑ und Neben‑Schriftart‑Sammlungen können auch Schriftart‑Zuordnungen für einzelne Schriftsysteme enthalten, z. B. Kyrillisch, Arabisch, Japanisch, Georgisch und Thaana. Zum Untersuchen, Hinzufügen, Ersetzen oder Entfernen dieser Zuordnungen siehe [Script‑Specific Theme Fonts](/slides/de/net/script-specific-font-mappings/).
+Die Haupt‑ und Neben‑Schriftartensammlungen können zudem Schrift‑Mappings für einzelne Schriftsysteme enthalten, z. B. Kyrillisch, Arabisch, Japanisch, Georgisch und Thaana. Zum Untersuchen, Hinzufügen, Ersetzen oder Entfernen dieser Mappings siehe [Script‑Specific Theme Fonts](/slides/de/net/script-specific-font-mappings/).
 
 {{% alert color="info" title="Tip" %}}
 Weitere Informationen zu Präsentations‑Schriftarten finden Sie unter [PowerPoint Fonts](/slides/de/net/powerpoint-fonts/).
 {{% /alert %}}
 
-### **Themen‑Schriftart‑Referenzen auflösen**
+### **Themen‑Schriftarten‑Referenzen auflösen**
 
-Beim Untersuchen von Text kann [IFontData.FontName](https://reference.aspose.com/slides/net/aspose.slides/ifontdata/fontname/) eine Themen‑Referenz wie `+mn-lt` anstelle eines Schriftfamiliennamens enthalten. Rufen Sie [IFontData.GetFontName](https://reference.aspose.com/slides/net/aspose.slides/ifontdata/getfontname/) mit den passenden [IThemeEffectiveData](https://reference.aspose.com/slides/net/aspose.slides.theme/ithemeeffectivedata/) auf, um diese Referenz aufzulösen. Die Präfixe `+mj` und `+mn` wählen den Haupt‑ bzw. Neben‑Schriftart‑Satz; die Suffixe `-lt`, `-ea` und `-cs` wählen deren Latein‑, Ostasiatisch‑ bzw. Komplex‑Skript‑Schriftarten.
+Beim Untersuchen von Text kann [IFontData.FontName](https://reference.aspose.com/slides/net/aspose.slides/ifontdata/fontname/) eine Themen‑Referenz wie `+mn‑lt` anstelle eines Schriftfamiliennamens enthalten. Rufen Sie [IFontData.GetFontName](https://reference.aspose.com/slides/net/aspose.slides/ifontdata/getfontname/) mit dem passenden [IThemeEffectiveData](https://reference.aspose.com/slides/net/aspose.slides.theme/ithemeeffectivedata/) auf, um diese Referenz aufzulösen. Die Präfixe `+mj` und `+mn` wählen das Haupt‑ bzw. Neben‑Schriftartenset; die Suffixe `-lt`, `-ea` und `-cs` wählen deren Latin, East Asian bzw. Complex Script‑Schriften.
 
-Ermitteln Sie das effektive Thema über [IThemeable.CreateThemeEffective](https://reference.aspose.com/slides/net/aspose.slides.theme/ithemeable/createthemeeffective/) für das Objekt, dessen Thema auf den untersuchten Text angewendet wird. Für normalen Text auf einer Folie verwenden Sie `slide.CreateThemeEffective()`, damit der Kontext das geerbte Thema der Folie und lokale Überschreibungen einschließt. Beim Untersuchen eines Layouts oder Masters selbst verwenden Sie dessen eigenes effektives Thema. Gehen Sie nicht davon aus, dass das Thema des ersten Masters für jede Folie gilt.
+Erhalten Sie das effektive Thema über [IThemeable.CreateThemeEffective](https://reference.aspose.com/slides/net/aspose.slides.theme/ithemeable/createthemeeffective/) bei dem Objekt, dessen Thema für den untersuchten Text gilt. Für gewöhnlichen Folientext verwenden Sie `slide.CreateThemeEffective()`, sodass der Kontext das vererbte Thema der Folie und lokale Überschreibungen einschließt. Beim Untersuchen eines Layouts oder Masters selbst verwenden Sie dessen eigenes effektives Thema. Gehen Sie nicht davon aus, dass das Thema des ersten Masters für jede Folie gilt.
 
-Das folgende Beispiel erstellt einen Textabschnitt, der explizit die Neben‑Latein‑Schriftart referenziert. Es initialisiert ein Folien‑Schriftart‑Schema über [IOverrideTheme.InitFontSchemeFromInherited](https://reference.aspose.com/slides/net/aspose.slides.theme/ioverridetheme/initfontschemefrominherited/) und setzt die Haupt‑ und Neben‑Latein‑Familien auf `Arial` bzw. `Calibri`, sodass das Ergebnis reproduzierbar ist, ohne eine Eingabedatei zu benötigen:
+Das folgende Beispiel erzeugt einen Textabschnitt, der explizit die Neben‑Latin‑Schriftart referenziert. Es initialisiert das Folien‑Schriftartenschema über [IOverrideTheme.InitFontSchemeFromInherited](https://reference.aspose.com/slides/net/aspose.slides.theme/ioverridetheme/initfontschemefrominherited/) und setzt die Haupt‑ und Neben‑Latin‑Familien auf `Arial` bzw. `Calibri`, sodass das Ergebnis reproduzierbar ist, ohne eine Eingabedatei.
 
 ```csharp
 using System;
@@ -237,24 +292,24 @@ var explicitFont = new FontData("Verdana");
 Console.WriteLine($"{explicitFont.FontName} -> {explicitFont.GetFontName(effectiveTheme)}");
 ```
 
-Die Ausgabe ist `+mn-lt -> Calibri` gefolgt von `Verdana -> Verdana`. Die gespeicherte Referenz bleibt unverändert, während ein expliziter Familienname unverändert zurückgegeben wird. Wenn der Abschnitt `+mj-lt` verwendet hätte, würde er in diesem Thema auf `Arial` aufgelöst.
+Die Ausgabe lautet `+mn‑lt -> Calibri` gefolgt von `Verdana -> Verdana`. Die gespeicherte Referenz bleibt unverändert, während ein expliziter Familienname unverändert zurückgegeben wird. Wäre im Beispiel `+mj‑lt` verwendet worden, würde es in diesem Thema zu `Arial` aufgelöst.
 
-Das Auflösen einer Themen‑Referenz ermittelt die Schriftfamilie, die vom Thema angegeben wird. Sie prüft nicht die Verfügbarkeit der Schriftart oder die letztlich verwendete Schriftdatei nach Substitution oder Glyph‑Fallback während des Renderings. Siehe [Font Selection Sequence](/slides/de/net/font-selection-sequence/) und [Font Substitution](/slides/de/net/font-substitution/) für diese separaten Schritte.
+Das Auflösen einer Themen‑Referenz ermittelt die vom Thema angegebene Schriftfamilie. Es wird nicht geprüft, ob die Schriftart tatsächlich verfügbar ist, noch wird die letztlich beim Rendern verwendete Schriftdatei ermittelt. Siehe [Font Selection Sequence](/slides/de/net/font-selection-sequence/) und [Font Substitution](/slides/de/net/font-substitution/) für diese separaten Schritte.
 
-## **Thema kopieren oder anwenden**
+## **Ein Thema kopieren oder anwenden**
 
-Die nachfolgenden Workflows lösen verschiedene themenbezogene Probleme.
+Die folgenden Workflows lösen verschiedene thema‑bezogene Probleme.
 
-### **Ein externes Thema auf Folien anwenden, die von einem Master abhängen**
+### **Ein externes Thema auf Folien eines Masters anwenden**
 
-Verwenden Sie [IMasterSlide.ApplyExternalThemeToDependingSlides](https://reference.aspose.com/slides/net/aspose.slides/imasterslide/applyexternalthemetodependingslides/), wenn Sie eine PowerPoint‑Themen‑Datei (`.thmx`) besitzen und alle Folien, die von einem bestimmten Master abhängen, neu gestalten möchten. Wählen Sie den Master aus der Sammlung [Presentation.Masters](https://reference.aspose.com/slides/net/aspose.slides/presentation/masters/), die [IMasterSlideCollection](https://reference.aspose.com/slides/net/aspose.slides/imasterslidecollection/) implementiert, und übergeben Sie den Pfad zur Themen‑Datei an die Methode.
+Verwenden Sie [IMasterSlide.ApplyExternalThemeToDependingSlides](https://reference.aspose.com/slides/net/aspose.slides/imasterslide/applyexternalthemetodependingslides/), wenn Sie eine PowerPoint‑Themendatei (`.thmx`) besitzen und jeden von einem bestimmten Master abhängigen Folie neu stylen wollen. Wählen Sie den Master aus der Sammlung [Presentation.Masters](https://reference.aspose.com/slides/net/aspose.slides/presentation/masters/), die [IMasterSlideCollection](https://reference.aspose.com/slides/net/aspose.slides/imasterslidecollection/) implementiert, und übergeben Sie den Pfad zur Themendatei.
 
 Die Methode führt die folgenden Schritte aus:
 
-1. Erstellt einen neuen Master‑Slide basierend auf dem ausgewählten Master.  
-2. Wendet das externe Thema auf den neuen Master an.  
-3. Ordnet den neuen Master allen Folien zu, die zuvor vom ausgewählten Master abhingen.  
-4. Gibt den neu erstellten [IMasterSlide](https://reference.aspose.com/slides/net/aspose.slides/imasterslide/) zurück.
+1. Erstellt eine neue Master‑Folien‑Instanz basierend auf dem ausgewählten Master.  
+1. Wendet das externe Thema auf den neuen Master an.  
+1. Ordnet den neuen Master allen Folien zu, die zuvor vom ausgewählten Master abhingen.  
+1. Gibt das neu erstellte [IMasterSlide](https://reference.aspose.com/slides/net/aspose.slides/imasterslide/) zurück.
 
 Das folgende Beispiel wendet ein externes Thema auf die Folien an, die vom ersten Master abhängen, speichert die Präsentation und öffnet das Ergebnis erneut:
 
@@ -272,19 +327,19 @@ Console.WriteLine($"Created master: {themedMaster.Name}");
 presentation.Save("presentation-with-external-theme.pptx", SaveFormat.Pptx);
 ```
 
-Ein ungültiges, beschädigtes oder nicht unterstütztes Thema kann eine [PptxException](https://reference.aspose.com/slides/net/aspose.slides/pptxexception/) oder eine ihrer formatbezogenen Unterklassen auslösen. Validieren Sie von Benutzern angegebene Pfade, behandeln Sie Zugriffs‑Fehler auf das Dateisystem und speichern Sie die Präsentation erst, nachdem das Thema erfolgreich angewendet wurde.
+Ein ungültiges, beschädigtes oder nicht unterstütztes Thema kann eine [PptxException](https://reference.aspose.com/slides/net/aspose.slides/pptxexception/) oder eine ihrer formatbezogenen Unterklassen auslösen. Validieren Sie von Benutzern bereitgestellte Pfade, behandeln Sie Zugriffsfehler auf das Dateisystem und speichern Sie die Präsentation erst, wenn das Thema erfolgreich angewendet wurde.
 
-Nur die Folien, die vom ausgewählten Master abhingen, werden neu zugeordnet. Folien, die anderen Mastern zugeordnet sind, behalten ihre bestehenden Master und Themen. Themen‑bewusste Farben, Schriftarten, Füllungen, Linien, Hintergründe und Effekte werden gegen das externe Thema aufgelöst. Direkt zugewiesene Farben, Schriftarten, Füllungen und sonstige explizite Formatierungen können unverändert bleiben. Überschreibungen auf Layout‑ und Folien‑Ebene können ebenfalls Vorrang vor den aus dem neuen Master geerbten Werten haben.
+Nur die Folien, die vom ausgewählten Master abhingen, werden neu zugeordnet. Folien, die anderen Mastern zugeordnet sind, behalten ihre bestehenden Master und Themen. Thema‑bewusste Farben, Schriftarten, Füllungen, Linien, Hintergründe und Effekte werden gegen das externe Thema aufgelöst. Direkt zugewiesene Farben, Schriftarten, Füllungen und andere explizite Formatierungen können unverändert bleiben. Layout‑ und Folien‑Überschreibungen können ebenfalls Vorrang vor den von dem neuen Master geerbten Werten haben.
 
-Das Thema kann Schriftarten referenzieren, die in der Laufzeitumgebung nicht verfügbar sind. Für konsistentes Rendering und Exportieren installieren Sie die benötigten Schriftarten, stellen Sie sie über [custom font sources](/slides/de/net/custom-font/) bereit oder konfigurieren Sie die [font substitution](/slides/de/net/font-substitution/).
+Das Thema kann Schriftarten referenzieren, die in der Laufzeitumgebung nicht verfügbar sind. Für konsistentes Rendering und Export installieren Sie die erforderlichen Schriftarten, stellen sie über [custom font sources](/slides/de/net/custom-font/) bereit oder konfigurieren Sie [font substitution](/slides/de/net/font-substitution/).
 
-Dies ist ein reiner Master‑Level‑Workflow: Die Methode akzeptiert einen Dateipfad zu einer `.thmx`‑Datei und erfordert nicht das manuelle Erstellen von Folien‑ oder Layout‑Überschreibungen.
+Dies ist ein direkter Master‑Level‑Workflow: Die Methode akzeptiert einen Dateipfad zu einer `.thmx`‑Datei und erfordert nicht das manuelle Erstellen von Folien‑ oder Layout‑Überschreibungen.
 
-### **Unterschiedliche externe Themen in einer Multi‑Master‑Präsentation anwenden**
+### **Verschiedene externe Themen in einer Multi‑Master‑Präsentation anwenden**
 
-Wenn der relevante Master nicht im Voraus bekannt ist, ermitteln Sie ihn über eine repräsentative Folie mit [ISlide.LayoutSlide](https://reference.aspose.com/slides/net/aspose.slides/islide/layoutslide/) und [ILayoutSlide.MasterSlide](https://reference.aspose.com/slides/net/aspose.slides/ilayoutslide/masterslide/). Speichern Sie die ursprünglichen Master‑Referenzen, bevor Sie Themen anwenden, da jeder Aufruf einen weiteren Master in der Präsentation erzeugt.
+Wenn der relevante Master nicht im Voraus bekannt ist, holen Sie ihn über [ISlide.LayoutSlide](https://reference.aspose.com/slides/net/aspose.slides/islide/layoutslide/) und [ILayoutSlide.MasterSlide](https://reference.aspose.com/slides/net/aspose.slides/ilayoutslide/masterslide/) von einer repräsentativen Folie. Speichern Sie die ursprünglichen Master‑Referenzen, bevor Sie Themen anwenden, da jeder Aufruf einen weiteren Master in der Präsentation erzeugt.
 
-Das folgende Beispiel verwendet Folien aus zwei Abschnitten, ermittelt deren Master und wendet jedem Gruppe ein anderes externes Thema an:
+Das folgende Beispiel verwendet Folien aus zwei Abschnitten, ermittelt deren Master und wendet jeweils ein anderes externes Thema auf die Gruppen an:
 
 ```csharp
 using System;
@@ -319,11 +374,11 @@ else
 }
 ```
 
-Der erste Aufruf betrifft nur Folien, die von `firstGroupMaster` abhingen, der zweite Aufruf betrifft nur Folien, die von `secondGroupMaster` abhingen. Folien, die zu anderen Mastern gehören, werden nicht neu gestaltet.
+Der erste Aufruf wirkt nur auf Folien, die von `firstGroupMaster` abhingen, der zweite nur auf Folien, die von `secondGroupMaster` abhingen. Folien, die zu anderen Mastern gehören, werden nicht neu gestaltet.
 
-### **Ein Quell‑Thema beim Verschieben von Folien bewahren**
+### **Ein Quell‑Thema beim Verschieben von Folien erhalten**
 
-Wenn Sie eine Folie in eine andere Präsentation verschieben und ihr ursprüngliches Design bewahren wollen, klonen Sie den Quell‑Master in die Zielpräsentation mit [IMasterSlideCollection.AddClone](https://reference.aspose.com/slides/net/aspose.slides/imasterslidecollection/addclone/), dann klonen Sie die Folie mit [ISlideCollection.AddClone](https://reference.aspose.com/slides/net/aspose.slides/islidecollection/addclone/) und dem geklonten Master. Dadurch werden Master, seine Layouts und das zugehörige Thema zusammen übertragen.
+Möchten Sie eine Folie in eine andere Präsentation verschieben und ihr ursprüngliches Design beibehalten, klonen Sie den Quell‑Master in die Zielpräsentation mit [IMasterSlideCollection.AddClone](https://reference.aspose.com/slides/net/aspose.slides/imasterslidecollection/addclone/), anschließend klonen Sie die Folie mit [ISlideCollection.AddClone](https://reference.aspose.com/slides/net/aspose.slides/islidecollection/addclone/) und dem geklonten Master. Damit werden Master, zugehörige Layouts und das damit verbundene Thema gemeinsam übernommen.
 
 ```csharp
 using Aspose.Slides;
@@ -341,11 +396,11 @@ target.Slides.AddClone(sourceSlide, clonedMaster, true);
 target.Save("theme-preserved.pptx", SaveFormat.Pptx);
 ```
 
-Dies ist der empfohlene Workflow, wenn die Quell‑Folien im Ziel exakt gleich aussehen sollen. Das reine Klonen von Inhalten auf einen nicht verwandten Ziel‑Master kann themen‑gesteuerte Farben, Schriftarten, Hintergründe und Effekte verändern.
+Dies ist der bevorzugte Workflow, wenn die Quell‑Folie im Ziel identisch aussehen muss. Das reine Klonen von Inhalten auf einen fremden Ziel‑Master kann themengesteuerte Farben, Schriftarten, Hintergründe und Effekte verändern.
 
-### **Themen‑Werte auf eine vorhandene Folie anwenden**
+### **Themenwerte auf einer vorhandenen Folie anwenden**
 
-Wenn die Ziel‑Folien auf ihrem aktuellen Master und Layout bleiben muss, initialisieren Sie eine Folien‑Überschreibung aus dem Quell‑Thema. Die Methoden [OverrideTheme.InitColorSchemeFrom](https://reference.aspose.com/slides/net/aspose.slides.theme/overridetheme/initcolorschemefrom/), [OverrideTheme.InitFontSchemeFrom](https://reference.aspose.com/slides/net/aspose.slides.theme/overridetheme/initfontschemefrom/) und [OverrideTheme.InitFormatSchemeFrom](https://reference.aspose.com/slides/net/aspose.slides.theme/overridetheme/initformatschemefrom/) kopieren die drei Haupt‑Themen‑Komponenten in die Überschreibung.
+Muss die Ziel‑Folie ihren aktuellen Master und ihr Layout beibehalten, initialisieren Sie eine Folien‑Überschreibung vom Quell‑Thema. Die Methoden [OverrideTheme.InitColorSchemeFrom](https://reference.aspose.com/slides/net/aspose.slides.theme/overridetheme/initcolorschemefrom/), [OverrideTheme.InitFontSchemeFrom](https://reference.aspose.com/slides/net/aspose.slides.theme/overridetheme/initfontschemefrom/) und [OverrideTheme.InitFormatSchemeFrom](https://reference.aspose.com/slides/net/aspose.slides.theme/overridetheme/initformatschemefrom/) kopieren die drei Haupt‑Themenkomponenten in die Überschreibung.
 
 ```csharp
 using Aspose.Slides;
@@ -367,7 +422,7 @@ Damit wird das von dieser Folie genutzte Thema geändert, ohne das von anderen F
 
 ### **Eine Themen‑Überschreibung auf ein Layout anwenden**
 
-Eine Layout‑Überschreibung gilt für Folien, die dieses Layout verwenden, es sei denn, eine bestimmte Folie hat eine eigene Überschreibung. Die gleichen Initialisierungs‑Methoden können über den Layout‑Slide‑Thema‑Manager [LayoutSlideThemeManager](https://reference.aspose.com/slides/net/aspose.slides.theme/layoutslidethememanager/) verwendet werden:
+Eine Layout‑Überschreibung gilt für alle Folien, die dieses Layout verwenden, es sei denn, eine bestimmte Folie hat ihre eigene Überschreibung. Die gleichen Initialisierungsmethoden können über den Layout‑[LayoutSlideThemeManager](https://reference.aspose.com/slides/net/aspose.slides.theme/layoutslidethememanager/) benutzt werden:
 
 ```csharp
 using Aspose.Slides;
@@ -385,17 +440,17 @@ overrideTheme.InitFormatSchemeFrom(source.MasterTheme.FormatScheme);
 target.Save("theme-applied-to-layout.pptx", SaveFormat.Pptx);
 ```
 
-Verwenden Sie ein Master‑ oder Präsentation‑Thema, wenn viele Layouts und Folien dasselbe Grunddesign teilen sollen, eine Layout‑Überschreibung, wenn eine Layout‑Familie ein abweichendes Styling benötigt, und eine Folien‑Überschreibung nur für echte Ausnahmen. Übermäßige Folien‑Überschreibungen erschweren spätere globale Themen‑Änderungen.
+Verwenden Sie ein Master‑ oder Präsentations‑Thema, wenn viele Layouts und Folien dasselbe Grunddesign teilen sollen, eine Layout‑Überschreibung, wenn eine Layout‑Familie ein anderes Styling benötigt, und eine Folien‑Überschreibung nur für echte Ausnahmen. Übermäßige Folien‑Überschreibungen erschweren spätere globale Themen‑Änderungen.
 
-## **Themen‑Hintergrund‑Stile aktualisieren**
+## **Themen‑Hintergrundstile aktualisieren**
 
-Die Hintergrund‑Füllungen des Themas werden in [FormatScheme.BackgroundFillStyles](https://reference.aspose.com/slides/net/aspose.slides.theme/formatscheme/backgroundfillstyles/) gespeichert. PowerPoint kann im UI mehr Hintergrund‑Optionen präsentieren, als in dieser Sammlung physisch gespeichert sind, weil das UI Themen‑Füllungen mit Themen‑Farben und anderen Stil‑Referenzen kombinieren kann.
+Die Hintergrund‑Füllungen des Themas werden in [FormatScheme.BackgroundFillStyles](https://reference.aspose.com/slides/net/aspose.slides.theme/formatscheme/backgroundfillstyles/) gespeichert. PowerPoint kann in seiner UI mehr Hintergrundoptionen präsentieren, als physisch in dieser Sammlung gespeichert sind, weil die UI Themen‑Füllungen mit Themen‑Farben und anderen Stil‑Referenzen kombinieren kann.
 
-![PowerPoint‑Hintergrund‑Stil‑Galerie für ein Präsentationsthema](presentation-design_8.png)
+![PowerPoint‑Hintergrund‑Stilgalerie für ein Präsentationsthema](presentation-design_8.png)
 
-Bevor Sie einen Hintergrund‑Stil verwenden, untersuchen Sie die gespeicherte Sammlung und den aktuellen [Background.StyleIndex](https://reference.aspose.com/slides/net/aspose.slides/background/styleindex/). `StyleIndex` verwendet `0` für keine thematisierte Füllung; positive Werte sind Referenzen zu Themen‑Hintergrund‑Stilen. Das unterscheidet sich von der Indexierung der .NET‑Sammlung, bei der `[0]` das erste gespeicherte Element bedeutet. Gehen Sie nicht davon aus, dass jede Präsentation dieselbe Anzahl von Hintergrund‑Füllungs‑Stilen enthält.
+Bevor Sie einen Hintergrundstil verwenden, prüfen Sie die gespeicherte Sammlung und den aktuellen [Background.StyleIndex](https://reference.aspose.com/slides/net/aspose.slides/background/styleindex/). `StyleIndex` verwendet `0` für keine themenbasierte Füllung; positive Werte sind Referenzen auf Themen‑Hintergrund‑Stile. Das unterscheidet sich von der direkten Indexierung der .NET‑Sammlung, bei der `[0]` das erste gespeicherte Element bedeutet. Gehen Sie nicht davon aus, dass jede Präsentation dieselbe Anzahl an Hintergrund‑Füll‑Stilen enthält.
 
-Das folgende Beispiel gibt die verfügbare Anzahl von Hintergrund‑Füllungen aus, weist dem ersten Master eine thematisierte Hintergrund‑Referenz zu und speichert die Präsentation:
+Das folgende Beispiel gibt die verfügbare Anzahl an Hintergrund‑Füllungen aus, weist dem ersten Master eine themenbasierte Hintergrund‑Referenz zu und speichert die Präsentation:
 
 ```csharp
 using System;
@@ -418,10 +473,10 @@ presentation.Masters[0].Background.StyleIndex = 1;
 presentation.Save("theme-background.pptx", SaveFormat.Pptx);
 ```
 
-Das sichtbare Ergebnis hängt vom im Master referenzierten Themen‑Eintrag sowie von etwaigen Hintergrund‑Überschreibungen auf Layout‑ oder Folien‑Ebene ab. Wenn eine Folie einen eigenen Hintergrund verwendet, ändert das Ändern nur des Master‑Hintergrunds möglicherweise nicht diese Folie. Verwenden Sie [Background.GetEffective](https://reference.aspose.com/slides/net/aspose.slides/background/geteffective/), wenn Sie den endgültigen Hintergrund nach Anwendung von Vererbung wissen müssen.
+Das sichtbare Ergebnis hängt vom Themen‑Eintrag ab, auf den der Master verweist, sowie von etwaigen Hintergrund‑Überschreibungen auf Layout‑ oder Folien‑Ebene. Verwendet eine Folie ihren eigenen Hintergrund, ändert ein reiner Master‑Hintergrund möglicherweise nicht diese Folie. Nutzen Sie [Background.GetEffective](https://reference.aspose.com/slides/net/aspose.slides/background/geteffective/), wenn Sie den endgültigen Hintergrund nach angewandter Vererbung kennen müssen.
 
 {{% alert color="warning" title="Warning" %}}
-Behandeln Sie `StyleIndex` nicht als nullbasierten Sammlungs‑Index. Vermeiden Sie außerdem das Hard‑Coden einer Stil‑Nummer aus einer Datei und die Annahme, dass sie in einer anderen Datei das gleiche Aussehen hat; Themen‑Stil‑Definitionen sind presentationsspezifisch.
+Behandeln Sie `StyleIndex` nicht als nullbasierte Sammlungs­index. Vermeiden Sie außerdem das Hard‑Coden einer Stil‑Nummer aus einer Datei und das Annehmen, dass sie in einer anderen Datei gleich aussieht; Themen‑Stil‑Definitionen sind presentationsspezifisch.
 {{% /alert %}}
 
 {{% alert color="info" title="Tip" %}}
@@ -430,13 +485,13 @@ Für direkte Hintergrund‑Formatierung und Hintergrund‑Vererbung siehe [Prese
 
 ## **Themen‑Effekte aktualisieren**
 
-Ein Themen‑Format‑Schema enthält separate Sammlungen für [FillStyles](https://reference.aspose.com/slides/net/aspose.slides.theme/formatscheme/fillstyles/), [LineStyles](https://reference.aspose.com/slides/net/aspose.slides.theme/formatscheme/linestyles/) und [EffectStyles](https://reference.aspose.com/slides/net/aspose.slides.theme/formatscheme/effectstyles/). Typische Office‑Themen enthalten oft drei Haupteinträge, die visuell subtil, moderat und intensiv formatiert sind, aber der Code sollte jede Sammlung prüfen, anstatt von einer festen Anzahl auszugehen.
+Ein Themen‑Format‑Schema enthält separate Sammlungen für [FillStyles](https://reference.aspose.com/slides/net/aspose.slides.theme/formatscheme/fillstyles/), [LineStyles](https://reference.aspose.com/slides/net/aspose.slides.theme/formatscheme/linestyles/) und [EffectStyles](https://reference.aspose.com/slides/net/aspose.slides.theme/formatscheme/effectstyles/). Typische Office‑Themen enthalten häufig drei Haupteintrags‑Stile, die visuell subtil, moderat und intensiv entsprechen, aber Code sollte jede Sammlung prüfen, anstatt von einer festen Anzahl auszugehen.
 
 ![Subtile, moderate und intensive Themen‑Effekte, die auf dieselbe Form angewendet werden](presentation-design_10.png)
 
-Wenn Sie diese Sammlungen in C# verwenden, ist der Sammlungs‑Index nullbasiert: `[0]` ist der erste gespeicherte Stil und `[2]` der dritte. Die Stil‑Referenz‑Indizes einer Form sind ein separates Konzept, das über [IShapeStyle](https://reference.aspose.com/slides/net/aspose.slides/ishapestyle/) bereitgestellt wird. Das Ändern eines Themen‑Stils wirkt sich auf Formen aus, die diesen Themen‑Stil referenzieren; Formen mit direkter Formatierung bleiben möglicherweise unverändert.
+Greift man in C# auf diese Sammlungen zu, ist der Index nullbasiert: `[0]` ist der erste gespeicherte Stil, `[2]` der dritte. Die Stil‑Referenz‑Indizes einer Form sind ein separates Konzept, das über [IShapeStyle](https://reference.aspose.com/slides/net/aspose.slides/ishapestyle/) bereitgestellt wird. Das Ändern eines Themen‑Stils wirkt sich auf Formen aus, die diesen Stil referenzieren; Formen mit direkter Formatierung bleiben unverändert.
 
-Das folgende Beispiel prüft, ob die erforderlichen Stileinträge existieren, ändert den ersten Linien‑Stil, ändert den dritten Füll‑Stil, aktiviert einen äußeren Schatten im dritten Effekt‑Stil und speichert das Ergebnis:
+Das folgende Beispiel prüft, ob die erforderlichen Stileinträge vorhanden sind, ändert den ersten Linienstil, den dritten Füllstil, aktiviert einen äußeren Schatten im dritten Effektstil und speichert das Ergebnis:
 
 ```csharp
 using System;
@@ -462,15 +517,15 @@ formatScheme.EffectStyles[2].EffectFormat.OuterShadowEffect.Distance = 10f;
 presentation.Save("theme-effects.pptx", SaveFormat.Pptx);
 ```
 
-Für Formen, die diese Plätze referenzieren, wird der erste Themen‑Linien‑Stil rot, der dritte Themen‑Füll‑Stil zu durchgehendem Waldgrün und der dritte Effekt‑Stil erhält einen äußeren Schatten mit einem Abstand von 10 Punkten. Das genaue visuelle Ergebnis hängt weiterhin davon ab, welche Stil‑Plätze jede Form referenziert und ob direkte Formatierung den Themen‑Stil überschreibt.
+Für Formen, die diese Plätze referenzieren, wird der erste Themen‑Linienstil rot, der dritte Themen‑Füllstil zu solidem Waldgrün und der dritte Effektstil erhält einen äußeren Schatten mit einer Distanz von 10 Punkten. Das genaue visuelle Ergebnis hängt weiterhin davon ab, welche Stil‑Plätze jede Form referenziert und ob direkte Formatierung den Themenstil überschreibt.
 
-![Themen‑Effekt‑Stile nach Änderung von Linie, Füllung und Schatten](presentation-design_11.png)
+![Themen‑Effekt‑Stile nach Änderung von Linie, Füllung und Schatteneinstellungen](presentation-design_11.png)
 
-## **Themen‑Füll‑ und Linien‑Stile für eine Form auswählen**
+## **Füll‑ und Linienstile eines Themas für eine Form auswählen**
 
-Eine Form kann ihre Füllung und Kontur unabhängig über [FillStyleIndex](https://reference.aspose.com/slides/net/aspose.slides/ishapestyle/fillstyleindex/) bzw. [LineStyleIndex](https://reference.aspose.com/slides/net/aspose.slides/ishapestyle/linestyleindex/) auswählen. Für beide Eigenschaften wählt Index `1` den ersten Eintrag in der jeweiligen Themen‑Sammlung (`FillStyles[0]` bzw. `LineStyles[0]`), und Index `2` wählt den zweiten Eintrag.
+Eine Form kann ihre Füllung und Kontur unabhängig voneinander über [FillStyleIndex](https://reference.aspose.com/slides/net/aspose.slides/ishapestyle/fillstyleindex/) bzw. [LineStyleIndex](https://reference.aspose.com/slides/net/aspose.slides/ishapestyle/linestyleindex/) auswählen. Für beide Eigenschaften wählt Index `1` den ersten Eintrag in der jeweiligen Themen‑Sammlung (`FillStyles[0]` bzw. `LineStyles[0]`), Index `2` den zweiten Eintrag.
 
-Das folgende Beispiel richtet zwei Füll‑Stile (Gold und Himmelblau) und zwei Linien‑Stile (dunkelblau bei 6 pt und dunkelrot bei 12 pt) im Standard‑Thema einer neuen Präsentation ein. Es speichert die Folie in drei Stufen, damit Sie die Ergebnisse in PowerPoint vergleichen können:
+Das folgende Beispiel legt im Standards‑Thema einer neuen Präsentation zwei Füllstile (Gold und Himmelblau) und zwei Linienstile (dunkelblau 6 pt und dunkelrot 12 pt) an. Es speichert die Folie in drei Phasen, sodass Sie die Ergebnisse in PowerPoint vergleichen können:
 
 ```csharp
 using System.Drawing;
@@ -512,23 +567,23 @@ goldFill.SolidFillColor.Color = Color.SeaGreen;
 presentation.Save("03-theme-changed.pptx", SaveFormat.Pptx);
 ```
 
-| Anfangsstile | Rechte Kontur ändern | Ersten Themen‑Füllstil bearbeiten |
+| Anfangsstile | Rechte Kontur ändern | Erstes Themen‑Füll‑Element bearbeiten |
 |:---:|:---:|:---:|
-| ![Goldene und himmelblaue Rechtecke mit passenden dünnen dunkelblauen Konturen](theme-style-initial.png) | ![Das himmelblaue Rechteck hat jetzt eine dicke dunkelrote Kontur](theme-style-line-changed.png) | ![Das linke Rechteck ist jetzt grün und beide Konturen bleiben unverändert](theme-style-fill-changed.png) |
+| ![Goldene und himmelblaue Rechtecke mit passenden dünnen dunkelblauen Konturen](theme-style-initial.png) | ![Das himmelblaue Rechteck hat jetzt eine dicke dunkelrote Kontur](theme-style-line-changed.png) | ![Das linke Rechteck ist jetzt grün und beide Konturen unverändert](theme-style-fill-changed.png) |
 
-Das Auswählen eines anderen Linien‑Stils ändert nur die Kontur des rechten Rechtecks. Das Bearbeiten des ersten Themen‑Füllstils aktualisiert jede Form, die ihn verwendet. Hier wird nur das linke Rechteck grün.
+Das Auswählen eines anderen Linienstils ändert nur die Kontur des rechten Rechtecks. Das Bearbeiten des ersten Themen‑Füllstils aktualisiert jede Form, die ihn verwendet. Hier wird nur das linke Rechteck grün.
 
-Bei einer bestehenden Form kann eine lokale Füll‑Farbe, Linien‑Farbe oder Linien‑Breite diesen Teil des Themen‑Stils überschreiben. Wenn das Ändern eines Stil‑Index keine sichtbare Wirkung zeigt, prüfen Sie die [direkte Formatierung](/slides/de/net/shape-formatting/) der Form.
+Bei einer bestehenden Form können lokale Füll‑, Linien‑ oder Linienstärken‑Farben diesen Teil des Themen‑Stils überschreiben. Wenn das Ändern eines Stil‑Index keine sichtbare Auswirkung hat, prüfen Sie die [direct formatting](/slides/de/net/shape-formatting/) der Form.
 
-## **Bestimmen, ob eine effektive einfarbige Füllung eine Themen‑Farbe verwendet**
+## **Ermitteln, ob eine effektive einfarbige Füllung eine Themen‑Farbe verwendet**
 
-Eine Füllung kann direkt an einem Objekt gespeichert sein oder von einem Absatz, Layout, Master, Themen‑Stil oder einer anderen Formatierungs‑Ebene geerbt werden. Rufen Sie [IFillFormat.GetEffective](https://reference.aspose.com/slides/net/aspose.slides/ifillformat/geteffective/) auf, um diese Hierarchie in ein unveränderliches [IFillFormatEffectiveData](https://reference.aspose.com/slides/net/aspose.slides/ifillformateffectivedata/) aufzulösen. Prüfen Sie zuerst [IFillFormatEffectiveData.FillType](https://reference.aspose.com/slides/net/aspose.slides/ifillformateffectivedata/filltype/). Nur wenn es `FillType.Solid` ist, sollten Sie die einfarbigen Füll‑Eigenschaften lesen.
+Eine Füllung kann direkt auf einem Objekt gespeichert sein oder aus einem Absatz, Layout, Master, Themen‑Stil oder einer anderen Formatierungsebene geerbt werden. Rufen Sie [IFillFormat.GetEffective](https://reference.aspose.com/slides/net/aspose.slides/ifillformat/geteffective/) auf, um diese Hierarchie in ein unveränderliches [IFillFormatEffectiveData](https://reference.aspose.com/slides/net/aspose.slides/ifillformateffectivedata/) zu überführen. Prüfen Sie zuerst [IFillFormatEffectiveData.FillType](https://reference.aspose.com/slides/net/aspose.slides/ifillformateffectivedata/filltype/). Nur wenn es `FillType.Solid` ist, sollten Sie die einfarbigen Füll‑Eigenschaften auslesen.
 
-Für eine einfarbige Füllung liefert [IFillFormatEffectiveData.SolidFillColor](https://reference.aspose.com/slides/net/aspose.slides/ifillformateffectivedata/solidfillcolor/) den final gerenderten RGB‑Wert nach Vererbung, Themen‑Lookup und Farb‑Transformationen. [IFillFormatEffectiveData.SolidFillSchemeColor](https://reference.aspose.com/slides/net/aspose.slides/ifillformateffectivedata/solidfillschemecolor/) liefert den entsprechenden logischen [SchemeColor](https://reference.aspose.com/slides/net/aspose.slides/schemecolor/)‑Platz, z. B. `Text1` oder `Accent6`. Ein Wert `SchemeColor.NotDefined` bedeutet, dass die effektive einfarbige Füllung nicht auf einer Schema‑Farbe basiert. In einem Workflow, bei dem Füllungen entweder Themen‑Farben oder direkte RGB‑Farben sind, identifiziert dieser Wert eine direkte RGB‑Füllung.
+Für eine einfarbige Füllung liefert [IFillFormatEffectiveData.SolidFillColor](https://reference.aspose.com/slides/net/aspose.slides/ifillformateffectivedata/solidfillcolor/) den endgültigen gerenderten RGB‑Wert nach Vererbung, Themen‑Lookup und Farb‑Transformationen. [IFillFormatEffectiveData.SolidFillSchemeColor](https://reference.aspose.com/slides/net/aspose.slides/ifillformateffectivedata/solidfillschemecolor/) gibt das zugehörige logische [SchemeColor](https://reference.aspose.com/slides/net/aspose.slides/schemecolor/)‑Slot zurück, etwa `Text1` oder `Accent6`. Der Wert `SchemeColor.NotDefined` bedeutet, dass die effektive einfarbige Füllung nicht auf einer Schema‑Farbe basiert. In einem Workflow, in dem Füllungen entweder Themen‑Farben oder direkte RGB‑Farben sind, identifiziert dieser Wert eine direkte RGB‑Füllung.
 
-Verwenden Sie nicht allein den lokalen [IColorFormat.SchemeColor](https://reference.aspose.com/slides/net/aspose.slides/icolorformat/schemecolor/)‑Wert, um eine Füllung zu klassifizieren. Beispielsweise kann ein Textabschnitt keine lokal definierte Schema‑Farbe haben, sodass sein lokaler Wert `NotDefined` ist, während seine effektive Füllung eine Themenfarbe erbt und zu `Text1` oder `Accent6` aufgelöst wird. Andererseits sagt `SolidFillSchemeColor` Ihnen nicht, von welcher Ebene (Objekt, Absatz, Layout, Master usw.) die Slot‑Farbe stammt.
+Verwenden Sie nicht allein den lokalen Wert [IColorFormat.SchemeColor](https://reference.aspose.com/slides/net/aspose.slides/icolorformat/schemecolor/), um eine Füllung zu klassifizieren. Beispielweise kann ein Textabschnitt keinen lokal definierten Schema‑Farbwert besitzen, sodass sein lokaler Wert `NotDefined` ist, während seine effektive Füllung eine Themen‑Farbe erben und zu `Text1` oder `Accent6` auflösen kann. Im Gegensatz dazu gibt `SolidFillSchemeColor` lediglich an, welches logische Themen‑Slot die effektive Farbe erzeugt hat, nicht jedoch, von welcher Ebene (Objekt, Absatz, Layout, Master usw.) dieses Slot stammt.
 
-Das folgende Beispiel lädt eine Präsentation, prüft sowohl Form‑Füllungen als auch Text‑Abschnitt‑Füllungen, gibt jeden finalen RGB‑Wert und die zugehörige Schema‑Farbe aus und markiert einfarbige Füllungen, die Theme‑Farb‑Änderungen nicht folgen:
+Das folgende Beispiel lädt eine Präsentation, prüft sowohl Form‑Füllungen als auch Text‑Abschnitt‑Füllungen, gibt jeden finalen RGB‑Wert und das zugehörige Scheme‑Color aus und markiert einfarbige Füllungen, die Theme‑Farbänderungen nicht folgen:
 
 ```csharp
 using System;
@@ -595,15 +650,15 @@ static void AuditFill(string objectName, IFillFormat localFill)
 }
 ```
 
-Der `NotDefined`‑Zweig liefert eine Prüfliste einfarbiger Füllungen, die nicht auf Themen‑Farben reagieren. Überprüfen Sie diese Objekte, wenn eine Präsentation einer neuen Marken‑Palette folgen muss. Der gemeldete RGB‑Wert zeigt weiterhin das aktuelle Aussehen, während der Schema‑Wert erklärt, ob dieses Aussehen mit dem Thema verbunden ist.
+Der `NotDefined`‑Zweig liefert eine Prüfliste einfarbiger Füllungen, die nicht auf Theme‑Farbänderungen reagieren. Überprüfen Sie diese Objekte, wenn eine Präsentation einer neuen Marken‑Palette folgen muss. Der angezeigte RGB‑Wert zeigt weiterhin das aktuelle Aussehen, während der Scheme‑Wert erklärt, ob dieses Aussehen mit dem Thema verbunden ist.
 
-Effekt‑Objekte sind Momentaufnahmen. Nachdem das Präsentations‑Thema, eine Themen‑Überschreibung oder eine andere vererbte Formatierung geändert wurde, rufen Sie `GetEffective` erneut auf und lesen ein neues `IFillFormatEffectiveData`‑Objekt, bevor Sie Farben vergleichen oder berichten.
+Effektive Format‑Objekte sind Momentaufnahmen. Nachdem Sie das Präsentations‑Thema, eine Themen‑Überschreibung oder eine beliebige geerbte Formatierung geändert haben, rufen Sie `GetEffective` erneut auf und lesen ein neues `IFillFormatEffectiveData`‑Objekt, bevor Sie Farben vergleichen oder berichten.
 
-## **Effektive Themen‑Werte lesen**
+## **Effektive Themen‑Werte auslesen**
 
-Roh‑Themen‑Objekte sagen Ihnen, was auf einer bestimmten Ebene definiert ist. Effektive Werte sagen Ihnen, was eine Folie oder Form tatsächlich verwendet, nachdem Vererbung und lokale Überschreibungen aufgelöst wurden. Für eine Folie rufen Sie [BaseOverrideThemeManager.CreateThemeEffective](https://reference.aspose.com/slides/net/aspose.slides.theme/baseoverridethememanager/createthemeeffective/) auf. Für einen Hintergrund verwenden Sie [Background.GetEffective](https://reference.aspose.com/slides/net/aspose.slides/background/geteffective/), und für eine Füllung [FillFormat.GetEffective](https://reference.aspose.com/slides/net/aspose.slides/fillformat/geteffective/).
+Roh‑Themen‑Objekte zeigen, was auf einer bestimmten Ebene definiert ist. Effektive Werte zeigen, was eine Folie oder Form tatsächlich nach Vererbung und lokalen Überschreibungen verwendet. Für eine Folie rufen Sie [BaseOverrideThemeManager.CreateThemeEffective](https://reference.aspose.com/slides/net/aspose.slides.theme/baseoverridethememanager/createthemeeffective/) auf. Für einen Hintergrund verwenden Sie [Background.GetEffective](https://reference.aspose.com/slides/net/aspose.slides/background/geteffective/), und für eine Füllung [FillFormat.GetEffective](https://reference.aspose.com/slides/net/aspose.slides/fillformat/geteffective/).
 
-Das folgende Beispiel liest das effektive Thema, den Hintergrund und die erste Form‑Füllung einer Folie:
+Das folgende Beispiel liest das effektive Thema, den Hintergrund und die erste Form‑Füllung einer Folie aus:
 
 ```csharp
 using System;
@@ -630,22 +685,22 @@ if (slide.Shapes.Count > 0)
 }
 ```
 
-Verwenden Sie effektive Daten für Rendering‑Diagnosen, Validierung und Vergleiche. Wenn Sie nur [Presentation.MasterTheme](https://reference.aspose.com/slides/net/aspose.slides/presentation/mastertheme/) untersuchen, können Sie einen Master, Layout, Folie oder Form‑Überschreibung übersehen, die das endgültige Aussehen verändert.
+Verwenden Sie effektive Daten für Rendering‑Diagnosen, Validierung und Vergleiche. Wenn Sie nur [Presentation.MasterTheme](https://reference.aspose.com/slides/net/aspose.slides/presentation/mastertheme/) untersuchen, können Sie einen Master‑, Layout‑, Folien‑ oder Form‑Überschreibungs‑Fall übersehen, der das endgültige Aussehen verändert.
 
 ## **FAQ**
 
-**Wirkt das Anwenden eines externen Themas auf jede Folie in der Präsentation?**
+**Wirkt das Anwenden eines externen Themas auf jede Folie der Präsentation?**
 
-Nein. [IMasterSlide.ApplyExternalThemeToDependingSlides](https://reference.aspose.com/slides/net/aspose.slides/imasterslide/applyexternalthemetodependingslides/) ordnet nur die Folien neu zu, die vom ausgewählten Master abhängen. Folien, die andere Master verwenden, behalten ihre bestehenden Themen.
+Nein. [IMasterSlide.ApplyExternalThemeToDependingSlides](https://reference.aspose.com/slides/net/aspose.slides/imasterslide/applyexternalthemetodependingslides/) weist nur die Folien neu zu, die vom ausgewählten Master abhängen. Folien, die andere Master verwenden, behalten ihre bestehenden Themen.
 
 **Kann ich ein Thema auf eine einzelne Folie anwenden, ohne den Master zu ändern?**
 
-Ja. Verwenden Sie den [SlideThemeManager](https://reference.aspose.com/slides/net/aspose.slides.theme/slidethememanager/) der Folie und initialisieren Sie dessen Überschreibungs‑Thema. Die Änderung bleibt lokal zu dieser Folie; andere Folien erben weiterhin ihre bestehenden Themen.
+Ja. Verwenden Sie den [SlideThemeManager](https://reference.aspose.com/slides/net/aspose.slides.theme/slidethememanager/) der Folie und initialisieren Sie dessen Überschreibungsthema. Die Änderung bleibt lokal auf dieser Folie; andere Folien erben weiterhin ihre bestehenden Themen.
 
 **Was ist der sicherste Weg, ein Thema von einer Präsentation zur anderen zu übertragen?**
 
-Beim Verschieben einer Folie und Bewahren ihres Quell‑Aussehens klonen Sie den Quell‑Master in das Ziel und klonen die Folie mit diesem Master mittels [IMasterSlideCollection.AddClone](https://reference.aspose.com/slides/net/aspose.slides/imasterslidecollection/addclone/) und [ISlideCollection.AddClone](https://reference.aspose.com/slides/net/aspose.slides/islidecollection/addclone/). Dadurch bleiben Master, Layouts und Thema zusammen.
+Beim Verschieben einer Folie und dem Beibehalten ihres Quell‑Aussehens klonen Sie den Quell‑Master in das Ziel und klonen die Folie mit diesem Master mittels [IMasterSlideCollection.AddClone](https://reference.aspose.com/slides/net/aspose.slides/imasterslidecollection/addclone/) und [ISlideCollection.AddClone](https://reference.aspose.com/slides/net/aspose.slides/islidecollection/addclone/). Damit bleiben Master, Layouts und Thema zusammen.
 
 **Wie kann ich die effektiven Werte nach Vererbung und Überschreibungen sehen?**
 
-Verwenden Sie [BaseOverrideThemeManager.CreateThemeEffective](https://reference.aspose.com/slides/net/aspose.slides.theme/baseoverridethememanager/createthemeeffective/) für ein Folien‑ oder Layout‑Thema und die entsprechenden effektiven‑Daten‑Methoden für Format‑Objekte wie [Background.GetEffective](https://reference.aspose.com/slides/net/aspose.slides/background/geteffective/) und [FillFormat.GetEffective](https://reference.aspose.com/slides/net/aspose.slides/fillformat/geteffective/). Diese APIs geben die aufgelösten Werte nach Anwendung von Vererbung und Überschreibungen zurück.
+Verwenden Sie [BaseOverrideThemeManager.CreateThemeEffective](https://reference.aspose.com/slides/net/aspose.slides.theme/baseoverridethememanager/createthemeeffective/) für ein Folien‑ oder Layout‑Thema und die entsprechenden Effektiv‑Daten‑Methoden für Format‑Objekte wie [Background.GetEffective](https://reference.aspose.com/slides/net/aspose.slides/background/geteffective/) und [FillFormat.GetEffective](https://reference.aspose.com/slides/net/aspose.slides/fillformat/geteffective/). Diese APIs geben die aufgelösten Werte nach Anwendung von Vererbung und Überschreibungen zurück.

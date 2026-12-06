@@ -1,45 +1,45 @@
 ---
-title: 在 Python 中管理 PowerPoint 簡報主題
-linktitle: 簡報主題
+title: 管理 Python 中的 PowerPoint 簡報佈景主題
+linktitle: 簡報佈景主題
 type: docs
 weight: 10
 url: /zh-hant/python-net/presentation-theme/
 keywords:
-- PowerPoint 主題
-- 簡報主題
-- 投影片主題
-- 設定主題
-- 變更主題
-- 管理主題
-- 外部主題
+- PowerPoint 佈景
+- 簡報佈景
+- 投影片佈景
+- 設定佈景
+- 變更佈景
+- 管理佈景
+- 外部佈景
 - THMX
-- 主題顏色
-- 附加調色盤
-- 主題字型
-- 主題樣式
-- 主題效果
+- 佈景顏色
+- 額外調色盤
+- 佈景字型
+- 佈景樣式
+- 佈景效果
 - PowerPoint
 - OpenDocument
 - 簡報
 - Python
 - Aspose.Slides
-description: "在 Aspose.Slides for Python（透過 .NET）中掌握簡報主題，建立、客製化與轉換具一致品牌的 PowerPoint 檔案。"
+description: "透過 .NET 在 Aspose.Slides for Python 中管理簡報佈景，建立、客製化及轉換 PowerPoint 檔案，確保品牌一致性。"
 ---
 ## **簡介**
 
-簡報主題定義了一套協調的顏色、字型、背景樣式、填滿、線條與效果。具備主題感知的物件會參考這些共享定義，而不是將每個視覺屬性儲存為固定值，因而一次變更主題即可更新多個物件。
+簡報佈景主題定義一組協調的顏色、字型、背景樣式、填滿、線條與效果。支援佈景主題的物件會參照這些共享定義，而不是將每個視覺屬性儲存為固定值，這樣變更佈景主題即可一次更新多個物件。
 
-在 Aspose.Slides 中，簡報層級的主題可透過 [Presentation.master_theme](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/master_theme/) 屬性取得。簡報也可能在較低層級包含主題覆寫。母片可透過 [MasterThemeManager.override_theme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/masterthememanager/override_theme/) 覆寫簡報主題，版面配置可透過 [BaseOverrideThemeManager.override_theme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/override_theme/) 覆寫其繼承的主題，個別投影片亦可如此。實務上，投影片的實際主題會透過以下繼承鏈解析：簡報主題 → 母片覆寫 → 版面覆寫 → 投影片覆寫。
+在 Aspose.Slides 中，簡報層級的佈景主題可以透過 [Presentation.master_theme](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/master_theme/) 屬性取得。簡報也可以在較低層級包含佈景主題的覆寫。母片可以透過 [MasterThemeManager.override_theme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/masterthememanager/override_theme/) 覆寫簡報佈景主題，版面配置可以透過 [BaseOverrideThemeManager.override_theme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/override_theme/) 覆寫其繼承的佈景主題，而單一投影片亦可如此。實作上，投影片的有效佈景主題是透過以下繼承鏈解析：簡報佈景主題 → 母片覆寫 → 版面配置覆寫 → 投影片覆寫。
 
-![主題組件：顏色、字型、背景樣式與效果](theme-constituents.png)
+![主題組成元件：顏色、字型、背景樣式與效果](theme-constituents.png)
 
-以下章節說明最常見的主題工作流程：檢查主題、變更顏色與字型、複製或套用主題、更新背景與效果樣式，以及在繼承與覆寫解析後讀取實際值。
+以下各節說明最常見的佈景主題工作流程：檢查佈景主題、變更顏色與字型、複製或套用佈景主題、更新背景與效果樣式，以及在繼承與覆寫解析後讀取有效值。
 
-## **檢查主題**
+## **檢查佈景主題**
 
-[MasterTheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/) 物件會公開主題的 [color_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/color_scheme/)、[font_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/font_scheme/) 與 [format_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/format_scheme/) 屬性。在變更前先檢查這些集合特別有用，因為從外部來源取得的簡報，其樣式項目的數量與內容可能各不相同。
+[MasterTheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/) 物件會公開佈景主題的 [color_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/color_scheme/)、[font_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/font_scheme/) 以及 [format_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/format_scheme/) 屬性。變更之前先檢查這些集合在簡報來自外部來源時特別有用，因為樣式條目的數量與內容可能會不同。
 
-以下範例讀取主要主題屬性，並回報主題中儲存了多少背景、填滿、線條與效果樣式：
+以下範例讀取主要佈景主題屬性，並報告佈景主題中儲存了多少背景、填滿、線條與效果樣式：
 
 ```python
 import aspose.slides as slides
@@ -57,13 +57,58 @@ with slides.Presentation("input.pptx") as presentation:
     print(f"Effect styles: {len(theme.format_scheme.effect_styles)}")
 ```
 
-如果檔案使用多個母片，請勿假設每張投影片都有相同的實際主題。檢查與投影片相關聯的母片，並在版面或投影片可能有覆寫時，使用本文後面說明的實際主題工作流程。
+如果檔案使用多個母片，請勿假設每張投影片都有相同的有效佈景主題。請檢查與投影片關聯的母片，並在版面配置或投影片有覆寫時使用本篇文章稍後說明的有效佈景主題工作流程。
 
-## **變更主題顏色**
+### **取得特定顏色的有效填滿與線條樣式**
 
-具備主題感知的填滿、線條與文字可以參考 [SchemeColor](https://reference.aspose.com/slides/python-net/aspose.slides/schemecolor/) 列舉中的邏輯顏色。當您變更主題的 [ColorScheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/colorscheme/) 中的對應項目時，所有仍參考該主題顏色的物件都會以新值重新解析。直接使用 RGB 顏色的物件則不會受到主題顏色更新的影響。
+若要在不將樣式套用到圖形的情況下比較佈景主題樣式，請在投影片的佈景主題管理員上呼叫 [create_theme_effective](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/create_theme_effective/)。使用產生的佈景主題的 [format_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/ithemeeffectivedata/format_scheme/) 呼叫 [get_fill_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/iformatschemeeffectivedata/get_fill_styles/) 與 [get_line_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/iformatschemeeffectivedata/get_line_styles/)。
 
-以下端對端範例建立一個使用 `ACCENT4` 的圖形，將主題的 `accent4` 顏色改為紅色，儲存簡報後重新開啟，並印出實際的填滿顏色：
+兩個方法皆使用 `style_color` 來解析依賴所提供值的顏色。佈景主題會套用轉換以產生較亮或較暗的色階。固定顏色則保持不變。
+
+以下範例比較新簡報預設佈景主題在紅色與藍色下的填滿與線條樣式：
+
+```python
+import aspose.slides as slides
+
+with slides.Presentation() as presentation:
+    slide = presentation.slides[0]
+
+    theme = slide.theme_manager.create_theme_effective()
+    scheme = theme.format_scheme
+
+    color_type = type(presentation.master_theme.color_scheme.accent1.color)
+    for style_color in (color_type.red, color_type.blue):
+        print(f"Style color: {style_color.name}")
+
+        for fill in scheme.get_fill_styles(style_color):
+            print(f"Fill type: {fill.fill_type}")
+
+            if fill.fill_type == slides.FillType.SOLID:
+                print(f"  Color: {fill.solid_fill_color}")
+            elif fill.fill_type == slides.FillType.GRADIENT:
+                for stop in fill.gradient_format.gradient_stops:
+                    print(f"  Gradient stop color: {stop.color}")
+
+        for line in scheme.get_line_styles(style_color):
+            fill = line.fill_format
+            print(f"Line width: {line.width} pt, fill type: {fill.fill_type}")
+
+            if fill.fill_type == slides.FillType.SOLID:
+                print(f"  Color: {fill.solid_fill_color}")
+            elif fill.fill_type == slides.FillType.GRADIENT:
+                for stop in fill.gradient_format.gradient_stops:
+                    print(f"  Gradient stop color: {stop.color}")
+```
+
+在預設佈景主題中，從紅色切換到藍色會改變實心填色、漸層停止顏色與線條顏色。線條寬度仍維持 0.75、2 與 3 點。其他佈景主題可能產生不同結果。
+
+這些方法會檢查有效的佈景主題樣式，而不會變更佈景主題或將樣式指派給圖形。區域格式化可以覆寫這些樣式。若要檢查圖形的最終外觀，請參閱 [Shape Effective Properties](/slides/zh-hant/python-net/shape-effective-properties/)。
+
+## **變更佈景主題顏色**
+
+支援佈景主題的填滿、線條與文字可以參照 [SchemeColor](https://reference.aspose.com/slides/python-net/aspose.slides/schemecolor/) 列舉中的邏輯顏色。當您變更佈景主題的 [ColorScheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/colorscheme/) 中對應的條目時，所有仍參照該佈景主題顏色的物件都會依新值重新解析。直接使用 RGB 顏色的物件不會受到佈景主題顏色更新的影響。
+
+以下端到端範例建立一個使用 `ACCENT4` 的圖形，將佈景主題的 `accent4` 顏色變為紅色，儲存簡報，重新開啟，並列印有效的填滿顏色：
 
 ```python
 import aspose.pydrawing as draw
@@ -87,18 +132,19 @@ with slides.Presentation("theme-color.pptx") as saved_presentation:
     print(f"Effective fill color: {effective_fill.solid_fill_color}")
 ```
 
-因為矩形仍與 `ACCENT4` 連結，主題變更後其顯示顏色會變成紅色。如果您在圖形上將色系顏色改為直接顏色，之後對 `accent4` 的變更就不會再影響該填滿。
+由於矩形仍連結至 `ACCENT4`，佈景主題變更後其可見顏色會變成紅色。如果您在圖形上以直接顏色取代配色，之後對 `accent4` 的變更將不再影響該填滿。
 
-### **使用附加調色盤的顏色**
+### **使用額外調色盤中的顏色**
 
-PowerPoint 會透過套用顏色變換，從主題色衍生較亮與較暗的變體。Aspose.Slides 透過 [ColorTransformOperation](https://reference.aspose.com/slides/python-net/aspose.slides/colortransformoperation/) 列舉公開這些變換。
+PowerPoint 會透過套用顏色轉換，從佈景主題色彩衍生較亮與較暗的變體。Aspose.Slides 透過 [ColorTransformOperation](https://reference.aspose.com/slides/python-net/aspose.slides/colortransformoperation/) 列舉公開這些轉換。
 
-![主題主要顏色以及從附加調色盤產生的較亮與較暗顏色](additional-palette-colors.png)
+![主要佈景主題顏色與從額外調色盤產生的較亮與較暗顏色](additional-palette-colors.png)
 
-**1** - 主要主題顏色。  
-**2** - 由主要主題顏色產生的較亮與較暗變體。
+**1** - 主要佈景主題顏色。
 
-以下範例建立六個以 `ACCENT4` 為基礎的矩形，對其中五個套用亮度變換，並儲存結果：
+**2** - 由主要佈景主題顏色產生的較亮與較暗變體。
+
+以下範例建立六個以 `ACCENT4` 為基礎的矩形，對其中五個套用亮度轉換，並儲存結果：
 
 ```python
 import aspose.slides as slides
@@ -141,33 +187,33 @@ with slides.Presentation() as presentation:
     presentation.save("theme-color-palette.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-這些變體仍以主題顏色為基礎。如果之後 `accent4` 變更，變換後的顏色會依新 `accent4` 值重新計算。
+這些變體仍基於佈景主題顏色。如果稍後 `accent4` 變更，轉換後的顏色會依新 `accent4` 值重新計算。
 
-### **將 `SchemeColor` 值映射到 `ColorScheme` 槽位**
+### **將 `SchemeColor` 值對映至 `ColorScheme` 插槽**
 
-[SchemeColor](https://reference.aspose.com/slides/python-net/aspose.slides/schemecolor/) 列舉使用 `TEXT1`、`BACKGROUND1`、`TEXT2` 與 `BACKGROUND2`，而 [ColorScheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/colorscheme/) 以 `dark1`、`light1`、`dark2`、`light2` 曝露相同的主題槽位。映射關係固定：
+[SchemeColor](https://reference.aspose.com/slides/python-net/aspose.slides/schemecolor/) 列舉使用 `TEXT1`、`BACKGROUND1`、`TEXT2`、`BACKGROUND2`，而 [ColorScheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/colorscheme/) 以 `dark1`、`light1`、`dark2`、`light2` 方式公開相同的佈景主題插槽。對映固定如下：
 
-* `TEXT1` = `dark1`  
-* `BACKGROUND1` = `light1`  
-* `TEXT2` = `dark2`  
+* `TEXT1` = `dark1`
+* `BACKGROUND1` = `light1`
+* `TEXT2` = `dark2`
 * `BACKGROUND2` = `light2`
 
-這些只是同一主題槽位的別名，並非會在執行時相互轉換的值。
+這些是同一佈景主題插槽的別名；它們不是會在不同形式之間動態轉換的值。
 
-## **變更主題字型**
+## **變更佈景主題字型**
 
-主題字型方案包含標題用的主要字型集合與內文用的次要字型集合。[FontScheme.major](https://reference.aspose.com/slides/python-net/aspose.slides.theme/fontscheme/major/) 與 [FontScheme.minor](https://reference.aspose.com/slides/python-net/aspose.slides.theme/fontscheme/minor/) 屬性會曝光這些集合。
+佈景主題字型方案包含標題使用的主要字型集合與內文使用的次要字型集合。[FontScheme.major](https://reference.aspose.com/slides/python-net/aspose.slides.theme/fontscheme/major/) 與 [FontScheme.minor](https://reference.aspose.com/slides/python-net/aspose.slides.theme/fontscheme/minor/) 屬性會公開這些集合。
 
-PowerPoint 相容的主題字型識別碼可在文字格式化時使用：
+PowerPoint 相容的佈景主題字型識別碼可用於文字格式化：
 
-* `+mn-lt` – 內文字型拉丁文（Minor Latin Font）  
-* `+mj-lt` – 標題字型拉丁文（Major Latin Font）  
-* `+mn-ea` – 內文字型東亞（Minor East Asian Font）  
-* `+mj-ea` – 標題字型東亞（Major East Asian Font）  
-* `+mn-cs` – 內文字型複合腳本（Minor Complex Script Font）  
-* `+mj-cs` – 標題字型複合腳本（Major Complex Script Font）
+* `+mn-lt` - 內文字型 Latin（次要 Latin 字型）
+* `+mj-lt` - 標題字型 Latin（主要 Latin 字型）
+* `+mn-ea` - 內文字型 East Asian（次要 East Asian 字型）
+* `+mj-ea` - 標題字型 East Asian（主要 East Asian 字型）
+* `+mn-cs` - 內文字型 Complex Script（次要 Complex Script 字型）
+* `+mj-cs` - 標題字型 Complex Script（主要 Complex Script 字型）
 
-以下範例建立一個使用主要拉丁字型的標題與一個使用次要拉丁字型的內文行，接著變更主題字型並儲存結果：
+以下範例建立一個使用主要 Latin 佈景字型的標題與一個使用次要 Latin 佈景字型的內文行，然後變更佈景字型並儲存結果：
 
 ```python
 import aspose.slides as slides
@@ -189,21 +235,23 @@ with slides.Presentation() as presentation:
     presentation.save("theme-fonts.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-標題套用主要字型，內文則套用次要字型。若文字明確指定了字型名稱而非主題識別碼，則在字型方案變更時不會自動切換。
+標題會遵循主要字型，內文會遵循次要字型。若文字明確指定字型名稱而非佈景識別碼，變更佈景字型方案時不會自動切換。
 
-主要與次要字型集合還可以包含針對個別書寫系統（如西里爾文、阿拉伯文、日文、喬治亞文與Thaana）的字型對映。若要檢查、新增、取代或移除這些對映，請參閱 [特定腳本的主題字型](/slides/zh-hant/python-net/script-specific-font-mappings/)。
+主要與次要字型集合亦可包含針對個別書寫系統（例如西里爾文、阿拉伯文、日文、格魯吉亞文與 Thaana）的字型對映。若要檢查、加入、取代或移除這些對映，請參閱 [Script-Specific Theme Fonts](/slides/zh-hant/python-net/script-specific-font-mappings/)。
 
 {{% alert color="info" title="Tip" %}}
-欲取得更多有關簡報字型的資訊，請參閱 [PowerPoint 字型](/slides/zh-hant/python-net/powerpoint-fonts/)。
+
+欲取得更多簡報字型資訊，請參閱 [PowerPoint Fonts](/slides/zh-hant/python-net/powerpoint-fonts/)。
+
 {{% /alert %}}
 
-### **解析主題字型參照**
+### **解析佈景字型參照**
 
-在檢查文字時，[FontData.font_name](https://reference.aspose.com/slides/python-net/aspose.slides/fontdata/font_name/) 可能會包含像 `+mn-lt` 之類的主題參照，而非字型族名稱。呼叫 [FontData.get_font_name](https://reference.aspose.com/slides/python-net/aspose.slides/fontdata/get_font_name/) 並傳入適當的 [IThemeEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides.theme/ithemeeffectivedata/) 即可解析該參照。`+mj` 與 `+mn` 前綴分別選擇主要與次要字型集合；`-lt`、`-ea`、`-cs` 後綴則分別選擇其拉丁文、東亞與複合腳本字型。
+在檢查文字時，[FontData.font_name](https://reference.aspose.com/slides/python-net/aspose.slides/fontdata/font_name/) 可能包含類似 `+mn-lt` 的佈景參照，而非字型名稱。請使用適當的 [IThemeEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides.theme/ithemeeffectivedata/) 呼叫 [FontData.get_font_name](https://reference.aspose.com/slides/python-net/aspose.slides/fontdata/get_font_name/) 以解析該參照。`+mj` 與 `+mn` 前綴選擇主要與次要字型集合；`-lt`、`-ea`、`-cs` 後綴分別選擇其 Latin、East Asian 與 Complex Script 字型。
 
-透過 [Slide.create_theme_effective](https://reference.aspose.com/slides/python-net/aspose.slides/slide/create_theme_effective/) 取得套用於檢查文字之物件的實際主題。對於一般投影片上的文字，使用 `slide.create_theme_effective` 以確保情境包含該投影片的繼承主題與本機覆寫。檢查版面或母片本身時，則使用其自己的實際主題。不要假設第一個母片的主題會套用到每張投影片。
+透過 [Slide.create_theme_effective](https://reference.aspose.com/slides/python-net/aspose.slides/slide/create_theme_effective/) 取得套用於檢查文字之物件的有效佈景主題。對於投影片上的普通文字，使用 `slide.create_theme_effective` 可確保情境包含該投影片的繼承佈景與區域覆寫。檢查版面配置或母片本身時，則使用它們各自的有效佈景。請勿假設第一個母片的佈景會套用至所有投影片。
 
-以下範例建立一段明確參照次要拉丁字型的文字。它透過 [OverrideTheme.init_font_scheme_from_inherited](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_font_scheme_from_inherited/) 初始化投影片字型方案，並將主要與次要拉丁字型族設為 `Arial` 與 `Calibri`，使範例在沒有輸入檔的情況下仍可重現。
+以下範例建立一段明確參照次要 Latin 字型的文字。它透過 [OverrideTheme.init_font_scheme_from_inherited](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_font_scheme_from_inherited/) 初始化投影片字型方案，並將主要與次要 Latin 字族設為 `Arial` 與 `Calibri`，使結果在沒有輸入檔案的情況下可重現。
 
 ```python
 import aspose.slides as slides
@@ -230,26 +278,26 @@ with slides.Presentation() as presentation:
     print(f"{explicit_font.font_name} -> {explicit_font.get_font_name(effective_theme)}")
 ```
 
-輸出為 `+mn-lt -> Calibri`，接著是 `Verdana -> Verdana`。儲存的參照保持不變，而明確的字型名稱則原樣返回。如果該段使用 `+mj-lt`，則會解析為此主題下的 `Arial`。
+輸出為 `+mn-lt -> Calibri` 後接 `Verdana -> Verdana`。儲存的參照保持不變，而明確的字族名稱則如實回傳。若該段落使用 `+mj-lt`，則會解析為此佈景中的 `Arial`。
 
-解析主題參照會找出主題指定的字型族，卻不會檢查字型可用性或在渲染時因替代或字形回退而最終使用的字型檔案。相關步驟請參閱 [字型選擇順序](/slides/zh-hant/python-net/font-selection-sequence/) 與 [字型替代](/slides/zh-hant/python-net/font-substitution/)。
+解析佈景參照會找出佈景指定的字型族，並不會檢查字型是否可用，也不會決定取代或字形備援後最終使用的字型檔案。請參閱 [Font Selection Sequence](/slides/zh-hant/python-net/font-selection-sequence/) 與 [Font Substitution](/slides/zh-hant/python-net/font-substitution/) 以了解這些獨立步驟。
 
-## **複製或套用主題**
+## **複製或套用佈景主題**
 
-以下工作流程解決不同的主題相關問題。
+以下工作流程解決不同的佈景主題相關問題。
 
-### **將外部主題套用至依附於母片的投影片**
+### **將外部佈景套用至母片所依賴的投影片**
 
-當您有 PowerPoint 主題檔（`.thmx`）且想要重新樣式化所有依賴特定母片的投影片時，使用 [MasterSlide.apply_external_theme_to_depending_slides](https://reference.aspose.com/slides/python-net/aspose.slides/masterslide/apply_external_theme_to_depending_slides/)。從 [Presentation.masters](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/masters/) 集合（[MasterSlideCollection](https://reference.aspose.com/slides/python-net/aspose.slides/masterslidecollection/)）中選取母片，並將主題檔路徑傳給此方法。
+當您有 PowerPoint 佈景檔 (`.thmx`) 且想重新樣式化所有依賴特定母片的投影片時，可使用 [MasterSlide.apply_external_theme_to_depending_slides](https://reference.aspose.com/slides/python-net/aspose.slides/masterslide/apply_external_theme_to_depending_slides/)。從 [Presentation.masters](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/masters/) 集合（[MasterSlideCollection](https://reference.aspose.com/slides/python-net/aspose.slides/masterslidecollection/)）選取母片，並將佈景檔路徑傳入方法。
 
-此方法會執行以下操作：
+此方法執行以下操作：
 
-1. 以選取的母片為基礎建立新母片。  
-1. 將外部主題套用至新母片。  
-1. 將先前依賴該母片的所有投影片指派給新母片。  
+1. 以選取的母片為基礎建立新母片。
+1. 將外部佈景套用至新母片。
+1. 將先前依賴該母片的所有投影片指派給新母片。
 1. 回傳新建立的 [MasterSlide](https://reference.aspose.com/slides/python-net/aspose.slides/masterslide/)。
 
-以下範例將外部主題套用至依賴第一個母片的投影片，並儲存簡報：
+以下範例將外部佈景套用至依賴第一個母片的投影片，並儲存簡報：
 
 ```python
 import aspose.slides as slides
@@ -263,19 +311,19 @@ with slides.Presentation("presentation.pptx") as presentation:
     presentation.save("presentation-with-external-theme.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-無效、損毀或不支援的主題可能拋出 [PptxException](https://reference.aspose.com/slides/python-net/aspose.slides/pptxexception/) 或其格式相關子類別。請驗證使用者提供的路徑、處理檔案系統存取失敗，並僅在主題成功套用後才儲存簡報。
+無效、損毀或不支援的佈景可能會引發 [PptxException](https://reference.aspose.com/slides/python-net/aspose.slides/pptxexception/) 或其格式相關子類別。請驗證使用者提供的路徑、處理檔案系統存取失敗，並在佈景成功套用後才儲存簡報。
 
-僅會重新指派依賴所選母片的投影片。屬於其他母片的投影片保留其現有母片與主題。具備主題感知的顏色、字型、填滿、線條、背景與效果會依外部主題重新解析。直接指定的顏色、字型、填滿與其他明確格式可能保持不變。版面層級與投影片層級的覆寫亦可能優先於從新母片繼承的值。
+只有依賴選取母片的投影片會被重新指派。與其他母片相關的投影片會保留其現有母片與佈景。支援佈景的顏色、字型、填滿、線條、背景與效果會依外部佈景重新解析。直接指派的顏色、字型、填滿與其他明確格式化可能保持不變。版面配置層級與投影片層級的覆寫亦可能優先於新母片繼承的值。
 
-主題可能參考執行環境中不存在的字型。為了保持一致的渲染與匯出，請安裝所需字型、透過 [自訂字型來源](/slides/zh-hant/python-net/custom-font/) 提供，或設定 [字型替代](/slides/zh-hant/python-net/font-substitution/)。
+佈景可能參照在執行環境中不存在的字型。為確保一致的渲染與匯出，請安裝所需字型、透過 [custom font sources](/slides/zh-hant/python-net/custom-font/) 提供，或設定 [font substitution](/slides/zh-hant/python-net/font-substitution/)。
 
-此為直接的母片層級工作流程：方法接受 `.thmx` 檔案路徑，且不需要手動建立投影片層級或版面層級的主題覆寫。
+此為直接的母片層級工作流程：方法接受 `.thmx` 檔案路徑，無需手動建立投影片層級或版面配置層級的佈景覆寫。
 
-### **在多母片簡報中套用不同的外部主題**
+### **在多母片簡報中套用不同外部佈景**
 
-當無法預先得知相關母片時，可透過 [Slide.layout_slide](https://reference.aspose.com/slides/python-net/aspose.slides/slide/layout_slide/) 以及 [LayoutSlide.master_slide](https://reference.aspose.com/slides/python-net/aspose.slides/layoutslide/master_slide/) 從代表性投影片取得。套用任何主題前，先記錄原始母片參照，因為每次呼叫都會在簡報中建立另一個母片。
+若未事先知道相關母片，可透過 [Slide.layout_slide](https://reference.aspose.com/slides/python-net/aspose.slides/slide/layout_slide/) 及 [LayoutSlide.master_slide](https://reference.aspose.com/slides/python-net/aspose.slides/layoutslide/master_slide/) 從代表性投影片取得。套用任何佈景前請先保存原始母片參照，因為每次呼叫都會在簡報中建立另一個母片。
 
-以下範例使用兩個區段的投影片來定位其母片，並對每個群組套用不同的外部主題：
+以下範例使用兩個章節的投影片定位其母片，並對每組投影片套用不同的外部佈景：
 
 ```python
 import aspose.slides as slides
@@ -301,9 +349,9 @@ with slides.Presentation("multi-master-presentation.pptx") as presentation:
 
 第一次呼叫僅影響依賴 `first_group_master` 的投影片，第二次呼叫僅影響依賴 `second_group_master` 的投影片。屬於其他母片的投影片不會被重新樣式化。
 
-### **搬移投影片時保留來源主題**
+### **在搬移投影片時保留來源佈景**
 
-若要將投影片搬移至另一個簡報且保留原始設計，請先使用 [MasterSlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/masterslidecollection/add_clone/) 將來源母片克隆到目標簡報，接著使用 [SlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/slidecollection/add_clone/) 並傳入已克隆的母片一起克隆投影片。這會同時攜帶母片、其版面配置以及相關主題。
+若要將投影片搬移至另一個簡報且保留其原始設計，請使用 [MasterSlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/masterslidecollection/add_clone/) 將來源母片克隆至目標簡報，接著使用 [SlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/slidecollection/add_clone/) 與克隆的母片一起克隆投影片。這會將母片、其版面配置與關聯的佈景一起帶入。
 
 ```python
 import aspose.slides as slides
@@ -319,11 +367,11 @@ with slides.Presentation("source-theme.pptx") as source:
         target.save("theme-preserved.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-此為在目標簡報中必須保持外觀相同的首選工作流程。僅將內容克隆至不相關的目標母片，可能會改變受主題驅動的顏色、字型、背景與效果。
+在必須讓來源投影片在目的地保持相同外觀時，此為首選工作流程。單純將內容克隆至無關的目標母片可能會改變受佈景驅動的顏色、字型、背景與效果。
 
-### **將主題值套用至既有投影片**
+### **將佈景值套用至現有投影片**
 
-若目標投影片必須保留目前的母片與版面，請從來源主題為投影片層級建立覆寫。使用 [OverrideTheme.init_color_scheme_from](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_color_scheme_from/)、[OverrideTheme.init_font_scheme_from](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_font_scheme_from/) 與 [OverrideTheme.init_format_scheme_from](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_format_scheme_from/) 方法將三個主要主題元件複製到覆寫中。
+若目標投影片必須停留在目前的母片與版面配置上，請從來源佈景初始化投影片層級的覆寫。使用 [OverrideTheme.init_color_scheme_from](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_color_scheme_from/)、[OverrideTheme.init_font_scheme_from](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_font_scheme_from/) 與 [OverrideTheme.init_format_scheme_from](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_format_scheme_from/) 方法將三個主要佈景組件複製到覆寫中。
 
 ```python
 import aspose.slides as slides
@@ -340,11 +388,11 @@ with slides.Presentation("source-theme.pptx") as source:
         target.save("theme-applied-to-slide.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-此會在不更動其他投影片繼承主題的情況下變更該投影片使用的主題。若要移除本機覆寫並返回繼承值，呼叫 [OverrideTheme.clear](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/clear/)。
+此做法會變更該投影片使用的佈景，而不會改變其他投影片繼承的佈景。若要移除區域覆寫並回復至繼承值，請呼叫 [OverrideTheme.clear](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/clear/)。
 
-### **將主題覆寫套用至版面**
+### **將佈景覆寫套用至版面配置**
 
-版面層級的覆寫會套用至使用該版面的投影片，除非特定投影片另有自己的覆寫。相同的初始化方法也可透過版面的 [LayoutSlideThemeManager](https://reference.aspose.com/slides/python-net/aspose.slides.theme/layoutslidethememanager/) 使用：
+版面配置層級的覆寫會套用至使用該版面配置的投影片，除非特定投影片有自己的覆寫。相同的初始化方法可透過版面配置的 [LayoutSlideThemeManager](https://reference.aspose.com/slides/python-net/aspose.slides.theme/layoutslidethememanager/) 使用：
 
 ```python
 import aspose.slides as slides
@@ -361,17 +409,17 @@ with slides.Presentation("source-theme.pptx") as source:
         target.save("theme-applied-to-layout.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-在許多版面與投影片應共用相同基礎設計時，使用母片或簡報層級的主題；在單一版面族需要不同樣式時使用版面覆寫；僅在真正例外時使用投影片覆寫。過度的投影片層級覆寫會讓之後的全域主題變更變得難以預測。
+當需要多個版面配置與投影片共享相同基礎設計時，請使用母片或簡報層級的佈景；當某一版面配置族需要不同樣式時，使用版面配置覆寫；僅在真實例外情況下才使用投影片覆寫。過度的投影片層級覆寫會使之後的全域佈景變更更難預測。
 
-## **更新主題背景樣式**
+## **更新佈景主題背景樣式**
 
-主題的背景填滿儲存在 [FormatScheme.background_fill_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/background_fill_styles/)。PowerPoint 在 UI 中可呈現比實際儲存在此集合中的填滿定義更多的背景選項，因為 UI 可以將主題填滿與主題顏色及其他樣式參照組合。
+佈景主題的背景填滿儲存在 [FormatScheme.background_fill_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/background_fill_styles/) 中。PowerPoint 在 UI 中可以呈現比此集合實際存儲的填滿定義更多的背景選項，因為 UI 能將佈景填滿與佈景顏色以及其他樣式參照結合。
 
-![PowerPoint 簡報主題的背景樣式圖庫](presentation-design_8.png)
+![PowerPoint 簡報佈景的背景樣式庫](presentation-design_8.png)
 
-在使用背景樣式前，請先檢查儲存的集合與目前的 [Background.style_index](https://reference.aspose.com/slides/python-net/aspose.slides/background/style_index/)。`style_index` 為 `0` 表示未使用主題填滿；正值則為主題背景樣式參照。這與直接以 Python 集合索引的概念不同，`[0]` 在集合中代表第一筆儲存項目。不要假設每個簡報都有相同數量的背景填滿樣式。
+在使用背景樣式之前，請檢查儲存的集合與目前的 [Background.style_index](https://reference.aspose.com/slides/python-net/aspose.slides/background/style_index/)。`style_index` 為 `0` 代表沒有佈景填滿；正值代表佈景背景樣式參照。這與直接以 Python 集合索引不同，`[0]` 代表第一個儲存的項目。請勿假設每個簡報都有相同數量的背景填滿樣式。
 
-以下範例回報可用的背景填滿計數，將主題背景參照指派給第一個母片，並儲存簡報：
+以下範例報告可用的背景填滿計數，將佈景背景參照指派給第一個母片，並儲存簡報：
 
 ```python
 import aspose.slides as slides
@@ -391,25 +439,29 @@ with slides.Presentation("input.pptx") as presentation:
     presentation.save("theme-background.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-最終呈現結果取決於母片參照的主題項目以及版面或投影片層級的任何背景覆寫。如果投影片使用自己的背景，只變更母片背景可能不會影響該投影片。需要取得繼承後最終背景時，請使用 [Background.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/background/get_effective/)。
+最終顯示結果取決於母片參照的佈景條目以及版面配置或投影片層級的任何背景覆寫。若投影片使用自己的背景，僅變更母片背景可能不會影響該投影片。需要得知繼承後最終背景時，請使用 [Background.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/background/get_effective/)。
 
 {{% alert color="warning" title="Warning" %}}
-切勿將 `style_index` 視為零基的集合索引。同時避免硬編碼某檔案的樣式編號並假設在其他檔案中會有相同外觀；主題樣式定義是簡報專屬的。
+
+請勿將 `style_index` 視為零基礎的集合索引。也請避免硬編碼某檔案的樣式編號，並假設在另一檔案中具有相同外觀；佈景樣式定義是針對簡報特定的。
+
 {{% /alert %}}
 
 {{% alert color="info" title="Tip" %}}
-若需直接的背景格式化與背景繼承，請參閱 [簡報背景](/slides/zh-hant/python-net/presentation-background/)。
+
+欲了解直接背景格式化與背景繼承，請參閱 [Presentation Background](/slides/zh-hant/python-net/presentation-background/)。
+
 {{% /alert %}}
 
-## **更新主題效果**
+## **更新佈景主題效果**
 
-主題格式方案包含獨立的 [FormatScheme.fill_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/fill_styles/)、[FormatScheme.line_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/line_styles/) 與 [FormatScheme.effect_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/effect_styles/) 集合。典型的 Office 主題常包含三個主要樣式項目，分別對應微妙、適中與濃烈的視覺效果，但程式碼應檢查每個集合，而非假設固定數量。
+佈景主題格式方案包含獨立的 [FormatScheme.fill_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/fill_styles/)、[FormatScheme.line_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/line_styles/)、以及 [FormatScheme.effect_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/effect_styles/) 集合。一般 Office 佈景常包含三個主要樣式條目，視覺上對應細緻、適中與強烈的格式化，但程式碼應檢查每個集合，而非假設固定的計數。
 
-![在同一圖形上套用的微妙、適中與濃烈主題效果](presentation-design_10.png)
+![細緻、適中與強烈的佈景效果套用於同一圖形](presentation-design_10.png)
 
-在 Python 中存取這些集合時，集合索引為零基：`[0]` 為第一筆儲存的樣式，`[2]` 為第三筆。圖形的樣式參照索引是另一概念，透過 [ShapeStyle](https://reference.aspose.com/slides/python-net/aspose.slides/shapestyle/) 曝露。變更主題樣式會影響所有參照該主題樣式的圖形；直接格式化的圖形可能不會改變。
+在 Python 中存取這些集合時，索引是零基礎的：`[0]` 為第一個儲存的樣式，`[2]` 為第三個。圖形的樣式參照索引則是另一概念，透過 [ShapeStyle](https://reference.aspose.com/slides/python-net/aspose.slides/shapestyle/) 暴露。修改佈景樣式會影響參照該佈景樣式的圖形；直接格式化的圖形可能保持不變。
 
-以下範例確認所需的樣式項目是否存在，變更第一個線條樣式、變更第三個填滿樣式，並在第三個效果樣式中啟用外部陰影，最後儲存結果：
+以下範例檢查所需的樣式條目是否存在，變更第一個線條樣式、變更第三個填滿樣式，並在第三個效果樣式中啟用外部陰影，最後儲存結果：
 
 ```python
 import aspose.pydrawing as draw
@@ -430,15 +482,15 @@ with slides.Presentation("Subtle_Moderate_Intense.pptx") as presentation:
     presentation.save("theme-effects.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-對於參照這些槽位的圖形，第一個主題線條樣式會變成紅色，第三個主題填滿樣式會變成實心森林綠，且第三個效果樣式會加上距離 10 點的外部陰影。最終視覺結果仍取決於每個圖形參照的樣式槽位以及是否有直接格式覆寫。
+對於參照這些插槽的圖形，第一個佈景線條樣式會變成紅色，第三個佈景填滿樣式會變為實心森林綠，第三個效果樣式會新增距離為 10 點的外部陰影。最終的視覺結果仍取決於每個圖形參照的樣式插槽以及直接格式化是否覆寫佈景。
 
-![變更線條、填滿與陰影設定後的主題效果樣式](presentation-design_11.png)
+![變更線條、填滿與陰影設定後的佈景效果樣式](presentation-design_11.png)
 
-## **為圖形選取主題填滿與線條樣式**
+## **為圖形選取佈景填滿與線條樣式**
 
-圖形可透過 [ShapeStyle.fill_style_index](https://reference.aspose.com/slides/python-net/aspose.slides/shapestyle/fill_style_index/) 與 [ShapeStyle.line_style_index](https://reference.aspose.com/slides/python-net/aspose.slides/shapestyle/line_style_index/) 分別獨立選取填滿與輪廓。對於兩個屬性，索引 `1` 會選取相應主題集合的第一筆項目（`fill_styles[0]` 或 `line_styles[0]`），索引 `2` 會選取第二筆。
+圖形可透過 [ShapeStyle.fill_style_index](https://reference.aspose.com/slides/python-net/aspose.slides/shapestyle/fill_style_index/) 與 [ShapeStyle.line_style_index](https://reference.aspose.com/slides/python-net/aspose.slides/shapestyle/line_style_index/) 獨立選取其填滿與輪廓。兩個屬性皆以 `1` 表示選取對應佈景集合的第一筆條目（`fill_styles[0]` 或 `line_styles[0]`），`2` 表示選取第二筆條目。
 
-以下範例在新簡報的預設主題中定義兩種填滿（金色與天藍）以及兩種輪廓（6 pt 深藍與 12 pt 深紅），並在三個階段儲存投影片，以便在 PowerPoint 中比較結果：
+以下範例在新簡報的預設佈景中定義兩個填滿（金色與天藍）與兩個輪廓（6 pt 深藍與 12 pt 深紅），並在三個階段儲存投影片，讓您在 PowerPoint 中比較結果：
 
 ```python
 import aspose.slides as slides
@@ -478,23 +530,23 @@ with slides.Presentation() as presentation:
     presentation.save("03-theme-changed.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-| 初始樣式 | 變更右側輪廓 | 編輯第一個主題填滿 |
+| 初始樣式 | 變更右側輪廓 | 編輯第一個佈景填滿 |
 |:---:|:---:|:---:|
-| ![金色與天藍矩形，配以細深藍輪廓](theme-style-initial.png) | ![天藍矩形現在有粗深紅輪廓](theme-style-line-changed.png) | ![左側矩形變成綠色且兩個輪廓保持不變](theme-style-fill-changed.png) |
+| ![金色與天藍矩形搭配細深藍輪廓](theme-style-initial.png) | ![天藍矩形現在有粗深紅輪廓](theme-style-line-changed.png) | ![左側矩形變成綠色，兩個輪廓保持不變](theme-style-fill-changed.png) |
 
-選取不同的線條樣式只會改變右側矩形的輪廓。編輯第一個主題填滿會更新所有使用該填滿的圖形，此處僅左側矩形變為綠色。
+選取不同的線條樣式只會變更右側矩形的輪廓。編輯第一個佈景填滿會更新所有使用該填滿的圖形，此例中僅左側矩形變為綠色。
 
-在現有圖形上，若本機的填色、線色或線寬覆寫了主題樣式的相應部分，則可能看不到索引變更的效果。如變更樣式索引後沒有視覺變化，請檢查圖形的 [直接格式化](/slides/zh-hant/python-net/shape-formatting/)。
+在現有圖形上，區域的填色、線色或線寬可覆寫佈景樣式的該部分。若變更樣式索引後沒有可見效果，請檢查圖形的 [direct formatting](/slides/zh-hant/python-net/shape-formatting/)。
 
-## **判斷實際實心填滿是否使用主題顏色**
+## **判斷有效實心填滿是否使用佈景顏色**
 
-填滿可以直接儲存在物件上，或繼承自段落、版面、母片、主題樣式或其他格式層級。呼叫 [FillFormat.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/fillformat/get_effective/) 可將該層級階層解析為不可變的 [IFillFormatEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/)。首先檢查 [IFillFormatEffectiveData.fill_type](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/fill_type/)。只有當其為 `FillType.SOLID` 時，才應讀取實心填滿屬性。
+填滿可以直接儲存在物件上，或從段落、版面配置、母片、佈景樣式或其他格式層級繼承。呼叫 [FillFormat.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/fillformat/get_effective/) 可將此階層解析為不可變的 [IFillFormatEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/)。首先檢查 [IFillFormatEffectiveData.fill_type](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/fill_type/)。只有當其為 `FillType.SOLID` 時，才應讀取實心填滿屬性。
 
-對於實心填滿，[IFillFormatEffectiveData.solid_fill_color](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/solid_fill_color/) 會回傳繼承、主題查找與顏色變換後的最終 RGB 值。[IFillFormatEffectiveData.solid_fill_scheme_color](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/solid_fill_scheme_color/) 會回傳對應的邏輯 [SchemeColor](https://reference.aspose.com/slides/python-net/aspose.slides/schemecolor/) 槽位，例如 `TEXT1` 或 `ACCENT6`。`SchemeColor.NOT_DEFINED` 表示實際實心填滿並非基於色系顏色。在「填滿僅為主題顏色或直接 RGB 顏色」的工作流程中，此值即表明是直接 RGB 填滿。
+對於實心填滿，[IFillFormatEffectiveData.solid_fill_color](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/solid_fill_color/) 會回傳繼承、佈景查找與顏色轉換後的最終 RGB 值。[IFillFormatEffectiveData.solid_fill_scheme_color](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/solid_fill_scheme_color/) 則回傳對應的邏輯 [SchemeColor](https://reference.aspose.com/slides/python-net/aspose.slides/schemecolor/) 插槽，例如 `TEXT1` 或 `ACCENT6`。`SchemeColor.NOT_DEFINED` 表示有效的實心填滿並非基於配色。若工作流程僅在佈景顏色或直接 RGB 之間切換，該值即表示直接 RGB 填滿。
 
-不要僅使用本機的 [ColorFormat.scheme_color](https://reference.aspose.com/slides/python-net/aspose.slides/colorformat/scheme_color/) 來分類填滿。例如，文字片段可能本機未定義色系顏色，因而本機值為 `NOT_DEFINED`，但其實際填滿繼承自主題顏色並解析為 `TEXT1` 或 `ACCENT6`。相對地，`solid_fill_scheme_color` 告訴您是哪個邏輯主題槽位產生了最終顏色，但不會說明該槽位來自物件、段落、版面、母片或其他層級。
+請勿僅依賴區域的 [ColorFormat.scheme_color](https://reference.aspose.com/slides/python-net/aspose.slides/colorformat/scheme_color/) 來分類填滿。例如，文字段落本地未定義配色，則其本地值為 `NOT_DEFINED`，但其有效填滿可能繼承自佈景顏色而解析為 `TEXT1` 或 `ACCENT6`。相對地，`solid_fill_scheme_color` 告訴您是哪個邏輯佈景插槽產生了有效顏色，但不會說明該插槽來源於物件、段落、版面配置、母片或其他層級。
 
-以下範例載入簡報，審核圖形填滿與文字片段填滿，印出每個最終 RGB 值與相關的色系顏色，並標記不會隨主題顏色變更的實心填滿：
+以下範例載入簡報，稽核圖形填滿與文字段落填滿，列印每個最終 RGB 值與關聯的配色槽，並標示不會追蹤佈景顏色變更的實心填滿：
 
 ```python
 import aspose.slides as slides
@@ -533,15 +585,15 @@ with slides.Presentation("input.pptx") as presentation:
                         audit_fill(portion_name, portion.portion_format.fill_format)
 ```
 
-`NOT_DEFINED` 分支會提供一份審核清單，列出在更換品牌調色盤時不會回應主題顏色槽位變更的實心填滿。檢視這些物件以確保簡報符合新品牌要求。回報的 RGB 值仍顯示目前的外觀，而色系值則說明該外觀是否與主題相連。
+`NOT_DEFINED` 分支會提供一份稽核清單，列出不會因佈景顏色槽變更而更新的實心填滿。在簡報必須遵循新品牌調色盤時，請檢查這些物件。報告的 RGB 值仍顯示當前外觀，而配色槽則說明該外觀是否與佈景相連。
 
-實際格式物件是快照。變更簡報主題、主題覆寫或任何繼承格式後，請再次呼叫 `get_effective` 並讀取新的 `IFillFormatEffectiveData` 物件，方可進行比較或報告顏色。
+有效格式物件是快照。變更簡報佈景、佈景覆寫或任何繼承格式後，請再次呼叫 `get_effective` 並取得新的 `IFillFormatEffectiveData`，再進行比較或報告顏色。
 
-## **讀取實際主題值**
+## **讀取有效佈景值**
 
-原始主題物件只能告訴您在特定層級定義了什麼。實際值則告訴您投影片或圖形在繼承與本機覆寫解析後實際使用了什麼。對於投影片，呼叫 [BaseOverrideThemeManager.create_theme_effective](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/create_theme_effective/)。對於背景，使用 [Background.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/background/get_effective/)，對於填滿，使用 [FillFormat.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/fillformat/get_effective/)。
+原始佈景物件僅告訴您在特定層級定義了什麼。有效值則告訴您投影片或圖形在繼承與區域覆寫解析後實際使用的內容。對於投影片，呼叫 [BaseOverrideThemeManager.create_theme_effective](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/create_theme_effective/)。對於背景，使用 [Background.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/background/get_effective/)，對於填滿，使用 [FillFormat.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/fillformat/get_effective/)。
 
-以下範例從投影片讀取實際主題、背景與第一個圖形的填滿：
+以下範例讀取投影片的有效佈景、背景與第一個圖形的填滿：
 
 ```python
 import aspose.slides as slides
@@ -563,22 +615,22 @@ with slides.Presentation("input.pptx") as presentation:
             print(f"First shape effective fill color: {effective_fill.solid_fill_color}")
 ```
 
-使用實際資料進行渲染診斷、驗證與比較。如果僅檢查 [Presentation.master_theme](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/master_theme/)，可能會錯過母片、版面、投影片或圖形的覆寫，從而遺漏最終外觀的變化。
+使用有效資料進行渲染診斷、驗證與比較。若僅檢查 [Presentation.master_theme](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/master_theme/)，可能會錯過母片、版面配置、投影片或圖形的覆寫，這些都會改變最終外觀。
 
-## **常見問題集**
+## **常見問答**
 
-**套用外部主題會影響簡報中的每一張投影片嗎？**
+**套用外部佈景會影響簡報中的每張投影片嗎？**
 
-不會。[MasterSlide.apply_external_theme_to_depending_slides](https://reference.aspose.com/slides/python-net/aspose.slides/masterslide/apply_external_theme_to_depending_slides/) 只會重新指派依賴所選母片的投影片。使用其他母片的投影片會保留其既有主題。
+不會。[MasterSlide.apply_external_theme_to_depending_slides](https://reference.aspose.com/slides/python-net/aspose.slides/masterslide/apply_external_theme_to_depending_slides/) 僅重新指派依賴所選母片的投影片。使用其他母片的投影片會保留其現有佈景。
 
-**我可以在不變更母片的情況下，僅對單一投影片套用主題嗎？**
+**我可以在不變更母片的情況下只對單一投影片套用佈景嗎？**
 
-可以。使用投影片的 [SlideThemeManager](https://reference.aspose.com/slides/python-net/aspose.slides.theme/slidethememanager/) 並初始化其覆寫主題。變更僅會作用於該投影片；其他投影片仍會繼承既有主題。
+可以。使用投影片的 [SlideThemeManager](https://reference.aspose.com/slides/python-net/aspose.slides.theme/slidethememanager/) 並初始化其覆寫佈景。變更僅限於該投影片；其他投影片仍繼承其既有佈景。
 
-**從一個簡報搬移主題到另一個簡報的最安全方式是什麼？**
+**將佈景從一個簡報搬移到另一個簡報的最安全方式是？**
 
-在搬移投影片且要保留來源外觀時，請先使用 [MasterSlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/masterslidecollection/add_clone/) 將來源母片克隆至目標簡報，然後以相同的母片使用 [SlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/slidecollection/add_clone/) 克隆投影片。這樣可同時保留母片、版面與主題。
+在搬移投影片且保留來源外觀時，使用 [MasterSlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/masterslidecollection/add_clone/) 將來源母片克隆至目標簡報，並以該母片使用 [SlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/slidecollection/add_clone/) 克隆投影片。這會同時保留母片、版面配置與佈景。
 
-**如何查看繼承與覆寫後的實際值？**
+**如何查看繼承與覆寫之後的有效值？**
 
-對於投影片或版面主題，使用 [BaseOverrideThemeManager.create_theme_effective](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/create_theme_effective/)。對於格式物件，如背景與填滿，分別使用對應的 `get_effective` 方法（[Background.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/background/get_effective/) 與 [FillFormat.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/fillformat/get_effective/)）。這些 API 會在繼承與覆寫套用後回傳解析後的值。
+對投影片或版面配置佈景使用 [BaseOverrideThemeManager.create_theme_effective](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/create_theme_effective/)，以及對格式物件（如 [Background.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/background/get_effective/) 與 [FillFormat.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/fillformat/get_effective/)）使用相應的有效資料方法。這些 API 會在繼承與覆寫套用後回傳解析後的值。

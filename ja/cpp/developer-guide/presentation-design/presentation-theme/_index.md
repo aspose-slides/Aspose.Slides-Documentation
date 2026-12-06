@@ -17,29 +17,29 @@ keywords:
 - 追加パレット
 - テーマフォント
 - テーマスタイル
-- テーマエフェクト
+- テーマ効果
 - PowerPoint
 - OpenDocument
 - プレゼンテーション
 - C++
 - Aspose.Slides
-description: "Aspose.Slides for C++ でマスターテーマを使用し、一貫したブランディングで PowerPoint ファイルを作成、カスタマイズ、変換します。"
+description: "Aspose.Slides for C++ でブランド一貫性のある PowerPoint ファイルを作成、カスタマイズ、変換するためのマスタープレゼンテーションテーマ。"
 ---
-## **概要**
+## **紹介**
 
-プレゼンテーションテーマは、色、フォント、背景スタイル、塗りつぶし、線、エフェクトの調和の取れたセットを定義します。テーマ対応オブジェクトは、すべての視覚プロパティを固定値として保持するのではなく、これらの共有定義を参照するため、テーマを変更すると多くのオブジェクトが一度に更新されます。
+プレゼンテーションテーマは、色、フォント、背景スタイル、塗りつぶし、線、効果の調和したセットを定義します。テーマ対応オブジェクトは、すべての視覚プロパティを固定値として保持する代わりに、これらの共有定義を参照するため、テーマを変更すると多数のオブジェクトが一度に更新されます。
 
-Aspose.Slides では、プレゼンテーション レベルのテーマは [Presentation::get_MasterTheme](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_mastertheme/) から取得できます。プレゼンテーションには、下位レベルでテーマのオーバーライドを含めることもできます。マスターは [MasterThemeManager::get_OverrideTheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/masterthememanager/get_overridetheme/) によってプレゼンテーションテーマをオーバーライドでき、レイアウトまたは個々のスライドは [IOverrideThemeManager::get_OverrideTheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ioverridethememanager/get_overridetheme/) を使用できます。実際には、スライドの実効テーマは次の継承チェーンで解決されます：プレゼンテーションテーマ → マスター オーバーライド → レイアウト オーバーライド → スライド オーバーライド。
+Aspose.Slides では、プレゼンテーション レベルのテーマは [Presentation::get_MasterTheme](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_mastertheme/) で取得できます。プレゼンテーションは、下位レベルでもテーマのオーバーライドを保持できます。マスターは [MasterThemeManager::get_OverrideTheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/masterthememanager/get_overridetheme/) を介してプレゼンテーションテーマを上書きでき、レイアウトまたは個々のスライドは [IOverrideThemeManager::get_OverrideTheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ioverridethememanager/get_overridetheme/) を使用できます。実際には、スライドの有効テーマは次の継承チェーンで解決されます。プレゼンテーションテーマ、マスターオーバーライド、レイアウトオーバーライド、スライドオーバーライド。
 
-![テーマ構成要素: 色、フォント、背景スタイル、エフェクト](theme-constituents.png)
+![テーマの構成要素: 色、フォント、背景スタイル、効果](theme-constituents.png)
 
-以下のセクションでは、最も一般的なテーマ操作フローを示します。テーマの検査、色とフォントの変更、テーマのコピーまたは適用、背景とエフェクト スタイルの更新、継承とオーバーライドが解決された後の実効値の読み取りです。
+以下のセクションでは、最も一般的なテーマ操作フローを示します。テーマの検査、色とフォントの変更、テーマのコピーまたは適用、背景と効果スタイルの更新、継承とオーバーライドが解決された後の有効値の読み取りです。
 
 ## **テーマの検査**
 
-[MasterTheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/mastertheme/) オブジェクトは、テーマの [get_ColorScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/mastertheme/get_colorscheme/)、[get_FontScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/mastertheme/get_fontscheme/)、[get_FormatScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/mastertheme/get_formatscheme/) メソッドを公開します。変更前にこれらのコレクションを検査することは、外部ソースからのプレゼンテーションの場合に特に有用です。スタイル エントリの数と内容は変わる可能性があります。
+[MasterTheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/mastertheme/) オブジェクトは、テーマの [get_ColorScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/mastertheme/get_colorscheme/)、[get_FontScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/mastertheme/get_fontscheme/)、[get_FormatScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/mastertheme/get_formatscheme/) メソッドを公開します。変更前にこれらのコレクションを検査することは、外部ソースから取得したプレゼンテーションの場合に特に有用です。スタイルエントリの数と内容は変わる可能性があります。
 
-次の例は、メイン テーマ プロパティを読み取り、テーマに格納されている背景、塗りつぶし、線、エフェクト スタイルの数を報告します。
+次の例は、メインテーマのプロパティを読み取り、テーマに格納されている背景、塗りつぶし、線、効果スタイルの数を報告します。
 
 ```cpp
 #include <DOM/IColorFormat.h>
@@ -72,13 +72,86 @@ Console::WriteLine(u"Line styles: {0}", formatScheme->get_LineStyles()->get_Coun
 Console::WriteLine(u"Effect styles: {0}", formatScheme->get_EffectStyles()->get_Count());
 ```
 
-ファイルが複数のマスターを使用している場合、すべてのスライドが同じ実効テーマを持つとは限りません。スライドに関連付けられたマスターを検査し、レイアウトやスライドのオーバーライドが存在する可能性がある場合は、後述の実効テーマ フローを使用してください。
+ファイルが複数のマスターを使用している場合、すべてのスライドが同じ有効テーマを持つとは限りません。スライドに関連付けられたマスターを検査し、レイアウトやスライドのオーバーライドが存在する可能性がある場合は、後述の有効テーマフローを使用してください。
 
-## **テーマの色の変更**
+### **特定の色の有効な塗りつぶしと線スタイルを取得する**
 
-テーマ対応の塗りつぶし、線、テキストは、[SchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/schemecolor/) 列挙体の論理色を参照できます。テーマの [IColorScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/icolorscheme/) で該当エントリを変更すると、そのテーマ色を参照し続けているすべてのオブジェクトが新しい値に解決されます。直接 RGB 色を使用しているオブジェクトは、テーマ色の更新の影響を受けません。
+テーマスタイルをシェイプに適用せずに比較するには、スライドのテーママネージャで [CreateThemeEffective](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithememanager/createthemeeffective/) を呼び出します。得られたテーマの [get_FormatScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithemeeffectivedata/get_formatscheme/) を使用して、[GetFillStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/iformatschemeeffectivedata/getfillstyles/) と [GetLineStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/iformatschemeeffectivedata/getlinestyles/) を呼び出します。
 
-次のエンドツーエンド例は、`Accent4` を使用したシェイプを作成し、テーマの `Accent4` 色を赤に変更し、プレゼンテーションを保存して再度開き、実効塗りつぶし色を出力します。
+両メソッドは `styleColor` を使用して、提供された値に依存する色を解決します。テーマは変換を適用して、より明るいまたは暗い色相を生成できます。固定色は変更されません。
+
+次の例は、新規プレゼンテーションの既定テーマで赤と青を使って塗りつぶしと線スタイルを比較します。
+
+```cpp
+#include <DOM/FillType.h>
+#include <DOM/IFillFormatEffectiveData.h>
+#include <DOM/IGradientFormatEffectiveData.h>
+#include <DOM/IGradientStopCollectionEffectiveData.h>
+#include <DOM/IGradientStopEffectiveData.h>
+#include <DOM/ILineFillFormatEffectiveData.h>
+#include <DOM/ILineFormatEffectiveData.h>
+#include <DOM/ISlide.h>
+#include <DOM/Presentation.h>
+#include <DOM/Theme/IFillFormatCollectionEffectiveData.h>
+#include <DOM/Theme/IFormatSchemeEffectiveData.h>
+#include <DOM/Theme/ILineFormatCollectionEffectiveData.h>
+#include <DOM/Theme/IOverrideThemeManager.h>
+#include <DOM/Theme/IThemeEffectiveData.h>
+#include <drawing/color.h>
+#include <system/console.h>
+
+using namespace Aspose::Slides;
+using namespace System;
+using namespace System::Drawing;
+
+auto presentation = MakeObject<Presentation>();
+auto slide = presentation->get_Slide(0);
+
+auto theme = slide->get_ThemeManager()->CreateThemeEffective();
+auto scheme = theme->get_FormatScheme();
+
+for (auto styleColor : { Color::get_Red(), Color::get_Blue() })
+{
+    Console::WriteLine(u"Style color: {0}", styleColor.get_Name());
+
+    for (auto fill : scheme->GetFillStyles(styleColor))
+    {
+        Console::WriteLine(u"Fill type: {0}", fill->get_FillType());
+
+        if (fill->get_FillType() == FillType::Solid)
+            Console::WriteLine(u"  Color: {0}", fill->get_SolidFillColor());
+        else if (fill->get_FillType() == FillType::Gradient)
+        {
+            for (auto stop : fill->get_GradientFormat()->get_GradientStops())
+                Console::WriteLine(u"  Gradient stop color: {0}", stop->get_Color());
+        }
+    }
+
+    for (auto line : scheme->GetLineStyles(styleColor))
+    {
+        auto fill = line->get_FillFormat();
+        Console::WriteLine(u"Line width: {0} pt, fill type: {1}", line->get_Width(), fill->get_FillType());
+
+        if (fill->get_FillType() == FillType::Solid)
+            Console::WriteLine(u"  Color: {0}", fill->get_SolidFillColor());
+        else if (fill->get_FillType() == FillType::Gradient)
+        {
+            for (auto stop : fill->get_GradientFormat()->get_GradientStops())
+                Console::WriteLine(u"  Gradient stop color: {0}", stop->get_Color());
+        }
+    }
+}
+```
+
+既定テーマでは、赤から青に切り替えると、単色塗りつぶしカラー、グラデーションストップカラー、線カラーが変わります。線幅は 0.75、2、3 ポイントのままです。他のテーマでは異なる結果になることがあります。
+
+これらのメソッドはテーマを変更したりシェイプにスタイルを割り当てたりせずに有効テーマスタイルを検査します。ローカル書式設定がそれらのスタイルを上書きする場合があります。シェイプの最終的な外観を検査するには、[Shape Effective Properties](/slides/ja/cpp/shape-effective-properties/) を参照してください。
+
+## **テーマの色を変更する**
+
+テーマ対応の塗りつぶし、線、テキストは [SchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/schemecolor/) 列挙体の論理色を参照できます。テーマの [IColorScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/icolorscheme/) で対応するエントリを変更すると、そのテーマカラーを参照し続けているすべてのオブジェクトが新しい値に解決されます。直接 RGB 色を使用しているオブジェクトはテーマカラーの更新の影響を受けません。
+
+次のエンドツーエンド例では、`Accent4` を使用するシェイプを作成し、テーマの `Accent4` カラーを赤に変更し、プレゼンテーションを保存、再度開いて有効な塗りつぶし色を出力します。
 
 ```cpp
 #include <DOM/FillType.h>
@@ -119,18 +192,18 @@ auto effectiveFill = savedShape->get_FillFormat()->GetEffective();
 Console::WriteLine(u"Effective fill color: {0}", effectiveFill->get_SolidFillColor());
 ```
 
-矩形は `Accent4` にリンクされたままなので、テーマが変更されると表示色は赤になります。シェイプ上でスキーム色を直接の色に置き換えると、以降の `Accent4` 変更はその塗りつぶしに影響しなくなります。
+矩形が `Accent4` にリンクされたままなので、テーマ変更後に表示色が赤になります。シェイプ上で直接色を設定すると、以後の `Accent4` 変更はその塗りつぶしに影響しなくなります。
 
 ### **追加パレットから色を使用する**
 
-PowerPoint は、テーマ色に対して色変換を適用して、明るいバリエーションや暗いバリエーションを生成します。Aspose.Slides はこれらの変換を [ColorTransformOperation](https://reference.aspose.com/slides/cpp/aspose.slides/colortransformoperation/) を通じて公開します。
+PowerPoint はテーマカラーに変換を適用して、明るいバリエーションと暗いバリエーションを生成します。Aspose.Slides はこれらの変換を [ColorTransformOperation](https://reference.aspose.com/slides/cpp/aspose.slides/colortransformoperation/) を通じて提供します。
 
-![メインテーマ色と追加パレットから生成された明るい色と暗い色](additional-palette-colors.png)
+![メインテーマカラーと追加パレットから生成された明るい・暗い色](additional-palette-colors.png)
 
-**1** - メインテーマ色。  
-**2** - メインテーマ色から生成された明るいバリエーションと暗いバリエーション。
+**1** – メインテーマカラー。  
+**2** – メインテーマカラーから生成された明るい・暗いバリエーション。
 
-次の例は、`Accent4` を基にした 6 つの矩形を作成し、うち 5 つに輝度変換を適用して結果を保存します。
+次の例は、`Accent4` を基に 6 つの矩形を作成し、うち 5 つに輝度変換を適用して結果を保存します。
 
 ```cpp
 #include <DOM/ColorTransformOperation.h>
@@ -199,33 +272,33 @@ solidFillColor6->get_ColorTransform()->Add(ColorTransformOperation::MultiplyLumi
 presentation->Save(u"theme-color-palette.pptx", SaveFormat::Pptx);
 ```
 
-これらのバリエーションはテーマ色に基づいたままです。後で `Accent4` が変更されると、変換された色は新しい `Accent4` の値から再計算されます。
+これらのバリエーションはテーマカラーに基づいたままです。`Accent4` が後で変更されれば、変換された色は新しい `Accent4` の値から再計算されます。
 
-### **`SchemeColor` 値を `IColorScheme` スロットにマップする**
+### **`SchemeColor` の値を `IColorScheme` スロットにマッピングする**
 
-[SchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/schemecolor/) 列挙体は `Text1`、`Background1`、`Text2`、`Background2` を使用し、[IColorScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/icolorscheme/) は同じテーマスロットを `Dark1`、`Light1`、`Dark2`、`Light2` として公開します。対応は固定です。
+[SchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/schemecolor/) 列挙体は `Text1`、`Background1`、`Text2`、`Background2` を使用し、[IColorScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/icolorscheme/) は同じテーマスロットを `Dark1`、`Light1`、`Dark2`、`Light2` として公開します。マッピングは固定です。
 
 * `Text1` = `Dark1`
 * `Background1` = `Light1`
 * `Text2` = `Dark2`
 * `Background2` = `Light2`
 
-これらは同一スロットの別名であり、動的に相互変換される値ではありません。
+これらは同じテーマスロットの別名であり、動的に変換される値ではありません。
 
-## **テーマのフォントの変更**
+## **テーマのフォントを変更する**
 
-テーマのフォント スキームは、見出し用のメジャー フォント セットと本文用のマイナー フォント セットを含みます。[FontScheme::get_Major](https://reference.aspose.com/slides/cpp/aspose.slides.theme/fontscheme/get_major/) と [FontScheme::get_Minor](https://reference.aspose.com/slides/cpp/aspose.slides.theme/fontscheme/get_minor/) メソッドがそれらのセットを公開します。
+テーマのフォントスキームは、見出し用のメジャーフォントセットと本文用のマイナーフォントセットを含みます。`[FontScheme::get_Major](https://reference.aspose.com/slides/cpp/aspose.slides.theme/fontscheme/get_major/)` と `[FontScheme::get_Minor](https://reference.aspose.com/slides/cpp/aspose.slides.theme/fontscheme/get_minor/)` メソッドがそれらのセットを公開します。
 
-PowerPoint 互換のテーマ フォント 識別子はテキスト書式設定で使用できます。
+PowerPoint 互換のテーマフォント識別子はテキスト書式設定で使用できます。
 
-* `+mn-lt` - 本文フォント Latin（マイナー Latin フォント）
-* `+mj-lt` - 見出しフォント Latin（メジャー Latin フォント）
-* `+mn-ea` - 本文フォント East Asian（マイナー East Asian フォント）
-* `+mj-ea` - 見出しフォント East Asian（メジャー East Asian フォント）
-* `+mn-cs` - 本文フォント Complex Script（マイナー Complex Script フォント）
-* `+mj-cs` - 見出しフォント Complex Script（メジャー Complex Script フォント）
+* `+mn-lt` – 本文フォントラテン (Minor Latin Font)
+* `+mj-lt` – 見出しフォントラテン (Major Latin Font)
+* `+mn-ea` – 本文フォント東アジア (Minor East Asian Font)
+* `+mj-ea` – 見出しフォント東アジア (Major East Asian Font)
+* `+mn-cs` – 本文フォント複合スクリプト (Minor Complex Script Font)
+* `+mj-cs` – 見出しフォント複合スクリプト (Major Complex Script Font)
 
-次の例は、メジャー Latin テーマフォントを使用した見出しと、マイナー Latin テーマフォントを使用した本文行を作成し、テーマフォントを変更して結果を保存します。
+次の例は、メジャーラテンテーマフォントを使用する見出しと、マイナーラテンテーマフォントを使用する本文行を作成し、テーマフォントを変更して結果を保存します。
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -265,21 +338,21 @@ presentation->get_MasterTheme()->get_FontScheme()->get_Minor()->set_LatinFont(Ma
 presentation->Save(u"theme-fonts.pptx", SaveFormat::Pptx);
 ```
 
-見出しはメジャー フォントに従い、本文はマイナー フォントに従います。テーマ識別子ではなく明示的なフォント名が指定されているテキストは、テーマ フォント スキームが変更されても自動的に切り替わりません。
+見出しはメジャーフォントに、本文はマイナーフォントに従います。テーマ識別子ではなく明示的なフォント名が設定されているテキストは、テーマフォントスキームが変更されても自動的に切り替わりません。
 
-メジャーとマイナーのフォント コレクションは、キリル文字、アラビア文字、日本語、ジョージア文字、タアナ文字など個々の書字システム用のフォント マッピングも含めることができます。これらのマッピングを検査、追加、置換、削除する方法は、[Script-Specific Theme Fonts](/slides/ja/cpp/script-specific-font-mappings/) を参照してください。
+メジャーとマイナーのフォントコレクションは、キリル文字、アラビア文字、日本語、ジョージア文字、ターナ文字など、個々の書字システム用のフォントマッピングも含められます。これらのマッピングを検査、追加、置換、削除するには、[Script-Specific Theme Fonts](/slides/ja/cpp/script-specific-font-mappings/) を参照してください。
 
 {{% alert color="info" title="Tip" %}}
-プレゼンテーション フォントの詳細情報は、[PowerPoint Fonts](/slides/ja/cpp/powerpoint-fonts/) をご覧ください。
+プレゼンテーション フォントの詳細については、[PowerPoint Fonts](/slides/ja/cpp/powerpoint-fonts/) を参照してください。
 {{% /alert %}}
 
-### **テーマ フォント参照の解決**
+### **テーマフォント参照を解決する**
 
-テキストを検査する際、[IFontData::get_FontName](https://reference.aspose.com/slides/cpp/aspose.slides/ifontdata/get_fontname/) は `+mn-lt` などのテーマ参照を含むことがあります。適切な [IThemeEffectiveData](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithemeeffectivedata/) を使用して [IFontData::GetFontName](https://reference.aspose.com/slides/cpp/aspose.slides/ifontdata/getfontname/) を呼び出すと、その参照が解決されます。`+mj` と `+mn` プレフィックスはメジャーとマイナーのフォントセットを選択し、`-lt`、`-ea`、`-cs` サフィックスはそれぞれ Latin、East Asian、Complex Script のフォントを選択します。
+テキストを検査する際、[IFontData::get_FontName](https://reference.aspose.com/slides/cpp/aspose.slides/ifontdata/get_fontname/) は `+mn-lt` のようなテーマ参照を含むことがあります。適切な [IThemeEffectiveData](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithemeeffectivedata/) を使用して [IFontData::GetFontName](https://reference.aspose.com/slides/cpp/aspose.slides/ifontdata/getfontname/) を呼び出し、参照を解決します。`+mj` と `+mn` プレフィックスはメジャーとマイナーフォントセットを選択し、`-lt`、`-ea`、`-cs` サフィックスはそれぞれラテン、東アジア、複合スクリプトフォントを選びます。
 
-対象テキストが属するオブジェクトに対して [IThemeable::CreateThemeEffective](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithemeable/createthemeeffective/) を呼び出し、実効テーマを取得します。スライド上の普通のテキストであれば `slide->CreateThemeEffective()` を使用し、レイアウトやマスター自体を検査する場合はそれぞれの実効テーマを使用してください。最初のマスターのテーマがすべてのスライドに適用されると仮定しないでください。
+対象テキストに適用されるテーマは、`[IThemeable::CreateThemeEffective](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithemeable/createthemeeffective/)` をオブジェクトに対して呼び出すことで取得できます。スライド上の普通のテキストの場合は `slide->CreateThemeEffective()` を使用し、レイアウトやマスター自体を検査する場合はそれぞれの有効テーマを使用してください。最初のマスターのテーマがすべてのスライドに適用されると仮定しないでください。
 
-次の例は、マイナー Latin フォントを明示的に参照するテキスト部分を作成し、[IOverrideTheme::InitFontSchemeFromInherited](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ioverridetheme/initfontschemefrominherited/) でスライドのフォント スキームを初期化し、メジャーとマイナーの Latin ファミリを `Arial` と `Calibri` に設定して、入力ファイルなしでも再現可能な結果を得ます。
+次の例は、マイナーラテンフォントを明示的に参照するテキスト部分を作成し、`[IOverrideTheme::InitFontSchemeFromInherited](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ioverridetheme/initfontschemefrominherited/)` を使ってスライドのフォントスキームを初期化し、メジャーとマイナーのラテンファミリを `Arial` と `Calibri` に設定して、入力ファイルなしでも再現可能にしています。
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -326,24 +399,24 @@ auto explicitFontName = explicitFont->GetFontName(effectiveTheme);
 Console::WriteLine(u"{0} -> {1}", explicitFont->get_FontName(), explicitFontName);
 ```
 
-出力は `+mn-lt -> Calibri` に続いて `Verdana -> Verdana` となります。保存された参照は変更されず、明示的なファミリ名はそのまま返されます。もし `+mj-lt` が使用されていれば、このテーマでは `Arial` に解決されます。
+出力は `+mn-lt -> Calibri` に続いて `Verdana -> Verdana` となります。保存された参照は変更されず、明示的なファミリ名はそのまま返されます。もし部分が `+mj-lt` を使用していれば、このテーマでは `Arial` に解決されます。
 
-テーマ参照の解決は、テーマが指定したフォント ファミリを特定します。フォントの利用可否や、レンダリング時の代替フォントや文字グリフフォールバックはチェックしません。これらの別ステップについては、[Font Selection Sequence](/slides/ja/cpp/font-selection-sequence/) および [Font Substitution](/slides/ja/cpp/font-substitution/) を参照してください。
+テーマ参照の解決は、テーマが指定したフォントファミリを特定します。フォントの可用性チェックや、レンダリング時の代替フォントやグリフフォールバックの最終的なファイル決定は行いません。これらは別ステップであり、[Font Selection Sequence](/slides/ja/cpp/font-selection-sequence/) と [Font Substitution](/slides/ja/cpp/font-substitution/) を参照してください。
 
-## **テーマのコピーまたは適用**
+## **テーマをコピーまたは適用する**
 
-以下のワークフローは、さまざまなテーマ関連の課題を解決します。
+以下のワークフローは、テーマに関するさまざまな課題を解決します。
 
 ### **外部テーマをマスター依存スライドに適用する**
 
-PowerPoint テーマ ファイル（`.thmx`）があり、特定のマスターに依存するすべてのスライドのスタイルを変更したい場合は、[IMasterSlide::ApplyExternalThemeToDependingSlides](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslide/applyexternalthemetodependingslides/) を使用します。対象のマスターは [Presentation::get_Masters](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_masters/) コレクション（[IMasterSlideCollection](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslidecollection/) 実装）から選択し、メソッドにテーマ ファイル パスを渡します。
+PowerPoint テーマ ファイル (`.thmx`) があり、特定のマスターに依存するすべてのスライドの外観を変更したい場合は、[IMasterSlide::ApplyExternalThemeToDependingSlides](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslide/applyexternalthemetodependingslides/) を使用します。マスターは [Presentation::get_Masters](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_masters/) コレクション (実装は [IMasterSlideCollection](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslidecollection/)) から選択し、テーマ ファイル パスをメソッドに渡します。
 
-このメソッドが実行する操作は次のとおりです。
+このメソッドは次の操作を行います。
 
-1. 選択したマスターを基に新しいマスター スライドを作成します。  
-2. 外部テーマを新しいマスターに適用します。  
-3. 以前に選択したマスターに依存していたすべてのスライドに新しいマスターを割り当てます。  
-4. 新しく作成された [IMasterSlide](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslide/) を返します。
+1. 選択したマスターを基に新しいマスタースライドを作成する。  
+1. 外部テーマを新しいマスターに適用する。  
+1. 以前に選択したマスターに依存していたすべてのスライドに新しいマスターを割り当てる。  
+1. 新しく作成された [IMasterSlide](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslide/) を返す。
 
 次の例は、最初のマスターに依存するスライドに外部テーマを適用し、プレゼンテーションを保存します。
 
@@ -366,19 +439,19 @@ Console::WriteLine(u"Created master: {0}", themedMaster->get_Name());
 presentation->Save(u"presentation-with-external-theme.pptx", SaveFormat::Pptx);
 ```
 
-無効、破損、またはサポートされていないテーマを使用すると、[PptxException](https://reference.aspose.com/slides/cpp/aspose.slides/pptxexception/) またはその派生例外がスローされる可能性があります。ユーザーが指定したパスを検証し、ファイル システムのアクセス障害に対処し、テーマの適用が成功した後にのみプレゼンテーションを保存してください。
+無効、破損、またはサポートされていないテーマを指定すると、[PptxException](https://reference.aspose.com/slides/cpp/aspose.slides/pptxexception/) またはその派生例外がスローされます。ユーザーが入力したパスを検証し、ファイルシステムへのアクセス失敗を処理し、テーマの適用が成功した後にのみプレゼンテーションを保存してください。
 
-選択したマスターに依存していたスライドだけが再割り当てされます。他のマスターに紐付くスライドは既存のマスターとテーマを保持します。テーマ対応の色、フォント、塗りつぶし、線、背景、エフェクトは外部テーマに対して解決されます。直接指定された色、フォント、塗りつぶしなどの明示的書式は変更されないままになることがあります。レイアウト レベルおよびスライド レベルのオーバーライドは、新しいマスターから継承された値よりも優先されることがあります。
+選択したマスターに依存するスライドだけが再割り当てされます。他のマスターに関連付けられたスライドは既存のマスターとテーマを保持します。テーマ対応の色、フォント、塗りつぶし、線、背景、効果は外部テーマに対して解決されます。直接割り当てられた色やフォント、塗りつぶしなどの明示的書式は変更されない場合があります。レイアウトレベルやスライドレベルのオーバーライドは、新しいマスターから継承された値よりも優先されることがあります。
 
-テーマが実行環境に存在しないフォントを参照している場合があります。安定したレンダリングとエクスポートのために、必要なフォントをインストールするか、[カスタム フォント ソース](/slides/ja/cpp/custom-font/) を通じて提供するか、[フォント置換](/slides/ja/cpp/font-substitution/) を構成してください。
+テーマはランタイム環境にインストールされていないフォントを参照することがあります。一貫したレンダリングとエクスポートのために、必要なフォントをインストールするか、[カスタム フォント ソース](/slides/ja/cpp/custom-font/) を通じて提供するか、[フォント置換](/slides/ja/cpp/font-substitution/) を構成してください。
 
-この方法はマスター レベルの直接ワークフローです。メソッドは `.thmx` ファイルへのパスを受け取り、スライド レベルやレイアウト レベルのテーマ オーバーライドを手動で作成する必要はありません。
+この方法はマスター レベルの直接ワークフローです。メソッドは `.thmx` ファイルへのパスを受け取り、スライドレベルまたはレイアウトレベルのテーマ オーバーライドを手動で作成する必要はありません。
 
 ### **マルチマスター プレゼンテーションで異なる外部テーマを適用する**
 
-対象マスターが事前に分からない場合は、[ISlide::get_LayoutSlide](https://reference.aspose.com/slides/cpp/aspose.slides/islide/get_layoutslide/) と [ILayoutSlide::get_MasterSlide](https://reference.aspose.com/slides/cpp/aspose.slides/ilayoutslide/get_masterslide/) を使用して代表的なスライドから取得し、テーマを適用する前に元のマスター参照を保存してください。各呼び出しはプレゼンテーションに新しいマスターを作成します。
+対象マスターが事前に分からない場合は、[ISlide::get_LayoutSlide](https://reference.aspose.com/slides/cpp/aspose.slides/islide/get_layoutslide/) と [ILayoutSlide::get_MasterSlide](https://reference.aspose.com/slides/cpp/aspose.slides/ilayoutslide/get_masterslide/) で代表的なスライドから取得し、テーマを適用してください。テーマを適用する前に、元のマスター参照を保存しておく必要があります。各呼び出しはプレゼンテーションに新しいマスターを追加します。
 
-次の例は、2 つのセクションのスライドからそれぞれのマスターを特定し、各グループに異なる外部テーマを適用します。
+次の例は、2 つのセクションのスライドからそれぞれのマスターを取得し、各グループに別々の外部テーマを適用します。
 
 ```cpp
 #include <DOM/ILayoutSlide.h>
@@ -419,11 +492,11 @@ else
 }
 ```
 
-最初の呼び出しは `firstGroupMaster` に依存するスライドのみ、2 回目の呼び出しは `secondGroupMaster` に依存するスライドのみを対象にします。他のマスターに属するスライドは再スタイル化されません。
+最初の呼び出しは `firstGroupMaster` に依存するスライドのみを変更し、2 回目は `secondGroupMaster` に依存するスライドのみを変更します。他のマスターに属するスライドは再スタイル化されません。
 
-### **スライド移動時にソーステーマを保持する**
+### **スライド移動時に元のテーマを保持する**
 
-スライドを別のプレゼンテーションに移動し、元のデザインを保持したい場合は、[IMasterSlideCollection::AddClone](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslidecollection/addclone/) でソースマスターをターゲットプレゼンテーションにクローンし、続いて [ISlideCollection::AddClone](https://reference.aspose.com/slides/cpp/aspose.slides/islidecollection/addclone/) でスライドとそのクローンマスターをクローンします。これによりマスター、レイアウト、および関連テーマが一緒にコピーされます。
+スライドを別のプレゼンテーションに移動し、元のデザインを保持したい場合は、[IMasterSlideCollection::AddClone](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslidecollection/addclone/) でソースマスターをターゲットへクローンし、続いて [ISlideCollection::AddClone](https://reference.aspose.com/slides/cpp/aspose.slides/islidecollection/addclone/) でスライドとクローンしたマスターをクローンします。これによりマスター、レイアウト、テーマが一緒にコピーされます。
 
 ```cpp
 #include <DOM/ILayoutSlide.h>
@@ -450,11 +523,11 @@ target->get_Slides()->AddClone(sourceSlide, clonedMaster, true);
 target->Save(u"theme-preserved.pptx", SaveFormat::Pptx);
 ```
 
-この方法は、ソース スライドが宛先でも同一に見えることが必須な場合に推奨されます。無関係な宛先マスターにコンテンツだけをクローンすると、テーマ駆動の色、フォント、背景、エフェクトが変わる可能性があります。
+この方法は、ソーススライドが宛先で同じ外観になることが最も重要な場合に推奨されます。無関係な宛先マスターにコンテンツだけをクローンすると、テーマ駆動の色、フォント、背景、効果が変わる可能性があります。
 
 ### **既存スライドにテーマ値を適用する**
 
-対象スライドを現在のマスターやレイアウトのままに保ちつつ、ソーステーマからスライド レベルのオーバーライドを初期化します。以下のメソッドが 3 つの主要テーマコンポーネントをオーバーライドにコピーします。
+対象スライドを現在のマスターやレイアウトに残したまま、ソーステーマからスライドレベルのオーバーライドを初期化します。次のメソッドが 3 つの主要テーマコンポーネントをオーバーライドにコピーします。
 
 * [OverrideTheme::InitColorSchemeFrom](https://reference.aspose.com/slides/cpp/aspose.slides.theme/overridetheme/initcolorschemefrom/)  
 * [OverrideTheme::InitFontSchemeFrom](https://reference.aspose.com/slides/cpp/aspose.slides.theme/overridetheme/initfontschemefrom/)  
@@ -484,11 +557,11 @@ overrideTheme->InitFormatSchemeFrom(source->get_MasterTheme()->get_FormatScheme(
 target->Save(u"theme-applied-to-slide.pptx", SaveFormat::Pptx);
 ```
 
-これにより、他のスライドが継承しているテーマは変更せずに、そのスライドだけのテーマが変更されます。ローカル オーバーライドを削除して継承値に戻すには、[OverrideTheme::Clear](https://reference.aspose.com/slides/cpp/aspose.slides.theme/overridetheme/clear/) を呼び出します。
+この操作により、他のスライドが継承しているテーマは変更せずに、そのスライドだけのテーマが変更されます。ローカルオーバーライドを削除して継承値に戻すには、[OverrideTheme::Clear](https://reference.aspose.com/slides/cpp/aspose.slides.theme/overridetheme/clear/) を呼び出してください。
 
-### **レイアウトにテーマ オーバーライドを適用する**
+### **レイアウトにテーマオーバーライドを適用する**
 
-レイアウト レベルのオーバーライドは、そのレイアウトを使用するスライドすべてに適用されます（ただし、個別スライドが独自のオーバーライドを持つ場合は例外）。同じ初期化メソッドはレイアウトの [IOverrideThemeManager](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ioverridethememanager/) を通じて使用できます。
+レイアウトレベルのオーバーライドは、そのレイアウトを使用するスライドに適用されます。ただし、個別スライドが独自のオーバーライドを持つ場合は例外です。レイアウトの [IOverrideThemeManager](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ioverridethememanager/) を通じて同じ初期化メソッドを使用できます。
 
 ```cpp
 #include <DOM/ILayoutSlide.h>
@@ -516,15 +589,15 @@ overrideTheme->InitFormatSchemeFrom(source->get_MasterTheme()->get_FormatScheme(
 target->Save(u"theme-applied-to-layout.pptx", SaveFormat::Pptx);
 ```
 
-多数のレイアウトやスライドが同一の基本デザインを共有すべき場合はマスターまたはプレゼンテーション レベルのテーマを使用し、特定のレイアウト ファミリだけが異なるスタイルを必要とする場合はレイアウト オーバーライドを、真の例外だけを対象にする場合はスライド オーバーライドを使用してください。過度のスライド レベル オーバーライドは、後続の全体テーマ変更を予測しにくくします。
+多くのレイアウトやスライドが同一の基本デザインを共有する場合はマスターまたはプレゼンテーション レベルのテーマを使用し、特定のレイアウトファミリだけが異なるスタイルを必要とする場合はレイアウトオーバーライドを、例外的なケースだけはスライドオーバーライドを使用してください。過度なスライドレベルのオーバーライドは、後の全体テーマ変更の予測を困難にします。
 
-## **テーマの背景スタイルの更新**
+## **テーマの背景スタイルを更新する**
 
-テーマの背景塗りつぶしは [FormatScheme::get_BackgroundFillStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/formatscheme/get_backgroundfillstyles/) に格納されます。PowerPoint の UI は、このコレクションに実際に格納されている塗りつぶし定義よりも多くの背景選択肢を提示できるのは、テーマ塗りつぶしとテーマ色や他のスタイル参照を組み合わせられるためです。
+テーマの背景塗りつぶしは [FormatScheme::get_BackgroundFillStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/formatscheme/get_backgroundfillstyles/) に格納されています。PowerPoint の UI では、実際にコレクションに格納されている塗りつぶし定義よりも多くの背景オプションが提示されます。これは UI がテーマ塗りつぶしとテーマカラー、その他のスタイル参照を組み合わせられるためです。
 
-![プレゼンテーション テーマの PowerPoint 背景スタイル ギャラリー](presentation-design_8.png)
+![プレゼンテーション テーマ用 PowerPoint 背景スタイル ギャラリー](presentation-design_8.png)
 
-背景スタイルを使用する前に、格納されたコレクションと現在の [Background::get_StyleIndex](https://reference.aspose.com/slides/cpp/aspose.slides/background/get_styleindex/) を検査してください。`StyleIndex` が `0` の場合はテーマ塗りつぶしなし、正の値はテーマ背景スタイル参照を意味します。これは `idx_get(0)` で最初の格納項目を取得する C++ コレクションのインデックスとは異なります。すべてのプレゼンテーションが同じ数の背景塗りつぶしスタイルを持つとは限りません。
+背景スタイルを使用する前に、格納されたコレクションと現在の [Background::get_StyleIndex](https://reference.aspose.com/slides/cpp/aspose.slides/background/get_styleindex/) を確認してください。`StyleIndex` が `0` の場合はテーマ塗りつぶしなし、正の値はテーマ背景スタイル参照を示します。これは C++ コレクションで `idx_get(0)` が最初の項目を意味するインデックスとは異なります。すべてのプレゼンテーションが同じ数の背景塗りつぶしスタイルを持つとは限らないことに注意してください。
 
 次の例は、利用可能な背景塗りつぶし数を報告し、最初のマスターにテーマ背景参照を割り当て、プレゼンテーションを保存します。
 
@@ -558,25 +631,25 @@ if (backgroundStyles->get_Count() > 0)
 }
 ```
 
-可視結果はマスターが参照するテーマエントリと、レイアウトまたはスライド レベルでの背景オーバーライドの有無に依存します。スライドが独自の背景を使用している場合、マスター背景だけを変更してもそのスライドは変わらないことがあります。最終的な継承後の背景を知りたい場合は、[Background::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/background/geteffective/) を使用してください。
+表示結果は、マスターが参照するテーマエントリと、レイアウトまたはスライドレベルでの背景オーバーライドの有無に依存します。スライドが独自の背景を使用している場合、マスター背景だけを変更してもそのスライドは変わりません。継承後の最終背景を知りたいときは、[Background::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/background/geteffective/) を使用してください。
 
 {{% alert color="warning" title="Warning" %}}
-`StyleIndex` をゼロベースのコレクション インデックスとみなさないでください。また、あるファイルで使用したスタイル番号を別のファイルでハードコーディングして同じ外観になると期待しないでください。テーマ スタイル定義はプレゼンテーション固有です。
+`StyleIndex` をゼロベースのコレクションインデックスとして扱わないでください。また、あるファイルで使用したスタイル番号を別のファイルでも同じ外観になると仮定してハードコードしないでください。テーマスタイル定義はプレゼンテーション固有です。
 {{% /alert %}}
 
 {{% alert color="info" title="Tip" %}}
 直接的な背景書式設定と背景継承については、[Presentation Background](/slides/ja/cpp/presentation-background/) を参照してください。
 {{% /alert %}}
 
-## **テーマ エフェクトの更新**
+## **テーマ効果を更新する**
 
-テーマ フォーマット スキームは、個別の [FormatScheme::get_FillStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/formatscheme/get_fillstyles/)、[FormatScheme::get_LineStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/formatscheme/get_linestyles/)、[FormatScheme::get_EffectStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/formatscheme/get_effectstyles/) コレクションを含みます。一般的な Office テーマは、視覚的に微妙、適度、強いフォーマットに対応する 3 つの主要スタイル エントリを持つことが多いですが、コード側では固定数を前提にせず各コレクションを検査してください。
+テーマのフォーマットスキームは、個別の [FormatScheme::get_FillStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/formatscheme/get_fillstyles/)、[FormatScheme::get_LineStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/formatscheme/get_linestyles/)、[FormatScheme::get_EffectStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/formatscheme/get_effectstyles/) コレクションを含みます。一般的な Office テーマは、微妙、適度、強いフォーマットに対応する 3 つの主要エントリを持つことが多いですが、コード側では固定数を仮定せずに各コレクションを検査してください。
 
-![同じシェイプに適用された微妙、適度、強いテーマ エフェクト](presentation-design_10.png)
+![同一シェイプに適用された微妙、適度、強いテーマ効果](presentation-design_10.png)
 
-C++ でこれらのコレクションにアクセスする際、インデックスはゼロベースです：`idx_get(0)` が最初のスタイル、`idx_get(2)` が 3 番目のスタイルです。シェイプのスタイル参照インデックスは別概念で、[IShapeStyle](https://reference.aspose.com/slides/cpp/aspose.slides/ishapestyle/) を通じて公開されます。テーマ スタイルを変更すると、そのテーマ スタイルを参照しているシェイプに影響しますが、直接書式設定されたシェイプは変更されません。
+C++ でこれらのコレクションにアクセスする場合、インデックスはゼロベースです。`idx_get(0)` が最初のスタイル、`idx_get(2)` が 3 番目のスタイルです。シェイプのスタイル参照インデックスは別概念で、[IShapeStyle](https://reference.aspose.com/slides/cpp/aspose.slides/ishapestyle/) で公開されています。テーマスタイルを変更すると、そのテーマスタイルを参照しているシェイプに影響しますが、直接書式設定されたシェイプは変更されないことがあります。
 
-次の例は、必要なスタイル エントリが存在することを確認し、最初の線スタイル、3 番目の塗りつぶしスタイルを変更し、3 番目のエフェクト スタイルに外側の影（距離 10pt）を有効にして結果を保存します。
+次の例は、必要なスタイルエントリが存在することを確認し、最初の線スタイルを変更し、3 番目の塗りつぶしスタイルを変更し、3 番目の効果スタイルに外側の影を有効化して結果を保存します。
 
 ```cpp
 #include <DOM/Effects/IOuterShadow.h>
@@ -629,15 +702,15 @@ else
 }
 ```
 
-これらのスロットを参照しているシェイプでは、最初のテーマ線スタイルが赤になり、3 番目のテーマ塗りつぶしスタイルが濃い森緑（実線）になり、3 番目のエフェクトスタイルに外側の影が追加されます。最終的な視覚結果は、各シェイプがどのスロットを参照しているか、また直接書式設定がテーマを上書きしているかによって変わります。
+これらのスロットを参照しているシェイプでは、最初のテーマ線スタイルが赤に、3 番目のテーマ塗りつぶしスタイルがソリッドのフォレストグリーンに、3 番目の効果スタイルが距離 10 ポイントの外側影を持つようになります。最終的なビジュアルは、各シェイプがどのスロットを参照しているか、または直接書式設定がテーマを上書きしているかに依存します。
 
-![線、塗りつぶし、影設定を変更した後のテーマ エフェクト スタイル](presentation-design_11.png)
+![線、塗りつぶし、影設定変更後のテーマ効果スタイル](presentation-design_11.png)
 
-## **シェイプのテーマ塗りつぶしと線スタイルの選択**
+## **シェイプのテーマ塗りつぶしと線スタイルを選択する**
 
-シェイプは [IShapeStyle::set_FillStyleIndex](https://reference.aspose.com/slides/cpp/aspose.slides/ishapestyle/set_fillstyleindex/) と [IShapeStyle::set_LineStyleIndex](https://reference.aspose.com/slides/cpp/aspose.slides/ishapestyle/set_linestyleindex/) を使用して、塗りつぶしとアウトラインを独立して選択できます。どちらのセッターでも、インデックス `1` は対応するテーマ コレクションの最初のエントリ（`idx_get(0)`）を、インデックス `2` は 2 番目のエントリを選択します。
+シェイプは [IShapeStyle::set_FillStyleIndex](https://reference.aspose.com/slides/cpp/aspose.slides/ishapestyle/set_fillstyleindex/) と [IShapeStyle::set_LineStyleIndex](https://reference.aspose.com/slides/cpp/aspose.slides/ishapestyle/set_linestyleindex/) を使って、塗りつぶしとアウトラインを独立して選択できます。両セッターでインデックス `1` は対応するテーマコレクションの最初のエントリ (`idx_get(0)`) を、インデックス `2` は2 番目のエントリを選択します。
 
-次の例は、新規プレゼンテーションのデフォルトテーマに、金色と空色の 2 つの塗りつぶしスタイル、6pt の濃い青線と 12pt の濃い赤線の 2 つの線スタイルを設定し、3 段階でスライドを保存して PowerPoint で結果を比較できるようにします。
+次の例は、新規プレゼンテーションの既定テーマに 2 つの塗りつぶしスタイル（金色と空色）と 2 つの線スタイル（6 pt の濃い青、12 pt の濃い赤）を設定し、3 つの段階でスライドを保存して PowerPoint で結果を比較できるようにします。
 
 ```cpp
 #include <DOM/FillType.h>
@@ -701,21 +774,21 @@ presentation->Save(u"03-theme-changed.pptx", SaveFormat::Pptx);
 
 | 初期スタイル | 右側のアウトラインを変更 | 最初のテーマ塗りつぶしを編集 |
 |:---:|:---:|:---:|
-| ![金色と空色の矩形、細い濃い青のアウトラインが一致](theme-style-initial.png) | ![空色の矩形が太い濃い赤のアウトラインに変更](theme-style-line-changed.png) | ![左側の矩形が緑に変わり、アウトラインは変わらず](theme-style-fill-changed.png) |
+| ![金色と空色の矩形、細い濃い青アウトラインが一致](theme-style-initial.png) | ![空色の矩形が太い濃い赤アウトラインに変わる](theme-style-line-changed.png) | ![左側の矩形が緑に変わり、アウトラインは変わらない](theme-style-fill-changed.png) |
 
-異なる線スタイルを選択すると、右側の矩形のアウトラインだけが変わります。最初のテーマ塗りつぶしを編集すると、それを使用しているすべてのシェイプが更新されます。この例では左側の矩形だけが緑になります。
+別の線スタイルを選択すると、右側の矩形のアウトラインだけが変わります。最初のテーマ塗りつぶしを編集すると、それを使用しているすべてのシェイプが更新されます。この例では左側の矩形だけが緑に変わります。
 
-既存シェイプにローカルな塗りつぶし色、線色、線幅が設定されていると、テーマ スタイルのその部分が上書きされます。スタイルインデックスを変更しても見た目に変化がない場合は、シェイプの [direct formatting](/slides/ja/cpp/shape-formatting/) を確認してください。
+既存シェイプでは、ローカルの塗りつぶし色、線色、線幅がテーマスタイルの該当部分を上書きできます。スタイルインデックスを変更しても見た目に変化がない場合は、シェイプの [direct formatting](/slides/ja/cpp/shape-formatting/) を確認してください。
 
-## **実効的な単色塗りつぶしがテーマ色を使用しているか判定する**
+## **有効な単色塗りつぶしがテーマカラーを使用しているか判定する**
 
-塗りつぶしはオブジェクト上に直接格納されるか、段落、レイアウト、マスター、テーマ スタイル、その他の書式レベルから継承されることがあります。[IFillFormat::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformat/geteffective/) を呼び出すと、その階層が不変の [IFillFormatEffectiveData](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformateffectivedata/) に解決されます。まず [IFillFormatEffectiveData::get_FillType](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformateffectivedata/get_filltype/) を確認し、`FillType::Solid` の場合にのみ単色塗りつぶしプロパティを読み取ります。
+塗りつぶしはオブジェクトに直接格納されることも、段落、レイアウト、マスター、テーマスタイル、その他の書式階層から継承されることもあります。`[IFillFormat::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformat/geteffective/)` を呼び出して階層を解決し、変更不可能な `[IFillFormatEffectiveData](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformateffectivedata/)` を取得します。まず `[IFillFormatEffectiveData::get_FillType](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformateffectivedata/get_filltype/)` をチェックしてください。`FillType::Solid` のときのみ、単色塗りつぶしプロパティを読み取ります。
 
-単色塗りつぶしの場合、[IFillFormatEffectiveData::get_SolidFillColor](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformateffectivedata/get_solidfillcolor/) は、継承、テーマ参照、色変換が適用された後の最終的な RGB 値を返します。[IFillFormatEffectiveData::get_SolidFillSchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformateffectivedata/get_solidfillschemecolor/) は、対応する論理 [SchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/schemecolor/) スロット（例: `Text1`、`Accent6`）を返します。`SchemeColor::NotDefined` は、実効単色塗りつぶしがスキーム色に基づかないことを意味します。テーマ色または直接 RGB 色のどちらかだけを使用するワークフローでは、この値が直接 RGB 塗りつぶしを識別します。
+単色塗りつぶしの場合、`[IFillFormatEffectiveData::get_SolidFillColor](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformateffectivedata/get_solidfillcolor/)` は継承、テーマ参照、カラー変換が適用された後の最終 RGB 値を返します。`[IFillFormatEffectiveData::get_SolidFillSchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformateffectivedata/get_solidfillschemecolor/)` は対応する論理 `[SchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/schemecolor/)` スロット（例: `Text1`、`Accent6`）を返します。`SchemeColor::NotDefined` は有効な単色塗りつぶしがスキームカラーに基づいていないことを示します。テーマカラーか直接 RGB カラーかを判別するワークフローでは、この値が直接 RGB 塗りつぶしを特定します。
 
-ローカルの [IColorFormat::get_SchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/icolorformat/get_schemecolor/) のみを使用して塗りつぶしを分類しないでください。たとえば、テキスト部分にローカルでスキーム色が定義されていない場合、ローカル値は `NotDefined` ですが、実効塗りつぶしはテーマ色を継承して `Text1` や `Accent6` に解決されることがあります。逆に、`get_SolidFillSchemeColor` は実効色を生成した論理テーマスロットを示しますが、そのスロットがオブジェクト、段落、レイアウト、マスター、または別の階層から来たかは示しません。
+ローカルの `[IColorFormat::get_SchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/icolorformat/get_schemecolor/)` のみを使用して塗りつぶしを分類しないでください。たとえば、テキスト部分にローカルでスキームカラーが定義されていない場合、ローカル値は `NotDefined` ですが、実際の有効塗りつぶしはテーマカラーを継承して `Text1` や `Accent6` になることがあります。逆に、`get_SolidFillSchemeColor` は有効色を生成した論理スロットを示しますが、そのスロットがどの階層から来たかは示しません。
 
-次の例は、プレゼンテーションを読み込み、シェイプ塗りつぶしとテキスト部分の塗りつぶしを監査し、最終的な RGB 値と対応するスキーム色を出力し、テーマ色の変更に追随しない単色塗りつぶしをフラグ付けします。
+次の例はプレゼンテーションをロードし、シェイプ塗りつぶしとテキスト部分塗りつぶしの両方を監査し、最終 RGB 値と対応するスキームカラーを出力し、テーマカラー変更に追従しない単色塗りつぶしをフラグします。
 
 ```cpp
 #include <DOM/FillType.h>
@@ -801,15 +874,15 @@ for (int32_t slideIndex = 0; slideIndex < slideCount; slideIndex++)
 }
 ```
 
-`NotDefined` の分岐は、テーマ色スロットの変更に応答しない単色塗りつぶしの監査リストを提供します。新しいブランド パレットに従う必要がある場合は、これらのオブジェクトを確認してください。報告された RGB 値は現在の見た目を示し、スキーム値はその見た目がテーマに接続されているかどうかを説明します。
+`NotDefined` の分岐は、テーマカラー スロットの変更に応答しない単色塗りつぶしの監査リストを提供します。新しいブランド パレットに従う必要があるプレゼンテーションでは、これらのオブジェクトを確認してください。報告された RGB 値は現在の外観を示し、スキーム値はその外観がテーマに接続されているかどうかを説明します。
 
-実効フォーマット オブジェクトはスナップショットです。プレゼンテーション テーマ、テーマ オーバーライド、または任意の継承書式を変更した後は、再度 `GetEffective` を呼び出し、新しい `IFillFormatEffectiveData` オブジェクトを取得してから比較または報告してください。
+有効書式オブジェクトはスナップショットです。プレゼンテーションテーマ、テーマ オーバーライド、または任意の継承書式を変更した後は、再度 `GetEffective` を呼び出し、新しい `IFillFormatEffectiveData` を取得してから色の比較や報告を行ってください。
 
-## **実効テーマ値の読み取り**
+## **有効なテーマ値を読む**
 
-生のテーマ オブジェクトは特定レベルで定義されている内容を示します。実効値は、継承とローカル オーバーライドが解決された後にスライドやシェイプが実際に使用しているものを示します。スライドの場合は [IThemeable::CreateThemeEffective](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithemeable/createthemeeffective/) を呼び出します。背景の場合は [Background::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/background/geteffective/) を、塗りつぶしの場合は [FillFormat::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/fillformat/geteffective/) を使用します。
+生のテーマオブジェクトは特定のレベルで定義されている内容を示しますが、有効値は継承とローカルオーバーライドが解決された後、スライドやシェイプが実際に使用しているものを示します。スライドの場合は `[IThemeable::CreateThemeEffective](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithemeable/createthemeeffective/)` を呼び出します。背景は `[Background::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/background/geteffective/)` 、塗りつぶしは `[FillFormat::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/fillformat/geteffective/)` を使用します。
 
-次の例は、スライドから実効テーマ、背景、最初のシェイプ塗りつぶしを読み取ります。
+次の例は、スライドから有効テーマ、背景、最初のシェイプ塗りつぶしを読み取ります。
 
 ```cpp
 #include <DOM/FillType.h>
@@ -850,22 +923,22 @@ if (slide->get_Shapes()->get_Count() > 0)
 }
 ```
 
-実効データはレンダリング診断、検証、比較に利用してください。[Presentation::get_MasterTheme](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_mastertheme/) だけを検査すると、マスター、レイアウト、スライド、シェイプのオーバーライドで最終的な外観が変わっているケースを見落とす可能性があります。
+有効データはレンダリング診断、検証、比較に使用してください。`[Presentation::get_MasterTheme](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_mastertheme/)` だけを検査すると、マスター、レイアウト、スライド、シェイプのオーバーライドが最終外観に与える影響を見逃す可能性があります。
 
 ## **FAQ**
 
-**外部テーマを適用すると、プレゼンテーション内のすべてのスライドに影響しますか？**
+**外部テーマを適用するとプレゼンテーション内のすべてのスライドに影響しますか？**
 
-いいえ。[IMasterSlide::ApplyExternalThemeToDependingSlides](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslide/applyexternalthemetodependingslides/) は選択したマスターに依存するスライドだけを再割り当てします。他のマスターを使用しているスライドは既存のテーマを保持します。
+いいえ。`[IMasterSlide::ApplyExternalThemeToDependingSlides](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslide/applyexternalthemetodependingslides/)` は選択したマスターに依存するスライドだけを再割り当てします。他のマスターを使用しているスライドは既存のテーマを保持します。
 
 **マスターを変更せずに単一スライドにテーマを適用できますか？**
 
-はい。スライドの [IOverrideThemeManager](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ioverridethememanager/) を使用してオーバーライドテーマを初期化します。変更はそのスライドだけにローカルに適用され、他のスライドは既存テーマを継承し続けます。
+はい。スライドの `[IOverrideThemeManager](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ioverridethememanager/)` を使用し、オーバーライドテーマを初期化します。変更はそのスライドにローカルに留まり、他のスライドは既存テーマを継承し続けます。
 
-**テーマを別のプレゼンテーションに持ち運ぶ最も安全な方法は何ですか？**
+**テーマを別のプレゼンテーションに安全に持ち込む方法は何ですか？**
 
-スライドを移動して元の外観を保持する場合は、[IMasterSlideCollection::AddClone](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslidecollection/addclone/) と [ISlideCollection::AddClone](https://reference.aspose.com/slides/cpp/aspose.slides/islidecollection/addclone/) を使ってソースマスターを宛先にクローンし、同じマスターでスライドをクローンしてください。これによりマスター、レイアウト、テーマが一緒に保持されます。
+スライドを移動して元の外観を保持する場合は、`[IMasterSlideCollection::AddClone](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslidecollection/addclone/)` と `[ISlideCollection::AddClone](https://reference.aspose.com/slides/cpp/aspose.slides/islidecollection/addclone/)` を使用して、ソースマスターを宛先にクローンし、そのマスターでスライドをクローンしてください。これによりマスター、レイアウト、テーマが一緒に保持されます。
 
-**継承とオーバーライドの後の実効値はどうやって確認できますか？**
+**継承とオーバーライドの後の有効値はどうやって確認できますか？**
 
-スライドまたはレイアウトのテーマに対して [IThemeable::CreateThemeEffective](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithemeable/createthemeeffective/) を使用し、[Background::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/background/geteffective/) や [FillFormat::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/fillformat/geteffective/) などの対応する実効データ メソッドを呼び出してください。これらの API は継承とオーバーライドが適用された後の解決値を返します。
+スライドまたはレイアウトのテーマに対して `[IThemeable::CreateThemeEffective](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithemeable/createthemeeffective/)` を使用し、フォーマットオブジェクト（例: `[Background::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/background/geteffective/)`、`[FillFormat::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/fillformat/geteffective/)`）の対応する有効データメソッドを呼び出します。これらの API は継承とオーバーライドが適用された後の解決済み値を返します。

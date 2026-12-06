@@ -1,45 +1,45 @@
 ---
-title: Skapa och ändra anpassade animationsbeteenden i Java
+title: Skapa och ändra anpassade animeringsbeteenden i Java
 linktitle: Anpassad animation
 type: docs
 weight: 151
 url: /sv/java/custom-animation/
 keywords:
-- anpassad animation
-- animationsbeteende
+- anpassad animering
+- animeringsbeteende
 - rörelsebana
 - PowerPoint
 - presentation
 - Java
 - Aspose.Slides
-description: "Skapa, inspektera och ändra anpassade animationsbeteenden och redigerbara rörelsebanor i PowerPoint-presentationer med Aspose.Slides för Java."
+description: "Skapa, granska och ändra anpassade animeringsbeteenden och redigerbara rörelsebanor i PowerPoint-presentationer med Aspose.Slides för Java."
 ---
 ## **Översikt**
 
-Anpassade animationsbeteenden låter dig kontrollera enskilda operationer inom en animationseffekt, såsom att ändra en färg, rotera en form eller följa en redigerbar rörelsebana. Denna guide visar hur du skapar och kombinerar beteenden, konfigurerar deras timing, inspekterar och ändrar befintliga animationer samt verifierar att deras egenskaper överlever när en presentation sparas och öppnas igen.
+Anpassade animeringsbeteenden låter dig kontrollera enskilda operationer inom en animeringseffekt, som att ändra en färg, rotera en form eller följa en redigerbar rörelsebana. Denna guide visar hur du skapar och kombinerar beteenden, konfigurerar deras tid, granskar och ändrar befintliga animeringar samt verifierar att deras egenskaper överlever vid sparande och öppnande av en presentation.
 
 För fördefinierade effekter och klickutlösare, se [Shape Animation](/slides/sv/java/shape-animation/).
 
-## **Förstå animationsmodellen**
+## **Förstå animeringsmodellen**
 
-En animation är organiserad som **Timeline → Sequence → Effect → Behaviors**:
+En animering är organiserad som **Timeline → Sequence → Effect → Behaviors**:
 
-- Metoden [getTimeline](https://reference.aspose.com/slides/sv/java/com.aspose.slides/ibaseslide/#getTimeline--) returnerar bildens tidslinje, som innehåller dess huvudsekvens och interaktiva sekvenser.
-- En [ISequence](https://reference.aspose.com/slides/sv/java/com.aspose.slides/isequence/) innehåller effekter, eventuellt riktade mot olika former.
-- En [IEffect](https://reference.aspose.com/slides/sv/java/com.aspose.slides/ieffect/) identifierar en målform, förinställning, undertyp och effektens timing.
-- Samlingen som returneras av [IEffect.getBehaviors](https://reference.aspose.com/slides/sv/java/com.aspose.slides/ieffect/#getBehaviors--) innehåller de operationer som implementerar effekten: ändra färg, flytta, rotera, sätta en egenskap osv.
+- Metoden [getTimeline](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseslide/#getTimeline--) returnerar bildens tidslinje, som innehåller dess huvudsekvens och interaktiva sekvenser.
+- En [ISequence](https://reference.aspose.com/slides/java/com.aspose.slides/isequence/) innehåller effekter, eventuellt med olika målformer.
+- En [IEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffect/) identifierar en målform, förinställning, undertyp och effektens timing.
+- Samlingen som returneras av [IEffect.getBehaviors](https://reference.aspose.com/slides/java/com.aspose.slides/ieffect/#getBehaviors--) innehåller de operationer som implementerar effekten: färgändring, förflyttning, rotation, egenskapsinställning med mera.
 
 ## **Skapa enskilda beteenden**
 
-Anropa [ISequence.addEffect](https://reference.aspose.com/slides/sv/java/com.aspose.slides/isequence/#addEffect-com.aspose.slides.IShape-int-int-int-) för att skapa en effekt och få åtkomst till samlingen [getBehaviors](https://reference.aspose.com/slides/sv/java/com.aspose.slides/ieffect/#getBehaviors--). En förinställning kan fylla i denna samling automatiskt. Behåll dess operationer när du utökar förinställningen, eller använd [clear](https://reference.aspose.com/slides/sv/java/com.aspose.slides/ibehaviorcollection/#clear--) när du medvetet ersätter dem.
+Anropa [ISequence.addEffect](https://reference.aspose.com/slides/java/com.aspose.slides/isequence/#addEffect-com.aspose.slides.IShape-int-int-int-) för att skapa en effekt och få åtkomst till samlingen [getBehaviors](https://reference.aspose.com/slides/java/com.aspose.slides/ieffect/#getBehaviors--). En förinställning kan fylla denna samling automatiskt. Behåll dess operationer när du utökar förinställningen, eller använd [clear](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorcollection/#clear--) när du avsiktligt ersätter dem.
 
-[IBehaviorFactory](https://reference.aspose.com/slides/sv/java/com.aspose.slides/ibehaviorfactory/) skapar de åtta beteendetyper som illustreras nedan. Rörelse behandlas i [Build a Motion Path](#build-a-motion-path). Varje kodsnutt innehåller sina imports; placera de körbara satserna inuti en metod. Redigeringsexemplen senare anger vilken utdatafil de använder.
+[IBehaviorFactory](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorfactory/) skapar de åtta beteendetyper som illustreras nedan. Rörelse behandlas i [Build a Motion Path](#build-a-motion-path). Varje kodsnutt inkluderar sina imports; placera de körbara satserna i en metod. Senare redigeringsexempel anger vilken utdatafil de använder.
 
 ### **Rotation**
 
-Använd [createRotationEffect](https://reference.aspose.com/slides/sv/java/com.aspose.slides/ibehaviorfactory/#createRotationEffect--) för att skapa en rotation. [getBy](https://reference.aspose.com/slides/sv/java/com.aspose.slides/irotationeffect/#getBy--) anger en relativ vinkel i grader; [getFrom](https://reference.aspose.com/slides/sv/java/com.aspose.slides/irotationeffect/#getFrom--) och [getTo](https://reference.aspose.com/slides/sv/java/com.aspose.slides/irotationeffect/#getTo--) anger slutpunkter.
+Använd [createRotationEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorfactory/#createRotationEffect--) för att skapa en rotation. [getBy](https://reference.aspose.com/slides/java/com.aspose.slides/irotationeffect/#getBy--) anger en relativ vinkel i grader; [getFrom](https://reference.aspose.com/slides/java/com.aspose.slides/irotationeffect/#getFrom--) och [getTo](https://reference.aspose.com/slides/java/com.aspose.slides/irotationeffect/#getTo--) anger ändpunkter.
 
-Exemplet startar med en Spin‑effekt, ersätter dess förinställda operationer med ett rotationsbeteende och ger den operationen en varaktighet på två sekunder. En relativ vinkel på 90 grader innebär ett kvarts varv från formens ursprungliga orientering, så ingen explicit startvinkel behövs.
+Exemplet börjar med en Spin-effekt, ersätter dess förinställda operationer med ett rotationsbeteende och ger den operationen en varaktighet på två sekunder. En relativ vinkel på 90 grader motsvarar ett kvartsvarv från formens startorientering, så inget explicit startvinkel behövs.
 
 ```java
 import com.aspose.slides.*;
@@ -70,9 +70,9 @@ try {
 
 ### **Skala**
 
-Använd [createScaleEffect](https://reference.aspose.com/slides/sv/java/com.aspose.slides/ibehaviorfactory/#createScaleEffect--) med X/Y‑procenter: [getFrom](https://reference.aspose.com/slides/sv/java/com.aspose.slides/iscaleeffect/#getFrom--) och [getTo](https://reference.aspose.com/slides/sv/java/com.aspose.slides/iscaleeffect/#getTo--) beskriver start‑ och slutstorlek, medan [getBy](https://reference.aspose.com/slides/sv/java/com.aspose.slides/iscaleeffect/#getBy--) beskriver en relativ förändring. Här betyder 100 originalstorleken.
+Använd [createScaleEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorfactory/#createScaleEffect--) med X/Y‑procent: [getFrom](https://reference.aspose.com/slides/java/com.aspose.slides/iscaleeffect/#getFrom--) och [getTo](https://reference.aspose.com/slides/java/com.aspose.slides/iscaleeffect/#getTo--) beskriver start‑ och slutstorlek, medan [getBy](https://reference.aspose.com/slides/java/com.aspose.slides/iscaleeffect/#getBy--) beskriver en relativ förändring. Här betyder 100 den ursprungliga storleken.
 
-Exemplet ökar båda dimensionerna från 100 % till 125 % under två sekunder. Att använda lika horisontella och vertikala procent håller formens proportioner; olika procentsatser skulle sträcka en dimension mer än den andra.
+Exemplet ökar båda dimensionerna från 100 % till 125 % under två sekunder. Att använda lika horisontella och vertikala procent håller formens proportioner; olika procent skulle sträcka en dimension mer än den andra.
 
 ```java
 import com.aspose.slides.*;
@@ -103,9 +103,9 @@ try {
 
 ### **Färg**
 
-Använd [createColorEffect](https://reference.aspose.com/slides/sv/java/com.aspose.slides/ibehaviorfactory/#createColorEffect--) för att ändra fyllningen från blå till orange. [getFrom](https://reference.aspose.com/slides/sv/java/com.aspose.slides/icoloreffect/#getFrom--) och [getTo](https://reference.aspose.com/slides/sv/java/com.aspose.slides/icoloreffect/#getTo--) är färger; [getBy](https://reference.aspose.com/slides/sv/java/com.aspose.slides/icoloreffect/#getBy--) är en färgoffset. [IBehavior.getProperties](https://reference.aspose.com/slides/sv/java/com.aspose.slides/ibehavior/#getProperties--) identifierar attributet som animeras.
+Välj hur PowerPoint interpolerar mellan [getFrom](https://reference.aspose.com/slides/java/com.aspose.slides/icoloreffect/#getFrom--) och [getTo](https://reference.aspose.com/slides/java/com.aspose.slides/icoloreffect/#getTo--) fyllningsfärger med [IColorEffect.setColorSpace](https://reference.aspose.com/slides/java/com.aspose.slides/icoloreffect/#setColorSpace-int-). [ColorSpace.RGB](https://reference.aspose.com/slides/java/com.aspose.slides/colorspace/#RGB) interpolerar de röda, gröna och blå kanalerna. HSL använder nyans, mättnad och ljusstyrka. För HSL väljer [IColorEffect.setDirection](https://reference.aspose.com/slides/java/com.aspose.slides/icoloreffect/#setDirection-int-) [clockwise or counterclockwise](https://reference.aspose.com/slides/java/com.aspose.slides/colordirection/) vägen runt nyanshjulet. Båda riktningarna spelar från startfärgen till slutfärgen medan formen förblir på plats.
 
-Formens solida fyllning initieras till blå, vilket matchar animationens startfärg. Att välja fyllningsfärgattributet talar om för beteendet vilken del av formen som ska ändras; färgslutpunkterna identifierar inte själva attributet. Den sparade effekten beskriver en tvåsekunders övergång till orange.
+Exemplet använder [createColorEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorfactory/#createColorEffect--) för att animera fyllning av tre rektanglar från rött till blått. Alla tre startar samtidigt och kör i sex sekunder.
 
 ```java
 import com.aspose.slides.*;
@@ -115,34 +115,49 @@ Presentation presentation = new Presentation();
 try {
     ISlide slide = presentation.getSlides().get_Item(0);
 
-    IAutoShape shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, 100, 100, 160, 80);
-    shape.getFillFormat().setFillType(FillType.Solid);
-    shape.getFillFormat().getSolidFillColor().setColor(Color.BLUE);
-
-    IEffect effect = slide.getTimeline().getMainSequence().addEffect(shape, EffectType.ChangeFillColor, EffectSubtype.None, EffectTriggerType.OnClick);
-    effect.getBehaviors().clear();
-
     IBehaviorFactory factory = new BehaviorFactory();
-    IColorEffect color = factory.createColorEffect();
-    color.getProperties().add(BehaviorProperty.getFillColor().getValue());
-    color.getFrom().setColor(Color.BLUE);
-    Color orange = new Color(255, 165, 0);
-    color.getTo().setColor(orange);
-    color.getTiming().setDuration(2f);
 
-    effect.getBehaviors().add(color);
+    String[] labels = { "RGB", "HSL clockwise", "HSL counterclockwise" };
+    int[] spaces = { ColorSpace.RGB, ColorSpace.HSL, ColorSpace.HSL };
+    int[] directions = { ColorDirection.Clockwise, ColorDirection.Clockwise, ColorDirection.CounterClockwise };
 
-    presentation.save("color.pptx", SaveFormat.Pptx);
+    int x = 30;
+    for (int i = 0; i < labels.length; i++) {
+        IAutoShape shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, x, 190, 210, 120);
+        shape.addTextFrame(labels[i]);
+        shape.getFillFormat().setFillType(FillType.Solid);
+        shape.getFillFormat().getSolidFillColor().setColor(Color.RED);
+
+        IEffect effect = slide.getTimeline().getMainSequence().addEffect(shape, EffectType.ChangeFillColor, EffectSubtype.None, EffectTriggerType.WithPrevious);
+        effect.getBehaviors().clear();
+
+        IColorEffect color = factory.createColorEffect();
+        color.getProperties().add(BehaviorProperty.getFillColor().getValue());
+        color.getFrom().setColor(Color.RED);
+        color.getTo().setColor(Color.BLUE);
+        color.setColorSpace(spaces[i]);
+        color.setDirection(directions[i]);
+        color.getTiming().setDuration(6f);
+        effect.getBehaviors().add(color);
+
+        x += 225;
+    }
+
+    presentation.save("color-spaces.pptx", SaveFormat.Pptx);
 } finally {
     presentation.dispose();
 }
 ```
 
+Öppna `color-spaces.pptx` i PowerPoint och tryck **F5** för att starta bildspelet. Titta på fyllningarna halvvägs genom övergången. RGB‑rektangeln passerar genom mörkt lila, den medurs HSL‑rektangeln genom grönt, och den moturs HSL‑rektangeln genom starkt magenta.
+
+![Tre rektanglar som ändras från rött till blått i PowerPoint via mörkt lila, grönt och magenta respektive.](color-spaces.gif)
+
 ### **Filter**
 
-Använd [createFilterEffect](https://reference.aspose.com/slides/sv/java/com.aspose.slides/ibehaviorfactory/#createFilterEffect--) för att välja en svepning. [getType](https://reference.aspose.com/slides/sv/java/com.aspose.slides/ifiltereffect/#getType--), [getSubtype](https://reference.aspose.com/slides/sv/java/com.aspose.slides/ifiltereffect/#getSubtype--), och [getReveal](https://reference.aspose.com/slides/sv/java/com.aspose.slides/ifiltereffect/#getReveal--) anger filtret, riktningen och om formen ska visas eller döljas.
+Använd [createFilterEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorfactory/#createFilterEffect--) för att välja en svepning. [getType](https://reference.aspose.com/slides/java/com.aspose.slides/ifiltereffect/#getType--), [getSubtype](https://reference.aspose.com/slides/java/com.aspose.slides/ifiltereffect/#getSubtype--), och [getReveal](https://reference.aspose.com/slides/java/com.aspose.slides/ifiltereffect/#getReveal--) anger filtret, riktning och om formen ska visas eller döljas.
 
-Detta exempel konfigurerar en tvåsekunders svepning som visar formen med undertypen för högerriktning. Filterinställningarna tillhör beteendet i effekten, så de konfigureras efter att de ursprungliga operationerna från förinställningen har tagits bort.
+Detta exempel konfigurerar en tvåsekunders svepning som visar formen med subtypen för högerriktning. Filterinställningarna tillhör beteendet inne i effekten, så de konfigureras efter att de ursprungliga operationerna i förinställningen har tagits bort.
 
 ```java
 import com.aspose.slides.*;
@@ -173,9 +188,9 @@ try {
 
 ### **Egenskap**
 
-Använd [createPropertyEffect](https://reference.aspose.com/slides/sv/java/com.aspose.slides/ibehaviorfactory/#createPropertyEffect--) för att animera opacitet. [getFrom](https://reference.aspose.com/slides/sv/java/com.aspose.slides/ipropertyeffect/#getFrom--), [getTo](https://reference.aspose.com/slides/sv/java/com.aspose.slides/ipropertyeffect/#getTo--), och [getBy](https://reference.aspose.com/slides/sv/java/com.aspose.slides/ipropertyeffect/#getBy--) är strängar som tolkas med [getValueType](https://reference.aspose.com/slides/sv/java/com.aspose.slides/ipropertyeffect/#getValueType--) och [getCalcMode](https://reference.aspose.com/slides/sv/java/com.aspose.slides/ipropertyeffect/#getCalcMode--). Välj slutpunkter eller en relativ offset istället för att sätta alla tre godtyckligt.
+Använd [createPropertyEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorfactory/#createPropertyEffect--) för att animera opacitet. [getFrom](https://reference.aspose.com/slides/java/com.aspose.slides/ipropertyeffect/#getFrom--), [getTo](https://reference.aspose.com/slides/java/com.aspose.slides/ipropertyeffect/#getTo--), och [getBy](https://reference.aspose.com/slides/java/com.aspose.slides/ipropertyeffect/#getBy--) är strängar som tolkas med [getValueType](https://reference.aspose.com/slides/java/com.aspose.slides/ipropertyeffect/#getValueType--) och [getCalcMode](https://reference.aspose.com/slides/java/com.aspose.slides/ipropertyeffect/#getCalcMode--). Välj slutpunkter eller en relativ förskjutning snarare än att ange alla tre godtyckligt.
 
-Här är det valda attributet opacitet, och de numeriska strängarna representerar en förändring från 25 % opacitet till full opacitet. Linjär interpolation beskriver en gradvis förändring mellan dessa värden. När du anpassar detta exempel till ett annat attribut, välj en värdetyp och slutvärden som passar det attributet.
+Här är den valda attributen opacitet, och de numeriska strängarna representerar en förändring från 25 % opacitet till full opacitet. Linjär interpolation beskriver en gradvis förändring mellan dessa värden. När du anpassar detta exempel till ett annat attribut, välj en värdetyp och slutvärden som passar för det attributet.
 
 ```java
 import com.aspose.slides.*;
@@ -208,9 +223,9 @@ try {
 
 ### **Sätt**
 
-Använd [createSetEffect](https://reference.aspose.com/slides/sv/java/com.aspose.slides/ibehaviorfactory/#createSetEffect--) för att tilldela synlighet via [getTo](https://reference.aspose.com/slides/sv/java/com.aspose.slides/iseteffect/#getTo--). Ett set‑beteende interpolerar inte mellan slutpunkter.
+Använd [createSetEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorfactory/#createSetEffect--) för att tilldela synlighet via [getTo](https://reference.aspose.com/slides/java/com.aspose.slides/iseteffect/#getTo--). Ett set‑beteende interpolerar inte mellan slutpunkter.
 
-Exemplet väljer synlighetsattributet och tilldelar strängen `visible` när beteendet körs. Rektangeln är redan synlig i denna minimala presentation, så tilldelningen kanske inte ger någon uppenbar visuell förändring i sig. En sådan operation är användbar som del av en större effekt som även styr när formen döljs eller visas.
+Exemplet väljer attributen synlighet och tilldelar strängen `visible` när beteendet körs. Rektangeln är redan synlig i denna minimala presentation, så tilldelningen kanske inte ger någon uppenbar visuell förändring på egen hand. En sådan operation är användbar som del av en större effekt som även styr när formen blir dold eller synlig.
 
 ```java
 import com.aspose.slides.*;
@@ -239,9 +254,9 @@ try {
 
 ### **Kommando**
 
-Använd [createCommandEffect](https://reference.aspose.com/slides/sv/java/com.aspose.slides/ibehaviorfactory/#createCommandEffect--) och konfigurera [getType](https://reference.aspose.com/slides/sv/java/com.aspose.slides/icommandeffect/#getType--), [getCommandString](https://reference.aspose.com/slides/sv/java/com.aspose.slides/icommandeffect/#getCommandString--), och [getShapeTarget](https://reference.aspose.com/slides/sv/java/com.aspose.slides/icommandeffect/#getShapeTarget--). Placera en WAV‑inspelning med namnet `sample.wav` i arbetskatalogen. Detta exempel bäddar in den med [addAudioFrameEmbedded](https://reference.aspose.com/slides/sv/java/com.aspose.slides/ishapecollection/#addAudioFrameEmbedded-float-float-float-float-java.io.InputStream-) och bifogar ett spelkommando till ljudramen.
+Använd [createCommandEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorfactory/#createCommandEffect--) och konfigurera [getType](https://reference.aspose.com/slides/java/com.aspose.slides/icommandeffect/#getType--), [getCommandString](https://reference.aspose.com/slides/java/com.aspose.slides/icommandeffect/#getCommandString--), och [getShapeTarget](https://reference.aspose.com/slides/java/com.aspose.slides/icommandeffect/#getShapeTarget--). Placera en WAV‑inspelning med namnet `sample.wav` i arbetskatalogen. Detta exempel bäddar in den med [addAudioFrameEmbedded](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addAudioFrameEmbedded-float-float-float-float-java.io.InputStream-) och fäster ett spelskommando på ljudramen.
 
-Ljudramen är både effektens mål och kommandots mål. Detta kopplar uppspelningsbegäran till den inbäddade inspelningen; en kommando‑sträng i sig identifierar inte vilket medieobjekt som ska kontrolleras. Effekten är konfigurerad att starta vid ett klick under bildspelet.
+Ljudramen är både effektens mål och kommandots mål. Detta kopplar spelbegäran till den inbäddade inspelningen; en kommandosträng i sig identifierar inte vilket mediaobjekt som ska kontrolleras. Effekten är konfigurerad att starta vid ett klick under bildspelet.
 
 ```java
 import com.aspose.slides.*;
@@ -275,13 +290,13 @@ try {
 }
 ```
 
-Sparandet lagrar kommandot i `command.pptx`; det spelar inte upp inspelningen. Uppspelning kräver en bildspelsspelare som stöder kommandot och dess mediamål.
+Sparning lagrar kommandot i `command.pptx`; det spelar inte upp inspelningen. Uppspelning kräver en bildspelsuppspelningsprogramvara som stödjer kommandot och dess mediemål.
 
 ## **Hantera beteendesamlingen**
 
-[IBehaviorCollection](https://reference.aspose.com/slides/sv/java/com.aspose.slides/ibehaviorcollection/) stödjer [add](https://reference.aspose.com/slides/sv/java/com.aspose.slides/ibehaviorcollection/#add-com.aspose.slides.IBehavior-), [insert](https://reference.aspose.com/slides/sv/java/com.aspose.slides/ibehaviorcollection/#insert-int-com.aspose.slides.IBehavior-), [remove](https://reference.aspose.com/slides/sv/java/com.aspose.slides/ibehaviorcollection/#remove-com.aspose.slides.IBehavior-), och [removeAt](https://reference.aspose.com/slides/sv/java/com.aspose.slides/ibehaviorcollection/#removeAt-int-). Detta exempel öppnar `rotation.pptx`, lägger till skalning, flyttar den före rotation och tar bort rotationen. Att ta bort och återinfoga samma objekt ändrar dess lagrade position utan att göra en kopia.
+[IBehaviorCollection](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorcollection/) stödjer [add](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorcollection/#add-com.aspose.slides.IBehavior-), [insert](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorcollection/#insert-int-com.aspose.slides.IBehavior-), [remove](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorcollection/#remove-com.aspose.slides.IBehavior-), och [removeAt](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorcollection/#removeAt-int-). Detta exempel öppnar `rotation.pptx`, lägger till skalning, flyttar den före rotation och tar bort rotationen. Att ta bort och återinfoga samma objekt ändrar dess lagrade position utan att kopiera.
 
-Redigeringen förändrar samlingen från rotation–scale till scale–rotation, och sedan till endast scale. Index refererar till den aktuella samlingen, så borttagningen använder rotationens nya index efter omordning. Den slutgiltiga uppräkningen bekräftar vilket beteende som kommer att sparas.
+Redigeringssekvensen ändrar samlingen från rotation–scale till scale–rotation, och sedan till enbart scale. Index refererar till den aktuella samlingen, så borttagningen använder rotationens nya index efter omordning. Den slutgiltiga enumereringen bekräftar vilket beteende som kommer att sparas.
 
 ```java
 import com.aspose.slides.*;
@@ -316,13 +331,13 @@ Resultatet är `ScaleEffect`: endast skalning återstår. Samlingsordning i sig 
 
 ## **Konfigurera beteendetiming**
 
-[IBehavior.getTiming](https://reference.aspose.com/slides/sv/java/com.aspose.slides/ibehavior/#getTiming--) exponerar [ITiming](https://reference.aspose.com/slides/sv/java/com.aspose.slides/itiming/), oberoende av [IEffect.getTiming](https://reference.aspose.com/slides/sv/java/com.aspose.slides/ieffect/#getTiming--). Effekt‑timing schemalägger den omslutande effekten; beteendetiming beskriver en operation inuti den.
+[IBehavior.getTiming](https://reference.aspose.com/slides/java/com.aspose.slides/ibehavior/#getTiming--) exponerar [ITiming](https://reference.aspose.com/slides/java/com.aspose.slides/itiming/), oberoende av [IEffect.getTiming](https://reference.aspose.com/slides/java/com.aspose.slides/ieffect/#getTiming--). Effektens timing schemalägger den omgivande effekten; beteendetiming beskriver en operation inom den.
 
-### **Ställ in varaktighet, fördröjning, upprepning och acceleration**
+### **Ange varaktighet, fördröjning, upprepning och acceleration**
 
-Öppna `rotation.pptx` och sätt varaktigheten ([getDuration](https://reference.aspose.com/slides/sv/java/com.aspose.slides/itiming/#getDuration--)) samt trigger‑fördröjning ([getTriggerDelayTime](https://reference.aspose.com/slides/sv/java/com.aspose.slides/itiming/#getTriggerDelayTime--)) i sekunder, sedan konfigurera repetitionsantalet via [setRepeatCount](https://reference.aspose.com/slides/sv/java/com.aspose.slides/itiming/#setRepeatCount-float-). [getAccelerate](https://reference.aspose.com/slides/sv/java/com.aspose.slides/itiming/#getAccelerate--) och [getDecelerate](https://reference.aspose.com/slides/sv/java/com.aspose.slides/itiming/#getDecelerate--) är bråkdelar av varaktigheten; håll deras summa högst 1.
+Öppna `rotation.pptx` och sätt varaktigheten ([getDuration](https://reference.aspose.com/slides/java/com.aspose.slides/itiming/#getDuration--)) samt trigger‑fördröjning ([getTriggerDelayTime](https://reference.aspose.com/slides/java/com.aspose.slides/itiming/#getTriggerDelayTime--)) i sekunder, konfigurera sedan upprepningsantalet via [setRepeatCount](https://reference.aspose.com/slides/java/com.aspose.slides/itiming/#setRepeatCount-float-). [getAccelerate](https://reference.aspose.com/slides/java/com.aspose.slides/itiming/#getAccelerate--) och [getDecelerate](https://reference.aspose.com/slides/java/com.aspose.slides/itiming/#getDecelerate--) är bråkdelar av varaktigheten; håll deras summa högst 1.
 
-Indatafilen är den som skapades i rotations­exemplet, där det första beteendet är känt som en rotation. Detta exempel ändrar endast timingen för just det beteendet; dess 90‑graders vinkel förblir intakt. Att hålla vinkel och timing separata gör det lättare att justera takten utan att bygga om animationen.
+Ingångsfilen är den som skapades i rotations‑exemplet, där det första beteendet är känt som en rotation. Detta exempel ändrar endast detta beteendes timing; dess 90‑graders vinkel förblir intakt. Att hålla vinkel och timing separata gör det enklare att justera takten utan att bygga om animeringen.
 
 ```java
 import com.aspose.slides.*;
@@ -344,33 +359,33 @@ try {
 }
 ```
 
-Beteendet använder en tvåsekunders varaktighet, en halvs sekunds fördröjning och ett repetitionsantal på 3. De första och sista 20 % av varaktigheten används för acceleration respektive inbromsning.
+Beteendet använder en tvåsekunders varaktighet, en halvtsekunders fördröjning och ett upprepningsantal på 3. De första och sista 20 % av dess varaktighet används för acceleration och deceleration.
 
-Andra repetitionspolicyer inkluderar [getRepeatDuration](https://reference.aspose.com/slides/sv/java/com.aspose.slides/itiming/#getRepeatDuration--), [getRepeatUntilEndSlide](https://reference.aspose.com/slides/sv/java/com.aspose.slides/itiming/#getRepeatUntilEndSlide--), och [getRepeatUntilNextClick](https://reference.aspose.com/slides/sv/java/com.aspose.slides/itiming/#getRepeatUntilNextClick--); välj en policy istället för att aktivera alla samtidigt. [getAutoReverse](https://reference.aspose.com/slides/sv/java/com.aspose.slides/itiming/#getAutoReverse--) spelar animationen baklänges efter framåtpassagen. Acceleration och inbromsning gäller kontinuerliga förändringar, inte diskreta tilldelningar eller kommandon.
+Andra upprepningspolicyer inkluderar [getRepeatDuration](https://reference.aspose.com/slides/java/com.aspose.slides/itiming/#getRepeatDuration--), [getRepeatUntilEndSlide](https://reference.aspose.com/slides/java/com.aspose.slides/itiming/#getRepeatUntilEndSlide--), och [getRepeatUntilNextClick](https://reference.aspose.com/slides/java/com.aspose.slides/itiming/#getRepeatUntilNextClick--); välj en policy snarare än att aktivera dem alla samtidigt. [getAutoReverse](https://reference.aspose.com/slides/java/com.aspose.slides/itiming/#getAutoReverse--) spelar animeringen baklänges efter framåtpasset. Acceleration och deceleration gäller kontinuerliga förändringar, inte diskreta tilldelningar eller kommandon.
 
 ## **Bygg en rörelsebana**
 
-Använd [createMotionEffect](https://reference.aspose.com/slides/sv/java/com.aspose.slides/ibehaviorfactory/#createMotionEffect--) för att skapa rörelse. Dess [getFrom](https://reference.aspose.com/slides/sv/java/com.aspose.slides/imotioneffect/#getFrom--), [getTo](https://reference.aspose.com/slides/sv/java/com.aspose.slides/imotioneffect/#getTo--), och [getBy](https://reference.aspose.com/slides/sv/java/com.aspose.slides/imotioneffect/#getBy--) beskriver procentbaserade koordinater eller offsetar. För en redigerbar bana, skapa en [MotionPath](https://reference.aspose.com/slides/sv/java/com.aspose.slides/motionpath/) och tilldela den med [IMotionEffect.setPath](https://reference.aspose.com/slides/sv/java/com.aspose.slides/imotioneffect/#setPath-com.aspose.slides.IMotionPath-). [IMotionPath](https://reference.aspose.com/slides/sv/java/com.aspose.slides/imotionpath/) lagrar bana‑kommandona.
+Använd [createMotionEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorfactory/#createMotionEffect--) för att skapa rörelse. Dess [getFrom](https://reference.aspose.com/slides/java/com.aspose.slides/imotioneffect/#getFrom--), [getTo](https://reference.aspose.com/slides/java/com.aspose.slides/imotioneffect/#getTo--), och [getBy](https://reference.aspose.com/slides/java/com.aspose.slides/imotioneffect/#getBy--) beskriver procentbaserade koordinater eller förskjutningar. För en redigerbar bana, skapa en [MotionPath](https://reference.aspose.com/slides/java/com.aspose.slides/motionpath/) och tilldela den med [IMotionEffect.setPath](https://reference.aspose.com/slides/java/com.aspose.slides/imotioneffect/#setPath-com.aspose.slides.IMotionPath-). [IMotionPath](https://reference.aspose.com/slides/java/com.aspose.slides/imotionpath/) lagrar bana‑kommandona.
 
-[MotionCommandPathType](https://reference.aspose.com/slides/sv/java/com.aspose.slides/motioncommandpathtype/) väljer operationen:
+[MotionCommandPathType](https://reference.aspose.com/slides/java/com.aspose.slides/motioncommandpathtype/) väljer operationen:
 
 | Command | Points | Meaning |
 | --- | --- | --- |
-| MoveTo | One | Sätt startpositionen. |
-| LineTo | One | Flytta längs ett rakt segment till dess slutpunkt. |
-| CurveTo | Three | Följ en kubisk kurva definierad av två kontrollpunkter och en slutpunkt. |
-| CloseLoop | None | Återgå till startpositionen. |
-| End | None | Avsluta banan. |
+| MoveTo | One | Set the starting position. |
+| LineTo | One | Move along a straight segment to its endpoint. |
+| CurveTo | Three | Follow a cubic curve defined by two control points and an endpoint. |
+| CloseLoop | None | Return to the starting position. |
+| End | None | Finish the path. |
 
-[MotionPathPointsType](https://reference.aspose.com/slides/sv/java/com.aspose.slides/motionpathpointstype/) beskriver egenskaper för punktredigering, såsom hörn‑ eller släta punkter. Det ersätter inte kommandotypen. Använd en kurvpunktstyp för kurvexemplet nedan, och en hörnpunktstyp för de raka segmenten.
+[MotionPathPointsType](https://reference.aspose.com/slides/java/com.aspose.slides/motionpathpointstype/) beskriver egenskaper för punktredigering, såsom hörn‑ eller jämna punkter. Det ersätter inte kommandotypen. Använd en kurvpunkttyp för kurvexemplet nedan, och en hörnpunkttyp för de raka segmenten.
 
-Banekoordinater normaliseras till bildens dimensioner: en X‑förflyttning på 0,25 motsvarar en fjärdedel av bildbredden, inte 0,25 punkt. Positiv Y går nedåt. Absoluta kommandon anger positioner i bana‑koordinatsystemet; relativa kommandon anger offsetar från aktuell position. Detta är separat från [getOrigin](https://reference.aspose.com/slides/sv/java/com.aspose.slides/imotioneffect/#getOrigin--), som väljer banaens referensram, och [getPathEditMode](https://reference.aspose.com/slides/sv/java/com.aspose.slides/imotioneffect/#getPathEditMode--), som styr hur banan rör sig när formen flyttas.
+Banakordinater normaliseras till bildens dimensioner: en X‑förflyttning på 0.25 motsvarar en fjärdedel av bildbredden, inte 0.25 punkter. Positiv Y går nedåt. Absoluta kommandon anger positioner i bana‑koordinatsystemet; relativa kommandon anger förskjutningar från den aktuella positionen. Detta är separat från [getOrigin](https://reference.aspose.com/slides/java/com.aspose.slides/imotioneffect/#getOrigin--), som väljer banans referensram, och [getPathEditMode](https://reference.aspose.com/slides/java/com.aspose.slides/imotioneffect/#getPathEditMode--), som styr hur banan rör sig när formen flyttas.
 
 ### **Skapa en rak bana**
 
-Skapa ett rörelsbeteende med en startpunkt, ett rakt segment och ett slut‑kommando. [IMotionPath.add](https://reference.aspose.com/slides/sv/java/com.aspose.slides/imotionpath/#add-int-java.awt.geom.Point2D.Float---int-boolean-) tar kommandotyp, dess punkter, punkttypen och en flagga för relativ koordinat.
+Skapa ett rörelsbeteende med en startpunkt, ett rakt segment och ett slut‑kommando. [IMotionPath.add](https://reference.aspose.com/slides/java/com.aspose.slides/imotionpath/#add-int-java.awt.geom.Point2D.Float---int-boolean-) tar kommandotypen, dess punkter, punkttypen och en flagga för relativ koordination.
 
-Startkommandot etablerar (0, 0) och linjen slutar vid (0,25, 0), vilket ger banan ett horisontellt förskjutning på en fjärdedel av bildbredden. Slutkommandot har inga koordinatpunkter. När banan har tilldelats, kopplas rörelsbeteendet till effekten och därmed till rektangeln.
+Startkommandot etablerar (0, 0), och linjen slutar vid (0.25, 0), vilket ger rutten en horisontell förflyttning på en fjärdedel av bildbredden. Slutkommandot har inga koordinatpunkter. När banan har tilldelats kopplas rörelsbeteendet till rektangeln.
 
 ```java
 import com.aspose.slides.*;
@@ -404,13 +419,13 @@ try {
 }
 ```
 
-`motion.pptx` innehåller ett rörelsbeteende med tre bana‑kommandon. Följande fil‑redigeringsexempel använder denna kända struktur.
+`motion.pptx` innehåller ett rörelsbeteende med tre ban‑kommandon. Följande fil‑redigeringsexempel använder denna kända struktur.
 
 ### **Jämför absoluta och relativa koordinater**
 
-Dessa två bana‑objekt beskriver samma rutt. Det absoluta kommandot slutar vid (0,3, 0,1); det relativa kommandot lägger till (0,1, 0,1) till den nuvarande positionen (0,2, 0).
+Dessa två banaobjekt beskriver samma rutt. Det absoluta kommandot slutar vid (0.3, 0.1); det relativa kommandot adderar (0.1, 0.1) till den aktuella positionen, (0.2, 0).
 
-Båda banorna startar på samma position. För den relativa linjen lägger du till dess X‑ och Y‑offsetar till den aktuella positionen för att få slutpunkten; för den absoluta linjen läser du slutpunkten direkt. Att bara byta flaggan utan att konvertera koordinaterna skulle beskriva en annan rutt.
+Båda banorna startar på samma position. För den relativa linjen adderas dess X‑ och Y‑förskjutningar till den aktuella positionen för att få slutpunkten; för den absoluta linjen läses slutpunkten direkt. Att byta flagga utan att konvertera koordinaterna skulle beskriva en annan rutt.
 
 ```java
 import com.aspose.slides.*;
@@ -425,13 +440,13 @@ relativePath.add(MotionCommandPathType.MoveTo, new Point2D.Float[] { new Point2D
 relativePath.add(MotionCommandPathType.LineTo, new Point2D.Float[] { new Point2D.Float(0.1f, 0.1f) }, MotionPathPointsType.Corner, true);
 ```
 
-Tilldela antingen bana till ett rörelsbeteende för att använda den i en presentation. Det sista booleska argumentet väljer relativa koordinater för det kommandot.
+Tilldela någon av banorna till ett rörelsbeteende för att använda den i en presentation. Det sista booleska argumentet väljer relativa koordinater för det kommandot.
 
 ### **Ersätt en linje med en kurva**
 
 Öppna `motion.pptx` och ersätt dess linjekommando med en kubisk kurva. Ange först de två kontrollpunkterna, följt av slutpunkten.
 
-Startpositionen levereras av föregående kommando. De två första punkterna formar kurvan, medan den tredje är dess destination; de är inte tre på varandra följande destinationer. Att uppdatera kommandotyp, punkt‑redigeringstyp och punktarray tillsammans håller segmentet konsistent med den nya geometrin.
+Startpositionen levereras av det föregående kommandot. De två första punkterna formar kurvan, medan den tredje är dess destination; de är alltså inte tre på varandra följande destinationer. Att uppdatera kommandotyp, punktredigeringstyp och punktarray samtidigt håller segmentet i linje med dess nya geometri.
 
 ```java
 import com.aspose.slides.*;
@@ -453,17 +468,24 @@ try {
 }
 ```
 
-Banan i `curve.pptx` har fortfarande tre kommandon; dess mellersta kommando definierar nu en kurva.
+Banan i `curve.pptx` har fortfarande tre kommandon; dess mittersta kommando definierar nu en kurva.
 
-## **Inspektera och redigera en sparad bana**
 
-Varje [IMotionCmdPath](https://reference.aspose.com/slides/sv/java/com.aspose.slides/imotioncmdpath/) exponerar [getPoints](https://reference.aspose.com/slides/sv/java/com.aspose.slides/imotioncmdpath/#getPoints--), [getCommandType](https://reference.aspose.com/slides/sv/java/com.aspose.slides/imotioncmdpath/#getCommandType--), [getPointsType](https://reference.aspose.com/slides/sv/java/com.aspose.slides/imotioncmdpath/#getPointsType--), och [isRelative](https://reference.aspose.com/slides/sv/java/com.aspose.slides/imotioncmdpath/#isRelative--). Följande exempel använder den kända tre‑kommandobanan i `motion.pptx`. För godtycklig indata, lokalisera den avsedda effekten och kontrollera kommandotyper och punktantal innan du redigerar efter index.
+<!-- visual-explanation:custom-animation:start -->
+[![Orange straight segment ends at .25,0; its blue cubic replacement uses two labelled control points and ends at .3,.1.](visual-custom-animation-b1f00ab59d82.svg)](visual-custom-animation-b1f00ab59d82.svg)
+
+*Den ursprungliga linjen slutar vid (0.25, 0). Dess kubiska ersättning använder kontrollpunkterna (0.1, 0) och (0.2, 0.1) och slutar sedan vid (0.3, 0.1). Föregående kommando levererar startpunkten; kontrollpunkter är inte på varandra följande destinationer.*
+<!-- visual-explanation:custom-animation:end -->
+
+## **Granska och redigera en sparad bana**
+
+Varje [IMotionCmdPath](https://reference.aspose.com/slides/java/com.aspose.slides/imotioncmdpath/) exponerar [getPoints](https://reference.aspose.com/slides/java/com.aspose.slides/imotioncmdpath/#getPoints--), [getCommandType](https://reference.aspose.com/slides/java/com.aspose.slides/imotioncmdpath/#getCommandType--), [getPointsType](https://reference.aspose.com/slides/java/com.aspose.slides/imotioncmdpath/#getPointsType--), och [isRelative](https://reference.aspose.com/slides/java/com.aspose.slides/imotioncmdpath/#isRelative--). Följande exempel använder den kända tre‑kommandobanan i `motion.pptx`. För godtycklig indata, lokalisera den avsedda effekten och kontrollera kommandotyper och antal punkter innan redigering via index.
 
 ### **Läs kommandon och koordinater**
 
 Läs banan utan att ändra den. Slut‑ och close‑loop‑kommandon kräver inga punkter, så tillåt en null‑punktarray.
 
-Utdata parar varje numerisk kommandotyp med dess relativ‑koordinat‑flagga innan punkterna listas. Detta låter dig skilja en slutpunkt från en offset innan du modifierar banan. En kurva skulle lista tre punkter, medan den raka linjen i denna fil bara listar en.
+Utdata listar varje numerisk kommandotyp med dess relativ‑koordinatflagga innan punkterna listas. Detta låter dig särskilja en slutpunkt från en offset innan du modifierar banan. En kurva skulle lista tre punkter, medan den raka linjen i denna fil bara listar en.
 
 ```java
 import com.aspose.slides.*;
@@ -487,13 +509,13 @@ try {
 }
 ```
 
-Listan innehåller en startpunkt, en absolut linje som slutar vid (0,25, 0) och ett slut‑kommando.
+Listan innehåller en startpunkt, en absolut linje som slutar vid (0.25, 0), och ett slut‑kommando.
 
 ### **Ändra en slutpunkt**
 
 Öppna `motion.pptx` och ersätt linjens punktarray för att flytta dess slutpunkt.
 
-I indatafilen är index 0 startkommandot och index 1 linjen. Att ersätta linjens enda punkt ändrar destinationen utan att ändra kommandotyp, timing eller position i samlingen. Eftersom kommandot använder absoluta koordinater specificerar det nya paret en position snarare än en tillagd offset.
+I indatafilen är index 0 startkommandot och index 1 linjen. Att ersätta linjens enda punkt förändrar dess destination utan att ändra kommandotyp, timing eller position i samlingen. Eftersom kommandot använder absoluta koordinater specificerar det nya paret en position snarare än ett tillagt offset.
 
 ```java
 import com.aspose.slides.*;
@@ -512,13 +534,13 @@ try {
 }
 ```
 
-Linjen i `motion-endpoint.pptx` slutar vid (0,4, 0,1); originalfilen är oförändrad.
+Linjen i `motion-endpoint.pptx` slutar vid (0.4, 0.1); originalfilen är oförändrad.
 
 ### **Ersätt ett segment**
 
-Använd [insert](https://reference.aspose.com/slides/sv/java/com.aspose.slides/imotionpath/#insert-int-int-java.awt.geom.Point2D.Float---int-boolean-) och [removeAt](https://reference.aspose.com/slides/sv/java/com.aspose.slides/imotionpath/#removeAt-int-) för att ersätta linjen i `motion.pptx`. Infogning flyttar den gamla linjen till index 2.
+Använd [insert](https://reference.aspose.com/slides/java/com.aspose.slides/imotionpath/#insert-int-int-java.awt.geom.Point2D.Float---int-boolean-) och [removeAt](https://reference.aspose.com/slides/java/com.aspose.slides/imotionpath/#removeAt-int-) för att ersätta linjen i `motion.pptx`. Infogning förskjuter den gamla linjen till index 2.
 
-Detta demonstrerar hur man ersätter ett kommandobjekt snarare än att redigera dess befintliga koordinater. Efter infogning innehåller samlingen tillfälligt startkommandot, den nya linjen, den gamla linjen och slut‑kommandot. Att ta bort index 2 kastar den gamla linjen och lämnar den nya rutten på plats.
+Detta demonstrerar att ersätta ett kommandoobjekt snarare än att redigera dess befintliga koordinater. Efter infogning innehåller samlingen tillfälligt startkommandot, den nya linjen, den gamla linjen och slutkommandot. Att ta bort index 2 kastar den gamla linjen och lämnar den nya rutten på plats.
 
 ```java
 import com.aspose.slides.*;
@@ -539,13 +561,13 @@ try {
 }
 ```
 
-Den sparade banan har fortfarande tre kommandon, där den nya linjen slutar vid (0,2, 0,1) och slut‑kommandot är sist.
+Den sparade banan har fortfarande tre kommandon, den nya linjen slutar vid (0.2, 0.1) och slut‑kommandot är sist.
 
 ## **Modifiera och verifiera ett befintligt beteende**
 
-När beteendets index är okänt, välj det efter typ. Detta exempel öppnar `rotation.pptx`, hittar dess [IRotationEffect](https://reference.aspose.com/slides/sv/java/com.aspose.slides/irotationeffect/), ändrar vinkeln och kontrollerar det sparade värdet efter att filen har öppnats igen.
+När beteendets index är okänt, välj det efter typ. Detta exempel öppnar `rotation.pptx`, hittar dess [IRotationEffect](https://reference.aspose.com/slides/java/com.aspose.slides/irotationeffect/), ändrar vinkeln och kontrollerar det sparade värdet efter återöppning.
 
-Typkontrollen låter loopen hoppa över beteenden som inte är rotationer. Den andra laddningen läser den sparade filen i ett separat presentationsobjekt, så jämförelsen kontrollerar bestående data snarare än värdet som fortfarande ligger i minnet. Detta exempel antar fortfarande att den kända effekten är först i huvudsekvensen; att välja ett beteende efter typ hittar inte nödvändigtvis rätt effekt i en godtycklig presentation.
+Typkontrollen låter loopen hoppa över beteenden som inte är rotationer. Den andra laddningen läser den sparade filen i ett separat presentationsobjekt, så jämförelsen kontrollerar bestående data snarare än värdet som ännu finns i minnet. Detta exempel antar fortfarande att den kända effekten är den första i huvudsekvensen; att välja beteende efter typ lokalisering korrekt i en godtycklig presentation.
 
 ```java
 import com.aspose.slides.*;
@@ -583,41 +605,41 @@ try {
 }
 ```
 
-Utdata är `Rotation preserved: true`. Använd samma typ‑kontrollmönster för andra beteenden. För en komplett bevarandekontroll, jämför målformen, effekt, beteendetyper och -ordning, timing samt bana‑kommandon. Använd en numerisk tolerans för flyttal. För en presentation med okänd animationslayout, se [Read Shape Animations](/slides/sv/java/shape-animation/#read-shape-animations) för traversering av huvud‑ och interaktiva sekvenser.
+Utdata är `Rotation preserved: true`. Använd samma typ‑kontrollmönster för andra beteenden. För en fullständig bevarande‑kontroll, jämför målformen, effekten, beteendetyper och ordning, timing samt ban‑kommandon. Använd en numerisk tolerans för flyttalsvärden. För en presentation med okänd animeringslayout, se [Read Shape Animations](/slides/sv/java/shape-animation/#read-shape-animations) för traversering av huvud‑ och interaktiva sekvenser.
 
 ## **Beteendeordning, förinställningar och uppspelning**
 
-Ordningen i [IBehaviorCollection](https://reference.aspose.com/slides/sv/java/com.aspose.slides/ibehaviorcollection/) är den lagrade ordningen för en effektens operationer. Det är inte en spellista där varje beteende automatiskt väntar på föregående. Timing och den omslutande effekten bestämmer schemaläggning. Beteenden kan överlappa, och operationer på samma egenskap kan samverka via [getAdditive](https://reference.aspose.com/slides/sv/java/com.aspose.slides/ibehavior/#getAdditive--) och [getAccumulate](https://reference.aspose.com/slides/sv/java/com.aspose.slides/ibehavior/#getAccumulate--). Använd inte bara omordning av samlingen för att schemalägga “flytta, sedan rotera”; använd explicit timing eller separata effekter enligt beskrivningen i [Shape Animation](/slides/sv/java/shape-animation/).
+Ordningen i [IBehaviorCollection](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorcollection/) är den lagrade ordningen av en effekts operationer. Det är inte en spellista där varje beteende automatiskt väntar på föregående. Timing och den omslutande effekten bestämmer schemaläggning. Beteenden kan överlappa, och operationer på samma egenskap kan interagera via [getAdditive](https://reference.aspose.com/slides/java/com.aspose.slides/ibehavior/#getAdditive--) och [getAccumulate](https://reference.aspose.com/slides/java/com.aspose.slides/ibehavior/#getAccumulate--). Använd inte endast omordning av samlingen för att schemalägga “flytta, sedan rotera”; använd explicit timing eller separata effekter som beskrivet i [Shape Animation](/slides/sv/java/shape-animation/).
 
-Effektens [getType](https://reference.aspose.com/slides/sv/java/com.aspose.slides/ieffect/#getType--) och [getSubtype](https://reference.aspose.com/slides/sv/java/com.aspose.slides/ieffect/#getSubtype--) beskriver dess förinställning. De är inte en komplett beskrivning av ett redigerat beteendeträd. Välj förinställning och undertyp innan du anpassar beteenden: att ändra förinställningen kan bygga om samlingen och kasta dina anpassade operationer. Till exempel kan en ändring från en anpassad Spin‑effekt till Fade ersätta dess rotationsbeteende med set‑ och filter‑beteenden. Inspektera samlingen igen efter att du ändrat förinställning eller undertyp. Att rensa förinställningsbeteenden kan också ta bort synlighets‑ eller initialiseringsoperationer som förinställningen kräver. Exemplen använder avsiktligt synliga former och ersätter beteendena; de rekonstruerar inte varje förinställnings implementering.
+Effektens [getType](https://reference.aspose.com/slides/java/com.aspose.slides/ieffect/#getType--) och [getSubtype](https://reference.aspose.com/slides/java/com.aspose.slides/ieffect/#getSubtype--) beskriver dess förinställning. De är inte en komplett beskrivning av ett redigerat beteendetträd. Välj förinställning och undertyp innan du anpassar beteenden: att ändra förinställningen kan återskapa samlingen och kasta dina anpassade operationer. Till exempel kan en förändring från en anpassad Spin‑effekt till Fade ersätta dess rotationsbeteende med set‑ och filter‑beteenden. Granska samlingen igen efter att du ändrat förinställning eller undertyp. Att rensa förinställnings‑beteenden kan också ta bort synlighets‑ eller initieringsoperationer som förinställningen kräver. Exemplen använder medvetet synliga former och ersätter beteendena; de rekonstruerar inte varje förinställnings implementering.
 
 ## **Formatkompatibilitet**
 
-Ett bevarat beteendeträd garanterar inte identisk uppspelning i alla visare eller export‑renderare. Kontrollera sparad data och den renderade utdata separat.
+Ett bevarat beteendetträd garanterar inte identisk uppspelning i varje visare eller exportrenderare. Kontrollera sparad data och renderad output separat.
 
-| Format eller utdata | Vad som ska verifieras |
+| Format eller output | Vad som bör verifieras |
 | --- | --- |
-| PPTX | Använd som primärt format för dessa exempel. Öppna igen för att verifiera det redigerbara beteendeträdet, och kontrollera sedan uppspelning i avsedd PowerPoint‑version. |
-| PPT | Äldre binär representation kan skilja sig från PPTX. Testa en separat spar‑och‑öppna‑cykel och uppspelning; anta inte stöd för varje anpassad kombination enbart baserat på lyckad PPTX‑utdata. |
-| PDF, PNG, JPEG och andra statiska bildbilder | Innehåller en statisk bildrepresentation, inte en spelbar beteendetidslinje eller garanterad slut‑animationsram. |
+| PPTX | Använd som primärt format för dessa exempel. Öppna igen för att verifiera det redigerbara beteendetträdet, och testa sedan uppspelning i den avsedda PowerPoint‑versionen. |
+| PPT | Äldre binär representation kan skilja sig från PPTX. Testa en separat spara‑och‑öppna‑cykel och uppspelning; dra inte slutsatsen att varje anpassad kombination stöds bara för att PPTX‑output fungerar. |
+| PDF, PNG, JPEG och andra statiska bildformat | Innehåller en statisk bildrepresentation, inte en spelbar beteendetidslinje eller garanterad slut‑animationsram. |
 | [HTML5](/slides/sv/java/export-to-html5/) | Kan spela stödjade animationer när formanimation är aktiverad i exportalternativen. Testa anpassade kombinationer i webbläsaren. |
-| [Animated GIF](/slides/sv/java/convert-powerpoint-to-animated-gif/) | Sparar renderade ramar, inte redigerbara beteenden eller klick‑utlösta interaktioner. Kontrollera den faktiska renderade rörelsen. |
-| [Video](/slides/sv/java/convert-powerpoint-to-video/) | Renderar animationsramar och kodar dem som video. Stödet är begränsat till renderarens [supported animations and effects](/slides/sv/java/convert-powerpoint-to-video/#supported-animations-and-effects); kommandon och interaktiva händelser blir inte en redigerbar tidslinje. |
+| [Animated GIF](/slides/sv/java/convert-powerpoint-to-animated-gif/) | Sparar renderade bildrutor, inte redigerbara beteenden eller klick‑utlösande interaktion. Kontrollera den faktiska renderade rörelsen. |
+| [Video](/slides/sv/java/convert-powerpoint-to-video/) | Renderar animationsramar och kodar dem som video. Stödet är begränsat till renderarens [supported animations and effects](/slides/sv/java/convert-powerpoint-to-video/#supported-animations-and-effects); kommandon och interaktiva händelser blir inte ett redigerbart tidslinje. |
 
 ## **FAQ**
 
-**Varför innehåller min effekt beteenden innan jag lagt till några?**
+**Varför innehåller min effekt beteenden innan jag har lagt till några?**
 
-Att skapa en fördefinierad effekt kan generera dess underliggande operationer. Inspektera dem innan du bestämmer dig för att utöka förinställningen eller ersätta dess beteenden.
+Att skapa en fördefinierad effekt kan skapa dess underliggande operationer. Granska dem innan du bestämmer dig för om du ska utöka förinställningen eller ersätta dess beteenden.
 
-**Gör det att flytta ett beteende till början att det spelas först?**
+**Gör ett beteende som flyttas till början att det spelas först?**
 
-Inte nödvändigtvis. Samlingsordning ersätter inte timing. Kontrollera fördröjningar, varaktigheter och interaktioner mellan operationer på samma egenskap.
+Inte nödvändigtvis. Samlingsordning är ingen ersättning för timing. Kontrollera fördröjningar, varaktigheter och interaktioner mellan operationer på samma egenskap.
 
 **Varför har ett slut‑kommando inga punkter?**
 
-Det markerar banans slut och kräver inga koordinater. Kontrollera att punktarrayen är null när du inspekterar en bana läst från en fil.
+Det markerar banans slut och kräver inga koordinater. Kontrollera null‑punktarray när du granskar en bana läst från en fil.
 
-**Är en lyckad runda‑trip tillräcklig för att bekräfta uppspelning?**
+**Är en lyckad runda‑tur tillräcklig för att bekräfta uppspelning?**
 
-Nej. Att öppna igen bekräftar bara att de egenskaper du kontrollerade bevarats. Testa bildspels‑spelaren eller den animerade exporten separat för att bekräfta dess visuella beteende.
+Nej. Att öppna igen bekräftar bevarandet av de egenskaper du har kontrollerat. Testa bildspelar‑programmet eller den animerade exporten separat för att bekräfta det visuella beteendet.

@@ -1,5 +1,5 @@
 ---
-title: Python'da Özel Animasyon Davranışlarını Oluşturma ve Değiştirme
+title: Python'da Özel Animasyon Davranışları Oluşturma ve Değiştirme
 linktitle: Özel Animasyon
 type: docs
 weight: 151
@@ -16,30 +16,30 @@ description: "Aspose.Slides for Python via .NET ile PowerPoint sunumlarında öz
 ---
 ## **Genel Bakış**
 
-Özel animasyon davranışları, bir renk değişikliği, bir şeklin döndürülmesi veya düzenlenebilir bir hareket yolu takip edilmesi gibi bir animasyon efektindeki bireysel işlemleri kontrol etmenizi sağlar. Bu kılavuz, davranışların nasıl oluşturulacağını ve birleştirileceğini, zamanlamalarının nasıl yapılandırılacağını, mevcut animasyonların nasıl inceleneceğini ve değiştirileceğini ve özelliklerinin bir sunumu kaydedip yeniden açtıktan sonra da korunup korunmadığını gösterir.
+Özel animasyon davranışları, bir animasyon etkisi içinde renk değiştirme, bir şekli döndürme veya düzenlenebilir bir hareket yolu izleme gibi bireysel işlemleri kontrol etmenizi sağlar. Bu kılavuz, davranışların nasıl oluşturulup birleştirileceğini, zamanlamalarının nasıl yapılandırılacağını, mevcut animasyonların nasıl incelenip değiştirileceğini ve özelliklerin bir sunumu kaydedip yeniden açtıktan sonra da korunup korunmadığını doğrulamayı gösterir.
 
-Önceden tanımlanmış efektler ve tıklama tetikleyicileri için, [Şekil Animasyonu](/slides/tr/python-net/shape-animation/) sayfasına bakın.
+Önceden tanımlı efektler ve tıklama tetikleyicileri için [Şekil Animasyonu](/slides/tr/python-net/shape-animation/) bölümüne bakın.
 
 ## **Animasyon Modelini Anlamak**
 
-Bir animasyon **Timeline → Sequence → Effect → Behaviors** olarak düzenlenir:
+Bir animasyon **Timeline → Sequence → Effect → Behaviors** şeklinde düzenlenir:
 
-- Slaytın [timeline](https://reference.aspose.com/slides/tr/python-net/aspose.slides/baseslide/timeline/) ana sekansını ve etkileşimli sekansları içerir.
-- [Sequence](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/sequence/) efektleri içerir ve potansiyel olarak farklı şekilleri hedefleyebilir.
-- [Effect](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/effect/) hedef şekli, ön ayarı, alt türü ve efekt zamanlamasını tanımlar.
-- [Effect.behaviors](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/effect/behaviors/) efekti uygulayan işlemleri içerir: rengin değiştirilmesi, hareket, döndürme, bir özelliğin ayarlanması vb.
+- Slaytın [timeline](https://reference.aspose.com/slides/python-net/aspose.slides/baseslide/timeline/) ana dizisini ve etkileşimli dizileri içerir.
+- Bir [Sequence](https://reference.aspose.com/slides/python-net/aspose.slides.animation/sequence/) farklı şekillere uygulanabilecek efektleri barındırır.
+- Bir [Effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/effect/) hedef şekli, ön ayarı, alt tipini ve efekt zamanlamasını tanımlar.
+- [Effect.behaviors](https://reference.aspose.com/slides/python-net/aspose.slides.animation/effect/behaviors/) efekti uygulayan işlemleri içerir: renk değiştirme, taşıma, döndürme, özellik ayarlama vb.
 
-## **Bireysel Davranışlar Oluşturma**
+## **Bireysel Davranışları Oluşturma**
 
-[Sequence.add_effect](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/sequence/add_effect/) çağırarak bir efekt oluşturabilir ve onun [behaviors](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/effect/behaviors/) koleksiyonuna erişebilirsiniz. Bir ön ayar bu koleksiyonu otomatik olarak doldurabilir. Ön ayarı genişletirken işlemlerini koruyun veya kasıtlı olarak değiştirmek istediğinizde [clear](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/behaviorcollection/clear/) yöntemini kullanın.
+[Sequence.add_effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/sequence/add_effect/) metodunu çağırarak bir efekt oluşturabilir ve onun [behaviors](https://reference.aspose.com/slides/python-net/aspose.slides.animation/effect/behaviors/) koleksiyonuna erişebilirsiniz. Bir ön ayar bu koleksiyonu otomatik olarak doldurabilir. Ön ayarı genişletirken işlemlerini koruyun veya kasıtlı olarak değiştirmek istediğinizde [clear](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorcollection/clear/) metodunu kullanın.
 
-[BehaviorFactory](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/behaviorfactory/) aşağıda gösterilen sekiz davranış tipini oluşturur. Hareket, [Bir Hareket Yolu Oluşturma](#build-a-motion-path) bölümünde ele alınmıştır. Her oluşturma örneği eksiksiz bir programdır; sonraki düzenleme örnekleri hangi çıktı dosyasını kullandıklarını belirtir.
+[BehaviorFactory](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorfactory/) aşağıda gösterilen sekiz davranış tipini oluşturur. Hareket, [Build a Motion Path](#build-a-motion-path) bölümünde ele alınmıştır. Her oluşturma örneği tam bir programdır; sonraki düzenleme örnekleri hangi çıktı dosyasını kullandıklarını belirtir.
 
-### **Döndürme**
+### **Dönme**
 
-Döndürme oluşturmak için [create_rotation_effect](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/behaviorfactory/create_rotation_effect/) kullanın. [by](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/rotationeffect/by/) derece cinsinden göreceli bir açı belirtir; [from_address](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/rotationeffect/from_address/) ve [to](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/rotationeffect/to/) uç noktaları tanımlar.
+[create_rotation_effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorfactory/create_rotation_effect/) metodu bir döndürme oluşturur. [by](https://reference.aspose.com/slides/python-net/aspose.slides.animation/rotationeffect/by/) göreceli açı (derece) belirtir; [from_](https://reference.aspose.com/slides/python-net/aspose.slides.animation/rotationeffect/from_/) ve [to](https://reference.aspose.com/slides/python-net/aspose.slides.animation/rotationeffect/to/) uç noktaları tanımlar.
 
-Örnek, bir Spin etkisiyle başlar, ön ayar işlemlerini tek bir döndürme davranışıyla değiştirir ve bu işleme iki saniyelik bir süre verir. 90 derece göreceli açı, şeklin başlangıç yönelmesinden bir çeyrek dönüşü ifade eder, bu yüzden açık bir başlangıç açısına gerek yoktur.
+Örnek bir Spin etkisiyle başlar, ön ayar işlemlerini tek bir döndürme davranışıyla değiştirir ve bu işleme iki saniyelik bir süre verir. 90 derece göreceli açı, şeklin başlangıç yönünden bir çeyrek dönüş anlamına gelir; bu nedenle açık bir başlangıç açısına ihtiyaç yoktur.
 
 ```python
 import aspose.slides as slides
@@ -66,12 +66,11 @@ with slides.Presentation() as presentation:
 
 ### **Ölçekleme**
 
-X/Y yüzdeleriyle [create_scale_effect](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/behaviorfactory/create_scale_effect/) kullanın: [from_address](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/scaleeffect/from_address/) ve [to](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/scaleeffect/to/) başlangıç ve bitiş boyutlarını tanımlar, [by](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/scaleeffect/by/) ise göreceli bir değişikliği açıklar. Burada, 100 orijinal boyutu ifade eder.
+[create_scale_effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorfactory/create_scale_effect/) metodunu X/Y yüzde değerleriyle kullanın: [from_](https://reference.aspose.com/slides/python-net/aspose.slides.animation/scaleeffect/from_/) ve [to](https://reference.aspose.com/slides/python-net/aspose.slides.animation/scaleeffect/to/) başlangıç ve bitiş boyutlarını, [by](https://reference.aspose.com/slides/python-net/aspose.slides.animation/scaleeffect/by/) ise göreceli değişikliği tanımlar. Burada 100 orijinal boyutu ifade eder.
 
-Örnek, iki saniye içinde her iki boyutu %100'den %125'e büyütür. Yatay ve dikey yüzde değerlerinin eşit olması şeklin oranlarını korur; farklı yüzde değerleri bir boyutu diğerine göre daha fazla uzatır.
+Örnek iki saniye içinde her iki yönü de %100'den %125'e büyütür. Yatay ve dikey yüzde değerlerini eşit tutmak şeklin oranını korur; farklı değerler bir yönü diğerinden fazla uzatır.
 
 ```python
-import aspose.pydrawing as draw
 import aspose.slides as slides
 
 with slides.Presentation() as presentation:
@@ -84,8 +83,8 @@ with slides.Presentation() as presentation:
 
     factory = slides.animation.BehaviorFactory()
     scale = factory.create_scale_effect()
-    scale.from_address = draw.PointF(100, 100)
-    scale.to = draw.PointF(125, 125)
+    scale.from_ = slides.PointF(100, 100)
+    scale.to = slides.PointF(125, 125)
     scale.timing.duration = 2
 
     effect.behaviors.add(scale)
@@ -95,41 +94,57 @@ with slides.Presentation() as presentation:
 
 ### **Renk**
 
-Dolgu rengini mavi'den turuncuya değiştirmek için [create_color_effect](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/behaviorfactory/create_color_effect/) kullanın. [from_address](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/coloreffect/from_address/) ve [to](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/coloreffect/to/) renklerdir; [by](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/coloreffect/by/) bir renk ofsetidir. [Behavior.properties](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/behavior/properties/) animasyon yapılan özelliği tanımlar.
+[ColorEffect.color_space](https://reference.aspose.com/slides/python-net/aspose.slides.animation/coloreffect/color_space/) ile [from_](https://reference.aspose.com/slides/python-net/aspose.slides.animation/coloreffect/from_/) ve [to](https://reference.aspose.com/slides/python-net/aspose.slides.animation/coloreffect/to/) dolgu renkleri arasında PowerPoint'in nasıl ara değerler üreteceğini seçin. [ColorSpace.RGB](https://reference.aspose.com/slides/python-net/aspose.slides.animation/colorspace/) kırmızı, yeşil ve mavi kanalları ara değerleştirir. HSL ise ton, doygunluk ve açıklık kullanır. HSL için [ColorEffect.direction](https://reference.aspose.com/slides/python-net/aspose.slides.animation/coloreffect/direction/) [clockwise or counterclockwise](https://reference.aspose.com/slides/python-net/aspose.slides.animation/colordirection/) yönlerinden birini seçer. Her iki yön de şekil yerinde kalırken başlangıç renginden bitiş rengine doğru ilerler.
 
-Şeklin katı dolgu rengi animasyonun başlangıç rengiyle eşleşecek şekilde mavi olarak başlatılır. Dolgu rengi özelliğini seçmek, davranışa şeklin hangi kısmının değişeceğini söyler; sadece renk uç noktaları bu özelliği tanımlamaz. Kaydedilen efekt, iki saniyelik bir turuncuya geçişi tanımlar.
+Örnek, [create_color_effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorfactory/create_color_effect/) kullanarak üç dikdörtgenin dolgusunu kırmızıdan maviye animasyonlaştırır. Üçü aynı anda başlar ve altı saniye sürer.
 
 ```python
-import aspose.pydrawing as draw
 import aspose.slides as slides
 
 with slides.Presentation() as presentation:
     slide = presentation.slides[0]
 
-    shape = slide.shapes.add_auto_shape(slides.ShapeType.RECTANGLE, 100, 100, 160, 80)
-    shape.fill_format.fill_type = slides.FillType.SOLID
-    shape.fill_format.solid_fill_color.color = draw.Color.blue
-
-    effect = slide.timeline.main_sequence.add_effect(shape, slides.animation.EffectType.CHANGE_FILL_COLOR, slides.animation.EffectSubtype.NONE, slides.animation.EffectTriggerType.ON_CLICK)
-    effect.behaviors.clear()
-
     factory = slides.animation.BehaviorFactory()
-    color = factory.create_color_effect()
-    color.properties.add(slides.animation.BehaviorProperty.fill_color.value)
-    color.from_address.color = draw.Color.blue
-    color.to.color = draw.Color.orange
-    color.timing.duration = 2
 
-    effect.behaviors.add(color)
+    settings = [
+        ("RGB", slides.animation.ColorSpace.RGB, slides.animation.ColorDirection.CLOCKWISE),
+        ("HSL clockwise", slides.animation.ColorSpace.HSL, slides.animation.ColorDirection.CLOCKWISE),
+        ("HSL counterclockwise", slides.animation.ColorSpace.HSL, slides.animation.ColorDirection.COUNTER_CLOCKWISE),
+    ]
 
-    presentation.save("color.pptx", slides.export.SaveFormat.PPTX)
+    x = 30
+    for label, space, direction in settings:
+        shape = slide.shapes.add_auto_shape(slides.ShapeType.RECTANGLE, x, 190, 210, 120)
+        shape.add_text_frame(label)
+        shape.fill_format.fill_type = slides.FillType.SOLID
+        shape.fill_format.solid_fill_color.color = slides.Color.red
+
+        effect = slide.timeline.main_sequence.add_effect(shape, slides.animation.EffectType.CHANGE_FILL_COLOR, slides.animation.EffectSubtype.NONE, slides.animation.EffectTriggerType.WITH_PREVIOUS)
+        effect.behaviors.clear()
+
+        color = factory.create_color_effect()
+        color.properties.add(slides.animation.BehaviorProperty.fill_color.value)
+        color.from_.color = slides.Color.red
+        color.to.color = slides.Color.blue
+        color.color_space = space
+        color.direction = direction
+        color.timing.duration = 6
+        effect.behaviors.add(color)
+
+        x += 225
+
+    presentation.save("color-spaces.pptx", slides.export.SaveFormat.PPTX)
 ```
+
+`color-spaces.pptx` dosyasını PowerPoint'te açın ve **F5** tuşuna basarak slayt gösterisini başlatın. Dönüşümün ortasında dolgu renklerine bakın. RGB dikdörtgeni koyu mor üzerinden geçerken, saat yönünde HSL dikdörtgeni yeşile, saat yönünün tersindeki HSL dikdörtgeni ise parlak magentaya geçer.
+
+![Üç dikdörtgenin PowerPoint'te kırmızıdan maviye, sırasıyla koyu mor, yeşil ve magenta üzerinden değişmesi.](color-spaces.gif)
 
 ### **Filtre**
 
-Bir silme efekti seçmek için [create_filter_effect](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/behaviorfactory/create_filter_effect/) kullanın. [type](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/filtereffect/type/), [subtype](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/filtereffect/subtype/), ve [reveal](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/filtereffect/reveal/) filtreyi, yönü ve şeklin gösterilip gizleneceğini belirtir.
+[create_filter_effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorfactory/create_filter_effect/) ile bir silme efekti seçin. [type](https://reference.aspose.com/slides/python-net/aspose.slides.animation/filtereffect/type/), [subtype](https://reference.aspose.com/slides/python-net/aspose.slides.animation/filtereffect/subtype/) ve [reveal](https://reference.aspose.com/slides/python-net/aspose.slides.animation/filtereffect/reveal/) sırasıyla filtrenin, yönün ve şeklin ortaya çıkarılıp gizleneceğini belirler.
 
-Bu örnek, sağ yön alt türünü kullanarak şekli iki saniyelik bir silme ile ortaya çıkarır. Filtre ayarları, efekt içindeki davranışa aittir, bu yüzden ön ayarın orijinal işlemleri kaldırıldıktan sonra yapılandırılır.
+Bu örnek, sağ yön alt tipini kullanarak şekli ortaya çıkaran iki saniyelik bir silme efekti yapılandırır. Filtre ayarları efektin içindeki davranışa ait olduğundan, ön ayarın orijinal işlemleri kaldırıldıktan sonra yapılandırılır.
 
 ```python
 import aspose.slides as slides
@@ -156,9 +171,9 @@ with slides.Presentation() as presentation:
 
 ### **Özellik**
 
-Saydamlığı canlandırmak için [create_property_effect](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/behaviorfactory/create_property_effect/) kullanın. [from_address](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/propertyeffect/from_address/), [to](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/propertyeffect/to/), ve [by](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/propertyeffect/by/) [value_type](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/propertyeffect/value_type/) ve [calc_mode](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/propertyeffect/calc_mode/) kullanılarak yorumlanan metinlerdir. Üçünü de rastgele ayarlamak yerine uç noktaları ya da göreceli bir offseti seçin.
+[create_property_effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorfactory/create_property_effect/) ile opaklığı animasyonlaştırın. [from_](https://reference.aspose.com/slides/python-net/aspose.slides.animation/propertyeffect/from_/), [to](https://reference.aspose.com/slides/python-net/aspose.slides.animation/propertyeffect/to/) ve [by](https://reference.aspose.com/slides/python-net/aspose.slides.animation/propertyeffect/by/) string değerlerdir; bunlar [value_type](https://reference.aspose.com/slides/python-net/aspose.slides.animation/propertyeffect/value_type/) ve [calc_mode](https://reference.aspose.com/slides/python-net/aspose.slides.animation/propertyeffect/calc_mode/) ile yorumlanır. Üçünü de rastgele ayarlamak yerine uç noktaları ya da göreceli bir offseti seçin.
 
-Burada, seçilen özellik saydamlıktır ve sayısal metinler %25 saydamlıktan tam saydamlığa bir değişimi temsil eder. Doğrusal ara değerleme bu değerler arasında kademeli bir değişimi tanımlar. Bu örneği başka bir özelliğe uyarlarken, o özelliğe uygun bir değer tipi ve uç değerler seçin.
+Burada hedeflenen öznitelik opaklıktır ve sayısal stringler %25 opaklıktan tam opaklığa bir değişimi temsil eder. Lineer ara değerleme bu değerler arasında kademeli bir değişim sağlar. Bu örneği başka bir öznitelik için uyarlarken, o özniteliğe uygun bir değer tipi ve uç değerler seçin.
 
 ```python
 import aspose.slides as slides
@@ -176,7 +191,7 @@ with slides.Presentation() as presentation:
     property_behavior.properties.add(slides.animation.BehaviorProperty.style_opacity.value)
     property_behavior.value_type = slides.animation.PropertyValueType.NUMBER
     property_behavior.calc_mode = slides.animation.PropertyCalcModeType.LINEAR
-    property_behavior.from_address = "0.25"
+    property_behavior.from_ = "0.25"
     property_behavior.to = "1"
     property_behavior.timing.duration = 2
 
@@ -185,11 +200,11 @@ with slides.Presentation() as presentation:
     presentation.save("property.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-### **Ayarla**
+### **Ayarlama**
 
-Görünürlüğü [to](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/seteffect/to/) aracılığıyla atamak için [create_set_effect](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/behaviorfactory/create_set_effect/) kullanın. Bir ayarla davranışı uç noktalar arasında ara değerleme yapmaz.
+[create_set_effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorfactory/create_set_effect/) ile [to](https://reference.aspose.com/slides/python-net/aspose.slides.animation/seteffect/to/) aracılığıyla görünürlük atayın. Ayarlama davranışı uç noktalar arasında ara değerleme yapmaz.
 
-Örnek, görünürlük özelliğini seçer ve davranış çalıştığında `visible` metnini atar. Bu minimal sunumda dikdörtgen zaten görünür olduğundan atama tek başına belirgin bir görsel değişiklik üretmeyebilir. Bu tür bir işlem, şeklin ne zaman gizleneceğini veya görüneceğini kontrol eden daha büyük bir etkinin parçası olarak faydalıdır.
+Örnek, görünürlük özniteliğini seçer ve davranış çalıştığında `visible` dizesini atar. Bu minimal sunumda dikdörtgen zaten görünür olduğundan, atama tek başına belirgin bir görsel değişim üretmeyebilir. Bu tür bir işlem, şeklin ne zaman gizleneceğini veya görünür hâle geleceğini kontrol eden daha büyük bir etkinin parçası olarak yararlıdır.
 
 ```python
 import aspose.slides as slides
@@ -214,9 +229,9 @@ with slides.Presentation() as presentation:
 
 ### **Komut**
 
-[create_command_effect](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/behaviorfactory/create_command_effect/) kullanın ve [type](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/commandeffect/type/), [command_string](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/commandeffect/command_string/), ve [shape_target](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/commandeffect/shape_target/) ayarlarını yapın. Çalışma dizinine `sample.wav` adlı bir WAV kaydı yerleştirin. Bu örnek, kaydı [add_audio_frame_embedded](https://reference.aspose.com/slides/tr/python-net/aspose.slides/shapecollection/add_audio_frame_embedded/) ile gömerek ses çerçevesine bir oynatma komutu ekler.
+[create_command_effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorfactory/create_command_effect/) kullanın ve [type](https://reference.aspose.com/slides/python-net/aspose.slides.animation/commandeffect/type/), [command_string](https://reference.aspose.com/slides/python-net/aspose.slides.animation/commandeffect/command_string/) ve [shape_target](https://reference.aspose.com/slides/python-net/aspose.slides.animation/commandeffect/shape_target/) ayarlarını yapın. Çalışma dizinine `sample.wav` adlı bir WAV kaydı koyun. Bu örnek, [add_audio_frame_embedded](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_audio_frame_embedded/) ile sıkıştırılmış olarak ekler ve ses çerçevesine bir çalma komutu ekler.
 
-Ses çerçevesi hem efektin hem de komutun hedefidir. Bu, oynatma isteğini gömülü kayda bağlar; yalnızca bir komut dizesi hangi medya nesnesinin kontrol edileceğini belirtmez. Efekt, slayt gösterisi sırasında bir tıklamayla başlaması için yapılandırılır.
+Ses çerçevesi hem etkinin hem de komutun hedefidir. Bu, çalma isteğini gömülü kayda bağlar; yalnız bir komut dizesi hangi medya nesnesinin kontrol edileceğini belirtmez. Etkinin slayt gösterisi sırasında tıklama ile başlaması için ayarlanmıştır.
 
 ```python
 import aspose.slides as slides
@@ -241,13 +256,13 @@ with slides.Presentation() as presentation:
     presentation.save("command.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Kaydetme, komutu `command.pptx` içinde saklar; kaydı oynatmaz. Oynatma, komutu ve onun medya hedefini destekleyen bir slayt gösterisi oynatıcı gerektirir.
+Kaydetme, komutu `command.pptx` içinde saklar; kaydı oynatmaz. Çalma, komutu ve medya hedefini destekleyen bir slayt gösterisi oynatıcısı gerektirir.
 
 ## **Davranış Koleksiyonunu Yönetme**
 
-[BehaviorCollection](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/behaviorcollection/) [add](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/behaviorcollection/add/), [insert](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/behaviorcollection/insert/), [remove](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/behaviorcollection/remove/), ve [remove_at](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/behaviorcollection/remove_at/) yöntemlerini destekler. Bu örnek `rotation.pptx` dosyasını açar, ölçekleme ekler, döndürmeden önce yerleştirir ve döndürmeyi kaldırır. Aynı nesneyi kaldırıp tekrar eklemek, kopya oluşturmadan depolanan konumunu değiştirir.
+[BehaviorCollection](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorcollection/) [add](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorcollection/add/), [insert](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorcollection/insert/), [remove](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorcollection/remove/), ve [remove_at](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorcollection/remove_at/) metodlarını destekler. Bu örnek `rotation.pptx` dosyasını açar, ölçekleme ekler, döndürmeden önce taşır ve döndürmeyi kaldırır. Aynı nesneyi kaldırıp yeniden eklemek, kopya oluşturmaz; yalnızca depolanan konumunu değiştirir.
 
-Düzenleme sırası koleksiyonu döndürme‑ölçekleme’den ölçekleme‑döndürmeye, ardından sadece ölçeklemeye değiştirir. İndeksler mevcut koleksiyona referans verir, bu yüzden kaldırma, yeniden sıralamadan sonra döndürmenin yeni indeksini kullanır. Son sayım, hangi davranışın kaydedileceğini doğrular.
+Düzenleme sırası koleksiyonu döndürme‑ölçekleme’dan ölçekleme‑döndürmeye, ardından yalnız ölçeklemeye değiştirir. İndeksler mevcut koleksiyona göre değerlendirilir; bu yüzden kaldırma, yeniden sıralamadan sonra döndürmenin yeni indeksini kullanır. Son sayım, kaydedilecek davranışları onaylar.
 
 ```python
 import aspose.pydrawing as draw
@@ -273,17 +288,17 @@ with slides.Presentation("rotation.pptx") as presentation:
     presentation.save("collection-edited.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Çıktı `ScaleEffect`'tir: sadece ölçekleme kalır. Koleksiyon sırası, tek başına davranışları art arda zamanlamaz. Tüm işlemlerini değiştirdiğinizde koleksiyonu temizleyin.
+Çıktı `ScaleEffect` olur: yalnız ölçekleme kalır. Koleksiyon sırası, davranışların otomatik olarak birbiri ardına oynatılmasını sağlamaz. Tüm işlemleri değiştirmek istediğinizde koleksiyonu temizleyin.
 
 ## **Davranış Zamanlamasını Yapılandırma**
 
-[Behavior.timing](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/behavior/timing/) [Timing](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/timing/) nesnesini ortaya çıkarır ve bu, [Effect.timing](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/effect/timing/) independent olarak çalışır. Efekt zamanlaması kapsayıcı efekti zamanlar; davranış zamanlaması ise içindeki bir işlemi tanımlar.
+[Behavior.timing](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behavior/timing/) [Timing](https://reference.aspose.com/slides/python-net/aspose.slides.animation/timing/) nesnesine bağımsız olarak erişim sağlar; bu, [Effect.timing](https://reference.aspose.com/slides/python-net/aspose.slides.animation/effect/timing/) dışındaki bir zamanlamadır. Etkin zamanlaması kapsayan etkinin zamanlamasını belirler; davranış zamanlaması içinde bir işlemin zamanlamasını tanımlar.
 
 ### **Süre, Gecikme, Tekrar ve Hızlanma Ayarlama**
 
-`rotation.pptx` dosyasını açın ve [duration](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/timing/duration/) ve [trigger_delay_time](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/timing/trigger_delay_time/) saniye cinsinden ayarlayın, ardından [repeat_count](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/timing/repeat_count/) yapılandırın. [accelerate](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/timing/accelerate/) ve [decelerate](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/timing/decelerate/) sürenin kesirleridir; toplamlarının en fazla 1 olmasına dikkat edin.
+`rotation.pptx` dosyasını açın ve [duration](https://reference.aspose.com/slides/python-net/aspose.slides.animation/timing/duration/) ve [trigger_delay_time](https://reference.aspose.com/slides/python-net/aspose.slides.animation/timing/trigger_delay_time/) değerlerini saniye olarak ayarlayın, ardından [repeat_count](https://reference.aspose.com/slides/python-net/aspose.slides.animation/timing/repeat_count/) ayarlayın. [accelerate](https://reference.aspose.com/slides/python-net/aspose.slides.animation/timing/accelerate/) ve [decelerate](https://reference.aspose.com/slides/python-net/aspose.slides.animation/timing/decelerate/) değerleri sürenin kesirleridir; toplamları en fazla 1 olmalıdır.
 
-Girdi dosyası, döndürme örneğinde oluşturulan ve ilk davranışın bir döndürme olduğu bilinen dosyadır. Bu örnek yalnızca bu davranışın zamanlamasını değiştirir; 90 derece açı aynı kalır. Açıyı ve zamanlamayı ayrı tutmak, animasyonu yeniden oluşturmak zorunda kalmadan hızı ayarlamayı kolaylaştırır.
+Giriş dosyası, döndürme örneğinde oluşturulan dosyadır; ilk davranışın bir döndürme olduğu bilinir. Bu örnek yalnız o davranışın zamanlamasını değiştirir; 90 derece açı aynı kalır. Açıyı ve zamanlamayı ayrı tutmak, animasyonu yeniden inşa etmeden hızı ayarlamayı kolaylaştırır.
 
 ```python
 import aspose.slides as slides
@@ -301,31 +316,33 @@ with slides.Presentation("rotation.pptx") as presentation:
     presentation.save("timing.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Davranış iki saniyelik bir süre, yarım saniyelik gecikme ve 3 tekrar sayısı kullanır. Süresinin ilk ve son %20'si hızlanma ve yavaşlama için ayrılmıştır.
+Davranış iki saniyelik bir süre, yarım saniyelik bir gecikme ve 3 tekrar sayısı kullanır. Süresinin ilk ve son %20’si hızlanma ve yavaşlama için ayrılmıştır.
 
-Diğer tekrar politikaları [repeat_duration](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/timing/repeat_duration/), [repeat_until_end_slide](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/timing/repeat_until_end_slide/), ve [repeat_until_next_click](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/timing/repeat_until_next_click/) içerir; hepsini aynı anda etkinleştirmek yerine bir politikayı seçin. [auto_reverse](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/timing/auto_reverse/) animasyonu ileri geçişten sonra tersine oynatır. Hızlanma ve yavaşlama, kesikli atamalar veya komutlar yerine sürekli değişikliklere uygulanır.
+Diğer tekrar politikaları arasında [repeat_duration](https://reference.aspose.com/slides/python-net/aspose.slides.animation/timing/repeat_duration/), [repeat_until_end_slide](https://reference.aspose.com/slides/python-net/aspose.slides.animation/timing/repeat_until_end_slide/) ve [repeat_until_next_click](https://reference.aspose.com/slides/python-net/aspose.slides.animation/timing/repeat_until_next_click/) bulunur; hepsini aynı anda etkinleştirmek yerine birini seçin. [auto_reverse](https://reference.aspose.com/slides/python-net/aspose.slides.animation/timing/auto_reverse/) ileri geçişten sonra animasyonu ters yönde oynatır. Hızlanma ve yavaşlama, sürekli değişimlere uygulanır; kesikli atamalara veya komutlara uygulanmaz.
 
 ## **Bir Hareket Yolu Oluşturma**
 
-Hareket oluşturmak için [create_motion_effect](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/behaviorfactory/create_motion_effect/) kullanın. Its [from_address](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/motioneffect/from_address/), [to](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/motioneffect/to/), ve [by](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/motioneffect/by/) yüzde tabanlı koordinatlar veya ofsetleri tanımlar. Düzenlenebilir bir rota için bir [MotionPath](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/motionpath/) oluşturun ve bunu [MotionEffect.path](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/motioneffect/path/)’e atayın. [MotionPath](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/motionpath/) yol komutlarını depolar.
+[create_motion_effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorfactory/create_motion_effect/) kullanarak hareket oluşturun. [from_](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioneffect/from_/), [to](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioneffect/to/) ve [by](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioneffect/by/) yüzde tabanlı koordinatları veya offsetleri tanımlar. Düzenlenebilir bir rota için bir [MotionPath](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motionpath/) oluşturun ve bunu [MotionEffect.path](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioneffect/path/) öğesine atayın. [MotionPath](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motionpath/) yol komutlarını saklar.
 
-| Komut | Nokta Sayısı | Anlam |
+[MotionCommandPathType](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioncommandpathtype/) işlemi seçer:
+
+| Komut | Noktalar | Anlam |
 | --- | --- | --- |
-| MOVE_TO | Bir | Başlangıç konumunu ayarlar. |
-| LINE_TO | Bir | Düz bir segment boyunca son noktasına hareket eder. |
-| CURVE_TO | Üç | İki denetim noktası ve bir bitiş noktası tarafından tanımlanan kübik bir eğriyi izler. |
-| CLOSE_LOOP | Yok | Başlangıç konumuna geri döner. |
-| END | Yok | Yolu tamamlar. |
+| MOVE_TO | One | Başlangıç konumunu ayarlar. |
+| LINE_TO | One | Düz bir segment boyunca son noktasına hareket eder. |
+| CURVE_TO | Three | İki kontrol noktası ve bir son nokta ile tanımlanan kübik eğriyi izler. |
+| CLOSE_LOOP | None | Başlangıç konumuna geri döner. |
+| END | None | Yolu sonlandırır. |
 
-[MotionPathPointsType](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/motionpathpointstype/) nokta düzenleme özelliklerini, köşe veya pürüzsüz noktalar gibi, tanımlar. Komut tipinin yerini almaz. Aşağıdaki eğri örneği için bir eğri nokta tipini, düz segmentler için ise bir köşe nokta tipini kullanın.
+[MotionPathPointsType](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motionpathpointstype/) köşe veya yumuşak noktalar gibi nokta düzenleme özelliklerini tanımlar; komut tipini değiştirmez. Aşağıdaki eğri örneği için eğri nokta tipini, düz segmentler için köşe nokta tipini kullanın.
 
-Yol koordinatları slayt boyutlarına göre normalize edilir: 0.25 X kayması slayt genişliğinin dörtte birini temsil eder, 0.25 puanı değil. Pozitif Y aşağı doğru ilerler. Mutlak komutlar yol koordinat sisteminde konumları belirtir; göreceli komutlar mevcut konumdan ofsetleri tanımlar. Bu, yolu referans çerçevesi seçen [origin](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/motioneffect/origin/), ve şekil hareket ettiğinde yolun nasıl hareket ettiğini kontrol eden [path_edit_mode](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/motioneffect/path_edit_mode/) parametresinden ayrı bir şeydir.
+Yol koordinatları slayt boyutlarına göre normalleştirilir: 0.25 X kayması slayt genişliğinin dörtte birini temsil eder, 0.25 puan değil. Pozitif Y aşağı doğru gider. Mutlak komutlar yol koordinat sistemindeki konumları belirtir; göreceli komutlar mevcut konuma göre offsetleri tanımlar. Bu, yolu hangi referans çerçevesinde konumlandıracağını seçen [origin](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioneffect/origin/) ve şekil taşındığında yolun nasıl hareket edeceğini kontrol eden [path_edit_mode](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioneffect/path_edit_mode/) öğelerinden ayrı bir konudur.
 
 ### **Düz Bir Yol Oluşturma**
 
-Başlangıç noktası, bir düz segment ve bir bitiş komutu içeren bir hareket davranışı oluşturun. [MotionPath.add](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/motionpath/add/) komut tipini, noktalarını, nokta tipini ve göreceli koordinat bayrağını alır.
+Başlangıç noktası, bir düz segment ve bir son komut içeren bir hareket davranışı oluşturun. [MotionPath.add](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motionpath/add/) komut tipini, noktalarını, nokta tipini ve göreceli‑koordinat bayrağını alır.
 
-Başlangıç komutu (0,0) konumunu belirler ve çizgi (0.25,0) noktasında sona erer, bu da rotaya slayt genişliğinin çeyrek büyüklüğünde bir yatay kayma verir. Bitiş komutunun koordinat noktası yoktur. Yol atandıktan sonra, hareket davranışını efekt'e eklemek bu rotayı dikdörtgene bağlar.
+Başlangıç komutu (0, 0) konumunu kurar ve çizgi (0.25, 0)’da biter; bu, yolun slayt genişliğinin dörtte birine yatay bir kayma yapması demektir. Son komutun koordinat noktası yoktur. Yol atandıktan sonra hareket davranışı etkene eklenir ve bu rota dikdörtgene bağlanır.
 
 ```python
 import aspose.pydrawing as draw
@@ -355,13 +372,13 @@ with slides.Presentation() as presentation:
     presentation.save("motion.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-`motion.pptx` bir hareket davranışı ve üç yol komutu içerir. Aşağıdaki dosya düzenleme örnekleri bu bilinen yapıyı kullanır.
+`motion.pptx` bir hareket davranışı ve üç yol komutu içerir. Aşağıdaki dosya‑düzenleme örnekleri bu bilinen yapıyı kullanır.
 
 ### **Mutlak ve Göreceli Koordinatları Karşılaştırma**
 
-Bu iki yol nesnesi aynı rotayı tanımlar. Mutlak komut (0.3,0.1) noktasında biter; göreceli komut mevcut konuma (0.1,0.1) ekler, yani (0.2,0).
+Bu iki yol nesnesi aynı rotayı tanımlar. Mutlak komut (0.3, 0.1)’de biter; göreceli komut mevcut konuma (0.2, 0) (0.1, 0.1) ekler.
 
-Her iki yol da aynı konumda başlar. Göreceli çizgi için, X ve Y ofsetlerini mevcut konuma ekleyerek son noktayı elde edin; mutlak çizgi için, son noktayı doğrudan okuyun. Koordinatları dönüştürmeden bayrağı değiştirirseniz farklı bir rota tanımlanır.
+Her iki yol da aynı konumda başlar. Göreceli çizgi için mevcut konuma X ve Y offsetlerini ekleyerek son noktayı elde edin; mutlak çizgi için doğrudan son noktayı okuyun. Bayrağı dönüştürmeden koordinatları değiştirmek farklı bir rota tanımlamaya yol açar.
 
 ```python
 import aspose.pydrawing as draw
@@ -376,13 +393,20 @@ relative_path.add(slides.animation.MotionCommandPathType.MOVE_TO, [draw.PointF(0
 relative_path.add(slides.animation.MotionCommandPathType.LINE_TO, [draw.PointF(0.1, 0.1)], slides.animation.MotionPathPointsType.CORNER, True)
 ```
 
-Sunumda kullanmak için herhangi bir yolu hareket davranışına atayın. Son Boolean argüman, o komut için göreceli koordinatları seçer.
+Her iki yolu da bir hareket davranışına atayarak bir sunumda kullanabilirsiniz. Son Boolean argümanı, o komut için göreceli koordinatları seçer.
+
+
+<!-- visual-explanation:custom-animation:start -->
+[![Eşdeğer rotalar .2,0 noktasından başlayıp .3,.1 noktasında biter; bir mutlak uç nokta ya da göreceli .1,.1 offset ile aynı sonucu verir.](visual-custom-animation-2b5c03cbaedf.svg)](visual-custom-animation-2b5c03cbaedf.svg)
+
+*Her iki yol komutu da (0.3, 0.1)’de biter. Mutlak komut bu uç noktayı belirtir; göreceli komut mevcut konuma (0.2, 0) (0.1, 0.1) ekler. Diyagramlar yol‑koordinat aritmetiğini gösterir, slayt piksel ölçüsünü değil.*
+<!-- visual-explanation:custom-animation:end -->
 
 ### **Bir Çizgiyi Eğriyle Değiştirme**
 
-`motion.pptx` dosyasını açın ve çizgi komutunu bir kübik eğriyle değiştirin. İlk olarak iki denetim noktasını, ardından bitiş noktasını sağlayın.
+`motion.pptx` dosyasını açın ve çizgi komutunu kübik bir eğriyle değiştirin. Önce iki kontrol noktasını, ardından son noktayı verin.
 
-Başlangıç konumu önceki komut tarafından sağlanır. İlk iki nokta eğriyi şekillendirir, üçüncüsü ise hedefidir; bunlar üç ardışık hedef değildir. Komut tipini, nokta düzenleme tipini ve nokta dizisini birlikte güncellemek, segmenti yeni geometrisiyle tutarlı tutar.
+Başlangıç konumu önceki komut tarafından sağlanır. İlk iki nokta eğriyi şekillendirirken üçüncü nokta varış noktasını oluşturur; bunlar ardışık hedefler değildir. Komut tipini, nokta‑düzenleme tipini ve nokta dizisini birlikte güncellemek, segmenti yeni geometrisine uygun tutar.
 
 ```python
 import aspose.pydrawing as draw
@@ -400,17 +424,17 @@ with slides.Presentation("motion.pptx") as presentation:
     presentation.save("curve.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-`curve.pptx` içindeki yol hâlâ üç komuta sahiptir; orta komutu artık bir eğri tanımlar.
+`curve.pptx` içindeki yol hâlâ üç komuta sahiptir; ortadaki komut şimdi bir eğri tanımlar.
 
 ## **Kaydedilmiş Bir Yolu İnceleme ve Düzenleme**
 
-Her bir [MotionCmdPath](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/motioncmdpath/) [points], [command_type], [points_type] ve [is_relative] bilgilerini ortaya çıkarır. Aşağıdaki örnekler `motion.pptx` içindeki bilinen üç komutlu yolu kullanır. Rastgele bir giriş için, öncelikle hedef efekti bulun ve indeksle düzenlemeden önce komut tiplerini ve nokta sayılarını kontrol edin.
+Her [MotionCmdPath](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioncmdpath/) [points](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioncmdpath/points/), [command_type](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioncmdpath/command_type/), [points_type](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioncmdpath/points_type/), ve [is_relative](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioncmdpath/is_relative/) öğelerini ortaya koyar. Aşağıdaki örnekler `motion.pptx` içindeki bilinen üç‑komut yolu üzerine kuruludur. Rastgele bir giriş için, düzenleme yapmadan önce hedef efekti bulun, komut tiplerini ve nokta sayılarını indeksle kontrol edin.
 
 ### **Komutları ve Koordinatları Okuma**
 
-Yolu değiştirmeden okuyun. Bitiş ve döngüyü kapatma komutlarının noktalara ihtiyacı yoktur, bu yüzden `None` bir nokta dizisine izin verin.
+Yolu değiştirmeden okuyun. Son ve kapanış‑döngü komutları nokta almaz; bu yüzden `None` nokta dizisine izin verin.
 
-Çıktı, her komutu noktalarını listelemeden önce göreceli koordinat bayrağıyla eşleştirir. Bu, yolu değiştirmeden önce bir son noktayı bir ofsetten ayırmanıza olanak tanır. Bir eğri üç nokta listelerken, bu dosyadaki düz çizgi yalnızca bir nokta listeler.
+Çıktı, her komutu onun göreceli‑koordinat bayrağıyla eşleştirir ve ardından noktalarını listeler. Bu, yolu düzenlemeden önce bir noktanın uç nokta mı yoksa offset mi olduğunu ayırmanıza yardımcı olur. Eğri üç nokta listelerken, bu dosyadaki düz çizgi yalnız bir nokta listeler.
 
 ```python
 import aspose.slides as slides
@@ -426,13 +450,13 @@ with slides.Presentation("motion.pptx") as presentation:
                 print(f"X={point.x}, Y={point.y}")
 ```
 
-Liste, bir başlangıç noktası, (0.25,0) noktasında biten mutlak bir çizgi ve bir bitiş komutu içerir.
+Liste bir başlangıç noktası, (0.25, 0)’de biten mutlak bir çizgi ve bir son komut içerir.
 
-### **Bir Son Noktayı Değiştirme**
+### **Bir Uç Noktayı Değiştirme**
 
-`motion.pptx` dosyasını açın ve çizginin nokta dizisini değiştirerek son noktasını taşıyın.
+`motion.pptx` dosyasını açın ve çizginin nokta dizisini değiştirerek uç noktasını taşıyın.
 
-Girdi dosyasında, indeks 0 başlangıç komutudur ve indeks 1 çizgidir. Çizginin tek noktasını değiştirmek, komut tipini, zamanlamasını veya koleksiyondaki konumunu değiştirmeden hedefini değiştirir. Komut mutlak koordinatlar kullandığı için yeni çift bir konumu tanımlar, ek bir ofset değil.
+Giriş dosyasında, indeks 0 başlangıç komutu, indeks 1 ise çizgidir. Çizginin tek noktasını değiştirerek, komut tipini, zamanlamasını veya koleksiyon içindeki konumunu etkilemeden hedef konumu değiştirirsiniz. Komut mutlak koordinatlar kullandığından, yeni çift bir konum belirtir, ek bir offset değil.
 
 ```python
 import aspose.pydrawing as draw
@@ -447,13 +471,13 @@ with slides.Presentation("motion.pptx") as presentation:
     presentation.save("motion-endpoint.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-`motion-endpoint.pptx` içindeki çizgi (0.4,0.1) noktasında biter; orijinal dosya değişmemiştir.
+`motion-endpoint.pptx` içerisindeki çizgi (0.4, 0.1)’de biter; özgün dosya değişmemiştir.
 
 ### **Bir Segmenti Değiştirme**
 
-Çizgiyi `motion.pptx` içinde değiştirmek için [insert](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/motionpath/insert/) ve [remove_at](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/motionpath/remove_at/) kullanın. Ekleme, eski çizgiyi indeks 2'ye kaydırır.
+[insert](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motionpath/insert/) ve [remove_at](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motionpath/remove_at/) kullanarak `motion.pptx` içindeki çizgiyi değiştirin. Ekleme, eski çizgiyi indeks 2’ye kaydırır.
 
-Bu, mevcut koordinatlarını düzenlemek yerine bir komut nesnesini değiştirmeyi gösterir. Eklemeden sonra, koleksiyon geçici olarak başlangıç komutu, yeni çizgi, eski çizgi ve bitiş komutunu içerir. İndeks 2'yi kaldırmak eski çizgiyi siler ve yeni rotayı yerinde bırakır.
+Bu, mevcut koordinatları düzenlemek yerine bir komut nesnesini değiştirmeyi gösterir. Eklemeden sonra koleksiyon geçici olarak başlangıç komutu, yeni çizgi, eski çizgi ve son komuttan oluşur. İndeks 2’yi kaldırmak eski çizgiyi atar ve yeni rotayı bırakır.
 
 ```python
 import aspose.pydrawing as draw
@@ -470,13 +494,13 @@ with slides.Presentation("motion.pptx") as presentation:
     presentation.save("motion-edited.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Kaydedilen yol hâlâ üç komuta sahiptir; yeni çizgi (0.2,0.1) noktasında biter ve bitiş komutu en sonda yer alır.
+Kaydedilen yol hâlâ üç komuta sahiptir; yeni çizgi (0.2, 0.1)’de biter ve son komut en sonda yer alır.
 
 ## **Mevcut Bir Davranışı Değiştirme ve Doğrulama**
 
-Davranışın indeksi bilinmiyorsa, türüne göre seçin. Bu örnek `rotation.pptx` dosyasını açar, onun [RotationEffect](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/rotationeffect/) bulur, açıyı değiştirir ve yeniden açtıktan sonra kaydedilen değeri kontrol eder.
+Davranışın indeksi bilinmiyorsa, tipine göre seçin. Bu örnek `rotation.pptx` dosyasını açar, [RotationEffect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/rotationeffect/) bulur, açıyı değiştirir ve yeniden açıldıktan sonra kaydedilen değeri kontrol eder.
 
-Tür kontrolü, döndürme olmayan davranışların döngüde atlanmasını sağlar. İkinci yükleme, kaydedilen dosyayı ayrı bir sunum nesnesine okur; böylece karşılaştırma bellekte hâlâ tutulan değeri değil, kalıcı veriyi kontrol eder. Bu örnek hâlâ bilinen etkinin ana sekansın ilkinde olduğunu varsayar; türüne göre bir davranış seçmek, rastgele bir sunumda doğru efekti bulmayabilir.
+Tip kontrolü, döndürme olmayan davranışları döngüden atar. İkinci yükleme dosyayı ayrı bir sunum nesnesine okur; böylece karşılaştırma hafızada tutulan değeri değil, kalıcı veriyi inceler. Bu örnek hâlâ etkisinin ana dizide ilk olduğunu varsayar; tipine göre davranış seçmek, rastgele bir sunumda doğru efekti bulmayabilir.
 
 ```python
 import aspose.slides as slides
@@ -498,41 +522,41 @@ with slides.Presentation("rotation-edited.pptx") as reopened:
             print(f"Rotation preserved: {abs(behavior.by - 180) < 0.001}")
 ```
 
-Çıktı `Rotation preserved: True` olur. Aynı tür kontrol desenini diğer davranışlara da uygulayın. Tam bir koruma kontrolü için hedef şekli, efekti, davranış türlerini ve sırasını, zamanlamayı ve yol komutlarını karşılaştırın. Ondalıklı sayılar için sayısal bir tolerans kullanın. Bilinmeyen bir animasyon düzenine sahip bir sunum için, ana ve etkileşimli sekansların dolaşımı hakkında [Şekil Animasyonlarını Oku](/slides/tr/python-net/shape-animation/#read-shape-animations) sayfasına bakın.
+Çıktı `Rotation preserved: True` olur. Aynı tip‑kontrol desenini diğer davranışlar için de uygulayın. Tam bir koruma kontrolü için hedef şekil, efekt, davranış tipleri ve sırası, zamanlama ve yol komutlarını karşılaştırın. Ondalık değerler için sayısal tolerans kullanın. Bilinmeyen bir animasyon düzeni içeren bir sunum için [Read Shape Animations](/slides/tr/python-net/shape-animation/#read-shape-animations) bölümüne bakın.
 
 ## **Davranış Sırası, Ön Ayarlar ve Oynatma**
 
-[BehaviorCollection](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/behaviorcollection/) içindeki sıra, bir efektin işlemlerinin depolanmış sırasıdır. Bu, her davranışın otomatik olarak bir öncekinin bitmesini beklediği bir çalma listesi değildir. Zamanlama ve kapsayıcı efekt zamanlamayı belirler. Davranışlar çakışabilir ve aynı özelliğe yapılan işlemler [additive](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/behavior/additive/) ve [accumulate](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/behavior/accumulate/) aracılığıyla etkileşebilir. Sadece koleksiyon sırasını değiştirerek “hareket, ardından döndür” zamanlamasını planlamaya çalışmayın; açık zamanlamalar veya ayrı etkiler kullanın; bu, [Şekil Animasyonu](/slides/tr/python-net/shape-animation/) bölümünde açıklanmıştır.
+[BehaviorCollection](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorcollection/) içindeki sıralama, bir etkinin işlemlerinin depolanma sırasıdır. Bu, her davranışın kendiliğinden bir öncekinin ardından beklediği bir çalma listesi değildir. Zamanlama ve kapsayan etkin, planlamayı belirler. Davranışlar çakışabilir ve aynı özelliğe yönelik işlemler [additive](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behavior/additive/) ve [accumulate](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behavior/accumulate/) aracılığıyla etkileşebilir. “Taşı, sonra döndür” gibi bir planlamayı yalnız koleksiyon sırasını değiştirerek sağlamayın; bunun yerine [Shape Animation](/slides/tr/python-net/shape-animation/) bölümünde açıklandığı gibi açık zamanlama veya ayrı efektler kullanın.
 
-Efektin [type](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/effect/type/) ve [subtype](https://reference.aspose.com/slides/tr/python-net/aspose.slides.animation/effect/subtype/) ön ayarını tanımlar. Bunlar düzenlenmiş bir davranış ağacının tam bir açıklaması değildir. Davranışları özelleştirmeden önce ön ayarı ve alt türü seçin: ön ayarı değiştirmek koleksiyonu yeniden oluşturabilir ve özel işlemlerinizi silebilir. Örneğin, özelleştirilmiş bir Spin efektini Fade'e değiştirmek, döndürme davranışını ayar ve filtre davranışlarıyla değiştirebilir. Ön ayar veya alt tür değiştirildikten sonra koleksiyonu tekrar inceleyin. Ön ayar davranışlarını temizlemek, ön ayarın ihtiyaç duyduğu görünürlük veya başlatma işlemlerini de kaldırabilir. Örnekler bilerek görünür şekiller kullanır ve davranışları değiştirir; her ön ayarın uygulamasını yeniden oluşturmazlar.
+Etkinin [type](https://reference.aspose.com/slides/python-net/aspose.slides.animation/effect/type/) ve [subtype](https://reference.aspose.com/slides/python-net/aspose.slides.animation/effect/subtype/) ön ayarını tanımlar; bu, düzenlenmiş bir davranış ağacının tam açıklaması değildir. Davranışları özelleştirmeden önce ön ayar ve alt tip seçin: ön ayarı değiştirmek koleksiyonu yeniden oluşturabilir ve özel işlemlerinizi silebilir. Örneğin, özelleştirilmiş bir Spin etkisini Fade’a değiştirirseniz, döndürme davranışı set ve filter davranışlarıyla değiştirilebilir. Bir ön ayar veya alt tip değiştirildikten sonra koleksiyonu yeniden inceleyin. Ön ayar davranışlarını temizlemek, ön ayarın gerektirdiği görünürlük veya başlatma işlemlerini de kaldırabilir. Örnekler bilinçli olarak görünür şekiller kullanır ve davranışları değiştirir; her ön ayarın tüm uygulamasını yeniden inşa etmez.
 
 ## **Biçim Uyumluluğu**
 
-Korunan bir davranış ağacı, her görüntüleyicide veya dışa aktarma motorunda aynı oynatımı garanti etmez. Kaydedilen veriyi ve üretilen çıktıyı ayrı ayrı kontrol edin.
+Bir davranış ağacının korunması, her görüntüleyicide veya dışa aktarım render’ında aynı oynatımı garanti etmez. Kaydedilen veriyi ve render edilen çıktıyı ayrı ayrı kontrol edin.
 
-| Format veya çıktı | Ne kontrol edilmeli |
+| Biçim veya çıktı | Doğrulanacak şey |
 | --- | --- |
-| PPTX | Bu örnekler için birincil format olarak kullanın. Düzenlenebilir davranış ağacını doğrulamak için yeniden açın, ardından hedef PowerPoint sürümünde oynatmayı kontrol edin. |
-| PPT | Eski ikili temsil PPTX'ten farklı olabilir. Ayrı bir kaydet‑ve‑yeniden‑aç döngüsü ve oynatma testi yapın; başarılı PPTX çıktısından tüm özel kombinasyonların desteklendiğini varsaymayın. |
-| PDF, PNG, JPEG, ve diğer statik slayt görüntüleri | Statik bir slayt temsili içerir, oynatılabilir bir davranış zaman çizelgesi veya garantili bir son animasyon çerçevesi değildir. |
-| [HTML5](/slides/tr/python-net/export-to-html5/) | Dışa aktarma seçeneklerinde şekil animasyonu etkinleştirildiğinde desteklenen animasyonları oynatabilir. Tarayıcıda özel kombinasyonları test edin. |
-| [Animated GIF](/slides/tr/python-net/convert-powerpoint-to-animated-gif/) | Render edilmiş kareleri depolar, düzenlenebilir davranışları veya tıklama‑tetiklenen etkileşimi içermez. Gerçek render edilmiş hareketi kontrol edin. |
-| [Video](/slides/tr/python-net/convert-powerpoint-to-video/) | Animasyon karelerini render eder ve video olarak kodlar. Destek, renderlayıcının [desteklenen animasyonlar ve efektler](/slides/tr/python-net/convert-powerpoint-to-video/#supported-animations-and-effects) ile sınırlıdır; komutlar ve etkileşimli olaylar düzenlenebilir bir zaman çizelgesine dönüşmez. |
+| PPTX | Bu örneklerde birincil biçim olarak kullanın. Yeniden açıp düzenlenebilir davranış ağacını doğrulayın, ardından hedef PowerPoint sürümünde oynatımı kontrol edin. |
+| PPT | Eski ikili temsili PPTX’den farklı olabilir. Ayrı bir kaydet‑aç döngüsü ve oynatma testi yapın; PPTX çıktısının başarılı olması, her özel kombinasyonun desteklendiği anlamına gelmez. |
+| PDF, PNG, JPEG ve diğer statik slayt görüntüleri | Statik slayt temsili sağlar; oynatılabilir bir davranış zaman çizelgesi veya garantili son animasyon karesi içermez. |
+| [HTML5](/slides/tr/python-net/export-to-html5/) | Dışa aktarım seçeneklerinde şekil animasyonu etkinleştirildiğinde desteklenen animasyonları oynatabilir. Tarayıcıda özel kombinasyonları test edin. |
+| [Animated GIF](/slides/tr/python-net/convert-powerpoint-to-animated-gif/) | Render edilmiş kareleri saklar; düzenlenebilir davranışları veya tıklama‑tetiklenen etkileşimi içermez. Gerçek render edilmiş hareketi kontrol edin. |
+| [Video](/slides/tr/python-net/convert-powerpoint-to-video/) | Animasyon karelerini render edip video olarak kodlar. Destek, renderlayıcının [supported animations and effects](/slides/tr/python-net/convert-powerpoint-to-video/#supported-animations-and-effects) ile sınırlıdır; komutlar ve etkileşimli olaylar düzenlenebilir bir zaman çizelgesi haline gelmez. |
 
 ## **SSS**
 
-**Neden efektimde herhangi bir şey eklemeden önce davranışlar var?**
+**Efektime davranış eklemeden önce neden davranışlar var?**
 
-Önceden tanımlı bir efekt oluşturmak, altında yatan işlemleri yaratabilir. Ön ayarı genişletmek mi yoksa davranışlarını değiştirmek mi istediğinize karar vermeden önce bunları inceleyin.
+Önceden tanımlı bir efekt oluşturmak, onun altında yatan işlemleri de oluşturabilir. Genişletme mi yoksa davranışları değiştirme mi yapacağınıza karar vermeden önce bu işlemleri inceleyin.
 
-**Bir davranışı başa taşımak onu önce oynatır mı?**
+**Bir davranışı başa taşıdığımda önce mi oynatılır?**
 
-Zorunlu değildir. Koleksiyon sırası, zamanlamanın yerini tutmaz. Gecikmeleri, süreleri ve aynı özellik üzerindeki işlemlerin etkileşimlerini kontrol edin.
+Zorunlu değildir. Koleksiyon sırası zamanlama yerini tutmaz. Gecikmeleri, süreleri ve aynı özelliğe yönelik işlemlerin etkileşimlerini kontrol edin.
 
-**Neden bir bitiş komutunun noktaları yok?**
+**Bir end komutunun noktası neden yok?**
 
-Yolun sonunu işaret eder ve koordinatlara gerek duymaz. Dosyadan okunan bir yolu incelerken `None` nokta dizisi olup olmadığını kontrol edin.
+Yolun sonunu işaret eder ve koordinata ihtiyaç duymaz. Dosyadan bir yol okurken `None` nokta dizisini kontrol edin.
 
-**Başarılı bir dönüş dolaşımı oynatımı doğrulamak için yeterli mi?**
+**Başarılı bir tur dönüşü oynatımı onaylamak için yeterli mi?**
 
-Hayır. Yeniden açmak, kontrol ettiğiniz özelliklerin korunmasını teyit eder. Görsel davranışı onaylamak için slayt gösterisi oynatıcıyı veya animasyonlu dışa aktarmayı ayrı ayrı test edin.
+Hayır. Yeniden açma, kontrol ettiğiniz özelliklerin korunmasını gösterir. Görsel davranışı onaylamak için slayt gösterisi oynatıcısını veya animasyon‑dışa aktarımını ayrı ayrı test edin.

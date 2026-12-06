@@ -1,46 +1,46 @@
 ---
-title: Gestionar series de datos de gráficos en presentaciones en .NET
+title: Administrar series de datos de gráficos en presentaciones en .NET
 linktitle: Series de datos
 type: docs
 url: /es/net/chart-series/
 keywords:
-- series de gráficos
+- series de gráfico
 - superposición de series
 - color de series
 - color de categoría
 - nombre de serie
 - punto de datos
-- espacio entre series
+- intervalo de serie
 - PowerPoint
 - presentación
 - .NET
 - C#
 - Aspose.Slides
-description: "Aprenda cómo gestionar series de gráficos, puntos de datos, celdas de libro de trabajo, formato, superposición, ancho del espacio y valores negativos en presentaciones con C#."
+description: "Aprenda a gestionar series de gráficos, puntos de datos, celdas de libros de trabajo, formato, superposición, ancho de intervalo y valores negativos en presentaciones con C#."
 ---
 ## **Visión general**
 
-Un gráfico puede almacenar sus valores trazados en celdas del libro de trabajo o directamente como literales numéricos. Un [IChartSeries](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/) representa un conjunto de valores relacionados, y cada [IChartDataPoint](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/) representa un punto en esa serie. Los objetos [IChartCategory](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartcategory/) proporcionan las etiquetas o valores de agrupación compartidos por las series. En los gráficos creados con datos predeterminados, los nombres de serie, las categorías y los valores de los puntos usan objetos [IChartDataCell](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatacell/) del libro de trabajo del gráfico.
+Un gráfico puede almacenar sus valores trazados en celdas del libro de trabajo o directamente como literales numéricos. Un [IChartSeries](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/) representa un conjunto de valores relacionados, y cada [IChartDataPoint](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/) representa un punto en esa serie. Los objetos [IChartCategory](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartcategory/) proporcionan las etiquetas o valores de agrupación compartidos por las series. En los gráficos creados con datos predeterminados, los nombres de series, las categorías y los valores de los puntos utilizan objetos [IChartDataCell](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatacell/) del libro de trabajo del gráfico.
 
-Para un gráfico de categoría típico, el libro de trabajo predeterminado usa la fila 0 para los nombres de serie, la columna 0 para los nombres de categoría y el resto de celdas para los valores de serie. Los índices de hoja, fila y columna que se pasan a [IChartDataWorkbook.GetCell](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdataworkbook/getcell/) son cero‑basados. Este diseño es útil cuando crea un gráfico con datos predeterminados, pero no asuma que todos los gráficos existentes lo utilizan. Para una presentación cargada, inspeccione las celdas referenciadas por las series, categorías y puntos de datos antes de modificar los valores del libro de trabajo.
+Para un gráfico de categorías típico, el libro de trabajo predeterminado usa la fila 0 para los nombres de series, la columna 0 para los nombres de categoría y el resto de celdas para los valores de las series. Los índices de hoja, fila y columna que se pasan a [IChartDataWorkbook.GetCell](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdataworkbook/getcell/) son base cero. Este diseño es útil cuando se crea un gráfico con datos predeterminados, pero no se debe asumir que cada gráfico existente lo utiliza. Para una presentación cargada, inspeccione las celdas a las que hacen referencia las series, categorías y puntos de datos antes de cambiar los valores del libro de trabajo.
 
-Los ajustes del gráfico tienen tres alcances diferentes:
+La configuración del gráfico tiene tres ámbitos diferentes:
 
-- Configuraciones a nivel de serie, como [IChartSeries.Format](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/format/), proporcionan la apariencia predeterminada para todos los puntos de una serie.
-- Configuraciones de punto de datos, como [IChartDataPoint.Format](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/format/), sobrescriben la apariencia de la serie para un punto.
-- Las configuraciones de grupo se aplican a series compatibles que pertenecen al mismo [IChartSeriesGroup](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/). Acceda al grupo a través de [IChartSeries.ParentSeriesGroup](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/parentseriesgroup/) cuando necesite establecer opciones como la superposición o el ancho del espacio.
+- Configuraciones a nivel de serie, como [IChartSeries.Format](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/format/), que proporcionan la apariencia predeterminada para todos los puntos de una serie.
+- Configuraciones de punto de datos, como [IChartDataPoint.Format](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/format/), que sobrescriben la apariencia de la serie para un punto.
+- Configuraciones de grupo que se aplican a series compatibles que pertenecen al mismo [IChartSeriesGroup](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/). Acceda al grupo mediante [IChartSeries.ParentSeriesGroup](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/parentseriesgroup/) cuando necesite establecer opciones como superposición o ancho de intervalo.
 
-Cuando no se establece un relleno explícito de punto o de serie, el estilo y el tema del gráfico determinan la apariencia automática. Cuando están presentes tanto el formato de serie como el de punto, el formato del punto tiene precedencia para ese punto.
+Cuando no se establece un relleno explícito para el punto o la serie, el estilo y el tema del gráfico determinan la apariencia automática. Cuando existen tanto formatos de serie como de punto, el formato del punto tiene prioridad para ese punto.
 
 ![chart-series-powerpoint](chart-series-powerpoint.png)
 
-Para un gráfico de cilindro agrupado, vea cómo [cambiando el tipo de serie 3D o la forma de la barra](/slides/es/net/3d-chart/#change-the-3d-series-type-and-bar-shape) afecta a la primera serie.
+Para un gráfico de cilindros agrupados, vea cómo [changing the 3D series type or bar shape](/slides/es/net/3d-chart/#change-the-3d-series-type-and-bar-shape) afecta a la primera serie.
 
-## **Establecer valores de serie usando literales numéricos**
+## **Establecer valores de la serie usando literales numéricos**
 
-Utilice literales numéricos cuando los valores de la serie provengan de datos o cálculos de la aplicación y no necesiten referencias a celdas de la hoja. Establezca [DataSourceTypeForValues](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/datasourcetypeforvalues/) a [DataSourceType.DoubleLiterals](https://reference.aspose.com/slides/net/aspose.slides.charts/datasourcetype/) antes de asignar el [Value](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/value/) de cada punto mediante [AsLiteralDouble](https://reference.aspose.com/slides/net/aspose.slides.charts/idoublechartvalue/asliteraldouble/).
+Utilice literales numéricos cuando los valores de la serie provengan de datos de la aplicación o de cálculos y no necesiten referencias a celdas de la hoja de cálculo. Establezca [DataSourceTypeForValues](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/datasourcetypeforvalues/) a [DataSourceType.DoubleLiterals](https://reference.aspose.com/slides/net/aspose.slides.charts/datasourcetype/) antes de asignar el [Value](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/value/) de cada punto mediante [AsLiteralDouble](https://reference.aspose.com/slides/net/aspose.slides.charts/idoublechartvalue/asliteraldouble/).
 
-La configuración de la colección controla el tipo de origen de todos los valores de punto en esa serie. El [Value.DataSourceType](https://reference.aspose.com/slides/net/aspose.slides.charts/ibasechartvalue/datasourcetype/) de cada punto informa el tipo seleccionado; cámbielo mediante la configuración de la colección. Con `Worksheet`, use [AsCell](https://reference.aspose.com/slides/net/aspose.slides.charts/isinglecellchartvalue/ascell/) para acceder a la celda referenciada. Con `DoubleLiterals`, use `AsLiteralDouble` para leer o escribir el número directamente.
+La configuración de la colección controla el tipo de origen de todos los valores de punto en esa serie. El [Value.DataSourceType](https://reference.aspose.com/slides/net/aspose.slides.charts/ibasechartvalue/datasourcetype/) de cada punto indica el tipo seleccionado; cámbielo a través de la configuración de la colección. Con `Worksheet`, use [AsCell](https://reference.aspose.com/slides/net/aspose.slides.charts/isinglecellchartvalue/ascell/) para acceder a la celda referenciada. Con `DoubleLiterals`, use `AsLiteralDouble` para leer o escribir el número directamente.
 
 El siguiente ejemplo crea un gráfico de columnas con series y categorías predeterminadas, y luego asigna valores calculados de 10, 20, etc., a los puntos existentes de su primera serie. Guarda la presentación, la vuelve a abrir y muestra los valores almacenados.
 
@@ -74,13 +74,13 @@ foreach (var point in reopenedSeries.DataPoints)
 }
 ```
 
-El origen del tipo de valor del punto es independiente de [IChartData.DataSourceType](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdata/datasourcetype/), que identifica la configuración interna o externa del libro de trabajo del gráfico. Usar literales numéricos no elimina, por sí mismo, el libro de trabajo incrustado. En este ejemplo, el libro de trabajo sigue disponible para las etiquetas de categoría, los nombres de serie y las demás series. Consulte [Chart Workbook](/slides/es/net/chart-workbook/) para la gestión del libro de trabajo.
+El tipo de origen del valor del punto es independiente de [IChartData.DataSourceType](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdata/datasourcetype/), que identifica la configuración interna o externa del libro de trabajo del gráfico. Utilizar literales numéricos no elimina, por sí mismo, el libro de trabajo incrustado. En este ejemplo, el libro de trabajo sigue disponible para etiquetas de categoría, nombres de series y las demás series. Consulte [Chart Workbook](/slides/es/net/chart-workbook/) para la gestión del libro de trabajo.
 
-Para gráficos de dispersión y burbuja, establezca [DataSourceTypeForXValues](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/datasourcetypeforxvalues/) y [DataSourceTypeForYValues](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/datasourcetypeforyvalues/) para elegir las fuentes de [XValue](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/xvalue/) y [YValue](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/yvalue/). Los gráficos de burbuja también usan [DataSourceTypeForBubbleSizes](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/datasourcetypeforbubblesizes/) para [BubbleSize](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/bubblesize/). Establezca cada fuente aplicable a `DoubleLiterals` antes de asignar números mediante la propiedad `AsLiteralDouble` de ese valor.
+Para gráficos de dispersión y burbuja, establezca [DataSourceTypeForXValues](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/datasourcetypeforxvalues/) y [DataSourceTypeForYValues](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/datasourcetypeforyvalues/) para elegir los orígenes de [XValue](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/xvalue/) y [YValue](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/yvalue/). Los gráficos de burbuja también usan [DataSourceTypeForBubbleSizes](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/datasourcetypeforbubblesizes/) para [BubbleSize](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/bubblesize/). Establezca cada origen aplicable a `DoubleLiterals` antes de asignar números a través de la propiedad `AsLiteralDouble` de ese valor.
 
-## **Establecer la superposición de la serie del gráfico**
+## **Establecer la superposición de series del gráfico**
 
-[IChartSeries.Overlap](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/overlap/) indica cuánto se superponen las barras o columnas en un gráfico 2D, de ‑100 hasta 100 por ciento. Es una proyección de solo‑lectura del ajuste en el grupo de series padre. Establezca [IChartSeriesGroup.Overlap](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/overlap/) para actualizar todas las series compatibles en ese grupo. Esta opción se aplica a tipos de gráfico que muestran barras o columnas agrupadas; no afecta a grupos de series no relacionados en un gráfico combinado.
+[IChartSeries.Overlap](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/overlap/) indica cuánto se superponen las barras o columnas en un gráfico 2D, de -100 a 100 por ciento. Es una proyección de solo lectura de la configuración en el grupo de series principal. Establezca [IChartSeriesGroup.Overlap](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/overlap/) para actualizar todas las series compatibles en ese grupo. Esta opción se aplica a los tipos de gráfico que muestran barras o columnas agrupadas; no afecta a los grupos de series no relacionados en un gráfico combinado.
 
 El siguiente ejemplo establece la superposición para el grupo que contiene la primera serie:
 
@@ -96,7 +96,7 @@ const sbyte overlapPercent = 30;
 using var presentation = new Presentation();
 var slide = presentation.Slides[firstSlideIndex];
 
-// El nuevo gráfico contiene series de muestra, categorías y valores.
+// El nuevo gráfico contiene series, categorías y valores de muestra.
 var chart = slide.Shapes.AddChart(ChartType.ClusteredColumn, 20, 20, 500, 200);
 
 var series = chart.ChartData.Series[firstSeriesIndex];
@@ -105,15 +105,15 @@ series.ParentSeriesGroup.Overlap = overlapPercent;
 presentation.Save("series_overlap.pptx", SaveFormat.Pptx);
 ```
 
-Resultado:
+El resultado:
 
-![La superposición de la serie](series_overlap.png)
+![The series overlap](series_overlap.png)
 
 ## **Cambiar el color de relleno de la serie**
 
-Utilice [IChartSeries.Format](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/format/) para establecer el relleno predeterminado de una serie completa. Si un punto ya tiene un relleno explícito, su ajuste [IChartDataPoint.Format](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/format/) sobrescribe el relleno de serie para ese punto.
+Utilice [IChartSeries.Format](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/format/) para establecer el relleno predeterminado de toda una serie. Si un punto ya tiene un relleno explícito, su configuración [IChartDataPoint.Format](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/format/) sobrescribe el relleno de la serie para ese punto.
 
-El siguiente ejemplo aplica un relleno azul sólido a la primera serie:
+El siguiente ejemplo aplica un relleno sólido azul a la primera serie:
 
 ```cs
 using System.Drawing;
@@ -136,13 +136,13 @@ series.Format.Fill.SolidFillColor.Color = Color.Blue;
 presentation.Save("series_color.pptx", SaveFormat.Pptx);
 ```
 
-Resultado:
+El resultado:
 
-![El color de la serie](series_color.png)
+![The color of the series](series_color.png)
 
 ## **Cambiar el nombre de la serie**
 
-El nombre de una serie se almacena en el libro de datos del gráfico y normalmente se muestra en la leyenda. En el libro de trabajo predeterminado creado para un gráfico de columnas agrupadas, la celda B1 está en la fila 0, columna 1 y contiene el nombre de la primera serie. Las constantes nombradas del siguiente ejemplo hacen explícita esa estructura:
+El nombre de una serie se almacena en el libro de datos del gráfico y normalmente se muestra en la leyenda. En el libro de trabajo predeterminado creado para un gráfico de columnas agrupadas, la celda B1 está en la fila 0, columna 1 y contiene el nombre de la primera serie. Las constantes nombradas en el siguiente ejemplo hacen explícita esa estructura:
 
 ```cs
 using Aspose.Slides;
@@ -166,7 +166,7 @@ seriesNameCell.Value = "Revenue";
 presentation.Save("series_name.pptx", SaveFormat.Pptx);
 ```
 
-También puede actualizar la celda ya referenciada por [IChartSeries.Name](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/name/). Este enfoque evita suponer una fila y columna particulares en un gráfico existente:
+También puede actualizar la celda ya referenciada por [IChartSeries.Name](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/name/). Este enfoque evita suponer una fila y columna específicas en un gráfico existente:
 
 ```cs
 using Aspose.Slides;
@@ -189,15 +189,15 @@ seriesNameCell.Value = "Revenue";
 presentation.Save("series_name.pptx", SaveFormat.Pptx);
 ```
 
-Resultado:
+El resultado:
 
-![El nombre de la serie](series_name.png)
+![The series name](series_name.png)
 
 ### **Crear una serie con un nombre a partir de varias celdas**
 
-Un nombre de serie compuesto es útil cuando el nombre de un producto y el período del informe se almacenan en celdas distintas del libro. Por ejemplo, puede combinar `Product A` en B1 y `2026` en C1 en un único nombre de serie manteniendo ambas partes enlazadas a sus celdas origen.
+Un nombre de serie compuesto es útil cuando el nombre del producto y el período de informe se almacenan en celdas de libro de trabajo diferentes. Por ejemplo, puede combinar `Product A` en B1 y `2026` en C1 en un único nombre de serie manteniendo ambas partes vinculadas a sus celdas de origen.
 
-Utilice [IChartDataWorkbook.GetCellCollection](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdataworkbook/getcellcollection/) para obtener el rango de nombre, y luego pase esa colección a [IChartSeriesCollection.Add](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriescollection/add/). El argumento `skipHiddenCells` controla si se incluyen celdas ocultas: `true` las excluye, `false` las incluye. Este ejemplo usa `false` para incluir todas las celdas del rango de nombre.
+Utilice [IChartDataWorkbook.GetCellCollection](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdataworkbook/getcellcollection/) para obtener el rango de nombres y, a continuación, pase esa colección a [IChartSeriesCollection.Add](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriescollection/add/). El argumento `skipHiddenCells` controla si se incluyen celdas ocultas: `true` las excluye, `false` las incluye. Este ejemplo utiliza `false` para incluir todas las celdas del rango de nombres.
 
 El siguiente ejemplo crea una presentación con una serie y dos puntos de datos. Las celdas B1:C1 suministran solo el nombre de la serie; A2:A3 suministran las etiquetas de categoría, y B2:B3 suministran los valores numéricos.
 
@@ -237,13 +237,40 @@ series.DataPoints.AddDataPointForBarSeries(southValue);
 presentation.Save("composite_series_name.pptx", SaveFormat.Pptx);
 ```
 
-El nombre de serie resultante es `Product A 2026`, con un espacio entre los dos valores de celda. La leyenda lo muestra como una única entrada para ambas columnas. La imagen a continuación se generó a partir de la presentación guardada:
+El nombre de serie resultante es `Product A 2026`, con un espacio entre los dos valores de celda. La leyenda muestra esto como una única entrada para ambas columnas. La imagen a continuación se generó a partir de la presentación guardada:
 
-![Gráfico de columnas con valores Norte y Sur y el nombre de serie compuesto Product A 2026 en la leyenda](composite_series_name.png)
+![Column chart with North and South values and the composite series name Product A 2026 in the legend](composite_series_name.png)
 
-## **Obtener el color de relleno automático de la serie**
+### **Obtener las celdas fuente de los nombres de serie**
 
-[IChartSeries.GetAutomaticSeriesColor](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/getautomaticseriescolor/) devuelve el color calculado a partir del índice de la serie y del estilo del gráfico. Es el color utilizado cuando el relleno de la serie no ha sido definido explícitamente. Llamar al método lee el color calculado; no asigna un nuevo relleno.
+Para saber de dónde proviene un nombre de serie, lea [IChartSeries.Name](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/name/) y compruebe su [DataSourceType](https://reference.aspose.com/slides/net/aspose.slides.charts/ibasechartvalue/datasourcetype/). Para `Worksheet`, [GetCellsAddressInWorkbook](https://reference.aspose.com/slides/net/aspose.slides.charts/istringchartvalue/getcellsaddressinworkbook/) devuelve la dirección de las celdas que suministran el nombre. Esta dirección excluye los valores numéricos de la serie y no representa todo el rango de datos del gráfico.
+
+Para otros tipos de origen, el método devuelve una cadena vacía. Una serie aún puede tener un nombre, como un literal de cadena, incluso cuando no hay una dirección de hoja disponible.
+
+El siguiente ejemplo asume que la primera forma en la primera diapositiva de `sample.pptx` es un gráfico. Algunos nombres de serie provienen de celdas de hoja de cálculo y uno es un literal de cadena. El ejemplo muestra cada nombre, su tipo de origen y su dirección de hoja cuando está disponible.
+
+```cs
+using System;
+using Aspose.Slides;
+using Aspose.Slides.Charts;
+
+using var presentation = new Presentation("sample.pptx");
+var chart = (IChart)presentation.Slides[0].Shapes[0];
+
+foreach (var series in chart.ChartData.Series)
+{
+    var name = series.Name;
+    var address = name.GetCellsAddressInWorkbook();
+
+    Console.WriteLine($"Series name: {name}");
+    Console.WriteLine($"Data source: {name.DataSourceType}");
+    Console.WriteLine(string.IsNullOrEmpty(address) ? "No worksheet address is available for this source type." : $"Worksheet address: {address}");
+}
+```
+
+## **Obtener el color automático de relleno de la serie**
+
+[IChartSeries.GetAutomaticSeriesColor](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/getautomaticseriescolor/) devuelve el color calculado a partir del índice de la serie y el estilo del gráfico. Este es el color utilizado cuando el relleno de la serie no se ha definido explícitamente. Llamar al método lee el color calculado; no asigna un nuevo relleno.
 
 El siguiente ejemplo muestra el color automático de cada serie predeterminada:
 
@@ -278,11 +305,11 @@ Series 2: ff9bbb59
 
 Los colores exactos dependen del estilo y el tema del gráfico.
 
-## **Establecer color de relleno invertido para una serie de gráfico**
+## **Establecer color de relleno invertido para una serie del gráfico**
 
-Para series de barras, columnas y burbujas, [IChartSeries.InvertIfNegative](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/invertifnegative/) puede mostrar valores negativos con un relleno diferente. Establezca el relleno de serie normal a sólido, habilite la inversión y asigne el color de valor negativo mediante [IChartSeries.InvertedSolidFillColor](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/invertedsolidfillcolor/). Los números negativos permanecen sin cambios en el libro de trabajo; solo cambia su color de visualización.
+Para series de barras, columnas y burbujas, [IChartSeries.InvertIfNegative](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/invertifnegative/) puede mostrar valores negativos con un relleno diferente. Establezca el relleno regular de la serie a sólido, habilite la inversión y asigne el color del valor negativo mediante [IChartSeries.InvertedSolidFillColor](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/invertedsolidfillcolor/). Los números negativos permanecen sin cambios en el libro de trabajo; solo cambia su color de visualización.
 
-El siguiente ejemplo sustituye los datos predeterminados del gráfico por una serie. La fila 0 de la hoja contiene el nombre de la serie, la columna 0 contiene los nombres de categoría y la columna 1 contiene los valores:
+El siguiente ejemplo sustituye los datos del gráfico por una serie. La fila 0 de la hoja contiene el nombre de la serie, la columna 0 contiene los nombres de categoría y la columna 1 contiene los valores:
 
 ```cs
 using System.Drawing;
@@ -335,11 +362,11 @@ series.InvertedSolidFillColor.Color = Color.Red;
 presentation.Save("inverted_solid_fill_color.pptx", SaveFormat.Pptx);
 ```
 
-Resultado:
+El resultado:
 
-![El color de relleno sólido invertido](inverted_solid_fill_color.png)
+![The inverted solid fill color](inverted_solid_fill_color.png)
 
-Puede habilitar la inversión para un solo punto mediante [IChartDataPoint.InvertIfNegative](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/invertifnegative/). En el siguiente ejemplo, la inversión está desactivada para la serie y activada solo para el punto seleccionado. Al punto también se le asigna un valor negativo para que el efecto sea visible:
+Puede habilitar la inversión para un punto mediante [IChartDataPoint.InvertIfNegative](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/invertifnegative/). En el siguiente ejemplo, la inversión está desactivada para la serie y activada solo para el punto seleccionado. Además, el punto recibe un valor negativo para que el efecto sea visible:
 
 ```cs
 using System.Drawing;
@@ -371,9 +398,9 @@ dataPoint.InvertIfNegative = true;
 presentation.Save("data_point_invert_color_if_negative.pptx", SaveFormat.Pptx);
 ```
 
-## **Borrar un valor de punto de datos específico**
+## **Borrar el valor de un punto de datos específico**
 
-Para dejar vacío un punto sin eliminar los demás, establezca su celda de respaldo en el libro de trabajo a `null`. En un gráfico de columnas, el valor trazado está disponible mediante [IChartDataPoint.YValue](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/yvalue/). El punto de datos permanece en la misma posición de categoría, pero el gráfico trata su valor como en blanco según la configuración de valores en blanco del gráfico.
+Para dejar vacío un punto sin eliminar los demás, establezca su celda de libro de trabajo subyacente a `null`. En un gráfico de columnas, el valor trazado está disponible a través de [IChartDataPoint.YValue](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/yvalue/). El punto de datos permanece en la misma posición de categoría, pero el gráfico trata su valor como vacío según la configuración de valores vacíos del gráfico.
 
 El siguiente ejemplo borra solo el segundo punto de la primera serie:
 
@@ -398,17 +425,17 @@ dataPoint.YValue.AsCell.Value = null;
 presentation.Save("clear_data_point_value.pptx", SaveFormat.Pptx);
 ```
 
-Los gráficos de dispersión usan celdas X y Y separadas, y los gráficos de burbujas también usan una celda de tamaño. Borre solo la celda que representa el valor que desea eliminar. No llame a [IChartDataPointCollection.Clear](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/clear/) cuando quiera conservar los demás puntos, porque ese método elimina todos los puntos de datos de la colección.
+Los gráficos de dispersión usan celdas X y Y separadas, y los gráficos de burbuja también usan una celda de tamaño. Borre solo la celda que representa el valor que desea eliminar. No llame a [IChartDataPointCollection.Clear](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/clear/) cuando desee conservar los demás puntos, ya que ese método elimina todos los puntos de datos de la colección.
 
 ## **Controlar la visualización de celdas vacías**
 
-Las celdas ocultas que contienen valores son un caso distinto de las celdas vacías. Para incluir o excluir datos de filas y columnas ocultas de la hoja, consulte [Include Data from Hidden Rows and Columns](/slides/es/net/chart-workbook/#include-data-from-hidden-rows-and-columns).
+Las celdas ocultas que contienen valores son un caso distinto de las celdas vacías. Para incluir o excluir datos de filas y columnas de hoja ocultas, consulte [Include Data from Hidden Rows and Columns](/slides/es/net/chart-workbook/#include-data-from-hidden-rows-and-columns).
 
-Una celda vacía del libro de trabajo representa datos ausentes; una celda que contiene `0` representa un valor numérico conocido. Establezca [IChartDataCell.Value](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatacell/value/) a `null` para dejar una celda vacía. Un cero numérico sigue siendo cero sin importar la configuración de celdas en blanco.
+Una celda de libro de trabajo vacía representa datos ausentes; una celda que contiene `0` representa un valor numérico conocido. Establezca [IChartDataCell.Value](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatacell/value/) a `null` para dejar una celda vacía. Un cero numérico sigue siendo cero sin importar la configuración de celdas vacías.
 
-Utilice [IChart.DisplayBlanksAs](https://reference.aspose.com/slides/net/aspose.slides.charts/ichart/displayblanksas/) para elegir cómo el gráfico muestra las celdas vacías. Esta configuración se aplica a todo el gráfico. Cambia la forma en que se trazan los vacíos, sin rellenar la celda del libro de trabajo vacía con cero o con un valor interpolado.
+Utilice [IChart.DisplayBlanksAs](https://reference.aspose.com/slides/net/aspose.slides.charts/ichart/displayblanksas/) para elegir cómo el gráfico muestra celdas vacías. Esta configuración se aplica a todo el gráfico. Cambia la forma en que se trazan los vacíos, sin rellenar la celda vacía del libro de trabajo con cero o un valor interpolado.
 
-El siguiente ejemplo autónomo crea un gráfico de líneas con una serie, borra el valor del Día 3 y guarda el mismo gráfico con cada modo. No se necesita archivo de entrada. El [IChartDataWorkbook](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdataworkbook/) usa la hoja 0, la columna 0 para etiquetas de categoría y la columna 1 para valores; la fila 0 contiene el nombre de la serie. Los datos finales son `10, 20, empty, 30, 40`.
+El siguiente ejemplo autónomo crea un gráfico de líneas con una serie, borra el valor del Día 3 y guarda el mismo gráfico con cada modo. No se requiere archivo de entrada. El [IChartDataWorkbook](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdataworkbook/) usa la hoja 0, la columna 0 para etiquetas de categoría y la columna 1 para valores; la fila 0 contiene el nombre de la serie. Los datos finales son `10, 20, vacío, 30, 40`.
 
 ```cs
 using Aspose.Slides;
@@ -437,7 +464,7 @@ for (var i = 0; i < values.Length; i++)
     series.DataPoints.AddDataPointForLineSeries(valueCell);
 }
 
-// Dejar el Día 3 realmente vacío, manteniendo su categoría y punto de datos.
+// Leave Day 3 genuinely empty, while retaining its category and data point.
 workbook.GetCell(0, 3, 1).Value = null;
 
 var modes = new[] { DisplayBlanksAsType.Gap, DisplayBlanksAsType.Zero, DisplayBlanksAsType.Span };
@@ -448,19 +475,19 @@ foreach (var mode in modes)
 }
 ```
 
-Cada archivo de salida almacena el modo asignado antes de guardar: `empty_cells_Gap.pptx`, `empty_cells_Zero.pptx` y `empty_cells_Span.pptx`. Para guardar solo una versión, asigne el modo deseado y guarde la presentación una única vez en lugar de iterar sobre los modos.
+Cada archivo de salida almacena el modo asignado antes de guardar: `empty_cells_Gap.pptx`, `empty_cells_Zero.pptx` y `empty_cells_Span.pptx`. Para guardar solo una versión, asigne el modo deseado y guarde la presentación una sola vez en lugar de iterar sobre los modos.
 
 La comparación a continuación muestra los mismos datos en los tres archivos. El Día 3 está vacío en el libro de trabajo en todos los casos:
 
-![Gráficos de líneas con datos idénticos: Gap interrumpe la línea en el Día 3, Zero reduce la línea a cero y Span conecta el Día 2 con el Día 4.](display_blanks_as.png)
+![Line charts with identical data: Gap breaks the line at Day 3, Zero drops the line to zero, and Span connects Day 2 to Day 4.](display_blanks_as.png)
 
-El efecto visible depende del tipo de gráfico. Un gráfico de líneas facilita la comparación de los tres modos. Los gráficos de barras y columnas no tienen línea que conectar a través de una categoría ausente, por lo que `Span` no puede producir el segmento de conexión mostrado arriba; una columna ausente y una columna de altura cero también pueden parecer iguales. De forma similar, un gráfico de dispersión solo con marcadores no tiene línea de conexión. No espere tres resultados distintos para cada tipo de gráfico; compruebe la salida para el tipo que utilice.
+El efecto visible depende del tipo de gráfico. Un gráfico de líneas permite comparar fácilmente los tres modos. Los gráficos de barras y columnas no tienen línea que conectar a través de una categoría ausente, por lo que `Span` no puede producir el segmento de conexión mostrado arriba; una columna ausente y una columna de altura cero también pueden parecer similares. De forma similar, un gráfico de dispersión solo con marcadores no tiene línea de conexión. No espere tres resultados distintos para cada tipo de gráfico; verifique la salida para el tipo que use.
 
-## **Establecer el ancho del espacio entre series**
+## **Establecer el ancho de intervalo de la serie**
 
-El ancho del espacio es la distancia entre clústeres de barras o columnas adyacentes, expresada como porcentaje del ancho de la barra o columna. Al igual que la superposición, pertenece al grupo de series padre en lugar de a una serie individual. Establezca [IChartSeriesGroup.GapWidth](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/gapwidth/) una vez para el grupo. Un valor mayor crea más espacio entre clústeres; un valor menor los hace más densos.
+El ancho de intervalo es el espacio entre grupos de barras o columnas adyacentes, expresado como porcentaje del ancho de la barra o columna. Al igual que la superposición, pertenece al grupo de series principal y no a una sola serie. Establezca [IChartSeriesGroup.GapWidth](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/gapwidth/) una vez para el grupo. Un valor mayor crea más espacio entre los grupos; un valor menor los hace más densos.
 
-El siguiente ejemplo cambia el ancho del espacio y guarda solo la presentación final:
+El siguiente ejemplo cambia el ancho de intervalo y guarda solo la presentación final:
 
 ```cs
 using Aspose.Slides;
@@ -482,17 +509,17 @@ series.ParentSeriesGroup.GapWidth = gapWidthPercent;
 presentation.Save("gap_width_30.pptx", SaveFormat.Pptx);
 ```
 
-Resultado:
+El resultado:
 
-![El ancho del espacio](gap_width.png)
+![The gap width](gap_width.png)
 
 ## **Mostrar u ocultar líneas de serie**
 
-Las líneas de serie conectan visualmente partes relacionadas de un gráfico. Utilice [IChartSeriesGroup.HasSeriesLines](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/hasserieslines/) para mostrarlas u ocultarlas en gráficos de barras apiladas y de tipo OfPie compatibles. En gráficos de barras y columnas apiladas bidimensionales, conectan los límites de pila correspondientes entre categorías. En gráficos Pie of Pie y Bar of Pie, conectan el trazado principal con el trazado secundario. Esta configuración no es un conector de uso general para otros tipos de gráfico.
+Las líneas de serie conectan visualmente partes relacionadas de un gráfico. Utilice [IChartSeriesGroup.HasSeriesLines](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/hasserieslines/) para mostrarlas u ocultarlas en los gráficos de barras apiladas y de tipo OfPie compatibles. En los gráficos de barras y columnas apiladas bidimensionales, conectan los límites de apilamiento correspondientes entre categorías. En los gráficos Pie of Pie y Bar of Pie, conectan la trama principal con la trama secundaria. Esta configuración no es un conector de uso general para otros tipos de gráfico.
 
-Acceda al grupo a través de [IChartSeries.ParentSeriesGroup](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/parentseriesgroup/). El ajuste se aplica a todas las series del grupo. [IChartSeries.HasSeriesLines](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/hasserieslines/) es de solo lectura y refleja la configuración del grupo padre; cambie la propiedad del grupo para actualizarla.
+Acceda al grupo mediante [IChartSeries.ParentSeriesGroup](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/parentseriesgroup/). La configuración se aplica a todas las series del grupo. [IChartSeries.HasSeriesLines](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/hasserieslines/) es de solo lectura y refleja la configuración del grupo principal; cambie la propiedad del grupo para actualizarla.
 
-El siguiente ejemplo crea un gráfico [PieOfPie](https://reference.aspose.com/slides/net/aspose.slides.charts/charttype/) con datos predeterminados. Guarda el mismo gráfico con las líneas de serie habilitadas y luego deshabilitadas, produciendo dos presentaciones para comparar.
+El siguiente ejemplo crea un gráfico [PieOfPie](https://reference.aspose.com/slides/net/aspose.slides.charts/charttype/) con datos predeterminados. Guarda el mismo gráfico con líneas de serie activadas y luego desactivadas, produciendo dos presentaciones para comparar.
 
 ```cs
 using Aspose.Slides;
@@ -513,51 +540,51 @@ seriesGroup.HasSeriesLines = false;
 presentation.Save("series_lines_disabled.pptx", SaveFormat.Pptx);
 ```
 
-| Líneas de serie habilitadas | Líneas de serie deshabilitadas |
+| Líneas de serie activadas | Líneas de serie desactivadas |
 | --- | --- |
-| ![Gráfico Pie of Pie con líneas de serie habilitadas](series_lines_enabled.png) | ![Gráfico Pie of Pie con líneas de serie deshabilitadas](series_lines_disabled.png) |
+| ![Pie of Pie chart with series lines enabled](series_lines_enabled.png) | ![Pie of Pie chart with series lines disabled](series_lines_disabled.png) |
 | Las dos líneas conectan el pastel principal con el pastel secundario. | Ambos pasteles siguen visibles, pero las líneas de conexión están ocultas. |
 
-Las líneas de serie difieren de las líneas de conducción de etiquetas de datos, que conectan las etiquetas con sus puntos de datos; de las líneas de cuadrícula, que marcan intervalos a lo largo de los ejes del gráfico; y de las líneas en un gráfico de líneas, que representan valores de datos. Esta configuración no controla esos elementos.
+Las líneas de serie difieren de las líneas guía de etiquetas de datos, que conectan las etiquetas con sus puntos de datos; de las líneas de cuadrícula, que marcan intervalos a lo largo de los ejes; y de las líneas en un gráfico de líneas, que representan valores de datos. Esta configuración no controla esos elementos.
 
 ## **Preguntas frecuentes**
 
 **¿Qué tipos de gráfico admiten series de datos?**
 
-Todos los tipos de gráfico representados por la enumeración [ChartType](https://reference.aspose.com/slides/net/aspose.slides.charts/charttype/) utilizan datos de gráfico, pero sus series no siempre tienen la misma estructura de valores ni los mismos ajustes. Por ejemplo, los gráficos de categorías usan categorías y valores, los gráficos de dispersión usan valores X e Y, y los gráficos de burbujas añaden tamaños de burbuja. Use el método de creación de punto de datos que coincida con el tipo de serie. Opciones como superposición y ancho del espacio solo se aplican a grupos de barras o columnas compatibles.
+Todos los tipos de gráfico representados por la enumeración [ChartType](https://reference.aspose.com/slides/net/aspose.slides.charts/charttype/) utilizan datos de gráfico, pero sus series no comparten siempre la misma estructura de valores ni las mismas configuraciones. Por ejemplo, los gráficos de categorías usan categorías y valores, los de dispersión usan valores X e Y, y los de burbuja añaden tamaños de burbuja. Use el método de creación de puntos de datos que coincida con el tipo de serie. Opciones como superposición y ancho de intervalo se aplican solo a grupos de barras o columnas compatibles.
 
 **¿Qué es un grupo de series de gráfico?**
 
-Un [IChartSeriesGroup](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/) contiene series compatibles que comparten ajustes de trazado a nivel de grupo. Un gráfico combinado puede contener más de un grupo, por lo que cambiar el grupo alcanzado a través de una serie no necesariamente cambia todas las series del gráfico.
+Un [IChartSeriesGroup](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/) contiene series compatibles que comparten configuraciones de trazado a nivel de grupo. Un gráfico combinado puede contener más de un grupo, de modo que cambiar el grupo alcanzado a través de una serie no altera necesariamente todas las series del gráfico.
 
 **¿Un gráfico recién creado contiene datos predeterminados?**
 
-Sí. Por defecto, [IShapeCollection.AddChart](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addchart/) crea series, categorías y valores de muestra. Puede editar esas celdas o borrar tanto las colecciones de series como de categorías antes de añadir un conjunto de datos totalmente personalizado. Una sobrecarga también puede crear un gráfico sin datos predeterminados.
+Sí. De forma predeterminada, [IShapeCollection.AddChart](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addchart/) crea series, categorías y valores de muestra. Puede editar esas celdas o borrar tanto las colecciones de series como las de categorías antes de añadir un conjunto de datos totalmente personalizado. También existe una sobrecarga que puede crear un gráfico sin datos predeterminados.
 
-**¿Cómo están conectados los objetos del gráfico a las celdas del libro de trabajo?**
+**¿Cómo se conectan los objetos del gráfico a las celdas del libro de trabajo?**
 
-Los nombres de series, las etiquetas de categoría y los valores de los puntos de datos hacen referencia a celdas en un [IChartDataWorkbook](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdataworkbook/). Cambiar una celda referenciada actualiza el elemento correspondiente del gráfico. Cuando construye datos personalizados, mantenga alineadas las filas de categorías y las filas de valores de serie para que cada punto se trace bajo la categoría prevista.
+Los nombres de series, las etiquetas de categoría y los valores de los puntos de datos hacen referencia a celdas en un [IChartDataWorkbook](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdataworkbook/). Cambiar una celda referenciada actualiza el elemento correspondiente del gráfico. Cuando construye datos personalizados, mantenga alineadas las filas de categorías y las filas de valores de series para que cada punto se trace bajo la categoría prevista.
 
-**¿Cómo borro un punto en lugar de toda la serie?**
+**¿Cómo borró un punto en lugar de toda la serie?**
 
-Establezca la celda de valor pertinente a `null` para conservar la posición de categoría del punto como un punto vacío. Use [IChartDataPointCollection.Clear](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/clear/) solo cuando pretenda eliminar todos los puntos de esa serie. Si también elimina categorías, actualice cada serie para que sus valores permanezcan alineados con la colección de categorías.
+Establezca la celda de valor correspondiente a `null` para mantener la posición de categoría del punto como un punto vacío. Use [IChartDataPointCollection.Clear](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/clear/) solo cuando pretenda eliminar todos los puntos de esa serie. Si también elimina categorías, actualice cada serie para que sus valores permanezcan alineados con la colección de categorías.
 
-**¿Cómo se muestran los puntos vacíos?**
+**¿Cómo se visualizan los puntos vacíos?**
 
-El resultado depende del tipo de gráfico y de [IChart.DisplayBlanksAs](https://reference.aspose.com/slides/net/aspose.slides.charts/ichart/displayblanksas/). Los gráficos compatibles pueden mostrar los vacíos como huecos, como valores cero o conectando los puntos vecinos. Elija la configuración que corresponda al significado de los datos ausentes en su presentación. Consulte [Controlar la visualización de celdas vacías](#controlar-la-visualización-de-celdas-vacías) para un ejemplo completo y una comparación visual.
+El resultado depende del tipo de gráfico y de [IChart.DisplayBlanksAs](https://reference.aspose.com/slides/net/aspose.slides.charts/ichart/displayblanksas/). Los gráficos compatibles pueden mostrar los vacíos como espacios, como valores cero o conectando los puntos vecinos. Elija la configuración que corresponda al significado de los datos ausentes en su presentación. Consulte [Controlar la visualización de celdas vacías](#controlar-la-visualización-de-celdas-vacías) para un ejemplo completo y una comparación visual.
 
 **¿Cómo se formatean los valores negativos?**
 
 Para series de barras, columnas y burbujas compatibles, habilite [IChartSeries.InvertIfNegative](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/invertifnegative/) y establezca [IChartSeries.InvertedSolidFillColor](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/invertedsolidfillcolor/). Puede sobrescribir el comportamiento para un punto individual con [IChartDataPoint.InvertIfNegative](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/invertifnegative/). Estas propiedades afectan al formato, no a los valores numéricos almacenados.
 
-**¿Qué formato gana cuando tanto una serie como un punto están formateados?**
+**¿Qué formato prevalece cuando se formatea tanto la serie como el punto?**
 
-El formato explícito del punto de datos tiene precedencia para ese punto. Los demás puntos continúan usando el formato explícito de la serie o, cuando no está definido, el estilo y tema automático del gráfico. Las propiedades de grupo como superposición y ancho del espacio controlan la disposición y no sobrescriben el formato a nivel de punto.
+El formato explícito del punto de datos tiene prioridad para ese punto. Los demás puntos continúan usando el formato explícito de la serie o, cuando no está definido, el estilo y tema automáticos del gráfico. Las propiedades del grupo como superposición y ancho de intervalo controlan la disposición y no son sobrescrituras de formato a nivel de punto.
 
-**¿Existe un límite al número de series que puede contener un gráfico?**
+**¿Existe un límite en la cantidad de series que puede contener un gráfico?**
 
-Aspose.Slides no impone un límite fijo de series independiente. En la práctica, las restricciones del archivo de presentación, la memoria disponible, el tiempo de renderizado y la legibilidad del gráfico determinan un límite útil.
+Aspose.Slides no impone un límite fijo separado para la cantidad de series. En la práctica, las restricciones del archivo de presentación, la memoria disponible, el tiempo de renderizado y la legibilidad del gráfico determinan un límite útil.
 
-**¿Qué debo cambiar cuando las columnas están demasiado juntas o demasiado separadas?**
+**¿Qué debo modificar cuando las columnas están demasiado juntas o demasiado separadas?**
 
-Establezca [IChartSeriesGroup.GapWidth](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/gapwidth/) en el grupo de series padre apropiado. Aumente el valor para ensanchar el espacio entre clústeres o disminúyalo para acercar los clústeres.
+Establezca [IChartSeriesGroup.GapWidth](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/gapwidth/) en el grupo de series principal correspondiente. Aumente el valor para ampliar el espacio entre los grupos o disminúyalo para acercarlos.

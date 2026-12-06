@@ -23,23 +23,23 @@ keywords:
 - презентация
 - Python
 - Aspose.Slides
-description: "Основные темы презентаций в Aspose.Slides для Python через .NET для создания, настройки и конвертации файлов PowerPoint с единообразным брендингом."
+description: "Создавайте, настраивайте и конвертируйте файлы PowerPoint с единым брендингом, используя мастер темы презентаций в Aspose.Slides для Python через .NET."
 ---
 ## **Введение**
 
-Тема презентации определяет согласованный набор цветов, шрифтов, стилей фона, заливок, линий и эффектов. Объекты, учитывающие тему, ссылаются на эти общие определения вместо того, чтобы хранить каждое визуальное свойство как фиксированное значение, поэтому изменение темы может обновить множество объектов одновременно.
+Тема презентации определяет согласованный набор цветов, шрифтов, стилей фона, заливок, линий и эффектов. Объекты, учитывающие тему, ссылаются на эти общие определения, а не хранят каждый визуальный атрибут как фиксированное значение, поэтому изменение темы может обновить множество объектов сразу.
 
-В Aspose.Slides тема уровня презентации доступна через свойство [Presentation.master_theme](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/master_theme/). Презентация также может содержать переопределения темы на более низких уровнях. Мастер может переопределять тему презентации с помощью [MasterThemeManager.override_theme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/masterthememanager/override_theme/), макет может переопределять наследованную тему с помощью [BaseOverrideThemeManager.override_theme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/override_theme/), и отдельный слайд может делать то же самое. На практике эффективная тема для слайда определяется через эту цепочку наследования: тема презентации, переопределение мастера, переопределение макета и переопределение слайда.
+В Aspose.Slides тема уровня презентации доступна через свойство [Presentation.master_theme](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/master_theme/). Презентация также может содержать переопределения темы на более низких уровнях. Главный слайд может переопределять тему презентации с помощью [MasterThemeManager.override_theme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/masterthememanager/override_theme/), макет может переопределять унаследованную тему через [BaseOverrideThemeManager.override_theme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/override_theme/), а отдельный слайд может делать то же самое. На практике эффективная тема для слайда определяется через эту цепочку наследования: тема презентации, переопределение мастера, переопределение макета и переопределение слайда.
 
-![Компоненты темы: цвета, шрифты, стили фона и эффекты](theme-constituents.png)
+![Theme components: colors, fonts, background styles, and effects](theme-constituents.png)
 
-В секциях ниже показаны наиболее распространённые сценарии работы с темой: проверка темы, изменение цветов и шрифтов, копирование или применение темы, обновление стилей фона и эффектов, а также чтение эффективных значений после разрешения наследования и переопределений.
+Ниже показаны наиболее распространённые сценарии работы с темой: просмотр темы, изменение цветов и шрифтов, копирование или применение темы, обновление стилей фона и эффектов, а также чтение эффективных значений после разрешения наследования и переопределений.
 
-## **Осмотр темы**
+## **Просмотр темы**
 
-Объект [MasterTheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/) предоставляет свойства темы: [color_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/color_scheme/), [font_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/font_scheme/) и [format_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/format_scheme/). Проверка этих коллекций перед изменением особенно полезна, когда презентация поступает из внешнего источника, поскольку количество и содержимое записей стилей могут варьироваться.
+Объект [MasterTheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/) раскрывает свойства темы: [color_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/color_scheme/), [font_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/font_scheme/), и [format_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/format_scheme/). Просмотр этих коллекций до их изменения особенно полезен, когда презентация поступает из внешнего источника, поскольку количество и содержимое записей стилей могут различаться.
 
-Следующий пример читает основные свойства темы и сообщает, сколько стилей фона, заливки, линий и эффектов хранится в теме:
+Следующий пример читает основные свойства темы и выводит количество стилей фона, заливки, линий и эффектов, хранящихся в теме:
 
 ```python
 import aspose.slides as slides
@@ -57,13 +57,58 @@ with slides.Presentation("input.pptx") as presentation:
     print(f"Effect styles: {len(theme.format_scheme.effect_styles)}")
 ```
 
-Если файл использует несколько мастеров, не следует предполагать, что каждый слайд имеет одну и ту же эффективную тему. Проверьте мастер, связанный со слайдом, и используйте рабочий процесс effective‑theme, показанный позже в статье, когда могут присутствовать переопределения макета или слайда.
+Если файл использует несколько мастеров, не следует предполагать, что каждый слайд имеет одну и ту же эффективную тему. Просмотрите мастер, связанный со слайдом, и используйте рабочий процесс эффективной темы, показанный позже в статье, когда могут присутствовать переопределения макета или слайда.
+
+### **Получить эффективные стили заливки и линии для конкретного цвета**
+
+Чтобы сравнить стили темы без их применения к фигурам, вызовите [create_theme_effective](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/create_theme_effective/) у менеджера темы слайда. Используйте полученную тему и её [format_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/ithemeeffectivedata/format_scheme/) для вызова [get_fill_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/iformatschemeeffectivedata/get_fill_styles/) и [get_line_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/iformatschemeeffectivedata/get_line_styles/).
+
+Оба метода используют `style_color` для разрешения цветов, зависящих от переданного значения. Тема может применять преобразования для получения более светлых или более тёмных оттенков. Фиксированные цвета могут оставаться без изменений.
+
+Следующий пример сравнивает стили заливки и линии темы по умолчанию новой презентации, используя красный и синий цвета.
+
+```python
+import aspose.slides as slides
+
+with slides.Presentation() as presentation:
+    slide = presentation.slides[0]
+
+    theme = slide.theme_manager.create_theme_effective()
+    scheme = theme.format_scheme
+
+    color_type = type(presentation.master_theme.color_scheme.accent1.color)
+    for style_color in (color_type.red, color_type.blue):
+        print(f"Style color: {style_color.name}")
+
+        for fill in scheme.get_fill_styles(style_color):
+            print(f"Fill type: {fill.fill_type}")
+
+            if fill.fill_type == slides.FillType.SOLID:
+                print(f"  Color: {fill.solid_fill_color}")
+            elif fill.fill_type == slides.FillType.GRADIENT:
+                for stop in fill.gradient_format.gradient_stops:
+                    print(f"  Gradient stop color: {stop.color}")
+
+        for line in scheme.get_line_styles(style_color):
+            fill = line.fill_format
+            print(f"Line width: {line.width} pt, fill type: {fill.fill_type}")
+
+            if fill.fill_type == slides.FillType.SOLID:
+                print(f"  Color: {fill.solid_fill_color}")
+            elif fill.fill_type == slides.FillType.GRADIENT:
+                for stop in fill.gradient_format.gradient_stops:
+                    print(f"  Gradient stop color: {stop.color}")
+```
+
+В теме по умолчанию переключение с красного на синий меняет цвета сплошной заливки, цвета градиентных стопов и цвета линий. Ширина линий остаётся одинаковой — 0.75, 2 и 3 пункта. Другие темы могут давать отличные результаты.
+
+Эти методы просматривают эффективные стили темы без изменения темы и без назначения стилей фигурам. Локальное форматирование может переопределять эти стили. Чтобы посмотреть окончательный вид фигуры, см. [Shape Effective Properties](/slides/ru/python-net/shape-effective-properties/).
 
 ## **Изменение цветов темы**
 
-Заливки, линии и текст, учитывающие тему, могут ссылаться на логический цвет из перечисления [SchemeColor](https://reference.aspose.com/slides/python-net/aspose.slides/schemecolor/). При изменении соответствующей записи в [ColorScheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/colorscheme/) темы все объекты, продолжающие ссылаться на этот цвет темы, будут использованы с новым значением. Объекты, использующие прямой цвет RGB, не меняются при обновлении цвета темы.
+Заливка, линии и текст, зависящие от темы, могут ссылаться на логический цвет из перечисления [SchemeColor](https://reference.aspose.com/slides/python-net/aspose.slides/schemecolor/). Когда вы меняете соответствующую запись в [ColorScheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/colorscheme/) темы, все объекты, продолжающие ссылаться на этот цвет темы, будут обновлены новым значением. Объекты, использующие прямой RGB‑цвет, не изменятся при обновлении цвета темы.
 
-Следующий сквозной пример создаёт фигуру, использующую `ACCENT4`, меняет цвет темы `accent4` на красный, сохраняет презентацию, открывает её снова и выводит эффективный цвет заливки:
+Следующий сквозной пример создаёт фигуру, использующую `ACCENT4`, меняет цвет темы `accent4` на красный, сохраняет презентацию, открывает её заново и выводит эффективный цвет заливки:
 
 ```python
 import aspose.pydrawing as draw
@@ -87,16 +132,17 @@ with slides.Presentation("theme-color.pptx") as saved_presentation:
     print(f"Effective fill color: {effective_fill.solid_fill_color}")
 ```
 
-Поскольку прямоугольник остаётся связанным с `ACCENT4`, его видимый цвет станет красным после изменения темы. Если заменить цвет схемы прямым цветом в фигуре, последующие изменения `accent4` больше не будут влиять на эту заливку.
+Поскольку прямоугольник остаётся связанным с `ACCENT4`, его видимый цвет становится красным после изменения темы. Если заменить цвет схемы на прямой цвет у фигуры, дальнейшие изменения `accent4` уже не будут влиять на эту заливку.
 
 ### **Использовать цвета из дополнительной палитры**
 
-PowerPoint получает более светлые и более тёмные варианты из цвета темы, применяя преобразования цвета. Aspose.Slides открывает эти преобразования через перечисление [ColorTransformOperation](https://reference.aspose.com/slides/python-net/aspose.slides/colortransformoperation/).
+PowerPoint получает более светлые и более тёмные варианты из цветовой схемы темы, применяя преобразования цвета. Aspose.Slides раскрывает эти преобразования через перечисление [ColorTransformOperation](https://reference.aspose.com/slides/python-net/aspose.slides/colortransformoperation/).
 
-![Основные цвета темы и более светлые и более тёмные цвета, полученные из дополнительной палитры](additional-palette-colors.png)
+![Main theme colors and lighter and darker colors generated from the additional palette](additional-palette-colors.png)
 
-**1** - Основные цвета темы.  
-**2** - Более светлые и более тёмные варианты, полученные из основных цветов темы.
+**1** – Основные цвета темы.
+
+**2** – Более светлые и более тёмные варианты, полученные из основных цветов темы.
 
 Следующий пример создаёт шесть прямоугольников на основе `ACCENT4`, применяет к пяти из них преобразования яркости и сохраняет результат:
 
@@ -141,31 +187,31 @@ with slides.Presentation() as presentation:
     presentation.save("theme-color-palette.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Эти варианты остаются основанными на цвете темы. Если `accent4` изменится позже, преобразованные цвета будут пересчитаны из нового значения `accent4`.
+Эти варианты остаются основанными на цветовом элементе темы. Если `accent4` позже изменится, преобразованные цвета будут пересчитаны на основе нового значения `accent4`.
 
 ### **Отобразить значения `SchemeColor` в слоты `ColorScheme`**
 
-Перечисление [SchemeColor](https://reference.aspose.com/slides/python-net/aspose.slides/schemecolor/) использует `TEXT1`, `BACKGROUND1`, `TEXT2` и `BACKGROUND2`, тогда как [ColorScheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/colorscheme/) представляет те же слоты темы как `dark1`, `light1`, `dark2` и `light2`. Отображение фиксировано:
+Перечисление [SchemeColor](https://reference.aspose.com/slides/python-net/aspose.slides/schemecolor/) использует `TEXT1`, `BACKGROUND1`, `TEXT2` и `BACKGROUND2`, тогда как [ColorScheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/colorscheme/) представляет те же слоты темы как `dark1`, `light1`, `dark2` и `light2`. Соответствие фиксировано:
 
 * `TEXT1` = `dark1`
 * `BACKGROUND1` = `light1`
 * `TEXT2` = `dark2`
 * `BACKGROUND2` = `light2`
 
-Это альтернативные названия одних и тех же слотов темы; они не являются динамически конвертируемыми значениями.
+Это альтернативные названия одних и тех же слотов темы; они не являются динамически преобразуемыми значениями.
 
 ## **Изменение шрифтов темы**
 
-Схема шрифтов темы содержит основной набор шрифтов для заголовков и вспомогательный набор для основного текста. Свойства [FontScheme.major](https://reference.aspose.com/slides/python-net/aspose.slides.theme/fontscheme/major/) и [FontScheme.minor](https://reference.aspose.com/slides/python-net/aspose.slides.theme/fontscheme/minor/) предоставляют эти наборы.
+Схема шрифтов темы содержит основной набор шрифтов для заголовков и вспомогательный набор для основного текста. Свойства [FontScheme.major](https://reference.aspose.com/slides/python-net/aspose.slides.theme/fontscheme/major/) и [FontScheme.minor](https://reference.aspose.com/slides/python-net/aspose.slides.theme/fontscheme/minor/) раскрывают эти наборы.
 
-Идентификаторы шрифтов темы, совместимые с PowerPoint, могут использоваться в форматировании текста:
+Идентификаторы шрифтов, совместимых с PowerPoint, могут использоваться в форматировании текста:
 
-* `+mn‑lt` - Шрифт тела Latin (Minor Latin Font)
-* `+mj‑lt` - Шрифт заголовка Latin (Major Latin Font)
-* `+mn‑ea` - Шрифт тела East Asian (Minor East Asian Font)
-* `+mj‑ea` - Шрифт заголовка East Asian (Major East Asian Font)
-* `+mn‑cs` - Шрифт тела Complex Script (Minor Complex Script Font)
-* `+mj‑cs` - Шрифт заголовка Complex Script (Major Complex Script Font)
+* `+mn-lt` – Тело текста латиница (Minor Latin Font)
+* `+mj-lt` – Заголовок латиница (Major Latin Font)
+* `+mn-ea` – Тело текста восточно‑азиатский (Minor East Asian Font)
+* `+mj-ea` – Заголовок восточно‑азиатский (Major East Asian Font)
+* `+mn-cs` – Тело текста сложный скрипт (Minor Complex Script Font)
+* `+mj-cs` – Заголовок сложный скрипт (Major Complex Script Font)
 
 Следующий пример создаёт один заголовок, использующий основной латинский шрифт темы, и одну строку основного текста, использующую вспомогательный латинский шрифт темы. Затем меняет шрифты темы и сохраняет результат:
 
@@ -189,21 +235,21 @@ with slides.Presentation() as presentation:
     presentation.save("theme-fonts.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Заголовок следует за основным шрифтом, а основной текст — за вспомогательным. Текст, у которого указано явное имя шрифта вместо идентификатора темы, не переключится автоматически при изменении схемы шрифтов темы.
+Заголовок следует за основным шрифтом, а основной текст – за вспомогательным. Текст, у которого явно указано имя шрифта вместо идентификатора темы, не переключится автоматически при изменении схемы шрифтов темы.
 
-Основные и вспомогательные коллекции шрифтов могут также содержать сопоставления шрифтов для отдельных систем письма, таких как кириллица, арабский, японский, грузинский и таана. Для проверки, добавления, замены или удаления этих сопоставлений см. [Script-Specific Theme Fonts](/slides/ru/python-net/script-specific-font-mappings/).
+Основные и вспомогательные коллекции шрифтов могут также содержать сопоставления шрифтов для отдельных систем письма, таких как кириллица, арабский, японский, грузинский и таана. Чтобы просмотреть, добавить, заменить или удалить эти сопоставления, см. [Script-Specific Theme Fonts](/slides/ru/python-net/script-specific-font-mappings/).
 
 {{% alert color="info" title="Tip" %}}
-For more information about presentation fonts, see [PowerPoint Fonts](/slides/ru/python-net/powerpoint-fonts/).
+Для получения дополнительной информации о шрифтах презентаций смотрите [PowerPoint Fonts](/slides/ru/python-net/powerpoint-fonts/).
 {{% /alert %}}
 
-### **Разрешение ссылок на шрифты темы**
+### **Разрешить ссылки на шрифты темы**
 
-При проверке текста [FontData.font_name](https://reference.aspose.com/slides/python-net/aspose.slides/fontdata/font_name/) может содержать ссылку на тему, например `+mn‑lt`, вместо имени семейства шрифта. Вызовите [FontData.get_font_name](https://reference.aspose.com/slides/python-net/aspose.slides/fontdata/get_font_name/) с соответствующим [IThemeEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides.theme/ithemeeffectivedata/) для разрешения этой ссылки. Префиксы `+mj` и `+mn` выбирают основной и вспомогательный набор шрифтов; суффиксы `-lt`, `-ea` и `-cs` выбирают их латинские, восточноазиатские и сложные скрипты соответственно.
+При просмотре текста [FontData.font_name](https://reference.aspose.com/slides/python-net/aspose.slides/fontdata/font_name/) может содержать ссылку на тему, такую как `+mn-lt`, вместо имени семейства шрифта. Вызовите [FontData.get_font_name](https://reference.aspose.com/slides/python-net/aspose.slides/fontdata/get_font_name/) с соответствующим [IThemeEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides.theme/ithemeeffectivedata/) для разрешения этой ссылки. Префиксы `+mj` и `+mn` выбирают основной и вспомогательный наборы шрифтов; суффиксы `-lt`, `-ea` и `-cs` выбирают их латинские, восточно‑азиатские и сложные скрипты соответственно.
 
-Получите эффективную тему через [Slide.create_theme_effective](https://reference.aspose.com/slides/python-net/aspose.slides/slide/create_theme_effective/) у объекта, к которому применяется тема проверяемого текста. Для обычного текста на слайде используйте `slide.create_theme_effective`, чтобы контекст включал наследованную тему слайда и локальные переопределения. При проверке самого макета или мастера используйте его собственную эффективную тему. Не предполагаете, что тема первого мастера относится ко всем слайдам.
+Получите эффективную тему через [Slide.create_theme_effective](https://reference.aspose.com/slides/python-net/aspose.slides/slide/create_theme_effective/) у объекта, к которому применяется тема для проверяемого текста. Для обычного текста на слайде используйте `slide.create_theme_effective`, чтобы контекст включал унаследованную тему слайда и локальные переопределения. При проверке самого макета или мастера используйте его собственную эффективную тему. Не предполагайте, что тема первого мастера применяется ко всем слайдам.
 
-Следующий пример создаёт часть текста, явно ссылающуюся на вспомогательный латинский шрифт. Он инициализирует схему шрифтов слайда через [OverrideTheme.init_font_scheme_from_inherited](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_font_scheme_from_inherited/) и задаёт основные и вспомогательные латинские семейства как `Arial` и `Calibri`, делая результат воспроизводимым без входного файла.
+Следующий пример создаёт текстовый фрагмент, явно ссылающийся на вспомогательный латинский шрифт. Он инициализирует схему шрифтов слайда через [OverrideTheme.init_font_scheme_from_inherited](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_font_scheme_from_inherited/) и задаёт основные и вспомогательные латинские семейства `Arial` и `Calibri`, что делает результат воспроизводимым без входного файла.
 
 ```python
 import aspose.slides as slides
@@ -230,26 +276,26 @@ with slides.Presentation() as presentation:
     print(f"{explicit_font.font_name} -> {explicit_font.get_font_name(effective_theme)}")
 ```
 
-Вывод будет `+mn‑lt -> Calibri`, затем `Verdana -> Verdana`. Сохранённая ссылка остаётся неизменной, в то время как явное имя семейства возвращается как есть. Если бы часть использовала `+mj‑lt`, она бы разрешилась в `Arial` в этой теме.
+Вывод: `+mn-lt -> Calibri`, затем `Verdana -> Verdana`. Сохранённая ссылка остаётся неизменной, а явное имя семейства возвращается как есть. Если бы фрагмент использовал `+mj-lt`, он бы разрешился в `Arial` в этой теме.
 
-Разрешение ссылки темы определяет семейство шрифта, указанное темой. Оно не проверяет наличие шрифта и не определяет, какой файл шрифта будет использован после подстановки или резервирования глифов при рендеринге. Смотрите [Font Selection Sequence](/slides/ru/python-net/font-selection-sequence/) и [Font Substitution](/slides/ru/python-net/font-substitution/) для этих отдельных шагов.
+Разрешение ссылки темы определяет семейство шрифта, указанное в теме. Оно не проверяет наличие шрифта и не определяет фактический файл шрифта, использованный после подстановки или fallback‑глифов при рендеринге. См. [Font Selection Sequence](/slides/ru/python-net/font-selection-sequence/) и [Font Substitution](/slides/ru/python-net/font-substitution/) для этих отдельных шагов.
 
 ## **Копировать или применить тему**
 
-Нижеописанные рабочие процессы решают разные задачи, связанные с темой.
+Ниже представлены рабочие процессы для разных задач, связанных с темами.
 
-### **Применить внешний шаблон к слайдам, зависящим от мастера**
+### **Применить внешнюю тему к слайдам, зависящим от мастера**
 
 Используйте [MasterSlide.apply_external_theme_to_depending_slides](https://reference.aspose.com/slides/python-net/aspose.slides/masterslide/apply_external_theme_to_depending_slides/), когда у вас есть файл темы PowerPoint (`.thmx`) и нужно изменить стиль всех слайдов, зависящих от конкретного мастера. Выберите мастер из коллекции [Presentation.masters](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/masters/) ([MasterSlideCollection](https://reference.aspose.com/slides/python-net/aspose.slides/masterslidecollection/)) и передайте путь к файлу темы методу.
 
 Метод выполняет следующие операции:
 
-1. Создаёт новый мастер‑слайд на основе выбранного мастера.  
-2. Применяет внешний шаблон к новому мастеру.  
+1. Создаёт новый слайд‑мастер на основе выбранного мастера.  
+2. Применяет внешнюю тему к новому мастеру.  
 3. Назначает новый мастер всем слайдам, ранее зависявшим от выбранного мастера.  
-4. Возвращает вновь созданный [MasterSlide](https://reference.aspose.com/slides/python-net/aspose.slides/masterslide/).
+4. Возвращает только что созданный объект [MasterSlide](https://reference.aspose.com/slides/python-net/aspose.slides/masterslide/).
 
-Следующий пример применяет внешний шаблон к слайдам, зависящим от первого мастера, и сохраняет презентацию:
+Следующий пример применяет внешнюю тему к слайдам, зависящим от первого мастера, и сохраняет презентацию:
 
 ```python
 import aspose.slides as slides
@@ -263,19 +309,19 @@ with slides.Presentation("presentation.pptx") as presentation:
     presentation.save("presentation-with-external-theme.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Недопустимый, повреждённый или неподдерживаемый шаблон может вызвать [PptxException](https://reference.aspose.com/slides/python-net/aspose.slides/pptxexception/) или один из его подклассов, связанных с форматом. Проверяйте пути, задаваемые пользователями, обрабатывайте ошибки доступа к файловой системе и сохраняйте презентацию только после успешного применения темы.
+Недопустимая, повреждённая или неподдерживаемая тема может вызвать [PptxException](https://reference.aspose.com/slides/python-net/aspose.slides/pptxexception/) или один из её подклассов, связанных с форматом. Проверяйте пути, предоставленные пользователями, обрабатывайте ошибки доступа к файловой системе и сохраняйте презентацию только после успешного применения темы.
 
-Переназначаются только слайды, зависявшие от выбранного мастера. Слайды, связанные с другими мастерами, сохраняют свои текущие мастера и темы. Цвета, шрифты, заливки, линии, фоны и эффекты, учитывающие тему, разрешаются относительно внешнего шаблона. Прямо назначенные цвета, шрифты, заливки и другое явное форматирование могут остаться без изменений. Переопределения уровня макета и уровня слайда также могут иметь приоритет над значениями, унаследованными от нового мастера.
+Переназначаются только слайды, зависевшие от выбранного мастера. Слайды, связанные с другими мастерами, сохраняют свои мастеры и темы. Цвета, шрифты, заливки, линии, фоны и эффекты, учитывающие тему, разрешаются относительно внешней темы. Прямо назначенные цвета, шрифты, заливки и другое явное форматирование могут оставаться без изменений. Переопределения уровня макета и уровня слайда также могут иметь приоритет над значениями, унаследованными от нового мастера.
 
-Тема может ссылаться на шрифты, недоступные в среде выполнения. Для согласованного рендеринга и экспорта установите необходимые шрифты, предоставьте их через [custom font sources](/slides/ru/python-net/custom-font/), либо настройте [font substitution](/slides/ru/python-net/font-substitution/).
+Тема может ссылаться на шрифты, недоступные в среде выполнения. Для согласованного рендеринга и экспорта установите требуемые шрифты, предоставьте их через [custom font sources](/slides/ru/python-net/custom-font/), либо настройте [font substitution](/slides/ru/python-net/font-substitution/).
 
-Это прямой рабочий процесс уровня мастера: метод принимает путь к файлу `.thmx` и не требует ручного создания переопределений темы на уровне слайда или макета.
+Это прямой рабочий процесс уровня мастера: метод принимает путь к файлу `.thmx` и не требует ручного создания переопределений темы на уровнях слайда или макета.
 
-### **Применить разные внешние шаблоны в презентации с несколькими мастерами**
+### **Применить разные внешние темы в презентации с несколькими мастерами**
 
-Когда нужный мастер неизвестен заранее, получите его из представительного слайда через [Slide.layout_slide](https://reference.aspose.com/slides/python-net/aspose.slides/slide/layout_slide/) и [LayoutSlide.master_slide](https://reference.aspose.com/slides/python-net/aspose.slides/layoutslide/master_slide/). Сохраните исходные ссылки на мастеры до применения любой темы, так как каждый вызов создаёт новый мастер в презентации.
+Когда нужный мастер неизвестен заранее, получайте его из представительного слайда через [Slide.layout_slide](https://reference.aspose.com/slides/python-net/aspose.slides/slide/layout_slide/) и [LayoutSlide.master_slide](https://reference.aspose.com/slides/python-net/aspose.slides/layoutslide/master_slide/). Сохраните исходные ссылки на мастера перед применением тем, так как каждый вызов создаёт новый мастер в презентации.
 
-Следующий пример использует слайды из двух секций для определения их мастеров и применяет различный внешний шаблон к каждой группе:
+Следующий пример использует слайды из двух секций, находит их мастера и применяет к каждой группе различную внешнюю тему:
 
 ```python
 import aspose.slides as slides
@@ -299,11 +345,11 @@ with slides.Presentation("multi-master-presentation.pptx") as presentation:
             presentation.save("multi-master-with-external-themes.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Первый вызов влияет только на слайды, зависящие от `first_group_master`, а второй — только на слайды, зависящие от `second_group_master`. Слайды, принадлежащие другим мастерам, не изменятся.
+Первый вызов влияет только на слайды, зависящие от `first_group_master`, а второй – только на слайды, зависящие от `second_group_master`. Слайды, принадлежащие любому другому мастеру, не переоформляются.
 
 ### **Сохранить исходную тему при перемещении слайдов**
 
-Если необходимо перенести слайд в другую презентацию, сохранив его оригинальный дизайн, клонируйте исходный мастер в целевую презентацию с помощью [MasterSlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/masterslidecollection/add_clone/), затем клонируйте слайд с помощью [SlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/slidecollection/add_clone/) и клонированного мастера. Это перенесёт мастер, его макеты и связанную тему вместе.
+Если нужно переместить слайд в другую презентацию, сохранив его оригинальный дизайн, клонируйте исходный мастер в целевую презентацию с помощью [MasterSlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/masterslidecollection/add_clone/), затем клонируйте слайд с помощью [SlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/slidecollection/add_clone/) и клонированного мастера. Это переносит мастер, его макеты и связанную тему вместе.
 
 ```python
 import aspose.slides as slides
@@ -319,7 +365,7 @@ with slides.Presentation("source-theme.pptx") as source:
         target.save("theme-preserved.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Это предпочтительный рабочий процесс, когда исходный слайд должен выглядеть одинаково в целевом документе. Простое клонирование содержимого на несвязанный мастер‑назначения может изменить цвета, шрифты, фоны и эффекты, зависящие от темы.
+Этот подход предпочтителен, когда исходный слайд должен выглядеть одинаково в целевом документе. Простое клонирование содержимого на несвязанный мастер‑назначения может изменить цвета, шрифты, фоны и эффекты, управляемые темой.
 
 ### **Применить значения темы к существующему слайду**
 
@@ -340,11 +386,11 @@ with slides.Presentation("source-theme.pptx") as source:
         target.save("theme-applied-to-slide.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Это меняет тему, используемую этим слайдом, без изменения темы, унаследованной другими слайдами. Чтобы удалить локальное переопределение и вернуть унаследованные значения, вызовите [OverrideTheme.clear](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/clear/).
+Это меняет тему, используемую этим слайдом, без изменения темы, унаследованной другими слайдами. Чтобы удалить локальное переопределение и вернуться к унаследованным значениям, вызовите [OverrideTheme.clear](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/clear/).
 
 ### **Применить переопределение темы к макету**
 
-Переопределение уровня макета применяется к слайдам, использующим этот макет, если только конкретный слайд не имеет собственного переопределения. Те же методы инициализации можно использовать через [LayoutSlideThemeManager](https://reference.aspose.com/slides/python-net/aspose.slides.theme/layoutslidethememanager/) макета:
+Переопределение уровня макета применяется к слайдам, использующим этот макет, если у конкретного слайда нет собственного переопределения. Те же методы инициализации можно использовать через менеджер темы макета [LayoutSlideThemeManager](https://reference.aspose.com/slides/python-net/aspose.slides.theme/layoutslidethememanager/):
 
 ```python
 import aspose.slides as slides
@@ -361,17 +407,17 @@ with slides.Presentation("source-theme.pptx") as source:
         target.save("theme-applied-to-layout.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Используйте тему мастера или презентации, когда многие макеты и слайды должны делить один базовый дизайн; переопределение макета — когда одной семье макетов нужен иной стиль; и переопределение слайда — только для истинных исключений. Чрезмерные переопределения уровня слайда усложняют предсказуемость последующих глобальных изменений темы.
+Используйте тему мастера или темы презентации, когда многие макеты и слайды должны делить один базовый дизайн; переопределение макета, когда одна семья макетов требует другого стиля; и переопределение слайда только для истинных исключений. Чрезмерные переопределения уровня слайда усложняют предсказание последствий глобальных изменений темы.
 
 ## **Обновление стилей фона темы**
 
-Заливки фона темы хранятся в [FormatScheme.background_fill_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/background_fill_styles/). PowerPoint может предлагать больше вариантов фона в пользовательском интерфейсе, чем количество определений заливок, физически сохранённых в этой коллекции, поскольку UI может комбинировать заливки темы с цветовыми схемами темы и другими ссылками на стили.
+Фоновые заливки темы хранятся в [FormatScheme.background_fill_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/background_fill_styles/). PowerPoint может показывать в UI больше фоновых вариантов, чем фактически определено в этой коллекции, потому что UI может комбинировать заливки темы с цветовыми элементами темы и другими ссылками стилей.
 
 ![PowerPoint background style gallery for a presentation theme](presentation-design_8.png)
 
-Перед использованием стиля фона проверьте сохранённую коллекцию и текущий [Background.style_index](https://reference.aspose.com/slides/python-net/aspose.slides/background/style_index/). `style_index` использует `0` для отсутствия заливки темы; положительные значения — ссылки на стили фона темы. Это отличается от индексации коллекции Python, где `[0]` означает первый сохранённый элемент. Не предполагаете, что у каждой презентации одинаковое количество стилей заливки фона.
+Перед использованием фонового стиля просмотрите хранимую коллекцию и текущий [Background.style_index](https://reference.aspose.com/slides/python-net/aspose.slides/background/style_index/). `style_index` = `0` означает отсутствие тематической заливки; положительные значения – ссылки на стили фоновой темы. Это отличается от обычного индексирования Python‑коллекций, где `[0]` — первый элемент. Не предполагаете, что у каждой презентации одинаковое количество фоновых заливок.
 
-Следующий пример выводит количество доступных заливок фона, назначает ссылку на тематический фон первому мастеру и сохраняет презентацию:
+Следующий пример выводит количество доступных фоновых заливок, назначает ссылку на тематический фон первому мастеру и сохраняет презентацию:
 
 ```python
 import aspose.slides as slides
@@ -391,25 +437,25 @@ with slides.Presentation("input.pptx") as presentation:
     presentation.save("theme-background.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Видимый результат зависит от темы, на которую ссылается мастер, и от любых переопределений фона на уровне макета или слайда. Если слайд использует собственный фон, изменение только фона мастера может не затронуть этот слайд. При необходимости узнать окончательный фон после применения наследования, используйте [Background.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/background/get_effective/).
+Видимый результат зависит от записи темы, на которую ссылается мастер, и от любых переопределений фона на уровне макета или слайда. Если слайд использует собственный фон, изменение только мастера может не повлиять на него. Используйте [Background.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/background/get_effective/), когда нужно узнать окончательный фон после применения наследования.
 
 {{% alert color="warning" title="Warning" %}}
-Do not treat `style_index` as a zero-based collection index. Also avoid hard-coding a style number from one file and assuming it has the same appearance in another file; theme style definitions are presentation-specific.
+Не воспринимайте `style_index` как нулевой индекс коллекции. Также избегайте жёсткого кодирования номера стиля из одного файла и предположения, что он будет выглядеть одинаково в другом файле; определения стилей темы специфичны для презентации.
 {{% /alert %}}
 
 {{% alert color="info" title="Tip" %}}
-For direct background formatting and background inheritance, see [Presentation Background](/slides/ru/python-net/presentation-background/).
+Для прямого форматирования фона и наследования фона см. [Presentation Background](/slides/ru/python-net/presentation-background/).
 {{% /alert %}}
 
 ## **Обновление эффектов темы**
 
-Схема формата темы содержит отдельные коллекции [FormatScheme.fill_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/fill_styles/), [FormatScheme.line_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/line_styles/) и [FormatScheme.effect_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/effect_styles/). Типичные темы Office часто включают три основных стиля, визуально соответствующие «тонким», «умеренным» и «интенсивным» форматированиям, но в коде следует проверять каждую коллекцию, а не полагаться на фиксированное количество.
+Схема формата темы содержит отдельные коллекции [FormatScheme.fill_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/fill_styles/), [FormatScheme.line_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/line_styles/) и [FormatScheme.effect_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/effect_styles/). Типичные офисные темы часто включают три основных стиля, визуально соответствующие «тонкому», «умеренному» и «интенсивному» форматированию, но код должен проверять каждую коллекцию, а не предполагать фиксированное количество.
 
 ![Subtle, moderate, and intense theme effects applied to the same shape](presentation-design_10.png)
 
-При работе с этими коллекциями в Python индексация начинается с нуля: `[0]` — первый сохранённый стиль, `[2]` — третий. Индексы ссылок стилей фигуры — отдельная концепция, представленная через [ShapeStyle](https://reference.aspose.com/slides/python-net/aspose.slides/shapestyle/). Изменение стиля темы влияет на фигуры, ссылающиеся на этот стиль; фигуры с прямым форматированием могут оставаться без изменений.
+При работе с этими коллекциями в Python индексы начинаются с нуля: `[0]` — первый хранёный стиль, `[2]` — третий. Индексы ссылок стилей фигуры – отдельная концепция, раскрытая через [ShapeStyle](https://reference.aspose.com/slides/python-net/aspose.slides/shapestyle/). Изменение стила темы влияет на фигуры, которые ссылаются на этот стиль; фигуры с прямым форматированием могут оставаться без изменений.
 
-Следующий пример проверяет наличие требуемых записей стилей, меняет первый стиль линии, третий стиль заливки, включает внешнюю тень в третьем стиле эффекта и сохраняет результат:
+Следующий пример проверяет наличие необходимых записей стилей, меняет первый линейный стиль, третий стиль заливки, включает внешнюю тень в третьем стиле эффекта и сохраняет результат:
 
 ```python
 import aspose.pydrawing as draw
@@ -430,15 +476,15 @@ with slides.Presentation("Subtle_Moderate_Intense.pptx") as presentation:
     presentation.save("theme-effects.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Для фигур, ссылающихся на эти слоты, первый стиль линии темы станет красным, третий стиль заливки темы — сплошным лесным зелёным, а третий стиль эффекта получит внешнюю тень с расстоянием 10 пунктов. Точный визуальный результат всё ещё зависит от того, какие слоты стилей использует каждая фигура и переопределяется ли прямая заливка.
+Для фигур, ссылающихся на эти слоты, первая линейная тема станет красной, третий стиль заливки станет сплошным лесным зелёным, а третий стиль эффекта получит внешнюю тень с расстоянием 10 пунктов. Точный визуальный результат всё равно зависит от того, какие слоты стилей использует каждая фигура и переопределяется ли тема прямым форматированием.
 
 ![Theme effect styles after changing line, fill, and shadow settings](presentation-design_11.png)
 
 ## **Выбор стилей заливки и линии темы для фигуры**
 
-Фигура может независимо выбирать заливку и контур через [ShapeStyle.fill_style_index](https://reference.aspose.com/slides/python-net/aspose.slides/shapestyle/fill_style_index/) и [ShapeStyle.line_style_index](https://reference.aspose.com/slides/python-net/aspose.slides/shapestyle/line_style_index/). Для обоих свойств индекс `1` выбирает первую запись в соответствующей коллекции темы (`fill_styles[0]` или `line_styles[0]`), а индекс `2` — вторую запись.
+Фигура может независимо выбирать заливку и контур через [ShapeStyle.fill_style_index](https://reference.aspose.com/slides/python-net/aspose.slides/shapestyle/fill_style_index/) и [ShapeStyle.line_style_index](https://reference.aspose.com/slides/python-net/aspose.slides/shapestyle/line_style_index/). Для обоих свойств индекс `1` выбирает первую запись в соответствующей коллекции темы (`fill_styles[0]` или `line_styles[0]`), а индекс `2` выбирает вторую.
 
-Следующий пример определяет две заливки (золотую и небесно‑голубую) и два контура (тёмно‑синий 6 pt и тёмно‑красный 12 pt) в стандартной теме новой презентации. Он сохраняет слайд на трёх этапах, чтобы вы могли сравнить результаты в PowerPoint.
+Следующий пример определяет две заливки (золотая и небесно‑голубая) и два контура (тёмно‑синий 6 pt и тёмно‑красный 12 pt) в теме по умолчанию новой презентации. Он сохраняет слайд в трёх состояниях, чтобы вы могли сравнить результаты в PowerPoint.
 
 ```python
 import aspose.slides as slides
@@ -478,23 +524,23 @@ with slides.Presentation() as presentation:
     presentation.save("03-theme-changed.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-| Начальные стили | Изменить правый контур | Изменить первую заливку темы |
+| Исходные стили | Изменить правый контур | Отредактировать первую заливку темы |
 |:---:|:---:|:---:|
-| ![Золотые и небесно‑голубые прямоугольники с совпадающими тонкими тёмно‑синими контурами](theme-style-initial.png) | ![Небесно‑голубой прямоугольник теперь имеет толстый тёмно‑красный контур](theme-style-line-changed.png) | ![Левый прямоугольник теперь зелёный, оба контура остаются без изменений](theme-style-fill-changed.png) |
+| ![Gold and sky-blue rectangles with matching thin dark blue outlines](theme-style-initial.png) | ![The sky-blue rectangle now has a thick dark red outline](theme-style-line-changed.png) | ![The left rectangle is now green and both outlines are unchanged](theme-style-fill-changed.png) |
 
 Выбор другого стиля линии меняет только контур правого прямоугольника. Изменение первой заливки темы обновляет каждую фигуру, использующую её. Здесь только левый прямоугольник стал зелёным.
 
-На существующей фигуре локальный цвет заливки, цвет линии или ширина линии могут переопределять соответствующую часть стиля темы. Если изменение индекса стиля не даёт видимого эффекта, проверьте [прямое форматирование](/slides/ru/python-net/shape-formatting/) фигуры.
+У уже существующей фигуры локальный цвет заливки, цвет линии или толщина линии могут переопределять соответствующую часть стиля темы. Если изменение индекса стиля не приводит к видимому эффекту, проверьте [direct formatting](/slides/ru/python-net/shape-formatting/) фигуры.
 
 ## **Определить, использует ли эффективная сплошная заливка цвет темы**
 
-Заливка может храниться непосредственно в объекте или наследоваться от абзаца, макета, мастера, стиля темы или другого уровня форматирования. Вызовите [FillFormat.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/fillformat/get_effective/) для преобразования этой иерархии в неизменяемый объект [IFillFormatEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/). Сначала проверьте [IFillFormatEffectiveData.fill_type](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/fill_type/). Только если он равен `FillType.SOLID`, следует читать свойства сплошной заливки.
+Заливка может быть хранена непосредственно в объекте либо унаследована от абзаца, макета, мастера, стиля темы или другого уровня форматирования. Вызовите [FillFormat.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/fillformat/get_effective/) для разрешения этой иерархии в неизменяемый объект [IFillFormatEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/). Сначала проверьте [IFillFormatEffectiveData.fill_type](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/fill_type/). Только когда тип = `FillType.SOLID`, читайте свойства сплошной заливки.
 
-Для сплошной заливки [IFillFormatEffectiveData.solid_fill_color](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/solid_fill_color/) возвращает окончательное отображаемое значение RGB после наследования, поиска в теме и применения преобразований цвета. [IFillFormatEffectiveData.solid_fill_scheme_color](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/solid_fill_scheme_color/) возвращает соответствующий логический слот [SchemeColor](https://reference.aspose.com/slides/python-net/aspose.slides/schemecolor/), например `TEXT1` или `ACCENT6`. Значение `SchemeColor.NOT_DEFINED` означает, что эффективная сплошная заливка не основана на цветовом слоте схемы. В рабочем процессе, где заливки либо цвета темы, либо прямые RGB‑цвета, это значение идентифицирует прямую RGB‑заливку.
+Для сплошной заливки [IFillFormatEffectiveData.solid_fill_color](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/solid_fill_color/) возвращает окончательное RGB‑значение после наследования, поиска в теме и применения цветовых преобразований. [IFillFormatEffectiveData.solid_fill_scheme_color](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/solid_fill_scheme_color/) возвращает соответствующий логический слот [SchemeColor](https://reference.aspose.com/slides/python-net/aspose.slides/schemecolor/), например `TEXT1` или `ACCENT6`. Значение `SchemeColor.NOT_DEFINED` означает, что эффективная сплошная заливка не базируется на цветовом элементе схемы. В рабочем процессе, где заливки либо являются цветовыми элементами темы, либо прямыми RGB‑цветами, это значение идентифицирует прямую RGB‑заливку.
 
-Не используйте только локальное значение [ColorFormat.scheme_color](https://reference.aspose.com/slides/python-net/aspose.slides/colorformat/scheme_color/) для классификации заливки. Например, часть текста может не иметь локального цвета схемы, поэтому её локальное значение — `NOT_DEFINED`, тогда как её эффективная заливка наследует цвет темы и разрешается в `TEXT1` или `ACCENT6`. С другой стороны, `solid_fill_scheme_color` указывает, какой логический слот темы создал эффективный цвет, но не сообщает, от какого уровня (объекта, абзаца, макета, мастера и т.д.) он пришёл.
+Не используйте только локальное значение [ColorFormat.scheme_color](https://reference.aspose.com/slides/python-net/aspose.slides/colorformat/scheme_color/) для классификации заливки. Например, у части текста может не быть локального значения схемы, поэтому его локальное значение = `NOT_DEFINED`, в то время как эффективная заливка наследует цвет темы и разрешается в `TEXT1` или `ACCENT6`. Напротив, `solid_fill_scheme_color` указывает, какой логический слот темы породил эффективный цвет, но не показывает, откуда этот слот пришёл (объект, абзац, макет, мастер или иной уровень).
 
-Следующий пример загружает презентацию, проверяет заливки фигур и заливки текстовых частей, выводит каждое окончательное значение RGB и связанный цвет схемы, а также помечает сплошные заливки, которые не будут отслеживать изменения цвета темы:
+Следующий пример загружает презентацию, проверяет заливки фигур и частей текста, выводит каждый окончательный RGB‑цвет и связанный цвет схемы, а также помечает сплошные заливки, которые не будут отслеживать изменения цвета темы:
 
 ```python
 import aspose.slides as slides
@@ -533,13 +579,13 @@ with slides.Presentation("input.pptx") as presentation:
                         audit_fill(portion_name, portion.portion_format.fill_format)
 ```
 
-Ветка `NOT_DEFINED` предоставляет список сплошных заливок, которые не будут реагировать на изменения цветовых слотов темы. Проверьте эти объекты, когда презентация должна соответствовать новой бренд‑палитре. Выводимое значение RGB всё ещё отражает текущий вид, а значение схемы объясняет, связано ли оно с темой.
+Ветка `NOT_DEFINED` формирует список аудита сплошных заливок, которые не реагируют на изменения цветовых слотов темы. Просмотрите эти объекты, когда презентация должна соответствовать новой бренд‑палитре. Выведенный RGB‑цвет всё равно отражает текущий вид, а значение схемы объясняет, связано ли он с темой.
 
-Объекты эффективного формата — это снимки. После изменения темы презентации, переопределения темы или любого наследуемого форматирования вызовите `get_effective` снова и получите новый объект `IFillFormatEffectiveData` перед сравнением или отчётом о цветах.
+Эффективные объекты – это снимки. После изменения темы презентации, переопределения темы или любого унаследованного форматирования снова вызовите `get_effective` и прочитайте новый объект `IFillFormatEffectiveData`, прежде чем сравнивать или сообщать цвета.
 
 ## **Чтение эффективных значений темы**
 
-Сырые объекты темы показывают, что определено на конкретном уровне. Эффективные значения показывают, что слайд или фигура фактически используют после разрешения наследования и локальных переопределений. Для слайда вызовите [BaseOverrideThemeManager.create_theme_effective](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/create_theme_effective/). Для фона используйте [Background.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/background/get_effective/), а для заливки — [FillFormat.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/fillformat/get_effective/).
+Необработанные объекты темы показывают, что определено на конкретном уровне. Эффективные значения показывают, что слайд или фигура реально использует после разрешения наследования и локальных переопределений. Для слайда вызовите [BaseOverrideThemeManager.create_theme_effective](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/create_theme_effective/). Для фона используйте [Background.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/background/get_effective/), а для заливки – [FillFormat.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/fillformat/get_effective/).
 
 Следующий пример читает эффективную тему, фон и первую заливку фигуры со слайда:
 
@@ -563,22 +609,22 @@ with slides.Presentation("input.pptx") as presentation:
             print(f"First shape effective fill color: {effective_fill.solid_fill_color}")
 ```
 
-Используйте эффективные данные для диагностики рендеринга, проверки и сравнения. Если проверять только [Presentation.master_theme](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/master_theme/), можно упустить переопределения мастера, макета, слайда или фигуры, меняющие окончательный вид.
+Используйте эффективные данные для диагностики рендеринга, валидации и сравнения. Если вы осматриваете только [Presentation.master_theme](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/master_theme/), то можете пропустить переопределения мастера, макета, слайда или фигуры, меняющие окончательный вид.
 
 ## **FAQ**
 
-**Применение внешнего шаблона влияет на каждый слайд в презентации?**
+**Применяется ли внешняя тема ко всем слайдам презентации?**
 
-Нет. [MasterSlide.apply_external_theme_to_depending_slides](https://reference.aspose.com/slides/python-net/aspose.slides/masterslide/apply_external_theme_to_depending_slides/) переassigns только те слайды, которые зависят от выбранного мастера. Слайды, использующие другие мастера, сохраняют свои текущие темы.
+Нет. [MasterSlide.apply_external_theme_to_depending_slides](https://reference.aspose.com/slides/python-net/aspose.slides/masterslide/apply_external_theme_to_depending_slides/) переустанавливает только те слайды, которые зависят от выбранного мастера. Слайды, использующие другие мастера, сохраняют свои текущие темы.
 
-**Можно ли применить тему к отдельному слайду без изменения мастера?**
+**Могу ли я применить тему к отдельному слайду без изменения мастера?**
 
-Да. Используйте [SlideThemeManager](https://reference.aspose.com/slides/python-net/aspose.slides.theme/slidethememanager/) слайда и инициализируйте его переопределённую тему. Изменение останется локальным для этого слайда; остальные слайды продолжат наследовать свои текущие темы.
+Да. Используйте [SlideThemeManager](https://reference.aspose.com/slides/python-net/aspose.slides.theme/slidethememanager/) слайда и инициализируйте его переопределяющую тему. Изменение останется локальным для этого слайда; остальные слайды продолжат наследовать свои текущие темы.
 
-**Какой самый безопасный способ перенести тему из одной презентации в другую?**
+**Как самый безопасный способ перенести тему из одной презентации в другую?**
 
 При перемещении слайда и сохранении его исходного вида клонируйте исходный мастер в целевую презентацию и клонируйте слайд с этим мастером, используя [MasterSlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/masterslidecollection/add_clone/) и [SlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/slidecollection/add_clone/). Это сохраняет мастер, макеты и тему вместе.
 
 **Как увидеть эффективные значения после наследования и переопределений?**
 
-Используйте [BaseOverrideThemeManager.create_theme_effective](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/create_theme_effective/) для слайда или темы макета и соответствующие методы effective‑data для форматных объектов, таких как [Background.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/background/get_effective/) и [FillFormat.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/fillformat/get_effective/). Эти API возвращают разрешённые значения после применения наследования и переопределений.
+Используйте [BaseOverrideThemeManager.create_theme_effective](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/create_theme_effective/) для темы слайда или макета и соответствующие методы получения эффективных данных для объектов формата, таких как [Background.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/background/get_effective/) и [FillFormat.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/fillformat/get_effective/). Эти API возвращают разрешённые значения после применения наследования и переопределений.

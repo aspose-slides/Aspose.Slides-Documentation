@@ -1,5 +1,5 @@
 ---
-title: Prezentációs témák kezelése C++‑ban
+title: C++-ban a prezentációs témák kezelése
 linktitle: Prezentációs téma
 type: docs
 weight: 10
@@ -23,23 +23,23 @@ keywords:
 - prezentáció
 - C++
 - Aspose.Slides
-description: "A Aspose.Slides for C++ fő prezentációs témái PowerPoint fájlok létrehozásához, testreszabásához és konvertálásához következetes márkázással."
+description: "Az Aspose.Slides for C++ fő prezentációs témái a PowerPoint fájlok következetes márkázással történő létrehozására, testreszabására és konvertálására."
 ---
 ## **Bevezetés**
 
-A prezentációs téma egy koordinált szín-, betűtípus-, háttérstílus-, kitöltés-, vonal- és effektuskészletet definiál. A témával kompatibilis objektumok ezekre a megosztott definíciókra hivatkoznak ahelyett, hogy minden vizuális tulajdonságot rögzített értékként tárolnának, így egy témafuttatással egyszerre sok objektum frissíthető.
+A prezentációs téma egy összehangolt szín-, betűtípus-, háttérstílus-, kitöltés-, vonal- és effektuskészletet határoz meg. A téma‑tudatos objektumok ezekre a közös definíciókra hivatkoznak, ahelyett, hogy minden vizuális tulajdonságot rögzített értékként tárolnának, így egy téma‑váltás egyszerre sok objektumon frissülhet.
 
-Aspose.Slides‑ban a prezentáció‑szintű téma a [Presentation::get_MasterTheme](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_mastertheme/) metódussal érhető el. A prezentáció alacsonyabb szinteken is tartalmazhat téma‑felülírásokat. Egy master a [MasterThemeManager::get_OverrideTheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/masterthememanager/get_overridetheme/) metódussal felülírhatja a prezentáció témáját, míg egy elrendezés vagy egy adott dia a [IOverrideThemeManager::get_OverrideTheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ioverridethememanager/get_overridetheme/) metódust használhatja. Gyakorlatban egy dia hatékony témája ezen öröklődési lánc mentén kerül feloldásra: prezentációs téma, master‑felülírás, elrendezés‑felülírás és dia‑felülírás.
+Az Aspose.Slides‑ben az előadás‑szintű téma a [Presentation::get_MasterTheme](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_mastertheme/) segítségével érhető el. Egy prezentáció tartalmazhat alacsonyabb szintű téma‑felülírásokat is. A master felülírhatja az előadás témáját a [MasterThemeManager::get_OverrideTheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/masterthememanager/get_overridetheme/) használatával, míg egy elrendezés vagy egyedi dia a [IOverrideThemeManager::get_OverrideTheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ioverridethememanager/get_overridetheme/) segítségével használhatja. Gyakorlatban egy dia hatótémája ezen öröklődési lánc mentén kerül feloldásra: prezentációs téma, master‑felülírás, elrendezés‑felülírás és dia‑felülírás.
 
-![Téma összetevői: színek, betűtípusok, háttérstílusok és effektusok](theme-constituents.png)
+![Témaelemek: színek, betűtípusok, háttérstílusok és effektusok](theme-constituents.png)
 
-Az alábbi szakaszok a leggyakoribb téma‑munkafolyamatokat mutatják be: téma megtekintése, színek és betűk cseréje, téma másolása vagy alkalmazása, háttér‑ és effektustílusok frissítése, valamint hatékony értékek kiolvasása az öröklődés és felülírások feloldása után.
+Az alábbi szakaszok a leggyakoribb téma‑munkafolyamatokat mutatják be: téma vizsgálata, színek és betűtípusok módosítása, téma másolása vagy alkalmazása, háttér‑ és effektusstílusok frissítése, valamint a hatásos értékek kiolvasása az öröklődés és a felülírások feloldása után.
 
-## **Téma megtekintése**
+## **Téma vizsgálata**
 
-A [MasterTheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/mastertheme/) objektum elérhetővé teszi a téma [get_ColorScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/mastertheme/get_colorscheme/), [get_FontScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/mastertheme/get_fontscheme/) és [get_FormatScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/mastertheme/get_formatscheme/) metódusait. Ezeknek a gyűjteményeknek a megtekintése a módosításuk előtt különösen hasznos, ha a prezentáció egy külső forrásból származik, mert a stílusbejegyzések száma és tartalma változhat.
+A [MasterTheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/mastertheme/) objektum lekéri a téma [get_ColorScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/mastertheme/get_colorscheme/), [get_FontScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/mastertheme/get_fontscheme/) és [get_FormatScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/mastertheme/get_formatscheme/) metódusait. Ezeknek a gyűjteményeknek a vizsgálata a módosításuk előtt különösen hasznos, ha egy prezentáció külső forrásból származik, mivel a stílusbejegyzések száma és tartalma változhat.
 
-Az alábbi példa a fő téma‑tulajdonságokat olvassa be, és jelentést készít arról, hogy hány háttér‑, kitöltés‑, vonal‑ és effektus‑stílus van tárolva a témában:
+Az alábbi példa beolvassa a fő téma‑tulajdonságokat, és jelentést készít arról, hogy hány háttér, kitöltés, vonal és effektusstílus van a témában tárolva:
 
 ```cpp
 #include <DOM/IColorFormat.h>
@@ -72,13 +72,86 @@ Console::WriteLine(u"Line styles: {0}", formatScheme->get_LineStyles()->get_Coun
 Console::WriteLine(u"Effect styles: {0}", formatScheme->get_EffectStyles()->get_Count());
 ```
 
-Ha egy fájl több master‑t használ, ne feltételezzük, hogy minden dia ugyanazzal a hatékony temával rendelkezik. Ellenőrizzük a diához tartozó master‑t, és használjuk a később ebben a cikkben bemutatott hatékony‑téma munkafolyamatot, ha elrendezési vagy dia‑felülírások lehetnek jelen.
+Ha egy fájl több master‑t használ, ne feltételezze, hogy minden dia ugyanazzal a hatótéma‑val rendelkezik. Vizsgálja meg a diához tartozó master‑t, és használja a később ebben a cikkben bemutatott hatótéma‑munkafolyamatot, ha elrendezés‑ vagy diafelülírások léteznek.
+
+### **Ható Kitöltés‑ és Vonalstílusok lekérése egy adott színhez**
+
+A téma‑stílusok összehasonlításához anélkül, hogy alakzatokra alkalmazná őket, hívja meg a [CreateThemeEffective](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithememanager/createthemeeffective/) metódust a dia téma‑kezelőjén. Az eredményül kapott téma [get_FormatScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithemeeffectivedata/get_formatscheme/) metódusával hívja meg a [GetFillStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/iformatschemeeffectivedata/getfillstyles/) és a [GetLineStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/iformatschemeeffectivedata/getlinestyles/) metódusokat.
+
+Mindkét metódus a `styleColor`‑t használja a megadott értéktől függő színek feloldásához. A téma könnyebb vagy sötétebb árnyalatok előállításához transzformációkat alkalmazhat. A fix színek változatlanok maradnak.
+
+Az alábbi példa összehasonlítja egy új prezentáció alapértelmezett témájának kitöltés‑ és vonalstílusait piros és kék színnel:
+
+```cpp
+#include <DOM/FillType.h>
+#include <DOM/IFillFormatEffectiveData.h>
+#include <DOM/IGradientFormatEffectiveData.h>
+#include <DOM/IGradientStopCollectionEffectiveData.h>
+#include <DOM/IGradientStopEffectiveData.h>
+#include <DOM/ILineFillFormatEffectiveData.h>
+#include <DOM/ILineFormatEffectiveData.h>
+#include <DOM/ISlide.h>
+#include <DOM/Presentation.h>
+#include <DOM/Theme/IFillFormatCollectionEffectiveData.h>
+#include <DOM/Theme/IFormatSchemeEffectiveData.h>
+#include <DOM/Theme/ILineFormatCollectionEffectiveData.h>
+#include <DOM/Theme/IOverrideThemeManager.h>
+#include <DOM/Theme/IThemeEffectiveData.h>
+#include <drawing/color.h>
+#include <system/console.h>
+
+using namespace Aspose::Slides;
+using namespace System;
+using namespace System::Drawing;
+
+auto presentation = MakeObject<Presentation>();
+auto slide = presentation->get_Slide(0);
+
+auto theme = slide->get_ThemeManager()->CreateThemeEffective();
+auto scheme = theme->get_FormatScheme();
+
+for (auto styleColor : { Color::get_Red(), Color::get_Blue() })
+{
+    Console::WriteLine(u"Style color: {0}", styleColor.get_Name());
+
+    for (auto fill : scheme->GetFillStyles(styleColor))
+    {
+        Console::WriteLine(u"Fill type: {0}", fill->get_FillType());
+
+        if (fill->get_FillType() == FillType::Solid)
+            Console::WriteLine(u"  Color: {0}", fill->get_SolidFillColor());
+        else if (fill->get_FillType() == FillType::Gradient)
+        {
+            for (auto stop : fill->get_GradientFormat()->get_GradientStops())
+                Console::WriteLine(u"  Gradient stop color: {0}", stop->get_Color());
+        }
+    }
+
+    for (auto line : scheme->GetLineStyles(styleColor))
+    {
+        auto fill = line->get_FillFormat();
+        Console::WriteLine(u"Line width: {0} pt, fill type: {1}", line->get_Width(), fill->get_FillType());
+
+        if (fill->get_FillType() == FillType::Solid)
+            Console::WriteLine(u"  Color: {0}", fill->get_SolidFillColor());
+        else if (fill->get_FillType() == FillType::Gradient)
+        {
+            for (auto stop : fill->get_GradientFormat()->get_GradientStops())
+                Console::WriteLine(u"  Gradient stop color: {0}", stop->get_Color());
+        }
+    }
+}
+```
+
+Az alapértelmezett témában a pirosról kékre váltás módosítja a szilárd kitöltési színeket, a fokozat‑állomás színeket és a vonalszíneket. A vonalvastagságok változatlanok maradnak: 0,75, 2 és 3 pont. Más témák más eredményt adhatnak.
+
+Ezek a metódusok a ható téma‑stílusokat vizsgálják anélkül, hogy a témát módosítanák vagy a stílusokat alakzatokra alkalmaznák. A helyi formázás felülírhatja ezeket a stílusokat. Egy alakzat végső megjelenésének vizsgálatához lásd a [Shape Effective Properties](/slides/hu/cpp/shape-effective-properties/) oldalt.
 
 ## **Téma színeinek módosítása**
 
-A témával kompatibilis kitöltések, vonalak és szöveg hivatkozhat egy logikai színre a [SchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/schemecolor/) felsorolásból. Amikor a téma [IColorScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/icolorscheme/) megfelelő bejegyzését megváltoztatjuk, minden objektum, amely még mindig arra a téma‑színre hivatkozik, az új értékkel kerül feloldásra. Azok az objektumok, amelyek közvetlen RGB‑színt használnak, nem változnak meg egy téma‑szín frissítésekor.
+A téma‑tudatos kitöltések, vonalak és szövegek a [SchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/schemecolor/) felsorolás logikai színére hivatkozhatnak. Amikor a téma [IColorScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/icolorscheme/) megfelelő bejegyzését módosítja, minden objektum, amely továbbra is arra a téma‑színre hivatkozik, az új értékkel lesz feloldva. Azok az objektumok, amelyek közvetlen RGB‑színt használnak, nem változnak a téma‑szín frissítésekor.
 
-Az alábbi teljes példakód létrehoz egy alakzatot, amely a `Accent4` színt használja, megváltoztatja a téma `Accent4` színét pirosra, elmenti a prezentációt, újra megnyitja, és kiírja a hatékony kitöltőszínt:
+Az alábbi végponttól‑végpontig tartó példa egy olyan alakzatot hoz létre, amely a `Accent4`‑et használja, megváltoztatja a téma `Accent4` színét pirosra, menti a prezentációt, újra megnyitja, és kiírja a ható kitöltési színt:
 
 ```cpp
 #include <DOM/FillType.h>
@@ -119,18 +192,19 @@ auto effectiveFill = savedShape->get_FillFormat()->GetEffective();
 Console::WriteLine(u"Effective fill color: {0}", effectiveFill->get_SolidFillColor());
 ```
 
-Mivel a téglalap továbbra is a `Accent4`‑hez van kapcsolva, a látható színe a téma módosítása után piros lesz. Ha a séma‑színt közvetlen színre cseréljük az alakzaton, a későbbi `Accent4` változások már nem érintik azt a kitöltést.
+Mivel a téglalap továbbra is a `Accent4`‑hez van kapcsolva, látható színe a téma módosítása után piros lesz. Ha a séma‑színt közvetlen színre cseréli az alakzaton, a későbbi `Accent4`‑változások már nem befolyásolják azt a kitöltést.
 
 ### **Színek használata a kiegészítő palettáról**
 
-A PowerPoint világosabb és sötétebb változatokat állít elő egy téma‑színből színátalakítások alkalmazásával. Az Aspose.Slides ezeket az átalakításokat a [ColorTransformOperation](https://reference.aspose.com/slides/cpp/aspose.slides/colortransformoperation/) segítségével teszi elérhetővé.
+A PowerPoint a téma‑színből világosabb és sötétebb variánsokat hoz létre színtranszformációk alkalmazásával. Az Aspose.Slides ezeket a transzformációkat a [ColorTransformOperation](https://reference.aspose.com/slides/cpp/aspose.slides/colortransformoperation/) segítségével teszi elérhetővé.
 
-![A fő téma színek és a kiegészítő palettából generált világosabb és sötétebb színek](additional-palette-colors.png)
+![Alapvető téma‑színek és a kiegészítő palettából generált világosabb és sötétebb színek](additional-palette-colors.png)
 
-**1** - Fő téma színek.  
-**2** - A fő téma színekből előállított világosabb és sötétebb változatok.
+**1** – Alapvető téma‑színek.
 
-Az alábbi példa hat téglalapot hoz létre a `Accent4` alapján, ötödikre luminancia‑átalakítást alkalmaz, és elmenti az eredményt:
+**2** – Az alapvető téma‑színekből előállított világosabb és sötétebb variánsok.
+
+Az alábbi példa hat téglalapot hoz létre a `Accent4` alapján, ötön szín‑transzformációt alkalmaz, majd elmenti az eredményt:
 
 ```cpp
 #include <DOM/ColorTransformOperation.h>
@@ -199,33 +273,33 @@ solidFillColor6->get_ColorTransform()->Add(ColorTransformOperation::MultiplyLumi
 presentation->Save(u"theme-color-palette.pptx", SaveFormat::Pptx);
 ```
 
-Ezek a változatok továbbra is a téma‑színen alapulnak. Ha a `Accent4` később változik, az átalakított színek az új `Accent4` értékből kerülnek újraszámításra.
+Ezek a variánsok továbbra is a téma‑színen alapulnak. Ha a `Accent4` később megváltozik, az átalakított színek az új `Accent4` értékből lesznek újraszámolva.
 
 ### **A `SchemeColor` értékek leképezése az `IColorScheme` helyekre**
 
-A [SchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/schemecolor/) felsorolás a `Text1`, `Background1`, `Text2` és `Background2` értékeket használja, míg az [IColorScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/icolorscheme/) ugyanazokat a téma‑helyeket `Dark1`, `Light1`, `Dark2` és `Light2` néven teszi elérhetővé. A leképezés állandó:
+A [SchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/schemecolor/) felsorolás a `Text1`, `Background1`, `Text2` és `Background2` értékeket használja, míg az [IColorScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/icolorscheme/) ugyanazokat a téma‑helyeket `Dark1`, `Light1`, `Dark2` és `Light2` néven teszi közzé. A leképezés rögzített:
 
 * `Text1` = `Dark1`
 * `Background1` = `Light1`
 * `Text2` = `Dark2`
 * `Background2` = `Light2`
 
-Ezek ugyanazon téma‑helyek alternatív nevei; nem dinamikusan átalakított értékek.
+Ezek ugyanazon téma‑helyek alternatív nevei; nem dinamikus átalakítások eredményei.
 
-## **Téma betűtípusainak módosítása**
+## **Téma betűtípusaiban módosítás**
 
-A téma‑betűkészlet egy fő betűtípus‑készletet tartalmaz a címsorokhoz és egy kisebb betűtípus‑készletet a törzsszöveghez. A [FontScheme::get_Major](https://reference.aspose.com/slides/cpp/aspose.slides.theme/fontscheme/get_major/) és a [FontScheme::get_Minor](https://reference.aspose.com/slides/cpp/aspose.slides.theme/fontscheme/get_minor/) metódusok teszik ezeket a készleteket elérhetővé.
+Egy téma‑betűtípus‑séma fő betűkészletet tartalmaz a címekhez és kisebb betűkészletet a törzsszöveghez. A [FontScheme::get_Major](https://reference.aspose.com/slides/cpp/aspose.slides.theme/fontscheme/get_major/) és a [FontScheme::get_Minor](https://reference.aspose.com/slides/cpp/aspose.slides.theme/fontscheme/get_minor/) metódusok ezeknek a készleteknek a lekérését biztosítják.
 
-PowerPoint‑kompatibilis téma‑betűazonosítók használhatók szövegformázásnál:
+A PowerPoint‑kompatibilis téma‑betűtípus‑azonosítók a szövegformázásban használhatók:
 
-* `+mn-lt` - Törzsszöveg Latin (Minor Latin Font)
-* `+mj-lt` - Címsor Latin (Major Latin Font)
-* `+mn-ea` - Törzsszöveg Kelet‑ázsiai (Minor East Asian Font)
-* `+mj-ea` - Címsor Kelet‑ázsiai (Major East Asian Font)
-* `+mn-cs` - Törzsszöveg Komplex írásrendszer (Minor Complex Script Font)
-* `+mj-cs` - Címsor Komplex írásrendszer (Major Complex Script Font)
+* `+mn-lt` – Testbetű Latin (Minor Latin Font)
+* `+mj-lt` – Címbetű Latin (Major Latin Font)
+* `+mn-ea` – Testbetű Kelet‑Ázsiai (Minor East Asian Font)
+* `+mj-ea` – Címbetű Kelet‑Ázsiai (Major East Asian Font)
+* `+mn-cs` – Testbetű Összetett írásrendszer (Minor Complex Script Font)
+* `+mj-cs` – Címbetű Összetett írásrendszer (Major Complex Script Font)
 
-Az alábbi példa létrehoz egy címsort, amely a fő latin téma‑betűtípust használ, és egy törzssorát, amely a kisebb latin téma‑betűtípust használja. Ezután megváltoztatja a téma betűtípusait, és elmenti az eredményt:
+Az alábbi példa egy címet hoz létre, amely a fő Latin téma‑betűtípust használja, valamint egy törzssor egy kisebb Latin téma‑betűtípussal. Ezután módosítja a téma‑betűtípusokat, és elmenti az eredményt:
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -265,21 +339,21 @@ presentation->get_MasterTheme()->get_FontScheme()->get_Minor()->set_LatinFont(Ma
 presentation->Save(u"theme-fonts.pptx", SaveFormat::Pptx);
 ```
 
-A címsor a fő betűtípust, a törzsszöveg pedig a kisebb betűtípust követi. Azok a szövegek, amelyek kifejezett betűnevet tartalmaznak a téma‑azonosító helyett, nem váltanak automatikusan, amikor a téma‑betűkészlet megváltozik.
+A cím a fő betűtípust, a törzsszöveg pedig a kisebb betűtípust követi. Az explicit betűtípus‑névvel ellátott szöveg nem vált automatikusan, ha a téma‑betűtípus‑séma megváltozik.
 
-A fő és a kisebb betűkészlet tartalmazhat betűtérképeket is egyedi írásrendszerekhez, például cirill, arab, japán, georgiai és thaana. Ezeknek a térképeknek a megtekintéséhez, hozzáadásához, cseréjéhez vagy eltávolításához lásd a [Script‑Specific Theme Fonts](/slides/hu/cpp/script-specific-font-mappings/) oldalt.
+A fő és a kisebb betűkészletek tartalmazhatnak betűtípus‑leképezéseket is egyedi írásrendszerekhez, például cirill, arab, japán, grúz és thaana. Ezik a leképezések vizsgálatához, hozzáadásához, cseréjéhez vagy eltávolításához lásd a [Script-Specific Theme Fonts](/slides/hu/cpp/script-specific-font-mappings/) oldalt.
 
 {{% alert color="info" title="Tip" %}}
-További információk a prezentációs betűkészletekről: lásd a [PowerPoint Fonts](/slides/hu/cpp/powerpoint-fonts/) oldalt.
+További információkért a prezentáció‑betűtípusokról lásd a [PowerPoint Fonts](/slides/hu/cpp/powerpoint-fonts/) oldalt.
 {{% /alert %}}
 
-### **Téma betűtípus hivatkozások feloldása**
+### **Téma‑betűtípus‑referenciák feloldása**
 
-Szöveget ellenőrzve a [IFontData::get_FontName](https://reference.aspose.com/slides/cpp/aspose.slides/ifontdata/get_fontname/) tartalmazhat téma‑hivatkozást, például `+mn-lt`, a betűtípusnév helyett. A hivatkozás feloldásához hívd a [IFontData::GetFontName](https://reference.aspose.com/slides/cpp/aspose.slides/ifontdata/getfontname/)‑t a megfelelő [IThemeEffectiveData](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithemeeffectivedata/) objektummal. A `+mj` és `+mn` előtagok a fő és a kisebb betűkészleteket választják; a `-lt`, `-ea` és `-cs` utótagok a latin, kelet‑ázsiai és komplex írásrendszer betűket jelölik.
+Szöveg vizsgálatakor az [IFontData::get_FontName](https://reference.aspose.com/slides/cpp/aspose.slides/ifontdata/get_fontname/) tartalmazhat olyan téma‑referenciát, mint a `+mn-lt`, ahelyett, hogy betűcsalád‑nevet adna meg. Hívja meg az [IFontData::GetFontName](https://reference.aspose.com/slides/cpp/aspose.slides/ifontdata/getfontname/) metódust a megfelelő [IThemeEffectiveData](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithemeeffectivedata/) segítségével a referencia feloldásához. A `+mj` és `+mn` előtagok a fő és kisebb betűkészleteket választják; a `-lt`, `-ea` és `-cs` utótagok a latin, kelet‑ázsiai és összetett írásrendszer betűtípusait jelentik.
 
-A hatékony témát a [IThemeable::CreateThemeEffective](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithemeable/createthemeeffective/) metódussal szerezheted meg azon objektumon, amelyre a téma alkalmazva van a vizsgált szövegre. Egy normál dián a `slide->CreateThemeEffective()` használatával a kontextus tartalmazza az adott dia örökölt témáját és a helyi felülírásokat. Elrendezés vagy master ellenőrzésekor a saját hatékony témáját kell használni. Ne feltételezd, hogy az első master témája minden diára érvényes.
+Szerezze be a ható‑témát az [IThemeable::CreateThemeEffective](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithemeable/createthemeeffective/) metódussal azon objektumnál, amelynek a téma a vizsgált szövegre vonatkozik. Egy dián lévő normál szöveg esetén használja a `slide->CreateThemeEffective()`-et, hogy a kontextus tartalmazza a dia örökölt témáját és a helyi felülírásokat. Elrendezés vagy master vizsgálatakor használja annak saját ható‑témáját. Ne feltételezze, hogy az első master téma minden diára érvényes.
 
-Az alábbi példa olyan szövegrészt hoz létre, amely kifejezetten a kisebb latin betűtípust hivatkozza. A slide‑betűkészletet a [IOverrideTheme::InitFontSchemeFromInherited](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ioverridetheme/initfontschemefrominherited/)‑vel inicializálja, és a fő és a kisebb latin családokat `Arial`‑ra és `Calibri`‑ra állítja, így a példát bemeneti fájl nélkül is reprodukálhatóvá teszi.
+Az alábbi példa egy szövegrészt hoz létre, amely kifejezetten a kisebb Latin betűtípust hivatkozza. Egy diára vonatkozó betűkészletet inicializál a [IOverrideTheme::InitFontSchemeFromInherited](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ioverridetheme/initfontschemefrominherited/) segítségével, és a fő és kisebb Latin családokat `Arial`‑ra és `Calibri`‑ra állítja, így az eredmény bemeneti fájl nélkül reprodukálható.
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -326,26 +400,26 @@ auto explicitFontName = explicitFont->GetFontName(effectiveTheme);
 Console::WriteLine(u"{0} -> {1}", explicitFont->get_FontName(), explicitFontName);
 ```
 
-A kimenet `+mn-lt -> Calibri`, majd `Verdana -> Verdana`. A tárolt hivatkozás változatlan marad, míg a kifejezett családnevet változatlanul visszaadja. Ha a rész `+mj-lt`‑t használna, ebben a témában `Arial`‑ra oldódna fel.
+A kimenet `+mn-lt -> Calibri`, majd `Verdana -> Verdana`. A tárolt referencia változatlan marad, míg a kifejezett családnév változatlanul visszatér. Ha a rész `+mj-lt`‑t használt volna, akkor ebben a témában az `Arial`‑ra oldódna fel.
 
-A téma‑hivatkozás feloldása megmutatja a téma által megadott betűcsaládot. Nem ellenőrzi a betűk elérhetőségét vagy a renderelés során végbemenő betűcsere‑ vagy glif‑fallback folyamatot. Lásd a [Font Selection Sequence](/slides/hu/cpp/font-selection-sequence/) és a [Font Substitution](/slides/hu/cpp/font-substitution/) oldalakat a különálló lépésekhez.
+A téma‑referencia feloldása megadja a téma által meghatározott betűcsaládot. Nem ellenőrzi a betűkészlet elérhetőségét, és nem határozza meg, hogy a helyettesítés vagy a glyf‑fallback után melyik betűfájl kerül végül felhasználásra. Erről a külön lépésekről lásd a [Font Selection Sequence](/slides/hu/cpp/font-selection-sequence/) és a [Font Substitution](/slides/hu/cpp/font-substitution/) oldalakat.
 
 ## **Téma másolása vagy alkalmazása**
 
-Az alábbi munkafolyamatok különböző téma‑problémákat oldanak meg.
+Az alábbi munkafolyamatok különböző téma‑kapcsolatos problémákat oldanak meg.
 
-### **Külső téma alkalmazása egy masterhez tartozó diákra**
+### **Külső téma alkalmazása a master‑függő diákra**
 
-Használd az [IMasterSlide::ApplyExternalThemeToDependingSlides](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslide/applyexternalthemetodependingslides/) metódust, ha egy PowerPoint‑témafájl (`.thmx`) áll rendelkezésre, és minden, egy adott masterhez tartozó diát új stílusra akarsz állítani. Válaszd ki a master‑t a [Presentation::get_Masters](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_masters/) gyűjteményből, amely a [IMasterSlideCollection](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslidecollection/)‑t valósítja meg, és add át a témafájlnak az útvonalát a metódusnak.
+Használja a [IMasterSlide::ApplyExternalThemeToDependingSlides](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslide/applyexternalthemetodependingslides/) metódust, ha egy PowerPoint téma‑fájlt (`.thmx`) szeretne alkalmazni, és minden olyan diát újra formázni kíván, amely egy adott master‑től függ. Válassza ki a master‑t a [Presentation::get_Masters](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_masters/) gyűjteményből, amely a [IMasterSlideCollection](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslidecollection/) interfészt valósítja meg, majd adja át a téma‑fájl elérési útját a metódusnak.
 
-A metódus a következő lépéseket hajtja végre:
+A metódus a következő műveleteket végzi:
 
-1. Létrehoz egy új master‑diát a kiválasztott master alapján.  
-1. Alkalmazza a külső témát az új masterre.  
-1. Az új masterhez rendeli az összes korábban a kiválasztott masterhez tartozó diát.  
-1. Visszaadja az újonnan létrehozott [IMasterSlide](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslide/) objektumot.
+1. Létrehozza az új master‑diát a kiválasztott master alapján.
+1. Alkalmazza a külső témát az új master‑re.
+1. Hozzá rendeli az új master‑t minden olyan diához, amely korábban a kiválasztott master‑től függött.
+1. Visszaadja a frissen létrehozott [IMasterSlide](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslide/) objektumot.
 
-Az alábbi példa egy külső témát alkalmaz a első masterhez tartozó diákra, és elmenti a prezentációt:
+Az alábbi példa egy külső témát alkalmaz az első master‑től függő diákra, majd elmenti a prezentációt:
 
 ```cpp
 #include <DOM/IMasterSlide.h>
@@ -366,19 +440,19 @@ Console::WriteLine(u"Created master: {0}", themedMaster->get_Name());
 presentation->Save(u"presentation-with-external-theme.pptx", SaveFormat::Pptx);
 ```
 
-Érvénytelen, sérült vagy nem támogatott téma [PptxException](https://reference.aspose.com/slides/cpp/aspose.slides/pptxexception/) vagy annak formátum‑specifikus leszármazottját válthatja ki. Érvényesítsd a felhasználók által megadott útvonalakat, kezeld a fájlrendszer‑hozzáférési hibákat, és csak a téma sikeres alkalmazása után mentsd a prezentációt.
+Érvénytelen, sérült vagy nem támogatott téma [PptxException](https://reference.aspose.com/slides/cpp/aspose.slides/pptxexception/) vagy annak formátum‑specifikus alosztályait eredményezheti. Ellenőrizze a felhasználók által megadott útvonalakat, kezelje a fájlrendszer‑hozzáférési hibákat, és csak akkor mentse a prezentációt, ha a téma sikeresen alkalmazva lett.
 
-Csak a kiválasztott masterhez tartozó diák kerülnek átrendelésre. Más masterhez tartozó diák megőrzik meglévő master‑ és témaismeretüket. A téma‑érzékeny színek, betűk, kitöltések, vonalak, háttér‑ és effektus‑stílusok az új külső témához igazodnak. A közvetlenül hozzárendelt színek, betűk, kitöltések és egyéb explicit formázások változatlanok maradhatnak. Az elrendezés‑ és dia‑szintű felülírások szintén felülbírálhatják az új master‑től örökölt értékeket.
+Csak a kiválasztott master‑től függő diák kerülnek átállításra. Más master‑khez tartozó diák megtartják meglévő master‑eiket és témáikat. A téma‑tudatos színek, betűtípusok, kitöltések, vonalak, háttér‑ és effektusok a külső témához igazodnak. A közvetlenül megadott színek, betűtípusok, kitöltések és egyéb explicit formázások változatlanok maradhatnak. Az elrendezés‑ és dia‑szintű felülírások is felülbírálhatják az új master‑től öröklött értékeket.
 
-A téma olyan betűket is hivatkozhat, amelyek nincsenek elérhetőek a futtatási környezetben. A következetes renderelés és export érdekében telepítsd a szükséges betűkészleteket, biztosítsd őket [egyéni betűforrások](/slides/hu/cpp/custom-font/)–on keresztül, vagy konfiguráld a [font substitution](/slides/hu/cpp/font-substitution/) beállítást.
+A téma hivatkozhat olyan betűtípusokra, amelyek nincsenek jelen a futási környezetben. A konzisztens renderelés és export érdekében telepítse a szükséges betűtípusokat, biztosítsa őket a [custom font sources](/slides/hu/cpp/custom-font/) révén, vagy konfigurálja a [font substitution](/slides/hu/cpp/font-substitution/) beállításait.
 
-Ez egy közvetlen master‑szintű munkafolyamat: a metódus egy `.thmx` fájl elérési útját fogadja, és nem igényel manuális slide‑ vagy layout‑szintű téma‑felülírások létrehozását.
+Ez egy közvetlen master‑szintű munkafolyamat: a metódus egy `.thmx` fájl elérési útját várja, és nem igényel kézi slide‑ vagy layout‑szintű téma‑felülírások létrehozását.
 
-### **Különböző külső témák alkalmazása több‑masteres prezentációban**
+### **Különböző külső témák alkalmazása többlettal rendelkező prezentációban**
 
-Ha a releváns master előre nem ismert, szerezd be egy reprezentatív dia segítségével az [ISlide::get_LayoutSlide](https://reference.aspose.com/slides/cpp/aspose.slides/islide/get_layoutslide/) és a [ILayoutSlide::get_MasterSlide](https://reference.aspose.com/slides/cpp/aspose.slides/ilayoutslide/get_masterslide/) metódusokkal. Tárold az eredeti master‑referenciákat, mielőtt bármilyen témát alkalmaznál, mivel minden hívás egy új master‑t hoz létre a prezentációban.
+Ha a releváns master nincs előre meghatározva, szerezze be egy képviselő dia segítségével a [ISlide::get_LayoutSlide](https://reference.aspose.com/slides/cpp/aspose.slides/islide/get_layoutslide/) és a [ILayoutSlide::get_MasterSlide](https://reference.aspose.com/slides/cpp/aspose.slides/ilayoutslide/get_masterslide/) metódusokkal. Tárolja el az eredeti master‑referenciákat a témák alkalmazása előtt, mivel minden hívás egy új master‑t hoz létre a prezentációban.
 
-Az alábbi példa két szekció diáit használja a master‑ek meghatározásához, és minden csoporthoz különböző külső témát alkalmaz:
+Az alábbi példa két szekció diáit használja master‑jeik megtalálásához, és mindegyik csoporthoz másik külső témát alkalmaz:
 
 ```cpp
 #include <DOM/ILayoutSlide.h>
@@ -419,11 +493,11 @@ else
 }
 ```
 
-Az első hívás csak a `firstGroupMaster`‑hez tartozó diákra hat, a második pedig csak a `secondGroupMaster`‑hez tartozó diákra. Bármely más masterhez tartozó diák nem kap új stílust.
+Az első hívás csak a `firstGroupMaster`‑től függő diákra hat, a második pedig csak a `secondGroupMaster`‑től függő diákra. A többi master‑hez tartozó diák nem kap új stílust.
 
 ### **Forrástéma megőrzése diák áthelyezésekor**
 
-Ha egy diát egy másik prezentációba szeretnél áthelyezni, és meg akarod őrizni az eredeti megjelenését, klónozd a forrás‑master‑t a cél‑prezentációba a [IMasterSlideCollection::AddClone](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslidecollection/addclone/) metódussal, majd a diát a [ISlideCollection::AddClone](https://reference.aspose.com/slides/cpp/aspose.slides/islidecollection/addclone/) és a klónozott master‑rel. Ez a master‑t, annak elrendezéseit és a hozzákapcsolt témát együtt szállítja.
+Ha egy diát egy másik prezentációba szeretne áthelyezni, miközben megőrzi az eredeti megjelenését, klónozza a forrás‑master‑t a cél‑prezentációba a [IMasterSlideCollection::AddClone](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslidecollection/addclone/) segítségével, majd klónozza a diát a [ISlideCollection::AddClone](https://reference.aspose.com/slides/cpp/aspose.slides/islidecollection/addclone/) és a klónozott master használatával. Így a master, az elrendezések és a hozzá tartozó téma együtt kerül átvitelre.
 
 ```cpp
 #include <DOM/ILayoutSlide.h>
@@ -450,11 +524,11 @@ target->get_Slides()->AddClone(sourceSlide, clonedMaster, true);
 target->Save(u"theme-preserved.pptx", SaveFormat::Pptx);
 ```
 
-Ez a preferált munkafolyamat, amikor a forrás‑diának ugyanolyannak kell lennie a cél‑prezentációban. Ha egyszerűen csak a tartalmat klónozod egy nem kapcsolódó cél‑master‑re, a téma‑vezérelt színek, betűk, háttér‑ és effektus‑stílusok megváltozhatnak.
+Ez a preferált munkafolyamat akkor, amikor a forrás‑dia meg kell, hogy maradjon azonos a cél‑prezentációban. Egy nem kapcsolódó cél‑masterre történő tartalomklónozás megváltoztathatja a téma‑vezérelt színeket, betűtípusokat, háttereket és effektusokat.
 
 ### **Témaértékek alkalmazása meglévő diára**
 
-Ha a cél‑diának a jelenlegi master‑en és elrendezésen kell maradnia, inicializálj egy dia‑szintű felülírást a forrástémából. A [OverrideTheme::InitColorSchemeFrom](https://reference.aspose.com/slides/cpp/aspose.slides.theme/overridetheme/initcolorschemefrom/), a [OverrideTheme::InitFontSchemeFrom](https://reference.aspose.com/slides/cpp/aspose.slides.theme/overridetheme/initfontschemefrom/) és a [OverrideTheme::InitFormatSchemeFrom](https://reference.aspose.com/slides/cpp/aspose.slides.theme/overridetheme/initformatschemefrom/) metódusok a három fő téma‑komponenst másolják a felülírásba.
+Ha a cél‑diának a jelenlegi master‑jén és elrendezésén kell maradnia, inicializáljon egy dia‑szintű felülírást a forrástémából. A [OverrideTheme::InitColorSchemeFrom](https://reference.aspose.com/slides/cpp/aspose.slides.theme/overridetheme/initcolorschemefrom/), a [OverrideTheme::InitFontSchemeFrom](https://reference.aspose.com/slides/cpp/aspose.slides.theme/overridetheme/initfontschemefrom/) és a [OverrideTheme::InitFormatSchemeFrom](https://reference.aspose.com/slides/cpp/aspose.slides.theme/overridetheme/initformatschemefrom/) metódusok a három fő téma‑komponenst másolják a felülírásba.
 
 ```cpp
 #include <DOM/ISlide.h>
@@ -480,11 +554,11 @@ overrideTheme->InitFormatSchemeFrom(source->get_MasterTheme()->get_FormatScheme(
 target->Save(u"theme-applied-to-slide.pptx", SaveFormat::Pptx);
 ```
 
-Ez a dia által használt témát módosítja anélkül, hogy más diák örökölt témáját befolyásolná. A helyi felülírás eltávolításához és az örökölt értékek visszaállításához hívd a [OverrideTheme::Clear](https://reference.aspose.com/slides/cpp/aspose.slides.theme/overridetheme/clear/) metódust.
+Ez módosítja a diára alkalmazott témát, anélkül hogy a többi diát érintő, örökölt témát megváltoztatná. A helyi felülírás eltávolításához és az örökölt értékek visszaállításához hívja meg az [OverrideTheme::Clear](https://reference.aspose.com/slides/cpp/aspose.slides.theme/overridetheme/clear/) metódust.
 
-### **Téma felülírás alkalmazása elrendezéshez**
+### **Téma felülírásának alkalmazása egy elrendezésre**
 
-Az elrendezés‑szintű felülírás minden olyan diához tartozik, amely az adott elrendezést használja, kivéve ha egy konkrét dia saját felülírást tartalmaz. Az ugyanazok a inicializációs metódusok használhatók az elrendezés [IOverrideThemeManager](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ioverridethememanager/)‑én keresztül:
+Az elrendezés‑szintű felülírás azokra a diákra vonatkozik, amelyek ezt az elrendezést használják, hacsak egy adott dia nem rendelkezik saját felülírással. Ugyanezeket az inicializáló metódusokat használhatja az elrendezés [IOverrideThemeManager](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ioverridethememanager/) interfészén keresztül:
 
 ```cpp
 #include <DOM/ILayoutSlide.h>
@@ -512,17 +586,17 @@ overrideTheme->InitFormatSchemeFrom(source->get_MasterTheme()->get_FormatScheme(
 target->Save(u"theme-applied-to-layout.pptx", SaveFormat::Pptx);
 ```
 
-Használj master‑ vagy prezentáció‑szintű témát, amikor sok elrendezésnek és diáknak közös alap‑tervet kell követnie, elrendezés‑felülírást, ha egy elrendezés‑családnak eltérő stílusra van szüksége, és dia‑felülírást csak valódi kivételek esetén. A túlzott dia‑szintű felülírások nehezebbé teszik a későbbi globális téma‑módosítások előrejelzését.
+Használjon master‑ vagy prezentáció‑szintű témát, ha sok elrendezésnek és diáknak közös alaptervet kell megosztania, elrendezés‑felülírást, ha egy elrendezés‑családnak eltérő stílusra van szüksége, és dia‑felülírást csak valódi kivételekhez. A túlzott dia‑szintű felülírások nehezebbé teszik a későbbi globális téma‑változtatások előrejelzését.
 
-## **Téma háttérstílusainak frissítése**
+## **Téma háttérstílusok frissítése**
 
-A téma háttér‑kitöltései a [FormatScheme::get_BackgroundFillStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/formatscheme/get_backgroundfillstyles/) gyűjteményben vannak tárolva. A PowerPoint a felhasználói felületen több háttér‑választási lehetőséget jeleníthet meg, mint amennyi kitöltés‑definíció fizikailag tárolva van ebben a gyűjteményben, mert a UI kombinálhat téma‑kitöltéseket téma‑színekkel és egyéb stílus‑referenciákkal.
+A téma háttér‑kitöltései a [FormatScheme::get_BackgroundFillStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/formatscheme/get_backgroundfillstyles/) metódusban tárolódnak. A PowerPoint a felhasználói felületén több háttér‑választást mutathat, mint amennyi kitöltés‑definíció fizikailag szerepel ebben a gyűjteményben, mivel a UI képes a téma‑kitöltéseket téma‑színekkel és egyéb stílus‑referenciákkal kombinálni.
 
-![PowerPoint háttér‑stílus galéria egy prezentáció‑témához](presentation-design_8.png)
+![PowerPoint háttér‑stílus galéria egy prezentációs témához](presentation-design_8.png)
 
-Mielőtt háttér‑stílust használnál, ellenőrizd a tárolt gyűjteményt és a jelenlegi [Background::get_StyleIndex](https://reference.aspose.com/slides/cpp/aspose.slides/background/get_styleindex/) értéket. A `StyleIndex` a `0` értéket használja „nincs téma‑kitöltés” esetén; a pozitív értékek téma‑háttér‑stílus‑referenciák. Ez más, mint a C++ gyűjtemény közvetlen indexelése `idx_get(0)` esetén, ahol a `0` az első tárolt elem. Ne feltételezd, hogy minden prezentáció ugyanannyi háttér‑kitöltési stílust tartalmaz.
+Mielőtt háttér‑stílust alkalmazna, vizsgálja meg a tárolt gyűjmentet és a jelenlegi [Background::get_StyleIndex](https://reference.aspose.com/slides/cpp/aspose.slides/background/get_styleindex/) értéket. A `StyleIndex` a `0`‑t használja a témamentes kitöltéshez; a pozitív értékek a téma‑háttér‑stílus‑referenciákat jelzik. Ez eltér attól, amikor egy C++ gyűjteményt közvetlenül indexel `idx_get(0)`, ahol a `0` az első tárolt elemet jelenti. Ne feltételezze, hogy minden prezentáció ugyanannyi háttér‑kitöltési stílussal rendelkezik.
 
-Az alábbi példa jelenti a rendelkezésre álló háttér‑kitöltések számát, egy téma‑háttér‑referenciát rendel az első masterhez, és elmenti a prezentációt:
+Az alábbi példa kiírja a rendelkezésre álló háttér‑kitöltések számát, egy témamentes háttér‑referenciát rendeli az első master‑hez, majd elmenti a prezentációt:
 
 ```cpp
 #include <DOM/BackgroundType.h>
@@ -554,25 +628,25 @@ if (backgroundStyles->get_Count() > 0)
 }
 ```
 
-A látható eredmény a master által hivatkozott téma‑bejegyzéstől és az elrendezés‑ vagy dia‑szintű háttér‑felülírásoktól függ. Ha egy dia saját háttérrel rendelkezik, a master háttér módosítása nem feltétlenül befolyásolja azt a diát. Használd a [Background::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/background/geteffective/)‑t, ha a végleges háttérre van szükséged az öröklődés után.
+A látható eredmény a master által hivatkozott téma‑bejegyzéstől, valamint az elrendezés‑ vagy dia‑szintű háttér‑felülírásoktól függ. Ha egy dia saját háttérrel rendelkezik, a csak a master‑háttér módosítása nem feltétlenül változtatja meg azt a diát. Használja a [Background::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/background/geteffective/) metódust, ha a végső háttérre van szüksége az öröklődés után.
 
 {{% alert color="warning" title="Warning" %}}
-A `StyleIndex` nem egy nullára indexelt gyűjteményindex. Kerüld a stílusszámok hard‑kódolását egy fájlból, és a másik fájlban való felhasználását, mivel a téma‑stílusdefiníciók prezentáció‑specifikusak.
+Ne tekintse a `StyleIndex`‑et nullával kezdődő gyűjtemény‑indexnek. Kerülje a egy fájlból származó stílus‑szám hard‑kódolását és annak feltételezését, hogy egy másik fájlban ugyanazt a megjelenést eredményezi; a téma‑stílus‑definíciók prezentáció‑specifikusak.
 {{% /alert %}}
 
 {{% alert color="info" title="Tip" %}}
 Közvetlen háttér‑formázáshoz és háttér‑öröklődéshez lásd a [Presentation Background](/slides/hu/cpp/presentation-background/) oldalt.
 {{% /alert %}}
 
-## **Téma effektusainak frissítése**
+## **Téma effektusok frissítése**
 
-A téma formátum‑sémája különálló [FormatScheme::get_FillStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/formatscheme/get_fillstyles/), [FormatScheme::get_LineStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/formatscheme/get_linestyles/) és [FormatScheme::get_EffectStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/formatscheme/get_effectstyles/) gyűjteményeket tartalmaz. A tipikus Office‑témák gyakran három fő stílusbejegyzést tartalmaznak, amelyek vizuálisan a finom, közepes és intenzív formázásnak felelnek meg, de a kódnak minden gyűjteményt ellenőriznie kell az állandó szám feltételezése helyett.
+A téma‑formátumséma külön [FormatScheme::get_FillStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/formatscheme/get_fillstyles/), [FormatScheme::get_LineStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/formatscheme/get_linestyles/) és [FormatScheme::get_EffectStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/formatscheme/get_effectstyles/) gyűjteményeket tartalmaz. A tipikus Office‑témák gyakran három fő stílus‑bejegyzést tartalmaznak, amelyek vizuálisan a finom, közepes és intenzív formázásnak felelnek meg, de a kódnak a gyűjteményeket egyenként kell vizsgálnia, ahelyett, hogy rögzített számot feltételezne.
 
-![Finom, közepes és intenzív téma‑effektek ugyanazon alakzaton](presentation-design_10.png)
+![Finom, közepes és intenzív téma‑effektusok, amelyeket ugyanarra az alakzatra alkalmaznak](presentation-design_10.png)
 
-C++‑ban a gyűjtemény indexelése nullára indul: az `idx_get(0)` az első tárolt stílus, az `idx_get(2)` a harmadik. Az alakzat‑stílus‑referenciák indexei egy külön fogalom, amely a [IShapeStyle](https://reference.aspose.com/slides/cpp/aspose.slides/ishapestyle/)‑n keresztül érhető el. Egy téma‑stílus módosítása azokra az alakzatokra van hatással, amelyek arra a téma‑stílusra hivatkoznak; a közvetlen formázással rendelkező alakzatok változatlanok maradhatnak.
+C++‑ban a gyűjtemény indexelése nullával kezdődik: az `idx_get(0)` az első tárolt stílust, az `idx_get(2)` a harmadikat adja. Egy alakzat stílus‑referenciái egy külön koncepciót képeznek, amelyet az [IShapeStyle](https://reference.aspose.com/slides/cpp/aspose.slides/ishapestyle/) biztosít. Egy téma‑stílus módosítása hatással van azokra az alakzatokra, amelyek arra a téma‑stílusra hivatkoznak; a közvetlen formázást alkalmazó alakzatok változatlanok maradhatnak.
 
-Az alábbi példa ellenőrzi, hogy a szükséges stílusbejegyzések léteznek, módosítja az első vonal‑stílust, a harmadik kitöltő‑stílust, engedélyezi a külső árnyékot a harmadik effektus‑stílusban, és elmenti az eredményt:
+Az alábbi példa ellenőrzi, hogy a szükséges stílus‑bejegyzések léteznek-e, módosítja az első vonal‑stílust, a harmadik kitöltési‑stílust, egy külső árnyékot aktivál a harmadik effektus‑stílusban, majd elmenti az eredményt:
 
 ```cpp
 #include <DOM/Effects/IOuterShadow.h>
@@ -625,15 +699,15 @@ else
 }
 ```
 
-Az ezekre a helyekre hivatkozó alakzatoknál az első téma‑vonal‑stílus piros lesz, a harmadik téma‑kitöltő‑stílus szilárd erdei zöld, a harmadik effektus‑stílus pedig egy 10 pont távolságú külső árnyékot kap. A pontos vizuális eredmény továbbra is attól függ, hogy melyik stílushelyet hivatkozza az egyes alakzat, és hogy a közvetlen formázás felülírja‑e a témát.
+Az ezekre a slotokra hivatkozó alakzatok esetén az első téma‑vonal‑stílus pirosra változik, a harmadik téma‑kitöltési‑stílus szilárd erdei zöldre, a harmadik effektus‑stílus pedig egy 10 pont távolságú külső árnyékot kap. A pontos vizuális eredmény továbbra is attól függ, hogy melyik slotra hivatkozik az adott alakzat, és hogy a közvetlen formázás felülírja‑e a témát.
 
-![Téma‑effektus‑stílusok módosítása vonal, kitöltés és árnyék beállítások után](presentation-design_11.png)
+![Téma‑effektus‑stílusok módosítása után: vonal, kitöltés és árnyék változtatása](presentation-design_11.png)
 
-## **Kitöltési és vonal‑stílusok kiválasztása egy alakzathoz**
+## **Alakzat számára a téma kitöltési és vonal‑stílusainak kiválasztása**
 
-Egy alakzat a [IShapeStyle::set_FillStyleIndex](https://reference.aspose.com/slides/cpp/aspose.slides/ishapestyle/set_fillstyleindex/) és a [IShapeStyle::set_LineStyleIndex](https://reference.aspose.com/slides/cpp/aspose.slides/ishapestyle/set_linestyleindex/) metódusokkal függetlenül választhatja ki a kitöltést és a körvonalt. Mindkét setter esetén az `1` index a megfelelő téma‑gyűjtemény első bejegyzését (`idx_get(0)`) választja, a `2` index a második bejegyzést.
+Egy alakzat önállóan választhatja ki a kitöltését és a körvonalát a [IShapeStyle::set_FillStyleIndex](https://reference.aspose.com/slides/cpp/aspose.slides/ishapestyle/set_fillstyleindex/) és a [IShapeStyle::set_LineStyleIndex](https://reference.aspose.com/slides/cpp/aspose.slides/ishapestyle/set_linestyleindex/) segítségével. Mindkét beállító esetén az `1` index a megfelelő téma‑gyűjtemény első bejegyzését (`idx_get(0)`) jelöli, a `2` index a másodikat.
 
-Az alábbi példa két kitöltési stílust (arany és égkék) és két vonal‑stílust (sötétkék, 6 pt, és sötétvörös, 12 pt) hoz létre egy új prezentáció alap‑témájában. A diát három szakaszban menti, hogy a PowerPoint‑ban össze tudd hasonlítani az eredményeket.
+Az alábbi példa két kitöltési‑stílust (arany és égkék) és két vonal‑stílust (sötétkék 6 pt‑ben és sötétvörös 12 pt‑ben) állít be egy új prezentáció alapértelmezett témájában. A diát három szakaszban menti, hogy a PowerPoint‑ban összehasonlíthassa az eredményeket.
 
 ```cpp
 #include <DOM/FillType.h>
@@ -695,23 +769,23 @@ goldFill->get_SolidFillColor()->set_Color(Color::get_SeaGreen());
 presentation->Save(u"03-theme-changed.pptx", SaveFormat::Pptx);
 ```
 
-| Kezdeti stílusok | A jobb körvonal módosítása | Az első téma‑kitöltés szerkesztése |
+| Kezdeti stílusok | Jobb körvonal módosítása | Első téma‑kitöltés szerkesztése |
 |:---:|:---:|:---:|
-| ![Arany és égkék téglalapok, egyező vékony sötétkék körvonalakkal](theme-style-initial.png) | ![Az égkék téglalap most vastag sötétvörös körvonallal rendelkezik](theme-style-line-changed.png) | ![A bal téglalap most zöld, és mindkét körvonal változatlan](theme-style-fill-changed.png) |
+| ![Arany és égkék téglalapok illeszkedő vékony sötétkék körvonalakkal](theme-style-initial.png) | ![Az égkék téglalap most vastag sötétvörös körvonallal rendelkezik](theme-style-line-changed.png) | ![A bal téglalap most zöld, a körvonalak változatlanok](theme-style-fill-changed.png) |
 
-Eltérő vonal‑stílus kiválasztása csak a jobb téglalap körvonalát változtatja. Az első téma‑kitöltés szerkesztése minden arra a kitöltésre hivatkozó alakzatot frissít. Itt csak a bal téglalap válik zöldé.
+Eltérő vonal‑stílus kiválasztása csak a jobb téglalap körvonalát változtatja. Az első téma‑kitöltés szerkesztése minden olyan alakzatot frissít, amely azt használja. Itt csak a bal téglalap vált zöldre.
 
-Egy meglévő alakzat esetén egy helyi kitöltő‑szín, vonal‑szín vagy vonal‑szélesség felülírhatja a téma‑stílus ezen részét. Ha egy stílus‑index módosítása nem hoz látható változást, ellenőrizd az alakzat [közvetlen formázását](/slides/hu/cpp/shape-formatting/).
+Egy meglévő alakznál a helyi kitöltési‑szín, vonalszín vagy vonalvastagság felülírhatja a téma‑stílusnak ezt a részét. Ha egy stílus‑index módosítása nem hoz látható hatást, ellenőrizze az alakzat [direct formatting](/slides/hu/cpp/shape-formatting/) beállításait.
 
-## **Hatékony szilárd kitöltés téma‑szín használatának meghatározása**
+## **Annak meghatározása, hogy egy ható szilárd kitöltés téma‑színt használ-e**
 
-Egy kitöltés tárolható közvetlenül az objektumon, vagy öröklődhet egy bekezdés, elrendezés, master, téma‑stílus vagy más formázási szintből. Hívd a [IFillFormat::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformat/geteffective/)‑t, hogy ez a hierarchia immutábilis [IFillFormatEffectiveData](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformateffectivedata/) objektummá legyen feloldva. Először ellenőrizd a [IFillFormatEffectiveData::get_FillType](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformateffectivedata/get_filltype/)‑t. Csak akkor, ha ez `FillType::Solid`, olvasd a szilárd‑kitöltés tulajdonságait.
+Egy kitöltés tárolható közvetlenül egy objektumon, vagy örökölhető egy bekezdésből, elrendezésből, master‑ből, téma‑stílusból vagy egy másik formázási szintről. Hívja meg a [IFillFormat::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformat/geteffective/) metódust, hogy ezt a hierarchiát egy immutable [IFillFormatEffectiveData](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformateffectivedata/) objektumba feloldja. Először ellenőrizze az [IFillFormatEffectiveData::get_FullType](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformateffectivedata/get_filltype/) értékét. Csak akkor, ha `FillType::Solid`, olvassa ki a szilárd‑kitöltés tulajdonságait.
 
-Szilárd kitöltés esetén a [IFillFormatEffectiveData::get_SolidFillColor](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformateffectivedata/get_solidfillcolor/) visszaadja az öröklődés, téma‑lekérdezés és színátalakítások után megjelenített RGB‑értéket. A [IFillFormatEffectiveData::get_SolidFillSchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformateffectivedata/get_solidfillschemecolor/) a megfelelő logikai [SchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/schemecolor/) slotot adja vissza, például `Text1` vagy `Accent6`. A `SchemeColor::NotDefined` érték azt jelenti, hogy a hatékony szilárd kitöltés nem egy séma‑színen alapul. Egy olyan munkafolyamatban, ahol a kitöltések csak téma‑színek vagy közvetlen RGB‑színek, ez az érték egy közvetlen RGB‑kitöltést jelöl.
+Szilárd kitöltés esetén az [IFillFormatEffectiveData::get_SolidFillColor](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformateffectivedata/get_solidfillcolor/) a végső renderelt RGB‑értéket adja vissza az öröklődés, a téma‑lookup és a szín‑transzformációk alkalmazása után. Az [IFillFormatEffectiveData::get_SolidFillSchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformateffectivedata/get_solidfillschemecolor/) a megfelelő logikai [SchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/schemecolor/) slotot adja vissza, például `Text1` vagy `Accent6`. A `SchemeColor::NotDefined` érték azt jelenti, hogy a ható szilárd kitöltés nem séma‑színen alapul. Egy olyan munkafolyamatban, ahol a kitöltések csak téma‑színek vagy közvetlen RGB‑színek, ez az érték a közvetlen RGB‑kitöltést azonosítja.
 
-Ne csak a helyi [IColorFormat::get_SchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/icolorformat/get_schemecolor/) értéket használd a kitöltés osztályozásához. Például egy szövegrésznek lehet helyi séma‑színe `NotDefined`, míg a hatékony kitöltése egy téma‑színből származik, és `Text1` vagy `Accent6`‑ra oldódik fel. Ezzel szemben a `get_SolidFillSchemeColor` megmutatja, mely logikai téma‑hely ez a szín, de nem mondja meg, hogy ez a hely az objektumból, bekezdésből, elrendezésből, master‑ből vagy egy másik szintből származik.
+Ne csak a helyi [IColorFormat::get_SchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/icolorformat/get_schemecolor/) értéket használja a kitöltés osztályozásához. Például egy szövegrésznek lehet, hogy nincs helyi séma‑színe (`NotDefined`), míg a ható kitöltése örökölt téma‑színből származik, és `Text1` vagy `Accent6`‑ra oldódik fel. Ezzel szemben a `get_SolidFillSchemeColor` azt mutatja, mely logikai téma‑slot hozta létre a ható színt, de nem mondja meg, hogy ez a slot az objektumtól, bekezdéstől, elrendezéstől, mastertől vagy egy másik szintről származik.
 
-Az alábbi példa betölti egy prezentációt, ellenőrzi mind az alakzat‑kitöltéseket, mind a szövegrész‑kitöltéseket, kiírja minden végső RGB‑értéket és a kapcsolódó séma‑színt, és megjelöli azokat a szilárd kitöltéseket, amelyek nem követik a téma‑szín változását:
+Az alábbi példa betölt egy prezentációt, auditálja mind az alakzat‑kitöltéseket, mind a szövegrész‑kitöltéseket, kiírja minden végső RGB‑értéket és a hozzá tartozó séma‑színt, valamint zászlóval jelzi azokat a szilárd kitöltéseket, amelyek nem követik a téma‑színváltozásokat:
 
 ```cpp
 #include <DOM/FillType.h>
@@ -797,15 +871,15 @@ for (int32_t slideIndex = 0; slideIndex < slideCount; slideIndex++)
 }
 ```
 
-A `NotDefined` ágból származó auditlista a szilárd kitöltéseket mutatja, amelyek nem reagálnak a téma‑szín slotok változására. Ezeket az objektumokat akkor érdemes áttekinteni, amikor egy prezentációnak új márkás palettát kell követnie. A jelentett RGB‑érték még mindig a jelenlegi megjelenést mutatja, a séma‑érték pedig elmagyarázza, hogy a megjelenés a témához kapcsolódik‑e.
+Az `NotDefined` ág egy auditlistát biztosít a szilárd kitöltésekről, amelyek nem reagálnak a téma‑színslot‑változásokra. Tekintse át ezeket az objektumokat, amikor egy prezentációnak új márkaszínpalettát kell követnie. A jelentett RGB‑érték továbbra is a jelenlegi megjelenést mutatja, míg a séma‑érték elmagyarázza, hogy a megjelenés a témához kapcsolódik‑e.
 
-A hatékony‑formátum objektumok pillanatfelvételek. A prezentáció téma, egy téma‑felülírás vagy bármely öröklődő formázás módosítása után hívd újra a `GetEffective`‑et, és olvasd be az új `IFillFormatEffectiveData` objektumot a színek összehasonlítása vagy jelentése előtt.
+A ható‑formátum‑objektumok pillanatfelvételek. Egy téma‑módosítás, téma‑felülírás vagy bármely örökölt formázás után hívja újra a `GetEffective`‑et, és olvassa ki az új `IFillFormatEffectiveData` objektumot a színek összehasonlítása vagy jelentése előtt.
 
-## **Hatékony témaértékek kiolvasása**
+## **Ható téma‑értékek kiolvasása**
 
-A nyers témaobjektumok azt mutatják, mi van definiálva egy adott szinten. A hatékony értékek azt mutatják, mit használ valójában egy dia vagy alakzat az öröklődés és a helyi felülírások feloldása után. Diára a [IThemeable::CreateThemeEffective](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithemeable/createthemeeffective/) hívásával, háttérre a [Background::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/background/geteffective/)‑vel, kitöltésre pedig a [FillFormat::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/fillformat/geteffective/)‑vel.
+A nyers téma‑objektumok azt mutatják, hogy mi van definiálva egy adott szinten. A ható értékek azt mutatják, hogy egy dia vagy alakzat valójában mit használ az öröklődés és a helyi felülírások feloldása után. Egy dia esetén hívja meg az [IThemeable::CreateThemeEffective](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithemeable/createthemeeffective/) metódust. Háttérhez használja a [Background::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/background/geteffective/), kitöltéshez pedig a [FillFormat::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/fillformat/geteffective/) metódust.
 
-Az alábbi példa egy dia hatékony témáját, háttérét és első alakzat‑kitöltését olvassa be:
+Az alábbi példa kiolvassa a ható témát, a háttér‑stílust és az első alakzat kitöltését egy diához:
 
 ```cpp
 #include <DOM/FillType.h>
@@ -846,22 +920,22 @@ if (slide->get_Shapes()->get_Count() > 0)
 }
 ```
 
-Használd a hatékony adatokat renderelés‑diagnosztikához, ellenőrzéshez és összehasonlításokhoz. Ha csak a [Presentation::get_MasterTheme](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_mastertheme/)‑et ellenőrzöd, lemaradhatsz a master, layout, slide vagy shape felülírásairól, amelyek megváltoztatják a végső megjelenést.
+Használja a ható adatokat renderelési diagnosztikához, validáláshoz és összehasonlításokhoz. Ha csak a [Presentation::get_MasterTheme](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_mastertheme/)‑t nézi, lemaradhat egy master, elrendezés, dia vagy alakzat felülírásáról, amely megváltoztatja a végső megjelenést.
 
 ## **GYIK**
 
-**Befolyásolja egy külső téma alkalmazása a prezentáció minden diaját?**
+**A külső téma alkalmazása minden diára hat a prezentációban?**
 
-Nem. Az [IMasterSlide::ApplyExternalThemeToDependingSlides](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslide/applyexternalthemetodependingslides/) csak a kiválasztott masterhez tartozó diákra alkalmazza a változást. Más master‑hez tartozó diák megtartják meglévő témájukat.
+Nem. Az [IMasterSlide::ApplyExternalThemeToDependingSlides](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslide/applyexternalthemetodependingslides/) csak azoknak a diáknak a master‑t cseréli, amelyek a kiválasztott master‑től függnek. A más master‑k használó diák megtartják meglévő témáikat.
 
-**Alkalmazhatok-e egy témát egyetlen diára a master módosítása nélkül?**
+**Alkalmazhatok egy témát egyetlen diára anélkül, hogy a master‑t módosítanám?**
 
-Igen. Használd a dia [IOverrideThemeManager](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ioverridethememanager/)‑ét, és inicializáld a felülírásos témáját. A változás csak arra a diára vonatkozik; a többi dia a meglévő témáját örökli.
+Igen. Használja a dia [IOverrideThemeManager](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ioverridethememanager/)‑ét, és inicializálja a felülírási témát. A változás csak az adott diára vonatkozik; a többi dia a meglévő témáját örökli.
 
-**Mi a legbiztonságosabb módja egy téma átvitelének egy prezentációból a másikba?**
+**Mi a legbiztonságosabb módja egy téma átadásának egy prezentációból a másikba?**
 
-Amikor egy diát áthelyezel és meg akarod őrizni a forrás‑megjelenését, klónozd a forrás‑master‑t a cél‑prezentációba, majd a diát a [IMasterSlideCollection::AddClone](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslidecollection/addclone/) és a [ISlideCollection::AddClone](https://reference.aspose.com/slides/cpp/aspose.slides/islidecollection/addclone/) segítségével. Ez megőrzi a master‑t, az elrendezéseket és a témát együtt.
+Amikor egy diát áthelyez és meg szeretné őrizni a forrás‑megjelenését, klónozza a forrás‑master‑t a cél‑prezentációba, majd a diát a master‑rel együtt a [IMasterSlideCollection::AddClone](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslidecollection/addclone/) és a [ISlideCollection::AddClone](https://reference.aspose.com/slides/cpp/aspose.slides/islidecollection/addclone/) segítségével. Így a master, az elrendezések és a téma együttesen kerülnek átvitelre.
 
-**Hogyan tekinthetem meg a hatékony értékeket az öröklődés és felülírások után?**
+**Hogyan láthatom a ható értékeket az öröklődés és a felülírások után?**
 
-Használd a [IThemeable::CreateThemeEffective](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithemeable/createthemeeffective/)‑t egy dia vagy layout téma esetén, valamint a megfelelő hatékony‑adat metódusokat formátumobjektumokhoz, például a [Background::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/background/geteffective/) és a [FillFormat::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/fillformat/geteffective/) metódusokat. Ezek az API‑k a öröklődés és felülírások után feloldott értékeket adják vissza.
+Használja az [IThemeable::CreateThemeEffective](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithemeable/createthemeeffective/) metódust egy dia vagy elrendezés téma esetén, valamint a megfelelő ható‑adat‑metódusokat a formátum‑objektumokhoz, mint a [Background::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/background/geteffective/) és a [FillFormat::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/fillformat/geteffective/). Ezek az API‑k a öröklődés és a felülírások alkalmazása után feloldott értékeket adják vissza.

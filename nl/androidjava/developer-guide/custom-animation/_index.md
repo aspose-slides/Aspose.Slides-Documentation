@@ -1,5 +1,5 @@
 ---
-title: Aanmaken en aanpassen van aangepaste animatie‑gedragingen op Android
+title: Aanmaken en aanpassen van aangepaste animatiegedragingen op Android
 linktitle: Aangepaste animatie
 type: docs
 weight: 151
@@ -13,34 +13,34 @@ keywords:
 - Android
 - Java
 - Aspose.Slides
-description: "Aanmaken, inspecteren en wijzigen van aangepaste animatie‑gedragingen en bewerkbare bewegingspaden in PowerPoint‑presentaties met Aspose.Slides voor Android via Java."
+description: "Aanmaken, inspecteren en aanpassen van aangepaste animatiegedragingen en bewerkbare bewegingspaden in PowerPoint-presentaties met Aspose.Slides voor Android via Java."
 ---
 ## **Overzicht**
 
-Aangepaste animatie‑gedragingen geven je controle over afzonderlijke bewerkingen binnen een animatie‑effect, zoals het wijzigen van een kleur, het roteren van een vorm of het volgen van een bewerkbaar bewegingspad. Deze gids laat zien hoe je gedragselementen maakt en combineert, hun timing configureert, bestaande animaties inspecteert en wijzigt, en verifieert dat hun eigenschappen behouden blijven bij het opslaan en opnieuw openen van een presentatie.
+Aangepaste animatie‑gedragingen geven je controle over individuele bewerkingen binnen een animatie‑effect, zoals het wijzigen van een kleur, het roteren van een vorm of het volgen van een bewerkbaar bewegingspad. Deze gids laat zien hoe je gedragingen maakt en combineert, hun timing configureert, bestaande animaties inspecteert en wijzigt, en controleert of hun eigenschappen behouden blijven bij opslaan en opnieuw openen van een presentatie.
 
 Voor vooraf gedefinieerde effecten en klik‑triggers, zie [Vormanimatie](/slides/nl/androidjava/shape-animation/).
 
-## **Begrijp het animatiemodel**
+## **Begrijp het Animatiemodel**
 
 Een animatie is georganiseerd als **Timeline → Sequence → Effect → Behaviors**:
 
-- De [getTimeline](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/ibaseslide/#getTimeline--) methode geeft de dia‑timeline terug, die de hoofd‑sequence en interactieve sequences bevat.
-- Een [ISequence](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/isequence/) bevat effecten, eventueel gericht op verschillende vormen.
-- Een [IEffect](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/ieffect/) identificeert een doel‑vorm, preset, subtype en effect‑timing.
-- De collectie die wordt geretourneerd door [IEffect.getBehaviors](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/ieffect/#getBehaviors--) bevat de bewerkingen die het effect uitvoeren: kleur wijzigen, verplaatsen, roteren, een eigenschap instellen, enzovoort.
+- De [getTimeline](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibaseslide/#getTimeline--) methode retourneert de slide‑timeline, die de hoofd‑sequence en interactieve sequences bevat.
+- Een [ISequence](https://reference.aspose.com/slides/androidjava/com.aspose.slides/isequence/) bevat effecten, mogelijk gericht op verschillende vormen.
+- Een [IEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffect/) identificeert een doel‑vorm, preset, subtype en effect‑timing.
+- De collectie die wordt geretourneerd door [IEffect.getBehaviors](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffect/#getBehaviors--) bevat de bewerkingen die het effect implementeren: kleur wijzigen, verplaatsen, roteren, een eigenschap instellen, enzovoort.
 
-## **Maak individuele gedragselementen**
+## **Maak individuele gedragingen**
 
-Roep [ISequence.addEffect](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/isequence/#addEffect-com.aspose.slides.IShape-int-int-int-) aan om een effect te maken en toegang te krijgen tot de [getBehaviors](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/ieffect/#getBehaviors--) collectie. Een preset kan deze collectie automatisch vullen. Houd de bestaande bewerkingen wanneer je de preset uitbreidt, of gebruik [clear](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/ibehaviorcollection/#clear--) bij het opzettelijk vervangen ervan.
+Roep [ISequence.addEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/isequence/#addEffect-com.aspose.slides.IShape-int-int-int-) aan om een effect te maken en krijg toegang tot de [getBehaviors](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffect/#getBehaviors--) collectie. Een preset kan deze collectie automatisch vullen. Houd de bewerkingen wanneer je de preset uitbreidt, of gebruik [clear](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorcollection/#clear--) bij het doelbewust vervangen ervan.
 
-[IBehaviorFactory](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/ibehaviorfactory/) maakt de acht gedragstypen die hieronder worden geïllustreerd. Beweging wordt behandeld in [Bouw een bewegingspad] (#build-a-motion-path). Elk fragment bevat de benodigde imports; plaats de uitvoerbare statements binnen een methode. Later bewerkingen geven aan welk uitvoerbestand ze gebruiken. Op Android vervang je de voorbeeld‑bestandnamen door volledige paden in een map die toegankelijk is voor de app, bijvoorbeeld de bestandsmap van je app.
+[IBehaviorFactory](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorfactory/) maakt de acht gedragstypen die hieronder worden geïllustreerd. Beweging wordt behandeld in [Maak een bewegingspad](#build-a-motion-path). Elk fragment bevat de benodigde imports; plaats de uitvoerbare statements binnen een methode. Latere bewerkingsvoorbeelden geven aan welk output‑bestand ze gebruiken. Op Android vervang je de voorbeeld‑bestandsnamen door volledige paden in een map die toegankelijk is voor de app, zoals de bestandsmap van je app.
 
 ### **Rotatie**
 
-Gebruik [createRotationEffect](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/ibehaviorfactory/#createRotationEffect--) om een rotatie te maken. [getBy](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/irotationeffect/#getBy--) specificeert een relatieve hoek in graden; [getFrom](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/irotationeffect/#getFrom--) en [getTo](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/irotationeffect/#getTo--) geven de eindpunten aan.
+Gebruik [createRotationEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorfactory/#createRotationEffect--) om een rotatie te maken. [getBy](https://reference.aspose.com/slides/androidjava/com.aspose.slides/irotationeffect/#getBy--) specificeert een relatieve hoek in graden; [getFrom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/irotationeffect/#getFrom--) en [getTo](https://reference.aspose.com/slides/androidjava/com.aspose.slides/irotationeffect/#getTo--) specificeren eindpunten.
 
-Het voorbeeld begint met een Spin‑effect, vervangt de preset‑bewerkingen door één rotatie‑gedrag, en geeft die bewerking een duur van twee seconden. Een relatieve hoek van 90 graden betekent een kwart‑draai ten opzichte van de beginnende oriëntatie van de vorm, dus een expliciete starthoek is niet nodig.
+Het voorbeeld begint met een Spin‑effect, vervangt de preset‑bewerkingen door één rotatie‑gedrag, en geeft die bewerking een duur van twee seconden. Een relatieve hoek van 90 graden betekent een kwart‑rotatie vanaf de beginnende oriëntatie van de vorm, dus een expliciete start‑hoek is niet nodig.
 
 ```java
 import com.aspose.slides.*;
@@ -67,13 +67,13 @@ try {
 }
 ```
 
-`rotation.pptx` bevat één vorm en één rotatie‑gedrag. De collectie, timing en rotatie‑bewerkingsvoorbeelden hieronder maken gebruik van dit bestand.
+`rotation.pptx` bevat één vorm en één rotatie‑gedrag. De collectie, timing en rotatie‑bewerkingsvoorbeelden hieronder gebruiken dit bestand.
 
 ### **Schaal**
 
-Gebruik [createScaleEffect](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/ibehaviorfactory/#createScaleEffect--) met X/Y‑percentages: [getFrom](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/iscaleeffect/#getFrom--) en [getTo](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/iscaleeffect/#getTo--) beschrijven de begin‑ en eindgrootte, terwijl [getBy](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/iscaleeffect/#getBy--) een relatieve wijziging aangeeft. Hier betekent 100 de originele grootte.
+Gebruik [createScaleEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorfactory/#createScaleEffect--) met X/Y‑percentages: [getFrom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iscaleeffect/#getFrom--) en [getTo](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iscaleeffect/#getTo--) beschrijven de start‑ en eindgrootte, terwijl [getBy](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iscaleeffect/#getBy--) een relatieve wijziging beschrijft. Hier betekent 100 de originele grootte.
 
-Het voorbeeld vergroot beide dimensies van 100 % naar 125 % gedurende twee seconden. Gelijke horizontale en verticale percentages behouden de proporties van de vorm; verschillende percentages zouden de ene dimensie meer uitrekken dan de andere.
+Het voorbeeld vergroot beide dimensies van 100 % naar 125 % in twee seconden. Het gebruik van gelijke horizontale en verticale percentages behoudt de proporties van de vorm; verschillende percentages zouden de ene dimensie meer uitrekken dan de andere.
 
 ```java
 import com.aspose.slides.*;
@@ -104,9 +104,9 @@ try {
 
 ### **Kleur**
 
-Gebruik [createColorEffect](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/ibehaviorfactory/#createColorEffect--) om de vulling van blauw naar oranje te wijzigen. [getFrom](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/icoloreffect/#getFrom--) en [getTo](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/icoloreffect/#getTo--) zijn kleuren; [getBy](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/icoloreffect/#getBy--) is een kleurafwijking. [IBehavior.getProperties](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/ibehavior/#getProperties--) identificeert het attribuut dat geanimeerd wordt.
+Kies hoe PowerPoint interpoleert tussen de [getFrom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icoloreffect/#getFrom--) en [getTo](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icoloreffect/#getTo--) opvulkleur met [IColorEffect.setColorSpace](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icoloreffect/#setColorSpace-int-). [ColorSpace.RGB](https://reference.aspose.com/slides/androidjava/com.aspose.slides/colorspace/#RGB) interpoleert de rode, groene en blauwe kanalen. HSL gebruikt tint, verzadiging en lichtheid. Voor HSL selecteert [IColorEffect.setDirection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icoloreffect/#setDirection-int-) het [met de klok mee of tegen de klok in](https://reference.aspose.com/slides/androidjava/com.aspose.slides/colordirection/) pad rond het tintwiel. Beide richtingen verlopen van de start‑kleur naar de eind‑kleur terwijl de vorm op zijn plaats blijft.
 
-De solide vulling van de vorm wordt geïnitieerd als blauw, zodat deze overeenkomt met de startkleur van de animatie. Het selecteren van het vulling‑kleurattribuut vertelt het gedrag welk deel van de vorm moet worden aangepast; de kleur‑eindpunten alleen identificeren dat attribuut niet. Het opgeslagen effect beschrijft een overgang van twee seconden naar oranje.
+Het voorbeeld gebruikt [createColorEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorfactory/#createColorEffect--) om de opvulling van drie rechthoeken van rood naar blauw te animeren. Alle drie starten samen en lopen zes seconden.
 
 ```java
 import com.aspose.slides.*;
@@ -116,34 +116,49 @@ Presentation presentation = new Presentation();
 try {
     ISlide slide = presentation.getSlides().get_Item(0);
 
-    IAutoShape shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, 100, 100, 160, 80);
-    shape.getFillFormat().setFillType(FillType.Solid);
-    shape.getFillFormat().getSolidFillColor().setColor(Color.BLUE);
-
-    IEffect effect = slide.getTimeline().getMainSequence().addEffect(shape, EffectType.ChangeFillColor, EffectSubtype.None, EffectTriggerType.OnClick);
-    effect.getBehaviors().clear();
-
     IBehaviorFactory factory = new BehaviorFactory();
-    IColorEffect color = factory.createColorEffect();
-    color.getProperties().add(BehaviorProperty.getFillColor().getValue());
-    color.getFrom().setColor(Color.BLUE);
-    int orange = Color.rgb(255, 165, 0);
-    color.getTo().setColor(orange);
-    color.getTiming().setDuration(2f);
 
-    effect.getBehaviors().add(color);
+    String[] labels = { "RGB", "HSL clockwise", "HSL counterclockwise" };
+    int[] spaces = { ColorSpace.RGB, ColorSpace.HSL, ColorSpace.HSL };
+    int[] directions = { ColorDirection.Clockwise, ColorDirection.Clockwise, ColorDirection.CounterClockwise };
 
-    presentation.save("color.pptx", SaveFormat.Pptx);
+    int x = 30;
+    for (int i = 0; i < labels.length; i++) {
+        IAutoShape shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, x, 190, 210, 120);
+        shape.addTextFrame(labels[i]);
+        shape.getFillFormat().setFillType(FillType.Solid);
+        shape.getFillFormat().getSolidFillColor().setColor(Color.RED);
+
+        IEffect effect = slide.getTimeline().getMainSequence().addEffect(shape, EffectType.ChangeFillColor, EffectSubtype.None, EffectTriggerType.WithPrevious);
+        effect.getBehaviors().clear();
+
+        IColorEffect color = factory.createColorEffect();
+        color.getProperties().add(BehaviorProperty.getFillColor().getValue());
+        color.getFrom().setColor(Color.RED);
+        color.getTo().setColor(Color.BLUE);
+        color.setColorSpace(spaces[i]);
+        color.setDirection(directions[i]);
+        color.getTiming().setDuration(6f);
+        effect.getBehaviors().add(color);
+
+        x += 225;
+    }
+
+    presentation.save("color-spaces.pptx", SaveFormat.Pptx);
 } finally {
     presentation.dispose();
 }
 ```
 
+Open `color-spaces.pptx` in PowerPoint en druk op **F5** om de diavoorstelling te starten. Observeer de opvullingen halverwege de overgang. De RGB‑rechthoek gaat door donker paars, de HSL‑rechthoek met klok‑richting door groen, en de HSL‑rechthoek tegen de klok in door fel magenta.
+
+![Three rectangles changing from red to blue in PowerPoint through dark purple, green, and magenta respectively.](color-spaces.gif)
+
 ### **Filter**
 
-Gebruik [createFilterEffect](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/ibehaviorfactory/#createFilterEffect--) om een veeg‑filter te selecteren. [getType](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/ifiltereffect/#getType--), [getSubtype](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/ifiltereffect/#getSubtype--), en [getReveal](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/ifiltereffect/#getReveal--) specificeren het filter, de richting en of de vorm wordt getoond of verborgen.
+Gebruik [createFilterEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorfactory/#createFilterEffect--) om een veeg‑filter te selecteren. [getType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifiltereffect/#getType--), [getSubtype](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifiltereffect/#getSubtype--), en [getReveal](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifiltereffect/#getReveal--) specificeren het filter, de richting, en of de vorm moet worden getoond of verborgen.
 
-Dit voorbeeld configureert een veeg van twee seconden die de vorm toont met het subtype rechts‑richting. De filterinstellingen behoren tot het gedrag binnen het effect, dus ze worden geconfigureerd nadat de oorspronkelijke preset‑bewerkingen zijn verwijderd.
+Dit voorbeeld configureert een veeg van twee seconden die de vorm onthult met het subtype rechts‑richting. De filterinstellingen behoren tot het gedrag binnen het effect, dus ze worden geconfigureerd nadat de oorspronkelijke bewerkingen van de preset zijn verwijderd.
 
 ```java
 import com.aspose.slides.*;
@@ -174,9 +189,9 @@ try {
 
 ### **Eigenschap**
 
-Gebruik [createPropertyEffect](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/ibehaviorfactory/#createPropertyEffect--) om de opacity te animeren. [getFrom](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/ipropertyeffect/#getFrom--), [getTo](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/ipropertyeffect/#getTo--), en [getBy](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/ipropertyeffect/#getBy--) zijn strings die worden geïnterpreteerd met [getValueType](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/ipropertyeffect/#getValueType--) en [getCalcMode](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/ipropertyeffect/#getCalcMode--). Kies eindpunten of een relatieve afwijking in plaats van alle drie willekeurig in te stellen.
+Gebruik [createPropertyEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorfactory/#createPropertyEffect--) om de dekking (opacity) te animeren. [getFrom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ipropertyeffect/#getFrom--), [getTo](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ipropertyeffect/#getTo--), en [getBy](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ipropertyeffect/#getBy--) zijn strings die worden geïnterpreteerd met [getValueType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ipropertyeffect/#getValueType--) en [getCalcMode](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ipropertyeffect/#getCalcMode--). Kies eindpunten of een relatieve offset in plaats van alle drie ondoordacht in te stellen.
 
-Hier is het geselecteerde attribuut opacity, en de numerieke strings geven een wijziging van 25 % opacity naar volledige opacity weer. Lineaire interpolatie beschrijft een geleidelijke wijziging tussen die waarden. Wanneer je dit voorbeeld aanpast voor een ander attribuut, kies je een value‑type en eindpuntwaarden die geschikt zijn voor dat attribuut.
+Hier is het geselecteerde attribuut dekking, en de numerieke strings vertegenwoordigen een wijziging van 25 % dekking naar volledige dekking. Lineaire interpolatie beschrijft een geleidelijke wijziging tussen die waarden. Wanneer je dit voorbeeld aanpast aan een ander attribuut, kies je een waardetype en eindwaarden die passen bij dat attribuut.
 
 ```java
 import com.aspose.slides.*;
@@ -209,9 +224,9 @@ try {
 
 ### **Set**
 
-Gebruik [createSetEffect](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/ibehaviorfactory/#createSetEffect--) om zichtbaarheid toe te wijzen via [getTo](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/iseteffect/#getTo--). Een set‑gedrag interpoleert niet tussen eindpunten.
+Gebruik [createSetEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorfactory/#createSetEffect--) om zichtbaarheid toe te wijzen via [getTo](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iseteffect/#getTo--). Een set‑gedrag interpoleert niet tussen eindpunten.
 
-Het voorbeeld selecteert het zichtbaarheid‑attribuut en kent de string `visible` toe wanneer het gedrag wordt uitgevoerd. De rechthoek is al zichtbaar in deze minimale presentatie, dus de toewijzing levert mogelijk niet direct een opvallende visuele wijziging op. Een dergelijke bewerking is nuttig als onderdeel van een groter effect dat ook bepaalt wanneer de vorm verborgen of zichtbaar wordt.
+Het voorbeeld selecteert het zichtbaarheidsattribuut en kent de string `visible` toe wanneer het gedrag wordt uitgevoerd. De rechthoek is al zichtbaar in deze minimale presentatie, dus de toewijzing levert mogelijk geen duidelijke visuele wijziging op op zichzelf. Zo’n bewerking is nuttig als onderdeel van een groter effect dat ook regelt wanneer de vorm wordt verborgen of zichtbaar gemaakt.
 
 ```java
 import com.aspose.slides.*;
@@ -240,9 +255,9 @@ try {
 
 ### **Command**
 
-Gebruik [createCommandEffect](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/ibehaviorfactory/#createCommandEffect--) en configureer [getType](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/icommandeffect/#getType--), [getCommandString](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/icommandeffect/#getCommandString--), en [getShapeTarget](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/icommandeffect/#getShapeTarget--). Plaats een WAV‑opname genaamd `sample.wav` in de werkmap. Dit voorbeeld embedt deze opname met [addAudioFrameEmbedded](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/ishapecollection/#addAudioFrameEmbedded-float-float-float-float-java.io.InputStream-) en koppelt een afspeel‑commando aan het audio‑frame.
+Gebruik [createCommandEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorfactory/#createCommandEffect--) en configureer [getType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icommandeffect/#getType--), [getCommandString](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icommandeffect/#getCommandString--), en [getShapeTarget](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icommandeffect/#getShapeTarget--). Plaats een WAV‑opname met de naam `sample.wav` in de werkmap. Dit voorbeeld embedt het met [addAudioFrameEmbedded](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapecollection/#addAudioFrameEmbedded-float-float-float-float-java.io.InputStream-) en koppelt een afspeel‑command aan het audiokanaal.
 
-Het audio‑frame is zowel het doel van het effect als van het commando. Dit verbindt het afspeel‑verzoek aan de ingebedde opname; een commando‑string alleen identificeert niet welk media‑object moet worden bestuurd. Het effect wordt geconfigureerd om te starten bij een klik tijdens de diavoorstelling.
+Het audiokanaal is zowel het doel van het effect als van het command. Dit verbindt het afspeel‑verzoek met de ingesloten opname; een command‑string op zichzelf identificeert niet welk media‑object moet worden bestuurd. Het effect is geconfigureerd om te starten bij een klik tijdens de diavoorstelling.
 
 ```java
 import com.aspose.slides.*;
@@ -276,13 +291,13 @@ try {
 }
 ```
 
-Opslaan legt het commando vast in `command.pptx`; het speelt de opname niet af. Afspelen vereist een diavoorstellings‑speler die het commando en het bijbehorende media‑doel ondersteunt.
+Opslaan plaatst het command in `command.pptx`; het speelt de opname niet af. Afspelen vereist een diavoorstellingsspeler die het command en het media‑doel ondersteunt.
 
-## **Beheer de gedragscollectie**
+## **Beheer de gedrag‑collectie**
 
-[IBehaviorCollection](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/ibehaviorcollection/) ondersteunt [add](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/ibehaviorcollection/#add-com.aspose.slides.IBehavior-), [insert](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/ibehaviorcollection/#insert-int-com.aspose.slides.IBehavior-), [remove](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/ibehaviorcollection/#remove-com.aspose.slides.IBehavior-), en [removeAt](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/ibehaviorcollection/#removeAt-int-). Dit voorbeeld opent `rotation.pptx`, voegt schalen toe, verplaatst deze vóór rotatie, en verwijdert de rotatie. Verwijderen en opnieuw invoegen van hetzelfde object wijzigt de opgeslagen positie zonder een kopie te maken.
+[IBehaviorCollection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorcollection/) ondersteunt [add](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorcollection/#add-com.aspose.slides.IBehavior-), [insert](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorcollection/#insert-int-com.aspose.slides.IBehavior-), [remove](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorcollection/#remove-com.aspose.slides.IBehavior-), en [removeAt](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorcollection/#removeAt-int-). Dit voorbeeld opent `rotation.pptx`, voegt schalen toe, verplaatst het vóór rotatie, en verwijdert de rotatie. Het verwijderen en opnieuw invoegen van hetzelfde object wijzigt de opgeslagen positie zonder een kopie te maken.
 
-De reeks bewerkingen verandert de collectie van rotatie‑schaling naar schaling‑rotatie, en vervolgens naar alleen schaling. Indexen verwijzen naar de huidige collectie, dus de verwijdering gebruikt de nieuwe index van de rotatie na het herschikken. De uiteindelijke enumeratie bevestigt welk gedrag wordt opgeslagen.
+De reeks bewerkingen verandert de collectie van rotatie‑schaal naar schaal‑rotatie, daarna naar enkel schaal. Indexen verwijzen naar de huidige collectie, dus de verwijdering gebruikt de nieuwe index van de rotatie na het herschikken. De uiteindelijke enumeratie bevestigt welk gedrag wordt opgeslagen.
 
 ```java
 import com.aspose.slides.*;
@@ -313,17 +328,17 @@ try {
 }
 ```
 
-De uitvoer is `ScaleEffect`: alleen schaling blijft over. De volgorde van de collectie plant gedrag niet automatisch achter elkaar in. Maak de collectie leeg alleen wanneer je al haar bewerkingen vervangt.
+De output is `ScaleEffect`: alleen schaal blijft behouden. De volgorde van de collectie bepaalt niet automatisch een opeenvolging van gedragingen. Maak de collectie alleen leeg wanneer je al haar bewerkingen vervangt.
 
-## **Configureer gedragstiming**
+## **Configureer gedrag‑timing**
 
-[IBehavior.getTiming](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/ibehavior/#getTiming--) exposeert [ITiming](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/itiming/), onafhankelijk van [IEffect.getTiming](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/ieffect/#getTiming--). Effect‑timing plant het omsluitende effect; gedragstiming beschrijft een bewerking binnen dat effect.
+[IBehavior.getTiming](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehavior/#getTiming--) geeft toegang tot [ITiming](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itiming/), onafhankelijk van [IEffect.getTiming](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffect/#getTiming--). Effect‑timing plant het omvattende effect; gedrag‑timing beschrijft een bewerking binnen dat effect.
 
-### **Duur, vertraging, herhaling en versnelling instellen**
+### **Stel duur, vertraging, herhaling en acceleratie in**
 
-Open `rotation.pptx` en stel de duur ([getDuration](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/itiming/#getDuration--)) en trigger‑vertraging ([getTriggerDelayTime](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/itiming/#getTriggerDelayTime--)) in seconden in, waarna je het aantal herhalingen configureert via [setRepeatCount](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/itiming/#setRepeatCount-float-). [getAccelerate](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/itiming/#getAccelerate--) en [getDecelerate](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/itiming/#getDecelerate--) zijn fracties van de duur; houd hun som maximaal 1.
+Open `rotation.pptx` en stel de duur ([getDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itiming/#getDuration--)) en trigger‑vertraging ([getTriggerDelayTime](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itiming/#getTriggerDelayTime--)) in seconden in, waarna je het aantal herhalingen configureert via [setRepeatCount](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itiming/#setRepeatCount-float-). [getAccelerate](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itiming/#getAccelerate--) en [getDecelerate](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itiming/#getDecelerate--) zijn fracties van de duur; houd hun som ≤ 1.
 
-Het invoerbestand is het bestand dat in het rotatie‑voorbeeld is aangemaakt, waarbij het eerste gedrag een rotatie is. Dit voorbeeld wijzigt alleen de timing van dat gedrag; de hoek van 90 graden blijft behouden. Het gescheiden houden van hoek en timing maakt het makkelijker om het tempo aan te passen zonder de animatie opnieuw op te bouwen.
+Het invoerbestand is het bestand dat in het rotatie‑voorbeeld werd gemaakt, waarbij het eerste gedrag een rotatie is. Dit voorbeeld wijzigt alleen de timing van dat gedrag; de hoek van 90 ° blijft ongewijzigd. Het gescheiden houden van hoek en timing maakt het makkelijker om het tempo aan te passen zonder de animatie opnieuw te moeten bouwen.
 
 ```java
 import com.aspose.slides.*;
@@ -345,33 +360,33 @@ try {
 }
 ```
 
-Het gedrag gebruikt een duur van twee seconden, een vertraging van een halve seconde, en een herhalingsaantal van 3. De eerste en laatste 20 % van de duur worden gebruikt voor versnelling en vertraging.
+Het gedrag gebruikt een duur van twee seconden, een vertraging van een halve seconde, en een herhalingsaantal van 3. De eerste en laatste 20 % van de duur worden gebruikt voor acceleratie en deceleratie.
 
-Andere herhalings‑policy’s omvatten [getRepeatDuration](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/itiming/#getRepeatDuration--), [getRepeatUntilEndSlide](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/itiming/#getRepeatUntilEndSlide--), en [getRepeatUntilNextClick](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/itiming/#getRepeatUntilNextClick--); kies één policy in plaats van ze allemaal tegelijk aan te zetten. [getAutoReverse](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/itiming/#getAutoReverse--) speelt de animatie terug na de voorwaartse passage. Versnelling en vertraging gelden voor continue wijzigingen, niet voor discrete toewijzingen of commando’s.
+Andere herhalings‑opties omvatten [getRepeatDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itiming/#getRepeatDuration--), [getRepeatUntilEndSlide](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itiming/#getRepeatUntilEndSlide--), en [getRepeatUntilNextClick](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itiming/#getRepeatUntilNextClick--); kies één beleid in plaats van ze allemaal tegelijk in te schakelen. [getAutoReverse](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itiming/#getAutoReverse--) speelt de animatie achterstevoren af na de voorwaartse doorloop. Acceleratie en deceleratie gelden voor continue veranderingen, niet voor discrete toewijzingen of commands.
 
-## **Bouw een bewegingspad**
+## **Maak een bewegingspad**
 
-Gebruik [createMotionEffect](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/ibehaviorfactory/#createMotionEffect--) om beweging te creëren. Zijn [getFrom](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/imotioneffect/#getFrom--), [getTo](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/imotioneffect/#getTo--), en [getBy](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/imotioneffect/#getBy--) beschrijven percentag gebaseerde coördinaten of offsets. Voor een bewerkbare route, maak een [MotionPath](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/motionpath/) en wijs deze toe met [IMotionEffect.setPath](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/imotioneffect/#setPath-com.aspose.slides.IMotionPath-). [IMotionPath](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/imotionpath/) slaat de pad‑opdrachten op.
+Gebruik [createMotionEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorfactory/#createMotionEffect--) om beweging te creëren. Zijn [getFrom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotioneffect/#getFrom--), [getTo](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotioneffect/#getTo--), en [getBy](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotioneffect/#getBy--) beschrijven coördinaten of offsets op basis van percentages. Voor een bewerkbare route maak je een [MotionPath](https://reference.aspose.com/slides/androidjava/com.aspose.slides/motionpath/) en wijs je die toe met [IMotionEffect.setPath](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotioneffect/#setPath-com.aspose.slides.IMotionPath-). [IMotionPath](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotionpath/) slaat de pad‑commando’s op.
 
-[MotionCommandPathType](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/motioncommandpathtype/) selecteert de bewerking:
+[MotionCommandPathType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/motioncommandpathtype/) selecteert de bewerking:
 
-| Commando | Punten | Betekenis |
+| Command | Points | Meaning |
 | --- | --- | --- |
-| MoveTo | One | Stel de beginnende positie in. |
-| LineTo | One | Beweeg langs een rechte segment naar het eindpunt. |
-| CurveTo | Three | Volg een kubieke curve gedefinieerd door twee controle‑punten en een eindpunt. |
-| CloseLoop | None | Keer terug naar de beginnende positie. |
+| MoveTo | One | Stel de beginpositie in. |
+| LineTo | One | Verplaats langs een rechte segment naar het eindpunt. |
+| CurveTo | Three | Volg een kubieke curve gedefinieerd door twee controlepunten en een eindpunt. |
+| CloseLoop | None | Keer terug naar de beginpositie. |
 | End | None | Beëindig het pad. |
 
-[MotionPathPointsType](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/motionpathpointstype/) beschrijft eigenschappen van puntbewerking, zoals hoek‑ of gladde punten. Het vervangt niet het commando‑type. Gebruik een curve‑punttype voor het curve‑voorbeeld hieronder, en een hoek‑punttype voor de rechte segmenten.
+[MotionPathPointsType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/motionpathpointstype/) beschrijft eigenschappen van punt‑bewerking, zoals hoek‑ of soepele punten. Het vervangt niet het commando‑type. Gebruik een curve‑punt‑type voor het curve‑voorbeeld hieronder, en een hoek‑punt‑type voor de rechte segmenten.
 
-Pad‑coördinaten zijn genormaliseerd naar de afmetingen van de dia: een X‑verschuiving van 0.25 betekent een kwart van de dia‑breedte, niet 0.25 punten. Positieve Y loopt naar beneden. Absolute commando’s geven posities op in het pad‑coördinatensysteem; relatieve commando’s geven offsets ten opzichte van de huidige positie. Dit staat los van [getOrigin](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/imotioneffect/#getOrigin--), die het referentiekader van het pad selecteert, en [getPathEditMode](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/imotioneffect/#getPathEditMode--), die bepaalt hoe het pad beweegt wanneer de vorm wordt verplaatst.
+Pad‑coördinaten worden genormaliseerd naar de slide‑afmetingen: een X‑verschuiving van 0,25 staat voor een kwart van de breedte van de slide, niet voor 0,25 punten. Positieve Y loopt naar beneden. Absolute commando’s specificeren posities in het pad‑coördinatensysteem; relatieve commando’s specificeren offsets ten opzichte van de huidige positie. Dit staat los van [getOrigin](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotioneffect/#getOrigin--), dat het referentiekader van het pad selecteert, en [getPathEditMode](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotioneffect/#getPathEditMode--), dat bepaalt hoe het pad beweegt wanneer de vorm wordt verplaatst.
 
 ### **Maak een rechte pad**
 
-Creëer een bewegings‑gedrag met een startpunt, één rechte segment, en een eind‑commando. [IMotionPath.add](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/imotionpath/#add-int-android.graphics.PointF---int-boolean-) neemt het commando‑type, de punten, het punt‑type en een vlag voor relatieve coördinaten.
+Maak een bewegings‑gedrag met een startpunt, één recht segment, en een eind‑commando. [IMotionPath.add](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotionpath/#add-int-android.graphics.PointF---int-boolean-) neemt het commando‑type, de punten, het punt‑type en een relatieve‑coördinaat‑vlag.
 
-Het start‑commando legt (0, 0) vast, en de lijn eindigt op (0.25, 0), waardoor de route een horizontale verschuiving van een kwart van de dia‑breedte krijgt. Het eind‑commando heeft geen coördinaatpunten. Zodra het pad is toegewezen, verbindt het toevoegen van het bewegings‑gedrag aan het effect die route met de rechthoek.
+Het start‑commando zet (0, 0), en de lijn eindigt op (0,25, 0), waardoor het traject een horizontale verschuiving van een kwart van de slide‑breedte krijgt. Het eind‑commando heeft geen coördinaten. Zodra het pad is toegewezen, koppelt het toevoegen van het bewegings‑gedrag aan het effect dat pad aan de rechthoek.
 
 ```java
 import com.aspose.slides.*;
@@ -405,13 +420,13 @@ try {
 }
 ```
 
-`motion.pptx` bevat één bewegings‑gedrag met drie pad‑commando’s. De volgende voorbeelden voor bestandsbewerking gebruiken deze bekende structuur.
+`motion.pptx` bevat één bewegings‑gedrag met drie pad‑commando’s. De volgende bestands‑bewerkingsvoorbeelden gebruiken deze bekende structuur.
 
 ### **Vergelijk absolute en relatieve coördinaten**
 
-Deze twee pad‑objecten beschrijven dezelfde route. Het absolute commando eindigt op (0.3, 0.1); het relatieve commando voegt (0.1, 0.1) toe aan de huidige positie, (0.2, 0).
+Deze twee pad‑objecten beschrijven dezelfde route. Het absolute commando eindigt op (0,3, 0,1); het relatieve commando voegt (0,1, 0,1) toe aan de huidige positie, (0,2, 0).
 
-Beide paden starten op dezelfde positie. Voor de relatieve lijn, tel je de X‑ en Y‑offsets bij de huidige positie op om het eindpunt te verkrijgen; voor de absolute lijn lees je het eindpunt direct. Het wisselen van de vlag zonder de coördinaten te converteren zou een andere route beschrijven.
+Beide paden starten op dezelfde positie. Voor de relatieve lijn tel je de X‑ en Y‑offsets bij de huidige positie op om het eindpunt te verkrijgen; voor de absolute lijn lees je het eindpunt direct. Het wisselen van de vlag zonder de coördinaten te converteren zou een andere route beschrijven.
 
 ```java
 import com.aspose.slides.*;
@@ -426,13 +441,13 @@ relativePath.add(MotionCommandPathType.MoveTo, new PointF[] { new PointF(0.2f, 0
 relativePath.add(MotionCommandPathType.LineTo, new PointF[] { new PointF(0.1f, 0.1f) }, MotionPathPointsType.Corner, true);
 ```
 
-Ken één van de paden toe aan een bewegings‑gedrag om het in een presentatie te gebruiken. Het laatste Booleaanse argument selecteert relatieve coördinaten voor dat commando.
+Ken één van de paden toe aan een bewegings‑gedrag om het in een presentatie te gebruiken. Het laatste Boolean‑argument selecteert relatieve coördinaten voor dat commando.
 
 ### **Vervang een lijn door een curve**
 
-Open `motion.pptx` en vervang het lijn‑commando door een kubieke curve. Lever eerst de twee controle‑punten, gevolgd door het eindpunt.
+Open `motion.pptx` en vervang het lijn‑commando door een kubieke curve. Geef eerst de twee controlepunten op, gevolgd door het eindpunt.
 
-De startpositie wordt geleverd door het voorafgaande commando. De eerste twee punten vormen de curve, terwijl het derde punt de bestemming is; het zijn geen drie opeenvolgende bestemmingen. Het tegelijk bijwerken van het commando‑type, het punt‑bewerkingstype en de punt‑array houdt het segment consistent met de nieuwe geometrie.
+De startpositie wordt geleverd door het voorgaande commando. De eerste twee punten vormen de curve, terwijl het derde punt de bestemming is; ze zijn geen drie opeenvolgende bestemmingen. Het tegelijk bijwerken van het commando‑type, het punt‑bewerkings‑type en de punt‑array houdt het segment consistent met de nieuwe geometrie.
 
 ```java
 import com.aspose.slides.*;
@@ -456,15 +471,22 @@ try {
 
 Het pad in `curve.pptx` heeft nog steeds drie commando’s; het middelste commando definieert nu een curve.
 
+
+<!-- visual-explanation:custom-animation:start -->
+[![Orange straight segment ends at .25,0; its blue cubic replacement uses two labelled control points and ends at .3,.1.](visual-custom-animation-b1f00ab59d82.svg)](visual-custom-animation-b1f00ab59d82.svg)
+
+*The original line ends at (0.25, 0). Its cubic replacement uses control points (0.1, 0) and (0.2, 0.1), then ends at (0.3, 0.1). The preceding command supplies the start; control points are not successive destinations.*
+<!-- visual-explanation:custom-animation:end -->
+
 ## **Inspecteer en bewerk een opgeslagen pad**
 
-Elke [IMotionCmdPath](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/imotioncmdpath/) exposeert [getPoints](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/imotioncmdpath/#getPoints--), [getCommandType](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/imotioncmdpath/#getCommandType--), [getPointsType](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/imotioncmdpath/#getPointsType--), en [isRelative](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/imotioncmdpath/#isRelative--). De volgende voorbeelden gebruiken het bekende drie‑commando‑pad in `motion.pptx`. Voor willekeurige input, lokaliseer het doel‑effect en controleer de commando‑types en punt‑aantallen vóór bewerking op index.
+Elke [IMotionCmdPath](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotioncmdpath/) geeft toegang tot [getPoints](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotioncmdpath/#getPoints--), [getCommandType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotioncmdpath/#getCommandType--), [getPointsType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotioncmdpath/#getPointsType--), en [isRelative](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotioncmdpath/#isRelative--). De volgende voorbeelden gebruiken het bekende drie‑commando‑pad in `motion.pptx`. Voor willekeurige invoer, localiseer het beoogde effect en controleer commando‑types en aantal punten voordat je per index bewerkt.
 
 ### **Lees commando’s en coördinaten**
 
-Lees het pad zonder het te wijzigen. Eind‑ en close‑loop‑commando’s hebben geen punten, dus houd rekening met een null‑punt‑array.
+Lees het pad zonder te wijzigen. Eind‑ en close‑loop‑commando’s hebben geen punten nodig, dus houd rekening met een null‑punt‑array.
 
-De uitvoer koppelt elk numeriek commando‑type aan zijn relatieve‑coördinaat‑vlag voordat de punten worden opgesomd. Dit laat je een eindpunt onderscheiden van een offset vóór het pad aan te passen. Een curve zou drie punten tonen, terwijl de rechte lijn in dit bestand er slechts één toont.
+De output koppelt elk numeriek commando‑type aan de relatieve‑coördinaat‑vlag vóór het opsommen van de punten. Dit stelt je in staat een eindpunt van een offset te onderscheiden voordat je het pad wijzigt. Een curve zou drie punten tonen, terwijl de rechte lijn in dit bestand er slechts één heeft.
 
 ```java
 import com.aspose.slides.*;
@@ -488,13 +510,13 @@ try {
 }
 ```
 
-De lijst bevat een startpunt, een absolute lijn die eindigt op (0.25, 0), en een eind‑commando.
+De lijst bevat een startpunt, een absolute lijn die eindigt op (0,25, 0), en een eind‑commando.
 
 ### **Wijzig een eindpunt**
 
 Open `motion.pptx` en vervang de punt‑array van de lijn om het eindpunt te verplaatsen.
 
-In het invoerbestand is index 0 het start‑commando en index 1 de lijn. Het vervangen van de enkele punt van de lijn verandert de bestemming zonder het commando‑type, de timing, of de positie in de collectie te wijzigen. Omdat het commando absolute coördinaten gebruikt, specificeert het nieuwe paar een positie in plaats van een toegevoegde offset.
+In het invoerbestand is index 0 het start‑commando en index 1 de lijn. Het vervangen van de enkele punt van de lijn wijzigt de bestemming zonder het commando‑type, de timing of de positie in de collectie te veranderen. Omdat het commando absolute coördinaten gebruikt, geeft het nieuwe paar een positie aan in plaats van een toegevoegde offset.
 
 ```java
 import com.aspose.slides.*;
@@ -513,13 +535,13 @@ try {
 }
 ```
 
-De lijn in `motion-endpoint.pptx` eindigt op (0.4, 0.1); het origineel blijft ongewijzigd.
+De lijn in `motion-endpoint.pptx` eindigt op (0,4, 0,1); het originele bestand blijft ongewijzigd.
 
 ### **Vervang een segment**
 
-Gebruik [insert](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/imotionpath/#insert-int-int-android.graphics.PointF---int-boolean-) en [removeAt](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/imotionpath/#removeAt-int-) om de lijn in `motion.pptx` te vervangen. Invoegen verschuift de oude lijn naar index 2.
+Gebruik [insert](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotionpath/#insert-int-int-android.graphics.PointF---int-boolean-) en [removeAt](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotionpath/#removeAt-int-) om de lijn in `motion.pptx` te vervangen. Invoegen verschuift de oude lijn naar index 2.
 
-Dit demonstreert het vervangen van een commando‑object in plaats van het bewerken van de bestaande coördinaten. Na invoegen bevat de collectie tijdelijk het start‑commando, de nieuwe lijn, de oude lijn, en het eind‑commando. Het verwijderen van index 2 verwijdert de oude lijn en laat de nieuwe route behouden.
+Dit toont hoe je een commando‑object vervangt in plaats van de bestaande coördinaten te bewerken. Na invoegen bevat de collectie tijdelijk het start‑commando, de nieuwe lijn, de oude lijn en het eind‑commando. Het verwijderen van index 2 verwijdert de oude lijn en laat de nieuwe route achter.
 
 ```java
 import com.aspose.slides.*;
@@ -540,13 +562,13 @@ try {
 }
 ```
 
-Het opgeslagen pad heeft nog steeds drie commando’s, met de nieuwe lijn die eindigt op (0.2, 0.1) en het eind‑commando als laatste.
+Het opgeslagen pad heeft nog steeds drie commando’s, met de nieuwe lijn die eindigt op (0,2, 0,1) en het eind‑commando als laatste.
 
-## **Wijzig en verifieer een bestaand gedrag**
+## **Pas een bestaand gedrag aan en verifieer**
 
-Wanneer de index van het gedrag onbekend is, selecteer je het op type. Dit voorbeeld opent `rotation.pptx`, vindt de [IRotationEffect](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/irotationeffect/), wijzigt de hoek, en controleert de opgeslagen waarde na opnieuw openen.
+Wanneer de index van het gedrag onbekend is, selecteer je het op type. Dit voorbeeld opent `rotation.pptx`, vindt de [IRotationEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/irotationeffect/), wijzigt de hoek, en controleert de opgeslagen waarde na het opnieuw openen.
 
-De type‑controle laat de lus gedragselementen die geen rotaties zijn overslaan. De tweede laad bewerkt het opgeslagen bestand in een separate presentatie‑object, zodat de vergelijking de gepersisteerde data controleert in plaats van de waarde die nog in het geheugen staat. Dit voorbeeld gaat nog steeds uit van het bekende effect als eerste in de hoofd‑sequence; selecteren op type vindt niet per se het juiste effect in een willekeurige presentatie.
+De type‑check laat de lus gedrag van andere typen overslaan. De tweede lading leest het opgeslagen bestand in een apart presentatie‑object, zodat de vergelijking de persistente gegevens controleert in plaats van de nog in het geheugen aanwezige waarde. Dit voorbeeld gaat er nog steeds van uit dat het bekende effect eerste in de hoofd‑sequence staat; een gedrag selecteren op type vindt niet per se het juiste effect in een willekeurige presentatie.
 
 ```java
 import com.aspose.slides.*;
@@ -584,41 +606,41 @@ try {
 }
 ```
 
-De uitvoer is `Rotation preserved: true`. Pas hetzelfde type‑check‑patroon toe op andere gedragselementen. Voor een volledige bewaar‑controle, vergelijk de doel‑vorm, het effect, gedragstypen en -volgorde, timing, en pad‑commando’s. Gebruik een numerieke tolerantie voor floating‑point waarden. Voor een presentatie met een onbekende animatie‑structuur, zie [Lees vorm‑animaties](/slides/nl/androidjava/shape-animation/#read-shape-animations) voor traversatie van hoofd‑ en interactieve sequences.
+De output is `Rotation preserved: true`. Pas hetzelfde type‑check‑patroon toe op andere gedragingen. Voor een volledige bewaar‑check, vergelijk de doel‑vorm, het effect, de gedragstypen en -volgorde, timing en pad‑commando’s. Gebruik een numerieke tolerantie voor drijvende‑komma waarden. Voor een presentatie met een onbekende animatie‑layout, zie [Read Shape Animations](/slides/nl/androidjava/shape-animation/#read-shape-animations) voor traversie van hoofd‑ en interactieve sequences.
 
-## **Gedragvolgorde, presets en weergave**
+## **Gedrag volgorde, presets en afspelen**
 
-De volgorde in [IBehaviorCollection](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/ibehaviorcollection/) is de opgeslagen volgorde van de bewerkingen van een effect. Het is geen afspeellijst waarbij elk gedrag automatisch wacht op het vorige. Timing en het omsluitende effect bepalen de planning. Gedragingen kunnen overlappen, en bewerkingen op dezelfde eigenschap kunnen interageren via [getAdditive](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/ibehavior/#getAdditive--) en [getAccumulate](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/ibehavior/#getAccumulate--). Gebruik niet alleen herschikking van de collectie om “verplaats, daarna roteer” te plannen; gebruik expliciete timing of gescheiden effecten zoals beschreven in [Vormanimatie](/slides/nl/androidjava/shape-animation/).
+De volgorde in [IBehaviorCollection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorcollection/) is de opgeslagen volgorde van de bewerkingen van een effect. Het is geen afspeellijst waarin elk gedrag automatisch wacht op het voorgaande. Timing en het omvattende effect bepalen de planning. Gedragingen kunnen overlappen, en bewerkingen op dezelfde eigenschap kunnen interageren via [getAdditive](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehavior/#getAdditive--) en [getAccumulate](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehavior/#getAccumulate--). Gebruik niet alleen herschikken van de collectie om “verplaatsen, dan roteren” te plannen; gebruik expliciete timing of afzonderlijke effecten zoals beschreven in [Vormanimatie](/slides/nl/androidjava/shape-animation/).
 
-Het [getType](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/ieffect/#getType--) en [getSubtype](https://reference.aspose.com/slides/nl/androidjava/com.aspose.slides/ieffect/#getSubtype--) van het effect beschrijven de preset. Ze vormen geen volledige beschrijving van een bewerkte gedrag‑boom. Kies de preset en het subtype vóór je gedragselementen aanpast: het wijzigen van de preset kan de collectie opnieuw opbouwen en jouw aangepaste bewerkingen verwijderen. Bijvoorbeeld, het wijzigen van een aangepast Spin‑effect naar Fade kan het rotatie‑gedrag vervangen door set‑ en filter‑gedrag. Inspecteer de collectie opnieuw na het wijzigen van een preset of subtype. Het verwijderen van preset‑gedrag kan ook zichtbaarheid‑ of initialisatie‑bewerkingen verwijderen die de preset nodig heeft. De voorbeelden gebruiken opzettelijk zichtbare vormen en vervangen de gedragselementen; ze herbouwen niet elke preset‑implementatie.
+Het [getType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffect/#getType--) en [getSubtype](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffect/#getSubtype--) van het effect beschrijven de preset. Ze vormen geen volledige beschrijving van een bewerkte gedrag‑boom. Kies de preset en subtype voordat je gedragingen aanpast: het wijzigen van de preset kan de collectie opnieuw opbouwen en je aangepaste bewerkingen verwijderen. Bijvoorbeeld, het wijzigen van een aangepaste Spin‑effect naar Fade kan het rotatie‑gedrag vervangen door set‑ en filter‑gedragingen. Inspecteer de collectie opnieuw na het wijzigen van een preset of subtype. Het leegmaken van preset‑gedragingen kan ook zichtbaarheid‑ of initialisatie‑bewerkingen verwijderen die de preset nodig heeft. De voorbeelden gebruiken bewust zichtbare vormen en vervangen de gedragingen; ze reconstrueren niet elke preset‑implementatie.
 
 ## **Formaat‑compatibiliteit**
 
-Een bewaarde gedrag‑boom garandeert niet identieke weergave in elke viewer of export‑renderer. Controleer de opgeslagen data en de gerenderde output apart.
+Een bewaarde gedrag‑boom garandeert geen identieke weergave in elke viewer of export‑renderer. Controleer de opgeslagen data en de gerenderde output apart.
 
 | Formaat of output | Wat te verifiëren |
 | --- | --- |
-| PPTX | Gebruik als primair formaat voor deze voorbeelden. Open opnieuw om de bewerkbare gedrag‑boom te verifiëren, controleer daarna de weergave in de beoogde PowerPoint‑versie. |
-| PPT | De legacy‑binaire representatie kan verschillen van PPTX. Test een aparte opsla‑en‑heropen‑cyclus en weergave; baseer je geen conclusies over elke aangepaste combinatie alleen op succesvolle PPTX‑output. |
-| PDF, PNG, JPEG en andere statische dia‑afbeeldingen | Bevatten een statische weergave van de dia, geen afspeelbare gedrag‑timeline of gegarandeerd eind‑animatie‑frame. |
-| [HTML5](/slides/nl/androidjava/export-to-html5/) | Kan ondersteunde animaties afspelen wanneer vorm‑animatie is ingeschakeld in de export‑opties. Test aangepaste combinaties in de browser. |
-| [Animated GIF](/slides/nl/androidjava/convert-powerpoint-to-animated-gif/) | Opslag van gerenderde frames, geen bewerkbare gedragselementen of klik‑gestuurde interactie. Controleer de werkelijk gerenderde beweging. |
-| [Video](/slides/nl/androidjava/convert-powerpoint-to-video/) | Render animatie‑frames en codeer ze als video. Ondersteuning is beperkt tot de renderer’s [ondersteunde animaties en effecten](/slides/nl/androidjava/convert-powerpoint-to-video/#supported-animations-and-effects); commando’s en interactieve gebeurtenissen worden niet een bewerkbare timeline. |
+| PPTX | Gebruik als primair formaat voor deze voorbeelden. Open opnieuw om de bewerkbare gedrag‑boom te verifiëren, en controleer daarna de weergave in de beoogde PowerPoint‑versie. |
+| PPT | Het legacy‑binaire formaat kan verschillen van PPTX. Test een aparte opsla‑en‑heropen‑cyclus en weergave; leid geen algemene ondersteuning af uit een succesvolle PPTX‑output. |
+| PDF, PNG, JPEG en andere statische slide‑afbeeldingen | Bevatten een statische weergave, geen afspeelbare gedrag‑tijdlijn of gegarandeerd eind‑animatie‑frame. |
+| [HTML5](/slides/nl/androidjava/export-to-html5/) | Kan ondersteunde animaties afspelen wanneer vormanimatie is ingeschakeld in de export‑opties. Test aangepaste combinaties in de browser. |
+| [Animated GIF](/slides/nl/androidjava/convert-powerpoint-to-animated-gif/) | Slaat gerenderde frames op, geen bewerkbare gedragingen of klik‑gestuurde interactie. Controleer de daadwerkelijk gerenderde beweging. |
+| [Video](/slides/nl/androidjava/convert-powerpoint-to-video/) | Rendert animatie‑frames en codeert ze als video. Ondersteuning is beperkt tot de renderer‑[ondersteunde animaties en effecten](/slides/nl/androidjava/convert-powerpoint-to-video/#supported-animations-and-effects); commands en interactieve gebeurtenissen worden niet een bewerkbare tijdlijn. |
 
 ## **FAQ**
 
-**Waarom bevat mijn effect gedragselementen voordat ik er een toevoeg?**
+**Waarom bevat mijn effect gedragingen voordat ik er een toevoeg?**
 
-Het creëren van een vooraf gedefinieerd effect kan de onderliggende bewerkingen aanmaken. Inspecteer ze voordat je beslist of je de preset wilt uitbreiden of de gedragselementen wilt vervangen.
+Het maken van een vooraf gedefinieerd effect kan de onderliggende bewerkingen aanmaken. Inspecteer ze voordat je beslist of je de preset uitbreidt of de gedragingen vervangt.
 
-**Zet het verplaatsen van een gedrag naar het begin het eerst in de afspeellijst?**
+**Zorgt het verplaatsen van een gedrag naar het begin ervoor dat het als eerste wordt afgespeeld?**
 
-Niet per se. De volgorde van de collectie is geen vervanging voor timing. Controleer vertragingen, duur, en interacties tussen bewerkingen op dezelfde eigenschap.
+Niet noodzakelijk. De volgorde van de collectie is geen vervanging voor timing. Controleer vertragingen, duur en interacties tussen bewerkingen op dezelfde eigenschap.
 
 **Waarom heeft een eind‑commando geen punten?**
 
-Het markeert het einde van het pad en heeft geen coördinaten nodig. Controleer op een null‑punt‑array wanneer je een pad inspecteert dat uit een bestand is gelezen.
+Het markeert het einde van het pad en heeft geen coördinaten nodig. Let op een null‑punt‑array bij het inspecteren van een pad dat uit een bestand is gelezen.
 
-**Is een succesvolle round‑trip voldoende om de weergave te bevestigen?**
+**Is een geslaagde ronde reis voldoende om afspelen te bevestigen?**
 
-Nee. Heropenen bevestigt alleen de bewaarde eigenschappen die je gecontroleerd hebt. Test de diavoorstellings‑speler of de animated export apart om het visuele gedrag te bevestigen.
+Nee. Heropenen bevestigt alleen de behouden eigenschappen die je hebt gecontroleerd. Test de diavoorstellingsspeler of geanimeerde export apart om het visuele gedrag te bevestigen.

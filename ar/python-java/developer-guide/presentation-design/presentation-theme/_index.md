@@ -1,48 +1,46 @@
 ---
-title: إدارة أنماط العروض التقديمية في بايثون عبر جافا
-linktitle: نمط العرض التقديمي
+title: إدارة سمات العروض التقديمية في بايثون عبر جافا
+linktitle: سمة العرض التقديمي
 type: docs
 weight: 10
 url: /ar/python-java/presentation-theme/
 keywords:
-- نمط PowerPoint
-- نمط العرض التقديمي
-- نمط الشريحة
-- تعيين النمط
-- تغيير النمط
-- إدارة النمط
-- نمط خارجي
+- سمة PowerPoint
+- سمة العرض
+- سمة الشريحة
+- تعيين سمة
+- تغيير سمة
+- إدارة سمة
+- سمة خارجية
 - THMX
-- لون النمط
+- لون السمة
 - لوحة ألوان إضافية
-- خط النمط
-- نمط التصميم
-- تأثير النمط
+- خط السمة
+- نمط السمة
+- تأثير السمة
 - PowerPoint
 - OpenDocument
 - عرض تقديمي
 - Python
 - Java
 - Aspose.Slides
-description: "تحكم في أنماط العروض التقديمية في Aspose.Slides لبايثون عبر جافا لإنشاء وتخصيص وتحويل ملفات PowerPoint مع الحفاظ على العلامة التجارية المتسقة."
+description: "إدارة سمات العروض التقديمية في Aspose.Slides لبايثون عبر جافا لإنشاء وتخصيص وتحويل ملفات PowerPoint مع هوية تجارية متسقة."
 ---
 ## **المقدمة**
 
-يُعرّف نمط العرض مجموعة مُنسَّقة من الألوان والخطوط وأنماط الخلفية والتعبئات والخطوط والتأثيرات. تُشير الكائنات التي تدعم النمط إلى هذه التعريفات المشتركة بدلاً من تخزين كل خاصية بصرية كقيمة ثابتة، لذا يمكن لتغيّر النمط أن يُحدِّث الكثير من الكائنات دفعة واحدة.
+يُعرّف سمة العرض مجموعة منسقة من الألوان والخطوط وأنماط الخلفية والملء والحدود والمؤثرات. تُشير الكائنات المدركة للثيم إلى هذه التعريفات المشتركة بدلاً من تخزين كل خاصية بصرية كقيمة ثابتة، لذلك يمكن لتغيير السمة أن يُحدّث العديد من الكائنات دفعة واحدة.
 
-في Aspose.Slides، النمط على مستوى العرض متاح عبر [Presentation.getMasterTheme](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/#getMasterTheme). يمكن للعرض أيضًا أن يحتوي على تجاوزات للنمط في مستويات أدنى. يمكن للماستر تجاوز نمط العرض عبر [MasterThemeManager.getOverrideTheme](https://reference.aspose.com/slides/python-java/aspose.slides/masterthememanager/#getOverrideTheme)، بينما يمكن لتخطيط أو لشريحة فردية تجاوز النمط الموروث عبر [BaseOverrideThemeManager.getOverrideTheme](https://reference.aspose.com/slides/python-java/aspose.slides/baseoverridethememanager/#getOverrideTheme). عمليًا، يتم حل النمط الفعّال لشريحة من خلال سلسلة الوراثة هذه: نمط العرض، تجاوز الماستر، تجاوز التخطيط، وتجاوز الشريحة.
+في Aspose.Slides، تتوفر سمة مستوى العرض عبر [Presentation.getMasterTheme](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/#getMasterTheme). يمكن للعرض أيضًا أن يحتوي على تجاوزات للثيم في مستويات أدنى. يمكن للماستر أن يتجاوز سمة العرض عبر [MasterThemeManager.getOverrideTheme](https://reference.aspose.com/slides/python-java/aspose.slides/masterthememanager/#getOverrideTheme)، بينما يمكن للتخطيط أو الشريحة الفردية أن يتجاوز السمة الموروثة عبر [BaseOverrideThemeManager.getOverrideTheme](https://reference.aspose.com/slides/python-java/aspose.slides/baseoverridethememanager/#getOverrideTheme). عمليًا، يتم حل السمة الفعّالة لشريحة عبر سلسلة الوراثة هذه: سمة العرض، تجاوز الماستر، تجاوز التخطيط، وتجاوز الشريحة.
 
-![Theme components: colors, fonts, background styles, and effects](theme-constituents.png)
+![مكوّنات السمة: الألوان، الخطوط، أنماط الخلفية، والمؤثرات](theme-constituents.png)
 
-مكونات الصورة: "مكونات النمط: الألوان والخطوط وأنماط الخلفية والتأثيرات"
+تظهر الأقسام أدناه أكثر سير عمل شائع للثيمات: فحص سمة، تغيير الألوان والخطوط، نسخ أو تطبيق سمة، تحديث أنماط الخلفية والمؤثرات، وقراءة القيم الفعّالة بعد حل الوراثة والتجاوزات.
 
-تُظهر الأقسام أدناه أكثر سير عمل شائع للنمط: فحص النمط، تغيير الألوان والخطوط، نسخ أو تطبيق نمط، تحديث أنماط الخلفية والتأثيرات، وقراءة القيم الفعّالة بعد حل الوراثة والتجاوزات.
+## **فحص سمة**
 
-## **فحص النمط**
+يُظهر كائن [MasterTheme](https://reference.aspose.com/slides/python-java/aspose.slides/mastertheme/) مخطط ألوان السمة، مخطط الخطوط، ومخطط الصيغة عبر [MasterTheme.getColorScheme](https://reference.aspose.com/slides/python-java/aspose.slides/mastertheme/#getColorScheme)، [MasterTheme.getFontScheme](https://reference.aspose.com/slides/python-java/aspose.slides/mastertheme/#getFontScheme)، و[MasterTheme.getFormatScheme](https://reference.aspose.com/slides/python-java/aspose.slides/mastertheme/#getFormatScheme). فحص هذه المجموعات قبل تعديلها مفيد خاصة عندما يأتي العرض من مصدر خارجي لأن عدد ومحتوى بنود الأنماط قد يختلف.
 
-كائن [MasterTheme](https://reference.aspose.com/slides/python-java/aspose.slides/mastertheme/) يعرض مخطط ألوان النمط، مخطط الخطوط، ومخطط التنسيق عبر [MasterTheme.getColorScheme](https://reference.aspose.com/slides/python-java/aspose.slides/mastertheme/#getColorScheme)، [MasterTheme.getFontScheme](https://reference.aspose.com/slides/python-java/aspose.slides/mastertheme/#getFontScheme)، و[MasterTheme.getFormatScheme](https://reference.aspose.com/slides/python-java/aspose.slides/mastertheme/#getFormatScheme). يُعتبر فحص هذه المجموعات قبل تعديلها مفيدًا بشكل خاص عندما يأتي العرض من مصدر خارجي لأن عدد ومحتوى إدخالات الأنماط يمكن أن يختلف.
-
-المثال التالي يقرأ الخصائص الرئيسية للنمط ويبلغ عن عدد أنماط الخلفية، التعبئة، الخط، والتأثير المخزنة في النمط:
+المثال التالي يقرأ خصائص السمة الرئيسية ويبلغ عن عدد أنماط الخلفية والملء والخط والمؤثرات المخزنة في السمة:
 
 ```python
 import jpype
@@ -69,13 +67,67 @@ finally:
     presentation.dispose()
 ```
 
-إذا كان الملف يستخدم متعددة ماسترات، لا تفترض أن كل شريحة لديها نفس النمط الفعّال. افحص الماستر المرتبط بالشريحة، واستخدم سير عمل النمط الفعّال الموضح لاحقًا في هذه المقالة عندما قد تكون هناك تجاوزات للتخطيط أو الشريحة.
+إذا كان الملف يستخدم عدة ماسترات، لا تفترض أن كل شريحة لها نفس السمة الفعّالة. افحص الماستر المرتبط بالشريحة، واستخدم سير عمل السمة الفعّالة المذكور لاحقًا في هذا المقال عندما تكون هناك تجاوزات للتخطيط أو الشريحة.
 
-## **تغيير ألوان النمط**
+### **الحصول على أنماط الملء والخط الفعّالية للون محدد**
 
-التعبئات، الخطوط، والنصوص التي تدعم النمط يمكنها الإشارة إلى لون منطقي من تعداد [SchemeColor](https://reference.aspose.com/slides/python-java/aspose.slides/schemecolor/). عندما تقوم بتغيير الإدخال المقابل في [ColorScheme](https://reference.aspose.com/slides/python-java/aspose.slides/colorscheme/)، تُحل جميع الكائنات التي لا تزال تشير إلى ذلك اللون النمطي مقابل القيمة الجديدة. الكائنات التي تستخدم لون RGB مباشر لا تتغيّر بتحديث لون النمط.
+لمقارنة أنماط السمة دون تطبيقها على الأشكال، استدعِ [createThemeEffective](https://reference.aspose.com/slides/python-java/aspose.slides/baseoverridethememanager/#createThemeEffective) على مدير سمة الشريحة. استخدم `getFormatScheme` للسمة الناتجة لاستدعاء `getFillStyles` و`getLineStyles`.
 
-المثال الشامل التالي يُنشئ شكلًا يستخدم `Accent4`، يغيّر لون `Accent4` في النمط إلى الأحمر، يحفظ العرض، يفتحه مرة أخرى، ويطبع لون التعبئة الفعّال:
+كلا الطريقتين يستخدمان `style_color` لحل الألوان التي تعتمد على القيمة المقدمة. يمكن للسمة تطبيق تحولات لإنتاج ظلال أفتح أو أغمق. يمكن أن تظل الألوان الثابتة دون تغيير.
+
+المثال التالي يقارن أنماط الملء والخط لسمة العرض الافتراضية الجديدة باستخدام الأحمر والأزرق.
+
+```python
+import jpype
+import asposeslides
+
+if not jpype.isJVMStarted():
+    jpype.startJVM()
+
+from asposeslides.api import FillType, Presentation
+from java.awt import Color
+
+presentation = Presentation()
+try:
+    slide = presentation.getSlides().get_Item(0)
+
+    theme = slide.getThemeManager().createThemeEffective()
+    scheme = theme.getFormatScheme()
+
+    for style_color in (Color.RED, Color.BLUE):
+        print(f"Style color: {style_color}")
+
+        for fill in scheme.getFillStyles(style_color):
+            print(f"Fill type: {fill.getFillType()}")
+
+            if fill.getFillType() == FillType.Solid:
+                print(f"  Color: {fill.getSolidFillColor()}")
+            elif fill.getFillType() == FillType.Gradient:
+                for stop in fill.getGradientFormat().getGradientStops():
+                    print(f"  Gradient stop color: {stop.getColor()}")
+
+        for line in scheme.getLineStyles(style_color):
+            fill = line.getFillFormat()
+            print(f"Line width: {line.getWidth()} pt, fill type: {fill.getFillType()}")
+
+            if fill.getFillType() == FillType.Solid:
+                print(f"  Color: {fill.getSolidFillColor()}")
+            elif fill.getFillType() == FillType.Gradient:
+                for stop in fill.getGradientFormat().getGradientStops():
+                    print(f"  Gradient stop color: {stop.getColor()}")
+finally:
+    presentation.dispose()
+```
+
+في السمة الافتراضية، يغيّر التحويل من الأحمر إلى الأزرق ألوان الملء الصلب، ألوان نقاط التدرج، وألوان الخط. تبقى سماكات الخط ثابتة عند 0.75 و2 و3 نقاط. قد تنتج سمات أخرى نتائج مختلفة.
+
+تقوم هذه الطرق بفحص أنماط السمة الفعّالة دون تغيير السمة أو تعيين الأنماط للأشكال. يمكن للتنسيق المحلي أن يتجاوز تلك الأنماط. لفحص المظهر النهائي لشكل، راجع [Shape Effective Properties](/slides/ar/python-java/shape-effective-properties/).
+
+## **تغيير ألوان السمة**
+
+يمكن للملء والخط والنص المدركين للثيم الإشارة إلى لون منطقي من تعداد [SchemeColor](https://reference.aspose.com/slides/python-java/aspose.slides/schemecolor/). عندما تغير الإدخال المقابل في [ColorScheme](https://reference.aspose.com/slides/python-java/aspose.slides/colorscheme/)، يتم حل جميع الكائنات التي لا تزال تشير إلى ذلك اللون وفقًا للقيمة الجديدة. الكائنات التي تستخدم لون RGB مباشر لا تتغير بتحديث لون السمة.
+
+المثال الشامل التالي ينشئ شكلًا يستخدم `Accent4`، يغيّر لون السمة `Accent4` إلى الأحمر، يحفظ العرض، يعيد فتحه، ويطبع لون الملء الفعّال:
 
 ```python
 import jpype
@@ -111,19 +163,19 @@ finally:
     saved_presentation.dispose()
 ```
 
-لأن المستطيل يظل مرتبطًا بـ`Accent4`، يصبح لونه الظاهر أحمر بعد تغيير النمط. إذا استبدلت اللون المنطقي بلون مباشر على الشكل، فإن التغييرات المستقبلية على `Accent4` لن تؤثر على تلك التعبئة.
+نظرًا لأن المستطيل لا يزال مرتبطًا بـ `Accent4`، يصبح لونه الظاهر أحمر بعد تغيير السمة. إذا استبدلت لون المخطط بلون مباشر على الشكل، فلن تؤثر التغييرات اللاحقة على `Accent4` على ذلك الملء.
 
-### **استخدام الألوان من اللوحة الإضافية**
+### **استخدام الألوان من لوحة الألوان الإضافية**
 
-يستخلص PowerPoint متغيرات أفتح وأغمق من لون النمط عبر تطبيق تحولات الألوان. Aspose.Slides ي expose هذه التحولات عبر تعداد [ColorTransformOperation](https://reference.aspose.com/slides/python-java/aspose.slides/colortransformoperation/).
+تستخلص PowerPoint إصدارات أفتح وأغمق من لون السمة عبر تطبيق تحولات لونية. تكشف Aspose.Slides عن هذه التحولات من خلال تعداد [ColorTransformOperation](https://reference.aspose.com/slides/python-java/aspose.slides/colortransformoperation/).
 
-![Main theme colors and lighter and darker colors generated from the additional palette](additional-palette-colors.png)
+![الألوان الرئيسية للسمة والألوان الأفتح والأغمق المولدة من لوحة الألوان الإضافية](additional-palette-colors.png)
 
-**1** - ألوان النمط الرئيسية.
+**1** - ألوان السمة الرئيسية.
 
-**2** - المتغيرات الأفتح والأغمق المُنتجة من ألوان النمط الرئيسية.
+**2** - الإصدارات الأفتح والأغمق المنتجة من ألوان السمة الرئيسية.
 
-المثال التالي يُنشئ ستة مستطيلات مبنية على `Accent4`، يطبق تحولات الإضاءة على خمسة منها، ويحفظ النتيجة:
+المثال التالي ينشئ ستة مستطيلات بناءً على `Accent4`، يطبق تحولات الإضاءة على خمسة منها، ويحفظ النتيجة:
 
 ```python
 import jpype
@@ -175,33 +227,33 @@ finally:
     presentation.dispose()
 ```
 
-تظل هذه المتغيرات مبنية على لون النمط. إذا تغيّر `Accent4` لاحقًا، تُعاد حساب الألوان المُحوّلة من القيمة الجديدة لـ`Accent4`.
+تظل هذه الإصدارات مبنية على لون السمة. إذا تغير `Accent4` لاحقًا، تُعاد حساب الألوان المحوّلة من القيمة الجديدة لـ `Accent4`.
 
-### **ربط قيم `SchemeColor` بفتحات `ColorScheme`**
+### **رسم خريطة قيم `SchemeColor` إلى خانات `ColorScheme`**
 
-تعداد [SchemeColor](https://reference.aspose.com/slides/python-java/aspose.slides/schemecolor/) يستخدم `Text1`، `Background1`، `Text2`، و`Background2`، بينما يُظهر [ColorScheme](https://reference.aspose.com/slides/python-java/aspose.slides/colorscheme/) نفس فتحات النمط كـ `Dark1`، `Light1`، `Dark2`، و`Light2`. القاعدة ثابتة:
+يستخدم تعداد [SchemeColor](https://reference.aspose.com/slides/python-java/aspose.slides/schemecolor/) القيم `Text1` و`Background1` و`Text2` و`Background2`، بينما يكشف [ColorScheme](https://reference.aspose.com/slides/python-java/aspose.slides/colorscheme/) عن نفس خانات السمة كـ `Dark1` و`Light1` و`Dark2` و`Light2`. الخريطة ثابتة:
 
 * `Text1` = `Dark1`
 * `Background1` = `Light1`
 * `Text2` = `Dark2`
 * `Background2` = `Light2`
 
-هذه أسماء بديلة لنفس فتحات النمط؛ ليست قيمًا تُحوَّل ديناميكيًا من شكل إلى آخر.
+هذه أسماء بديلة لنفس خانات السمة؛ ليست قيمًا تُحوَّل ديناميكيًا من شكل إلى آخر.
 
-## **تغيير خطوط النمط**
+## **تغيير خطوط السمة**
 
-مخطط خطوط النمط يحتوي على مجموعة خطوط رئيسية للعناوين ومجموعة خطوط فرعية للنص الأساسي. طريقتا [FontScheme.getMajor](https://reference.aspose.com/slides/python-java/aspose.slides/fontscheme/#getMajor) و[FontScheme.getMinor](https://reference.aspose.com/slides/python-java/aspose.slides/fontscheme/#getMinor) تُظهران هاتين المجموعتين.
+تحتوي مخطط خطوط السمة على مجموعة خطوط رئيسية للعناوين ومجموعة خطوط فرعية للنص الأساسي. تكشف طريقتا [FontScheme.getMajor](https://reference.aspose.com/slides/python-java/aspose.slides/fontscheme/#getMajor) و[FontScheme.getMinor](https://reference.aspose.com/slides/python-java/aspose.slides/fontscheme/#getMinor) تلك المجموعات.
 
-معرفات خطوط النمط المتوافقة مع PowerPoint يمكن استخدامها في تنسيق النص:
+يمكن استخدام معرفات خطوط السمة المتوافقة مع PowerPoint في تنسيق النص:
 
 * `+mn-lt` - خط النص الأساسي اللاتيني (Minor Latin Font)
 * `+mj-lt` - خط العنوان اللاتيني (Major Latin Font)
 * `+mn-ea` - خط النص الأساسي الآسيوي الشرقي (Minor East Asian Font)
 * `+mj-ea` - خط العنوان الآسيوي الشرقي (Major East Asian Font)
-* `+mn-cs` - خط النص الأساسي للخطوط المركبة (Minor Complex Script Font)
-* `+mj-cs` - خط العنوان للخطوط المركبة (Major Complex Script Font)
+* `+mn-cs` - خط النص الأساسي للنص المعقّد (Minor Complex Script Font)
+* `+mj-cs` - خط العنوان للنص المعقّد (Major Complex Script Font)
 
-المثال التالي يُنشئ عنوانًا يستخدم خط النمط اللاتيني الرئيسي وخطًا أساسيًا يستخدم خط النمط اللاتيني الفرعي. ثم يغيّر خطوط النمط ويحفظ النتيجة:
+المثال التالي ينشئ عنوانًا يستخدم خط السمة اللاتيني الرئيسي وسطرًا نصيًا يستخدم الخط اللاتيني الفرعي. ثم يغيّر خطوط السمة ويحفظ النتيجة:
 
 ```python
 import jpype
@@ -235,30 +287,28 @@ finally:
     presentation.dispose()
 ```
 
-العنوان يتبع الخط الرئيسي والنص الأساسي يتبع الخط الفرعي. النص الذي يحتوي على اسم خط صريح بدلاً من معرف نمط لن يتبدل تلقائيًا عندما يتغير مخطط خطوط النمط.
+يتبع العنوان الخط الرئيسي ويتبع النص الأساسي الخط الفرعي. النص الذي يحتوي على اسم خط صريح بدلاً من معرف سمة لن يتحول تلقائيًا عندما تتغيّر مخطّط خطوط السمة.
 
-يمكن لمجموعات الخطوط الرئيسة والفرعية أيضًا أن تحتوي على تعيينات خطوط لأنظمة كتابة فردية، مثل السريلية، العربية، اليابانية، الجورجية، والثانا. لاستعراض، إضافة، استبدال أو إزالة هذه التعيينات، راجع [Script-Specific Theme Fonts](/slides/ar/python-java/script-specific-font-mappings/).
+يمكن لمجموعات الخطوط الرئيسية والفرعية أيضًا أن تحتوي على تعيينات خطوط للأنظمة الكتابية الفردية، مثل السيريالية، العربية، اليابانية، الجورجية، والثعنا. لفحصها أو إضافتها أو استبدالها أو إزالتها، راجع [Script-Specific Theme Fonts](/slides/ar/python-java/script-specific-font-mappings/).
 
 {{% alert color="success" title="Tip" %}}
-
-لمزيد من المعلومات حول خطوط العرض، راجع [PowerPoint Fonts](/slides/ar/python-java/powerpoint-fonts/).
-
+لمزيد من المعلومات حول خطوط العروض التقديمية، راجع [PowerPoint Fonts](/slides/ar/python-java/powerpoint-fonts/).
 {{% /alert %}}
 
-### **حل مراجع خطوط النمط**
+### **حل مراجع خطوط السمة**
 
-عند فحص النص، يمكن لـ[FontData.getFontName](https://reference.aspose.com/slides/python-java/aspose.slides/fontdata/#getFontName) أن تُعيد مرجع نمط مثل `+mn-lt` بدلاً من اسم عائلة الخط. استدعِ [FontData.getFontName](https://reference.aspose.com/slides/python-java/aspose.slides/fontdata/#getFontName) مع بيانات النمط الفعّال المناسبة لحل هذا المرجع. البادئات `+mj` و`+mn` تختار مجموعات الخطوط الرئيسية والفرعية؛ واللواحق `-lt`، `-ea`، و`-cs` تختار خطوطها اللاتينية، الآسيوية الشرقية، والسكريبت المركبة على التوالي.
+عند فحص النص، قد تُعيد [FontData.getFontName](https://reference.aspose.com/slides/python-java/aspose.slides/fontdata/#getFontName) مرجع سمة مثل `+mn-lt` بدلًا من اسم عائلة الخط. استدعِ [FontData.getFontName](https://reference.aspose.com/slides/python-java/aspose.slides/fontdata/#getFontName) مع بيانات السمة الفعّالة المناسبة لحل هذا المرجع. تحدد البادئات `+mj` و`+mn` مجموعات الخط الرئيسي والفرعي؛ وتحدد اللاحقات `-lt` و`-ea` و`-cs` الخطوط اللاتينية والآسيوية الشرقية والمعقّدة على التوالي.
 
-احصل على النمط الفعّال عبر [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/python-java/aspose.slides/baseoverridethememanager/#createThemeEffective) على مدير النمط للكائن الذي يُطبق نمطه على النص المفحوص. للنص العادي على شريحة، استخدم مدير نمط الشريحة بحيث يشمل السياق النمط الموروث لتلك الشريحة وتجاوزاتها المحلية. عند فحص تخطيط أو ماستر نفسه، استخدم نمطه الفعّال الخاص. لا تفترض أن نمط أول ماستر يطبق على كل شريحة.
+احصل على السمة الفعّالة عبر [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/python-java/aspose.slides/baseoverridethememanager/#createThemeEffective) على مدير سمة الكائن الذي تطبق سمة عليه النص المفحوص. بالنسبة للنص العادي على شريحة، استخدم مدير سمة الشريحة بحيث يشتمل السياق على السمة الموروثة لتلك الشريحة وتجاوزاتها المحلية. عند فحص تخطيط أو ماستر نفسه، استخدم سمةه الفعّالة. لا تفترض أن سمة أول ماستر تنطبق على كل شريحة.
 
-المثال التالي يُنشئ جزء نص يُشير صراحةً إلى الخط اللاتيني الفرعي. يُنشئ مخطط خطوط شريحة عبر [OverrideTheme.initFontSchemeFromInherited](https://reference.aspose.com/slides/python-java/aspose.slides/overridetheme/#initFontSchemeFromInherited) ويضبط عائلات اللاتينية الرئيسة والفرعية إلى `Arial` و`Calibri`، مما يجعل النتيجة قابلة لإعادة الإنتاج دون ملف إدخال.
+المثال التالي ينشئ جزء نصي يشير صراحة إلى الخط اللاتيني الفرعي. يتهيء مخطط خطوط الشريحة عبر [OverrideTheme.initFontSchemeFromInherited](https://reference.aspose.com/slides/python-java/aspose.slides/overridetheme/#initFontSchemeFromInherited) ويضبط عائلات الخطوط اللاتينية الرئيسة والفرعية إلى `Arial` و`Calibri`، مما يجعل النتيجة قابلة لإعادة الإنتاج دون ملف إدخال.
 
 ```python
 import jpype
 import asposeslides
 
 if not jpype.isJVMStarted():
-    jpype.startJVM()
+    jpapi.startJVM()
 
 from asposeslides.api import FontData, Presentation, ShapeType
 
@@ -290,26 +340,26 @@ finally:
     presentation.dispose()
 ```
 
-الناتج هو `+mn-lt -> Calibri` متبوعًا بـ `Verdana -> Verdana`. يبقى المرجع المخزن دون تغيير، بينما يُعاد إرجاع اسم العائلة الصريح كما هو. إذا كان الجزء يستخدم `+mj-lt`، فسيُحل إلى `Arial` في هذا النمط.
+الناتج هو `+mn-lt -> Calibri` يتبعها `Verdana -> Verdana`. يظل المرجع المخزن دون تغيير، بينما يُعاد إرجاع اسم العائلة الصريح كما هو. إذا كان الجزء يستخدم `+mj-lt`، لكان قد حُل إلى `Arial` في هذه السمة.
 
-حل مرجع النمط يحدد عائلة الخط المحددة بواسطة النمط. لا يتحقق من توافر الخط أو يحدد ملف الخط الذي يُستَخدم في النهاية بعد الاستبدال أو fallback أثناء التصيير. راجع [Font Selection Sequence](/slides/ar/python-java/font-selection-sequence/) و[Font Substitution](/slides/ar/python-java/font-substitution/) لتلك الخطوات المنفصلة.
+تحديد مرجع السمة يحدد عائلة الخط المحددة بواسطة السمة. لا يتحقق من توفر الخط أو يحدد ملف الخط الذي سيُستخدم في النهاية بعد الاستبدال أو fallback عند العرض. راجع [Font Selection Sequence](/slides/ar/python-java/font-selection-sequence/) و[Font Substitution](/slides/ar/python-java/font-substitution/) لتلك الخطوات المنفصلة.
 
-## **نسخ أو تطبيق نمط**
+## **نسخ أو تطبيق سمة**
 
-تُحَلُّ سير العمل أدناه مشكلات مختلفة متعلقة بالنمط.
+تحل سير العمل أدناه مشكلات مختلفة متعلقة بالثيمات.
 
-### **تطبيق نمط خارجي على الشرائح التابعة لماسْتر**
+### **تطبيق سمة خارجية على الشرائح التابعة للماستر**
 
-استخدم [MasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/python-java/aspose.slides/masterslide/#applyExternalThemeToDependingSlides) عندما يكون لديك ملف نمط PowerPoint (`.thmx`) وتريد إعادة تصميم كل شريحة تعتمد على ماستَر معين. اختر الماستر من مجموعة [Presentation.getMasters](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/#getMasters) الممثلة بـ[MasterSlideCollection](https://reference.aspose.com/slides/python-java/aspose.slides/masterslidecollection/)، ومرّر مسار ملف النمط إلى الطريقة.
+استخدم [MasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/python-java/aspose.slides/masterslide/#applyExternalThemeToDependingSlides) عندما يكون لديك ملف سمة PowerPoint (`.thmx`) وتريد إعادة تصميم كل شريحة تعتمد على ماستر معين. اختر الماستر من مجموعة [Presentation.getMasters](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/#getMasters) الممثلة بـ [MasterSlideCollection](https://reference.aspose.com/slides/python-java/aspose.slides/masterslidecollection/)، ومرّر مسار ملف السمة إلى الطريقة.
 
 تقوم الطريقة بالعمليات التالية:
 
-1. تنشئ شريحة ماستَر جديدة بالاعتماد على الماستر المحدد.
-1. تطبق النمط الخارجي على الماستر الجديد.
-1. تُعيّن الماستر الجديد لكل الشرائح التي كانت تعتمد مسبقًا على الماستر المحدد.
-1. تُعيد كائن [MasterSlide](https://reference.aspose.com/slides/python-java/aspose.slides/masterslide/) المُنشأ حديثًا.
+1. تنشئ ماستر شريحة جديد استنادًا إلى الماستر المختار.
+1. تطبق السمة الخارجية على الماستر الجديد.
+1. تُعيّن الماستر الجديد لجميع الشرائح التي كانت تعتمد مسبقًا على الماستر المختار.
+1. تُعيد الماستر الشريحة الجديد [MasterSlide](https://reference.aspose.com/slides/python-java/aspose.slides/masterslide/).
 
-المثال التالي يطبق نمطًا خارجيًا على الشرائح التي تعتمد على أول ماستَر ويحفظ العرض:
+المثال التالي يطبق سمة خارجية على الشرائح التي تعتمد على أول ماستر ويحفظ العرض:
 
 ```python
 import jpype
@@ -331,19 +381,19 @@ finally:
     presentation.dispose()
 ```
 
-نمط غير صالح، أو فاسد، أو غير مدعوم قد يسبب [PptxReadException](https://reference.aspose.com/slides/python-java/aspose.slides/pptxreadexception/). قم بالتحقق من المسارات التي يُدخلها المستخدمون، وتعامل مع فشل الوصول إلى نظام الملفات، واحفظ العرض فقط بعد أن يُطبق النمط بنجاح.
+قد يتسبب سمة غير صالحة أو فاسدة أو غير مدعومة في حدوث [PptxReadException](https://reference.aspose.com/slides/python-java/aspose.slides/pptxreadexception/). تحقق من المسارات التي يزودها المستخدمون، وتعامل مع فشل الوصول إلى نظام الملفات، واحفظ العرض فقط بعد تطبيق السمة بنجاح.
 
-فقط الشرائح التي كانت تعتمد على الماستر المحدد تُعاد تعيينها. الشرائح المرتبطة بماسترات أخرى تحتفظ بماستراتها ونماطها الحالية. الألوان، الخطوط، التعبئات، الخطوط، الخلفيات، والتأثيرات المدركة للنمط تُحل مقابل النمط الخارجي. قد تظل الألوان، الخطوط، التعبئات، وغيرها من التنسيقات الصريحة دون تغيير. يمكن لتجاوزات على مستوى التخطيط أو الشريحة أيضًا أن تتفوق على القيم الموروثة من الماستر الجديد.
+يُعاد تعيين الشرائح التي كانت تعتمد على الماستر المختار فقط. الشرائح المرتبطة بماسترات أخرى تحتفظ بالماسترات والسمات الحالية. تُحل الألوان والخطوط والملء والحدود والخلفيات والمؤثرات المدركة للثيم مقابل السمة الخارجية. قد تظل الألوان والخطوط والملء والتنسيق الصريح غير متغيّرة. يمكن لتجاوزات المستوى التخطيطي أو مستوى الشريحة أيضًا أن تتفوّق على القيم الموروثة من الماستر الجديد.
 
-قد يشير النمط إلى خطوط غير متوفرة في بيئة التنفيذ. للحصول على تصيير وتصدير متسق، ثبّت الخطوط المطلوبة، وفّرها عبر [مصادر الخطوط المخصصة](/slides/ar/python-java/custom-font/)، أو اضبط [استبدال الخطوط](/slides/ar/python-java/font-substitution/).
+قد تُشير السمة إلى خطوط غير متوفرة في بيئة التشغيل. للحصول على عرض وتصدير ثابتين، قم بتثبيت الخطوط المطلوبة، قدّمها عبر [custom font sources](/slides/ar/python-java/custom-font/)، أو اضبط [font substitution](/slides/ar/python-java/font-substitution/).
 
-هذا سير عمل على مستوى ماستَر مباشرة: الطريقة تقبل مسار ملف `.thmx` ولا تتطلب إنشاء تجاوزات نمط على مستوى الشريحة أو التخطيط يدويًا.
+هذا سير عمل مباشر على مستوى الماستر: تُقبل الطريقة مسار ملف `.thmx` ولا تتطلب إنشاء تجاوزات سمة على مستوى الشريحة أو التخطيط يدويًا.
 
-### **تطبيق أنماط خارجية مختلفة في عرض متعدد ماسترات**
+### **تطبيق سمات خارجية مختلفة في عرض متعدد ماسترات**
 
-عند عدم معرفة الماستر المناسب مسبقًا، احصل عليه من شريحة تمثيلية عبر [Slide.getLayoutSlide](https://reference.aspose.com/slides/python-java/aspose.slides/slide/#getLayoutSlide) و[LayoutSlide.getMasterSlide](https://reference.aspose.com/slides/python-java/aspose.slides/layoutslide/#getMasterSlide). احفظ مراجع الماسترات الأصلية قبل تطبيق أي نمط لأن كل استدعاء يُنشئ ماستَرًا آخر في العرض.
+عندما لا يُعرف الماستر المعني مسبقًا، احصل عليه من شريحة تمثيلية عبر [Slide.getLayoutSlide](https://reference.aspose.com/slides/python-java/aspose.slides/slide/#getLayoutSlide) و[LayoutSlide.getMasterSlide](https://reference.aspose.com/slides/python-java/aspose.slides/layoutslide/#getMasterSlide). احفظ مراجع الماسترات الأصلية قبل تطبيق أي سمات لأن كل استدعاء يُنشئ ماسترًا آخر في العرض.
 
-المثال التالي يستخدم شرائح من قسمين لتحديد ماستراتهما ويطبق نمطًا خارجيًا مختلفًا على كل مجموعة:
+المثال التالي يستخدم شرائح من قسمين لتحديد ماستراتهما ويطبق سمة خارجية مختلفة على كل مجموعة:
 
 ```python
 import jpype
@@ -376,11 +426,11 @@ finally:
     presentation.dispose()
 ```
 
-النداء الأول يؤثر فقط على الشرائح التي كانت تعتمد على `first_group_master`، والنداء الثاني يؤثر فقط على الشرائح التي كانت تعتمد على `second_group_master`. الشرائح التابعة لأي ماستَر آخر لا تُعيد تصميمها.
+الاستدعاء الأول يؤثّر فقط على الشرائح التي كانت تعتمد على `first_group_master`، والستدعاء الثاني يؤثّر فقط على الشرائح التي كانت تعتمد على `second_group_master`. الشرائح التابعة لأي ماستر آخر لا تُعاد تصميمها.
 
-### **الحفاظ على نمط المصدر عند نقل الشرائح**
+### **الحفاظ على سمة المصدر عند نقل الشرائح**
 
-إذا كنت تريد نقل شريحة إلى عرض آخر مع الحفاظ على تصميمها الأصلي، استنسخ ماستَر المصدر إلى العرض الهدف باستخدام [MasterSlideCollection.addClone](https://reference.aspose.com/slides/python-java/aspose.slides/masterslidecollection/#addClone)، ثم استنسخ الشريحة باستخدام [SlideCollection.addClone](https://reference.aspose.com/slides/python-java/aspose.slides/slidecollection/#addClone) والماستَر المستنسخ. هذا ينقل الماستر، تخطيطاته، والنمط المرتبط به معًا.
+إذا رغبت في نقل شريحة إلى عرض آخر مع الحفاظ على تصميمها الأصلي، استنسخ الماستر المصدر إلى العرض الهدف عبر [MasterSlideCollection.addClone](https://reference.aspose.com/slides/python-java/aspose.slides/masterslidecollection/#addClone)، ثم استنسخ الشريحة عبر [SlideCollection.addClone](https://reference.aspose.com/slides/python-java/aspose.slides/slidecollection/#addClone) مع الماستر المستنسخ. يحمل ذلك الماستر وتخطيطاتَه والسمة المرتبطة به معًا.
 
 ```python
 import jpype
@@ -408,11 +458,11 @@ finally:
     source.dispose()
 ```
 
-هذا هو سير العمل المفضَّل عندما يجب أن تبدو الشريحة المصدرية نفسها في الوجهة. استنساخ المحتوى فقط على ماستَر هدف غير مرتبط قد يغيّر الألوان، الخطوط، الخلفيات، والتأثيرات المدفوعة بالنمط.
+هذا هو سير العمل المفضَّل عندما يجب أن تبدو الشريحة المصدرية نفسها في الوجهة. مجرد استنساخ المحتوى على ماستر وجهة غير مرتبط قد يغيّر الألوان والخطوط والخلفيات والمؤثرات المدفوعة بالثيم.
 
-### **تطبيق قيم النمط على شريحة موجودة**
+### **تطبيق قيم السمة على شريحة موجودة**
 
-إذا كان يجب أن تبقى الشريحة الهدف على ماستَرها وتخطيطها الحالي، ابدأ تجاوزًا على مستوى الشريحة من النمط المصدر. الطُرق [OverrideTheme.initColorSchemeFrom](https://reference.aspose.com/slides/python-java/aspose.slides/overridetheme/#initColorSchemeFrom)، [OverrideTheme.initFontSchemeFrom](https://reference.aspose.com/slides/python-java/aspose.slides/overridetheme/#initFontSchemeFrom)، و[OverrideTheme.initFormatSchemeFrom](https://reference.aspose.com/slides/python-java/aspose.slides/overridetheme/#initFormatSchemeFrom) تنسخ المكونات الثلاثة الرئيسية للنمط إلى التجاوز.
+إذا كان يجب أن تبقى الشريحة الهدف على ماسترها وتخطيطها الحالي، ابدء تجاوزًا على مستوى الشريحة من سمة المصدر. تنسخ طرق [OverrideTheme.initColorSchemeFrom](https://reference.aspose.com/slides/python-java/aspose.slides/overridetheme/#initColorSchemeFrom)، [OverrideTheme.initFontSchemeFrom](https://reference.aspose.com/slides/python-java/aspose.slides/overridetheme/#initFontSchemeFrom)، و[OverrideTheme.initFormatSchemeFrom](https://reference.aspose.com/slides/python-java/aspose.slides/overridetheme/#initFormatSchemeFrom) المكوّنات الثلاثة الرئيسية للسمة إلى التجاوز.
 
 ```python
 import jpype
@@ -441,14 +491,14 @@ finally:
     source.dispose()
 ```
 
-هذا يغيّر النمط المستخدم لتلك الشريحة دون تغيير النمط الموروث للشرائح الأخرى. لإزالة التجاوز المحلي والعودة إلى القيم الموروثة، استدعِ [OverrideTheme.clear](https://reference.aspose.com/slides/python-java/aspose.slides/overridetheme/#clear).
+يُغيّر هذا السمة المستخدمة لتلك الشريحة دون تغيير السمة الموروثة للشرائح الأخرى. لإزالة التجاوز المحلي والعودة إلى القيم الموروثة، استدعِ [OverrideTheme.clear](https://reference.aspose.com/slides/python-java/aspose.slides/overridetheme/#clear).
 
-### **تطبيق تجاوز نمط لتخطيط**
+### **تطبيق تجاوز سمة على تخطيط**
 
-تجاوز على مستوى التخطيط يُطبق على الشرائح التي تستخدم ذلك التخطيط، ما لم تُحدد شريحة معينة تجاوزًا خاصًا بها. يمكن استخدام نفس طرق التهيئة عبر [LayoutSlideThemeManager](https://reference.aspose.com/slides/python-java/aspose.slides/layoutslidethememanager/):
+يتطبيق تجاوز على مستوى التخطيط على الشرائح التي تستخدم ذلك التخطيط، ما لم تُنشئ شريحة معينة تجاوزًا خاصًا بها. يمكن استخدام نفس طرق التهيئة عبر [LayoutSlideThemeManager](https://reference.aspose.com/slides/python-java/aspose.slides/layoutslidethememanager/):
 
 ```python
-import jpype
+import jpime
 import asposeslides
 
 if not jpype.isJVMStarted():
@@ -475,23 +525,23 @@ finally:
     source.dispose()
 ```
 
-استخدم نمط ماستَر أو مستوى العرض عندما يجب أن تشترك العديد من التخطيطات والشرائح في نفس التصميم الأساسي، واستخدم تجاوز التخطيط عندما تحتاج عائلة تخطيط واحدة إلى تنسيق مختلف، واستخدم تجاوز الشريحة فقط للاستثناءات الحقيقية. تجاوزات متعددة على مستوى الشريحة تجعل تغييرات النمط العالمية اللاحقة أصعب في التنبؤ.
+استخدم سمة ماستر أو سمة على مستوى العرض عندما تحتاج العديد من التخطيطات والشرائح إلى مشاركة نفس التصميم الأساسي، واستخدم تجاوز التخطيط عندما تحتاج عائلة تخطيط واحدة إلى تنسيق مختلف، واستخدم تجاوز الشريحة فقط للاستثناءات الحقيقية. تجعل التجاوزات المفرطة على مستوى الشريحة تغييرات السمة العامة لاحقًا أصعب في التنبؤ.
 
 <!-- visual-explanation:presentation-theme:start -->
-[![A master theme feeds two layouts; a layout override affects its slides except a slide with a more local override.](visual-presentation-theme-20ad12f2193b.svg)](visual-presentation-theme-20ad12f2193b.svg)
+[![يُغذّي سمة ماستر تخطيطين؛ يؤثّر تجاوز التخطيط على شرائحه باستثناء شريحة ذات تجاوز محلي أكثر.](visual-presentation-theme-20ad12f2193b.svg)](visual-presentation-theme-20ad12f2193b.svg)
 
-*A layout override applies to slides using that layout unless a slide supplies its own override. Theme-based values follow their resolved scheme; explicitly formatted objects can retain their local appearance. Keep overrides as narrow as the intended design exception.*
+*تجاوز التخطيط يطبّق على الشرائح التي تستخدم ذلك التخطيط ما لم تزود شريحة بتجاوز خاص بها. تتبع القيم المستندة إلى السمة مخططها المحلول؛ يمكن للكائنات المشكّلة صراحةً الاحتفاظ بمظهرها المحلي. حافظ على الالتفافات ضيّقة بقدر الاستثناء التصميمي المقصود.*
 <!-- visual-explanation:presentation-theme:end -->
 
-## **تحديث أنماط خلفية النمط**
+## **تحديث أنماط خلفية السمة**
 
-تُخزن تعبئات خلفية النمط في [FormatScheme.getBackgroundFillStyles](https://reference.aspose.com/slides/python-java/aspose.slides/formatscheme/#getBackgroundFillStyles). يمكن لـPowerPoint تقديم خيارات خلفية أكثر في واجهته مقارنةً بعدد تعريفات التعبئة المخزنة فعليًا في هذه المجموعة لأن الواجهة يمكنها دمج تعبئات النمط مع ألوان النمط ومراجع أنماط أخرى.
+يتم تخزين ملء خلفية السمة في [FormatScheme.getBackgroundFillStyles](https://reference.aspose.com/slides/python-java/aspose.slides/formatscheme/#getBackgroundFillStyles). يمكن لبرنامج PowerPoint عرض خيارات خلفية أكثر في واجهته مقارنة بعدد تعريفات الملء المخزنة فعليًا في هذه المجموعة لأن الواجهة يمكنها دمج ملء السمة مع ألوان السمة ومراجع الأنماط الأخرى.
 
-![PowerPoint background style gallery for a presentation theme](presentation-design_8.png)
+![معرض أنماط خلفية PowerPoint لسمة عرض تقديمي](presentation-design_8.png)
 
-قبل استخدام نمط الخلفية، افحص المجموعة المخزنة و[Background.getStyleIndex](https://reference.aspose.com/slides/python-java/aspose.slides/background/#getStyleIndex) الحالي. قيمة الفهرس `0` تعني عدم وجود تعبئة نمطية؛ القيم الإيجابية تشير إلى مراجع أنماط خلفية نمطية. هذا يختلف عن فهرسة المجموعة مباشرةً، حيث `get_Item(0)` يعني العنصر الأول المخزن. لا تفترض أن كل عرض يحتوي على نفس عدد أنماط تعبئة الخلفية.
+قبل استخدام نمط خلفية، افحص المجموعة المخزنة و[Background.getStyleIndex](https://reference.aspose.com/slides/python-java/aspose.slides/background/#getStyleIndex) الحالي. يشير فهرس النمط `0` إلى عدم وجود ملء themed؛ القيم الموجبة تشير إلى مراجع أنماط خلفية سمة. هذا يختلف عن فهرسة المجموعة مباشرةً، حيث يعني `get_Item(0)` العنصر الأول المخزن. لا تفترض أن كل عرض يحتوي على نفس عدد أنماط ملء الخلفية.
 
-المثال التالي يبلغ عن عدد تعبئات الخلفية المتاحة، يُعيّن مرجع خلفية نمطية للماستَر الأول، ويحفظ العرض:
+المثال التالي يُبلغ عن عدد ملء الخلفية المتاحة، يُعيّن مرجع خلفية themed إلى أول ماستر، ويحفظ العرض:
 
 ```python
 import jpype
@@ -518,29 +568,25 @@ finally:
     presentation.dispose()
 ```
 
-النتيجة الظاهرة تعتمد على إدخال النمط المُشار إليه من قبل الماستَر وعلى أي تجاوزات خلفية على مستوى التخطيط أو الشريحة. إذا استخدمت شريحة خلفيتها الخاصة، قد لا يغيّر تغيير خلفية الماستَر تلك الشريحة. استخدم [Background.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/background/#getEffective) عندما تحتاج إلى معرفة الخلفية النهائية بعد تطبيق الوراثة.
+الناتج المرئي يعتمد على إدخال السمة الذي يشير إليه الماستر وأي تجاوزات خلفية على مستوى التخطيط أو الشريحة. إذا استخدمت شريحة خلفية خاصة بها، قد لا يغيّر تغيير خلفية الماستر تلك الشريحة. استخدم [Background.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/background/#getEffective) عندما تحتاج إلى معرفة الخلفية النهائية بعد تطبيق الوراثة.
 
 {{% alert color="warning" title="Warning" %}}
-
-لا تُعامل فهرس النمط كفهرس مجموعة يبدأ من الصفر. كما يجب تجنّب ترقيم ثابت لرقم نمط من ملف واحد والافتراض أنه سيظهر نفس الشكل في ملف آخر؛ تعريفات نمط النمط خاصة بالعرض.
-
+لا تُعامل فهرس النمط كفهرس مجموعة يبدأ من الصفر. كما تجنّب ترميز رقم نمط من ملف واحد وافتراض أن له نفس المظهر في ملف آخر؛ تعريفات أنماط السمة خاصة بالعرض.
 {{% /alert %}}
 
 {{% alert color="success" title="Tip" %}}
-
-للتنسيق المباشر للخلفية ووراثة الخلفية، راجع [Presentation Background](/slides/ar/python-java/presentation-background/).
-
+للتنسيق الخلفي المباشر والوراثة الخلفية، راجع [Presentation Background](/slides/ar/python-java/presentation-background/).
 {{% /alert %}}
 
-## **تحديث تأثيرات النمط**
+## **تحديث مؤثرات السمة**
 
-يحتوي مخطط تنسيق النمط على مجموعات منفصلة من تعبئات الخط، الخطوط، وتأثيرات الأنماط التي تُظهر عبر [FormatScheme.getFillStyles](https://reference.aspose.com/slides/python-java/aspose.slides/formatscheme/#getFillStyles)، [FormatScheme.getLineStyles](https://reference.aspose.com/slides/python-java/aspose.slides/formatscheme/#getLineStyles)، و[FormatScheme.getEffectStyles](https://reference.aspose.com/slides/python-java/aspose.slides/formatscheme/#getEffectStyles). غالبًا ما تحتوي الأنماط المكتبية على ثلاثة إدخالات أساسية تُطابق بصريًا تنسيقات دقيقة، معتدلة، ومشددة، لكن يجب على الشيفرة فحص كل مجموعة بدلاً من افتراض عدد ثابت.
+تحتوي مخطّط صيغة السمة على مجموعات منفصلة للملء والخط والمؤثرات تُعرَض عبر [FormatScheme.getFillStyles](https://reference.aspose.com/slides/python-java/aspose.slides/formatscheme/#getFillStyles)، [FormatScheme.getLineStyles](https://reference.aspose.com/slides/python-java/aspose.slides/formatscheme/#getLineStyles)، و[FormatScheme.getEffectStyles](https://reference.aspose.com/slides/python-java/aspose.slides/formatscheme/#getEffectStyles). غالبًا ما تحتوي سمات Office على ثلاث إدخالات أساسية تتطابق بصريًا مع تنسيقات subtle وmoderate وintense، لكن يجب على الشيفرة فحص كل مجموعة بدلاً من افتراض عدد ثابت.
 
-![Subtle, moderate, and intense theme effects applied to the same shape](presentation-design_10.png)
+![مؤثرات سمة subtle، moderate، وintense مطبّقة على نفس الشكل](presentation-design_10.png)
 
-عند الوصول إلى هذه المجموعات في Python عبر Java، يكون فهرس المجموعة يبدأ من الصفر: `get_Item(0)` هو أول نمط مخزن و`get_Item(2)` هو الثالث. فهرس مراجع نمط الشكل هو مفهوم منفصل، يُظهره [ShapeStyle](https://reference.aspose.com/slides/python-java/aspose.slides/shapestyle/). تعديل نمط النمط يؤثر على الأشكال التي تشير إلى ذلك النمط؛ قد تبقى الأشكال ذات التنسيق المباشر دون تغيير.
+عند الوصول إلى هذه المجموعات في Python عبر Java، يكون فهرس المجموعة بدءًا من الصفر: `get_Item(0)` هو أول نمط مخزن و`get_Item(2)` هو الثالث. فهرسات مرجع نمط الشكل مفهوم منفصل، يُعرَض عبر [ShapeStyle](https://reference.aspose.com/slides/python-java/aspose.slides/shapestyle/). تعديل نمط سمة يؤثّر على الأشكال التي تشير إلى ذلك النمط؛ قد تظل الأشكال ذات تنسيق مباشر دون تغيير.
 
-المثال التالي يتحقق من وجود إدخالات النمط المطلوبة، يغيّر نمط الخط الأول، يغيّر نمط التعبئة الثالث، يُفعِّل ظلًا خارجيًا في نمط التأثير الثالث، ويحفظ النتيجة:
+المثال التالي يتحقق من وجود إدخالات النمط المطلوبة، يغيّر أول نمط خط، يغيّر ثالث نمط ملء، يُفعّل ظلًا خارجيًا في ثالث نمط مؤثر، ويحفظ النتيجة:
 
 ```python
 import jpype
@@ -572,15 +618,15 @@ finally:
     presentation.dispose()
 ```
 
-للأشكال التي تشير إلى هذه الفتحات، يصبح نمط الخط النمطي الأول أحمر، ونمط التعبئة النمطي الثالث أخضر غابوي صلب، ونمط التأثير الثالث يضيف ظلًا خارجيًا بمسافة 10 نقاط. النتيجة البصرية الدقيقة لا تزال تعتمد على الفتحات التي تشير إليها كل شكل وما إذا كان التنسيق المباشر يتجاوز النمط.
+للأشكال التي تشير إلى هذه الخانات، يصبح أول نمط خط سمة باللون الأحمر، ثالث نمط ملء سمة صلبًا بلون أخضر غابي، ويضيف ثالث نمط مؤثر ظلًا خارجيًا ببعد 10 نقاط. لا يزال المظهر البصري الدقيق يعتمد على الخانات التي تشير إليها كل شكل وما إذا كان التنسيق المباشر يتجاوز السمة.
 
-![Theme effect styles after changing line, fill, and shadow settings](presentation-design_11.png)
+![أنماط مؤثرات السمة بعد تغيير الخط، الملء، وإعدادات الظل](presentation-design_11.png)
 
-## **اختيار تعبئة الخطوط والحدود النمطية لشكل**
+## **اختيار أنماط ملء وخط السمة لشكل**
 
-يمكن للشكل اختيار تعبئته وحدوده بشكل مستقل عبر [ShapeStyle.setFillStyleIndex](https://reference.aspose.com/slides/python-java/aspose.slides/shapestyle/#setFillStyleIndex) و[ShapeStyle.setLineStyleIndex](https://reference.aspose.com/slides/python-java/aspose.slides/shapestyle/#setLineStyleIndex). بالنسبة لكل طريقة، الفهرس `1` يختار الإدخال الأول في مجموعة النمط المقابلة (`get_Item(0)`)، والفهرس `2` يختار الثاني (`get_Item(1)`).
+يمكن للشكل اختيار ملءه وحدوده بشكل مستقل عبر [ShapeStyle.setFillStyleIndex](https://reference.aspose.com/slides/python-java/aspose.slides/shapestyle/#setFillStyleIndex) و[ShapeStyle.setLineStyleIndex](https://reference.aspose.com/slides/python-java/aspose.slides/shapestyle/#setLineStyleIndex). لكل طريقة، يختار الفهرس `1` أول إدخال في مجموعة السمة المقابلة (`get_Item(0)`)، والفهرس `2` يختار الثاني (`get_Item(1)`).
 
-المثال التالي يُعدّ نمطين تعبئة (ذهب وأزرق سماوي) ونمطين حد (أزرق داكن بسمك 6 نقطة وأحمر داكن بسمك 12 نقطة) في النمط الافتراضي لعرض جديد. يحفظ الشريحة في ثلاث مراحل لتتمكن من مقارنة النتائج في PowerPoint.
+المثال التالي يُعدّ نمطين للملء (ذهبي وأزرق سماوي) ونمطين للخط (أزرق داكن بسمك 6 pt وأحمر داكن بسمك 12 pt) في سمة العرض الافتراضية لعرض جديد. يحفظ الشريحة في ثلاث مراحل لتتمكن من مقارنة النتائج في PowerPoint.
 
 ```python
 import jpype
@@ -630,23 +676,23 @@ finally:
     presentation.dispose()
 ```
 
-| الأنماط الأولية | تغيير الحد الأيمن | تعديل أول تعبئة نمطية |
+| الأنماط الأولية | تغيير الحد الأيمن | تحرير أول ملء سمة |
 |:---:|:---:|:---:|
-| ![Gold and sky-blue rectangles with matching thin dark blue outlines](theme-style-initial.png) | ![The sky-blue rectangle now has a thick dark red outline](theme-style-line-changed.png) | ![The left rectangle is now green and both outlines are unchanged](theme-style-fill-changed.png) |
+| ![مستطيلات ذهبية وزرقاء سماوية مع حدود رقيقة أزرق داكن متطابقة](theme-style-initial.png) | ![المستطيل الأزرق السماوي الآن له حد سميك أحمر داكن](theme-style-line-changed.png) | ![المستطيل الأيسر الآن أخضر وكلا الحدين دون تغيير](theme-style-fill-changed.png) |
 
-اختيار نمط حد مختلف يغيّر فقط حد المستطيل الأيمن. تعديل أول تعبئة نمطية يُحدّث كل شكل يستخدمها. هنا، يتحول المستطيل الأيسر فقط إلى اللون الأخضر.
+اختيار نمط خط مختلف يغيّر الحد فقط للمستطيل الأيمن. تعديل أول ملء سمة يُحدّث كل شكل يستخدمه. هنا، يتحوّل المستطيل الأيسر فقط إلى اللون الأخضر.
 
-على شكل موجود، يمكن للون تعبئة محلي أو لون حد أو سمك حد محلي أن يتجاوز ذلك الجزء من نمط النمط. إذا لم يُظهر تغيير فهرس النمط تأثيرًا مرئيًا، تحقق من [التنسيق المباشر](/slides/ar/python-java/shape-formatting/) للشكل.
+على شكل موجود، يمكن للون ملء محلي أو لون خط أو سمك خط أن يتجاوز ذلك الجزء من نمط السمة. إذا لم يُظهر تغيير فهرس النمط أي تأثير مرئي، فتحقق من [التنسيق المباشر](/slides/ar/python-java/shape-formatting/) الخاص بالشكل.
 
-## **تحديد ما إذا كان التعبئة الصلبة الفعّالة تستخدم لون نمط**
+## **تحديد ما إذا كان الملء الصلب الفعّال يستخدم لون سمة**
 
-يمكن أن تُخزن التعبئة مباشرةً على كائن أو موروثة من فقرة أو تخطيط أو ماستَر أو نمط أو مستوى تنسيق آخر. استدعِ [FillFormat.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/fillformat/#getEffective) لتسوية تلك الهرمية إلى بيانات تعبئة صلبة غير قابلة للتغيير. أولًا تحقق من `getFillType` على كائن البيانات الفعّالة. فقط عندما تكون `FillType.Solid` يجب قراءة خصائص التعبئة الصلبة.
+يمكن تخزين الملء مباشرةً على كائن أو وراثته من فقرة أو تخطيط أو ماستر أو نمط سمة أو مستوى تنسيق آخر. استدعِ [FillFormat.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/fillformat/#getEffective) لحل تلك السلسلة إلى بيانات ملء صلبة غير قابلة للتغيير. أولًا افحص `getFillType` على كائن البيانات الفعّالية. فقط عندما يكون `FillType.Solid` يجب قراءة خصائص الملء الصلب.
 
-للتعبئة الصلبة، تُعيد `getSolidFillColor` القيمة النهائية RGB بعد الوراثة، بحث النمط، وتطبيق تحويلات الألوان. تُعيد `getSolidFillSchemeColor` الفتحة المنطقية في [SchemeColor](https://reference.aspose.com/slides/python-java/aspose.slides/schemecolor/) مثل `Text1` أو `Accent6`. قيمة `SchemeColor.NotDefined` تعني أن التعبئة الصلبة الفعّالة غير مبنية على لون مخطط. في سير عمل حيث تكون التعبئات إما ألوان نمط أو ألوان RGB مباشرة، تحدد هذه القيمة تعبئة RGB مباشرة.
+لملء صلب، تُعيد `getSolidFillColor` القيمة RGB النهائية بعد الوراثة والبحث في السمة وتطبيق تحولات الألوان. تُعيد `getSolidFillSchemeColor` خانة [SchemeColor](https://reference.aspose.com/slides/python-java/aspose.slides/schemecolor/) المنطقي المقابلة، مثل `Text1` أو `Accent6`. قيمة `SchemeColor.NotDefined` تعني أن الملء الصلب الفعّالي ليس مبنيًا على لون مخطط. في سير عمل حيث تكون الملء إما بألوان سمة أو ألوان RGB مباشرة، تُحدِّد هذه القيمة ملء RGB مباشر.
 
-لا تستخدم قيمة [ColorFormat.getSchemeColor](https://reference.aspose.com/slides/python-java/aspose.slides/colorformat/#getSchemeColor) المحلية وحدها لتصنيف تعبئة. على سبيل المثال، قد لا يكون لجزء نص لون مخطط معرف محليًا، لذا تكون قيمته المحلية `NotDefined`، بينما تعبئته الفعّالة موروثة من نمط وتُحل إلى `Text1` أو `Accent6`. بالعكس، `getSolidFillSchemeColor` يخبرك أي فتحة نمط منطقية أنتجت اللون الفعّال، لكنه لا يحدد ما إذا كانت تلك الفتحة جاءت من الكائن، الفقرة، التخطيط، الماستر أو مستوى آخر من الهرمية.
+لا تستخدم قيمة [ColorFormat.getSchemeColor](https://reference.aspose.com/slides/python-java/aspose.slides/colorformat/#getSchemeColor) المحلية بمفردها لتصنيف ملء. على سبيل المثال، قد لا يكون للجزء النصي لون مخطط معرف محليًا، لذا تكون قيمته المحلية `NotDefined`، بينما يرث ملءه الفعّالي لون سمة وينحل إلى `Text1` أو `Accent6`. بالمقابل، تُخبرك `getSolidFillSchemeColor` أي خانة سمة منطقية أنتجت اللون الفعّالي، لكنها لا تُحدّد ما إذا كانت تلك الخانة جاءت من الكائن أو الفقرة أو التخطيط أو الماستر أو مستوى تنسيق آخر.
 
-المثال التالي يحمل عرضًا، يراجِع تعبئات الأشكال وتعبئات أجزاء النص، يطبع كل قيمة RGB نهائية والفتحة المخططة المرتبطة، ويُعلم عن التعبئات الصلبة التي لن تتعقب تغيّر ألوان النمط:
+المثال التالي يحمل عرضًا، يُدقق كل ملء شكل وملء جزء نصي، يطبع كل قيمة RGB نهائية واللون المخطط المرتبط، ويُشير إلى الملء الصلب الذي لن يتتبع تغييرات ألوان السمة:
 
 ```python
 import jpype
@@ -689,15 +735,15 @@ finally:
     presentation.dispose()
 ```
 
-فرع `NotDefined` يُوفر قائمة تدقيق للتعبئات الصلبة التي لن تستجيب لتغيّر فتحات ألوان النمط. راجع تلك الكائنات عندما يجب أن يتبع العرض لوحة علامات تجارية جديدة. ما زالت قيمة RGB المبلغة تُظهر المظهر الحالي، بينما تشرح قيمة الفتحة ما إذا كان هذا المظهر مرتبطًا بالنمط.
+فرع `NotDefined` يُقدِّم قائمة تدقيق للملـئ الصلب الذي لن يستجيب لتغييرات خانات لون السمة. راجع تلك الكائنات عندما يجب على عرض ما أن يتبع لوحة ألوان علامة تجارية جديدة. لا يزال قيمة RGB المُبلَغ عنها تُظهر المظهر الحالي، بينما يوضح قيمة المخطط ما إذا كان ذلك المظهر مرتبطًا بالسمة.
 
-كائنات التنسيق الفعّال هي لقطات. بعد تغيير نمط العرض، أو تجاوز نمط، أو أي تنسيق موروث، استدعِ `getEffective` مرة أخرى واقرأ كائن تعبئة فعّال جديد قبل المقارنة أو الإبلاغ عن الألوان.
+كائنات الصيغة الفعّالة هي لقطات. بعد تغيير سمة العرض أو تجاوز سمة أو أي تنسيق وراثي، استدعِ `getEffective` مرة أخرى واقرأ كائن ملء فعّالي جديد قبل المقارنة أو الإبلاغ عن الألوان.
 
-## **قراءة قيم النمط الفعّالة**
+## **قراءة قيم السمة الفعّالية**
 
-كائنات النمط الخام تُخبرك بما هو معرف عند مستوى معين. القيم الفعّالة تُخبرك بما تستخدمه الشريحة أو الشكل فعليًا بعد حل الوراثة والتجاوزات المحلية. للشريحة، استدعِ [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/python-java/aspose.slides/baseoverridethememanager/#createThemeEffective). للخلفية، استخدم [Background.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/background/#getEffective)، وللتعبئة، استخدم [FillFormat.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/fillformat/#getEffective).
+تُظهر كائنات السمة الخام ما تم تعريفه على مستوى معين. تُظهر القيم الفعّالية ما يستخدمه الشريحة أو الشكل فعليًا بعد حل الوراثة والتجاوزات المحلية. لشريحة، استدعِ [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/python-java/aspose.slides/baseoverridethememanager/#createThemeEffective). للخلفية، استخدم [Background.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/background/#getEffective)، وللملء استخدم [FillFormat.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/fillformat/#getEffective).
 
-المثال التالي يقرأ النمط الفعّال، الخلفية، وتعبئة الشكل الأول من شريحة:
+المثال التالي يقرأ السمة الفعّالية، الخلفية، والملء الأول للشكل من شريحة:
 
 ```python
 import jpype
@@ -727,22 +773,22 @@ finally:
     presentation.dispose()
 ```
 
-استخدم البيانات الفعّالة لتشخيصات التصيير، التحقق، والمقارنات. إذا فحصت فقط [Presentation.getMasterTheme](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/#getMasterTheme)، قد تفوتك تجاوزات ماستَر أو تخطيط أو شريحة أو شكل تغير المظهر النهائي.
+استخدم البيانات الفعّالية للتشخيصات الرسومية، والتحقق، والمقارنات. إذا فحصت فقط [Presentation.getMasterTheme](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/#getMasterTheme)، فقد تفوتك تجاوزات ماستر أو تخطيط أو شريحة أو شكل تُغيّر المظهر النهائي.
 
 ## **الأسئلة المتكررة**
 
-**هل تطبيق نمط خارجي يؤثر على كل شريحة في العرض؟**
+**هل يؤثر تطبيق سمة خارجية على كل شريحة في العرض؟**
 
-لا. [MasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/python-java/aspose.slides/masterslide/#applyExternalThemeToDependingSlides) يعيد تعيين فقط الشرائح التي تعتمد على الماستر المحدد. الشرائح التي تستخدم ماسترات أخرى تحتفظ بالنماذج الحالية.
+لا. تُعيد [MasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/python-java/aspose.slides/masterslide/#applyExternalThemeToDependingSlides) تعيين الشرائح التي تعتمد فقط على الماستر المختار. الشرائح التي تستخدم ماسترات أخرى تحتفظ بسماتها الحالية.
 
-**هل يمكنني تطبيق نمط على شريحة واحدة دون تغيير الماستر؟**
+**هل يمكنني تطبيق سمة على شريحة واحدة دون تغيير الماستر؟**
 
-نعم. استخدم [SlideThemeManager](https://reference.aspose.com/slides/python-java/aspose.slides/slidethememanager/) للشريحة وابدأ نمط التجاوز الخاص بها. يبقى التغيير محليًا لتلك الشريحة؛ تستمر الشرائح الأخرى في وراثة نمطها الحالي.
+نعم. استخدم [SlideThemeManager](https://reference.aspose.com/slides/python-java/aspose.slides/slidethememanager/) للشريحة وابدأ سمة التجاوز الخاصة بها. يبقى التغيير محليًا لتلك الشريحة؛ تستمر الشرائح الأخرى في وراثة سماتها الحالية.
 
-**ما هي الطريقة الأكثر أمانًا لنقل نمط من عرض إلى آخر؟**
+**ما هي الطريقة الأكثر أمانًا لنقل سمة من عرض إلى آخر؟**
 
-عند نقل شريحة والحفاظ على مظهرها الأصلي، استنسخ ماستَر المصدر إلى الوجهة واستنسخ الشريحة باستخدام [MasterSlideCollection.addClone](https://reference.aspose.com/slides/python-java/aspose.slides/masterslidecollection/#addClone) و[SlideCollection.addClone](https://reference.aspose.com/slides/python-java/aspose.slides/slidecollection/#addClone). هذا يحافظ على الماستر، التخطيطات، والنمط معًا.
+عند نقل شريحة والحفاظ على مظهرها الأصلي، استنسخ الماستر المصدر إلى الوجهة واستنسخ الشريحة مع ذلك الماستر باستخدام [MasterSlideCollection.addClone](https://reference.aspose.com/slides/python-java/aspose.slides/masterslidecollection/#addClone) و[SlideCollection.addClone](https://reference.aspose.com/slides/python-java/aspose.slides/slidecollection/#addClone). يُبقي ذلك الماستر والتخطيطات والسمة معًا.
 
-**كيف يمكنني رؤية القيم الفعّالة بعد الوراثة والتجاوزات؟**
+**كيف يمكنني رؤية القيم الفعّالية بعد الوراثة والتجاوزات؟**
 
-استخدم [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/python-java/aspose.slides/baseoverridethememanager/#createThemeEffective) لنمط شريحة أو تخطيط، والطرق المكافئة للبيانات الفعّالة لكائنات التنسيق مثل [Background.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/background/#getEffective) و[FillFormat.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/fillformat/#getEffective). تُعيد هذه الواجهات القيم المُحلَّة بعد تطبيق الوراثة والتجاوزات.
+استخدم [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/python-java/aspose.slides/baseoverridethememanager/#createThemeEffective) لسمة شريحة أو تخطيط، واستخدم طرق البيانات الفعّالية المقابلة لكائنات الصيغة مثل [Background.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/background/#getEffective) و[FillFormat.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/fillformat/#getEffective). تُعيد هذه الواجهات القيم المحلولة بعد تطبيق الوراثة والتجاوزات.

@@ -23,23 +23,23 @@ keywords:
 - презентация
 - C++
 - Aspose.Slides
-description: "Основные темы презентаций в Aspose.Slides для C++, позволяющие создавать, настраивать и конвертировать файлы PowerPoint с единым брендингом."
+description: "Главные темы презентаций в Aspose.Slides для C++, позволяющие создавать, настраивать и конвертировать файлы PowerPoint с единообразным брендингом."
 ---
 ## **Введение**
 
-Тема презентации определяет согласованный набор цветов, шрифтов, стилей фона, заливок, линий и эффектов. Объекты, учитывающие тему, ссылаются на эти общие определения вместо того, чтобы хранить каждое визуальное свойство как фиксированное значение, поэтому изменение темы может одновременно обновить множество объектов.
+Тема презентации определяет согласованный набор цветов, шрифтов, стилей фона, заливок, линий и эффектов. Объекты, учитывающие тему, ссылаются на эти общие определения вместо того, чтобы хранить каждое визуальное свойство как фиксированное значение, поэтому изменение темы может обновить множество объектов одновременно.
 
-В Aspose.Slides тема уровня презентации доступна через [Presentation::get_MasterTheme](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_mastertheme/). Презентация также может содержать переопределения темы на более низких уровнях. Master может переопределять тему презентации через [MasterThemeManager::get_OverrideTheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/masterthememanager/get_overridetheme/), в то время как макет или отдельный слайд могут использовать [IOverrideThemeManager::get_OverrideTheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ioverridethememanager/get_overridetheme/). На практике эффективная тема для слайда определяется через эту цепочку наследования: тема презентации, переопределение master, переопределение макета и переопределение слайда.
+В Aspose.Slides тема уровня презентации доступна через [Presentation::get_MasterTheme](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_mastertheme/). Презентация также может содержать переопределения темы на более низких уровнях. Master может переопределять тему презентации через [MasterThemeManager::get_OverrideTheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/masterthememanager/get_overridetheme/), в то время как макет или отдельный слайд могут использовать [IOverrideThemeManager::get_OverrideTheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ioverridethememanager/get_overridetheme/). На практике эффективная тема для слайда определяется через эту цепочку наследования: тема презентации, переопределение мастера, переопределение макета и переопределение слайда.
 
-![Элементы темы: цвета, шрифты, стили фона и эффекты](theme-constituents.png)
+![Компоненты темы: цвета, шрифты, стили фона и эффекты](theme-constituents.png)
 
-Ниже представлены наиболее распространённые сценарии работы с темой: просмотр темы, изменение цветов и шрифтов, копирование или применение темы, обновление стилей фона и эффектов, а также чтение эффективных значений после разрешения наследования и переопределений.
+Разделы ниже показывают наиболее распространённые рабочие процессы с темами: проверка темы, изменение цветов и шрифтов, копирование или применение темы, обновление стилей фона и эффектов, а также чтение эффективных значений после разрешения наследования и переопределений.
 
-## **Просмотр темы**
+## **Проверка темы**
 
-Объект [MasterTheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/mastertheme/) предоставляет методы темы: [get_ColorScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/mastertheme/get_colorscheme/), [get_FontScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/mastertheme/get_fontscheme/) и [get_FormatScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/mastertheme/get_formatscheme/). Просмотр этих коллекций перед их изменением особенно полезен, когда презентация поступает из внешнего источника, поскольку количество и содержание записей стилей могут различаться.
+Объект [MasterTheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/mastertheme/) раскрывает методы темы — [get_ColorScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/mastertheme/get_colorscheme/), [get_FontScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/mastertheme/get_fontscheme/) и [get_FormatScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/mastertheme/get_formatscheme/). Проверка этих коллекций перед их изменением особенно полезна, когда презентация поступает из внешнего источника, потому что количество и содержание записей стилей могут различаться.
 
-Следующий пример читает основные свойства темы и выводит количество стилей фона, заливки, линий и эффектов, хранящихся в теме:
+Следующий пример читает основные свойства темы и сообщает, сколько стилей фона, заливки, линий и эффектов хранится в теме:
 
 ```cpp
 #include <DOM/IColorFormat.h>
@@ -72,13 +72,86 @@ Console::WriteLine(u"Line styles: {0}", formatScheme->get_LineStyles()->get_Coun
 Console::WriteLine(u"Effect styles: {0}", formatScheme->get_EffectStyles()->get_Count());
 ```
 
-Если файл использует несколько мастеров, не следует предполагать, что каждый слайд имеет одну и ту же эффективную тему. Просмотрите мастер, связанный со слайдом, и используйте workflow эффективной темы, показанный ниже, когда могут присутствовать переопределения макета или слайда.
+Если файл использует несколько мастеров, не предполагайте, что каждый слайд имеет одну и ту же эффективную тему. Проверьте мастер, связанный со слайдом, и используйте рабочий процесс с эффективной темой, показанный позже в этой статье, когда могут присутствовать переопределения макета или слайда.
+
+### **Получить эффективные стили заливки и линии для конкретного цвета**
+
+Чтобы сравнить стили темы без применения их к фигурам, вызовите [CreateThemeEffective](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithememanager/createthemeeffective/) у менеджера темы слайда. Затем используйте полученную тему и её метод [get_FormatScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithemeeffectivedata/get_formatscheme/) для вызова [GetFillStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/iformatschemeeffectivedata/getfillstyles/) и [GetLineStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/iformatschemeeffectivedata/getlinestyles/).
+
+Оба метода используют `styleColor` для разрешения цветов, зависящих от переданного значения. Тема может применять преобразования для получения более светлых или более тёмных оттенков. Фиксированные цвета могут оставаться без изменений.
+
+Следующий пример сравнивает стили заливки и линии темы по умолчанию новой презентации, используя красный и синий цвета.
+
+```cpp
+#include <DOM/FillType.h>
+#include <DOM/IFillFormatEffectiveData.h>
+#include <DOM/IGradientFormatEffectiveData.h>
+#include <DOM/IGradientStopCollectionEffectiveData.h>
+#include <DOM/IGradientStopEffectiveData.h>
+#include <DOM/ILineFillFormatEffectiveData.h>
+#include <DOM/ILineFormatEffectiveData.h>
+#include <DOM/ISlide.h>
+#include <DOM/Presentation.h>
+#include <DOM/Theme/IFillFormatCollectionEffectiveData.h>
+#include <DOM/Theme/IFormatSchemeEffectiveData.h>
+#include <DOM/Theme/ILineFormatCollectionEffectiveData.h>
+#include <DOM/Theme/IOverrideThemeManager.h>
+#include <DOM/Theme/IThemeEffectiveData.h>
+#include <drawing/color.h>
+#include <system/console.h>
+
+using namespace Aspose::Slides;
+using namespace System;
+using namespace System::Drawing;
+
+auto presentation = MakeObject<Presentation>();
+auto slide = presentation->get_Slide(0);
+
+auto theme = slide->get_ThemeManager()->CreateThemeEffective();
+auto scheme = theme->get_FormatScheme();
+
+for (auto styleColor : { Color::get_Red(), Color::get_Blue() })
+{
+    Console::WriteLine(u"Style color: {0}", styleColor.get_Name());
+
+    for (auto fill : scheme->GetFillStyles(styleColor))
+    {
+        Console::WriteLine(u"Fill type: {0}", fill->get_FillType());
+
+        if (fill->get_FillType() == FillType::Solid)
+            Console::WriteLine(u"  Color: {0}", fill->get_SolidFillColor());
+        else if (fill->get_FillType() == FillType::Gradient)
+        {
+            for (auto stop : fill->get_GradientFormat()->get_GradientStops())
+                Console::WriteLine(u"  Gradient stop color: {0}", stop->get_Color());
+        }
+    }
+
+    for (auto line : scheme->GetLineStyles(styleColor))
+    {
+        auto fill = line->get_FillFormat();
+        Console::WriteLine(u"Line width: {0} pt, fill type: {1}", line->get_Width(), fill->get_FillType());
+
+        if (fill->get_FillType() == FillType::Solid)
+            Console::WriteLine(u"  Color: {0}", fill->get_SolidFillColor());
+        else if (fill->get_FillType() == FillType::Gradient)
+        {
+            for (auto stop : fill->get_GradientFormat()->get_GradientStops())
+                Console::WriteLine(u"  Gradient stop color: {0}", stop->get_Color());
+        }
+    }
+}
+```
+
+В теме по умолчанию переключение с красного на синий меняет цвета сплошных заливок, цвета градиентных остановок и цвета линий. Ширина линий остаётся одинаковой: 0,75, 2 и 3 пункта. Другие темы могут давать другие результаты.
+
+Эти методы проверяют эффективные стили темы без изменения темы и без назначения стилей фигурам. Локальное форматирование может переопределять эти стили. Чтобы проверить окончательное отображение фигуры, см. [Shape Effective Properties](/slides/ru/cpp/shape-effective-properties/).
 
 ## **Изменение цветов темы**
 
-Заливки, линии и текст, учитывающие тему, могут ссылаться на логический цвет из перечисления [SchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/schemecolor/). Когда вы изменяете соответствующую запись в [IColorScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/icolorscheme/) темы, все объекты, которые всё ещё ссылаются на этот цвет темы, будут разрешены к новому значению. Объекты, использующие прямой RGB‑цвет, не изменятся при обновлении цвета темы.
+Тема‑aware заливки, линии и текст могут ссылаться на логический цвет из перечисления [SchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/schemecolor/). Когда вы меняете соответствующую запись в [IColorScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/icolorscheme/) темы, все объекты, которые всё ещё ссылаются на этот цвет темы, получают новое значение. Объекты, использующие прямой RGB‑цвет, не изменяются при обновлении цвета темы.
 
-Следующий сквозной пример создаёт форму, использующую `Accent4`, меняет цвет `Accent4` темы на красный, сохраняет презентацию, открывает её заново и выводит эффективный цвет заливки:
+Следующий сквозной пример создаёт фигуру, использующую `Accent4`, меняет цвет темы `Accent4` на красный, сохраняет презентацию, открывает её снова и выводит эффективный цвет заливки:
 
 ```cpp
 #include <DOM/FillType.h>
@@ -119,19 +192,18 @@ auto effectiveFill = savedShape->get_FillFormat()->GetEffective();
 Console::WriteLine(u"Effective fill color: {0}", effectiveFill->get_SolidFillColor());
 ```
 
-Поскольку прямоугольник остаётся связанным с `Accent4`, его видимый цвет становится красным после изменения темы. Если заменить цвет схемы прямым цветом в форме, последующие изменения `Accent4` больше не будут влиять на эту заливку.
+Поскольку прямоугольник остаётся привязанным к `Accent4`, его видимый цвет становится красным после изменения темы. Если заменить цвет схемы прямым цветом в фигуре, последующие изменения `Accent4` больше не будут влиять на эту заливку.
 
-### **Использование цветов из дополнительной палитры**
+### **Использовать цвета из дополнительной палитры**
 
-PowerPoint получает более светлые и более тёмные варианты из цвета темы, применяя преобразования цветов. Aspose.Slides открывает эти преобразования через [ColorTransformOperation](https://reference.aspose.com/slides/cpp/aspose.slides/colortransformoperation/).
+PowerPoint получает более светлые и более тёмные варианты из цвета темы, применяя преобразования цвета. Aspose.Slides раскрывает эти преобразования через [ColorTransformOperation](https://reference.aspose.com/slides/cpp/aspose.slides/colortransformoperation/).
 
 ![Основные цвета темы и более светлые и более тёмные цвета, сгенерированные из дополнительной палитры](additional-palette-colors.png)
 
-**1** - Основные цвета темы.
+**1** — Основные цвета темы.  
+**2** — Более светлые и более тёмные варианты, полученные из основных цветов темы.
 
-**2** - Более светлые и более тёмные варианты, полученные из основных цветов темы.
-
-Следующий пример создаёт шесть прямоугольников на основе `Accent4`, применяет трансформацию яркости к пяти из них и сохраняет результат:
+Следующий пример создаёт шесть прямоугольников на основе `Accent4`, применяет к пяти из них преобразования яркости и сохраняет результат:
 
 ```cpp
 #include <DOM/ColorTransformOperation.h>
@@ -200,9 +272,9 @@ solidFillColor6->get_ColorTransform()->Add(ColorTransformOperation::MultiplyLumi
 presentation->Save(u"theme-color-palette.pptx", SaveFormat::Pptx);
 ```
 
-Эти варианты остаются основанными на цвете темы. Если `Accent4` позже изменится, преобразованные цвета будут пересчитаны из нового значения `Accent4`.
+Эти варианты остаются основанными на цветов темы. Если `Accent4` изменится позже, преобразованные цвета будут пересчитаны из нового значения `Accent4`.
 
-### **Сопоставление значений `SchemeColor` слотам `IColorScheme`**
+### **Сопоставить значения `SchemeColor` слотам `IColorScheme`**
 
 Перечисление [SchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/schemecolor/) использует `Text1`, `Background1`, `Text2` и `Background2`, тогда как [IColorScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/icolorscheme/) раскрывает те же слоты темы как `Dark1`, `Light1`, `Dark2` и `Light2`. Сопоставление фиксировано:
 
@@ -215,18 +287,18 @@ presentation->Save(u"theme-color-palette.pptx", SaveFormat::Pptx);
 
 ## **Изменение шрифтов темы**
 
-Схема шрифтов темы содержит набор основных шрифтов для заголовков и набор вспомогательных шрифтов для основного текста. Методы [FontScheme::get_Major](https://reference.aspose.com/slides/cpp/aspose.slides.theme/fontscheme/get_major/) и [FontScheme::get_Minor](https://reference.aspose.com/slides/cpp/aspose.slides.theme/fontscheme/get_minor/) раскрывают эти наборы.
+Схема шрифтов темы содержит основной набор шрифтов для заголовков и вспомогательный набор для основного текста. Методы [FontScheme::get_Major](https://reference.aspose.com/slides/cpp/aspose.slides.theme/fontscheme/get_major/) и [FontScheme::get_Minor](https://reference.aspose.com/slides/cpp/aspose.slides.theme/fontscheme/get_minor/) раскрывают эти наборы.
 
-Идентификаторы шрифтов, совместимые с PowerPoint, могут использоваться при форматировании текста:
+Идентификаторы шрифтов, совместимых с PowerPoint, могут использоваться в форматировании текста:
 
-* `+mn-lt` — основной шрифт тела Latin (Minor Latin Font)
-* `+mj-lt` — шрифт заголовка Latin (Major Latin Font)
-* `+mn-ea` — основной шрифт тела East Asian (Minor East Asian Font)
-* `+mj-ea` — шрифт заголовка East Asian (Major East Asian Font)
-* `+mn-cs` — основной шрифт тела Complex Script (Minor Complex Script Font)
-* `+mj-cs` — шрифт заголовка Complex Script (Major Complex Script Font)
+* `+mn-lt` — Текстовый шрифт Latin (Minor Latin Font)
+* `+mj-lt` — Заголовочный шрифт Latin (Major Latin Font)
+* `+mn-ea` — Текстовый шрифт East Asian (Minor East Asian Font)
+* `+mj-ea` — Заголовочный шрифт East Asian (Major East Asian Font)
+* `+mn-cs` — Текстовый шрифт Complex Script (Minor Complex Script Font)
+* `+mj-cs` — Заголовочный шрифт Complex Script (Major Complex Script Font)
 
-Следующий пример создаёт один заголовок, использующий основной латинский шрифт темы, и одну строку основного текста, использующую вспомогательный латинский шрифт темы. Затем он меняет шрифты темы и сохраняет результат:
+Следующий пример создаёт один заголовок, использующий основной латинский шрифт темы, и одну строку основного текста, использующую вспомогательный латинский шрифт темы. Затем меняет шрифты темы и сохраняет результат:
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -266,19 +338,19 @@ presentation->get_MasterTheme()->get_FontScheme()->get_Minor()->set_LatinFont(Ma
 presentation->Save(u"theme-fonts.pptx", SaveFormat::Pptx);
 ```
 
-Заголовок следует основному шрифту, а основной текст — вспомогательному. Текст, содержащий явное имя шрифта вместо идентификатора темы, не будет автоматически переключаться при изменении схемы шрифтов темы.
+Заголовок следует основному шрифту, а основной текст — вспомогательному. Текст, в котором явно указано имя шрифта вместо идентификатора темы, не переключится автоматически при изменении схемы шрифтов темы.
 
-Основные и вспомогательные коллекции шрифтов также могут содержать сопоставления шрифтов для отдельных систем письма, таких как кириллица, арабский, японский, грузинский и талаан. Чтобы просмотреть, добавить, заменить или удалить эти сопоставления, см. [Script-Specific Theme Fonts](/slides/ru/cpp/script-specific-font-mappings/).
+Основные и вспомогательные наборы шрифтов могут также содержать отображения шрифтов для отдельных систем письма, таких как кириллица, арабский, японский, грузинский и Thaana. Чтобы проверить, добавить, заменить или удалить такие отображения, см. [Script-Specific Theme Fonts](/slides/ru/cpp/script-specific-font-mappings/).
 
-{{% alert color="info" title="Совет" %}}
-Для получения дополнительной информации о шрифтах презентации см. [Шрифты PowerPoint](/slides/ru/cpp/powerpoint-fonts/).
+{{% alert color="info" title="Tip" %}}
+Для получения дополнительной информации о шрифтах презентации см. [PowerPoint Fonts](/slides/ru/cpp/powerpoint-fonts/).
 {{% /alert %}}
 
-### **Разрешение ссылок на шрифты темы**
+### **Разрешить ссылки на шрифты темы**
 
-При просмотре текста [IFontData::get_FontName](https://reference.aspose.com/slides/cpp/aspose.slides/ifontdata/get_fontname/) может содержать ссылку на тему, например `+mn-lt`, вместо имени семейства шрифта. Вызовите [IFontData::GetFontName](https://reference.aspose.com/slides/cpp/aspose.slides/ifontdata/getfontname/) с соответствующим [IThemeEffectiveData](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithemeeffectivedata/), чтобы разрешить эту ссылку. Префиксы `+mj` и `+mn` выбирают основные и вспомогательные наборы шрифтов; суффиксы `-lt`, `-ea` и `-cs` выбирают их варианты Latin, East Asian и Complex Script соответственно.
+При проверке текста [IFontData::get_FontName](https://reference.aspose.com/slides/cpp/aspose.slides/ifontdata/get_fontname/) может содержать ссылку на тему, например `+mn-lt`, вместо имени семейства шрифта. Вызовите [IFontData::GetFontName](https://reference.aspose.com/slides/cpp/aspose.slides/ifontdata/getfontname/) с соответствующим [IThemeEffectiveData](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithemeeffectivedata/) для разрешения этой ссылки. Префиксы `+mj` и `+mn` выбирают основной и вспомогательный наборы шрифтов; суффиксы `-lt`, `-ea` и `-cs` выбирают их латинские, восточноазиатские и комплексные скриптовые шрифты соответственно.
 
-Получите эффективную тему через [IThemeable::CreateThemeEffective](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithemeable/createthemeeffective/) у объекта, к которому применяется тема проверяемого текста. Для обычного текста на слайде используйте `slide->CreateThemeEffective()`, чтобы контекст включал наследуемую тему слайда и локальные переопределения. При проверке макета или самого мастера используйте его собственную эффективную тему. Не предполагаете, что тема первого мастера применяется ко всем слайдам.
+Получите эффективную тему через [IThemeable::CreateThemeEffective](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithemeable/createthemeeffective/) у объекта, к которому применяется тема проверяемого текста. Для обычного текста на слайде используйте `slide->CreateThemeEffective()`, чтобы контекст включал наследованную тему слайда и локальные переопределения. При проверке самого макета или мастера используйте их собственную эффективную тему. Не предполагаете, что тема первого мастера применяется к каждому слайду.
 
 Следующий пример создаёт часть текста, явно ссылающуюся на вспомогательный латинский шрифт. Он инициализирует схему шрифтов слайда через [IOverrideTheme::InitFontSchemeFromInherited](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ioverridetheme/initfontschemefrominherited/) и задаёт основные и вспомогательные латинские семейства как `Arial` и `Calibri`, делая результат воспроизводимым без входного файла.
 
@@ -327,26 +399,26 @@ auto explicitFontName = explicitFont->GetFontName(effectiveTheme);
 Console::WriteLine(u"{0} -> {1}", explicitFont->get_FontName(), explicitFontName);
 ```
 
-Вывод: `+mn-lt -> Calibri`, затем `Verdana -> Verdana`. Сохранённая ссылка остаётся неизменной, тогда как явное семейство шрифта возвращается как есть. Если бы часть использовала `+mj-lt`, она бы разрешилась в `Arial` в этой теме.
+Вывод — `+mn-lt -> Calibri`, за которым следует `Verdana -> Verdana`. Сохранённая ссылка остаётся неизменной, а явное имя семейства возвращается как есть. Если бы часть использовала `+mj-lt`, она бы разрешилась в `Arial` в этой теме.
 
-Разрешение ссылки темы определяет семейство шрифта, указанное темой. Оно не проверяет наличие шрифта и не определяет, какой файл шрифта будет использован после подстановки или возврата глифов при рендеринге. См. [Font Selection Sequence](/slides/ru/cpp/font-selection-sequence/) и [Font Substitution](/slides/ru/cpp/font-substitution/) для этих отдельных шагов.
+Разрешение ссылки темы определяет семейство шрифтов, заданное темой. Это не проверяет наличие шрифта и не определяет фактический файл шрифта, используемый после подстановки или отката глифов при рендеринге. См. [Font Selection Sequence](/slides/ru/cpp/font-selection-sequence/) и [Font Substitution](/slides/ru/cpp/font-substitution/) для этих отдельных шагов.
 
-## **Копирование или применение темы**
+## **Копировать или применить тему**
 
-Ниже представленные workflows решают различные задачи, связанные с темой.
+Ниже представлены рабочие процессы для различных задач, связанных с темами.
 
-### **Применение внешней темы к слайдам, зависящим от мастера**
+### **Применить внешнюю тему к слайдам, зависящим от мастера**
 
-Используйте [IMasterSlide::ApplyExternalThemeToDependingSlides](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslide/applyexternalthemetodependingslides/), когда у вас есть файл темы PowerPoint (`.thmx`) и нужно изменить стиль всех слайдов, зависящих от конкретного мастера. Выберите мастер из коллекции [Presentation::get_Masters](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_masters/), реализующей [IMasterSlideCollection](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslidecollection/), и передайте путь к файлу темы методу.
+Используйте [IMasterSlide::ApplyExternalThemeToDependingSlides](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslide/applyexternalthemetodependingslides/), когда у вас есть файл темы PowerPoint (`.thmx`) и нужно переоформить каждый слайд, зависящий от конкретного мастера. Выберите мастер из коллекции [Presentation::get_Masters](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_masters/), реализующей [IMasterSlideCollection](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslidecollection/), и передайте путь к файлу темы в метод.
 
 Метод выполняет следующие операции:
 
-1. Создаёт новый слайд‑master на основе выбранного мастера.
-2. Применяет внешнюю тему к новому мастеру.
-3. Назначает новый мастер всем слайдам, которые ранее зависели от выбранного мастера.
+1. Создаёт новый мастер‑слайд на основе выбранного мастера.  
+2. Применяет внешнюю тему к новому мастеру.  
+3. Назначает новый мастер всем слайдам, которые ранее зависели от выбранного мастера.  
 4. Возвращает только что созданный [IMasterSlide](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslide/).
 
-Следующий пример применяет внешнюю тему к слайдам, зависящим от первого мастера, и сохраняет презентацию:
+Следующий пример применяет внешнюю тему к слайдам, зависимым от первого мастера, и сохраняет презентацию:
 
 ```cpp
 #include <DOM/IMasterSlide.h>
@@ -367,19 +439,19 @@ Console::WriteLine(u"Created master: {0}", themedMaster->get_Name());
 presentation->Save(u"presentation-with-external-theme.pptx", SaveFormat::Pptx);
 ```
 
-Недопустимая, повреждённая или неподдерживаемая тема может вызвать [PptxException](https://reference.aspose.com/slides/cpp/aspose.slides/pptxexception/) или один из её подклассов, связанных с форматом. Проверяйте пути, передаваемые пользователями, обрабатывайте ошибки доступа к файловой системе и сохраняйте презентацию только после успешного применения темы.
+Недопустимая, повреждённая или неподдерживаемая тема может вызвать [PptxException](https://reference.aspose.com/slides/cpp/aspose.slides/pptxexception/) или один из её подклассов, связанных с форматом. Проверяйте пути, предоставленные пользователями, обрабатывайте ошибки доступа к файловой системе и сохраняйте презентацию только после успешного применения темы.
 
-Переназначаются только слайды, зависевшие от выбранного мастера. Слайды, связанные с другими мастерами, сохраняют свои текущие мастеры и темы. Цвета, шрифты, заливки, линии, фоны и эффекты, учитывающие тему, разрешаются относительно внешней темы. Прямо назначенные цвета, шрифты, заливки и другие явные форматирования могут остаться без изменений. Переопределения уровня макета и уровня слайда также могут иметь приоритет над значениями, унаследованными от нового мастера.
+Переназначаются только слайды, зависимые от выбранного мастера. Слайды, связанные с другими мастерами, сохраняют свои текущие мастера и темы. Тема‑aware цвета, шрифты, заливки, линии, фоны и эффекты разрешаются относительно внешней темы. Прямо назначенные цвета, шрифты, заливки и другие явные форматы могут остаться без изменений. Переопределения уровня макета и уровня слайда также могут иметь приоритет над значениями, унаследованными от нового мастера.
 
-Тема может ссылаться на шрифты, недоступные в среде выполнения. Для согласованного рендеринга и экспорта установите требуемые шрифты, предоставьте их через [custom font sources](/slides/ru/cpp/custom-font/), либо настройте [font substitution](/slides/ru/cpp/font-substitution/).
+Тема может ссылаться на шрифты, недоступные в среде выполнения. Для согласованного рендеринга и экспорта установите необходимые шрифты, предоставьте их через [custom font sources](/slides/ru/cpp/custom-font/), или настройте [font substitution](/slides/ru/cpp/font-substitution/).
 
-Это прямой workflow уровня мастера: метод принимает путь к файлу `.thmx` и не требует ручного создания переопределений темы уровня слайда или уровня макета.
+Это прямой рабочий процесс уровня мастера: метод принимает путь к файлу `.thmx` и не требует создания переопределений темы на уровне слайда или макета вручную.
 
-### **Применение разных внешних тем в презентации с несколькими мастерами**
+### **Применить разные внешние темы в презентации с несколькими мастерами**
 
-Когда нужный мастер неизвестен заранее, получите его из представительного слайда через [ISlide::get_LayoutSlide](https://reference.aspose.com/slides/cpp/aspose.slides/islide/get_layoutslide/) и [ILayoutSlide::get_MasterSlide](https://reference.aspose.com/slides/cpp/aspose.slides/ilayoutslide/get_masterslide/). Сохраните исходные ссылки на мастеры перед применением тем, потому что каждый вызов создаёт ещё один мастер в презентации.
+Когда нужный мастер неизвестен заранее, получайте его из представительного слайда через [ISlide::get_LayoutSlide](https://reference.aspose.com/slides/cpp/aspose.slides/islide/get_layoutslide/) и [ILayoutSlide::get_MasterSlide](https://reference.aspose.com/slides/cpp/aspose.slides/ilayoutslide/get_masterslide/). Сохраните оригинальные ссылки на мастера перед применением любой темы, поскольку каждый вызов создаёт новый мастер в презентации.
 
-Следующий пример использует слайды из двух разделов, определяет их мастеры и применяет к каждой группе различную внешнюю тему:
+Следующий пример использует слайды из двух разделов, чтобы найти их мастеры, и применяет к каждой группе различную внешнюю тему:
 
 ```cpp
 #include <DOM/ILayoutSlide.h>
@@ -420,11 +492,11 @@ else
 }
 ```
 
-Первый вызов затрагивает только слайды, зависевшие от `firstGroupMaster`, а второй — только слайды, зависевшие от `secondGroupMaster`. Слайды, принадлежащие другим мастерам, остаются без изменений.
+Первый вызов влияет только на слайды, зависимые от `firstGroupMaster`, а второй — только на слайды, зависимые от `secondGroupMaster`. Слайды, принадлежащие другим мастерам, не переоформляются.
 
-### **Сохранение исходной темы при перемещении слайдов**
+### **Сохранить исходную тему при перемещении слайдов**
 
-Если необходимо переместить слайд в другую презентацию и сохранить его исходный дизайн, клонируйте исходный мастер в целевую презентацию с помощью [IMasterSlideCollection::AddClone](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslidecollection/addclone/), затем клонируйте слайд с помощью [ISlideCollection::AddClone](https://reference.aspose.com/slides/cpp/aspose.slides/islidecollection/addclone/) и склонированного мастера. Это переносит мастер, его макеты и связанную тему вместе.
+Если нужно переместить слайд в другую презентацию и сохранить его исходный дизайн, клонируйте исходный мастер в целевую презентацию с помощью [IMasterSlideCollection::AddClone](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslidecollection/addclone/), затем клонируйте слайд с помощью [ISlideCollection::AddClone](https://reference.aspose.com/slides/cpp/aspose.slides/islidecollection/addclone/) и клонированного мастера. Это переносит мастер, его макеты и связанную тему вместе.
 
 ```cpp
 #include <DOM/ILayoutSlide.h>
@@ -451,11 +523,11 @@ target->get_Slides()->AddClone(sourceSlide, clonedMaster, true);
 target->Save(u"theme-preserved.pptx", SaveFormat::Pptx);
 ```
 
-Это предпочтительный workflow, когда исходный слайд должен выглядеть одинаково в целевой презентации. Простое копирование содержимого на несоответствующий мастер назначения может изменить цвета, шрифты, фоны и эффекты, управляемые темой.
+Это предпочтительный рабочий процесс, когда исходный слайд должен выглядеть идентично в целевом документе. Простое клонирование содержимого на несвязанный мастер‑цель может изменить цвета, шрифты, фоны и эффекты, управляемые темой.
 
-### **Применение значений темы к существующему слайду**
+### **Применить значения темы к существующему слайду**
 
-Если целевой слайд должен оставаться на текущем мастере и макете, инициализируйте переопределение уровня слайда из исходной темы. Методы [OverrideTheme::InitColorSchemeFrom](https://reference.aspose.com/slides/cpp/aspose.slides.theme/overridetheme/initcolorschemefrom/), [OverrideTheme::InitFontSchemeFrom](https://reference.aspose.com/slides/cpp/aspose.slides.theme/overridetheme/initfontschemefrom/) и [OverrideTheme::InitFormatSchemeFrom](https://reference.aspose.com/slides/cpp/aspose.slides.theme/overridetheme/initformatschemefrom/) копируют три основных компонента темы в переопределение.
+Если целевой слайд должен оставаться на текущем мастере и макете, инициализируйте переопределение уровня слайда из исходной темы. Методы [OverrideTheme::InitColorSchemeFrom](https://reference.aspose.com/slides/cpp/aspose.slides.theme/overridetheme/initcolorschemefrom/), [OverrideTheme::InitFontSchemeFrom](https://reference.aspose.com/slides/cpp/aspose.slides.theme/overridetheme/initfontschemefrom/) и [OverrideTheme::InitFormatSchemeFrom](https://reference.aspose.com/slides/cpp/aspose.slides.theme/overridetheme/initformatschemefrom/) копируют три основные компоненты темы в переопределение.
 
 ```cpp
 #include <DOM/ISlide.h>
@@ -481,11 +553,11 @@ overrideTheme->InitFormatSchemeFrom(source->get_MasterTheme()->get_FormatScheme(
 target->Save(u"theme-applied-to-slide.pptx", SaveFormat::Pptx);
 ```
 
-Это изменяет тему, используемую этим слайдом, без изменения темы, унаследованной другими слайдами. Чтобы удалить локальное переопределение и вернуться к унаследованным значениям, вызовите [OverrideTheme::Clear](https://reference.aspose.com/slides/cpp/aspose.slides.theme/overridetheme/clear/).
+Это изменяет тему, используемую этим слайдом, не затрагивая тему, унаследованную другими слайдами. Чтобы удалить локальное переопределение и вернуться к унаследованным значениям, вызовите [OverrideTheme::Clear](https://reference.aspose.com/slides/cpp/aspose.slides.theme/overridetheme/clear/).
 
-### **Применение переопределения темы к макету**
+### **Применить переопределение темы к макету**
 
-Переопределение уровня макета применяется к слайдам, использующим этот макет, если у конкретного слайда нет собственного переопределения. Те же методы инициализации могут использоваться через [IOverrideThemeManager](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ioverridethememanager/) макета:
+Переопределение уровня макета применяется к слайдам, использующим этот макет, если только конкретный слайд не имеет собственного переопределения. Те же методы инициализации могут быть использованы через [IOverrideThemeManager](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ioverridethememanager/) макета:
 
 ```cpp
 #include <DOM/ILayoutSlide.h>
@@ -513,17 +585,17 @@ overrideTheme->InitFormatSchemeFrom(source->get_MasterTheme()->get_FormatScheme(
 target->Save(u"theme-applied-to-layout.pptx", SaveFormat::Pptx);
 ```
 
-Используйте тему уровня мастера или презентации, когда многие макеты и слайды должны разделять один и тот же базовый дизайн; переопределение макета — когда одной семье макетов нужен иной стиль; переопределение слайда — только для настоящих исключений. Чрезмерное количество переопределений уровня слайда усложняет предсказуемость последующих глобальных изменений темы.
+Используйте тему уровня мастера или презентации, когда многие макеты и слайды должны делить один базовый дизайн; используйте переопределение макета, когда нужна отдельная стилистика для одной семьи макетов; и переопределение слайда — только для истинных исключений. Чрезмерное количество переопределений уровня слайда усложняет предсказание последствий глобальных изменений темы.
 
 ## **Обновление стилей фона темы**
 
-Заливки фона темы хранятся в [FormatScheme::get_BackgroundFillStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/formatscheme/get_backgroundfillstyles/). PowerPoint может показывать в UI больше вариантов фона, чем фактически определено в этой коллекции, потому что UI может комбинировать заливки темы с цветовыми схемами и другими ссылками стилей.
+Заливки фона темы хранятся в [FormatScheme::get_BackgroundFillStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/formatscheme/get_backgroundfillstyles/). PowerPoint может предлагать в интерфейсе больше вариантов фона, чем фактическое количество определений заливок в этой коллекции, поскольку UI может комбинировать заливки темы с её цветами и другими ссылками на стили.
 
 ![Галерея стилей фона PowerPoint для темы презентации](presentation-design_8.png)
 
-Перед использованием стиля фона просмотрите хранимую коллекцию и текущий [Background::get_StyleIndex](https://reference.aspose.com/slides/cpp/aspose.slides/background/get_styleindex/). `StyleIndex` использует `0` для отсутствия тематической заливки; положительные значения являются ссылками на стили фоновой темы. Это отличается от индексации C++‑коллекции через `idx_get(0)`, где `0` обозначает первый элемент. Не предполагайте, что каждая презентация содержит одинаковое количество стилей фоновой заливки.
+Перед использованием стиля фона проверьте сохранённую коллекцию и текущий [Background::get_StyleIndex](https://reference.aspose.com/slides/cpp/aspose.slides/background/get_styleindex/). `StyleIndex` — `0` означает отсутствие тематической заливки; положительные значения — ссылки на стили фона темы. Это отличается от индексирования C++‑коллекции через `idx_get(0)`, где `0` — первый сохранённый элемент. Не предполагаете, что каждая презентация содержит одинаковое количество стилей фона.
 
-Следующий пример выводит количество доступных фоновых заливок, назначает тематическую ссылку на фон первому мастеру и сохраняет презентацию:
+Следующий пример выводит количество доступных стилей фона, назначает ссылку на тематический фон первому мастеру и сохраняет презентацию:
 
 ```cpp
 #include <DOM/BackgroundType.h>
@@ -555,25 +627,25 @@ if (backgroundStyles->get_Count() > 0)
 }
 ```
 
-Видимый результат зависит от темы, на которую ссылается мастер, и от любых переопределений фона на уровне макета или слайда. Если слайд использует собственный фон, изменение только фона мастера может не изменить этот слайд. Используйте [Background::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/background/geteffective/), когда нужно знать окончательный фон после применения наследования.
+Видимый результат зависит от ссылки на запись темы, указанной мастером, и от любых переопределений фона на уровне макета или слайда. Если слайд использует собственный фон, изменение только фона мастера может не изменить этот слайд. Используйте [Background::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/background/geteffective/), когда нужно узнать окончательный фон после применения наследования.
 
-{{% alert color="warning" title="Предупреждение" %}}
-Не рассматривайте `StyleIndex` как нулевой индекс коллекции. Также избегайте жёсткого кодирования номера стиля из одного файла и предположения, что он будет выглядеть так же в другом файле; определения стилей темы зависят от конкретной презентации.
+{{% alert color="warning" title="Warning" %}}
+Не рассматривайте `StyleIndex` как нуль‑базовый индекс коллекции. Также избегайте «жёсткого» кодирования номера стиля из одного файла и предположения, что он будет выглядеть так же в другом файле; определения стилей темы специфичны для каждой презентации.
 {{% /alert %}}
 
-{{% alert color="info" title="Совет" %}}
-Для прямого форматирования фона и наследования фона см. [Presentation Background](/slides/ru/cpp/presentation-background/).
+{{% alert color="info" title="Tip" %}}
+Для прямого форматирования фона и наследования фона смотрите [Presentation Background](/slides/ru/cpp/presentation-background/).
 {{% /alert %}}
 
 ## **Обновление эффектов темы**
 
-Схема формата темы содержит отдельные коллекции [FormatScheme::get_FillStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/formatscheme/get_fillstyles/), [FormatScheme::get_LineStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/formatscheme/get_linestyles/) и [FormatScheme::get_EffectStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/formatscheme/get_effectstyles/). Обычные темы Office часто содержат три основных стиля, визуально соответствующих «нежному», «умеренному» и «интенсивному» форматированию, но код следует проверять каждую коллекцию, а не предполагать фиксированное количество.
+Схема формата темы содержит отдельные коллекции [FormatScheme::get_FillStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/formatscheme/get_fillstyles/), [FormatScheme::get_LineStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/formatscheme/get_linestyles/) и [FormatScheme::get_EffectStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/formatscheme/get_effectstyles/). Типичные офисные темы часто содержат три основных стиля, визуально соответствующие «деликатному», «умеренному» и «интенсивному» форматированию, но код должен проверять каждую коллекцию, а не полагаться на фиксированное количество.
 
-![Нежные, умеренные и интенсивные эффекты темы, применённые к одной фигуре](presentation-design_10.png)
+![Деликатные, умеренные и интенсивные эффекты темы, применённые к одной фигуре](presentation-design_10.png)
 
-При доступе к этим коллекциям в C++ индекс коллекции начинается с нуля: `idx_get(0)` — первый сохранённый стиль, `idx_get(2)` — третий. Индексы ссылки стиля фигуры — отдельная концепция, раскрытая через [IShapeStyle](https://reference.aspose.com/slides/cpp/aspose.slides/ishapestyle/). Изменение стиля темы влияет на фигуры, которые ссылаются на этот стиль; фигуры с прямым форматированием могут оставаться без изменений.
+При доступе к этим коллекциям в C++ индексы начинаются с нуля: `idx_get(0)` — первый сохранённый стиль, `idx_get(2)` — третий. Индексы ссылок стилей фигур — отдельная концепция, раскрытая через [IShapeStyle](https://reference.aspose.com/slides/cpp/aspose.slides/ishapestyle/). Изменение стиля темы влияет на фигуры, которые ссылаются на этот стиль; фигуры с прямым форматированием могут остаться без изменений.
 
-Следующий пример проверяет наличие необходимых записей стилей, меняет первый стиль линии, меняет третий стиль заливки, включает внешнюю тень в третьем стиле эффекта и сохраняет результат:
+Следующий пример проверяет наличие требуемых записей стилей, меняет первый стиль линии, меняет третий стиль заливки, включает внешнюю тень в третьем стиле эффекта и сохраняет результат:
 
 ```cpp
 #include <DOM/Effects/IOuterShadow.h>
@@ -626,15 +698,15 @@ else
 }
 ```
 
-Для фигур, ссылающихся на эти слоты, первый стиль линии темы станет красным, третий стиль заливки темы станет сплошным лесным зелёным, а третий стиль эффекта получит внешнюю тень с расстоянием 10 пунктов. Точный визуальный результат всё равно зависит от того, какие слоты стилей каждая фигура использует и переопределяется ли прямое форматирование.
+Для фигур, ссылающихся на эти слоты, первый стиль линии темы становится красным, третий стиль заливки темы становится сплошным «лесным» зелёным, а третий стиль эффекта получает внешнюю тень с расстоянием 10 пунктов. Точный визуальный результат всё равно зависит от того, какие слоты стилей каждая фигура использует и перекрывается ли тема прямым форматированием.
 
-![Стили эффектов темы после изменения линии, заливки и настроек тени](presentation-design_11.png)
+![Стили эффектов темы после изменения линий, заливок и настроек тени](presentation-design_11.png)
 
-## **Выбор заливок и стилей линий темы для фигуры**
+## **Выбор стилей заливки и линии темы для фигуры**
 
 Фигура может независимо выбирать заливку и контур через [IShapeStyle::set_FillStyleIndex](https://reference.aspose.com/slides/cpp/aspose.slides/ishapestyle/set_fillstyleindex/) и [IShapeStyle::set_LineStyleIndex](https://reference.aspose.com/slides/cpp/aspose.slides/ishapestyle/set_linestyleindex/). Для обоих сеттеров индекс `1` выбирает первую запись в соответствующей тематической коллекции (`idx_get(0)`), а индекс `2` — вторую запись.
 
-Следующий пример задаёт две заливки (золотую и небесно‑голубую) и два стиля линий (тёмно‑синий 6 pt и тёмно‑красный 12 pt) в теме по умолчанию новой презентации. Он сохраняет слайд в трёх этапах, чтобы вы могли сравнить результаты в PowerPoint.
+Следующий пример создаёт два стиля заливки (золотой и небесно‑голубой) и два стиля линии (тёмно‑синий — 6 pt и тёмно‑красный — 12 pt) в теме по умолчанию новой презентации. Он сохраняет слайд в трёх стадиях, чтобы вы могли сравнить результаты в PowerPoint.
 
 ```cpp
 #include <DOM/FillType.h>
@@ -696,23 +768,23 @@ goldFill->get_SolidFillColor()->set_Color(Color::get_SeaGreen());
 presentation->Save(u"03-theme-changed.pptx", SaveFormat::Pptx);
 ```
 
-| Начальные стили | Изменить правый контур | Изменить первую заливку темы |
+| Начальные стили | Изменить правый контур | Отредактировать первую заливку темы |
 |:---:|:---:|:---:|
-| ![Золотые и небесно‑голубые прямоугольники с совпадающими тонкими тёмно‑синими контурами](theme-style-initial.png) | ![Небесно‑голубой прямоугольник теперь имеет толстый тёмно‑красный контур](theme-style-line-changed.png) | ![Левый прямоугольник теперь зелёный, оба контура без изменений](theme-style-fill-changed.png) |
+| ![Золотые и небесно‑голубые прямоугольники с соответствующими тонкими тёмно‑синими контурами](theme-style-initial.png) | ![Небесно‑голубой прямоугольник теперь имеет толстый тёмно‑красный контур](theme-style-line-changed.png) | ![Левый прямоугольник теперь зелёный, оба контура остаются неизменными](theme-style-fill-changed.png) |
 
-Выбор другого стиля линии меняет только контур правого прямоугольника. Изменение первой заливки темы обновляет каждую фигуру, использующую её. Здесь только левый прямоугольник становится зелёным.
+Выбор другого стиля линии изменяет только контур правого прямоугольника. Редактирование первой тематической заливки обновляет каждую фигуру, использующую её. Здесь только левый прямоугольник становится зелёным.
 
-На существующей фигуре локальный цвет заливки, цвет линии или ширина линии могут переопределять эту часть стиля темы. Если изменение индекса стиля не даёт видимого эффекта, проверьте [direct formatting](/slides/ru/cpp/shape-formatting/) фигуры.
+На существующей фигуре локальный цвет заливки, цвет линии или ширина линии могут переопределять соответствующую часть стиля темы. Если изменение индекса стиля не даёт видимого эффекта, проверьте [direct formatting](/slides/ru/cpp/shape-formatting/) фигуры.
 
 ## **Определение, использует ли эффективная сплошная заливка цвет темы**
 
-Заливка может быть сохранена напрямую в объекте или унаследована от абзаца, макета, мастера, стиля темы или другого уровня форматирования. Вызовите [IFillFormat::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformat/geteffective/) для разрешения этой иерархии в неизменяемый [IFillFormatEffectiveData](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformateffectivedata/). Сначала проверьте [IFillFormatEffectiveData::get_FillType](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformateffectivedata/get_filltype/). Только когда тип — `FillType::Solid`, следует читать свойства сплошной заливки.
+Заливка может быть сохранена непосредственно в объекте или наследоваться от абзаца, макета, мастера, стиля темы или другого уровня форматирования. Вызовите [IFillFormat::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformat/geteffective/) для разрешения этой иерархии в неизменяемый объект [IFillFormatEffectiveData](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformateffectivedata/). Сначала проверьте [IFillFormatEffectiveData::get_FillType](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformateffectivedata/get_filltype/). Только если он равен `FillType::Solid`, следует читать свойства сплошной заливки.
 
-Для сплошной заливки [IFillFormatEffectiveData::get_SolidFillColor](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformateffectivedata/get_solidfillcolor/) возвращает окончательное отрендеренное RGB‑значение после применения наследования, поиска в теме и преобразований цветов. [IFillFormatEffectiveData::get_SolidFillSchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformateffectivedata/get_solidfillschemecolor/) возвращает соответствующий логический слот [SchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/schemecolor/), например `Text1` или `Accent6`. Значение `SchemeColor::NotDefined` означает, что эффективная сплошная заливка не основана на цветовом слоте схемы. В workflow, где заливки либо являются цветовыми слотами темы, либо прямыми RGB‑цветами, это значение указывает на прямую RGB‑заливку.
+Для сплошной заливки [IFillFormatEffectiveData::get_SolidFillColor](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformateffectivedata/get_solidfillcolor/) возвращает окончательное RGB‑значение после наследования, поиска в теме и применения трансформаций цвета. [IFillFormatEffectiveData::get_SolidFillSchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformateffectivedata/get_solidfillschemecolor/) возвращает соответствующий логический слот [SchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/schemecolor/), например `Text1` или `Accent6`. Значение `SchemeColor::NotDefined` означает, что эффективная сплошная заливка не основана на цветовом слоте схемы. В рабочем процессе, где заливки являются либо цветовыми слотами темы, либо прямыми RGB‑цветами, это значение указывает на прямую RGB‑заливку.
 
-Не используйте локальное значение [IColorFormat::get_SchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/icolorformat/get_schemecolor/) само по себе для классификации заливки. Например, у части текста может не быть локального слота схемы, поэтому его локальное значение — `NotDefined`, тогда как его эффективная заливка наследует цвет темы и разрешается в `Text1` или `Accent6`. С другой стороны, `get_SolidFillSchemeColor` информирует, какой логический слот темы породил эффективный цвет, но не говорит, откуда этот слот пришёл (объект, абзац, макет, мастер или иной уровень).
+Не используйте только локальное значение [IColorFormat::get_SchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/icolorformat/get_schemecolor/) для классификации заливки. Например, у части текста может не быть локально определённого цветового слота, поэтому её локальное значение — `NotDefined`, тогда как её эффективная заливка наследует цвет темы и разрешается в `Text1` или `Accent6`. С другой стороны, `get_SolidFillSchemeColor` сообщает, какой логический слот темы породил эффективный цвет, но не указывает, откуда этот слот пришёл — из объекта, абзаца, макета, мастера или другого уровня иерархии.
 
-Следующий пример загружает презентацию, проверяет заливки фигур и текстовых частей, выводит каждый окончательный RGB‑цвет и связанный слот схемы, а также помечает сплошные заливки, которые не будут отслеживать изменения цветовых слотов темы:
+Следующий пример загружает презентацию, проверяет заливки фигур и частей текста, выводит каждое окончательное RGB‑значение и соответствующий цвет схемы, а также помечает сплошные заливки, которые не будут отслеживать изменения цвета темы:
 
 ```cpp
 #include <DOM/FillType.h>
@@ -798,13 +870,13 @@ for (int32_t slideIndex = 0; slideIndex < slideCount; slideIndex++)
 }
 ```
 
-Ветка `NotDefined` предоставляет список сплошных заливок, которые не будут реагировать на изменения цветовых слотов темы. Проверьте эти объекты, когда презентация должна соответствовать новой бренд‑палитре. Выведенный RGB‑цвет всё равно отображает текущий вид, а значение схемы объясняет, связано ли он с темой.
+Ветка `NotDefined` предоставляет список аудита сплошных заливок, которые не будут реагировать на изменения цветовых слотов темы. Проверяйте эти объекты, когда презентация должна соответствовать новой брендовой палитре. Выведенное RGB‑значение всё равно отражает текущий вид, а значение схемы объясняет, связано ли оно с темой.
 
-Эффективные объекты формата — это снимки. После изменения темы презентации, переопределения темы или любого унаследованного форматирования вызовите `GetEffective` снова и прочитайте новый объект `IFillFormatEffectiveData` перед сравнением или выводом цветов.
+Эффективные объекты формата — это снимки. После изменения темы презентации, переопределения темы или любого унаследованного форматирования вызовите `GetEffective` снова и прочитайте новый объект `IFillFormatEffectiveData`, прежде чем сравнивать или выводить цвета.
 
 ## **Чтение эффективных значений темы**
 
-Необработанные объекты темы показывают, что определено на конкретном уровне. Эффективные значения показывают, что слайд или фигура действительно используют после разрешения наследования и локальных переопределений. Для слайда вызовите [IThemeable::CreateThemeEffective](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithemeable/createthemeeffective/). Для фона используйте [Background::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/background/geteffective/), а для заливки — [FillFormat::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/fillformat/geteffective/).
+Необработанные объекты темы показывают, что определено на конкретном уровне. Эффективные значения показывают, что слайд или фигура действительно использует после разрешения наследования и локальных переопределений. Для слайда вызовите [IThemeable::CreateThemeEffective](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithemeable/createthemeeffective/). Для фона используйте [Background::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/background/geteffective/), а для заливки — [FillFormat::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/fillformat/geteffective/).
 
 Следующий пример читает эффективную тему, фон и первую заливку фигуры со слайда:
 
@@ -847,21 +919,21 @@ if (slide->get_Shapes()->get_Count() > 0)
 }
 ```
 
-Используйте эффективные данные для диагностики рендеринга, проверки и сравнения. Если вы проверяете только [Presentation::get_MasterTheme](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_mastertheme/), вы можете пропустить переопределения мастера, макета, слайда или фигуры, которые меняют окончательный вид.
+Используйте эффективные данные для диагностики рендеринга, валидации и сравнения. Если проверять только [Presentation::get_MasterTheme](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_mastertheme/), можно упустить переопределения мастера, макета, слайда или фигуры, меняющие окончательный вид.
 
 ## **FAQ**
 
-**Применяет ли внешняя тема к каждому слайду в презентации?**
+**Применение внешней темы влияет на каждый слайд презентации?**
 
-Нет. [IMasterSlide::ApplyExternalThemeToDependingSlides](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslide/applyexternalthemetodependingslides/) переassign только те слайды, которые зависят от выбранного мастера. Слайды, использующие другие мастеры, сохраняют свои текущие темы.
+Нет. [IMasterSlide::ApplyExternalThemeToDependingSlides](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslide/applyexternalthemetodependingslides/) переназначает только слайды, зависящие от выбранного мастера. Слайды, использующие другие мастеры, сохраняют свои текущие темы.
 
-**Могу ли я применить тему к отдельному слайду без изменения мастера?**
+**Можно ли применить тему к отдельному слайду без изменения мастера?**
 
-Да. Используйте [IOverrideThemeManager](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ioverridethememanager/) слайда и инициализируйте его переопределённую тему. Изменение остаётся локальным для этого слайда; остальные слайды продолжают наследовать свои текущие темы.
+Да. Используйте [IOverrideThemeManager](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ioverridethememanager/) слайда и инициализируйте его переопределяющую тему. Изменение останется локальным для этого слайда; остальные слайды продолжат наследовать свои текущие темы.
 
-**Какой самый надёжный способ перенести тему из одной презентации в другую?**
+**Как безопасно перенести тему из одной презентации в другую?**
 
-При перемещении слайда и сохранении исходного внешнего вида клонируйте исходный мастер в целевую презентацию и клонируйте слайд с этим мастером, используя [IMasterSlideCollection::AddClone](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslidecollection/addclone/) и [ISlideCollection::AddClone](https://reference.aspose.com/slides/cpp/aspose.slides/islidecollection/addclone/). Это сохраняет мастер, макеты и тему вместе.
+При перемещении слайда и сохранении его исходного вида клонируйте исходный мастер в целевую презентацию и клонируйте слайд с этим мастером, используя [IMasterSlideCollection::AddClone](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslidecollection/addclone/) и [ISlideCollection::AddClone](https://reference.aspose.com/slides/cpp/aspose.slides/islidecollection/addclone/). Это сохраняет мастер, макеты и тему вместе.
 
 **Как увидеть эффективные значения после наследования и переопределений?**
 

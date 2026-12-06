@@ -1,5 +1,5 @@
 ---
-title: Pythonでカスタム アニメーション ビヘイビアを作成および変更
+title: Python でカスタム アニメーション ビヘイビアを作成および変更
 linktitle: カスタム アニメーション
 type: docs
 weight: 151
@@ -12,34 +12,34 @@ keywords:
 - プレゼンテーション
 - Python
 - Aspose.Slides
-description: "Aspose.Slides for Python via .NET を使用して、PowerPoint プレゼンテーション内のカスタム アニメーション ビヘイビアと編集可能なモーション パスを作成、検査、変更します。"
+description: "Aspose.Slides for Python (.NET 経由) を使用して、PowerPoint プレゼンテーションのカスタム アニメーション ビヘイビアと編集可能なモーション パスを作成、検査、変更します。"
 ---
 ## **概要**
 
-カスタムアニメーション ビヘイビアを使用すると、色の変更、形状の回転、編集可能なモーション パスに従うなど、アニメーション効果内の個々の操作を制御できます。このガイドでは、ビヘイビアの作成と組み合わせ、タイミングの構成、既存のアニメーションの検査と変更、プレゼンテーションの保存と再オープン後にプロパティが保持されていることの確認方法を示します。
+カスタム アニメーション ビヘイビアを使用すると、色の変更、シェイプの回転、編集可能なモーション パスの追従など、アニメーション効果内の個々の操作を制御できます。このガイドでは、ビヘイビアの作成と組み合わせ、タイミングの設定、既存のアニメーションの検査と変更、そしてプレゼンテーションの保存と再オープン後もプロパティが維持されることを確認する方法を示します。
 
-プリセット効果とクリック トリガーについては、[Shape Animation](/slides/ja/python-net/shape-animation/) を参照してください。
+For predefined effects and click triggers, see [シェイプ アニメーション](/slides/ja/python-net/shape-animation/).
 
-## **アニメーション モデルの理解**
+## **アニメーション モデルを理解する**
 
-アニメーションは **Timeline → Sequence → Effect → Behaviors** の階層で構成されます。
+アニメーションは **Timeline → Sequence → Effect → Behaviors** の順に構成されます:
 
-- スライドの[timeline](https://reference.aspose.com/slides/ja/python-net/aspose.slides/baseslide/timeline/)にはメインシーケンスとインタラクティブ シーケンスが含まれます。
-- [Sequence](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/sequence/) は、異なる形状を対象にした効果を格納します。
-- [Effect](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/effect/) は対象形状、プリセット、サブタイプ、効果のタイミングを識別します。
-- [Effect.behaviors](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/effect/behaviors/) には、色の変更、移動、回転、プロパティ設定など、効果を実装する操作が含まれます。
+- スライドの[timeline](https://reference.aspose.com/slides/python-net/aspose.slides/baseslide/timeline/)は、メイン シーケンスとインタラクティブ シーケンスを含みます。
+- [Sequence](https://reference.aspose.com/slides/python-net/aspose.slides.animation/sequence/)はエフェクトを含み、異なるシェイプを対象にすることがあります。
+- [Effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/effect/)は対象シェイプ、プリセット、サブタイプ、エフェクトのタイミングを識別します。
+- [Effect.behaviors](https://reference.aspose.com/slides/python-net/aspose.slides.animation/effect/behaviors/)はエフェクトを実装する操作（色の変更、移動、回転、プロパティの設定など）を含みます。
 
-## **個々のビヘイビアの作成**
+## **個別ビヘイビアの作成**
 
-[Sequence.add_effect](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/sequence/add_effect/) を呼び出して効果を作成し、その[behaviors](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/effect/behaviors/) コレクションにアクセスします。プリセットを使用するとこのコレクションが自動的に埋められます。プリセットを拡張する場合はその操作を保持し、意図的に置き換える場合は[clear](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/behaviorcollection/clear/) を使用します。
+[Sequence.add_effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/sequence/add_effect/) を呼び出してエフェクトを作成し、その [behaviors](https://reference.aspose.com/slides/python-net/aspose.slides.animation/effect/behaviors/) コレクションにアクセスします。プリセットはこのコレクションを自動的に埋めることができます。プリセットを拡張する場合はその操作を保持し、意図的に置き換える場合は [clear](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorcollection/clear/) を使用します。
 
-[BehaviorFactory](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/behaviorfactory/) は以下に示す 8 種類のビヘイビアを作成します。モーションは[Build a Motion Path](#build-a-motion-path)で扱います。各作成例は完全なプログラムです。後続の編集例は使用する出力ファイルを示します。
+[BehaviorFactory](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorfactory/) は以下に示す 8 種類のビヘイビアを作成します。モーションに関する内容は [モーション パスの作成](#モーション-パスの作成) を参照してください。各作成例は完全なプログラムです。後の編集例では使用する出力ファイルを明示します。
 
 ### **回転**
 
-[create_rotation_effect](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/behaviorfactory/create_rotation_effect/) を使用して回転を作成します。[by](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/rotationeffect/by/) は度数での相対角度を指定し、[from_address](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/rotationeffect/from_address/) と[to](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/rotationeffect/to/) は開始点と終了点を指定します。
+[create_rotation_effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorfactory/create_rotation_effect/) を使用して回転を作成します。[by](https://reference.aspose.com/slides/python-net/aspose.slides.animation/rotationeffect/by/) は度数での相対角度を指定し、[from_](https://reference.aspose.com/slides/python-net/aspose.slides.animation/rotationeffect/from_/) と [to](https://reference.aspose.com/slides/python-net/aspose.slides.animation/rotationeffect/to/) は終点を指定します。
 
-この例は Spin 効果で始まり、プリセット操作を 1 つの回転ビヘイビアに置き換え、操作に 2 秒の期間を設定します。90 度の相対角度は形状の初期向きからの 1/4 回転を表すため、明示的な開始角度は不要です。
+例では Spin エフェクトから開始し、プリセット操作を 1 つの回転ビヘイビアに置き換え、継続時間を 2 秒に設定します。90 度の相対角度はシェイプの開始向きからの 1/4 回転を表すため、明示的な開始角度は不要です。
 
 ```python
 import aspose.slides as slides
@@ -62,16 +62,15 @@ with slides.Presentation() as presentation:
     presentation.save("rotation.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-`rotation.pptx` には 1 つの形状と 1 つの回転ビヘイビアが含まれます。以下のコレクション、タイミング、回転編集例はこのファイルを使用します。
+`rotation.pptx` には 1 つのシェイプと 1 つの回転ビヘイビアが含まれます。以下のコレクション、タイミング、回転編集例はこのファイルを使用します。
 
-### **拡大縮小**
+### **スケール**
 
-[X/Y パーセンテージ] を指定して[create_scale_effect](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/behaviorfactory/create_scale_effect/) を使用します。[from_address](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/scaleeffect/from_address/) と[to](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/scaleeffect/to/) は開始サイズと終了サイズを表し、[by](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/scaleeffect/by/) は相対変化を表します。ここで 100 は元のサイズを意味します。
+[create_scale_effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorfactory/create_scale_effect/) を X/Y パーセンテージで使用します。[from_](https://reference.aspose.com/slides/python-net/aspose.slides.animation/scaleeffect/from_/) と [to](https://reference.aspose.com/slides/python-net/aspose.slides.animation/scaleeffect/to/) は開始サイズと終了サイズを記述し、[by](https://reference.aspose.com/slides/python-net/aspose.slides.animation/scaleeffect/by/) は相対変化を記述します。ここで 100 は元のサイズを意味します。
 
-この例は両方の寸法を 100% から 125% に 2 秒かけて拡大します。水平・垂直パーセンテージを等しく設定すると形状の比率が保たれ、異なるパーセンテージにすると一方が伸びます。
+例では 2 秒間で両方の次元を 100% から 125% に拡大します。水平と垂直のパーセンテージを等しくするとシェイプの比例が保たれ、異なるパーセンテージにすると一方の次元がより伸びます。
 
 ```python
-import aspose.pydrawing as draw
 import aspose.slides as slides
 
 with slides.Presentation() as presentation:
@@ -84,8 +83,8 @@ with slides.Presentation() as presentation:
 
     factory = slides.animation.BehaviorFactory()
     scale = factory.create_scale_effect()
-    scale.from_address = draw.PointF(100, 100)
-    scale.to = draw.PointF(125, 125)
+    scale.from_ = slides.PointF(100, 100)
+    scale.to = slides.PointF(125, 125)
     scale.timing.duration = 2
 
     effect.behaviors.add(scale)
@@ -93,43 +92,59 @@ with slides.Presentation() as presentation:
     presentation.save("scale.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-### **カラー**
+### **色**
 
-[create_color_effect](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/behaviorfactory/create_color_effect/) を使用して塗りを青からオレンジに変更します。[from_address](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/coloreffect/from_address/) と[to](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/coloreffect/to/) は色を表し、[by](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/coloreffect/by/) は色のオフセットです。[Behavior.properties](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/behavior/properties/) はアニメーション対象の属性を特定します。
+[ColorEffect.color_space](https://reference.aspose.com/slides/python-net/aspose.slides.animation/coloreffect/color_space/) で [from_](https://reference.aspose.com/slides/python-net/aspose.slides.animation/coloreffect/from_/) と [to](https://reference.aspose.com/slides/python-net/aspose.slides.animation/coloreffect/to/) の塗りつぶし色間の補間方法を選択します。[ColorSpace.RGB](https://reference.aspose.com/slides/python-net/aspose.slides.animation/colorspace/) は赤・緑・青チャンネルを補間し、HSL は色相・彩度・明度を使用します。HSL の場合、[ColorEffect.direction](https://reference.aspose.com/slides/python-net/aspose.slides.animation/coloreffect/direction/) で色相ホイール上の [clockwise or counterclockwise](https://reference.aspose.com/slides/python-net/aspose.slides.animation/colordirection/) の経路を選択します。どちらの方向もシェイプは位置を保持したまま開始色から終了色へ再生されます。
 
-形状の単色塗りは青で初期化され、アニメーションの開始色と一致します。塗り色属性を選択することでビヘイビアが形状のどの部分を変更すべきかを指示し、色の終点だけでは属性は特定できません。保存された効果は 2 秒でオレンジに変化することを記述しています。
+例では [create_color_effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorfactory/create_color_effect/) を使用し、3 つの矩形の塗りを赤から青へアニメーションさせます。全て同時に開始し、6 秒間実行されます。
 
 ```python
-import aspose.pydrawing as draw
 import aspose.slides as slides
 
 with slides.Presentation() as presentation:
     slide = presentation.slides[0]
 
-    shape = slide.shapes.add_auto_shape(slides.ShapeType.RECTANGLE, 100, 100, 160, 80)
-    shape.fill_format.fill_type = slides.FillType.SOLID
-    shape.fill_format.solid_fill_color.color = draw.Color.blue
-
-    effect = slide.timeline.main_sequence.add_effect(shape, slides.animation.EffectType.CHANGE_FILL_COLOR, slides.animation.EffectSubtype.NONE, slides.animation.EffectTriggerType.ON_CLICK)
-    effect.behaviors.clear()
-
     factory = slides.animation.BehaviorFactory()
-    color = factory.create_color_effect()
-    color.properties.add(slides.animation.BehaviorProperty.fill_color.value)
-    color.from_address.color = draw.Color.blue
-    color.to.color = draw.Color.orange
-    color.timing.duration = 2
 
-    effect.behaviors.add(color)
+    settings = [
+        ("RGB", slides.animation.ColorSpace.RGB, slides.animation.ColorDirection.CLOCKWISE),
+        ("HSL clockwise", slides.animation.ColorSpace.HSL, slides.animation.ColorDirection.CLOCKWISE),
+        ("HSL counterclockwise", slides.animation.ColorSpace.HSL, slides.animation.ColorDirection.COUNTER_CLOCKWISE),
+    ]
 
-    presentation.save("color.pptx", slides.export.SaveFormat.PPTX)
+    x = 30
+    for label, space, direction in settings:
+        shape = slide.shapes.add_auto_shape(slides.ShapeType.RECTANGLE, x, 190, 210, 120)
+        shape.add_text_frame(label)
+        shape.fill_format.fill_type = slides.FillType.SOLID
+        shape.fill_format.solid_fill_color.color = slides.Color.red
+
+        effect = slide.timeline.main_sequence.add_effect(shape, slides.animation.EffectType.CHANGE_FILL_COLOR, slides.animation.EffectSubtype.NONE, slides.animation.EffectTriggerType.WITH_PREVIOUS)
+        effect.behaviors.clear()
+
+        color = factory.create_color_effect()
+        color.properties.add(slides.animation.BehaviorProperty.fill_color.value)
+        color.from_.color = slides.Color.red
+        color.to.color = slides.Color.blue
+        color.color_space = space
+        color.direction = direction
+        color.timing.duration = 6
+        effect.behaviors.add(color)
+
+        x += 225
+
+    presentation.save("color-spaces.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-### **フィルタ**
+`color-spaces.pptx` を PowerPoint で開き **F5** キーでスライドショーを開始します。遷移途中の塗りの様子を確認してください。RGB 矩形は濃い紫を経由し、時計回り HSL 矩形は緑を、反時計回り HSL 矩形は明るいマゼンタを通ります。
 
-[create_filter_effect](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/behaviorfactory/create_filter_effect/) を使用してワイプを選択します。[type](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/filtereffect/type/)、[subtype](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/filtereffect/subtype/)、[reveal](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/filtereffect/reveal/) はフィルタ、方向、表示/非表示を指定します。
+![赤から青へ変化する 3 つの矩形（それぞれ暗い紫、緑、マゼンタ）。](color-spaces.gif)
 
-この例は右方向サブタイプで形状を表示する 2 秒のワイプを構成します。フィルタ設定は効果内のビヘイビアに属するため、プリセットの元の操作を削除した後に設定します。
+### **フィルター**
+
+[create_filter_effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorfactory/create_filter_effect/) を使用してワイプを選択します。[type](https://reference.aspose.com/slides/python-net/aspose.slides.animation/filtereffect/type/)、[subtype](https://reference.aspose.com/slides/python-net/aspose.slides.animation/filtereffect/subtype/)、[reveal](https://reference.aspose.com/slides/python-net/aspose.slides.animation/filtereffect/reveal/) がフィルター、方向、表示/非表示を指定します。
+
+この例では右方向サブタイプを使用した 2 秒のワイプでシェイプを表示します。フィルター設定はエフェクト内のビヘイビアに属するため、プリセットの元の操作を削除した後に構成します。
 
 ```python
 import aspose.slides as slides
@@ -156,9 +171,9 @@ with slides.Presentation() as presentation:
 
 ### **プロパティ**
 
-[create_property_effect](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/behaviorfactory/create_property_effect/) を使用して不透明度をアニメーションします。[from_address](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/propertyeffect/from_address/)、[to](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/propertyeffect/to/)、[by](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/propertyeffect/by/) は文字列で、[value_type](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/propertyeffect/value_type/) と[calc_mode](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/propertyeffect/calc_mode/) によって解釈されます。3 つすべてを無差別に設定するのではなく、終点または相対オフセットを選択してください。
+[create_property_effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorfactory/create_property_effect/) を使用して不透明度をアニメーションさせます。[from_](https://reference.aspose.com/slides/python-net/aspose.slides.animation/propertyeffect/from_/)、[to](https://reference.aspose.com/slides/python-net/aspose.slides.animation/propertyeffect/to/)、[by](https://reference.aspose.com/slides/python-net/aspose.slides.animation/propertyeffect/by/) は文字列で、[value_type](https://reference.aspose.com/slides/python-net/aspose.slides.animation/propertyeffect/value_type/) と [calc_mode](https://reference.aspose.com/slides/python-net/aspose.slides.animation/propertyeffect/calc_mode/) によって解釈されます。3 つすべてを同時に設定するのではなく、終点または相対オフセットを選択してください。
 
-ここでは属性として不透明度を選び、文字列 `"25%"` から `"100%"` への変化を表します。線形補間により値が徐々に変化します。別の属性に適用する場合は、その属性に適した value_type と終点値を選択してください。
+ここでは属性として不透明度を選び、数値文字列で 25% 不透明度から完全不透明度への変化を表します。線形補間により値間が徐々に変化します。別属性に適用する場合は、その属性に合わせた値タイプと終点を選択してください。
 
 ```python
 import aspose.slides as slides
@@ -176,7 +191,7 @@ with slides.Presentation() as presentation:
     property_behavior.properties.add(slides.animation.BehaviorProperty.style_opacity.value)
     property_behavior.value_type = slides.animation.PropertyValueType.NUMBER
     property_behavior.calc_mode = slides.animation.PropertyCalcModeType.LINEAR
-    property_behavior.from_address = "0.25"
+    property_behavior.from_ = "0.25"
     property_behavior.to = "1"
     property_behavior.timing.duration = 2
 
@@ -185,11 +200,11 @@ with slides.Presentation() as presentation:
     presentation.save("property.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-### **設定**
+### **セット**
 
-[to](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/seteffect/to/) を使用して可視性を割り当てる [create_set_effect](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/behaviorfactory/create_set_effect/) を作成します。セットビヘイビアは終点間を補間しません。
+[create_set_effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorfactory/create_set_effect/) を使用して [to](https://reference.aspose.com/slides/python-net/aspose.slides.animation/seteffect/to/) により可視性を割り当てます。セットビヘイビアは終点間を補間しません。
 
-この例は可視性属性を選択し、ビヘイビア実行時に文字列 `visible` を割り当てます。最小限のプレゼンテーションでは矩形は既に表示されているため、単独では目立った変化はありません。形状の表示/非表示を制御する他の効果と組み合わせる際に有用です。
+例では可視性属性を選択し、ビヘイビア実行時に文字列 `visible` を割り当てます。最小プレゼンテーションでは矩形はすでに表示されているため、単独では明確な視覚変化は生じません。この操作は、シェイプの表示/非表示を制御する他の効果と組み合わせる際に有用です。
 
 ```python
 import aspose.slides as slides
@@ -214,9 +229,9 @@ with slides.Presentation() as presentation:
 
 ### **コマンド**
 
-[create_command_effect](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/behaviorfactory/create_command_effect/) を使用し、[type](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/commandeffect/type/)、[command_string](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/commandeffect/command_string/)、[shape_target](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/commandeffect/shape_target/) を構成します。作業ディレクトリに `sample.wav` という名前の WAV 録音を置いてください。この例は [add_audio_frame_embedded](https://reference.aspose.com/slides/ja/python-net/aspose.slides/shapecollection/add_audio_frame_embedded/) で埋め込み、再生コマンドをオーディオ フレームに付加します。
+[create_command_effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorfactory/create_command_effect/) を使用し、[type](https://reference.aspose.com/slides/python-net/aspose.slides.animation/commandeffect/type/)、[command_string](https://reference.aspose.com/slides/python-net/aspose.slides.animation/commandeffect/command_string/)、[shape_target](https://reference.aspose.com/slides/python-net/aspose.slides.animation/commandeffect/shape_target/) を構成します。作業ディレクトリに `sample.wav` という名前の WAV 録音を配置してください。この例では [add_audio_frame_embedded](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_audio_frame_embedded/) で埋め込み、再生コマンドをオーディオフレームに付与します。
 
-オーディオ フレームは効果のターゲットでもありコマンドのターゲットでもあります。これにより再生要求が埋め込み録音に結び付けられ、コマンド文字列だけではどのメディアオブジェクトを制御するか特定できません。効果はスライドショー中のクリックで開始するように構成されています。
+オーディオフレームはエフェクトの対象でもあり、コマンドの対象でもあります。これにより再生要求が埋め込み録音に結び付けられ、コマンド文字列だけではどのメディアオブジェクトを制御するかが特定できません。エフェクトはスライドショー中のクリックで開始するように構成します。
 
 ```python
 import aspose.slides as slides
@@ -241,13 +256,13 @@ with slides.Presentation() as presentation:
     presentation.save("command.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-保存すると `command.pptx` にコマンドが格納されますが、録音は再生されません。再生にはコマンドとメディア対象をサポートするスライドショー プレーヤーが必要です。
+保存すると `command.pptx` にコマンドが保存されますが、録音は再生されません。再生にはコマンドとメディア対象をサポートするスライドショー プレーヤーが必要です。
 
 ## **ビヘイビア コレクションの管理**
 
-[BehaviorCollection](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/behaviorcollection/) は [add](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/behaviorcollection/add/)、[insert](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/behaviorcollection/insert/)、[remove](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/behaviorcollection/remove/)、[remove_at](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/behaviorcollection/remove_at/) をサポートします。この例は `rotation.pptx` を開き、拡大縮小を追加し、回転の前に移動し、回転を削除します。同じオブジェクトを削除して再挿入するとコピーせずに位置が変更されます。
+[BehaviorCollection](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorcollection/) は [add](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorcollection/add/)、[insert](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorcollection/insert/)、[remove](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorcollection/remove/)、[remove_at](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorcollection/remove_at/) をサポートします。この例では `rotation.pptx` を開き、拡大縮小を追加し、回転の前に移動し、回転を削除します。同じオブジェクトを削除して再挿入するとコピーは作成されず位置だけが変更されます。
 
-編集の順序はコレクションを「回転→拡大縮小」から「拡大縮小→回転」へ、さらに「拡大縮小のみ」へと変化させます。インデックスは現在のコレクションを基準にするため、再配置後の回転の新しいインデックスを使用して削除します。最終的な列挙で保存されるビヘイビアが確認できます。
+編集の順序はコレクションを回転‑拡大縮小から拡大縮小‑回転、そして拡大縮小のみに変化させます。インデックスは現在のコレクションを指すため、削除は再配置後の回転の新インデックスを使用します。最終列挙で保存されるビヘイビアが確認できます。
 
 ```python
 import aspose.pydrawing as draw
@@ -273,17 +288,17 @@ with slides.Presentation("rotation.pptx") as presentation:
     presentation.save("collection-edited.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-出力は `ScaleEffect` のみで、拡大縮小だけが残ります。コレクションの順序自体はビヘイビアを連続して実行させるスケジュールにはなりません。すべての操作を置き換える場合にのみコレクションをクリアしてください。
+出力は `ScaleEffect` だけで、拡大縮小のみが残ります。コレクションの順序自体はビヘイビアを順番に再生させるスケジュールにはなりません。すべての操作を置き換えるときだけコレクションをクリアしてください。
 
-## **ビヘイビア タイミングの構成**
+## **ビヘイビア タイミングの設定**
 
-[Behavior.timing](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/behavior/timing/) は [Timing](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/timing/) を公開し、[Effect.timing](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/effect/timing/) とは独立しています。Effect のタイミングは外側の効果全体をスケジュールし、ビヘイビアのタイミングはその内部の操作を記述します。
+[Behavior.timing](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behavior/timing/) は [Effect.timing](https://reference.aspose.com/slides/python-net/aspose.slides.animation/effect/timing/) とは独立して [Timing](https://reference.aspose.com/slides/python-net/aspose.slides.animation/timing/) を公開します。エフェクトのタイミングはエフェクト全体のスケジュールを決め、ビヘイビアのタイミングはその内部の操作を記述します。
 
 ### **期間、遅延、繰り返し、加速の設定**
 
-`rotation.pptx` を開き、秒単位で [duration](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/timing/duration/) と [trigger_delay_time](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/timing/trigger_delay_time/) を設定し、[repeat_count](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/timing/repeat_count/) を構成します。[accelerate](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/timing/accelerate/) と [decelerate](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/timing/decelerate/) は期間の割合で、合計が 1 を超えないようにします。
+`rotation.pptx` を開き、[duration](https://reference.aspose.com/slides/python-net/aspose.slides.animation/timing/duration/) と [trigger_delay_time](https://reference.aspose.com/slides/python-net/aspose.slides.animation/timing/trigger_delay_time/) を秒単位で設定し、[repeat_count](https://reference.aspose.com/slides/python-net/aspose.slides.animation/timing/repeat_count/) を構成します。[accelerate](https://reference.aspose.com/slides/python-net/aspose.slides.animation/timing/accelerate/) と [decelerate](https://reference.aspose.com/slides/python-net/aspose.slides.animation/timing/decelerate/) は期間の分数で、合計は最大 1 にしてください。
 
-入力ファイルは回転例で作成したものです。最初のビヘイビアが回転であることが分かっています。この例はそのビヘイビアのタイミングだけを変更し、90 度の角度はそのまま保持します。角度とタイミングを分離しておくと、アニメーションの再構築なしに速度調整が容易になります。
+入力ファイルは回転例で作成したものです。最初のビヘイビアが回転であることが分かっています。この例ではそのビヘイビアのタイミングだけを変更し、90 度の角度はそのままです。角度とタイミングを分離しておくと、アニメーションの再構築なしに速度調整が容易になります。
 
 ```python
 import aspose.slides as slides
@@ -303,31 +318,31 @@ with slides.Presentation("rotation.pptx") as presentation:
 
 ビヘイビアは 2 秒の期間、0.5 秒の遅延、繰り返し回数 3 を使用します。期間の最初と最後の 20% が加速と減速に使われます。
 
-他の繰り返しポリシーには [repeat_duration](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/timing/repeat_duration/)、[repeat_until_end_slide](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/timing/repeat_until_end_slide/)、[repeat_until_next_click](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/timing/repeat_until_next_click/) があります。すべて同時に有効にするのではなく、目的に応じて 1 つを選択してください。[auto_reverse](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/timing/auto_reverse/) は前進後に逆再生します。加速・減速は連続的な変化に適用され、離散的な代入やコマンドには適用されません。
+他の繰り返しポリシーには [repeat_duration](https://reference.aspose.com/slides/python-net/aspose.slides.animation/timing/repeat_duration/)、[repeat_until_end_slide](https://reference.aspose.com/slides/python-net/aspose.slides.animation/timing/repeat_until_end_slide/)、[repeat_until_next_click](https://reference.aspose.com/slides/python-net/aspose.slides.animation/timing/repeat_until_next_click/) があり、すべてを同時に有効にせず 1 つを選択してください。[auto_reverse](https://reference.aspose.com/slides/python-net/aspose.slides.animation/timing/auto_reverse/) は前方再生の後に逆再生します。加速と減速は連続的な変化に適用され、離散的な割り当てやコマンドには適用されません。
 
-## **モーション パスの構築**
+## **モーション パスの作成**
 
-[create_motion_effect](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/behaviorfactory/create_motion_effect/) を使用してモーションを作成します。[from_address](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/motioneffect/from_address/)、[to](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/motioneffect/to/)、[by](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/motioneffect/by/) はパーセンテージベースの座標またはオフセットを表します。編集可能なルートが必要な場合は [MotionPath](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/motionpath/) を作成し、[MotionEffect.path](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/motioneffect/path/) に割り当てます。[MotionPath](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/motionpath/) はパスコマンドを保持します。
+[create_motion_effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorfactory/create_motion_effect/) を使用してモーションを作成します。[from_](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioneffect/from_/)、[to](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioneffect/to/)、[by](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioneffect/by/) はパーセンテージベースの座標またはオフセットを記述します。編集可能な経路が必要な場合は [MotionPath](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motionpath/) を作成し、[MotionEffect.path](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioneffect/path/) に割り当てます。[MotionPath](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motionpath/) はパスコマンドを格納します。
 
-[MotionCommandPathType](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/motioncommandpathtype/) は操作を選択します。
+[MotionCommandPathType](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioncommandpathtype/) が操作を選択します:
 
 | コマンド | ポイント数 | 意味 |
 | --- | --- | --- |
 | MOVE_TO | 1 | 開始位置を設定します。 |
 | LINE_TO | 1 | 直線セグメントを終点まで移動します。 |
-| CURVE_TO | 3 | 2 つの制御点と終点で定義された三次ベジェ曲線に沿って移動します。 |
+| CURVE_TO | 3 | 2 つの制御点と終点で定義された三次ベジェ曲線に従います。 |
 | CLOSE_LOOP | なし | 開始位置に戻ります。 |
 | END | なし | パスを終了します。 |
 
-[MotionPathPointsType](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/motionpathpointstype/) は点の編集特性（コーナー点やスムーズ点など）を表し、コマンドタイプの代替ではありません。曲線例では曲線点タイプ、直線セグメント例ではコーナー点タイプを使用してください。
+[MotionPathPointsType](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motionpathpointstype/) はコーナー点やスムーズ点などの点編集特性を記述しますが、コマンドタイプの代替にはなりません。下の曲線例では曲線点タイプを、直線セグメントではコーナー点タイプを使用してください。
 
-パス座標はスライド寸法に正規化されます。X の 0.25 はスライド幅の 1/4 を意味し、ポイント 0.25 ではありません。Y は下方向が正です。Absolute コマンドはパス座標系で位置を指定し、Relative コマンドは現在位置からのオフセットを指定します。これは[path origin](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/motioneffect/origin/) と[path_edit_mode](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/motioneffect/path_edit_mode/) とは別の概念です。
+パス座標はスライド寸法に正規化されます。X の 0.25 はスライド幅の 1/4 を表し、0.25 ポイントではありません。Y は下方向が正です。絶対コマンドはパス座標系で位置を指定し、相対コマンドは現在位置からのオフセットを指定します。これは [origin](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioneffect/origin/)（パスの基準フレーム）や [path_edit_mode](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioneffect/path_edit_mode/)（シェイプ移動時のパス挙動）とは別です。
 
 ### **直線パスの作成**
 
-開始点、1 本の直線セグメント、終了コマンドを持つモーション ビヘイビアを作成します。[MotionPath.add](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/motionpath/add/) はコマンドタイプ、ポイント配列、点タイプ、相対座標フラグを受け取ります。
+[MotionPath.add](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motionpath/add/) はコマンドタイプ、ポイント、点タイプ、相対座標フラグを受け取ります。
 
-開始コマンドで (0, 0) を設定し、直線は (0.25, 0) に終わります。これによりスライド幅の 1/4 の水平変位が得られます。終了コマンドには座標点がありません。パスを割り当てた後、モーション ビヘイビアを効果に追加すると矩形にこのルートが接続されます。
+開始コマンドで (0, 0) を設定し、線分は (0.25, 0) で終了します。これによりスライド幅の 1/4 の水平変位が得られます。終了コマンドには座標点がありません。パスを割り当てた後、モーションビヘイビアをエフェクトに追加すると、そのルートが矩形に接続されます。
 
 ```python
 import aspose.pydrawing as draw
@@ -357,13 +372,13 @@ with slides.Presentation() as presentation:
     presentation.save("motion.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-`motion.pptx` には 3 つのパスコマンドを持つ 1 つのモーション ビヘイビアが含まれます。以下のファイル編集例はこの構造を前提にしています。
+`motion.pptx` には 3 つのパスコマンドを持つ 1 つのモーションビヘイビアが含まれます。以下のファイル編集例はこの既知の構造を使用します。
 
 ### **絶対座標と相対座標の比較**
 
-この 2 つのパスオブジェクトは同じルートを表します。Absolute コマンドは (0.3, 0.1) に終わり、Relative コマンドは現在位置 (0.2, 0) に (0.1, 0.1) を加えて終点を決定します。
+これら 2 つのパスオブジェクトは同じルートを表します。絶対コマンドは (0.3, 0.1) に終了し、相対コマンドは現在位置に (0.1, 0.1) を加えて (0.2, 0) から (0.3, 0.1) に到達します。
 
-両方のパスは同じ開始位置です。Relative ラインの場合はオフセットを現在位置に加えて終点を得ます。Absolute ラインの場合は終点を直接読み取ります。フラグだけを切り替えて座標を変換しないと、異なるルートになります。
+両方のパスは同じ位置から開始します。相対線の場合は現在位置に X と Y のオフセットを加えて終点を求め、絶対線の場合は終点を直接読み取ります。フラグだけを切り替えて座標変換しないと、別のルートになります。
 
 ```python
 import aspose.pydrawing as draw
@@ -378,13 +393,19 @@ relative_path.add(slides.animation.MotionCommandPathType.MOVE_TO, [draw.PointF(0
 relative_path.add(slides.animation.MotionCommandPathType.LINE_TO, [draw.PointF(0.1, 0.1)], slides.animation.MotionPathPointsType.CORNER, True)
 ```
 
-いずれかのパスをモーション ビヘイビアに割り当ててプレゼンテーションで使用してください。最終の Boolean 引数はそのコマンドが相対座標かどうかを指定します。
+任意のパスをモーションビヘイビアに割り当ててプレゼンテーションで使用できます。最後の Boolean 引数はそのコマンドに対して相対座標を使用するかどうかを選択します。
+
+<!-- visual-explanation:custom-animation:start -->
+[![等価なルートは .2,0 から開始し .3,.1 で終了します。絶対エンドポイントまたは相対オフセット .1,.1 のいずれかを使用します。](visual-custom-animation-2b5c03cbaedf.svg)](visual-custom-animation-2b5c03cbaedf.svg)
+
+*Both path commands end at (0.3, 0.1). The absolute command specifies that endpoint; the relative command adds (0.1, 0.1) to the current position (0.2, 0). The diagrams show path-coordinate arithmetic, not measured slide pixels.*
+<!-- visual-explanation:custom-animation:end -->
 
 ### **直線を曲線に置き換える**
 
-`motion.pptx` を開き、直線コマンドを三次ベジェ曲線に置き換えます。最初に 2 つの制御点を、続いて終点を指定します。
+`motion.pptx` を開き、直線コマンドを三次曲線に置き換えます。最初に 2 つの制御点を、次に終点を指定してください。
 
-開始位置は前のコマンドで供給されます。最初の 2 点が曲線の形状を決め、3 番目が目的地です。コマンドタイプ、点編集タイプ、点配列を同時に更新すると新しいジオメトリに整合したセグメントになります。
+開始位置は前のコマンドで供給されます。最初の 2 点が曲線の形状を決め、3 番目が目的地です。コマンドタイプ、点編集タイプ、点配列を同時に更新すると、新しいジオメトリに合わせてセグメントが一貫します。
 
 ```python
 import aspose.pydrawing as draw
@@ -402,17 +423,17 @@ with slides.Presentation("motion.pptx") as presentation:
     presentation.save("curve.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-`curve.pptx` のパスは依然として 3 つのコマンドを持ち、真ん中のコマンドが曲線となります。
+`curve.pptx` のパスは依然として 3 つのコマンドを持ちますが、中央コマンドが曲線を定義するようになりました。
 
 ## **保存されたパスの検査と編集**
 
-各 [MotionCmdPath](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/motioncmdpath/) は [points](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/motioncmdpath/points/)、[command_type](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/motioncmdpath/command_type/)、[points_type](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/motioncmdpath/points_type/)、[is_relative](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/motioncmdpath/is_relative/) を公開します。以下の例は `motion.pptx` の既知の 3 コマンドパスを使用します。任意の入力については、編集前に対象効果を特定し、コマンドタイプとポイント数をインデックスで確認してください。
+各 [MotionCmdPath](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioncmdpath/) は [points](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioncmdpath/points/)、[command_type](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioncmdpath/command_type/)、[points_type](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioncmdpath/points_type/)、[is_relative](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioncmdpath/is_relative/) を公開します。以下の例は `motion.pptx` の既知の 3 コマンドパスを使用します。任意の入力では、編集前に対象エフェクトを特定し、コマンドタイプとポイント数を確認してください。
 
 ### **コマンドと座標の読み取り**
 
-パスを変更せずに読み取ります。End および CloseLoop コマンドはポイントを必要としないため、`None` のポイント配列を想定してください。
+パスを変更せずに読み取ります。終了コマンドとクローズループコマンドはポイントを必要としないため、`None` のポイント配列を想定してください。
 
-出力は各コマンドと相対座標フラグをペアで列挙し、続いてポイントを表示します。これによりパスを変更する前に終点とオフセットを区別できます。曲線は 3 点を、直線は 1 点をリストします。
+出力は各コマンドとその相対座標フラグをペアで示し、続いてポイントを列挙します。これにより、パスを編集する前にエンドポイントとオフセットを区別できます。曲線は 3 点を、直線は 1 点を一覧表示します。
 
 ```python
 import aspose.slides as slides
@@ -428,13 +449,13 @@ with slides.Presentation("motion.pptx") as presentation:
                 print(f"X={point.x}, Y={point.y}")
 ```
 
-一覧には開始点、(0.25, 0) に終わる絶対直線、End コマンドが含まれます。
+一覧には開始点、(0.25, 0) に終わる絶対線、そして終了コマンドが含まれます。
 
-### **終点の変更**
+### **エンドポイントの変更**
 
-`motion.pptx` を開き、直線のポイント配列を置き換えて終点を移動します。
+`motion.pptx` を開き、線分のポイント配列を置き換えてエンドポイントを移動します。
 
-入力ファイルではインデックス 0 が開始コマンド、インデックス 1 が直線です。直線の単一ポイントを置き換えることで、コマンドタイプ、タイミング、コレクション内の位置は変更せずに目的地だけを変更できます。コマンドが絶対座標を使用しているため、新しいペアはオフセットではなく位置を示します。
+入力ファイルではインデックス 0 が開始コマンド、インデックス 1 が線分です。線分の単一ポイントを置き換えると、コマンドタイプ、タイミング、コレクション内の位置は変わらず、目的地だけが変更されます。絶対座標を使用しているため、新しいペアは位置を指定します。
 
 ```python
 import aspose.pydrawing as draw
@@ -449,13 +470,13 @@ with slides.Presentation("motion.pptx") as presentation:
     presentation.save("motion-endpoint.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-`motion-endpoint.pptx` の直線は (0.4, 0.1) に終わり、元のファイルは変更されません。
+`motion-endpoint.pptx` の線分は (0.4, 0.1) で終了し、元のファイルは変更されていません。
 
 ### **セグメントの置き換え**
 
-[insert](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/motionpath/insert/) と [remove_at](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/motionpath/remove_at/) を使って `motion.pptx` の直線を置き換えます。挿入により古い直線はインデックス 2 にシフトします。
+[insert](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motionpath/insert/) と [remove_at](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motionpath/remove_at/) を使用して `motion.pptx` の線分を置き換えます。挿入により古い線分はインデックス 2 にシフトします。
 
-これは既存座標を編集するのではなく、コマンドオブジェクト自体を置き換える例です。挿入後、コレクションは一時的に開始コマンド、新しい直線、古い直線、End コマンドを保持します。インデックス 2 を削除すると古い直線が除去され、新しいルートが残ります。
+このデモは既存座標を編集するのではなく、コマンドオブジェクト自体を置き換える方法を示します。挿入後、コレクションは一時的に開始コマンド、新しい線分、古い線分、終了コマンドの順になります。インデックス 2 を削除すると古い線分が除去され、新しいルートが残ります。
 
 ```python
 import aspose.pydrawing as draw
@@ -472,13 +493,13 @@ with slides.Presentation("motion.pptx") as presentation:
     presentation.save("motion-edited.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-保存されたパスは依然として 3 コマンドで、新しい直線は (0.2, 0.1) に終わり、最後が End コマンドです。
+保存されたパスは依然として 3 つのコマンドを持ち、新しい線分は (0.2, 0.1) で終了し、最後に終了コマンドが続きます。
 
 ## **既存ビヘイビアの変更と検証**
 
-ビヘイビアのインデックスが不明な場合はタイプで選択します。この例は `rotation.pptx` を開き、[RotationEffect](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/rotationeffect/) を見つけて角度を変更し、再オープン後に保存値を確認します。
+ビヘイビアのインデックスが不明な場合はタイプで選択します。この例では `rotation.pptx` を開き、[RotationEffect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/rotationeffect/) を見つけて角度を変更し、再オープン後に保存された値を確認します。
 
-タイプチェックにより、回転でないビヘイビアはループでスキップされます。2 回目のロードは保存されたファイルを別のプレゼンテーション オブジェクトに読み込み、比較はメモリ上の値ではなく永続化されたデータを確認します。この例は既知の効果がメインシーケンスの最初にあることを前提としていますが、タイプでビヘイビアを選択しても任意のプレゼンテーションで正しい効果が見つかるとは限りません。
+タイプチェックにより、回転でないビヘイビアはループでスキップされます。2 回目のロードは別のプレゼンテーション オブジェクトに保存ファイルを読み込むため、比較はメモリ上の値ではなく永続化されたデータを対象にします。この例はメインシーケンスの最初のエフェクトが既知であることを前提としています。任意のプレゼンテーションで正しくビヘイビアを特定するには、タイプ選択パターンを他のビヘイビアにも適用してください。
 
 ```python
 import aspose.slides as slides
@@ -500,37 +521,41 @@ with slides.Presentation("rotation-edited.pptx") as reopened:
             print(f"Rotation preserved: {abs(behavior.by - 180) < 0.001}")
 ```
 
-出力は `Rotation preserved: True` です。他のビヘイビアにも同様のタイプチェック パターンを適用してください。完全な保存チェックでは、対象形状、効果、ビヘイビアのタイプと順序、タイミング、パスコマンドを比較し、浮動小数点値には数値許容誤差を使用します。アニメーション構成が不明なプレゼンテーションについては、[Read Shape Animations](/slides/ja/python-net/shape-animation/#read-shape-animations) を参照し、メインおよびインタラクティブ シーケンスをたどってください。
+出力は `Rotation preserved: True` です。同様のタイプチェック パターンを他のビヘイビアにも適用してください。完全な保存確認には、対象シェイプ、エフェクト、ビヘイビアのタイプと順序、タイミング、パスコマンドを比較し、浮動小数点値には数値許容誤差を使用します。アニメーション配置が不明なプレゼンテーションについては、[シェイプ アニメーション](/slides/ja/python-net/shape-animation/#read-shape-animations) のガイドでメインとインタラクティブシーケンスの走査方法をご参照ください。
 
 ## **ビヘイビアの順序、プリセット、再生**
 
-[BehaviorCollection](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/behaviorcollection/) の順序は効果の操作が保存される順序であり、各ビヘイビアが自動的に前のビヘイビアの完了を待つプレイリストではありません。タイミングと外側の効果がスケジューリングを決定します。ビヘイビアは重なることができ、同一プロパティへの操作は [additive](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/behavior/additive/) や [accumulate](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/behavior/accumulate/) を通じて相互作用します。単にコレクション順序を変えるだけで「移動→回転」をスケジュールしようとしないでください。明示的なタイミングまたは別々の効果を使用してください（[Shape Animation](/slides/ja/python-net/shape-animation/) 参照）。
+[BehaviorCollection](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorcollection/) の順序はエフェクトの操作の保存順序です。これは前のビヘイビアを自動的に待機させるプレイリストではありません。スケジューリングはタイミングとエフェクト全体が決定します。ビヘイビアは重複可能で、同一プロパティへの操作は [additive](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behavior/additive/) と [accumulate](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behavior/accumulate/) によって相互作用することがあります。単にコレクションの並び替えだけで「移動 → 回転」を実現しようとしないでください。明示的なタイミング設定または別々のエフェクトを使用してください（[シェイプ アニメーション](/slides/ja/python-net/shape-animation/) を参照）。
 
-効果の [type](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/effect/type/) と [subtype](https://reference.aspose.com/slides/ja/python-net/aspose.slides.animation/effect/subtype/) はプリセットを記述しますが、編集済みビヘイビア ツリーの完全な説明ではありません。ビヘイビアをカスタマイズする前にプリセットとサブタイプを選択してください。プリセットを変更するとコレクションが再構築され、カスタム操作が失われる可能性があります。たとえば、カスタマイズされた Spin 効果を Fade に変更すると、回転ビヘイビアが set や filter ビヘイビアに置き換えられます。プリセットやサブタイプを変更した後はコレクションを再度確認してください。プリセットのビヘイビアをクリアすると、プリセットが必要とする可視化や初期化操作も削除されることがあります。例では可視形状を使用し、ビヘイビアを置き換えているため、すべてのプリセット実装を再構築してはいません。
+エフェクトの [type](https://reference.aspose.com/slides/python-net/aspose.slides.animation/effect/type/) と [subtype](https://reference.aspose.com/slides/python-net/aspose.slides.animation/effect/subtype/) はプリセットを示しますが、編集されたビヘイビア ツリーの完全な記述ではありません。ビヘイビアをカスタマイズする前にプリセットとサブタイプを選択してください。プリセットを変更するとコレクションが再構築されカスタム操作が失われることがあります。たとえば、カスタム Spin エフェクトを Fade に変更すると、回転ビヘイビアがセットやフィルタのビヘイビアに置き換えられます。プリセットやサブタイプを変更した後はコレクションを再度検査してください。プリセットの可視化や初期化操作を削除すると、プリセットが必要とする動作が失われることがあります。例では可視シェイプを使用しビヘイビアを置き換えているため、プリセット全体の実装を再構築してはいません。
 
 ## **フォーマット互換性**
 
-保存されたビヘイビア ツリーがすべてのビューアやエクスポート レンダラで同一の再生を保証するわけではありません。保存データとレンダリング結果を別々に確認してください。
+保持されたビヘイビア ツリーはすべてのビューアやエクスポート レンダラで同一の再生を保証しません。保存データとレンダリング結果は別々に確認してください。
 
-| 形式または出力 | 確認項目 |
+| フォーマットまたは出力 | 確認項目 |
 | --- | --- |
-| PPTX | 例の主要フォーマットとして使用します。再オープンして編集可能なビヘイビア ツリーを確認し、対象 PowerPoint バージョンでの再生をチェックします。 |
-| PPT | レガシーのバイナリ形式で、PPTX と異なる動作になる可能性があります。別途保存・再オープンと再生をテストし、PPTX の成功だけで全組み合わせがサポートされていると判断しないでください。 |
-| PDF、PNG、JPEG、その他の静的スライド画像 | 静的なスライド表現であり、再生可能なビヘイビア タイムラインや最終フレームの保証はありません。 |
-| [HTML5](/slides/ja/python-net/export-to-html5/) | エクスポートオプションでシェイプ アニメーションを有効にすると、サポートされたアニメーションがブラウザで再生できます。カスタム組み合わせは実際にテストしてください。 |
-| [Animated GIF](/slides/ja/python-net/convert-powerpoint-to-animated-gif/) | レンダリングされたフレームを格納し、編集可能なビヘイビアやクリック トリガーは含みません。実際のモーションを確認してください。 |
-| [Video](/slides/ja/python-net/convert-powerpoint-to-video/) | アニメーションフレームをレンダリングして動画としてエンコードします。サポートはレンダラの [supported animations and effects](/slides/ja/python-net/convert-powerpoint-to-video/#supported-animations-and-effects) に限定され、コマンドやインタラクティブ イベントは編集可能なタイムラインになりません。 |
+| PPTX | これらの例の主要フォーマットとして使用します。再オープンして編集可能なビヘイビア ツリーを確認し、対象の PowerPoint バージョンで再生をチェックします。 |
+| PPT | レガシー バイナリ形式は PPTX と異なる場合があります。別途保存‑再オープンサイクルと再生をテストし、PPTX の成功出力だけで全組み合わせのサポートを推測しないでください。 |
+| PDF、PNG、JPEG、その他の静的スライド画像 | 静的なスライド表現であり、再生可能なビヘイビア タイムラインや最終アニメーション フレームの保証はありません。 |
+| [HTML5](/slides/ja/python-net/export-to-html5/) | エクスポートオプションでシェイプ アニメーションを有効にすると、サポートされたアニメーションを再生できます。ブラウザでカスタム組み合わせをテストしてください。 |
+| [アニメーション GIF](/slides/ja/python-net/convert-powerpoint-to-animated-gif/) | レンダリングされたフレームを格納し、編集可能なビヘイビアやクリックでのインタラクションは含みません。実際のレンダリングされた動きを確認してください。 |
+| [ビデオ](/slides/ja/python-net/convert-powerpoint-to-video/) | アニメーション フレームをレンダリングし、ビデオとしてエンコードします。サポートはレンダラの [supported animations and effects](/slides/ja/python-net/convert-powerpoint-to-video/#supported-animations-and-effects) に限定され、コマンドやインタラクティブ イベントは編集可能なタイムラインにはなりません。 |
 
-## **FAQ**
+## **よくある質問**
 
-**なぜ効果にビヘイビアが何も追加していないのに存在するのですか？**  
-プリセット効果を作成すると、その基礎となる操作が生成されることがあります。ビヘイビアを拡張するか置き換えるか決める前に確認してください。
+**なぜエフェクトにビヘイビアが追加される前に含まれているのですか？**
 
-**ビヘイビアを先頭に移動すれば最初に再生されますか？**  
-必ずしもそうとは限りません。コレクション順序はタイミングの代替ではありません。遅延、期間、同一プロパティへの相互作用を確認してください。
+事前定義されたエフェクトを作成すると、その基盤となる操作が自動的に生成されることがあります。ビヘイビアを拡張するか置き換えるかを決める前に、まずこれらを検査してください。
 
-**なぜ End コマンドにポイントがないのですか？**  
-パスの終了を示すだけで座標は不要です。ファイルからパスを読み取る際は `None` のポイント配列をチェックしてください。
+**ビヘイビアを先頭に移動すると最初に再生されますか？**
 
-**ラウンドトリップが成功すれば再生も保証されますか？**  
-いいえ。再オープンはプロパティの保持を確認しますが、スライドショー プレーヤーやアニメーション エクスポートでの実際の再生は別途テストが必要です。
+必ずしもそうではありません。コレクション順序はタイミングの代替にはなりません。遅延、期間、同一プロパティへの操作間の相互作用を確認してください。
+
+**なぜ終了コマンドにポイントがないのですか？**
+
+終了コマンドはパスの終端を示すだけで座標は不要です。ファイルからパスを読み取る際は `None` のポイント配列を想定してください。
+
+**成功したラウンドトリップだけで再生を確認できますか？**
+
+いいえ。再オープンはプロパティの保持を確認しますが、スライドショー プレーヤーやアニメーション エクスポートで実際に視覚的に再生されるかは別途テストが必要です。

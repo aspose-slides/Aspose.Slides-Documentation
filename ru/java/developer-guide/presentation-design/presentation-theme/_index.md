@@ -1,45 +1,45 @@
 ---
-title: Управление темами презентаций в Java
+title: Управление темами презентации в Java
 linktitle: Тема презентации
 type: docs
 weight: 10
 url: /ru/java/presentation-theme/
 keywords:
-- Тема PowerPoint
-- Тема презентации
-- Тема слайда
-- Установить тему
-- Изменить тему
-- Управлять темой
-- Внешняя тема
+- тема PowerPoint
+- тема презентации
+- тема слайда
+- установить тему
+- изменить тему
+- управлять темой
+- внешняя тема
 - THMX
-- Цвет темы
-- Дополнительная палитра
-- Шрифт темы
-- Стиль темы
-- Эффект темы
+- цвет темы
+- дополнительная палитра
+- шрифт темы
+- стиль темы
+- эффект темы
 - PowerPoint
 - OpenDocument
-- Презентация
+- презентация
 - Java
 - Aspose.Slides
-description: "Основные темы презентаций в Aspose.Slides для Java для создания, настройки и конвертации файлов PowerPoint с единообразным брендингом."
+description: "Основные темы презентаций в Aspose.Slides для Java для создания, настройки и конвертирования файлов PowerPoint с единым брендингом."
 ---
 ## **Введение**
 
-Тема презентации определяет согласованный набор цветов, шрифтов, стилей фона, заливок, линий и эффектов. Объекты, поддерживающие темы, ссылаются на эти общие определения вместо того, чтобы сохранять каждое визуальное свойство как фиксированное значение, поэтому изменение темы может обновить множество объектов одновременно.
+Тема презентации определяет согласованный набор цветов, шрифтов, стилей фона, заливок, линий и эффектов. Объекты, учитывающие тему, ссылаются на эти общие определения вместо того, чтобы хранить каждое визуальное свойство как фиксированное значение, поэтому изменение темы может обновить множество объектов одновременно.
 
-В Aspose.Slides тема уровня презентации доступна через [Presentation.getMasterTheme](https://reference.aspose.com/slides/java/com.aspose.slides/presentation/). Презентация также может содержать переопределения темы на более низких уровнях. Master может переопределять тему презентации через [MasterThemeManager.getOverrideTheme](https://reference.aspose.com/slides/java/com.aspose.slides/masterthememanager/), тогда как layout или отдельный слайд могут переопределять унаследованную тему через [BaseOverrideThemeManager.getOverrideTheme](https://reference.aspose.com/slides/java/com.aspose.slides/baseoverridethememanager/). На практике эффективная тема для слайда определяется через эту цепочку наследования: тема презентации, переопределение master, переопределение layout и переопределение слайда.
+В Aspose.Slides тема на уровне презентации доступна через [Presentation.getMasterTheme](https://reference.aspose.com/slides/java/com.aspose.slides/presentation/). Презентация также может содержать переопределения темы на более низких уровнях. Главный шаблон может переопределять тему презентации с помощью [MasterThemeManager.getOverrideTheme](https://reference.aspose.com/slides/java/com.aspose.slides/masterthememanager/), а макет или отдельный слайд могут переопределять наследованную тему с помощью [BaseOverrideThemeManager.getOverrideTheme](https://reference.aspose.com/slides/java/com.aspose.slides/baseoverridethememanager/). На практике эффективная тема для слайда определяется через эту цепочку наследования: тема презентации, переопределение мастера, переопределение макета и переопределение слайда.
 
 ![Компоненты темы: цвета, шрифты, стили фона и эффекты](theme-constituents.png)
 
-Ниже показаны наиболее распространённые сценарии работы с темами: просмотр темы, изменение цветов и шрифтов, копирование или применение темы, обновление стилей фона и эффектов, а также чтение эффективных значений после разрешения наследования и переопределений.
+Ниже представлены наиболее распространённые рабочие процессы с темой: проверка темы, изменение цветов и шрифтов, копирование или применение темы, обновление стилей фона и эффектов, а также чтение эффективных значений после разрешения наследования и переопределений.
 
-## **Просмотр темы**
+## **Проверка темы**
 
-Объект [MasterTheme](https://reference.aspose.com/slides/java/com.aspose.slides/mastertheme/) предоставляет доступ к схеме цветов темы, схеме шрифтов и схеме форматов через [MasterTheme.getColorScheme](https://reference.aspose.com/slides/java/com.aspose.slides/mastertheme/), [MasterTheme.getFontScheme](https://reference.aspose.com/slides/java/com.aspose.slides/mastertheme/) и [MasterTheme.getFormatScheme](https://reference.aspose.com/slides/java/com.aspose.slides/mastertheme/). Просмотр этих коллекций перед изменением особенно полезен, когда презентация получена из внешнего источника, потому что количество и содержание записей стилей могут различаться.
+Объект [MasterTheme](https://reference.aspose.com/slides/java/com.aspose.slides/mastertheme/) раскрывает схему цветов, схему шрифтов и схему форматов темы через [MasterTheme.getColorScheme](https://reference.aspose.com/slides/java/com.aspose.slides/mastertheme/), [MasterTheme.getFontScheme](https://reference.aspose.com/slides/java/com.aspose.slides/mastertheme/) и [MasterTheme.getFormatScheme](https://reference.aspose.com/slides/java/com.aspose.slides/mastertheme/). Проверка этих коллекций перед их изменением особенно полезна, когда презентация поступает из внешнего источника, поскольку количество и содержание записей стилей могут различаться.
 
-Следующий пример считывает основные свойства темы и сообщает, сколько стилей фона, заливки, линии и эффектов хранится в теме:
+Следующий пример читает основные свойства темы и сообщает, сколько стилей фона, заливки, линий и эффектов хранится в теме:
 
 ```java
 import com.aspose.slides.*;
@@ -60,13 +60,69 @@ try {
 }
 ```
 
-Если файл использует несколько master‑ов, не следует предполагать, что каждый слайд имеет одну и ту же эффективную тему. Просмотрите master, связанный со слайдом, и используйте рабочий процесс эффективной темы, показанный далее в статье, когда могут присутствовать переопределения layout или слайда.
+Если файл использует несколько мастеров, не следует предполагать, что каждый слайд имеет одну и ту же эффективную тему. Проверьте мастер, связанный со слайдом, и используйте рабочий процесс с эффективной темой, показанный ниже в этой статье, когда могут присутствовать переопределения макета или слайда.
+
+### **Получить эффективные стили заливки и линии для конкретного цвета**
+
+Чтобы сравнить стили темы без их применения к фигурам, вызовите [createThemeEffective](https://reference.aspose.com/slides/java/com.aspose.slides/baseoverridethememanager/#createThemeEffective--) у менеджера темы слайда. Затем используйте полученную тему и её [getFormatScheme](https://reference.aspose.com/slides/java/com.aspose.slides/ithemeeffectivedata/#getFormatScheme--) для вызова [getFillStyles](https://reference.aspose.com/slides/java/com.aspose.slides/iformatschemeeffectivedata/#getFillStyles-java.awt.Color-) и [getLineStyles](https://reference.aspose.com/slides/java/com.aspose.slides/iformatschemeeffectivedata/#getLineStyles-java.awt.Color-).
+
+Оба метода используют `styleColor` для разрешения цветов, зависящих от переданного значения. Тема может применять трансформации для получения более светлых или более тёмных оттенков. Фиксированные цвета могут оставаться неизменными.
+
+Следующий пример сравнивает стили заливки и линии темы по умолчанию новой презентации, используя красный и синий цвета.
+
+```java
+import com.aspose.slides.*;
+import java.awt.Color;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    IThemeEffectiveData theme = slide.getThemeManager().createThemeEffective();
+    IFormatSchemeEffectiveData scheme = theme.getFormatScheme();
+
+    for (Color styleColor : new Color[] { Color.RED, Color.BLUE }) {
+        System.out.println("Style color: " + styleColor);
+
+        for (IFillFormatEffectiveData fill : scheme.getFillStyles(styleColor)) {
+            System.out.println("Fill type: " + fill.getFillType());
+
+            if (fill.getFillType() == FillType.Solid) {
+                System.out.println("  Color: " + fill.getSolidFillColor());
+            } else if (fill.getFillType() == FillType.Gradient) {
+                for (IGradientStopEffectiveData stop : fill.getGradientFormat().getGradientStops()) {
+                    System.out.println("  Gradient stop color: " + stop.getColor());
+                }
+            }
+        }
+
+        for (ILineFormatEffectiveData line : scheme.getLineStyles(styleColor)) {
+            ILineFillFormatEffectiveData fill = line.getFillFormat();
+            System.out.println("Line width: " + line.getWidth() + " pt, fill type: " + fill.getFillType());
+
+            if (fill.getFillType() == FillType.Solid) {
+                System.out.println("  Color: " + fill.getSolidFillColor());
+            } else if (fill.getFillType() == FillType.Gradient) {
+                for (IGradientStopEffectiveData stop : fill.getGradientFormat().getGradientStops()) {
+                    System.out.println("  Gradient stop color: " + stop.getColor());
+                }
+            }
+        }
+    }
+} finally {
+    presentation.dispose();
+}
+```
+
+В теме по умолчанию переключение с красного на синий меняет цвета сплошных заливок, цвета точек градиента и цвета линий. Ширины линий остаются одинаковыми — 0,75, 2 и 3 пункта. Другие темы могут давать другие результаты.
+
+Эти методы проверяют эффективные стили темы без изменения темы и без назначения стилей фигурам. Локальное форматирование может переопределять эти стили. Чтобы проверить окончательный вид фигуры, см. [Shape Effective Properties](/slides/ru/java/shape-effective-properties/).
 
 ## **Изменение цветов темы**
 
-Заливки, линии и текст, зависящие от темы, могут ссылаться на логический цвет из перечисления [SchemeColor](https://reference.aspose.com/slides/java/com.aspose.slides/schemecolor/). Когда вы меняете соответствующую запись в [IColorScheme](https://reference.aspose.com/slides/java/com.aspose.slides/icolorscheme/), все объекты, которые всё ещё ссылаются на этот цвет темы, получают новое значение. Объекты, использующие прямой RGB‑цвет, не изменятся после обновления цвета темы.
+Заливки, линии и текст, учитывающие тему, могут ссылаться на логический цвет из перечисления [SchemeColor](https://reference.aspose.com/slides/java/com.aspose.slides/schemecolor/). При изменении соответствующей записи в [IColorScheme](https://reference.aspose.com/slides/java/com.aspose.slides/icolorscheme/), все объекты, которые всё ещё ссылаются на этот цвет темы, будут разрешены к новому значению. Объекты, использующие прямой RGB‑цвет, не изменятся при обновлении цвета темы.
 
-Следующий сквозной пример создаёт форму, использующую `Accent4`, меняет цвет темы `Accent4` на красный, сохраняет презентацию, открывает её вновь и выводит эффективный цвет заливки:
+Следующий сквозной пример создаёт фигуру, использующую `Accent4`, меняет цвет `Accent4` темы на красный, сохраняет презентацию, открывает её заново и выводит эффективный цвет заливки:
 
 ```java
 import com.aspose.slides.*;
@@ -99,18 +155,18 @@ try {
 }
 ```
 
-Поскольку прямоугольник остаётся связанным с `Accent4`, его видимый цвет становится красным после изменения темы. Если заменить цвет схемы прямым цветом на форме, последующие изменения `Accent4` уже не будут влиять на эту заливку.
+Поскольку прямоугольник остаётся привязанным к `Accent4`, его видимый цвет становится красным после изменения темы. Если заменить цвет схемы на прямой цвет в фигуре, дальнейшие изменения `Accent4` уже не будут влиять на эту заливку.
 
-### **Использование цветов из дополнительной палитры**
+### **Использовать цвета из дополнительной палитры**
 
-PowerPoint получает более светлые и более тёмные варианты из цвета темы, применяя трансформации цвета. Aspose.Slides предоставляет эти трансформации через перечисление [ColorTransformOperation](https://reference.aspose.com/slides/java/com.aspose.slides/colortransformoperation/).
+PowerPoint получает более светлые и более тёмные варианты из цвета темы, применяя трансформации цвета. Aspose.Slides раскрывает эти трансформации через перечисление [ColorTransformOperation](https://reference.aspose.com/slides/java/com.aspose.slides/colortransformoperation/).
 
 ![Основные цвета темы и более светлые и более тёмные цвета, сгенерированные из дополнительной палитры](additional-palette-colors.png)
 
 **1** – Основные цвета темы.  
 **2** – Более светлые и более тёмные варианты, полученные из основных цветов темы.
 
-Следующий пример создаёт шесть прямоугольников на основе `Accent4`, применяет трансформацию яркости к пяти из них и сохраняет результат:
+Следующий пример создаёт шесть прямоугольников на основе `Accent4`, применяет к пяти из них трансформации яркости и сохраняет результат:
 
 ```java
 import com.aspose.slides.*;
@@ -157,33 +213,33 @@ try {
 }
 ```
 
-Эти варианты остаются основанными на цветовом схеме темы. Если `Accent4` изменится позже, преобразованные цвета будут пересчитаны из нового значения `Accent4`.
+Эти варианты остаются основанными на цвете темы. Если `Accent4` изменится позже, преобразованные цвета будут пересчитаны из нового значения `Accent4`.
 
-### **Сопоставление значений `SchemeColor` слотам `IColorScheme`**
+### **Отобразить значения `SchemeColor` в слоты `IColorScheme`**
 
-Перечисление [SchemeColor](https://reference.aspose.com/slides/java/com.aspose.slides/schemecolor/) использует `Text1`, `Background1`, `Text2` и `Background2`, тогда как [IColorScheme](https://reference.aspose.com/slides/java/com.aspose.slides/icolorscheme/) раскрывает те же слоты темы как `Dark1`, `Light1`, `Dark2` и `Light2`. Сопоставление фиксировано:
+Перечисление [SchemeColor](https://reference.aspose.com/slides/java/com.aspose.slides/schemecolor/) использует `Text1`, `Background1`, `Text2` и `Background2`, тогда как [IColorScheme](https://reference.aspose.com/slides/java/com.aspose.slides/icolorscheme/) раскрывает те же слоты темы как `Dark1`, `Light1`, `Dark2` и `Light2`. Соответствие фиксировано:
 
-* `Text1` = `Dark1`
-* `Background1` = `Light1`
-* `Text2` = `Dark2`
+* `Text1` = `Dark1`  
+* `Background1` = `Light1`  
+* `Text2` = `Dark2`  
 * `Background2` = `Light2`
 
-Это альтернативные названия одних и тех же слотов темы; они не являются значениями, которые динамически преобразуются из одной формы в другую.
+Это альтернативные названия одних и тех же слотов темы; они не являются динамически преобразуемыми значениями.
 
 ## **Изменение шрифтов темы**
 
-Схема шрифтов темы содержит основной набор шрифтов для заголовков и вспомогательный набор для основного текста. Методы [IFontScheme.getMajor](https://reference.aspose.com/slides/java/com.aspose.slides/ifontscheme/) и [IFontScheme.getMinor](https://reference.aspose.com/slides/java/com.aspose.slides/ifontscheme/) предоставляют доступ к этим наборам.
+Схема шрифтов темы содержит набор основных шрифтов для заголовков и набор вспомогательных шрифтов для основного текста. Методы [IFontScheme.getMajor](https://reference.aspose.com/slides/java/com.aspose.slides/ifontscheme/) и [IFontScheme.getMinor](https://reference.aspose.com/slides/java/com.aspose.slides/ifontscheme/) раскрывают эти наборы.
 
 Идентификаторы шрифтов темы, совместимые с PowerPoint, могут использоваться в форматировании текста:
 
-* `+mn‑lt` – основной шрифт тела (Minor Latin Font)
-* `+mj‑lt` – шрифт заголовка (Major Latin Font)
-* `+mn‑ea` – основной шрифт восточно‑азиатский (Minor East Asian Font)
-* `+mj‑ea` – шрифт заголовка восточно‑азиатский (Major East Asian Font)
-* `+mn‑cs` – основной шрифт сложного письма (Minor Complex Script Font)
-* `+mj‑cs` – шрифт заголовка сложного письма (Major Complex Script Font)
+* `+mn‑lt` – Основной шрифт латиницы (Minor Latin Font)  
+* `+mj‑lt` – Шрифт заголовка латиницы (Major Latin Font)  
+* `+mn‑ea` – Основной шрифт восточно‑азиатский (Minor East Asian Font)  
+* `+mj‑ea` – Шрифт заголовка восточно‑азиатский (Major East Asian Font)  
+* `+mn‑cs` – Основной шрифт сложных скриптов (Minor Complex Script Font)  
+* `+mj‑cs` – Шрифт заголовка сложных скриптов (Major Complex Script Font)
 
-Следующий пример создаёт один заголовок, использующий основной латинский шрифт темы, и одну строку основного текста, использующую вспомогательный латинский шрифт темы. Затем он меняет шрифты темы и сохраняет результат:
+Следующий пример создаёт один заголовок, использующий основной латинский шрифт темы, и одну строку основного текста, использующую вспомогательный латинский шрифт. Затем меняет шрифты темы и сохраняет результат:
 
 ```java
 import com.aspose.slides.*;
@@ -209,21 +265,21 @@ try {
 }
 ```
 
-Заголовок следует основному шрифту, а основной текст – вспомогательному. Текст, в котором явно указан шрифт вместо идентификатора темы, не переключится автоматически при изменении схемы шрифтов темы.
+Заголовок следует основному шрифту, а основной текст – вспомогательному шрифту. Текст, у которого явно указано имя шрифта вместо идентификатора темы, не переключится автоматически при изменении схемы шрифтов темы.
 
-Основные и вспомогательные коллекции шрифтов могут также содержать сопоставления шрифтов для отдельных систем письма, таких как кириллица, арабский, японский, грузинский и таана. Чтобы просмотреть, добавить, заменить или удалить эти сопоставления, см. [Script‑Specific Theme Fonts](/slides/ru/java/script-specific-font-mappings/).
+Основные и вспомогательные наборы шрифтов могут также содержать сопоставления шрифтов для отдельных систем письма, таких как кириллица, арабский, японский, грузинский и таана. Чтобы проверять, добавлять, заменять или удалять такие сопоставления, см. [Script‑Specific Theme Fonts](/slides/ru/java/script-specific-font-mappings/).
 
 {{% alert color="info" title="Tip" %}}
-Для получения дополнительной информации о шрифтах презентации см. [PowerPoint Fonts](/slides/ru/java/powerpoint-fonts/).
+Для получения дополнительной информации о шрифтах в презентациях см. [PowerPoint Fonts](/slides/ru/java/powerpoint-fonts/).
 {{% /alert %}}
 
-### **Разрешение ссылок на шрифты темы**
+### **Разрешить ссылки на шрифты темы**
 
-При просмотре текста [IFontData.getFontName](https://reference.aspose.com/slides/java/com.aspose.slides/ifontdata/#getFontName--) может вернуть ссылку на тему, например `+mn‑lt`, вместо названия семейства шрифтов. Вызовите [IFontData.getFontName](https://reference.aspose.com/slides/java/com.aspose.slides/ifontdata/#getFontName-com.aspose.slides.IThemeEffectiveData-) с соответствующим [IThemeEffectiveData](https://reference.aspose.com/slides/java/com.aspose.slides/ithemeeffectivedata/), чтобы разрешить эту ссылку. Префиксы `+mj` и `+mn` выбирают основные и вспомогательные наборы шрифтов; суффиксы `-lt`, `-ea` и `-cs` выбирают их латинские, восточно‑азиатские и сложные скрипты соответственно.
+При проверке текста метод [IFontData.getFontName](https://reference.aspose.com/slides/java/com.aspose.slides/ifontdata/#getFontName--) может вернуть ссылку на тему, например `+mn‑lt`, вместо имени семейства шрифта. Вызовите [IFontData.getFontName](https://reference.aspose.com/slides/java/com.aspose.slides/ifontdata/#getFontName-com.aspose.slides.IThemeEffectiveData-) с соответствующим [IThemeEffectiveData](https://reference.aspose.com/slides/java/com.aspose.slides/ithemeeffectivedata/) для разрешения этой ссылки. Префиксы `+mj` и `+mn` выбирают основные и вспомогательные наборы шрифтов; суффиксы `-lt`, `-ea` и `-cs` выбирают их латинские, восточно‑азиатские и сложные скрипты соответственно.
 
-Получите эффективную тему через [IThemeable.createThemeEffective](https://reference.aspose.com/slides/java/com.aspose.slides/ithemeable/#createThemeEffective--) у объекта, к которому применяется тема просматриваемого текста. Для обычного текста на слайде вызовите этот метод у слайда, чтобы контекст включал унаследованную тему слайда и локальные переопределения. При просмотре самого layout или master используйте их собственную эффективную тему. Не предполагайте, что тема первого master‑а применяется ко всем слайдам.
+Получите эффективную тему через [IThemeable.createThemeEffective](https://reference.aspose.com/slides/java/com.aspose.slides/ithemeable/#createThemeEffective--) у объекта, к которому применяется тема текста. Для обычного текста на слайде вызовите этот метод у слайда, чтобы контекст включал наследованную тему слайда и локальные переопределения. При проверке самого макета или мастера используйте их собственную эффективную тему. Не предполагайте, что тема первого мастера применима ко всем слайдам.
 
-Следующий пример создаёт часть текста, явно ссылающуюся на вспомогательный латинский шрифт. Он инициализирует схему шрифтов слайда через [IOverrideTheme.initFontSchemeFromInherited](https://reference.aspose.com/slides/java/com.aspose.slides/ioverridetheme/#initFontSchemeFromInherited--) и задаёт основные и вспомогательные латинские семейства как `Arial` и `Calibri`, делая результат воспроизводимым без входного файла.
+Следующий пример создаёт текстовый фрагмент, явно ссылающийся на вспомогательный латинский шрифт. Он инициализирует схему шрифтов слайда через [IOverrideTheme.initFontSchemeFromInherited](https://reference.aspose.com/slides/java/com.aspose.slides/ioverridetheme/#initFontSchemeFromInherited--) и задаёт основные и вспомогательные латинские семейства как `Arial` и `Calibri`, делая результат воспроизводимым без входного файла.
 
 ```java
 import com.aspose.slides.*;
@@ -254,26 +310,26 @@ try {
 }
 ```
 
-Вывод: `+mn‑lt -> Calibri`, затем `Verdana -> Verdana`. Сохранённая ссылка остаётся неизменной, а явно указанное семейство шрифтов возвращается как есть. Если бы часть использовала `+mj‑lt`, она бы разрешалась в `Arial` в этой теме.
+Вывод: `+mn‑lt -> Calibri`, затем `Verdana -> Verdana`. Сохранённая ссылка остаётся неизменной, а явное имя семейства возвращается как есть. Если бы фрагмент использовал `+mj‑lt`, он бы разрешён в `Arial` в этой теме.
 
-Разрешение ссылки темы определяет семейство шрифтов, указанное в теме. Оно не проверяет доступность шрифта и не определяет фактический файл шрифта, который будет использован после подстановки или fallback‑глифов во время рендеринга. См. [Font Selection Sequence](/slides/ru/java/font-selection-sequence/) и [Font Substitution](/slides/ru/java/font-substitution/) для этих отдельных шагов.
+Разрешение ссылки темы определяет семейство шрифта, заданное темой. Оно не проверяет наличие шрифта и не определяет, какой файл шрифта в конечном итоге будет использован после подстановки или резервирования глифов при рендеринге. Смотрите [Font Selection Sequence](/slides/ru/java/font-selection-sequence/) и [Font Substitution](/slides/ru/java/font-substitution/) для этих отдельных шагов.
 
 ## **Копирование или применение темы**
 
-Ниже представлены рабочие процессы для разных задач, связанных с темами.
+Ниже приведённые рабочие процессы решают различные задачи, связанные с темой.
 
-### **Применить внешнюю тему к слайдам, зависящим от master‑а**
+### **Применить внешнюю тему к слайдам, зависящим от мастера**
 
-Используйте [IMasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/java/com.aspose.slides/imasterslide/) когда у вас есть файл темы PowerPoint (`.thmx`) и нужно изменить стиль всех слайдов, зависящих от конкретного master‑а. Выберите master из коллекции [Presentation.getMasters](https://reference.aspose.com/slides/java/com.aspose.slides/presentation/), реализующей [IMasterSlideCollection](https://reference.aspose.com/slides/java/com.aspose.slides/imasterslidecollection/), и передайте путь к файлу темы методу.
+Используйте [IMasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/java/com.aspose.slides/imasterslide/) когда у вас есть файл темы PowerPoint (`.thmx`) и нужно переоформить каждый слайд, зависящий от конкретного мастера. Выберите мастер из коллекции [Presentation.getMasters](https://reference.aspose.com/slides/java/com.aspose.slides/presentation/), реализующей [IMasterSlideCollection](https://reference.aspose.com/slides/java/com.aspose.slides/imasterslidecollection/), и передайте путь к файлу темы в метод.
 
-Метод выполняет следующие операции:
+Метод выполняет следующие действия:
 
-1. Создаёт новый master‑слайд на основе выбранного master‑а.  
-2. Применяет внешнюю тему к новому master‑у.  
-3. Присваивает новый master всем слайдам, которые ранее зависели от выбранного master‑а.  
-4. Возвращает только что созданный [IMasterSlide](https://reference.aspose.com/slides/java/com.aspose.slides/imasterslide/).
+1. Создаёт новый мастер‑слайд на основе выбранного мастера.  
+1. Применяет внешнюю тему к новому мастеру.  
+1. Присваивает новый мастер всем слайдам, которые ранее зависели от выбранного мастера.  
+1. Возвращает вновь созданный [IMasterSlide](https://reference.aspose.com/slides/java/com.aspose.slides/imasterslide/).
 
-Следующий пример применяет внешнюю тему к слайдам, зависящим от первого master‑а, и сохраняет презентацию:
+Следующий пример применяет внешнюю тему к слайдам, зависящим от первого мастера, и сохраняет презентацию:
 
 ```java
 import com.aspose.slides.*;
@@ -291,19 +347,19 @@ try {
 }
 ```
 
-Неправильный, повреждённый или неподдерживаемый файл темы может вызвать [PptxReadException](https://reference.aspose.com/slides/java/com.aspose.slides/pptxreadexception/). Проверяйте пути, введённые пользователями, обрабатывайте ошибки доступа к файловой системе и сохраняйте презентацию только после успешного применения темы.
+Некорректная, повреждённая или неподдерживаемая тема может вызвать [PptxReadException](https://reference.aspose.com/slides/java/com.aspose.slides/pptxreadexception/). Проверяйте пути, вводимые пользователями, обрабатывайте ошибки доступа к файловой системе и сохраняйте презентацию только после успешного применения темы.
 
-Переназначаются только слайды, зависящие от выбранного master‑а. Слайды, связанные с другими master‑ами, сохраняют свои текущие master‑ы и темы. Цвета, шрифты, заливки, линии, фоны и эффекты, зависящие от темы, разрешаются на основе внешней темы. Прямо назначенные цвета, шрифты, заливки и другие явные форматы могут остаться без изменений. Переопределения на уровне layout и слайда также могут иметь приоритет над значениями, унаследованными от нового master‑а.
+Переприсваиваются только слайды, зависимые от выбранного мастера. Слайды, связанные с другими мастерами, сохраняют свои существующие мастера и темы. Цвета, шрифты, заливки, линии, фоны и эффекты, учитывающие тему, разрешаются относительно внешней темы. Прямо назначенные цвета, шрифты, заливки и другие явные форматы могут остаться без изменений. Переопределения на уровне макета и слайда также могут иметь приоритет над значениями, унаследованными от нового мастера.
 
-Тема может ссылаться на шрифты, недоступные в текущей среде выполнения. Для согласованного рендеринга и экспорта установите требуемые шрифты, предоставьте их через [custom font sources](/slides/ru/java/custom-font/), или настройте [font substitution](/slides/ru/java/font-substitution/).
+Тема может ссылаться на шрифты, недоступные в среде выполнения. Для согласованного рендеринга и экспорта установите необходимые шрифты, предоставьте их через [custom font sources](/slides/ru/java/custom-font/), или настройте [font substitution](/slides/ru/java/font-substitution/).
 
-Это прямой workflow уровня master: метод принимает путь к файлу `.thmx` и не требует ручного создания переопределений темы на уровне слайда или layout.
+Это прямой рабочий процесс уровня мастера: метод принимает путь к файлу `.thmx` и не требует ручного создания переопределений темы на уровнях слайда или макета.
 
-### **Применить разные внешние темы в презентации с несколькими master‑ами**
+### **Применить разные внешние темы в презентации с несколькими мастерами**
 
-Когда нужный master неизвестен заранее, получите его из представительного слайда через [ISlide.getLayoutSlide](https://reference.aspose.com/slides/java/com.aspose.slides/islide/) и [ILayoutSlide.getMasterSlide](https://reference.aspose.com/slides/java/com.aspose.slides/ilayoutslide/). Сохраните исходные ссылки на master‑ы перед применением тем, так как каждый вызов создаёт новый master в презентации.
+Когда нужный мастер неизвестен заранее, получите его из представительного слайда через [ISlide.getLayoutSlide](https://reference.aspose.com/slides/java/com.aspose.slides/islide/) и [ILayoutSlide.getMasterSlide](https://reference.aspose.com/slides/java/com.aspose.slides/ilayoutslide/). Сохраните исходные ссылки на мастера перед применением любых тем, поскольку каждый вызов создаёт новый мастер в презентации.
 
-Следующий пример использует слайды из двух секций, чтобы определить их master‑ы, и применяет разную внешнюю тему к каждой группе:
+Следующий пример использует слайды из двух разделов, определяет их мастера и применяет к каждой группе свою внешнюю тему:
 
 ```java
 import com.aspose.slides.*;
@@ -333,11 +389,11 @@ try {
 }
 ```
 
-Первый вызов затрагивает только слайды, зависящие от `firstGroupMaster`, а второй – только слайды, зависящие от `secondGroupMaster`. Слайды, принадлежащие другим master‑ам, не меняют стиль.
+Первый вызов затрагивает только слайды, зависимые от `firstGroupMaster`, второй – только слайды, зависимые от `secondGroupMaster`. Слайды, принадлежащие другим мастерам, не переоформляются.
 
 ### **Сохранить исходную тему при перемещении слайдов**
 
-Если нужно переместить слайд в другую презентацию, сохранив его оригинальный дизайн, клонируйте исходный master в целевую презентацию с помощью [IMasterSlideCollection.addClone](https://reference.aspose.com/slides/java/com.aspose.slides/imasterslidecollection/), затем клонируйте слайд с помощью [ISlideCollection.addClone](https://reference.aspose.com/slides/java/com.aspose.slides/islidecollection/) и клонированного master‑а. Это перенесёт master, его layout‑ы и связанную тему целиком.
+Если нужно переместить слайд в другую презентацию и сохранить его оригинальный дизайн, клонируйте исходный мастер в целевую презентацию с помощью [IMasterSlideCollection.addClone](https://reference.aspose.com/slides/java/com.aspose.slides/imasterslidecollection/), затем клонируйте слайд через [ISlideCollection.addClone](https://reference.aspose.com/slides/java/com.aspose.slides/islidecollection/) вместе с клонированным мастером. Это переносит мастер, его макеты и связанную тему совместно.
 
 ```java
 import com.aspose.slides.*;
@@ -362,11 +418,11 @@ try {
 }
 ```
 
-Этот подход предпочтителен, когда исходный слайд должен выглядеть идентично в целевой презентации. Простое копирование содержимого на несвязанный master‑дестинацию может изменить цвета, шрифты, фоны и эффекты, зависящие от темы.
+Это предпочтительный рабочий процесс, когда исходный слайд должен выглядеть одинаково в целевом документе. Простое клонирование содержимого на чужой мастер может изменить цвета, шрифты, фоны и эффекты, зависящие от темы.
 
 ### **Применить значения темы к существующему слайду**
 
-Если целевой слайд должен оставаться на текущем master‑е и layout‑е, инициализируйте переопределение уровня слайда из исходной темы. Методы [OverrideTheme.initColorSchemeFrom](https://reference.aspose.com/slides/java/com.aspose.slides/overridetheme/), [OverrideTheme.initFontSchemeFrom](https://reference.aspose.com/slides/java/com.aspose.slides/overridetheme/) и [OverrideTheme.initFormatSchemeFrom](https://reference.aspose.com/slides/java/com.aspose.slides/overridetheme/) копируют три основных компонента темы в переопределение.
+Если целевой слайд должен оставаться на текущем мастере и макете, инициализируйте переопределение уровня слайда из исходной темы. Методы [OverrideTheme.initColorSchemeFrom](https://reference.aspose.com/slides/java/com.aspose.slides/overridetheme/), [OverrideTheme.initFontSchemeFrom](https://reference.aspose.com/slides/java/com.aspose.slides/overridetheme/) и [OverrideTheme.initFormatSchemeFrom](https://reference.aspose.com/slides/java/com.aspose.slides/overridetheme/) копируют три основных компонента темы в переопределение.
 
 ```java
 import com.aspose.slides.*;
@@ -391,11 +447,11 @@ try {
 }
 ```
 
-Это меняет тему, используемую этим слайдом, без изменения темы, унаследованной другими слайдами. Чтобы удалить локальное переопределение и вернуться к унаследованным значениям, вызовите [OverrideTheme.clear](https://reference.aspose.com/slides/java/com.aspose.slides/overridetheme/).
+Это меняет тему, используемую этим слайдом, без изменения темы, наследуемой другими слайдами. Чтобы удалить локальное переопределение и вернуться к наследованным значениям, вызовите [OverrideTheme.clear](https://reference.aspose.com/slides/java/com.aspose.slides/overridetheme/).
 
-### **Применить переопределение темы к layout‑у**
+### **Применить переопределение темы к макету**
 
-Переопределение уровня layout применяется к слайдам, использующим этот layout, если только у конкретного слайда нет собственного переопределения. Те же методы инициализации могут быть использованы через [LayoutSlideThemeManager](https://reference.aspose.com/slides/java/com.aspose.slides/layoutslidethememanager/):
+Переопределение уровня макета применяется к слайдам, использующим этот макет, если только отдельный слайд не имеет собственного переопределения. Те же методы инициализации можно использовать через [LayoutSlideThemeManager](https://reference.aspose.com/slides/java/com.aspose.slides/layoutslidethememanager/):
 
 ```java
 import com.aspose.slides.*;
@@ -421,23 +477,24 @@ try {
 }
 ```
 
-Используйте тему уровня master или презентации, когда многие layout‑ы и слайды должны делить один базовый дизайн; используйте переопределение layout, когда одна группа layout‑ов требует отдельного стиля; и переопределение слайда только для истинных исключений. Чрезмерные переопределения уровня слайда затрудняют предсказание последствий глобальных изменений темы.
+Используйте тему мастера или презентации, когда многие макеты и слайды должны делить один базовый дизайн; переопределение макета — когда одной семье макетов нужен иной стиль; а переопределение слайда — только для истинных исключений. Чрезмерные переопределения на уровне слайда усложняют предсказуемость последующих глобальных изменений темы.
+
 
 <!-- visual-explanation:presentation-theme:start -->
-[![Мастер‑тема поставляет две layout‑а; переопределение layout влияет на его слайды, кроме слайда с более локальным переопределением.](visual-presentation-theme-20ad12f2193b.svg)](visual-presentation-theme-20ad12f2193b.svg)
+[![A master theme feeds two layouts; a layout override affects its slides except a slide with a more local override.](visual-presentation-theme-20ad12f2193b.svg)](visual-presentation-theme-20ad12f2193b.svg)
 
-*Переопределение layout применяется к слайдам, использующим этот layout, если только у слайда нет собственного переопределения. Значения, зависящие от темы, следуют их разрешённой схеме; явно отформатированные объекты могут сохранять локальный внешний вид. Держите переопределения настолько узкими, насколько это необходимо для предполагаемого исключения дизайна.*
+*Переопределение макета применяется к слайдам, использующим этот макет, если только слайд не имеет более локального переопределения. Значения, основанные на теме, следуют их разрешённой схеме; явно отформатированные объекты могут сохранять локальный вид. Держите переопределения настолько узкими, насколько требуется для конкретного дизайнерского исключения.*
 <!-- visual-explanation:presentation-theme:end -->
 
 ## **Обновление стилей фона темы**
 
-Фоновые заливки темы хранятся в [IFormatScheme.getBackgroundFillStyles](https://reference.aspose.com/slides/java/com.aspose.slides/iformatscheme/). PowerPoint может предлагать больше вариантов фона в пользовательском интерфейсе, чем реально хранится в этой коллекции, потому что UI может комбинировать фоновые заливки темы с цветовыми схемами темы и другими ссылками стилей.
+Фоны темы хранятся в [IFormatScheme.getBackgroundFillStyles](https://reference.aspose.com/slides/java/com.aspose.slides/iformatscheme/). PowerPoint может предлагать в интерфейсе больше вариантов фона, чем реально хранится в этой коллекции, поскольку UI может комбинировать заливки темы с цветовыми ссылками темы и другими ссылками стилей.
 
-![Галерея фоновых стилей PowerPoint для темы презентации](presentation-design_8.png)
+![Галерея стилей фоновых заливок PowerPoint для темы презентации](presentation-design_8.png)
 
-Перед использованием фонового стиля просмотрите хранящуюся коллекцию и текущий [Background.getStyleIndex](https://reference.aspose.com/slides/java/com.aspose.slides/background/). Индекс стиля `0` означает отсутствие заливки темы; положительные значения – ссылки на фоновые стили темы. Это отличается от индексации самой Java‑коллекции, где `get_Item(0)` означает первый хранимый элемент. Не предполагаете, что у каждой презентации одинаковое количество фоновых заливок.
+Перед использованием стиля фона проверьте сохранённую коллекцию и текущий [Background.getStyleIndex](https://reference.aspose.com/slides/java/com.aspose.slides/background/). Индекс стиля `0` означает отсутствие тематической заливки; положительные значения представляют ссылки на стили фона темы. Это отличается от индексации самой Java‑коллекции, где `get_Item(0)` – первый сохранённый элемент. Не предполагайте, что у каждой презентации одинаковое количество стилей фоновых заливок.
 
-Следующий пример сообщает количество доступных фоновых заливок, присваивает ссылку на тематический фон первому master‑у и сохраняет презентацию:
+Следующий пример выводит количество доступных фоновых заливок, назначает ссылку на тематический фон первому мастеру и сохраняет презентацию:
 
 ```java
 import com.aspose.slides.*;
@@ -460,25 +517,25 @@ try {
 }
 ```
 
-Видимый результат зависит от темы, на которую ссылается master, и от любых переопределений фона на уровнях layout или слайда. Если слайд использует собственный фон, изменение только фона master может не отразиться на этом слайде. Используйте [Background.getEffective](https://reference.aspose.com/slides/java/com.aspose.slides/background/) когда необходимо знать окончательный фон после применения наследования.
+Видимый результат зависит от ссылки темы, под которой находится мастер, и от любых переопределений фона на уровне макета или слайда. Если слайд использует собственный фон, изменение только фонового стиля мастера может не изменить этот слайд. Используйте [Background.getEffective](https://reference.aspose.com/slides/java/com.aspose.slides/background/) когда нужно узнать окончательный фон после применения наследования.
 
 {{% alert color="warning" title="Warning" %}}
-Не рассматривайте индекс стиля как ноль‑базовый индекс коллекции. Также избегайте жёсткого кодирования номера стиля из одного файла и предположения, что он будет выглядеть одинаково в другом файле; определения стилей темы специфичны для презентации.
+Не рассматривайте индекс стиля как ноль‑базовый индекс коллекции. Также избегайте жесткого кодирования номера стиля из одного файла и предположения, что он будет выглядеть одинаково в другом файле; определения стилей темы зависят от конкретной презентации.
 {{% /alert %}}
 
 {{% alert color="info" title="Tip" %}}
-Для прямого форматирования фона и наследования фона см. [Presentation Background](/slides/ru/java/presentation-background/).
+Для прямого форматирования фона и наследования фоновых стилей см. [Presentation Background](/slides/ru/java/presentation-background/).
 {{% /alert %}}
 
 ## **Обновление эффектов темы**
 
-Схема форматов темы содержит отдельные коллекции заливок, линий и эффектов, доступные через [IFormatScheme.getFillStyles](https://reference.aspose.com/slides/java/com.aspose.slides/iformatscheme/), [IFormatScheme.getLineStyles](https://reference.aspose.com/slides/java/com.aspose.slides/iformatscheme/) и [IFormatScheme.getEffectStyles](https://reference.aspose.com/slides/java/com.aspose.slides/iformatscheme/). Типичные офисные темы часто включают три основных стилистических записи, визуально соответствующие «тонким», «средним» и «интенсивным» форматам, но код должен проверять каждую коллекцию вместо того, чтобы предполагать фиксированное количество.
+Схема форматов темы содержит отдельные коллекции заливок, линий и эффектов, раскрываемые через [IFormatScheme.getFillStyles](https://reference.aspose.com/slides/java/com.aspose.slides/iformatscheme/), [IFormatScheme.getLineStyles](https://reference.aspose.com/slides/java/com.aspose.slides/iformatscheme/) и [IFormatScheme.getEffectStyles](https://reference.aspose.com/slides/java/com.aspose.slides/iformatscheme/). Типичные офисные темы часто содержат три основных стиля, визуально соответствующие «тонким», «умеренным» и «интенсивным» форматам, но код должен проверять каждую коллекцию, а не полагаться на фиксированное количество.
 
-![Тонкие, средние и интенсивные эффекты темы, применённые к одной форме](presentation-design_10.png)
+![Тонкие, умеренные и интенсивные эффекты темы, применённые к одной и той же фигуре](presentation-design_10.png)
 
-При доступе к этим коллекциям в Java индекс коллекции начинается с нуля: `get_Item(0)` – первая сохранённая стилистическая запись, `get_Item(2)` – третья. Индексы ссылки стиля формы – отдельная концепция, раскрываемая через [IShapeStyle](https://reference.aspose.com/slides/java/com.aspose.slides/ishapestyle/). Изменение стиля темы влияет на формы, которые ссылаются на этот стиль; формы с прямым форматированием могут остаться без изменений.
+При работе с этими коллекциями в Java индексация начинается с нуля: `get_Item(0)` – первая сохранённая стилизация, `get_Item(2)` – третья. Индексы ссылок стилей фигуры – отдельная концепция, раскрываемая через [IShapeStyle](https://reference.aspose.com/slides/java/com.aspose.slides/ishapestyle/). Изменение стиля темы влияет на фигуры, ссылающиеся на этот стиль; фигуры с прямым форматированием могут остаться без изменений.
 
-Следующий пример проверяет наличие требуемых записей стилей, меняет первый линейный стиль, меняет третий стиль заливки, включает внешнюю тень в третьем эффекте и сохраняет результат:
+Следующий пример проверяет наличие обязательных записей стилей, меняет первый стиль линии, третий стиль заливки, включает внешнюю тень в третьем стиле эффекта и сохраняет результат:
 
 ```java
 import com.aspose.slides.*;
@@ -504,15 +561,15 @@ try {
 }
 ```
 
-Для форм, ссылающихся на эти слоты, первый линейный стиль темы становится красным, третий стиль заливки – сплошным лесным зелёным, а третий стиль эффекта получает внешнюю тень с расстоянием 10 пунктов. Точный визуальный результат всё ещё зависит от того, на какие слоты ссылаются отдельные формы и перекрывает ли прямое форматирование тему.
+Для фигур, ссылающихся на эти слоты, первый стиль линии темы станет красным, третий стиль заливки – сплошным тёмно‑зелёным, а третий стиль эффекта получит внешнюю тень с расстоянием 10 пунктов. Точный визуальный результат всё равно зависит от того, к каким слотам стилей ссылаются отдельные фигуры и есть ли прямое переопределение формата.
 
 ![Эффекты темы после изменения линии, заливки и настроек тени](presentation-design_11.png)
 
-## **Выбор стилей заливки и линии темы для формы**
+## **Выбор стилей заливки и линии темы для фигуры**
 
-Форма может независимо выбирать заливку и контур через [IShapeStyle.setFillStyleIndex](https://reference.aspose.com/slides/java/com.aspose.slides/ishapestyle/#setFillStyleIndex-short-) и [IShapeStyle.setLineStyleIndex](https://reference.aspose.com/slides/java/com.aspose.slides/ishapestyle/#setLineStyleIndex-int-). Для обоих методов индекс `1` выбирает первую запись в соответствующей коллекции темы (`get_Item(0)`), а индекс `2` – вторую (`get_Item(1)`).
+Фигура может независимо выбирать заливку и контур через [IShapeStyle.setFillStyleIndex](https://reference.aspose.com/slides/java/com.aspose.slides/ishapestyle/#setFillStyleIndex-short-) и [IShapeStyle.setLineStyleIndex](https://reference.aspose.com/slides/java/com.aspose.slides/ishapestyle/#setLineStyleIndex-int-). Для обоих методов индекс `1` выбирает первую запись в соответствующей коллекции темы (`get_Item(0)`), а индекс `2` – вторую (`get_Item(1)`).
 
-Следующий пример создает два стиля заливки (золото и небесно‑голубой) и два стиля линии (тёмно‑синий 6 pt и тёмно‑красный 12 pt) в стандартной теме новой презентации. Он сохраняет слайд на трёх этапах, чтобы вы могли сравнить результаты в PowerPoint.
+Следующий пример задаёт две заливки (золотую и небесно‑голубую) и два стиля линии (тёмно‑синий 6 pt и тёмно‑красный 12 pt) в теме по умолчанию новой презентации. Он сохраняет слайд на трёх этапах, чтобы можно было сравнить результаты в PowerPoint.
 
 ```java
 import com.aspose.slides.*;
@@ -557,23 +614,23 @@ try {
 }
 ```
 
-| Начальные стили | Изменить правый контур | Изменить первую заливку темы |
+| Начальные стили | Изменить правый контур | Отредактировать первую заливку темы |
 |:---:|:---:|:---:|
-| ![Золотые и небесно‑голубые прямоугольники с тонкими тёмно‑синими контурами](theme-style-initial.png) | ![Небесно‑голубой прямоугольник теперь имеет толстый тёмно‑красный контур](theme-style-line-changed.png) | ![Левый прямоугольник теперь зелёный, а оба контура остались без изменений](theme-style-fill-changed.png) |
+| ![Золотые и небесно‑голубые прямоугольники с совпадающими тонкими тёмно‑синими контурами](theme-style-initial.png) | ![Небесно‑голубой прямоугольник теперь имеет толстый тёмно‑красный контур](theme-style-line-changed.png) | ![Левый прямоугольник стал зелёным, контуры unchanged](theme-style-fill-changed.png) |
 
-Выбор другого линейного стиля меняет только контур правого прямоугольника. Изменение первой заливки темы обновляет каждую форму, использующую её. Здесь только левый прямоугольник становится зелёным.
+Выбор другого стиля линии изменяет только контур правого прямоугольника. Изменение первой заливки темы обновляет каждую фигуру, использующую её; в данном случае только левый прямоугольник становится зелёным.
 
-У уже существующей формы локальный цвет заливки, цвет линии или ширина линии могут переопределять соответствующую часть стиля темы. Если изменение индекса стиля не даёт видимого эффекта, проверьте [direct formatting](/slides/ru/java/shape-formatting/) формы.
+У существующей фигуры локальный цвет заливки, цвет линии или ширина линии могут переопределять соответствующую часть стиля темы. Если изменение индекса стиля не даёт видимого эффекта, проверьте [direct formatting](/slides/ru/java/shape-formatting/) фигуры.
 
 ## **Определение, использует ли эффективная сплошная заливка цвет темы**
 
-Заливка может храниться непосредственно в объекте или наследоваться от абзаца, layout‑а, master‑а, стиля темы или другого уровня форматирования. Вызовите [IFillFormat.getEffective](https://reference.aspose.com/slides/java/com.aspose.slides/ifillformat/) чтобы разрешить эту иерархию в неизменяемый [IFillFormatEffectiveData](https://reference.aspose.com/slides/java/com.aspose.slides/ifillformateffectivedata/). Сначала проверьте [IFillFormatEffectiveData.getFillType](https://reference.aspose.com/slides/java/com.aspose.slides/ifillformateffectivedata/). Только если он возвращает `FillType.Solid`, следует читать свойства сплошной заливки.
+Заливка может быть задана непосредственно у объекта или наследоваться от абзаца, макета, мастера, стиля темы или другого уровня форматирования. Вызовите [IFillFormat.getEffective](https://reference.aspose.com/slides/java/com.aspose.slides/ifillformat/) для разрешения этой иерархии в неизменяемый [IFillFormatEffectiveData](https://reference.aspose.com/slides/java/com.aspose.slides/ifillformateffectivedata/). Сначала проверьте [IFillFormatEffectiveData.getFillType](https://reference.aspose.com/slides/java/com.aspose.slides/ifillformateffectivedata/). Только когда тип — `FillType.Solid`, следует читать свойства сплошной заливки.
 
-Для сплошной заливки [IFillFormatEffectiveData.getSolidFillColor](https://reference.aspose.com/slides/java/com.aspose.slides/ifillformateffectivedata/) возвращает окончательное RGB‑значение после наследования, поиска в теме и применения трансформаций цвета. [IFillFormatEffectiveData.getSolidFillSchemeColor](https://reference.aspose.com/slides/java/com.aspose.slides/ifillformateffectivedata/) возвращает соответствующий логический слот [SchemeColor](https://reference.aspose.com/slides/java/com.aspose.slides/schemecolor/), например `Text1` или `Accent6`. Значение `SchemeColor.NotDefined` означает, что эффективная сплошная заливка не основана на цветовом слоте схемы. В рабочем процессе, где заливки либо являются цветовыми слотами темы, либо прямыми RGB‑цветами, это значение указывает на прямую RGB‑заливку.
+Для сплошной заливки [IFillFormatEffectiveData.getSolidFillColor](https://reference.aspose.com/slides/java/com.aspose.slides/ifillformateffectivedata/) возвращает окончательное RGB‑значение после наследования, поиска в теме и применения цветовых трансформаций. [IFillFormatEffectiveData.getSolidFillSchemeColor](https://reference.aspose.com/slides/java/com.aspose.slides/ifillformateffectivedata/) возвращает соответствующий логический слот [SchemeColor](https://reference.aspose.com/slides/java/com.aspose.slides/schemecolor/), например `Text1` или `Accent6`. Значение `SchemeColor.NotDefined` означает, что эффективная сплошная заливка не основана на цветовом слоте схемы. В рабочем процессе, где заливки либо являются цветовыми слотами темы, либо прямыми RGB‑цветами, это значение указывает на прямую RGB‑заливку.
 
-Не используйте локальное значение [IColorFormat.getSchemeColor](https://reference.aspose.com/slides/java/com.aspose.slides/icolorformat/) самостоятельно для классификации заливки. Например, у части текста может не быть локального цвета схемы, поэтому локальное значение `NotDefined`, но эффективная заливка может наследовать цвет темы и разрешаться в `Text1` или `Accent6`. В то время как `getSolidFillSchemeColor` показывает, какой логический слот темы дал эффективный цвет, он не указывает, откуда именно этот слот пришёл (объект, абзац, layout, master и т.д.).
+Не используйте только локальное значение [IColorFormat.getSchemeColor](https://reference.aspose.com/slides/java/com.aspose.slides/icolorformat/) для классификации заливки. Например, у текстового фрагмента может не быть локального определения цвета схемы, поэтому его локальное значение — `NotDefined`, тогда как его эффективная заливка наследует цвет темы и разрешается в `Text1` или `Accent6`. Обратно, `getSolidFillSchemeColor` сообщает, какой логический слот темы создал эффективный цвет, но не указывает, от какого уровня (объект, абзац, макет, мастер и т.д.) он пришёл.
 
-Следующий пример загружает презентацию, проверяет заливки форм и текстовых частей, выводит каждый окончательный RGB‑значение и соответствующий слот схемы, а также отмечает сплошные заливки, которые не будут отслеживать изменения цвета темы:
+Следующий пример загружает презентацию, проверяет заливки фигур и текстовых фрагментов, выводит каждое окончательное RGB‑значение и соответствующий цвет схемы, а также отмечает сплошные заливки, которые не будут отслеживать изменения цветов темы:
 
 ```java
 import com.aspose.slides.*;
@@ -635,15 +692,15 @@ try {
 }
 ```
 
-Ветвь `NotDefined` предоставляет список сплошных заливок, которые не отреагируют на изменения слотов цветов темы. Проверьте эти объекты, когда презентация должна соответствовать новой брендовой палитре. Выведенное RGB‑значение всё равно показывает текущий внешний вид, а значение схемы объясняет, связан ли этот внешний вид с темой.
+Ветка `NotDefined` предоставляет список сплошных заливок, которые не будут реагировать на изменения слотов цветовой схемы. Проверяйте такие объекты, когда презентация должна соответствовать новой бренд‑палитре. Выведенный RGB‑цвет всё равно показывает текущий вид, а значение схемы объясняет, связано ли этот вид с темой.
 
-Эффективные объекты формата – это снимки. После изменения темы презентации, переопределения темы или любого унаследованного форматирования, вызовите `getEffective` снова и получите новый объект `IFillFormatEffectiveData` перед сравнением или выводом цветов.
+Эффективные объекты формата — это снимки. После изменения темы презентации, переопределения темы или любого наследованного форматирования вызовите `getEffective` снова и получите новый объект `IFillFormatEffectiveData` перед сравнением или выводом цветов.
 
 ## **Чтение эффективных значений темы**
 
-Необработанные объекты темы показывают, что определено на конкретном уровне. Эффективные значения показывают, что слайд или форма действительно используют после разрешения наследования и локальных переопределений. Для слайда вызовите [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/java/com.aspose.slides/baseoverridethememanager/). Для фона используйте [Background.getEffective](https://reference.aspose.com/slides/java/com.aspose.slides/background/), а для заливки – [FillFormat.getEffective](https://reference.aspose.com/slides/java/com.aspose.slides/fillformat/).
+Необработанные объекты темы показывают, что определено на конкретном уровне. Эффективные значения показывают, что слайд или фигура фактически используют после разрешения наследования и локальных переопределений. Для слайда вызовите [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/java/com.aspose.slides/baseoverridethememanager/). Для фона используйте [Background.getEffective](https://reference.aspose.com/slides/java/com.aspose.slides/background/), а для заливки — [FillFormat.getEffective](https://reference.aspose.com/slides/java/com.aspose.slides/fillformat/).
 
-Следующий пример читает эффективную тему, фон и первую заливку формы со слайда:
+Следующий пример читает эффективную тему, фон и первую заливку фигуры со слайда:
 
 ```java
 import com.aspose.slides.*;
@@ -671,22 +728,22 @@ try {
 }
 ```
 
-Используйте эффективные данные для диагностики рендеринга, валидации и сравнений. Если вы просматриваете только [Presentation.getMasterTheme](https://reference.aspose.com/slides/java/com.aspose.slides/presentation/), вы можете пропустить переопределения master‑а, layout‑а, слайда или формы, изменяющие окончательный внешний вид.
+Используйте эффективные данные для диагностики рендеринга, валидации и сравнения. Если проверять только [Presentation.getMasterTheme](https://reference.aspose.com/slides/java/com.aspose.slides/presentation/), можно упустить переопределения мастера, макета, слайда или фигуры, меняющие окончательный вид.
 
 ## **FAQ**
 
 **Применяется ли внешняя тема ко всем слайдам презентации?**
 
-Нет. [IMasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/java/com.aspose.slides/imasterslide/) переназначает только слайды, зависящие от выбранного master‑а. Слайды, использующие другие master‑ы, сохраняют свои текущие темы.
+Нет. [IMasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/java/com.aspose.slides/imasterslide/) переassigns только слайды, зависимые от выбранного мастера. Слайды, использующие другие мастера, сохраняют свои существующие темы.
 
-**Можно ли применить тему к отдельному слайду без изменения master‑а?**
+**Можно ли применить тему к отдельному слайду без изменения мастера?**
 
-Да. Используйте [SlideThemeManager](https://reference.aspose.com/slides/java/com.aspose.slides/slidethememanager/) слайда и инициализируйте его переопределение темы. Изменение останется локальным для данного слайда; остальные слайды продолжают наследовать свои существующие темы.
+Да. Используйте [SlideThemeManager](https://reference.aspose.com/slides/java/com.aspose.slides/slidethememanager/) слайда и инициализируйте его переопределение темы. Изменение останется локальным для этого слайда; остальные слайды продолжат наследовать свои текущие темы.
 
-**Какой способ наиболее надёжный для переноса темы из одной презентации в другую?**
+**Какой способ самый безопасный для переноса темы из одной презентации в другую?**
 
-При переносе слайда и сохранении внешнего вида источника клонируйте исходный master в целевую презентацию и клонируйте слайд с этим master, используя [IMasterSlideCollection.addClone](https://reference.aspose.com/slides/java/com.aspose.slides/imasterslidecollection/) и [ISlideCollection.addClone](https://reference.aspose.com/slides/java/com.aspose.slides/islidecollection/). Это сохраняет master, layout‑ы и тему вместе.
+При переносе слайда и сохранении оригинального внешнего вида клонируйте исходный мастер в целевую презентацию и клонируйте слайд вместе с этим мастером, используя [IMasterSlideCollection.addClone](https://reference.aspose.com/slides/java/com.aspose.slides/imasterslidecollection/) и [ISlideCollection.addClone](https://reference.aspose.com/slides/java/com.aspose.slides/islidecollection/). Это сохраняет мастер, макеты и тему вместе.
 
 **Как увидеть эффективные значения после наследования и переопределений?**
 
-Используйте [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/java/com.aspose.slides/baseoverridethememanager/) для темы слайда или layout‑а и соответствующие методы получения эффективных данных для объектoв формата, такие как [Background.getEffective](https://reference.aspose.com/slides/java/com.aspose.slides/background/) и [FillFormat.getEffective](https://reference.aspose.com/slides/java/com.aspose.slides/fillformat/). Эти API возвращают разрешённые значения после применения наследования и переопределений.
+Вызовите [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/java/com.aspose.slides/baseoverridethememanager/) для темы слайда или макета и соответствующие методы получения эффективных данных для объектов формата, таких как [Background.getEffective](https://reference.aspose.com/slides/java/com.aspose.slides/background/) и [FillFormat.getEffective](https://reference.aspose.com/slides/java/com.aspose.slides/fillformat/). Эти API возвращают разрешённые значения после применения наследования и переопределений.

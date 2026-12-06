@@ -1,46 +1,46 @@
 ---
-title: Διαχείριση Θεμάτων Παρουσίασης στο Android
+title: Διαχείριση Θεμάτων Παρουσίασης σε Android
 linktitle: Θέμα Παρουσίασης
 type: docs
 weight: 10
 url: /el/androidjava/presentation-theme/
 keywords:
 - Θέμα PowerPoint
-- θέμα παρουσίασης
-- θέμα διαφάνειας
-- ορισμός θέματος
-- αλλαγή θέματος
-- διαχείριση θέματος
-- εξωτερικό θέμα
+- Θέμα παρουσίασης
+- Θέμα διαφάνειας
+- Ορισμός θέματος
+- Αλλαγή θέματος
+- Διαχείριση θέματος
+- Εξωτερικό θέμα
 - THMX
-- χρώμα θέματος
-- πρόσθετη παλέτα
-- γραμματοσειρά θέματος
-- στυλ θέματος
-- εφέ θέματος
+- Χρώμα θέματος
+- Πρόσθετη παλέτα
+- Γραμματοσειρά θέματος
+- Στυλ θέματος
+- Εφέ θέματος
 - PowerPoint
 - OpenDocument
 - παρουσίαση
 - Android
 - Java
 - Aspose.Slides
-description: "Διαχείριση κύριων θεμάτων παρουσίασης στο Aspose.Slides για Android μέσω Java για δημιουργία, προσαρμογή και μετατροπή αρχείων PowerPoint με συνεπή εμπορική σήμανση."
+description: "Κύρια θέματα παρουσίασης στο Aspose.Slides για Android μέσω Java για τη δημιουργία, προσαρμογή και μετατροπή αρχείων PowerPoint με συνεπή σήμανση."
 ---
 ## **Εισαγωγή**
 
-Ένα θέμα παρουσίασης ορίζει ένα συντονισμένο σύνολο χρωμάτων, γραμματοσειρών, στυλ υποβάθρου, γεμίσματα, γραμμές και εφέ. Τα αντικείμενα που είναι ευαίσθητα στο θέμα αναφέρονται σε αυτούς τους κοινόχρηστους ορισμούς αντί να αποθηκεύουν κάθε οπτική ιδιότητα ως σταθερή τιμή, ώστε μια αλλαγή θέματος να μπορεί να ενημερώσει πολλά αντικείμενα ταυτόχρονα.
+Ένα θέμα παρουσίασης καθορίζει ένα συντονισμένο σύνολο χρωμάτων, γραμματοσειρών, στυλ φόντου, γεμίσματος, γραμμών και εφέ. Τα αντικείμενα που είναι ευαίσθητα σε θέματα αναφέρονται σε αυτές τις κοινές ορισμούς αντί να αποθηκεύουν κάθε οπτική ιδιότητα ως σταθερή τιμή, ώστε μια αλλαγή θέματος να μπορεί να ενημερώσει πολλά αντικείμενα ταυτόχρονα.
 
-Στο Aspose.Slides, το θέμα σε επίπεδο παρουσίασης είναι διαθέσιμο μέσω [Presentation.getMasterTheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presentation/). Μια παρουσίαση μπορεί επίσης να περιέχει παρακάμψεις θέματος σε χαμηλότερα επίπεδα. Ένας master μπορεί να παρακάμψει το θέμα της παρουσίασης μέσω [MasterThemeManager.getOverrideTheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/masterthememanager/), ενώ ένα layout ή μια μεμονωμένη διαφάνεια μπορεί να παρακάμψει το κληρονομημένο θέμα της μέσω [BaseOverrideThemeManager.getOverrideTheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/baseoverridethememanager/). Στην πράξη, το αποτελεσματικό θέμα για μια διαφάνεια επιλύεται μέσω αυτής της αλυσίδας κληρονομικότητας: θέμα παρουσίασης, παρακάμψη master, παρακάμψη layout και παρακάμψη διαφάνειας.
+In Aspose.Slides, the presentation-level theme is available through [Presentation.getMasterTheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presentation/). A presentation can also contain theme overrides at lower levels. A master can override the presentation theme through [MasterThemeManager.getOverrideTheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/masterthememanager/), while a layout or an individual slide can override its inherited theme through [BaseOverrideThemeManager.getOverrideTheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/baseoverridethememanager/). In practice, the effective theme for a slide is resolved through this inheritance chain: presentation theme, master override, layout override, and slide override.
 
-![Συστατικά θέματος: χρώματα, γραμματοσειρές, στυλ υποβάθρου και εφέ](theme-constituents.png)
+![Συστατικά θέματος: χρώματα, γραμματοσειρές, στυλ φόντου και εφέ](theme-constituents.png)
 
-Οι παρακάτω ενότητες δείχνουν τις πιο συνηθισμένες ροές εργασίας με το θέμα: επιθεώρηση ενός θέματος, αλλαγή χρωμάτων και γραμματοσειρών, αντιγραφή ή εφαρμογή θέματος, ενημέρωση στυλ υποβάθρου και εφέ, και ανάγνωση των αποτελεσματικών τιμών μετά την επίλυση κληρονομίας και παρακάμψεων.
+Τα παρακάτω τμήματα παρουσιάζουν τις πιο κοινές ροές εργασίας με θέματα: επιθεώρηση θέματος, αλλαγή χρωμάτων και γραμματοσειρών, αντιγραφή ή εφαρμογή θέματος, ενημέρωση στυλ φόντου και εφέ, και ανάγνωση των αποτελεσματικών τιμών μετά την επίλυση της κληρονομικότητας και των παρακάμψεων.
 
-## **Επισκόπηση ενός Θέματος**
+## **Επιθεώρηση Θέματος**
 
-Το αντικείμενο [MasterTheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mastertheme/) αποκαλύπτει το σχήμα χρωμάτων, το σχήμα γραμματοσειρών και το σχήμα μορφοποίησης του θέματος μέσω [MasterTheme.getColorScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mastertheme/), [MasterTheme.getFontScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mastertheme/) και [MasterTheme.getFormatScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mastertheme/). Η επιθεώρηση αυτών των συλλογών πριν από την αλλαγή τους είναι ιδιαίτερα χρήσιμη όταν μια παρουσίαση προέρχεται από εξωτερική πηγή, επειδή ο αριθμός και το περιεχόμενο των καταχωρίσεων στυλ μπορεί να διαφέρουν.
+The [MasterTheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mastertheme/) object exposes the theme's color scheme, font scheme, and format scheme through [MasterTheme.getColorScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mastertheme/), [MasterTheme.getFontScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mastertheme/), and [MasterTheme.getFormatScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mastertheme/). Inspecting these collections before changing them is especially useful when a presentation comes from an external source because the number and content of style entries can vary.
 
-Το παρακάτω παράδειγμα διαβάζει τις κύριες ιδιότητες του θέματος και αναφέρει πόσες στυλ υποβάθρου, γεμίσματος, γραμμής και εφέ είναι αποθηκευμένες στο θέμα:
+The following example reads the main theme properties and reports how many background, fill, line, and effect styles are stored in the theme:
 
 ```java
 import com.aspose.slides.*;
@@ -64,13 +64,69 @@ try {
 }
 ```
 
-Αν ένα αρχείο χρησιμοποιεί πολλαπλούς masters, μην υποθέτετε ότι κάθε διαφάνεια έχει το ίδιο αποτελεσματικό θέμα. Επιθεωρήστε τον master που σχετίζεται με τη διαφάνεια και χρησιμοποιήστε τη ροή εργασίας αποτελεσματικού θέματος που φαίνεται αργότερα σε αυτό το άρθρο όταν μπορεί να υπάρχουν παρακάμψεις layout ή διαφάνειας.
+If a file uses multiple masters, do not assume that every slide has the same effective theme. Inspect the master associated with the slide, and use the effective-theme workflow shown later in this article when layout or slide overrides may be present.
+
+### **Λήψη Αποτελεσματικών Στυλ Γέμισης και Γραμμής για Συγκεκριμένο Χρώμα**
+
+To compare theme styles without applying them to shapes, call [createThemeEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/baseoverridethememanager/#createThemeEffective--) on the slide's theme manager. Use the resulting theme's [getFormatScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ithemeeffectivedata/#getFormatScheme--) to call [getFillStyles](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iformatschemeeffectivedata/#getFillStyles-java.lang.Integer-) and [getLineStyles](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iformatschemeeffectivedata/#getLineStyles-java.lang.Integer-).
+
+Both methods use `styleColor` to resolve colors that depend on the supplied value. The theme can apply transformations to produce lighter or darker shades. Fixed colors can remain unchanged.
+
+The following example compares the fill and line styles of a new presentation's default theme using red and blue.
+
+```java
+import com.aspose.slides.*;
+import android.graphics.Color;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    IThemeEffectiveData theme = slide.getThemeManager().createThemeEffective();
+    IFormatSchemeEffectiveData scheme = theme.getFormatScheme();
+
+    for (int styleColor : new int[] { Color.RED, Color.BLUE }) {
+        System.out.println("Style color: " + styleColor);
+
+        for (IFillFormatEffectiveData fill : scheme.getFillStyles(styleColor)) {
+            System.out.println("Fill type: " + fill.getFillType());
+
+            if (fill.getFillType() == FillType.Solid) {
+                System.out.println("  Color: " + fill.getSolidFillColor());
+            } else if (fill.getFillType() == FillType.Gradient) {
+                for (IGradientStopEffectiveData stop : fill.getGradientFormat().getGradientStops()) {
+                    System.out.println("  Gradient stop color: " + stop.getColor());
+                }
+            }
+        }
+
+        for (ILineFormatEffectiveData line : scheme.getLineStyles(styleColor)) {
+            ILineFillFormatEffectiveData fill = line.getFillFormat();
+            System.out.println("Line width: " + line.getWidth() + " pt, fill type: " + fill.getFillType());
+
+            if (fill.getFillType() == FillType.Solid) {
+                System.out.println("  Color: " + fill.getSolidFillColor());
+            } else if (fill.getFillType() == FillType.Gradient) {
+                for (IGradientStopEffectiveData stop : fill.getGradientFormat().getGradientStops()) {
+                    System.out.println("  Gradient stop color: " + stop.getColor());
+                }
+            }
+        }
+    }
+} finally {
+    presentation.dispose();
+}
+```
+
+In the default theme, switching from red to blue changes the solid fill colors, gradient stop colors, and line colors. The line widths stay the same at 0.75, 2, and 3 points. Other themes may produce different results.
+
+These methods inspect effective theme styles without changing the theme or assigning styles to shapes. Local formatting can override those styles. To inspect a shape's final appearance, see [Ιδιότητες Εφέ Σχήματος](/slides/el/androidjava/shape-effective-properties/).
 
 ## **Αλλαγή Χρωμάτων Θέματος**
 
-Γεμίσματα, γραμμές και κείμενο που είναι ευαίσθητα στο θέμα μπορούν να αναφέρονται σε ένα λογικό χρώμα από την απαρίθμηση [SchemeColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/schemecolor/). Όταν αλλάζετε την αντίστοιχη καταχώρηση στο [IColorScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icolorscheme/), όλα τα αντικείμενα που ακόμη αναφέρονται σε αυτό το χρώμα θέματος επιλύονται με τη νέα τιμή. Τα αντικείμενα που χρησιμοποιούν άμεσο χρώμα RGB δεν αλλάζουν με την ενημέρωση χρώματος θέματος.
+Theme-aware fills, lines, and text can refer to a logical color from the [SchemeColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/schemecolor/) enumeration. When you change the corresponding entry in the [IColorScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icolorscheme/), all objects that still reference that theme color are resolved against the new value. Objects that use a direct RGB color are not changed by a theme-color update.
 
-Το παρακάτω παράδειγμα από άκρη σε άκρη δημιουργεί ένα σχήμα που χρησιμοποιεί `Accent4`, αλλάζει το χρώμα `Accent4` του θέματος σε κόκκινο, αποθηκεύει την παρουσίαση, την ξαναφορτώνει και εκτυπώνει το αποτελεσματικό χρώμα γεμίσματος:
+The following end-to-end example creates a shape that uses `Accent4`, changes the theme's `Accent4` color to red, saves the presentation, reopens it, and prints the effective fill color:
 
 ```java
 import com.aspose.slides.*;
@@ -104,11 +160,11 @@ try {
 }
 ```
 
-Επειδή το ορθογώνιο παραμένει συνδεδεμένο με το `Accent4`, το ορατό του χρώμα γίνεται κόκκινο μετά την αλλαγή του θέματος. Αν αντικαταστήσετε το χρώμα σχήματος με άμεσο χρώμα στο σχήμα, οι μεταγενέστερες αλλαγές στο `Accent4` δεν θα επηρεάσουν πλέον αυτό το γέμισμα.
+Because the rectangle remains linked to `Accent4`, its visible color becomes red after the theme is changed. If you replace the scheme color with a direct color on the shape, later changes to `Accent4` will no longer affect that fill.
 
 ### **Χρήση Χρωμάτων από την Πρόσθετη Παλέτα**
 
-Το PowerPoint παράγει πιο ανοιχτές και πιο σκούρες παραλλαγές από ένα χρώμα θέματος εφαρμόζοντας μετασχηματισμούς χρώματος. Το Aspose.Slides εκθέτει αυτούς τους μετασχηματισμούς μέσω της απαρίθμησης [ColorTransformOperation](https://reference.aspose.com/slides/androidjava/com.aspose.slides/colortransformoperation/).
+PowerPoint derives lighter and darker variants from a theme color by applying color transformations. Aspose.Slides exposes these transformations through the [ColorTransformOperation](https://reference.aspose.com/slides/androidjava/com.aspose.slides/colortransformoperation/) enumeration.
 
 ![Κύρια χρώματα θέματος και πιο ανοιχτά και πιο σκούρα χρώματα που δημιουργούνται από την πρόσθετη παλέτα](additional-palette-colors.png)
 
@@ -116,7 +172,7 @@ try {
 
 **2** - Πιο ανοιχτές και πιο σκούρες παραλλαγές που παράγονται από τα κύρια χρώματα θέματος.
 
-Το παρακάτω παράδειγμα δημιουργεί έξι ορθογώνια βασισμένα στο `Accent4`, εφαρμόζει μετασχηματισμούς φωτεινότητας σε πέντε από αυτά και αποθηκεύει το αποτέλεσμα:
+The following example creates six rectangles based on `Accent4`, applies luminance transformations to five of them, and saves the result:
 
 ```java
 import com.aspose.slides.*;
@@ -163,33 +219,33 @@ try {
 }
 ```
 
-Αυτές οι παραλλαγές παραμένουν βασισμένες στο χρώμα θέματος. Εάν το `Accent4` αλλάξει αργότερα, τα μετασχηματισμένα χρώματα επανυπολογίζονται από τη νέα τιμή του `Accent4`.
+These variants remain based on the theme color. If `Accent4` changes later, the transformed colors are recalculated from the new `Accent4` value.
 
 ### **Χαρτογράφηση Τιμών `SchemeColor` σε Θέσεις `IColorScheme`**
 
-Η απαρίθμηση [SchemeColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/schemecolor/) χρησιμοποιεί `Text1`, `Background1`, `Text2` και `Background2`, ενώ το [IColorScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icolorscheme/) αποκαλύπτει τις ίδιες θέσεις θέματος ως `Dark1`, `Light1`, `Dark2` και `Light2`. Η αντιστοίχηση είναι σταθερή:
+The [SchemeColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/schemecolor/) enumeration uses `Text1`, `Background1`, `Text2`, and `Background2`, while the [IColorScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icolorscheme/) exposes the same theme slots as `Dark1`, `Light1`, `Dark2`, and `Light2`. The mapping is fixed:
 
 * `Text1` = `Dark1`
 * `Background1` = `Light1`
 * `Text2` = `Dark2`
 * `Background2` = `Light2`
 
-Αυτά είναι εναλλακτικά ονόματα για τις ίδιες θέσεις θέματος· δεν είναι τιμές που μετατρέπονται δυναμικά από τη μία μορφή στην άλλη.
+These are alternate names for the same theme slots; they are not values that are dynamically converted from one form to another.
 
 ## **Αλλαγή Γραμματοσειρών Θέματος**
 
-Ένα σχήμα γραμματοσειρών θέματος περιέχει ένα κύριο σύνολο γραμματοσειρών για επικεφαλίδες και ένα δευτερεύον σύνολο για το κυρίως κείμενο. Οι μέθοδοι [IFontScheme.getMajor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifontscheme/) και [IFontScheme.getMinor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifontscheme/) εκθέτουν αυτά τα σύνολα.
+A theme font scheme contains a major font set for headings and a minor font set for body text. The [IFontScheme.getMajor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifontscheme/) and [IFontScheme.getMinor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifontscheme/) methods expose those sets.
 
-Οι αναγνωριστές γραμματοσειρών θέματος συμβατοί με το PowerPoint μπορούν να χρησιμοποιηθούν στη μορφοποίηση κειμένου:
+PowerPoint-compatible theme font identifiers can be used in text formatting:
 
-* `+mn-lt` - Γραμματοσειρά Κυρίως Κειμένου Λατινική (Minor Latin Font)
-* `+mj-lt` - Γραμματοσειρά Επικεφαλίδας Λατινική (Major Latin Font)
-* `+mn-ea` - Γραμματοσειρά Κυρίως Κειμένου Ανατολική Ασία (Minor East Asian Font)
-* `+mj-ea` - Γραμματοσειρά Επικεφαλίδας Ανατολική Ασία (Major East Asian Font)
-* `+mn-cs` - Γραμματοσειρά Κυρίως Κειμένου Συμπλόκειο (Minor Complex Script Font)
-* `+mj-cs` - Γραμματοσειρά Επικεφαλίδας Συμπλόκειο (Major Complex Script Font)
+* `+mn‑lt` - Σωματική γραμματοσειρά Latin (Μειονική Latin γραμματοσειρά)
+* `+mj‑lt` - Επικεφαλίδα γραμματοσειρά Latin (Μεγαλική Latin γραμματοσειρά)
+* `+mn‑ea` - Σωματική γραμματοσειρά Ανατολικής Ασίας (Μειονική Ανατολική Ασία)
+* `+mj‑ea` - Επικεφαλίδα γραμματοσειρά Ανατολικής Ασίας (Μεγαλική Ανατολική Ασία)
+* `+mn‑cs` - Σωματική γραμματοσειρά Πολύπλοκου Σεναρίου (Μειονική Πολύπλοκη Γραμματοσειρά)
+* `+mj‑cs` - Επικεφαλίδα γραμματοσειρά Πολύπλοκου Σεναρίου (Μεγαλική Πολύπλοκη Γραμματοσειρά)
 
-Το παρακάτω παράδειγμα δημιουργεί μια επικεφαλίδα που χρησιμοποιεί τη κύρια λατινική γραμματοσειρά θέματος και μια γραμμή κυρίως κειμένου που χρησιμοποιεί τη δευτερεύουσα λατινική γραμματοσειρά θέματος. Στη συνέχεια αλλάζει τις γραμματοσειρές θέματος και αποθηκεύει το αποτέλεσμα:
+The following example creates one heading that uses the major Latin theme font and one body line that uses the minor Latin theme font. It then changes the theme fonts and saves the result:
 
 ```java
 import com.aspose.slides.*;
@@ -215,21 +271,21 @@ try {
 }
 ```
 
-Η επικεφαλίδα ακολουθεί τη κύρια γραμματοσειρά και το κυρίως κείμενο ακολουθεί τη δευτερεύουσα γραμματοσειρά. Το κείμενο που έχει σαφές όνομα γραμματοσειράς αντί για αναγνωριστικό θέματος δεν θα αλλάξει αυτόματα όταν αλλάξει το σχήμα γραμματοσειρών θέματος.
+The heading follows the major font and the body text follows the minor font. Text that has an explicit font name instead of a theme identifier will not automatically switch when the theme font scheme changes.
 
-Οι κύριες και δευτερεύουσες συλλογές γραμματοσειρών μπορούν επίσης να περιέχουν αντιστοιχίσεις γραμματοσειρών για μεμονωμένα συστήματα γραφής, όπως Κυριλλικά, Αραβικά, Ιαπωνικά, Γεωργιανά και Θάνα. Για επιθεώρηση, προσθήκη, αντικατάσταση ή αφαίρεση αυτών των αντιστοιχίσεων, δείτε [Script-Specific Theme Fonts](/slides/el/androidjava/script-specific-font-mappings/).
+The major and minor font collections can also contain font mappings for individual writing systems, such as Cyrillic, Arabic, Japanese, Georgian, and Thaana. To inspect, add, replace, or remove these mappings, see [Γραμματοσειρές Θεμάτων Αναλόγως Σεναρίου](/slides/el/androidjava/script-specific-font-mappings/).
 
 {{% alert color="info" title="Tip" %}}
-Για περισσότερες πληροφορίες σχετικά με τις γραμματοσειρές παρουσίασης, δείτε [PowerPoint Fonts](/slides/el/androidjava/powerpoint-fonts/).
+For more information about presentation fonts, see [Γραμματοσειρές PowerPoint](/slides/el/androidjava/powerpoint-fonts/).
 {{% /alert %}}
 
-### **Επίλυση Αναφορών Γραμματοσειρών Θέματος**
+### **Επίλυση Αναφορών Γραμματοσειράς Θέματος**
 
-Κατά την επιθεώρηση κειμένου, η μέθοδος [IFontData.getFontName](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifontdata/#getFontName--) μπορεί να επιστρέψει μια αναφορά θέματος όπως `+mn-lt` αντί για όνομα οικογένειας γραμματοσειράς. Καλέστε [IFontData.getFontName](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifontdata/#getFontName-com.aspose.slides.IThemeEffectiveData-) με το κατάλληλο [IThemeEffectiveData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ithemeeffectivedata/) για να επιλύσετε αυτή την αναφορά. Τα πρόθεμα `+mj` και `+mn` επιλέγουν τα κύρια και δευτερεύοντα σύνολα γραμματοσειρών· τα επιθήματα `-lt`, `-ea` και `-cs` επιλέγουν τις λατινικές, Ανατολικές Ασιατικές και Συμπλόκειες γραμματοσειρές αντίστοιχα.
+When inspecting text, [IFontData.getFontName](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifontdata/#getFontName--) can return a theme reference such as `+mn‑lt` instead of a font family name. Call [IFontData.getFontName](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifontdata/#getFontName-com.aspose.slides.IThemeEffectiveData-) with the appropriate [IThemeEffectiveData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ithemeeffectivedata/) to resolve that reference. The `+mj` and `+mn` prefixes select the major and minor font sets; the `-lt`, `-ea`, and `-cs` suffixes select their Latin, East Asian, and Complex Script fonts, respectively.
 
-Αποκτήστε το αποτελεσματικό θέμα μέσω [IThemeable.createThemeEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ithemeable/#createThemeEffective--) στο αντικείμενο του οποίου το θέμα εφαρμόζεται στο επιθεωρούμενο κείμενο. Για απλό κείμενο σε διαφάνεια, καλέστε αυτή τη μέθοδο στη διαφάνεια ώστε το περιβάλλον να περιλαμβάνει το κληρονομημένο θέμα της διαφάνειας και τις τοπικές παρακάμψεις. Όταν επιθεωρείτε ένα layout ή master, χρησιμοποιήστε το δικό του αποτελεσματικό θέμα. Μην υποθέτετε ότι το θέμα του πρώτου master ισχύει για κάθε διαφάνεια.
+Obtain the effective theme through [IThemeable.createThemeEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ithemeable/#createThemeEffective--) on the object whose theme applies to the inspected text. For ordinary text on a slide, call this method on the slide so the context includes that slide's inherited theme and local overrides. When inspecting a layout or master itself, use its own effective theme. Do not assume that the first master's theme applies to every slide.
 
-Το παρακάτω παράδειγμα δημιουργεί ένα τμήμα κειμένου που αναφέρει ρητά τη δευτερεύουσα λατινική γραμματοσειρά. Αρχικοποιεί ένα σχήμα γραμματοσειρών διαφάνειας μέσω [IOverrideTheme.initFontSchemeFromInherited](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioverridetheme/#initFontSchemeFromInherited--) και ορίζει τις κύριες και δευτερεύουσες λατινικές οικογένειες σε `Arial` και `Calibri`, ώστε το αποτέλεσμα να είναι αναπαράξιμο χωρίς αρχικό αρχείο.
+The following example creates a text portion that explicitly references the minor Latin font. It initializes a slide font scheme through [IOverrideTheme.initFontSchemeFromInherited](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioverridetheme/#initFontSchemeFromInherited--) and sets the major and minor Latin families to `Arial` and `Calibri`, making the result reproducible without an input file.
 
 ```java
 import com.aspose.slides.*;
@@ -260,26 +316,26 @@ try {
 }
 ```
 
-Η έξοδος είναι `+mn-lt -> Calibri` ακολουθούμενη από `Verdana -> Verdana`. Η αποθηκευμένη αναφορά παραμένει αμετάβλητη, ενώ ένα ρητό όνομα οικογένειας επιστρέφεται όπως είναι. Εάν το τμήμα χρησιμοποιούσε `+mj-lt`, θα είχε επιλυθεί σε `Arial` σε αυτό το θέμα.
+The output is `+mn‑lt -> Calibri` followed by `Verdana -> Verdana`. The stored reference remains unchanged, while an explicit family name is returned as‑is. If the portion used `+mj‑lt`, it would resolve to `Arial` in this theme.
 
-Η επίλυση μιας αναφοράς θέματος προσδιορίζει την οικογένεια γραμματοσειράς που καθορίζεται από το θέμα. Δεν ελέγχει τη διαθεσιμότητα της γραμματοσειράς ούτε καθορίζει το αρχείο γραμματοσειράς που τελικά χρησιμοποιείται μετά την αντικατάσταση ή την εναλλακτική αναπαράσταση κατά τη δημιουργία. Δείτε τη [Font Selection Sequence](/slides/el/androidjava/font-selection-sequence/) και την [Font Substitution](/slides/el/androidjava/font-substitution/) για αυτά τα ξεχωριστά βήματα.
+Resolving a theme reference identifies the font family specified by the theme. It does not check font availability or determine the font file ultimately used after substitution or glyph fallback during rendering. See [Αλληλουχία Επιλογής Γραμματοσειράς](/slides/el/androidjava/font-selection-sequence/) and [Αντικατάσταση Γραμματοσειράς](/slides/el/androidjava/font-substitution/) for those separate steps.
 
 ## **Αντιγραφή ή Εφαρμογή Θέματος**
 
-Οι παρακάτω ροές εργασίας λύνουν διαφορετικά προβλήματα σχετικά με το θέμα.
+The workflows below solve different theme-related problems.
 
-### **Εφαρμογή Εξωτερικού Θέματος σε Διαφάνειες Εξαρτώμενες από Master**
+### **Εφαρμογή Εξωτερικού Θέματος σε Διαφάνειες Εξαρτημένες από ένα Master**
 
-Χρησιμοποιήστε [IMasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslide/) όταν έχετε ένα αρχείο θέματος PowerPoint (`.thmx`) και θέλετε να επανασχεδιάσετε κάθε διαφάνεια που εξαρτάται από έναν συγκεκριμένο master. Επιλέξτε τον master από τη συλλογή [Presentation.getMasters](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presentation/) που υλοποιεί την [IMasterSlideCollection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslidecollection/), και περάστε τη διαδρομή του αρχείου θέματος στη μέθοδο.
+Use [IMasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslide/) when you have a PowerPoint theme file (`.thmx`) and want to restyle every slide that depends on a particular master. Select the master from the [Presentation.getMasters](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presentation/) collection, which implements [IMasterSlideCollection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslidecollection/), and pass the theme file path to the method.
 
-Η μέθοδος εκτελεί τις ακόλουθες λειτουργίες:
+The method performs the following operations:
 
-1. Δημιουργεί μια νέα διαφάνεια master βασισμένη στον επιλεγμένο master.  
-1. Εφαρμόζει το εξωτερικό θέμα στη νέα διαφάνεια master.  
-1. Αντιστοιχίζει τη νέα διαφάνεια master σε όλες τις διαφάνειες που προηγουμένως εξαρτώνταν από τον επιλεγμένο master.  
-1. Επιστρέφει το νεοδημιουργημένο [IMasterSlide](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslide/).
+1. Creates a new master slide based on the selected master.
+2. Applies the external theme to the new master.
+3. Assigns the new master to all slides that previously depended on the selected master.
+4. Returns the newly created [IMasterSlide](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslide/).
 
-Το παρακάτω παράδειγμα εφαρμόζει ένα εξωτερικό θέμα στις διαφάνειες που εξαρτώνται από τον πρώτο master και αποθηκεύει την παρουσίαση:
+The following example applies an external theme to the slides that depend on the first master and saves the presentation:
 
 ```java
 import com.aspose.slides.*;
@@ -297,19 +353,19 @@ try {
 }
 ```
 
-Ένα άκυρο, κατεστραμμένο ή μη υποστηριζόμενο θέμα μπορεί να προκαλέσει [PptxReadException](https://reference.aspose.com/slides/androidjava/com.aspose.slides/pptxreadexception/). Επικυρώστε τις διαδρομές που παρέχονται από τους χρήστες, διαχειριστείτε αποτυχίες πρόσβασης στο σύστημα αρχείων, και αποθηκεύστε την παρουσίαση μόνο μετά την επιτυχή εφαρμογή του θέματος.
+An invalid, corrupted, or unsupported theme can cause [PptxReadException](https://reference.aspose.com/slides/androidjava/com.aspose.slides/pptxreadexception/). Validate paths supplied by users, handle file-system access failures, and save the presentation only after the theme has been applied successfully.
 
-Μόνο οι διαφάνειες που εξαρτώνταν από τον επιλεγμένο master επαναανατίθενται. Οι διαφάνειες που σχετίζονται με άλλους masters διατηρούν τους υπάρχοντες masters και θέματα. Τα χρώματα, οι γραμματοσειρές, τα γεμίσματα, οι γραμμές, τα υπόβαθρα και τα εφέ που είναι ευαίσθητα στο θέμα επιλύονται με βάση το εξωτερικό θέμα. Τα χρώματα, οι γραμματοσειρές, τα γεμίσματα και άλλες άμεσες μορφοποιήσεις που έχουν οριστεί άμεσα μπορεί να παραμείνουν αμετάβλητα. Οι παρακάμψεις σε επίπεδο layout ή διαφάνειας μπορούν επίσης να προτεραιοποιήσουν τις τιμές που κληρονομούνται από τον νέο master.
+Only the slides that depended on the selected master are reassigned. Slides associated with other masters retain their existing masters and themes. Theme-aware colors, fonts, fills, lines, backgrounds, and effects are resolved against the external theme. Directly assigned colors, fonts, fills, and other explicit formatting may remain unchanged. Layout-level and slide-level overrides can also take precedence over values inherited from the new master.
 
-Το θέμα μπορεί να αναφέρει γραμματοσειρές που δεν είναι διαθέσιμες στο περιβάλλον εκτέλεσης. Για συνεπή αποτύπωση και εξαγωγή, εγκαταστήστε τις απαιτούμενες γραμματοσειρές, προσφέρετέ τες μέσω [custom font sources](/slides/el/androidjava/custom-font/), ή ρυθμίστε την [font substitution](/slides/el/androidjava/font-substitution/).
+The theme can reference fonts that are not available in the runtime environment. For consistent rendering and export, install the required fonts, provide them through [custom font sources](/slides/el/androidjava/custom-font/), or configure [font substitution](/slides/el/androidjava/font-substitution/).
 
-Αυτή είναι μια άμεση ροή εργασίας επιπέδου master: η μέθοδος δέχεται μια διαδρομή αρχείου `.thmx` και δεν απαιτεί χειροκίνητη δημιουργία παρακάμψεων θέματος σε επίπεδο διαφάνειας ή layout.
+This is a direct master-level workflow: the method accepts a file path to a `.thmx` file and does not require manually creating slide-level or layout-level theme overrides.
 
-### **Εφαρμογή Διαφορετικών Εξωτερικών Θεμάτων σε Παρουσίαση Με Πολλούς Masters**
+### **Εφαρμογή Διαφορετικών Εξωτερικών Θεμάτων σε Παρουσίαση με Πολλαπλά Masters**
 
-Όταν ο σχετικός master δεν είναι γνωστός εκ των προτέρων, αποκτήστε τον από μια αντιπροσωπευτική διαφάνεια μέσω [ISlide.getLayoutSlide](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islide/) και [ILayoutSlide.getMasterSlide](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilayoutslide/). Αποθηκεύστε τις αρχικές αναφορές master πριν εφαρμόσετε οποιαδήποτε θέματα, επειδή κάθε κλήση δημιουργεί έναν νέο master στην παρουσίαση.
+When the relevant master is not known in advance, obtain it from a representative slide through [ISlide.getLayoutSlide](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islide/) and [ILayoutSlide.getMasterSlide](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilayoutslide/). Store the original master references before applying any themes because each call creates another master in the presentation.
 
-Το παρακάτω παράδειγμα χρησιμοποιεί διαφάνειες από δύο ενότητες για να εντοπίσει τους masters τους και εφαρμόζει διαφορετικό εξωτερικό θέμα σε κάθε ομάδα:
+The following example uses slides from two sections to locate their masters and applies a different external theme to each group:
 
 ```java
 import com.aspose.slides.*;
@@ -339,11 +395,11 @@ try {
 }
 ```
 
-Η πρώτη κλήση επηρεάζει μόνο τις διαφάνειες που εξαρτώνταν από `firstGroupMaster`, και η δεύτερη κλήση επηρεάζει μόνο τις διαφάνειες που εξαρτώνταν από `secondGroupMaster`. Οι διαφάνειες που ανήκουν σε οποιονδήποτε άλλο master δεν επανασχεδιάζονται.
+The first call affects only slides that depended on `firstGroupMaster`, and the second call affects only slides that depended on `secondGroupMaster`. Slides belonging to any other master are not restyled.
 
-### **Διατήρηση Πηγής Θέματος κατά τη Μετακίνηση Διαφανειών**
+### **Διατήρηση Πρωτότυπου Θέματος Κατά τη Μετακίνηση Διαφανειών**
 
-Εάν θέλετε να μετακινήσετε μια διαφάνεια σε άλλη παρουσίαση και να διατηρήσετε το αρχικό της σχεδιασμό, κλωνοποιήστε τον πηγαίο master στην προορισμένη παρουσίαση με [IMasterSlideCollection.addClone](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslidecollection/), στη συνέχεια κλωνοποιήστε τη διαφάνεια με [ISlideCollection.addClone](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islidecollection/) και τον κλωνοποιημένο master. Έτσι μεταφέρονται μαζί του ο master, τα layout του και το σχετικό θέμα.
+If you want to move a slide to another presentation and preserve its original design, clone the source master into the target presentation with [IMasterSlideCollection.addClone](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslidecollection/), then clone the slide with [ISlideCollection.addClone](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islidecollection/) and the cloned master. This carries the master, its layouts, and the associated theme together.
 
 ```java
 import com.aspose.slides.*;
@@ -368,11 +424,11 @@ try {
 }
 ```
 
-Αυτή είναι η προτιμώμενη ροή εργασίας όταν η πηγαία διαφάνεια πρέπει να φαίνεται το ίδιο στην προορισμό. Η απλή κλωνοποίηση περιεχομένου σε έναν ανεξάρτητο master προορισμού μπορεί να αλλάξει τα χρώματα, τις γραμματοσειρές, τα υπόβαθρα και τα εφέ που εξαρτώνται από το θέμα.
+This is the preferred workflow when the source slide must look the same in the destination. Simply cloning content onto an unrelated destination master can change theme-driven colors, fonts, backgrounds, and effects.
 
-### **Εφαρμογή Τιμών Θέματος σε Υφιστάμενη Διαφάνεια**
+### **Εφαρμογή Τιμών Θέματος σε Υπάρχουσα Διαφάνεια**
 
-Εάν η διαφάνεια-στόχος πρέπει να παραμείνει στον τρέχοντα master και layout της, αρχικοποιήστε μια παρακάμψη επιπέδου διαφάνειας από το πηγαίο θέμα. Οι μέθοδοι [OverrideTheme.initColorSchemeFrom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/overridetheme/), [OverrideTheme.initFontSchemeFrom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/overridetheme/), και [OverrideTheme.initFormatSchemeFrom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/overridetheme/) αντιγράφουν τα τρία κύρια συστατικά του θέματος στην παρακάμψη.
+If the target slide must stay on its current master and layout, initialize a slide-level override from the source theme. The [OverrideTheme.initColorSchemeFrom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/overridetheme/), [OverrideTheme.initFontSchemeFrom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/overridetheme/), and [OverrideTheme.initFormatSchemeFrom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/overridetheme/) methods copy the three main theme components into the override.
 
 ```java
 import com.aspose.slides.*;
@@ -397,11 +453,11 @@ try {
 }
 ```
 
-Αυτό αλλάζει το θέμα που χρησιμοποιείται από αυτή τη διαφάνεια χωρίς να αλλάξει το θέμα που κληρονομείται από άλλες διαφάνειες. Για να αφαιρέσετε την τοπική παρακάμψη και να επιστρέψετε στις κληρονομασμένες τιμές, καλέστε [OverrideTheme.clear](https://reference.aspose.com/slides/androidjava/com.aspose.slides/overridetheme/).
+This changes the theme used by that slide without changing the theme inherited by other slides. To remove the local override and return to inherited values, call [OverrideTheme.clear](https://reference.aspose.com/slides/androidjava/com.aspose.slides/overridetheme/).
 
-### **Εφαρμογή Παρακάμψης Θέματος σε Layout**
+### **Εφαρμογή Παράκαμψης Θέματος σε Διάταξη**
 
-Μια παρακάμψη σε επίπεδο layout εφαρμόζεται στις διαφάνειες που χρησιμοποιούν εκείνο το layout, εκτός εάν μια συγκεκριμένη διαφάνεια έχει τη δική της παρακάμψη. Οι ίδιες μέθοδοι αρχικοποίησης μπορούν να χρησιμοποιηθούν μέσω του [LayoutSlideThemeManager](https://reference.aspose.com/slides/androidjava/com.aspose.slides/layoutslidethememanager/):
+A layout-level override applies to slides that use that layout, unless a particular slide has its own override. The same initialization methods can be used through the [LayoutSlideThemeManager](https://reference.aspose.com/slides/androidjava/com.aspose.slides/layoutslidethememanager/):
 
 ```java
 import com.aspose.slides.*;
@@ -427,24 +483,23 @@ try {
 }
 ```
 
-Χρησιμοποιήστε ένα θέμα σε επίπεδο master ή παρουσίασης όταν πολλά layout και διαφάνειες πρέπει να μοιράζονται τον ίδιο βασικό σχεδιασμό, μια παρακάμψη layout όταν μια οικογένεια layout χρειάζεται διαφορετική μορφοποίηση, και μια παρακάμψη διαφάνειας μόνο για πραγματικές εξαιρέσεις. Η υπερβολική χρήση παρακάμψεων σε επίπεδο διαφάνειας καθιστά πιο δύσκολη την πρόβλεψη μετέπειτα παγκόσμιων αλλαγών θέματος.
-
+Use a master or presentation-level theme when many layouts and slides should share the same base design, a layout override when one layout family needs different styling, and a slide override only for true exceptions. Excessive slide-level overrides make later global theme changes harder to predict.
 
 <!-- visual-explanation:presentation-theme:start -->
-[![Ένας master theme τροφοδοτεί δύο layouts· μια παρακάμψη layout επηρεάζει τις διαφάνειές του εκτός από μια διαφάνεια με πιο τοπική παρακάμψη.](visual-presentation-theme-20ad12f2193b.svg)](visual-presentation-theme-20ad12f2193b.svg)
+[![Ένα κύριο θέμα τροφοδοτεί δύο διατάξεις· μια παράκαμψη διάταξης επηρεάζει τις διαφάνειες της εκτός από μια διαφάνεια με πιο τοπική παράκαμψη.](visual-presentation-theme-20ad12f2193b.svg)](visual-presentation-theme-20ad12f2193b.svg)
 
-*Μια παρακάμψη layout εφαρμόζεται στις διαφάνειες που χρησιμοποιούν εκείνο το layout εκτός εάν μια διαφάνεια παρέχει τη δική της παρακάμψη. Οι τιμές βασισμένες σε θέμα ακολουθούν το επιλυμένο σχήμα τους· αντικείμενα που έχουν μορφοποιηθεί ρητά μπορούν να διατηρήσουν την τοπική εμφάνισή τους. Κρατήστε τις παρακάμψεις όσο το δυνατόν πιο περιορισμένες ώστε να ταιριάζουν με την προγραμματισμένη εξαίρεση σχεδίου.* 
+* Μια παράκαμψη διάταξης εφαρμόζεται στις διαφάνειες που χρησιμοποιούν αυτή τη διάταξη εκτός εάν μια διαφάνεια παρέχει τη δική της παράκαμψη. Οι τιμές που προέρχονται από το θέμα ακολουθούν το επιλύσιμο σχήμα· αντικείμενα με ρητή διαμόρφωση μπορεί να διατηρήσουν την τοπική τους εμφάνιση. Κρατήστε τις παρακάμψεις όσο πιο στενά είναι στο σχεδιασμό εξαίρεσης που προορίζονται.
 <!-- visual-explanation:presentation-theme:end -->
 
-## **Ενημέρωση Στυλ Υποβάθρου Θέματος**
+## **Ενημέρωση Στυλ Φόντου Θέματος**
 
-Τα γεμίσματα υποβάθρου του θέματος αποθηκεύονται στο [IFormatScheme.getBackgroundFillStyles](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iformatscheme/). Το PowerPoint μπορεί να παρουσιάσει περισσότερες επιλογές υποβάθρου στη διεπαφή του από τον αριθμό των γεμισμάτων που αποθηκεύονται πραγματικά σε αυτή τη συλλογή, επειδή η διεπαφή μπορεί να συνδυάσει γεμίσματα θέματος με χρώματα θέματος και άλλες αναφορές στυλ.
+The theme's background fills are stored in [IFormatScheme.getBackgroundFillStyles](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iformatscheme/). PowerPoint can present more background choices in its UI than the number of fill definitions physically stored in this collection because the UI can combine theme fills with theme colors and other style references.
 
-![Γκαλερί στυλ υποβάθρου PowerPoint για ένα θέμα παρουσίασης](presentation-design_8.png)
+![PowerPoint background style gallery for a presentation theme](presentation-design_8.png)
 
-Πριν χρησιμοποιήσετε ένα στυλ υποβάθρου, επιθεωρήστε τη αποθηκευμένη συλλογή και το τρέχον [Background.getStyleIndex](https://reference.aspose.com/slides/androidjava/com.aspose.slides/background/). Ένας δείκτης στυλ `0` σημαίνει ότι δεν υπάρχει γεμιστικό θέμα· θετικές τιμές είναι αναφορές στυλ υποβάθρου θέματος. Αυτό διαφέρει από την ευθεία δεικτωση της συλλογής Java, όπου `get_Item(0)` σημαίνει το πρώτο αποθηκευμένο στοιχείο. Μην υποθέτετε ότι κάθε παρουσίαση περιέχει τον ίδιο αριθμό στυλ γεμίσματος υποβάθρου.
+Before using a background style, inspect the stored collection and the current [Background.getStyleIndex](https://reference.aspose.com/slides/androidjava/com.aspose.slides/background/). A style index of `0` means no themed fill; positive values are theme background‑style references. This is different from indexing the Java collection directly, where `get_Item(0)` means the first stored item. Do not assume that every presentation contains the same number of background fill styles.
 
-Το παρακάτω παράδειγμα αναφέρει τον διαθέσιμο αριθμό γεμισμάτων υποβάθρου, εκχωρεί μια αναφορά θεματικού υποβάθρου στον πρώτο master και αποθηκεύει την παρουσίαση:
+The following example reports the available background fill count, assigns a themed background reference to the first master, and saves the presentation:
 
 ```java
 import com.aspose.slides.*;
@@ -467,25 +522,25 @@ try {
 }
 ```
 
-Το ορατό αποτέλεσμα εξαρτάται από την καταχώρηση θέματος στην οποία αναφέρεται ο master και από τυχόν παρακάμψεις υποβάθρου σε επίπεδο layout ή διαφάνειας. Εάν μια διαφάνεια χρησιμοποιεί το δικό της υπόβαθρο, η αλλαγή μόνο του υπόβαθρου του master μπορεί να μην αλλάξει εκείνη τη διαφάνεια. Χρησιμοποιήστε [Background.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/background/) όταν χρειάζεται να γνωρίζετε το τελικό υπόβαθρο μετά την εφαρμογή της κληρονομίας.
+The visible result depends on the theme entry referenced by the master and on any background overrides at the layout or slide level. If a slide uses its own background, changing only the master background may not change that slide. Use [Background.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/background/) when you need to know the final background after inheritance has been applied.
 
 {{% alert color="warning" title="Warning" %}}
-Μην αντιμετωπίζετε τον δείκτη στυλ ως δείκτη μηδενικής βάσης. Επίσης αποφύγετε την κωδικοποίηση ενός αριθμού στυλ από ένα αρχείο και την υπόθεση ότι έχει την ίδια εμφάνιση σε άλλο αρχείο· οι ορισμοί στυλ θέματος είναι ειδικοί για κάθε παρουσίαση.
+Do not treat the style index as a zero‑based collection index. Also avoid hard‑coding a style number from one file and assuming it has the same appearance in another file; theme style definitions are presentation‑specific.
 {{% /alert %}}
 
 {{% alert color="info" title="Tip" %}}
-Για άμεση μορφοποίηση υποβάθρου και κληρονομία υποβάθρου, δείτε [Presentation Background](/slides/el/androidjava/presentation-background/).
+For direct background formatting and background inheritance, see [Presentation Background](/slides/el/androidjava/presentation-background/).
 {{% /alert %}}
 
 ## **Ενημέρωση Εφέ Θέματος**
 
-Ένα σχήμα μορφοποίησης θέματος περιέχει ξεχωριστές συλλογές γεμίσματος, γραμμής και εφέ που εκτίθενται μέσω [IFormatScheme.getFillStyles](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iformatscheme/), [IFormatScheme.getLineStyles](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iformatscheme/), και [IFormatScheme.getEffectStyles](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iformatscheme/). Τα τυπικά θέματα Office συχνά περιέχουν τρία κύρια στοιχεία στυλ που αντιστοιχούν οπτικά σε ήπιες, μέτριες και έντονες μορφοποιήσεις, αλλά ο κώδικας θα πρέπει να επιθεωρεί κάθε συλλογή αντί να υποθέτει σταθερό αριθμό.
+A theme format scheme contains separate fill, line, and effect style collections exposed through [IFormatScheme.getFillStyles](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iformatscheme/), [IFormatScheme.getLineStyles](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iformatscheme/), and [IFormatScheme.getEffectStyles](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iformatscheme/). Typical Office themes often contain three principal style entries that correspond visually to subtle, moderate, and intense formatting, but code should inspect each collection instead of assuming a fixed count.
 
-![Ήπια, μέτρια και έντονα εφέ θέματος που εφαρμόζονται στο ίδιο σχήμα](presentation-design_10.png)
+![Subtle, moderate, and intense theme effects applied to the same shape](presentation-design_10.png)
 
-Όταν προσπελαυνείτε αυτές τις συλλογές σε Java, ο δείκτης της συλλογής είναι μηδενική βάση: `get_Item(0)` είναι το πρώτο αποθηκευμένο στυλ και `get_Item(2)` είναι το τρίτο. Οι δείκτες αναφοράς στυλ ενός σχήματος είναι ξεχωριστή έννοια, εκτεθειμένη μέσω του [IShapeStyle](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapestyle/). Η τροποποίηση ενός στυλ θέματος επηρεάζει τα σχήματα που αναφέρονται σε αυτό το στυλ θέματος· σχήματα με άμεση μορφοποίηση μπορεί να παραμείνουν αμετάβλητα.
+When you access these collections in Java, the collection index is zero‑based: `get_Item(0)` is the first stored style and `get_Item(2)` is the third. A shape's style‑reference indexes are a separate concept, exposed through [IShapeStyle](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapestyle/). Modifying a theme style affects shapes that reference that theme style; shapes with direct formatting may remain unchanged.
 
-Το παρακάτω παράδειγμα ελέγχει ότι υπάρχουν οι απαιτούμενες καταχωρίσεις στυλ, αλλάζει το πρώτο στυλ γραμμής, αλλάζει το τρίτο στυλ γεμίσματος, ενεργοποιεί μια εξωτερική σκιά στο τρίτο στυλ εφέ, και αποθηκεύει το αποτέλεσμα:
+The following example checks that the required style entries exist, changes the first line style, changes the third fill style, enables an outer shadow in the third effect style, and saves the result:
 
 ```java
 import com.aspose.slides.*;
@@ -511,15 +566,15 @@ try {
 }
 ```
 
-Για σχήματα που αναφέρονται σε αυτές τις θέσεις, το πρώτο στυλ γραμμής θέματος γίνεται κόκκινο, το τρίτο στυλ γεμίσματος θέματος γίνεται συμπαγές δάσος πράσινο, και το τρίτο στυλ εφέ προσθέτει μια εξωτερική σκιά με απόσταση 10 μονάδες. Το ακριβές οπτικό αποτέλεσμα εξακολουθεί να εξαρτάται από το ποια θέση στυλ αναφέρεται κάθε σχήμα και αν η άμεση μορφοποίηση παρακάμπτει το θέμα.
+For shapes that reference these slots, the first theme line style becomes red, the third theme fill style becomes solid forest green, and the third effect style gains an outer shadow with a distance of 10 points. The exact visual result still depends on which style slots each shape references and whether direct formatting overrides the theme.
 
-![Στυλ εφέ θέματος μετά την αλλαγή γραμμής, γεμίσματος και ρυθμίσεων σκιάς](presentation-design_11.png)
+![Theme effect styles after changing line, fill, and shadow settings](presentation-design_11.png)
 
-## **Επιλογή Στυλ Γεμίσματος και Γραμμής Θέματος για Σχήμα**
+## **Επιλογή Στυλ Γέμισης και Γραμμής Θέματος για Σχήμα**
 
-Ένα σχήμα μπορεί να επιλέξει το γέμισμα και το περίγραμμα του ανεξάρτητα μέσω [IShapeStyle.setFillStyleIndex](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapestyle/#setFillStyleIndex-short-) και [IShapeStyle.setLineStyleIndex](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapestyle/#setLineStyleIndex-int-). Για κάθε μέθοδο, ο δείκτης `1` επιλέγει την πρώτη καταχώρηση στην αντίστοιχη συλλογή θέματος (`get_Item(0)`), και ο δείκτης `2` επιλέγει τη δεύτερη (`get_Item(1)`).
+A shape can select its fill and outline independently through [IShapeStyle.setFillStyleIndex](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapestyle/#setFillStyleIndex-short-) and [IShapeStyle.setLineStyleIndex](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapestyle/#setLineStyleIndex-int-). For either method, index `1` selects the first entry in the corresponding theme collection (`get_Item(0)`), and index `2` selects the second (`get_Item(1)`).
 
-Το παρακάτω παράδειγμα δημιουργεί δύο στυλ γεμίσματος (χρυσό και γαλάζιο) και δύο στυλ γραμμής (σκούρο μπλε 6 pt και σκούρο κόκκινο 12 pt) στο προεπιλεγμένο θέμα μιας νέας παρουσίασης. Αποθηκεύει τη διαφάνεια σε τρία στάδια ώστε να μπορείτε να συγκρίνετε τα αποτελέσματα στο PowerPoint.
+The following example sets up two fill styles (gold and sky blue) and two line styles (dark blue at 6 pt and dark red at 12 pt) in the default theme of a new presentation. It saves the slide at three stages so you can compare the results in PowerPoint.
 
 ```java
 import com.aspose.slides.*;
@@ -564,23 +619,23 @@ try {
 }
 ```
 
-| Αρχικά στυλ | Αλλαγή του δεξιού περιγράμματος | Επεξεργασία του πρώτου γεμίσματος θέματος |
+| Αρχικά στυλ | Αλλαγή του δεξιού περιγράμματος | Επεξεργασία του πρώτου γέμισης θέματος |
 |:---:|:---:|:---:|
-| ![Χρυσά και γαλάζια ορθογώνια με αντίστοιχα λεπτά σκούρα μπλε περιγράμματα](theme-style-initial.png) | ![Το γαλάζιο ορθογώνιο τώρα έχει παχύ σκούρο κόκκινο περίγραμμα](theme-style-line-changed.png) | ![Το αριστερό ορθογώνιο γίνεται πράσινο και και τα δύο περιγράμματα παραμένουν αμετάβλητα](theme-style-fill-changed.png) |
+| ![Gold and sky‑blue rectangles with matching thin dark blue outlines](theme-style-initial.png) | ![The sky‑blue rectangle now has a thick dark red outline](theme-style-line-changed.png) | ![The left rectangle is now green and both outlines are unchanged](theme-style-fill-changed.png) |
 
-Η επιλογή διαφορετικού στυλ γραμμής αλλάζει μόνο το περίγραμμα του δεξιού ορθογωνίου. Η επεξεργασία του πρώτου γεμίσματος θέματος ενημερώνει κάθε σχήμα που το χρησιμοποιεί. Εδώ, μόνο το αριστερό ορθογώνιο γίνεται πράσινο.
+Selecting a different line style changes only the right rectangle's outline. Editing the first theme fill updates every shape that uses it. Here, only the left rectangle turns green.
 
-Σε ένα υπάρχον σχήμα, ένα τοπικό χρώμα γεμίσματος, χρώμα γραμμής ή πλάτος γραμμής μπορεί να παρακάμψει αυτό το μέρος του στυλ θέματος. Εάν η αλλαγή ενός δείκτη στυλ δεν έχει ορατό αποτέλεσμα, ελέγξτε τη [direct formatting](/slides/el/androidjava/shape-formatting/).
+On an existing shape, a local fill color, line color, or line width can override that part of the theme style. If changing a style index has no visible effect, check the shape's [direct formatting](/slides/el/androidjava/shape-formatting/).
 
-## **Καθορισμός Εάν ένα Αποτελεσματικό Στερεό Γέμισμα Χρησιμοποιεί Χρώμα Θέματος**
+## **Καθορισμός Εάν Ένα Αποτελεσματικό Στερεό Γέμισμα Χρησιμοποιεί Χρώμα Θέματος**
 
-Ένα γέμισμα μπορεί να αποθηκευτεί άμεσα σε αντικείμενο ή να κληρονομηθεί από παράγραφο, layout, master, στυλ θέματος ή άλλο επίπεδο μορφοποίησης. Καλέστε [IFillFormat.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifillformat/) για να επιλύσετε αυτήν την ιεραρχία σε αμετάβλητα [IFillFormatEffectiveData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifillformateffectivedata/). Πρώτα ελέγξτε [IFillFormatEffectiveData.getFillType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifillformateffectivedata/). Μόνο όταν είναι `FillType.Solid` πρέπει να διαβάσετε τις ιδιότητες στερεού γεμίσματος.
+A fill can be stored directly on an object or inherited from a paragraph, layout, master, theme style, or another formatting level. Call [IFillFormat.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifillformat/) to resolve that hierarchy into immutable [IFillFormatEffectiveData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifillformateffectivedata/). First check [IFillFormatEffectiveData.getFillType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifillformateffectivedata/). Only when it is `FillType.Solid` should you read the solid‑fill properties.
 
-Για στερεό γέμισμα, η μέθοδος [IFillFormatEffectiveData.getSolidFillColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifillformateffectivedata/) επιστρέφει την τελική τιμή RGB μετά την κληρονομία, την αναζήτηση θέματος και τους μετασχηματισμούς χρώματος. Η μέθοδος [IFillFormatEffectiveData.getSolidFillSchemeColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifillformateffectivedata/) επιστρέφει την αντίστοιχη λογική θέση [SchemeColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/schemecolor/) όπως `Text1` ή `Accent6`. Μια τιμή `SchemeColor.NotDefined` σημαίνει ότι το αποτελεσματικό στερεό γέμισμα δεν βασίζεται σε χρώμα σχήματος. Σε μια ροή εργασίας όπου τα γεμίσματα είναι είτε χρώματα θέματος είτε άμεσα χρώματα RGB, αυτή η τιμή προσδιορίζει ένα άμεσο RGB γέμισμα.
+For a solid fill, [IFillFormatEffectiveData.getSolidFillColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifillformateffectivedata/) returns the final rendered RGB value after inheritance, theme lookup, and color transformations are applied. [IFillFormatEffectiveData.getSolidFillSchemeColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifillformateffectivedata/) returns the corresponding logical [SchemeColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/schemecolor/) slot, such as `Text1` or `Accent6`. A value of `SchemeColor.NotDefined` means that the effective solid fill is not based on a scheme color. In a workflow where fills are either theme colors or direct RGB colors, this value identifies a direct RGB fill.
 
-Μην χρησιμοποιείτε μόνο την τοπική τιμή [IColorFormat.getSchemeColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icolorformat/) για την ταξινόμηση ενός γεμίσματος. Για παράδειγμα, ένα τμήμα κειμένου μπορεί να μην έχει τοπικά ορισμένο χρώμα σχήματος, οπότε η τοπική του τιμή είναι `NotDefined`, ενώ το αποτελεσματικό του γέμισμα κληρονομεί ένα χρώμα θέματος και επιλύεται σε `Text1` ή `Accent6`. Αντίστροφα, η `getSolidFillSchemeColor` σας λέει ποιο λογικό slot θέματος παρήγαγε το αποτελεσματικό χρώμα, αλλά δεν λέει αν αυτό το slot προήλθε από το αντικείμενο, την παράγραφο, το layout, το master ή κάποιο άλλο επίπεδο της ιεραρχίας μορφοποίησης.
+Do not use the local [IColorFormat.getSchemeColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icolorformat/) value alone to classify a fill. For example, a text portion can have no locally defined scheme color, so its local value is `NotDefined`, while its effective fill inherits a theme color and resolves to `Text1` or `Accent6`. Conversely, `getSolidFillSchemeColor` tells you which logical theme slot produced the effective color, but it does not tell you whether that slot came from the object, paragraph, layout, master, or another level of the formatting hierarchy.
 
-Το παρακάτω παράδειγμα φορτώνει μια παρουσίαση, ελέγχει τα γεμίσματα σχήματος και τα γεμίσματα τμημάτων κειμένου, εκτυπώνει κάθε τελική τιμή RGB και το σχετικό χρώμα σχήματος, και σηματοδοτεί στερεά γεμίσματα που δεν θα παρακολουθούν αλλαγές χρώματος θέματος:
+The following example loads a presentation, audits both shape fills and text‑portion fills, prints each final RGB value and associated scheme color, and flags solid fills that will not track theme color changes:
 
 ```java
 import com.aspose.slides.*;
@@ -642,15 +697,15 @@ try {
 }
 ```
 
-Το κλαδί `NotDefined` παρέχει λίστα ελέγχου στερεών γεμισμάτων που δεν θα ανταποκριθούν σε αλλαγές στις θέσεις χρώματος θέματος. Εξετάστε αυτά τα αντικείμενα όταν μια παρουσίαση πρέπει να ακολουθεί μια νέα παλέτα εταιρικής ταυτότητας. Η αναφερόμενη τιμή RGB παραμένει η τρέχουσα εμφάνιση, ενώ η τιμή σχήματος εξηγεί αν αυτή η εμφάνιση είναι συνδεδεμένη με το θέμα.
+The `NotDefined` branch provides an audit list of solid fills that will not respond to changes in theme color slots. Review those objects when a presentation must follow a new brand palette. The reported RGB value still shows the current appearance, while the scheme value explains whether that appearance is connected to the theme.
 
-Τα αντικείμενα αποτελεσματικού-μορφοποίησης είναι στιγμιότυπα. Μετά την αλλαγή του θέματος παρουσίασης, μιας παρακάμψης θέματος ή οποιασδήποτε κληρονομημένης μορφοποίησης, καλέστε ξανά `getEffective` και διαβάστε ένα νέο αντικείμενο `IFillFormatEffectiveData` πριν συγκρίνετε ή αναφέρετε χρώματα.
+Effective‑format objects are snapshots. After changing the presentation theme, a theme override, or any inherited formatting, call `getEffective` again and read a new `IFillFormatEffectiveData` object before comparing or reporting colors.
 
 ## **Ανάγνωση Αποτελεσματικών Τιμών Θέματος**
 
-Τα αψομεγέθη αντικειμένων θέματος σας λένε τι είναι ορισμένο σε κάποιο επίπεδο. Οι αποτελεσματικές τιμές σας δείχνουν τι χρησιμοποιεί πραγματικά μια διαφάνεια ή σχήμα μετά την κληρονομία και τις τοπικές παρακάμψεις. Για μια διαφάνεια, καλέστε [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/baseoverridethememanager/). Για ένα υπόβαθρο, χρησιμοποιήστε [Background.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/background/), και για ένα γέμισμα, χρησιμοποιήστε [FillFormat.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/fillformat/).
+Raw theme objects tell you what is defined at a particular level. Effective values tell you what a slide or shape actually uses after inheritance and local overrides are resolved. For a slide, call [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/baseoverridethememanager/). For a background, use [Background.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/background/), and for a fill, use [FillFormat.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/fillformat/).
 
-Το παρακάτω παράδειγμα διαβάζει το αποτελεσματικό θέμα, το υπόβαθρο και το πρώτο γέμισμα σχήματος από μια διαφάνεια:
+The following example reads the effective theme, background, and first shape fill from a slide:
 
 ```java
 import com.aspose.slides.*;
@@ -680,22 +735,22 @@ try {
 }
 ```
 
-Χρησιμοποιήστε τα αποτελεσματικά δεδομένα για διαγνωστικά απόδοσης, επικύρωση και συγκρίσεις. Εάν επιθεωρήσετε μόνο το [Presentation.getMasterTheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presentation/), μπορεί να χάσετε μια παρακάμψη master, layout, διαφάνειας ή σχήματος που αλλάζει την τελική εμφάνιση.
+Use effective data for rendering diagnostics, validation, and comparisons. If you inspect only [Presentation.getMasterTheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presentation/), you can miss a master, layout, slide, or shape override that changes the final appearance.
 
-## **Συχνές Ερωτήσεις**
+## **FAQ**
 
-**Εφαρμόζει ένα εξωτερικό θέμα κάθε διαφάνεια στην παρουσίαση;**
+**Does applying an external theme affect every slide in the presentation?**
 
-Όχι. Η μέθοδος [IMasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslide/) επαναορίζει μόνο τις διαφάνειες που εξαρτώνται από τον επιλεγμένο master. Οι διαφάνειες που χρησιμοποιούν άλλους masters διατηρούν τα υπάρχοντα θέματα τους.
+No. [IMasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslide/) reassigns only the slides that depend on the selected master. Slides that use other masters retain their existing themes.
 
-**Μπορώ να εφαρμόσω θέμα σε μια μόνο διαφάνεια χωρίς να αλλάξω τον master;**
+**Can I apply a theme to a single slide without changing the master?**
 
-Ναι. Χρησιμοποιήστε το [SlideThemeManager](https://reference.aspose.com/slides/androidjava/com.aspose.slides/slidethememanager/) της διαφάνειας και αρχικοποιήστε το override theme της. Η αλλαγή παραμένει τοπική σε αυτή τη διαφάνεια· άλλες διαφάνειες συνεχίζουν να κληρονομούν τα υπάρχοντα θέματά τους.
+Yes. Use the slide's [SlideThemeManager](https://reference.aspose.com/slides/androidjava/com.aspose.slides/slidethememanager/) and initialize its override theme. The change remains local to that slide; other slides continue to inherit their existing themes.
 
-**Ποιος είναι ο πιο ασφαλής τρόπος για να μεταφερθεί ένα θέμα από μια παρουσίαση σε άλλη;**
+**What is the safest way to carry a theme from one presentation to another?**
 
-Κατά τη μετακίνηση μιας διαφάνειας και διατήρηση της αρχικής εμφάνισης, κλώνος τον πηγαίο master στην προορισμό και κλώνος τη διαφάνεια με αυτόν τον master χρησιμοποιώντας [IMasterSlideCollection.addClone](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslidecollection/) και [ISlideCollection.addClone](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islidecollection/). Αυτό διατηρεί τον master, τα layout και το θέμα μαζί.
+When moving a slide and preserving its source appearance, clone the source master into the destination and clone the slide with that master using [IMasterSlideCollection.addClone](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslidecollection/) and [ISlideCollection.addClone](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islidecollection/). This keeps the master, layouts, and theme together.
 
-**Πώς μπορώ να δω τις αποτελεσματικές τιμές μετά την κληρονομία και τις παρακάμψεις;**
+**How can I see the effective values after inheritance and overrides?**
 
-Χρησιμοποιήστε το [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/baseoverridethememanager/) για μια διαφάνεια ή θέμα layout και τις αντίστοιχες μεθόδους αποτελεσματικών δεδομένων για αντικείμενα μορφοποίησης όπως το [Background.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/background/) και το [FillFormat.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/fillformat/). Αυτά τα API επιστρέφουν τις επιλυμένες τιμές μετά την κληρονομία και τις παρακάμψεις.
+Use [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/baseoverridethememanager/) for a slide or layout theme and the corresponding effective‑data methods for format objects such as [Background.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/background/) and [FillFormat.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/fillformat/). These APIs return the resolved values after inheritance and overrides are applied.

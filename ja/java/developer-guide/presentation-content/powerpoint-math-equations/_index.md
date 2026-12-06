@@ -1,5 +1,5 @@
 ---
-title: JavaでPowerPointプレゼンテーションに数式を追加する
+title: Java で PowerPoint プレゼンテーションに数式を追加
 linktitle: PowerPoint 数式
 type: docs
 weight: 80
@@ -7,45 +7,45 @@ url: /ja/java/powerpoint-math-equations/
 keywords:
 - 数式
 - 数学記号
-- 数学式
-- 数式テキスト
+- 数式
+- テキスト
 - 数式を追加
 - 数学記号を追加
-- 数学式を追加
-- 数式テキストを追加
+- 数式を追加
+- テキストを追加
 - PowerPoint
 - プレゼンテーション
 - Java
 - Aspose.Slides
-description: "Aspose.Slides for Java を使用して PowerPoint の PPT および PPTX に数式を挿入および編集できます。OMML のサポート、書式設定コントロール、明確な Java コードサンプルが含まれています。"
+description: "Aspose.Slides for Java を使用して PowerPoint の PPT および PPTX に数式を挿入および編集できます。OMML のサポート、書式設定コントロール、明確な Java コードサンプルを提供します。"
 ---
 ## **概要**
 
-PowerPoint は数式を Office Math Markup Language (OMML) として保存します。Aspose.Slides for Java を使用すると、プログラムで同様の数式コンテンツを作成できます：分数、根号、関数、リミット、N 進演算子、行列、配列、そして書式設定された数式ブロック。
+PowerPoint は数式を Office Math Markup Language (OMML) として保存します。Aspose.Slides for Java を使用すると、同様の数式コンテンツをプログラムで作成できます：分数、根号、関数、リミット、N 進演算子、行列、配列、および書式設定された数式ブロック。
 
-PowerPoint では、通常 **挿入 > 数式** から数式を追加します:
+PowerPoint では、ユーザーは通常 **挿入 > 数式** から数式を追加します:
 
-![PowerPoint の挿入タブで「数式」コマンドが選択されている状態](powerpoint-math-equations_1.png)
+![PowerPoint の挿入タブで数式コマンドが選択されている状態](powerpoint-math-equations_1.png)
 
-その結果、スライド上に編集可能な数式テキストが表示されます:
+結果はスライド上の編集可能な数式テキストです:
 
 ![編集可能な数式が含まれる PowerPoint スライド](powerpoint-math-equations_2.png)
 
-Aspose.Slides は、次の 3 つの主要オブジェクトを使用して数式テキストを構築します：
+Aspose.Slides はその数式テキストを 3 つの主要オブジェクトで構築します:
 
-- 数式シェイプは、[addMathShape](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addMathShape-float-float-float-float-) で作成され、数式を含むシェイプです。
-- [MathPortion](https://reference.aspose.com/slides/java/com.aspose.slides/mathportion/) はシェイプのテキストフレーム内に数式コンテンツを格納します。
-- [MathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/mathparagraph/) は 1 つ以上の [MathBlock](https://reference.aspose.com/slides/java/com.aspose.slides/mathblock/) オブジェクトを含みます。
+- Math shape は、[addMathShape](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addMathShape-float-float-float-float-) で作成され、数式を含むシェイプです。
+- [MathPortion](https://reference.aspose.com/slides/java/com.aspose.slides/mathportion/) は、シェイプのテキストフレーム内に数式コンテンツを格納します。
+- [MathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/mathparagraph/) は、1 つ以上の [MathBlock](https://reference.aspose.com/slides/java/com.aspose.slides/mathblock/) オブジェクトを含みます。
 
-以下の例のほとんどは、[MathematicalText](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/) と [IMathElement](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/) のフルエントメソッドを使用して、コードを短く読みやすく保ちます。
+以下の例のほとんどは、[MathematicalText](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/) と [IMathElement](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/) の流暢なメソッドを使用して、コードを短く読みやすく保ちます。
 
-For MathML export scenarios, see [Java でのプレゼンテーションから数式をエクスポート](/slides/ja/java/exporting-math-equations/).
+For MathML export scenarios, see [Java のプレゼンテーションから数式をエクスポートする](/slides/ja/java/exporting-math-equations/).
 
 ## **数式の作成**
 
-この例では [addMathShape](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addMathShape-float-float-float-float-) を使用して数式シェイプを作成し、ピタゴラスの定理を追加します:
+この例では、[addMathShape](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addMathShape-float-float-float-float-) を使用して Math shape を作成し、ピタゴラスの定理を追加します:
 
-![c² = a² + b² の方程式](powerpoint-math-equations_3.png)
+![c の二乗 = a の二乗 + b の二乗 の等式](powerpoint-math-equations_3.png)
 
 ```java
 import com.aspose.slides.*;
@@ -74,12 +74,12 @@ try {
 ```
 
 {{% alert color="info" title="Note" %}}
-[addMathShape](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addMathShape-float-float-float-float-) は、すでに数式段落を含むシェイプを作成します。最初の [MathPortion](https://reference.aspose.com/slides/java/com.aspose.slides/mathportion/) にアクセスし、[getMathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/imathportion/#getMathParagraph--) を呼び出して、そこに数式ブロックまたは数式要素を追加します。
+[addMathShape](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addMathShape-float-float-float-float-) は、すでに Math paragraph を含むシェイプを作成します。最初の [MathPortion](https://reference.aspose.com/slides/java/com.aspose.slides/mathportion/) にアクセスし、[getMathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/imathportion/#getMathParagraph--) を呼び出して、数式ブロックまたは数式要素を追加します。
 {{% /alert %}}
 
 ### **数式ブロックの結合**
 
-数式の一部が [IMathBlock](https://reference.aspose.com/slides/java/com.aspose.slides/imathblock/) オブジェクトとして独立して構築される場合、[joinBlock](https://reference.aspose.com/slides/java/com.aspose.slides/imathblock/#joinBlock-com.aspose.slides.IMathBlock-) を使用して結合します。例では左ブロックに `c² =`、右ブロックに `a² + b²` を構築します。[setSuperscript](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setSuperscript-java.lang.String-) は、3 つすべてのべき乗に対して編集可能な数式上付き文字を作成します。
+式の一部が [IMathBlock](https://reference.aspose.com/slides/java/com.aspose.slides/imathblock/) オブジェクトとして独立して構築される場合、[joinBlock](https://reference.aspose.com/slides/java/com.aspose.slides/imathblock/#joinBlock-com.aspose.slides.IMathBlock-) を使用して結合します。例では、左ブロックで `c² =`、右ブロックで `a² + b²` を構築します。[setSuperscript](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setSuperscript-java.lang.String-) は、すべての 3 つのべき乗に対して編集可能な数式上付き文字を作成します。
 
 ```java
 import com.aspose.slides.*;
@@ -110,15 +110,15 @@ try {
 }
 ```
 
-[joinBlock](https://reference.aspose.com/slides/java/com.aspose.slides/imathblock/#joinBlock-com.aspose.slides.IMathBlock-) は、`leftBlock` 自身を返し、現在は順序どおりに両方の部分を含み、`rightBlock` は空になります。結合したブロックは [IMathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/imathparagraph/) に一度だけ追加します。`equation.pptx` を再度開くと、段落には `c² = a² + b²` を表す 1 つのブロックが含まれ、3 つのべき乗はすべて数式上付き文字として保持されます。
+[joinBlock](https://reference.aspose.com/slides/java/com.aspose.slides/imathblock/#joinBlock-com.aspose.slides.IMathBlock-) は `leftBlock` 自身を返し、順序通りに両方の部分を含み、`rightBlock` を空にします。結合されたブロックは [IMathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/imathparagraph/) に一度だけ追加します。`equation.pptx` を再度開くと、段落は `c² = a² + b²` を表す 1 つのブロックを含み、3 つのべき乗はすべて数式上付き文字として保持されます。
 
-[add](https://reference.aspose.com/slides/java/com.aspose.slides/imathelementcollection/#add-com.aspose.slides.IMathElement-) を `leftBlock.add(rightBlock)` と呼び出すと、ブロックを直接入れ子にしようとして `InvalidOperationException` がスローされます。
+Calling [add](https://reference.aspose.com/slides/java/com.aspose.slides/imathelementcollection/#add-com.aspose.slides.IMathElement-) as `leftBlock.add(rightBlock)` instead attempts to nest one block directly inside another and throws `InvalidOperationException`.
 
 ## **分数の追加**
 
-[divide](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#divide-com.aspose.slides.IMathElement-) を使用して分数を作成します。[MathFractionTypes](https://reference.aspose.com/slides/java/com.aspose.slides/mathfractiontypes/) で分数のスタイルを選択できます。
+Use [divide](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#divide-com.aspose.slides.IMathElement-) to create a fraction. You can choose a fraction style with [MathFractionTypes](https://reference.aspose.com/slides/java/com.aspose.slides/mathfractiontypes/).
 
-![1 を x で割った斜めの分数](powerpoint-math-equations_4.png)
+![1÷x を示す斜めの数式分数](powerpoint-math-equations_4.png)
 
 ```java
 import com.aspose.slides.*;
@@ -142,7 +142,7 @@ try {
 }
 ```
 
-スタックされた分数には、[MathFractionTypes.Bar](https://reference.aspose.com/slides/java/com.aspose.slides/mathfractiontypes/#Bar) を使用します:
+For a stacked fraction, use [MathFractionTypes.Bar](https://reference.aspose.com/slides/java/com.aspose.slides/mathfractiontypes/#Bar):
 
 ```java
 import com.aspose.slides.*;
@@ -152,9 +152,9 @@ IMathFraction stackedFraction = new MathematicalText("x + 1").divide("y - 1", Ma
 
 ## **根号の追加**
 
-[radical](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#radical-com.aspose.slides.IMathElement-) を使用して平方根、立方根、またはその他の根号を作成します。現在の要素が基底になり、引数が次数になります。
+Use [radical](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#radical-com.aspose.slides.IMathElement-) to create a square root, cube root, or other root. The current element becomes the base, and the argument becomes the degree.
 
-![x が根号記号の下にある n 次根号式](powerpoint-math-equations_5.png)
+![x が根号記号の下にある n 乗根の式](powerpoint-math-equations_5.png)
 
 ```java
 import com.aspose.slides.*;
@@ -180,11 +180,11 @@ try {
 
 ### **平方根の次数の表示・非表示**
 
-平方根は明示的な 2 を表示するか、従来の √x 表記を使用できます。[IMathRadical](https://reference.aspose.com/slides/java/com.aspose.slides/imathradical/) の [setHideDegree](https://reference.aspose.com/slides/java/com.aspose.slides/imathradical/#setHideDegree-boolean-) メソッドでどちらの形が表示されるかを制御します。どちらの形も編集可能な数式内で次数 2 と被根 x を保持します。
+A square root can display an explicit 2 or use the conventional √x notation. The [setHideDegree](https://reference.aspose.com/slides/java/com.aspose.slides/imathradical/#setHideDegree-boolean-) method of [IMathRadical](https://reference.aspose.com/slides/java/com.aspose.slides/imathradical/) controls which form appears. Both forms retain the degree 2 and the radicand x in the editable equation.
 
-![左側に次数が表示され、右側に非表示の同じ平方根](square-root-degree.png)
+![左側は次数が表示され、右側は非表示の同じ平方根](square-root-degree.png)
 
-例では同じ平方根を 2 回保存します。`visible-degree.pptx` では 2 が表示され、`hidden-degree.pptx` では非表示になります。
+The example saves the same square root twice. In `visible-degree.pptx`, the 2 is visible. In `hidden-degree.pptx`, it is hidden.
 
 ```java
 import com.aspose.slides.*;
@@ -209,11 +209,11 @@ try {
 }
 ```
 
-## **関数およびリミットの追加**
+## **関数とリミットの追加**
 
-[asArgumentOfFunction](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#asArgumentOfFunction-com.aspose.slides.IMathElement-) または [function](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#function-com.aspose.slides.IMathElement-) を使用して `sin(x)`、`log(x)`、またはカスタム関数名などの関数を作成します。リミットの場合は、[MathLimit](https://reference.aspose.com/slides/java/com.aspose.slides/mathlimit/) に `lim` を入れるか、[setLowerLimit](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setLowerLimit-com.aspose.slides.IMathElement-) を使用します。
+Use [asArgumentOfFunction](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#asArgumentOfFunction-com.aspose.slides.IMathElement-) or [function](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#function-com.aspose.slides.IMathElement-) for functions such as `sin(x)`, `log(x)`, or custom function names. For limits, put `lim` in a [MathLimit](https://reference.aspose.com/slides/java/com.aspose.slides/mathlimit/) or use [setLowerLimit](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setLowerLimit-com.aspose.slides.IMathElement-).
 
-![x が無限大に近づくときのリミット](powerpoint-math-equations_8.png)
+![x が無限大に近づくリミット](powerpoint-math-equations_8.png)
 
 ```java
 import com.aspose.slides.*;
@@ -238,7 +238,7 @@ try {
 }
 ```
 
-カスタム関数名の場合、関数名を現在の要素にして、その引数で [function](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#function-com.aspose.slides.IMathElement-) を呼び出します:
+For a custom function name, make the function name the current element and call [function](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#function-com.aspose.slides.IMathElement-) with its argument:
 
 ```java
 import com.aspose.slides.*;
@@ -248,9 +248,9 @@ IMathFunction customFunction = new MathematicalText("f").function("x + 1");
 
 ## **N 進演算子と積分の追加**
 
-[nary](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#nary-int-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-) を使用して総和、和集合、交集合、その他の大きな演算子を作成します。[integral](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#integral-int-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-) を使用して積分を作成します。両方のメソッドで下限と上限を設定できます。
+Use [nary](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#nary-int-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-) for summations, unions, intersections, and other large operators. Use [integral](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#integral-int-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-) for integrals. Both methods let you set lower and upper limits.
 
-![下限と上限がある総和](powerpoint-math-equations_7.png)
+![上下限付きの総和](powerpoint-math-equations_7.png)
 
 ```java
 import com.aspose.slides.*;
@@ -277,9 +277,9 @@ try {
 }
 ```
 
-N 進演算子は、オプションの下限・上限を持つ大きな演算子向けです。`+`、`-`、`=` などの単純な演算子は通常 [MathematicalText](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/) で追加し、式に結合します。
+N-ary operators are for large operators with optional limits. Simple operators such as `+`, `-`, and `=` are usually added as [MathematicalText](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/) and joined into the expression.
 
-積分の場合は、[integral](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#integral-int-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-) を使用します:
+For an integral, use [integral](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#integral-int-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-):
 
 ```java
 import com.aspose.slides.*;
@@ -290,9 +290,9 @@ IMathNaryOperator integral = integralBase.integral(MathIntegralTypes.Simple, "0"
 
 ## **複合演算子の作成**
 
-`==` を 2 つのオペランド間の単一演算子として使用するには、両方の等号を含む [MathematicalText](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/) に対して [toBox](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#toBox--) を呼び出します。得られた [IMathBox](https://reference.aspose.com/slides/java/com.aspose.slides/imathbox/) で [setOperatorEmulator](https://reference.aspose.com/slides/java/com.aspose.slides/imathbox/#setOperatorEmulator-boolean-) を `true` に設定すると、グループが数式演算子として機能します。デフォルトは `false` です。
+To use `==` as a single operator between two operands, call [toBox](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#toBox--) on the [MathematicalText](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/) containing both equals signs. On the resulting [IMathBox](https://reference.aspose.com/slides/java/com.aspose.slides/imathbox/), call [setOperatorEmulator](https://reference.aspose.com/slides/java/com.aspose.slides/imathbox/#setOperatorEmulator-boolean-) with `true` so the group acts as a mathematical operator. The default is `false`.
 
-[setNoBreak](https://reference.aspose.com/slides/java/com.aspose.slides/imathbox/#setNoBreak-boolean-) はボックス内の改行を制御します。例ではこのオプションをデフォルト値の `true` に明示的に設定し、2 つの等号を一緒に保ちます。式の残りは折り返すことができます。
+[setNoBreak](https://reference.aspose.com/slides/java/com.aspose.slides/imathbox/#setNoBreak-boolean-) controls line breaks inside the box. The example explicitly sets this option to its default value of `true` to keep the two equals signs together. The rest of the equation can still wrap.
 
 ```java
 import com.aspose.slides.*;
@@ -319,9 +319,9 @@ try {
 
 ## **行列の追加**
 
-[MathMatrix](https://reference.aspose.com/slides/java/com.aspose.slides/mathmatrix/) を使用して行と列を作成します。行列は既定では括弧を含まないため、括弧、角括弧、または波括弧が必要な場合は行列全体を囲んでください。
+Use [MathMatrix](https://reference.aspose.com/slides/java/com.aspose.slides/mathmatrix/) for rows and columns. Matrices do not include brackets by default, so enclose the matrix when you need parentheses, brackets, or braces.
 
-![1 つの空セルを含む 2 行の数式行列](powerpoint-math-equations_10.png)
+![1 つの空セルを持つ 2 行の数式行列](powerpoint-math-equations_10.png)
 
 ```java
 import com.aspose.slides.*;
@@ -349,13 +349,51 @@ try {
 }
 ```
 
-### **既存の行列を編集**
+### **空の行列セルのプレースホルダーの表示・非表示**
 
-線形代数のレッスンが、前の例で保存された `matrix.pptx` の係数行列から始まると想定します。次の練習では最初の式を保持し、2 番目を 2 つの新しい式に置き換え、変数のセットを修正します。既存の行列は [IMathMatrix](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/) を通じて開き、まだ適用可能な係数を保持します。
+By default, [IMathMatrix.getHidePlaceholders](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#getHidePlaceholders--) returns `false`. PowerPoint shows a dotted box in each empty cell while you edit the slide. Call [setHidePlaceholders](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setHidePlaceholders-boolean-) with `true` to hide those boxes.
 
-![元の 2 行係数行列：1、x、空セルが 1 行目、x、2、y が 2 行目にある](matrix-before-edit.png)
+The following example places two 2×2 matrices side by side. Each has `a` and `b` on the diagonal. The other two cells are left `null`.
 
-行と列のインデックスは 0 から始まり、各呼び出し時点での行列の状態を指します。インデックス 1 の前に行を挿入すると、元の 2 行目がインデックス 2 に移動します。インデックス 2 の後に挿入すると行が追加入ります。インデックス 2 の行を削除すると、元の 2 行目が削除され、追加入された行が 1 つ上に移動します。列も同様にシフトします。
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    for (boolean hide : new boolean[] { false, true }) {
+        IMathMatrix matrix = new MathMatrix(2, 2);
+        matrix.set_Item(0, 0, new MathematicalText("a"));
+        matrix.set_Item(1, 1, new MathematicalText("b"));
+        matrix.setHidePlaceholders(hide);
+
+        IAutoShape shape = slide.getShapes().addMathShape(hide ? 360 : 80, 150, 220, 120);
+        IMathPortion portion = (IMathPortion) shape.getTextFrame().getParagraphs().get_Item(0).getPortions().get_Item(0);
+        portion.getMathParagraph().add(new MathBlock(matrix));
+    }
+
+    presentation.save("matrix-placeholders.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+Open `matrix-placeholders.pptx` in PowerPoint's Normal view. Click inside either equation to edit it, then click a blank area of the slide to compare both matrices.
+
+| `setHidePlaceholders(false)` | `setHidePlaceholders(true)` |
+|:---:|:---:|
+| ![PowerPoint shows dotted boxes in the two empty cells.](matrix-placeholders-visible.png) | ![PowerPoint shows only the diagonal entries, a and b.](matrix-placeholders-hidden.png) |
+
+Hiding the placeholders keeps every row and column intact. Both matrices remain 2×2, and the empty cells remain `null` without acquiring a zero value. The dotted boxes are editing guides in PowerPoint.
+
+### **既存の行列の編集**
+
+Suppose a linear algebra lesson starts with the coefficient matrix in `matrix.pptx`, saved by the preceding example. For the next exercise, keep the first equation, replace the second with two new equations, and revise the set of variables. Open the existing matrix through [IMathMatrix](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/) to keep the coefficients that still apply.
+
+![最初の行に 1、x、空セル、2 行目に x、2、y がある元の 2 行係数行列](matrix-before-edit.png)
+
+Row and column indices start at zero and refer to the matrix as it stands at each call. Inserting a row before index 1 moves the original second row to index 2. Inserting after index 2 then appends a row. Deleting row 2 removes the original second equation and moves the appended row up one position. Columns shift in the same way.
 
 ```java
 import com.aspose.slides.*;
@@ -374,7 +412,7 @@ try {
     matrix.insertColumnAfter(3);
     matrix.deleteColumn(3);
 
-    // 新しいセルは最初は null です。まず非ゼロの係数を設定します。
+    // 新しいセルは最初は null です。非ゼロ係数を最初に設定します。
     matrix.set_Item(1, 0, new MathematicalText("12"));
     matrix.set_Item(1, 1, new MathematicalText("1"));
     matrix.set_Item(2, 2, new MathematicalText("10"));
@@ -396,15 +434,55 @@ try {
 }
 ```
 
-[setColumnAlignment](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setColumnAlignment-int-int-) は最初の列を左揃えにします。[setColumnsAlignment](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setColumnsAlignment-int-long-int-) はインデックス 1 から開始する 3 つの連続列を右揃えにします。`updated-matrix.pptx` では、行列に 3 つの式と 4 つの変数があり、元の 1 行目の係数 `1` と `x` が現在は 1 列目と 3 列目に表示されます。
+[setColumnAlignment](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setColumnAlignment-int-int-) aligns the first column to the left. [setColumnsAlignment](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setColumnsAlignment-int-long-int-) aligns three consecutive columns to the right, starting at index 1. In `updated-matrix.pptx`, the matrix has three equations and four variables. The original first-row coefficients `1` and `x` now appear in the first and third columns.
 
-![更新された 3 行行列：行 1,0,x,0; 12,1,0,0; 0,0,10,1 を示す](matrix-after-edit.png)
+![更新された 3 行行列は行 1,0,x,0; 12,1,0,0; 0,0,10,1 を示す](matrix-after-edit.png)
+
+### **行列の行と列の間隔設定**
+
+The example creates a 2 × 2 matrix of fractions with a minimum column width of 48 points, a column gap of 12 points, and a row gap of 1.5 lines.
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    IAutoShape shape = slide.getShapes().addMathShape(20, 40, 300, 180);
+    IMathPortion portion = (IMathPortion) shape.getTextFrame().getParagraphs().get_Item(0).getPortions().get_Item(0);
+
+    MathMatrix matrix = new MathMatrix(2, 2);
+    matrix.set_Item(0, 0, new MathematicalText("1").divide("2"));
+    matrix.set_Item(0, 1, new MathematicalText("1").divide("3"));
+    matrix.set_Item(1, 0, new MathematicalText("2").divide("3"));
+    matrix.set_Item(1, 1, new MathematicalText("3").divide("4"));
+
+    matrix.setMinColumnWidth(960);
+    matrix.setColumnGapRule(MathSpacingRules.Exactly);
+    matrix.setColumnGap(240);
+    matrix.setRowGapRule(MathSpacingRules.Multiple);
+    matrix.setRowGap(3);
+
+    portion.getMathParagraph().add(new MathBlock(matrix));
+    
+    presentation.save("matrix-spacing.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+[setMinColumnWidth](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setMinColumnWidth-long-) sets the minimum width of each column in twips (20 twips = 1 point). [setColumnGap](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setColumnGap-long-) adds space between adjacent columns. Both contribute to the distance from the start of one column to the start of the next.
+
+[setColumnGapRule](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setColumnGapRule-int-) and [setRowGapRule](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setRowGapRule-int-) select the [MathSpacingRules](https://reference.aspose.com/slides/java/com.aspose.slides/mathspacingrules/) value for each direction. With `Exactly`, both gap values are measured in twips. With `Multiple`, each unit passed to `setColumnGap` represents 0.5 em, and each unit passed to [setRowGap](https://reference.aspose.com/slides/java/com.aspose.slides/imathmatrix/#setRowGap-long-) represents half a line. The other column spacing rules ignore the value passed to `setColumnGap`.
+
+These settings apply within the matrix. Paragraph spacing controls the surrounding text layout. For rows within an equation array, see [行間設定](#configure-row-spacing).
 
 ## **数式配列の追加**
 
-[toMathArray](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#toMathArray--) を使用すると、整列された式または縦にスタックされた式の配列が作成できます。
+Use [toMathArray](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#toMathArray--) when you need aligned equations or a vertical stack of expressions.
 
-![x が y の上にある縦の数式配列](powerpoint-math-equations_11.png)
+![x が上、y が下の垂直数式配列](powerpoint-math-equations_11.png)
 
 ```java
 import com.aspose.slides.*;
@@ -429,11 +507,11 @@ try {
 }
 ```
 
-### **配列を周囲の要素と揃える**
+### **配列を周囲の要素と整列**
 
-[setBaseJustification](https://reference.aspose.com/slides/java/com.aspose.slides/imatharray/#setBaseJustification-int-) は、配列の垂直位置を隣接する数式要素に対して制御します。以下の例は、最初の行、配列の中心、最後の行での揃えを比較しています。
+[setBaseJustification](https://reference.aspose.com/slides/java/com.aspose.slides/imatharray/#setBaseJustification-int-) controls the vertical alignment of an array relative to the mathematical elements beside it. The example below compares alignment with the first row, the center of the array, and the last row.
 
-次の例は、3 つの同一配列を作成します。各配列は 3 行で、隣接要素は `A=` と `=B` です。すべての数式テキストは Cambria Math 24pt を使用し、配列の揃えだけが変わります。
+The following example creates three identical arrays, each with three rows and the neighboring elements `A=` and `=B`. All mathematical text uses Cambria Math at 24 points. Only the array alignment changes.
 
 ```java
 import com.aspose.slides.*;
@@ -489,17 +567,17 @@ try {
 }
 ```
 
-以下の比較は PowerPoint で保存されたプレゼンテーションを示しています。各配列の横にある `A=` と `=B` の位置に注意してください。
+The following comparison shows the saved presentation in PowerPoint. Notice the position of `A=` and `=B` beside each array.
 
-![上部、中央、下部揃えの数式配列と同一の隣接要素を示す PowerPoint の画像](equation-array-alignment.png)
+![PowerPoint の数式配列（上部、中央、下部揃え）と同一の隣接要素](equation-array-alignment.png)
 
-### **行間の設定**
+### **行間設定**
 
-[setRowSpacingRule](https://reference.aspose.com/slides/java/com.aspose.slides/imatharray/#setRowSpacingRule-int-) は配列内の行の間隔ルールを選択します。[setRowSpacing](https://reference.aspose.com/slides/java/com.aspose.slides/imatharray/#setRowSpacing-long-) は明示的な間隔ルールの数値を提供し、プリセットルールでは無視されます。
+[setRowSpacingRule](https://reference.aspose.com/slides/java/com.aspose.slides/imatharray/#setRowSpacingRule-int-) selects the spacing rule for rows within the array. [setRowSpacing](https://reference.aspose.com/slides/java/com.aspose.slides/imatharray/#setRowSpacing-long-) supplies a numeric value for an explicit spacing rule and is ignored by the preset rules.
 
-正確な間隔の場合、数値はポイントで測定されます。比例間隔の場合は半行で測定され、例の `3` の値は 1.5 行を指定します。明示的な値を指定する場合は、両方のプロパティを設定してください。数値だけを変更しても間隔ルールは選択されません。
+For exact spacing, the value is measured in points. For proportional spacing, it is measured in half-lines: the value `3` in the example specifies 1.5 lines. Set both properties when specifying an explicit value; changing the numeric value alone does not select a spacing rule.
 
-以下の例は、同一の式、揃え、フォント設定で 5 つのプレゼンテーションを保存します。最初の 3 つはプリセットを使用し、最後の 2 つは明示的な値を示します。
+The example below saves five presentations with the same equations, alignment, and font settings. The first three use presets; the last two show explicit values.
 
 ```java
 import com.aspose.slides.*;
@@ -548,13 +626,74 @@ for (int i = 0; i < rules.length; i++) {
 }
 ```
 
-配列の行間は段落の間隔とは別です。[setSpaceBefore](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setSpaceBefore-float-) と [setSpaceAfter](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setSpaceAfter-float-) は配列行間ではなく、包含する段落の前後にスペースを追加します。同様に、[IMathParagraph.setJustification](https://reference.aspose.com/slides/java/com.aspose.slides/imathparagraph/#setJustification-int-) は数式段落全体の水平位置を決定し、配列の垂直揃え設定を置き換えるものではありません。
+Array row spacing is separate from paragraph spacing. [setSpaceBefore](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setSpaceBefore-float-) and [setSpaceAfter](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraphformat/#setSpaceAfter-float-) add space around the containing paragraph, not between array rows. Likewise, [IMathParagraph.setJustification](https://reference.aspose.com/slides/java/com.aspose.slides/imathparagraph/#setJustification-int-) positions the whole math paragraph horizontally; it does not replace the array's vertical alignment setting.
+
+### **数式列の水平分配**
+
+Use [setMaximumDistribution](https://reference.aspose.com/slides/java/com.aspose.slides/imatharray/#setMaximumDistribution-boolean-) to expand an equation array to the width available in its container, such as a text frame. Use [setObjectDistribution](https://reference.aspose.com/slides/java/com.aspose.slides/imatharray/#setObjectDistribution-boolean-) to spread the equation columns to the edges of the array itself. For vertical alignment relative to surrounding text, use [setBaseJustification](https://reference.aspose.com/slides/java/com.aspose.slides/imatharray/#setBaseJustification-int-). For vertical spacing between rows, use [setRowSpacingRule](https://reference.aspose.com/slides/java/com.aspose.slides/imatharray/#setRowSpacingRule-int-) and [setRowSpacing](https://reference.aspose.com/slides/java/com.aspose.slides/imatharray/#setRowSpacing-long-).
+
+The example places the same three rows in four equal-sized frames. In `x&=1&y&=2`, the first and third `&` align the equals signs within their respective columns. The middle `&` separates the columns so PowerPoint can insert space between them. All four arrays use the same font size, row spacing, and paragraph formatting.
+
+```java
+import com.aspose.slides.*;
+
+class RowFactory {
+    MathematicalText createRow(String expression) {
+        MathematicalText text = new MathematicalText(expression);
+        text.getFormat().setFontHeight(20);
+        return text;
+    }
+}
+
+RowFactory factory = new RowFactory();
+Presentation presentation = new Presentation();
+try {
+    presentation.getSlideSize().setSize(720, 440, SlideSizeScaleType.DoNotScale);
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    String[] labels = { "Both off", "Maximum only", "Object only", "Both on" };
+    boolean[] maximumDistribution = { false, true, false, true };
+    boolean[] objectDistribution = { false, false, true, true };
+
+    int y = 5;
+    for (int i = 0; i < labels.length; i++) {
+        IAutoShape label = shapes.addAutoShape(ShapeType.Rectangle, 5, y, 145, 104);
+        label.getTextFrame().setText(labels[i]);
+        label.getTextFrame().getParagraphs().get_Item(0).getPortions().get_Item(0).getPortionFormat().setFontHeight(17);
+
+        IAutoShape frame = shapes.addMathShape(155, y, 550, 104);
+        frame.getTextFrame().getTextFrameFormat().setAutofitType(TextAutofitType.None);
+
+        IMathPortion portion = (IMathPortion) frame.getTextFrame().getParagraphs().get_Item(0).getPortions().get_Item(0);
+        portion.getMathParagraph().setJustification(MathJustification.LeftJustified);
+
+        MathematicalText firstRow = factory.createRow("x&=1&y&=2");
+        MathematicalText secondRow = factory.createRow("a+b+c&=12&z&=u+v");
+        MathematicalText thirdRow = factory.createRow("k&=0&t&=3");
+        MathArray array = new MathArray(firstRow);
+        array.getArguments().add(secondRow);
+        array.getArguments().add(thirdRow);
+        array.setMaximumDistribution(maximumDistribution[i]);
+        array.setObjectDistribution(objectDistribution[i]);
+
+        portion.getMathParagraph().add(new MathBlock(array));
+        y += 108;
+    }
+    presentation.save("equation-array-distribution.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+In PowerPoint, **Both off** and **Object only** look alike because the compact array has no extra width to distribute. With **Maximum only**, PowerPoint leaves space on both sides of the array’s contents and between the columns. With **Both on**, the outer columns reach the edges of the available width and the extra space falls between them.
+
+![PowerPoint の 4 つの分配設定の比較、コンパクト列、列間と周囲の余白、列が両端に広がる様子](equation-array-distribution.png)
 
 ## **三角関数の追加**
 
-[arg] が現在の要素で関数名が既知の場合は、[asArgumentOfFunction](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#asArgumentOfFunction-com.aspose.slides.IMathElement-) を使用します。
+Use [asArgumentOfFunction](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#asArgumentOfFunction-com.aspose.slides.IMathElement-) when the argument is the current element and the function name is known.
 
-![2x に適用された三角関数 cos の画像](powerpoint-math-equations_6.png)
+![cos が 2x に適用された三角関数](powerpoint-math-equations_6.png)
 
 ```java
 import com.aspose.slides.*;
@@ -578,11 +717,11 @@ try {
 }
 ```
 
-## **下付文字と上付文字の追加**
+## **下付き文字と上付き文字の追加**
 
-インデックスやべき乗のために下付文字と上付文字のヘルパーを使用します。インデックスが基底の左側に表示する必要がある場合は、[setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setSubSuperscriptOnTheLeft-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-) を使用します。
+Use the subscript and superscript helpers for indexes and powers. When the indexes must appear on the left side of the base, use [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setSubSuperscriptOnTheLeft-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-).
 
-![左側に下付文字 1、上付文字 n を持つ大文字 Y の画像](powerpoint-math-equations_9.png)
+![左側に下付き 1、上付き n を持つ大文字 Y](powerpoint-math-equations_9.png)
 
 ```java
 import com.aspose.slides.*;
@@ -606,11 +745,11 @@ try {
 }
 ```
 
-### **右側の下付文字と上付文字を揃える**
+### **右側の下付き文字と上付き文字の整列**
 
-同一基底に対して両方のスクリプトを配置する場合は、[MathRightSubSuperscriptElement](https://reference.aspose.com/slides/java/com.aspose.slides/mathrightsubsuperscriptelement/) を使用します。その [setAlignScripts](https://reference.aspose.com/slides/java/com.aspose.slides/imathrightsubsuperscriptelement/#setAlignScripts-boolean-) メソッドは水平位置を制御し、`false`（既定）では基底の輪郭に従い、`true` ではスクリプトを水平に揃えます。
+When both scripts belong to the same base, use [MathRightSubSuperscriptElement](https://reference.aspose.com/slides/java/com.aspose.slides/mathrightsubsuperscriptelement/). Its [setAlignScripts](https://reference.aspose.com/slides/java/com.aspose.slides/imathrightsubsuperscriptelement/#setAlignScripts-boolean-) method controls their horizontal positions: `false` (the default) lets them follow the contour of the base, while `true` aligns the scripts horizontally with each other.
 
-この例は同一の編集可能な式を 2 つ並べて配置します。両方とも数式イタリック f (U+1D453)、下付文字 1、上付文字 2、Cambria Math 72pt を使用しています。傾斜した基底により、PowerPoint で違いが確認できます。例を実行する前に Cambria Math をインストールしてください。
+This example places two copies of the same editable expression side by side. Both use mathematical italic f (U+1D453), a lower script of 1, an upper script of 2, and Cambria Math at 72 points. The sloping base makes the difference visible in PowerPoint. Install Cambria Math before running the example.
 
 ```java
 import com.aspose.slides.*;
@@ -646,15 +785,15 @@ try {
 }
 ```
 
-![左側は setAlignScripts が false、右側は true に設定された PowerPoint の 2 つの編集可能式](aligned-scripts.png)
+![左側は setAlignScripts が false、右側は true に設定された 2 つの編集可能な式](aligned-scripts.png)
 
-左側では下付文字が上付文字より左に開始し、基底の輪郭に従います。右側では 2 つのスクリプトが水平に揃えられます。
+On the left, the lower script starts farther left than the upper script, following the base contour. On the right, the two scripts align horizontally with each other.
 
 ## **区切り記号の追加**
 
-[enclose](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#enclose-char-char-) を使用して式を区切り記号で囲みます。複数要素を含む区切り式の場合、区切り文字を設定することもできます。
+Use [enclose](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#enclose-char-char-) to put an expression inside delimiters. You can also set a separator character for delimiter expressions that contain several elements.
 
-![x、y、z を縦棒で区切った区切り式の画像](powerpoint-math-equations_13.png)
+![x、y、z が縦棒で区切られた区切り式](powerpoint-math-equations_13.png)
 
 ```java
 import com.aspose.slides.*;
@@ -683,9 +822,9 @@ try {
 
 ### **区切り記号のサイズと配置**
 
-[setGrowToMatchOperandHeight](https://reference.aspose.com/slides/java/com.aspose.slides/imathdelimiter/#setGrowToMatchOperandHeight-boolean-) に `true` を渡すと、縦に長いオペランドに合わせて括弧が成長します。`false` を渡すと通常サイズのままです。[setDelimiterShape](https://reference.aspose.com/slides/java/com.aspose.slides/imathdelimiter/#setDelimiterShape-int-) を [MathDelimiterShape](https://reference.aspose.com/slides/java/com.aspose.slides/mathdelimitershape/) のいずれかの値とともに使用します。`Centered` は括弧を数式軸の中心に配置し、`Match` は囲む内容に合わせて配置します。どちらも区切り記号だけに影響し、内部の式は変わりません。
+Pass `true` to [setGrowToMatchOperandHeight](https://reference.aspose.com/slides/java/com.aspose.slides/imathdelimiter/#setGrowToMatchOperandHeight-boolean-) to let the parentheses grow around a tall operand, or pass `false` to keep them at their normal size. Use [setDelimiterShape](https://reference.aspose.com/slides/java/com.aspose.slides/imathdelimiter/#setDelimiterShape-int-) with one of two [MathDelimiterShape](https://reference.aspose.com/slides/java/com.aspose.slides/mathdelimitershape/) values. `Centered` centers the parentheses on the math axis, which runs through the middle of the equals sign. `Match` aligns them with the enclosed content. Both settings affect only the delimiters. The expression inside stays the same.
 
-例では `x` の指数に分数を置き、式がベースラインより上に伸びるようにしています。すべての 4 つの式は同一の括弧とフォント設定を使用します。
+The example places a fraction in the exponent of `x` so the expression extends farther above the baseline than below it. All four equations use the same parentheses and font settings.
 
 ```java
 import com.aspose.slides.*;
@@ -714,15 +853,15 @@ try {
 }
 ```
 
-PowerPoint で行を比較すると、上段では括弧が指数を囲むように成長し、両形状で同じに見えます。下段では成長がオフです。左側の小さい括弧（`Centered`）は等号の中心に合わせ、右側の括弧（`Match`）は式の上部に高く配置されます。
+In PowerPoint, compare the rows to see the effect of growth. In the top row, the parentheses grow to enclose the exponent and look alike for both shapes. In the bottom row, growth is off. The smaller parentheses on the left (`Centered`) align with the equals sign, while those on the right (`Match`) sit higher around the expression.
 
-![上段は指数を囲むように成長した括弧、下段は成長しない括弧。左は Centered、右は Match の画像](delimiter-sizing.png)
+![PowerPoint の 4 つの式で、上部はデリミタ拡大有効、下部は無効、左は Centered、右は Match](delimiter-sizing.png)
 
 ## **枠付きボックスの追加**
 
-分数に対して [toBorderBox](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#toBorderBox--) を呼び出すと、式全体を枠で囲むことができます。返される [IMathBorderBox](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/) は既定で 4 辺すべてを表示します。[setHideTop](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setHideTop-boolean-)、[setHideBottom](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setHideBottom-boolean-)、[setHideLeft](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setHideLeft-boolean-)、[setHideRight](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setHideRight-boolean-) を使用して個別の辺を非表示にできます。
+Call [toBorderBox](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#toBorderBox--) on a fraction to frame the entire expression. The returned [IMathBorderBox](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/) shows all four sides by default. Use [setHideTop](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setHideTop-boolean-), [setHideBottom](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setHideBottom-boolean-), [setHideLeft](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setHideLeft-boolean-), and [setHideRight](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setHideRight-boolean-) to remove individual sides.
 
-例では同一分数のコピーをスライドに 6 つ配置します。取り消し線を示すために、すべての辺を非表示にし、[setStrikethroughBottomLeftToTopRight](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setStrikethroughBottomLeftToTopRight-boolean-) に `true` を渡して右上がりの対角線（↗）を、または [setStrikethroughTopLeftToBottomRight](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setStrikethroughTopLeftToBottomRight-boolean-) に `true` を渡して左下がりの対角線（↘）を描画します。さらに、任意の組み合わせで [setStrikethroughHorizontal](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setStrikethroughHorizontal-boolean-) や [setStrikethroughVertical](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setStrikethroughVertical-boolean-) を使用できます。
+The example places six copies of the same fraction on one slide. To show cancellation, hide all four sides and pass `true` to [setStrikethroughBottomLeftToTopRight](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setStrikethroughBottomLeftToTopRight-boolean-) for a rising diagonal (↗) or [setStrikethroughTopLeftToBottomRight](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setStrikethroughTopLeftToBottomRight-boolean-) for a falling diagonal (↘). You can also use [setStrikethroughHorizontal](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setStrikethroughHorizontal-boolean-) or [setStrikethroughVertical](https://reference.aspose.com/slides/java/com.aspose.slides/imathborderbox/#setStrikethroughVertical-boolean-) with any combination of visible sides.
 
 ```java
 import com.aspose.slides.*;
@@ -767,24 +906,24 @@ try {
 }
 ```
 
-![上段：全枠、下・左側、右上がり対角線。下段：右下がり対角線、横ストライク、縦ストライク＋全枠の 6 つの編集可能分数の画像](border-box-fractions.png)
+![PowerPoint の 6 つの編集可能な分数。上段：全枠、下と左側、上昇対角線。下段：下降対角線、水平ストライク、垂直ストライクと全枠](border-box-fractions.png)
 
-この分数では横のストライクが分数バーと重なります。縦のストライクは分子と分母の両方を横切り、周囲の枠は表示されたままです。これらの線は式全体を装飾します。通常のテキストの取り消し線は文字ランに対して適用されます。プレゼンテーションを PowerPoint で再度開くと、分子と分母は依然として個別に編集可能です。
+On this fraction, the horizontal strike overlaps the fraction bar. The vertical strike crosses both the numerator and the denominator while the surrounding border stays visible. These lines decorate the whole expression. Ordinary text strikethrough applies to characters in a text run. After reopening the presentation in PowerPoint, you can still edit the numerator and denominator independently.
 
 ## **Phantom 要素で可視性とレイアウトを制御**
 
-[MathPhantom](https://reference.aspose.com/slides/java/com.aspose.slides/mathphantom/) で式をラップすると、式の可視性と式が方程式に貢献するスペースを個別に制御できます。[IMathPhantom](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/) のメソッドは次の機能を制御します：
+Wrap an expression in [MathPhantom](https://reference.aspose.com/slides/java/com.aspose.slides/mathphantom/) to control its visibility and the space it contributes to an equation independently. The [IMathPhantom](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/) methods control the following:
 
-| メソッド | 効果 |
+| Method | Effect |
 | --- | --- |
-| [setShow](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#setShow-boolean-) | `false` を設定すると式を非表示にします。対応する下記メソッドで `true` を設定しない限り、寸法はレイアウトに影響し続けます。 |
-| [setZeroWidth](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#setZeroWidth-boolean-) | 式の横幅を 0 とみなすことで、隣接要素がより近づきます。 |
-| [setZeroAsc](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#setZeroAsc-boolean-) | 上昇部（ベースライン上の高さ）を 0 とみなします。これにより、隣接要素の上側の空間が削減されます。 |
-| [setZeroDesc](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#setZeroDesc-boolean-) | 下降部（ベースライン下の深さ）を 0 とみなします。これにより、分数バーや他のコンテンツが式の下に近づきます。 |
+| [setShow](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#setShow-boolean-) | `false` を渡すと式が非表示になります。以下の対応するメソッドで `true` が設定されない限り、サイズはレイアウトに寄与し続けます。 |
+| [setZeroWidth](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#setZeroWidth-boolean-) | 式の横幅を 0 とみなすことで、隣接要素がより近づくようにします。 |
+| [setZeroAsc](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#setZeroAsc-boolean-) | ベースライン上部の高さ（上昇部）を 0 とみなすことで、隣接要素上部の余白を減らします。 |
+| [setZeroDesc](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#setZeroDesc-boolean-) | ベースライン下部の深さ（下降部）を 0 とみなすことで、分数バーや式下部のコンテンツが隣接要素に近づきます。 |
 
-ベースラインは通常の数式文字が位置する基準線です。コンテンツを非表示にしても寸法は残り、寸法を 0 としても式自体は削除されません。基になる式は [getBase](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#getBase--) で引き続き取得可能です。[setShow](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#setShow-boolean-) に `true` を設定すれば再表示できますが、寸法設定はそのまま保持されます。
+The baseline is the reference line on which ordinary mathematical letters sit. Hiding content does not remove its dimensions, and treating a dimension as zero does not delete the expression. The underlying expression remains available through [getBase](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#getBase--). Pass `true` to [setShow](https://reference.aspose.com/slides/java/com.aspose.slides/imathphantom/#setShow-boolean-) to display it again; the dimension settings remain unchanged.
 
-以下の例は、横に並んだ 5 つのバリエーションを作成します：可視分数、スペースは保持したまま非表示の分数、そして 3 つの次元を 0 とした非表示分数です。各バリエーションは同一の周囲式と Cambria Math 24pt を使用します。すべての式シェイプは同一の上位置に配置され、グレーガイドで示されています。外側の分数の分子に Phantom を配置すると、垂直レイアウトの変化が見やすくなります。
+The example below creates five side-by-side variants: a visible fraction, a hidden fraction that reserves space, and three hidden fractions with one dimension treated as zero. Each variant uses the same surrounding expression and Cambria Math at 24 points. All equation shapes have the same top position, marked by the gray guide. Placing the phantom in the numerator of an outer fraction makes the vertical layout changes easier to see.
 
 ```java
 import com.aspose.slides.*;
@@ -853,13 +992,13 @@ try {
 }
 ```
 
-![可視分数、スペースを保持した非表示分数、ZeroWidth、ZeroAsc、ZeroDesc が有効な非表示分数を比較した 5 つの PowerPoint の画像](math-phantom.png)
+![5 つの式の比較（表示分数、スペースを保持した非表示分数、ZeroWidth、ZeroAsc、ZeroDesc が有効な非表示分数）](math-phantom.png)
 
-## **項のグループ化**
+## **項のグルーピング**
 
-[group](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#group-char-int-int-) を使用して式の上または下にグループ文字を配置します。ラベルとしてリミットを追加して、グループ化された項に名前を付けることができます。
+Use [group](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#group-char-int-int-) to place a grouping character above or below an expression. Add a limit to label the grouped terms.
 
-![下に「任意のテキスト」というラベルが付いた x + y の式の画像](powerpoint-math-equations_15.png)
+![x + y の式に、下に任意のテキストラベルを付けてグルーピング](powerpoint-math-equations_15.png)
 
 ```java
 import com.aspose.slides.*;
@@ -886,9 +1025,9 @@ try {
 
 ## **数式要素の書式設定**
 
-書式設定ヘルパーは、式の可読性が向上する場合にのみ使用してください。たとえば、[overbar](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#overbar--) は数式要素の上にバーを配置します。
+Use formatting helpers only where they clarify the formula. For example, [overbar](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#overbar--) places a bar above a math element.
 
-![上にバーが付いた数式 ABC の画像](powerpoint-math-equations_14.png)
+![ABC の上にバーが付いた数式表現](powerpoint-math-equations_14.png)
 
 ```java
 import com.aspose.slides.*;
@@ -911,11 +1050,50 @@ try {
 }
 ```
 
-### **既存の数式内のテキストを書式設定**
+### **式でシンボルフォントを使用**
 
-既存の数式全体のテキストを書式設定するには、各数式ブロックの要素ツリーを走査します。[IMathElement.getChildren](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#getChildren--) は直接の子要素のみを返すため、分数、スクリプト、根号、その他の入れ子構造内のテキストに到達するには再帰的に呼び出します。開始要素が [MathematicalText](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/) の場合も含めるため、現在の要素とその子要素の両方をチェックします。
+To insert a Wingdings arrow between two operands, create a separate [MathematicalText](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/) element for the arrow. Call [setSymbolFont](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseportionformat/#setSymbolFont-com.aspose.slides.IFontData-) on the format returned by [MathematicalText.getFormat](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/#getFormat--). This gives only the arrow the Wingdings font and preserves the formatting of both operands.
 
-この例では、`input.pptx` に `z = xᵢ / ∛y` のような数式が含まれていると想定します。分子に下付文字を持つ分数と、分母に根号を持つ式です。ブロックのトップレベル要素だけを処理すると、分数内部のテキストが見逃されます。例ではスライドのテキストフレーム内の数式部分を検出し、[IMathPortion.getMathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/imathportion/#getMathParagraph--) でブロックにアクセスし、各テキスト要素の [getFormat](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/#getFormat--) メソッドを通じて [setFontHeight](https://reference.aspose.com/slides/java/com.aspose.slides/baseportionformat/#setFontHeight-float-) を呼び出し、フォントサイズを 28pt に設定します。
+Choose the character code and symbol font together. Wingdings displays `U+F0E0` as a right arrow. Another font may display a different glyph at that code point or have no glyph for it.
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
+    
+    IAutoShape shape = slide.getShapes().addMathShape(20, 20, 240, 90);
+    IMathPortion mathPortion = (IMathPortion) shape.getTextFrame().getParagraphs().get_Item(0).getPortions().get_Item(0);
+
+    MathematicalText left = new MathematicalText("A");
+    MathematicalText arrow = new MathematicalText("\uF0E0");
+    MathematicalText right = new MathematicalText("B");
+    arrow.getFormat().setSymbolFont(new FontData("Wingdings"));
+
+    MathBlock block = new MathBlock();
+    block.add(left);
+    block.add(arrow);
+    block.add(right);
+    mathPortion.getMathParagraph().add(block);
+
+    presentation.save("symbol-font-arrow.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+PowerPoint displays the saved equation as shown below. All three elements remain editable.
+
+![A と B の間に Wingdings の右矢印がある編集可能な式](symbol-font-arrow.png)
+
+[LoadOptions.setDefaultSymbolFont](https://reference.aspose.com/slides/java/com.aspose.slides/loadoptions/#setDefaultSymbolFont-java.lang.String-) configures the default symbol font when loading a presentation. Assigning a symbol font to an individual element does not embed the font in the presentation. Wingdings must be available in the rendering environment.
+
+### **既存の式のテキスト書式設定**
+
+To format text throughout an existing equation, traverse each math block's element tree. [IMathElement.getChildren](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#getChildren--) returns only the immediate children, so call it recursively to reach text inside fractions, scripts, radicals, and other nested structures. Check the current element as well as its children to include the starting element when it is [MathematicalText](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/).
+
+This example assumes that `input.pptx` contains an equation such as `z = xᵢ / ∛y`, with a fraction containing a subscript in its numerator and a radical in its denominator. Processing only the block's top-level elements would miss the text inside the fraction. The example finds mathematical portions in slide text frames, accesses their blocks through [IMathPortion.getMathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/imathportion/#getMathParagraph--), and uses [setFontHeight](https://reference.aspose.com/slides/java/com.aspose.slides/baseportionformat/#setFontHeight-float-) to set the font size to 28 points through each text element's [getFormat](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/#getFormat--) method.
 
 ```java
 import com.aspose.slides.*;
@@ -966,37 +1144,37 @@ try {
 }
 ```
 
-保存されたプレゼンテーションは、各処理された数式のすべてのレベルでテキスト書式が更新され、テキスト内容と数式構造は保持されたままです。
+The saved presentation contains the updated text formatting at every level of each processed equation, while preserving its text content and mathematical structure.
 
 ## **クイックリファレンス**
 
-| タスク | メイン API |
+| タスク | 主な API |
 | --- | --- |
 | 数式テキストの作成 | [MathematicalText](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/) |
 | 要素の結合 | [IMathElement.join](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#join-com.aspose.slides.IMathElement-) |
 | 分数の作成 | [IMathElement.divide](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#divide-com.aspose.slides.IMathElement-) |
-| 上付き文字または下付文字の追加 | [setSuperscript](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setSuperscript-com.aspose.slides.IMathElement-), [setSubscript](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setSubscript-com.aspose.slides.IMathElement-) |
+| 上付き文字または下付き文字の追加 | [setSuperscript](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setSuperscript-com.aspose.slides.IMathElement-), [setSubscript](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setSubscript-com.aspose.slides.IMathElement-) |
 | 関数の追加 | [function](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#function-com.aspose.slides.IMathElement-), [asArgumentOfFunction](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#asArgumentOfFunction-com.aspose.slides.IMathElement-) |
 | 根号の追加 | [IMathElement.radical](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#radical-com.aspose.slides.IMathElement-) |
 | リミットの追加 | [setLowerLimit](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setLowerLimit-com.aspose.slides.IMathElement-), [setUpperLimit](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setUpperLimit-com.aspose.slides.IMathElement-) |
 | 左側スクリプトの追加 | [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#setSubSuperscriptOnTheLeft-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-) |
 | 総和と積分の追加 | [nary](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#nary-int-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-), [integral](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#integral-int-com.aspose.slides.IMathElement-com.aspose.slides.IMathElement-) |
 | 行列の追加 | [MathMatrix](https://reference.aspose.com/slides/java/com.aspose.slides/mathmatrix/) |
-| 数式配列の追加 | [toMathArray](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#toMathArray--) |
+| 式配列の追加 | [toMathArray](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#toMathArray--) |
 | 区切り記号の追加 | [enclose](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#enclose-char-char-) |
 | バーと枠の追加 | [overbar](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#overbar--), [toBorderBox](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#toBorderBox--) |
-| 項のグループ化 | [group](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#group-char-int-int-) |
+| 項のグルーピング | [group](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#group-char-int-int-) |
 
 ## **FAQ**
 
-**既存の PowerPoint の数式を編集できますか？**
+**既存の PowerPoint の数式を編集できますか?**
 
-はい。プレゼンテーションを開き、[MathPortion](https://reference.aspose.com/slides/java/com.aspose.slides/mathportion/) を含むシェイプを見つけ、[getMathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/imathportion/#getMathParagraph--) を呼び出して、その段落内の数式ブロックを更新します。
+Yes. Open the presentation, find the shape that contains a [MathPortion](https://reference.aspose.com/slides/java/com.aspose.slides/mathportion/), call [getMathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/imathportion/#getMathParagraph--), and update the math blocks in that paragraph.
 
-**数式は編集可能な PowerPoint の数式として保存されますか？**
+**数式は編集可能な PowerPoint の数式として保存されますか?**
 
-はい。PPTX に保存すると、Aspose.Slides は数式を編集可能な Office 数式コンテンツとして書き込みます。
+Yes. When you save to PPTX, Aspose.Slides writes the equation as editable Office math content.
 
-**数式を LaTeX にエクスポートできますか？**
+**数式を LaTeX にエクスポートできますか?**
 
-はい。数式の [IMathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/imathparagraph/) をその [IMathPortion](https://reference.aspose.com/slides/java/com.aspose.slides/imathportion/) から取得し、[IMathParagraph.toLatex](https://reference.aspose.com/slides/java/com.aspose.slides/imathparagraph/#toLatex--) を呼び出すと直接エクスポートできます。完全な例については、[Java でのプレゼンテーションから数式をエクスポート](/slides/ja/java/exporting-math-equations/#export-math-equations-to-latex) を参照してください。
+Yes. Get the equation's [IMathParagraph](https://reference.aspose.com/slides/java/com.aspose.slides/imathparagraph/) from its [IMathPortion](https://reference.aspose.com/slides/java/com.aspose.slides/imathportion/), and call [IMathParagraph.toLatex](https://reference.aspose.com/slides/java/com.aspose.slides/imathparagraph/#toLatex--) to export it directly. For a complete example, see [Java のプレゼンテーションから数式をエクスポートする](/slides/ja/java/exporting-math-equations/#export-math-equations-to-latex).

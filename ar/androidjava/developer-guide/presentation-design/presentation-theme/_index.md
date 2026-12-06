@@ -6,15 +6,15 @@ weight: 10
 url: /ar/androidjava/presentation-theme/
 keywords:
 - سمة PowerPoint
-- سمة العرض التقديمي
+- سمة العرض
 - سمة الشريحة
-- تعيين سمة
-- تغيير سمة
-- إدارة سمة
+- ضبط السمة
+- تغيير السمة
+- إدارة السمة
 - سمة خارجية
 - THMX
 - لون السمة
-- لوحة إضافية
+- لوحة ألوان إضافية
 - خط السمة
 - نمط السمة
 - تأثير السمة
@@ -24,23 +24,23 @@ keywords:
 - Android
 - Java
 - Aspose.Slides
-description: "إدارة سمات العرض التقديمي الرئيسية في Aspose.Slides لأجهزة Android عبر Java لإنشاء وتخصيص وتحويل ملفات PowerPoint مع الحفاظ على الهوية البصرية المتناسقة."
+description: "إدارة سمات العروض التقديمية في Aspose.Slides لنظام Android عبر Java لإنشاء وتخصيص وتحويل ملفات PowerPoint بعلامة تجارية متسقة."
 ---
 ## **مقدمة**
 
-يُعرّف سمة العرض مجموعةً منسقة من الألوان والخطوط وأنماط الخلفية والملء والحدود والتأثيرات. تشير الكائنات الواعية بالسمة إلى هذه التعريفات المشتركة بدلاً من تخزين كل خاصية بصرية كقيمة ثابتة، وبالتالي يمكن لتغيير السمة تحديث العديد من الكائنات دفعة واحدة.
+يحدد نمط العرض مجموعة منسقة من الألوان والخطوط وأنماط الخلفية والملء والخطوط والتأثيرات. تشير الكائنات المدركة للنمط إلى هذه التعريفات المشتركة بدلاً من تخزين كل خاصية بصرية كقيمة ثابتة، لذا يمكن لتغيير النمط أن يُحدّث العديد من الكائنات مرة واحدة.
 
-في Aspose.Slides، تتوفر سمة مستوى العرض من خلال [Presentation.getMasterTheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presentation/). يمكن للعرض أيضًا أن يحتوي على تجاوزات سمة على مستويات أدنى. يمكن للماستر أن يتجاوز سمة العرض من خلال [MasterThemeManager.getOverrideTheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/masterthememanager/)، بينما يمكن للتخطيط أو الشريحة الفردية أن تتجاوز سمتها الموروثة من خلال [BaseOverrideThemeManager.getOverrideTheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/baseoverridethememanager/). عمليًا، تُحل السمة الفعّالة لشريحة ما عبر سلسلة الوراثة هذه: سمة العرض، تجاوز الماستر، تجاوز التخطيط، وتجاوز الشريحة.
+في Aspose.Slides، يتوفر نمط مستوى العرض من خلال [Presentation.getMasterTheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presentation/). يمكن للعرض أيضاً أن يحتوي على تجاوزات للنمط في مستويات أدنى. يمكن للماستر أن يتجاوز نمط العرض من خلال [MasterThemeManager.getOverrideTheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/masterthememanager/)، بينما يمكن لتخطيط أو شريحة فردية أن تتجاوز النمط الموروث من خلال [BaseOverrideThemeManager.getOverrideTheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/baseoverridethememanager/). عملياً، يتم حل النمط الفعّال لشريحة من خلال سلسلة الوراثة هذه: نمط العرض، تجاوز الماستر، تجاوز التخطيط، وتجاوز الشريحة.
 
-![مكوّنات السمة: الألوان، الخطوط، أنماط الخلفية، والتأثيرات](theme-constituents.png)
+![مكوّنات النمط: الألوان، الخطوط، أنماط الخلفية، والتأثيرات](theme-constituents.png)
 
-تُظهر الأقسام أدناه أكثر عمليات السمة شيوعًا: فحص السمة، تغيير الألوان والخطوط، نسخ أو تطبيق سمة، تحديث أنماط الخلفية والتأثيرات، وقراءة القيم الفعّالة بعد حل الوراثة والتجاوزات.
+تُظهر الأقسام أدناه أكثر سير عمل شائع للنمط: فحص النمط، تغيير الألوان والخطوط، نسخ أو تطبيق نمط، تحديث أنماط الخلفية والتأثيرات، وقراءة القيم الفعّالة بعد حل الوراثة والتجاوزات.
 
-## **فحص سمة**
+## **فحص السمة**
 
-يُظهر كائن [MasterTheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mastertheme/) مخطط اللون، مخطط الخط، ومخطط التنسيق عبر [MasterTheme.getColorScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mastertheme/)، [MasterTheme.getFontScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mastertheme/)، و[MasterTheme.getFormatScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mastertheme/). يُعد فحص هذه المجموعات قبل تعديلها مفيدًا خاصةً عندما يأتي العرض من مصدر خارجي لأن عدد ومحتوى إدخالات الأنماط يمكن أن يختلف.
+يُظهر كائن [MasterTheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mastertheme/) مخطط ألوان السمة، مخطط الخطوط، ومخطط التنسيق عبر [MasterTheme.getColorScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mastertheme/)، [MasterTheme.getFontScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mastertheme/)، و[MasterTheme.getFormatScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mastertheme/). يكون فحص هذه المجموعات قبل تعديلها مفيدًا بشكل خاص عندما يأتي العرض من مصدر خارجي لأن عدد ومحتوى إدخالات النمط قد يختلف.
 
-المثال التالي يقرأ خصائص السمة الرئيسية ويُبلّغ عن عدد أنماط الخلفية والملء والحدود والتأثيرات المخزنة في السمة:
+المثال التالي يقرأ الخصائص الرئيسية للنمط ويبلغ عن عدد أنماط الخلفية والملء والخط والتأثير المخزنة في النمط:
 
 ```java
 import com.aspose.slides.*;
@@ -64,13 +64,69 @@ try {
 }
 ```
 
-إذا كان الملف يستخدم عدة ماسترات، لا تفترض أن كل شريحة لها نفس السمة الفعّالة. فحص الماستر المرتبط بالشريحة، واستخدم سير عمل السمة الفعّالة الموضَح لاحقًا في هذه المقالة عندما قد تكون هناك تجاوزات في التخطيط أو الشريحة.
+إذا كان الملف يستخدم عدة ماسترات، لا تفترض أن كل شريحة لديها نفس النمط الفعّال. افحص الماستر المرتبط بالشريحة، واستخدم سير عمل النمط الفعّال الموضح لاحقًا في هذه المقالة عندما قد تكون هناك تجاوزات للتخطيط أو الشريحة.
+
+### **الحصول على نمط التعبئة والخط الفعّال للون محدد**
+
+لمقارنة أنماط النمط دون تطبيقها على الأشكال، استدعِ [createThemeEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/baseoverridethememanager/#createThemeEffective--) على مدير نمط الشريحة. استخدم [getFormatScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ithemeeffectivedata/#getFormatScheme--) للنتيجة لاستدعاء [getFillStyles](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iformatschemeeffectivedata/#getFillStyles-java.lang.Integer-) و[getLineStyles](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iformatschemeeffectivedata/#getLineStyles-java.lang.Integer-).
+
+تستخدم الطريقتان `styleColor` لحل الألوان التي تعتمد على القيمة المُعطاة. يمكن للنمط تطبيق تحولات لإنتاج ظلال أفتح أو أغمق. قد تظل الألوان الثابتة دون تغيير.
+
+المثال التالي يقارن أنماط التعبئة والخط للنمط الافتراضي لعرض جديد باستخدام الأحمر والأزرق.
+
+```java
+import com.aspose.slides.*;
+import android.graphics.Color;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    IThemeEffectiveData theme = slide.getThemeManager().createThemeEffective();
+    IFormatSchemeEffectiveData scheme = theme.getFormatScheme();
+
+    for (int styleColor : new int[] { Color.RED, Color.BLUE }) {
+        System.out.println("Style color: " + styleColor);
+
+        for (IFillFormatEffectiveData fill : scheme.getFillStyles(styleColor)) {
+            System.out.println("Fill type: " + fill.getFillType());
+
+            if (fill.getFillType() == FillType.Solid) {
+                System.out.println("  Color: " + fill.getSolidFillColor());
+            } else if (fill.getFillType() == FillType.Gradient) {
+                for (IGradientStopEffectiveData stop : fill.getGradientFormat().getGradientStops()) {
+                    System.out.println("  Gradient stop color: " + stop.getColor());
+                }
+            }
+        }
+
+        for (ILineFormatEffectiveData line : scheme.getLineStyles(styleColor)) {
+            ILineFillFormatEffectiveData fill = line.getFillFormat();
+            System.out.println("Line width: " + line.getWidth() + " pt, fill type: " + fill.getFillType());
+
+            if (fill.getFillType() == FillType.Solid) {
+                System.out.println("  Color: " + fill.getSolidFillColor());
+            } else if (fill.getFillType() == FillType.Gradient) {
+                for (IGradientStopEffectiveData stop : fill.getGradientFormat().getGradientStops()) {
+                    System.out.println("  Gradient stop color: " + stop.getColor());
+                }
+            }
+        }
+    }
+} finally {
+    presentation.dispose();
+}
+```
+
+في النمط الافتراضي، يؤدي التحويل من الأحمر إلى الأزرق إلى تغيير ألوان التعبئة الصلبة، وألوان نقاط التدرج، وألوان الخط. تبقى سماكات الخط ثابتة عند 0.75 و2 و3 نقاط. قد تنتج أنماط أخرى نتائج مختلفة.
+
+تفحص هذه الطرق أنماط النمط الفعّال دون تغيير النمط أو تعيين الأنماط للأشكال. يمكن للتنسيق المحلي أن يتجاوز تلك الأنماط. لتفحص المظهر النهائي لشكل، راجع [Shape Effective Properties](/slides/ar/androidjava/shape-effective-properties/).
 
 ## **تغيير ألوان السمة**
 
-يمكن للملء والحدوط والنص الواعي بالسمة الإشارة إلى لون منطقي من تعداد [SchemeColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/schemecolor/). عند تغيير الإدخال المقابل في [IColorScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icolorscheme/)، تُحل جميع الكائنات التي لا تزال تشير إلى ذلك اللون السِمِي مقابل القيمة الجديدة. الكائنات التي تستخدم لون RGB مباشر لا تتغيّر عند تحديث لون السمة.
+يمكن للملء والخط والنص المدرك للنمط الإشارة إلى لون منطقي من تعداد [SchemeColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/schemecolor/). عندما تغير الإدخال المقابل في [IColorScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icolorscheme/)، يتم حل جميع الكائنات التي لا تزال تشير إلى ذلك اللون بالنمط مقابل القيمة الجديدة. لا تُغيّر الكائنات التي تستخدم لون RGB مباشر بتحديث لون النمط.
 
-المثال الشامل التالي يُنشئ شكلًا يستخدم `Accent4`، يغيّر لون السمة `Accent4` إلى الأحمر، يحفظ العرض، يعيده، ويطبع لون الملء الفعّال:
+المثال الشامل التالي ينشئ شكلاً يستخدم `Accent4`، يغير لون `Accent4` في النمط إلى الأحمر، يحفظ العرض، يعيد فتحه، ويطبع لون التعبئة الفعّال:
 
 ```java
 import com.aspose.slides.*;
@@ -104,19 +160,18 @@ try {
 }
 ```
 
-نظرًا لأن المستطيل ما زال مرتبطًا بـ `Accent4`، يصبح لونه المرئي أحمر بعد تغيير السمة. إذا استبدلت اللون المخطّط بلون مباشر على الشكل، فإن التغييرات اللاحقة على `Accent4` لن تؤثر على ذلك الملء.
+نظرًا لأن المستطيل يظل مرتبطًا بـ `Accent4`، يصبح لونه الظاهر أحمر بعد تغيير النمط. إذا استبدلت لون المخطط بلون مباشر على الشكل، لن تؤثر تغييرات `Accent4` المستقبلية على ذلك التعبئة.
 
-### **استخدام ألوان من اللوحة الإضافية**
+### **استخدام الألوان من اللوحة الإضافية**
 
-يستخلص PowerPoint تدرجات أفتح وأغمق من لون السمة من خلال تطبيق تحويلات الألوان. تعرض Aspose.Slides هذه التحويلات عبر تعداد [ColorTransformOperation](https://reference.aspose.com/slides/androidjava/com.aspose.slides/colortransformoperation/).
+تستخرج PowerPoint المتغيرات الأفتح والأغمق من لون النمط عبر تطبيق تحولات الألوان. يُظهر Aspose.Slides هذه التحولات من خلال تعداد [ColorTransformOperation](https://reference.aspose.com/slides/androidjava/com.aspose.slides/colortransformoperation/).
 
-![الألوان الرئيسية للسمة والألوان الفاتحة والداكنة المشتقة من اللوحة الإضافية](additional-palette-colors.png)
+![الألوان الرئيسية للنمط والألوان الأفتح والأغمق المولدة من اللوحة الإضافية](additional-palette-colors.png)
 
-**1** - الألوان الرئيسية للسمة.
+**1** - الألوان الرئيسية للنمط.  
+**2** - المتغيرات الأفتح والأغمق المنتجة من الألوان الرئيسية للنمط.
 
-**2** - التدرجات الفاتحة والداكنة المستخرجة من الألوان الرئيسية للسمة.
-
-المثال التالي يُنشئ ستة مستطيلات تعتمد على `Accent4`، يطبّق تحويلات الإضاءة على خمسة منها، ويحفظ النتيجة:
+المثال التالي ينشئ ستة مستطيلات تعتمد على `Accent4`، يطبق تحولات الإنارة على خمسة منها، ويحفظ النتيجة:
 
 ```java
 import com.aspose.slides.*;
@@ -163,33 +218,33 @@ try {
 }
 ```
 
-تظل هذه التدرجات معتمدة على لون السمة. إذا تغيّر `Accent4` لاحقًا، تُعاد حساب الألوان المُحوّلة من القيمة الجديدة لـ `Accent4`.
+تظل هذه المتغيرات مستندة إلى لون النمط. إذا تغير `Accent4` لاحقًا، تُعاد حساب الألوان المحوّلة من قيمة `Accent4` الجديدة.
 
-### **رسم خريطة قيم `SchemeColor` إلى فتحات `IColorScheme`**
+### **ربط قيم `SchemeColor` إلى فتحات `IColorScheme`**
 
-يستخدم تعداد [SchemeColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/schemecolor/) القيم `Text1`، `Background1`، `Text2`، و`Background2`، بينما يُظهر [IColorScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icolorscheme/) نفس فتحات السمة كـ `Dark1`، `Light1`، `Dark2`، و`Light2`. الخريطة ثابتة:
+يستخدم تعداد [SchemeColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/schemecolor/) القيم `Text1` و`Background1` و`Text2` و`Background2`، بينما يُظهر [IColorScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icolorscheme/) نفس فتحات النمط كـ `Dark1` و`Light1` و`Dark2` و`Light2`. التخطيط ثابت:
 
 * `Text1` = `Dark1`
 * `Background1` = `Light1`
 * `Text2` = `Dark2`
 * `Background2` = `Light2`
 
-هذه أسماء بديلة لنفس فتحات السمة؛ هي ليست قيمًا تُحوّل ديناميكيًا من شكل إلى آخر.
+هذه أسماء بديلة لنفس فتحات النمط؛ ليست قيمًا تُحوَّل ديناميكيًا من شكل إلى آخر.
 
 ## **تغيير خطوط السمة**
 
-يحتوي مخطط خطوط السمة على مجموعة خطوط رئيسية للعناوين ومجموعة خطوط فرعية لنص الجسم. تُظهر طُرُق [IFontScheme.getMajor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifontscheme/) و[IFontScheme.getMinor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifontscheme/) تلك المجموعات.
+يتضمن مخطط خطوط السمة مجموعة خطوط رئيسية للعناوين ومجموعة خطوط ثانوية للنص الأساسي. تُظهر طريقتا [IFontScheme.getMajor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifontscheme/) و[IFontScheme.getMinor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifontscheme/) تلك المجموعات.
 
-يمكن استخدام معرفات خطوط سمة متوافقة مع PowerPoint في تنسيق النص:
+يمكن استخدام معرفات خطوط السمة المتوافقة مع PowerPoint في تنسيق النص:
 
-* `+mn-lt` - خط النص الأساسي (Latin Minor)
-* `+mj-lt` - خط العنوان (Latin Major)
-* `+mn-ea` - خط النص الأساسي (East Asian Minor)
-* `+mj-ea` - خط العنوان (East Asian Major)
-* `+mn-cs` - خط النص الأساسي (Complex Script Minor)
-* `+mj-cs` - خط العنوان (Complex Script Major)
+* `+mn-lt` - خط الجسم اللاتيني (Minor Latin Font)
+* `+mj-lt` - خط العنوان اللاتيني (Major Latin Font)
+* `+mn-ea` - خط الجسم الآسيوي الشرقي (Minor East Asian Font)
+* `+mj-ea` - خط العنوان الآسيوي الشرقي (Major East Asian Font)
+* `+mn-cs` - خط الجسم النصي المعقّد (Minor Complex Script Font)
+* `+mj-cs` - خط العنوان النصي المعقّد (Major Complex Script Font)
 
-المثال التالي يُنشئ عنوانًا واحدًا يستخدم خط السمة اللاتيني الرئيسي، وسطرًا نصيًا يستخدم خط السمة اللاتيني الفرعي. ثم يغيّر خطوط السمة ويحفظ النتيجة:
+المثال التالي ينشئ عنوانًا يستخدم الخط اللاتيني الرئيسى وسطرًا نصيًا يستخدم الخط اللاتيني الثانوي. ثم يُغيّر خطوط السمة ويحفظ النتيجة:
 
 ```java
 import com.aspose.slides.*;
@@ -215,23 +270,21 @@ try {
 }
 ```
 
-يتبع العنوان الخط الرئيسي ويتبع نص الجسم الخط الفرعي. النص الذي يحتوي على اسم خط صريح بدلاً من معرف سمة لن يتبدّل تلقائيًا عندما يتغيّر مخطط خطوط السمة.
+يتبع العنوان الخط الرئيسى ويتبع نص الجسم الخط الثانوى. النص الذي يحتوي على اسم خط صريح بدلاً من معرف السمة لن يتبدل تلقائيًا عندما يتغيّر مخطط خطوط السمة.
 
-يمكن أن تحتوي مجموعات الخطوط الرئيسية والفرعية أيضًا على خرائط خطوط لأنظمة كتابة معينة، مثل السيران، العربية، اليابانية، الجورجية، والثانا. للاطلاع على كيفية فحص، إضافة، استبدال أو إزالة هذه الخرائط، راجع [Script-Specific Theme Fonts](/slides/ar/androidjava/script-specific-font-mappings/).
+يمكن أيضًا أن تحتوي مجموعات الخطوط الرئيسى والثانوي على تعيينات خطوط لأنظمة كتابة فردية، مثل السلسرفية والعربية واليابانية والجورجية والثانية. لتفحص أو إضافة أو استبدال أو إزالة هذه التعيينات، راجع [Script-Specific Theme Fonts](/slides/ar/androidjava/script-specific-font-mappings/).
 
-{{% alert color="info" title="نصيحة" %}}
-
-لمزيد من المعلومات حول خطوط العرض، شاهد [PowerPoint Fonts](/slides/ar/androidjava/powerpoint-fonts/).
-
+{{% alert color="info" title="Tip" %}}
+لمزيد من المعلومات حول خطوط العرض، راجع [PowerPoint Fonts](/slides/ar/androidjava/powerpoint-fonts/).
 {{% /alert %}}
 
-### **حل مراجع خطوط السمة**
+### **حل مراجع خط السمة**
 
-عند فحص النص، قد تُعيد [IFontData.getFontName](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifontdata/#getFontName--) مرجع سمة مثل `+mn-lt` بدلاً من اسم عائلة الخط. استدعِ [IFontData.getFontName](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifontdata/#getFontName-com.aspose.slides.IThemeEffectiveData-) مع [IThemeEffectiveData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ithemeeffectivedata/) المناسب لحل ذلك المرجع. تُحدّد البادئات `+mj` و`+mn` مجموعات الخطوط الرئيسية والفرعية؛ وتُحدّد اللاحقات `-lt` و`-ea` و`-cs` خطوطهم اللاتينية والآسيوية الشرقية والسكريبت المعقّدة على التوالي.
+عند فحص النص، قد تُعيد [IFontData.getFontName](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifontdata/#getFontName--) مرجعًا إلى السمة مثل `+mn-lt` بدلاً من اسم عائلة الخط. استدعِ [IFontData.getFontName](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifontdata/#getFontName-com.aspose.slides.IThemeEffectiveData-) مع [IThemeEffectiveData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ithemeeffectivedata/) المناسب لحل ذلك المرجع. تُحدِّد البادئات `+mj` و`+mn` مجموعات الخطوط الرئيسى والثانوي؛ تُحدِّد اللاحقات `-lt` و`-ea` و`-cs` خطوطها اللاتينية والآسيوية الشرقية والنصية المعقّدة على التوالي.
 
-احصل على السمة الفعّالة عبر [IThemeable.createThemeEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ithemeable/#createThemeEffective--) على الكائن الذي تُطبق سمة عليه النص المُفحص. للنص العادي على شريحة، استدعِ هذه الطريقة على الشريحة حتى تشمل السياق السمة الموروثة لتلك الشريحة وتجاوزاتها المحلية. عند فحص تخطيط أو ماستر بحد ذاته، استخدم سمةه الفعّالة. لا تفترض أن سمة أول ماستر تنطبق على كل شريحة.
+احصل على النمط الفعّال عبر [IThemeable.createThemeEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ithemeable/#createThemeEffective--) على الكائن الذي ينطبق عليه النمط بالنسبة للنص المفحوص. بالنسبة للنص العادي على شريحة، استدعِ هذه الطريقة على الشريحة لتضمّن السياق النمط الموروث لتلك الشريحة وتجاوزاتها المحلية. عند فحص تخطيط أو ماستر بحد ذاته، استخدم النمط الفعّال الخاص به. لا تُفترض أن نمط أول ماستر يُطبّق على كل شريحة.
 
-المثال التالي يُنشئ جزءًا نصيًا يُشير صراحةً إلى الخط اللاتيني الفرعي. يهيّئ مخطط خطوط الشريحة عبر [IOverrideTheme.initFontSchemeFromInherited](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioverridetheme/#initFontSchemeFromInherited--) ويضبط عائلتي الخطوط اللاتينية الرئيسيتين والفرعيتين إلى `Arial` و`Calibri`، مما يجعل النتيجة قابلة لإعادة الإنتاج دون ملف إدخال.
+المثال التالي ينشئ جزء نص يشار صراحةً إلى الخط اللاتيني الثانوي. يتهيئ مخطط خطوط الشريحة عبر [IOverrideTheme.initFontSchemeFromInherited](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioverridetheme/#initFontSchemeFromInherited--) ويضبط عائلات الخطوط الرئيسى والثانوى اللاتينية إلى `Arial` و`Calibri`، ما يجعل النتيجة قابلة لإعادة الإنتاج دون ملف إدخال.
 
 ```java
 import com.aspose.slides.*;
@@ -262,26 +315,26 @@ try {
 }
 ```
 
-الناتج هو `+mn-lt -> Calibri` ثم `Verdana -> Verdana`. يبقى المرجع المخزن دون تغيير، بينما يُعاد إرجاع اسم العائلة الصريح كما هو. إذا كان الجزء يستخدم `+mj-lt`، فسيتم حلّه إلى `Arial` في هذه السمة.
+الناتج هو `+mn-lt -> Calibri` يليه `Verdana -> Verdana`. يبقى المرجع المخزن دون تغيير، بينما يُعاد إرجاع اسم العائلة الصريح كما هو. إذا كان الجزء يستخدم `+mj-lt`، لكان يحل إلى `Arial` في هذا النمط.
 
-يُظهر حل مرجع السمة عائلة الخط المحددة بواسطة السمة. لا يتحقق من توافر الخط أو يحدّد ملف الخط المستخدم نهائيًا بعد الاستبدال أو اللجوء إلى بدائل الحروف أثناء العرض. انظر إلى [Font Selection Sequence](/slides/ar/androidjava/font-selection-sequence/) و[Font Substitution](/slides/ar/androidjava/font-substitution/) لهذه الخطوات المنفصلة.
+تحديد مرجع السمة يعرّف عائلة الخط المحددة بواسطة النمط. لا يتحقق من توفر الخط أو يحدد ملف الخط الذي يُستَخدم نهائيًا بعد الاستبدال أو fallback للglyphs أثناء العرض. راجع [Font Selection Sequence](/slides/ar/androidjava/font-selection-sequence/) و[Font Substitution](/slides/ar/androidjava/font-substitution/) لهاتين الخطوتين المنفصلتين.
 
 ## **نسخ أو تطبيق سمة**
 
-تحلّ الحلات العملية أدناه مشكلات مختلفة متعلقة بالسمة.
+تحل سير عمل الأسفل مشاكل متعلقة بالنمط مختلفة.
 
 ### **تطبيق سمة خارجية على الشرائح التابعة للماستر**
 
-استخدم [IMasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslide/) عندما يكون لديك ملف سمة PowerPoint (`.thmx`) وتريد إعادة تصميم كل شريحة تعتمد على ماستر معين. اختر الماستر من مجموعة [Presentation.getMasters](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presentation/) التي تُنفّذ [IMasterSlideCollection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslidecollection/)، ومرّر مسار ملف السمة إلى الطريقة.
+استخدم [IMasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslide/) عندما يكون لديك ملف سمة PowerPoint (`.thmx`) وتريد إعادة تصميم كل شريحة تعتمد على ماستر معين. اختر الماستر من مجموعة [Presentation.getMasters](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presentation/) التي تُطبق [IMasterSlideCollection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslidecollection/)، ومرّر مسار ملف السمة إلى الطريقة.
 
-تنفّذ الطريقة العمليات التالية:
+تقوم الطريقة بالعمليات التالية:
 
-1. تُنشئ ماستر شريحة جديد استنادًا إلى الماستر المحدد.
-1. تُطبق السمة الخارجية على الماستر الجديد.
-1. تُعيّن الماستر الجديد لكل الشرائح التي كانت تعتمد مسبقًا على الماستر المحدد.
-1. تُعيد كائن [IMasterSlide](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslide/) الذي تم إنشاؤه حديثًا.
+1. تُنشئ شريحة ماستر جديدة بناءً على الماستر المحدد.  
+1. تُطبق السمة الخارجية على الماستر الجديد.  
+1. تُعيّن الماستر الجديد لجميع الشرائح التي كانت تعتمد على الماستر المحدد مسبقًا.  
+1. تُعيد الـ [IMasterSlide](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslide/) الذي تم إنشاؤه حديثًا.
 
-المثال التالي يُطبق سمة خارجية على الشرائح التي تعتمد على أول ماستر ويحفظ العرض:
+المثال التالي يطبق سمة خارجية على الشرائح التي تعتمد على الماستر الأول ويحفظ العرض:
 
 ```java
 import com.aspose.slides.*;
@@ -299,19 +352,19 @@ try {
 }
 ```
 
-قد يتسبب سمة غير صالحة أو تالفة أو غير مدعومة في رفع استثناء [PptxReadException](https://reference.aspose.com/slides/androidjava/com.aspose.slides/pptxreadexception/). تحقق من صحة المسارات التي يُدخلها المستخدمون، وتعامل مع فشل الوصول إلى نظام الملفات، واحفظ العرض فقط بعد تطبيق السمة بنجاح.
+قد يسبب سمة غير صالحة أو تالفة أو غير مدعومة حدوث [PptxReadException](https://reference.aspose.com/slides/androidjava/com.aspose.slides/pptxreadexception/). تحقق من المسارات التي يُدخلها المستخدمون، عالج فشل الوصول إلى نظام الملفات، واحفظ العرض فقط بعد تطبيق السمة بنجاح.
 
-يُعاد تعيين الشرائح التي كانت تعتمد على الماستر المختار فقط. الشرائح المرتبطة بماسترات أخرى تحتفظ بماستراتها وسيماتها الحالية. تُحلّ الألوان والخطوط والملء والحدوط والخلفيات والتأثيرات الواعية بالسمة مقابل السمة الخارجية. قد تظل الألوان والخطوط والملء والتنسيق الصريح غير متغيّرة. يمكن لتجاوزات مستوى التخطيط أو الشريحة أيضًا أن تتفوّق على القيم الموروثة من الماستر الجديد.
+تُعاد فقط الشرائح التي كانت تعتمد على الماستر المحدد. تحتفظ الشرائح المرتبطة بماسترات أخرى بماستراتها الحالية ونماذجها. تُحل الألوان والخطوط والملء والخطوط الخلفية والتأثيرات المدركة للنمط مقابل السمة الخارجية. قد تظل الألوان والخطوط والملء والتنسيق الصريح مباشرةً دون تغيير. قد تتفوق تجاوزات المستوى التخطيطي أو مستوى الشريحة أيضًا على القيم الموروثة من الماستر الجديد.
 
-قد تُشير السمة إلى خطوط غير متوفرة في بيئة التنفيذ. لضمان عرض وتصدير متسقين، ثبّت الخطوط المطلوبة، قدّمها عبر [مصادر الخطوط المخصصة](/slides/ar/androidjava/custom-font/)، أو اضبط [استبدال الخطوط](/slides/ar/androidjava/font-substitution/).
+قد تشير السمة إلى خطوط غير متوفرة في بيئة التشغيل. للحصول على عرض وتصدير متسقين، قم بتثبيت الخطوط المطلوبة، أو وفرها عبر [مصادر الخطوط المخصصة](/slides/ar/androidjava/custom-font/)، أو اضبط [استبدال الخطوط](/slides/ar/androidjava/font-substitution/).
 
-هذا مسار عمل مباشر على مستوى الماستر: تقبل الطريقة مسار ملف `.thmx` ولا تتطلّب إنشاء تجاوزات سمة على مستوى الشرائح أو التخطيطات يدويًا.
+هذا سير عمل مباشر على مستوى الماستر: تقبل الطريقة مسار ملف `.thmx` ولا تتطلب إنشاء تجاوزات سمة يدوية على مستوى الشريحة أو التخطيط.
 
 ### **تطبيق سمات خارجية مختلفة في عرض متعدد الماسترات**
 
-عند عدم معرفة الماستر المناسب مسبقًا، احصل عليه من شريحة تمثيلية عبر [ISlide.getLayoutSlide](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islide/) و[ILayoutSlide.getMasterSlide](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilayoutslide/). احفظ مراجع الماسترات الأصلية قبل تطبيق أي سمة لأن كل استدعاء يُنشئ ماسترًا آخر في العرض.
+عند عدم معرفة الماستر ذي الصلة مسبقًا، احصل عليه من شريحة تمثيلية عبر [ISlide.getLayoutSlide](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islide/) و[ILayoutSlide.getMasterSlide](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilayoutslide/). احفظ مراجع الماستر الأصلية قبل تطبيق أي سمات لأن كل استدعاء ينشئ ماسترًا آخر في العرض.
 
-المثال التالي يستخدم شرائح من قسمين لتحديد ماستراتهما ويطبق سمة خارجية مختلفة على كل مجموعة:
+المثال التالي يستخدم شرائح من قسمين لتحديد ماسترها ويطبق سمة خارجية مختلفة لكل مجموعة:
 
 ```java
 import com.aspose.slides.*;
@@ -341,11 +394,11 @@ try {
 }
 ```
 
-الاستدعاء الأول يؤثّر فقط على الشرائح التي تعتمد على `firstGroupMaster`، والاستدعاء الثاني يؤثّر فقط على الشرائح التي تعتمد على `secondGroupMaster`. الشرائح التابعة لأي ماستر آخر لا تُعيد تصميمها.
+النداء الأول يؤثر فقط على الشرائح التي كانت تعتمد على `firstGroupMaster`، والنداء الثاني يؤثر فقط على الشرائح التي كانت تعتمد على `secondGroupMaster`. لا تُعاد تصميم الشرائح التابعة لأي ماستر آخر.
 
 ### **الحفاظ على سمة المصدر عند نقل الشرائح**
 
-إذا أردت نقل شريحة إلى عرض آخر مع الحفاظ على تصميمها الأصلي، انسخ الماستر المصدر إلى العرض الهدف باستخدام [IMasterSlideCollection.addClone](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslidecollection/)، ثم انسخ الشريحة باستخدام [ISlideCollection.addClone](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islidecollection/) والماستر المنسوخ. هذا ينقل الماستر وتخطيطاته والسمة المرتبطة به معًا.
+إذا رغبت في نقل شريحة إلى عرض آخر مع الحفاظ على تصميمها الأصلي، استنسخ الماستر المصدر إلى العرض الهدف عبر [IMasterSlideCollection.addClone](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslidecollection/)، ثم استنسخ الشريحة عبر [ISlideCollection.addClone](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islidecollection/) مع الماستر المستنسخ. هذا ينقل الماستر وتخطيطاته والسمة المرتبطة معًا.
 
 ```java
 import com.aspose.slides.*;
@@ -370,11 +423,11 @@ try {
 }
 ```
 
-هذا هو سير العمل المفضَّل عندما يجب أن تبدو الشريحة المصدرية نفسها في الوجهة. مجرد نسخ المحتوى إلى ماستر هدف غير مرتبط قد يغير الألوان والخطوط والخلفيات والتأثيرات المدفوعّة بالسمة.
+هذا هو سير العمل المفضَّل عندما يجب أن تبدو الشريحة المصدرية نفسها في الوجهة. مجرد استنساخ المحتوى على ماستر مقصد غير متعلق قد يغيّر الألوان والخطوط والخلفيات والتأثيرات المدفوعة بالنمط.
 
 ### **تطبيق قيم السمة على شريحة موجودة**
 
-إذا كان يجب أن تبقى الشريحة الهدف على الماستر والتخطيط الحاليين، ابدأ بتجاوز مستوى الشريحة من السمة المصدر. تنسخ الطرق [OverrideTheme.initColorSchemeFrom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/overridetheme/)، [OverrideTheme.initFontSchemeFrom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/overridetheme/)، و[OverrideTheme.initFormatSchemeFrom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/overridetheme/) المكوّنات الثلاثة الرئيسية للسمة إلى التجاوز.
+إذا كان على الشريحة الهدف البقاء على ماسترها وتخطيطها الحاليين، ابدأ تجاوزًا على مستوى الشريحة من السمة المصدر. تنسخ طرق [OverrideTheme.initColorSchemeFrom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/overridetheme/)، [OverrideTheme.initFontSchemeFrom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/overridetheme/)، و[OverrideTheme.initFormatSchemeFrom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/overridetheme/) المكوّنات الثلاثة الرئيسية للنمط إلى التجاوز.
 
 ```java
 import com.aspose.slides.*;
@@ -399,11 +452,11 @@ try {
 }
 ```
 
-يغيّر هذا السمة المستخدمة لتلك الشريحة دون تعديل السمة الموروثة للشرائح الأخرى. لإزالة التجاوز المحلي والعودة إلى القيم الموروثة، استدعِ [OverrideTheme.clear](https://reference.aspose.com/slides/androidjava/com.aspose.slides/overridetheme/).
+يُغيّر هذا النمط المستخدم لتلك الشريحة دون تغيير النمط الموروث للشرائح الأخرى. لإزالة التجاوز المحلي والعودة إلى القيم الموروثة، استدعِ [OverrideTheme.clear](https://reference.aspose.com/slides/androidjava/com.aspose.slides/overridetheme/).
 
 ### **تطبيق تجاوز سمة على تخطيط**
 
-تطبق تجاوزات مستوى التخطيط على الشرائح التي تستخدم ذلك التخطيط، ما لم تُعطِ شريحة معينة تجاوزًا خاصًا بها. يمكن استخدام نفس طرق التهيئة عبر [LayoutSlideThemeManager](https://reference.aspose.com/slides/androidjava/com.aspose.slides/layoutslidethememanager/):
+يطبق التجاوز على مستوى التخطيط على الشرائح التي تستخدم ذلك التخطيط، ما لم تُحدِّد شريحة معينة تجاوزها الخاص. يمكن استخدام نفس طرق التهيئة عبر [LayoutSlideThemeManager](https://reference.aspose.com/slides/androidjava/com.aspose.slides/layoutslidethememanager/):
 
 ```java
 import com.aspose.slides.*;
@@ -429,23 +482,23 @@ try {
 }
 ```
 
-استخدم سمة ماستر أو سمة عرض عندما تحتاج العديد من التخطيطات والشرائح إلى مشاركة نفس التصميم الأساسي، واستخدم تجاوز التخطيط عندما يحتاج عائلة تخطيط واحدة إلى تنسيق مختلف، واستخدم تجاوز الشريحة فقط للاستثناءات الحقيقية. تجعل التجاوزات المتعددة على مستوى الشريحة تغييرات السمة العامة لاحقًا أصعب في التنبؤ.
+استخدم سمة على مستوى الماستر أو العرض عندما يجب على العديد من التخطيطات والشرائح مشاركة نفس التصميم الأساسي، واستخدم تجاوز التخطيط عندما تحتاج عائلة تخطيط واحدة إلى تنسيق مختلف، واستخدم تجاوز الشريحة فقط للاستثناءات الحقيقية. تجعل التجاوزات الزائدة على مستوى الشريحة تغييرات النمط العالمية لاحقًا أصعب في التنبؤ.
 
 <!-- visual-explanation:presentation-theme:start -->
-[![تُغذّي سمة ماستر اثنين من التخطيطات؛ يؤثر تجاوز التخطيط على شرائحه ما عدا شريحة ذات تجاوز محلي أكثر](visual-presentation-theme-20ad12f2193b.svg)](visual-presentation-theme-20ad12f2193b.svg)
+[![يُغذّي نمط ماستر واحد تخطيطين؛ يؤثر تجاوز التخطيط على شرائحه باستثناء شريحة ذات تجاوز محلي أكثر](visual-presentation-theme-20ad12f2193b.svg)](visual-presentation-theme-20ad12f2193b.svg)
 
-*تُطبّق تجاوزات التخطيط على الشرائح التي تستخدم ذلك التخطيط ما لم تُقدّم شريحة تجاوزًا محليًا. تتبع القيم القائمة على السمة المخطط المحلَّل؛ يمكن للكائنات المُنسَّقة صراحةً الاحتفاظ بمظهرها المحلي. حافظ على نطاق التجاوزات بقدر الاستثناءات التصميمية المقصودة.*
+*يتأثر التخطيط بالتجاوز على الشرائح التي تستخدم ذلك التخطيط ما لم تزود الشريحة بتجاوز خاص بها. تتبع القيم المستندة إلى النمط مخططها المحلَّل؛ يمكن للكائنات التي تم تنسيقها صراحةً الاحتفاظ بمظهرها المحلي. حافظ على التجاوزات ضيقة بقدر الاستثناء التصميمي المقصود.*
 <!-- visual-explanation:presentation-theme:end -->
 
 ## **تحديث أنماط خلفية السمة**
 
-تُخزَّن ملء خلفية السمة في [IFormatScheme.getBackgroundFillStyles](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iformatscheme/). يمكن لـ PowerPoint عرض خيارات خلفية أكثر في واجهته مقارنةً بعدد تعريفات الملء المخزَّنة فعليًا في هذه المجموعة لأن الواجهة يمكنها دمج ملء السمة مع ألوان السمة ومراجع الأنماط الأخرى.
+تُخزن ملء الخلفية للنمط في [IFormatScheme.getBackgroundFillStyles](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iformatscheme/). يمكن لـ PowerPoint تقديم خيارات خلفية أكثر في واجهته مما هو مخزن فعليًا في هذه المجموعة لأن الواجهة يمكنها دمج ملء النمط مع ألوان النمط وإشارات نمط أخرى.
 
-![معرض أنماط الخلفية في PowerPoint لسمة عرض](presentation-design_8.png)
+![معرض أنماط خلفية PowerPoint لنمط عرض](presentation-design_8.png)
 
-قبل استخدام نمط خلفية، افحص المجموعة المخزَّنة و[Background.getStyleIndex](https://reference.aspose.com/slides/androidjava/com.aspose.slides/background/). مؤشر النمط `0` يعني عدم وجود ملء سمة؛ القيم الموجبة هي مراجع نمط خلفية سمة. هذا يختلف عن فهرسة مجموعة Java مباشرةً، حيث يعني `get_Item(0)` العنصر الأول المخزَّن. لا تفترض أن كل عرض يحتوي على نفس عدد أنماط ملء الخلفية.
+قبل استخدام نمط خلفية، افحص المجموعة المخزنة و[Background.getStyleIndex](https://reference.aspose.com/slides/androidjava/com.aspose.slides/background/). قيمة الفهرس `0` تعني عدم وجود ملء نمط؛ القيم الموجبة هي إشارات إلى أنماط خلفية النمط. هذا يختلف عن فهرسة مجموعة Java مباشرةً، حيث يعني `get_Item(0)` العنصر الأول المخزن. لا تفترض أن كل عرض يحتوي على نفس عدد أنماط ملء الخلفية.
 
-المثال التالي يُبلغ عن عدد ملء الخلفية المتاح، يُعيّن مرجع خلفية سمة إلى أول ماستر، ويحفظ العرض:
+المثال التالي يبلغ عن عدد ملء الخلفية المتوفرة، يُعيّن إشارة خلفية نمطية للماستر الأول، ويحفظ العرض:
 
 ```java
 import com.aspose.slides.*;
@@ -468,29 +521,25 @@ try {
 }
 ```
 
-تعتمد النتيجة الظاهرة على إدخال السمة الذي يُشير إليه الماستر وأي تجاوزات خلفية على مستوى التخطيط أو الشريحة. إذا استخدمت شريحة خلفيتها الخاصة، قد لا يتغيّر مظهرها عند تغيير خلفية الماستر فقط. استخدم [Background.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/background/) عندما تحتاج لمعرفة الخلفية النهائية بعد تطبيق الوراثة.
+النتيجة الظاهرة تعتمد على إدخال النمط الذي يشير إليه الماستر وأي تجاوزات خلفية على مستوى التخطيط أو الشريحة. إذا كانت شريحة تستخدم خلفيتها الخاصة، قد لا يغيّر تغيير خلفية الماستر تلك الشريحة. استخدم [Background.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/background/) عندما تحتاج إلى معرفة الخلفية النهائية بعد تطبيق الوراثة.
 
-{{% alert color="warning" title="تحذير" %}}
-
-لا تُعامل مؤشر النمط كفهرس مجموعة يبدأ من الصفر. وتجنّب أيضًا الترميز الثابت لرقم نمط من ملف واحد وافتراض أنه سيظهر بنفس الشكل في ملف آخر؛ تعريفات أنماط السمة خاصة بالعرض.
-
+{{% alert color="warning" title="Warning" %}}
+لا تُعامل فهرس النمط كفهرس مجموعة بصفر أساس. وتجنب أيضًا ترميز رقم نمط من ملف واحد وافتراض أن له نفس المظهر في ملف آخر؛ تعريفات نمط السمة خاصة بالعرض.
 {{% /alert %}}
 
-{{% alert color="info" title="نصيحة" %}}
-
-للتنسيق المباشر للخلفية ووراثة الخلفية، راجع [Presentation Background](/slides/ar/androidjava/presentation-background/).
-
+{{% alert color="info" title="Tip" %}}
+للتحكم المباشر في تنسيق الخلفية والوراثة، راجع [Presentation Background](/slides/ar/androidjava/presentation-background/).
 {{% /alert %}}
 
 ## **تحديث تأثيرات السمة**
 
-يتضمن مخطط تنسيق السمة مجموعات منفصلة للملء، الحد، وتأثيرات الأسلوب التي تُعرض عبر [IFormatScheme.getFillStyles](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iformatscheme/)، [IFormatScheme.getLineStyles](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iformatscheme/)، و[IFormatScheme.getEffectStyles](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iformatscheme/). غالبًا ما تحتوي سمات Office النموذجية على ثلاث مدخلات أساسية تتوافق بصريًا مع تنسيقات خفيفة، متوسطة، وشديدة، لكن يجب على الكود فحص كل مجموعة بدلاً من افتراض عدد ثابت.
+يحتوي مخطط تنسيق السمة على مجموعات منفصلة للملء والخط والتأثير تُعرض عبر [IFormatScheme.getFillStyles](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iformatscheme/)، [IFormatScheme.getLineStyles](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iformatscheme/)، و[IFormatScheme.getEffectStyles](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iformatscheme/). غالبًا ما تحتوي سمات Office على ثلاثة إدخالات أساسية تمثل بصريًا تنسيقات رقيقة ومعتدلة ومكثفة، لكن الكود ينبغي أن يفحص كل مجموعة بدلاً من افتراض عدد ثابت.
 
-![تأثيرات سمة خفيفة ومتوسطة وشديدة مُطبقة على نفس الشكل](presentation-design_10.png)
+![تأثيرات السمة الرقيقة، المعتدلة، والمكثفة المطبقة على الشكل نفسه](presentation-design_10.png)
 
-عند الوصول إلى هذه المجموعات في Java، يكون فهرس المجموعة يبدأ من الصفر: `get_Item(0)` هو أول نمط مخزَّن و`get_Item(2)` هو الثالث. تُعد فهارس مراجع النمط في الشكل مفهومًا منفصلًا، تُعرض عبر [IShapeStyle](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapestyle/). تعديل نمط سمة يؤثّر على الأشكال التي تُشير إلى ذلك النمط؛ قد تبقى الأشكال ذات التنسيق المباشر دون تغيير.
+عند الوصول إلى هذه المجموعات في Java، يكون فهرس المجموعة بصفر أساس: `get_Item(0)` هو النمط الأول المخزن و`get_Item(2)` هو الثالث. فهارس مراجع نمط الشكل مفهوم منفصل، يُعرض عبر [IShapeStyle](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapestyle/). تعديل نمط السمة يؤثر على الأشكال التي تشير إلى ذلك النمط؛ قد تظل الأشكال ذات التنسيق المباشر دون تغيير.
 
-المثال التالي يتحقق من وجود مدخلات النمط المطلوبة، يغيّر نمط الحد الأول، يغيّر نمط الملء الثالث، يُفعّل ظِلًا خارجيًا في نمط التأثير الثالث، ويحفظ النتيجة:
+المثال التالي يتحقق من وجود الإدخالات المطلوبة، يغيّر نمط الخط الأول، يغيّر نمط الملء الثالث، يفعّل ظلًا خارجيًا في نمط التأثير الثالث، ويحفظ النتيجة:
 
 ```java
 import com.aspose.slides.*;
@@ -516,15 +565,15 @@ try {
 }
 ```
 
-للأشكال التي تُشير إلى هذه الفتحات، يصبح نمط الحد السمة الأول أحمر، يصبح نمط الملء السمة الثالث أخضرًا غامقًا صلبًا، ويضيف نمط التأثير الثالث ظلًا خارجيًا بمسافة 10 نقاط. لا يزال المظهر البصري الدقيق يعتمد على الفتحات التي تُشير إليها كل شكل وما إذا كان التنسيق المباشر يتجاوز السمة.
+بالنسبة للأشكال التي تشير إلى هذه الفتحات، يصبح نمط الخط السمة الأول أحمر، ويصبح نمط الملء السمة الثالث أخضر غابوي صلب، ويكتسب نمط التأثير الثالث ظلًا خارجيًا بمسافة 10 نقاط. لا يزال المظهر البصري الفعلي يعتمد على الفتحات التي تشير إليها كل شكل وما إذا كان التنسيق المباشر يتجاوز النمط.
 
-![أنماط تأثير السمة بعد تغيير الحد، الملء، وإعدادات الظل](presentation-design_11.png)
+![أنماط تأثير السمة بعد تغيير الخط والملء وإعدادات الظل](presentation-design_11.png)
 
-## **تحديد أنماط ملء وخط سمة لشكل**
+## **اختيار أنماط ملء وخط السمة لشكل**
 
-يمكن للشكل اختيار ملءه وحدوده بصورة مستقلة عبر [IShapeStyle.setFillStyleIndex](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapestyle/#setFillStyleIndex-short-) و[IShapeStyle.setLineStyleIndex](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapestyle/#setLineStyleIndex-int-). لكل طريقة، يختار الفهرس `1` العنصر الأول في مجموعة السمة المقابلة (`get_Item(0)`)، ويختار الفهرس `2` العنصر الثاني (`get_Item(1)`).
+يمكن للشكل اختيار ملءه وحدوده المستقلة عبر [IShapeStyle.setFillStyleIndex](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapestyle/#setFillStyleIndex-short-) و[IShapeStyle.setLineStyleIndex](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapestyle/#setLineStyleIndex-int-). بالنسبة إلى أي طريقة، يختار الفهرس `1` الإدخال الأول في مجموعة النمط المقابلة (`get_Item(0)`)، ويختار الفهرس `2` الإدخال الثاني (`get_Item(1)`).
 
-المثال التالي يُعدّ نمطين للملء (ذهبي وأزرق سماوي) ونمطين للحد (أزرق غامق 6pt وأحمر غامق 12pt) في السمة الافتراضية لعرض جديد. يحفظ الشريحة في ثلاث مراحل لتتمكن من مقارنة النتائج في PowerPoint.
+المثال التالي يُعد نمطين ملء (ذهب وأزرق سماوي) ونمطين خط (أزرق داكن بسمك 6 نقاط وأحمر داكن بسمك 12 نقطة) في النمط الافتراضي لعرض جديد. يحفظ الشريحة في ثلاث مراحل لتتمكن من مقارنة النتائج في PowerPoint.
 
 ```java
 import com.aspose.slides.*;
@@ -569,23 +618,23 @@ try {
 }
 ```
 
-| الأنماط الأولية | تغيير حدّ اليمين | تحرير أول ملء سمة |
+| الأنماط الأولية | تغيير الحدود اليمنى | تحرير تعبئة السمة الأولى |
 |:---:|:---:|:---:|
-| ![مستطيلات ذهبية وزرقاء سماوية مع حدود رفيعة زرقاء غامقة متطابقة](theme-style-initial.png) | ![المستطيل السماوي الآن لديه حدّ أحمر غامق سميك](theme-style-line-changed.png) | ![المستطيل الأيسر الآن أخضر وكلا الحدين غير متغيرين](theme-style-fill-changed.png) |
+| ![مستطيلات بالذهب والسماء الزرقاء مع حدود رفيعة زرقاء داكنة مطابقة](theme-style-initial.png) | ![المستطيل الأزرق السماوي الآن يمتلك حدًا أحمرًا سميكًا](theme-style-line-changed.png) | ![المستطيل الأيسر الآن أخضر وكلا الحدين بدون تغيير](theme-style-fill-changed.png) |
 
-يؤدي اختيار نمط حد مختلف إلى تغيير حدود المستطيل الأيمن فقط. يُحدّث تحرير أول ملء سمة كل الأشكال التي تستخدمه. هنا، يتحوّل المستطيل الأيسر إلى اللون الأخضر فقط.
+يؤدي اختيار نمط خط مختلف إلى تغيير حدود المستطيل الأيمن فقط. يحدّث تحرير أول ملء سمة كل شكل يستخدمه. هنا، يتحول المستطيل الأيسر إلى اللون الأخضر فقط.
 
-على شكل موجود، يمكن للون ملء محلي أو لون حد أو عرض حد أن يتجاوز ذلك الجزء من نمط السمة. إذا لم يحدث لأي فهرس نمط تأثير مرئي، فتحقق من [التنسيق المباشر](/slides/ar/androidjava/shape-formatting/) للشكل.
+على شكل موجود، يمكن للون ملء محلي أو لون خط أو سمك خط أن يتجاوز ذلك الجزء من نمط السمة. إذا لم يحدث أي تأثير مرئي عند تغيير فهرس النمط، تحقق من [التنسيق المباشر](/slides/ar/androidjava/shape-formatting/) للشكل.
 
-## **تحديد ما إذا كان الملء الصلب الفعّال يستخدم لون سمة**
+## **تحديد ما إذا كان ملء صلب فعّال يستخدم لون سمة**
 
-يمكن أن يُخزَّن الملء مباشرةً على كائن أو يُورِّث من فقرة أو تخطيط أو ماستر أو نمط سمة أو مستوى تنسيق آخر. استدعِ [IFillFormat.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifillformat/) لحل تلك الهرمية إلى بيانات غير قابلة للتغيير [IFillFormatEffectiveData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifillformateffectivedata/). أولًا تحقق من [IFillFormatEffectiveData.getFillType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifillformateffectivedata/). فقط عندما يكون `FillType.Solid` ينبغي قراءة خصائص الملء الصلب.
+يمكن تخزين ملء إما مباشرةً على كائن أو موروثًا من فقرة أو تخطيط أو ماستر أو نمط سمة أو مستوى تنسيق آخر. استدعِ [IFillFormat.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifillformat/) لحل تلك السلسلة إلى [IFillFormatEffectiveData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifillformateffectivedata/) ثابت. أولًا تحقق من [IFillFormatEffectiveData.getFillType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifillformateffectivedata/). فقط عندما تكون `FillType.Solid` يجب قراءة خصائص الملء الصلب.
 
-بالنسبة للملء الصلب، تُعيد [IFillFormatEffectiveData.getSolidFillColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifillformateffectivedata/) القيمة النهائية لـ RGB بعد الوراثة، البحث في السمة، وتطبيق تحويلات الألوان. تُعيد [IFillFormatEffectiveData.getSolidFillSchemeColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifillformateffectivedata/) الفتحة المنطقية في تعداد [SchemeColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/schemecolor/) المقابلة، مثل `Text1` أو `Accent6`. القيمة `SchemeColor.NotDefined` تعني أن الملء الصلب الفعّال غير معتمد على لون مخطط. في سير عمل يكون فيه الملء إما ألوان سمة أو ألوان RGB مباشرة، تحدِّد هذه القيمة ملء RGB مباشر.
+بالنسبة للملء الصلب، تُعيد [IFillFormatEffectiveData.getSolidFillColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifillformateffectivedata/) القيمة النهائية لـ RGB بعد تطبيق الوراثة، والبحث في السمة، وتحولات الألوان. تُعيد [IFillFormatEffectiveData.getSolidFillSchemeColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifillformateffectivedata/) الفتحة المنطقية لـ [SchemeColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/schemecolor/) المقابلة، مثل `Text1` أو `Accent6`. قيمة `SchemeColor.NotDefined` تعني أن الملء الصلب الفعّال ليس مستندًا إلى لون مخطط. في سير عمل يكون فيه الملء إما لون سمة أو لون RGB مباشر، تحدد هذه القيمة ملء RGB مباشر.
 
-لا تُستخدم القيمة المحلية [IColorFormat.getSchemeColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icolorformat/) بمفردها لتصنيف الملء. على سبيل المثال، قد لا يحدد جزء نص ما لون مخطط محليًا، وبالتالي تكون قيمته المحلية `NotDefined`، بينما يرث ملءه الفعّال لون سمة ويحل إلى `Text1` أو `Accent6`. بالمقابل، تُظهر `getSolidFillSchemeColor` أي فتحة سمة منطقية أدت إلى اللون الفعّال، لكنها لا تُظهر ما إذا كانت هذه الفتحة جاءت من الكائن أو الفقرة أو التخطيط أو الماستر أو مستوى آخر.
+لا تستخدم قيمة [IColorFormat.getSchemeColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icolorformat/) المحلية وحدها لتصنيف ملء. على سبيل المثال، قد لا يحتوي جزء نص على لون مخطط محلي، لذا تكون قيمته المحلية `NotDefined`، بينما يرث ملءه الفعّال لون سمة ويحل إلى `Text1` أو `Accent6`. من ناحية أخرى، تُخبرك `getSolidFillSchemeColor` أي فتحة سمة منطقية أنتجت اللون الفعّال، لكنها لا تخبرك ما إذا كانت تلك الفتحة جاءت من الكائن أو الفقرة أو التخطيط أو الماستر أو مستوى آخر.
 
-المثال التالي يحمّل عرضًا، يدقق كل ألوان ملء الأشكال وألوان ملء أجزاء النص، يطبع كل قيمة RGB نهائية والفتحة المرتبطة، ويُعلِم ما إذا كان ملء صلب لن يتتبع تغييرات ألوان السمة:
+المثال التالي يحمل عرضًا، يدقق كل ملء شكل وملء جزء نص، يطبع كل قيمة RGB نهائية واللون المخطط المرتبط، ويشير إلى الملء الصلب الذي لن يتتبع تغييرات ألوان السمة:
 
 ```java
 import com.aspose.slides.*;
@@ -647,15 +696,15 @@ try {
 }
 ```
 
-يوفّر الفرع `NotDefined` قائمة تدقيق للملء الصلب الذي لن يستجيب لتغييرات فتحات ألوان السمة. راجع هذه الكائنات عندما يجب على العرض اتباع لوحة علامات تجارية جديدة. لا يزال قيمة RGB المعروضة تُظهر المظهر الحالي، بينما تُوضح قيمة الفتحة ما إذا كان هذا المظهر مرتبطًا بالسمة.
+فروع `NotDefined` تُوفر قائمة تدقيق للملء الصلب الذي لن يستجيب لتغيّر فتحة لون السمة. راجع تلك الكائنات عندما يجب أن يتبع العرض لوحة ألوان علامة تجارية جديدة. لا يزال مقدار RGB المبلغ عنه يُظهر المظهر الحالي، بينما يشرح قيمة المخطط ما إذا كان هذا المظهر مرتبطًا بالسمة.
 
-كائنات التنسيق الفعّالة هي لقطات. بعد تغيير سمة العرض أو تجاوز سمة أو أي تنسيق موروث، استدعِ `getEffective` مرة أخرى واقرأ كائن `IFillFormatEffectiveData` جديد قبل المقارنة أو الإبلاغ عن الألوان.
+كائنات الصيغ الفعّالة هي لقطات. بعد تغيير نمط العرض أو تجاوز النمط أو أي تنسيق موروث، استدعِ `getEffective` مرة أخرى واقرأ كائن `IFillFormatEffectiveData` جديد قبل المقارنة أو الإبلاغ عن الألوان.
 
 ## **قراءة قيم السمة الفعّالة**
 
-تخبرك كائنات السمة الخام بما هو مُعرّف على مستوى معين. تُظهر القيم الفعّالة ما يستخدمه الشريحة أو الشكل فعليًا بعد حل الوراثة والتجاوزات المحلية. للشريحة، استدعِ [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/baseoverridethememanager/). للخلفية، استخدم [Background.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/background/)، وللملء استخدم [FillFormat.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/fillformat/).
+تخبرك كائنات السمة الخام بما هو معرف على مستوى معين. تُظهر القيم الفعّالة ما يستخدمه الشريحة أو الشكل فعليًا بعد حل الوراثة والتجاوزات المحلية. لشريحة، استدعِ [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/baseoverridethememanager/). للخلفية، استخدم [Background.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/background/)، وللملء، استخدم [FillFormat.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/fillformat/).
 
-المثال التالي يقرأ السمة الفعّالة، الخلفية، وأول ملء شكل من شريحة:
+المثال التالي يقرأ النمط الفعّال، الخلفية، والملء الأول لشكل من شريحة:
 
 ```java
 import com.aspose.slides.*;
@@ -685,22 +734,22 @@ try {
 }
 ```
 
-استخدم البيانات الفعّالة للتشخيصات الرسومية، والتحقق من الصحة، والمقارنات. إذا فحصت فقط [Presentation.getMasterTheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presentation/)، فقد تفوتك ماستر أو تخطيط أو شريحة أو تجاوز شكل يغيّر المظهر النهائي.
+استخدم البيانات الفعّالة للتشخيصات العرضية، التحقق، والمقارنات. إذا فحصت فقط [Presentation.getMasterTheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presentation/)، قد تفوتك ماستر أو تخطيط أو شريحة أو تجاوز شكل يغيّر المظهر النهائي.
 
 ## **الأسئلة المتكررة**
 
-**هل يؤثّر تطبيق سمة خارجية على كل شريحة في العرض؟**
+**هل يؤثر تطبيق سمة خارجية على كل شريحة في العرض؟**
 
-لا. لا يُعيد [IMasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslide/) تعيين سوى الشرائح التي تعتمد على الماستر المحدد. تحتفظ الشرائح التي تستخدم ماسترات أخرى بسيماتها الحالية.
+لا. تُعيد [IMasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslide/) تعيين الشرائح التي تعتمد فقط على الماستر المحدد. تحتفظ الشرائح التي تستخدم ماسترات أخرى بسماتها الحالية.
 
 **هل يمكنني تطبيق سمة على شريحة واحدة دون تغيير الماستر؟**
 
-نعم. استخدم [SlideThemeManager](https://reference.aspose.com/slides/androidjava/com.aspose.slides/slidethememanager/) الخاص بالشريحة وابدأ بتهيئة سمة التجاوز الخاصة بها. يظل التغيير محليًا لتلك الشريحة؛ تستمر الشرائح الأخرى في وراثة سيماتها الحالية.
+نعم. استخدم [SlideThemeManager](https://reference.aspose.com/slides/androidjava/com.aspose.slides/slidethememanager/) الخاص بالشريحة وابدأ تجاور النمط الخاص بها. يبقى التغيير محليًا لتلك الشريحة؛ تستمر الشرائح الأخرى في وراثة سماتها الحالية.
 
 **ما هي الطريقة الأكثر أمانًا لنقل سمة من عرض إلى آخر؟**
 
-عند نقل شريحة والحفاظ على مظهرها الأصلي، انسخ ماستر المصدر إلى الوجهة ونسخ الشريحة باستخدام [IMasterSlideCollection.addClone](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslidecollection/) و[ISlideCollection.addClone](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islidecollection/). يحتفظ ذلك بالماستر، التخطيطات، والسمة معًا.
+عند نقل شريحة مع الحفاظ على مظهر المصدر، استنسخ الماستر المصدر إلى الوجهة واستنسخ الشريحة مع ذلك الماستر باستخدام [IMasterSlideCollection.addClone](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslidecollection/) و[ISlideCollection.addClone](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islidecollection/). يحافظ هذا على الماستر والتخطيطات والسمة معًا.
 
 **كيف يمكنني رؤية القيم الفعّالة بعد الوراثة والتجاوزات؟**
 
-استخدم [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/baseoverridethememanager/) لسمة شريحة أو تخطيط، واستخدم طرق البيانات الفعّالة للكائنات التنسيقية مثل [Background.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/background/) و[FillFormat.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/fillformat/). تُعيد هذه الواجهات القيم المحلَّلة بعد تطبيق الوراثة والتجاوزات.
+استخدم [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/baseoverridethememanager/) لشريحة أو تخطيط، واستخدم الطرق المقابلة للبيانات الفعّالة لكائنات التنسيق مثل [Background.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/background/) و[FillFormat.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/fillformat/). تُعيد هذه الواجهات القيم المحلولة بعد تطبيق الوراثة والتجاوزات.

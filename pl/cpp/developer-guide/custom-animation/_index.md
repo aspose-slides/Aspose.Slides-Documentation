@@ -1,5 +1,5 @@
 ---
-title: Tworzenie i modyfikacja niestandardowych zachowań animacji w C++
+title: Utwórz i modyfikuj niestandardowe zachowania animacji w C++
 linktitle: Niestandardowa animacja
 type: docs
 weight: 151
@@ -12,34 +12,34 @@ keywords:
 - prezentacja
 - C++
 - Aspose.Slides
-description: "Tworzenie, przeglądanie i modyfikowanie niestandardowych zachowań animacji oraz edytowalnych ścieżek ruchu w prezentacjach PowerPoint przy użyciu Aspose.Slides dla C++."
+description: "Utwórz, przeglądaj i modyfikuj niestandardowe zachowania animacji oraz edytowalne ścieżki ruchu w prezentacjach PowerPoint przy użyciu Aspose.Slides dla C++."
 ---
 ## **Przegląd**
 
-Niestandardowe zachowania animacji pozwalają kontrolować poszczególne operacje wewnątrz efektu animacji, takie jak zmiana koloru, obracanie kształtu lub podążanie edytowalną ścieżką ruchu. Ten przewodnik pokazuje, jak tworzyć i łączyć zachowania, konfigurować ich czas, przeglądać i modyfikować istniejące animacje oraz weryfikować, że ich właściwości przetrwają zapis i ponowne otwarcie prezentacji.
+Niestandardowe zachowania animacji pozwalają kontrolować pojedyncze operacje w ramach efektu animacji, takie jak zmiana koloru, obrót kształtu lub podążanie za edytowalną ścieżką ruchu. Ten przewodnik pokazuje, jak tworzyć i łączyć zachowania, konfigurować ich synchronizację, przeglądać i modyfikować istniejące animacje oraz weryfikować, że ich właściwości przetrwają zapis i ponowne otwarcie prezentacji.
 
-Aby uzyskać informacje o gotowych efektach i wyzwalaczach kliknięcia, zobacz [Animacja Kształtów](/slides/pl/cpp/shape-animation/).
+Dla gotowych efektów i wyzwalaczy kliknięcia zobacz [Animacja kształtu](/slides/pl/cpp/shape-animation/).
 
-## **Zrozumienie Modelu Animacji**
+## **Zrozumienie modelu animacji**
 
-Animacja jest zorganizowana jako **Oś czasu → Sekwencja → Efekt → Zachowania**:
+Animacja jest zorganizowana jako **Timeline → Sequence → Effect → Behaviors**:
 
-- Oś czasu slajdu [get_Timeline](https://reference.aspose.com/slides/pl/cpp/aspose.slides/ibaseslide/get_timeline/) zawiera jego główną sekwencję i sekwencje interaktywne.
-- [ISequence](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/isequence/) zawiera efekty, potencjalnie skierowane do różnych kształtów.
-- [IEffect](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/ieffect/) identyfikuje docelowy kształt, zestaw ustawień wstępnych, podtyp i czas trwania efektu.
-- [IEffect::get_Behaviors](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/ieffect/get_behaviors/) zawiera operacje implementujące efekt: zmianę koloru, przemieszczanie, obracanie, ustawianie właściwości i inne.
+- Slajdowa [get_Timeline](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_timeline/) zawiera główną sekwencję i sekwencje interaktywne.
+- [ISequence](https://reference.aspose.com/slides/cpp/aspose.slides.animation/isequence/) zawiera efekty, potencjalnie skierowane do różnych kształtów.
+- [IEffect](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ieffect/) identyfikuje docelowy kształt, preset, podtyp i synchronizację efektu.
+- [IEffect::get_Behaviors](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ieffect/get_behaviors/) zawiera operacje implementujące efekt: zmianę koloru, przesuwanie, obrót, ustawianie właściwości i tak dalej.
 
 ## **Tworzenie pojedynczych zachowań**
 
-Wywołaj [ISequence::AddEffect](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/isequence/addeffect/), aby utworzyć efekt i uzyskać dostęp do jego kolekcji [get_Behaviors](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/ieffect/get_behaviors/). Zestaw wstępny może automatycznie wypełnić tę kolekcję. Zachowaj jego operacje przy rozszerzaniu zestawu wstępnego lub użyj [Clear](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/ibehaviorcollection/clear/) przy świadomym ich zastąpieniu.
+Wywołaj [ISequence::AddEffect](https://reference.aspose.com/slides/cpp/aspose.slides.animation/isequence/addeffect/) aby utworzyć efekt i uzyskać dostęp do jego kolekcji [get_Behaviors](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ieffect/get_behaviors/). Preset może automatycznie wypełnić tę kolekcję. Zachowaj jego operacje przy rozszerzaniu presetu lub użyj [Clear](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorcollection/clear/) przy celowym ich zastąpieniu.
 
-[IBehaviorFactory](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/ibehaviorfactory/) tworzy osiem typów zachowań zilustrowanych poniżej. Ruch jest opisany w sekcji [Budowanie ścieżki ruchu](#build-a-motion-path). Każdy przykład tworzenia jest samodzielnym kodem do uruchomienia w funkcji; późniejsze przykłady edycji podają, którego pliku wyjściowego używają.
+[IBehaviorFactory](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorfactory/) tworzy osiem typów zachowań zilustrowanych poniżej. Ruch jest opisany w [Budowanie ścieżki ruchu](#build-a-motion-path). Każdy przykład tworzenia jest samodzielnym kodem do uruchomienia w funkcji; późniejsze przykłady edycji podają, którego pliku wynikowego używają.
 
-### **Obrót**
+### **Rotacja**
 
-Użyj [CreateRotationEffect](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/ibehaviorfactory/createrotationeffect/), aby utworzyć obrót. [get_By](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/irotationeffect/get_by/) określa względny kąt w stopniach; [get_From](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/irotationeffect/get_from/) i [get_To](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/irotationeffect/get_to/) określają punkty końcowe.
+Użyj [CreateRotationEffect](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorfactory/createrotationeffect/) aby utworzyć obrót. [get_By](https://reference.aspose.com/slides/cpp/aspose.slides.animation/irotationeffect/get_by/) określa względny kąt w stopniach; [get_From](https://reference.aspose.com/slides/cpp/aspose.slides.animation/irotationeffect/get_from/) i [get_To](https://reference.aspose.com/slides/cpp/aspose.slides.animation/irotationeffect/get_to/) określają punkty końcowe.
 
-Przykład zaczyna się od efektu Spin, zastępuje jego operacje zestawu wstępnego jednym zachowaniem obrotu i nadaje tej operacji dwusekundowy czas trwania. Względny kąt 90 stopni oznacza ćwierć obrotu względem początkowej orientacji kształtu, więc nie jest potrzebny explicite określony kąt początkowy.
+Przykład zaczyna się od efektu Spin, zastępuje jego operacje presetowe jednym zachowaniem rotacji i nadaje tej operacji dwusekundowy czas trwania. Względny kąt 90 stopni oznacza ćwierć obrotu względem początkowej orientacji kształtu, więc nie jest potrzebny explicite kąt początkowy.
 
 ```cpp
 #include <DOM/Animation/BehaviorFactory.h>
@@ -84,13 +84,13 @@ presentation->Save(u"rotation.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-`rotation.pptx` zawiera jeden kształt i jedno zachowanie obrotu. Kolekcja, synchronizacja oraz przykłady edycji obrotu poniżej używają tego pliku.
+`rotation.pptx` zawiera jeden kształt i jedno zachowanie rotacji. Kolekcja, synchronizacja i przykłady edycji rotacji poniżej używają tego pliku.
 
-### **Skala**
+### **Skalowanie**
 
-Użyj [CreateScaleEffect](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/ibehaviorfactory/createscaleeffect/) z procentami X/Y: [get_From](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/iscaleeffect/get_from/) i [get_To](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/iscaleeffect/get_to/) opisują początkowy i końcowy rozmiar, natomiast [get_By](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/iscaleeffect/get_by/) opisuje względną zmianę. Tutaj 100 oznacza rozmiar oryginalny.
+Użyj [CreateScaleEffect](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorfactory/createscaleeffect/) z procentami X/Y: [get_From](https://reference.aspose.com/slides/cpp/aspose.slides.animation/iscaleeffect/get_from/) i [get_To](https://reference.aspose.com/slides/cpp/aspose.slides.animation/iscaleeffect/get_to/) opisują początkowy i końcowy rozmiar, natomiast [get_By](https://reference.aspose.com/slides/cpp/aspose.slides.animation/iscaleeffect/get_by/) opisuje zmianę względną. Tutaj 100 oznacza oryginalny rozmiar.
 
-Przykład zwiększa oba wymiary z 100 % do 125 % w ciągu dwóch sekund. Użycie równych wartości poziomych i pionowych zachowuje proporcje kształtu; różne wartości rozciągną jedną z nich bardziej niż drugą.
+Przykład zwiększa oba wymiary z 100 % do 125 % w ciągu dwóch sekund. Użycie równych wartości procentowych w poziomie i pionie zachowuje proporcje kształtu; różne wartości rozciągną jedną z nich bardziej niż drugą.
 
 ```cpp
 #include <DOM/Animation/BehaviorFactory.h>
@@ -141,13 +141,15 @@ presentation->Dispose();
 
 ### **Kolor**
 
-Użyj [CreateColorEffect](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/ibehaviorfactory/createcoloreffect/), aby zmienić wypełnienie z niebieskiego na pomarańczowy. [get_From](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/icoloreffect/get_from/) i [get_To](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/icoloreffect/get_to/) są kolorami; [get_By](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/icoloreffect/get_by/) jest przesunięciem koloru. [IBehavior::get_Properties](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/ibehavior/get_properties/) określa atrybut podlegający animacji.
+Wybierz, jak PowerPoint interpoluje pomiędzy [get_From](https://reference.aspose.com/slides/cpp/aspose.slides.animation/icoloreffect/get_from/) i [get_To](https://reference.aspose.com/slides/cpp/aspose.slides.animation/icoloreffect/get_to/) kolorami wypełnienia za pomocą [IColorEffect::get_ColorSpace](https://reference.aspose.com/slides/cpp/aspose.slides.animation/icoloreffect/get_colorspace/). [ColorSpace::RGB](https://reference.aspose.com/slides/cpp/aspose.slides.animation/colorspace/) interpoluje kanały czerwony, zielony i niebieski. HSL używa odcienia, nasycenia i jasności. Dla HSL, [IColorEffect::get_Direction](https://reference.aspose.com/slides/cpp/aspose.slides.animation/icoloreffect/get_direction/) wybiera [zgodny lub przeciwny kierunek](https://reference.aspose.com/slides/cpp/aspose.slides.animation/colordirection/) wokół koła odcieni. Oba kierunki przechodzą od koloru początkowego do końcowego, a kształt pozostaje w miejscu.
 
-Wypełnienie kształtu jest początkowo ustawione na niebieskie, co odpowiada początkowemu kolorowi w animacji. Wybór atrybutu wypełnienia kolorem informuje zachowanie, którą część kształtu należy zmienić; same kolory końcowe nie określają tego atrybutu. Zapisany efekt opisuje dwu‑sekundowy przejściowy do pomarańczowego.
+Przykład używa [CreateColorEffect](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorfactory/createcoloreffect/) do animacji wypełnienia trzech prostokątów od czerwonego do niebieskiego. Wszystkie trzy zaczynają jednocześnie i trwają sześć sekund.
 
 ```cpp
 #include <DOM/Animation/BehaviorFactory.h>
 #include <DOM/Animation/BehaviorProperty.h>
+#include <DOM/Animation/ColorDirection.h>
+#include <DOM/Animation/ColorSpace.h>
 #include <DOM/Animation/EffectSubtype.h>
 #include <DOM/Animation/EffectTriggerType.h>
 #include <DOM/Animation/EffectType.h>
@@ -178,32 +180,58 @@ using namespace System::Drawing;
 auto presentation = MakeObject<Presentation>();
 auto slide = presentation->get_Slide(0);
 
-auto shape = slide->get_Shapes()->AddAutoShape(ShapeType::Rectangle, 100, 100, 160, 80);
-shape->get_FillFormat()->set_FillType(FillType::Solid);
-shape->get_FillFormat()->get_SolidFillColor()->set_Color(Color::get_Blue());
-
-auto effect = slide->get_Timeline()->get_MainSequence()->AddEffect(shape, EffectType::ChangeFillColor, EffectSubtype::None, EffectTriggerType::OnClick);
-effect->get_Behaviors()->Clear();
-
 auto factory = MakeObject<BehaviorFactory>();
-auto color = factory->CreateColorEffect();
-color->get_Properties()->Add(BehaviorProperty::get_FillColor()->get_Value());
-color->get_From()->set_Color(Color::get_Blue());
-color->get_To()->set_Color(Color::get_Orange());
-color->get_Timing()->set_Duration(2.0f);
 
-effect->get_Behaviors()->Add(color);
+struct ColorSetting
+{
+    String label;
+    ColorSpace space;
+    ColorDirection direction;
+};
+const ColorSetting settings[] =
+{
+    {u"RGB", ColorSpace::RGB, ColorDirection::Clockwise},
+    {u"HSL clockwise", ColorSpace::HSL, ColorDirection::Clockwise},
+    {u"HSL counterclockwise", ColorSpace::HSL, ColorDirection::CounterClockwise}
+};
 
-presentation->Save(u"color.pptx", SaveFormat::Pptx);
+auto x = 30;
+for (const auto& setting : settings)
+{
+    auto shape = slide->get_Shapes()->AddAutoShape(ShapeType::Rectangle, x, 190, 210, 120);
+    shape->AddTextFrame(setting.label);
+    shape->get_FillFormat()->set_FillType(FillType::Solid);
+    shape->get_FillFormat()->get_SolidFillColor()->set_Color(Color::get_Red());
+
+    auto effect = slide->get_Timeline()->get_MainSequence()->AddEffect(shape, EffectType::ChangeFillColor, EffectSubtype::None, EffectTriggerType::WithPrevious);
+    effect->get_Behaviors()->Clear();
+
+    auto color = factory->CreateColorEffect();
+    color->get_Properties()->Add(BehaviorProperty::get_FillColor()->get_Value());
+    color->get_From()->set_Color(Color::get_Red());
+    color->get_To()->set_Color(Color::get_Blue());
+    color->set_ColorSpace(setting.space);
+    color->set_Direction(setting.direction);
+    color->get_Timing()->set_Duration(6.0f);
+    effect->get_Behaviors()->Add(color);
+
+    x += 225;
+}
+
+presentation->Save(u"color-spaces.pptx", SaveFormat::Pptx);
 
 presentation->Dispose();
 ```
 
+Otwórz `color-spaces.pptx` w PowerPoint i naciśnij **F5**, aby rozpocząć pokaz slajdów. Obserwuj wypełnienia w połowie przejścia. Prostokąt RGB przechodzi przez ciemny fiolet, prostokąt HSL w kierunku zgodnym przez zielony, a prostokąt HSL w kierunku przeciwnym przez jasny magenta.
+
+![Three rectangles changing from red to blue in PowerPoint through dark purple, green, and magenta respectively.](color-spaces.gif)
+
 ### **Filtr**
 
-Użyj [CreateFilterEffect](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/ibehaviorfactory/createfiltereffect/), aby wybrać zanikanie. [get_Type](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/ifiltereffect/get_type/), [get_Subtype](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/ifiltereffect/get_subtype/) i [get_Reveal](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/ifiltereffect/get_reveal/) określają filtr, kierunek oraz to, czy odsłonić czy ukryć kształt.
+Użyj [CreateFilterEffect](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorfactory/createfiltereffect/) aby wybrać wycieranie. [get_Type](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ifiltereffect/get_type/), [get_Subtype](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ifiltereffect/get_subtype/), i [get_Reveal](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ifiltereffect/get_reveal/) określają filtr, kierunek oraz to, czy ujawnić, czy ukryć kształt.
 
-Przykład konfiguruje dwusekundowe zanikanie, które odsłania kształt przy pomocy podtypu „right‑direction”. Ustawienia filtru należą do zachowania wewnątrz efektu, więc są konfigurowane po usunięciu oryginalnych operacji zestawu wstępnego.
+Ten przykład konfiguruje dwusekundowe wycieranie, które ujawnia kształt przy podtypie skierowanym w prawo. Ustawienia filtru należą do zachowania wewnątrz efektu, więc są konfigurowane po usunięciu oryginalnych operacji presetu.
 
 ```cpp
 #include <DOM/Animation/BehaviorFactory.h>
@@ -255,9 +283,9 @@ presentation->Dispose();
 
 ### **Właściwość**
 
-Użyj [CreatePropertyEffect](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/ibehaviorfactory/createpropertyeffect/), aby animować krycie (opacity). [get_From](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/ipropertyeffect/get_from/), [get_To](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/ipropertyeffect/get_to/) i [get_By](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/ipropertyeffect/get_by/) są łańcuchami znaków interpretowanymi przy użyciu [get_ValueType](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/ipropertyeffect/get_valuetype/) i [get_CalcMode](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/ipropertyeffect/get_calcmode/). Wybierz wartości końcowe lub względne przesunięcie zamiast ustawiać wszystkie trzy jednocześnie.
+Użyj [CreatePropertyEffect](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorfactory/createpropertyeffect/) aby animować nieprzezroczystość. [get_From](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ipropertyeffect/get_from/), [get_To](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ipropertyeffect/get_to/), i [get_By](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ipropertyeffect/get_by/) są ciągami interpretowanymi przy użyciu [get_ValueType](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ipropertyeffect/get_valuetype/) i [get_CalcMode](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ipropertyeffect/get_calcmode/). Wybierz punkty końcowe lub przesunięcie względne zamiast ustawiać wszystkie trzy jednocześnie.
 
-Tutaj wybranym atrybutem jest krycie, a łańcuchy liczbowe oznaczają zmianę z 25 % krycia do pełnego krycia. Interpolacja liniowa opisuje płynne przejście między tymi wartościami. Przy dostosowywaniu tego przykładu do innego atrybutu wybierz odpowiedni typ wartości i wartości końcowe stosowne do tego atrybutu.
+Tutaj wybraną właściwością jest nieprzezroczystość, a ciągi liczbowe reprezentują zmianę z 25 % nieprzezroczystości do pełnej nieprzezroczystości. Interpolacja liniowa opisuje stopniową zmianę między tymi wartościami. Przy adaptacji tego przykładu do innej właściwości wybierz typ wartości i odpowiednie wartości końcowe.
 
 ```cpp
 #include <DOM/Animation/BehaviorFactory.h>
@@ -312,9 +340,9 @@ presentation->Dispose();
 
 ### **Ustawienie**
 
-Użyj [CreateSetEffect](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/ibehaviorfactory/createseteffect/), aby przypisać widoczność poprzez [get_To](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/iseteffect/get_to/). Zachowanie typu Set nie interpoluje między punktami końcowymi.
+Użyj [CreateSetEffect](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorfactory/createseteffect/) aby przydzielić widoczność poprzez [get_To](https://reference.aspose.com/slides/cpp/aspose.slides.animation/iseteffect/get_to/). Zachowanie typu set nie interpoluje pomiędzy punktami końcowymi.
 
-Przykład wybiera atrybut widoczności i przypisuje łańcuch `visible` w momencie wykonania zachowania. W C++ należy opakować ten łańcuch w obiekt przed przekazaniem go do zachowania Set. Prostokąt jest już widoczny w tej minimalnej prezentacji, więc przypisanie może nie wywołać widocznej zmiany samo w sobie. Taka operacja jest przydatna jako część większego efektu, który także kontroluje moment ukrycia lub wyświetlenia kształtu.
+Przykład wybiera atrybut widoczności i przypisuje ciąg `visible` podczas wykonywania zachowania. W C++ opakuj ciąg jako obiekt przed przypisaniem go do zachowania set. Prostokąt jest już widoczny w tej minimalnej prezentacji, więc przypisanie może nie wywołać oczywistej zmiany wizualnej samodzielnie. Taka operacja jest przydatna jako część większego efektu, który również steruje momentem ukrycia lub wyświetlenia kształtu.
 
 ```cpp
 #include <DOM/Animation/BehaviorFactory.h>
@@ -364,9 +392,9 @@ presentation->Dispose();
 
 ### **Polecenie**
 
-Użyj [CreateCommandEffect](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/ibehaviorfactory/createcommandeffect/) i skonfiguruj [get_Type](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/icommandeffect/get_type/), [get_CommandString](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/icommandeffect/get_commandstring/), oraz [get_ShapeTarget](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/icommandeffect/get_shapetarget/). Umieść nagranie WAV o nazwie `sample.wav` w katalogu roboczym. Ten przykład osadza je za pomocą [AddAudioFrameEmbedded](https://reference.aspose.com/slides/pl/cpp/aspose.slides/ishapecollection/addaudioframeembedded/) i przypisuje polecenie odtworzenia do klatki audio.
+Użyj [CreateCommandEffect](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorfactory/createcommandeffect/) i skonfiguruj [get_Type](https://reference.aspose.com/slides/cpp/aspose.slides.animation/icommandeffect/get_type/), [get_CommandString](https://reference.aspose.com/slides/cpp/aspose.slides.animation/icommandeffect/get_commandstring/), oraz [get_ShapeTarget](https://reference.aspose.com/slides/cpp/aspose.slides.animation/icommandeffect/get_shapetarget/). Umieść nagranie WAV o nazwie `sample.wav` w katalogu roboczym. Ten przykład osadza je przy pomocy [AddAudioFrameEmbedded](https://reference.aspose.com/slides/cpp/aspose.slides/ishapecollection/addaudioframeembedded/) i dołącza polecenie odtworzenia do ramki audio.
 
-Klatka audio jest zarówno celem efektu, jak i celem polecenia. Łączy to żądanie odtworzenia z osadzonym nagraniem; sam łańcuch polecenia nie określa, który obiekt multimedialny ma być kontrolowany. Efekt jest skonfigurowany, aby rozpoczął się po kliknięciu podczas pokazu slajdów.
+Ramka audio jest zarówno celem efektu, jak i celem polecenia. Łączy to żądanie odtworzenia z osadzonym nagraniem; sam ciąg polecenia nie wskazuje, który obiekt multimedialny kontrolować. Efekt jest skonfigurowany, aby rozpoczął się po kliknięciu podczas pokazu.
 
 ```cpp
 #include <DOM/Animation/BehaviorFactory.h>
@@ -416,13 +444,13 @@ audioStream->Close();
 presentation->Dispose();
 ```
 
-Zapis zapisuje polecenie w pliku `command.pptx`; nie odtwarza ono nagrania. Odtwarzanie wymaga odtwarzacza pokazu slajdów, który obsługuje polecenie i jego docelowy zasób multimedialny.
+Zapis zapisuje polecenie w `command.pptx`; nie odtwarza nagrania. Odtwarzanie wymaga odtwarzacza pokazu slajdów, który obsługuje polecenie i jego cel multimedialny.
 
 ## **Zarządzanie kolekcją zachowań**
 
-[IBehaviorCollection](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/ibehaviorcollection/) obsługuje [Add](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/ibehaviorcollection/add/), [Insert](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/ibehaviorcollection/insert/), [Remove](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/ibehaviorcollection/remove/), oraz [RemoveAt](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/ibehaviorcollection/removeat/). Ten przykład otwiera `rotation.pptx`, dodaje skalowanie, przesuwa je przed obrotem i usuwa obrót. Usunięcie i ponowne wstawienie tego samego obiektu zmienia jego pozycję w kolekcji bez tworzenia kopii.
+[IBehaviorCollection](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorcollection/) obsługuje [Add](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorcollection/add/), [Insert](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorcollection/insert/), [Remove](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorcollection/remove/), i [RemoveAt](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorcollection/removeat/). Ten przykład otwiera `rotation.pptx`, dodaje skalowanie, przenosi je przed rotację i usuwa rotację. Usunięcie i ponowne wstawienie tego samego obiektu zmienia jego pozycję w kolekcji bez tworzenia kopii.
 
-Sekwencja edycji zmienia kolekcję z obrót‑skalowanie na skalowanie‑obrót, a następnie do samego skalowania. Indeksy odnoszą się do bieżącej kolekcji, więc usunięcie używa nowego indeksu obrotu po przestawieniu. Końcowe wyliczenie potwierdza, które zachowanie zostanie zapisane.
+Sekwencja edycji zmienia kolekcję z rotacja–skalowanie na skalowanie–rotacja, a następnie tylko skalowanie. Indeksy odnoszą się do bieżącej kolekcji, więc usunięcie korzysta z nowego indeksu rotacji po przestawieniu. Końcowe wyliczenie potwierdza, które zachowanie zostanie zapisane.
 
 ```cpp
 #include <DOM/Animation/BehaviorFactory.h>
@@ -468,17 +496,17 @@ presentation->Save(u"collection-edited.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-Wynik to `ScaleEffect`: pozostaje tylko skalowanie. Kolejność w kolekcji nie powoduje automatycznie kolejności odtwarzania jednego po drugim. Czyść kolekcję tylko wtedy, gdy zamierzasz zastąpić wszystkie jej operacje.
+Wynikiem jest `ScaleEffect`: pozostało tylko skalowanie. Kolejność w kolekcji sama w sobie nie ustawia zachowań kolejno po sobie. Wyczyść kolekcję tylko wtedy, gdy zamierzasz zastąpić wszystkie jej operacje.
 
-## **Konfigurowanie czasu zachowania**
+## **Konfigurowanie czasu zachowań**
 
-[IBehavior::get_Timing](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/ibehavior/get_timing/) udostępnia [ITiming](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/itiming/), niezależnie od [IEffect::get_Timing](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/ieffect/get_timing/). Czas efektu planuje otaczający efekt; czas zachowania opisuje operację wewnątrz niego.
+[IBehavior::get_Timing](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehavior/get_timing/) udostępnia [ITiming](https://reference.aspose.com/slides/cpp/aspose.slides.animation/itiming/), niezależnie od [IEffect::get_Timing](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ieffect/get_timing/). Synchronizacja efektu planuje otaczający efekt; synchronizacja zachowania opisuje operację wewnątrz niego.
 
-### **Ustawienie czasu trwania, opóźnienia, powtórzeń i przyspieszenia**
+### **Ustawianie czasu trwania, opóźnienia, powtórzeń i przyspieszenia**
 
-Otwórz `rotation.pptx` i ustaw [get_Duration](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/itiming/get_duration/) oraz [get_TriggerDelayTime](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/itiming/get_triggerdelaytime/) w sekundach, potem skonfiguruj [get_RepeatCount](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/itiming/get_repeatcount/). [get_Accelerate](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/itiming/get_accelerate/) i [get_Decelerate](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/itiming/get_decelerate/) są ułamkami czasu trwania; ich suma nie może przekroczyć 1.
+Otwórz `rotation.pptx` i ustaw [get_Duration](https://reference.aspose.com/slides/cpp/aspose.slides.animation/itiming/get_duration/) oraz [get_TriggerDelayTime](https://reference.aspose.com/slides/cpp/aspose.slides.animation/itiming/get_triggerdelaytime/) w sekundach, a następnie skonfiguruj [get_RepeatCount](https://reference.aspose.com/slides/cpp/aspose.slides.animation/itiming/get_repeatcount/). [get_Accelerate](https://reference.aspose.com/slides/cpp/aspose.slides.animation/itiming/get_accelerate/) i [get_Decelerate](https://reference.aspose.com/slides/cpp/aspose.slides.animation/itiming/get_decelerate/) to ułamki czasu trwania; ich suma nie powinna przekraczać 1.
 
-Plik wejściowy to ten utworzony w przykładzie obrotu, w którym pierwsze zachowanie to obrót. Ten przykład zmienia wyłącznie czas tego zachowania; kąt 90° pozostaje niezmieniony. Oddzielenie kąta od czasu ułatwia dostosowanie tempa bez przebudowy animacji.
+Plik wejściowy to ten utworzony w przykładzie rotacji, gdzie pierwsze zachowanie jest znane jako rotacja. Ten przykład zmienia wyłącznie synchronizację tego zachowania; jego kąt 90 stopni pozostaje niezmieniony. Rozdzielenie kąta i synchronizacji ułatwia regulację tempa bez przebudowy animacji.
 
 ```cpp
 #include <DOM/Animation/IBehaviorCollection.h>
@@ -512,33 +540,33 @@ presentation->Save(u"timing.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-Zachowanie używa dwusekundowego czasu trwania, półsekundowego opóźnienia i liczby powtórzeń równej 3. Pierwsze i ostatnie 20 % jego czasu przeznaczone jest na przyspieszenie i zwolnienie.
+Zachowanie używa dwusekundowego czasu trwania, półsekundowego opóźnienia i trzykrotnego powtórzenia. Pierwsze i ostatnie 20 % jego czasu trwania jest przeznaczone na przyspieszenie i zwolnienie.
 
-Inne polityki powtórzeń obejmują [get_RepeatDuration](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/itiming/get_repeatduration/), [get_RepeatUntilEndSlide](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/itiming/get_repeatuntilendslide/), oraz [get_RepeatUntilNextClick](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/itiming/get_repeatuntilnextclick/); wybierz jedną politykę zamiast włączania ich wszystkich jednocześnie. [get_AutoReverse](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/itiming/get_autoreverse/) odtwarza animację wstecz po ukończeniu jej w przód. Przyspieszenie i zwolnienie dotyczą ciągłych zmian, a nie dyskretnych przypisań czy poleceń.
+Inne polityki powtórzeń obejmują [get_RepeatDuration](https://reference.aspose.com/slides/cpp/aspose.slides.animation/itiming/get_repeatduration/), [get_RepeatUntilEndSlide](https://reference.aspose.com/slides/cpp/aspose.slides.animation/itiming/get_repeatuntilendslide/), i [get_RepeatUntilNextClick](https://reference.aspose.com/slides/cpp/aspose.slides.animation/itiming/get_repeatuntilnextclick/); wybierz jedną politykę zamiast włączania ich wszystkich naraz. [get_AutoReverse](https://reference.aspose.com/slides/cpp/aspose.slides.animation/itiming/get_autoreverse/) odtwarza animację wstecz po przejściu w przód. Przyspieszenie i zwolnienie mają zastosowanie do ciągłych zmian, nie do dyskretnych przypisań czy poleceń.
 
-## **Budowanie ścieżki ruchu**
+## **Tworzenie ścieżki ruchu**
 
-Użyj [CreateMotionEffect](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/ibehaviorfactory/createmotioneffect/), aby utworzyć ruch. Jego [get_From](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/imotioneffect/get_from/), [get_To](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/imotioneffect/get_to/), oraz [get_By](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/imotioneffect/get_by/) opisują współrzędne procentowe lub przesunięcia. Dla edytowalnej trasy utwórz [MotionPath](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/motionpath/) i przypisz ją do [IMotionEffect::get_Path](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/imotioneffect/get_path/). [IMotionPath](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/imotionpath/) przechowuje polecenia ścieżki.
+Użyj [CreateMotionEffect](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorfactory/createmotioneffect/) aby utworzyć ruch. Jego [get_From](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotioneffect/get_from/), [get_To](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotioneffect/get_to/), i [get_By](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotioneffect/get_by/) opisują współrzędne procentowe lub przesunięcia. Dla edytowalnej trasy utwórz [MotionPath](https://reference.aspose.com/slides/cpp/aspose.slides.animation/motionpath/) i przypisz ją do [IMotionEffect::get_Path](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotioneffect/get_path/). [IMotionPath](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotionpath/) przechowuje polecenia ścieżki.
 
-[MotionCommandPathType](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/motioncommandpathtype/) wybiera operację:
+[MotionCommandPathType](https://reference.aspose.com/slides/cpp/aspose.slides.animation/motioncommandpathtype/) wybiera operację:
 
-| Command | Points | Meaning |
+| Polecenie | Punkty | Znaczenie |
 | --- | --- | --- |
-| MoveTo | One | Ustaw początkową pozycję. |
-| LineTo | One | Przemieść się prostą linią do punktu końcowego. |
-| CurveTo | Three | Podążaj za krzywą sześcienną określoną dwoma punktami kontrolnymi i punktem końcowym. |
-| CloseLoop | None | Powróć do pozycji początkowej. |
-| End | None | Zakończ ścieżkę. |
+| MoveTo | Jeden | Ustaw punkt początkowy. |
+| LineTo | Jeden | Przejdź po prostym odcinku do jego punktu końcowego. |
+| CurveTo | Trzy | Podążaj po krzywej sześciennej określonej przez dwa punkty kontrolne i punkt końcowy. |
+| CloseLoop | Brak | Powróć do punktu początkowego. |
+| End | Brak | Zakończ ścieżkę. |
 
-[MotionPathPointsType](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/motionpathpointstype/) opisuje charakterystykę edycji punktów, np. wierzchołki narożne lub wygładzone. Nie zastępuje typu polecenia. Użyj typu punktu krzywej dla przykładu krzywej poniżej oraz typu punktu narożnego dla segmentów prostych.
+[MotionPathPointsType](https://reference.aspose.com/slides/cpp/aspose.slides.animation/motionpathpointstype/) opisuje cechy edycji punktów, takie jak punkt narożny lub wygładzony. Nie zastępuje on typu polecenia. Użyj typu punktu krzywej dla przykładu krzywej poniżej i typu punktu narożnego dla odcinków prostych.
 
-Współrzędne ścieżki są normalizowane względem wymiarów slajdu: przemieszczenie X wynoszące 0.25 oznacza jedną czwartą szerokości slajdu, nie 0.25 punktu. Dodatni Y rośnie w dół. Polecenia bezwzględne określają pozycje w układzie współrzędnych ścieżki; polecenia względne określają przesunięcia od bieżącej pozycji. To jest oddzielne od [get_Origin](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/imotioneffect/get_origin/), które wybiera ramę odniesienia ścieżki, oraz [get_PathEditMode](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/imotioneffect/get_patheditmode/), które kontroluje, jak ścieżka porusza się przy przemieszczeniu kształtu.
+Współrzędne ścieżki są normalizowane względem wymiarów slajdu: przesunięcie X = 0,25 oznacza jedną czwartą szerokości slajdu, a nie 0,25 punktu. Dodatni Y rośnie w dół. Polecenia bezwzględne określają pozycje w układzie współrzędnych ścieżki; polecenia względne określają przesunięcia od bieżącej pozycji. To jest oddzielne od [get_Origin](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotioneffect/get_origin/), który wybiera ramkę odniesienia ścieżki, oraz [get_PathEditMode](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotioneffect/get_patheditmode/), który kontroluje, jak ścieżka przemieszcza się przy ruchu kształtu.
 
 ### **Utworzenie prostej ścieżki**
 
-Utwórz zachowanie ruchu z punktem początkowym, jednym segmentem prostym i poleceniem końcowym. [IMotionPath::Add](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/imotionpath/add/) przyjmuje typ polecenia, jego punkty, typ punktu oraz flagę współrzędnych względnych.
+Utwórz zachowanie ruchu z punktem początkowym, jednym odcinkiem prostym i poleceniem zakończenia. [IMotionPath::Add](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotionpath/add/) przyjmuje typ polecenia, jego punkty, typ punktu i flagę współrzędnych względnych.
 
-Polecenie początkowe ustawia (0, 0), a linia kończy się w (0.25, 0), dając trasę poziomego przesunięcia o jedną czwartą szerokości slajdu. Polecenie końcowe nie ma punktów współrzędnych. Po przypisaniu ścieżki, dodanie zachowania ruchu do efektu łączy tę trasę z prostokątem.
+Polecenie początkowe ustawia (0, 0), a linia kończy się w (0,25, 0), dając trasę poziomego przesunięcia o jedną czwartą szerokości slajdu. Polecenie końcowe nie ma punktów współrzędnych. Po przypisaniu ścieżki dodanie zachowania ruchu do efektu łączy tę trasę z prostokątem.
 
 ```cpp
 #include <DOM/Animation/BehaviorFactory.h>
@@ -605,9 +633,9 @@ presentation->Dispose();
 
 ### **Porównanie współrzędnych bezwzględnych i względnych**
 
-Te dwa obiekty ścieżki opisują tę samą trasę. Polecenie bezwzględne kończy się w (0.3, 0.1); polecenie względne dodaje (0.1, 0.1) do bieżącej pozycji, czyli (0.2, 0).
+Te dwa obiekty ścieżki opisują tę samą trasę. Polecenie bezwzględne kończy się w (0,3, 0,1); polecenie względne dodaje (0,1, 0,1) do bieżącej pozycji, (0,2, 0).
 
-Obie ścieżki zaczynają się w tej samej pozycji. Dla linii względnej należy dodać jej przesunięcia X i Y do bieżącej pozycji, aby uzyskać punkt końcowy; dla linii bezwzględnej odczytuje się punkt końcowy bezpośrednio. Zmiana flagi bez przeliczenia współrzędnych opisałaby inną trasę.
+Obie ścieżki zaczynają się w tym samym miejscu. Dla linii względnej dodaj jej przesunięcia X i Y do bieżącej pozycji, aby uzyskać punkt końcowy; dla linii bezwzględnej odczytaj punkt końcowy bezpośrednio. Przełączenie flagi bez konwersji współrzędnych opisałoby inną trasę.
 
 ```cpp
 #include <DOM/Animation/IMotionCmdPath.h>
@@ -636,13 +664,19 @@ auto relativeOffsets = MakeArray<PointF>({ PointF(0.1f, 0.1f) });
 relativePath->Add(MotionCommandPathType::LineTo, relativeOffsets, MotionPathPointsType::Corner, true);
 ```
 
-Przypisz dowolną z tych ścieżek do zachowania ruchu, aby użyć jej w prezentacji. Ostatni argument logiczny wybiera współrzędne względne dla tego polecenia.
+Przypisz dowolną ścieżkę do zachowania ruchu, aby użyć jej w prezentacji. Ostatni argument Boolean wybiera współrzędne względne dla tego polecenia.
+
+<!-- visual-explanation:custom-animation:start -->
+[![Equivalent routes start at .2,0 and end at .3,.1, using either an absolute endpoint or a relative .1,.1 offset.](visual-custom-animation-2b5c03cbaedf.svg)](visual-custom-animation-2b5c03cbaedf.svg)
+
+*Both path commands end at (0.3, 0.1). The absolute command specifies that endpoint; the relative command adds (0.1, 0.1) to the current position (0.2, 0). The diagrams show path-coordinate arithmetic, not measured slide pixels.*
+<!-- visual-explanation:custom-animation:end -->
 
 ### **Zastąpienie linii krzywą**
 
-Otwórz `motion.pptx` i zamień jej polecenie linii na krzywą sześcienną. Najpierw podaj dwa punkty kontrolne, a następnie punkt końcowy.
+Otwórz `motion.pptx` i zastąp jej polecenie linii krzywą sześcienną. Najpierw podaj dwa punkty kontrolne, a na końcu punkt docelowy.
 
-Pozycja początkowa pochodzi z poprzedniego polecenia. Pierwsze dwa punkty kształtują krzywą, trzeci jest jej celem; nie są to trzy kolejne cele. Aktualizacja typu polecenia, typu edycji punktów i tablicy punktów jednocześnie utrzymuje segment spójny z nową geometrią.
+Pozycja początkowa jest dostarczona przez poprzednie polecenie. Pierwsze dwa punkty kształtują krzywą, trzeci jest jej miejscem docelowym; nie są to trzy kolejne cele. Aktualizacja typu polecenia, typu edycji punktu i tablicy punktów jednocześnie utrzymuje segment spójny z nową geometrią.
 
 ```cpp
 #include <DOM/Animation/IBehaviorCollection.h>
@@ -684,15 +718,15 @@ presentation->Dispose();
 
 Ścieżka w `curve.pptx` nadal ma trzy polecenia; jej środkowe polecenie teraz definiuje krzywą.
 
-## **Przegląd i edycja zapisanej ścieżki**
+## **Przeglądanie i edycja zapisanej ścieżki**
 
-Każdy [IMotionCmdPath](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/imotioncmdpath/) udostępnia [get_Points](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/imotioncmdpath/get_points/), [get_CommandType](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/imotioncmdpath/get_commandtype/), [get_PointsType](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/imotioncmdpath/get_pointstype/), oraz [get_IsRelative](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/imotioncmdpath/get_isrelative/). Poniższe przykłady używają znanej trójpoleceniowej ścieżki w `motion.pptx`. Dla dowolnego wejścia najpierw zlokalizuj docelowy efekt i sprawdź typy poleceń oraz liczbę punktów przed edycją przez indeks.
+Każdy [IMotionCmdPath](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotioncmdpath/) udostępnia [get_Points](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotioncmdpath/get_points/), [get_CommandType](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotioncmdpath/get_commandtype/), [get_PointsType](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotioncmdpath/get_pointstype/), oraz [get_IsRelative](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotioncmdpath/get_isrelative/). Poniższe przykłady używają znanej trójpoleceniowej ścieżki w `motion.pptx`. Dla dowolnego wejścia zlokalizuj docelowy efekt i sprawdź typy poleceń oraz liczbę punktów przed edycją po indeksie.
 
 ### **Odczyt poleceń i współrzędnych**
 
-Odczytaj ścieżkę bez jej zmiany. Polecenia końcowe i zamykające nie wymagają punktów, więc dopuszczalna jest pusta tablica punktów.
+Odczytaj ścieżkę bez jej modyfikacji. Polecenia końcowe i zamykające nie wymagają punktów, więc uwzględnij możliwość tablicy punktów null.
 
-Wynik wymienia każde polecenie wraz z flagą współrzędnych względnych przed wypisaniem jego punktów. Umożliwia to odróżnienie punktu końcowego od przesunięcia przed modyfikacją ścieżki. Krzywa wypisze trzy punkty, natomiast prosta linia w tym pliku wypisze tylko jeden.
+Wynik łączy każdy polecenie ze znacznikiem współrzędnych względnych przed wymienieniem jego punktów. Umożliwia to odróżnienie punktu końcowego od przesunięcia przed modyfikacją ścieżki. Krzywa wypisałaby trzy punkty, podczas gdy prosta linia w tym pliku wypisuje tylko jeden.
 
 ```cpp
 #include <DOM/Animation/IBehaviorCollection.h>
@@ -730,13 +764,13 @@ for (auto segment : path)
 presentation->Dispose();
 ```
 
-Wymieniona jest pozycja początkowa, bezwzględna linia kończąca w (0.25, 0) oraz polecenie końcowe.
+Lista zawiera punkt początkowy, absolutną linię kończącą się w (0,25, 0) oraz polecenie zakończenia.
 
 ### **Zmiana punktu końcowego**
 
-Otwórz `motion.pptx` i zamień tablicę punktów linii, aby przesunąć jej punkt końcowy.
+Otwórz `motion.pptx` i zamień tablicę punktów linii, aby przenieść jej punkt końcowy.
 
-W pliku wejściowym indeks 0 to polecenie początkowe, a indeks 1 to linia. Zastąpienie jednego punktu linii zmienia jej cel bez zmiany typu polecenia, czasu ani pozycji w kolekcji. Ponieważ polecenie używa współrzędnych bezwzględnych, nowa para określa pozycję, a nie dodatkowe przesunięcie.
+W pliku wejściowym indeks 0 to polecenie początkowe, a indeks 1 to linia. Zastąpienie jedynego punktu linii zmienia jej miejsce docelowe bez zmiany typu polecenia, synchronizacji ani pozycji w kolekcji. Ponieważ polecenie używa współrzędnych bezwzględnych, nowa para określa pozycję, a nie dodane przesunięcie.
 
 ```cpp
 #include <DOM/Animation/IBehaviorCollection.h>
@@ -771,13 +805,13 @@ presentation->Save(u"motion-endpoint.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-Linia w `motion-endpoint.pptx` kończy się w (0.4, 0.1); oryginalny plik pozostaje niezmieniony.
+Linia w `motion-endpoint.pptx` kończy się w (0,4, 0,1); oryginalny plik pozostaje niezmieniony.
 
 ### **Zastąpienie segmentu**
 
-Użyj [Insert](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/imotionpath/insert/) i [RemoveAt](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/imotionpath/removeat/) aby zamienić linię w `motion.pptx`. Wstawienie przesuwa starą linię do indeksu 2.
+Użyj [Insert](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotionpath/insert/) i [RemoveAt](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotionpath/removeat/) aby zastąpić linię w `motion.pptx`. Wstawienie przesuwa starą linię do indeksu 2.
 
-Pokazuje to zastąpienie obiektu polecenia zamiast edytowania jego istniejących współrzędnych. Po wstawieniu kolekcja tymczasowo zawiera polecenie początkowe, nową linię, starą linię i polecenie końcowe. Usunięcie indeksu 2 usuwa starą linię, pozostawiając nową trasę.
+To pokazuje zastąpienie obiektu polecenia zamiast edycji jego istniejących współrzędnych. Po wstawieniu kolekcja tymczasowo zawiera polecenie początkowe, nową linię, starą linię i polecenie zakończenia. Usunięcie indeksu 2 usuwa starą linię, pozostawiając nową trasę.
 
 ```cpp
 #include <DOM/Animation/IBehaviorCollection.h>
@@ -816,13 +850,13 @@ presentation->Save(u"motion-edited.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-Zapisana ścieżka nadal ma trzy polecenia, nowa linia kończy się w (0.2, 0.1), a polecenie końcowe jest ostatnie.
+Zapisana ścieżka nadal ma trzy polecenia, z nową linią kończącą się w (0,2, 0,1) i poleceniem zakończenia na końcu.
 
 ## **Modyfikacja i weryfikacja istniejącego zachowania**
 
-Gdy indeks zachowania jest nieznany, wybierz je po typie. Ten przykład otwiera `rotation.pptx`, znajduje jego [IRotationEffect](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/irotationeffect/), zmienia kąt i sprawdza zapisaną wartość po ponownym otwarciu.
+Gdy indeks zachowania jest nieznany, wybierz je po typie. Ten przykład otwiera `rotation.pptx`, znajduje jego [IRotationEffect](https://reference.aspose.com/slides/cpp/aspose.slides.animation/irotationeffect/), zmienia kąt i sprawdza zapisaną wartość po ponownym otwarciu.
 
-Sprawdzenie typu pozwala pominąć zachowania, które nie są obrotami. Drugi odczyt ładuje zapisany plik do osobnego obiektu prezentacji, więc porównanie sprawdza utrwalone dane, a nie wartość wciąż trzymaną w pamięci. Założenie pozostaje, że znany efekt znajduje się na pierwszej pozycji w głównej sekwencji; wybieranie zachowania po typie nie lokalizuje właściwego efektu w dowolnej prezentacji.
+Sprawdzenie typu pozwala pętli pominąć zachowania, które nie są rotacjami. Drugi odczyt ładuje zapisany plik do osobnego obiektu prezentacji, więc porównanie sprawdza trwałe dane, a nie wartość wciąż trzymaną w pamięci. Przykład nadal zakłada, że znany efekt jest pierwszy w głównej sekwencji; wybór zachowania po typie nie lokalizuje właściwego efektu w dowolnej prezentacji.
 
 ```cpp
 #include <DOM/Animation/IBehaviorCollection.h>
@@ -868,41 +902,41 @@ presentation->Dispose();
 reopened->Dispose();
 ```
 
-Wynik to `Rotation preserved: True`. Zastosuj ten sam wzorzec sprawdzania typu do innych zachowań. Dla pełnego sprawdzenia zachowania porównaj docelowy kształt, efekt, typy i kolejność zachowań, czas, oraz polecenia ścieżki. Użyj tolerancji numerycznej dla wartości zmiennoprzecinkowych. Dla prezentacji o nieznanym układzie animacji zobacz [Odczyt animacji kształtów](/slides/pl/cpp/shape-animation/#read-shape-animations) w celu przejścia przez główne i interaktywne sekwencje.
+Wynik to `Rotation preserved: True`. Zastosuj tę samą logikę sprawdzania typu dla innych zachowań. Aby przeprowadzić pełną weryfikację zachowania, porównaj docelowy kształt, efekt, typy i kolejność zachowań, synchronizację oraz polecenia ścieżki. Użyj tolerancji numerycznej dla wartości zmiennoprzecinkowych. Dla prezentacji o nieznanej strukturze animacji zobacz [Odczyt animacji kształtów](/slides/pl/cpp/shape-animation/#read-shape-animations) w celu przejścia po głównych i interaktywnych sekwencjach.
 
-## **Kolejność zachowań, zestawy wstępne i odtwarzanie**
+## **Kolejność zachowań, presety i odtwarzanie**
 
-Kolejność w [IBehaviorCollection](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/ibehaviorcollection/) to zapisany porządek operacji efektu. Nie jest to lista odtwarzania, w której każde zachowanie automatycznie czeka na poprzednie. Czas i otaczający efekt decydują o harmonogramie. Zachowania mogą się nakładać, a operacje na tej samej właściwości mogą oddziaływać przez [get_Additive](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/ibehavior/get_additive/) i [get_Accumulate](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/ibehavior/get_accumulate/). Nie używaj samego przestawiania kolejności w kolekcji, aby zaplanować „przesuń, potem obróć”; użyj wyraźnego czasu lub oddzielnych efektów, jak opisano w [Animacja Kształtów](/slides/pl/cpp/shape-animation/).
+Kolejność w [IBehaviorCollection](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorcollection/) to zapisany porządek operacji efektu. Nie jest to playlista, w której każde zachowanie automatycznie czeka na poprzednie. Synchronizacja i otaczający efekt określają harmonogram. Zachowania mogą się nakładać, a operacje na tej samej właściwości mogą współdziałać poprzez [get_Additive](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehavior/get_additive/) i [get_Accumulate](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehavior/get_accumulate/). Nie używaj samego przestawiania kolekcji do planowania „przesuń, a potem obróć”; użyj wyraźnej synchronizacji lub oddzielnych efektów, jak opisano w [Animacja kształtu](/slides/pl/cpp/shape-animation/).
 
-Typ efektu [get_Type](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/ieffect/get_type/) i [get_Subtype](https://reference.aspose.com/slides/pl/cpp/aspose.slides.animation/ieffect/get_subtype/) opisują jego zestaw wstępny. Nie stanowią pełnego opisu edytowanego drzewa zachowań. Wybierz zestaw wstępny i podtyp przed dostosowaniem zachowań: zmiana zestawu wstępnego może odbudować kolekcję i usunąć twoje własne operacje. Na przykład zmiana dostosowanego efektu Spin na Fade może zastąpić zachowanie obrotu zachowaniami set i filter. Po zmianie zestawu wstępnego lub podtypu ponownie przejrzyj kolekcję. Czyszczenie zachowań zestawu wstępnego może także usunąć operacje widoczności lub inicjalizacji, które zestaw wymaga. Przykłady celowo używają widocznych kształtów i zamieniają zachowania; nie rekonstruują pełnej implementacji każdego zestawu wstępnego.
+[IEffect::get_Type](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ieffect/get_type/) i [IEffect::get_Subtype](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ieffect/get_subtype/) opisują preset efektu. Nie stanowią one pełnego opisu edytowanego drzewa zachowań. Wybierz preset i podtyp przed dostosowywaniem zachowań: zmiana presetu może odbudować kolekcję i usunąć Twoje własne operacje. Na przykład, zmiana spersonalizowanego efektu Spin na Fade może zastąpić zachowanie rotacji zachowaniami set i filter. Ponownie sprawdź kolekcję po zmianie presetu lub podtypu. Czyszczenie zachowań presetu może także usunąć operacje widoczności lub inicjalizacji, które preset wymaga. Przykłady celowo używają widocznych kształtów i zastępują zachowania; nie odtwarzają one pełnej implementacji każdego presetu.
 
-## **Zgodność formatów**
+## **Kompatybilność formatów**
 
-Zachowanie drzewa po zachowaniu nie gwarantuje identycznego odtwarzania w każdym przeglądarce lub silniku eksportu. Sprawdzaj oddzielnie zapisane dane i wygenerowany wynik.
+Zachowane drzewo zachowań nie gwarantuje identycznego odtwarzania we wszystkich przeglądarkach lub silnikach eksportu. Sprawdzaj osobno zapisane dane i renderowany wynik.
 
-| Format lub wyjście | Co weryfikować |
+| Format lub wyjście | Co zweryfikować |
 | --- | --- |
-| PPTX | Używaj jako głównego formatu w tych przykładach. Otwórz ponownie, aby zweryfikować edytowalne drzewo zachowań, a następnie sprawdź odtwarzanie w docelowej wersji PowerPoint. |
-| PPT | Starsza reprezentacja binarna może różnić się od PPTX. Przetestuj osobny cykl zapisu‑odczytu i odtwarzania; nie zakładaj wsparcia dla każdej niestandardowej kombinacji na podstawie pomyślnego wyniku PPTX. |
-| PDF, PNG, JPEG i inne statyczne obrazy slajdów | Zawierają statyczną reprezentację slajdu, nie odtwarzalną oś czasu zachowań ani gwarantowaną ostateczną klatkę animacji. |
-| [HTML5](/slides/pl/cpp/export-to-html5/) | Może odtwarzać obsługiwane animacje, gdy animacja kształtu jest włączona w opcjach eksportu. Testuj własne kombinacje w przeglądarce. |
-| [Animated GIF](/slides/pl/cpp/convert-powerpoint-to-animated-gif/) | Przechowuje wyrenderowane klatki, a nie edytowalne zachowania ani interakcje wyzwalane kliknięciem. Sprawdź rzeczywisty wyrenderowany ruch. |
-| [Video](/slides/pl/cpp/convert-powerpoint-to-video/) | Renderuje klatki animacji i koduje je jako wideo. Wsparcie ogranicza się do [obsługiwanych animacji i efektów](/slides/pl/cpp/convert-powerpoint-to-video/#supported-animations-and-effects); polecenia i zdarzenia interaktywne nie stają się edytowalną osią czasu. |
+| PPTX | Używaj jako głównego formatu dla tych przykładów. Otwórz ponownie, aby zweryfikować edytowalne drzewo zachowań, a następnie sprawdź odtwarzanie w docelowej wersji PowerPoint. |
+| PPT | Starsza reprezentacja binarna może różnić się od PPTX. Przetestuj osobny cykl zapis‑otwórz i odtworzenia; nie zakładaj wsparcia dla każdej własnej kombinacji na podstawie udanego wyniku PPTX. |
+| PDF, PNG, JPEG i inne statyczne obrazy slajdów | Zawierają statyczną reprezentację slajdu, a nie odtwarzalną oś czasu zachowań ani gwarantowaną ostateczną klatkę animacji. |
+| [HTML5](/slides/pl/cpp/export-to-html5/) | Może odtwarzać obsługiwane animacje, gdy animacja kształtu jest włączona w opcjach eksportu. Przetestuj własne kombinacje w przeglądarce. |
+| [Animated GIF](/slides/pl/cpp/convert-powerpoint-to-animated-gif/) | Przechowuje wyrenderowane klatki, nie edytowalne zachowania ani interakcje wyzwalane kliknięciem. Sprawdź rzeczywisty wyrenderowany ruch. |
+| [Video](/slides/pl/cpp/convert-powerpoint-to-video/) | Renderuje klatki animacji i koduje je jako wideo. Wsparcie jest ograniczone do [obsługiwanych animacji i efektów](/slides/pl/cpp/convert-powerpoint-to-video/#supported-animations-and-effects) renderer’a; polecenia i zdarzenia interaktywne nie stają się edytowalną osią czasu. |
 
 ## **FAQ**
 
-**Dlaczego mój efekt zawiera zachowania, zanim coś dodałem?**
+**Dlaczego mój efekt zawiera zachowania przed ich dodaniem?**
 
-Utworzenie gotowego efektu może stworzyć jego podstawowe operacje. Przejrzyj je, zanim zdecydujesz, czy rozszerzyć zestaw wstępny, czy zastąpić jego zachowania.
+Tworzenie gotowego efektu może utworzyć jego podstawowe operacje. Przejrzyj je przed podjęciem decyzji, czy rozszerzyć preset, czy zastąpić jego zachowania.
 
-**Czy przeniesienie zachowania na początek spowoduje, że odtworzy się jako pierwsze?**
+**Czy przeniesienie zachowania na początek sprawi, że odtworzy się jako pierwsze?**
 
-Niekoniecznie. Kolejność w kolekcji nie zastępuje czasu. Sprawdź opóźnienia, czasy trwania i interakcje między operacjami na tej samej właściwości.
+Niekoniecznie. Kolejność w kolekcji nie zastępuje synchronizacji. Sprawdź opóźnienia, czasy trwania i interakcje pomiędzy operacjami na tej samej właściwości.
 
 **Dlaczego polecenie końcowe nie ma punktów?**
 
-Oznacza koniec ścieżki i nie wymaga współrzędnych. Przy przeglądaniu ścieżki odczytanej z pliku sprawdzaj, czy tablica punktów jest pusta.
+Oznacza koniec ścieżki i nie wymaga współrzędnych. Przy przeglądzie ścieżki odczytanej z pliku sprawdzaj, czy tablica punktów jest nullem.
 
 **Czy udany cykl zapisu‑odczytu wystarczy, aby potwierdzić odtwarzanie?**
 
-Nie. Otworzenie ponownie potwierdza zachowanie sprawdzonych właściwości. Przetestuj odtwarzacz pokazu slajdów lub eksport animacji osobno, aby zweryfikować zachowanie wizualne.
+Nie. Otworzenie potwierdza zachowanie sprawdzonych właściwości. Testuj odtwarzacz pokazu slajdów lub eksport animacji osobno, aby potwierdzić zachowanie wizualne.

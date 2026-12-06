@@ -1,45 +1,45 @@
 ---
-title: Prezentációs témák kezelése Java-ban
-linktitle: Prezentációs téma
+title: Prezentációs sablonok kezelése Java-ban
+linktitle: Prezentációs sablon
 type: docs
 weight: 10
 url: /hu/java/presentation-theme/
 keywords:
-- PowerPoint téma
-- prezentációs téma
-- dia téma
-- téma beállítása
-- téma módosítása
-- téma kezelése
-- külső téma
+- PowerPoint sablon
+- prezentációs sablon
+- dia sablon
+- sablon beállítása
+- sablon módosítása
+- sablon kezelése
+- külső sablon
 - THMX
-- téma szín
+- sablon szín
 - kiegészítő paletta
-- téma betűtípus
-- téma stílus
-- téma effektus
+- sablon betűtípus
+- sablon stílus
+- sablon effektus
 - PowerPoint
 - OpenDocument
 - prezentáció
 - Java
 - Aspose.Slides
-description: "Mester prezentációs témák az Aspose.Slides for Java-ban a PowerPoint fájlok létrehozásához, testreszabásához és konvertálásához egységes márkaazonossággal."
+description: "A prezentációs sablonok fő kezelése az Aspose.Slides for Java-ban, amelyekkel egyenletes márkázással hozhatod létre, testreszabhatod és konvertálhatod a PowerPoint fájlokat."
 ---
 ## **Bevezetés**
 
-A prezentációs téma egy koordinált színek, betűtípusok, háttérstílusok, kitöltések, vonalak és hatások halmazát határozza meg. A téma‑tudatos objektumok ezekre a megosztott definíciókra hivatkoznak ahelyett, hogy minden vizuális tulajdonságot rögzített értékként tárolnának, így egy téma‑csere egyszerre sok objektumot frissíthet.
+A prezentációs sablon koordinált szín, betűtípus, háttérstílus, kitöltés, vonal és effektus készletet definiál. A sablonra érzékeny objektumok ezekre a megosztott definíciókra hivatkoznak ahelyett, hogy minden vizuális tulajdonságot fix értékként tárolnának, így egy sablonváltoztatás egyszerre sok objektumot frissíthet.
 
-Az Aspose.Slides esetében a prezentáció‑szintű téma a [Presentation.getMasterTheme](https://reference.aspose.com/slides/java/com.aspose.slides/presentation/) segítségével érhető el. A prezentáció alacsonyabb szinteken is tartalmazhat téma‑felülírásokat. Egy mester a [MasterThemeManager.getOverrideTheme](https://reference.aspose.com/slides/java/com.aspose.slides/masterthememanager/) segítségével felülírhatja a prezentáció témáját, míg egy elrendezés vagy egy adott dia a [BaseOverrideThemeManager.getOverrideTheme](https://reference.aspose.com/slides/java/com.aspose.slides/baseoverridethememanager/) segítségével felülírhatja az örökölt témát. Gyakorlatilag egy dia hatékony témája az alábbi öröklődési lánc mentén kerül feloldásra: prezentáció‑téma, mester‑felülírás, elrendezés‑felülírás és dia‑felülírás.
+Az Aspose.Slides-ben a prezentáció szintű sablon a [Presentation.getMasterTheme](https://reference.aspose.com/slides/java/com.aspose.slides/presentation/) segítségével érhető el. A prezentáció alacsonyabb szinteken is tartalmazhat sablon felülbírálásokat. Egy mester a [MasterThemeManager.getOverrideTheme](https://reference.aspose.com/slides/java/com.aspose.slides/masterthememanager/) segítségével felülbírálhatja a prezentáció sablonját, míg egy elrendezés vagy egy egyéni dia a [BaseOverrideThemeManager.getOverrideTheme](https://reference.aspose.com/slides/java/com.aspose.slides/baseoverridethememanager/) segítségével felülbírálhatja az örökölt sablont. Gyakorlatban egy dia hatékony sablonja ezen öröklődési lánc mentén kerül feloldásra: prezentációs sablon, mester felülbírálás, elrendezés felülbírálás és dia felülbírálás.
 
-![Témaelemek: színek, betűtípusok, háttérstílusok és effektusok](theme-constituents.png)
+![Téma összetevők: színek, betűtípusok, háttérstílusok és effektusok](theme-constituents.png)
 
-Az alábbi szakaszok a leggyakoribb téma‑munkafolyamatokat mutatják be: téma vizsgálata, színek és betűtípusok módosítása, téma másolása vagy alkalmazása, háttér‑ és effektus‑stílusok frissítése, valamint a hatékony értékek olvasása az öröklődés és felülírások feloldása után.
+Az alábbi szakaszok a leggyakoribb sablon munkafolyamatokat mutatják be: sablon megtekintése, színek és betűtípusok módosítása, sablon másolása vagy alkalmazása, háttér- és effektusstílusok frissítése, valamint a hatékony értékek olvasása az öröklődés és a felülbírálások feloldása után.
 
-## **Téma vizsgálata**
+## **Sablon megtekintése**
 
-A [MasterTheme](https://reference.aspose.com/slides/java/com.aspose.slides/mastertheme/) objektum a téma színsémáját, betűtípus‑sémáját és formátum‑sémáját teszi elérhetővé a [MasterTheme.getColorScheme](https://reference.aspose.com/slides/java/com.aspose.slides/mastertheme/), [MasterTheme.getFontScheme](https://reference.aspose.com/slides/java/com.aspose.slides/mastertheme/) és [MasterTheme.getFormatScheme](https://reference.aspose.com/slides/java/com.aspose.slides/mastertheme/) metódusokon keresztül. Ezeknek a gyűjteményeknek a vizsgálata különösen hasznos, ha a prezentáció külső forrásból származik, mert a stíluselemek száma és tartalma változhat.
+A [MasterTheme](https://reference.aspose.com/slides/java/com.aspose.slides/mastertheme/) objektum a sablon színskémáját, betűtípus-sémáját és formátum-sémáját a [MasterTheme.getColorScheme](https://reference.aspose.com/slides/java/com.aspose.slides/mastertheme/), a [MasterTheme.getFontScheme](https://reference.aspose.com/slides/java/com.aspose.slides/mastertheme/) és a [MasterTheme.getFormatScheme](https://reference.aspose.com/slides/java/com.aspose.slides/mastertheme/) segítségével teszi elérhetővé. Ezeknek a gyűjteményeknek a vizsgálata a módosításuk előtt különösen hasznos, ha egy prezentáció külső forrásból származik, mivel a stílusbejegyzések száma és tartalma változhat.
 
-Az alábbi példa kiolvassa a fő téma‑attribútumokat, és jelzi, hogy hány háttér‑, kitöltés‑, vonal‑ és effektus‑stílus van tárolva a témában:
+Az alábbi példa beolvassa a fő sablon tulajdonságait, és megjeleníti, hogy hány háttér-, kitöltés-, vonal- és effektusstílus van tárolva a sablonban:
 
 ```java
 import com.aspose.slides.*;
@@ -60,13 +60,69 @@ try {
 }
 ```
 
-Ha egy fájl több mestert használ, ne tételezzük fel, hogy minden dia ugyanazzal a hatékony témával rendelkezik. Vizsgálja meg a diára vonatkozó mestert, és használja a később ebben a cikkben bemutatott hatékony‑téma munkafolyamatot, ha elrendezés‑ vagy dia‑felülírások léteznek.
+Ha egy fájl több mestert használ, ne feltételezzük, hogy minden dia ugyanazzal a hatékony sablonnal rendelkezik. Vizsgálja meg a diára vonatkozó mestert, és használja a későbbi részben bemutatott hatékony sablon munkafolyamatot, ha elrendezési vagy dia felülbírálások lehetnek jelen.
 
-## **Téma színeinek módosítása**
+### **Hatékony kitöltés‑ és vonalstílusok lekérése egy adott színhez**
 
-A téma‑tudatos kitöltések, vonalak és szöveg logikai színre hivatkozhat a [SchemeColor](https://reference.aspose.com/slides/java/com.aspose.slides/schemecolor/) felsorolásban. Amikor módosítja a megfelelő bejegyzést az [IColorScheme](https://reference.aspose.com/slides/java/com.aspose.slides/icolorscheme/)‑ben, minden olyan objektum, amely még mindig hivatkozik arra a téma‑színre, az új értéknek megfelelően kerül feloldásra. Azok az objektumok, amelyek közvetlen RGB‑színt használnak, nem változnak a téma‑szín frissítésekor.
+A téma stílusainak összehasonlításához anélkül, hogy alakzatokra alkalmaznánk őket, hívja meg a [createThemeEffective](https://reference.aspose.com/slides/java/com.aspose.slides/baseoverridethememanager/#createThemeEffective--) metódust a dia témakezelőjén. A kapott téma [getFormatScheme](https://reference.aspose.com/slides/java/com.aspose.slides/ithemeeffectivedata/#getFormatScheme--) metódusával hívja meg a [getFillStyles](https://reference.aspose.com/slides/java/com.aspose.slides/iformatschemeeffectivedata/#getFillStyles-java.awt.Color-) és a [getLineStyles](https://reference.aspose.com/slides/java/com.aspose.slides/iformatschemeeffectivedata/#getLineStyles-java.awt.Color-) metódusokat.
 
-Az alábbi végpont‑tól‑végpont példakód egy `Accent4`‑et használó alakzatot hoz létre, a téma `Accent4` színét pirosra állítja, elmenti a prezentációt, újra megnyitja, és kiírja a hatékony kitöltési színt:
+Mindkét metódus a `styleColor` paramétert használja a színek feloldásához, amelyek a megadott értéktől függenek. A sablon átalakításokat alkalmazhat a világosabb vagy sötétebb árnyalatok előállításához. A fix színek változatlanul maradhatnak.
+
+Az alábbi példa a piros és kék színekkel a új prezentáció alapértelmezett sablonjának kitöltés‑ és vonalstílusait hasonlítja össze:
+
+```java
+import com.aspose.slides.*;
+import java.awt.Color;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    IThemeEffectiveData theme = slide.getThemeManager().createThemeEffective();
+    IFormatSchemeEffectiveData scheme = theme.getFormatScheme();
+
+    for (Color styleColor : new Color[] { Color.RED, Color.BLUE }) {
+        System.out.println("Style color: " + styleColor);
+
+        for (IFillFormatEffectiveData fill : scheme.getFillStyles(styleColor)) {
+            System.out.println("Fill type: " + fill.getFillType());
+
+            if (fill.getFillType() == FillType.Solid) {
+                System.out.println("  Color: " + fill.getSolidFillColor());
+            } else if (fill.getFillType() == FillType.Gradient) {
+                for (IGradientStopEffectiveData stop : fill.getGradientFormat().getGradientStops()) {
+                    System.out.println("  Gradient stop color: " + stop.getColor());
+                }
+            }
+        }
+
+        for (ILineFormatEffectiveData line : scheme.getLineStyles(styleColor)) {
+            ILineFillFormatEffectiveData fill = line.getFillFormat();
+            System.out.println("Line width: " + line.getWidth() + " pt, fill type: " + fill.getFillType());
+
+            if (fill.getFillType() == FillType.Solid) {
+                System.out.println("  Color: " + fill.getSolidFillColor());
+            } else if (fill.getFillType() == FillType.Gradient) {
+                for (IGradientStopEffectiveData stop : fill.getGradientFormat().getGradientStops()) {
+                    System.out.println("  Gradient stop color: " + stop.getColor());
+                }
+            }
+        }
+    }
+} finally {
+    presentation.dispose();
+}
+```
+
+Az alapértelmezett sablonban a pirosról kékre váltás megváltoztatja a szilárd kitöltés színeit, a színátmenet‑állomás színeit és a vonal színeit. A vonalvastagságok 0,75, 2 és 3 pont maradnak. Más sablonok más eredményeket produkálhatnak.
+
+Ezek a metódusok a hatékony sablon stílusokat vizsgálják anélkül, hogy a sablont módosítanák vagy stílusokat alakzatokra alkalmaznák. A helyi formázás felülbírálhatja ezeket a stílusokat. Egy alakzat végső megjelenésének megtekintéséhez lásd a [Shape Effective Properties](/slides/hu/java/shape-effective-properties/) oldalt.
+
+## **Sablon színeinek módosítása**
+
+A sablonra érzékeny kitöltések, vonalak és szöveg hivatkozhat egy logikai színre a [SchemeColor](https://reference.aspose.com/slides/java/com.aspose.slides/schemecolor/) felsorolásból. Ha megváltoztatja a megfelelő bejegyzést az [IColorScheme](https://reference.aspose.com/slides/java/com.aspose.slides/icolorscheme/)‑ben, minden még mindig a sablon színére hivatkozó objektum az új értékhez lesz feloldva. Azok az objektumok, amelyek közvetlen RGB színt használnak, nem változnak meg a sablon‑szín frissítésekor.
+
+Az alábbi vég‑től‑végig példa egy olyan alakzatot hoz létre, amely az `Accent4` színt használja, a sablon `Accent4` színét pirosra változtatja, elmenti a prezentációt, újra megnyitja, és kiírja a hatékony kitöltés színét:
 
 ```java
 import com.aspose.slides.*;
@@ -99,19 +155,19 @@ try {
 }
 ```
 
-Mivel a téglalap továbbra is az `Accent4`‑hez kapcsolódik, a látható színe piros lesz a téma módosítása után. Ha a téma‑színt közvetlen színre cseréli az alakzaton, a későbbi `Accent4`‑változások már nem befolyásolják azt a kitöltést.
+Mivel a téglalap továbbra is az `Accent4`‑hez van kapcsolva, látható színe pirosra változik a sablon módosítása után. Ha a sablon színt közvetlen színre cseréli az alakzaton, a későbbi `Accent4` változások már nem befolyásolják azt a kitöltést.
 
-### **Színek használata a kiegészítő palettáról**
+### **A kiegészítő palettáról színek használata**
 
-A PowerPoint a téma‑színből könnyebb és sötétebb változatokat színátmenetekkel állít elő. Az Aspose.Slides a [ColorTransformOperation](https://reference.aspose.com/slides/java/com.aspose.slides/colortransformoperation/) felsorolásban teszi elérhetővé ezeket a transzformációkat.
+A PowerPoint a sablon színéből fényerő‑átalakítások alkalmazásával hoz létre világosabb és sötétebb változatokat. Az Aspose.Slides ezeket az átalakításokat a [ColorTransformOperation](https://reference.aspose.com/slides/java/com.aspose.slides/colortransformoperation/) felsorolásban teszi elérhetővé.
 
-![Fő téma színek és a kiegészítő palettáról előállított világosabb és sötétebb színek](additional-palette-colors.png)
+![Alap sablon színek és a kiegészítő palettából generált világosabb és sötétebb színek](additional-palette-colors.png)
 
-**1** – Fő téma színek.
+**1** – Alap sablon színek.
 
-**2** – A fő téma színekből előállított világosabb és sötétebb változatok.
+**2** – Az alap sablon színekből előállított világosabb és sötétebb változatok.
 
-Az alábbi példa hat téglalapot hoz létre `Accent4`‑ből, ötön luminancia‑transzformációkat alkalmaz, és elmenti az eredményt:
+Az alábbi példa hat téglalapot hoz létre az `Accent4` alapján, ötön alkalmaz fényerő‑átalakításokat, és elmenti az eredményt:
 
 ```java
 import com.aspose.slides.*;
@@ -158,33 +214,33 @@ try {
 }
 ```
 
-Ezek a változatok továbbra is a téma‑színen alapulnak. Ha később az `Accent4` megváltozik, a transzformált színek az új `Accent4` értékből kerülnek újraszámításra.
+Ezek a változatok a sablon színén alapulnak. Ha az `Accent4` később megváltozik, a transzformált színek az új `Accent4` értékből újraszámításra kerülnek.
 
-### **A `SchemeColor` értékek leképezése az `IColorScheme` helyekre**
+### **`SchemeColor` értékek leképezése az `IColorScheme` helyekre**
 
-A [SchemeColor](https://reference.aspose.com/slides/java/com.aspose.slides/schemecolor/) felsorolás a `Text1`, `Background1`, `Text2` és `Background2` értékeket használja, míg az [IColorScheme](https://reference.aspose.com/slides/java/com.aspose.slides/icolorscheme/) ugyanazokat a téma‑helyeket `Dark1`, `Light1`, `Dark2` és `Light2` néven teszi elérhetővé. A leképezés rögzített:
+A [SchemeColor](https://reference.aspose.com/slides/java/com.aspose.slides/schemecolor/) felsorolás a `Text1`, `Background1`, `Text2` és `Background2` értékeket használja, míg az [IColorScheme](https://reference.aspose.com/slides/java/com.aspose.slides/icolorscheme/) ugyanazokat a sablonhelyeket `Dark1`, `Light1`, `Dark2` és `Light2` néven teszi közzé. A leképezés rögzített:
 
 * `Text1` = `Dark1`
 * `Background1` = `Light1`
 * `Text2` = `Dark2`
 * `Background2` = `Light2`
 
-Ezek ugyanazon téma‑helyek alternatív megnevezései; nem dinamikusan konvertált értékek.
+Ezek ugyanazon sablonhelyek alternatív nevei; nem dinamikusan konvertált értékek.
 
-## **Téma betűtípusainak módosítása**
+## **Sablon betűtípusainak módosítása**
 
-A téma betűtípus‑sémája egy fő betűkészletet biztosít a címsorokhoz és egy mellékbetűkészletet a törzsszöveghez. A [IFontScheme.getMajor](https://reference.aspose.com/slides/java/com.aspose.slides/ifontscheme/) és a [IFontScheme.getMinor](https://reference.aspose.com/slides/java/com.aspose.slides/ifontscheme/) metódusok ezeket a készleteket exponálják.
+A sablon betűtípus‑sémája egy fő betűkészletet tartalmaz a címsorokhoz és egy kisebb betűkészletet a törzsszöveghez. A [IFontScheme.getMajor](https://reference.aspose.com/slides/java/com.aspose.slides/ifontscheme/) és a [IFontScheme.getMinor](https://reference.aspose.com/slides/java/com.aspose.slides/ifontscheme/) metódusok ezeknek a készleteknek a lekérését teszik lehetővé.
 
-A PowerPoint‑kompatibilis téma betűtípus‑azonosítókat a szövegformázásban is használhatja:
+PowerPoint‑kompatibilis sablon betűtípus‑azonosítók használhatók a szövegformázásban:
 
-* `+mn-lt` – Törzs betű Latin (Minor Latin Font)
-* `+mj-lt` – Címsor betű Latin (Major Latin Font)
-* `+mn-ea` – Törzs betű Kelet‑Ázsiai (Minor East Asian Font)
-* `+mj-ea` – Címsor betű Kelet‑Ázsiai (Major East Asian Font)
-* `+mn-cs` – Törzs betű Komplex írásrendszer (Minor Complex Script Font)
-* `+mj-cs` – Címsor betű Komplex írásrendszer (Major Complex Script Font)
+* `+mn-lt` – Törzsszöveg Latin (Minor Latin Font)
+* `+mj-lt` – Címsor Latin (Major Latin Font)
+* `+mn-ea` – Törzsszöveg Kelet‑Ázsiai (Minor East Asian Font)
+* `+mj-ea` – Címsor Kelet‑Ázsiai (Major East Asian Font)
+* `+mn-cs` – Törzsszöveg Összetett írásrendszer (Minor Complex Script Font)
+* `+mj-cs` – Címsor Összetett írásrendszer (Major Complex Script Font)
 
-Az alábbi példa egy címsort hoz létre, amely a fő Latin téma‑betűtípust használja, és egy törzssort, amely a mellék Latin betűtípust használja. Ezután a téma betűtípusait módosítja és elmenti az eredményt:
+Az alábbi példa egy címsort hoz létre, amely a fő Latin sablon betűtípust használja, és egy törzssorozatot, amely a kisebb Latin sablon betűtípust használja. Ezután megváltoztatja a sablon betűtípusait és elmenti az eredményt:
 
 ```java
 import com.aspose.slides.*;
@@ -210,21 +266,23 @@ try {
 }
 ```
 
-A címsor a fő betűtípust, a törzsszöveg pedig a mellék betűtípust követi. Azok a szövegek, amelyek kifejezett betűtípus‑nevet tartalmaznak a téma‑azonosító helyett, nem váltanak automatikusan, ha a téma betűtípus‑sémája megváltozik.
+A címsor a fő betűtípust, a törzsszöveg a kisebb betűtípust követi. Azok a szövegek, amelyeknek kifejezett betűtípus‑neve van a sablon azonosítója helyett, nem váltanak automatikusan, ha a sablon betűtípus‑sémája megváltozik.
 
-A fő és mellék betűkészletek tartalmazhatnak betűtípus‑leképezéseket egyedi írásrendszerekhez, például cirill, arab, japán, grúz vagy thaana. Ezek vizsgálatához, hozzáadásához, cseréjéhez vagy eltávolításához lásd a [Script‑Specific Theme Fonts](/slides/hu/java/script-specific-font-mappings/) oldalt.
+A fő és kisebb betűkészletek tartalmazhatnak betűtípus‑leképezéseket is egyedi írásrendszerekhez, például cirill, arab, japán, grúz és thaana. Ezeknek a leképezéseknek a megtekintéséhez, hozzáadásához, cseréjéhez vagy eltávolításához lásd a [Script‑Specific Theme Fonts](/slides/hu/java/script-specific-font-mappings/) oldalt.
 
 {{% alert color="info" title="Tip" %}}
-További információk a prezentációs betűtípusokról: [PowerPoint Fonts](/slides/hu/java/powerpoint-fonts/).
+
+További információk a prezentáció betűtípusaival kapcsolatban: [PowerPoint Fonts](/slides/hu/java/powerpoint-fonts/).
+
 {{% /alert %}}
 
-### **Téma betűtípus hivatkozásainak feloldása**
+### **Sablon betűtípus‑hivatkozások feloldása**
 
-Szöveg vizsgálatakor a [IFontData.getFontName](https://reference.aspose.com/slides/java/com.aspose.slides/ifontdata/#getFontName--) visszaadhat téma‑hivatkozást, például `+mn-lt`, a betűcsaládnév helyett. A megfelelő [IThemeEffectiveData](https://reference.aspose.com/slides/java/com.aspose.slides/ithemeeffectivedata/) átadásával hívja a [IFontData.getFontName](https://reference.aspose.com/slides/java/com.aspose.slides/ifontdata/#getFontName-com.aspose.slides.IThemeEffectiveData-) metódust, hogy feloldja a hivatkozást. A `+mj` és `+mn` előtagok a fő és mellék betűkészletet választják; a `-lt`, `-ea` és `-cs` utótagok a Latin, Kelet‑Ázsiai és Komplex írásrendszer betűket jelölik.
+Szöveg vizsgálatakor az [IFontData.getFontName](https://reference.aspose.com/slides/java/com.aspose.slides/ifontdata/#getFontName--) visszaadhat egy sablon hivatkozást, például `+mn-lt`, a betűcsalád neve helyett. Hívja meg az [IFontData.getFontName](https://reference.aspose.com/slides/java/com.aspose.slides/ifontdata/#getFontName-com.aspose.slides.IThemeEffectiveData-) metódust a megfelelő [IThemeEffectiveData](https://reference.aspose.com/slides/java/com.aspose.slides/ithemeeffectivedata/) objektummal a hivatkozás feloldásához. A `+mj` és `+mn` előtagok a fő és kisebb betűkészleteket választják; a `-lt`, `-ea` és `-cs` utótagok a latin, kelet‑ázsiai és összetett írásrendszeri betűtípusokat jelölik.
 
-Szerezze be a hatékony témát az [IThemeable.createThemeEffective](https://reference.aspose.com/slides/java/com.aspose.slides/ithemeable/#createThemeEffective--) metódussal azon objektumon, amelynek a témája a vizsgált szövegre vonatkozik. Általános szöveg egy diáron a metódust a dián hívja, így a kontextus tartalmazza a dia örökölt témáját és helyi felülírásait. Elrendezés vagy mester vizsgálatakor használja annak a saját hatékony témáját. Ne tételezze fel, hogy az első mester témája minden diára érvényes.
+Szerezze be a hatékony sablont az [IThemeable.createThemeEffective](https://reference.aspose.com/slides/java/com.aspose.slides/ithemeable/#createThemeEffective--) metódussal azon objektumnál, amelynek a sablonja a vizsgált szövegre vonatkozik. Általános szöveg esetén a dián hívja meg ezt a metódust, így a kontextus tartalmazza a dia örökölt sablonját és a helyi felülbírálásokat. Elrendezés vagy mester vizsgálatakor használja annak saját hatékony sablonját. Ne tételezze, hogy az első mester sablonja minden diára érvényes.
 
-Az alábbi példa egy szövegrészt hoz létre, amely kifejezetten a mellék Latin betűtípust hivatkozza. Egy [IOverrideTheme.initFontSchemeFromInherited](https://reference.aspose.com/slides/java/com.aspose.slides/ioverridetheme/#initFontSchemeFromInherited--) hívással inicializálja a dia betűtípus‑sémáját, és a fő és mellék Latin családokat `Arial`‑ra és `Calibri`‑ra állítja, így a bemeneti fájl nélkül reprodukálható az eredmény.
+Az alábbi példa egy szövegrészt hoz létre, amely kifejezetten a kisebb Latin betűtípust hivatkozza. Egy diára inicializálja a betűtípus‑sémát az [IOverrideTheme.initFontSchemeFromInherited](https://reference.aspose.com/slides/java/com.aspose.slides/ioverridetheme/#initFontSchemeFromInherited--) metódussal, és a fő és kisebb Latin családokat `Arial`‑ra és `Calibri`‑ra állítja, így az eredmény bemeneti fájl nélkül reprodukálható.
 
 ```java
 import com.aspose.slides.*;
@@ -255,26 +313,26 @@ try {
 }
 ```
 
-A kimenet `+mn-lt -> Calibri`, majd `Verdana -> Verdana`. A tárolt hivatkozás változatlan marad, míg a kifejezett családnevet változatlanul visszaadja. Ha a rész `+mj-lt`‑t használt volna, ebben a témában `Arial`‑ra oldódna fel.
+A kimenet `+mn-lt -> Calibri`, ezt követi `Verdana -> Verdana`. A tárolt hivatkozás változatlan marad, míg a kifejezett családnevet változatlanul visszaadja. Ha a rész `+mj-lt`‑t használt volna, ebben a sablonban `Arial`‑ra oldódna fel.
 
-A téma‑hivatkozás feloldása meghatározza a tema által megadott betűcsaládot, de nem ellenőrzi a betűtípus elérhetőségét vagy a végső betűtípus‑fájlt, amely a helyettesítés vagy glyph fallback során kerül felhasználásra. Lásd a [Font Selection Sequence](/slides/hu/java/font-selection-sequence/) és a [Font Substitution](/slides/hu/java/font-substitution/) oldalakat a különálló lépésekhez.
+A sablon hivatkozás feloldása megadja a sablon által meghatározott betűcsaládot. Nem ellenőrzi a betűtípus‑elérhetőséget, vagy azt, hogy a renderelés során mely betűfájl kerül végül felhasználásra. Lásd a [Font Selection Sequence](/slides/hu/java/font-selection-sequence/) és a [Font Substitution](/slides/hu/java/font-substitution/) oldalakat az ezekkel kapcsolatos lépésekhez.
 
-## **Téma másolása vagy alkalmazása**
+## **Sablon másolása vagy alkalmazása**
 
-Az alábbi munkafolyamatok különböző téma‑kapcsolatos problémákat oldanak meg.
+Az alábbi munkafolyamatok különböző sablonnal kapcsolatos problémákat oldanak meg.
 
-### **Külső téma alkalmazása egy mesterhez tartozó diákra**
+### **Külső sablon alkalmazása egy mesterhez tartozó diákra**
 
-Használja a [IMasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/java/com.aspose.slides/imasterslide/) metódust, ha egy PowerPoint témafájlt (`.thmx`) szeretne alkalmazni, és a kiválasztott mesterhez tartozó minden diát újratervezni kívánja. Válassza ki a mestert a [Presentation.getMasters](https://reference.aspose.com/slides/java/com.aspose.slides/presentation/) gyűjteményből, amely a [IMasterSlideCollection](https://reference.aspose.com/slides/java/com.aspose.slides/imasterslidecollection/)‑t valósítja meg, majd adja át a témafájl útvonalát a metódusnak.
+Használja az [IMasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/java/com.aspose.slides/imasterslide/) metódust, ha egy PowerPoint sablonfájlt (`.thmx`) szeretne alkalmazni, és minden olyan diát újratervezni, amely egy adott mesterhez kapcsolódik. Válassza ki a mestert a [Presentation.getMasters](https://reference.aspose.com/slides/java/com.aspose.slides/presentation/) gyűjteményből, amely a [IMasterSlideCollection](https://reference.aspose.com/slides/java/com.aspose.slides/imasterslidecollection/) interfészt valósítja meg, és adja át a metódusnak a sablonfájl elérési útját.
 
-A metódus a következő lépéseket hajtja végre:
+A metódus a következő műveleteket hajtja végre:
 
-1. Létrehoz egy új mesterdiat a kiválasztott mester alapján.
-1. Alkalmazza a külső témát az új mestern.
-1. Hozzárendeli az új mestert minden diához, amely korábban a kiválasztott mesterhez tartozott.
-1. Visszaadja az újonnan létrehozott [IMasterSlide](https://reference.aspose.com/slides/java/com.aspose.slides/imasterslide/)-t.
+1. Létrehoz egy új mesterdiát a kiválasztott mester alapján.
+1. Alkalmazza a külső sablont az új mesterre.
+1. Az új mestert hozzárendeli azokhoz a diákhoz, amelyek korábban a kiválasztott mesterhez tartoztak.
+1. Visszaadja a frissen létrehozott [IMasterSlide](https://reference.aspose.com/slides/java/com.aspose.slides/imasterslide/) objektumot.
 
-Az alábbi példa külső témát alkalmaz az első mesterhez tartozó diákra, és elmenti a prezentációt:
+Az alábbi példa egy külső sablont alkalmaz a első mesterhez tartozó diákra, és elmenti a prezentációt:
 
 ```java
 import com.aspose.slides.*;
@@ -292,19 +350,19 @@ try {
 }
 ```
 
-Érvénytelen, sérült vagy nem támogatott téma esetén a [PptxReadException](https://reference.aspose.com/slides/java/com.aspose.slides/pptxreadexception/) keletkezhet. Ellenőrizze a felhasználók által megadott útvonalakat, kezelje a fájlrendszer‑hozzáférési hibákat, és csak a téma sikeres alkalmazása után mentse a prezentációt.
+Érvénytelen, sérült vagy nem támogatott sablon esetén [PptxReadException](https://reference.aspose.com/slides/java/com.aspose.slides/pptxreadexception/) keletkezhet. Ellenőrizze a felhasználók által megadott útvonalakat, kezelje a fájlrendszer‑hozzáférési hibákat, és csak akkor mentse a prezentációt, ha a sablon sikeresen alkalmazásra került.
 
-Csak a kiválasztott mesterhez tartozó diák kerülnek újrahozzárendelésre. Más mesterekhez tartozó diák megőrzik meglévő mestereiket és témáikat. A téma‑tudatos színek, betűtípusok, kitöltések, vonalak, háttér‑ és effektus‑állapotok a külső téma szerint kerülnek feloldásra. A közvetlenül hozzárendelt színek, betűtípusok, kitöltések és egyéb explicit formázás változatlan maradhat. Elrendezés‑ és dia‑szintű felülírások is felülbírálhatják az új mesterből örökölt értékeket.
+Csak azok a diák kerülnek átállításra, amelyek a kiválasztott mesterhez tartoztak. A más mesterekhez tartozó diákok megtartják meglévő mestereiket és sablonjaikat. A sablonra érzékeny színek, betűtípusok, kitöltések, vonalak, háttér és effektusok a külső sablon szerint kerülnek feloldásra. A közvetlenül hozzárendelt színek, betűtípusok, kitöltések és egyéb explicit formázások változatlanok maradhatnak. Az elrendezés‑ és dia‑szintű felülbírálások is felülírhatják az új mesterből örökölt értékeket.
 
-A téma hivatkozhat olyan betűtípusokra, amelyek nincsenek jelen a futási környezetben. A következetes megjelenítés és export érdekében telepítse a szükséges betűtípusokat, biztosítsa azokat a [custom font sources](/slides/hu/java/custom-font/) segítségével, vagy állítsa be a [font substitution](/slides/hu/java/font-substitution/)‑t.
+A sablon hivatkozhat olyan betűtípusokra, amelyek nincsenek jelen a futtatási környezetben. Az egységes megjelenítés és export érdekében telepítse a szükséges betűtípusokat, biztosítsa őket [egyedi betűtípus‑források](/slides/hu/java/custom-font/) révén, vagy konfigurálja a [betűtípus‑helyettesítést](/slides/hu/java/font-substitution/).
 
-Ez egy közvetlen mester‑szintű munkafolyamat: a metódus egy `.thmx` fájl elérési útját várja, és nem igényli a dia‑ vagy elrendezés‑szintű téma‑felülírások kézi létrehozását.
+Ez egy közvetlen mester‑szintű munkafolyamat: a metódus egy `.thmx` fájl elérési útját várja, és nem igényel manuális dia‑ vagy elrendezés‑szintű sablon felülbírálások létrehozását.
 
-### **Különböző külső témák alkalmazása több‑mesteres prezentációban**
+### **Különböző külső sablonok alkalmazása több‑mesteres prezentációban**
 
-Ha a megfelelő mestert előre nem ismeri, szerezze be egy reprezentatív dia segítségével a [ISlide.getLayoutSlide](https://reference.aspose.com/slides/java/com.aspose.slides/islide/) és a [ILayoutSlide.getMasterSlide](https://reference.aspose.com/slides/java/com.aspose.slides/ilayoutslide/) metódusokkal. A téma‑alkalmazás előtt tárolja el az eredeti mester‑referenciákat, mivel minden hívás egy új mestert hoz létre a prezentációban.
+Ha a megfelelő mester előre nem ismert, szerezze be egy reprezentatív dia segítségével a [ISlide.getLayoutSlide](https://reference.aspose.com/slides/java/com.aspose.slides/islide/) és a [ILayoutSlide.getMasterSlide](https://reference.aspose.com/slides/java/com.aspose.slides/ilayoutslide/) metódusokkal. A sablonok alkalmazása előtt tárolja el az eredeti mesterhivatkozásokat, mivel minden hívás egy új mestert hoz létre a prezentációban.
 
-Az alábbi példa két szekció diáit használja a mesterek megtalálásához, és mindegyik csoporthoz külön külső témát alkalmaz:
+Az alábbi példa két szekció diáit használja a mesterek megtalálásához, és mindegyik csoportra külön külső sablont alkalmaz:
 
 ```java
 import com.aspose.slides.*;
@@ -334,11 +392,11 @@ try {
 }
 ```
 
-Az első hívás csak a `firstGroupMaster`‑hez tartozó diákra hat, a második csak a `secondGroupMaster`‑hez tartozó diákra. Más mesterekhez tartozó diákok nem kapnak új stílust.
+Az első hívás csak az `firstGroupMaster`‑hez tartozó diákokat érinti, a második csak a `secondGroupMaster`‑hez tartozókat. A többi mesterhez tartozó diákok nem kapnak új formázást.
 
-### **Forrástéma megőrzése diák áthelyezésekor**
+### **Forrás sablon megőrzése diák áthelyezésekor**
 
-Ha egy diát egy másik prezentációba szeretne áthelyezni, miközben megőrzi annak eredeti megjelenését, klónozza a forrás‑mestert a célnak a [IMasterSlideCollection.addClone](https://reference.aspose.com/slides/java/com.aspose.slides/imasterslidecollection/) segítségével, majd a diát a [ISlideCollection.addClone](https://reference.aspose.com/slides/java/com.aspose.slides/islidecollection/) és a klónozott master használatával klónozza. Ezzel a mester, az elrendezései és a hozzá tartozó téma együtt kerülnek átvitelre.
+Ha egy diát egy másik prezentációba szeretne áthelyezni, miközben megőrzi az eredeti megjelenést, klónozza a forrás mestert a célprezentációba az [IMasterSlideCollection.addClone](https://reference.aspose.com/slides/java/com.aspose.slides/imasterslidecollection/) segítségével, majd klónozza a diát az [ISlideCollection.addClone](https://reference.aspose.com/slides/java/com.aspose.slides/islidecollection/) és a klónozott mesterrel. Ez együtt viszi a mestert, az elrendezéseit és a kapcsolódó sablont.
 
 ```java
 import com.aspose.slides.*;
@@ -363,11 +421,11 @@ try {
 }
 ```
 
-Ez a preferált munkafolyamat, ha a forrásdia megjelenése pontosan ugyanúgy kell, hogy legyen a célban. A tartalom egyszerű klónozása egy nem kapcsolódó cél‑mesterhez színek, betűtípusok, háttér‑ és effektus‑változásokhoz vezethet.
+Ez a preferált munkafolyamat, ha a forrásdia megjelenése a célhelyen is változatlanul kell, hogy maradjon. Az egyszerű tartalomklónozás egy nem kapcsolódó célmesterre megváltoztathatja a sablon‑alapú színeket, betűtípusokat, háttereket és effektusokat.
 
-### **Témaértékek alkalmazása egy meglévő diára**
+### **Sablon értékek alkalmazása meglévő diára**
 
-Ha a céldia a jelenlegi mesterén és elrendezésén marad, inicializáljon egy dia‑szintű felülírást a forrástémából. A [OverrideTheme.initColorSchemeFrom](https://reference.aspose.com/slides/java/com.aspose.slides/overridetheme/), a [OverrideTheme.initFontSchemeFrom](https://reference.aspose.com/slides/java/com.aspose.slides/overridetheme/) és a [OverrideTheme.initFormatSchemeFrom](https://reference.aspose.com/slides/java/com.aspose.slides/overridetheme/) metódusok a három fő téma‑komponenst másolják a felülírásba.
+Ha a cél dia a jelenlegi mesterén és elrendezésén marad, inicializáljon egy dia‑szintű felülbírálást a forrás sablonból. A [OverrideTheme.initColorSchemeFrom](https://reference.aspose.com/slides/java/com.aspose.slides/overridetheme/), a [OverrideTheme.initFontSchemeFrom](https://reference.aspose.com/slides/java/com.aspose.slides/overridetheme/) és a [OverrideTheme.initFormatSchemeFrom](https://reference.aspose.com/slides/java/com.aspose.slides/overridetheme/) metódusok a három fő sablon‑komponenst másolják a felülbírálásba.
 
 ```java
 import com.aspose.slides.*;
@@ -392,11 +450,11 @@ try {
 }
 ```
 
-Ez a dia által használt témát módosítja anélkül, hogy a többi dia örökölt témáját megváltoztatná. A helyi felülírás eltávolításához és az örökölt értékek visszaállításához hívja a [OverrideTheme.clear](https://reference.aspose.com/slides/java/com.aspose.slides/overridetheme/) metódust.
+Ez megváltoztatja a dia által használt sablont anélkül, hogy a többi dia örökölt sablonját módosítaná. A helyi felülbírálás eltávolításához és az örökölt értékek visszaállításához hívja meg az [OverrideTheme.clear](https://reference.aspose.com/slides/java/com.aspose.slides/overridetheme/) metódust.
 
-### **Téma felülírása egy elrendezésre**
+### **Sablon felülbírálás alkalmazása egy elrendezésre**
 
-Az elrendezés‑szintű felülírás az adott elrendezést használó diákra érvényes, hacsak egy adott dia nem rendelkezik saját felülírással. Ugyanezek a inicializációs metódusok a [LayoutSlideThemeManager](https://reference.aspose.com/slides/java/com.aspose.slides/layoutslidethememanager/) segítségével használhatók:
+Az elrendezés‑szintű felülbírálás az arra épülő diákra vonatkozik, kivéve ha egy adott dia saját felülbírálást tartalmaz. Ugyanezeket a inicializálási metódusokat a [LayoutSlideThemeManager](https://reference.aspose.com/slides/java/com.aspose.slides/layoutslidethememanager/) segítségével is használhatja:
 
 ```java
 import com.aspose.slides.*;
@@ -422,24 +480,24 @@ try {
 }
 ```
 
-Használjon mester‑ vagy prezentáció‑szintű témát, ha sok elrendezésnek és diáknak kell ugyanazt az alap‑design‑t megosztania, egy elrendezés‑felülírást, ha egy elrendezéscsaládnak más stílusra van szüksége, és csak dia‑felülírást, ha valódi kivételt kell kezelni. A túlzott dia‑szintű felülírások megnehezítik a későbbi globális téma‑változások előrejelzését.
+Használjon mester‑ vagy prezentáció‑szintű sablont, ha sok elrendezésnek és diáknak közös alapdesignra van szüksége, elrendezés‑felülbírálást, ha egy elrendezéscsaládnak eltérő stílusra van szüksége, és dia‑felülbírálást csak valódi kivételekhez. A túlzott dia‑szintű felülbírálások nehezebbé teszik a későbbi globális sablonváltozások előrejelzését.
 
 
 <!-- visual-explanation:presentation-theme:start -->
-[![Egy mester‑téma két elrendezést táplál; egy elrendezés‑felülírás az általa használt diákokat érinti, kivéve egy helyi felülírással rendelkező diát.](visual-presentation-theme-20ad12f2193b.svg)](visual-presentation-theme-20ad12f2193b.svg)
+[![Egy mester sablon két elrendezést táplál; egy elrendezés felülbírálás a diákra hat, kivéve egy helyi felülbírálással rendelkező diát.](visual-presentation-theme-20ad12f2193b.svg)](visual-presentation-theme-20ad12f2193b.svg)
 
-*Egy elrendezés‑felülírás a megfelelő elrendezést használó diákokra vonatkozik, hacsak egy dia saját felülírást nem ad meg. A téma‑alapú értékek a feloldott sémájukat követik; a kifejezetten formázott objektumok megtartják helyi megjelenésüket. A felülírásokat tartsuk olyan szűk körben, amilyen a tervezett kivétel.*
+*Egy elrendezés felülbírálása az arra épülő diákra vonatkozik, hacsak egy dia nem ad meg saját felülbírálást. A sablon‑alapú értékek a feloldott sémát követik; az explicit formázású objektumok megtarthatják helyi megjelenésüket. A felülbírálásokat a tervezett kivétel mértékéhez igazítsa.*
 <!-- visual-explanation:presentation-theme:end -->
 
-## **Téma háttér‑stílusainak frissítése**
+## **Téma háttérstílusainak frissítése**
 
-A téma háttér‑kitöltései az [IFormatScheme.getBackgroundFillStyles](https://reference.aspose.com/slides/java/com.aspose.slides/iformatscheme/)‑ben vannak tárolva. A PowerPoint a felhasználói felületen több háttér‑választást jeleníthet meg, mint amennyi kitöltés‑definíció fizikailag tárolva van ebben a gyűjteményben, mert a UI kombinálhatja a téma‑kitöltéseket téma‑színekkel és egyéb stílushivatkozásokkal.
+A sablon háttér‑kitöltései a [IFormatScheme.getBackgroundFillStyles](https://reference.aspose.com/slides/java/com.aspose.slides/iformatscheme/)‑ben vannak tárolva. A PowerPoint a felhasználói felületén több háttér‑választást is megjeleníthet, mint a fizikailag ebben a gyűjteményben tárolt kitöltés‑definíciók száma, mert a felület a sablon‑kitöltéseket sablon‑színekkel és egyéb stílushivatkozásokkal kombinálhatja.
 
-![PowerPoint háttér‑stílus galéria egy prezentációs témához](presentation-design_8.png)
+![PowerPoint háttérstílus galéria egy prezentációs sablonhoz](presentation-design_8.png)
 
-Mielőtt háttér‑stílust használna, vizsgálja meg a tárolt gyűjteményt és az aktuális [Background.getStyleIndex](https://reference.aspose.com/slides/java/com.aspose.slides/background/)-t. A `0`‑ás index azt jelenti, hogy nincs témához rendelt kitöltés; a pozitív értékek téma‑háttér‑stílus‑referenciák. Ez eltér attól, ha a Java gyűjteményt közvetlenül indexeli, ahol a `get_Item(0)` az első tárolt elemet jelenti. Ne tételezze fel, hogy minden prezentáció ugyanannyi háttér‑kitöltési stílussal rendelkezik.
+Mielőtt háttérstílust használna, vizsgálja meg a tárolt gyűjteményt és a jelenlegi [Background.getStyleIndex](https://reference.aspose.com/slides/java/com.aspose.slides/background/) értéket. A `0`‑as stílusindex azt jelenti, hogy nincs sablon‑kitöltés; a pozitív értékek sablon háttér‑stílus‑hivatkozások. Ez eltér attól, ha közvetlenül a Java gyűjteményt indexeli, ahol a `get_Item(0)` az első tárolt elemet jelenti. Ne tételezze, hogy minden prezentáció ugyanannyi háttér‑kitöltés‑stílussal rendelkezik.
 
-Az alábbi példa kiírja a rendelkezésre álló háttér‑kitöltések számát, a témához rendelt első mesterhez egy téma‑háttér‑referenciát rendel, majd elmenti a prezentációt:
+Az alábbi példa megjeleníti a rendelkezésre álló háttér‑kitöltések számát, sablon‑háttér‑hivatkozást ad az első mesterhez, és elmenti a prezentációt:
 
 ```java
 import com.aspose.slides.*;
@@ -462,25 +520,27 @@ try {
 }
 ```
 
-A látható eredmény a mester által hivatkozott téma‑bejegyzéstől, valamint az elrendezés‑ vagy dia‑szintű háttér‑felülírásoktól függ. Ha egy dia saját hátteret használ, a mester hátterének módosítása nem feltétlenül változtatja meg azt a diát. Használja a [Background.getEffective](https://reference.aspose.com/slides/java/com.aspose.slides/background/)‑t, ha a végső háttérre van szükség az öröklődés után.
+A látható eredmény a mester által hivatkozott sablonbejegyzéstől és az elrendezés‑ vagy dia‑szintű háttér‑felülbírálásoktól függ. Ha egy dia saját háttérrel rendelkezik, csak a mester háttér megváltoztatása nem biztos, hogy az adott diát is módosítja. Használja a [Background.getEffective](https://reference.aspose.com/slides/java/com.aspose.slides/background/) metódust, ha a teljes háttérre van szüksége az öröklődés alkalmazása után.
 
 {{% alert color="warning" title="Warning" %}}
-Ne kezelje a stílus‑indexet nulla‑alapú gyűjtemény‑indexként. Kerülje a fájlból egy szám kódolását, és annak egy másik fájlban való ugyanúgy történő megjelenítését; a téma‑stílusdefiníciók prezentációnként eltérnek.
+
+Ne kezelje a stílusindexet nullától kezdődő gyűjtemény‑indexként. Kerülje a stílusszámok kódba való rögzítését egy fájlból, és ne tételezze fel, hogy ugyanaz a megjelenés egy másik fájlban is létezik; a sablon‑stílusdefiníciók prezentációnként eltérőek.
 {{% /alert %}}
 
 {{% alert color="info" title="Tip" %}}
-Közvetlen háttér‑formázáshoz és háttér‑öröklődéshez lásd a [Presentation Background](/slides/hu/java/presentation-background/) oldalt.
+
+Közvetlen háttérformázáshoz és háttér‑öröklődéshez lásd a [Presentation Background](/slides/hu/java/presentation-background/) oldalt.
 {{% /alert %}}
 
 ## **Téma effektusainak frissítése**
 
-A téma formátum‑séma külön kitöltés‑, vonal‑ és effektus‑stílus‑gyűjteményeket tartalmaz, amelyeket a [IFormatScheme.getFillStyles](https://reference.aspose.com/slides/java/com.aspose.slides/iformatscheme/), a [IFormatScheme.getLineStyles](https://reference.aspose.com/slides/java/com.aspose.slides/iformatscheme/) és a [IFormatScheme.getEffectStyles](https://reference.aspose.com/slides/java/com.aspose.slides/iformatscheme/) metódusok fednek le. A tipikus Office‑témák gyakran három fő stílus‑bejegyzést tartalmaznak, amelyek vizuálisan a finom, közepes és intenzív formázásnak felelnek meg, de a kódnak a gyűjteményeket minden esetben ellenőrizni kell, ahelyett, hogy rögzített számra támaszkodna.
+A sablon formátum‑sémája különálló kitöltés, vonal és effektus‑stílus‑gyűjteményeket tartalmaz, amelyeket a [IFormatScheme.getFillStyles](https://reference.aspose.com/slides/java/com.aspose.slides/iformatscheme/), a [IFormatScheme.getLineStyles](https://reference.aspose.com/slides/java/com.aspose.slides/iformatscheme/) és a [IFormatScheme.getEffectStyles](https://reference.aspose.com/slides/java/com.aspose.slides/iformatscheme/) metódusok tesznek közzé. A tipikus Office sablonok gyakran három fő stílusbejegyzést tartalmaznak, amelyek vizuálisan a finom, közepes és intenzív formázásnak felelnek meg, de a kódnak minden gyűjteményt ellenőriznie kell, ahelyett, hogy fix számra támaszkodna.
 
-![Finom, közepes és intenzív téma‑effektusok ugyanarra az alakzatra alkalmazva](presentation-design_10.png)
+![Finom, közepes és intenzív sablon‑effektusok ugyanazon alakzaton alkalmazva](presentation-design_10.png)
 
-Java‑ban a gyűjtemény indexelése nullával kezdődik: a `get_Item(0)` az első tárolt stílust, a `get_Item(2)` a harmadikat jelenti. Az alakzatok stílus‑referencia‑indexei egy külön koncepció, amelyet az [IShapeStyle](https://reference.aspose.com/slides/java/com.aspose.slides/ishapestyle/) exponál. Egy téma‑stílus módosítása azoknak az alakzatoknak a megjelenését változtatja, amelyek arra a téma‑stílusra hivatkoznak; a közvetlen formázású alakzatok változatlanok maradhatnak.
+Java‑ban ezeknek a gyűjteményeknek az indexelése nullától indul: a `get_Item(0)` az első tárolt stílust, a `get_Item(2)` pedig a harmadikat adja. Az alakzat‑stílushivatkozás‑indexek egy külön fogalom, amelyet az [IShapeStyle](https://reference.aspose.com/slides/java/com.aspose.slides/ishapestyle/) tesz közzé. Egy sablon‑stílus módosítása befolyásolja az arra hivatkozó alakzatokat; a közvetlen formázást használó alakzatok változatlanok maradhatnak.
 
-Az alábbi példa ellenőrzi, hogy a szükséges stílus‑bejegyzések léteznek, módosítja az első vonal‑stílust, a harmadik kitöltés‑stílust, egy külső árnyékot kapcsol be a harmadik effektus‑stílusban, majd elmenti az eredményt:
+Az alábbi példa ellenőrzi, hogy a szükséges stílusbejegyzések léteznek‑e, módosítja az első vonal‑stílust, a harmadik kitöltés‑stílust, engedélyezi a külső árnyékot a harmadik effektus‑stílusban, és elmenti az eredményt:
 
 ```java
 import com.aspose.slides.*;
@@ -506,15 +566,15 @@ try {
 }
 ```
 
-A stílus‑helyekre hivatkozó alakzatok esetén az első téma‑vonal‑stílus pirosra változik, a harmadik téma‑kitöltés‑stílus szilárd erdőzöld lesz, a harmadik effektus‑stílus pedig egy 10 pont távolságú külső árnyékot kap. A pontos vizuális eredmény továbbra is attól függ, hogy melyik stílus‑helyet hivatkozza az egyes alakzat és hogy a közvetlen formázás felülírja-e a témát.
+Az ezekre a helyekre hivatkozó alakzatok esetén az első sablon‑vonal‑stílus piros lesz, a harmadik sablon‑kitöltés‑stílus szilárd erdőzöld, a harmadik effektus‑stílus pedig 10 pont távolságú külső árnyékot kap. A pontos vizuális eredmény továbbra is attól függ, hogy melyik stílushelyet hivatkozza az egyes alakzat, és hogy a közvetlen formázás felülbírálja‑e a sablont.
 
-![Téma‑effektus‑stílusok vonal-, kitöltés‑ és árnyék‑beállítások módosítása után](presentation-design_11.png)
+![Téma‑effektus‑stílusok a vonal, kitöltés és árnyék beállításainak módosítása után](presentation-design_11.png)
 
-## **Kitöltés‑ és vonal‑stílusok kiválasztása egy alakzatra**
+## **Alakzat számára sablon kitöltés‑ és vonalstílusok kiválasztása**
 
-Egy alakzat a [IShapeStyle.setFillStyleIndex](https://reference.aspose.com/slides/java/com.aspose.slides/ishapestyle/#setFillStyleIndex-short-) és a [IShapeStyle.setLineStyleIndex](https://reference.aspose.com/slides/java/com.aspose.slides/ishapestyle/#setLineStyleIndex-int-) metódusok segítségével függetlenül választhat kitöltést és körvonalat. Mindkét metódus esetén az `1` index a megfelelő téma‑gyűjtemény első bejegyzését (`get_Item(0)`) jelöli, a `2` index a másodikat (`get_Item(1)`).
+Egy alakzat a [IShapeStyle.setFillStyleIndex](https://reference.aspose.com/slides/java/com.aspose.slides/ishapestyle/#setFillStyleIndex-short-) és a [IShapeStyle.setLineStyleIndex](https://reference.aspose.com/slides/java/com.aspose.slides/ishapestyle/#setLineStyleIndex-int-) metódusok segítségével függetlenül választhatja ki a kitöltés és a körvonal stílusát. Mindkét metódusnál az `1` index a megfelelő sablon‑gyűjtemény első bejegyzését (`get_Item(0)`) jelenti, a `2` index a másodikat (`get_Item(1)`).
 
-Az alábbi példa két kitöltési stílust (arany és égkék) és két vonal‑stílust (sötétkék 6 pt, sötétvörös 12 pt) hoz létre egy új prezentáció alap‑témájában. A diát három állapotban menti, hogy összehasonlítható legyen PowerPoint‑ban.
+Az alábbi példa két kitöltés‑stílust hoz létre (arany és égszínkék) és két vonal‑stílust (sötétkék 6 pt‑es és sötétvörös 12 pt‑es) az új prezentáció alapértelmezett sablonjában. A diát három szakaszban menti, hogy össze tudja hasonlítani az eredményeket a PowerPoint‑ban.
 
 ```java
 import com.aspose.slides.*;
@@ -559,23 +619,23 @@ try {
 }
 ```
 
-| Kezdeti stílusok | Jobb körvonal módosítása | Első téma‑kitöltés szerkesztése |
+| Kezdeti stílusok | A jobb körvonal módosítása | Az első sablon‑kitöltés szerkesztése |
 |:---:|:---:|:---:|
-| ![Arany és égkék téglalapok egyező vékony sötétkék körvonallal](theme-style-initial.png) | ![Az égkék téglalap most vastag sötétvörös körvonallal rendelkezik](theme-style-line-changed.png) | ![A bal téglalap most zöld, a körvonalak változatlanok](theme-style-fill-changed.png) |
+| ![Arany és égszínkék téglalapok egyező vékony sötétkék körvonallal](theme-style-initial.png) | ![Az égszínkék téglalap most vastag, sötétvörös körvonallal](theme-style-line-changed.png) | ![A bal téglalap most zöld, a körvonalok változatlanok](theme-style-fill-changed.png) |
 
-Különböző vonal‑stílus kiválasztása csak a jobb téglalap körvonalát változtatja. Az első téma‑kitöltés szerkesztése minden, azt használó alakzatot frissít. Itt csak a bal téglalap válik zöldre.
+Egy másik vonal‑stílus kiválasztása csak a jobb téglalap körvonalát módosítja. Az első sablon‑kitöltés szerkesztése minden, azt használó alakzatra hat, így itt csak a bal téglalap válik zölddé.
 
-Egy meglévő alakzaton a helyi kitöltési szín, vonalszín vagy vonalvastagság felülírhatja a téma‑stílus azon részét. Ha a stílus‑index módosítása nem hoz változást, ellenőrizze az alakzat [direct formatting](/slides/hu/java/shape-formatting/) beállításait.
+Egy már meglévő alakzaton egy helyi kitöltő‑szín, vonal‑szín vagy vonalvastagság felülbírálhatja a sablon‑stílus ezen részét. Ha egy stílus‑index módosítása nem hoz látható változást, ellenőrizze az alakzat [közvetlen formázását](/slides/hu/java/shape-formatting/).
 
-## **A hatékony szilárd kitöltés téma‑szín használatának meghatározása**
+## **Annak meghatározása, hogy egy hatékony szilárd kitöltés sablon‑színt használ-e**
 
-A kitöltés tárolhatja közvetlenül az objektumon, vagy örökölheti egy bekezdéstől, elrendezéstől, mestertől, téma‑stílustól vagy egyéb formázási szinttől. Hívja a [IFillFormat.getEffective](https://reference.aspose.com/slides/java/com.aspose.slides/ifillformat/)‑t, hogy ezt a hierarchiát egy változhatatlan [IFillFormatEffectiveData](https://reference.aspose.com/slides/java/com.aspose.slides/ifillformateffectivedata/) objektummá alakítsa. Először ellenőrizze a [IFillFormatEffectiveData.getFillType](https://reference.aspose.com/slides/java/com.aspose.slides/ifillformateffectivedata/) értékét. Csak ha az `FillType.Solid`, olvassa a szilárd‑kitöltés tulajdonságait.
+A kitöltés lehet közvetlenül egy objektumon tárolva vagy örökölve egy bekezdéstől, elrendezéstől, mestertől, sablon‑stílustól vagy egy másik formázási szinttől. Hívja meg az [IFillFormat.getEffective](https://reference.aspose.com/slides/java/com.aspose.slides/ifillformat/) metódust a hierarchia feloldásához, amely immutábilis [IFillFormatEffectiveData](https://reference.aspose.com/slides/java/com.aspose.slides/ifillformateffectivedata/) objektumot ad vissza. Először ellenőrizze az [IFillFormatEffectiveData.getFillType](https://reference.aspose.com/slides/java/com.aspose.slides/ifillformateffectivedata/) értékét. Csak ha `FillType.Solid`, olvassa el a szilárd‑kitöltés tulajdonságait.
 
-Szilárd kitöltés esetén a [IFillFormatEffectiveData.getSolidFillColor](https://reference.aspose.com/slides/java/com.aspose.slides/ifillformateffectivedata/) visszaadja a végső renderelt RGB‑értéket az öröklődés, téma‑keresés és szín‑transzformációk után. A [IFillFormatEffectiveData.getSolidFillSchemeColor](https://reference.aspose.com/slides/java/com.aspose.slides/ifillformateffectivedata/) visszaadja a megfelelő logikai [SchemeColor](https://reference.aspose.com/slides/java/com.aspose.slides/schemecolor/) slotot, például `Text1` vagy `Accent6`. A `SchemeColor.NotDefined` érték azt jelenti, hogy a hatékony szilárd kitöltés nem alapul séma‑színen. Egy olyan munkafolyamatban, ahol a kitöltések csak téma‑színek vagy közvetlen RGB‑színek, ez az érték egy közvetlen RGB‑kitöltést jelez.
+Szilárd kitöltés esetén az [IFillFormatEffectiveData.getSolidFillColor](https://reference.aspose.com/slides/java/com.aspose.slides/ifillformateffectivedata/) a végleges renderelt RGB értéket adja vissza az öröklődés, a sablon‑keresés és a szín‑átalakítások alkalmazása után. Az [IFillFormatEffectiveData.getSolidFillSchemeColor](https://reference.aspose.com/slides/java/com.aspose.slides/ifillformateffectivedata/) a megfelelő logikai [SchemeColor](https://reference.aspose.com/slides/java/com.aspose.slides/schemecolor/) helyet adja vissza, például `Text1` vagy `Accent6`. A `SchemeColor.NotDefined` érték azt jelenti, hogy a hatékony szilárd kitöltés nem egy séma‑színen alapul. Olyan munkafolyamatokban, ahol a kitöltések vagy sablon‑színek vagy közvetlen RGB színek, ez az érték a közvetlen RGB kitöltést jelöli.
 
-Ne csak a helyi [IColorFormat.getSchemeColor](https://reference.aspose.com/slides/java/com.aspose.slides/icolorformat/) értéket használja a kitöltés osztályozásához. Például egy szövegrésznek nincs helyi séma‑színe (`NotDefined`), ugyanakkor a hatékony kitöltése egy téma‑színet örökölheti, és `Text1` vagy `Accent6`‑ra feloldódik. Ezzel szemben a `getSolidFillSchemeColor` megmondja, mely logikai téma‑slot hozta létre a hatékony színt, de nem jelzi, hogy ez a slot az objektumból, bekezdésből, elrendezésből, mesterből vagy más szintből származik.
+Ne használja csak a helyi [IColorFormat.getSchemeColor](https://reference.aspose.com/slides/java/com.aspose.slides/icolorformat/) értéket a kitöltés osztályozásához. Például egy szövegrésznek lehet nincs helyi séma‑színe (`NotDefined`), míg a hatékony kitöltése örökölt sablon‑színt kap, amely `Text1` vagy `Accent6`‑ra feloldódik. Ezzel szemben a `getSolidFillSchemeColor` megmutatja, mely logikai sablon‑helyből származik a hatékony szín, de nem jelzi, hogy ez a hely az objektumtól, bekezdéstől, elrendezéstől, mestertől vagy más szinttől származik.
 
-Az alábbi példa betölti egy prezentációt, auditálja mind az alakzat‑kitöltéseket, mind a szövegrész‑kitöltéseket, kiír minden végső RGB‑értéket és a hozzá tartozó séma‑színt, valamint megjelöli azokat a szilárd kitöltéseket, amelyek nem követik a téma‑szín változásait:
+Az alábbi példa betölti egy prezentációt, auditálja mind az alakzat‑kitöltéseket, mind a szövegrész‑kitöltéseket, kiírja minden végső RGB értéket és a hozzá tartozó séma‑színt, valamint megjelöli azokat a szilárd kitöltéseket, amelyek nem követik a sablon‑szín változásait:
 
 ```java
 import com.aspose.slides.*;
@@ -637,15 +697,15 @@ try {
 }
 ```
 
-A `NotDefined` ág egy audit‑listát ad a szilárd kitöltésekről, amelyek nem reagálnak a téma‑szín slotok változására. Tekintse át ezeket az objektumokat, ha a prezentációnak új márkára kell váltania. A jelentett RGB‑érték továbbra is a jelenlegi megjelenést mutatja, míg a séma‑érték magyarázza, hogy ez a megjelenés kapcsolódik-e a témához.
+Az `NotDefined` ágazat egy auditlistát biztosít a szilárd kitöltésekről, amelyek nem reagálnak a sablon‑színhelyek változásaira. Tekintse át ezeket az objektumokat, amikor egy prezentációnak új márkaszínpalettát kell követnie. A jelentett RGB érték továbbra is a jelenlegi megjelenést mutatja, míg a séma‑érték magyarázza, hogy a megjelenés összekapcsolódik‑e a sablonnal.
 
-A hatékony‑formatum objektumok pillanatfelvételek. A prezentáció témájának, egy téma‑felülírásnak vagy bármely örökölt formázás módosítása után hívja újra a `getEffective`‑et, és olvassa a friss [IFillFormatEffectiveData] objektumot az összehasonlítás vagy jelentés előtt.
+A hatékony formátum‑objektumok pillanatfelvételek. A prezentáció sablonjának, egy sablon‑felülbírálásnak vagy bármely örökölt formázásnak a módosítása után hívja meg újra a `getEffective`‑et, és olvassa ki az új `IFillFormatEffectiveData` objektumot, mielőtt összehasonlítaná vagy jelentést készítene a színekről.
 
-## **Hatékony témaértékek olvasása**
+## **Hatékony sablon értékek beolvasása**
 
-A nyers témaobjektumok azt mutatják, hogy mi van definiálva egy adott szinten. A hatékony értékek azt mutatják, hogy egy dia vagy alakzat valójában mit használ az öröklődés és a helyi felülírások feloldása után. Diához a [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/java/com.aspose.slides/baseoverridethememanager/) hívható. Háttérhez a [Background.getEffective](https://reference.aspose.com/slides/java/com.aspose.slides/background/), kitöltéshez pedig a [FillFormat.getEffective](https://reference.aspose.com/slides/java/com.aspose.slides/fillformat/).
+A nyers sablonobjektumok azt mutatják, hogy mi van definiálva egy adott szinten. A hatékony értékek azt mutatják, hogy egy dia vagy alakzat valójában mit használ az öröklődés és a helyi felülbírálások feloldása után. Diára a [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/java/com.aspose.slides/baseoverridethememanager/) hívható. Háttérre a [Background.getEffective](https://reference.aspose.com/slides/java/com.aspose.slides/background/), kitöltésre pedig a [FillFormat.getEffective](https://reference.aspose.com/slides/java/com.aspose.slides/fillformat/) használható.
 
-Az alábbi példa beolvassa a hatékony témát, a háttér‑stílust és az első alakzat kitöltését egy diáról:
+Az alábbi példa beolvassa egy dia hatékony sablonját, háttérét és az első alakzat kitöltését:
 
 ```java
 import com.aspose.slides.*;
@@ -673,22 +733,22 @@ try {
 }
 ```
 
-Használja a hatékony adatokat render‑diagnosztikához, validációhoz és összehasonlításokhoz. Ha csak a [Presentation.getMasterTheme](https://reference.aspose.com/slides/java/com.aspose.slides/presentation/)‑t vizsgálja, kihagyhat egy mester‑, elrendezés‑, dia‑ vagy alakzat‑felülírást, amely megváltoztatja a végső megjelenést.
+Használja a hatékony adatokat renderelési diagnosztikához, validáláshoz és összehasonlításokhoz. Ha csak a [Presentation.getMasterTheme](https://reference.aspose.com/slides/java/com.aspose.slides/presentation/)‑et vizsgálja, lemaradhat egy mester, elrendezés, dia vagy alakzat felülbírálásáról, amely megváltoztatja a végső megjelenést.
 
 ## **GYIK**
 
-**Az externe téma alkalmazása minden diára hat a prezentációban?**
+**Az külső sablon alkalmazása érinti-e a prezentáció minden diáját?**
 
-Nem. Az [IMasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/java/com.aspose.slides/imasterslide/) csak azoknak a diáknak a mesterét rendeli újra, amelyek a kiválasztott mesterhez tartoznak. Más mestereket használó diák megtartják meglévő témáikat.
+Nem. Az [IMasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/java/com.aspose.slides/imasterslide/) csak azoknak a diáknak az újra‑rendelését végzi, amelyek a kiválasztott mesterhez tartoztak. A más mestereket használó diák megtartják meglévő sablonjaikat.
 
-**Alkalmazhatok egy témát egyetlen diára anélkül, hogy a mestert módosítanám?**
+**Alkalmahatsz‑e egy sablont egyetlen diára anélkül, hogy a mestert módosítanád?**
 
-Igen. Használja a dia [SlideThemeManager](https://reference.aspose.com/slides/java/com.aspose.slides/slidethememanager/)‑ét, és inicializálja a felülírási témát. A változás csak arra a diara vonatkozik; a többi dia továbbra is a meglévő témáit örökli.
+Igen. Használja a dia [SlideThemeManager](https://reference.aspose.com/slides/java/com.aspose.slides/slidethememanager/)‑ét, és inicializálja annak felülbíráló sablonját. A változtatás csak arra a diára vonatkozik; a többi dia továbbra is a meglévő sablonját örökli.
 
-**Mi a legbiztonságosabb módja egy téma átvitelének egy prezentációból a másikba?**
+**Mi a legbiztonságosabb módja egy sablon átvitelének egyik prezentációból a másikba?**
 
-Diák áthelyezésekor és a forrás‑megjelenés megőrzésekor klónozza a forrás‑mestert a célba, majd a diát a mesterrel együtt klónozza a [IMasterSlideCollection.addClone](https://reference.aspose.com/slides/java/com.aspose.slides/imasterslidecollection/) és a [ISlideCollection.addClone](https://reference.aspose.com/slides/java/com.aspose.slides/islidecollection/) segítségével. Így a mester, az elrendezések és a téma együtt marad.
+Diák mozgatásakor és az eredeti megjelenés megőrzésekor klónozza a forrás mestert a célba, majd a diát is klónozza azzal a mesterrel a [IMasterSlideCollection.addClone](https://reference.aspose.com/slides/java/com.aspose.slides/imasterslidecollection/) és az [ISlideCollection.addClone](https://reference.aspose.com/slides/java/com.aspose.slides/islidecollection/) segítségével. Így a mester, az elrendezések és a sablon együtt maradnak.
 
-**Hogyan tekinthetem meg a hatékony értékeket az öröklődés és felülírások után?**
+**Hogyan tekintheted meg a hatékony értékeket az öröklődés és a felülbírálások után?**
 
-Használja a [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/java/com.aspose.slides/baseoverridethememanager/)‑t egy dia vagy elrendezés téma esetén, valamint a megfelelő hatékony‑adat metódusokat a formátumobjektumokhoz, mint a [Background.getEffective](https://reference.aspose.com/slides/java/com.aspose.slides/background/) és a [FillFormat.getEffective](https://reference.aspose.com/slides/java/com.aspose.slides/fillformat/). Ezek az API‑k az öröklődés és felülírások után feloldott értékeket adják vissza.
+Használja a [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/java/com.aspose.slides/baseoverridethememanager/) metódust egy dia vagy elrendezés sablonjának, valamint a megfelelő hatékony‑adat metódusokat a formátumobjektumokhoz, mint a [Background.getEffective](https://reference.aspose.com/slides/java/com.aspose.slides/background/) és a [FillFormat.getEffective](https://reference.aspose.com/slides/java/com.aspose.slides/fillformat/). Ezek az API‑k a öröklődés és a felülbírálások után feloldott értékeket adják vissza.

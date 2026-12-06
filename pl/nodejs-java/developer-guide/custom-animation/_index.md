@@ -1,11 +1,11 @@
 ---
-title: Tworzenie i modyfikowanie własnych zachowań animacji w JavaScript
-linktitle: Własna animacja
+title: Tworzenie i modyfikowanie niestandardowych zachowań animacji w JavaScript
+linktitle: Niestandardowa animacja
 type: docs
 weight: 151
 url: /pl/nodejs-java/custom-animation/
 keywords:
-- własna animacja
+- niestandardowa animacja
 - zachowanie animacji
 - ścieżka ruchu
 - PowerPoint
@@ -13,34 +13,34 @@ keywords:
 - Node.js
 - JavaScript
 - Aspose.Slides
-description: "Twórz, przeglądaj i modyfikuj własne zachowania animacji oraz edytowalne ścieżki ruchu w prezentacjach PowerPoint przy użyciu Aspose.Slides dla Node.js za pośrednictwem Java."
+description: "Twórz, przeglądaj i modyfikuj niestandardowe zachowania animacji oraz edytowalne ścieżki ruchu w prezentacjach PowerPoint przy użyciu Aspose.Slides dla Node.js poprzez Java."
 ---
 ## **Przegląd**
 
-Niestandardowe zachowania animacji pozwalają sterować poszczególnymi operacjami w ramach efektu animacji, takimi jak zmiana koloru, obrót kształtu lub podążanie za edytowalną ścieżką ruchu. Ten przewodnik pokazuje, jak tworzyć i łączyć zachowania, konfigurować ich czasowanie, przeglądać i modyfikować istniejące animacje oraz weryfikować, że ich właściwości przetrwają zapis i ponowne otwarcie prezentacji.
+Niestandardowe zachowania animacji pozwalają kontrolować poszczególne operacje w ramach efektu animacji, takie jak zmiana koloru, obrót kształtu lub podążanie za edytowalną ścieżką ruchu. Ten przewodnik pokazuje, jak tworzyć i łączyć zachowania, konfigurować ich synchronizację, przeglądać i modyfikować istniejące animacje oraz weryfikować, że ich właściwości przetrwają zapis i ponowne otwarcie prezentacji.
 
-Dla predefiniowanych efektów i wyzwalaczy kliknięcia, zobacz [Animacja Kształtów](/slides/pl/nodejs-java/shape-animation/).
+Dla predefiniowanych efektów i wyzwalaczy kliknięcia zobacz [Animacja kształtu](/slides/pl/nodejs-java/shape-animation/).
 
-## **Zrozumienie Modelu Animacji**
+## **Zrozumienie modelu animacji**
 
 Animacja jest zorganizowana jako **Timeline → Sequence → Effect → Behaviors**:
 
-- Metoda [getTimeline](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/baseslide/#getTimeline) zwraca oś czasu slajdu, która zawiera jego główną sekwencję oraz sekwencje interaktywne.
-- Obiekt [Sequence](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/sequence/) zawiera efekty, które mogą być skierowane do różnych kształtów.
-- Obiekt [Effect](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/effect/) określa docelowy kształt, preset, podtyp oraz czas trwania efektu.
-- Kolekcja zwracana przez [Effect.getBehaviors](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/effect/#getBehaviors) zawiera operacje realizujące efekt: zmianę koloru, przemieszczenie, obrót, ustawienie właściwości i tak dalej.
+- Metoda [getTimeline](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseslide/#getTimeline) zwraca oś czasu slajdu, która zawiera jego główną sekwencję i sekwencje interaktywne.
+- [Sequence](https://reference.aspose.com/slides/nodejs-java/aspose.slides/sequence/) zawiera efekty, potencjalnie skierowane do różnych kształtów.
+- [Effect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effect/) identyfikuje kształt docelowy, preset, podtyp i synchronizację efektu.
+- Kolekcja zwracana przez [Effect.getBehaviors](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effect/#getBehaviors) zawiera operacje implementujące efekt: zmianę koloru, przemieszczenie, obrót, ustawienie właściwości i tak dalej.
 
-## **Tworzenie Poszczególnych Zachowań**
+## **Tworzenie pojedynczych zachowań**
 
-Wywołaj [Sequence.addEffect](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/sequence/#addEffect), aby utworzyć efekt i uzyskać dostęp do kolekcji [getBehaviors](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/effect/#getBehaviors). Preset może automatycznie wypełnić tę kolekcję. Zachowaj jego operacje przy rozszerzaniu presetu lub użyj [clear](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/behaviorcollection/#clear), gdy zamierzasz je zastąpić.
+Wywołaj [Sequence.addEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/sequence/#addEffect), aby utworzyć efekt i uzyskać dostęp do kolekcji [getBehaviors](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effect/#getBehaviors). Preset może automatycznie wypełnić tę kolekcję. Zachowaj jego operacje przy rozszerzaniu presetu lub użyj [clear](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/#clear), gdy celowo je zastępujesz.
 
-[BehaviorFactory](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/behaviorfactory/) tworzy osiem typów zachowań zilustrowanych poniżej. Ruch jest opisany w sekcji [Build a Motion Path](#build-a-motion-path). Każdy fragment zawiera importy modułów i może być uruchomiony jako skrypt Node.js z zainstalowanymi pakietami `aspose.slides.via.java` i `java`. Uruchom przykłady tworzenia plików przed przykładami odczytującymi ich zawartość. Przykłady edycji podają, którego pliku wyjściowego używają.
+[BehaviorFactory](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/) tworzy osiem typów zachowań zilustrowanych poniżej. Ruch jest opisany w sekcji [Zbuduj ścieżkę ruchu](#build-a-motion-path). Każdy fragment kodu zawiera importy modułów i może być uruchomiony jako skrypt Node.js z zainstalowanymi pakietami `aspose.slides.via.java` i `java`. Uruchom przykłady tworzenia plików przed przykładami odczytującymi ich wynik. Przykłady edycji podają, którego pliku wyjściowego używają.
 
-### **Rotacja**
+### **Obrót**
 
-Użyj [createRotationEffect](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/behaviorfactory/#createRotationEffect), aby utworzyć rotację. [getBy](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/rotationeffect/#getBy) określa kąt względny w stopniach; [getFrom](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/rotationeffect/#getFrom) i [getTo](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/rotationeffect/#getTo) określają punkty końcowe.
+Użyj [createRotationEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createRotationEffect), aby utworzyć obrót. [getBy](https://reference.aspose.com/slides/nodejs-java/aspose.slides/rotationeffect/#getBy) określa kąt względny w stopniach; [getFrom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/rotationeffect/#getFrom) i [getTo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/rotationeffect/#getTo) określają punkty końcowe.
 
-Przykład zaczyna się od efektu Spin, zastępuje jego operacje presetowe jedną zachowaniem rotacji i nadaje temu zachowaniu dwusekundowe trwanie. Kąt względny 90 stopni oznacza ćwierć obrotu od początkowej orientacji kształtu, więc nie jest potrzebny wyraźny kąt początkowy.
+Przykład zaczyna się od efektu Spin, zastępuje jego operacje presetowe jednym zachowaniem obrotu i nadaje temu zachowaniu dwusekundowy czas trwania. Kąt względny 90 stopni oznacza ćwierć obrotu od początkowej orientacji kształtu, więc nie jest potrzebny wyraźny kąt początkowy.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -68,13 +68,13 @@ try {
 }
 ```
 
-`rotation.pptx` zawiera jeden kształt i jedną zachowanie rotacji. Kolekcja, czasowanie i przykłady edycji rotacji poniżej używają tego pliku.
+`rotation.pptx` zawiera jeden kształt i jedno zachowanie obrotu. Kolekcja, synchronizacja i przykłady edycji obrotu poniżej używają tego pliku.
 
 ### **Skalowanie**
 
-Użyj [createScaleEffect](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/behaviorfactory/#createScaleEffect) z procentami X/Y: [getFrom](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/scaleeffect/#getFrom) i [getTo](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/scaleeffect/#getTo) opisują początkowy i końcowy rozmiar, a [getBy](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/scaleeffect/#getBy) opisuje zmianę względną. Tutaj 100 oznacza rozmiar oryginalny.
+Użyj [createScaleEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createScaleEffect) z procentami X/Y: [getFrom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/scaleeffect/#getFrom) i [getTo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/scaleeffect/#getTo) opisują rozmiar początkowy i końcowy, natomiast [getBy](https://reference.aspose.com/slides/nodejs-java/aspose.slides/scaleeffect/#getBy) opisuje zmianę względną. Tutaj 100 oznacza oryginalny rozmiar.
 
-Przykład zwiększa oba wymiary z 100 % do 125 % w ciągu dwóch sekund. Użycie równych wartości procentowych w poziomie i pionie zachowuje proporcje kształtu; różne wartości rozciągną jedną ze stron bardziej niż drugą.
+Przykład powiększa oba wymiary z 100 % do 125 % w ciągu dwóch sekund. Użycie równych wartości poziomych i pionowych zachowuje proporcje kształtu; różne wartości rozciągną jedną ze stron bardziej niż drugą.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -105,9 +105,9 @@ try {
 
 ### **Kolor**
 
-Użyj [createColorEffect](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/behaviorfactory/#createColorEffect), aby zmienić wypełnienie z niebieskiego na pomarańczowy. [getFrom](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/coloreffect/#getFrom) i [getTo](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/coloreffect/#getTo) są kolorami; [getBy](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/coloreffect/#getBy) to przesunięcie koloru. [Behavior.getProperties](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/behavior/#getProperties) identyfikuje animowaną właściwość.
+Wybierz, w jaki sposób PowerPoint interpoluje pomiędzy [getFrom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/coloreffect/#getFrom) a [getTo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/coloreffect/#getTo) kolorami wypełnienia, używając [ColorEffect.setColorSpace](https://reference.aspose.com/slides/nodejs-java/aspose.slides/coloreffect/#setColorSpace). [ColorSpace.RGB](https://reference.aspose.com/slides/nodejs-java/aspose.slides/colorspace/#RGB) interpoluje kanały czerwony, zielony i niebieski. HSL używa odcienia, nasycenia i jasności. Dla HSL, [ColorEffect.setDirection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/coloreffect/#setDirection) wybiera [zegarowy lub przeciwzegarowy](https://reference.aspose.com/slides/nodejs-java/aspose.slides/colordirection/) tor wokół koła odcieni. Oba kierunki odtwarzają od koloru początkowego do końcowego, przy jednoczesnym utrzymaniu kształtu w miejscu.
 
-Wypełnienie kształtu jest początkowo ustawione na niebieskie, co odpowiada początkowemu kolorowi animacji. Wybranie atrybutu wypełnienia określa, którą część kształtu zmienić; same kolory końcowe nie wskazują tego atrybutu. Zapisany efekt opisuje dwusekundowe przejście do pomarańczowego.
+Przykład używa [createColorEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createColorEffect) do animacji wypełnienia trzech prostokątów od czerwonego do niebieskiego. Wszystkie trzy rozpoczynają się razem i trwają sześć sekund.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -117,34 +117,51 @@ const presentation = new aspose.slides.Presentation();
 try {
     const slide = presentation.getSlides().get_Item(0);
 
-    const shape = slide.getShapes().addAutoShape(aspose.slides.ShapeType.Rectangle, 100, 100, 160, 80);
-    shape.getFillFormat().setFillType(java.newByte(aspose.slides.FillType.Solid));
-    shape.getFillFormat().getSolidFillColor().setColor(java.getStaticFieldValue("java.awt.Color", "BLUE"));
-
-    const effect = slide.getTimeline().getMainSequence().addEffect(shape, aspose.slides.EffectType.ChangeFillColor, aspose.slides.EffectSubtype.None, aspose.slides.EffectTriggerType.OnClick);
-    effect.getBehaviors().clear();
-
     const factory = new aspose.slides.BehaviorFactory();
-    const color = factory.createColorEffect();
-    color.getProperties().add(aspose.slides.BehaviorProperty.getFillColor().getValue());
-    color.getFrom().setColor(java.getStaticFieldValue("java.awt.Color", "BLUE"));
-    const orange = java.newInstanceSync("java.awt.Color", 255, 165, 0);
-    color.getTo().setColor(orange);
-    color.getTiming().setDuration(2);
 
-    effect.getBehaviors().add(color);
+    const red = java.getStaticFieldValue("java.awt.Color", "RED");
+    const blue = java.getStaticFieldValue("java.awt.Color", "BLUE");
+    const labels = ["RGB", "HSL clockwise", "HSL counterclockwise"];
+    const spaces = [aspose.slides.ColorSpace.RGB, aspose.slides.ColorSpace.HSL, aspose.slides.ColorSpace.HSL];
+    const directions = [aspose.slides.ColorDirection.Clockwise, aspose.slides.ColorDirection.Clockwise, aspose.slides.ColorDirection.CounterClockwise];
 
-    presentation.save("color.pptx", aspose.slides.SaveFormat.Pptx);
+    let x = 30;
+    for (let i = 0; i < labels.length; i++) {
+        const shape = slide.getShapes().addAutoShape(aspose.slides.ShapeType.Rectangle, x, 190, 210, 120);
+        shape.addTextFrame(labels[i]);
+        shape.getFillFormat().setFillType(java.newByte(aspose.slides.FillType.Solid));
+        shape.getFillFormat().getSolidFillColor().setColor(red);
+
+        const effect = slide.getTimeline().getMainSequence().addEffect(shape, aspose.slides.EffectType.ChangeFillColor, aspose.slides.EffectSubtype.None, aspose.slides.EffectTriggerType.WithPrevious);
+        effect.getBehaviors().clear();
+
+        const color = factory.createColorEffect();
+        color.getProperties().add(aspose.slides.BehaviorProperty.getFillColor().getValue());
+        color.getFrom().setColor(red);
+        color.getTo().setColor(blue);
+        color.setColorSpace(spaces[i]);
+        color.setDirection(directions[i]);
+        color.getTiming().setDuration(6);
+        effect.getBehaviors().add(color);
+
+        x += 225;
+    }
+
+    presentation.save("color-spaces.pptx", aspose.slides.SaveFormat.Pptx);
 } finally {
     presentation.dispose();
 }
 ```
 
+Otwórz `color-spaces.pptx` w PowerPoint i naciśnij **F5**, aby uruchomić pokaz slajdów. Obserwuj wypełnienia w połowie przejścia. Prostokąt RGB przechodzi przez ciemny fiolet, prostokąt HSL w kierunku zegara przez zielony, a prostokąt HSL w kierunku przeciwnym przez jasny magentowy.
+
+![Trzy prostokąty zmieniające się z czerwonego na niebieski w PowerPoint, kolejno przez ciemny fiolet, zielony i magentowy.](color-spaces.gif)
+
 ### **Filtr**
 
-Użyj [createFilterEffect](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/behaviorfactory/#createFilterEffect), aby wybrać przetarcie. [getType](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/filtereffect/#getType), [getSubtype](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/filtereffect/#getSubtype) i [getReveal](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/filtereffect/#getReveal) określają filtr, kierunek oraz czy ujawnić, czy ukryć kształt.
+Użyj [createFilterEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createFilterEffect), aby wybrać wycieranie. [getType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/filtereffect/#getType), [getSubtype](https://reference.aspose.com/slides/nodejs-java/aspose.slides/filtereffect/#getSubtype) i [getReveal](https://reference.aspose.com/slides/nodejs-java/aspose.slides/filtereffect/#getReveal) określają filtr, kierunek oraz to, czy odsłonić, czy ukryć kształt.
 
-Przykład konfiguruje dwusekundowe przetarcie, które ujawnia kształt przy użyciu podtypu right-direction. Ustawienia filtru należą do zachowania wewnątrz efektu, więc są konfigurowane po usunięciu oryginalnych operacji presetu.
+Ten przykład konfiguruje dwusekundowe wycieranie, które odsłania kształt przy użyciu podtypu kierunku w prawo. Ustawienia filtru należą do zachowania wewnątrz efektu, więc są konfigurowane po usunięciu oryginalnych operacji presetu.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -176,9 +193,9 @@ try {
 
 ### **Właściwość**
 
-Użyj [createPropertyEffect](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/behaviorfactory/#createPropertyEffect), aby animować przezroczystość. [getFrom](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/propertyeffect/#getFrom), [getTo](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/propertyeffect/#getTo) i [getBy](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/propertyeffect/#getBy) są ciągami interpretowanymi przy użyciu [getValueType](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/propertyeffect/#getValueType) i [getCalcMode](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/propertyeffect/#getCalcMode). Wybierz punkty końcowe lub offset względny, zamiast ustawiać wszystkie trzy wartości jednocześnie.
+Użyj [createPropertyEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createPropertyEffect), aby animować przezroczystość. [getFrom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/propertyeffect/#getFrom), [getTo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/propertyeffect/#getTo) i [getBy](https://reference.aspose.com/slides/nodejs-java/aspose.slides/propertyeffect/#getBy) są łańcuchami interpretowanymi przy użyciu [getValueType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/propertyeffect/#getValueType) i [getCalcMode](https://reference.aspose.com/slides/nodejs-java/aspose.slides/propertyeffect/#getCalcMode). Wybierz punkty końcowe lub offset względny zamiast ustawiać wszystkie trzy jednocześnie.
 
-Tutaj wybraną właściwością jest opacity, a ciągi liczbowe reprezentują zmianę z 25 % przezroczystości do pełnej nieprzezroczystości. Interpolacja liniowa opisuje stopniową zmianę między tymi wartościami. Przy dostosowywaniu tego przykładu do innej właściwości, wybierz odpowiedni typ wartości i wartości końcowe.
+Tutaj wybraną właściwością jest przezroczystość, a łańcuchy liczbowe reprezentują zmianę z 25 % przezroczystości do pełnej nieprzezroczystości. Interpolacja liniowa opisuje stopniową zmianę między tymi wartościami. Przy dostosowaniu tego przykładu do innej właściwości wybierz odpowiedni typ wartości i wartości końcowe.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -212,9 +229,9 @@ try {
 
 ### **Ustawienie**
 
-Użyj [createSetEffect](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/behaviorfactory/#createSetEffect), aby przypisać widoczność przez [getTo](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/seteffect/#getTo). Zachowanie typu set nie interpoluje między punktami końcowymi.
+Użyj [createSetEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createSetEffect), aby przypisać widoczność poprzez [getTo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/seteffect/#getTo). Zachowanie typu set nie interpoluje pomiędzy punktami końcowymi.
 
-Przykład wybiera atrybut visibility i przypisuje ciąg `visible` w momencie uruchomienia zachowania. Prostokąt jest już widoczny w tej minimalnej prezentacji, więc przypisanie może nie wywołać oczywistej zmiany wizualnej samo w sobie. Taka operacja jest przydatna jako część większego efektu, który dodatkowo kontroluje, kiedy kształt staje się ukryty lub widoczny.
+Przykład wybiera atrybut widoczności i przypisuje łańcuch `visible`, gdy zachowanie zostaje wykonane. Prostokąt jest już widoczny w tej minimalnej prezentacji, więc samo przypisanie może nie wywołać widocznej zmiany. Taka operacja jest przydatna w ramach większego efektu, który również kontroluje, kiedy kształt zostaje ukryty lub widoczny.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -242,11 +259,11 @@ try {
 }
 ```
 
-### **Polecenie**
+### **Komenda**
 
-Użyj [createCommandEffect](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/behaviorfactory/#createCommandEffect) i skonfiguruj [getType](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/commandeffect/#getType), [getCommandString](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/commandeffect/#getCommandString) oraz [getShapeTarget](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/commandeffect/#getShapeTarget). Umieść nagranie WAV o nazwie `sample.wav` w katalogu roboczym. Przykład osadza je przy pomocy [addAudioFrameEmbedded](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/shapecollection/#addAudioFrameEmbedded) i dołącza polecenie odtwarzania do ramki audio.
+Użyj [createCommandEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createCommandEffect) i skonfiguruj [getType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/commandeffect/#getType), [getCommandString](https://reference.aspose.com/slides/nodejs-java/aspose.slides/commandeffect/#getCommandString) oraz [getShapeTarget](https://reference.aspose.com/slides/nodejs-java/aspose.slides/commandeffect/#getShapeTarget). Umieść nagranie WAV o nazwie `sample.wav` w katalogu roboczym. Ten przykład osadza je przy użyciu [addAudioFrameEmbedded](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addAudioFrameEmbedded) i dołącza polecenie odtworzenia do klatki dźwiękowej.
 
-Rama audio jest zarówno celem efektu, jak i celem polecenia. Łączy to żądanie odtworzenia z osadzonym nagraniem; sam ciąg polecenia nie wskazuje, który obiekt multimedialny kontrolować. Efekt jest skonfigurowany do rozpoczęcia po kliknięciu podczas pokazu slajdów.
+Klatka dźwiękowa jest zarówno celem efektu, jak i celem polecenia. Łączy żądanie odtworzenia z osadzonym nagraniem; sam łańcuch polecenia nie określa, który obiekt multimedialny ma być kontrolowany. Efekt jest skonfigurowany, aby rozpoczął się po kliknięciu podczas pokazu slajdów.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -280,13 +297,13 @@ try {
 }
 ```
 
-Zapisuje polecenie w `command.pptx`; nie odtwarza nagrania. Odtworzenie wymaga odtwarzacza pokazu slajdów, który obsługuje polecenie i jego cel multimedialny.
+Zapis zapisuje polecenie w `command.pptx`; nie odtwarza nagrania. Odtworzenie wymaga odtwarzacza pokazu slajdów, który obsługuje polecenie i jego docelowy plik multimedialny.
 
-## **Zarządzanie Kolekcją Zachowań**
+## **Zarządzanie kolekcją zachowań**
 
-[BehaviorCollection](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/behaviorcollection/) obsługuje [add](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/behaviorcollection/#add), [insert](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/behaviorcollection/#insert), [remove](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/behaviorcollection/#remove) i [removeAt](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/behaviorcollection/#removeAt). Ten przykład otwiera `rotation.pptx`, dodaje skalowanie, przenosi je przed rotację i usuwa rotację. Usunięcie i ponowne wstawienie tego samego obiektu zmienia jego pozycję w kolekcji bez tworzenia kopii.
+[BehaviorCollection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/) obsługuje [add](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/#add), [insert](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/#insert), [remove](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/#remove) i [removeAt](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/#removeAt). Ten przykład otwiera `rotation.pptx`, dodaje skalowanie, przenosi je przed obrót i usuwa obrót. Usunięcie i ponowne wstawienie tego samego obiektu zmienia jego przechowywaną pozycję bez tworzenia kopii.
 
-Sekwencja edycji zmienia kolejność kolekcji z rotation–scale na scale–rotation, a następnie do samego skalowania. Indeksy odnoszą się do bieżącej kolekcji, więc usunięcie używa nowego indeksu rotacji po przestawieniu. Końcowe wyliczenie potwierdza, które zachowanie zostanie zapisane.
+Ciąg edycji zmienia kolekcję z obrót–skalowanie na skalowanie–obrót, a następnie pozostawia tylko skalowanie. Indeksy odnoszą się do bieżącej kolekcji, więc usunięcie używa nowego indeksu obrotu po przestawieniu. Końcowe wyliczenie potwierdza, które zachowanie zostanie zapisane.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -319,17 +336,17 @@ try {
 }
 ```
 
-Wynik to `ScaleEffect`: pozostało tylko skalowanie. Sam porządek w kolekcji nie planuje zachowań jedno po drugim. Czyść kolekcję tylko wtedy, gdy zamierzasz zastąpić wszystkie jej operacje.
+Wynik to `ScaleEffect`: pozostaje tylko skalowanie. Sam porządek kolekcji nie planuje zachowań jedno po drugim. Czyść kolekcję tylko wtedy, gdy zastępujesz wszystkie jej operacje.
 
-## **Konfigurowanie Czasowania Zachowań**
+## **Konfigurowanie synchronizacji zachowań**
 
-[Behavior.getTiming](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/behavior/#getTiming) udostępnia [Timing](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/timing/), niezależnie od [Effect.getTiming](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/effect/#getTiming). Czasowanie efektu planuje otaczający efekt; czasowanie zachowania opisuje operację wewnątrz niego.
+[Behavior.getTiming](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behavior/#getTiming) udostępnia [Timing](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/), niezależnie od [Effect.getTiming](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effect/#getTiming). Synchronizacja efektu planuje otaczający efekt; synchronizacja zachowania opisuje operację wewnątrz niego.
 
-### **Ustaw Trwanie, Opóźnienie, Powtórzenie i Przyspieszenie**
+### **Ustawienie czasu trwania, opóźnienia, powtórzeń i przyspieszenia**
 
-Otwórz `rotation.pptx` i ustaw trwanie ([getDuration](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/timing/#getDuration)) oraz opóźnienie wyzwalacza ([getTriggerDelayTime](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/timing/#getTriggerDelayTime)) w sekundach, a następnie skonfiguruj liczbę powtórzeń przez [setRepeatCount](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/timing/#setRepeatCount). [getAccelerate](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/timing/#getAccelerate) i [getDecelerate](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/timing/#getDecelerate) są ułamkami trwania; ich suma nie może przekraczać 1.
+Otwórz `rotation.pptx` i ustaw czas trwania ([getDuration](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getDuration)) oraz opóźnienie wyzwalacza ([getTriggerDelayTime](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getTriggerDelayTime)) w sekundach, a następnie skonfiguruj liczbę powtórzeń przez [setRepeatCount](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#setRepeatCount). [getAccelerate](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getAccelerate) i [getDecelerate](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getDecelerate) są ułamkami czasu trwania; ich suma nie powinna przekraczać 1.
 
-Plik wejściowy to ten utworzony w przykładzie rotacji, w którym pierwsze zachowanie jest znane jako rotacja. Ten przykład modyfikuje wyłącznie czasowanie tego zachowania; kąt 90 stopni pozostaje niezmieniony. Rozdzielenie kąta i czasowania ułatwia dostosowanie tempa bez przebudowy animacji.
+Plik wejściowy to ten utworzony w przykładzie obrotu, gdzie pierwsze zachowanie jest znane jako obrót. Ten przykład zmienia tylko synchronizację tego zachowania; jego kąt 90 stopni pozostaje niezmieniony. Rozdzielenie kąta i synchronizacji ułatwia regulację tempa bez przebudowy animacji.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -352,33 +369,33 @@ try {
 }
 ```
 
-Zachowanie używa dwusekundowego trwania, półsekundowego opóźnienia i liczby powtórzeń równej 3. Pierwsze i ostatnie 20 % trwania jest przeznaczone na przyspieszenie i zwolnienie.
+Zachowanie używa dwusekundowego czasu trwania, półsekundowego opóźnienia i liczby powtórzeń równej 3. Pierwsze i ostatnie 20 % czasu trwania jest przeznaczone na przyspieszenie i spowolnienie.
 
-Inne polityki powtarzania obejmują [getRepeatDuration](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/timing/#getRepeatDuration), [getRepeatUntilEndSlide](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/timing/#getRepeatUntilEndSlide) i [getRepeatUntilNextClick](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/timing/#getRepeatUntilNextClick); wybierz jedną politykę zamiast włączania ich wszystkich jednocześnie. [getAutoReverse](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/timing/#getAutoReverse) odtwarza animację wstecz po przejściu w przód. Przyspieszenie i zwolnienie mają zastosowanie do ciągłych zmian, nie do dyskretnych przypisań czy poleceń.
+Inne polityki powtórzeń obejmują [getRepeatDuration](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getRepeatDuration), [getRepeatUntilEndSlide](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getRepeatUntilEndSlide) i [getRepeatUntilNextClick](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getRepeatUntilNextClick); wybierz jedną politykę zamiast włączania ich wszystkich jednocześnie. [getAutoReverse](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getAutoReverse) odtwarza animację wstecz po przejściu do przodu. Przyspieszenie i spowolnienie mają zastosowanie do ciągłych zmian, nie do dyskretnych przypisań lub komend.
 
-## **Tworzenie Ścieżki Ruchu**
+## **Zbuduj ścieżkę ruchu**
 
-Użyj [createMotionEffect](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/behaviorfactory/#createMotionEffect), aby utworzyć ruch. Jego [getFrom](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/motioneffect/#getFrom), [getTo](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/motioneffect/#getTo) i [getBy](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/motioneffect/#getBy) opisują współrzędne procentowe lub offsety. Dla edytowalnej trasy utwórz [MotionPath](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/motionpath/) i przypisz go metodą [MotionEffect.setPath](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/motioneffect/#setPath). [MotionPath](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/motionpath/) przechowuje polecenia ścieżki.
+Użyj [createMotionEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createMotionEffect), aby utworzyć ruch. Jego [getFrom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioneffect/#getFrom), [getTo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioneffect/#getTo) i [getBy](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioneffect/#getBy) opisują współrzędne lub offsety wyrażone w procentach. Dla edytowalnej trasy utwórz [MotionPath](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motionpath/) i przypisz go przy pomocy [MotionEffect.setPath](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioneffect/#setPath). [MotionPath](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motionpath/) przechowuje polecenia ścieżki.
 
-[MotionCommandPathType](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/motioncommandpathtype/) wybiera operację:
+[MotionCommandPathType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioncommandpathtype/) wybiera operację:
 
-| Polecenie | Punkty | Znaczenie |
+| Command | Points | Meaning |
 | --- | --- | --- |
-| MoveTo | One | Ustala pozycję początkową. |
-| LineTo | One | Przemieszcza się wzdłuż prostego odcinka do jego punktu końcowego. |
-| CurveTo | Three | Podąża za krzywą sześcienną określoną dwoma punktami kontrolnymi i punktem końcowym. |
-| CloseLoop | None | Powraca do pozycji początkowej. |
-| End | None | Zakończa ścieżkę. |
+| MoveTo | One | Set the starting position. |
+| LineTo | One | Move along a straight segment to its endpoint. |
+| CurveTo | Three | Follow a cubic curve defined by two control points and an endpoint. |
+| CloseLoop | None | Return to the starting position. |
+| End | None | Finish the path. |
 
-[MotionPathPointsType](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/motionpathpointstype/) opisuje cechy edycji punktów, takie jak wierzchołki narożne lub wygładzone. Nie zastępuje on typu polecenia. Użyj typu punktu krzywej dla przykładu krzywej poniżej oraz typu punktu narożnego dla odcinków prostych.
+[MotionPathPointsType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motionpathpointstype/) opisuje cechy edycji punktów, takie jak narożne lub gładkie. Nie zastępuje on typu polecenia. Użyj typu punktu krzywej dla przykładu krzywej poniżej i typu punktu narożnego dla odcinków prostych.
 
-Współrzędne ścieżki są znormalizowane do wymiarów slajdu: przesunięcie X = 0.25 oznacza jedną czwartą szerokości slajdu, a nie 0.25 punktu. Dodatni Y rośnie w dół. Polecenia bezwzględne określają pozycje w układzie współrzędnych ścieżki; polecenia względne określają offsety od bieżącej pozycji. To jest oddzielne od [getOrigin](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/motioneffect/#getOrigin), który wybiera ramę odniesienia ścieżki, oraz [getPathEditMode](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/motioneffect/#getPathEditMode), który kontroluje, jak ścieżka przemieszcza się przy ruchu kształtu.
+Współrzędne ścieżki są znormalizowane do wymiarów slajdu: przesunięcie X o 0,25 oznacza jedną czwartą szerokości slajdu, a nie 0,25 punktu. Dodatni Y rośnie w dół. Polecenia bezwzględne określają pozycje w układzie współrzędnych ścieżki; polecenia względne określają offsety od bieżącej pozycji. To jest oddzielne od [getOrigin](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioneffect/#getOrigin), które wybiera ramę odniesienia ścieżki, oraz [getPathEditMode](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioneffect/#getPathEditMode), które kontroluje, jak ścieżka przemieszcza się przy przesuwaniu kształtu.
 
-### **Utworzenie Prostej Ścieżki**
+### **Utwórz prostą ścieżkę**
 
-Utwórz zachowanie ruchu z punktem początkowym, jednym odcinkiem prostym i poleceniem końcowym. [MotionPath.add](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/motionpath/#add) przyjmuje typ polecenia, jego punkty, typ punktu i flagę współrzędnych względnych.
+Utwórz zachowanie ruchu z punktem początkowym, jednym odcinkiem prostym i poleceniem końcowym. [MotionPath.add](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motionpath/#add) przyjmuje typ polecenia, jego punkty, typ punktu i flagę współrzędnych względnych.
 
-Polecenie początkowe ustala (0, 0), a linia kończy się w (0.25, 0), co daje trasę z poziomym przesunięciem jednej czwartej szerokości slajdu. Polecenie końcowe nie ma punktów współrzędnych. Po przypisaniu ścieżki, dodanie zachowania ruchu do efektu łączy tę trasę z prostokątem.
+Polecenie początkowe ustanawia (0, 0), a linia kończy się w (0.25, 0), dając trasę poziomego przesunięcia o jedną czwartą szerokości slajdu. Polecenie końcowe nie ma punktów współrzędnych. Po przypisaniu ścieżki, dodanie zachowania ruchu do efektu łączy tę trasę z prostokątem.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -412,13 +429,13 @@ try {
 }
 ```
 
-`motion.pptx` zawiera jedno zachowanie ruchu z trzema poleceniami ścieżki. Poniższe przykłady edycji plików używają tej znanej struktury.
+`motion.pptx` zawiera jedno zachowanie ruchu z trzema poleceniami ścieżki. Następujące przykłady edycji pliku używają tej znanej struktury.
 
-### **Porównanie Współrzędnych Bezwzględnych i Względnych**
+### **Porównaj współrzędne bezwzględne i względne**
 
-Te dwa obiekty ścieżki opisują tę samą trasę. Polecenie bezwzględne kończy się w (0.3, 0.1); polecenie względne dodaje (0.1, 0.1) do bieżącej pozycji, czyli (0.2, 0).
+Te dwa obiekty ścieżki opisują tę samą trasę. Polecenie bezwzględne kończy się w (0.3, 0.1); polecenie względne dodaje (0.1, 0.1) do bieżącej pozycji, (0.2, 0).
 
-Obie ścieżki zaczynają się w tym samym miejscu. Dla linii względnej dodaj jej offsety X i Y do bieżącej pozycji, aby uzyskać punkt końcowy; dla linii bezwzględnej odczytaj punkt końcowy bezpośrednio. Przełączenie flagi bez konwersji współrzędnych opisałoby inną trasę.
+Obie ścieżki zaczynają się w tej samej pozycji. Dla linii względnej dodaj jej offsety X i Y do bieżącej pozycji, aby uzyskać punkt końcowy; dla linii bezwzględnej odczytaj punkt końcowy bezpośrednio. Zamiana flagi bez zmiany współrzędnych opisywałaby inną trasę.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -433,13 +450,13 @@ relativePath.add(aspose.slides.MotionCommandPathType.MoveTo, java.newArray("java
 relativePath.add(aspose.slides.MotionCommandPathType.LineTo, java.newArray("java.awt.geom.Point2D$Float", [java.newInstanceSync("java.awt.geom.Point2D$Float", java.newFloat(0.1), java.newFloat(0.1))]), aspose.slides.MotionPathPointsType.Corner, true);
 ```
 
-Przypisz jedną z tych ścieżek do zachowania ruchu, aby użyć jej w prezentacji. Ostatni argument Boolean wybiera współrzędne względne dla tego polecenia.
+Przypisz jedną ze ścieżek do zachowania ruchu, aby użyć jej w prezentacji. Ostatni argument logiczny wybiera współrzędne względne dla tego polecenia.
 
-### **Zastąpienie Linii Krzywą**
+### **Zamień linię na krzywą**
 
-Otwórz `motion.pptx` i zamień jego polecenie linii na krzywą sześcienną. Najpierw podaj dwa punkty kontrolne, a na końcu punkt docelowy.
+Otwórz `motion.pptx` i zamień jego polecenie linii na krzywą sześcienną. Najpierw podaj dwa punkty kontrolne, a na końcu punkt końcowy.
 
-Pozycja początkowa jest określona przez poprzednie polecenie. Dwa pierwsze punkty kształtują krzywą, a trzeci jest jej miejscem docelowym; nie są to trzy kolejne punkty docelowe. Aktualizacja typu polecenia, typu punktu i tablicy punktów jednocześnie utrzymuje segment spójny z nową geometrią.
+Pozycja początkowa jest dostarczona przez poprzednie polecenie. Pierwsze dwa punkty kształtują krzywą, a trzeci jest jej docelowym punktem; nie są to trzy kolejne cele. Aktualizacja typu polecenia, typu edycji punktu i tablicy punktów jednocześnie utrzymuje segment spójny z nową geometrią.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -463,15 +480,22 @@ try {
 
 Ścieżka w `curve.pptx` nadal ma trzy polecenia; jej środkowe polecenie teraz definiuje krzywą.
 
-## **Inspekcja i Edycja Zapisanej Ścieżki**
 
-Każdy [MotionCmdPath](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/motioncmdpath/) udostępnia [getPoints](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/motioncmdpath/#getPoints), [getCommandType](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/motioncmdpath/#getCommandType), [getPointsType](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/motioncmdpath/#getPointsType) i [isRelative](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/motioncmdpath/#isRelative). Poniższe przykłady używają znanej trzypoleceniowej ścieżki w `motion.pptx`. Dla dowolnego wejścia, znajdź docelowy efekt i sprawdź typy poleceń oraz liczbę punktów przed edycją po indeksie.
+<!-- visual-explanation:custom-animation:start -->
+[![Pomarańczowy prosty odcinek kończy się w .25,0; jego niebieska sześcienna zamiana używa dwóch oznaczonych punktów kontrolnych i kończy się w .3,.1.](visual-custom-animation-b1f00ab59d82.svg)](visual-custom-animation-b1f00ab59d82.svg)
 
-### **Odczyt Poleceń i Współrzędnych**
+*Oryginalna linia kończy się w (0.25, 0). Jej sześcienna zamiana używa punktów kontrolnych (0.1, 0) i (0.2, 0.1), a następnie kończy w (0.3, 0.1). Poprzednie polecenie dostarcza start; punkty kontrolne nie są kolejnymi celami.*
+<!-- visual-explanation:custom-animation:end -->
 
-Odczytaj ścieżkę bez jej modyfikacji. Polecenia end i close-loop nie wymagają punktów, więc pozwól na tablicę punktów równą null.
+## **Przegląd i edycja zapisanej ścieżki**
 
-Wynik paruje każdy numeryczny typ polecenia z jego flagą współrzędnych względnych przed wypisaniem punktów. Dzięki temu możesz odróżnić punkt końcowy od offsetu przed modyfikacją ścieżki. Krzywa wypisze trzy punkty, podczas gdy prosty odcinek w tym pliku wypisuje tylko jeden.
+Każdy [MotionCmdPath](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioncmdpath/) udostępnia [getPoints](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioncmdpath/#getPoints), [getCommandType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioncmdpath/#getCommandType), [getPointsType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioncmdpath/#getPointsType) oraz [isRelative](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioncmdpath/#isRelative). Poniższe przykłady używają znanej trójpoleceniowej ścieżki w `motion.pptx`. Dla dowolnego wejścia znajdź docelowy efekt i sprawdź typy poleceń oraz liczbę punktów przed edycją przez indeks.
+
+### **Odczyt poleceń i współrzędnych**
+
+Odczytaj ścieżkę bez jej modyfikacji. Polecenia końcowe i zamknięcia pętli nie wymagają punktów, więc przygotuj się na możliwość pustej tablicy punktów.
+
+Wyjście paruje każdy numeryczny typ polecenia ze flagą współrzędnych względnych przed wypisaniem jego punktów. To umożliwia odróżnienie punktu końcowego od offsetu przed modyfikacją ścieżki. Krzywa wypisze trzy punkty, podczas gdy prosta linia w tym pliku wypisuje tylko jeden.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -498,13 +522,13 @@ try {
 }
 ```
 
-Wymieniono punkt początkowy, bezwzględną linię kończącą się w (0.25, 0) oraz polecenie end.
+Lista zawiera punkt początkowy, bezwzględną linię kończącą się w (0.25, 0) oraz polecenie końcowe.
 
-### **Zmiana Punktu Końcowego**
+### **Zmiana punktu końcowego**
 
-Otwórz `motion.pptx` i zamień tablicę punktów linii, aby przenieść jej punkt końcowy.
+Otwórz `motion.pptx` i zamień tablicę punktów linii, aby przesunąć jej punkt końcowy.
 
-W pliku wejściowym indeks 0 to polecenie początkowe, a indeks 1 to linia. Zamiana jedynego punktu linii zmienia jej miejsce docelowe bez zmiany typu polecenia, czasowania ani pozycji w kolekcji. Ponieważ polecenie używa współrzędnych bezwzględnych, nowa para określa pozycję, a nie dodatkowy offset.
+W pliku wejściowym indeks 0 to polecenie początkowe, a indeks 1 to linia. Zastąpienie pojedynczego punktu linii zmienia jej docelowy punkt bez zmiany typu polecenia, synchronizacji ani pozycji w kolekcji. Ponieważ polecenie używa współrzędnych bezwzględnych, nowa para określa pozycję, a nie dodatkowy offset.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -525,11 +549,11 @@ try {
 
 Linia w `motion-endpoint.pptx` kończy się w (0.4, 0.1); oryginalny plik pozostaje niezmieniony.
 
-### **Zastąpienie Segmentu**
+### **Zamiana segmentu**
 
-Użyj [insert](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/motionpath/#insert) i [removeAt](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/motionpath/#removeAt), aby zastąpić linię w `motion.pptx`. Wstawienie przesuwa starą linię do indeksu 2.
+Użyj [insert](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motionpath/#insert) i [removeAt](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motionpath/#removeAt), aby zamienić linię w `motion.pptx`. Wstawianie przesuwa starą linię do indeksu 2.
 
-To pokazuje zastąpienie obiektu polecenia zamiast edycji jego istniejących współrzędnych. Po wstawieniu kolekcja tymczasowo zawiera polecenie początkowe, nową linię, starą linię i polecenie end. Usunięcie indeksu 2 usuwa starą linię i pozostawia nową trasę na miejscu.
+Pokazuje to zamianę obiektu polecenia zamiast edycji istniejących współrzędnych. Po wstawieniu kolekcja tymczasowo zawiera polecenie początkowe, nową linię, starą linię i polecenie końcowe. Usunięcie indeksu 2 usuwa starą linię i pozostawia nową trasę.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -550,13 +574,13 @@ try {
 }
 ```
 
-Zapisana ścieżka nadal ma trzy polecenia, przy czym nowa linia kończy się w (0.2, 0.1), a polecenie end pozostaje ostatnie.
+Zapisana ścieżka nadal ma trzy polecenia, a nowa linia kończy się w (0.2, 0.1), a polecenie końcowe jest ostatnie.
 
-## **Modyfikacja i Weryfikacja Istniejącego Zachowania**
+## **Modyfikacja i weryfikacja istniejącego zachowania**
 
-Gdy indeks zachowania jest nieznany, wybierz je po typie. Ten przykład otwiera `rotation.pptx`, znajduje jego [RotationEffect](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/rotationeffect/), zmienia kąt i sprawdza zapisaną wartość po ponownym otwarciu.
+Gdy indeks zachowania jest nieznany, wybierz je według typu. Ten przykład otwiera `rotation.pptx`, znajduje jego [RotationEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/rotationeffect/), zmienia kąt i sprawdza zapisaną wartość po ponownym otwarciu.
 
-Sprawdzenie typu pozwala pętli pominąć zachowania, które nie są rotacjami. Drugi odczyt wczytuje zapisany plik do oddzielnego obiektu prezentacji, więc porównanie sprawdza trwałe dane, a nie wartość nadal trzymaną w pamięci. Przykład nadal zakłada, że znany efekt jest pierwszy w głównej sekwencji; wybór zachowania po typie nie znajduje właściwego efektu w dowolnej prezentacji.
+Sprawdzenie typu pozwala pętli pominąć zachowania, które nie są obrotami. Drugi odczyt wczytuje zapisany plik do oddzielnego obiektu prezentacji, więc porównanie sprawdza trwałe dane, a nie wartość wciąż trzymaną w pamięci. Ten przykład nadal zakłada, że znany efekt jest pierwszy w głównej sekwencji; wybieranie zachowania według typu nie znajdzie właściwego efektu w dowolnej prezentacji.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -595,41 +619,41 @@ try {
 }
 ```
 
-Wynik to `Rotation preserved: true`. Zastosuj ten sam schemat sprawdzania typu do innych zachowań. Dla pełnej kontroli zachowania porównaj docelowy kształt, efekt, typy i kolejność zachowań, czasowanie oraz polecenia ścieżki. Użyj tolerancji numerycznej dla wartości zmiennoprzecinkowych. Dla prezentacji o nieznanym układzie animacji zobacz [Odczyt Animacji Kształtów](/slides/pl/nodejs-java/shape-animation/#read-shape-animations) w celu przeglądania głównych i interaktywnych sekwencji.
+Wynik to `Rotation preserved: true`. Zastosuj ten sam wzorzec sprawdzania typu do innych zachowań. Aby przeprowadzić pełną kontrolę zachowania, porównaj kształt docelowy, efekt, typy i kolejność zachowań, synchronizację oraz polecenia ścieżki. Użyj tolerancji numerycznej dla wartości zmiennoprzecinkowych. Dla prezentacji o nieznanej strukturze animacji zobacz [Read Shape Animations](/slides/pl/nodejs-java/shape-animation/#read-shape-animations) w celu przejścia przez główne i interaktywne sekwencje.
 
-## **Kolejność Zachowań, Presety i Odtwarzanie**
+## **Kolejność zachowań, presety i odtwarzanie**
 
-Kolejność w [BehaviorCollection](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/behaviorcollection/) jest zapisaną kolejnością operacji efektu. Nie jest to lista odtwarzania, w której każde zachowanie automatycznie czeka na poprzednie. Czasowanie i otaczający efekt decydują o harmonogramie. Zachowania mogą się nakładać, a operacje na tej samej właściwości mogą współdziałać przez [getAdditive](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/behavior/#getAdditive) i [getAccumulate](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/behavior/#getAccumulate). Nie używaj samego przestawienia kolejności kolekcji, aby zaplanować „przesuń, potem obróć”; użyj jawnego czasowania lub oddzielnych efektów, jak opisano w [Animacja Kształtów](/slides/pl/nodejs-java/shape-animation/).
+Kolejność w [BehaviorCollection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/) jest przechowywaną kolejnością operacji efektu. Nie jest to lista odtwarzania, w której każde zachowanie automatycznie czeka na poprzednie. Synchronizacja i otaczający efekt określają harmonogram. Zachowania mogą się nakładać, a operacje na tej samej właściwości mogą współdziałać przez [getAdditive](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behavior/#getAdditive) i [getAccumulate](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behavior/#getAccumulate). Nie używaj samego przestawiania kolekcji, aby zaplanować „przesuń, potem obróć”; użyj wyraźnej synchronizacji lub oddzielnych efektów, jak opisano w [Animacja kształtu](/slides/pl/nodejs-java/shape-animation/).
 
-Typ efektu ([getType](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/effect/#getType)) i podtyp ([getSubtype](https://reference.aspose.com/slides/pl/nodejs-java/aspose.slides/effect/#getSubtype)) opisują jego preset. Nie są one pełnym opisem edytowanego drzewa zachowań. Wybierz preset i podtyp przed dostosowaniem zachowań: zmiana presetu może odtworzyć kolekcję i usunąć własne operacje. Na przykład zmiana spersonalizowanego efektu Spin na Fade może zastąpić zachowanie rotacji zachowaniami set i filter. Po zmianie presetu lub podtypu ponownie sprawdź kolekcję. Czyszczenie zachowań presetu może także usunąć operacje widoczności lub inicjalizacji, które preset wymaga. Przykłady używają widocznych kształtów i zastępują zachowania; nie odtwarzają pełnej implementacji każdego presetu.
+[Effect.getType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effect/#getType) i [Effect.getSubtype](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effect/#getSubtype) opisują preset efektu. Nie stanowią one pełnego opisu edytowanego drzewa zachowań. Wybierz preset i podtyp przed dostosowaniem zachowań: zmiana presetu może odbudować kolekcję i usunąć Twoje niestandardowe operacje. Na przykład zmiana spersonalizowanego efektu Spin na Fade może zastąpić jego zachowanie obrotu zachowaniami set i filter. Po zmianie presetu lub podtypu ponownie sprawdź kolekcję. Czyszczenie zachowań presetu może także usunąć operacje widoczności lub inicjalizacji, które preset wymaga. Przykłady świadomie używają widocznych kształtów i zastępują zachowania; nie odtwarzają pełnej implementacji każdego presetu.
 
-## **Kompatybilność Formatów**
+## **Zgodność formatów**
 
-Zachowane drzewo zachowań nie gwarantuje identycznego odtwarzania w każdym podglądarce lub silniku eksportu. Sprawdź osobno zapisane dane i wyrenderowany wynik.
+Zachowane drzewo zachowań nie gwarantuje identycznego odtwarzania w każdym odtwarzaczu lub rendererze eksportu. Sprawdź osobno zapisane dane i wygenerowany wynik.
 
 | Format lub wyjście | Co zweryfikować |
 | --- | --- |
-| PPTX | Użyj jako głównego formatu dla tych przykładów. Otwórz ponownie, aby zweryfikować edytowalne drzewo zachowań, a następnie sprawdź odtwarzanie w docelowej wersji PowerPointa. |
-| PPT | Starsza reprezentacja binarna może różnić się od PPTX. Przetestuj osobny cykl zapisu‑odczytu i odtworzenia; nie zakładaj wsparcia dla każdej niestandardowej kombinacji na podstawie udanego wyniku PPTX. |
-| PDF, PNG, JPEG i inne statyczne obrazy slajdów | Zawierają statyczną reprezentację slajdu, nie odtwarzalną oś czasu zachowań ani zapewnioną finalną klatkę animacji. |
-| [HTML5](/slides/pl/nodejs-java/export-to-html5/) | Może odtwarzać obsługiwane animacje, gdy animacja kształtów jest włączona w opcjach eksportu. Przetestuj niestandardowe kombinacje w przeglądarce. |
-| [Animated GIF](/slides/pl/nodejs-java/convert-powerpoint-to-animated-gif/) | Zapisuje wyrenderowane klatki, nie edytowalne zachowania ani interakcje wyzwalane kliknięciem. Sprawdź rzeczywisty wyrenderowany ruch. |
-| [Video](/slides/pl/nodejs-java/convert-powerpoint-to-video/) | Renderuje klatki animacji i koduje je jako wideo. Wsparcie jest ograniczone do [obsługiwanych animacji i efektów](/slides/pl/nodejs-java/convert-powerpoint-to-video/#supported-animations-and-effects) renderera; polecenia i zdarzenia interaktywne nie stają się edytowalną osią czasu. |
+| PPTX | Użyj jako głównego formatu dla tych przykładów. Otwórz ponownie, aby zweryfikować edytowalne drzewo zachowań, a potem sprawdź odtwarzanie w docelowej wersji PowerPoint. |
+| PPT | Starsza binarna reprezentacja może różnić się od PPTX. Przetestuj osobny cykl zapisu‑odczytu i odtwarzanie; nie zakładaj wsparcia dla każdej niestandardowej kombinacji na podstawie udanego wyniku PPTX. |
+| PDF, PNG, JPEG i inne statyczne obrazy slajdów | Zawierają statyczną reprezentację slajdu, a nie odtwarzalną oś czasu zachowań ani gwarantowaną ostateczną klatkę animacji. |
+| [HTML5](/slides/pl/nodejs-java/export-to-html5/) | Może odtwarzać obsługiwane animacje, gdy animacja kształtu jest włączona w opcjach eksportu. Przetestuj niestandardowe kombinacje w przeglądarce. |
+| [Animated GIF](/slides/pl/nodejs-java/convert-powerpoint-to-animated-gif/) | Przechowuje wyrenderowane klatki, nie edytowalne zachowania ani interakcje wyzwalane kliknięciem. Sprawdź rzeczywisty wyrenderowany ruch. |
+| [Video](/slides/pl/nodejs-java/convert-powerpoint-to-video/) | Renderuje klatki animacji i koduje je jako wideo. Wsparcie jest ograniczone do [obsługiwanych animacji i efektów](/slides/pl/nodejs-java/convert-powerpoint-to-video/#supported-animations-and-effects); komendy i zdarzenia interaktywne nie stają się edytowalną osią czasu. |
 
 ## **FAQ**
 
-**Dlaczego mój efekt zawiera zachowania zanim je dodam?**
+**Dlaczego mój efekt zawiera zachowania, zanim coś dodam?**
 
-Tworzenie predefiniowanego efektu może automatycznie utworzyć jego podstawowe operacje. Przeglądnij je, zanim zdecydujesz, czy rozszerzyć preset, czy zastąpić jego zachowania.
+Tworzenie predefiniowanego efektu może utworzyć jego podstawowe operacje. Przejrzyj je, zanim zdecydujesz, czy rozszerzyć preset, czy zastąpić jego zachowania.
 
-**Czy przeniesienie zachowania na początek powoduje, że odtwarza się jako pierwsze?**
+**Czy przeniesienie zachowania na początek sprawia, że odtwarza się jako pierwsze?**
 
-Niekoniecznie. Kolejność w kolekcji nie zastępuje czasowania. Sprawdź opóźnienia, trwania i interakcje między operacjami na tej samej właściwości.
+Niekoniecznie. Kolejność w kolekcji nie zastępuje synchronizacji. Sprawdź opóźnienia, czasy trwania i interakcje między operacjami na tej samej właściwości.
 
-**Dlaczego polecenie end nie ma punktów?**
+**Dlaczego polecenie końcowe nie ma punktów?**
 
-Oznacza koniec ścieżki i nie wymaga współrzędnych. Podczas przeglądania ścieżki odczytanej z pliku uwzględnij możliwość, że tablica punktów może być null.
+Oznacza koniec ścieżki i nie wymaga współrzędnych. Przy przeglądzie ścieżki odczytanej z pliku sprawdzaj, czy tablica punktów jest null.
 
-**Czy udany cykl zapisu‑odczytu wystarczy, aby potwierdzić poprawne odtwarzanie?**
+**Czy udany cykl zapisu‑odczytu wystarczy, aby potwierdzić odtwarzanie?**
 
-Nie. Otworzenie pliku potwierdza zachowanie zapisanych właściwości, ale odtwarzanie wymaga przetestowania w odtwarzaczu pokazu slajdów lub w eksporcie animacji, aby zweryfikować rzeczywistą wizualizację.
+Nie. Otworzenie potwierdza zachowanie sprawdzonych właściwości. Testuj odtwarzacz pokazu slajdów lub eksport animacji oddzielnie, aby potwierdzić zachowanie wizualne.

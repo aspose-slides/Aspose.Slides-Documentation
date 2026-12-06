@@ -1,5 +1,5 @@
 ---
-title: Prezentációs témák kezelése Pythonban Java segítségével
+title: Prezentációs témák kezelése Pythonban Java-n keresztül
 linktitle: Prezentációs téma
 type: docs
 weight: 10
@@ -17,30 +17,30 @@ keywords:
 - kiegészítő paletta
 - téma betűtípus
 - téma stílus
-- téma effekt
+- téma effektus
 - PowerPoint
 - OpenDocument
 - prezentáció
 - Python
 - Java
 - Aspose.Slides
-description: "Mester prezentációs témák az Aspose.Slides-ban Pythonhoz Java-n keresztül, a PowerPoint fájlok egységes megjelenéssel történő létrehozásához, testreszabásához és átalakításához."
+description: Mestertémákat kezel az Aspose.Slides Python‑Java környezetben a PowerPoint fájlok konzisztens márkázású létrehozásához, testreszabásához és konvertálásához.
 ---
 ## **Bevezetés**
 
-A prezentáció témája egy koordinált színek, betűtípusok, háttérstílusok, kitöltések, vonalak és effektek halmazát definiálja. A téma‑érzékeny objektumok ezekre a közös definíciókra hivatkoznak, ahelyett, hogy minden vizuális tulajdonságot rögzített értékként tárolnának, így egy téma változtatása egyszerre sok objektumot frissíthet.
+Egy prezentációs téma egy koordinált szín-, betűtípus-, háttérstílus-, kitöltés-, vonal- és effektkészletet határoz meg. A témára érzékeny objektumok ezekre a megosztott definíciókra hivatkoznak ahelyett, hogy minden vizuális tulajdonságot rögzített értékként tárolnának, így egy téma módosítása egyszerre sok objektumot frissíthet.
 
-Az Aspose.Slides-ban a prezentáció‑szintű téma a [Presentation.getMasterTheme](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/#getMasterTheme) segítségével érhető el. A prezentáció alacsonyabb szinteken is tartalmazhat téma‑felülbírálásokat. Egy mester felülbírálhatja a prezentáció témáját a [MasterThemeManager.getOverrideTheme](https://reference.aspose.com/slides/python-java/aspose.slides/masterthememanager/#getOverrideTheme) segítségével, míg egy elrendezés vagy egy egyedi dia felülbírálhatja a örökölt témát a [BaseOverrideThemeManager.getOverrideTheme](https://reference.aspose.com/slides/python-java/aspose.slides/baseoverridethememanager/#getOverrideTheme) segítségével. Gyakorlatban egy dia hatékony témája ezen öröklődési láncon keresztül kerül feloldásra: prezentáció téma, mester felülbírálás, elrendezés felülbírálás és dia felülbírálás.
+Az Aspose.Slides esetén a prezentáció-szintű téma a [Presentation.getMasterTheme](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/#getMasterTheme) segítségével érhető el. A prezentáció alacsonyabb szinteken is tartalmazhat téma‑felülírásokat. Egy mester felülírhatja a prezentáció témáját a [MasterThemeManager.getOverrideTheme](https://reference.aspose.com/slides/python-java/aspose.slides/masterthememanager/#getOverrideTheme) segítségével, míg egy elrendezés vagy egy adott dia felülírhatja a örökölt témát a [BaseOverrideThemeManager.getOverrideTheme](https://reference.aspose.com/slides/python-java/aspose.slides/baseoverridethememanager/#getOverrideTheme) segítségével. Gyakorlatban egy dia hatékony témája ezen öröklődési láncon keresztül kerül feloldásra: prezentációs téma, mester‑felülírás, elrendezés‑felülírás és dia‑felülírás.
 
-![Téma összetevők: színek, betűtípusok, háttérstílusok és effektek](theme-constituents.png)
+![Témaelemek: színek, betűtípusok, háttérstílusok és effektusok](theme-constituents.png)
 
-Az alábbi szakaszok a leggyakoribb téma‑munkafolyamatokat mutatják be: egy téma ellenőrzése, színek és betűtípusok módosítása, téma másolása vagy alkalmazása, háttér‑ és effektustílusok frissítése, valamint a hatékony értékek kiolvasása az öröklődés és a felülbírálások feloldása után.
+Az alábbi szakaszok a leggyakoribb téma‑munkafolyamatokat mutatják be: téma ellenőrzése, színek és betűtípusok módosítása, téma másolása vagy alkalmazása, háttér‑ és effektstílusok frissítése, valamint a hatékony értékek kiolvasása az öröklődés és a felülírások feloldása után.
 
 ## **Téma ellenőrzése**
 
-A [MasterTheme](https://reference.aspose.com/slides/python-java/aspose.slides/mastertheme/) objektum a téma színsémáját, betűtípus-sémáját és formátum-sémáját teszi elérhetővé a [MasterTheme.getColorScheme](https://reference.aspose.com/slides/python-java/aspose.slides/mastertheme/#getColorScheme), a [MasterTheme.getFontScheme](https://reference.aspose.com/slides/python-java/aspose.slides/mastertheme/#getFontScheme) és a [MasterTheme.getFormatScheme](https://reference.aspose.com/slides/python-java/aspose.slides/mastertheme/#getFormatScheme) segítségével. Ezeknek a gyűjteményeknek a vizsgálata a módosítás előtt különösen hasznos, ha a prezentáció külső forrásból származik, mivel a stíluselelemek száma és tartalma változhat.
+A [MasterTheme](https://reference.aspose.com/slides/python-java/aspose.slides/mastertheme/) objektum a téma színsémáját, betűtípus‑sémáját és formátumsémáját a [MasterTheme.getColorScheme](https://reference.aspose.com/slides/python-java/aspose.slides/mastertheme/#getColorScheme), a [MasterTheme.getFontScheme](https://reference.aspose.com/slides/python-java/aspose.slides/mastertheme/#getFontScheme) és a [MasterTheme.getFormatScheme](https://reference.aspose.com/slides/python-java/aspose.slides/mastertheme/#getFormatScheme) metódusokon keresztül teszi elérhetővé. Ezeknek a gyűjteményeknek a vizsgálata a módosítások előtt különösen hasznos, ha a prezentáció egy külső forrásból származik, mivel a stílusbejegyzések száma és tartalma változhat.
 
-Az alábbi példa beolvassa a fő téma tulajdonságait, és jelzi, hány háttér-, kitöltés-, vonal‑ és effektus‑stílus van a témában tárolva:
+Az alábbi példa beolvassa a fő téma tulajdonságait, és jelentést készít arról, hogy hány háttér‑, kitöltés‑, vonal‑ és effektstílus van a témában tárolva:
 
 ```python
 import jpype
@@ -67,13 +67,67 @@ finally:
     presentation.dispose()
 ```
 
-Ha egy fájl több mestert használ, ne feltételezzük, hogy minden dia ugyanazzal a hatékony témával rendelkezik. Ellenőrizzük a diával kapcsolatos mestert, és a későbbiekben bemutatott hatékony‑téma munkafolyamatot alkalmazzuk, ha elrendezés‑ vagy dia‑felülbírálások lehetnek jelen.
+Ha egy fájl több mestert használ, ne feltételezzük, hogy minden dia ugyanazzal a hatékony témával rendelkezik. Ellenőrizzük a diához tartozó mestert, és használjuk a később ebben a cikkben bemutatott hatékony‑téma munkafolyamatot, amikor elrendezési vagy dia‑felülírások lehetnek jelen.
+
+### **Hatékony kitöltés‑ és vonalstílusok lekérése egy adott színhez**
+
+A téma‑stílusok összehasonlításához a diák téma‑kezelőjén a [createThemeEffective](https://reference.aspose.com/slides/python-java/aspose.slides/baseoverridethememanager/#createThemeEffective) hívható. A kapott téma `getFormatScheme`‑ével a `getFillStyles` és a `getLineStyles` hívható.
+
+Mindkét metódus a `style_color` értéket használja a színek feloldásához, amelyek a megadott értéktől függenek. A téma átalakításokat alkalmazhat, hogy világosabb vagy sötétebb árnyalatokat hozzon létre. A fix színek változatlanok maradhatnak.
+
+Az alábbi példa a új prezentáció alapértelmezett témájának kitöltés‑ és vonalstílusait hasonlítja össze pirossal és kékkel:
+
+```python
+import jpype
+import asposeslides
+
+if not jpype.isJVMStarted():
+    jpype.startJVM()
+
+from asposeslides.api import FillType, Presentation
+from java.awt import Color
+
+presentation = Presentation()
+try:
+    slide = presentation.getSlides().get_Item(0)
+
+    theme = slide.getThemeManager().createThemeEffective()
+    scheme = theme.getFormatScheme()
+
+    for style_color in (Color.RED, Color.BLUE):
+        print(f"Style color: {style_color}")
+
+        for fill in scheme.getFillStyles(style_color):
+            print(f"Fill type: {fill.getFillType()}")
+
+            if fill.getFillType() == FillType.Solid:
+                print(f"  Color: {fill.getSolidFillColor()}")
+            elif fill.getFillType() == FillType.Gradient:
+                for stop in fill.getGradientFormat().getGradientStops():
+                    print(f"  Gradient stop color: {stop.getColor()}")
+
+        for line in scheme.getLineStyles(style_color):
+            fill = line.getFillFormat()
+            print(f"Line width: {line.getWidth()} pt, fill type: {fill.getFillType()}")
+
+            if fill.getFillType() == FillType.Solid:
+                print(f"  Color: {fill.getSolidFillColor()}")
+            elif fill.getFillType() == FillType.Gradient:
+                for stop in fill.getGradientFormat().getGradientStops():
+                    print(f"  Gradient stop color: {stop.getColor()}")
+finally:
+    presentation.dispose()
+```
+
+Az alapértelmezett témában a pirosról kékre váltás megváltoztatja a szilárd kitöltés színeit, a színátmenet‑állomás színeit és a vonalszíneket. A vonalvastagságok változatlanok maradnak (0,75, 2 és 3 pont). Más témák más eredményeket produkálhatnak.
+
+Ezek a metódusok a hatékony téma‑stílusokat vizsgálják anélkül, hogy a témát módosítanák vagy a stílusokat alakzatokra alkalmaznák. A helyi formázás felülírhatja ezeket a stílusokat. Egy alakzat végső megjelenésének ellenőrzéséhez lásd a [Shape Effective Properties](/slides/hu/python-java/shape-effective-properties/) oldalt.
 
 ## **Téma színeinek módosítása**
 
-A téma‑érzékeny kitöltések, vonalak és szöveg logikai színre hivatkozhat a [SchemeColor](https://reference.aspose.com/slides/python-java/aspose.slides/schemecolor/) felsorolásban. Ha a megfelelő bejegyzést módosítjuk a [ColorScheme](https://reference.aspose.com/slides/python-java/aspose.slides/colorscheme/)‑ben, minden, még mindig azt a téma‑színt referáló objektum az új értékhez lesz feloldva. A közvetlen RGB‑színt használó objektumok nem változnak meg egy téma‑szín frissítésekor.
+A téma‑tudatos kitöltések, vonalak és szöveg hivatkozhat egy logikai színre a [SchemeColor](https://reference.aspose.com/slides/python-java/aspose.slides/schemecolor/) felsorolásból. Ha a [ColorScheme](https://reference.aspose.com/slides/python-java/aspose.slides/colorscheme/) megfelelő bejegyzését módosítjuk, minden olyan objektum, amely még mindig erre a téma‑színre hivatkozik, az új érték alapján kerül feloldásra. Az RGB‑színnel közvetlenül dolgozó objektumok nem változnak meg a téma‑szín frissítésekor.
 
-Az alábbi vég‑ig példa egy olyan alakzatot hoz létre, amely a `Accent4` színt használja, a téma `Accent4` színét pirosra változtatja, elmenti a prezentációt, újra megnyitja, és kiírja a hatékony kitöltési színt:
+Az alábbi vég‑től‑végig példában egy alakzatot hozunk létre, amely az `Accent4` színt használja, a téma `Accent4` színét pirosra változtatjuk, elmentjük a prezentációt, újra megnyitjuk, és kiírjuk a hatékony kitöltési színt:
 
 ```python
 import jpype
@@ -109,19 +163,19 @@ finally:
     saved_presentation.dispose()
 ```
 
-Mivel a téglalap továbbra is a `Accent4`‑hez van kapcsolva, látható színe a téma módosítása után piros lesz. Ha a téma‑színt közvetlen színre cseréljük az alakzaton, a későbbi `Accent4` változások már nem befolyásolják azt a kitöltést.
+Mivel a téglalap továbbra is az `Accent4`-hez van kapcsolva, a látható színe a téma módosítása után piros lesz. Ha a séma‑színt közvetlen színre cseréljük az alakzaton, a későbbi `Accent4` változások már nem befolyásolják azt a kitöltést.
 
-### **Színek használata a kiegészítő palettából**
+### **A kiegészítő palettáról színek használata**
 
-A PowerPoint világosabb és sötétebb variánsokat származtat egy téma‑színből színtranszformációk alkalmazásával. Az Aspose.Slides ezeket a transzformációkat a [ColorTransformOperation](https://reference.aspose.com/slides/python-java/aspose.slides/colortransformoperation/) felsorolásban teszi elérhetővé.
+A PowerPoint a téma‑színekből világosabb és sötétebb variánsokat állít elő színátalakítások alkalmazásával. Az Aspose.Slides ezeket az átalakításokat a [ColorTransformOperation](https://reference.aspose.com/slides/python-java/aspose.slides/colortransformoperation/) felsorolásban teszi elérhetővé.
 
-![A fő téma színek és a kiegészítő palettából generált világosabb és sötétebb színek](additional-palette-colors.png)
+![Fő téma színek és a kiegészítő palettából generált világosabb és sötétebb színek](additional-palette-colors.png)
 
-**1** – A fő téma színek.
+**1** – Fő téma színek.
 
-**2** – A fő téma színeiből előállított világosabb és sötétebb variánsok.
+**2** – A fő téma színekből előállított világosabb és sötétebb variánsok.
 
-Az alábbi példa hat téglalapot hoz létre a `Accent4` alapján, ötön luminancia‑transzformációt alkalmaz, és elmenti az eredményt:
+Az alábbi példa hat téglalapot hoz létre az `Accent4` alapján, ötön átalakítja a fényességet, majd elmenti az eredményt:
 
 ```python
 import jpype
@@ -173,24 +227,24 @@ finally:
     presentation.dispose()
 ```
 
-Ezek a variánsok továbbra is a téma‑színen alapulnak. Ha a `Accent4` később változik, a transzformált színek újra lesznek számítva az új `Accent4` értékből.
+Ezek a variánsok a téma­színre épülnek. Ha később az `Accent4` megváltozik, az átalakított színek újra lesznek számítva az új `Accent4` értékből.
 
-### **A `SchemeColor` értékek leképezése a `ColorScheme` helyekre**
+### **A `SchemeColor` értékek leképezése a `ColorScheme` helyeire**
 
-A [SchemeColor](https://reference.aspose.com/slides/python-java/aspose.slides/schemecolor/) felsorolás a `Text1`, `Background1`, `Text2` és `Background2` értékeket használja, míg a [ColorScheme](https://reference.aspose.com/slides/python-java/aspose.slides/colorscheme/) ugyanazokat a téma‑helyeket `Dark1`, `Light1`, `Dark2` és `Light2` néven teszi közzé. A leképezés rögzített:
+A [SchemeColor](https://reference.aspose.com/slides/python-java/aspose.slides/schemecolor/) felsorolás a `Text1`, `Background1`, `Text2` és `Background2` elemeket használja, míg a [ColorScheme](https://reference.aspose.com/slides/python-java/aspose.slides/colorscheme/) ugyanazokat a témahelyeket a `Dark1`, `Light1`, `Dark2` és `Light2` néven mutatja. A leképezés rögzített:
 
 * `Text1` = `Dark1`
 * `Background1` = `Light1`
 * `Text2` = `Dark2`
 * `Background2` = `Light2`
 
-Ezek ugyanazon téma‑helyek alternatív nevei; nem dinamikusan konvertált értékek.
+Ezek ugyanazon témahelyek alternatív nevei; nem dinamikusan átalakítható értékek.
 
 ## **Téma betűtípusainak módosítása**
 
-Egy téma betűtípus‑sémája fő betűtípus‑készletet tartalmaz a címsorokhoz, illetve kisebb betűtípus‑készletet a törzs szöveghez. A [FontScheme.getMajor](https://reference.aspose.com/slides/python-java/aspose.slides/fontscheme/#getMajor) és a [FontScheme.getMinor](https://reference.aspose.com/slides/python-java/aspose.slides/fontscheme/#getMinor) metódusok teszik ezeket a készleteket elérhetővé.
+Egy téma betűtípus‑sémája egy fő betűkészletet tartalmaz a címekhez, valamint egy alárendelt betűkészletet a törzsszöveghez. A [FontScheme.getMajor](https://reference.aspose.com/slides/python-java/aspose.slides/fontscheme/#getMajor) és a [FontScheme.getMinor](https://reference.aspose.com/slides/python-java/aspose.slides/fontscheme/#getMinor) metódusok ezeket a készleteket teszik elérhetővé.
 
-A PowerPoint‑kompatibilis téma‑betűtípus azonosítók a szövegformázásban használhatók:
+A PowerPoint‑kompatibilis téma‑betűtípus azonosítók használhatók a szövegformázásban:
 
 * `+mn-lt` – Body Font Latin (Minor Latin Font)
 * `+mj-lt` – Heading Font Latin (Major Latin Font)
@@ -199,7 +253,7 @@ A PowerPoint‑kompatibilis téma‑betűtípus azonosítók a szövegformázás
 * `+mn-cs` – Body Font Complex Script (Minor Complex Script Font)
 * `+mj-cs` – Heading Font Complex Script (Major Complex Script Font)
 
-Az alábbi példa létrehoz egy címsort, amely a fő Latin téma‑betűtípust használja, valamint egy törzssort, amely a kisebb Latin téma‑betűtípust használja. Ezután megváltoztatja a téma betűtípusaival, és elmenti az eredményt:
+Az alábbi példa egy címet hoz létre, amely a fő latin téma‑betűtípust használja, valamint egy törzssorát, amely az alárendelt latin téma‑betűtípust használja. Ezután módosítja a téma‑betűtípusokat, és elmenti az eredményt:
 
 ```python
 import jpype
@@ -233,23 +287,21 @@ finally:
     presentation.dispose()
 ```
 
-A címsor a fő betűtípust követi, a törzs szöveg a kisebb betűtípust. Az a szöveg, amely kifejezetten betűtípus‑nevet tartalmaz a téma‑azonosító helyett, nem vált automatikusan, amikor a téma betűtípus‑sémája megváltozik.
+A cím a fő betűtípust, a törzsszöveg pedig az alárendelt betűtípust követi. Az explicit betűtípusnévvel rendelkező szöveg nem fog automatikusan váltani, ha a téma‑betűtípus‑séma megváltozik.
 
-A fő és kisebb betűtípus‑gyűjtemények tartalmazhatnak betűtípus‑leképezéseket egyedi írásrendszerekhez, például cirill, arab, japán, grúz és thaana. Ezeknek a leképezéseknek az ellenőrzéséhez, hozzáadásához, cseréjéhez vagy eltávolításához lásd a [Script‑Specific Theme Fonts](/slides/hu/python-java/script-specific-font-mappings/) oldalt.
+A fő és alárendelt betűkészletek tartalmazhatnak betűtérképeket egyedi írásrendszerekhez, például cirill, arab, japán, grúz és thaana. Ezek ellenőrzéséhez, hozzáadásához, helyettesítéséhez vagy eltávolításához lásd a [Script-Specific Theme Fonts](/slides/hu/python-java/script-specific-font-mappings/) oldalt.
 
 {{% alert color="success" title="Tip" %}}
-
-További információk a prezentáció betűtípusairól a [PowerPoint Fonts](/slides/hu/python-java/powerpoint-fonts/) oldalon találhatók.
-
+További információk a prezentáció‑betűtípusokról: lásd a [PowerPoint Fonts](/slides/hu/python-java/powerpoint-fonts/) oldalt.
 {{% /alert %}}
 
-### **Téma betűtípus‑referenciák feloldása**
+### **Téma‑betűtípus hivatkozások feloldása**
 
-Szöveg ellenőrzésekor a [FontData.getFontName](https://reference.aspose.com/slides/python-java/aspose.slides/fontdata/#getFontName) visszaadhat egy téma‑referenciát, például `+mn-lt`, ahelyett, hogy betűcsalád nevet adna vissza. Hívja a [FontData.getFontName](https://reference.aspose.com/slides/python-java/aspose.slides/fontdata/#getFontName)‑t a megfelelő hatékony téma adatával a referencia feloldásához. A `+mj` és `+mn` előtagok a fő és a kisebb betűtípus‑készletet jelölik; a `-lt`, `-ea` és `-cs` utótagok a latin, kelet‑ázsiai és komplex script betűtípusokat választják ki.
+Szöveg ellenőrzésekor a [FontData.getFontName](https://reference.aspose.com/slides/python-java/aspose.slides/fontdata/#getFontName) visszaadhat egy téma‑hivatkozást, például `+mn-lt`, a betűcsalád neve helyett. Hívjuk a [FontData.getFontName](https://reference.aspose.com/slides/python-java/aspose.slides/fontdata/#getFontName)‑t a megfelelő hatékony téma‑adatokkal a hivatkozás feloldásához. A `+mj` és `+mn` előtagok a fő és alárendelt betűkészleteket választják; a `-lt`, `-ea` és `-cs` utótagok a latin, kelet-ázsiai és komplex szkriptes betűtípusokat jelölik.
 
-Szerezze be a hatékony témát a [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/python-java/aspose.slides/baseoverridethememanager/#createThemeEffective) metódussal annak a téma‑kezelőnek, amelyik a vizsgált szöveget tartalmazó objektumra vonatkozik. Egy normál dián lévő szöveg esetén használja a dia téma‑kezelőjét, hogy a kontextus magában foglalja a dia örökölt témáját és a helyi felülbírálásokat. Egy elrendezés vagy mester ellenőrzésekor használja a saját hatékony témáját. Ne tételezze fel, hogy az első mester témája minden dia számára érvényes.
+A hatékony témát a [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/python-java/aspose.slides/baseoverridethememanager/#createThemeEffective) metódussal szerezhetjük meg azon objektum téma‑kezelőjének, amelynek a témája a vizsgált szövegre vonatkozik. Általános diára vonatkozó szöveg esetén használjuk a dia téma‑kezelőjét, hogy a kontextus tartalmazza a dia örökölt témáját és a helyi felülírásokat. Elrendezés vagy mester ellenőrzésekor használjuk annak a saját hatékony témáját. Ne feltételezzük, hogy az első mester témája minden diára vonatkozik.
 
-Az alábbi példa egy olyan szövegrészt hoz létre, amely kifejezetten a kisebb Latin betűtípust hivatkozza. A [OverrideTheme.initFontSchemeFromInherited](https://reference.aspose.com/slides/python-java/aspose.slides/overridetheme/#initFontSchemeFromInherited) segítségével inicializálja a dia betűtípus‑sémáját, és a fő és kisebb Latin családokat `Arial`‑ra és `Calibri`‑ra állítja, hogy az eredmény bemeneti fájl nélkül reprodukálható legyen.
+Az alábbi példa egy szöveg‑részt hoz létre, amely kifejezetten az alárendelt latin betűtípust hivatkozza. A [OverrideTheme.initFontSchemeFromInherited](https://reference.aspose.com/slides/python-java/aspose.slides/overridetheme/#initFontSchemeFromInherited) segítségével inicializál egy dia betűtípus‑sémát, és a fő és alárendelt latin családokat `Arial`‑ra és `Calibri`‑ra állítja, így a bemeneti fájl nélkül reprodukálható az eredmény.
 
 ```python
 import jpype
@@ -288,26 +340,26 @@ finally:
     presentation.dispose()
 ```
 
-A kimenet `+mn-lt -> Calibri` majd `Verdana -> Verdana`. A tárolt referencia változatlan marad, míg a kifejezett családnév változatlanul visszatér. Ha a rész `+mj-lt`‑t használt volna, ez `Arial`‑ra oldódna fel ebben a témában.
+A kimenet `+mn-lt -> Calibri` majd `Verdana -> Verdana`. A tárolt hivatkozás változatlan marad, míg egy explicit családnév változatlanul visszatér. Ha a rész `+mj-lt`‑t használt volna, akkor a témában `Arial`‑ra oldódna fel.
 
-A téma‑referencia feloldása meghatározza a téma által megadott betűcsaládot. Nem ellenőrzi a betűtípus elérhetőségét, illetve nem határozza meg, hogy a helyettesítés vagy glyph fallback után melyik betűtípus‑fájl kerül végül felhasználásra a renderelés során. Lásd a [Font Selection Sequence](/slides/hu/python-java/font-selection-sequence/) és a [Font Substitution](/slides/hu/python-java/font-substitution/) oldalakat ezekhez a különálló lépésekhez.
+A téma‑hivatkozás feloldása a téma által megadott betűcsaládot azonosítja. Nem ellenőrzi a betűtípus elérhetőségét, és nem határozza meg a helyettesítő vagy glyph fallback során végül használt betűtípus‑fájlt. Lásd a [Font Selection Sequence](/slides/hu/python-java/font-selection-sequence/) és a [Font Substitution](/slides/hu/python-java/font-substitution/) oldalakat ezekhez a külön lépésekhez.
 
 ## **Téma másolása vagy alkalmazása**
 
-Az alábbi munkafolyamatok különböző téma‑kapcsolatos problémákat oldanak meg.
+Az alábbi munkafolyamatok különböző téma‑kapcsolódó problémákat oldanak meg.
 
 ### **Külső téma alkalmazása egy mesterhez tartozó diákra**
 
-Használja a [MasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/python-java/aspose.slides/masterslide/#applyExternalThemeToDependingSlides) metódust, ha rendelkezik egy PowerPoint téma fájllal (`.thmx`), és minden, egy adott mesterhez tartozó diát újratervezni szeretne. Válassza ki a mestert a [Presentation.getMasters](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/#getMasters) gyűjteményből, amelyet a [MasterSlideCollection](https://reference.aspose.com/slides/python-java/aspose.slides/masterslidecollection/) képvisel, majd adja át a téma fájl útvonalát a metódusnak.
+Használd a [MasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/python-java/aspose.slides/masterslide/#applyExternalThemeToDependingSlides) metódust, ha van egy PowerPoint téma‑fájlod (`.thmx`), és minden olyan diát újra szeretnél stílusozni, amely egy adott mesterhez tartozik. Válaszd ki a mestert a [Presentation.getMasters](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/#getMasters) gyűjteményből, amelyet a [MasterSlideCollection](https://reference.aspose.com/slides/python-java/aspose.slides/masterslidecollection/) képvisel, és add át a téma‑fájl útvonalát a metódusnak.
 
-A metódus a következő műveleteket hajtja végre:
+A metódus a következő műveleteket végzi:
 
-1. Létrehoz egy új mester‑diát a kiválasztott mester alapján.
-1. Alkalmazza a külső témát az új mesterre.
-1. Hozzárendeli az új mestert minden diához, amely korábban a kiválasztott mesterhez tartozott.
-1. Visszaadja a frissen létrehozott [MasterSlide](https://reference.aspose.com/slides/python-java/aspose.slides/masterslide/)‑t.
+1. Létrehoz egy új mesterdia‑slidét a kiválasztott mester alapján.  
+2. Alkalmazza a külső témát az új mestern.  
+3. A kiválasztott mesterhez korábban kapcsolt összes diához hozzárendeli az új mestert.  
+4. Visszaadja az újonnan létrehozott [MasterSlide](https://reference.aspose.com/slides/python-java/aspose.slides/masterslide/) objektumot.
 
-Az alábbi példa egy külső témát alkalmaz az első mesterhez tartozó diákra, és elmenti a prezentációt:
+Az alábbi példa külső témát alkalmaz az első mesterhez tartozó diákra, majd elmenti a prezentációt:
 
 ```python
 import jpype
@@ -329,19 +381,19 @@ finally:
     presentation.dispose()
 ```
 
-Egy érvénytelen, sérült vagy nem támogatott téma [PptxReadException](https://reference.aspose.com/slides/python-java/aspose.slides/pptxreadexception/)-t okozhat. Érvényesítse a felhasználók által megadott útvonalakat, kezelje a fájlrendszer‑hozzáférési hibákat, és csak akkor mentse a prezentációt, ha a téma sikeresen alkalmazásra került.
+Egy érvénytelen, sérült vagy nem támogatott téma [PptxReadException](https://reference.aspose.com/slides/python-java/aspose.slides/pptxreadexception/)‑t eredményezhet. Ellenőrizd a felhasználók által megadott útvonalakat, kezeld a fájlrendszer‑hozzáférési hibákat, és csak a téma sikeres alkalmazása után mentsd a prezentációt.
 
-Csak azok a diák, amelyek a kiválasztott mesterhez tartoztak, kerülnek újra hozzárendelésre. Az egyéb mesterekhez tartozó diák megtartják meglévő mestereiket és témáikat. A téma‑érzékeny színek, betűtípusok, kitöltések, vonalak, háttér és effektek a külső témához lesznek feloldva. A közvetlenül hozzárendelt színek, betűtípusok, kitöltések és egyéb explicit formázások változatlanok maradhatnak. Az elrendezés‑szintű és dia‑szintű felülbírálások szintén elsőbbséget élvezhetnek az új mesterből örökölt értékekkel szemben.
+Csak a kiválasztott mesterhez kapcsolt diák kerülnek újra hozzárendelésre. Más mesterekhez tartozó diák megtartják meglévő mestereiket és témáikat. A téma‑tudatos színek, betűtípusok, kitöltések, vonalak, háttér és effektusok a külső témához igazodnak. A közvetlenül hozzárendelt színek, betűtípusok, kitöltések és egyéb explicit formázások változatlanok maradhatnak. Az elrendezés‑szintű és dia‑szintű felülírások szintén felülbírálhatják az új mesterből örökölt értékeket.
 
-A téma hivatkozhat olyan betűtípusokra, amelyek nem állnak rendelkezésre a futtatási környezetben. A konzisztens renderelés és export érdekében telepítse a szükséges betűtípusokat, biztosítsa azokat [egyéni betűtípus‑forrásokon](/slides/hu/python-java/custom-font/) keresztül, vagy konfigurálja a [betűtípus‑helyettesítést](/slides/hu/python-java/font-substitution/).
+A téma hivatkozhat olyan betűtípusokra, amelyek nincsenek jelen a futási környezetben. A konzisztens renderelés és export érdekében telepítsd a szükséges betűtípusokat, biztosítsd őket [custom font sources](/slides/hu/python-java/custom-font/) segítségével, vagy konfiguráld a [font substitution](/slides/hu/python-java/font-substitution/) beállítást.
 
-Ez egy közvetlen mester‑szintű munkafolyamat: a metódus egy `.thmx` fájl elérési útját fogadja, és nem igényel manuális létrehozást dia‑ vagy elrendezés‑szintű téma‑felülbírálásokhoz.
+Ez egy közvetlen mester‑szintű munkafolyamat: a metódus egy `.thmx` fájl útvonalát várja, és nem igényel manuális dia‑ vagy elrendezés‑szintű téma‑felülírások létrehozását.
 
 ### **Különböző külső témák alkalmazása több‑mesteres prezentációban**
 
-Ha a releváns mester előre nem ismert, szerezze be egy reprezentatív dia segítségével a [Slide.getLayoutSlide](https://reference.aspose.com/slides/python-java/aspose.slides/slide/#getLayoutSlide) és a [LayoutSlide.getMasterSlide](https://reference.aspose.com/slides/python-java/aspose.slides/layoutslide/#getMasterSlide) metódusokkal. Tárolja az eredeti mester‑referenciákat, mielőtt bármilyen témát alkalmazna, mivel minden hívás egy új mestert hoz létre a prezentációban.
+Ha a releváns mester előre nem ismert, szerezd be egy reprezentatív dia segítségével a [Slide.getLayoutSlide](https://reference.aspose.com/slides/python-java/aspose.slides/slide/#getLayoutSlide) és a [LayoutSlide.getMasterSlide](https://reference.aspose.com/slides/python-java/aspose.slides/layoutslide/#getMasterSlide) metódusokkal. Tárold az eredeti mester‑referenciákat a témák alkalmazása előtt, mivel minden hívás egy új mestert hoz létre a prezentációban.
 
-Az alábbi példa két szakaszból származó diák segítségével megtalálja a mestereiket, és minden csoporthoz különböző külső témát alkalmaz:
+Az alábbi példa két szakaszból származó diák segítségével meghatározza a mestereket, és minden csoporthoz más‑más külső témát alkalmaz:
 
 ```python
 import jpype
@@ -374,11 +426,11 @@ finally:
     presentation.dispose()
 ```
 
-Az első hívás csak a `first_group_master`‑hez tartozó diákra hat, a második pedig csak a `second_group_master`‑hez tartozó diákra. Más mesterekhez tartozó diákok nem kapnak új stílust.
+Az első hívás csak azoknak a diáknak a kinézetét változtatja, amelyek a `first_group_master`‑hez tartoztak, a második hívás csak a `second_group_master`‑hez tartozó diákra hat. Más mesterekhez tartozó diákok nem kapnak új stílust.
 
 ### **Forrástéma megőrzése diák áthelyezésekor**
 
-Ha egy diát egy másik prezentációba szeretne áthelyezni, miközben megőrzi az eredeti megjelenését, klónozza a forrás‑mestert a cél‑prezentációba a [MasterSlideCollection.addClone](https://reference.aspose.com/slides/python-java/aspose.slides/masterslidecollection/#addClone) segítségével, majd klónozza a diát a [SlideCollection.addClone](https://reference.aspose.com/slides/python-java/aspose.slides/slidecollection/#addClone) és a klónozott mesterrel. Ez a mester, az elrendezései és a hozzá tartozó téma együtt kerül átvitelre.
+Ha egy diát egy másik prezentációba szeretnél áthelyezni, és meg akarod őrizni az eredeti megjelenést, klónozd a forrás‑mestert a cél‑prezentációba a [MasterSlideCollection.addClone](https://reference.aspose.com/slides/python-java/aspose.slides/masterslidecollection/#addClone) segítségével, majd a diát a [SlideCollection.addClone](https://reference.aspose.com/slides/python-java/aspose.slides/slidecollection/#addClone) és a klónozott mesterrel. Ezzel a mester, az elrendezések és a hozzájuk tartozó téma együtt kerülnek átvitelre.
 
 ```python
 import jpype
@@ -406,11 +458,11 @@ finally:
     source.dispose()
 ```
 
-Ez az előnyben részesített munkafolyamat, ha a forrás‑diának ugyanúgy kell kinéznie a célhelyen. Csak a tartalmat klónozva egy nem kapcsolódó cél‑mesterre megváltoztathatja a téma‑vezérelt színeket, betűtípusokat, háttereket és effekteket.
+Ez a preferált munkafolyamat, ha a forrás‑dia megjelenésének változatlansága a célban is szükséges. A tartalom egyszerű klónozása egy nem kapcsolódó cél‑mesterre megváltoztathatja a téma‑vezérelt színeket, betűtípusokat, hátteret és effektusokat.
 
-### **Téma értékek alkalmazása meglévő diára**
+### **Témaértékek alkalmazása egy meglévő diára**
 
-Ha a cél‑dia a jelenlegi mesterén és elrendezésén marad, inicializáljon egy dia‑szintű felülbírálást a forrástémából. A [OverrideTheme.initColorSchemeFrom](https://reference.aspose.com/slides/python-java/aspose.slides/overridetheme/#initColorSchemeFrom), a [OverrideTheme.initFontSchemeFrom](https://reference.aspose.com/slides/python-java/aspose.slides/overridetheme/#initFontSchemeFrom) és a [OverrideTheme.initFormatSchemeFrom](https://reference.aspose.com/slides/python-java/aspose.slides/overridetheme/#initFormatSchemeFrom) metódusok a három fő téma‑komponenst másolják a felülbírálásba.
+Ha a céldia a saját mesterén és elrendezésén marad, inicializálj egy dia‑szintű felülírást a forrástémából. A [OverrideTheme.initColorSchemeFrom](https://reference.aspose.com/slides/python-java/aspose.slides/overridetheme/#initColorSchemeFrom), a [OverrideTheme.initFontSchemeFrom](https://reference.aspose.com/slides/python-java/aspose.slides/overridetheme/#initFontSchemeFrom) és a [OverrideTheme.initFormatSchemeFrom](https://reference.aspose.com/slides/python-java/aspose.slides/overridetheme/#initFormatSchemeFrom) metódusok a három fő téma‑komponenst másolják a felülírásba.
 
 ```python
 import jpype
@@ -439,11 +491,11 @@ finally:
     source.dispose()
 ```
 
-Ez megváltoztatja a dián használt témát anélkül, hogy a többi dia örökölt témáját módosítaná. A helyi felülbírálás eltávolításához és az örökölt értékek visszaállításához hívja a [OverrideTheme.clear](https://reference.aspose.com/slides/python-java/aspose.slides/overridetheme/#clear)‑t.
+Ez megváltoztatja az adott dia által használt témát, anélkül hogy más diák örökölt témáját módosítaná. A helyi felülírás eltávolításához és az örökölt értékek visszaállításához hívd a [OverrideTheme.clear](https://reference.aspose.com/slides/python-java/aspose.slides/overridetheme/#clear) metódust.
 
-### **Téma felülbírálás alkalmazása egy elrendezésre**
+### **Téma‑felülírás alkalmazása egy elrendezésre**
 
-Az elrendezés‑szintű felülbírálás az arra a elrendezésre épülő diákra hat, hacsak egy adott dia nem rendelkezik saját felülbírálással. Ugyanazokat a inicializáló metódusokat a [LayoutSlideThemeManager](https://reference.aspose.com/slides/python-java/aspose.slides/layoutslidethememanager/) használatával is alkalmazhatja:
+Az elrendezés‑szintű felülírás az arra épülő diákra hat, hacsak az adott dia nem rendelkezik saját felülírással. Ugyanazokat az inicializációs metódusokat használhatod a [LayoutSlideThemeManager](https://reference.aspose.com/slides/python-java/aspose.slides/layoutslidethememanager/) segítségével:
 
 ```python
 import jpype
@@ -473,24 +525,24 @@ finally:
     source.dispose()
 ```
 
-Használjon mester‑ vagy prezentáció‑szintű témát, ha sok elrendezésnek és diáknak közös alaptervet kell megosztania; elrendezés‑felülbírálást akkor, ha egy elrendezés‑család más stílust igényel, valamint dia‑felülbírálást csak valódi kivételek esetén. A túlzott dia‑szintű felülbírálások megnehezítik a későbbi globális téma‑változtatások előrejelzését.
+Használj mester‑ vagy prezentáció‑szintű témát, ha sok elrendezésnek és diáknak kell ugyanazt az alap‑tervet megosztania, elrendezés‑felülírást, ha egy elrendezés‑családnak más stílusra van szüksége, és dia‑felülírást csak valódi kivételek esetén. A túl sok dia‑szintű felülírás nehezíti a későbbi globális téma‑módosítások előrejelzését.
 
 
 <!-- visual-explanation:presentation-theme:start -->
-[![Egy mester‑téma két elrendezést táplál; egy elrendezés‑felülbírálás a diákra hat, kivéve egy helyi felülbírálással rendelkező diát.](visual-presentation-theme-20ad12f2193b.svg)](visual-presentation-theme-20ad12f2193b.svg)
+[![A master theme feeds two layouts; a layout override affects its slides except a slide with a more local override.](visual-presentation-theme-20ad12f2193b.svg)](visual-presentation-theme-20ad12f2193b.svg)
 
-*Egy elrendezés‑felülbírálás a arra az elrendezésre épülő diákra vonatkozik, hacsak egy dia saját felülbírálást nem biztosít. A téma‑alapú értékek feloldott sémájukat követik; a kifejezetten formázott objektumok megtarthatják helyi megjelenésüket. Tartsa a felülbírálásokat olyan szűken, mint a tervezett kivétel.*
+*A layout override applies to slides using that layout unless a slide supplies its own override. Theme-based values follow their resolved scheme; explicitly formatted objects can retain their local appearance. Keep overrides as narrow as the intended design exception.*
 <!-- visual-explanation:presentation-theme:end -->
 
 ## **Téma háttérstílusainak frissítése**
 
-A téma háttér‑kitöltései a [FormatScheme.getBackgroundFillStyles](https://reference.aspose.com/slides/python-java/aspose.slides/formatscheme/#getBackgroundFillStyles)‑ben tárolódnak. A PowerPoint a felhasználói felületén több háttér‑választást jeleníthet meg, mint a ténylegesen a gyűjteményben tárolt kitöltés‑definíciók száma, mivel a felület a téma‑kitöltéseket téma‑színekkel és egyéb stílus‑referenciákkal tudja kombinálni.
+A téma háttér‑kitöltései a [FormatScheme.getBackgroundFillStyles](https://reference.aspose.com/slides/python-java/aspose.slides/formatscheme/#getBackgroundFillStyles) metódusban tárolódnak. A PowerPoint a felhasználói felületen több háttér‑lehetőséget is kínálhat, mint a gyűjteményben ténylegesen tárolt kitöltés‑definíciók száma, mivel a UI a téma‑kitöltéseket téma‑színekkel és egyéb stílushivatkozásokkal kombinálhatja.
 
-![PowerPoint háttér‑stílus galéria egy prezentáció‑témához](presentation-design_8.png)
+![PowerPoint háttérstílus‑galéria egy prezentáció‑témához](presentation-design_8.png)
 
-Mielőtt háttér‑stílust használna, ellenőrizze a tárolt gyűjteményt és az aktuális [Background.getStyleIndex](https://reference.aspose.com/slides/python-java/aspose.slides/background/#getStyleIndex) értékét. A `0`‑as stílus‑index azt jelenti, hogy nincs témához kötött kitöltés; a pozitív értékek téma‑háttér‑stílus‑referenciák. Ez eltér attól, amikor a gyűjteményt közvetlenül indexeljük, ahol a `get_Item(0)` az első tárolt elemet jelenti. Ne tételezze fel, hogy minden prezentáció ugyanannyi háttér‑kitöltés‑stílussal rendelkezik.
+Mielőtt háttérstílust alkalmaznál, ellenőrizd a tárolt gyűjteményt és a jelenlegi [Background.getStyleIndex](https://reference.aspose.com/slides/python-java/aspose.slides/background/#getStyleIndex) értéket. A `0`‑ás stílusindex azt jelenti, hogy nincs témához kötött kitöltés; a pozitív értékek téma‑háttér‑stílus‑referenciák. Ez eltér a gyűjtemény közvetlen indexelésétől, ahol a `get_Item(0)` az első tárolt elemet jelenti. Ne feltételezd, hogy minden prezentáció ugyanannyi háttér‑kitöltési stílussal rendelkezik.
 
-Az alábbi példa jelzi a rendelkezésre álló háttér‑kitöltések számát, egy téma‑háttér‑referenciát rendel az első mesterhez, és elmenti a prezentációt:
+Az alábbi példa jelentést készít a rendelkezésre álló háttér‑kitöltési számról, a témához kapcsolt témá‑háttér‑referenciát a első mesterhez rendeli, majd elmenti a prezentációt:
 
 ```python
 import jpype
@@ -517,29 +569,25 @@ finally:
     presentation.dispose()
 ```
 
-A látható eredmény a mester által hivatkozott téma‑bejegyzéstől és az elrendezés‑ vagy dia‑szintű háttér‑felülbírálásoktól függ. Ha egy dia saját háttért használ, csak a mester háttér módosítása nem változtatja meg azt a diát. Használja a [Background.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/background/#getEffective)‑t, ha a végső háttérre van szüksége az öröklődés alkalmazása után.
+A látható eredmény a mester által hivatkozott téma‑bejegyzéstől és az elrendezés‑ vagy dia‑szintű háttér‑felülírásoktól függ. Ha egy dia saját háttérrel rendelkezik, a csak a mester hátterének módosítása nem feltétlenül változtatja meg azt a diát. Használd a [Background.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/background/#getEffective) metódust, amikor a végső háttérre van szükség az öröklődés alkalmazása után.
 
 {{% alert color="warning" title="Warning" %}}
-
-Ne kezelje a stílus‑indexet nullára kezdődő gyűjtemény‑indexként. Kerülje a stílus‑számok kódban történő hard‑kódolását, és ne feltételezze, hogy egy fájlban használt szám ugyanúgy néz ki egy másik fájlban; a téma‑stílus‑definíciók prezentációnként eltérnek.
-
+Ne kezeld a stílus‑indexet nullára indexelt gyűjteményindexként. Kerüld a stílus számának egy fájlból való kemény kódolását, és annak feltételezését, hogy egy másik fájlban ugyanazt a megjelenést adja; a téma‑stílusdefiníciók prezentációnként eltérnek.
 {{% /alert %}}
 
 {{% alert color="success" title="Tip" %}}
-
-A közvetlen háttér‑formázáshoz és a háttér‑öröklődéshez lásd a [Presentation Background](/slides/hu/python-java/presentation-background/) oldalt.
-
+Közvetlen háttérformázáshoz és háttér‑öröklődéshez lásd a [Presentation Background](/slides/hu/python-java/presentation-background/) oldalt.
 {{% /alert %}}
 
-## **Téma effektek frissítése**
+## **Téma effektusainak frissítése**
 
-Egy téma formátum‑sémája különálló kitöltés‑, vonal‑ és effektus‑stílus‑gyűjteményeket tartalmaz, amelyeket a [FormatScheme.getFillStyles](https://reference.aspose.com/slides/python-java/aspose.slides/formatscheme/#getFillStyles), a [FormatScheme.getLineStyles](https://reference.aspose.com/slides/python-java/aspose.slides/formatscheme/#getLineStyles) és a [FormatScheme.getEffectStyles](https://reference.aspose.com/slides/python-java/aspose.slides/formatscheme/#getEffectStyles) exponálnak. A tipikus Office‑témák gyakran három fő stíluselemet tartalmaznak, amelyek vizuálisan a finom, közepes és intenzív formázásnak felelnek meg, de a kódnak minden gyűjteményt ellenőriznie kell, ahelyett, hogy rögzített számot feltételezne.
+A téma formátumsémája különálló kitöltés-, vonal- és effektstílus‑gyűjteményeket tartalmaz, amelyeket a [FormatScheme.getFillStyles](https://reference.aspose.com/slides/python-java/aspose.slides/formatscheme/#getFillStyles), a [FormatScheme.getLineStyles](https://reference.aspose.com/slides/python-java/aspose.slides/formatscheme/#getLineStyles) és a [FormatScheme.getEffectStyles](https://reference.aspose.com/slides/python-java/aspose.slides/formatscheme/#getEffectStyles) metódusok nyíltak meg. A tipikus Office‑témák gyakran három fő stíluselemre korlátozódnak, amelyek vizuálisan a finom, mérsékelt és intenzív formázást képviselik, de a kódnak minden gyűjteményt ellenőriznie kell, ahelyett, hogy rögzített számra számítana.
 
-![Finom, közepes és intenzív téma‑effektek ugyanarra az alakzatra alkalmazva](presentation-design_10.png)
+![Finom, mérsékelt és intenzív téma‑effektusok egy alakzatra alkalmazva](presentation-design_10.png)
 
-Python‑on keresztül Java‑ban történő eléréskor a gyűjtemény indexelése nullára kezdődik: a `get_Item(0)` az első tárolt stílus, a `get_Item(2)` a harmadik. Egy alakzat stílus‑referencia indexei egy külön koncepció, amely a [ShapeStyle](https://reference.aspose.com/slides/python-java/aspose.slides/shapestyle/)‑ben jelenik meg. Egy téma‑stílus módosítása azokat az alakzatokat érinti, amelyek arra a téma‑stílusra hivatkoznak; a közvetlen formázású alakzatok változatlanok maradhatnak.
+Python‑on keresztül Java‑val a gyűjtemény indexelése nullára kezdődik: a `get_Item(0)` az első tárolt stílust, a `get_Item(2)` a harmadikat adja vissza. Az alakzat‑stílus‑referencia indexek egy külön fogalom, a [ShapeStyle](https://reference.aspose.com/slides/python-java/aspose.slides/shapestyle/) biztosítja. Egy téma‑stílus módosítása azokra az alakzatokra hat, amelyek arra hivatkoznak; a közvetlen formázású alakzatok változatlanok maradhatnak.
 
-Az alábbi példa ellenőrzi, hogy a szükséges stíluselemek léteznek, módosítja az első vonal‑stílust, a harmadik kitöltés‑stílust, a harmadik effektus‑stílusban aktivál egy külső árnyékot, majd elmenti az eredményt:
+Az alábbi példa ellenőrzi, hogy a szükséges stílusbejegyzések léteznek-e, megváltoztatja az első vonal‑stílust, a harmadik kitöltés‑stílust, engedélyezi a külső árnyékot a harmadik effektus‑stílusban, és elmenti az eredményt:
 
 ```python
 import jpype
@@ -571,15 +619,15 @@ finally:
     presentation.dispose()
 ```
 
-Az ilyen slotokra hivatkozó alakzatok esetén az első téma‑vonal‑stílus pirosra változik, a harmadik téma‑kitöltés‑stílus szilárd erdei zöld lesz, a harmadik effektus‑stílus pedig egy 10 pont távolságú külső árnyékot kap. A pontos vizuális eredmény továbbra is attól függ, hogy melyik slotra hivatkozik az adott alakzat, és hogy a közvetlen formázás felülbírálja‑e a témát.
+Az ezekre a helyekre hivatkozó alakzatok esetén az első téma‑vonalstílus pirosra, a harmadik téma‑kitöltés‑stílus szilárd erdei zöldre, a harmadik effektus‑stílus pedig külső árnyékra 10 pont távolsággal módosul. A pontos vizuális eredmény továbbra is attól függ, hogy melyik stílus‑helyet hivatkozza az egyes alakzat, és hogy a közvetlen formázás felülírja-e a témát.
 
-![Téma‑effektus‑stílusok a vonal, kitöltés és árnyék beállításainak módosítása után](presentation-design_11.png)
+![Téma‑effektus‑stílusok módosítás után: vonal, kitöltés és árnyék beállítások](presentation-design_11.png)
 
-## **Alakzat kitöltés‑ és vonal‑stílusának kiválasztása a témából**
+## **Alakzat számára téma‑kitöltés‑ és vonalstílusok kiválasztása**
 
-Egy alakzat a [ShapeStyle.setFillStyleIndex](https://reference.aspose.com/slides/python-java/aspose.slides/shapestyle/#setFillStyleIndex) és a [ShapeStyle.setLineStyleIndex](https://reference.aspose.com/slides/python-java/aspose.slides/shapestyle/#setLineStyleIndex) segítségével függetlenül választhatja ki a kitöltését és a körvonalát. Mindkét metódus esetén az `1`‑es index a megfelelő téma‑gyűjtemény első bejegyzését jelöli (`get_Item(0)`), a `2`‑es index a másodikat (`get_Item(1)`).
+Egy alakzat a [ShapeStyle.setFillStyleIndex](https://reference.aspose.com/slides/python-java/aspose.slides/shapestyle/#setFillStyleIndex) és a [ShapeStyle.setLineStyleIndex](https://reference.aspose.com/slides/python-java/aspose.slides/shapestyle/#setLineStyleIndex) metódusok segítségével függetlenül állíthatja be a kitöltést és a körvonalat. Mindkét metódusnál az `1`‑es index a megfelelő téma‑gyűjtemény első bejegyzését (`get_Item(0)`) választja, a `2`‑es index a másodikat (`get_Item(1)`).
 
-Az alábbi példa két kitöltési stílust (arany és égszínkék) és két vonal‑stílust (sötétkék 6 pt és sötétvörös 12 pt) állít be az új prezentáció alap‑témájában. A diákat három szakaszban menti, hogy össze tudja hasonlítani az eredményeket a PowerPoint‑ban.
+Az alábbi példa két kitöltést (arany és égkék) és két vonalstílust (sötétkék 6 pt‑es és sötétvörös 12 pt‑es) állít be egy új prezentáció alapértelmezett témájában. A dia három állapotban kerül elmentésre, hogy össze lehessen hasonlítani az eredményeket PowerPoint‑ban.
 
 ```python
 import jpype
@@ -629,23 +677,23 @@ finally:
     presentation.dispose()
 ```
 
-| Kiinduló stílusok | A jobb körvonal módosítása | Az első téma‑kitöltés szerkesztése |
+| Kezdeti stílusok | A jobb körvonal módosítása | Az első téma‑kitöltés szerkesztése |
 |:---:|:---:|:---:|
-| ![Arany és égszínkék téglalapok illeszkedő vékony sötétkék körvonallal](theme-style-initial.png) | ![Az égszínkék téglalap most vastag sötétvörös körvonallal rendelkezik](theme-style-line-changed.png) | ![A bal téglalap most zöld, a körvonalak változatlanok](theme-style-fill-changed.png) |
+| ![Arany és égkék téglalapok egyező vékony sötétkék körvonallal](theme-style-initial.png) | ![Az égkék téglalap most vastag sötétvörös körvonallal rendelkezik](theme-style-line-changed.png) | ![A bal téglalap most zöld, a körvonalak változatlanok](theme-style-fill-changed.png) |
 
-Eltérő vonal‑stílus kiválasztása csak a jobb téglalap körvonalát változtatja. Az első téma‑kitöltés szerkesztése minden olyan alakzatot frissít, amely azt használja. Itt csak a bal téglalap válik zöldre.
+Különböző vonalstílus kiválasztása csak a jobb téglalap körvonalát változtatja. Az első téma‑kitöltés szerkesztése minden, azt használó alakzatot frissít. Itt csak a bal téglalap válik zöldre.
 
-Egy meglévő alakzaton egy helyi kitöltési szín, vonal‑szín vagy vonal‑szélesség felülbírálhatja a téma‑stílus ezen részét. Ha egy stílus‑index módosítása nem hoz látható változást, ellenőrizze az alakzat [közvetlen formázását](/slides/hu/python-java/shape-formatting/).
+Egy meglévő alakzatra a helyi kitöltő‑szín, vonalszín vagy vonalvastagság felülírhatja a téma‑stílus ezen részét. Ha egy stílusindex módosítása nem hoz látható változást, ellenőrizd az alakzat [direct formatting](/slides/hu/python-java/shape-formatting/) beállításait.
 
-## **Megállapítás, hogy a hatékony szilárd kitöltés téma‑színt használ-e**
+## **Megállapítás, hogy egy hatékony szilárd kitöltés téma‑színt használ-e**
 
-A kitöltés közvetlenül egy objektumon tárolható, vagy egy bekezdés‑, elrendezés‑, mester‑, téma‑stílus‑ vagy egyéb formázási szintből örökölhető. Hívja a [FillFormat.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/fillformat/#getEffective)‑t, hogy a hierarchiát egy változtathatatlan hatékony kitöltési adatba feloldja. Először ellenőrizze a `getFillType`‑ot a hatékony adatobjektumban. Csak akkor olvassa ki a szilárd‑kitöltés tulajdonságait, ha az `FillType.Solid`.
+A kitöltés lehet közvetlenül egy objektumon tárolt, vagy örökölt egy bekezdéstől, elrendezéstől, mestertől, téma‑stílustól vagy más formázási szinttől. A [FillFormat.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/fillformat/#getEffective) meghívásával a hierarchia egyetlen, változtathatatlan hatékony kitöltési adatobjektummá alakul. Először az `getFillType`‑ot ellenőrizd a hatékony adatobjektumban. Csak akkor olvasd a szilárd‑kitöltés tulajdonságait, ha az `FillType.Solid`.
 
-Szilárd kitöltés esetén a `getSolidFillColor` adja vissza a végső renderelt RGB‑értéket az öröklődés, téma‑keresés és színtranszformációk alkalmazása után. A `getSolidFillSchemeColor` visszaadja a megfelelő logikai [SchemeColor](https://reference.aspose.com/slides/python-java/aspose.slides/schemecolor/) slotot, például `Text1` vagy `Accent6`. A `SchemeColor.NotDefined` érték azt jelenti, hogy a hatékony szilárd kitöltés nem egy schemából származik. Egy olyan munkafolyamatban, ahol a kitöltések vagy téma‑színek vagy közvetlen RGB‑színek, ez az érték egy közvetlen RGB‑kitöltést jelöl.
+Szilárd kitöltés esetén az `getSolidFillColor` visszaadja a végleges RGB‑értéket, miután az öröklődés, a téma‑keresés és a színátalakítások alkalmazásra kerültek. Az `getSolidFillSchemeColor` a megfelelő logikai [SchemeColor](https://reference.aspose.com/slides/python-java/aspose.slides/schemecolor/) helyet adja vissza, például `Text1` vagy `Accent6`. A `SchemeColor.NotDefined` érték azt jelenti, hogy a hatékony szilárd kitöltés nem logikai sémára épül. Egy olyan munkafolyamatban, ahol a kitöltések csak téma‑színek vagy közvetlen RGB‑színek, ez az érték közvetlen RGB‑kitöltést jelöl.
 
-Ne csak a helyi [ColorFormat.getSchemeColor](https://reference.aspose.com/slides/python-java/aspose.slides/colorformat/#getSchemeColor) értéket használja a kitöltés besorolásához. Például egy szövegrésznek lehet nincs helyi schemecolor‑definíciója, így a helyi értéke `NotDefined`, míg a hatékony kitöltés örökölt egy téma‑színt, és `Text1`‑re vagy `Accent6`‑ra oldódik fel. Ezzel szemben a `getSolidFillSchemeColor` megmondja, mely logikai téma‑slot adta a hatékony színt, de nem jelzi, hogy ez a slot az objektumtól, bekezdéstől, elrendezéstől, mestertől vagy más szinttől származik-e.
+Ne csak a helyi [ColorFormat.getSchemeColor](https://reference.aspose.com/slides/python-java/aspose.slides/colorformat/#getSchemeColor) értéket használva kategorizáld a kitöltést. Például egy szövegrésznek lehet, hogy nincs helyi sémaszíne (`NotDefined`), miközben a hatékony kitöltés egy téma‑színből öröklődik, és `Text1` vagy `Accent6`‑ra oldódik. Ezzel szemben az `getSolidFillSchemeColor` megmutatja, mely logikai témahely adta a hatékony színt, de nem mondja meg, hogy ez a hely az objektumból, bekezdésből, elrendezésből, mesterből vagy más szintből származik.
 
-Az alábbi példa betölti a prezentációt, ellenőrzi az alakzat‑ és szövegrész‑kitöltéseket, kiírja minden végső RGB‑értéket és a kapcsolódó schemecolor‑t, valamint jelzi azokat a szilárd kitöltéseket, amelyek nem követik a téma‑szín változásait:
+Az alábbi példa betölti egy prezentációt, ellenőrzi az alakzat‑ és szövegrész‑kitöltéseket, kiírja minden végső RGB‑értéket és a kapcsolódó sémaszínt, illetve jelzi azokat a szilárd kitöltéseket, amelyek nem követik a téma‑szín változását:
 
 ```python
 import jpype
@@ -688,15 +736,15 @@ finally:
     presentation.dispose()
 ```
 
-A `NotDefined` ága egy auditlistát ad a szilárd kitöltésekről, amelyek nem reagálnak a téma‑szín slotok változására. Tekintse át ezeket az objektumokat, amikor egy prezentációnak egy új márkaszínpaletta szerint kell működnie. A jelentett RGB‑érték továbbra is a jelenlegi megjelenést mutatja, míg a scheme‑érték magyarázza, hogy ez a megjelenés kapcsolódik‑e a témához.
+A `NotDefined` ág egy auditlistát biztosít a szilárd kitöltésekről, amelyek nem reagálnak a téma‑szín slotok változására. Ezeket az objektumokat akkor ellenőrizd, ha egy prezentációnak új márka‑palettát kell követnie. A jelentett RGB‑érték még mindig az aktuális megjelenést mutatja, a séma‑érték pedig elmagyarázza, hogy a megjelenés a témához kapcsolódik-e.
 
-A hatékony‑formátum objektumok pillanatfelvételek. A prezentáció téma, egy téma‑felülbírálás vagy bármely örökölt formázás módosítása után hívja a `getEffective`‑et újra, és olvassa ki az új hatékony kitöltési adatot, mielőtt összehasonlítaná vagy jelenteni szeretné a színeket.
+A hatékony‑formátumú objektumok pillanatfelvételek. A prezentáció témájának, egy téma‑felülírásnak vagy bármely örökölt formázásnak a módosítása után hívd meg újra a `getEffective`‑et, és olvasd le az új hatékony kitöltési adatobjektumot, mielőtt összehasonlítanád vagy jelentené a színeket.
 
-## **Hatékony témaértékek olvasása**
+## **Hatékony témaértékek kiolvasása**
 
-A nyers témaobjektumok megmutatják, mi van definiálva egy adott szinten. A hatékony értékek azt mutatják, hogy egy dia vagy alakzat valójában mit használ az öröklődés és a helyi felülbírálások feloldása után. Egy dia esetén hívja a [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/python-java/aspose.slides/baseoverridethememanager/#createThemeEffective)-t. Háttérhez használja a [Background.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/background/#getEffective), kitöltéshez pedig a [FillFormat.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/fillformat/#getEffective)-t.
+A nyers témaobjektumok megmutatják, mi van egy adott szinten definiálva. A hatékony értékek azt mutatják, amit egy dia vagy alakzat ténylegesen használ az öröklődés és a helyi felülírások feloldása után. Diára a [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/python-java/aspose.slides/baseoverridethememanager/#createThemeEffective) hívható. Háttérre a [Background.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/background/#getEffective), kitöltésre pedig a [FillFormat.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/fillformat/#getEffective) használható.
 
-Az alábbi példa beolvassa a hatékony témát, a háttért és az első alakzat kitöltését egy diákról:
+Az alábbi példa beolvassa a hatékony témát, a háttér‑stílust és az első alakzat kitöltését egy diáról:
 
 ```python
 import jpype
@@ -726,22 +774,22 @@ finally:
     presentation.dispose()
 ```
 
-Használja a hatékony adatot renderelési diagnosztikához, validáláshoz és összehasonlításokhoz. Ha csak a [Presentation.getMasterTheme](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/#getMasterTheme)‑t vizsgálja, lemaradhat egy mester, elrendezés, dia vagy alakzat felülbírálásáról, amely megváltoztatja a végső megjelenést.
+Használd a hatékony adatokat a renderelés‑diagnosztikához, validációhoz és összehasonlításokhoz. Ha csak a [Presentation.getMasterTheme](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/#getMasterTheme)‑et ellenőrzöd, kimaradhat egy mester, elrendezés, dia vagy alakzat felülírás, amely megváltoztatja a végső megjelenést.
 
 ## **GYIK**
 
-**Az külső téma alkalmazása minden diára hat a prezentációban?**
+**Érint-e egy külső téma alkalmazása minden diát a prezentációban?**
 
-Nem. A [MasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/python-java/aspose.slides/masterslide/#applyExternalThemeToDependingSlides) csak azon diákra vonatkozik, amelyek a kiválasztott mestert használják. A más mestereket használó diák megtartják meglévő témáikat.
+Nem. A [MasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/python-java/aspose.slides/masterslide/#applyExternalThemeToDependingSlides) csak azoknak a diáknak a hozzárendelését változtatja meg, amelyek a kiválasztott mesterhez tartoznak. A más mesterrel rendelkező diák megtartják meglévő témáikat.
 
-**Alkalmazhatok témát egyetlen diára anélkül, hogy a mestert módosítanám?**
+**Alkalmazhatok-e témát egyetlen diára anélkül, hogy a mestert módosítanám?**
 
-Igen. Használja a dia [SlideThemeManager](https://reference.aspose.com/slides/python-java/aspose.slides/slidethememanager/)‑jét, és inicializálja annak felülbírálás‑témáját. A módosítás csak arra a diára marad helyi, a többi dia továbbra is a meglévő témáját örökli.
+Igen. Használd a dia [SlideThemeManager](https://reference.aspose.com/slides/python-java/aspose.slides/slidethememanager/)‑ét, és inicializáld a felülírási témát. A módosítás csak arra a diára korlátozódik; a többi dia továbbra is a meglévő témáit örökli.
 
-**Mi a legbiztonságosabb módja annak, hogy egy téma egy prezentációból a másikba kerüljön?**
+**Mi a legbiztonságosabb módja egy téma átvitelének egyik prezentációból a másikba?**
 
-Diák áthelyezésekor és eredeti megjelenésének megőrzésekor klónozza a forrás‑mestert a célba, majd a diát a mesterrel együtt a [MasterSlideCollection.addClone](https://reference.aspose.com/slides/python-java/aspose.slides/masterslidecollection/#addClone) és a [SlideCollection.addClone](https://reference.aspose.com/slides/python-java/aspose.slides/slidecollection/#addClone) segítségével. Ez együtt tartja a mestert, az elrendezéseket és a témát.
+Diák áthelyezésekor és forrás‑megjelenésének megőrzésekor klónozd a forrás‑mestert a cél‑prezentációba, majd a diát a [MasterSlideCollection.addClone](https://reference.aspose.com/slides/python-java/aspose.slides/masterslidecollection/#addClone) és a [SlideCollection.addClone](https://reference.aspose.com/slides/python-java/aspose.slides/slidecollection/#addClone) segítségével a klónozott mesterrel. Így a mester, az elrendezések és a téma együtt marad.
 
-**Hogyan tekinthetem meg a hatékony értékeket az öröklődés és a felülbírálások után?**
+**Hogyan tekinthetem meg a hatékony értékeket az öröklődés és a felülírások után?**
 
-Használja a [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/python-java/aspose.slides/baseoverridethememanager/#createThemeEffective)‑t egy dia vagy elrendezés témához, valamint a megfelelő hatékony‑adat metódusokat formátum‑objektumokhoz, például a [Background.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/background/#getEffective) és a [FillFormat.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/fillformat/#getEffective)‑t. Ezek az API‑k a öröklődés és a felülbírálások után feloldott értékeket adják vissza.
+Használd a [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/python-java/aspose.slides/baseoverridethememanager/#createThemeEffective) metódust egy dia vagy elrendezés téma esetén, valamint a megfelelő hatékony‑adat metódusokat formátumobjektumoknál, például a [Background.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/background/#getEffective) és a [FillFormat.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/fillformat/#getEffective) esetén. Ezek az API‑k az öröklődés és a felülírások alkalmazása után feloldott értékeket adják vissza.

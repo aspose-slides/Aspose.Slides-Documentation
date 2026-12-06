@@ -1,5 +1,5 @@
 ---
-title: مدیریت مجموعه داده‌های نمودار در ارائه‌ها با پایتون
+title: مدیریت مجموعه داده‌های نمودار در ارائه‌ها با Python
 linktitle: سری داده‌ها
 type: docs
 url: /fa/python-net/chart-series/
@@ -11,37 +11,37 @@ keywords:
 - نام سری
 - نقطه داده
 - فاصله سری
-- پاورپوینت
+- PowerPoint
 - ارائه
-- پایتون
+- Python
 - Aspose.Slides
-description: "یاد بگیرید چگونه سری‌های نمودار، نقاط داده، سلول‌های کتاب‌کار، قالب‌بندی، همپوشانی، عرض فاصله و مقادیر منفی را در ارائه‌ها با پایتون مدیریت کنید."
+description: "چگونه مجموعه‌های نمودار، نقاط داده، سلول‌های کتاب کار، قالب‌بندی، همپوشانی، عرض فاصله و مقادیر منفی را در ارائه‌ها با Python مدیریت کنیم."
 ---
 ## **بررسی کلی**
 
-یک نمودار می‌تواند مقادیر ترسیم‌شده خود را در سلول‌های کتاب‌کار یا به‌صورت مقادیر عددی صریح ذخیره کند. یک [ChartSeries](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/) یک مجموعه از مقادیر مرتبط را نشان می‌دهد و هر [ChartDataPoint](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/) یک نقطه در آن مجموعه را نشان می‌دهد. اشیاء [ChartCategory](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartcategory/) برچسب‌ها یا مقادیر گروه‌بندی‌شده‌ای را که بین مجموعه‌ها مشترک است ارائه می‌دهند. در نمودارهایی که با داده‌های پیش‌فرض ساخته می‌شوند، نام‌های مجموعه، دسته‌ها و مقادیر نقاط از اشیاء [ChartDataCell](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatacell/) کتاب‌کار نمودار استفاده می‌کنند.
+یک نمودار می‌تواند مقادیر ترسیم شده خود را در سلول‌های کتاب کار یا به‌صورت مستقیم به‌صورت مقادیر عددی ذخیره کند. یک [ChartSeries](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/) نمایانگر یک مجموعه از مقادیر مرتبط است و هر [ChartDataPoint](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/) یک نقطه در آن مجموعه را نشان می‌دهد. اشیاء [ChartCategory](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartcategory/) برچسب‌ها یا مقادیر گروه‌بندی مشترک توسط مجموعه‌ها را ارائه می‌دهند. در نمودارهایی که با داده‌های پیش‌فرض ایجاد می‌شوند، نام‌های مجموعه‌ها، دسته‌ها و مقادیر نقاط از اشیاء [ChartDataCell](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatacell/) کتاب کار نمودار استفاده می‌کنند.
 
-برای یک نمودار دسته‌ای معمولی، کتاب‌کار پیش‌فرض از ردیف 0 برای نام‌های مجموعه، ستون 0 برای نام‌های دسته و بقیه سلول‌ها برای مقادیر مجموعه استفاده می‌کند. اندیس‌های ورق، ردیف و ستون که به ‎[ChartDataWorkbook.get_cell](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/get_cell/)‎ پاس می‌شوند، صفر‑مبنا هستند. این قالب هنگام ایجاد نمودار با داده‌های پیش‌فرض مفید است، اما فرض نکنید که هر نمودار موجود از آن استفاده می‌کند. برای یک ارائه بارگذاری‌شده، قبل از تغییر مقادیر کتاب‌کار، سلول‌های مرجع توسط مجموعه‌ها، دسته‌ها و نقاط داده را بررسی کنید.
+در یک نمودار دسته‌ای معمولی، کتاب کار پیش‌فرض ردیف ۰ را برای نام‌های مجموعه‌ها، ستون ۰ را برای نام‌های دسته‌ها و بقیه سلول‌ها را برای مقادیر مجموعه‌ها استفاده می‌کند. اندیس‌های کاربرگ، ردیف و ستون که به ‎[ChartDataWorkbook.get_cell](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/get_cell/)‎ پاس می‌شوند، صفر‑مبنا هستند. این چیدمان زمانی مفید است که نموداری با داده‌های پیش‌فرض ایجاد می‌کنید، اما فرض نکنید هر نمودار موجود از آن استفاده می‌کند. برای یک ارائه بارگذاری‌شده، قبل از تغییر مقادیر کتاب کار، سلول‌های مرجع توسط مجموعه‌ها، دسته‌ها و نقاط داده را بررسی کنید.
 
-تنظیمات نمودار دارای سه حوزه متفاوت هستند:
+تنظیمات نمودار در سه حوزه مختلف وجود دارد:
 
-- تنظیمات سطح مجموعه، مانند ‎[ChartSeries.format](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/format/)‎، ظاهر پیش‌فرض همه نقاط در یک مجموعه را فراهم می‌کند.
+- تنظیمات سطح‑مجموعه، مانند ‎[ChartSeries.format](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/format/)‎، ظاهر پیش‌فرض تمام نقاط یک مجموعه را فراهم می‌کند.
 - تنظیمات نقطه‑داده، مانند ‎[ChartDataPoint.format](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/format/)‎، ظاهر مجموعه را برای یک نقطه بازنویسی می‌کند.
-- تنظیمات گروهی برای مجموعه‌های سازگاری که به همان ‎[ChartSeriesGroup](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/)‎ تعلق دارند اعمال می‌شود. برای تنظیم گزینه‌هایی همچون همپوشانی یا عرض فاصله، از ‎[ChartSeries.parent_series_group](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/parent_series_group/)‎ استفاده کنید.
+- تنظیمات گروهی برای مجموعه‌های سازگاری که به یک ‎[ChartSeriesGroup](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/)‎ تعلق دارند اعمال می‌شود. برای تنظیم گزینه‌هایی مانند همپوشانی یا عرض فاصله، از ‎[ChartSeries.parent_series_group](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/parent_series_group/)‎ استفاده کنید.
 
-وقتی پر کردن صریح برای نقطه یا مجموعه‌ای تنظیم نشده باشد، سبک و تم نمودار ظاهر خودکار را تعیین می‌کند. وقتی هم تنظیمات مجموعه و هم تنظیمات نقطه موجود باشد، تنظیمات نقطه برتری دارد.
+زمانی که پرشدن نقطه یا مجموعه به‌صورت صریح تنظیم نشده باشد، سبک و تم نمودار ظاهر خودکار را تعیین می‌کند. وقتی هم تنظیمات مجموعه و هم نقطه موجود باشد، تنظیمات نقطه برای آن نقطه اولویت دارد.
 
-![chart-series-powerpoint](chart-series-powerpoint.png)
+![نمودار‑سری‑پاورپوینت](chart-series-powerpoint.png)
 
-برای یک نمودار استوانه‌ای خوشه‌ای، نگاه کنید که چگونه ‎[changing the 3D series type or bar shape](/slides/fa/python-net/3d-chart/#change-the-3d-series-type-and-bar-shape)‎ بر اولین مجموعه تأثیر می‌گذارد.
+برای یک نمودار استوانه‌ای خوشه‌ای، نحوهٔ تأثیر ‎[changing the 3D series type or bar shape](/slides/fa/python-net/3d-chart/#change-the-3d-series-type-and-bar-shape)‎ را بر اولین مجموعه مشاهده کنید.
 
-## **تنظیم مقادیر مجموعه با مقادیر عددی صریح**
+## **تنظیم مقادیر مجموعه با استفاده از مقادیر عددی ثابت**
 
-وقتی مقادیر مجموعه از داده‌های برنامه یا محاسبات می‌آیند و نیازی به ارجاع به سلول‌های ورق ندارند، از مقادیر عددی صریح استفاده کنید. قبل از اختصاص ‎[value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/value/)‎ برای هر نقطه، ‎[data_source_type_for_values](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/data_source_type_for_values/)‎ را روی ‎[DataSourceType.DOUBLE_LITERALS](https://reference.aspose.com/slides/python-net/aspose.slides.charts/datasourcetype/)‎ قرار دهید و از ‎[as_literal_double](https://reference.aspose.com/slides/python-net/aspose.slides.charts/doublechartvalue/as_literal_double/)‎ استفاده کنید.
+هنگامی که مقادیر مجموعه از داده‌های برنامه یا محاسبه‌ها می‌آیند و نیازی به ارجاع به سلول‌های کاربرگ ندارند، از مقادیر عددی ثابت استفاده کنید. قبل از اختصاص هر ‎[value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/value/)‎ به نقطه، ‎[data_source_type_for_values](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/data_source_type_for_values/)‎ را به ‎[DataSourceType.DOUBLE_LITERALS](https://reference.aspose.com/slides/python-net/aspose.slides.charts/datasourcetype/)‎ تنظیم کنید و سپس از ‎[as_literal_double](https://reference.aspose.com/slides/python-net/aspose.slides.charts/doublechartvalue/as_literal_double/)‎ استفاده کنید.
 
-تنظیم کلکسیون، نوع منبع تمام مقادیر نقاط در آن مجموعه را کنترل می‌کند. ‎[value.data_source_type](https://reference.aspose.com/slides/python-net/aspose.slides.charts/basechartvalue/data_source_type/)‎ هر نقطه نوع انتخاب‌شده را گزارش می‌دهد؛ آن را از طریق تنظیم کلکسیون تغییر دهید. با ‎`WORKSHEET`‎ از ‎[as_cell](https://reference.aspose.com/slides/python-net/aspose.slides.charts/doublechartvalue/as_cell/)‎ برای دسترسی به سلول مرجع استفاده کنید. با ‎`DOUBLE_LITERALS`‎ از ‎`as_literal_double`‎ برای خواندن یا نوشتن مستقیم عدد استفاده کنید.
+این تنظیم مجموعه، نوع منبع تمام مقادیر نقاط در آن مجموعه را کنترل می‌کند. هر نقطه ‎[value.data_source_type](https://reference.aspose.com/slides/python-net/aspose.slides.charts/basechartvalue/data_source_type/)‎ نوع انتخاب‌شده را گزارش می‌دهد؛ با تنظیم مجموعه آن را تغییر دهید. با ‎`WORKSHEET`‎، از ‎[as_cell](https://reference.aspose.com/slides/python-net/aspose.slides.charts/doublechartvalue/as_cell/)‎ برای دسترسی به سلول مرجع استفاده کنید. با ‎`DOUBLE_LITERALS`‎، از ‎`as_literal_double`‎ برای خواندن یا نوشتن مستقیم عدد استفاده کنید.
 
-مثال زیر یک نمودار ستونی با مجموعه‌ها و دسته‌های پیش‌فرض ایجاد می‌کند، سپس مقادیر محاسبه‌شده 10، 20 و ادامهٔ آن را به نقاط موجود مجموعهٔ اول اختصاص می‌دهد. سپس ارائه را ذخیره، دوباره باز و مقادیر ذخیره‌شده را چاپ می‌کند.
+مثال زیر یک نمودار ستونی با مجموعه‌ها و دسته‌های پیش‌فرض ایجاد می‌کند، سپس مقادیر محاسبه‌شده 10، 20 و غیره را به نقاط موجود مجموعهٔ اول تخصیص می‌دهد. سپس ارائه را ذخیره، باز می‌کند و مقادیر ذخیره‌شده را چاپ می‌کند.
 
 ```py
 import aspose.slides as slides
@@ -67,13 +67,13 @@ with slides.Presentation("numeric_literals.pptx") as reopened_presentation:
         print(point.value.as_literal_double)
 ```
 
-منبع نوع مقدار نقطه جدا از ‎[ChartData.data_source_type](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdata/data_source_type/)‎ است که پیکربندی کتاب‌کار داخلی یا خارجی نمودار را شناسایی می‌کند. استفاده از مقادیر عددی صریح به‌تنهایی کتاب‌کار توکار را حذف نمی‌کند. در این مثال، کتاب‌کار برای برچسب‌های دسته، نام‌های مجموعه و سایر مجموعه‌ها در دسترس باقی می‌ماند. برای مدیریت کتاب‌کار به ‎[Chart Workbook](/slides/fa/python-net/chart-workbook/)‎ مراجعه کنید.
+نوع منبع مقدار نقطه جدا از ‎[ChartData.data_source_type](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdata/data_source_type/)‎ است که پیکربندی کتاب کار داخلی یا خارجی نمودار را شناسایی می‌کند. استفاده از مقادیر عددی ثابت به‌تنهایی کتاب کار توکار را حذف نمی‌کند. در این مثال، کتاب کار برای برچسب‌های دسته، نام‌های مجموعه و سایر مجموعه‌ها در دسترس باقی می‌ماند. برای مدیریت کتاب کار به ‎[Chart Workbook](/slides/fa/python-net/chart-workbook/)‎ مراجعه کنید.
 
-برای نمودارهای پراکنده و حبابی، ‎[data_source_type_for_x_values](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/data_source_type_for_x_values/)‎ و ‎[data_source_type_for_y_values](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/data_source_type_for_y_values/)‎ را تنظیم کنید تا منابع ‎[x_value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/x_value/)‎ و ‎[y_value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/y_value/)‎ انتخاب شوند. نمودارهای حبابی همچنین از ‎[data_source_type_for_bubble_sizes](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/data_source_type_for_bubble_sizes/)‎ برای ‎[bubble_size](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/bubble_size/)‎ استفاده می‌کنند. هر منبع مربوطه را قبل از اختصاص اعداد به ‎`as_literal_double`‎ آن مقدار، روی ‎`DOUBLE_LITERALS`‎ قرار دهید.
+برای نمودارهای پراکندگی و حبابی، ‎[data_source_type_for_x_values](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/data_source_type_for_x_values/)‎ و ‎[data_source_type_for_y_values](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/data_source_type_for_y_values/)‎ را تنظیم کنید تا منابع ‎[x_value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/x_value/)‎ و ‎[y_value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/y_value/)‎ انتخاب شوند. نمودارهای حبابی همچنین از ‎[data_source_type_for_bubble_sizes](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/data_source_type_for_bubble_sizes/)‎ برای ‎[bubble_size](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/bubble_size/)‎ استفاده می‌کنند. هر منبع مربوطه را قبل از اختصاص اعداد به خصوصیت ‎`as_literal_double`‎ به ‎`DOUBLE_LITERALS`‎ تنظیم کنید.
 
-## **تنظیم همپوشانی مجموعهٔ نمودار**
+## **تنظیم همپوشانی مجموعه‌های نمودار**
 
-‎[ChartSeries.overlap](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/overlap/)‎ مقدار همپوشانی میله‌ها یا ستون‌ها در یک نمودار دو‑بعدی را از ‎-100‎ تا ‎100‎ درصد گزارش می‌دهد. این یک پیش‌بینی فقط‑خواندنی از تنظیم در گروه‌پدر مجموعه است. برای به‌روزرسانی تمام مجموعه‌های سازگار در آن گروه، ‎[ChartSeriesGroup.overlap](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/overlap/)‎ را تنظیم کنید. این گزینه برای انواع نمودارهایی که میله یا ستون‌های گروهی نمایش می‌دهند اعمال می‌شود؛ بر گروه‌های مجموعهٔ نامرتبط در یک نمودار ترکیبی تأثیری ندارد.
+‎[ChartSeries.overlap](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/overlap/)‎ گزارش می‌دهد که میله‌ها یا ستون‌ها در یک نمودار دو‑بعدی تا چه میزان از‑دیگر همپوشانی دارند، از ‎‑100‎ تا ‎100‎ درصد. این یک پیش‌بینی فقط‑خواندنی از تنظیمات گروه والد است. برای به‌روزرسانی همه مجموعه‌های سازگار در آن گروه، ‎[ChartSeriesGroup.overlap](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/overlap/)‎ را تنظیم کنید. این گزینه برای انواع نموداری که میله‌ها یا ستون‌های گروهی نمایش می‌دهند اعمال می‌شود؛ بر گروه‌های مجموعهٔ نامرتبط در یک نمودار ترکیبی تأثیر نمی‌گذارد.
 
 مثال زیر همپوشانی گروهی که شامل اولین مجموعه است را تنظیم می‌کند:
 
@@ -88,7 +88,7 @@ overlap_percent = 30
 with slides.Presentation() as presentation:
     slide = presentation.slides[first_slide_index]
 
-    # نمودار جدید شامل نمونه‌های مجموعه، دسته‌ها و مقادیر است.
+    # نمودار جدید شامل مجموعه‌های نمونه، دسته‌ها و مقادیر است.
     chart = slide.shapes.add_chart(charts.ChartType.CLUSTERED_COLUMN, 20, 20, 500, 200)
 
     series = chart.chart_data.series[first_series_index]
@@ -99,13 +99,13 @@ with slides.Presentation() as presentation:
 
 نتیجه:
 
-![The series overlap](series_overlap.png)
+![همپوشانی مجموعه‌ها](series_overlap.png)
 
 ## **تغییر رنگ پر کردن مجموعه**
 
-از ‎[ChartSeries.format](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/format/)‎ برای تنظیم پر کردن پیش‌فرض کل یک مجموعه استفاده کنید. اگر نقطه‌ای پر کردن صریح داشته باشد، تنظیم ‎[ChartDataPoint.format](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/format/)‎ آن، پر کردن مجموعه را برای آن نقطه بازنویسی می‌کند.
+از ‎[ChartSeries.format](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/format/)‎ برای تنظیم پر کردن پیش‌فرض یک مجموعه کامل استفاده کنید. اگر برای یک نقطه پر کردن صریحی تعریف شده باشد، تنظیم ‎[ChartDataPoint.format](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/format/)‎ آن، پر کردن مجموعه را برای همان نقطه بازنویسی می‌کند.
 
-مثال زیر پر کردن آبی صلب را به اولین مجموعه اعمال می‌کند:
+مثال زیر پر کردن آبی ثابت را برای اولین مجموعه اعمال می‌کند:
 
 ```py
 import aspose.pydrawing as drawing
@@ -129,11 +129,11 @@ with slides.Presentation() as presentation:
 
 نتیجه:
 
-![The color of the series](series_color.png)
+![رنگ مجموعه](series_color.png)
 
 ## **تغییر نام مجموعه**
 
-نام یک مجموعه در کتاب‌کار دادهٔ نمودار ذخیره می‌شود و معمولاً در راهنمایی نمایش داده می‌شود. در کتاب‌کار پیش‌فرض ایجاد‌شده برای یک نمودار ستونی خوشه‌ای، سلول ‎B1‎ (ردیف 0، ستون 1) نام اولین مجموعه را دارد. ثابت‌های نام‌گذاری در مثال زیر این ساختار را واضح می‌کند:
+نام یک مجموعه در کتاب کار دادهٔ نمودار ذخیره می‌شود و به‌طور معمول در افسانه نمایش داده می‌شود. در کتاب کار پیش‌فرض‌ای که برای یک نمودار ستونی خوشه‌ای ایجاد می‌شود، سلول ‎B1‎ (ردیف 0، ستون 1) شامل نام اولین مجموعه است. ثابت‌های نام‌گذاری در مثال زیر این ساختار را صریح می‌کنند:
 
 ```py
 import aspose.slides as slides
@@ -156,7 +156,7 @@ with slides.Presentation() as presentation:
     presentation.save("series_name.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-همچنین می‌توانید سلول مرجع توسط ‎[ChartSeries.name](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/name/)‎ را به‌روزرسانی کنید. این روش از فرض ردیف و ستون خاص در یک نمودار موجود جلوگیری می‌کند:
+همچنین می‌توانید مستقیماً سلولی را که توسط ‎[ChartSeries.name](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/name/)‎ مرجع شده است، به‌روزرسانی کنید. این روش از فرض ردیف و ستون خاصی در یک نمودار موجود جلوگیری می‌کند:
 
 ```py
 import aspose.slides as slides
@@ -180,15 +180,15 @@ with slides.Presentation() as presentation:
 
 نتیجه:
 
-![The series name](series_name.png)
+![نام مجموعه](series_name.png)
 
-### **ایجاد مجموعه‌ای با نام از چند سلول**
+### **ایجاد مجموعه‌ای با نام از چندین سلول**
 
-یک نام مجموعهٔ ترکیبی زمانی مفید است که نام محصول و دورهٔ گزارش در سلول‌های جداگانه کتاب‌کار ذخیره شوند. برای مثال می‌توانید ‎`Product A`‎ در ‎B1‎ و ‎`2026`‎ در ‎C1‎ را به یک نام مجموعه ترکیبی ترکیب کنید و هر دو قسمت به سلول‌های منبع خود مرتبط بمانند.
+یک نام مجموعهٔ ترکیبی زمانی مفید است که نام محصول و دورهٔ گزارش در سلول‌های جداگانهٔ کتاب کار ذخیره شوند. به‌عنوان مثال می‌توانید `Product A` در ‎B1‎ و `2026` در ‎C1‎ را به‌صورت یک نام مجموعه ترکیب کنید در حالی که هر دو بخش به سلول‌های منبع خود لینک‌دار باشند.
 
-از ‎[ChartDataWorkbook.get_cell_collection](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/get_cell_collection/)‎ برای دریافت محدودهٔ نام استفاده کنید، سپس آن مجموعه را به ‎[ChartSeriesCollection.add](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriescollection/add/)‎ پاس دهید. آرگومان ‎`skip_hidden_cells`‎ تعیین می‌کند آیا سلول‌های مخفی شامل شوند یا نه: ‎`True`‎ آن‌ها را حذف می‌کند، ‎`False`‎ شامل می‌شود. این مثال از ‎`False`‎ برای شامل‌کردن تمام سلول‌ها در محدودهٔ نام استفاده می‌کند.
+از ‎[ChartDataWorkbook.get_cell_collection](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/get_cell_collection/)‎ برای دریافت محدوده نام استفاده کنید، سپس آن مجموعه را به ‎[ChartSeriesCollection.add](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriescollection/add/)‎ پاس دهید. آرگومان ‎`skip_hidden_cells`‎ تعیین می‌کند سلول‌های پنهان شامل شوند یا نه: ‎`True`‎ آنها را حذف می‌کند، ‎`False`‎ شامل می‌شود. این مثال از ‎`False`‎ برای شامل کردن تمام سلول‌های محدودهٔ نام استفاده می‌کند.
 
-مثال زیر یک ارائه با یک مجموعه و دو نقطه داده ایجاد می‌کند. سلول‌های ‎B1:C1‎ فقط نام مجموعه را فراهم می‌کنند؛ ‎A2:A3‎ برچسب‌های دسته و ‎B2:B3‎ مقادیر عددی را فراهم می‌کنند.
+مثال زیر یک ارائه با یک مجموعه و دو نقطه داده ایجاد می‌کند. سلول‌های ‎B1:C1‎ فقط نام مجموعه را تأمین می‌کنند؛ ‎A2:A3‎ برچسب‌های دسته را، و ‎B2:B3‎ مقادیر عددی را.
 
 ```py
 import aspose.slides as slides
@@ -212,7 +212,7 @@ with slides.Presentation() as presentation:
     name_cells = workbook.get_cell_collection("Sheet1!$B$1:$C$1", False)
     series = chart.chart_data.series.add(name_cells, charts.ChartType.CLUSTERED_COLUMN)
 
-    # سلول‌های جداگانه دسته‌ها و نقاط دادهٔ عددی را فراهم می‌کنند.
+    # سلول‌های جداگانه دسته‌ها و نقاط داده عددی را فراهم می‌کنند.
     north_category = workbook.get_cell(0, 1, 0, "North")
     south_category = workbook.get_cell(0, 2, 0, "South")
     chart.chart_data.categories.add(north_category)
@@ -225,15 +225,38 @@ with slides.Presentation() as presentation:
     presentation.save("composite_series_name.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-نام مجموعهٔ نتیجۀ تولید شده ‎`Product A 2026`‎ است که بین دو مقدار سلولی یک فاصله دارد. راهنمایی آن را به‌عنوان یک ورودی برای هر دو ستون نمایش می‌دهد. تصویر زیر از ارائهٔ ذخیره‌شده رندر شده است:
+نام مجموعهٔ نتیجه‌احصل `Product A 2026` است، که بین دو مقدار سلولی یک فاصله دارد. افسانه این را به‌عنوان یک ورودی برای هر دو ستون نمایش می‌دهد. تصویر زیر از ارائهٔ ذخیره‌شده رندر شده است:
 
-![Column chart with North and South values and the composite series name Product A 2026 in the legend](composite_series_name.png)
+![نمودار ستونی با مقادیر شمال و جنوب و نام ترکیبی مجموعه Product A 2026 در افسانه](composite_series_name.png)
+
+### **دریافت سلول‌های منبع نام‌های مجموعه**
+
+برای فهمیدن منبع یک نام مجموعه، ‎[ChartSeries.name](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/name/)‎ را بخوانید و ‎[data_source_type](https://reference.aspose.com/slides/python-net/aspose.slides.charts/basechartvalue/data_source_type/)‎ آن را بررسی کنید. برای ‎`WORKSHEET`‎، ‎[get_cells_address_in_workbook](https://reference.aspose.com/slides/python-net/aspose.slides.charts/stringchartvalue/get_cells_address_in_workbook/)‎ آدرس سلول‌هایی را که نام را تأمین می‌کنند برمی‌گرداند. این آدرس مقادیر عددی مجموعه را شامل نمی‌شود و بازهٔ کامل دادهٔ نمودار را نشان نمی‌دهد.
+
+برای انواع دیگر منبع، این متد رشتهٔ خالی برمی‌گرداند. حتی زمانی که آدرس کاربرگ در دسترس نیست، مجموعه می‌تواند دارای نامی باشد، مانند یک رشتهٔ ثابت.
+
+مثال زیر فرض می‌کند اولین شکل در اولین اسلاید ‎`sample.pptx`‎ یک نمودار است. برخی نام‌های مجموعه از سلول‌های کاربرگ می‌آیند و یکی از یک رشتهٔ ثابت است. این مثال هر نام، نوع منبع آن و آدرس کاربرگ (در صورت موجود بودن) را چاپ می‌کند.
+
+```py
+import aspose.slides as slides
+
+with slides.Presentation("sample.pptx") as presentation:
+    chart = presentation.slides[0].shapes[0]
+
+    for series in chart.chart_data.series:
+        name = series.name
+        address = name.get_cells_address_in_workbook()
+
+        print(f"Series name: {name}")
+        print(f"Data source: {name.data_source_type.name}")
+        print(f"Worksheet address: {address}" if address else "No worksheet address is available for this source type.")
+```
 
 ## **دریافت رنگ پر کردن خودکار مجموعه**
 
-‎[ChartSeries.get_automatic_series_color](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/get_automatic_series_color/)‎ رنگی را بر می‌گرداند که بر اساس اندیس مجموعه و سبک نمودار محاسبه می‌شود. این رنگ زمانی استفاده می‌شود که پر کردن مجموعه به‌صورت صریح تعریف نشده باشد. فراخوانی این متد فقط رنگ محاسبه‌شده را می‌خواند؛ پر کردن جدیدی اختصاص نمی‌دهد.
+‎[ChartSeries.get_automatic_series_color](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/get_automatic_series_color/)‎ رنگی را برمی‌گرداند که بر اساس شاخص مجموعه و سبک نمودار محاسبه می‌شود. این همان رنگی است که وقتی پر کردن مجموعه به‌صورت صریح تعریف نشده باشد، استفاده می‌شود. فراخوانی این متد فقط رنگ محاسبه‌شده را می‌خواند؛ پر شدن جدیدی تعریف نمی‌کند.
 
-مثال زیر رنگ خودکار هر مجموعه پیش‌فرض را چاپ می‌کند:
+مثال زیر رنگ خودکار هر یک از مجموعه‌های پیش‌فرض را چاپ می‌کند:
 
 ```py
 import aspose.slides as slides
@@ -261,13 +284,13 @@ Series 1: ffc0504d
 Series 2: ff9bbb59
 ```
 
-رنگ‌های دقیق بسته به سبک و تم نمودار متفاوت است.
+رنگ‌های دقیق به سبک و تم نمودار بستگی دارند.
 
-## **تنظیم رنگ پر کردن معکوس برای مجموعهٔ نمودار**
+## **تنظیم رنگ پر کردن معکوس برای یک مجموعه نمودار**
 
-برای مجموعه‌های میله، ستون و حباب، ‎[ChartSeries.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/invert_if_negative/)‎ می‌تواند مقادیر منفی را با یک پر کردن متفاوت نشان دهد. پر کردن معمولی مجموعه را به صورت صلب تنظیم کنید، معکوس‌سازی را فعال کنید و رنگ مقدار منفی را از طریق ‎[ChartSeries.inverted_solid_fill_color](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/inverted_solid_fill_color/)‎ اختصاص دهید. اعداد منفی در کتاب‌کار تعیی‌ نشده می‌مانند؛ فقط رنگ نمایش آن‌ها تغییر می‌کند.
+برای مجموعه‌های میله، ستون و حباب، ‎[ChartSeries.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/invert_if_negative/)‎ می‌تواند مقادیر منفی را با پر کردن متفاوتی نشان دهد. پر کردن معمولی مجموعه را به حالت ثابت تنظیم کنید، معکوس‌سازی را فعال کنید و رنگ مقدار منفی را از طریق ‎[ChartSeries.inverted_solid_fill_color](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/inverted_solid_fill_color/)‎ اختصاص دهید. اعداد منفی در کتاب کار تغییر نمی‌کنند؛ فقط رنگ نمایششان تغییر می‌یابد.
 
-مثال زیر دادهٔ پیش‌فرض نمودار را با یک مجموعه جایگزین می‌کند. ردیف 0 ورق شامل نام مجموعه است، ستون 0 شامل نام‌های دسته و ستون 1 شامل مقادیر:
+مثال زیر داده‌های پیش‌فرض نمودار را با یک مجموعه جایگزین می‌کند. ردیف ۰ کاربرگ نام مجموعه را، ستون ۰ نام‌های دسته‌ها و ستون ۱ مقادیر را دربرمی‌گیرد:
 
 ```py
 import aspose.pydrawing as drawing
@@ -320,9 +343,9 @@ with slides.Presentation() as presentation:
 
 نتیجه:
 
-![The inverted solid fill color](inverted_solid_fill_color.png)
+![رنگ پر کردن ثابت معکوس](inverted_solid_fill_color.png)
 
-می‌توانید معکوس‌سازی را برای یک نقطهٔ خاص از طریق ‎[ChartDataPoint.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/invert_if_negative/)‎ فعال کنید. در مثال زیر، معکوس‌سازی برای مجموعه غیرفعال و فقط برای نقطهٔ انتخاب‌شده فعال است. نقطه همچنین مقدار منفی اختصاص یافته تا اثر قابل مشاهده باشد:
+می‌توانید برای یک نقطه منفرد از ‎[ChartDataPoint.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/invert_if_negative/)‎ استفاده کنید. در مثال زیر معکوس‌سازی برای مجموعه غیرفعال و تنها برای نقطهٔ انتخاب‌شده فعال است. نقطه نیز مقدار منفی دارد تا اثر قابل مشاهده باشد:
 
 ```py
 import aspose.pydrawing as drawing
@@ -355,9 +378,9 @@ with slides.Presentation() as presentation:
 
 ## **پاک کردن مقدار نقطهٔ دادهٔ خاص**
 
-برای خالی کردن یک نقطه بدون حذف نقاط دیگر، سلول پشتیبان کتاب‌کار آن را به ‎`None`‎ مقداردهی کنید. برای یک نمودار ستونی، مقدار ترسیم‌شده از طریق ‎[ChartDataPoint.value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/value/)‎ در دسترس است. نقطه داده در همان موقعیت دسته باقی می‌ماند، اما نمودار مقدار آن را بر اساس تنظیمات مقدار خالی نمودار به‌عنوان خالی در نظر می‌گیرد.
+برای خالی‌کردن یک نقطه بدون حذف دیگر نقاط، سلول کتاب کار پشتیبان آن را به ‎`None`‎ تنظیم کنید. در یک نمودار ستونی، مقدار ترسیم‌شده از طریق ‎[ChartDataPoint.value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/value/)‎ در دسترس است. نقطه در همان موقعیت دسته باقی می‌ماند، اما نمودار مقدار آن را به‌عنوان خالی بر اساس تنظیمات خالی‑مقدار نمودار در نظر می‌گیرد.
 
-مثال زیر فقط نقطهٔ دوم مجموعهٔ اول را پاک می‌کند:
+مثال زیر تنها نقطه دوم اولین مجموعه را پاک می‌کند:
 
 ```py
 import aspose.slides as slides
@@ -379,17 +402,17 @@ with slides.Presentation() as presentation:
     presentation.save("clear_data_point_value.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-نمودارهای پراکنده از سلول‌های جداگانهٔ X و Y استفاده می‌کنند و نمودارهای حبابی نیز از سلول اندازه استفاده می‌کنند. فقط سلول نمایانگر مقدار هدف را پاک کنید. برای حذف همه نقاط از یک مجموعه، ‎[ChartDataPointCollection.clear](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/clear/)‎ را صدا بزنید؛ این متد تمام نقاط را حذف می‌کند.
+نمودارهای پراکندگی از سلول‌های جداگانهٔ X و Y استفاده می‌کنند و نمودارهای حبابی نیز از سلول اندازه بهره می‌برند. فقط سلولی را که نمایانگر مقداری است که می‌خواهید حذف کنید، پاک کنید. وقتی می‌خواهید دیگر نقاط را نگه دارید، از ‎[ChartDataPointCollection.clear](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/clear/)‎ استفاده نکنید، زیرا این متد تمام نقاط مجموعه را حذف می‌کند.
 
 ## **کنترل نمایش سلول‌های خالی**
 
-سلول‌های مخفی که مقدار دارند موردی متفاوت از سلول‌های خالی هستند. برای شامل یا حذف داده‌ها از ردیف‌ها و ستون‌های مخفی ورق، به ‎[Include Data from Hidden Rows and Columns](/slides/fa/python-net/chart-workbook/#include-data-from-hidden-rows-and-columns)‎ مراجعه کنید.
+سلول‌های پنهانی که دارای مقدار هستند، موردی متفاوت از سلول‌های خالی هستند. برای شامل یا حذف داده‌ها از ردیف‌ها و ستون‌های پنهان کاربرگ، به ‎[Include Data from Hidden Rows and Columns](/slides/fa/python-net/chart-workbook/#include-data-from-hidden-rows-and-columns)‎ مراجعه کنید.
 
-یک سلول خالی کتاب‌کار نشان‌دهنده دادهٔ گمشده است؛ یک سلول حاوی ‎`0`‎ نشان‌دهنده مقدار عددی شناخته‌شده است. برای خالی کردن سلول، ‎[ChartDataCell.value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatacell/value/)‎ را به ‎`None`‎ تنظیم کنید. صفر عددی صرفاً صفر می‌ماند بدون توجه به تنظیم خالی‌سلول.
+یک سلول خالی کتاب کار نشان‌دهندهٔ دادهٔ گمشده است؛ یک سلول حاوی ‎`0`‎ نشان‌دهندهٔ مقدار عددی شناخته‌شده است. برای خالی‌کردن یک سلول، ‎[ChartDataCell.value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatacell/value/)‎ را به ‎`None`‎ تنظیم کنید. مقدار عددی صفر بدون توجه به تنظیم خالی‑سلول همچنان صفر می‌ماند.
 
-از ‎[Chart.display_blanks_as](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chart/display_blanks_as/)‎ برای انتخاب نحوهٔ نمایش سلول‌های خالی استفاده کنید. این تنظیم برای کل نمودار اعمال می‌شود و نحوهٔ ترسیم خالی‌ها را تغییر می‌دهد بدون این‌که سلول کتاب‌کار را با صفر یا مقدار درون‌خطی پر کند.
+از ‎[Chart.display_blanks_as](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chart/display_blanks_as/)‎ برای انتخاب نحوهٔ نمایش سلول‌های خالی استفاده کنید. این تنظیم برای تمام نمودار اعمال می‌شود و نحوهٔ ترسیم خالی‌ها را بدون پر کردن سلول خالی با صفر یا مقدار انتروپوله‌شده تغییر می‌دهد.
 
-مثال خود‑محافظ زیر یک نمودار خطی با یک مجموعه ایجاد می‌کند، مقدار روز ۳ را خالی می‌کند و هر حالت را ذخیره می‌کند. نیازی به فایل ورودی نیست. ‎[ChartDataWorkbook](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/)‎ از ورق 0، ستون 0 برای برچسب‌های دسته و ستون 1 برای مقادیر استفاده می‌کند؛ ردیف 0 نام مجموعه را دارد. دادهٔ نهایی ‎`10, 20, empty, 30, 40`‎ است.
+مثال خودکفا زیر یک نمودار خطی با یک مجموعه ایجاد می‌کند، مقدار روز ۳ را پاک می‌کند و همان نمودار را با هر حالت ذخیره می‌کند. نیازی به فایل ورودی نیست. ‎[ChartDataWorkbook](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/)‎ از کاربرگ ۰، ستون ۰ برای برچسب‌های دسته و ستون ۱ برای مقادیر استفاده می‌کند؛ ردیف ۰ نام مجموعه را در خود دارد. دادهٔ نهایی ‎`10, 20, empty, 30, 40`‎ است.
 
 ```py
 import aspose.slides as slides
@@ -415,7 +438,7 @@ with slides.Presentation() as presentation:
         value_cell = workbook.get_cell(0, i + 1, 1, value)
         series.data_points.add_data_point_for_line_series(value_cell)
 
-    # روز ۳ را به‌صورت واقعی خالی بگذارید، در حالی که دسته‌بندی و نقطه دادهٔ آن را حفظ می‌کنید.
+    # روز ۳ را واقعاً خالی بگذارید، در حالی که دسته و نقطه داده آن را نگه دارید.
     workbook.get_cell(0, 3, 1).value = None
 
     modes = [("Gap", charts.DisplayBlanksAsType.GAP), ("Zero", charts.DisplayBlanksAsType.ZERO), ("Span", charts.DisplayBlanksAsType.SPAN)]
@@ -424,17 +447,17 @@ with slides.Presentation() as presentation:
         presentation.save(f"empty_cells_{mode_name}.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-هر فایل خروجی حالت انتساب‑شده قبل از ذخیره را ذخیره می‌کند: ‎`empty_cells_Gap.pptx`‎، ‎`empty_cells_Zero.pptx`‎ و ‎`empty_cells_Span.pptx`‎. برای ذخیرهٔ تنها یک نسخه، حالت مطلوب را تنظیم کنید و یک‌بار ارائه را ذخیره کنید به جای تکرار بر روی حالت‌ها.
+هر فایل خروجی حالت اختصاص‌یافته قبل از ذخیره‌سازی را نشان می‌دهد: ‎`empty_cells_Gap.pptx`‎، ‎`empty_cells_Zero.pptx`‎ و ‎`empty_cells_Span.pptx`‎. برای ذخیرهٔ تنها یک نسخه، حالت موردنظر را تنظیم کنید و یک بار ارائه را ذخیره کنید به‌جای تکرار بر روی حالت‌ها.
 
-مقایسهٔ زیر همان داده را در هر سه فایل نشان می‌دهد. روز ۳ در هر حالت در کتاب‌کار خالی است:
+مقایسهٔ زیر همان داده‌ها را در هر سه فایل نشان می‌دهد. روز ۳ در هر حالت در کتاب کار خالی است:
 
-![Line charts with identical data: Gap breaks the line at Day 3, Zero drops the line to zero, and Span connects Day 2 to Day 4.](display_blanks_as.png)
+![نمودارهای خطی با دادهٔ یکسان: Gap خط را در روز ۳ قطع می‌کند، Zero خط را به صفر می‌برد و Span روز ۲ را به روز ۴ وصل می‌کند.](display_blanks_as.png)
 
-اثر قابل مشاهده به نوع نمودار بستگی دارد. یک نمودار خطی هر سه حالت را به‌راحتی مقایسه می‌کند. نمودارهای میله و ستون خطی برای اتصال قسمت‌های گمشده ندارند، بنابراین ‎`SPAN`‎ نمی‌تواند قطعهٔ متصل‌شدهٔ بالا را تولید کند؛ یک ستون گمشده و یک ستون با ارتفاع صفر نیز می‌توانند مشابه به‌نظر برسند. به‌طور مشابه، یک نمودار پراکنده فقط نقطه‌ها دارد و خط وصل‌کننده‌ای وجود ندارد. انتظار نتایج سه‌گانه متفاوت برای هر نوع نمودار را نداشته باشید؛ خروجی نوع استفاده‌شده را بررسی کنید.
+اثر قابل مشاهده به نوع نمودار وابسته است. یک نمودار خطی امکان مقایسهٔ سه حالت را به راحتی فراهم می‌کند. نمودارهای میله‌ای و ستونی خطی برای وصل کردن بین دسته‌های گمشده ندارند، بنابراین ‎`SPAN`‎ نمی‌تواند بخش متصل نشان‌داده‌شده در بالا را ایجاد کند؛ یک ستون گمشده و یک ستون با ارتفاع صفر نیز می‌توانند مشابه به‌نظر برسند. به‌طور مشابه، یک نمودار پراکندگی تنها با نشانگرها خط اتصال ندارد. انتظار نتایج متفاوت برای هر نوع نمودار را نداشته باشید؛ خروجی را برای نوع مورد استفاده‌تان بررسی کنید.
 
-## **تنظیم عرض فاصلهٔ مجموعه**
+## **تنظیم عرض فاصله مجموعه‌ها**
 
-عرض فاصله، فضای بین خوشه‌های میله یا ستونی مجاور است که به‌عنوان درصدی از عرض میله یا ستون بیان می‌شود. مانند همپوشانی، این تنظیم به گروه‌پدر مجموعه تعلق دارد نه به یک مجموعهٔ منفرد. ‎[ChartSeriesGroup.gap_width](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/gap_width/)‎ را یکبار برای گروه تنظیم کنید. مقدار بزرگتر فضای بیشتری بین خوشه‌ها ایجاد می‌کند؛ مقدار کوچکتر آن‌ها را متراکم می‌کند.
+عرض فاصله فضا بین خوشه‌های میله یا ستونی مجاور است و به‌صورت درصدی از عرض میله یا ستون بیان می‌شود. مشابه همپوشانی، این ویژگی متعلق به گروه والد مجموعه است نه به یک مجموعهٔ منفرد. برای گروه یک‌بار ‎[ChartSeriesGroup.gap_width](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/gap_width/)‎ را تنظیم کنید. مقدار بزرگتر فضا بین خوشه‌ها را بیشتر می‌کند؛ مقدار کوچک‌تر آن‌ها را متراکم‌تر می‌کند.
 
 مثال زیر عرض فاصله را تغییر می‌دهد و فقط ارائهٔ نهایی را ذخیره می‌کند:
 
@@ -459,15 +482,15 @@ with slides.Presentation() as presentation:
 
 نتیجه:
 
-![The gap width](gap_width.png)
+![عرض فاصله](gap_width.png)
 
-## **نمایش یا مخفی‌سازی خطوط مجموعه**
+## **نمایش یا مخفی‌کردن خطوط مجموعه**
 
-خطوط مجموعه، بخش‌های مرتبط یک نمودار را به صورت بصری به هم متصل می‌کنند. برای نمایش یا مخفی‌سازی آن‌ها در نمودارهای میلهٔ پشته‌ای و OfPie پشتیبانی‌شده، از ‎[ChartSeriesGroup.has_series_lines](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/has_series_lines/)‎ استفاده کنید. در نمودارهای میلهٔ پشته‌ای و ستونی دو‑بعدی، این خطوط مرزهای پشتهٔ متناظر را در میان دسته‌ها به‌هم متصل می‌کنند. در نمودارهای Pie of Pie و Bar of Pie، این خطوط نمودار اصلی را به نمودار ثانویه متصل می‌کنند. این تنظیم برای سایر انواع نمودارهای عمومی کاربردی نیست.
+خطوط مجموعه به‌صورت بصری قسمت‌های مرتبط یک نمودار را به‑هم متصل می‌کنند. از ‎[ChartSeriesGroup.has_series_lines](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/has_series_lines/)‎ برای نمایش یا مخفی‌کردن آن‌ها در نمودارهای میلهٔ پشته‌ای پشتیبانی‌شده و OfPie استفاده کنید. در نمودارهای میله و ستون پشته‌ای دو‑بعدی، این خطوط مرزهای پشتهٔ متناظر را در میان دسته‌ها متصل می‌کنند. در نمودارهای Pie of Pie و Bar of Pie، این خطوط نمودار اصلی را به نمودار ثانوی متصل می‌سازند. این تنظیم یک کانکتور عمومی برای سایر انواع نمودارها نیست.
 
-گروه را از طریق ‎[ChartSeries.parent_series_group](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/parent_series_group/)‎ دریافت کنید. این تنظیم برای تمام مجموعه‌ها در آن گروه اعمال می‌شود. ‎[ChartSeries.has_series_lines](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/has_series_lines/)‎ فقط‑خواندنی است و تنظیمات گروه پدر را منعکس می‌کند؛ برای به‌روزرسانی آن، ویژگی گروه را تغییر دهید.
+گروه را از طریق ‎[ChartSeries.parent_series_group](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/parent_series_group/)‎ دسترسی پیدا کنید. تنظیم برای هر مجموعهٔ آن گروه اعمال می‌شود. ‎[ChartSeries.has_series_lines](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/has_series_lines/)‎ فقط‑خواندنی است و تنظیمات گروه والد را منعکس می‌کند؛ برای به‌روزرسانی، ویژگی گروه را تغییر دهید.
 
-مثال زیر یک نمودار ‎[ChartType.PIE_OF_PIE](https://reference.aspose.com/slides/python-net/aspose.slides.charts/charttype/)‎ با داده‌های پیش‌فرض ایجاد می‌کند، سپس همان نمودار را یک بار با خطوط مجموعه فعال و یک بار غیرفعال ذخیره می‌کند تا دو ارائه برای مقایسه تولید شود.
+مثال زیر یک نمودار ‎[ChartType.PIE_OF_PIE](https://reference.aspose.com/slides/python-net/aspose.slides.charts/charttype/)‎ با داده‌های پیش‌فرض ایجاد می‌کند. سپس همان نمودار را با خطوط مجموعه فعال و سپس غیرفعال ذخیره می‌کند تا دو ارائه برای مقایسه تولید شود.
 
 ```py
 import aspose.slides as slides
@@ -489,49 +512,49 @@ with slides.Presentation() as presentation:
 
 | خطوط مجموعه فعال | خطوط مجموعه غیرفعال |
 | --- | --- |
-| ![Pie of Pie chart with series lines enabled](series_lines_enabled.png) | ![Pie of Pie chart with series lines disabled](series_lines_disabled.png) |
-| دو خط اصلی پای را به پای ثانویه متصل می‌کنند. | هر دو پای قابل مشاهده هستند، اما خطوط اتصال مخفی هستند. |
+| ![نمودار Pie of Pie با خطوط مجموعه فعال](series_lines_enabled.png) | ![نمودار Pie of Pie با خطوط مجموعه غیرفعال](series_lines_disabled.png) |
+| دو خط اصلی پای را به پای ثانوی متصل می‌کنند. | هر دو پای قابل مشاهده هستند، اما خطوط اتصال مخفی شده‌اند. |
 
-خطوط مجموعه با خطوط راهنما برای برچسب‌های داده، که برچسب‌ها را به نقاط داده متصل می‌کنند؛ خطوط شبکه که فواصل را روی محورهای نمودار نشان می‌دهند؛ و خطوط در نمودار خطی که مقادیر داده را نشان می‌دهند متفاوت هستند. این تنظیم آن‌ها را کنترل نمی‌کند.
+خطوط مجموعه متفاوت از خطوط راهنمای برچسب داده‌ها هستند که برچسب‌ها را به نقاط داده متصل می‌کنند؛ خطوط شبکه که فواصل را روی محورها نشان می‌دهند؛ و خطوط در یک نمودار خطی که مقادیر داده را نشان می‌دهند. این تنظیم آن عناصر را کنترل نمی‌کند.
 
-## **سوالات متداول**
+## **سؤالات متدوال**
 
-**کدام انواع نمودار از مجموعه‌های داده پشتیبانی می‌کنند؟**
+**کدام انواع نمودار از مجموعه داده پشتیبانی می‌کنند؟**
 
-همهٔ انواع نمودار که توسط ‎[ChartType](https://reference.aspose.com/slides/python-net/aspose.slides.charts/charttype/)‎ تعریف شده‌اند از داده‌های نمودار استفاده می‌کنند، اما ساختار مقدار یا تنظیمات مجموعه‌های آن‌ها یکسان نیست. برای مثال، نمودارهای دسته‌ای از دسته‌ها و مقادیر استفاده می‌کنند، نمودارهای پراکنده از مقادیر X و Y و نمودارهای حبابی از اندازه‌های حباب. روش ایجاد نقطه‑داده‌ای را انتخاب کنید که با نوع مجموعه مطابقت داشته باشد. گزینه‌هایی مانند همپوشانی و عرض فاصله فقط برای گروه‌های میله یا ستون سازگار اعمال می‌شوند.
+تمام انواع نموداری که توسط ‎[ChartType](https://reference.aspose.com/slides/python-net/aspose.slides.charts/charttype/)‎ معرفی می‌شوند از داده‌های نمودار استفاده می‌کنند، ولی مجموعه‌های آن‌ها همواره ساختار یا تنظیمات مقدار یکسانی ندارند. برای مثال، نمودارهای دسته‌ای از دسته‌ها و مقادیر استفاده می‌کنند، نمودارهای پراکندگی از مقادیر X و Y، و نمودارهای حبابی علاوه بر آن اندازه حباب را نیز دارند. از متد ایجاد نقطه‑داده‌ای استفاده کنید که با نوع مجموعه سازگار باشد. گزینه‌هایی مانند همپوشانی و عرض فاصله فقط برای گروه‌های میله یا ستون سازگار اعمال می‌شوند.
 
-**گروه مجموعهٔ نمودار چیست؟**
+**یک گروه مجموعه نمودار چیست؟**
 
-یک ‎[ChartSeriesGroup](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/)‎ شامل مجموعه‌های سازگاری است که تنظیمات ترسیم سطح‑گروه را به‌اشتراک می‌گذارند. یک نمودار ترکیبی می‌تواند بیش از یک گروه داشته باشد، بنابراین تغییر گروه دستیابی‌شده از طریق یک مجموعه لزوماً تمام مجموعه‌های نمودار را تغییر نمی‌دهد.
+یک ‎[ChartSeriesGroup](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/)‎ شامل مجموعه‌های سازگاری است که تنظیمات رسم سطح‑گروه را به‌اشتراک می‌گذارند. یک نمودار ترکیبی می‌تواند بیش از یک گروه داشته باشد، بنابراین تغییر گروه دسترسی‌پذیر از طریق یک مجموعه لزوماً تمام مجموعه‌های موجود در نمودار را تغییر نمی‌دهد.
 
-**آیا یک نمودار تازه‌ساخته شامل داده‌های پیش‌فرض می‌شود؟**
+**آیا یک نمودار تازه‌ساخته شامل داده‌های پیش‌فرض است؟**
 
-بله. به‌صورت پیش‌فرض، ‎[ShapeCollection.add_chart](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_chart/)‎ مجموعه‌ها، دسته‌ها و مقادیر نمونه ایجاد می‌کند. می‌توانید این سلول‌ها را ویرایش کنید یا قبل از افزودن مجموعه دادهٔ کاملاً سفارشی، هر دو مجموعه و دسته‌ها را خالی کنید. یک بارگذاری دیگر می‌تواند نمودار را بدون داده‌های پیش‌فرض نیز ایجاد کند.
+بله. به‌طور پیش‌فرض، ‎[ShapeCollection.add_chart](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_chart/)‎ مجموعه‌ها، دسته‌ها و مقادیر نمونه را می‌سازد. می‌توانید این سلول‌ها را ویرایش کنید یا قبل از افزودن مجموعه داده‌ای کاملاً سفارشی، هر دو مجموعه و دسته را پاک کنید. یک overload نیز می‌تواند نموداری بدون داده‌های پیش‌فرض ایجاد کند.
 
-**نمودارها چگونه به سلول‌های کتاب‌کار متصل می‌شوند؟**
+**اشیاء نمودار چگونه به سلول‌های کتاب کار متصل می‌شوند؟**
 
-نام‌های مجموعه، برچسب‌های دسته و مقادیر نقطه‑داده به سلول‌های یک ‎[ChartDataWorkbook](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/)‎ ارجاع می‌دهند. تغییر سلول مرجع عنصر مربوط به نمودار را به‌روزرسانی می‌کند. هنگام ساخت داده‌های سفارشی، ردیف‌های دسته و ردیف‌های مقادیر مجموعه را هم‌راستا نگه دارید تا هر نقطه زیر دستهٔ موردنظر ترسیم شود.
+نام‌های مجموعه، برچسب‌های دسته و مقادیر نقطه‑داده به سلول‌های یک ‎[ChartDataWorkbook](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/)‎ ارجاع می‌دهند. تغییر یک سلول مرجع، عنصر مربوطهٔ نمودار را به‌روز می‌کند. هنگام ساخت داده‌های سفارشی، ردیف‌های دسته و ردیف‌های مقادیر مجموعه را طوری تنظیم کنید که هر نقطه زیر دستهٔ موردنظر رسم شود.
 
 **چگونه یک نقطه را به‌جای کل مجموعه پاک کنم؟**
 
-سلول مقدار مربوطه را به ‎`None`‎ تنظیم کنید تا موقعیت دستهٔ نقطه به‌عنوان نقطهٔ خالی حفظ شود. فقط زمانی ‎[ChartDataPointCollection.clear](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/clear/)‎ را فراخوانی کنید که می‌خواهید تمام نقاط آن مجموعه حذف شوند، زیرا این متد تمام نقاط مجموعه را پاک می‌کند.
+سلول مقدار مربوطه را به ‎`None`‎ تنظیم کنید تا موقعیت دستهٔ نقطه به‌عنوان نقطهٔ خالی باقی بماند. ‎[ChartDataPointCollection.clear](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/clear/)‎ را فقط زمانی به‌کار ببرید که قصد حذف تمام نقاط آن مجموعه را داشته باشید، زیرا این متد تمام نقاط مجموعه را حذف می‌کند.
 
 **نقاط خالی چگونه نمایش داده می‌شوند؟**
 
-نتیجه به نوع نمودار و ‎[Chart.display_blanks_as](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chart/display_blanks_as/)‎ بستگی دارد. نمودارهای پشتیبانی‌شده می‌توانند خالی‌ها را به‌صورت فاصله، مقدار صفر یا با اتصال نقاط همسایه نمایش دهند. تنظیمی را انتخاب کنید که معنای دادهٔ گمشده در ارائهٔ شما را منعکس کند. برای مثال کامل و مقایسهٔ بصری به ‎[Control the Display of Empty Cells](#control-the-display-of-empty-cells)‎ مراجعه کنید.
+نتیجه بستگی به نوع نمودار و ‎[Chart.display_blanks_as](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chart/display_blanks_as/)‎ دارد. نمودارهای پشتیبانی‌شده می‌توانند خالی‌ها را به‌صورت شکاف، مقدار صفر یا با اتصال نقاط همسایه نمایش دهند. تنظیمی را انتخاب کنید که با معنای داده‌های گمشده در ارائهٔ شما مطابقت داشته باشد. برای مثال کامل و مقایسهٔ بصری، به ‎[Control the Display of Empty Cells](#control-the-display-of-empty-cells)‎ مراجعه کنید.
 
 **مقادیر منفی چگونه قالب‌بندی می‌شوند؟**
 
-برای مجموعه‌های میله، ستون و حباب پشتیبانی‌شده، ‎[ChartSeries.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/invert_if_negative/)‎ را فعال کنید و ‎[ChartSeries.inverted_solid_fill_color](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/inverted_solid_fill_color/)‎ را تنظیم کنید. می‌توانید رفتار یک نقطهٔ منفرد را با ‎[ChartDataPoint.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/invert_if_negative/)‎ بازنویسی کنید. این ویژگی‌ها فقط قالب‌بندی را تحت‌تأثیر قرار می‌دهند، نه مقادیر عددی ذخیره‌شده.
+برای مجموعه‌های میله، ستون و حباب پشتیبانی‌شده، ‎[ChartSeries.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/invert_if_negative/)‎ را فعال کنید و ‎[ChartSeries.inverted_solid_fill_color](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/inverted_solid_fill_color/)‎ را تنظیم کنید. می‌توانید رفتار را برای یک نقطهٔ منفرد با ‎[ChartDataPoint.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/invert_if_negative/)‎ بازنویسی کنید. این خصوصیات قالب‌بندی را تحت تأثیر قرار می‌دهند، نه مقادیر عددی ذخیره‌شده.
 
-**در صورت وجود قالب‌بندی هم برای مجموعه و هم برای نقطه، کدام برنده می‌شود؟**
+**وقتی هم مجموعه و هم نقطه قالب‌بندی شوند، کدام یک برتری دارد؟**
 
-قالب‌بندی صریح نقطه‑داده برای آن نقطه برتری دارد. نقاط دیگر همچنان از قالب صریح مجموعه یا، در صورت عدم تعریف قالب مجموعه، از سبک و تم خودکار نمودار استفاده می‌کنند. ویژگی‌های گروهی مانند همپوشانی و عرض فاصله طرح‌بندی را کنترل می‌کنند و بازنویسی قالب‌بندی در سطح نقطه نیستند.
+قالب‌بندی صریح نقطه‑داده برای همان نقطه اولویت دارد. سایر نقاط به استفاده از قالب صریح مجموعه یا، وقتی قالب مجموعه تعریف نشده باشد، به سبک و تم خودکار نمودار ادامه می‌دهند. ویژگی‌های گروهی مانند همپوشانی و عرض فاصله، چیدمان را کنترل می‌کنند و بازنویسی قالب‌بندی در سطح نقطه نیستند.
 
 **آیا محدودیتی برای تعداد مجموعه‌های یک نمودار وجود دارد؟**
 
-Aspose.Slides محدودیتی ثابت برای تعداد مجموعه‌ها اعمال نمی‌کند. در عمل، محدودیت‌های فایل ارائه، حافظه موجود، زمان رندر و خوانایی نمودار تعیین‌کنندهٔ حد عملی هستند.
+Aspose.Slides محدودیتی ثابت برای تعداد مجموعه‌ها اعمال نمی‌کند. در عمل، محدودیت‌های فایل ارائه، حافظه در دسترس، زمان رندر و خوانایی نمودار تعیین‌کنندهٔ حد مفید هستند.
 
-**اگر ستون‌ها بیش از حد نزدیک یا دور باشند، چه کاری باید انجام دهم؟**
+**چه کاری باید انجام دهم وقتی ستون‌ها بیش از حد به‑یکدیگر نزدیک یا دور هستند؟**
 
-‎[ChartSeriesGroup.gap_width](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/gap_width/)‎ را در گروه‌پدر مناسب تنظیم کنید. مقدار را برای افزایش فاصله بین خوشه‌ها یا برای کاهش آن و نزدیک‌تر کردن خوشه‌ها تغییر دهید.
+‎[ChartSeriesGroup.gap_width](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/gap_width/)‎ را در گروه والد مناسب تنظیم کنید. مقدار را برای باز کردن فضای بین خوشه‌ها افزایش دهید یا برای نزدیک کردن خوشه‌ها کاهش دهید.

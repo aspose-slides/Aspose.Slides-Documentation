@@ -6,7 +6,7 @@ url: /cs/php-java/chart-series/
 keywords:
 - série grafu
 - překrytí sérií
-- barva sérií
+- barva série
 - název série
 - datový bod
 - buňka sešitu
@@ -16,33 +16,33 @@ keywords:
 - prezentace
 - PHP
 - Aspose.Slides
-description: "Naučte se, jak spravovat série grafů, datové body, buňky sešitu, formátování, překrytí, šířku mezery a záporné hodnoty v prezentacích s PHP."
+description: "Naučte se, jak spravovat sériové grafy, datové body, buňky sešitu, formátování, překrytí, šířku mezery a záporné hodnoty v prezentacích s PHP."
 ---
 ## **Přehled**
 
-Graf může ukládat své vykreslené hodnoty do buněk sešitu nebo přímo jako číselné literály. [ChartSeries](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/) představuje jeden soubor souvisejících hodnot a každý [ChartDataPoint](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/) představuje bod v této sérii. Objekt [ChartCategory](https://reference.aspose.com/slides/php-java/aspose.slides/chartcategory/) poskytuje popisky nebo seskupovací hodnoty sdílené sériemi. V grafech vytvořených s výchozími daty se názvy sérií, kategorie a hodnoty bodů používají objekty [ChartDataCell](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatacell/) ze sešitu grafu.
+Graf může ukládat vykreslené hodnoty buď v buňkách sešitu, nebo přímo jako číselné literály. [ChartSeries](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/) představuje jeden soubor souvisejících hodnot a každý [ChartDataPoint](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/) představuje bod v tomto souboru. Objekt [ChartCategory](https://reference.aspose.com/slides/php-java/aspose.slides/chartcategory/) poskytuje štítky nebo skupinové hodnoty sdílené sériemi. V grafech vytvořených s výchozími daty používají názvy sérií, kategorie a hodnoty bodů objekty [ChartDataCell](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatacell/) ze sešitu grafu.
 
-Pro typický sloupcový graf výchozí sešit používá řádek 0 pro názvy sérií, sloupec 0 pro názvy kategorií a zbývající buňky pro hodnoty sérií. Indexy listu, řádku a sloupce předávané metodě [ChartDataWorkbook::getCell](https://reference.aspose.com/slides/php-java/aspose.slides/chartdataworkbook/getcell/) jsou nulové. Toto rozvržení je užitečné při vytváření grafu s výchozími daty, ale nepředpokládejte, že každý existující graf jej používá. Pro načtenou prezentaci si před změnou hodnot sešitu prohlédněte buňky odkazované sériemi, kategoriemi a datovými body.
+U typického kategoriového grafu výchozí sešit používá řádek 0 pro názvy sérií, sloupec 0 pro názvy kategorií a zbývající buňky pro hodnoty sérií. Indexy listu, řádku a sloupce předávané metodě [ChartDataWorkbook::getCell](https://reference.aspose.com/slides/php-java/aspose.slides/chartdataworkbook/#getCell) jsou nulové‑založené. Toto rozložení je užitečné, když vytváříte graf s výchozími daty, ale nepředpokládejte, že každému existujícímu grafu takto odpovídá. U načtené prezentace si před změnou hodnot v sešitu prohlédněte buňky, na které se odkazují série, kategorie a datové body.
 
 Nastavení grafu mají tři různé úrovně:
 
-- Nastavení na úrovni série, například [ChartSeries::getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/getformat/), poskytuje výchozí vzhled pro všechny body v jedné sérii.
-- Nastavení datových bodů, například [ChartDataPoint::getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/getformat/), přepíše vzhled série pro konkrétní bod.
-- Skupinová nastavení se vztahují na kompatibilní série, které patří do stejné [ChartSeriesGroup](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/). Přístup ke skupině získáte pomocí [ChartSeries::getParentSeriesGroup](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/getparentseriesgroup/), když potřebujete nastavit možnosti jako překrytí nebo šířka mezery.
+- Nastavení na úrovni série, jako je [ChartSeries::getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getFormat), poskytuje výchozí vzhled pro všechny body v jedné sérii.
+- Nastavení datových bodů, jako je [ChartDataPoint::getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/#getFormat), přebíjí vzhled série pro jeden bod.
+- Skupinová nastavení platí pro kompatibilní série, které patří do stejné [ChartSeriesGroup](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/). Skupinu získáte pomocí [ChartSeries::getParentSeriesGroup](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getParentSeriesGroup), když potřebujete nastavit možnosti jako překrytí nebo šířku mezery.
 
-Když není explicitně nastaveno vyplnění bodu nebo série, určuje automatický vzhled styl grafu a motiv. Když jsou přítomna jak nastavení série, tak bodu, má přednost formátování bodu.
+Když není nastaven explicitní výplň bodu nebo série, určuje automatický vzhled styl a motiv grafu. Když jsou k dispozici formátování série i bodu, formátování bodu má přednost pro tento konkrétní bod.
 
 ![chart-series-powerpoint](chart-series-powerpoint.png)
 
-Pro sloupcový válecový graf viz jak [changing the 3D series type or bar shape](/slides/cs/php-java/3d-chart/#change-the-3d-series-type-and-bar-shape) ovlivňuje první sérii.
+U seskupeného válcového grafu se podívejte, jak [změna typu 3D série nebo tvaru pruhu](/slides/cs/php-java/3d-chart/#change-the-3d-series-type-and-bar-shape) ovlivňuje první sérii.
 
-## **Nastavit hodnoty série pomocí číselných literálů**
+## **Nastavení hodnot sérií pomocí číselných literálů**
 
-Používejte číselné literály, když hodnoty série pocházejí z aplikačních dat nebo výpočtů a nepotřebují odkazy na buňky listu. Zavolejte [setDataSourceTypeForValues](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/setdatasourcetypeforvalues/) s [DataSourceType::DoubleLiterals](https://reference.aspose.com/slides/php-java/aspose.slides/datasourcetype/) před přiřazením výsledku každého bodu pomocí [getValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/getvalue/) a [setAsLiteralDouble](https://reference.aspose.com/slides/php-java/aspose.slides/doublechartvalue/setasliteraldouble/).
+Používejte číselné literály, když hodnoty sérií pocházejí z aplikačních dat nebo výpočtů a nepotřebují odkazy na buňky listu. Zavolejte [setDataSourceTypeForValues](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForValues) s [DataSourceType::DoubleLiterals](https://reference.aspose.com/slides/php-java/aspose.slides/datasourcetype/) před přiřazením výsledku [getValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/#getValue) každého bodu pomocí [setAsLiteralDouble](https://reference.aspose.com/slides/php-java/aspose.slides/doublechartvalue/#setAsLiteralDouble).
 
-Nastavení kolekce řídí typ zdroje všech hodnot bodů v dané sérii. Metoda [getDataSourceType](https://reference.aspose.com/slides/php-java/aspose.slides/basechartvalue/) pro každou hodnotu bodu uvádí vybraný typ; změňte jej prostřednictvím nastavení kolekce. S `Worksheet` použijte [getAsCell](https://reference.aspose.com/slides/php-java/aspose.slides/doublechartvalue/getascell/) pro přístup k odkazované buňce. S `DoubleLiterals` použijte [getAsLiteralDouble](https://reference.aspose.com/slides/php-java/aspose.slides/doublechartvalue/getasliteraldouble/) nebo `setAsLiteralDouble` pro čtení nebo zápis čísla přímo.
+Nastavení kolekce řídí typ zdroje všech hodnot bodů v dané sérii. Metoda [getDataSourceType](https://reference.aspose.com/slides/php-java/aspose.slides/basechartvalue/) každého bodu vrací vybraný typ; změňte jej pomocí nastavení kolekce. Při použití `Worksheet` použijte [getAsCell](https://reference.aspose.com/slides/php-java/aspose.slides/doublechartvalue/#getAsCell) k přístupu k odkazované buňce. Při použití `DoubleLiterals` použijte [getAsLiteralDouble](https://reference.aspose.com/slides/php-java/aspose.slides/doublechartvalue/#getAsLiteralDouble) nebo `setAsLiteralDouble` k přímému čtení nebo zápisu čísla.
 
-Následující příklad vytváří sloupcový graf s výchozími sériemi a kategoriemi, pak přiřazuje vypočtené hodnoty 10, 20, … k existujícím bodům první série. Uloží prezentaci, znovu ji otevře a vytiskne uložené hodnoty.
+Níže uvedený příklad vytvoří sloupcový graf s výchozími sériemi a kategoriemi a následně přiřadí vypočítané hodnoty 10, 20, … k existujícím bodům první série. Uloží prezentaci, znovu ji otevře a vytiskne uložené hodnoty.
 
 ```php
 use aspose\slides\ChartType;
@@ -83,15 +83,15 @@ try {
 }
 ```
 
-Typ zdroje hodnot bodu je oddělený od [ChartData::getDataSourceType](https://reference.aspose.com/slides/php-java/aspose.slides/chartdata/getdatasourcetype/), který identifikuje interní nebo externí konfiguraci sešitu grafu. Použití číselných literálů samo o sobě neodstraňuje vložený sešit. V tomto příkladu sešit zůstává k dispozici pro popisky kategorií, názvy sérií a další série. Viz [Chart Workbook](/slides/cs/php-java/chart-workbook/) pro správu sešitu.
+Typ zdroje hodnoty bodu je oddělený od [ChartData::getDataSourceType](https://reference.aspose.com/slides/php-java/aspose.slides/chartdata/#getDataSourceType), který určuje interní či externí konfiguraci sešitu grafu. Použití číselných literálů samo o sobě neodstraňuje vložený sešit. V tomto příkladu zůstává sešit dostupný pro štítky kategorií, názvy sérií a další série. Viz [Chart Workbook](/slides/cs/php-java/chart-workbook/) pro správu sešitu.
 
-Pro rozptylové a bublinové grafy použijte [setDataSourceTypeForXValues](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/setdatasourcetypeforxvalues/) a [setDataSourceTypeForYValues](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/setdatasourcetypeforyvalues/) k výběru zdrojů pro [getXValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/getxvalue/) a [getYValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/getyvalue/). Bublinové grafy také používají [setDataSourceTypeForBubbleSizes](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/setdatasourcetypeforbubblesizes/) pro [getBubbleSize](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/getbubblesize/). Nastavte každý použitý zdroj na `DoubleLiterals` před přiřazením čísel pomocí metody `setAsLiteralDouble` pro danou hodnotu.
+U rozptylových a bublinových grafů použijte [setDataSourceTypeForXValues](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForXValues) a [setDataSourceTypeForYValues](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForYValues) k výběru zdrojů pro [getXValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/#getXValue) a [getYValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/#getYValue). Bublinové grafy také používají [setDataSourceTypeForBubbleSizes](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForBubbleSizes) pro [getBubbleSize](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/#getBubbleSize). Nastavte každý relevantní zdroj na `DoubleLiterals` před přiřazením čísel pomocí metody `setAsLiteralDouble` dané hodnoty.
 
-## **Nastavit překrytí serií grafu**
+## **Nastavení překrytí sérií v grafu**
 
-[ChartSeries::getOverlap](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/getoverlap/) udává, jak moc se překrývají pruhy nebo sloupce v 2D grafu, v rozmezí -100 až 100 procent. Jedná se o jen‑čtení projekci nastavení na nadřazenou skupinu sérií. Použijte [ChartSeriesGroup::setOverlap](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/setoverlap/) k aktualizaci všech kompatibilních sérií v dané skupině. Tato možnost se vztahuje na typy grafů, které zobrazují seskupené pruhy nebo sloupce; neovlivňuje nesouvisející skupiny sérií v kombinovaném grafu.
+[ChartSeries::getOverlap](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getOverlap) udává, jak moc se překrývají pruhy nebo sloupce v 2D grafu, v rozmezí –100 % až 100 %. Jedná se o jen‑read‑only projekci nastavení na nadřazenou skupinu sérií. Použijte [ChartSeriesGroup::setOverlap](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/#setOverlap) k aktualizaci každé kompatibilní série v dané skupině. Tato volba se vztahuje na typy grafů, které zobrazují seskupené pruhy nebo sloupce; neovlivňuje nesouvisející skupiny sérií v kombinovaném grafu.
 
-Následující příklad nastavuje překrytí pro skupinu, která obsahuje první sérii:
+Níže uvedený příklad nastaví překrytí pro skupinu, která obsahuje první sérii:
 
 ```php
 $firstSlideIndex = 0;
@@ -120,11 +120,11 @@ Výsledek:
 
 ![The series overlap](series_overlap.png)
 
-## **Změnit barvu výplně série**
+## **Změna barvy výplně série**
 
-Použijte [ChartSeries::getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/getformat/) k nastavení výchozí výplně celé série. Pokud má bod již explicitní výplň, jeho nastavení [ChartDataPoint::getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/getformat/) přepíše výplň série pro tento bod.
+Použijte [ChartSeries::getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getFormat) k nastavení výchozí výplně celé série. Pokud má bod již explicitní výplň, jeho nastavení [ChartDataPoint::getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/#getFormat) přebíjí výplň série pro tento bod.
 
-Následující příklad použije plnou modrou výplň pro první sérii:
+Níže uvedený příklad použije plnou modrou výplň na první sérii:
 
 ```php
 $firstSlideIndex = 0;
@@ -153,9 +153,9 @@ Výsledek:
 
 ![The color of the series](series_color.png)
 
-## **Změnit název série**
+## **Změna názvu série**
 
-Název série je uložen v sešitu grafu a obvykle se zobrazuje v legendě. Ve výchozím sešitu vytvořeném pro sloupcový seskupený graf je buňka B1 na řádku 0, sloupci 1 a obsahuje název první série. Následující příklad pojmenovaných proměnných tuto strukturu explicitně ukazuje:
+Název série je uložen v sešitu dat grafu a obvykle se zobrazuje v legendě. Ve výchozím sešitu vytvořeném pro seskupený sloupcový graf je buňka B1 v řádku 0, sloupci 1 a obsahuje název první série. Následující příklad pojmenovaných proměnných tuto strukturu explicitně ukazuje:
 
 ```php
 $firstSlideIndex = 0;
@@ -181,7 +181,7 @@ try {
 }
 ```
 
-Můžete také aktualizovat buňku již odkazovanou metodou [ChartSeries::getName](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/getname/). Tento přístup se vyhýbá předpokladu konkrétního řádku a sloupce v existujícím grafu:
+Můžete také aktualizovat buňku, na kterou již odkazuje [ChartSeries::getName](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getName). Tento přístup zabraňuje předpokladu konkrétního řádku a sloupce v existujícím grafu:
 
 ```php
 $firstSlideIndex = 0;
@@ -210,13 +210,13 @@ Výsledek:
 
 ![The series name](series_name.png)
 
-### **Vytvořit sérii s názvem z více buněk**
+### **Vytvoření série s názvem z více buněk**
 
-Složený název série je užitečný, když je název produktu a období zprávy uloženy v oddělených buňkách sešitu. Například můžete zkombinovat `Product A` v B1 a `2026` v C1 do jednoho názvu série, přičemž oba části zůstávají propojené se svými zdrojovými buňkami.
+Složený název série je užitečný, když je název produktu a vykazovací období uloženo v samostatných buňkách sešitu. Například můžete zkombinovat `Product A` v B1 a `2026` v C1 do jediného názvu série a zároveň nechat oba části propojené na zdrojové buňky.
 
-Použijte [ChartDataWorkbook::getCellCollection](https://reference.aspose.com/slides/php-java/aspose.slides/chartdataworkbook/getcellcollection/) k načtení rozsahu názvů a poté předávejte tuto kolekci metodě [ChartSeriesCollection::add](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriescollection/add/). Argument `skipHiddenCells` určuje, zda jsou zahrnuty skryté buňky: `true` je vyloučí, `false` zahrne. Tento příklad používá `false` k zahrnutí všech buněk v rozsahu názvu.
+Použijte [ChartDataWorkbook::getCellCollection](https://reference.aspose.com/slides/php-java/aspose.slides/chartdataworkbook/#getCellCollection) k získání rozsahu názvů a tento kolekci předáte metodě [ChartSeriesCollection::add](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriescollection/#add). Argument `skipHiddenCells` určuje, zda se mají zahrnout skryté buňky: `true` je vyloučí, `false` zahrne. Tento příklad používá `false`, aby zahrnul všechny buňky v rozsahu názvu.
 
-Následující příklad vytváří prezentaci s jednou sérií a dvěma datovými body. Buňky B1:C1 poskytují pouze název série; A2:A3 poskytují popisky kategorií a B2:B3 číselné hodnoty.
+Níže uvedený příklad vytvoří prezentaci s jednou sérií a dvěma datovými body. Buňky B1:C1 obsahují jen název série; A2:A3 dodávají štítky kategorií a B2:B3 číselné hodnoty.
 
 ```php
 use aspose\slides\ChartType;
@@ -258,15 +258,48 @@ try {
 }
 ```
 
-Výsledný název série je `Product A 2026` s mezerou mezi dvěma hodnotami buněk. Legenda jej zobrazuje jako jednu položku pro oba sloupce. Obrázek níže ilustruje výsledek:
+Výsledný název série je `Product A 2026` s mezerou mezi dvěma hodnotami buněk. Legenda jej zobrazuje jako jednu položku pro oba sloupce. Obrázek níže ukazuje výsledek:
 
 ![Column chart with North and South values and the composite series name Product A 2026 in the legend](composite_series_name.png)
 
-## **Získat automatickou barvu výplně série**
+### **Získání zdrojových buněk názvů sérií**
 
-[ChartSeries::getAutomaticSeriesColor](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/getautomaticseriescolor/) vrací barvu vypočtenou z indexu série a stylu grafu. Jedná se o barvu použité, když výplň série není explicitně definována. Volání metody jen čte vypočtenou barvu; nenastavuje novou výplň.
+Chcete‑li zjistit, odkud název série pochází, přečtěte [ChartSeries::getName](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getName) a zkontrolujte jeho [getDataSourceType](https://reference.aspose.com/slides/php-java/aspose.slides/basechartvalue/#getDataSourceType). Pro `Worksheet` metoda [getCellsAddressInWorkbook](https://reference.aspose.com/slides/php-java/aspose.slides/stringchartvalue/#getCellsAddressInWorkbook) vrací adresu buněk, které název dodávají. Tato adresa nezahrnuje číselné hodnoty série a nevyjadřuje celý datový rozsah grafu.
 
-Následující příklad vypíše automatickou barvu každé výchozí série:
+U jiných typů zdrojů metoda vrací prázdný řetězec. Série může mít i nadále název, například jako řetězcový literál, i když není k dispozici adresa v listu.
+
+Níže uvedený příklad předpokládá, že první objekt na první snímku `sample.pptx` je graf. Některé názvy sérií pocházejí z buněk listu a jeden je řetězcový literál. Příklad vytiskne každý název, jeho typ zdroje a adresu listu, pokud je dostupná.
+
+```php
+use aspose\slides\DataSourceType;
+use aspose\slides\Presentation;
+
+$presentation = new Presentation("sample.pptx");
+try {
+    $chart = $presentation->getSlides()->get_Item(0)->getShapes()->get_Item(0);
+
+    $seriesCollection = $chart->getChartData()->getSeries();
+    $seriesCount = java_values($seriesCollection->size());
+    for ($i = 0; $i < $seriesCount; $i++) {
+        $name = $seriesCollection->get_Item($i)->getName();
+        $address = java_values($name->getCellsAddressInWorkbook());
+        $sourceType = java_values($name->getDataSourceType());
+        $source = $sourceType == DataSourceType::Worksheet ? "Worksheet" : "StringLiterals";
+
+        echo "Series name: ", $name, PHP_EOL;
+        echo "Data source: ", $source, PHP_EOL;
+        echo ($address === null || $address === "" ? "No worksheet address is available for this source type." : "Worksheet address: " . $address), PHP_EOL;
+    }
+} finally {
+    $presentation->dispose();
+}
+```
+
+## **Získání automatické barvy výplně série**
+
+[ChartSeries::getAutomaticSeriesColor](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getAutomaticSeriesColor) vrací barvu vypočtenou z indexu série a stylu grafu. Jedná se o barvu použité, když výplň série není explicitně definována. Volání metody pouze čte vypočtenou barvu; nepřiřazuje novou výplň.
+
+Níže uvedený příklad vytiskne automatickou barvu každé výchozí série:
 
 ```php
 $firstSlideIndex = 0;
@@ -293,7 +326,7 @@ try {
 }
 ```
 
-Ukázkový výstup pro výchozí styl grafu:
+Výstup příkladu pro výchozí styl grafu:
 
 ```text
 Series 0: java.awt.Color[r=79,g=129,b=189]
@@ -303,11 +336,11 @@ Series 2: java.awt.Color[r=155,g=187,b=89]
 
 Přesné barvy závisí na stylu a motivu grafu.
 
-## **Nastavit invertovanou barvu výplně pro sérii grafu**
+## **Nastavení obrácené barvy výplně pro sérii grafu**
 
-U pruhových, sloupcových a bublinových sérií může [ChartSeries::setInvertIfNegative](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/setinvertifnegative/) zobrazit záporné hodnoty jinou výplní. Nastavte běžnou výplň série na plnou, povolte inverzi a přiřaďte barvu záporné hodnoty pomocí [ChartSeries::getInvertedSolidFillColor](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/getinvertedsolidfillcolor/). Záporná čísla zůstávají v sešitu nezměněna; mění se pouze jejich barva zobrazení.
+U pruhových, sloupcových a bublinových sérií může [ChartSeries::setInvertIfNegative](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#setInvertIfNegative) zobrazit záporné hodnoty jinou výplní. Nastavte běžnou výplň série na plnou, povolte inverzi a přiřaďte barvu záporných hodnot pomocí [ChartSeries::getInvertedSolidFillColor](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getInvertedSolidFillColor). Záporná čísla v sešitu zůstávají nezměněna; mění se jen jejich zobrazení.
 
-Následující příklad nahrazuje výchozí data grafu jednou sérií. Řádek 0 listu obsahuje název série, sloupec 0 obsahuje názvy kategorií a sloupec 1 hodnoty:
+Níže uvedený příklad nahradí výchozí data grafu jednou sérií. Řádek 0 listu obsahuje název série, sloupec 0 obsahuje názvy kategorií a sloupec 1 obsahuje hodnoty:
 
 ```php
 $firstSlideIndex = 0;
@@ -367,7 +400,7 @@ Výsledek:
 
 ![The inverted solid fill color](inverted_solid_fill_color.png)
 
-Můžete povolit inverzi pro jeden bod pomocí [ChartDataPoint::setInvertIfNegative](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/setinvertifnegative/). V následujícím příkladu je inverze vypnuta pro sérii a zapnuta jen pro vybraný bod. Bod je také přiřazen zápornou hodnotou, aby byl efekt viditelný:
+Můžete povolit inverzi jen pro jeden bod pomocí [ChartDataPoint::setInvertIfNegative](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/#setInvertIfNegative). V následujícím příkladu je inverze vypnuta pro sérii a zapnuta jen pro vybraný bod. Bod také získá zápornou hodnotu, aby byl efekt viditelný:
 
 ```php
 $firstSlideIndex = 0;
@@ -401,11 +434,11 @@ try {
 }
 ```
 
-## **Vymazat konkrétní hodnotu datového bodu**
+## **Vymazání konkrétní hodnoty datového bodu**
 
-Chcete‑li učinit jeden bod prázdným bez odstranění ostatních bodů, nastavte jeho odkazovanou buňku sešitu na `null`. U sloupcového grafu je vykreslená hodnota dostupná přes [ChartDataPoint::getValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/getvalue/). Datový bod zůstává na stejném místě kategorie, ale graf jej podle nastavení prázdných hodnot považuje za prázdný.
+Chcete‑li jeden bod vyprázdnit, aniž byste odstranili ostatní body, nastavte jeho podkladovou buňku sešitu na `null`. U sloupcového grafu je vykreslená hodnota dostupná přes [ChartDataPoint::getValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/#getValue). Datový bod zůstává na stejné pozici kategorie, ale graf jej považuje za prázdný podle nastavení zobrazení prázdných hodnot.
 
-Následující příklad vymaže pouze druhý bod v první sérii:
+Níže uvedený příklad vymaže jen druhý bod v první sérii:
 
 ```php
 $firstSlideIndex = 0;
@@ -430,17 +463,17 @@ try {
 }
 ```
 
-Rozptylové grafy používají samostatné buňky X a Y, bublinové grafy také buňku velikosti. Vymažte jen buňku, která představuje hodnotu, kterou chcete odstranit. Nepoužívejte [ChartDataPointCollection::clear](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/clear/) pokud chcete zachovat ostatní body, protože tato metoda odstraní všechny datové body ze série.
+Rozptylové grafy používají samostatné buňky X a Y a bublinové grafy také buňku velikosti. Vymažte jen buňku, která představuje hodnotu, jež chcete odstranit. Nepoužívejte [ChartDataPointCollection::clear](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/#clear), pokud chcete zachovat ostatní body, protože tato metoda odstraní všechny datové body ze série.
 
-## **Ovládání zobrazení prázdných buněk**
+## **Řízení zobrazení prázdných buněk**
 
-Skryté buňky obsahující hodnoty jsou odlišné od prázdných buněk. Pro zahrnutí nebo vyloučení dat ze skrytých řádků a sloupců listu viz [Include Data from Hidden Rows and Columns](/slides/cs/php-java/chart-workbook/#include-data-from-hidden-rows-and-columns).
+Skryté buňky, které obsahují hodnoty, jsou odlišným případem než prázdné buňky. Pro zahrnutí nebo vyloučení dat ze skrytých řádků a sloupců listu viz [Include Data from Hidden Rows and Columns](/slides/cs/php-java/chart-workbook/#include-data-from-hidden-rows-and-columns).
 
-Prázdná buňka sešitu představuje chybějící data; buňka obsahující `0` představuje známou číselnou hodnotu. Zavolejte [ChartDataCell::setValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatacell/setvalue/) s `null`, aby buňka byla prázdná. Číselná nula zůstává nulou bez ohledu na nastavení prázdných buněk.
+Prázdná buňka sešitu představuje chybějící data; buňka obsahující `0` představuje známou číselnou hodnotu. Zavolejte [ChartDataCell::setValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatacell/#setValue) s `null`, aby buňka byla prázdná. Číselná nula zůstává nulou bez ohledu na nastavení prázdných buněk.
 
-Použijte [Chart::setDisplayBlanksAs](https://reference.aspose.com/slides/php-java/aspose.slides/chart/setdisplayblanksas/) k výběru, jak graf zobrazuje prázdné buňky. Toto nastavení se vztahuje na celý graf. Mění způsob vykreslení mezer, aniž by prázdná buňka byla vyplněna nulou nebo interpolovanou hodnotou.
+Použijte [Chart::setDisplayBlanksAs](https://reference.aspose.com/slides/php-java/aspose.slides/chart/#setDisplayBlanksAs) k výběru, jak graf zobrazuje prázdné buňky. Toto nastavení platí pro celý graf. Mění způsob, jakým jsou prázdná místa vykreslována, aniž by se prázdná buňka v sešitu vyplňovala nulou nebo interpolovanou hodnotou.
 
-Následující samostatný příklad vytváří čárový graf s jednou sérií, vymaže hodnotu pro den 3 a uloží graf ve všech třech režimech. Vstupní soubor není potřeba. [ChartDataWorkbook](https://reference.aspose.com/slides/php-java/aspose.slides/chartdataworkbook/) používá list 0, sloupec 0 pro popisky kategorií a sloupec 1 pro hodnoty; řádek 0 obsahuje název série. Konečná data jsou `10, 20, empty, 30, 40`.
+Níže uvedený samostatný příklad vytvoří čárový graf s jednou sérií, vyprázdní hodnotu pro den 3 a uloží stejný graf ve třech režimech. Vstupní soubor není potřeba. [ChartDataWorkbook](https://reference.aspose.com/slides/php-java/aspose.slides/chartdataworkbook/) používá list 0, sloupec 0 pro štítky kategorií a sloupec 1 pro hodnoty; řádek 0 obsahuje název série. Konečná data jsou `10, 20, empty, 30, 40`.
 
 ```php
 use aspose\slides\ChartType;
@@ -484,19 +517,19 @@ try {
 }
 ```
 
-Každý výstupní soubor ukládá režim nastavený před uložením: `empty_cells_Gap.pptx`, `empty_cells_Zero.pptx` a `empty_cells_Span.pptx`. Pokud chcete uložit jen jednu verzi, nastavte požadovaný režim a prezentaci uložte jednou místo iterace přes režimy.
+Každý výstupní soubor ukládá režim přiřazený před uložením: `empty_cells_Gap.pptx`, `empty_cells_Zero.pptx` a `empty_cells_Span.pptx`. Pokud chcete uložit jen jednu verzi, nastavte požadovaný režim a prezentaci uložte jednou místo opakovaného iterování režimů.
 
-Porovnání níže ukazuje stejná data ve všech třech souborech. Den 3 je v sešitu v každém případě prázdný:
+Srovnání níže ukazuje stejná data ve všech třech souborech. Den 3 je v sešitu v každém případě prázdný:
 
 ![Line charts with identical data: Gap breaks the line at Day 3, Zero drops the line to zero, and Span connects Day 2 to Day 4.](display_blanks_as.png)
 
-Viditelný efekt závisí na typu grafu. Čárový graf usnadňuje porovnání všech tří režimů. Pruhové a sloupcové grafy nemají čáru, která by spojovala chybějící kategorii, takže `Span` nemůže vytvořit spojovací segment zobrazený výše; chybějící sloupec a sloupec nulové výšky mohou také vypadat podobně. Podobně rozptylový graf pouze s markery nemá spojovací čáru. Neočekávejte tři odlišné výsledky u každého typu grafu; zkontrolujte výstup pro typ, který používáte.
+Viditelný efekt závisí na typu grafu. Čárový graf usnadňuje porovnání všech tří režimů. U sloupcových a pruhových grafů není žádná čára, která by spojila chybějící kategorii, takže `Span` nemůže vytvořit spojující úsek zobrazený výše; chybějící sloupec a sloupec s nulovou výškou mohou také vypadat podobně. Podobně u rozptylového grafu s jen značkami není žádná spojující čára. Neočekávejte tři odlišné výsledky u každého typu grafu; ověřte výstup pro typ, který používáte.
 
-## **Nastavit šířku mezery mezi sériemi**
+## **Nastavení šířky mezery mezi sériemi**
 
-Šířka mezery je prostor mezi sousedními shluky pruhů nebo sloupců, vyjádřený v procentech šířky pruhu nebo sloupce. Stejně jako překrytí patří k nadřazené skupině sérií, nikoli ke konkrétní sérii. Zavolejte [ChartSeriesGroup::setGapWidth](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/setgapwidth/) jednou pro skupinu. Větší hodnota vytvoří více prostoru mezi shluky; menší hodnota je učiní hustšími.
+Šířka mezery je prostor mezi sousedními klastery pruhů nebo sloupců, vyjádřený v procentech šířky pruhu nebo sloupce. Stejně jako překrytí patří k nadřazené skupině sérií, nikoli k jedné sérii. Zavolejte [ChartSeriesGroup::setGapWidth](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/#setGapWidth) jednou pro skupinu. Větší hodnota vytváří více prostoru mezi klastery; menší hodnota je dělá hustšími.
 
-Následující příklad změní šířku mezery a uloží pouze finální prezentaci:
+Níže uvedený příklad změní šířku mezery a uloží jen konečnou prezentaci:
 
 ```php
 $firstSlideIndex = 0;
@@ -524,13 +557,13 @@ Výsledek:
 
 ![The gap width](gap_width.png)
 
-## **Zobrazit nebo skrýt čáry sérií**
+## **Zobrazení nebo skrytí čar sérií**
 
-Čáry sérií vizuálně spojují související části grafu. Použijte [ChartSeriesGroup::setSeriesLines](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/setserieslines/) k jejich zobrazení nebo skrytí v podporovaných vrstvených pruhových a OfPie grafech. Ve dvourozměrných vrstvených pruhových a sloupcových grafech spojují odpovídající hranice vrstev napříč kategoriemi. V grafech Pie of Pie a Bar of Pie spojují hlavní výkres se sekundárním výkresem. Toto nastavení není obecný konektor pro jiné typy grafů.
+Čáry sérií vizuálně spojují související části grafu. Použijte [ChartSeriesGroup::setSeriesLines](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/#setSeriesLines) k jejich zobrazení nebo skrytí v podporovaných seskupených pruhových a OfPie grafech. Ve dvourozměrných seskupených pruhových a sloupcových grafech spojují odpovídající hranice stacku napříč kategoriemi. V grafech Pie of Pie a Bar of Pie spojují hlavní graf se sekundárním grafem. Toto nastavení není obecným spojovačem pro jiné typy grafů.
 
-Přístup ke skupině získáte přes [ChartSeries::getParentSeriesGroup](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/getparentseriesgroup/). Nastavení se vztahuje na všechny série v této skupině. [ChartSeries::hasSeriesLines](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/hasserieslines/) je jen‑čtení a odráží nastavení nadřazené skupiny; pro aktualizaci použijte nastavení skupiny.
+Přístup ke skupině získáte přes [ChartSeries::getParentSeriesGroup](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getParentSeriesGroup). Nastavení se vztahuje na každou sérii ve skupině. [ChartSeries::hasSeriesLines](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#hasSeriesLines) je jen‑read‑only a odráží nastavení nadřazené skupiny; použijte setter skupiny k jeho aktualizaci.
 
-Následující příklad vytváří jeden graf [ChartType::PieOfPie](https://reference.aspose.com/slides/php-java/aspose.slides/charttype/) s výchozími daty. Uloží stejný graf se zapnutými čárami sérií a poté se zakázanými čárami, čímž vytvoří dvě prezentace pro porovnání.
+Níže uvedený příklad vytvoří jeden graf [ChartType::PieOfPie](https://reference.aspose.com/slides/php-java/aspose.slides/charttype/) s výchozími daty. Uloží stejný graf se zapnutými čarami sérií a pak s vypnutými, čímž vytvoří dvě prezentace pro porovnání.
 
 ```php
 use aspose\slides\ChartType;
@@ -558,48 +591,48 @@ try {
 | Čáry sérií zapnuté | Čáry sérií vypnuté |
 | --- | --- |
 | ![Pie of Pie chart with series lines enabled](series_lines_enabled.png) | ![Pie of Pie chart with series lines disabled](series_lines_disabled.png) |
-| Dvě čáry spojují hlavní koláč s podřízeným koláčem. | Oba koláče zůstávají viditelné, ale spojovací čáry jsou skryté. |
+| Dvě čáry spojují hlavní výseč s sekundární výsečí. | Obě výseče zůstávají viditelné, ale spojovací čáry jsou skryté. |
 
-Čáry sérií se liší od čar vodítek popisků dat, které spojují popisky s jejich datovými body; od čar mřížky, které označují intervaly podél os grafu; a od čar v čárovém grafu, které představují datové hodnoty. Toto nastavení neovlivňuje tyto prvky.
+Čáry sérií se liší od čar vodítek popisků dat, které spojují popisky s jejich datovými body; od mřížkových čar, které značí intervaly podél os grafu; a od čar v čárovém grafu, které představují datové hodnoty. Toto nastavení neovlivňuje tyto prvky.
 
 ## **Často kladené otázky**
 
 **Které typy grafů podporují datové série?**
 
-Všechny typy grafů reprezentované výčtem [ChartType](https://reference.aspose.com/slides/php-java/aspose.slides/charttype/) používají data grafu, ale jejich série nemají vždy stejnou strukturu hodnot nebo nastavení. Například sloupcové grafy používají kategorie a hodnoty, rozptylové grafy X a Y hodnoty a bublinové grafy přidávají velikosti bublin. Použijte metodu pro vytvoření datových bodů, která odpovídá typu série. Možnosti jako překrytí a šířka mezery platí jen pro kompatibilní skupiny pruhů nebo sloupců.
+Všechny typy grafů reprezentované výčtem [ChartType](https://reference.aspose.com/slides/php-java/aspose.slides/charttype/) používají data grafu, ale jejich série nemají stejnou strukturu hodnot ani nastavení. Například kategoriové grafy používají kategorie a hodnoty, rozptylové grafy používají X a Y hodnoty a bublinové grafy přidávají velikosti bublin. Použijte metodu tvorby datových bodů, která odpovídá typu série. Možnosti jako překrytí a šířka mezery platí jen pro kompatibilní skupiny pruhových nebo sloupcových grafů.
 
 **Co je skupina sérií grafu?**
 
-[ChartSeriesGroup](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/) obsahuje kompatibilní série, které sdílejí nastavení na úrovni skupiny. Kombinovaný graf může obsahovat více skupin, takže změna skupiny dosažená přes jednu sérii nemusí nutně změnit všechny série v grafu.
+[ChartSeriesGroup](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/) obsahuje kompatibilní série, které sdílejí nastavení úrovně skupiny. Kombinovaný graf může obsahovat více než jednu skupinu, takže změna skupiny dosažené přes jednu sérii nemusí nutně změnit všechny série v grafu.
 
 **Obsahuje nově vytvořený graf výchozí data?**
 
-Ano. Ve výchozím nastavení metoda [ShapeCollection::addChart](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/addchart/) vytváří ukázkové série, kategorie a hodnoty. Tyto buňky můžete upravit nebo před přidáním zcela vlastního datového souboru vymazat kolekce sérií i kategorií. Přetížená metoda může také vytvořit graf bez výchozích dat.
+Ano. Ve výchozím nastavení metoda [ShapeCollection::addChart](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addChart) vytváří ukázkové série, kategorie a hodnoty. Tyto buňky můžete upravit nebo vymazat kolekce sérií a kategorií před přidáním zcela vlastního datového souboru. Přetížená verze může také vytvořit graf bez výchozích dat.
 
 **Jak jsou objekty grafu propojeny s buňkami sešitu?**
 
-Názvy sérií, popisky kategorií a hodnoty datových bodů odkazují na buňky v [ChartDataWorkbook](https://reference.aspose.com/slides/php-java/aspose.slides/chartdataworkbook/). Změna odkazované buňky aktualizuje odpovídající prvek grafu. Když vytváříte vlastní data, udržujte řádky kategorií a řádky hodnot sérií zarovnané tak, aby každý bod byl vykreslen pod zamýšlenou kategorií.
+Názvy sérií, štítky kategorií a hodnoty datových bodů odkazují na buňky v [ChartDataWorkbook](https://reference.aspose.com/slides/php-java/aspose.slides/chartdataworkbook/). Změna odkazované buňky aktualizuje příslušný prvek grafu. Při vytváření vlastních dat udržujte řádky kategorií a řádky hodnot sérií zarovnané tak, aby každý bod byl vykreslen pod zamýšlenou kategorií.
 
 **Jak vymazat jeden bod místo celé série?**
 
-Nastavte příslušnou buňku hodnoty na `null`, aby bod zachoval svou pozici v kategorii jako prázdný bod. Používejte [ChartDataPointCollection::clear](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/clear/) pouze když chcete odstranit všechny body ze série, protože tato metoda odstraní každý datový bod ze sbírky.
+Nastavte příslušnou buňku hodnoty na `null`, aby bod zachoval svou pozici kategorie jako prázdný bod. Používejte [ChartDataPointCollection::clear](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/#clear) jen když chcete odstranit všechny body ze série. Pokud také odstraňujete kategorie, aktualizujte všechny série, aby jejich hodnoty zůstaly zarovnané ke kolekci kategorií.
 
-**Jak jsou zobrazovány prázdné body?**
+**Jak jsou prázdné body zobrazovány?**
 
-Výsledek závisí na typu grafu a nastavení konfigurovaném metodou [Chart::setDisplayBlanksAs](https://reference.aspose.com/slides/php-java/aspose.slides/chart/setdisplayblanksas/). Podporované grafy mohou zobrazovat prázdná místa jako mezery, nulové hodnoty nebo propojením sousedních bodů. Zvolte nastavení, které odpovídá významu chybějících dat ve vaší prezentaci. Viz kapitola [Control the Display of Empty Cells](#control-the-display-of-empty-cells) pro kompletní příklad a vizuální srovnání.
+Výsledek závisí na typu grafu a hodnotě nakonfigurované pomocí [Chart::setDisplayBlanksAs](https://reference.aspose.com/slides/php-java/aspose.slides/chart/#setDisplayBlanksAs). Podporované grafy mohou zobrazovat prázdná místa jako mezery, jako nulové hodnoty nebo spojením sousedních bodů. Vyberte nastavení, které odpovídá významu chybějících dat ve vaší prezentaci. Viz [Control the Display of Empty Cells](#control-the-display-of-empty-cells) pro kompletní příklad a vizuální porovnání.
 
 **Jak jsou formátovány záporné hodnoty?**
 
-U podporovaných pruhových, sloupcových a bublinových sérií zavolejte [ChartSeries::setInvertIfNegative](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/setinvertifnegative/) a nastavte barvu vrácenou metodou [ChartSeries::getInvertedSolidFillColor](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/getinvertedsolidfillcolor/). Chování můžete přepsat pro jednotlivý bod pomocí [ChartDataPoint::setInvertIfNegative](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/setinvertifnegative/). Tyto metody ovlivňují formátování, ne uložené číselné hodnoty.
+Pro podporované pruhové, sloupcové a bublinové série zavolejte [ChartSeries::setInvertIfNegative](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#setInvertIfNegative) a nastavte barvu vrácenou metodou [ChartSeries::getInvertedSolidFillColor](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getInvertedSolidFillColor). Jednotlivý bod můžete přepsat metodou [ChartDataPoint::setInvertIfNegative](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/#setInvertIfNegative). Tyto metody ovlivňují formátování, nikoli uložené číselné hodnoty.
 
-**Které formátování má přednost, když jsou formátovány jak série, tak bod?**
+**Které formátování má přednost, když je formátována jak série, tak bod?**
 
-Explicitní formátování datového bodu má přednost pro tento bod. Ostatní body pokračují v používání explicitního formátu série nebo, pokud není definován, automatického stylu a motivu grafu. Skupinová nastavení jako překrytí a šířka mezery řídí rozvržení a nejsou přepisována na úrovni bodu.
+Explicitní formátování datového bodu má přednost pro tento bod. Ostatní body i nadále používají explicitní formát série nebo, pokud není definován, automatický styl a motiv grafu. Skupinová nastavení jako překrytí a šířka mezery řídí rozvržení a nejsou přepisovány na úrovni bodu.
 
 **Existuje limit počtu sérií, které může graf obsahovat?**
 
-Aspose.Slides nevybírá samostatný pevný limit počtu sérií. V praxi omezují souborová omezení prezentace, dostupná paměť, čas renderování a čitelnost grafu.
+Aspose.Slides neukládá samostatný pevný limit počtu sérií. V praxi určují omezení souboru prezentace, dostupná paměť, čas renderování a čitelnost grafu praktické limity.
 
-**Co změnit, když jsou sloupce příliš blízko u sebe nebo příliš daleko?**
+**Co změnit, když jsou sloupce příliš blízko u sebe nebo naopak příliš daleko?**
 
-Zavolejte [ChartSeriesGroup::setGapWidth](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/setgapwidth/) na příslušné nadřazené skupině sérií. Zvýšením hodnoty rozšíříte prostor mezi shluky, snížením jej přiblížíte.
+Zavolejte [ChartSeriesGroup::setGapWidth](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/#setGapWidth) na příslušné nadřazené skupině sérií. Zvýšte hodnotu pro rozšíření prostoru mezi klastery nebo ji snižte, aby se klastery přiblížily.

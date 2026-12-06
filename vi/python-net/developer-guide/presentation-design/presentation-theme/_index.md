@@ -1,45 +1,45 @@
 ---
-title: Quản lý Chủ đề Bản trình chiếu PowerPoint trong Python
-linktitle: Chủ đề Bản trình chiếu
+title: Quản lý Theme Bản Trình Chiếu PowerPoint trong Python
+linktitle: Theme Trình chiếu
 type: docs
 weight: 10
 url: /vi/python-net/presentation-theme/
 keywords:
-- Chủ đề PowerPoint
-- Chủ đề trình chiếu
-- Chủ đề slide
-- Đặt chủ đề
-- Thay đổi chủ đề
-- Quản lý chủ đề
-- Chủ đề bên ngoài
+- theme PowerPoint
+- theme bản trình chiếu
+- theme slide
+- đặt theme
+- thay đổi theme
+- quản lý theme
+- theme bên ngoài
 - THMX
-- Màu chủ đề
-- Bảng màu bổ sung
-- Phông chữ chủ đề
-- Kiểu chủ đề
-- Hiệu ứng chủ đề
+- màu theme
+- bảng màu bổ sung
+- font theme
+- style theme
+- hiệu ứng theme
 - PowerPoint
 - OpenDocument
-- Trình chiếu
+- bản trình chiếu
 - Python
 - Aspose.Slides
-description: "Quản lý các chủ đề trình chiếu trong Aspose.Slides cho Python qua .NET để tạo, tùy chỉnh và chuyển đổi các tệp PowerPoint với thương hiệu nhất quán."
+description: "Quản lý các theme bản trình chiếu trong Aspose.Slides cho Python qua .NET để tạo, tùy chỉnh và chuyển đổi các tệp PowerPoint với thương hiệu nhất quán."
 ---
 ## **Giới thiệu**
 
-Một chủ đề bản trình chiếu định nghĩa một tập hợp phối hợp các màu, phông chữ, kiểu nền, tô màu, đường nét và hiệu ứng. Các đối tượng nhận thức chủ đề tham chiếu tới các định nghĩa chung này thay vì lưu trữ mỗi thuộc tính trực quan dưới dạng giá trị cố định, vì vậy việc thay đổi chủ đề có thể cập nhật nhiều đối tượng cùng lúc.
+Một theme bản trình chiếu định nghĩa một tập hợp phối hợp các màu, phông chữ, kiểu nền, màu nền, đường nét và hiệu ứng. Các đối tượng nhận thức theme tham chiếu tới các định nghĩa chung này thay vì lưu trữ mỗi thuộc tính trực quan dưới dạng giá trị cố định, vì vậy việc thay đổi theme có thể cập nhật nhiều đối tượng cùng một lúc.
 
-Trong Aspose.Slides, chủ đề cấp bản trình chiếu có sẵn thông qua thuộc tính [Presentation.master_theme](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/master_theme/). Một bản trình chiếu cũng có thể chứa các ghi đè chủ đề ở các cấp thấp hơn. Một master có thể ghi đè chủ đề bản trình chiếu thông qua [MasterThemeManager.override_theme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/masterthememanager/override_theme/), một bố cục có thể ghi đè chủ đề kế thừa của nó thông qua [BaseOverrideThemeManager.override_theme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/override_theme/), và một slide riêng lẻ cũng có thể làm tương tự. Trong thực tế, chủ đề thực tế cho một slide được xác định qua chuỗi kế thừa này: chủ đề bản trình chiếu, ghi đè master, ghi đè bố cục và ghi đè slide.
+Trong Aspose.Slides, theme ở cấp độ bản trình chiếu có sẵn thông qua thuộc tính [Presentation.master_theme](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/master_theme/). Một bản trình chiếu cũng có thể chứa các ghi đè theme ở các cấp thấp hơn. Một master có thể ghi đè theme bản trình chiếu thông qua [MasterThemeManager.override_theme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/masterthememanager/override_theme/), một layout có thể ghi đè theme kế thừa của nó thông qua [BaseOverrideThemeManager.override_theme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/override_theme/), và một slide riêng lẻ cũng có thể làm điều tương tự. Trong thực tế, theme thực tế cho một slide được xác định qua chuỗi kế thừa này: theme bản trình chiếu, ghi đè master, ghi đè layout và ghi đè slide.
 
-![Thành phần chủ đề: màu, phông chữ, kiểu nền và hiệu ứng](theme-constituents.png)
+![Theme components: colors, fonts, background styles, and effects](theme-constituents.png)
 
-Các phần dưới đây trình bày các quy trình làm việc với chủ đề phổ biến nhất: kiểm tra một chủ đề, thay đổi màu và phông chữ, sao chép hoặc áp dụng một chủ đề, cập nhật kiểu nền và hiệu ứng, và đọc các giá trị thực tế sau khi kế thừa và ghi đè đã được giải quyết.
+Các phần dưới đây trình bày các luồng công việc theme phổ biến nhất: kiểm tra một theme, thay đổi màu và phông chữ, sao chép hoặc áp dụng một theme, cập nhật các kiểu nền và hiệu ứng, và đọc các giá trị thực tế sau khi kế thừa và ghi đè đã được giải quyết.
 
-## **Kiểm tra một Chủ đề**
+## **Kiểm tra một Theme**
 
-Đối tượng [MasterTheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/) cung cấp các thuộc tính [color_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/color_scheme/), [font_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/font_scheme/), và [format_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/format_scheme/). Kiểm tra các bộ sưu tập này trước khi thay đổi chúng đặc biệt hữu ích khi một bản trình chiếu đến từ nguồn bên ngoài vì số lượng và nội dung của các mục kiểu có thể thay đổi.
+Đối tượng [MasterTheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/) cung cấp các thuộc tính [color_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/color_scheme/), [font_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/font_scheme/), và [format_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/format_scheme/). Kiểm tra các bộ sưu tập này trước khi thay đổi chúng đặc biệt hữu ích khi một bản trình chiếu đến từ nguồn bên ngoài vì số lượng và nội dung của các mục kiểu có thể khác nhau.
 
-Ví dụ sau đọc các thuộc tính chủ đề chính và báo cáo số lượng kiểu nền, tô, đường và hiệu ứng được lưu trong chủ đề:
+Ví dụ sau đọc các thuộc tính theme chính và báo cáo có bao nhiêu kiểu nền, màu nền, đường và hiệu ứng được lưu trong theme:
 
 ```python
 import aspose.slides as slides
@@ -57,13 +57,58 @@ with slides.Presentation("input.pptx") as presentation:
     print(f"Effect styles: {len(theme.format_scheme.effect_styles)}")
 ```
 
-Nếu một tệp sử dụng nhiều master, không nên giả định rằng mọi slide đều có cùng một chủ đề thực tế. Kiểm tra master liên kết với slide, và sử dụng quy trình làm việc chủ đề‑hiệu quả được trình bày sau trong bài viết khi có thể có ghi đè bố cục hoặc slide.
+Nếu một tệp sử dụng nhiều master, đừng giả định rằng mọi slide đều có cùng theme thực tế. Kiểm tra master liên quan đến slide, và sử dụng luồng công việc theme‑hiệu quả được trình bày sau trong bài viết khi có khả năng tồn tại ghi đè layout hoặc slide.
 
-## **Thay đổi Màu Chủ đề**
+### **Lấy Kiểu Đổ và Đường cho Một Màu Cụ Thể**
 
-Các tô, đường và văn bản nhận thức chủ đề có thể tham chiếu tới một màu logic từ enumeration [SchemeColor](https://reference.aspose.com/slides/python-net/aspose.slides/schemecolor/). Khi bạn thay đổi mục tương ứng trong [ColorScheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/colorscheme/) của chủ đề, mọi đối tượng vẫn tham chiếu tới màu chủ đề đó sẽ được giải quyết dựa trên giá trị mới. Các đối tượng sử dụng màu RGB trực tiếp sẽ không bị thay đổi bởi việc cập nhật màu chủ đề.
+Để so sánh các kiểu theme mà không áp dụng chúng vào hình dạng, gọi [create_theme_effective](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/create_theme_effective/) trên theme manager của slide. Sử dụng [format_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/ithemeeffectivedata/format_scheme/) của theme đã tạo để gọi [get_fill_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/iformatschemeeffectivedata/get_fill_styles/) và [get_line_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/iformatschemeeffectivedata/get_line_styles/).
 
-Ví dụ toàn diện sau tạo một hình dạng sử dụng `ACCENT4`, thay đổi màu `accent4` của chủ đề thành màu đỏ, lưu bản trình chiếu, mở lại và in màu tô hiệu quả:
+Cả hai phương thức đều sử dụng `style_color` để giải quyết các màu phụ thuộc vào giá trị được cung cấp. Theme có thể áp dụng các biến đổi để tạo ra các sắc thái nhẹ hơn hoặc tối hơn. Các màu cố định có thể giữ nguyên.
+
+Ví dụ sau so sánh các kiểu đổ và đường của theme mặc định trong một bản trình chiếu mới bằng màu đỏ và xanh lam.
+
+```python
+import aspose.slides as slides
+
+with slides.Presentation() as presentation:
+    slide = presentation.slides[0]
+
+    theme = slide.theme_manager.create_theme_effective()
+    scheme = theme.format_scheme
+
+    color_type = type(presentation.master_theme.color_scheme.accent1.color)
+    for style_color in (color_type.red, color_type.blue):
+        print(f"Style color: {style_color.name}")
+
+        for fill in scheme.get_fill_styles(style_color):
+            print(f"Fill type: {fill.fill_type}")
+
+            if fill.fill_type == slides.FillType.SOLID:
+                print(f"  Color: {fill.solid_fill_color}")
+            elif fill.fill_type == slides.FillType.GRADIENT:
+                for stop in fill.gradient_format.gradient_stops:
+                    print(f"  Gradient stop color: {stop.color}")
+
+        for line in scheme.get_line_styles(style_color):
+            fill = line.fill_format
+            print(f"Line width: {line.width} pt, fill type: {fill.fill_type}")
+
+            if fill.fill_type == slides.FillType.SOLID:
+                print(f"  Color: {fill.solid_fill_color}")
+            elif fill.fill_type == slides.FillType.GRADIENT:
+                for stop in fill.gradient_format.gradient_stops:
+                    print(f"  Gradient stop color: {stop.color}")
+```
+
+Trong theme mặc định, chuyển từ đỏ sang xanh lam thay đổi các màu đổ đặc, màu dừng gradient và màu đường. Độ dày đường vẫn giữ nguyên ở 0,75, 2 và 3 điểm. Các theme khác có thể cho ra kết quả khác.
+
+Các phương thức này kiểm tra các kiểu theme hiệu quả mà không thay đổi theme hoặc gán kiểu cho hình dạng. Định dạng cục bộ có thể ghi đè các kiểu đó. Để kiểm tra vẻ ngoài cuối cùng của một hình dạng, xem [Shape Effective Properties](/slides/vi/python-net/shape-effective-properties/).
+
+## **Thay Đổi Màu Theme**
+
+Các màu đổ, đường và văn bản nhận thức theme có thể tham chiếu tới một màu logic trong liệt kê [SchemeColor](https://reference.aspose.com/slides/python-net/aspose.slides/schemecolor/). Khi bạn thay đổi mục tương ứng trong [ColorScheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/colorscheme/) của theme, tất cả các đối tượng vẫn tham chiếu tới màu theme đó sẽ được giải quyết dựa trên giá trị mới. Các đối tượng sử dụng màu RGB trực tiếp sẽ không bị thay đổi bởi cập nhật màu theme.
+
+Ví dụ toàn diện sau tạo một hình dạng sử dụng `ACCENT4`, thay đổi màu `accent4` của theme thành màu đỏ, lưu bản trình chiếu, mở lại và in ra màu đổ thực tế:
 
 ```python
 import aspose.pydrawing as draw
@@ -87,19 +132,19 @@ with slides.Presentation("theme-color.pptx") as saved_presentation:
     print(f"Effective fill color: {effective_fill.solid_fill_color}")
 ```
 
-Vì hình chữ nhật vẫn liên kết với `ACCENT4`, màu hiển thị của nó sẽ trở thành màu đỏ sau khi chủ đề được thay đổi. Nếu bạn thay thế màu lược đồ bằng màu trực tiếp trên hình dạng, các thay đổi sau này đối với `accent4` sẽ không còn ảnh hưởng tới tô màu đó.
+Vì hình chữ nhật vẫn liên kết với `ACCENT4`, màu hiển thị của nó trở thành màu đỏ sau khi theme được thay đổi. Nếu bạn thay thế màu scheme bằng màu trực tiếp trên hình dạng, các thay đổi sau này đối với `accent4` sẽ không còn ảnh hưởng tới màu đổ đó.
 
-### **Sử dụng Màu từ Bảng màu Bổ sung**
+### **Sử Dụng Màu Từ Bảng Màu Bổ Sung**
 
-PowerPoint tạo ra các biến thể nhạt hơn và đậm hơn từ một màu chủ đề bằng cách áp dụng các chuyển đổi màu. Aspose.Slides cung cấp các chuyển đổi này qua enumeration [ColorTransformOperation](https://reference.aspose.com/slides/python-net/aspose.slides/colortransformoperation/).
+PowerPoint tạo các biến thể nhẹ hơn và tối hơn từ một màu theme bằng cách áp dụng các biến đổi màu. Aspose.Slides cung cấp các biến đổi này thông qua liệt kê [ColorTransformOperation](https://reference.aspose.com/slides/python-net/aspose.slides/colortransformoperation/).
 
-![Màu chủ đề chính và các màu nhạt hơn, đậm hơn được tạo từ bảng màu bổ sung](additional-palette-colors.png)
+![Main theme colors and lighter and darker colors generated from the additional palette](additional-palette-colors.png)
 
-**1** – Màu chủ đề chính.
+**1** – Các màu theme chính.
 
-**2** – Các biến thể nhạt hơn và đậm hơn được tạo từ các màu chủ đề chính.
+**2** – Các biến thể nhẹ hơn và tối hơn được tạo từ các màu theme chính.
 
-Ví dụ sau tạo sáu hình chữ nhật dựa trên `ACCENT4`, áp dụng các chuyển đổi độ sáng cho năm hình trong số chúng, và lưu kết quả:
+Ví dụ sau tạo sáu hình chữ nhật dựa trên `ACCENT4`, áp dụng các biến đổi ánh sáng cho năm trong số chúng, và lưu kết quả:
 
 ```python
 import aspose.slides as slides
@@ -142,33 +187,33 @@ with slides.Presentation() as presentation:
     presentation.save("theme-color-palette.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Các biến thể này vẫn dựa trên màu chủ đề. Nếu `accent4` thay đổi sau này, các màu đã chuyển đổi sẽ được tính lại từ giá trị `accent4` mới.
+Các biến thể này vẫn dựa trên màu theme. Nếu `accent4` thay đổi sau này, các màu đã biến đổi sẽ được tính lại từ giá trị `accent4` mới.
 
-### **Ánh xạ Giá trị `SchemeColor` tới Các vị trí `ColorScheme`**
+### **Ánh Xạ Giá Trị `SchemeColor` tới Các Ô `ColorScheme`**
 
-Enumeration [SchemeColor](https://reference.aspose.com/slides/python-net/aspose.slides/schemecolor/) sử dụng `TEXT1`, `BACKGROUND1`, `TEXT2`, và `BACKGROUND2`, trong khi [ColorScheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/colorscheme/) cung cấp cùng các vị trí chủ đề dưới dạng `dark1`, `light1`, `dark2`, và `light2`. Ánh xạ này cố định:
+Liệt kê [SchemeColor](https://reference.aspose.com/slides/python-net/aspose.slides/schemecolor/) sử dụng `TEXT1`, `BACKGROUND1`, `TEXT2` và `BACKGROUND2`, trong khi [ColorScheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/colorscheme/) mở ra cùng các ô theme dưới dạng `dark1`, `light1`, `dark2` và `light2`. Ánh xạ là cố định:
 
 * `TEXT1` = `dark1`
 * `BACKGROUND1` = `light1`
 * `TEXT2` = `dark2`
 * `BACKGROUND2` = `light2`
 
-Đây là các tên thay thế cho cùng một vị trí chủ đề; chúng không phải là các giá trị được chuyển đổi động từ dạng này sang dạng khác.
+Đây là các tên thay thế cho cùng các ô theme; chúng không phải là các giá trị được chuyển đổi động từ dạng này sang dạng kia.
 
-## **Thay đổi Phông chữ Chủ đề**
+## **Thay Đổi Phông Chữ Theme**
 
-Một lược đồ phông chữ chủ đề chứa một bộ phông chữ chính cho tiêu đề và một bộ phụ cho nội dung văn bản. Các thuộc tính [FontScheme.major](https://reference.aspose.com/slides/python-net/aspose.slides.theme/fontscheme/major/) và [FontScheme.minor](https://reference.aspose.com/slides/python-net/aspose.slides.theme/fontscheme/minor/) công khai các bộ này.
+Một schema phông chữ theme chứa một bộ phông chữ chính cho tiêu đề và một bộ phụ cho nội dung chính. Các thuộc tính [FontScheme.major](https://reference.aspose.com/slides/python-net/aspose.slides.theme/fontscheme/major/) và [FontScheme.minor](https://reference.aspose.com/slides/python-net/aspose.slides.theme/fontscheme/minor/) cung cấp các bộ này.
 
-Các định danh phông chữ chủ đề tương thích PowerPoint có thể được dùng trong định dạng văn bản:
+Các định danh phông chữ theme tương thích PowerPoint có thể được sử dụng trong định dạng văn bản:
 
-* `+mn‑lt` – Phông chữ nội dung Latin (Phông chữ Latin phụ)
-* `+mj‑lt` – Phông chữ tiêu đề Latin (Phông chữ Latin chính)
-* `+mn‑ea` – Phông chữ nội dung Đông Á (Phông chữ Đông Á phụ)
-* `+mj‑ea` – Phông chữ tiêu đề Đông Á (Phông chữ Đông Á chính)
-* `+mn‑cs` – Phông chữ nội dung Kịch bản phức hợp (Phông chữ Kịch bản phức hợp phụ)
-* `+mj‑cs` – Phông chữ tiêu đề Kịch bản phức hợp (Phông chữ Kịch bản phức hợp chính)
+* `+mn-lt` – Phông chữ nội dung Latin (Minor Latin Font)
+* `+mj-lt` – Phông chữ tiêu đề Latin (Major Latin Font)
+* `+mn-ea` – Phông chữ nội dung Đông Á (Minor East Asian Font)
+* `+mj-ea` – Phông chữ tiêu đề Đông Á (Major East Asian Font)
+* `+mn-cs` – Phông chữ nội dung Script Phức Hợp (Minor Complex Script Font)
+* `+mj-cs` – Phông chữ tiêu đề Script Phức Hợp (Major Complex Script Font)
 
-Ví dụ sau tạo một tiêu đề sử dụng phông chữ Latin chính và một dòng nội dung sử dụng phông chữ Latin phụ. Sau đó thay đổi phông chữ chủ đề và lưu kết quả:
+Ví dụ sau tạo một tiêu đề sử dụng phông chữ Latin lớn và một dòng nội dung sử dụng phông chữ Latin phụ. Sau đó thay đổi các phông chữ theme và lưu kết quả:
 
 ```python
 import aspose.slides as slides
@@ -190,23 +235,21 @@ with slides.Presentation() as presentation:
     presentation.save("theme-fonts.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Tiêu đề tuân theo phông chữ chính và nội dung tuân theo phông chữ phụ. Văn bản có tên phông chữ cụ thể thay vì định danh chủ đề sẽ không tự động chuyển đổi khi lược đồ phông chữ chủ đề thay đổi.
+Tiêu đề sẽ theo phông chữ lớn và nội dung sẽ theo phông chữ phụ. Văn bản có tên phông chữ cụ thể thay vì định danh theme sẽ không tự động chuyển khi schema phông chữ theme thay đổi.
 
-Các bộ sưu tập phông chữ chính và phụ cũng có thể chứa các ánh xạ phông chữ cho các hệ thống viết riêng lẻ, chẳng hạn Cyrillic, Arabic, Japanese, Georgian và Thaana. Để kiểm tra, thêm, thay thế hoặc xóa các ánh xạ này, xem [Script‑Specific Theme Fonts](/slides/vi/python-net/script-specific-font-mappings/).
+Các bộ phông chữ lớn và phụ cũng có thể chứa các ánh xạ phông chữ cho các hệ thống viết riêng lẻ, chẳng hạn như Cyrillic, Arabic, Japanese, Georgian và Thaana. Để kiểm tra, thêm, thay thế hoặc xóa các ánh xạ này, xem [Script-Specific Theme Fonts](/slides/vi/python-net/script-specific-font-mappings/).
 
 {{% alert color="info" title="Tip" %}}
-
 Để biết thêm thông tin về phông chữ trong bản trình chiếu, xem [PowerPoint Fonts](/slides/vi/python-net/powerpoint-fonts/).
-
 {{% /alert %}}
 
-### **Giải quyết Tham chiếu Phông chữ Chủ đề**
+### **Giải Quyết Tham Chiếu Phông Chữ Theme**
 
-Khi kiểm tra văn bản, [FontData.font_name](https://reference.aspose.com/slides/python-net/aspose.slides/fontdata/font_name/) có thể chứa một tham chiếu chủ đề như `+mn‑lt` thay vì tên họ phông chữ. Gọi [FontData.get_font_name](https://reference.aspose.com/slides/python-net/aspose.slides/fontdata/get_font_name/) cùng với [IThemeEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides.theme/ithemeeffectivedata/) thích hợp để giải quyết tham chiếu đó. Các tiền tố `+mj` và `+mn` chọn bộ phông chữ chính và phụ; các hậu tố `-lt`, `-ea` và `-cs` chọn phông chữ Latin, Đông Á và Kịch bản phức hợp tương ứng.
+Khi kiểm tra văn bản, [FontData.font_name](https://reference.aspose.com/slides/python-net/aspose.slides/fontdata/font_name/) có thể chứa một tham chiếu theme như `+mn-lt` thay vì tên họ phông chữ. Gọi [FontData.get_font_name](https://reference.aspose.com/slides/python-net/aspose.slides/fontdata/get_font_name/) với [IThemeEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides.theme/ithemeeffectivedata/) thích hợp để giải quyết tham chiếu đó. Các tiền tố `+mj` và `+mn` chọn bộ phông chữ lớn và phụ; các hậu tố `-lt`, `-ea` và `-cs` chọn các phông chữ Latin, Đông Á và Script Phức Hợp tương ứng.
 
-Lấy chủ đề thực tế thông qua [Slide.create_theme_effective](https://reference.aspose.com/slides/python-net/aspose.slides/slide/create_theme_effective/) trên đối tượng mà chủ đề áp dụng cho văn bản được kiểm tra. Đối với văn bản thông thường trên một slide, sử dụng `slide.create_theme_effective` để ngữ cảnh bao gồm chủ đề kế thừa của slide và các ghi đè cục bộ. Khi kiểm tra một layout hoặc master, dùng chủ đề thực tế của chúng. Đừng giả định rằng chủ đề của master đầu tiên áp dụng cho mọi slide.
+Lấy theme hiệu quả thông qua [Slide.create_theme_effective](https://reference.aspose.com/slides/python-net/aspose.slides/slide/create_theme_effective/) trên đối tượng mà theme áp dụng cho văn bản được kiểm tra. Đối với văn bản thường trên một slide, dùng `slide.create_theme_effective` để ngữ cảnh bao gồm theme kế thừa của slide và các ghi đè cục bộ. Khi kiểm tra một layout hoặc master, dùng theme hiệu quả riêng của chúng. Đừng giả định rằng theme của master đầu tiên áp dụng cho mọi slide.
 
-Ví dụ sau tạo một đoạn văn bản tham chiếu rõ ràng tới phông chữ Latin phụ. Nó khởi tạo lược đồ phông chữ slide thông qua [OverrideTheme.init_font_scheme_from_inherited](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_font_scheme_from_inherited/) và đặt họ phông chữ Latin chính và phụ thành `Arial` và `Calibri`, làm cho kết quả có thể tái tạo mà không cần tệp đầu vào.
+Ví dụ sau tạo một phần văn bản tham chiếu rõ ràng tới phông chữ Latin phụ. Nó khởi tạo một schema phông chữ slide thông qua [OverrideTheme.init_font_scheme_from_inherited](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_font_scheme_from_inherited/) và đặt họ Latin lớn và phụ thành `Arial` và `Calibri`, làm cho kết quả có thể tái tạo mà không cần tệp đầu vào.
 
 ```python
 import aspose.slides as slides
@@ -233,26 +276,26 @@ with slides.Presentation() as presentation:
     print(f"{explicit_font.font_name} -> {explicit_font.get_font_name(effective_theme)}")
 ```
 
-Kết quả là `+mn‑lt -> Calibri` rồi `Verdana -> Verdana`. Tham chiếu đã lưu vẫn không thay đổi, trong khi tên họ phông chữ rõ ràng được trả về nguyên vẹn. Nếu đoạn văn bản dùng `+mj‑lt`, nó sẽ giải quyết thành `Arial` trong chủ đề này.
+Kết quả là `+mn-lt -> Calibri` tiếp theo là `Verdana -> Verdana`. Tham chiếu đã lưu vẫn không thay đổi, trong khi một tên họ cụ thể được trả về nguyên trạng. Nếu phần văn bản dùng `+mj-lt`, nó sẽ giải quyết thành `Arial` trong theme này.
 
-Giải quyết một tham chiếu chủ đề xác định họ phông chữ do chủ đề chỉ định. Nó không kiểm tra tính khả dụng của phông chữ hay xác định tệp phông chữ cuối cùng được dùng sau khi thay thế hoặc dự trữ glyph trong quá trình render. Xem [Font Selection Sequence](/slides/vi/python-net/font-selection-sequence/) và [Font Substitution](/slides/vi/python-net/font-substitution/) cho các bước riêng biệt đó.
+Giải quyết một tham chiếu theme xác định họ phông chữ do theme chỉ định. Nó không kiểm tra tính khả dụng của phông chữ hoặc xác định tệp phông chữ cuối cùng được sử dụng sau khi thay thế hoặc fallback glyph trong quá trình render. Xem [Font Selection Sequence](/slides/vi/python-net/font-selection-sequence/) và [Font Substitution](/slides/vi/python-net/font-substitution/) để biết các bước riêng này.
 
-## **Sao chép hoặc Áp dụng một Chủ đề**
+## **Sao Chép hoặc Áp Dụng Một Theme**
 
-Các quy trình làm việc dưới đây giải quyết các vấn đề liên quan tới chủ đề khác nhau.
+Các luồng công việc bên dưới giải quyết các vấn đề liên quan đến theme khác nhau.
 
-### **Áp dụng Chủ đề Bên ngoài cho Các Slide Phụ Thuộc của Master**
+### **Áp Dụng Theme Bên Ngoài cho Các Slide Phụ Thuộc Vào Master**
 
-Sử dụng [MasterSlide.apply_external_theme_to_depending_slides](https://reference.aspose.com/slides/python-net/aspose.slides/masterslide/apply_external_theme_to_depending_slides/) khi bạn có một tệp chủ đề PowerPoint (`.thmx`) và muốn thay đổi kiểu dáng của mọi slide phụ thuộc vào một master cụ thể. Chọn master từ bộ sưu tập [Presentation.masters](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/masters/) ([MasterSlideCollection](https://reference.aspose.com/slides/python-net/aspose.slides/masterslidecollection/)), và truyền đường dẫn tệp chủ đề cho phương thức.
+Sử dụng [MasterSlide.apply_external_theme_to_depending_slides](https://reference.aspose.com/slides/python-net/aspose.slides/masterslide/apply_external_theme_to_depending_slides/) khi bạn có một tệp theme PowerPoint (`.thmx`) và muốn thay đổi kiểu dáng của mọi slide phụ thuộc vào một master cụ thể. Chọn master từ tập hợp [Presentation.masters](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/masters/) ([MasterSlideCollection](https://reference.aspose.com/slides/python-net/aspose.slides/masterslidecollection/)), và truyền đường dẫn tệp theme vào phương thức.
 
 Phương thức thực hiện các thao tác sau:
 
 1. Tạo một master slide mới dựa trên master đã chọn.
-1. Áp dụng chủ đề bên ngoài cho master mới.
+1. Áp dụng theme bên ngoài cho master mới.
 1. Gán master mới cho tất cả các slide trước đây phụ thuộc vào master đã chọn.
-1. Trả về đối tượng [MasterSlide](https://reference.aspose.com/slides/python-net/aspose.slides/masterslide/) mới được tạo.
+1. Trả về [MasterSlide](https://reference.aspose.com/slides/python-net/aspose.slides/masterslide/) mới được tạo.
 
-Ví dụ sau áp dụng một chủ đề bên ngoài cho các slide phụ thuộc vào master đầu tiên và lưu bản trình chiếu:
+Ví dụ sau áp dụng theme bên ngoài cho các slide phụ thuộc vào master đầu tiên và lưu bản trình chiếu:
 
 ```python
 import aspose.slides as slides
@@ -266,19 +309,19 @@ with slides.Presentation("presentation.pptx") as presentation:
     presentation.save("presentation-with-external-theme.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Một chủ đề không hợp lệ, bị hỏng hoặc không hỗ trợ có thể gây ra [PptxException](https://reference.aspose.com/slides/python-net/aspose.slides/pptxexception/) hoặc một trong các lớp con liên quan tới định dạng. Hãy xác thực các đường dẫn do người dùng cung cấp, xử lý lỗi truy cập hệ thống tệp, và chỉ lưu bản trình chiếu sau khi chủ đề đã được áp dụng thành công.
+Theme không hợp lệ, bị hỏng hoặc không được hỗ trợ có thể gây ra [PptxException](https://reference.aspose.com/slides/python-net/aspose.slides/pptxexception/) hoặc một trong các lớp con liên quan đến định dạng. Xác thực các đường dẫn do người dùng cung cấp, xử lý các lỗi truy cập hệ thống tệp, và chỉ lưu bản trình chiếu sau khi theme đã được áp dụng thành công.
 
-Chỉ các slide phụ thuộc vào master đã chọn mới được gán lại. Các slide liên kết với các master khác vẫn giữ nguyên master và chủ đề hiện có. Các màu, phông chữ, tô, đường, nền và hiệu ứng nhận thức chủ đề sẽ được giải quyết dựa trên chủ đề bên ngoài. Các màu, phông chữ, tô và các định dạng rõ ràng khác được gán trực tiếp có thể vẫn giữ nguyên. Các ghi đè ở mức layout và slide cũng có thể có ưu tiên hơn các giá trị kế thừa từ master mới.
+Chỉ những slide phụ thuộc vào master đã chọn mới được gán lại. Các slide liên kết với các master khác giữ nguyên master và theme hiện tại. Các màu, phông chữ, màu nền, đường và hiệu ứng nhận thức theme sẽ được giải quyết dựa trên theme bên ngoài. Các màu, phông chữ, màu nền và các định dạng explícit được gán trực tiếp có thể giữ nguyên. Các ghi đè ở cấp layout và slide cũng có thể có ưu tiên hơn các giá trị kế thừa từ master mới.
 
-Chủ đề có thể tham chiếu tới các phông chữ không có sẵn trong môi trường runtime. Để đảm bảo render và xuất khẩu nhất quán, hãy cài đặt các phông chữ cần thiết, cung cấp chúng qua [custom font sources](/slides/vi/python-net/custom-font/), hoặc cấu hình [font substitution](/slides/vi/python-net/font-substitution/).
+Theme có thể tham chiếu tới các phông chữ không có trong môi trường runtime. Để đảm bảo render và xuất đúng, hãy cài đặt các phông chữ cần thiết, cung cấp chúng qua [custom font sources](/slides/vi/python-net/custom-font/), hoặc cấu hình [font substitution](/slides/vi/python-net/font-substitution/).
 
-Đây là một quy trình làm việc trực tiếp ở cấp master: phương thức nhận một đường dẫn tới tệp `.thmx` và không yêu cầu tạo thủ công các ghi đè chủ đề ở cấp slide hay layout.
+Đây là một luồng công việc cấp master trực tiếp: phương thức nhận một đường dẫn tới tệp `.thmx` và không yêu cầu tạo thủ công các ghi đè theme ở cấp slide hoặc layout.
 
-### **Áp dụng Các Chủ đề Bên ngoài Khác nhau trong Một Bản Trình Chiếu Đa‑Master**
+### **Áp Dụng Các Theme Bên Ngoài Khác Nhau trong Một Bản Trình Chiếu Đa Master**
 
-Khi master liên quan không được biết trước, lấy nó từ một slide đại diện qua [Slide.layout_slide](https://reference.aspose.com/slides/python-net/aspose.slides/slide/layout_slide/) và [LayoutSlide.master_slide](https://reference.aspose.com/slides/python-net/aspose.slides/layoutslide/master_slide/). Lưu các tham chiếu master gốc trước khi áp dụng bất kỳ chủ đề nào vì mỗi lần gọi sẽ tạo một master mới trong bản trình chiếu.
+Khi master liên quan không được biết trước, hãy lấy nó từ một slide đại diện thông qua [Slide.layout_slide](https://reference.aspose.com/slides/python-net/aspose.slides/slide/layout_slide/) và [LayoutSlide.master_slide](https://reference.aspose.com/slides/python-net/aspose.slides/layoutslide/master_slide/). Lưu lại các tham chiếu master gốc trước khi áp dụng bất kỳ theme nào vì mỗi lần gọi sẽ tạo một master mới trong bản trình chiếu.
 
-Ví dụ sau sử dụng các slide từ hai phần để xác định master của chúng và áp dụng một chủ đề bên ngoài khác nhau cho mỗi nhóm:
+Ví dụ sau sử dụng slide từ hai phần để xác định master và áp dụng một theme bên ngoài khác nhau cho mỗi nhóm:
 
 ```python
 import aspose.slides as slides
@@ -302,11 +345,11 @@ with slides.Presentation("multi-master-presentation.pptx") as presentation:
             presentation.save("multi-master-with-external-themes.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Lời gọi đầu tiên chỉ ảnh hưởng tới các slide phụ thuộc vào `first_group_master`, và lời gọi thứ hai chỉ ảnh hưởng tới các slide phụ thuộc vào `second_group_master`. Các slide thuộc bất kỳ master nào khác sẽ không được thay đổi kiểu dáng.
+Lệnh gọi đầu tiên chỉ ảnh hưởng đến các slide phụ thuộc vào `first_group_master`, và lệnh gọi thứ hai chỉ ảnh hưởng đến các slide phụ thuộc vào `second_group_master`. Các slide thuộc bất kỳ master nào khác sẽ không được thay đổi kiểu.
 
-### **Bảo tồn Chủ đề Nguồn Khi Di chuyển Slides**
+### **Bảo Tồn Theme Nguồn Khi Di Chuyển Slide**
 
-Nếu bạn muốn di chuyển một slide sang bản trình chiếu khác và bảo tồn thiết kế gốc, hãy sao chép master nguồn vào bản trình chiếu đích bằng [MasterSlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/masterslidecollection/add_clone/), sau đó sao chép slide bằng [SlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/slidecollection/add_clone/) và master đã sao chép. Điều này mang theo master, các layout và chủ đề liên quan cùng nhau.
+Nếu bạn muốn di chuyển một slide sang bản trình chiếu khác và giữ nguyên thiết kế gốc, sao chép master nguồn vào bản trình chiếu đích bằng [MasterSlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/masterslidecollection/add_clone/), sau đó sao chép slide bằng [SlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/slidecollection/add_clone/) và master đã sao chép. Điều này mang theo master, các layout của nó và theme liên quan cùng nhau.
 
 ```python
 import aspose.slides as slides
@@ -322,11 +365,11 @@ with slides.Presentation("source-theme.pptx") as source:
         target.save("theme-preserved.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Đây là quy trình làm việc ưu tiên khi slide nguồn phải trông giống hệt ở đích. Chỉ sao chép nội dung lên một master đích không liên quan có thể thay đổi các màu, phông chữ, nền và hiệu ứng dựa trên chủ đề.
+Đây là luồng công việc ưu tiên khi slide nguồn phải trông giống hệt ở đích. Chỉ sao chép nội dung lên một master đích không liên quan có thể làm thay đổi các màu, phông chữ, nền và hiệu ứng dựa vào theme.
 
-### **Áp dụng Giá trị Chủ đề cho Một Slide Đã Tồn tại**
+### **Áp Dụng Giá Trị Theme cho Một Slide Đã Tồn Tại**
 
-Nếu slide đích phải ở lại master và layout hiện tại, khởi tạo một ghi đè cấp slide từ chủ đề nguồn. Các phương thức [OverrideTheme.init_color_scheme_from](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_color_scheme_from/), [OverrideTheme.init_font_scheme_from](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_font_scheme_from/), và [OverrideTheme.init_format_scheme_from](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_format_scheme_from/) sao chép ba thành phần chính của chủ đề vào ghi đè.
+Nếu slide mục tiêu phải ở trên master và layout hiện tại, khởi tạo một ghi đè cấp slide từ theme nguồn. Các phương thức [OverrideTheme.init_color_scheme_from](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_color_scheme_from/), [OverrideTheme.init_font_scheme_from](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_font_scheme_from/), và [OverrideTheme.init_format_scheme_from](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_format_scheme_from/) sao chép ba thành phần theme chính vào ghi đè.
 
 ```python
 import aspose.slides as slides
@@ -343,9 +386,9 @@ with slides.Presentation("source-theme.pptx") as source:
         target.save("theme-applied-to-slide.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Điều này thay đổi chủ đề được slide đó sử dụng mà không thay đổi chủ đề mà các slide khác kế thừa. Để xóa ghi đè cục bộ và quay lại giá trị kế thừa, gọi [OverrideTheme.clear](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/clear/).
+Điều này thay đổi theme được slide sử dụng mà không ảnh hưởng đến theme kế thừa của các slide khác. Để xóa ghi đè cục bộ và quay lại các giá trị kế thừa, gọi [OverrideTheme.clear](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/clear/).
 
-### **Áp dụng Ghi đè Chủ đề cho Một Layout**
+### **Áp Dụng Ghi Đè Theme cho Một Layout**
 
 Một ghi đè cấp layout áp dụng cho các slide sử dụng layout đó, trừ khi một slide cụ thể có ghi đè riêng. Các phương thức khởi tạo tương tự có thể được dùng qua [LayoutSlideThemeManager](https://reference.aspose.com/slides/python-net/aspose.slides.theme/layoutslidethememanager/) của layout:
 
@@ -364,17 +407,17 @@ with slides.Presentation("source-theme.pptx") as source:
         target.save("theme-applied-to-layout.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Sử dụng một chủ đề cấp master hoặc cấp bản trình chiếu khi nhiều layout và slide nên chia sẻ cùng một thiết kế cơ bản, một ghi đè layout khi một nhóm layout cần kiểu dáng khác, và một ghi đè slide chỉ cho những ngoại lệ thực sự. Quá nhiều ghi đè cấp slide sẽ làm cho các thay đổi chủ đề toàn cục sau này khó dự đoán.
+Sử dụng theme cấp master hoặc presentation khi nhiều layout và slide cần chia sẻ cùng một thiết kế cơ bản, sử dụng ghi đè layout khi một nhóm layout cần kiểu dáng khác, và chỉ dùng ghi đè slide cho các ngoại lệ thực sự. Quá nhiều ghi đè cấp slide sẽ làm cho các thay đổi theme toàn cục sau này khó dự đoán.
 
-## **Cập nhật Kiểu nền Chủ đề**
+## **Cập Nhật Kiểu Nền Theme**
 
-Các tô nền của chủ đề được lưu trong [FormatScheme.background_fill_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/background_fill_styles/). PowerPoint có thể hiển thị nhiều lựa chọn nền hơn trong giao diện người dùng so với số lượng định nghĩa tô thực tế trong bộ sưu tập này vì giao diện có thể kết hợp các tô chủ đề với màu chủ đề và các tham chiếu kiểu khác.
+Các màu nền của theme được lưu trong [FormatScheme.background_fill_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/background_fill_styles/). PowerPoint có thể trình bày nhiều lựa chọn nền hơn so với số lượng định nghĩa màu nền thực tế trong bộ sưu tập này vì giao diện người dùng có thể kết hợp màu nền theme với màu theme và các tham chiếu kiểu khác.
 
-![Bộ sưu tập kiểu nền PowerPoint cho một chủ đề bản trình chiếu](presentation-design_8.png)
+![PowerPoint background style gallery for a presentation theme](presentation-design_8.png)
 
-Trước khi sử dụng một kiểu nền, kiểm tra bộ sưu tập đã lưu và [Background.style_index](https://reference.aspose.com/slides/python-net/aspose.slides/background/style_index/) hiện tại. `style_index` dùng `0` để chỉ không có tô chủ đề; các giá trị dương là các tham chiếu kiểu nền chủ đề. Điều này khác với việc chỉ mục một bộ sưu tập Python trực tiếp, trong đó `[0]` nghĩa là mục lưu đầu tiên. Đừng giả định rằng mọi bản trình chiếu đều có cùng số lượng kiểu tô nền.
+Trước khi sử dụng một kiểu nền, hãy kiểm tra bộ sưu tập đã lưu và [Background.style_index](https://reference.aspose.com/slides/python-net/aspose.slides/background/style_index/) hiện tại. `style_index` dùng `0` cho không có màu nền theme; các giá trị dương là các tham chiếu kiểu nền theme. Điều này khác với việc đánh chỉ số một bộ sưu tập Python trực tiếp, trong đó `[0]` có nghĩa là mục đầu tiên được lưu. Đừng giả định rằng mọi bản trình chiếu đều chứa cùng số lượng kiểu nền.
 
-Ví dụ sau báo cáo số lượng tô nền khả dụng, gán một tham chiếu nền chủ đề cho master đầu tiên, và lưu bản trình chiếu:
+Ví dụ sau báo cáo số lượng màu nền có sẵn, gán một tham chiếu nền theme cho master đầu tiên, và lưu bản trình chiếu:
 
 ```python
 import aspose.slides as slides
@@ -394,29 +437,25 @@ with slides.Presentation("input.pptx") as presentation:
     presentation.save("theme-background.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Kết quả hiển thị phụ thuộc vào mục nhập chủ đề mà master tham chiếu và bất kỳ ghi đè nền nào ở cấp layout hoặc slide. Nếu một slide sử dụng nền riêng, việc chỉ thay đổi nền master có thể không làm thay đổi slide đó. Sử dụng [Background.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/background/get_effective/) khi bạn cần biết nền cuối cùng sau khi kế thừa đã được áp dụng.
+Kết quả hiển thị phụ thuộc vào mục theme mà master tham chiếu và bất kỳ ghi đè nền nào ở cấp layout hoặc slide. Nếu một slide sử dụng nền riêng, việc chỉ thay đổi nền master có thể không thay đổi slide đó. Sử dụng [Background.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/background/get_effective/) khi bạn cần biết nền cuối cùng sau khi đã áp dụng kế thừa.
 
 {{% alert color="warning" title="Warning" %}}
-
-Đừng coi `style_index` như một chỉ mục bộ sưu tập bắt đầu từ 0. Cũng tránh việc mã hóa cứng một số kiểu từ một tệp và cho rằng nó sẽ có cùng giao diện trong tệp khác; các định nghĩa kiểu chủ đề là riêng biệt cho mỗi bản trình chiếu.
-
+Đừng coi `style_index` như một chỉ số bộ sưu tập dựa trên 0. Cũng tránh mã cứng một số kiểu từ một tệp và cho rằng nó sẽ có cùng giao diện trong tệp khác; các định nghĩa kiểu theme là riêng biệt cho mỗi bản trình chiếu.
 {{% /alert %}}
 
 {{% alert color="info" title="Tip" %}}
-
 Đối với định dạng nền trực tiếp và kế thừa nền, xem [Presentation Background](/slides/vi/python-net/presentation-background/).
-
 {{% /alert %}}
 
-## **Cập nhật Hiệu ứng Chủ đề**
+## **Cập Nhật Hiệu Ứng Theme**
 
-Một lược đồ định dạng chủ đề chứa các bộ sưu tập riêng biệt [FormatScheme.fill_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/fill_styles/), [FormatScheme.line_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/line_styles/), và [FormatScheme.effect_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/effect_styles/). Các chủ đề Office thường chứa ba mục kiểu chính tương ứng với định dạng nhẹ, vừa và mạnh, nhưng mã nên kiểm tra từng bộ sưu tập thay vì giả định một số lượng cố định.
+Một schema định dạng theme chứa các bộ sưu tập riêng biệt [FormatScheme.fill_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/fill_styles/), [FormatScheme.line_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/line_styles/), và [FormatScheme.effect_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/effect_styles/). Các theme Office thường chứa ba mục kiểu chính tương ứng trực quan với định dạng subtle, moderate và intense, nhưng mã nên kiểm tra từng bộ sưu tập thay vì giả định có một số lượng cố định.
 
-![Hiệu ứng chủ đề nhẹ, vừa và mạnh được áp dụng cho cùng một hình dạng](presentation-design_10.png)
+![Subtle, moderate, and intense theme effects applied to the same shape](presentation-design_10.png)
 
-Khi bạn truy cập các bộ sưu tập này trong Python, chỉ mục bộ sưu tập bắt đầu từ 0: `[0]` là kiểu lưu đầu tiên và `[2]` là kiểu thứ ba. Các chỉ mục tham chiếu kiểu của hình dạng là một khái niệm riêng, được công khai qua [ShapeStyle](https://reference.aspose.com/slides/python-net/aspose.slides/shapestyle/). Thay đổi một kiểu chủ đề ảnh hưởng tới các hình dạng tham chiếu tới kiểu đó; các hình dạng có định dạng trực tiếp có thể không thay đổi.
+Khi truy cập các bộ sưu tập này trong Python, chỉ số bộ sưu tập bắt đầu từ 0: `[0]` là kiểu đầu tiên được lưu và `[2]` là kiểu thứ ba. Các chỉ số tham chiếu kiểu của hình dạng là một khái niệm riêng, được mở ra qua [ShapeStyle](https://reference.aspose.com/slides/python-net/aspose.slides/shapestyle/). Thay đổi một kiểu theme sẽ ảnh hưởng tới các hình dạng tham chiếu tới kiểu theme đó; các hình dạng có định dạng trực tiếp có thể vẫn giữ nguyên.
 
-Ví dụ sau kiểm tra các mục kiểu cần thiết tồn tại, thay đổi kiểu đường đầu tiên, thay đổi kiểu tô thứ ba, bật bóng đổ bên ngoài trong kiểu hiệu ứng thứ ba, và lưu kết quả:
+Ví dụ sau kiểm tra tồn tại các mục kiểu cần thiết, thay đổi kiểu đường đầu tiên, thay đổi kiểu màu nền thứ ba, bật bóng ngoài trong kiểu hiệu ứng thứ ba, và lưu kết quả:
 
 ```python
 import aspose.pydrawing as draw
@@ -437,15 +476,15 @@ with slides.Presentation("Subtle_Moderate_Intense.pptx") as presentation:
     presentation.save("theme-effects.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Đối với các hình dạng tham chiếu các vị trí này, kiểu đường chủ đề đầu tiên sẽ trở thành màu đỏ, kiểu tô chủ đề thứ ba sẽ trở thành màu xanh rừng đặc, và kiểu hiệu ứng thứ ba sẽ có một bóng đổ bên ngoài với khoảng cách 10 điểm. Kết quả trực quan cuối cùng vẫn phụ thuộc vào mỗi hình dạng tham chiếu vị trí nào và liệu định dạng trực tiếp có ghi đè chủ đề hay không.
+Đối với các hình dạng tham chiếu các ô này, kiểu đường theme đầu tiên trở thành màu đỏ, kiểu màu nền theme thứ ba trở thành màu xanh rừng đặc, và kiểu hiệu ứng thứ ba được thêm bóng ngoài với khoảng cách 10 điểm. Kết quả hình ảnh cuối cùng vẫn phụ thuộc vào các ô kiểu mà mỗi hình dạng tham chiếu và liệu định dạng trực tiếp có ghi đè theme hay không.
 
-![Các kiểu hiệu ứng chủ đề sau khi thay đổi đường, tô và cài đặt bóng đổ](presentation-design_11.png)
+![Theme effect styles after changing line, fill, and shadow settings](presentation-design_11.png)
 
-## **Chọn Kiểu Tô và Đường cho Một Hình dạng**
+## **Chọn Kiểu Đổ và Đường Theme cho Một Hình Dạng**
 
-Một hình dạng có thể chọn tô và viền một cách độc lập qua [ShapeStyle.fill_style_index](https://reference.aspose.com/slides/python-net/aspose.slides/shapestyle/fill_style_index/) và [ShapeStyle.line_style_index](https://reference.aspose.com/slides/python-net/aspose.slides/shapestyle/line_style_index/). Đối với cả hai thuộc tính, chỉ mục `1` chọn mục đầu tiên trong bộ sưu tập chủ đề tương ứng (`fill_styles[0]` hoặc `line_styles[0]`), và chỉ mục `2` chọn mục thứ hai.
+Một hình dạng có thể chọn màu đổ và đường viền một cách độc lập qua [ShapeStyle.fill_style_index](https://reference.aspose.com/slides/python-net/aspose.slides/shapestyle/fill_style_index/) và [ShapeStyle.line_style_index](https://reference.aspose.com/slides/python-net/aspose.slides/shapestyle/line_style_index/). Đối với cả hai thuộc tính, chỉ số `1` chọn mục đầu tiên trong bộ sưu tập theme tương ứng (`fill_styles[0]` hoặc `line_styles[0]`), và chỉ số `2` chọn mục thứ hai.
 
-Ví dụ sau định nghĩa hai màu tô (vàng và xanh trời) và hai viền (xanh đậm 6 pt và đỏ đậm 12 pt) trong chủ đề mặc định của một bản trình chiếu mới. Nó lưu slide ở ba giai đoạn để bạn có thể so sánh kết quả trong PowerPoint.
+Ví dụ sau định nghĩa hai màu đổ (vàng và xanh trời) và hai đường viền (xanh đậm 6 pt và đỏ đậm 12 pt) trong theme mặc định của một bản trình chiếu mới. Nó lưu slide ở ba giai đoạn để bạn có thể so sánh kết quả trong PowerPoint.
 
 ```python
 import aspose.slides as slides
@@ -485,23 +524,23 @@ with slides.Presentation() as presentation:
     presentation.save("03-theme-changed.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-| Kiểu ban đầu | Thay đổi viền bên phải | Chỉnh sửa tô chủ đề đầu tiên |
+| Kiểu ban đầu | Thay đổi đường viền bên phải | Chỉnh sửa kiểu nền theme đầu tiên |
 |:---:|:---:|:---:|
-| ![Hình chữ nhật vàng và xanh trời với đường viền mỏng xanh đậm đồng nhất](theme-style-initial.png) | ![Hình chữ nhật xanh trời bây giờ có đường viền đỏ đậm dày](theme-style-line-changed.png) | ![Hình chữ nhật bên trái bây giờ thành màu xanh lá và cả hai đường viền không đổi](theme-style-fill-changed.png) |
+| ![Gold and sky-blue rectangles with matching thin dark blue outlines](theme-style-initial.png) | ![The sky-blue rectangle now has a thick dark red outline](theme-style-line-changed.png) | ![The left rectangle is now green and both outlines are unchanged](theme-style-fill-changed.png) |
 
-Chọn một kiểu đường khác chỉ thay đổi viền của hình chữ nhật bên phải. Chỉnh sửa tô chủ đề đầu tiên cập nhật mọi hình dạng sử dụng nó. Ở đây, chỉ hình chữ nhật bên trái chuyển sang màu xanh lá.
+Chọn một kiểu đường khác sẽ chỉ thay đổi đường viền của hình chữ nhật bên phải. Chỉnh sửa kiểu nền theme đầu tiên sẽ cập nhật mọi hình dạng sử dụng nó. Ở đây, chỉ hình chữ nhật bên trái chuyển sang màu xanh lá.
 
-Trên một hình dạng đã tồn tại, một màu tô cục bộ, màu đường hoặc độ dày đường có thể ghi đè phần đó của kiểu chủ đề. Nếu việc thay đổi chỉ mục kiểu không có hiệu ứng nhìn thấy, kiểm tra [direct formatting](/slides/vi/python-net/shape-formatting/) của hình dạng.
+Trên một hình dạng hiện có, một màu đổ cục bộ, màu đường hoặc độ dày đường có thể ghi đè phần đó của kiểu theme. Nếu việc thay đổi chỉ số kiểu không có hiệu ứng nào, hãy kiểm tra [định dạng trực tiếp](/slides/vi/python-net/shape-formatting/) của hình dạng.
 
-## **Xác định Liệu Tô Đặc Rắn Hiệu quả Có Sử dụng Màu Chủ đề Hay Không**
+## **Xác Định Liệu Một Đổ Đặc Sắc Hiệu Quả Có Sử Dụng Màu Theme Không**
 
-Một tô có thể được lưu trực tiếp trên đối tượng hoặc kế thừa từ đoạn văn, layout, master, kiểu chủ đề, hoặc một cấp định dạng khác. Gọi [FillFormat.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/fillformat/get_effective/) để giải quyết chuỗi phân cấp đó thành một đối tượng [IFillFormatEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/) bất biến. Đầu tiên kiểm tra [IFillFormatEffectiveData.fill_type](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/fill_type/). Chỉ khi nó là `FillType.SOLID` bạn mới đọc các thuộc tính tô đặc.
+Một màu đổ có thể được lưu trực tiếp trên một đối tượng hoặc kế thừa từ đoạn văn, layout, master, kiểu theme hoặc một mức định dạng khác. Gọi [FillFormat.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/fillformat/get_effective/) để giải quyết chuỗi phân cấp này thành [IFillFormatEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/) bất biến. Đầu tiên kiểm tra [IFillFormatEffectiveData.fill_type](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/fill_type/). Chỉ khi nó là `FillType.SOLID` thì mới đọc các thuộc tính đổ đặc.
 
-Đối với một tô đặc, [IFillFormatEffectiveData.solid_fill_color](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/solid_fill_color/) trả về giá trị RGB cuối cùng sau khi kế thừa, tra cứu chủ đề và áp dụng các chuyển đổi màu. [IFillFormatEffectiveData.solid_fill_scheme_color](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/solid_fill_scheme_color/) trả về vị trí [SchemeColor](https://reference.aspose.com/slides/python-net/aspose.slides/schemecolor/) logic tương ứng, chẳng hạn `TEXT1` hoặc `ACCENT6`. Giá trị `SchemeColor.NOT_DEFINED` có nghĩa là tô đặc hiệu quả không dựa trên màu lược đồ. Trong một quy trình làm việc mà các tô chỉ là màu chủ đề hoặc màu RGB trực tiếp, giá trị này xác định một tô RGB trực tiếp.
+Đối với một đổ đặc, [IFillFormatEffectiveData.solid_fill_color](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/solid_fill_color/) trả về giá trị RGB cuối cùng sau khi kế thừa, tra cứu theme và áp dụng các biến đổi màu. [IFillFormatEffectiveData.solid_fill_scheme_color](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/solid_fill_scheme_color/) trả về ô [SchemeColor](https://reference.aspose.com/slides/python-net/aspose.slides/schemecolor/) logic tương ứng, chẳng hạn `TEXT1` hoặc `ACCENT6`. Giá trị `SchemeColor.NOT_DEFINED` có nghĩa là đổ đặc hiệu quả không dựa trên màu scheme. Trong một luồng công việc nơi các đổ chỉ là màu theme hoặc màu RGB trực tiếp, giá trị này xác định một đổ RGB trực tiếp.
 
-Đừng chỉ dựa vào giá trị [ColorFormat.scheme_color](https://reference.aspose.com/slides/python-net/aspose.slides/colorformat/scheme_color/) cục bộ để phân loại một tô. Ví dụ, một đoạn văn bản có thể không có màu lược đồ được định nghĩa cục bộ, vì vậy giá trị cục bộ là `NOT_DEFINED`, trong khi tô hiệu quả của nó kế thừa một màu chủ đề và giải quyết thành `TEXT1` hoặc `ACCENT6`. Ngược lại, `solid_fill_scheme_color` cho bạn biết vị trí lược đồ logic nào đã tạo ra màu hiệu quả, nhưng không cho biết vị trí đó đến từ đối tượng, đoạn văn, layout, master, hay cấp định dạng nào khác.
+Đừng chỉ dùng giá trị [ColorFormat.scheme_color](https://reference.aspose.com/slides/python-net/aspose.slides/colorformat/scheme_color/) cục bộ để phân loại một đổ. Ví dụ, một phần văn bản có thể không có màu scheme được định nghĩa cục bộ, do đó giá trị cục bộ là `NOT_DEFINED`, trong khi đổ thực tế của nó kế thừa một màu theme và giải quyết thành `TEXT1` hoặc `ACCENT6`. Ngược lại, `solid_fill_scheme_color` cho bạn biết ô theme logic nào đã tạo ra màu thực tế, nhưng không cho biết ô đó đến từ đối tượng, đoạn văn, layout, master hay mức phân cấp nào khác.
 
-Ví dụ sau tải một bản trình chiếu, kiểm tra cả tô hình và tô đoạn văn bản, in mỗi giá trị RGB cuối cùng và màu lược đồ tương ứng, và đánh dấu các tô đặc sẽ không theo dõi thay đổi màu chủ đề:
+Ví dụ sau tải một bản trình chiếu, kiểm tra cả màu đổ của hình dạng và phần văn bản, in từng giá trị RGB cuối cùng và ô scheme tương ứng, và đánh dấu các đổ đặc sẽ không theo dõi thay đổi màu theme:
 
 ```python
 import aspose.slides as slides
@@ -540,15 +579,15 @@ with slides.Presentation("input.pptx") as presentation:
                         audit_fill(portion_name, portion.portion_format.fill_format)
 ```
 
-Nhánh `NOT_DEFINED` cung cấp danh sách kiểm tra các tô đặc sẽ không phản hồi với thay đổi trong các vị trí màu chủ đề. Xem lại các đối tượng này khi một bản trình chiếu phải tuân theo bảng màu thương hiệu mới. Giá trị RGB được báo vẫn hiển thị ngoại hình hiện tại, trong khi giá trị lược đồ giải thích liệu ngoại hình đó có liên kết với chủ đề hay không.
+Nhánh `NOT_DEFINED` cung cấp danh sách kiểm tra các đổ đặc sẽ không phản hồi với các thay đổi trong các ô màu theme. Xem lại các đối tượng này khi bản trình chiếu phải tuân theo bảng màu thương hiệu mới. Giá trị RGB được báo vẫn hiển thị hình ảnh hiện tại, trong khi giá trị scheme giải thích liệu hình ảnh đó có liên kết với theme hay không.
 
-Các đối tượng định dạng‑hiệu quả là ảnh chụp nhanh. Sau khi thay đổi chủ đề bản trình chiếu, một ghi đè chủ đề, hoặc bất kỳ định dạng kế thừa nào, gọi `get_effective` lại và đọc một đối tượng `IFillFormatEffectiveData` mới trước khi so sánh hoặc báo cáo màu.
+Các đối tượng định dạng‑hiệu quả là ảnh chụp nhanh. Sau khi thay đổi theme bản trình chiếu, một ghi đè theme, hoặc bất kỳ định dạng kế thừa nào, gọi lại `get_effective` và đọc một đối tượng `IFillFormatEffectiveData` mới trước khi so sánh hoặc báo cáo màu.
 
-## **Đọc Các Giá trị Chủ đề Hiệu quả**
+## **Đọc Các Giá Trị Theme Hiệu Quả**
 
-Các đối tượng chủ đề thô cho bạn biết những gì được định nghĩa ở một cấp độ cụ thể. Các giá trị hiệu quả cho bạn biết một slide hoặc hình dạng thực tế sử dụng gì sau khi kế thừa và ghi đè cục bộ đã được giải quyết. Đối với một slide, gọi [BaseOverrideThemeManager.create_theme_effective](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/create_theme_effective/). Đối với nền, dùng [Background.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/background/get_effective/), và đối với tô, dùng [FillFormat.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/fillformat/get_effective/).
+Các đối tượng theme thô cho bạn biết gì đã được định nghĩa ở một cấp độ cụ thể. Các giá trị hiệu quả cho bạn biết slide hoặc hình dạng thực tế sử dụng gì sau khi kế thừa và ghi đè cục bộ đã được giải quyết. Đối với một slide, gọi [BaseOverrideThemeManager.create_theme_effective](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/create_theme_effective/). Đối với nền, dùng [Background.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/background/get_effective/), và đối với màu đổ, dùng [FillFormat.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/fillformat/get_effective/).
 
-Ví dụ sau đọc chủ đề hiệu quả, nền, và tô hình dạng đầu tiên từ một slide:
+Ví dụ sau đọc theme hiệu quả, nền và màu đổ của hình dạng đầu tiên từ một slide:
 
 ```python
 import aspose.slides as slides
@@ -570,22 +609,22 @@ with slides.Presentation("input.pptx") as presentation:
             print(f"First shape effective fill color: {effective_fill.solid_fill_color}")
 ```
 
-Sử dụng dữ liệu hiệu quả để chẩn đoán render, xác thực và so sánh. Nếu bạn chỉ kiểm tra [Presentation.master_theme](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/master_theme/), bạn có thể bỏ lỡ một master, layout, slide, hoặc ghi đè hình dạng thay đổi ngoại hình cuối cùng.
+Sử dụng dữ liệu hiệu quả để chẩn đoán render, xác thực và so sánh. Nếu bạn chỉ kiểm tra [Presentation.master_theme](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/master_theme/), bạn có thể bỏ lỡ một master, layout, slide hoặc ghi đè hình dạng thay đổi vẻ ngoài cuối cùng.
 
-## **Câu hỏi Thường gặp**
+## **Câu Hỏi Thường Gặp**
 
-**Áp dụng một chủ đề bên ngoài có ảnh hưởng tới mọi slide trong bản trình chiếu không?**
+**Áp dụng một theme bên ngoài có ảnh hưởng tới mọi slide trong bản trình chiếu không?**
 
-Không. [MasterSlide.apply_external_theme_to_depending_slides](https://reference.aspose.com/slides/python-net/aspose.slides/masterslide/apply_external_theme_to_depending_slides/) chỉ gán lại các slide phụ thuộc vào master đã chọn. Các slide dùng các master khác vẫn giữ chủ đề hiện có.
+Không. [MasterSlide.apply_external_theme_to_depending_slides](https://reference.aspose.com/slides/python-net/aspose.slides/masterslide/apply_external_theme_to_depending_slides/) chỉ gán lại các slide phụ thuộc vào master đã chọn. Các slide dùng master khác giữ nguyên theme hiện tại.
 
-**Tôi có thể áp dụng một chủ đề cho một slide duy nhất mà không thay đổi master không?**
+**Tôi có thể áp dụng một theme cho một slide duy nhất mà không thay đổi master không?**
 
-Có. Sử dụng [SlideThemeManager](https://reference.aspose.com/slides/python-net/aspose.slides.theme/slidethememanager/) của slide và khởi tạo ghi đè chủ đề của nó. Thay đổi sẽ chỉ ảnh hưởng cục bộ tới slide đó; các slide khác vẫn kế thừa chủ đề hiện tại.
+Có. Sử dụng [SlideThemeManager](https://reference.aspose.com/slides/python-net/aspose.slides.theme/slidethememanager/) của slide và khởi tạo ghi đè theme của nó. Thay đổi sẽ chỉ nằm ở slide đó; các slide khác vẫn kế thừa theme hiện có.
 
-**Cách an toàn nhất để mang một chủ đề từ một bản trình chiếu sang bản khác là gì?**
+**Cách an toàn nhất để chuyển theme từ một bản trình chiếu sang bản khác là gì?**
 
-Khi di chuyển một slide và bảo tồn ngoại hình nguồn, sao chép master nguồn vào bản đích và sao chép slide cùng master đó bằng [MasterSlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/masterslidecollection/add_clone/) và [SlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/slidecollection/add_clone/). Điều này giữ nguyên master, layout và chủ đề cùng nhau.
+Khi di chuyển một slide và bảo tồn giao diện nguồn, sao chép master nguồn vào bản đích và sao chép slide với master đó bằng [MasterSlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/masterslidecollection/add_clone/) và [SlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/slidecollection/add_clone/). Điều này giữ nguyên master, các layout và theme cùng nhau.
 
 **Làm sao tôi có thể xem các giá trị hiệu quả sau khi kế thừa và ghi đè?**
 
-Sử dụng [BaseOverrideThemeManager.create_theme_effective](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/create_theme_effective/) cho một slide hoặc chủ đề layout và các phương pháp dữ liệu‑hiệu quả tương ứng cho các đối tượng định dạng như [Background.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/background/get_effective/) và [FillFormat.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/fillformat/get_effective/). Các API này trả về các giá trị đã được giải quyết sau khi kế thừa và ghi đè được áp dụng.
+Sử dụng [BaseOverrideThemeManager.create_theme_effective](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/create_theme_effective/) cho một slide hoặc layout theme và các phương thức dữ liệu‑hiệu quả tương ứng cho các đối tượng định dạng như [Background.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/background/get_effective/) và [FillFormat.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/fillformat/get_effective/). Những API này trả về các giá trị đã được giải quyết sau khi kế thừa và ghi đè được áp dụng.

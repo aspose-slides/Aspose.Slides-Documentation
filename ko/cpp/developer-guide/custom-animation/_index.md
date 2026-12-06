@@ -1,45 +1,45 @@
 ---
-title: C++에서 사용자 지정 애니메이션 동작 만들기 및 수정
-linktitle: 사용자 지정 애니메이션
+title: C++에서 사용자 정의 애니메이션 동작 만들기 및 수정
+linktitle: 맞춤 애니메이션
 type: docs
 weight: 151
 url: /ko/cpp/custom-animation/
 keywords:
-- 사용자 지정 애니메이션
+- 맞춤 애니메이션
 - 애니메이션 동작
 - 모션 경로
 - PowerPoint
 - 프레젠테이션
 - C++
 - Aspose.Slides
-description: "PowerPoint 프레젠테이션에서 Aspose.Slides for C++를 사용하여 사용자 지정 애니메이션 동작 및 편집 가능한 모션 경로를 만들고, 검사하고, 수정합니다."
+description: "Aspose.Slides for C++을 사용하여 PowerPoint 프레젠테이션에서 맞춤 애니메이션 동작 및 편집 가능한 모션 경로를 만들고, 검사하고, 수정합니다."
 ---
 ## **개요**
 
-사용자 지정 애니메이션 동작을 통해 색상 변경, 도형 회전 또는 편집 가능한 모션 경로 따라 움직임 등 애니메이션 효과 내 개별 작업을 제어할 수 있습니다. 이 가이드에서는 동작을 만들고 결합하는 방법, 타이밍을 구성하는 방법, 기존 애니메이션을 검사·수정하는 방법, 그리고 속성이 프레젠테이션을 저장하고 다시 열 때 유지되는지 확인하는 방법을 보여줍니다.
+맞춤 애니메이션 동작을 사용하면 색상 변경, 도형 회전 또는 편집 가능한 경로 따라가기와 같은 애니메이션 효과 내 개별 작업을 제어할 수 있습니다. 이 가이드는 동작을 만들고 결합하는 방법, 타이밍을 구성하는 방법, 기존 애니메이션을 검토 및 수정하는 방법, 그리고 프레젠테이션을 저장하고 다시 열었을 때 속성이 유지되는지 확인하는 방법을 보여줍니다.
 
-미리 정의된 효과와 클릭 트리거에 대해서는 [도형 애니메이션](/slides/ko/cpp/shape-animation/)을 참고하십시오.
+For predefined effects and click triggers, see [도형 애니메이션](/slides/ko/cpp/shape-animation/).
 
-## **애니메이션 모델 이해하기**
+## **애니메이션 모델 이해**
 
-애니메이션은 **타임라인 → 시퀀스 → 효과 → 동작** 구조로 구성됩니다:
+An animation is organized as **Timeline → Sequence → Effect → Behaviors**:
 
-- 슬라이드의 [get_Timeline](https://reference.aspose.com/slides/ko/cpp/aspose.slides/ibaseslide/get_timeline/)에는 주요 시퀀스와 인터랙티브 시퀀스가 포함됩니다.
-- [ISequence](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/isequence/)은 효과들을 포함하며, 대상 도형이 서로 다를 수 있습니다.
-- [IEffect](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/ieffect/)은 대상 도형, 프리셋, 서브타입 및 효과 타이밍을 식별합니다.
-- [IEffect::get_Behaviors](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/ieffect/get_behaviors/)에는 색상 변경, 이동, 회전, 속성 설정 등 효과를 구현하는 작업이 들어 있습니다.
+- The slide's [get_Timeline](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_timeline/) contains its main sequence and interactive sequences.
+- An [ISequence](https://reference.aspose.com/slides/cpp/aspose.slides.animation/isequence/) contains effects, potentially targeting different shapes.
+- An [IEffect](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ieffect/) identifies a target shape, preset, subtype, and effect timing.
+- [IEffect::get_Behaviors](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ieffect/get_behaviors/) contains the operations that implement the effect: changing color, moving, rotating, setting a property, and so on.
 
 ## **개별 동작 만들기**
 
-[ISequence::AddEffect](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/isequence/addeffect/)를 호출하여 효과를 만들고 해당 효과의 [get_Behaviors](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/ieffect/get_behaviors/) 컬렉션에 접근합니다. 프리셋을 사용하면 이 컬렉션이 자동으로 채워집니다. 프리셋을 확장할 때는 기존 작업을 유지하고, 의도적으로 교체할 경우에는 [Clear](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/ibehaviorcollection/clear/)을 사용하십시오.
+Call [ISequence::AddEffect](https://reference.aspose.com/slides/cpp/aspose.slides.animation/isequence/addeffect/) to create an effect and access its [get_Behaviors](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ieffect/get_behaviors/) collection. A preset can populate this collection automatically. Keep its operations when extending the preset, or use [Clear](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorcollection/clear/) when deliberately replacing them.
 
-[IBehaviorFactory](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/ibehaviorfactory/)는 아래에 설명된 8가지 동작 유형을 생성합니다. 모션에 대해서는 [모션 경로 만들기](#build-a-motion-path)를 참고하세요. 각 생성 예제는 함수 내부에서 실행 가능한 독립된 코드이며, 이후 편집 예제는 사용되는 출력 파일을 명시합니다.
+[IBehaviorFactory](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorfactory/) creates the eight behavior types illustrated below. Motion is covered in [Build a Motion Path](#build-a-motion-path). Each creation example is self-contained code to run inside a function; later editing examples state which output file they use.
 
 ### **회전**
 
-[CreateRotationEffect](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/ibehaviorfactory/createrotationeffect/)를 사용하여 회전을 생성합니다. [get_By](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/irotationeffect/get_by/)는 상대 각도(도)를 지정하고, [get_From](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/irotationeffect/get_from/)과 [get_To](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/irotationeffect/get_to/)는 시작·종료 지점을 지정합니다.
+Use [CreateRotationEffect](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorfactory/createrotationeffect/) to create a rotation. [get_By](https://reference.aspose.com/slides/cpp/aspose.slides.animation/irotationeffect/get_by/) specifies a relative angle in degrees; [get_From](https://reference.aspose.com/slides/cpp/aspose.slides.animation/irotationeffect/get_from/) and [get_To](https://reference.aspose.com/slides/cpp/aspose.slides.animation/irotationeffect/get_to/) specify endpoints.
 
-예제는 Spin 효과를 시작점으로 하여 프리셋 작업을 하나의 회전 동작으로 교체하고, 해당 동작에 2초 지속 시간을 부여합니다. 90도라는 상대 각도는 도형의 초기 방향에서 ¼ 회전을 의미하므로 명시적 시작 각도가 필요하지 않습니다.
+The example starts with a Spin effect, replaces its preset operations with one rotation behavior, and gives that operation a two-second duration. A relative angle of 90 degrees expresses a quarter-turn from the shape's starting orientation, so no explicit starting angle is needed.
 
 ```cpp
 #include <DOM/Animation/BehaviorFactory.h>
@@ -84,13 +84,13 @@ presentation->Save(u"rotation.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-`rotation.pptx`에는 하나의 도형과 하나의 회전 동작이 포함됩니다. 아래의 컬렉션, 타이밍 및 회전 편집 예제는 이 파일을 사용합니다.
+`rotation.pptx` contains one shape and one rotation behavior. The collection, timing, and rotation-editing examples below use this file.
 
-### **크기 조정**
+### **크기**
 
-[X/Y 비율]을 사용하여 [CreateScaleEffect](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/ibehaviorfactory/createscaleeffect/)를 호출합니다. [get_From](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/iscaleeffect/get_from/)과 [get_To](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/iscaleeffect/get_to/)는 시작·종료 크기를 설명하고, [get_By](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/iscaleeffect/get_by/)는 상대 변화를 설명합니다. 여기서 100은 원래 크기를 의미합니다.
+Use [CreateScaleEffect](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorfactory/createscaleeffect/) with X/Y percentages: [get_From](https://reference.aspose.com/slides/cpp/aspose.slides.animation/iscaleeffect/get_from/) and [get_To](https://reference.aspose.com/slides/cpp/aspose.slides.animation/iscaleeffect/get_to/) describe the starting and ending size, while [get_By](https://reference.aspose.com/slides/cpp/aspose.slides.animation/iscaleeffect/get_by/) describes a relative change. Here, 100 means the original size.
 
-예제는 두 차원을 100%에서 125%로 2초에 걸쳐 확대합니다. 가로·세로 비율을 동일하게 유지하면 도형 비율이 유지되며, 비율이 다르면 한 차원이 더 늘어납니다.
+The example grows both dimensions from 100% to 125% over two seconds. Using equal horizontal and vertical percentages keeps the shape's proportions; different percentages would stretch one dimension more than the other.
 
 ```cpp
 #include <DOM/Animation/BehaviorFactory.h>
@@ -141,13 +141,15 @@ presentation->Dispose();
 
 ### **색상**
 
-[CreateColorEffect](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/ibehaviorfactory/createcoloreffect/)를 사용해 채우기 색을 파란색에서 주황색으로 변경합니다. [get_From](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/icoloreffect/get_from/)과 [get_To](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/icoloreffect/get_to/)는 색상이고, [get_By](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/icoloreffect/get_by/)는 색상 오프셋입니다. [IBehavior::get_Properties](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/ibehavior/get_properties/)는 애니메이션 대상 속성을 식별합니다.
+Choose how PowerPoint interpolates between the [get_From](https://reference.aspose.com/slides/cpp/aspose.slides.animation/icoloreffect/get_from/) and [get_To](https://reference.aspose.com/slides/cpp/aspose.slides.animation/icoloreffect/get_to/) fill colors with [IColorEffect::get_ColorSpace](https://reference.aspose.com/slides/cpp/aspose.slides.animation/icoloreffect/get_colorspace/). [ColorSpace::RGB](https://reference.aspose.com/slides/cpp/aspose.slides.animation/colorspace/) interpolates the red, green, and blue channels. HSL uses hue, saturation, and lightness. For HSL, [IColorEffect::get_Direction](https://reference.aspose.com/slides/cpp/aspose.slides.animation/icoloreffect/get_direction/) selects the [clockwise or counterclockwise](https://reference.aspose.com/slides/cpp/aspose.slides.animation/colordirection/) path around the hue wheel. Both directions play from the starting color to the ending color while the shape stays in place.
 
-도형의 고정 채우기 색은 파란색으로 초기화되며, 이는 애니메이션 시작 색과 일치합니다. 채우기 색 속성을 선택하면 동작이 어떤 부분을 변경할지 알 수 있습니다. 저장된 효과는 2초간 주황색으로 전환되는 것을 설명합니다.
+The example uses [CreateColorEffect](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorfactory/createcoloreffect/) to animate the fill of three rectangles from red to blue. All three start together and run for six seconds.
 
 ```cpp
 #include <DOM/Animation/BehaviorFactory.h>
 #include <DOM/Animation/BehaviorProperty.h>
+#include <DOM/Animation/ColorDirection.h>
+#include <DOM/Animation/ColorSpace.h>
 #include <DOM/Animation/EffectSubtype.h>
 #include <DOM/Animation/EffectTriggerType.h>
 #include <DOM/Animation/EffectType.h>
@@ -178,32 +180,58 @@ using namespace System::Drawing;
 auto presentation = MakeObject<Presentation>();
 auto slide = presentation->get_Slide(0);
 
-auto shape = slide->get_Shapes()->AddAutoShape(ShapeType::Rectangle, 100, 100, 160, 80);
-shape->get_FillFormat()->set_FillType(FillType::Solid);
-shape->get_FillFormat()->get_SolidFillColor()->set_Color(Color::get_Blue());
-
-auto effect = slide->get_Timeline()->get_MainSequence()->AddEffect(shape, EffectType::ChangeFillColor, EffectSubtype::None, EffectTriggerType::OnClick);
-effect->get_Behaviors()->Clear();
-
 auto factory = MakeObject<BehaviorFactory>();
-auto color = factory->CreateColorEffect();
-color->get_Properties()->Add(BehaviorProperty::get_FillColor()->get_Value());
-color->get_From()->set_Color(Color::get_Blue());
-color->get_To()->set_Color(Color::get_Orange());
-color->get_Timing()->set_Duration(2.0f);
 
-effect->get_Behaviors()->Add(color);
+struct ColorSetting
+{
+    String label;
+    ColorSpace space;
+    ColorDirection direction;
+};
+const ColorSetting settings[] =
+{
+    {u"RGB", ColorSpace::RGB, ColorDirection::Clockwise},
+    {u"HSL clockwise", ColorSpace::HSL, ColorDirection::Clockwise},
+    {u"HSL counterclockwise", ColorSpace::HSL, ColorDirection::CounterClockwise}
+};
 
-presentation->Save(u"color.pptx", SaveFormat::Pptx);
+auto x = 30;
+for (const auto& setting : settings)
+{
+    auto shape = slide->get_Shapes()->AddAutoShape(ShapeType::Rectangle, x, 190, 210, 120);
+    shape->AddTextFrame(setting.label);
+    shape->get_FillFormat()->set_FillType(FillType::Solid);
+    shape->get_FillFormat()->get_SolidFillColor()->set_Color(Color::get_Red());
+
+    auto effect = slide->get_Timeline()->get_MainSequence()->AddEffect(shape, EffectType::ChangeFillColor, EffectSubtype::None, EffectTriggerType::WithPrevious);
+    effect->get_Behaviors()->Clear();
+
+    auto color = factory->CreateColorEffect();
+    color->get_Properties()->Add(BehaviorProperty::get_FillColor()->get_Value());
+    color->get_From()->set_Color(Color::get_Red());
+    color->get_To()->set_Color(Color::get_Blue());
+    color->set_ColorSpace(setting.space);
+    color->set_Direction(setting.direction);
+    color->get_Timing()->set_Duration(6.0f);
+    effect->get_Behaviors()->Add(color);
+
+    x += 225;
+}
+
+presentation->Save(u"color-spaces.pptx", SaveFormat::Pptx);
 
 presentation->Dispose();
 ```
 
+Open `color-spaces.pptx` in PowerPoint and press **F5** to start the slide show. Watch the fills halfway through the transition. The RGB rectangle passes through dark purple, the clockwise HSL rectangle through green, and the counterclockwise HSL rectangle through bright magenta.
+
+![PowerPoint에서 빨간색에서 파란색으로 변하는 세 개의 사각형이 각각 어두운 보라, 녹색, 마젠타 색을 거칩니다.](color-spaces.gif)
+
 ### **필터**
 
-[CreateFilterEffect](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/ibehaviorfactory/createfiltereffect/)를 사용해 와이프 효과를 선택합니다. [get_Type](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/ifiltereffect/get_type/), [get_Subtype](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/ifiltereffect/get_subtype/), [get_Reveal](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/ifiltereffect/get_reveal/)는 필터 종류, 방향, 표시·숨김 여부를 지정합니다.
+Use [CreateFilterEffect](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorfactory/createfiltereffect/) to select a wipe. [get_Type](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ifiltereffect/get_type/), [get_Subtype](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ifiltereffect/get_subtype/), and [get_Reveal](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ifiltereffect/get_reveal/) specify the filter, direction, and whether to reveal or hide the shape.
 
-예제는 오른쪽 방향 서브타입을 사용해 도형을 표시하는 2초 와이프를 구성합니다. 필터 설정은 효과 내부 동작에 속하므로 프리셋의 원래 작업을 제거한 뒤 구성합니다.
+This example configures a two-second wipe that reveals the shape using the right-direction subtype. The filter settings belong to the behavior inside the effect, so they are configured after the preset's original operations have been removed.
 
 ```cpp
 #include <DOM/Animation/BehaviorFactory.h>
@@ -255,9 +283,9 @@ presentation->Dispose();
 
 ### **속성**
 
-[CreatePropertyEffect](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/ibehaviorfactory/createpropertyeffect/)를 사용해 불투명도를 애니메이션합니다. [get_From](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/ipropertyeffect/get_from/), [get_To](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/ipropertyeffect/get_to/), [get_By](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/ipropertyeffect/get_by/)는 문자열이며, [get_ValueType](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/ipropertyeffect/get_valuetype/)와 [get_CalcMode](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/ipropertyeffect/get_calcmode/)에 따라 해석됩니다. 세 값을 모두 무작위로 지정하기보다 끝점 또는 상대 오프셋을 선택하십시오.
+Use [CreatePropertyEffect](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorfactory/createpropertyeffect/) to animate opacity. [get_From](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ipropertyeffect/get_from/), [get_To](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ipropertyeffect/get_to/), and [get_By](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ipropertyeffect/get_by/) are strings interpreted using [get_ValueType](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ipropertyeffect/get_valuetype/) and [get_CalcMode](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ipropertyeffect/get_calcmode/). Choose endpoints or a relative offset rather than setting all three indiscriminately.
 
-여기서는 대상 속성을 불투명도로 선택하고, 문자열 “25%”에서 “100%”로 변화한다는 의미입니다. 선형 보간을 사용해 점진적인 변화를 구현합니다. 다른 속성에 적용할 경우 해당 속성에 맞는 값 유형과 끝점 값을 선택하면 됩니다.
+Here, the selected attribute is opacity, and the numeric strings represent a change from 25% opacity to full opacity. Linear interpolation describes a gradual change between those values. When adapting this example to another attribute, choose a value type and endpoint values appropriate to that attribute.
 
 ```cpp
 #include <DOM/Animation/BehaviorFactory.h>
@@ -312,9 +340,9 @@ presentation->Dispose();
 
 ### **설정**
 
-[CreateSetEffect](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/ibehaviorfactory/createseteffect/)를 사용해 [get_To](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/iseteffect/get_to/)로 가시성을 지정합니다. Set 동작은 끝점 사이를 보간하지 않습니다.
+Use [CreateSetEffect](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorfactory/createseteffect/) to assign visibility through [get_To](https://reference.aspose.com/slides/cpp/aspose.slides.animation/iseteffect/get_to/). A set behavior does not interpolate between endpoints.
 
-예제는 가시성 속성을 선택하고, 동작 실행 시 문자열 `visible`을 할당합니다. C++에서는 문자열을 객체로 감싸서 Set 동작에 전달합니다. 최소 프레젠테이션에서는 사각형이 이미 보이므로 눈에 띄는 변화가 없을 수 있습니다. 이 동작은 다른 효과와 결합해 도형이 숨겨지거나 표시되는 시점을 제어할 때 유용합니다.
+The example selects the visibility attribute and assigns the string `visible` when the behavior runs. In C++, box the string as an object before assigning it to the set behavior. The rectangle is already visible in this minimal presentation, so the assignment may not produce an obvious visual change on its own. Such an operation is useful as part of a larger effect that also controls when the shape becomes hidden or visible.
 
 ```cpp
 #include <DOM/Animation/BehaviorFactory.h>
@@ -364,9 +392,9 @@ presentation->Dispose();
 
 ### **명령**
 
-[CreateCommandEffect](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/ibehaviorfactory/createcommandeffect/)를 사용하고, [get_Type](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/icommandeffect/get_type/), [get_CommandString](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/icommandeffect/get_commandstring/), [get_ShapeTarget](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/icommandeffect/get_shapetarget/)을 설정합니다. 작업 디렉터리에 `sample.wav` 파일을 두고, 예제에서는 이를 [AddAudioFrameEmbedded](https://reference.aspose.com/slides/ko/cpp/aspose.slides/ishapecollection/addaudioframeembedded/)으로 삽입한 뒤 재생 명령을 오디오 프레임에 연결합니다.
+Use [CreateCommandEffect](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorfactory/createcommandeffect/) and configure [get_Type](https://reference.aspose.com/slides/cpp/aspose.slides.animation/icommandeffect/get_type/), [get_CommandString](https://reference.aspose.com/slides/cpp/aspose.slides.animation/icommandeffect/get_commandstring/), and [get_ShapeTarget](https://reference.aspose.com/slides/cpp/aspose.slides.animation/icommandeffect/get_shapetarget/). Place a WAV recording named `sample.wav` in the working directory. This example embeds it with [AddAudioFrameEmbedded](https://reference.aspose.com/slides/cpp/aspose.slides/ishapecollection/addaudioframeembedded/) and attaches a play command to the audio frame.
 
-오디오 프레임은 효과와 명령 모두의 대상이 됩니다. 이렇게 하면 재생 요청이 삽입된 녹음 파일에 연결되며, 명령 문자열만으로는 제어할 미디어 개체를 알 수 없습니다. 이 효과는 슬라이드 쇼 재생 중 클릭 시 시작하도록 구성됩니다.
+The audio frame is both the effect's target and the command's target. This connects the play request to the embedded recording; a command string by itself does not identify which media object to control. The effect is configured to start on a click during the slideshow.
 
 ```cpp
 #include <DOM/Animation/BehaviorFactory.h>
@@ -416,13 +444,13 @@ audioStream->Close();
 presentation->Dispose();
 ```
 
-저장하면 `command.pptx`에 명령이 저장되지만 녹음은 재생되지 않습니다. 재생하려면 해당 명령과 미디어 대상을 지원하는 슬라이드 쇼 플레이어가 필요합니다.
+Saving stores the command in `command.pptx`; it does not play the recording. Playback requires a slideshow player that supports the command and its media target.
 
-## **동작 컬렉션 관리하기**
+## **동작 컬렉션 관리**
 
-[IBehaviorCollection](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/ibehaviorcollection/)은 [Add](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/ibehaviorcollection/add/), [Insert](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/ibehaviorcollection/insert/), [Remove](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/ibehaviorcollection/remove/), [RemoveAt](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/ibehaviorcollection/removeat/)을 지원합니다. 이 예제는 `rotation.pptx`를 열어 스케일링을 추가하고, 회전 앞에 삽입한 뒤 회전을 제거합니다. 같은 객체를 제거하고 다시 삽입하면 복사본을 만들지 않고 저장된 위치만 변경됩니다.
+[IBehaviorCollection](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorcollection/) supports [Add](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorcollection/add/), [Insert](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorcollection/insert/), [Remove](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorcollection/remove/), and [RemoveAt](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorcollection/removeat/). This example opens `rotation.pptx`, adds scaling, moves it before rotation, and removes the rotation. Removing and reinserting the same object changes its stored position without making a copy.
 
-편집 흐름은 컬렉션을 회전‑스케일에서 스케일‑회전, 그리고 결국 스케일만 남도록 바꿉니다. 인덱스는 현재 컬렉션을 기준으로 하므로 재정렬 후 회전의 새로운 인덱스를 사용해 제거합니다. 최종 열거 결과 저장될 동작을 확인합니다.
+The sequence of edits changes the collection from rotation–scale to scale–rotation, then to scale only. Indices refer to the current collection, so the removal uses the rotation's new index after reordering. The final enumeration confirms which behavior will be saved.
 
 ```cpp
 #include <DOM/Animation/BehaviorFactory.h>
@@ -468,17 +496,17 @@ presentation->Save(u"collection-edited.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-출력은 `ScaleEffect`만 남습니다. 컬렉션 순서는 자체적으로 동작을 연속 재생하도록 예약하지 않습니다. 전체 동작을 교체할 때만 Clear를 사용하십시오.
+The output is `ScaleEffect`: only scaling remains. Collection order does not, by itself, schedule behaviors one after another. Clear the collection only when replacing all its operations.
 
-## **동작 타이밍 구성하기**
+## **동작 타이밍 구성**
 
-[IBehavior::get_Timing](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/ibehavior/get_timing/)은 [ITiming](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/itiming/)을 노출하며, 이는 [IEffect::get_Timing](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/ieffect/get_timing/)와 독립적입니다. 효과 타이밍은 전체 효과를 예약하고, 동작 타이밍은 그 안의 개별 작업을 설명합니다.
+[IBehavior::get_Timing](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehavior/get_timing/) exposes [ITiming](https://reference.aspose.com/slides/cpp/aspose.slides.animation/itiming/), independently of [IEffect::get_Timing](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ieffect/get_timing/). Effect timing schedules the enclosing effect; behavior timing describes an operation inside it.
 
-### **지속 시간·지연·반복·가속 설정**
+### **지속시간, 지연, 반복 및 가속 설정**
 
-`rotation.pptx`를 열고, 초 단위로 [get_Duration](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/itiming/get_duration/)과 [get_TriggerDelayTime](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/itiming/get_triggerdelaytime/)을 설정한 뒤, [get_RepeatCount](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/itiming/get_repeatcount/)를 구성합니다. [get_Accelerate](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/itiming/get_accelerate/)와 [get_Decelerate](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/itiming/get_decelerate/)는 지속 시간의 비율이며, 합계는 1 이하로 유지합니다.
+Open `rotation.pptx` and set [get_Duration](https://reference.aspose.com/slides/cpp/aspose.slides.animation/itiming/get_duration/) and [get_TriggerDelayTime](https://reference.aspose.com/slides/cpp/aspose.slides.animation/itiming/get_triggerdelaytime/) in seconds, then configure [get_RepeatCount](https://reference.aspose.com/slides/cpp/aspose.slides.animation/itiming/get_repeatcount/). [get_Accelerate](https://reference.aspose.com/slides/cpp/aspose.slides.animation/itiming/get_accelerate/) and [get_Decelerate](https://reference.aspose.com/slides/cpp/aspose.slides.animation/itiming/get_decelerate/) are fractions of the duration; keep their sum at most 1.
 
-입력 파일은 회전 예제에서 만든 파일이며, 첫 번째 동작이 회전임이 알려져 있습니다. 이 예제는 해당 동작의 타이밍만 변경하고, 90도 회전 각도는 그대로 유지합니다. 각도와 타이밍을 별도로 관리하면 애니메이션을 다시 빌드하지 않고도 속도를 조정하기 쉽습니다.
+The input file is the one created in the rotation example, where the first behavior is known to be a rotation. This example changes only that behavior's timing; its 90-degree angle remains intact. Keeping the angle and timing separate makes it easier to adjust the pace without rebuilding the animation.
 
 ```cpp
 #include <DOM/Animation/IBehaviorCollection.h>
@@ -512,33 +540,33 @@ presentation->Save(u"timing.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-동작은 2초 지속, 0.5초 지연, 반복 횟수 3을 사용합니다. 지속 시간의 앞·뒤 20%는 가속·감속에 사용됩니다.
+The behavior uses a two-second duration, a half-second delay, and a repeat count of 3. The first and last 20% of its duration are used for acceleration and deceleration.
 
-다른 반복 정책으로는 [get_RepeatDuration](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/itiming/get_repeatduration/), [get_RepeatUntilEndSlide](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/itiming/get_repeatuntilendslide/), [get_RepeatUntilNextClick](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/itiming/get_repeatuntilnextclick/)이 있으며, 모두를 동시에 활성화하지 말고 하나를 선택하십시오. [get_AutoReverse](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/itiming/get_autoreverse/)는 전방 재생 후 역방향 재생을 수행합니다. 가속·감속은 연속적인 변화에만 적용되며, 이산 할당이나 명령에는 적용되지 않습니다.
+Other repeat policies include [get_RepeatDuration](https://reference.aspose.com/slides/cpp/aspose.slides.animation/itiming/get_repeatduration/), [get_RepeatUntilEndSlide](https://reference.aspose.com/slides/cpp/aspose.slides.animation/itiming/get_repeatuntilendslide/), and [get_RepeatUntilNextClick](https://reference.aspose.com/slides/cpp/aspose.slides.animation/itiming/get_repeatuntilnextclick/); choose a policy rather than enabling them all together. [get_AutoReverse](https://reference.aspose.com/slides/cpp/aspose.slides.animation/itiming/get_autoreverse/) plays the animation backwards after the forward pass. Acceleration and deceleration apply to continuous changes, not discrete assignments or commands.
 
-## **모션 경로 만들기**
+## **경로 만들기**
 
-[CreateMotionEffect](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/ibehaviorfactory/createmotioneffect/)를 사용해 모션을 생성합니다. [get_From](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/imotioneffect/get_from/), [get_To](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/imotioneffect/get_to/), [get_By](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/imotioneffect/get_by/)는 백분율 기반 좌표 또는 오프셋을 설명합니다. 편집 가능한 경로를 만들려면 [MotionPath](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/motionpath/)를 생성하고 이를 [IMotionEffect::get_Path](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/imotioneffect/get_path/)에 할당합니다. [IMotionPath](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/imotionpath/)는 경로 명령을 저장합니다.
+Use [CreateMotionEffect](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorfactory/createmotioneffect/) to create motion. Its [get_From](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotioneffect/get_from/), [get_To](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotioneffect/get_to/), and [get_By](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotioneffect/get_by/) describe percentage-based coordinates or offsets. For an editable route, create a [MotionPath](https://reference.aspose.com/slides/cpp/aspose.slides.animation/motionpath/) and assign it to [IMotionEffect::get_Path](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotioneffect/get_path/). [IMotionPath](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotionpath/) stores the path commands.
 
-[MotionCommandPathType](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/motioncommandpathtype/)은 동작을 선택합니다:
+[MotionCommandPathType](https://reference.aspose.com/slides/cpp/aspose.slides.animation/motioncommandpathtype/) selects the operation:
 
 | Command | Points | Meaning |
 | --- | --- | --- |
-| MoveTo | One | 시작 위치 설정 |
-| LineTo | One | 직선 구간을 따라 끝점까지 이동 |
-| CurveTo | Three | 두 개의 제어점과 끝점으로 정의된 3차 곡선 따라 이동 |
-| CloseLoop | None | 시작 위치로 돌아감 |
-| End | None | 경로 종료 |
+| MoveTo | One | Set the starting position. |
+| LineTo | One | Move along a straight segment to its endpoint. |
+| CurveTo | Three | Follow a cubic curve defined by two control points and an endpoint. |
+| CloseLoop | None | Return to the starting position. |
+| End | None | Finish the path. |
 
-[MotionPathPointsType](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/motionpathpointstype/)은 코너 포인트·스무스 포인트 등 점 편집 특성을 나타내며, 명령 유형을 대체하지는 않습니다. 아래 곡선 예제에서는 곡선 포인트 유형을, 직선 구간에서는 코너 포인트 유형을 사용하십시오.
+[MotionPathPointsType](https://reference.aspose.com/slides/cpp/aspose.slides.animation/motionpathpointstype/) describes point-editing characteristics, such as corner or smooth points. It does not replace the command type. Use a curve point type for the curve example below, and a corner point type for the straight segments.
 
-경로 좌표는 슬라이드 크기에 정규화됩니다. X 변위 0.25는 슬라이드 너비의 ¼을 의미하며, 0.25 포인트가 아닙니다. Y는 아래쪽이 양수입니다. 절대 명령은 경로 좌표계에서 위치를 지정하고, 상대 명령은 현재 위치에서 오프셋을 지정합니다. 이는 [get_Origin](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/imotioneffect/get_origin/)이 선택하는 경로 기준 프레임 및 [get_PathEditMode](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/imotioneffect/get_patheditmode/)과는 별개이며, 도형 이동 시 경로가 어떻게 움직이는지를 제어합니다.
+Path coordinates are normalized to slide dimensions: an X displacement of 0.25 represents one quarter of the slide width, not 0.25 points. Positive Y runs downward. Absolute commands specify positions in the path coordinate system; relative commands specify offsets from the current position. This is separate from [get_Origin](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotioneffect/get_origin/), which selects the path's reference frame, and [get_PathEditMode](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotioneffect/get_patheditmode/), which controls how the path moves when the shape is moved.
 
 ### **직선 경로 만들기**
 
-시작점, 하나의 직선 구간, 그리고 종료 명령을 포함하는 모션 동작을 만듭니다. [IMotionPath::Add](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/imotionpath/add/)는 명령 유형, 해당 점들, 점 유형, 그리고 상대 좌표 플래그를 받습니다.
+Create a motion behavior with a starting point, one straight segment, and an end command. [IMotionPath::Add](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotionpath/add/) takes the command type, its points, the point type, and a relative-coordinate flag.
 
-시작 명령은 (0, 0)을 설정하고, 직선은 (0.25, 0)으로 끝나면서 슬라이드 폭의 ¼에 해당하는 수평 변위를 만듭니다. 종료 명령은 좌표가 없습니다. 경로를 할당하고 모션 동작을 효과에 추가하면 해당 경로가 사각형에 연결됩니다.
+The starting command establishes (0, 0), and the line ends at (0.25, 0), giving the route a horizontal displacement of one quarter of the slide width. The ending command has no coordinate points. Once the path is assigned, adding the motion behavior to the effect connects that route to the rectangle.
 
 ```cpp
 #include <DOM/Animation/BehaviorFactory.h>
@@ -601,13 +629,13 @@ presentation->Save(u"motion.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-`motion.pptx`에는 세 개의 경로 명령을 가진 하나의 모션 동작이 포함됩니다. 아래 파일 편집 예제는 이 구조를 전제로 합니다.
+`motion.pptx` contains one motion behavior with three path commands. The following file-editing examples use this known structure.
 
 ### **절대 좌표와 상대 좌표 비교**
 
-다음 두 경로 객체는 동일한 경로를 설명합니다. 절대 명령은 (0.3, 0.1)에서 끝나고, 상대 명령은 현재 위치 (0.2, 0)에 (0.1, 0.1)을 더합니다.
+These two path objects describe the same route. The absolute command ends at (0.3, 0.1); the relative command adds (0.1, 0.1) to the current position, (0.2, 0).
 
-두 경로 모두 동일한 시작 위치에서 시작합니다. 상대 직선의 경우 현재 위치에 X·Y 오프셋을 더해 끝점을 구하고, 절대 직선은 끝점을 직접 읽습니다. 좌표를 변환하지 않고 플래그만 전환하면 다른 경로가 됩니다.
+Both paths start at the same position. For the relative line, add its X and Y offsets to the current position to obtain the endpoint; for the absolute line, read the endpoint directly. Switching the flag without converting the coordinates would describe a different route.
 
 ```cpp
 #include <DOM/Animation/IMotionCmdPath.h>
@@ -636,13 +664,19 @@ auto relativeOffsets = MakeArray<PointF>({ PointF(0.1f, 0.1f) });
 relativePath->Add(MotionCommandPathType::LineTo, relativeOffsets, MotionPathPointsType::Corner, true);
 ```
 
-경로 중 하나를 모션 동작에 할당하면 프레젠테이션에서 사용할 수 있습니다. 마지막 Boolean 인자는 해당 명령에 대해 상대 좌표를 사용할지 선택합니다.
+Assign either path to a motion behavior to use it in a presentation. The final Boolean argument selects relative coordinates for that command.
+
+<!-- visual-explanation:custom-animation:start -->
+[![Equivalent routes start at .2,0 and end at .3,.1, using either an absolute endpoint or a relative .1,.1 offset.](visual-custom-animation-2b5c03cbaedf.svg)](visual-custom-animation-2b5c03cbaedf.svg)
+
+*Both path commands end at (0.3, 0.1). The absolute command specifies that endpoint; the relative command adds (0.1, 0.1) to the current position (0.2, 0). The diagrams show path-coordinate arithmetic, not measured slide pixels.*
+<!-- visual-explanation:custom-animation:end -->
 
 ### **직선을 곡선으로 교체**
 
-`motion.pptx`를 열고 직선 명령을 3차 곡선으로 교체합니다. 먼저 두 개의 제어점을 제공하고, 그 다음에 끝점을 제공합니다.
+Open `motion.pptx` and replace its line command with a cubic curve. Supply the two control points first, followed by the endpoint.
 
-시작 위치는 앞선 명령에 의해 제공됩니다. 처음 두 점은 곡선을 형성하고, 세 번째는 목적지이며, 연속적인 목적지가 아니라는 점에 유의하십시오. 명령 유형, 점 편집 유형, 점 배열을 동시에 업데이트하면 새로운 기하학에 맞게 구간이 일관됩니다.
+The starting position is supplied by the preceding command. The first two points shape the curve, while the third is its destination; they are not three successive destinations. Updating the command type, point-editing type, and point array together keeps the segment consistent with its new geometry.
 
 ```cpp
 #include <DOM/Animation/IBehaviorCollection.h>
@@ -682,17 +716,17 @@ presentation->Save(u"curve.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-`curve.pptx`의 경로는 여전히 세 개의 명령을 가지고 있지만, 중간 명령이 이제 곡선을 정의합니다.
+The path in `curve.pptx` still has three commands; its middle command now defines a curve.
 
-## **저장된 경로 검사 및 편집**
+## **저장된 경로 검토 및 편집**
 
-각 [IMotionCmdPath](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/imotioncmdpath/)는 [get_Points](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/imotioncmdpath/get_points/), [get_CommandType](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/imotioncmdpath/get_commandtype/), [get_PointsType](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/imotioncmdpath/get_pointstype/), [get_IsRelative](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/imotioncmdpath/get_isrelative/)를 노출합니다. 아래 예제는 `motion.pptx`에 알려진 세 명령 경로를 사용합니다. 임의 입력의 경우, 편집 전 인덱스로 접근하기 전에 목표 효과를 찾고 명령 유형·점 개수를 확인하십시오.
+Each [IMotionCmdPath](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotioncmdpath/) exposes [get_Points](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotioncmdpath/get_points/), [get_CommandType](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotioncmdpath/get_commandtype/), [get_PointsType](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotioncmdpath/get_pointstype/), and [get_IsRelative](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotioncmdpath/get_isrelative/). The following examples use the known three-command path in `motion.pptx`. For arbitrary input, locate the intended effect and check command types and point counts before editing by index.
 
 ### **명령 및 좌표 읽기**
 
-경로를 변경 없이 읽습니다. 종료·닫기 명령은 점이 필요 없으므로 null 점 배열을 허용합니다.
+Read the path without changing it. End and close-loop commands need no points, so allow for a null point array.
 
-출력은 각 명령과 상대 좌표 플래그를 짝지은 뒤 점을 나열합니다. 이를 통해 경로를 수정하기 전에 끝점과 오프셋을 구분할 수 있습니다. 곡선은 세 점을, 이 파일의 직선은 하나의 점만 나열합니다.
+The output pairs each command with its relative-coordinate flag before listing its points. This lets you distinguish an endpoint from an offset before modifying the path. A curve would list three points, whereas the straight line in this file lists only one.
 
 ```cpp
 #include <DOM/Animation/IBehaviorCollection.h>
@@ -730,13 +764,13 @@ for (auto segment : path)
 presentation->Dispose();
 ```
 
-목록에는 시작점, (0.25, 0)에서 끝나는 절대 직선, 그리고 종료 명령이 포함됩니다.
+The listing contains a starting point, an absolute line ending at (0.25, 0), and an end command.
 
 ### **끝점 변경**
 
-`motion.pptx`를 열고 직선의 점 배열을 교체해 끝점을 이동합니다.
+Open `motion.pptx` and replace the line's point array to move its endpoint.
 
-입력 파일에서 인덱스 0은 시작 명령, 인덱스 1은 직선입니다. 직선의 단일 점을 교체하면 명령 유형·타이밍·컬렉션 내 위치는 그대로 두고 목적지만 바뀝니다. 명령이 절대 좌표를 사용하므로 새로운 쌍은 오프셋이 아니라 위치를 지정합니다.
+In the input file, index 0 is the starting command and index 1 is the line. Replacing the line's single point changes its destination without changing its command type, timing, or position in the collection. Because the command uses absolute coordinates, the new pair specifies a position rather than an added offset.
 
 ```cpp
 #include <DOM/Animation/IBehaviorCollection.h>
@@ -771,13 +805,13 @@ presentation->Save(u"motion-endpoint.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-`motion-endpoint.pptx`의 직선은 (0.4, 0.1)에서 끝나며, 원본 파일은 변경되지 않습니다.
+The line in `motion-endpoint.pptx` ends at (0.4, 0.1); the original file is unchanged.
 
 ### **구간 교체**
 
-[Insert](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/imotionpath/insert/)와 [RemoveAt](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/imotionpath/removeat/)를 사용해 `motion.pptx`의 직선을 교체합니다. 삽입 시 기존 직선은 인덱스 2로 이동합니다.
+Use [Insert](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotionpath/insert/) and [RemoveAt](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotionpath/removeat/) to replace the line in `motion.pptx`. Inserting shifts the old line to index 2.
 
-이 방법은 기존 좌표를 편집하는 대신 명령 객체 자체를 교체함을 보여줍니다. 삽입 후 컬렉션은 일시적으로 시작 명령, 새로운 직선, 기존 직선, 종료 명령 순서로 구성됩니다. 인덱스 2를 제거하면 기존 직선이 사라지고 새로운 경로가 남습니다.
+This demonstrates replacing a command object rather than editing its existing coordinates. After insertion, the collection temporarily contains the starting command, the new line, the old line, and the end command. Removing index 2 discards the old line and leaves the new route in place.
 
 ```cpp
 #include <DOM/Animation/IBehaviorCollection.h>
@@ -816,13 +850,13 @@ presentation->Save(u"motion-edited.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-저장된 경로는 여전히 세 개의 명령을 가지고 있으며, 새로운 직선은 (0.2, 0.1)에서 끝나고 종료 명령이 마지막에 위치합니다.
+The saved path still has three commands, with the new line ending at (0.2, 0.1) and the end command last.
 
 ## **기존 동작 수정 및 검증**
 
-동작 인덱스를 모를 경우 유형으로 선택합니다. 이 예제는 `rotation.pptx`를 열어 [IRotationEffect](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/irotationeffect/)를 찾고 각도를 변경한 뒤, 다시 열어 저장된 값을 확인합니다.
+When the behavior's index is unknown, select it by type. This example opens `rotation.pptx`, finds its [IRotationEffect](https://reference.aspose.com/slides/cpp/aspose.slides.animation/irotationeffect/), changes the angle, and checks the saved value after reopening.
 
-형식 검사는 루프가 회전이 아닌 동작을 건너뛰게 합니다. 두 번째 로드는 저장된 파일을 별도의 프레젠테이션 객체에 읽어 들여, 메모리에 남아 있는 값이 아니라 영구 저장된 데이터를 비교합니다. 이 예제는 기본 시퀀스의 첫 번째 효과가 회전임을 전제로 하며, 유형으로 동작을 선택한다고 해서 임의 프레젠테이션에서 올바른 효과를 찾는 것은 아닙니다.
+The type check allows the loop to skip behaviors that are not rotations. The second load reads the saved file into a separate presentation object, so the comparison checks persisted data rather than the value still held in memory. This example still assumes the known effect is first in the main sequence; selecting a behavior by type does not locate the correct effect in an arbitrary presentation.
 
 ```cpp
 #include <DOM/Animation/IBehaviorCollection.h>
@@ -868,41 +902,41 @@ presentation->Dispose();
 reopened->Dispose();
 ```
 
-출력은 `Rotation preserved: True`입니다. 다른 동작에도 동일한 유형 검사 패턴을 적용하십시오. 전체 보존 검사를 위해서는 대상 도형, 효과, 동작 유형·순서, 타이밍, 경로 명령을 모두 비교하고, 부동소수점 값은 수치 허용오차를 사용하십시오. 애니메이션 레이아웃이 알려지지 않은 프레젠테이션에 대해서는 [도형 애니메이션 읽기](/slides/ko/cpp/shape-animation/#read-shape-animations)를 참조해 기본·인터랙티브 시퀀스를 탐색하십시오.
+The output is `Rotation preserved: True`. Apply the same type-checking pattern to other behaviors. For a complete preservation check, compare the target shape, effect, behavior types and order, timing, and path commands. Use a numeric tolerance for floating-point values. For a presentation with an unknown animation layout, see [Read Shape Animations](/slides/ko/cpp/shape-animation/#read-shape-animations) for traversal of main and interactive sequences.
 
 ## **동작 순서, 프리셋 및 재생**
 
-[IBehaviorCollection](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/ibehaviorcollection/)의 순서는 효과 작업이 저장되는 순서이며, 앞선 동작이 자동으로 기다리는 재생 목록이 아닙니다. 타이밍과 포함 효과가 예약을 결정합니다. 동작은 겹칠 수 있고, 동일 속성에 대한 작업은 [get_Additive](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/ibehavior/get_additive/)와 [get_Accumulate](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/ibehavior/get_accumulate/)를 통해 상호 작용할 수 있습니다. 컬렉션 순서만으로 “이동 후 회전”을 예약하지 말고, 명시적인 타이밍이나 별도 효과를 사용하십시오. 자세한 내용은 [도형 애니메이션](/slides/ko/cpp/shape-animation/)을 참고하십시오.
+The order in [IBehaviorCollection](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorcollection/) is the stored order of an effect's operations. It is not a playlist in which every behavior automatically waits for the preceding one. Timing and the enclosing effect determine scheduling. Behaviors can overlap, and operations on the same property may interact through [get_Additive](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehavior/get_additive/) and [get_Accumulate](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehavior/get_accumulate/). Do not use collection reordering alone to schedule “move, then rotate”; use explicit timing or separate effects as described in [도형 애니메이션](/slides/ko/cpp/shape-animation/).
 
-효과의 [get_Type](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/ieffect/get_type/)과 [get_Subtype](https://reference.aspose.com/slides/ko/cpp/aspose.slides.animation/ieffect/get_subtype/)은 프리셋을 설명하지만, 편집된 동작 트리 전체를 설명하지는 못합니다. 프리셋·서브타입을 선택한 뒤 동작을 맞춤 설정하십시오. 프리셋을 변경하면 컬렉션이 재구성되어 사용자 정의 작업이 사라질 수 있습니다. 예를 들어, 사용자 정의 Spin 효과를 Fade로 바꾸면 회전 동작이 set·filter 동작으로 교체됩니다. 프리셋이나 서브타입을 바꾼 후 컬렉션을 다시 검사하고, 프리셋 동작을 제거하면 프리셋에 필요한 초기화·가시성 작업이 사라질 수 있습니다. 예제에서는 가시적인 도형을 사용하고 동작을 교체했으며, 모든 프리셋 구현을 재구성하지는 않았습니다.
+The effect's [get_Type](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ieffect/get_type/) and [get_Subtype](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ieffect/get_subtype/) describe its preset. They are not a complete description of an edited behavior tree. Choose the preset and subtype before customizing behaviors: changing the preset can rebuild the collection and discard your custom operations. For example, changing a customized Spin effect to Fade can replace its rotation behavior with set and filter behaviors. Inspect the collection again after changing a preset or subtype. Clearing preset behaviors can also remove visibility or initialization operations that the preset needs. The examples deliberately use visible shapes and replace the behaviors; they do not reconstruct every preset's implementation.
 
-## **포맷 호환성**
+## **형식 호환성**
 
-보존된 동작 트리가 모든 뷰어·내보내기 렌더러에서 동일한 재생을 보장하지는 않습니다. 저장된 데이터와 렌더링 결과를 각각 확인하십시오.
+A preserved behavior tree does not guarantee identical playback in every viewer or export renderer. Check the saved data and the rendered output separately.
 
-| 포맷 또는 출력 | 확인 내용 |
+| Format or output | What to verify |
 | --- | --- |
-| PPTX | 예제의 기본 포맷입니다. 파일을 다시 열어 편집 가능한 동작 트리를 검증하고, 의도한 PowerPoint 버전에서 재생을 확인하십시오. |
-| PPT | 레거시 바이너리 형식은 PPTX와 다를 수 있습니다. 별도의 저장‑재로드·재생 사이클을 테스트하고, PPTX 출력만으로 모든 사용자 정의 조합을 지원한다고 추정하지 마십시오. |
-| PDF, PNG, JPEG 등 정적 슬라이드 이미지 | 정적인 슬라이드 표현이며, 재생 가능한 동작 타임라인이나 최종 애니메이션 프레임을 보장하지 않습니다. |
-| [HTML5](/slides/ko/cpp/export-to-html5/) | 내보내기 옵션에서 도형 애니메이션을 활성화하면 지원되는 애니메이션을 재생할 수 있습니다. 브라우저에서 사용자 정의 조합을 테스트하십시오. |
-| [Animated GIF](/slides/ko/cpp/convert-powerpoint-to-animated-gif/) | 렌더링된 프레임을 저장하며, 편집 가능한 동작이나 클릭 트리거 인터랙션은 포함되지 않습니다. 실제 렌더링된 움직임을 확인하십시오. |
-| [Video](/slides/ko/cpp/convert-powerpoint-to-video/) | 애니메이션 프레임을 렌더링해 비디오로 인코딩합니다. 지원 범위는 렌더러의 [지원되는 애니메이션 및 효과](/slides/ko/cpp/convert-powerpoint-to-video/#supported-animations-and-effects)로 제한되며, 명령·인터랙티브 이벤트는 편집 가능한 타임라인이 되지 않습니다. |
+| PPTX | Use as the primary format for these examples. Reopen it to verify the editable behavior tree, then check playback in the intended PowerPoint version. |
+| PPT | Legacy binary representation can differ from PPTX. Test a separate save-and-reopen cycle and playback; do not infer support for every custom combination from successful PPTX output. |
+| PDF, PNG, JPEG, and other static slide images | Contain a static slide representation, not a playable behavior timeline or a guaranteed final animation frame. |
+| [HTML5](/slides/ko/cpp/export-to-html5/) | Can play supported animations when shape animation is enabled in the export options. Test custom combinations in the browser. |
+| [Animated GIF](/slides/ko/cpp/convert-powerpoint-to-animated-gif/) | Stores rendered frames, not editable behaviors or click-triggered interaction. Check the actual rendered motion. |
+| [Video](/slides/ko/cpp/convert-powerpoint-to-video/) | Render animation frames and encode them as video. Support is limited to the renderer's [supported animations and effects](/slides/ko/cpp/convert-powerpoint-to-video/#supported-animations-and-effects); commands and interactive events do not become an editable timeline. |
 
 ## **FAQ**
 
-**내 효과에 동작이 아무 것도 추가하지 않았는데도 이미 포함되어 있는 이유는?**
+**Why does my effect contain behaviors before I add any?**
 
-프리셋 효과를 만들면 기본 작업이 자동으로 생성될 수 있습니다. 프리셋을 확장하거나 교체하기 전에 이를 확인하십시오.
+Creating a predefined effect can create its underlying operations. Inspect them before deciding whether to extend the preset or replace its behaviors.
 
-**동작을 처음 위치로 옮기면 먼저 재생되나요?**
+**Does moving a behavior to the beginning make it play first?**
 
-반드시 그렇지는 않습니다. 컬렉션 순서는 타이밍을 대체하지 못합니다. 지연·지속 시간 및 동일 속성에 대한 작업 간 상호 작용을 확인하십시오.
+Not necessarily. Collection order is not a substitute for timing. Check delays, durations, and interactions between operations on the same property.
 
-**종료 명령에 점이 없는 이유는?**
+**Why does an end command have no points?**
 
-종료 명령은 경로의 끝을 표시하며 좌표가 필요하지 않습니다. 파일에서 경로를 읽을 때 null 점 배열을 확인하십시오.
+It marks the end of the path and needs no coordinates. Check for a null point array when inspecting a path read from a file.
 
-**라운드 트립이 성공했다고 해서 재생이 보장되나요?**
+**Is a successful round trip sufficient to confirm playback?**
 
-아니요. 재열기는 속성 보존을 확인하지만, 슬라이드 쇼 플레이어나 애니메이션 내보내기를 별도로 테스트해 시각적 동작을 확인해야 합니다.
+No. Reopening confirms preservation of the properties you checked. Test the slideshow player or animated export separately to confirm its visual behavior.

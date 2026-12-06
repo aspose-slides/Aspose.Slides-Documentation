@@ -1,5 +1,5 @@
 ---
-title: 使用 JavaScript 在簡報中管理圖表資料系列
+title: 使用 JavaScript 於簡報中管理圖表資料系列
 linktitle: 資料系列
 type: docs
 url: /zh-hant/nodejs-java/chart-series/
@@ -9,41 +9,41 @@ keywords:
 - 系列顏色
 - 系列名稱
 - 資料點
-- 工作簿儲存格
-- 系列間距
+- 活頁簿儲存格
+- 系列間隙
 - 負值
 - PowerPoint
 - 簡報
 - Node.js
 - JavaScript
 - Aspose.Slides
-description: "學習如何使用 JavaScript 在簡報中管理圖表系列、資料點、工作簿儲存格、格式設定、重疊、間距寬度與負值。"
+description: "了解如何使用 JavaScript 在簡報中管理圖表系列、資料點、活頁簿儲存格、格式設定、重疊、間隙寬度以及負值。"
 ---
 ## **概述**
 
-A chart can store its plotted values in workbook cells or directly as numeric literals. A [ChartSeries](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/) represents one set of related values, and each [ChartDataPoint](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/) represents a point in that series. [ChartCategory](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartcategory/) objects provide the labels or grouping values shared by the series. In charts created with default data, series names, categories, and point values use [ChartDataCell](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatacell/) objects from the chart workbook.
+圖表可以將繪製的值儲存在活頁簿儲存格中，或直接作為數值文字。[ChartSeries](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/) 代表一組相關的值，而每個 [ChartDataPoint](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/) 代表該系列中的一個點。[ChartCategory](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartcategory/) 物件提供系列共用的標籤或分組值。在使用預設資料建立的圖表中，系列名稱、類別和點值使用來自圖表活頁簿的 [ChartDataCell](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatacell/) 物件。
 
-For a typical category chart, the default workbook uses row 0 for series names, column 0 for category names, and the remaining cells for series values. Worksheet, row, and column indexes passed to [ChartDataWorkbook.getCell](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdataworkbook/getcell/) are zero-based. This layout is useful when you create a chart with default data, but do not assume that every existing chart uses it. For a loaded presentation, inspect the cells referenced by the series, categories, and data points before changing workbook values.
+對於一般的類別圖表，預設活頁簿使用第 0 列存放系列名稱，第 0 欄存放類別名稱，剩餘儲存格則存放系列值。傳遞給 [ChartDataWorkbook.getCell](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdataworkbook/#getCell) 的工作表、列與欄索引採用零基索引。此布局在建立使用預設資料的圖表時很有用，但不要假設所有現有圖表皆使用此方式。對於已載入的簡報，請在變更活頁簿值之前，先檢查系列、類別和資料點所參照的儲存格。
 
-Chart settings have three different scopes:
+圖表設定具有三種不同的範圍：
 
-- Series-level settings, such as [ChartSeries.getFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/getformat/), provide the default appearance for all points in one series.
-- Data-point settings, such as [ChartDataPoint.getFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/getformat/), override the series appearance for one point.
-- Group settings apply to compatible series that belong to the same [ChartSeriesGroup](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseriesgroup/). Access the group through [ChartSeries.getParentSeriesGroup](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/getparentseriesgroup/) when you need to set options such as overlap or gap width.
+- 系列層級的設定，例如 [ChartSeries.getFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/#getFormat)，提供單一系列中所有點的預設外觀。
+- 資料點層級的設定，例如 [ChartDataPoint.getFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/#getFormat)，會覆寫該點的系列外觀。
+- 群組設定套用於屬於相同 [ChartSeriesGroup](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseriesgroup/) 的相容系列。當需要設定重疊或間隙寬度等選項時，透過 [ChartSeries.getParentSeriesGroup](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/#getParentSeriesGroup) 取得群組。
 
-When no explicit point or series fill is set, the chart style and theme determine the automatic appearance. When both series and point formatting are present, the point formatting takes precedence for that point.
+當未設定明確的點或系列填色時，圖表樣式與主題會決定自動外觀。當同時存在系列與點的格式設定時，點的格式會優先於該點。
 
 ![chart-series-powerpoint](chart-series-powerpoint.png)
 
-For a clustered cylinder chart, see how [changing the 3D series type or bar shape](/slides/zh-hant/nodejs-java/3d-chart/#change-the-3d-series-type-and-bar-shape) affects the first series.
+對於群聚圓柱圖，請參閱[changing the 3D series type or bar shape](/slides/zh-hant/nodejs-java/3d-chart/#change-the-3d-series-type-and-bar-shape)如何影響第一系列。
 
-## **使用數值字面量設定系列值**
+## **使用數值文字設定系列值**
 
-Use numeric literals when series values come from application data or calculations and do not need worksheet cell references. Call [setDataSourceTypeForValues](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapointcollection/setdatasourcetypeforvalues/) with [DataSourceType.DoubleLiterals](https://reference.aspose.com/slides/nodejs-java/aspose.slides/datasourcetype/) before assigning each point's [getValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/getvalue/) result through [setAsLiteralDouble](https://reference.aspose.com/slides/nodejs-java/aspose.slides/doublechartvalue/setasliteraldouble/).
+當系列值來自應用程式資料或計算且不需要工作表儲存格參照時，請使用數值文字。先呼叫 [setDataSourceTypeForValues](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForValues) 並傳入 [DataSourceType.DoubleLiterals](https://reference.aspose.com/slides/nodejs-java/aspose.slides/datasourcetype/)，再透過 [setAsLiteralDouble](https://reference.aspose.com/slides/nodejs-java/aspose.slides/doublechartvalue/#setAsLiteralDouble) 為每個點的 [getValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/#getValue) 結果指派值。
 
-The collection setting controls the source type of all point values in that series. Each point value's [getDataSourceType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/basechartvalue/) method reports the selected type; change it through the collection setting. With `Worksheet`, use [getAsCell](https://reference.aspose.com/slides/nodejs-java/aspose.slides/doublechartvalue/getascell/) to access the referenced cell. With `DoubleLiterals`, use [getAsLiteralDouble](https://reference.aspose.com/slides/nodejs-java/aspose.slides/doublechartvalue/getasliteraldouble/) or `setAsLiteralDouble` to read or write the number directly.
+此集合設定會控制該系列中所有點值的來源類型。每個點值的 [getDataSourceType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/basechartvalue/#getDataSourceType) 方法會回報所選類型；可透過集合設定變更。若使用 `Worksheet`，請使用 [getAsCell](https://reference.aspose.com/slides/nodejs-java/aspose.slides/doublechartvalue/#getAsCell) 取得參照的儲存格。若使用 `DoubleLiterals`，則使用 [getAsLiteralDouble](https://reference.aspose.com/slides/nodejs-java/aspose.slides/doublechartvalue/#getAsLiteralDouble) 或 `setAsLiteralDouble` 直接讀寫數字。
 
-The following example creates a column chart with default series and categories, then assigns calculated values of 10, 20, and so on to the existing points of its first series. It saves the presentation, reopens it, and prints the stored values.
+以下範例建立一個具有預設系列與類別的直條圖，然後將計算得到的 10、20 等值指派給其第一系列的現有點。它會儲存簡報、重新開啟，並列印儲存的值。
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -79,15 +79,15 @@ try {
 }
 ```
 
-The point value source type is separate from [ChartData.getDataSourceType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdata/getdatasourcetype/), which identifies the chart's internal or external workbook configuration. Using numeric literals does not, by itself, remove the embedded workbook. In this example, the workbook remains available for category labels, series names, and the other series. See [Chart Workbook](/slides/zh-hant/nodejs-java/chart-workbook/) for workbook management.
+點值來源類型與 [ChartData.getDataSourceType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdata/#getDataSourceType) 分開，後者識別圖表的內部或外部活頁簿設定。使用數值文字本身不會移除內嵌活頁簿。在此範例中，活頁簿仍用於類別標籤、系列名稱以及其他系列。請參閱[Chart Workbook](/slides/zh-hant/nodejs-java/chart-workbook/) 以了解活頁簿管理。
 
-For scatter and bubble charts, use [setDataSourceTypeForXValues](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapointcollection/setdatasourcetypeforxvalues/) and [setDataSourceTypeForYValues](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapointcollection/setdatasourcetypeforyvalues/) to choose the sources for [getXValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/getxvalue/) and [getYValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/getyvalue/). Bubble charts also use [setDataSourceTypeForBubbleSizes](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapointcollection/setdatasourcetypeforbubblesizes/) for [getBubbleSize](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/getbubblesize/). Set each applicable source to `DoubleLiterals` before assigning numbers through that value's `setAsLiteralDouble` method.
+對於散佈圖與泡泡圖，請分別使用 [setDataSourceTypeForXValues](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForXValues) 與 [setDataSourceTypeForYValues](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForYValues) 來選擇 [getXValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/#getXValue) 與 [getYValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/#getYValue) 的來源。泡泡圖亦使用 [setDataSourceTypeForBubbleSizes](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForBubbleSizes) 來設定 [getBubbleSize](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/#getBubbleSize)。在指派數字之前，請將每個相關的來源設定為 `DoubleLiterals`，並透過該值的 `setAsLiteralDouble` 方法寫入。
 
-## **設定圖表系列的重疊度**
+## **設定圖表系列重疊**
 
-[ChartSeries.getOverlap](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/getoverlap/) reports how much bars or columns overlap in a 2D chart, from -100 through 100 percent. It is a read-only projection of the setting on the parent series group. Use [ChartSeriesGroup.setOverlap](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseriesgroup/setoverlap/) to update every compatible series in that group. This option applies to chart types that display grouped bars or columns; it does not affect unrelated series groups in a combination chart.
+[ChartSeries.getOverlap](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/#getOverlap) 會回報 2D 圖表中條形或直條的重疊程度，範圍從 -100 到 100 百分比。它是父系列群組設定的唯讀投影。使用 [ChartSeriesGroup.setOverlap](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseriesgroup/#setOverlap) 可更新該群組中所有相容的系列。此選項適用於顯示分組條形或直條的圖表類型；不會影響組合圖中不相關的系列群組。
 
-The following example sets the overlap for the group that contains the first series:
+以下範例設定包含第一系列的群組的重疊：
 
 ```javascript
 const aspose = {};
@@ -102,7 +102,7 @@ const presentation = new aspose.slides.Presentation();
 try {
     const slide = presentation.getSlides().get_Item(firstSlideIndex);
 
-    // 新圖表包含範例系列、類別和數值。
+    // 新圖表包含示例系列、類別和數值。
     const chart = slide.getShapes().addChart(aspose.slides.ChartType.ClusteredColumn, 20, 20, 500, 200);
 
     const series = chart.getChartData().getSeries().get_Item(firstSeriesIndex);
@@ -114,15 +114,15 @@ try {
 }
 ```
 
-The result:
+結果：
 
 ![The series overlap](series_overlap.png)
 
-## **變更系列填充色彩**
+## **變更系列填色**
 
-Use [ChartSeries.getFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/getformat/) to set the default fill for an entire series. If a point already has an explicit fill, its [ChartDataPoint.getFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/getformat/) setting overrides the series fill for that point.
+使用 [ChartSeries.getFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/#getFormat) 為整個系列設定預設填色。如果某個點已明確設定填色，其 [ChartDataPoint.getFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/#getFormat) 會覆寫該系列的填色。
 
-The following example applies a solid blue fill to the first series:
+以下範例對第一系列套用實心藍色填色：
 
 ```javascript
 const aspose = {};
@@ -150,13 +150,13 @@ try {
 }
 ```
 
-The result:
+結果：
 
 ![The color of the series](series_color.png)
 
 ## **變更系列名稱**
 
-A series name is stored in the chart data workbook and is normally displayed in the legend. In the default workbook created for a clustered column chart, cell B1 is at row 0, column 1 and contains the name of the first series. The named constants in the following example make that structure explicit:
+系列名稱儲存在圖表資料活頁簿中，通常顯示於圖例。在預設為群聚直條圖建立的活頁簿中，儲存格 B1 位於第 0 列第 1 欄，內含第一系列的名稱。以下範例中的具名常數明確說明了此結構：
 
 ```javascript
 const aspose = {};
@@ -183,7 +183,7 @@ try {
 }
 ```
 
-You can also update the cell already referenced by [ChartSeries.getName](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/getname/). This approach avoids assuming a particular row and column in an existing chart:
+您也可以直接更新由 [ChartSeries.getName](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/#getName) 參照的儲存格。此作法避免假設現有圖表中的特定列與欄：
 
 ```javascript
 const aspose = {};
@@ -209,17 +209,17 @@ try {
 }
 ```
 
-The result:
+結果：
 
 ![The series name](series_name.png)
 
-### **從多個儲存格建立具有名稱的系列**
+### **從多個儲存格建立具名稱的系列**
 
-A composite series name is useful when a product name and a reporting period are stored in separate workbook cells. For example, you can combine `Product A` in B1 and `2026` in C1 into a single series name while keeping both parts linked to their source cells.
+當產品名稱與報告期間分別儲存在不同活頁簿儲存格時，合成系列名稱非常實用。例如，您可以將 B1 的 `Product A` 與 C1 的 `2026` 結合為單一系列名稱，同時保留兩個部分與來源儲存格的連結。
 
-Use [ChartDataWorkbook.getCellCollection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdataworkbook/getcellcollection/) to retrieve the name range, then pass that collection to [ChartSeriesCollection.add](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseriescollection/add/). The `skipHiddenCells` argument controls whether hidden cells are included: `true` excludes them, while `false` includes them. This example uses `false` to include every cell in the name range.
+使用 [ChartDataWorkbook.getCellCollection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdataworkbook/#getCellCollection) 取得名稱範圍，然後將該集合傳遞給 [ChartSeriesCollection.add](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseriescollection/#add)。`skipHiddenCells` 參數控制是否包含隱藏儲存格：`true` 會排除，`false` 會包含。本例使用 `false` 以包含名稱範圍內的所有儲存格。
 
-The following example creates a presentation with one series and two data points. Cells B1:C1 supply only the series name; A2:A3 supply the category labels, and B2:B3 supply the numeric values.
+以下範例建立一個包含一個系列與兩個資料點的簡報。儲存格 B1:C1 只提供系列名稱；A2:A3 提供類別標籤，B2:B3 提供數值。
 
 ```javascript
 const aspose = {};
@@ -260,15 +260,48 @@ try {
 }
 ```
 
-The resulting series name is `Product A 2026`, with a space between the two cell values. The legend displays this as one entry for both columns. The image below illustrates the result:
+最終的系列名稱為 `Product A 2026`，兩個儲存格值之間有一個空格。圖例會將其顯示為同一條目。以下圖示結果：
 
 ![Column chart with North and South values and the composite series name Product A 2026 in the legend](composite_series_name.png)
 
-## **取得自動系列填充色彩**
+### **取得系列名稱的來源儲存格**
 
-[ChartSeries.getAutomaticSeriesColor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/getautomaticseriescolor/) returns the color calculated from the series index and the chart style. This is the color used when the series fill has not been explicitly defined. Calling the method reads the calculated color; it does not assign a new fill.
+若要找出系列名稱的來源，請讀取 [ChartSeries.getName](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/#getName) 並檢查其 [getDataSourceType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/basechartvalue/#getDataSourceType)。對於 `Worksheet`，[getCellsAddressInWorkbook](https://reference.aspose.com/slides/nodejs-java/aspose.slides/stringchartvalue/#getCellsAddressInWorkbook) 會回傳提供名稱的儲存格位址。此位址不包含系列的數值，亦不代表圖表完整的資料範圍。
 
-The following example prints the automatic color of each default series:
+對於其他來源類型，該方法會回傳空字串。即使沒有工作表位址，系列仍可擁有名稱，例如字串文字。
+
+以下範例假設 `sample.pptx` 第一張投影片的第一個形狀是圖表。部分系列名稱來自工作表儲存格，另一個是字串文字。範例會列印每個名稱、其來源類型，以及（如果有）工作表位址。
+
+```javascript
+const aspose = {};
+aspose.slides = require("aspose.slides.via.java");
+
+const presentation = new aspose.slides.Presentation("sample.pptx");
+try {
+    const chart = presentation.getSlides().get_Item(0).getShapes().get_Item(0);
+    const seriesCollection = chart.getChartData().getSeries();
+
+    for (let i = 0; i < seriesCollection.size(); i++) {
+        const series = seriesCollection.get_Item(i);
+        const name = series.getName();
+        const address = name.getCellsAddressInWorkbook();
+        const sourceType = name.getDataSourceType();
+        const source = sourceType === aspose.slides.DataSourceType.Worksheet ? "Worksheet" : "StringLiterals";
+
+        console.log("Series name: " + name.toString());
+        console.log("Data source: " + source);
+        console.log(!address ? "No worksheet address is available for this source type." : "Worksheet address: " + address);
+    }
+} finally {
+    presentation.dispose();
+}
+```
+
+## **取得自動系列填色**
+
+[ChartSeries.getAutomaticSeriesColor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/#getAutomaticSeriesColor) 會回傳依系列索引與圖表樣式計算出的顏色。這是未明確定義系列填色時使用的顏色。呼叫此方法只會讀取計算出的顏色，並不會指派新填色。
+
+以下範例列印每個預設系列的自動顏色：
 
 ```javascript
 const aspose = {};
@@ -294,7 +327,7 @@ try {
 }
 ```
 
-Example output for the default chart style:
+預設圖表樣式的範例輸出：
 
 ```text
 Series 0: java.awt.Color[r=79,g=129,b=189]
@@ -302,13 +335,13 @@ Series 1: java.awt.Color[r=192,g=80,b=77]
 Series 2: java.awt.Color[r=155,g=187,b=89]
 ```
 
-The exact colors depend on the chart style and theme.
+實際顏色會依圖表樣式與主題而異。
 
-## **設定系列的負向填充色彩**
+## **為圖表系列設定負值倒轉填色**
 
-For bar, column, and bubble series, [ChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/setinvertifnegative/) can display negative values with a different fill. Set the regular series fill to solid, enable inversion, and assign the negative-value color through [ChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/getinvertedsolidfillcolor/). Negative numbers remain unchanged in the workbook; only their display color changes.
+對於條形、直條與泡泡系列，[ChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/#setInvertIfNegative) 可在負值時顯示不同的填色。先將系列的常規填色設為實心，啟用倒轉，並透過 [ChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/#getInvertedSolidFillColor) 指定負值的顏色。負數在活頁簿中保持不變，僅改變其顯示顏色。
 
-The following example replaces the default chart data with one series. Worksheet row 0 contains the series name, column 0 contains category names, and column 1 contains the values:
+以下範例以單一系列取代預設圖表資料。工作表第 0 列為系列名稱，第 0 欄為類別名稱，第 1 欄為數值：
 
 ```javascript
 const aspose = {};
@@ -366,11 +399,11 @@ try {
 }
 ```
 
-The result:
+結果：
 
 ![The inverted solid fill color](inverted_solid_fill_color.png)
 
-You can enable inversion for one point through [ChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/setinvertifnegative/). In the following example, inversion is disabled for the series and enabled only for the selected point. The point is also assigned a negative value so that the effect is visible:
+您也可以透過 [ChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/#setInvertIfNegative) 為單一點啟用倒轉。以下範例在系列上停用倒轉，僅為選取的點啟用，同時為該點指派負值以顯示效果：
 
 ```javascript
 const aspose = {};
@@ -409,9 +442,9 @@ try {
 
 ## **清除特定資料點的值**
 
-To make one point empty without removing the other points, set its backing workbook cell to `null`. For a column chart, the plotted value is available through [ChartDataPoint.getValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/getvalue/). The data point stays at the same category position, but the chart treats its value as blank according to the chart's blank-value settings.
+若要讓單一點變為空白而不移除其他點，請將其背後的活頁簿儲存格設為 `null`。對於直條圖，繪製值可透過 [ChartDataPoint.getValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/#getValue) 取得。資料點仍保留於相同類別位置，但圖表會依其空白值設定將其視為空白。
 
-The following example clears only the second point in the first series:
+以下範例僅清除第一系列的第二個點：
 
 ```javascript
 const aspose = {};
@@ -437,17 +470,17 @@ try {
 }
 ```
 
-Scatter charts use separate X and Y cells, and bubble charts also use a size cell. Clear only the cell that represents the value you intend to remove. Do not call [ChartDataPointCollection.clear](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapointcollection/clear/) when you want to keep the other points, because that method removes every data point from the collection.
+散佈圖使用分別的 X 與 Y 儲存格，泡泡圖亦使用大小儲存格。僅清除您欲移除之值所對應的儲存格。若想保留其他點，請勿呼叫 [ChartDataPointCollection.clear](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapointcollection/#clear)，因為該方法會移除該系列所有資料點。
 
 ## **控制空儲存格的顯示方式**
 
-Hidden cells that contain values are a separate case from empty cells. To include or exclude data from hidden worksheet rows and columns, see [Include Data from Hidden Rows and Columns](/slides/zh-hant/nodejs-java/chart-workbook/#include-data-from-hidden-rows-and-columns).
+包含值的隱藏儲存格屬於與空儲存格不同的情況。若要包含或排除隱藏工作表列與欄的資料，請參閱[Include Data from Hidden Rows and Columns](/slides/zh-hant/nodejs-java/chart-workbook/#include-data-from-hidden-rows-and-columns)。
 
-An empty workbook cell represents missing data; a cell containing `0` represents a known numeric value. Call [ChartDataCell.setValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatacell/setvalue/) with `null` to make a cell empty. A numeric zero remains a zero regardless of the blank-cell setting.
+空的活頁簿儲存格代表遺失的資料；含有 `0` 的儲存格代表已知的數值。呼叫 [ChartDataCell.setValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatacell/#setValue) 並傳入 `null` 可將儲存格設為空白。數值 0 無論在何種空白儲存格設定下都仍保持為 0。
 
-Use [Chart.setDisplayBlanksAs](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chart/setdisplayblanksas/) to choose how the chart displays empty cells. This setting applies to the whole chart. It changes how blanks are plotted, without filling the empty workbook cell with zero or an interpolated value.
+使用 [Chart.setDisplayBlanksAs](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chart/#setDisplayBlanksAs) 以選擇圖表如何呈現空儲存格。此設定套用於整個圖表，會改變空白的繪製方式，但不會將空白的活頁簿儲存格以 0 或插值填入。
 
-The following self-contained example creates a line chart with one series, clears the value for Day 3, and saves the same chart with each mode. No input file is required. The [ChartDataWorkbook](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdataworkbook/) uses worksheet 0, column 0 for category labels, and column 1 for values; row 0 holds the series name. The final data is `10, 20, empty, 30, 40`.
+以下自行完備的範例建立一個單系列折線圖，清除第 3 天的值，並以每種模式分別儲存同一圖表。此範例不需要輸入檔案。[ChartDataWorkbook](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdataworkbook/) 使用第 0 工作表，欄 0 為類別標籤，欄 1 為數值；列 0 保存系列名稱。最終資料為 `10, 20, empty, 30, 40`。
 
 ```javascript
 const aspose = {};
@@ -489,19 +522,19 @@ try {
 }
 ```
 
-Each output file stores the mode assigned before saving: `empty_cells_Gap.pptx`, `empty_cells_Zero.pptx`, and `empty_cells_Span.pptx`. To save only one version, assign the desired mode and save the presentation once instead of iterating over the modes.
+每個輸出檔案會在儲存前記錄所使用的模式：`empty_cells_Gap.pptx`、`empty_cells_Zero.pptx`、`empty_cells_Span.pptx`。若只需一個版本，請在儲存簡報前指定所需模式，然後一次儲存即可，無需遍歷所有模式。
 
-The comparison below shows the same data in all three files. Day 3 is empty in the workbook in every case:
+下表比較了三個檔案中的相同資料。第 3 天在活頁簿中皆為空白：
 
 ![Line charts with identical data: Gap breaks the line at Day 3, Zero drops the line to zero, and Span connects Day 2 to Day 4.](display_blanks_as.png)
 
-The visible effect depends on the chart type. A line chart makes all three modes easy to compare. Bar and column charts have no line to connect across a missing category, so `Span` cannot produce the connecting segment shown above; a missing column and a zero-height column can also look alike. Similarly, a scatter chart with markers only has no connecting line. Do not expect three distinct results for every chart type; check the output for the type you use.
+可見效果取決於圖表類型。折線圖最易於比較三種模式。條形與直條圖因缺少連接線而無法呈現 `Span` 產生的連接段落；缺少的欄位與零高度欄位在外觀上也可能相似。類似地，僅有標記的散佈圖也不會有連接線。不要期待每種圖表類型都有三種明顯不同的結果，請檢查您使用的圖表類型的輸出。
 
-## **設定系列間距寬度**
+## **設定系列間隙寬度**
 
-Gap width is the space between adjacent bar or column clusters, expressed as a percentage of the bar or column width. Like overlap, it belongs to the parent series group rather than to one series. Call [ChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseriesgroup/setgapwidth/) once for the group. A larger value creates more space between clusters; a smaller value makes them denser.
+間隙寬度是相鄰條形或直條叢集之間的空間，表示為條形或直條寬度的百分比。與重疊相同，它屬於父系列群組，而非單一系列。對群組呼叫一次 [ChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseriesgroup/#setGapWidth) 即可。較大的值會在叢集之間產生更多空間，較小的值則使它們更緊密。
 
-The following example changes the gap width and saves only the final presentation:
+以下範例變更間隙寬度並僅儲存最終簡報：
 
 ```javascript
 const aspose = {};
@@ -526,17 +559,17 @@ try {
 }
 ```
 
-The result:
+結果：
 
 ![The gap width](gap_width.png)
 
-## **顯示或隱藏系列線**
+## **顯示或隱藏系列線條**
 
-Series lines visually connect related parts of a chart. Use [ChartSeriesGroup.setSeriesLines](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseriesgroup/setserieslines/) to show or hide them in supported stacked bar and OfPie charts. In two-dimensional stacked bar and column charts, they connect corresponding stack boundaries across categories. In Pie of Pie and Bar of Pie charts, they connect the main plot to the secondary plot. This setting is not a general-purpose connector for other chart types.
+系列線條在圖表中視覺上連接相關部分。使用 [ChartSeriesGroup.setSeriesLines](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseriesgroup/#setSeriesLines) 可在受支援的堆疊條形與 Pie of Pie 圖表中顯示或隱藏它們。在二維堆疊條形與直條圖中，它們連接跨類別的對應堆疊邊界。在 Pie of Pie 與 Bar of Pie 圖表中，則連接主圖與次圖。此設定不適用於其他圖表類型作為一般連接器。
 
-Access the group through [ChartSeries.getParentSeriesGroup](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/getparentseriesgroup/). The setting applies to every series in that group. [ChartSeries.hasSeriesLines](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/hasserieslines/) is read-only and reflects the parent group's setting; call the group's setter to update it.
+透過 [ChartSeries.getParentSeriesGroup](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/#getParentSeriesGroup) 取得群組。設定會套用到該群組中的每個系列。[ChartSeries.hasSeriesLines](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/#hasSeriesLines) 為唯讀屬性，反映父群組的設定；請呼叫群組的 setter 以更新。
 
-The following example creates one [PieOfPie](https://reference.aspose.com/slides/nodejs-java/aspose.slides/charttype/) chart with default data. It saves the same chart with series lines enabled and then disabled, producing two presentations for comparison.
+以下範例建立一個具有預設資料的 [PieOfPie](https://reference.aspose.com/slides/nodejs-java/aspose.slides/charttype/) 圖表，分別儲存啟用與停用系列線條的兩個簡報以作比較。
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -559,51 +592,51 @@ try {
 }
 ```
 
-| Series lines enabled | Series lines disabled |
+| 系列線條已啟用 | 系列線條已停用 |
 | --- | --- |
 | ![Pie of Pie chart with series lines enabled](series_lines_enabled.png) | ![Pie of Pie chart with series lines disabled](series_lines_disabled.png) |
-| The two lines connect the main pie to the secondary pie. | Both pies remain visible, but the connecting lines are hidden. |
+| 兩條線條連接主圓餅與次圓餅。 | 兩個圓餅仍可見，但連接線被隱藏。 |
 
-Series lines differ from data label leader lines, which connect labels to their data points; gridlines, which mark intervals along chart axes; and the lines in a line chart, which represent data values. This setting does not control those elements.
+系列線條不同於資料標籤的連接線（連接標籤與資料點）、格線（標示座標軸間隔）以及折線圖中的線條（表示資料值）。此設定不會控制上述元素。
 
 ## **常見問題**
 
-**哪種類型的圖表支援資料系列？**
+**哪些圖表類型支援資料系列？**
 
-All chart types represented by the [ChartType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/charttype/) enumeration use chart data, but their series do not all have the same value structure or settings. For example, category charts use categories and values, scatter charts use X and Y values, and bubble charts add bubble sizes. Use the data-point creation method that matches the series type. Options such as overlap and gap width apply only to compatible bar or column groups.
+所有由 [ChartType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/charttype/) 列舉的圖表類型皆使用圖表資料，但其系列並非全部具有相同的值結構或設定。例如，類別圖使用類別與數值，散佈圖使用 X 與 Y 值，泡泡圖則額外使用泡泡大小。請使用與系列類型相符的資料點建立方法。重疊與間隙寬度等選項僅適用於相容的條形或直條群組。
 
 **什麼是圖表系列群組？**
 
-A [ChartSeriesGroup](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseriesgroup/) contains compatible series that share group-level plotting settings. A combination chart can contain more than one group, so changing the group reached through one series does not necessarily change every series in the chart.
+[ChartSeriesGroup](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseriesgroup/) 包含共享群組層級繪圖設定的相容系列。組合圖可能包含多個群組，因此透過單一系列取得的群組設定不一定會變更圖表中所有系列。
 
-**新建立的圖表是否包含預設資料？**
+**新建立的圖表會包含預設資料嗎？**
 
-Yes. By default, [ShapeCollection.addChart](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/addchart/) creates sample series, categories, and values. You can edit those cells or clear both the series and category collections before adding a completely custom data set. An overload can also create a chart without default data.
+會。預設情況下，[ShapeCollection.addChart](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addChart) 會建立範例系列、類別與數值。您可以編輯這些儲存格，或在加入完全自訂的資料集之前先清除系列與類別集合。亦可使用其他重載建立不含預設資料的圖表。
 
-**圖表物件如何與工作簿儲存格連結？**
+**圖表物件如何與活頁簿儲存格連結？**
 
-Series names, category labels, and data-point values reference cells in a [ChartDataWorkbook](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdataworkbook/). Changing a referenced cell updates the corresponding chart element. When you build custom data, keep category rows and series-value rows aligned so that each point is plotted under the intended category.
+系列名稱、類別標籤與資料點值會參照 [ChartDataWorkbook](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdataworkbook/) 中的儲存格。變更參照的儲存格會更新對應的圖表元素。建立自訂資料時，請確保類別列與系列值列對齊，使每個點皆在預期的類別下繪製。
 
 **如何只清除單一點而不是整個系列？**
 
-Set the relevant value cell to `null` to retain the point's category position as an empty point. Use [ChartDataPointCollection.clear](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapointcollection/clear/) only when you intend to remove all points from that series. If you also remove categories, update every series so their values remain aligned with the category collection.
+將相關的值儲存格設定為 `null`，即可保留該點的類別位置作為空點。僅在您確實想移除該系列所有點時，才使用 [ChartDataPointCollection.clear](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapointcollection/#clear)。
 
-**空白點會如何顯示？**
+**空點會如何顯示？**
 
-The result depends on the chart type and the value configured through [Chart.setDisplayBlanksAs](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chart/setdisplayblanksas/). Supported charts can display blanks as gaps, as zero values, or by connecting neighboring points. Choose the setting that matches the meaning of missing data in your presentation. See [Control the Display of Empty Cells](#control-the-display-of-empty-cells) for a complete example and visual comparison.
+顯示結果取決於圖表類型以及透過 [Chart.setDisplayBlanksAs](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chart/#setDisplayBlanksAs) 設定的值。受支援的圖表可將空白顯示為間隙、零值，或連接相鄰點。請選擇符合簡報中遺失資料意涵的設定。詳情請參閱[Control the Display of Empty Cells](#control-the-display-of-empty-cells) 完整範例與視覺比較。
 
-**負值會如何格式化？**
+**負值的格式如何設定？**
 
-For supported bar, column, and bubble series, call [ChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/setinvertifnegative/) and set the color returned by [ChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/getinvertedsolidfillcolor/). You can override the behavior for an individual point with [ChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/setinvertifnegative/). These methods affect formatting, not the stored numeric values.
+對於受支援的條形、直條與泡泡系列，呼叫 [ChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/#setInvertIfNegative) 並設定由 [ChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/#getInvertedSolidFillColor) 取得的顏色。您也可以透過 [ChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/#setInvertIfNegative) 為個別點覆寫此行為。這些方法影響格式，而非儲存的數值。
 
-**當系列和資料點同時設定格式時，哪個優先？**
+**當系列與點同時設定格式時，哪個會生效？**
 
-Explicit data-point formatting takes precedence for that point. Other points continue to use the explicit series format or, when the series format is not defined, the automatic chart style and theme. Group settings such as overlap and gap width control layout and are not point-level formatting overrides.
+明確的資料點格式會優先套用於該點。其他點仍會使用明確的系列格式，或在系列格式未定義時使用自動圖表樣式與主題。群組設定如重疊與間隙寬度屬於版面配置，並非點層級的格式覆寫。
 
-**圖表系列的數量有限制嗎？**
+**圖表能容納多少個系列？有沒有上限？**
 
-Aspose.Slides does not impose a separate fixed series-count limit. In practice, presentation file constraints, available memory, rendering time, and chart readability determine a useful limit.
+Aspose.Slides 沒有單獨的固定系列數上限。實務上，簡報檔案的限制、可用記憶體、渲染時間與圖表可讀性會決定實用的上限。
 
-**當欄位過於接近或過於分離時，應該怎麼調整？**
+**當欄位太靠近或太遠時該怎麼調整？**
 
-Call [ChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseriesgroup/setgapwidth/) on the appropriate parent series group. Increase the value to widen the space between clusters, or decrease it to bring the clusters closer together.
+呼叫適當父系列群組的 [ChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseriesgroup/#setGapWidth)。增大數值會擴大叢集之間的間距，減小則使叢集更靠近。
