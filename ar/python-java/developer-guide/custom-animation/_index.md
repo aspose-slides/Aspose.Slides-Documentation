@@ -1,6 +1,6 @@
 ---
-title: إنشاء وتعديل سلوكيات الرسوم المتحركة المخصصة في Python عبر Java
-linktitle: الرسوم المتحركة المخصصة
+title: إنشاء وتعديل سلوكيات الرسوم المتحركة المخصصة في بايثون عبر جافا
+linktitle: رسوم متحركة مخصصة
 type: docs
 weight: 151
 url: /ar/python-java/custom-animation/
@@ -13,34 +13,34 @@ keywords:
 - Python
 - Java
 - Aspose.Slides
-description: "إنشاء وفحص وتعديل سلوكيات الرسوم المتحركة المخصصة ومسارات الحركة القابلة للتحرير في عروض PowerPoint التقديمية باستخدام Aspose.Slides للـ Python عبر Java."
+description: "إنشاء، فحص، وتعديل سلوكيات الرسوم المتحركة المخصصة ومسارات الحركة القابلة للتحرير في عروض PowerPoint التقديمية باستخدام Aspose.Slides للبايثون عبر جافا."
 ---
 ## **نظرة عامة**
 
-تتيح لك سلوكيات الرسوم المتحركة المخصصة التحكم في عمليات فردية داخل تأثير الرسوم المتحركة، مثل تغيير اللون أو تدوير شكل أو تتبع مسار حركة قابل للتحرير. يُظهر هذا الدليل كيفية إنشاء سلوكيات ودمجها، وتكوين توقيتها، وفحص وتعديل الرسوم المتحركة الحالية، والتحقق من بقاء خصائصها محفوظةً بعد حفظ وإعادة فتح العرض التقديمي.
+تسمح لك سلوكيات الرسوم المتحركة المخصصة بالتحكم في العمليات الفردية داخل تأثير الرسوم المتحركة، مثل تغيير اللون، أو تدوير الشكل، أو تتبع مسار حركة قابل للتحرير. يوضح هذا الدليل كيفية إنشاء سلوكيات وتجميعها، وتكوين التوقيت الخاص بها، وفحص وتعديل الرسوم المتحركة الموجودة، والتحقق من بقاء خصائصها محفوظة عند حفظ وإعادة فتح العرض التقديمي.
 
-للتأثيرات المحددة مسبقًا ومفاتيح النقر، راجع [رسوم المتحركة للشكل](/slides/ar/python-java/shape-animation/).
+للأffects المحددة مسبقًا ومشغلات النقر، راجع [رسوم متحركة الشكل](/slides/ar/python-java/shape-animation/).
 
 ## **فهم نموذج الرسوم المتحركة**
 
-تنظم الرسوم المتحركة على النحو التالي **الجدول الزمني → التسلسل → التأثير → السلوكيات**:
+تنظم الرسوم المتحركة على النحو التالي **Timeline → Sequence → Effect → Behaviors**:
 
-- تُعيد طريقة [getTimeline](https://reference.aspose.com/slides/ar/python-java/aspose.slides/baseslide/#getTimeline) جدول زمني للشفرة، والذي يحتوي على التسلسل الرئيسي والتسلسلات التفاعلية.
-- يحتوي [Sequence](https://reference.aspose.com/slides/ar/python-java/aspose.slides/sequence/) على تأثيرات، قد تستهدف أشكالًا مختلفة.
-- يحدد [Effect](https://reference.aspose.com/slides/ar/python-java/aspose.slides/effect/) الشكل المستهدف، والإعداد المسبق، والنوع الفرعي، وتوقيت التأثير.
-- التجميع الذي تُعيده [Effect.getBehaviors](https://reference.aspose.com/slides/ar/python-java/aspose.slides/effect/#getBehaviors) يحتوي على العمليات التي تُنَفِّذ التأثير: تغيير اللون، التحريك، التدوير، تعيين خاصية، وما إلى ذلك.
+- تُعيد طريقة [getTimeline](https://reference.aspose.com/slides/python-java/aspose.slides/baseslide/#getTimeline) جدول شريحة الوقت، الذي يحتوي على السلسلة الرئيسية والسلاسل التفاعلية.
+- تحتوي [Sequence](https://reference.aspose.com/slides/python-java/aspose.slides/sequence/) على تأثيرات، قد تستهدف أشكالًا مختلفة.
+- تُحدد [Effect](https://reference.aspose.com/slides/python-java/aspose.slides/effect/) الشكل المستهدف، والإعداد المسبق، والنوع الفرعي، وتوقيت التأثير.
+- المجموعة التي تُعيدها [Effect.getBehaviors](https://reference.aspose.com/slides/python-java/aspose.slides/effect/#getBehaviors) تحتوي على العمليات التي تُنفّذ التأثير: تغيير اللون، التحريك، التدوير، تعيين خاصية، وما إلى ذلك.
 
 ## **إنشاء سلوكيات فردية**
 
-استدعِ [Sequence.addEffect](https://reference.aspose.com/slides/ar/python-java/aspose.slides/sequence/#addEffect) لإنشاء تأثير والوصول إلى مجموعة [getBehaviors](https://reference.aspose.com/slides/ar/python-java/aspose.slides/effect/#getBehaviors). يمكن لإعداد مسبق أن يملأ هذه المجموعة تلقائيًا. احتفظ بعملياته عند توسيع الإعداد المسبق، أو استخدم [clear](https://reference.aspose.com/slides/ar/python-java/aspose.slides/behaviorcollection/#clear) عند استبدالها عمدًا.
+استدعِ [Sequence.addEffect](https://reference.aspose.com/slides/python-java/aspose.slides/sequence/#addEffect) لإنشاء تأثير والوصول إلى مجموعة [getBehaviors](https://reference.aspose.com/slides/python-java/aspose.slides/effect/#getBehaviors). يمكن لإعداد مسبق ملء هذه المجموعة تلقائيًا. احتفظ بعملياتها عند توسيع الإعداد المسبق، أو استخدم [clear](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorcollection/#clear) عند استبدالها عمدًا.
 
-[BehaviorFactory](https://reference.aspose.com/slides/ar/python-java/aspose.slides/behaviorfactory/) تُنشئ الأنواع الثمانية للسلوك الموضحة أدناه. يتم تغطية الحركة في [إنشاء مسار حركة](#build-a-motion-path). يتضمن كل مقطع استيراداته ويبدأ JVM إذا لزم الأمر. يتم إنشاء كائنات النقاط والمصفوفات في Java عبر JPype حيث يتطلب API ذلك. تُبيّن أمثلة التحرير اللاحقة أي ملف إخراج تُستخدم.
+[BehaviorFactory](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/) تُنشئ الأنواع الثمانية للسلوك الموضحة أدناه. يتم تغطية الحركة في [إنشاء مسار حركة](#build-a-motion-path). كل مقتطف يتضمن الاستيرادات ويبدأ JVM إذا لزم الأمر. تُنشأ كائنات المصفوفات والنقاط في جافا عبر JPype حيث يتطلب ذلك الـ API. تُوضح أمثلة التحرير اللاحقة أي ملف إخراج تُستخدم.
 
 ### **التدوير**
 
-استخدم [createRotationEffect](https://reference.aspose.com/slides/ar/python-java/aspose.slides/behaviorfactory/#createRotationEffect) لإنشاء تدوير. تُحدِّد [getBy](https://reference.aspose.com/slides/ar/python-java/aspose.slides/rotationeffect/#getBy) زاوية نسبية بالدرجات؛ وتحدِّد [getFrom](https://reference.aspose.com/slides/ar/python-java/aspose.slides/rotationeffect/#getFrom) و[getTo](https://reference.aspose.com/slides/ar/python-java/aspose.slides/rotationeffect/#getTo) نقاط النهاية.
+استخدم [createRotationEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createRotationEffect) لإنشاء تدوير. تُحدّد [getBy](https://reference.aspose.com/slides/python-java/aspose.slides/rotationeffect/#getBy) زاوية نسبية بالدرجات؛ تُحدّد [getFrom](https://reference.aspose.com/slides/python-java/aspose.slides/rotationeffect/#getFrom) و [getTo](https://reference.aspose.com/slides/python-java/aspose.slides/rotationeffect/#getTo) نقاط النهاية.
 
-يبدأ المثال بتأثير Spin، يستبدل عمليات الإعداد المسبق بسلوك تدوير واحد، ويعطي تلك العملية مدة قدرها ثانيتان. تُعبِّر زاوية نسبية قدرها 90 درجة عن ربع دورة من اتجاه الشكل الابتدائي، لذا لا حاجة إلى زاوية بدء صريحة.
+يبدأ المثال بتأثير Spin، يستبدل عمليات الإعداد المسبق بسلوك تدوير واحد، ويُعطي هذه العملية مدة ثانيتين. تعبر زاوية نسبية قدرها 90 درجة عن ربع دورة من توجيه الشكل الابتدائي، لذا لا تحتاج إلى زاوية بدء صريحة.
 
 ```python
 import jpype
@@ -72,13 +72,13 @@ finally:
     presentation.dispose()
 ```
 
-`rotation.pptx` يحتوي على شكل واحد وسلوك تدوير واحد. تُستخدم المجموعة، والتوقيت، وأمثلة تحرير التدوير أدناه هذا الملف.
+`rotation.pptx` يحتوي على شكل واحد وسلوك تدوير واحد. تُستخدم المجموعة، التوقيت، وأمثلة تحرير التدوير أدناه هذا الملف.
 
 ### **التحجيم**
 
-استخدم [createScaleEffect](https://reference.aspose.com/slides/ar/python-java/aspose.slides/behaviorfactory/#createScaleEffect) بنسب X/Y: تُصفِّف [getFrom](https://reference.aspose.com/slides/ar/python-java/aspose.slides/scaleeffect/#getFrom) و[getTo](https://reference.aspose.com/slides/ar/python-java/aspose.slides/scaleeffect/#getTo) الحجم الابتدائي والنهائي، بينما تُصفِّف [getBy](https://reference.aspose.com/slides/ar/python-java/aspose.slides/scaleeffect/#getBy) تغيرًا نسبيًا. هنا، يعني 100 الحجم الأصلي.
+استخدم [createScaleEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createScaleEffect) بنسب X/Y: تُصفِّف [getFrom](https://reference.aspose.com/slides/python-java/aspose.slides/scaleeffect/#getFrom) و [getTo](https://reference.aspose.com/slides/python-java/aspose.slides/scaleeffect/#getTo) الحجم الابتدائي والنهائي، بينما تُحدّد [getBy](https://reference.aspose.com/slides/python-java/aspose.slides/scaleeffect/#getBy) تغييرًا نسبيًا. هنا يعني 100 الحجم الأصلي.
 
-يكبر المثال البعدين من 100٪ إلى 125٪ خلال ثانيتين. الحفاظ على نسب أفقية ورأسية متساوية يحافظ على تناسب الشكل؛ النسب المختلفة ستمدد بُعدًا أكثر من الآخر.
+ينمو المثال البُعدين من 100% إلى 125% خلال ثانيتين. الحفاظ على نسب أفقية ورأسية متساوية يحافظ على نسب الشكل؛ النسب المختلفة ستمدد بُعدًا أكثر من الآخر.
 
 ```python
 import jpype
@@ -115,9 +115,9 @@ finally:
 
 ### **اللون**
 
-استخدم [createColorEffect](https://reference.aspose.com/slides/ar/python-java/aspose.slides/behaviorfactory/#createColorEffect) لتغيير التعبئة من الأزرق إلى البرتقالي. [getFrom](https://reference.aspose.com/slides/ar/python-java/aspose.slides/coloreffect/#getFrom) و[getTo](https://reference.aspose.com/slides/ar/python-java/aspose.slides/coloreffect/#getTo) هما ألوان؛ [getBy](https://reference.aspose.com/slides/ar/python-java/aspose.slides/coloreffect/#getBy) هو إزاحة لون. تُحدِّد [Behavior.getProperties](https://reference.aspose.com/slides/ar/python-java/aspose.slides/behavior/#getProperties) السمة التي تُحَرَّك.
+اختر طريقة تعديل PowerPoint بين ألوان الملء [getFrom](https://reference.aspose.com/slides/python-java/aspose.slides/coloreffect/#getFrom) و [getTo](https://reference.aspose.com/slides/python-java/aspose.slides/coloreffect/#getTo) باستخدام [ColorEffect.setColorSpace](https://reference.aspose.com/slides/python-java/aspose.slides/coloreffect/#setColorSpace). يفسر [ColorSpace.RGB](https://reference.aspose.com/slides/python-java/aspose.slides/colorspace/#RGB) القنوات الحمراء والخضراء والزرقاء. يستخدم HSL اللون، التشبع، والسطوع. بالنسبة إلى HSL، تُحدّد [ColorEffect.setDirection](https://reference.aspose.com/slides/python-java/aspose.slides/coloreffect/#setDirection) المسار [clockwise or counterclockwise](https://reference.aspose.com/slides/python-java/aspose.slides/colordirection/) حول عجلة اللون. كلا الاتجاهين ينتقلان من اللون الابتدائي إلى اللون النهائي بينما يبقى الشكل في مكانه.
 
-يُهيَّأ ملء الشكل الصلب إلى الأزرق، مُطابقًا لون البدء في الرسوم المتحركة. اختيار سمة ملء اللون يُخبر السلوك أي جزء من الشكل يُغيّر؛ فالنقاط النهائية للون وحدها لا تحدد تلك السمة. يصف التأثير المحفوظ انتقالًا لمدة ثانيتين إلى البرتقالي.
+يستخدم المثال [createColorEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createColorEffect) لتحريك ملء ثلاثة مستطيلات من الأحمر إلى الأزرق. يبدأ الثلاثة معًا وتستمر لمدة ست ثوانٍ.
 
 ```python
 import jpype
@@ -126,7 +126,7 @@ import asposeslides
 if not jpype.isJVMStarted():
     jpype.startJVM()
 
-from asposeslides.api import BehaviorFactory, BehaviorProperty, EffectSubtype, EffectTriggerType, EffectType, FillType, Presentation, SaveFormat, ShapeType
+from asposeslides.api import BehaviorFactory, BehaviorProperty, ColorDirection, ColorSpace, EffectSubtype, EffectTriggerType, EffectType, FillType, Presentation, SaveFormat, ShapeType
 
 Color = jpype.JClass("java.awt.Color")
 
@@ -134,32 +134,47 @@ presentation = Presentation()
 try:
     slide = presentation.getSlides().get_Item(0)
 
-    shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, 100, 100, 160, 80)
-    shape.getFillFormat().setFillType(FillType.Solid)
-    shape.getFillFormat().getSolidFillColor().setColor(Color.BLUE)
-
-    effect = slide.getTimeline().getMainSequence().addEffect(shape, EffectType.ChangeFillColor, EffectSubtype.None_, EffectTriggerType.OnClick)
-    effect.getBehaviors().clear()
-
     factory = BehaviorFactory()
-    color = factory.createColorEffect()
-    color.getProperties().add(BehaviorProperty.getFillColor().getValue())
-    color.getFrom().setColor(Color.BLUE)
-    color.getTo().setColor(Color(255, 165, 0))
-    color.getTiming().setDuration(2)
 
-    effect.getBehaviors().add(color)
+    labels = ("RGB", "HSL clockwise", "HSL counterclockwise")
+    spaces = (ColorSpace.RGB, ColorSpace.HSL, ColorSpace.HSL)
+    directions = (ColorDirection.Clockwise, ColorDirection.Clockwise, ColorDirection.CounterClockwise)
 
-    presentation.save("color.pptx", SaveFormat.Pptx)
+    x = 30
+    for label, space, direction in zip(labels, spaces, directions):
+        shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, x, 190, 210, 120)
+        shape.addTextFrame(label)
+        shape.getFillFormat().setFillType(FillType.Solid)
+        shape.getFillFormat().getSolidFillColor().setColor(Color.RED)
+
+        effect = slide.getTimeline().getMainSequence().addEffect(shape, EffectType.ChangeFillColor, EffectSubtype.None_, EffectTriggerType.WithPrevious)
+        effect.getBehaviors().clear()
+
+        color = factory.createColorEffect()
+        color.getProperties().add(BehaviorProperty.getFillColor().getValue())
+        color.getFrom().setColor(Color.RED)
+        color.getTo().setColor(Color.BLUE)
+        color.setColorSpace(space)
+        color.setDirection(direction)
+        color.getTiming().setDuration(6)
+        effect.getBehaviors().add(color)
+
+        x += 225
+
+    presentation.save("color-spaces.pptx", SaveFormat.Pptx)
 finally:
     presentation.dispose()
 ```
 
+افتح `color-spaces.pptx` في PowerPoint واضغط **F5** لتشغيل العرض. راقب الملء في منتصف الانتقال. يمر المستطيل RGB عبر بنفسجي داكن، والمستطيل HSL باتجاه عقارب الساعة عبر أخضر، والمستطيل HSL عكس اتجاه العقارب عبر أرجواني ساطع.
+
+![Three rectangles changing from red to blue in PowerPoint through dark purple, green, and magenta respectively.](color-spaces.gif)
+
 ### **الفلتر**
 
-استخدم [createFilterEffect](https://reference.aspose.com/slides/ar/python-java/aspose.slides/behaviorfactory/#createFilterEffect) لاختيار مسح. تُحدِّد [getType](https://reference.aspose.com/slides/ar/python-java/aspose.slides/filtereffect/#getType)، [getSubtype](https://reference.aspose.com/slides/ar/python-java/aspose.slides/filtereffect/#getSubtype)، و[getReveal](https://reference.aspose.com/slides/ar/python-java/aspose.slides/filtereffect/#getReveal) الفلتر، الاتجاه، وما إذا كان سيُظهر أو يخفي الشكل.
+استخدم [createFilterEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createFilterEffect) لاختيار مسح. تُحدّد [getType](https://reference.aspose.com/slides/python-java/aspose.slides/filtereffect/#getType)، [getSubtype](https://reference.aspose.com/slides/python-java/aspose.slides/filtereffect/#getSubtype)، و [getReveal](https://reference.aspose.com/slides/python-java/aspose.slides/filtereffect/#getReveal) الفلتر، الاتجاه، وما إذا كان سيتم إظهار أو إخفاء الشكل.
 
-يضبط هذا المثال مسحًا لمدة ثانيتين يُظهر الشكل باستخدام النوع الفرعي للاتجاه إلى اليمين. تنتمي إعدادات الفلتر إلى السلوك داخل التأثير، لذا تُضبط بعد إزالة عمليات الإعداد المسبق الأصلية.
+يضبط هذا المثال مسحًا لمدة ثانيتين يكشف الشكل باستخدام نوع فرعي باتجاه اليمين. إعدادات الفلتر تنتمي إلى السلوك داخل التأثير، لذا تُكوَّن بعد إزالة عمليات الإعداد المسبق الأصلية.
 
 ```python
 import jpype
@@ -195,9 +210,9 @@ finally:
 
 ### **الخاصية**
 
-استخدم [createPropertyEffect](https://reference.aspose.com/slides/ar/python-java/aspose.slides/behaviorfactory/#createPropertyEffect) لتحريك الشفافية. [getFrom](https://reference.aspose.com/slides/ar/python-java/aspose.slides/propertyeffect/#getFrom)، [getTo](https://reference.aspose.com/slides/ar/python-java/aspose.slides/propertyeffect/#getTo)، و[getBy](https://reference.aspose.com/slides/ar/python-java/aspose.slides/propertyeffect/#getBy) هي سلاسل تُفسَّر باستخدام [getValueType](https://reference.aspose.com/slides/ar/python-java/aspose.slides/propertyeffect/#getValueType) و[getCalcMode](https://reference.aspose.com/slides/ar/python-java/aspose.slides/propertyeffect/#getCalcMode). اختر نقاط النهاية أو إزاحة نسبية بدلاً من تعيين الثلاثة معًا عشوائيًا.
+استخدم [createPropertyEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createPropertyEffect) لتحريك الشفافية. تُفسَّر السلاسل [getFrom](https://reference.aspose.com/slides/python-java/aspose.slides/propertyeffect/#getFrom)، [getTo](https://reference.aspose.com/slides/python-java/aspose.slides/propertyeffect/#getTo)، و [getBy](https://reference.aspose.com/slides/python-java/aspose.slides/propertyeffect/#getBy) وفقًا لـ [getValueType](https://reference.aspose.com/slides/python-java/aspose.slides/propertyeffect/#getValueType) و [getCalcMode](https://reference.aspose.com/slides/python-java/aspose.slides/propertyeffect/#getCalcMode). اختر نقاط النهاية أو إزاحة نسبية بدلاً من تعيين الثلاثة معًا عشوائيًا.
 
-هنا، السمة المختارة هي الشفافية، وتمثل السلاسل الرقمية تغيرًا من شفافية 25٪ إلى شفافية كاملة. يصف الاستيفاء الخطي تغيرًا تدريجيًا بين تلك القيم. عند تكييف هذا المثال لسمة أخرى، اختر نوع قيمة وقيم نهائية مناسبة لتلك السمة.
+هنا، السمة المختارة هي الشفافية، وتمثل السلاسل الرقمية تغييرًا من شفافية 25% إلى شفافية كاملة. يصف الاستيفاء الخطي تغيرًا تدريجيًا بين تلك القيم. عند تعديل هذا المثال لسمة أخرى، اختر نوع قيمة وقيم نهائية مناسبة لتلك السمة.
 
 ```python
 import jpype
@@ -235,9 +250,9 @@ finally:
 
 ### **التعيين**
 
-استخدم [createSetEffect](https://reference.aspose.com/slides/ar/python-java/aspose.slides/behaviorfactory/#createSetEffect) لتعيين الرؤية عبر [getTo](https://reference.aspose.com/slides/ar/python-java/aspose.slides/seteffect/#getTo). لا يُجري سلوك التعيين استيفاءً بين النقاط النهائية.
+استخدم [createSetEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createSetEffect) لتعيين الرؤية عبر [getTo](https://reference.aspose.com/slides/python-java/aspose.slides/seteffect/#getTo). سلوك التعيين لا يُستَوْطِن بين نقطتي النهاية.
 
-يختار المثال سمة الرؤية ويُعيّن السلسلة `visible` عند تشغيل السلوك. الشكل المستطيل مرئي بالفعل في هذا العرض التقديمي البسيط، لذا قد لا يُظهر التعيين تغييرًا بصريًا واضحًا بحد ذاته. تُعدُّ هذه العملية مفيدة كجزء من تأثير أكبر يتحكم أيضًا في توقيت إظهار أو إخفاء الشكل.
+يختار المثال سمة الرؤية ويُعيّن السلسلة `visible` عند تشغيل السلوك. الشكل المستطيل مرئي بالفعل في هذا العرض التقديمي البسيط، لذا قد لا ينتج عن التعيين تغييرًا مرئيًا واضحًا من ذاته. هذه العملية مفيدة كجزء من تأثير أكبر يتحكم أيضًا في متى يصبح الشكل مخفيًا أو مرئيًا.
 
 ```python
 import jpype
@@ -271,9 +286,9 @@ finally:
 
 ### **الأمر**
 
-استخدم [createCommandEffect](https://reference.aspose.com/slides/ar/python-java/aspose.slides/behaviorfactory/#createCommandEffect) واضبط [getType](https://reference.aspose.com/slides/ar/python-java/aspose.slides/commandeffect/#getType)، [getCommandString](https://reference.aspose.com/slides/ar/python-java/aspose.slides/commandeffect/#getCommandString)، و[getShapeTarget](https://reference.aspose.com/slides/ar/python-java/aspose.slides/commandeffect/#getShapeTarget). ضع ملف تسجيل WAV باسم `sample.wav` في دليل العمل. يُضمِّن هذا المثال الملف باستخدام [addAudioFrameEmbedded](https://reference.aspose.com/slides/ar/python-java/aspose.slides/shapecollection/#addAudioFrameEmbedded) ويربط أمر تشغيل بإطار الصوت.
+استخدم [createCommandEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createCommandEffect) وكوّن [getType](https://reference.aspose.com/slides/python-java/aspose.slides/commandeffect/#getType)، [getCommandString](https://reference.aspose.com/slides/python-java/aspose.slides/commandeffect/#getCommandString)، و [getShapeTarget](https://reference.aspose.com/slides/python-java/aspose.slides/commandeffect/#getShapeTarget). ضع ملف تسجيل WAV باسم `sample.wav` في دليل العمل. يدمج هذا المثال الملف عبر [addAudioFrameEmbedded](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addAudioFrameEmbedded) ويُرفق أمر تشغيل للإطار الصوتي.
 
-إطار الصوت هو كل من هدف التأثير وهدف الأمر. يربط هذا طلب التشغيل بالتسجيل المضمّن؛ فالسلسلة الأمرية بمفردها لا تحدد كائن الوسائط الذي يجب التحكم فيه. يُضبط التأثير للبدء عند النقر أثناء عرض الشرائح.
+الإطار الصوتي هو هدف التأثير وهدف الأمر معًا. يربط ذلك طلب التشغيل بالتسجيل المدمج؛ سلسلة الأمر وحدها لا تحدد أي كائن وسائط يجب التحكم به. يُكوَّن التأثير للبدء عند النقر أثناء عرض الشرائح.
 
 ```python
 import jpype
@@ -311,13 +326,13 @@ finally:
     presentation.dispose()
 ```
 
-يُحفظ الأمر في `command.pptx`؛ لا يُشغَل التسجيل. يتطلب التشغيل مشغل عروض تقديمية يدعم الأمر وهدف وسائطه.
+يخزن الحفظ الأمر في `command.pptx`؛ لا يُشغل التسجيل. يتطلب التشغيل مشغل عرض شرائح يدعم الأمر وهدف الوسائط الخاص به.
 
 ## **إدارة مجموعة السلوكيات**
 
-يدعم [BehaviorCollection](https://reference.aspose.com/slides/ar/python-java/aspose.slides/behaviorcollection/) عمليات [add](https://reference.aspose.com/slides/ar/python-java/aspose.slides/behaviorcollection/#add)، [insert](https://reference.aspose.com/slides/ar/python-java/aspose.slides/behaviorcollection/#insert)، [remove](https://reference.aspose.com/slides/ar/python-java/aspose.slides/behaviorcollection/#remove)، و[removeAt](https://reference.aspose.com/slides/ar/python-java/aspose.slides/behaviorcollection/#removeAt). يفتح هذا المثال `rotation.pptx`، يضيف تحجيمًا، ينقله قبل التدوير، ثم يزيل التدوير. يغيّر إزالة وإعادة إدخال الكائن نفسه موضعه المخزن دون إنشاء نسخة.
+[BehaviorCollection](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorcollection/) تدعم [add](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorcollection/#add)، [insert](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorcollection/#insert)، [remove](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorcollection/#remove)، و [removeAt](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorcollection/#removeAt). يفتح هذا المثال `rotation.pptx`، يضيف تحجيمًا، ينقله قبل التدوير، ويُزيل التدوير. يغيّر حذف وإعادة إدراج نفس الكائن موقعه المخزن دون إنشاء نسخة.
 
-تغيّر تسلسل التعديلات المجموعة من تدوير–تحجيم إلى تحجيم–تدوير، ثم إلى تحجيم فقط. تُشير الفهارس إلى المجموعة الحالية، لذا يستخدم الإزالة فهرس التدوير الجديد بعد إعادة الترتيب. تُؤكد العدّد النهائي أي سلوك سيُحفظ.
+تغيّر سلسلة التعديلات المجموعة من تدوير–تحجيم إلى تحجيم–تدوير، ثم إلى تحجيم فقط. تُشير الفهارس إلى المجموعة الحالية، لذا يستخدم الإزالة الفهرس الجديد للتدوير بعد إعادة الترتيب. يؤكد العد النهائي أي سلوك سيتم حفظه.
 
 ```python
 import jpype
@@ -354,17 +369,17 @@ finally:
     presentation.dispose()
 ```
 
-الناتج هو `ScaleEffect`: يبقى التحجيم فقط. لا يُحدِّد ترتيب المجموعة، بحد ذاته، جدولة السلوكيات واحدةً تلو الأخرى. نظّف المجموعة فقط عند استبدال جميع عملياتها.
+الناتج هو `ScaleEffect`: يبقى التحجيم فقط. لا يُحدِّد ترتيب المجموعة بمفرده جدولة السلوكيات واحدةً تلو الأخرى. أفرغ المجموعة فقط عند استبدال جميع عملياتها.
 
 ## **تكوين توقيت السلوك**
 
-يُظهر [Behavior.getTiming](https://reference.aspose.com/slides/ar/python-java/aspose.slides/behavior/#getTiming) [Timing](https://reference.aspose.com/slides/ar/python-java/aspose.slides/timing/)، بشكل مستقل عن [Effect.getTiming](https://reference.aspose.com/slides/ar/python-java/aspose.slides/effect/#getTiming). يحدد توقيت التأثير جدولة التأثير المحيط؛ يصف توقيت السلوك عملية داخله.
+[Behavior.getTiming](https://reference.aspose.com/slides/python-java/aspose.slides/behavior/#getTiming) يوفّر [Timing](https://reference.aspose.com/slides/python-java/aspose.slides/timing/)، مستقلًا عن [Effect.getTiming](https://reference.aspose.com/slides/python-java/aspose.slides/effect/#getTiming). يحدد توقيت التأثير جدول التأثير المشمول؛ يصف توقيت السلوك عملية داخل ذلك التأثير.
 
 ### **تعيين المدة، التأخير، التكرار، والتسارع**
 
-افتح `rotation.pptx` واضبط المدة ([getDuration](https://reference.aspose.com/slides/ar/python-java/aspose.slides/timing/#getDuration)) وتأخير المشغل ([getTriggerDelayTime](https://reference.aspose.com/slides/ar/python-java/aspose.slides/timing/#getTriggerDelayTime)) بالثواني، ثم اضبط عدد التكرارات عبر [setRepeatCount](https://reference.aspose.com/slides/ar/python-java/aspose.slides/timing/#setRepeatCount). [getAccelerate](https://reference.aspose.com/slides/ar/python-java/aspose.slides/timing/#getAccelerate) و[getDecelerate](https://reference.aspose.com/slides/ar/python-java/aspose.slides/timing/#getDecelerate) هما كسور من المدة؛ حافظ على مجموعهما لا يتجاوز 1.
+افتح `rotation.pptx` واضبط المدة عبر [getDuration](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getDuration) وتأخير المشغل عبر [getTriggerDelayTime](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getTriggerDelayTime) بالثواني، ثم عيّن عدد التكرار عبر [setRepeatCount](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#setRepeatCount). [getAccelerate](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getAccelerate) و [getDecelerate](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getDecelerate) هما كسور من المدة؛ حافظ على مجموعهما ألا يتجاوز 1.
 
-الملف الإدخالي هو الملف الذي أنشئ في مثال التدوير، حيث يُعرف أن السلوك الأول هو تدوير. يغيّر هذا المثال توقيت السلوك فقط؛ يظل زاوية 90 درجة كما هي. يُسهِّل فصل الزاوية عن التوقيت تعديل السرعة دون الحاجة إلى إعادة بناء الرسوم المتحركة.
+الملف المدخل هو الملف الذي تم إنشاؤه في مثال التدوير، حيث يُعرف أن السلوك الأول هو تدوير. يغيّر هذا المثال توقيت ذلك السلوك فقط؛ يظل زاويته 90 درجة كما هي. الحفاظ على الفصل بين الزاوية والتوقيت يُسهِّل تعديل السرعة دون إعادة بناء الرسوم المتحركة.
 
 ```python
 import jpype
@@ -391,33 +406,33 @@ finally:
     presentation.dispose()
 ```
 
-يستخدم السلوك مدة ثانيتين، وتأخير نصف ثانية، وعدد تكرار 3. تُستخدم أول 20٪ وآخر 20٪ من مدته للتسارع والتباطؤ.
+يستخدم السلوك مدة ثانيتين، وتأخيرًا نصف ثانية، وعدد تكرار 3. تُستَخدم النسبة الأولى والأخيرة 20% من المدة للتسارع والتباطؤ.
 
-تشمل سياسات التكرار الأخرى [getRepeatDuration](https://reference.aspose.com/slides/ar/python-java/aspose.slides/timing/#getRepeatDuration)، [getRepeatUntilEndSlide](https://reference.aspose.com/slides/ar/python-java/aspose.slides/timing/#getRepeatUntilEndSlide)، و[getRepeatUntilNextClick](https://reference.aspose.com/slides/ar/python-java/aspose.slides/timing/#getRepeatUntilNextClick)؛ اختر سياسةً بدلًا من تمكينها جميعًا. يُعيد [getAutoReverse](https://reference.aspose.com/slides/ar/python-java/aspose.slides/timing/#getAutoReverse) تشغيل الرسوم المتحركة بالعكس بعد المرور الأمامي. ينطبق التسارع والتباطؤ على التغييرات المستمرة، وليس على التعيينات المتقطعة أو الأوامر.
+تشمل سياسات التكرار الأخرى [getRepeatDuration](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getRepeatDuration)، [getRepeatUntilEndSlide](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getRepeatUntilEndSlide)، و [getRepeatUntilNextClick](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getRepeatUntilNextClick)؛ اختر سياسةً واحدةً بدلاً من تفعيلها جميعًا معًا. تُعيد [getAutoReverse](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getAutoReverse) تشغيل الرسوم المتحركة باتجاه عكسي بعد المرور الأمامي. يُطبق التسارع والتباطؤ على التغييرات المستمرة، وليس على التعيينات المنفصلة أو الأوامر.
 
 ## **إنشاء مسار حركة**
 
-استخدم [createMotionEffect](https://reference.aspose.com/slides/ar/python-java/aspose.slides/behaviorfactory/#createMotionEffect) لإنشاء حركة. تُصفِّف [getFrom](https://reference.aspose.com/slides/ar/python-java/aspose.slides/motioneffect/#getFrom)، [getTo](https://reference.aspose.com/slides/ar/python-java/aspose.slides/motioneffect/#getTo)، و[getBy](https://reference.aspose.com/slides/ar/python-java/aspose.slides/motioneffect/#getBy) إحداثيات أو إزاحات نسبية. لإنشاء مسار قابل للتحرير، أنشئ [MotionPath](https://reference.aspose.com/slides/ar/python-java/aspose.slides/motionpath/) وعينه باستخدام [MotionEffect.setPath](https://reference.aspose.com/slides/ar/python-java/aspose.slides/motioneffect/#setPath). تُخزّن [MotionPath](https://reference.aspose.com/slides/ar/python-java/aspose.slides/motionpath/) أوامر المسار.
+استخدم [createMotionEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createMotionEffect) لإنشاء حركة. تصف [getFrom](https://reference.aspose.com/slides/python-java/aspose.slides/motioneffect/#getFrom)، [getTo](https://reference.aspose.com/slides/python-java/aspose.slides/motioneffect/#getTo)، و [getBy](https://reference.aspose.com/slides/python-java/aspose.slides/motioneffect/#getBy) إحداثيات أو إزاحات تعتمد على النسبة المئوية. لإنشاء مسار قابل للتحرير، أنشئ [MotionPath](https://reference.aspose.com/slides/python-java/aspose.slides/motionpath/) وعيّنها عبر [MotionEffect.setPath](https://reference.aspose.com/slides/python-java/aspose.slides/motioneffect/#setPath). تُخزّن [MotionPath](https://reference.aspose.com/slides/python-java/aspose.slides/motionpath/) أوامر المسار.
 
-يختار [MotionCommandPathType](https://reference.aspose.com/slides/ar/python-java/aspose.slides/motioncommandpathtype/) العملية:
+[MotionCommandPathType](https://reference.aspose.com/slides/python-java/aspose.slides/motioncommandpathtype/) يحدّد العملية:
 
 | الأمر | النقاط | المعنى |
 | --- | --- | --- |
-| MoveTo | واحدة | تعيين موضع البداية. |
-| LineTo | واحدة | الانتقال على مقطع مستقيم إلى نقطة النهاية. |
-| CurveTo | ثلاثة | اتباع منحنى تكعيبي يحدده نقطتا تحكم ونقطة النهاية. |
-| CloseLoop | لا شيء | العودة إلى موضع البداية. |
+| MoveTo | واحدة | تعيين موقع البداية. |
+| LineTo | واحدة | التحرك على مقطع مستقيم إلى نقطة نهايته. |
+| CurveTo | ثلاث | اتباع منحنى مكعب يُحدَّد بنقطتي تحكم ونقطة نهاية. |
+| CloseLoop | لا شيء | العودة إلى موقع البداية. |
 | End | لا شيء | إنهاء المسار. |
 
-يصف [MotionPathPointsType](https://reference.aspose.com/slides/ar/python-java/aspose.slides/motionpathpointstype/) خصائص تحرير النقاط، مثل الزوايا أو النقاط السلسة. لا يحلّ محل نوع الأمر. استخدم نوع نقطة المنحنى لمثال المنحنى أدناه، ونوع نقطة الزاوية للمقاطع المستقيمة.
+[MotionPathPointsType](https://reference.aspose.com/slides/python-java/aspose.slides/motionpathpointstype/) يصف خصائص تحرير النقاط، مثل النقاط الزاوية أو السلسة. لا يُستبدل نوع الأمر به. استخدم نوع نقطة المنحنى لمثال المنحنى أدناه، ونوع نقطة الزاوية للمقاطع المستقيمة.
 
-تنظّم إحداثيات المسار وفق أبعاد الشريحة: إزاحة X بقيمة 0.25 تمثّل ربع عرض الشريحة، وليس 0.25 نقطة. Y الموجبة تتجه لأسفل. تحدد الأوامر المطلقة المواضع في نظام إحداثيات المسار؛ وتحدد الأوامر النسبية الإزاحات من الموضع الحالي. هذا منفصل عن [getOrigin](https://reference.aspose.com/slides/ar/python-java/aspose.slides/motioneffect/#getOrigin)، الذي يختار إطار مرجعي للمسار، و[getPathEditMode](https://reference.aspose.com/slides/ar/python-java/aspose.slides/motioneffect/#getPathEditMode)، الذي يتحكم في كيفية تحرك المسار عندما يتحرك الشكل.
+تُطَبَّق إحداثيات المسار بالنسبة لأبعاد الشريحة: إزاحة X مقدارها 0.25 تمثل ربع عرض الشريحة، وليس 0.25 نقطة. Y الموجبة تتجه إلى الأسفل. تُحدِّد الأوامر المطلقة المواقع في نظام إحداثيات المسار؛ تُحدِّد الأوامر النسبية الإزاحات من الموقع الحالي. هذا منفصل عن [getOrigin](https://reference.aspose.com/slides/python-java/aspose.slides/motioneffect/#getOrigin)، الذي يختار إطار مرجعي للمسار، و[getPathEditMode](https://reference.aspose.com/slides/python-java/aspose.slides/motioneffect/#getPathEditMode)، الذي يتحكم في حركة المسار عندما يتحرك الشكل.
 
 ### **إنشاء مسار مستقيم**
 
-أنشئ سلوك حركة بنقطة بداية، مقطع مستقيم واحد، وأمر إنهاء. يأخذ [MotionPath.add](https://reference.aspose.com/slides/ar/python-java/aspose.slides/motionpath/#add) نوع الأمر، نقاطه، نوع النقطة، وعلم الإحداثيات النسبية.
+أنشئ سلوك حركة بنقطة بدء، مقطع مستقيم واحد، وأمر نهاية. يأخذ [MotionPath.add](https://reference.aspose.com/slides/python-java/aspose.slides/motionpath/#add) نوع الأمر، نقاطه، نوع النقطة، وعلم إحداثيات نسبية.
 
-يُحدِّد أمر البداية (0, 0)، وينتهي الخط عند (0.25, 0)، مما يمنح المسار إزاحة أفقية قدرها ربع عرض الشريحة. لا يحتوي أمر النهاية على نقاط إحداثية. بمجرد تعيين المسار، يربط إضافة سلوك الحركة إلى التأثير ذلك المسار بالمستطيل.
+يُنشئ أمر البداية (0, 0)، وينتهي الخط عند (0.25, 0)، مما يُعطي المسار إزاحة أفقية تساوي ربع عرض الشريحة. لا يحتوي أمر النهاية على نقاط إحداثية. بمجرد تعيين المسار، يربط إضافة سلوك الحركة إلى التأثير هذا المسار بالمستطيل.
 
 ```python
 import jpype
@@ -460,13 +475,13 @@ finally:
     presentation.dispose()
 ```
 
-`motion.pptx` يحتوي على سلوك حركة واحد بثلاثة أوامر مسار. تُستخدم أمثلة تحرير الملفات التالية هذا البنية المعروفة.
+`motion.pptx` يحتوي على سلوك حركة واحد بثلاثة أوامر مسار. تُستخدم أمثلة تحرير الملفات التالية هذا الهيكل المعروف.
 
 ### **مقارنة الإحداثيات المطلقة والنسبية**
 
-هذان كائلا المسار يصفان نفس المسار. ينتهي الأمر المطلق عند (0.3, 0.1)؛ يضيف الأمر النسبي (0.1, 0.1) إلى الموضع الحالي، أي (0.2, 0).
+هاتان كائنتا المسار تصفان نفس المسار. ينتهي الأمر المطلق عند (0.3, 0.1)؛ يضيف الأمر النسبي (0.1, 0.1) إلى الموقع الحالي، (0.2, 0).
 
-يبدأ كلا المسارين من نفس الموضع. بالنسبة للخط النسبي، أضف إزاحتي X وY إلى الموضع الحالي للحصول على نقطة النهاية؛ بالنسبة للخط المطلق، اقرأ نقطة النهاية مباشرة. سيؤدي تبديل العلم دون تحويل الإحداثيات إلى مسار مختلف.
+يبدأ كلا المسارين من نفس الموضع. بالنسبة للخط النسبي، أضف إزاحتي X وY إلى الموقع الحالي للحصول على نقطة النهاية؛ بالنسبة للخط المطلق، اقرأ نقطة النهاية مباشرة. سيؤدي تبديل العلم دون تحويل الإحداثيات إلى وصف مسار مختلف.
 
 ```python
 import jpype
@@ -492,13 +507,13 @@ path_points_4 = jpype.JArray(Point2DFloat)([Point2DFloat(0.1, 0.1)])
 relative_path.add(MotionCommandPathType.LineTo, path_points_4, MotionPathPointsType.Corner, True)
 ```
 
-عيّن أي من المسارين إلى سلوك حركة لاستخدامه في عرض تقديمي. يحدد الوسيط البولياني الأخير إحداثيات نسبية لذلك الأمر.
+عيّن أي من المسارين إلى سلوك حركة لاستخدامه في عرض تقديمي. تُحدِّد المعلمة البوليانية الأخيرة الإحداثيات النسبية لهذا الأمر.
 
 ### **استبدال خط بمنحنى**
 
-افتح `motion.pptx` واستبدل أمر الخط بمنحنى تكعيبي. قدّم نقطتي التحكم أولًا، ثم نقطة النهاية.
+افتح `motion.pptx` واستبدل أمر الخط بمنحنى مكعب. قدِّم نقطتي التحكم أولاً، ثم نقطة النهاية.
 
-توفر الموضع الابتدائي بالأمر السابق. تشكِّل النقطتان الأوليتان المنحنى، بينما النقطة الثالثة هي وجهته؛ ليست ثلاث وجهات متتالية. يضمن تحديث نوع الأمر، نوع تحرير النقاط، ومصفوفة النقاط معًا اتساق القطاع مع الشكل الهندسي الجديد.
+توفر الأمر السابق موضع البدء. تُشكل النقطتان الأوليتان المنحنى، بينما تُعَدُّ النقطة الثالثة وجهتها؛ ليست ثلاث وجهات متتابعة. يُحافظ تحديث نوع الأمر، نوع تحرير النقاط، ومصفوفة النقاط معًا على تماسك القطعة مع الشكل الهندسي الجديد.
 
 ```python
 import jpype
@@ -527,17 +542,23 @@ finally:
     presentation.dispose()
 ```
 
-لا يزال المسار في `curve.pptx` يحتوي على ثلاثة أوامر؛ الآن يُعرِّف الأمر الأوسط منحنى.
+المسار في `curve.pptx` لا يزال يحتوي على ثلاثة أوامر؛ الآن يُعرِّف الأمر الأوسط منحنى.
 
-## **فحص وتحرير مسار محفوظ**
+<!-- visual-explanation:custom-animation:start -->
+[![Orange straight segment ends at .25,0; its blue cubic replacement uses two labelled control points and ends at .3,.1.](visual-custom-animation-b1f00ab59d82.svg)](visual-custom-animation-b1f00ab59d82.svg)
 
-كل [MotionCmdPath](https://reference.aspose.com/slides/ar/python-java/aspose.slides/motioncmdpath/) يُظهر [getPoints](https://reference.aspose.com/slides/ar/python-java/aspose.slides/motioncmdpath/#getPoints)، [getCommandType](https://reference.aspose.com/slides/ar/python-java/aspose.slides/motioncmdpath/#getCommandType)، [getPointsType](https://reference.aspose.com/slides/ar/python-java/aspose.slides/motioncmdpath/#getPointsType)، و[isRelative](https://reference.aspose.com/slides/ar/python-java/aspose.slides/motioncmdpath/#isRelative). تستخدم الأمثلة التالية المسار ذو الثلاثة أوامر المعروف في `motion.pptx`. بالنسبة للمدخلات العشوائية، حدِّد التأثير المقصود وتحقق من أنواع الأوامر وعدد النقاط قبل التحرير حسب الفهرس.
+*الخط الأصلي ينتهي عند (0.25, 0). استبداله بمنحنى مكعب يستخدم نقطتي تحكم (0.1, 0) و(0.2, 0.1)، ثم ينتهي عند (0.3, 0.1). الأمر السابق يوفّر نقطة البدء؛ نقاط التحكم ليست وجهات متتابعة.*
+<!-- visual-explanation:custom-animation:end -->
+
+## **فحص وتعديل مسار محفوظ**
+
+كل [MotionCmdPath](https://reference.aspose.com/slides/python-java/aspose.slides/motioncmdpath/) يوفّر [getPoints](https://reference.aspose.com/slides/python-java/aspose.slides/motioncmdpath/#getPoints)، [getCommandType](https://reference.aspose.com/slides/python-java/aspose.slides/motioncmdpath/#getCommandType)، [getPointsType](https://reference.aspose.com/slides/python-java/aspose.slides/motioncmdpath/#getPointsType)، و [isRelative](https://reference.aspose.com/slides/python-java/aspose.slides/motioncmdpath/#isRelative). تستخدم الأمثلة التالية مسارًا معروفًا من ثلاثة أوامر في `motion.pptx`. بالنسبة إلى إدخالات عشوائية، حدِّد التأثير المقصود وتفقد أنواع الأوامر وعدد النقاط قبل التحرير وفق الفهرس.
 
 ### **قراءة الأوامر والإحداثيات**
 
-اقرأ المسار دون تغييره. لا تحتاج أوامر End وCloseLoop إلى نقاط، لذا احرص على السماح بمصفوفة نقاط فارغة.
+اقرأ المسار دون تغييره. لا تحتاج أوامر النهاية وإغلاق الحلقة إلى نقاط، لذا احرص على السماح بمصفوفة نقاط فارغة.
 
-تُظهر النتيجة كل نوع أمر رقمي مع علم الإحداثيات النسبية قبل سرد نقاطه. يتيح لك ذلك تمييز نقطة النهاية عن إزاحة قبل تعديل المسار. يُظهر المنحنى ثلاث نقاط، بينما يسرد الخط المستقيم في هذا الملف نقطة واحدة فقط.
+تُظهر المخرجات كل نوع أمر عددي مع علم الإحداثيات النسبية قبل سرد نقاطه. يتيح لك ذلك التمييز بين نقطة النهاية والإزاحة قبل تعديل المسار. سيُظهر المنحنى ثلاث نقاط، بينما يُظهر الخط المستقيم في هذا الملف نقطة واحدة فقط.
 
 ```python
 import jpype
@@ -563,13 +584,13 @@ finally:
     presentation.dispose()
 ```
 
-تحتوي القائمة على نقطة بداية، وخط مطلق ينتهي عند (0.25, 0)، وأمر End.
+تحتوي القائمة على نقطة بدء، خط مطلق ينتهي عند (0.25, 0)، وأمر نهاية.
 
 ### **تغيير نقطة النهاية**
 
-افتح `motion.pptx` واستبدل مصفوفة نقاط الخط لتحريك نقطة النهاية.
+افتح `motion.pptx` واستبدل مصفوفة نقاط الخط لنقل نقطته النهائية.
 
-في ملف الإدخال، الفهرس 0 هو أمر البداية والفهرس 1 هو الخط. استبدال النقطة الوحيدة للخط يغيّر وجهته دون تغيير نوع الأمر أو توقيته أو موضعه في المجموعة. نظرًا لاستخدام الأمر إحداثيات مطلقة، يُحدِّد الزوج الجديد موضعًا بدلاً من إزاحة مضافة.
+في ملف الإدخال، الفهرس 0 هو أمر البداية والفهرس 1 هو الخط. استبدال النقطة الوحيدة للخط يغيّر وجهته دون تغيير نوع الأمر أو توقيته أو موقعه في المجموعة. نظرًا لاستخدام الأمر إحداثيات مطلقة، يحدِّد الزوج الجديد موقعًا بدلًا من إضافة إزاحة.
 
 ```python
 import jpype
@@ -595,13 +616,13 @@ finally:
     presentation.dispose()
 ```
 
-ينتهي الخط في `motion-endpoint.pptx` عند (0.4, 0.1)؛ يبقى الملف الأصلي دون تغيير.
+ينتهي الخط في `motion-endpoint.pptx` عند (0.4, 0.1)؛ الملف الأصلي غير متغير.
 
 ### **استبدال مقطع**
 
-استخدم [insert](https://reference.aspose.com/slides/ar/python-java/aspose.slides/motionpath/#insert) و[removeAt](https://reference.aspose.com/slides/ar/python-java/aspose.slides/motionpath/#removeAt) لاستبدال الخط في `motion.pptx`. يدفع الإدراج الخط القديم إلى الفهرس 2.
+استخدم [insert](https://reference.aspose.com/slides/python-java/aspose.slides/motionpath/#insert) و [removeAt](https://reference.aspose.com/slides/python-java/aspose.slides/motionpath/#removeAt) لاستبدال الخط في `motion.pptx`. يُحوِّل الإدراج الخط القديم إلى الفهرس 2.
 
-يوضح هذا استبدال كائن أمر بدلاً من تحرير إحداثياته الحالية. بعد الإدراج، تحتوي المجموعة مؤقتًا على أمر البداية، والخط الجديد، والخط القديم، وأمر End. يحذف إزالة الفهرس 2 الخط القديم ويترك المسار الجديد في مكانه.
+يُظهر هذا استبدال كائن أمر بدلاً من تحرير إحداثياته الحالية. بعد الإدراج، تحتوي المجموعة مؤقتًا على أمر البداية، الخط الجديد، الخط القديم، وأمر النهاية. يحذف إزالة الفهرس 2 الخط القديم ويترك الطريق الجديد في مكانه.
 
 ```python
 import jpype
@@ -629,13 +650,13 @@ finally:
     presentation.dispose()
 ```
 
-لا يزال المسار المحفوظ يحتوي على ثلاثة أوامر، مع خط جديد ينتهي عند (0.2, 0.1) وأمر End في النهاية.
+المسار المحفوظ لا يزال يحتوي على ثلاثة أوامر، مع خط جديد ينتهي عند (0.2, 0.1) وأمر النهاية أخيرًا.
 
 ## **تعديل والتحقق من سلوك موجود**
 
-عندما يكون فهرس السلوك غير معروف، حدده حسب النوع. يفتح هذا المثال `rotation.pptx`، يجد [RotationEffect](https://reference.aspose.com/slides/ar/python-java/aspose.slides/rotationeffect/)، يغيّر الزاوية، ويتحقق من القيمة المحفوظة بعد إعادة الفتح.
+عندما يكون فهرس السلوك غير معروف، حدده بالنوع. يفتح هذا المثال `rotation.pptx`، يجد [RotationEffect](https://reference.aspose.com/slides/python-java/aspose.slides/rotationeffect/)، يغيّر الزاوية، ويتحقق من القيمة المحفوظة بعد إعادة الفتح.
 
-يسمح فحص النوع بتخطي السلوكيات التي ليست تدويرات. القراءة الثانية تُحمِّل الملف المحفوظ في كائن عرض تقديمي منفصل، لذا يتحقق المقارنة من البيانات المستمرة بدلاً من القيمة التي لا زالت في الذاكرة. لا يزال هذا المثال يفترض أن التأثير المعروف هو الأول في التسلسل الرئيسي؛ لا يضمن اختيار سلوك حسب النوع العثور على التأثير الصحيح في عرض تقديمي عشوائي.
+يسمح الفحص بالنوع للمرور فوق السلوكيات التي ليست تدويرات. يقرأ التحميل الثاني الملف المحفوظ إلى كائن عرض تقديمي منفصل، لذا يتحقق المقارنة من البيانات المستمرة بدلاً من القيمة التي لا تزال في الذاكرة. لا يزال هذا المثال يفترض أن التأثير المعروف هو الأول في السلسلة الرئيسية؛ اختيار سلوك بالنوع لا يحدد الموقع الصحيح للتأثير في عرض تقديمي عشوائي.
 
 ```python
 import jpype
@@ -671,41 +692,41 @@ finally:
     presentation.dispose()
 ```
 
-الناتج هو `Rotation preserved: True`. طبق نمط فحص النوع نفسه على سلوكيات أخرى. لإجراء تحقق شامل من الحفظ، قارن الشكل المستهدف، التأثير، أنوع السلوكيات وترتيبها، التوقيت، وأوامر المسار. استخدم تسامحًا رقميًا للقيم العشرية. لعرض تقديمي ذات تخطيط رسومي غير معروف، راجع [قراءة رسوم المتحركة للأشكال](/slides/ar/python-java/shape-animation/#read-shape-animations) لتصفح التسلسلات الرئيسية والتفاعلية.
+المخرجات هي `Rotation preserved: True`. استخدم نمط الفحص بناءً على النوع مع سلوكيات أخرى. لإجراء فحص حفظ كامل، قارن شكل الهدف، التأثير، أنواع السلوكيات وترتيبها، التوقيت، وأوامر المسار. استخدم تسامحًا رقميًا للقيم العشرية. لعروض تقديمية ذات تخطيط رسوم متحركة غير معروف، انظر [قراءة رسوم متحركة الشكل](/slides/ar/python-java/shape-animation/#read-shape-animations) لتصفح السلاسل الرئيسية والتفاعلية.
 
 ## **ترتيب السلوكيات، الإعدادات المسبقة، والتشغيل**
 
-الترتيب في [BehaviorCollection](https://reference.aspose.com/slides/ar/python-java/aspose.slides/behaviorcollection/) هو الترتيب المخزن لعمليات التأثير. لا يُعَدّ قائمة تشغيل ينتظر فيها كل سلوك تلقائيًا السلوك السابق. يحدد التوقيت والتأثير المحيط الجدولة. يمكن أن تتداخل السلوكيات، وقد تتفاعل العمليات على نفس الخاصية عبر [getAdditive](https://reference.aspose.com/slides/ar/python-java/aspose.slides/behavior/#getAdditive) و[getAccumulate](https://reference.aspose.com/slides/ar/python-java/aspose.slides/behavior/#getAccumulate). لا تُستخدم إعادة ترتيب المجموعة وحدها لجدولة “تحريك، ثم تدوير”؛ استخدم توقيتًا صريحًا أو تأثيرات منفصلة كما هو موضح في [رسوم المتحركة للشكل](/slides/ar/python-java/shape-animation/).
+الترتيب في [BehaviorCollection](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorcollection/) هو ترتيب التخزين لعمليات التأثير. ليس قائمة تشغيل تُجعل كل سلوك ينتظر سلوكًا سابقًا تلقائيًا. يحدّد التوقيت والتأثير المحيط الجدولة. يمكن أن تتداخل السلوكيات، وقد تتفاعل العمليات على نفس الخاصية عبر [getAdditive](https://reference.aspose.com/slides/python-java/aspose.slides/behavior/#getAdditive) و [getAccumulate](https://reference.aspose.com/slides/python-java/aspose.slides/behavior/#getAccumulate). لا تستخدْم إعادة ترتيب المجموعة وحدها لجدولة "تحريك، ثم تدوير"؛ استخدم توقيتًا صريحًا أو تأثيرات منفصلة كما هو موضح في [رسوم متحركة الشكل](/slides/ar/python-java/shape-animation/).
 
-يصف [getType](https://reference.aspose.com/slides/ar/python-java/aspose.slides/effect/#getType) و[getSubtype](https://reference.aspose.com/slides/ar/python-java/aspose.slides/effect/#getSubtype) للتأثير الإعداد المسبق. ليسا وصفًا كاملاً لشجرة سلوكيات مُعدلة. اختر الإعداد المسبق والنوع الفرعي قبل تخصيص السلوكيات: قد يُعيد تغيير الإعداد المسبق إنشاء المجموعة ويُهْمِل عملياتك المخصَّصة. على سبيل المثال، قد يستبدل تغيير تأثير Spin المخصَّص إلى Fade سلوك التدوير بسلوكيات تعيين وفلتر. افحص المجموعة مرة أخرى بعد تغيير إعداد مسبق أو نوع فرعي. قد يؤدي مسح سلوكيات الإعداد المسبق أيضًا إلى إزالة عمليات الرؤية أو التهيئة التي يحتاجها الإعداد المسبق. تستخدم الأمثلة أشكالًا مرئية وتستبدل السلوكيات؛ لا تُعيد بناء تنفيذ كل إعداد مسبق.
+يصف [getType](https://reference.aspose.com/slides/python-java/aspose.slides/effect/#getType) و [getSubtype](https://reference.aspose.com/slides/python-java/aspose.slides/effect/#getSubtype) للتأثير إعدادًا مسبقًا. هما ليسا وصفًا كاملًا لشجرة سلوكيات محررة. اختر الإعداد المسبق والنوع الفرعي قبل تخصيص السلوكيات: قد يُعيد تغيير الإعداد المسبق بناء المجموعة ويتجاهل عملياتك المخصصة. على سبيل المثال، قد يستبدل تغيير تأثير Spin المخصص إلى Fade سلوك التدوير بسلوكيات تعيين وفلتر. افحص المجموعة مرة أخرى بعد تغيير إعداد مسبق أو نوع فرعي. قد يؤدي مسح سلوكيات الإعداد المسبق إلى إزالة عمليات الرؤية أو التهيئة التي يحتاجها الإعداد المسبق. تُظهر الأمثلة صراحةً أشكالًا مرئية وتستبدل السلوكيات؛ لا تعيد بناء تنفيذ كل إعداد مسبق.
 
 ## **توافق الصيغ**
 
-شجرة سلوكيات محفوظة لا تضمن تشغيلًا متطابقًا في كل عارض أو مُحَوِّل تصدير. تحقق من البيانات المحفوظة ومخرجات العرض بشكل منفصل.
+لا يضمن حفظ شجرة سلوكيات أن يُعاد تشغيلها بشكل متماثل في كل عارض أو مُصدِّر. تحقق من البيانات المحفوظة والإخراج المُرَصَد بشكل منفصل.
 
-| الصيغة أو المخرجات | ما يجب التحقق منه |
+| الصيغة أو الإخراج | ما يجب التحقق منه |
 | --- | --- |
-| PPTX | استخدمها الصيغة الأساسية لهذه الأمثلة. أعد فتحها للتحقق من شجرة السلوكيات القابلة للتحرير، ثم اختبر التشغيل في إصدار PowerPoint المستهدف. |
-| PPT | قد يختلف التمثيل الثنائي القديم عن PPTX. اختبر دورة حفظ وإعادة فتح منفصلة وتشغيل؛ لا تستنتج دعم كل تركيبة مخصصة من نجاح مخرجات PPTX. |
-| PDF, PNG, JPEG، وغيرها من صور الشرائح الثابتة | تحتوي على تمثيل ثابت للشرائح، ولا تشمل خط زمني لتشغيل السلوكيات أو إطار نهائي مضمون للرسوم المتحركة. |
-| [HTML5](/slides/ar/python-java/export-to-html5/) | يمكنه تشغيل الرسوم المتحركة المدعومة عندما تُفعَّل رسوم المتحركة للأشكال في خيارات التصدير. اختبر تركيبات مخصصة في المتصفح. |
-| [GIF متحرك](/slides/ar/python-java/convert-powerpoint-to-animated-gif/) | يخزن الإطارات المُرسَمة، لا السلوكيات القابلة للتحرير أو التفاعل بنقر. تحقق من الحركة المُرسَمة فعليًا. |
-| [فيديو](/slides/ar/python-java/convert-powerpoint-to-video/) | يرسم إطارات الرسوم المتحركة ويُشفرها كفيديو. الدعم مقيد بـ [الرسوم المتحركة والتأثيرات المدعومة](/slides/ar/python-java/convert-powerpoint-to-video/#supported-animations-and-effects) للمُحَوِّل؛ لا تتحول الأوامر والأحداث التفاعلية إلى خط زمني قابل للتحرير. |
+| PPTX | استخدمه كالصيغة الأساسية لهذه الأمثلة. أعد فتحه للتحقق من شجرة السلوكيات القابلة للتحرير، ثم اختبر التشغيل في نسخة PowerPoint المستهدفة. |
+| PPT | قد تختلف التمثيل الثنائي القديم عن PPTX. اختبر دورة حفظ‑إعادة فتح منفصلة وتشغيل؛ لا تستنتج دعم كل تركيبة مخصصة من نجاح مخرجات PPTX. |
+| PDF, PNG, JPEG وصور الشرائح الثابتة الأخرى | تحتوي على تمثيل ثابت للشفرة، لا على خط زمني قابل للتشغيل أو إطار نهائي مضمَّن للرسوم المتحركة. |
+| [HTML5](/slides/ar/python-java/export-to-html5/) | يمكنه تشغيل الرسوم المتحركة المدعومة عندما يُفعَّل رسوم متحركة الشكل في خيارات التصدير. جرّب تركيبات مخصصة في المتصفح. |
+| [Animated GIF](/slides/ar/python-java/convert-powerpoint-to-animated-gif/) | يخزن إطارات مُصدَّرة، لا سلوكيات قابلة للتحرير أو تفاعلات نقر. تحقق من الحركة المصدَّرة فعليًا. |
+| [Video](/slides/ar/python-java/convert-powerpoint-to-video/) | يُصدِّر إطارات الرسوم المتحركة ويُرمِّزها كفيديو. الدعم مقيد بـ [الرسوم المتحركة والتأثيرات المدعومة](/slides/ar/python-java/convert-powerpoint-to-video/#supported-animations-and-effects)؛ لا تتحول الأوامر والأحداث التفاعلية إلى خط زمني قابل للتحرير. |
 
-## **الأسئلة المتكررة**
+## **الأسئلة الشائعة**
 
-**لماذا يحتوي التأثير على سلوكيات قبل أن أضيف أي منها؟**
+**لماذا يحتوي تأثيري على سلوكيات قبل أن أضيف أي شيء؟**
 
-إنشاء تأثير مُعرف مسبقًا قد يُنشئ عملياته الأساسية. افحصها قبل اتخاذ قرار إما توسيع الإعداد المسبق أو استبدال سلوكياته.
+قد تُنشئ عملية إنشاء تأثير مُحدد مسبقًا عملياته الأساسية. افحصها قبل اتخاذ قرار إما بتمديد الإعداد المسبق أو استبدال سلوكياته.
 
-**هل يجعل نقل سلوك إلى البداية تشغيله أولًا؟**
+**هل يجعل وضع سلوك في البداية تشغيله أولًا؟**
 
-ليس بالضرورة. ترتيب المجموعة ليس بديلاً عن التوقيت. تحقق من التأخيرات، والمدة، وتفاعلات العمليات على نفس الخاصية.
+ليس بالضرورة. ترتيب المجموعة لا يُعَدّ بديلاً للتوقيت. افحص التأخيرات، والمدة، والتفاعل بين العمليات على نفس الخاصية.
 
-**لماذا لا يحتوي أمر End على نقاط؟**
+**لماذا لا يحتوي أمر النهاية على نقاط؟**
 
-إنه يُشير إلى نهاية المسار ولا يحتاج إلى إحداثيات. تحقَّق من مصفوفة نقاط فارغة عند فحص مسار مقروء من ملف.
+يُشير إلى نهاية المسار ولا يحتاج إلى إحداثيات. تحقق من مصفوفة نقاط فارغة عند فحص مسار مقروء من ملف.
 
-**هل يكفي جولة ناجحة لتأكيد التشغيل؟**
+**هل جولة حفظ‑إعادة فتح ناجحة كافية لتأكيد التشغيل؟**
 
-لا. إعادة الفتح تُؤكِّد حفظ الخصائص التي فحصتها. اختبر مشغل عرض الشرائح أو تصدير الرسوم المتحركة بشكل منفصل لتأكيد سلوكه البصري.
+لا. تؤكد إعادة الفتح حفظ الخصائص التي فحصتها. اختبر مشغل عرض الشرائح أو التصدير المتحرك بشكل منفصل لتأكيد سلوكه البصري.

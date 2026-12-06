@@ -1,47 +1,47 @@
 ---
-title: Управление рядами данных диаграмм в презентациях на Python
-linktitle: Ряды данных
+title: Управление сериями данных диаграмм в презентациях на Python
+linktitle: Серии данных
 type: docs
 url: /ru/python-net/chart-series/
 keywords:
-- ряды диаграмм
-- перекрытие рядов
-- цвет ряда
+- серии диаграмм
+- перекрытие серий
+- цвет серии
 - цвет категории
-- имя ряда
+- имя серии
 - точка данных
-- промежуток между рядами
+- промежуток серий
 - PowerPoint
-- presentation
+- презентация
 - Python
 - Aspose.Slides
-description: "Узнайте, как управлять рядами диаграмм, точками данных, ячейками рабочей книги, форматированием, перекрытием, шириной промежутка и отрицательными значениями в презентациях с помощью Python."
+description: "Узнайте, как управлять сериями диаграмм, точками данных, ячейками рабочей книги, форматированием, перекрытием, шириной промежутка и отрицательными значениями в презентациях с Python."
 ---
 ## **Обзор**
 
-Диаграмма может хранить построенные значения в ячейках рабочей книги или непосредственно как численные литералы. [ChartSeries](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/) представляет один набор связанных значений, а каждый [ChartDataPoint](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/) представляет точку в этом наборе. Объекты [ChartCategory](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartcategory/) предоставляют метки или значения группировки, общие для всех наборов. В диаграммах, созданных с данными по умолчанию, имена наборов, категории и значения точек используют объекты [ChartDataCell](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatacell/) из рабочей книги диаграммы.
+Диаграмма может хранить свои построенные значения в ячейках книги или непосредственно как числовые литералы. [ChartSeries](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/) представляет один набор связанных значений, а каждый [ChartDataPoint](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/) представляет точку в этом наборе. Объекты [ChartCategory](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartcategory/) предоставляют метки или значения группировки, общие для всех наборов. В диаграммах, созданных с данными по умолчанию, имена наборов, категории и значения точек используют объекты [ChartDataCell](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatacell/) из рабочей книги диаграммы.
 
-Для типичной категориальной диаграммы рабочая книга по умолчанию использует строку 0 для имён наборов, столбец 0 для имён категорий и остальные ячейки для значений наборов. Индексы листа, строки и столбца, передаваемые в [ChartDataWorkbook.get_cell](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/get_cell/), начинаются с нуля. Такой макет удобен, когда вы создаёте диаграмму с данными по умолчанию, но не следует полагать, что каждая существующая диаграмма использует его. Для загруженной презентации проверьте ячейки, на которые ссылаются наборы, категории и точки данных, перед изменением значений в рабочей книге.
+Для типичной диаграммы категорий рабочая книга по умолчанию использует строку 0 для имён наборов, столбец 0 для имён категорий и оставшиеся ячейки для значений наборов. Индексы листа, строки и столбца, передаваемые в [ChartDataWorkbook.get_cell](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/get_cell/), нулевые. Такой макет удобен, когда вы создаёте диаграмму с данными по умолчанию, но не следует предполагать, что каждая существующая диаграмма использует именно его. Для загруженной презентации перед изменением значений книги проверьте ячейки, на которые ссылаются наборы, категории и точки данных.
 
 Настройки диаграммы имеют три разных уровня:
 
-- Настройки уровня набора, такие как [ChartSeries.format](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/format/), задают оформление по умолчанию для всех точек в одном наборе.
-- Настройки точки данных, такие как [ChartDataPoint.format](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/format/), переопределяют оформление набора для одной точки.
-- Настройки группы применяются к совместимым наборам, принадлежащим одному [ChartSeriesGroup](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/). Получить группу можно через [ChartSeries.parent_series_group](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/parent_series_group/), когда необходимо задать параметры, такие как перекрытие или ширина промежутка.
+- Настройки уровня набора, такие как [ChartSeries.format](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/format/), задают внешний вид всех точек в одном наборе по умолчанию.
+- Настройки отдельной точки, такие как [ChartDataPoint.format](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/format/), переопределяют внешний вид набора для одной точки.
+- Настройки группы применяются к совместимым наборам, принадлежащим одному [ChartSeriesGroup](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/). Доступ к группе осуществляется через [ChartSeries.parent_series_group](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/parent_series_group/) при необходимости установить параметры, такие как перекрытие или ширина промежутка.
 
-Если явное заполнение точки или набора не задано, стиль и тема диаграммы определяют автоматическое оформление. Когда присутствует как оформление набора, так и точки, оформление точки имеет приоритет для этой точки.
+Когда явно не указано заполнение точки или набора, стиль и тема диаграммы определяют автоматический внешний вид. Когда присутствует как форматирование набора, так и точек, форматирование точек имеет приоритет для этой точки.
 
 ![chart-series-powerpoint](chart-series-powerpoint.png)
 
-Для кластеризованной цилиндрической диаграммы смотрите, как [changing the 3D series type or bar shape](/slides/ru/python-net/3d-chart/#change-the-3d-series-type-and-bar-shape) влияет на первый набор.
+Для кластеризованной цилиндрической диаграммы посмотрите, как [changing the 3D series type or bar shape](/slides/ru/python-net/3d-chart/#change-the-3d-series-type-and-bar-shape) влияет на первый набор.
 
 ## **Установка значений набора с помощью числовых литералов**
 
-Используйте числовые литералы, когда значения набора берутся из данных приложения или вычислений и не требуют ссылок на ячейки листа. Установите [data_source_type_for_values](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/data_source_type_for_values/) в [DataSourceType.DOUBLE_LITERALS](https://reference.aspose.com/slides/python-net/aspose.slides.charts/datasourcetype/) перед присвоением каждой точке её [value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/value/) через [as_literal_double](https://reference.aspose.com/slides/python-net/aspose.slides.charts/doublechartvalue/as_literal_double/).
+Используйте числовые литералы, когда значения набора получаются из данных приложения или вычислений и не требуют ссылок на ячейки листа. Установите [data_source_type_for_values](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/data_source_type_for_values/) в значение [DataSourceType.DOUBLE_LITERALS](https://reference.aspose.com/slides/python-net/aspose.slides.charts/datasourcetype/) перед присвоением каждой точке её [value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/value/) через [as_literal_double](https://reference.aspose.com/slides/python-net/aspose.slides.charts/doublechartvalue/as_literal_double/).
 
-Настройка коллекции управляет типом источника всех значений точек в этом наборе. Свойство [value.data_source_type](https://reference.aspose.com/slides/python-net/aspose.slides.charts/basechartvalue/data_source_type/) каждой точки отображает выбранный тип; измените его через настройку коллекции. При `WORKSHEET` используйте [as_cell](https://reference.aspose.com/slides/python-net/aspose.slides.charts/doublechartvalue/as_cell/) для доступа к ссылочной ячейке. При `DOUBLE_LITERALS` используйте `as_literal_double` для прямого чтения или записи числа.
+Настройка коллекции управляет типом источника всех значений точек в этом наборе. Каждый [value.data_source_type](https://reference.aspose.com/slides/python-net/aspose.slides.charts/basechartvalue/data_source_type/) точки показывает выбранный тип; изменяйте его через настройку коллекции. При `WORKSHEET` используйте [as_cell](https://reference.aspose.com/slides/python-net/aspose.slides.charts/doublechartvalue/as_cell/) для доступа к ссылочной ячейке. При `DOUBLE_LITERALS` используйте `as_literal_double` для прямого чтения или записи числа.
 
-Следующий пример создаёт столбчатую диаграмму с набором и категориями по умолчанию, затем присваивает вычисленные значения 10, 20 и так далее существующим точкам первого набора. Затем он сохраняет презентацию, открывает её снова и выводит сохранённые значения.
+Следующий пример создаёт столбчатую диаграмму с наборами и категориями по умолчанию, затем присваивает вычисленные значения 10, 20 и т.д. существующим точкам первого набора. Затем он сохраняет презентацию, открывает её вновь и выводит сохранённые значения.
 
 ```py
 import aspose.slides as slides
@@ -67,13 +67,13 @@ with slides.Presentation("numeric_literals.pptx") as reopened_presentation:
         print(point.value.as_literal_double)
 ```
 
-Тип источника значения точки отличается от [ChartData.data_source_type](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdata/data_source_type/), который определяет конфигурацию внутренней или внешней рабочей книги диаграммы. Использование числовых литералов само по себе не удаляет встроенную рабочую книгу. В этом примере рабочая книга остаётся доступной для меток категорий, имён наборов и остальных наборов. См. раздел [Chart Workbook](/slides/ru/python-net/chart-workbook/) для управления рабочей книгой.
+Тип источника значения точки отличается от [ChartData.data_source_type](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdata/data_source_type/), который определяет конфигурацию внутренней или внешней рабочей книги диаграммы. Использование числовых литералов само по себе не удаляет встроенную рабочую книгу. В этом примере рабочая книга остаётся доступной для меток категорий, имён наборов и остальных наборов. См. [Chart Workbook](/slides/ru/python-net/chart-workbook/) для управления рабочей книгой.
 
-Для точечных и пузырьковых диаграмм задайте [data_source_type_for_x_values](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/data_source_type_for_x_values/) и [data_source_type_for_y_values](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/data_source_type_for_y_values/) чтобы выбрать источники для [x_value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/x_value/) и [y_value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/y_value/). Пузырьковые диаграммы также используют [data_source_type_for_bubble_sizes](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/data_source_type_for_bubble_sizes/) для [bubble_size](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/bubble_size/). Установите каждый применимый источник в `DOUBLE_LITERALS` перед присвоением чисел через свойство `as_literal_double` соответствующего значения.
+Для диаграмм рассеяния и пузырей установите [data_source_type_for_x_values](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/data_source_type_for_x_values/) и [data_source_type_for_y_values](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/data_source_type_for_y_values/) чтобы выбрать источники для [x_value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/x_value/) и [y_value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/y_value/). Для пузырьковых диаграмм также используется [data_source_type_for_bubble_sizes](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/data_source_type_for_bubble_sizes/) для [bubble_size](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/bubble_size/). Установите каждый применимый источник в `DOUBLE_LITERALS` перед присвоением чисел через свойство `as_literal_double`.
 
 ## **Установка перекрытия наборов диаграммы**
 
-[ChartSeries.overlap](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/overlap/) сообщает, насколько столбцы или бары перекрываются в 2‑D диаграмме, от ‑100 до 100 процентов. Это только читаемое проекционное значение настройки в родительской группе наборов. Чтобы обновить все совместимые наборы в группе, измените [ChartSeriesGroup.overlap](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/overlap/). Эта опция применяется к типам диаграмм, отображающих сгруппированные бары или столбцы; на несвязанные группы наборов в комбинированных диаграммах она не влияет.
+[ChartSeries.overlap](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/overlap/) показывает, насколько столбцы или полосы перекрываются в 2D‑диаграмме, от -100 до 100 процентов. Это только чтение проекции настройки группы родительского набора. Установите [ChartSeriesGroup.overlap](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/overlap/) чтобы обновить каждый совместимый набор в этой группе. Этот параметр применим к типам диаграмм, отображающим сгруппированные столбцы или полосы; он не влияет на несвязанные группы наборов в комбинированной диаграмме.
 
 Следующий пример задаёт перекрытие для группы, содержащей первый набор:
 
@@ -88,7 +88,7 @@ overlap_percent = 30
 with slides.Presentation() as presentation:
     slide = presentation.slides[first_slide_index]
 
-    # Новая диаграмма содержит примерные наборы, категории и значения.
+    # Новая диаграмма содержит примеры наборов, категорий и значений.
     chart = slide.shapes.add_chart(charts.ChartType.CLUSTERED_COLUMN, 20, 20, 500, 200)
 
     series = chart.chart_data.series[first_series_index]
@@ -103,7 +103,7 @@ with slides.Presentation() as presentation:
 
 ## **Изменение цвета заливки набора**
 
-Используйте [ChartSeries.format](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/format/) для установки заливки по умолчанию для всего набора. Если у точки уже есть явная заливка, её настройка [ChartDataPoint.format](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/format/) переопределит заливку набора для этой точки.
+Используйте [ChartSeries.format](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/format/) чтобы задать заливку по умолчанию для всего набора. Если у точки уже задана явная заливка, её настройка [ChartDataPoint.format](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/format/) переопределяет заливку набора для этой точки.
 
 Следующий пример применяет сплошную синюю заливку к первому набору:
 
@@ -133,7 +133,7 @@ with slides.Presentation() as presentation:
 
 ## **Изменение имени набора**
 
-Имя набора хранится в рабочей книге данных диаграммы и обычно отображается в легенде. В рабочей книге по умолчанию, созданной для кластеризованной столбчатой диаграммы, ячейка B1 находится в строке 0, столбце 1 и содержит имя первого набора. Именованные константы в следующем примере делают эту структуру явной:
+Имя набора хранится в рабочей книге данных диаграммы и обычно отображается в легенде. В рабочей книге по умолчанию для кластеризованной столбчатой диаграммы ячейка B1 находится в строке 0, столбце 1 и содержит имя первого набора. Именованные константы в следующем примере делают эту структуру явной:
 
 ```py
 import aspose.slides as slides
@@ -156,7 +156,7 @@ with slides.Presentation() as presentation:
     presentation.save("series_name.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Можно также обновить ячейку, уже ссылку на которую имеет [ChartSeries.name](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/name/). Такой подход избавляет от предположений о конкретных строке и столбце в существующей диаграмме:
+Вы также можете обновить ячейку, уже привязанную к [ChartSeries.name](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/name/). Этот подход избавляет от предположений о конкретных строках и столбцах в существующей диаграмме:
 
 ```py
 import aspose.slides as slides
@@ -184,11 +184,11 @@ with slides.Presentation() as presentation:
 
 ### **Создание набора с именем из нескольких ячеек**
 
-Составное имя набора полезно, когда название продукта и отчётный период хранятся в разных ячейках рабочей книги. Например, можно объединить `Product A` из B1 и `2026` из C1 в одно имя набора, при этом обе части остаются привязанными к своим ячейкам‑источникам.
+Составное имя набора удобно, когда название продукта и отчетный период хранятся в разных ячейках книги. Например, можно объединить `Product A` в B1 и `2026` в C1 в одно имя набора, при этом обе части остаются привязанными к своим ячейкам‑источникам.
 
-Для получения диапазона имён используйте [ChartDataWorkbook.get_cell_collection](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/get_cell_collection/), затем передайте эту коллекцию в [ChartSeriesCollection.add](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriescollection/add/). Параметр `skip_hidden_cells` управляет включением скрытых ячеек: `True` исключает их, `False` — включает. В примере используется `False`, чтобы включить каждую ячейку в диапазоне имён.
+Используйте [ChartDataWorkbook.get_cell_collection](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/get_cell_collection/) чтобы получить диапазон имён, затем передайте эту коллекцию в [ChartSeriesCollection.add](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriescollection/add/). Параметр `skip_hidden_cells` определяет, включать скрытые ячейки: `True` — исключить, `False` — включить. В примере используется `False`, чтобы включить все ячейки диапазона имён.
 
-Следующий пример создаёт презентацию с одним набором и двумя точками данных. Ячейки B1:C1 содержат только имя набора; A2:A3 — метки категорий, B2:B3 — числовые значения.
+Следующий пример создаёт презентацию с одним набором и двумя точками данных. Ячейки B1:C1 поставляют только имя набора; A2:A3 — метки категорий, B2:B3 — числовые значения.
 
 ```py
 import aspose.slides as slides
@@ -206,7 +206,7 @@ with slides.Presentation() as presentation:
     workbook = chart.chart_data.chart_data_workbook
     workbook.clear(0)
 
-    # Эти две ячейки задают имя ряда.
+    # Эти две ячейки задают имя серии.
     workbook.get_cell(0, 0, 1, "Product A")
     workbook.get_cell(0, 0, 2, "2026")
     name_cells = workbook.get_cell_collection("Sheet1!$B$1:$C$1", False)
@@ -225,13 +225,36 @@ with slides.Presentation() as presentation:
     presentation.save("composite_series_name.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Полученное имя набора — `Product A 2026`, с пробелом между двумя значениями ячеек. Легенда отображает его как одну запись для обеих колонок. Ниже изображение, полученное из сохранённой презентации:
+Полученное имя набора — `Product A 2026`, с пробелом между значениями двух ячеек. Легенда отображает его как одну запись для обоих столбцов. Ниже изображение, полученное из сохранённой презентации:
 
 ![Column chart with North and South values and the composite series name Product A 2026 in the legend](composite_series_name.png)
 
+### **Получение ячеек‑источников имён наборов**
+
+Чтобы узнать, откуда берётся имя набора, прочитайте [ChartSeries.name](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/name/) и проверьте его [data_source_type](https://reference.aspose.com/slides/python-net/aspose.slides.charts/basechartvalue/data_source_type/). Для `WORKSHEET` метод [get_cells_address_in_workbook](https://reference.aspose.com/slides/python-net/aspose.slides.charts/stringchartvalue/get_cells_address_in_workbook/) возвращает адрес ячеек, поставляющих имя. Этот адрес исключает числовые значения набора и не представляет полный диапазон данных диаграммы.
+
+Для других типов источников метод возвращает пустую строку. Набор может иметь имя, например строковый литерал, даже если адрес ячейки листа недоступен.
+
+Следующий пример предполагает, что первая фигура на первом слайде файла `sample.pptx` является диаграммой. Некоторые имена наборов приходят из ячеек листа, а одно — из строкового литерала. Пример выводит каждое имя, его тип источника и, если доступно, адрес в рабочей книге.
+
+```py
+import aspose.slides as slides
+
+with slides.Presentation("sample.pptx") as presentation:
+    chart = presentation.slides[0].shapes[0]
+
+    for series in chart.chart_data.series:
+        name = series.name
+        address = name.get_cells_address_in_workbook()
+
+        print(f"Series name: {name}")
+        print(f"Data source: {name.data_source_type.name}")
+        print(f"Worksheet address: {address}" if address else "No worksheet address is available for this source type.")
+```
+
 ## **Получение автоматического цвета заливки набора**
 
-[ChartSeries.get_automatic_series_color](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/get_automatic_series_color/) возвращает цвет, вычисленный из индекса набора и стиля диаграммы. Это цвет, используемый, когда заливка набора явно не задана. Вызов метода лишь читает вычисленный цвет; он не задаёт новую заливку.
+[ChartSeries.get_automatic_series_color](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/get_automatic_series_color/) возвращает цвет, вычисленный из индекса набора и стиля диаграммы. Это цвет, используемый, когда заливка набора не определена явно. Вызов метода лишь читает вычисленный цвет; он не задаёт новую заливку.
 
 Следующий пример выводит автоматический цвет каждого набора по умолчанию:
 
@@ -263,11 +286,11 @@ Series 2: ff9bbb59
 
 Точные цвета зависят от стиля и темы диаграммы.
 
-## **Установка инверсии цвета заливки для набора диаграммы**
+## **Установка инвертированного цвета заливки для набора диаграммы**
 
-Для наборов‑баров,‑столбцов и‑пузырей [ChartSeries.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/invert_if_negative/) позволяет отображать отрицательные значения другим цветом. Задайте обычную заливку набора как сплошную, включите инверсию и укажите цвет отрицательных значений через [ChartSeries.inverted_solid_fill_color](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/inverted_solid_fill_color/). Отрицательные числа в рабочей книге остаются без изменений; меняется только их цвет отображения.
+Для наборов столбцов, полос и пузырей свойство [ChartSeries.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/invert_if_negative/) позволяет отображать отрицательные значения другой заливкой. Установите обычную заливку набора сплошной, включите инверсию и задайте цвет отрицательного значения через [ChartSeries.inverted_solid_fill_color](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/inverted_solid_fill_color/). Отрицательные числа в рабочей книге остаются без изменений; меняется только их отображаемый цвет.
 
-Следующий пример заменяет данные диаграммы набором из одной серии. Строка 0 листа содержит имя набора, столбец 0 — имена категорий, столбец 1 — значения:
+Следующий пример заменяет данные диаграммы на один набор. Строка листа 0 содержит имя набора, столбец 0 — имена категорий, столбец 1 — значения:
 
 ```py
 import aspose.pydrawing as drawing
@@ -322,7 +345,7 @@ with slides.Presentation() as presentation:
 
 ![The inverted solid fill color](inverted_solid_fill_color.png)
 
-Инверсию можно включить для отдельной точки через [ChartDataPoint.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/invert_if_negative/). В следующем примере инверсия отключена для набора и включена только для выбранной точки. Точке также присвоено отрицательное значение, чтобы эффект был виден:
+Вы можете включить инверсию для одной точки через [ChartDataPoint.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/invert_if_negative/). В следующем примере инверсия отключена для набора и включена только для выбранной точки. Точке также присваивается отрицательное значение, чтобы эффект был виден:
 
 ```py
 import aspose.pydrawing as drawing
@@ -353,11 +376,11 @@ with slides.Presentation() as presentation:
     presentation.save("data_point_invert_color_if_negative.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **Очистка конкретного значения точки данных**
+## **Очистка значения отдельной точки данных**
 
-Чтобы сделать одну точку пустой, не удаляя остальные, установите её ячейку рабочей книги в `None`. Для столбчатой диаграммы построенное значение доступно через [ChartDataPoint.value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/value/). Точка остаётся на той же позиции категории, но диаграмма рассматривает её значение как пустое согласно настройкам пустых значений диаграммы.
+Чтобы сделать одну точку пустой, не удаляя остальные, задайте её ячейку в рабочей книге значение `None`. Для столбчатой диаграммы построенное значение доступно через [ChartDataPoint.value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/value/). Точка остаётся в той же позиции категории, но диаграмма рассматривает её значение как пустое в соответствии с настройками обработки пустых значений.
 
-Следующий пример очищает только вторую точку в первом наборе:
+Следующий пример очищает только вторую точку первого набора:
 
 ```py
 import aspose.slides as slides
@@ -379,17 +402,17 @@ with slides.Presentation() as presentation:
     presentation.save("clear_data_point_value.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Точечные диаграммы используют отдельные ячейки X и Y, а пузырьковые диаграммы — также ячейку размера. Очищайте только ту ячейку, которая соответствует удаляемому значению. Не вызывайте [ChartDataPointCollection.clear](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/clear/) если хотите сохранить остальные точки, потому что этот метод удаляет все точки из коллекции.
+Диаграммы рассеяния используют отдельные ячейки X и Y, а пузырьковые диаграммы — также ячейку размера. Очищайте только ту ячейку, которая представляет значение, которое хотите удалить. Не вызывайте [ChartDataPointCollection.clear](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/clear/) если нужно оставить остальные точки, так как этот метод удаляет все точки из коллекции.
 
 ## **Управление отображением пустых ячеек**
 
 Скрытые ячейки, содержащие значения, — отдельный случай от пустых ячеек. Чтобы включать или исключать данные из скрытых строк и столбцов листа, см. [Include Data from Hidden Rows and Columns](/slides/ru/python-net/chart-workbook/#include-data-from-hidden-rows-and-columns).
 
-Пустая ячейка рабочей книги означает отсутствие данных; ячейка, содержащая `0`, — известное численное значение. Установите [ChartDataCell.value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatacell/value/) в `None`, чтобы ячейка стала пустой. Числовой ноль остаётся нулём независимо от настройки отображения пустых ячеек.
+Пустая ячейка рабочей книги представляет отсутствие данных; ячейка со значением `0` представляет известное числовое значение. Установите [ChartDataCell.value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatacell/value/) в `None`, чтобы сделать ячейку пустой. Числовой ноль остаётся нулём независимо от настройки отображения пустых ячеек.
 
-Используйте [Chart.display_blanks_as](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chart/display_blanks_as/) для выбора способа отображения пустых ячеек. Эта настройка применяется ко всей диаграмме. Она изменяет способ построения пустот, не заполняя пустую ячейку нулём или интерполированным значением.
+Используйте [Chart.display_blanks_as](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chart/display_blanks_as/) чтобы выбрать, как диаграмма будет отображать пустые ячейки. Эта настройка применяется ко всей диаграмме. Она меняет способ построения пустот, не заполняя пустую ячейку нулём или интерполированным значением.
 
-Следующий автономный пример создаёт линейную диаграмму с одним набором, очищает значение для Дня 3 и сохраняет одну и ту же диаграмму в каждом режиме. Входной файл не требуется. [ChartDataWorkbook](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/) использует лист 0, столбец 0 — метки категорий, столбец 1 — значения; строка 0 — имя набора. Итоговые данные — `10, 20, empty, 30, 40`.
+Следующий автономный пример создаёт линейную диаграмму с одним набором, очищает значение для Дня 3 и сохраняет одну и ту же диаграмму в каждом из режимов. Входной файл не требуется. [ChartDataWorkbook](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/) использует лист 0, столбец 0 для меток категорий и столбец 1 для значений; строка 0 содержит имя набора. Финальные данные: `10, 20, empty, 30, 40`.
 
 ```py
 import aspose.slides as slides
@@ -415,7 +438,7 @@ with slides.Presentation() as presentation:
         value_cell = workbook.get_cell(0, i + 1, 1, value)
         series.data_points.add_data_point_for_line_series(value_cell)
 
-    # Оставить День 3 действительно пустым, сохранив его категорию и точку данных.
+    # Оставить день 3 действительно пустым, сохраняя его категорию и точку данных.
     workbook.get_cell(0, 3, 1).value = None
 
     modes = [("Gap", charts.DisplayBlanksAsType.GAP), ("Zero", charts.DisplayBlanksAsType.ZERO), ("Span", charts.DisplayBlanksAsType.SPAN)]
@@ -424,17 +447,17 @@ with slides.Presentation() as presentation:
         presentation.save(f"empty_cells_{mode_name}.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Каждый файл‑результат хранит режим, выбранный до сохранения: `empty_cells_Gap.pptx`, `empty_cells_Zero.pptx` и `empty_cells_Span.pptx`. Чтобы сохранить только одну версию, задайте нужный режим и сохраните презентацию один раз вместо перебора режимов.
+Каждый выходной файл сохраняет режим, выбранный перед сохранением: `empty_cells_Gap.pptx`, `empty_cells_Zero.pptx` и `empty_cells_Span.pptx`. Чтобы сохранить только одну версию, задайте желаемый режим и сохраните презентацию один раз вместо перебора режимов.
 
-Сравнение ниже показывает одинаковые данные во всех трёх файлах. День 3 пустой в рабочей книге во всех случаях:
+Сравнение ниже показывает одинаковые данные во всех трёх файлах. День 3 пуст в рабочей книге во всех случаях:
 
 ![Line charts with identical data: Gap breaks the line at Day 3, Zero drops the line to zero, and Span connects Day 2 to Day 4.](display_blanks_as.png)
 
-Видимый эффект зависит от типа диаграммы. Линейная диаграмма позволяет легко сравнивать все три режима. Для бар‑ и столбчатых диаграмм нет линии, соединяющей пропущенную категорию, поэтому `SPAN` не может создать соединительный сегмент, показанный выше; отсутствующий столбец и столбец нулевой высоты могут выглядеть одинаково. Аналогично, точечная диаграмма только с маркерами не имеет соединяющей линии. Не ожидайте трёх разных результатов для каждого типа диаграмм; проверьте вывод для используемого типа.
+Видимый эффект зависит от типа диаграммы. В линейных диаграммах три режима легко сравнить. В столбчатых и колонночных диаграммах нет линии, соединяющей пропущенную категорию, поэтому `SPAN` не может создать соединительный отрезок, показанный выше; отсутствующий столбец и столбец нулевой высоты могут выглядеть одинаково. Аналогично, в диаграмме рассеяния только с маркерами нет соединительной линии. Не ожидайте трёх разных результатов для каждого типа диаграммы; проверьте вывод для используемого типа.
 
 ## **Установка ширины промежутка между наборами**
 
-Ширина промежутка — это пространство между соседними кластерами баров или столбцов, выраженное в процентах от их ширины. Как и перекрытие, она относится к родительской группе наборов, а не к отдельному набору. Установите [ChartSeriesGroup.gap_width](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/gap_width/) один раз для группы. Большее значение создаёт больше пространства между кластерами; меньшее — делают их плотнее.
+Ширина промежутка — расстояние между соседними кластерами столбцов или полос, выраженное в процентах от их ширины. Как и перекрытие, она относится к группе родительского набора, а не к отдельному набору. Установите [ChartSeriesGroup.gap_width](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/gap_width/) один раз для группы. Большее значение создаёт больше пространства между кластерами; меньшее — делает их плотнее.
 
 Следующий пример меняет ширину промежутка и сохраняет только окончательную презентацию:
 
@@ -461,13 +484,13 @@ with slides.Presentation() as presentation:
 
 ![The gap width](gap_width.png)
 
-## **Отображение или скрытие линий наборов**
+## **Показать или скрыть линии наборов**
 
-Линии наборов визуально соединяют связанные части диаграммы. Используйте [ChartSeriesGroup.has_series_lines](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/has_series_lines/) для их отображения или скрытия в поддерживаемых сложенных бар‑ и OfPie‑диаграммах. В двумерных сложенных бар‑ и столбчатых диаграммах они соединяют соответствующие границы стеков по категориям. В Pie of Pie и Bar of Pie диаграммах они соединяют основной график со вторичным. Эта настройка не является универсальным соединителем для других типов диаграмм.
+Линии наборов визуально соединяют связанные части диаграммы. Используйте [ChartSeriesGroup.has_series_lines](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/has_series_lines/) чтобы показать или скрыть их в поддерживаемых комбинированных столбцовых и пирожковых диаграммах. В двумерных комбинированных столбцовых и колонночных диаграммах они соединяют границы соответствующих стеков по категориям. В диаграммах Pie of Pie и Bar of Pie они соединяют основную диаграмму с вторичной. Эта настройка не является универсальным соединителем для других типов диаграмм.
 
-Получите группу через [ChartSeries.parent_series_group](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/parent_series_group/). Настройка применяется ко всем наборам в этой группе. [ChartSeries.has_series_lines](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/has_series_lines/) только для чтения и отражает настройку родительской группы; измените свойство группы, чтобы обновить её.
+Доступ к группе осуществляется через [ChartSeries.parent_series_group](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/parent_series_group/). Настройка применяется ко всем наборам в этой группе. [ChartSeries.has_series_lines](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/has_series_lines/) — только для чтения и отражает настройку группы; измените свойство группы, чтобы обновить её.
 
-Следующий пример создаёт одну диаграмму [ChartType.PIE_OF_PIE](https://reference.aspose.com/slides/python-net/aspose.slides.charts/charttype/) с данными по умолчанию. Затем он сохраняет одну и ту же диаграмму с включёнными линиями наборов и с их отключением, получая две презентации для сравнения.
+Следующий пример создаёт одну диаграмму [ChartType.PIE_OF_PIE](https://reference.aspose.com/slides/python-net/aspose.slides.charts/charttype/) с данными по умолчанию. Он сохраняет одну и ту же диаграмму с включёнными и затем отключёнными линиями наборов, получая две презентации для сравнения.
 
 ```py
 import aspose.slides as slides
@@ -487,51 +510,51 @@ with slides.Presentation() as presentation:
     presentation.save("series_lines_disabled.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-| Series lines enabled | Series lines disabled |
+| Линии наборов включены | Линии наборов отключены |
 | --- | --- |
 | ![Pie of Pie chart with series lines enabled](series_lines_enabled.png) | ![Pie of Pie chart with series lines disabled](series_lines_disabled.png) |
-| The two lines connect the main pie to the secondary pie. | Both pies remain visible, but the connecting lines are hidden. |
+| Две линии соединяют главный круг со вторичным. | Оба круга остаются видимыми, но соединительные линии скрыты. |
 
-Линии наборов отличаются от выноски подписей точек данных, которые соединяют подписи с их точками; от линий сетки, отмечающих интервалы по осям; и от линий в линейных диаграммах, представляющих сами значения. Эта настройка не управляет перечисленными элементами.
+Линии наборов отличаются от линий‑соединителей подписей данных, которые соединяют подписи с их точками; от линий сетки, отмечающих интервалы вдоль осей; и от линий в линейных диаграммах, представляющих сами данные. Эта настройка не управляет этими элементами.
 
 ## **FAQ**
 
 **Какие типы диаграмм поддерживают наборы данных?**
 
-Все типы диаграмм, представленные перечислением [ChartType](https://reference.aspose.com/slides/python-net/aspose.slides.charts/charttype/), используют данные диаграммы, но их наборы не всегда имеют одинаковую структуру значений или настройки. Например, категориальные диаграммы используют категории и значения, точечные — X и Y, а пузырьковые — также размеры пузырей. Выбирайте метод создания точек, соответствующий типу набора. Параметры, такие как перекрытие и ширина промежутка, применимы только к совместимым группам бар‑ или столбцовых диаграмм.
+Все типы диаграмм, представленные перечислением [ChartType](https://reference.aspose.com/slides/python-net/aspose.slides.charts/charttype/), используют данные диаграммы, но их наборы не имеют одинаковой структуры значений или одинаковых настроек. Например, категориальные диаграммы используют категории и значения, диаграммы рассеяния — X и Y, а пузырьковые добавляют размеры пузырей. Используйте метод создания точек, соответствующий типу набора. Параметры, такие как перекрытие и ширина промежутка, применимы только к совместимым группам столбцов или полос.
 
 **Что такое группа наборов диаграммы?**
 
-[ChartSeriesGroup](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/) содержит совместимые наборы, которые используют общие настройки построения на уровне группы. Комбинированная диаграмма может содержать более одной группы, поэтому изменение группы через один набор не обязательно меняет каждый набор в диаграмме.
+[ChartSeriesGroup](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/) содержит совместимые наборы, которые разделяют настройки уровня группы. Комбинированная диаграмма может содержать более одной группы, поэтому изменение группы через один набор не обязательно изменит каждый набор в диаграмме.
 
-**Создаёт ли только что созданная диаграмма данные по умолчанию?**
+**Создаётся ли в новой диаграмме набор данных по умолчанию?**
 
-Да. По умолчанию [ShapeCollection.add_chart](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_chart/) создаёт примерные наборы, категории и значения. Вы можете редактировать эти ячейки или очистить коллекции наборов и категорий перед добавлением полностью пользовательского набора данных. Существуют перегрузки, позволяющие создать диаграмму без данных по умолчанию.
+Да. По умолчанию [ShapeCollection.add_chart](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_chart/) создает примерные наборы, категории и значения. Вы можете отредактировать эти ячейки или очистить коллекции наборов и категорий перед добавлением полностью пользовательского набора данных. Существует перегрузка, позволяющая создать диаграмму без данных по умолчанию.
 
 **Как объекты диаграммы связаны с ячейками рабочей книги?**
 
-Имена наборов, метки категорий и значения точек данных ссылаются на ячейки в [ChartDataWorkbook](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/). Изменение ссылки ячейки обновляет соответствующий элемент диаграммы. При построении пользовательских данных поддерживайте согласованность строк категорий и строк значений наборов, чтобы каждая точка отображалась под нужной категорией.
+Имена наборов, метки категорий и значения точек данных ссылаются на ячейки в [ChartDataWorkbook](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/). Изменение ссылки ячейки обновляет соответствующий элемент диаграммы. При построении пользовательских данных держите строки категорий и строки значений наборов согласованными, чтобы каждая точка отображалась под нужной категорией.
 
 **Как очистить одну точку, а не весь набор?**
 
-Установите соответствующую ячейку значения в `None`, чтобы точка осталась на своей позиции категории как пустая. Используйте [ChartDataPointCollection.clear](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/clear/) только когда хотите удалить все точки из набора, поскольку этот метод удаляет каждую точку коллекции.
+Задайте соответствующую ячейку значения `None`, чтобы сохранить позицию категории точки как пустой. Используйте [ChartDataPointCollection.clear](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/clear/) только когда хотите удалить все точки из набора, потому что этот метод удаляет каждую точку коллекции.
 
 **Как отображаются пустые точки?**
 
-Результат зависит от типа диаграммы и [Chart.display_blanks_as](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chart/display_blanks_as/). Поддерживаемые диаграммы могут отображать пустоты как разрывы, как нулевые значения или соединяя соседние точки. Выберите настройку, соответствующую смыслу отсутствующих данных в вашей презентации. См. раздел [Control the Display of Empty Cells](#control-the-display-of-empty-cells) для полного примера и визуального сравнения.
+Результат зависит от типа диаграммы и настройки [Chart.display_blanks_as](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chart/display_blanks_as/). Поддерживаемые диаграммы могут отображать пустоты как разрывы, как нулевые значения или соединяя соседние точки. Выберите настройку, соответствующую смыслу отсутствующих данных в вашей презентации. См. раздел [Control the Display of Empty Cells](#control-the-display-of-empty-cells) для полного примера и визуального сравнения.
 
 **Как форматируются отрицательные значения?**
 
-Для поддерживаемых наборов‑баров,‑столбцов и‑пузырей включите [ChartSeries.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/invert_if_negative/) и задайте [ChartSeries.inverted_solid_fill_color](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/inverted_solid_fill_color/). Поведение можно переопределить для отдельной точки через [ChartDataPoint.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/invert_if_negative/). Эти свойства влияют на оформление, а не на хранимые числовые значения.
+Для поддерживаемых столбцовых, колонночных и пузырьковых наборов включите [ChartSeries.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/invert_if_negative/) и задайте [ChartSeries.inverted_solid_fill_color](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/inverted_solid_fill_color/). Поведение отдельной точки можно переопределить с помощью [ChartDataPoint.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/invert_if_negative/). Эти свойства влияют на форматирование, а не на хранимые числовые значения.
 
-**Какое оформление имеет приоритет, когда и набор, и точка отформатированы?**
+**Какой формат имеет приоритет, если набор и точка отформатированы?**
 
-Явное оформление точки данных имеет приоритет для этой точки. Другие точки продолжают использовать явное оформление набора или, если оформление набора не определено, автоматический стиль и тему диаграммы. Групповые свойства, такие как перекрытие и ширина промежутка, управляют расположением и не переопределяют оформление точек.
+Явное форматирование отдельной точки имеет приоритет для этой точки. Другие точки продолжают использовать явный формат набора или, если формат набора не задан, автоматический стиль и тему диаграммы. Свойства группы, такие как перекрытие и ширина промежутка, управляют компоновкой и не переопределяют форматирование на уровне точек.
 
-**Существует ли ограничение на количество наборов в диаграмме?**
+**Есть ли ограничение на количество наборов в диаграмме?**
 
-Aspose.Slides не накладывает отдельного фиксированного ограничения на количество наборов. На практике ограничения определяются размерами файла презентации, доступной памятью, временем рендеринга и читаемостью диаграммы.
+Aspose.Slides не накладывает отдельного фиксированного ограничения на количество наборов. На практике ограничения диктуются размером файла презентации, доступной памятью, временем рендеринга и читаемостью диаграммы.
 
-**Что менять, если столбцы слишком близко или слишком далеко друг от друга?**
+**Что менять, если столбцы слишком близко расположены или слишком далеко друг от друга?**
 
-Измените [ChartSeriesGroup.gap_width](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/gap_width/) в соответствующей родительской группе наборов. Увеличьте значение, чтобы расширить пространство между кластерами, или уменьшите его, чтобы собрать кластеры ближе.
+Установите [ChartSeriesGroup.gap_width](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/gap_width/) в нужной группе родительского набора. Увеличьте значение, чтобы расширить пространство между кластерами, или уменьшите его, чтобы собрать кластеры ближе.

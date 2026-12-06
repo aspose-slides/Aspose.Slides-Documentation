@@ -1,47 +1,47 @@
 ---
-title: Diagrammdatenreihen in Präsentationen mit Python verwalten
-linktitle: Datenreihen
+title: Verwalten von Diagrammserien in Präsentationen mit Python
+linktitle: Datenserien
 type: docs
 url: /de/python-net/chart-series/
 keywords:
-- Diagrammreihe
-- Reihenüberlappung
-- Reihenfarbe
+- Diagrammserie
+- Serienüberlappung
+- Serienfarbe
 - Kategoriefarbe
-- Reihenname
+- Serienname
 - Datenpunkt
-- Reihenlücke
+- Serienlücke
 - PowerPoint
 - Präsentation
 - Python
 - Aspose.Slides
-description: "Erfahren Sie, wie Sie Diagrammreihen, Datenpunkte, Arbeitsmappen-Zellen, Formatierungen, Überlappungen, Lückenbreiten und negative Werte in Präsentationen mit Python verwalten."
+description: "Erfahren Sie, wie Sie Diagrammserien, Datenpunkte, Arbeitsblattzellen, Formatierungen, Überlappungen, Abstandsbreiten und negative Werte in Präsentationen mit Python verwalten."
 ---
 ## **Übersicht**
 
-Ein Diagramm kann seine geplotteten Werte in Arbeitsmappenzellen oder direkt als numerische Literale speichern. Ein [ChartSeries](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/) repräsentiert einen Satz zusammengehöriger Werte, und jeder [ChartDataPoint](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/) stellt einen Punkt in dieser Reihe dar. Objekte von [ChartCategory](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartcategory/) liefern die Beschriftungen oder Gruppierungswerte, die von den Reihen gemeinsam genutzt werden. In Diagrammen, die mit Standarddaten erstellt wurden, verwenden Seriennamen, Kategorien und Punktwerte [ChartDataCell](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatacell/)‑Objekte aus der Diagramm‑Arbeitsmappe.
+Ein Diagramm kann seine dargestellten Werte in Arbeitsblattzellen oder direkt als numerische Literale speichern. Eine [ChartSeries](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/) stellt einen Satz zusammengehöriger Werte dar, und jeder [ChartDataPoint](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/) repräsentiert einen Punkt in dieser Serie. [ChartCategory](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartcategory/)‑Objekte liefern die Beschriftungen oder Gruppierungswerte, die von den Serien gemeinsam genutzt werden. In Diagrammen, die mit Standarddaten erstellt wurden, verwenden Serien‑Namen, Kategorien und Punkte‑Werte [ChartDataCell](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatacell/)‑Objekte aus dem Diagramm‑Arbeitsbuch.
 
-Für ein typisches Kategoriendiagramm verwendet die Standardarbeitsmappe Zeile 0 für Seriennamen, Spalte 0 für Kategorienamen und die übrigen Zellen für Serienwerte. Arbeitsblatt‑, Zeilen‑ und Spaltenindizes, die an [ChartDataWorkbook.get_cell](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/get_cell/) übergeben werden, sind nullbasiert. Dieses Layout ist nützlich, wenn Sie ein Diagramm mit Standarddaten erstellen, aber gehen Sie nicht davon aus, dass jedes vorhandene Diagramm es verwendet. Bei einer geladenen Präsentation prüfen Sie die von den Reihen, Kategorien und Datenpunkten referenzierten Zellen, bevor Sie Arbeitsmappenwerte ändern.
+Für ein typisches Kategorien‑Diagramm verwendet das Standard‑Arbeitsbuch Zeile 0 für Serien‑Namen, Spalte 0 für Kategorienamen und die übrigen Zellen für Serien‑Werte. Arbeitsblatt‑, Zeilen‑ und Spalten‑Indizes, die an [ChartDataWorkbook.get_cell](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/get_cell/) übergeben werden, sind nullbasiert. Dieses Layout ist nützlich, wenn Sie ein Diagramm mit Standarddaten erstellen, aber gehen Sie nicht davon aus, dass jedes vorhandene Diagramm es verwendet. Für eine geladene Präsentation sollten Sie die von den Serien, Kategorien und Datenpunkten referenzierten Zellen prüfen, bevor Sie Arbeitsbuchwerte ändern.
 
-Diagrammeinstellungen haben drei verschiedene Geltungsbereiche:
+Diagramm‑Einstellungen haben drei verschiedene Gültigkeitsbereiche:
 
-- Einstellunge­n auf Reihenebene, z. B. [ChartSeries.format](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/format/), liefern das Standard‑Aussehen für alle Punkte einer Reihe.
-- Datenpunkt‑Einstellungen, z. B. [ChartDataPoint.format](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/format/), überschreiben das Reihen‑Aussehen für einen einzelnen Punkt.
-- Gruppeneinstellungen gelten für kompatible Reihen, die zur selben [ChartSeriesGroup](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/) gehören. Greifen Sie über [ChartSeries.parent_series_group](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/parent_series_group/) auf die Gruppe zu, wenn Sie Optionen wie Überlappung oder Lückenbreite festlegen müssen.
+- Einstellungen auf Seriene‑Ebene, wie [ChartSeries.format](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/format/), geben das Standard‑Aussehen für alle Punkte einer Serie vor.
+- Datenpunkt‑Einstellungen, wie [ChartDataPoint.format](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/format/), überschreiben das Serien‑Aussehen für einen einzelnen Punkt.
+- Gruppeneinstellungen gelten für kompatible Serien, die zur selben [ChartSeriesGroup](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/) gehören. Greifen Sie über [ChartSeries.parent_series_group](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/parent_series_group/) auf die Gruppe zu, wenn Sie Optionen wie Überlappung oder Abstandsbreite festlegen möchten.
 
-Wenn keine explizite Punkt‑ oder Reihen‑Füllung gesetzt ist, bestimmen Diagramm‑Stil und -Theme das automatische Aussehen. Wenn sowohl Reihen‑ als auch Punkt‑Formatierungen vorhanden sind, hat die Punkt‑Formatierung für diesen Punkt Vorrang.
+Wenn kein expliziter Punkt‑ oder Serien‑Füllstil gesetzt ist, bestimmen Diagramm‑Stil und Theme das automatische Aussehen. Wenn sowohl Serien‑ als auch Punkt‑Formatierung vorhanden sind, hat die Punkt‑Formatierung für diesen Punkt Vorrang.
 
 ![chart-series-powerpoint](chart-series-powerpoint.png)
 
-Für ein gruppiertes Zylinderdiagramm sehen Sie, wie [Ändern des 3D‑Serientyps oder der Balkenform](/slides/de/python-net/3d-chart/#change-the-3d-series-type-and-bar-shape) die erste Reihe beeinflusst.
+Für ein gruppiertes Zylinder‑Diagramm siehe, wie sich das [Ändern des 3D‑Serientyps oder der Balkenform](/slides/de/python-net/3d-chart/#change-the-3d-series-type-and-bar-shape) auf die erste Serie auswirkt.
 
 ## **Serienwerte mit numerischen Literalen festlegen**
 
-Verwenden Sie numerische Literale, wenn Serienwerte aus Anwendungsdaten oder Berechnungen stammen und keine Arbeitsblatt‑Zellreferenzen benötigen. Setzen Sie [data_source_type_for_values](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/data_source_type_for_values/) auf [DataSourceType.DOUBLE_LITERALS](https://reference.aspose.com/slides/python-net/aspose.slides.charts/datasourcetype/) bevor Sie jedem Punkt den [value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/value/) über [as_literal_double](https://reference.aspose.com/slides/python-net/aspose.slides.charts/doublechartvalue/as_literal_double/) zuweisen.
+Verwenden Sie numerische Literale, wenn Serien‑Werte aus Anwendungsdaten oder Berechnungen stammen und keine Arbeitsblatt‑Zellreferenzen benötigen. Setzen Sie [data_source_type_for_values](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/data_source_type_for_values/) auf [DataSourceType.DOUBLE_LITERALS](https://reference.aspose.com/slides/python-net/aspose.slides.charts/datasourcetype/) bevor Sie jedem Punkt seinen [value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/value/) über [as_literal_double](https://reference.aspose.com/slides/python-net/aspose.slides.charts/doublechartvalue/as_literal_double/) zuweisen.
 
-Die Sammlungseinstellung steuert den Quelltyp aller Punktwerte in dieser Reihe. Jeder Punkt‑[value.data_source_type](https://reference.aspose.com/slides/python-net/aspose.slides.charts/basechartvalue/data_source_type/) gibt den ausgewählten Typ zurück; ändern Sie ihn über die Sammlungseinstellung. Mit `WORKSHEET` verwenden Sie [as_cell](https://reference.aspose.com/slides/python-net/aspose.slides.charts/doublechartvalue/as_cell/) um auf die referenzierte Zelle zuzugreifen. Mit `DOUBLE_LITERALS` verwenden Sie `as_literal_double`, um die Zahl direkt zu lesen oder zu schreiben.
+Die Sammlungs‑Einstellung steuert den Quelltyp aller Punkt‑Werte in dieser Serie. Jeder Punkt gibt über [value.data_source_type](https://reference.aspose.com/slides/python-net/aspose.slides.charts/basechartvalue/data_source_type/) den ausgewählten Typ zurück; ändern Sie ihn über die Sammlungs‑Einstellung. Bei `WORKSHEET` verwenden Sie [as_cell](https://reference.aspose.com/slides/python-net/aspose.slides.charts/doublechartvalue/as_cell/), um auf die referenzierte Zelle zuzugreifen. Bei `DOUBLE_LITERALS` benutzen Sie `as_literal_double`, um die Zahl direkt zu lesen oder zu schreiben.
 
-Das folgende Beispiel erzeugt ein Säulendiagramm mit Standard‑Serien und -Kategorien und weist dann berechnete Werte 10, 20 usw. den bestehenden Punkten der ersten Reihe zu. Es speichert die Präsentation, öffnet sie erneut und gibt die gespeicherten Werte aus.
+Das folgende Beispiel erstellt ein Säulen‑Diagramm mit Standard‑Serien und -Kategorien und weist den bestehenden Punkten der ersten Serie berechnete Werte 10, 20 usw. zu. Es speichert die Präsentation, öffnet sie erneut und gibt die gespeicherten Werte aus.
 
 ```py
 import aspose.slides as slides
@@ -67,15 +67,15 @@ with slides.Presentation("numeric_literals.pptx") as reopened_presentation:
         print(point.value.as_literal_double)
 ```
 
-Der Quelltyp des Punktwerts ist getrennt von [ChartData.data_source_type](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdata/data_source_type/), das die interne oder externe Arbeitsmappen‑Konfiguration des Diagramms identifiziert. Die Verwendung numerischer Literale entfernt nicht automatisch die eingebettete Arbeitsmappe. In diesem Beispiel bleibt die Arbeitsmappe für Kategorielabels, Seriennamen und die anderen Serien verfügbar. Siehe [Diagrammarbeitsmappe](/slides/de/python-net/chart-workbook/) für die Arbeitsmappenverwaltung.
+Der Quelltyp des Punkt‑Wertes ist getrennt von [ChartData.data_source_type](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdata/data_source_type/), das die interne oder externe Arbeitsbuch‑Konfiguration des Diagramms identifiziert. Die Verwendung von numerischen Literalen entfernt das eingebettete Arbeitsbuch nicht von selbst. In diesem Beispiel bleibt das Arbeitsbuch für Kategoriebeschriftungen, Serien‑Namen und die anderen Serien erhalten. Siehe [Chart Workbook](/slides/de/python-net/chart-workbook/) für die Arbeitsbuch‑Verwaltung.
 
-Für Streu‑ und Blasendiagramme setzen Sie [data_source_type_for_x_values](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/data_source_type_for_x_values/) und [data_source_type_for_y_values](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/data_source_type_for_y_values/) um die Quellen für [x_value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/x_value/) bzw. [y_value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/y_value/) auszuwählen. Blasendiagramme verwenden zudem [data_source_type_for_bubble_sizes](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/data_source_type_for_bubble_sizes/) für [bubble_size](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/bubble_size/). Setzen Sie jede zutreffende Quelle auf `DOUBLE_LITERALS`, bevor Sie Zahlen über die jeweilige `as_literal_double`‑Eigenschaft zuweisen.
+Für Streu‑ und Blasendiagramme setzen Sie [data_source_type_for_x_values](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/data_source_type_for_x_values/) und [data_source_type_for_y_values](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/data_source_type_for_y_values/) um die Quellen für [x_value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/x_value/) bzw. [y_value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/y_value/) zu wählen. Blasendiagramme verwenden zusätzlich [data_source_type_for_bubble_sizes](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/data_source_type_for_bubble_sizes/) für [bubble_size](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/bubble_size/). Setzen Sie jede zutreffende Quelle auf `DOUBLE_LITERALS`, bevor Sie Zahlen über die jeweilige `as_literal_double`‑Eigenschaft zuweisen.
 
-## **Diagrammreihenüberlappung festlegen**
+## **Überlappung der Diagramm‑Serien festlegen**
 
-[ChartSeries.overlap](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/overlap/) gibt an, wie stark Balken oder Säulen in einem 2D‑Diagramm überlappen, von –100 % bis 100 %. Es ist eine schreibgeschützte Projektion der Einstellung in der übergeordneten Reihen‑Gruppe. Setzen Sie [ChartSeriesGroup.overlap](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/overlap/) um jede kompatible Reihe in dieser Gruppe zu aktualisieren. Diese Option gilt für Diagrammtypen, die gruppierte Balken oder Säulen anzeigen; sie beeinflusst nicht unabhängige Reihen‑Gruppen in einem Kombinationsdiagramm.
+[ChartSeries.overlap](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/overlap/) gibt an, wie stark Balken oder Säulen in einem 2D‑Diagramm überlappen, von –100 bis 100 Prozent. Es ist eine schreibgeschützte Projektion der Einstellung auf der übergeordneten Serien‑Gruppe. Setzen Sie [ChartSeriesGroup.overlap](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/overlap/), um jede kompatible Serie in dieser Gruppe zu aktualisieren. Diese Option gilt für Diagramm‑Typen, die gruppierte Balken oder Säulen darstellen; sie beeinflusst nicht unverwandte Serien‑Gruppen in Kombinations‑Diagrammen.
 
-Das folgende Beispiel setzt die Überlappung für die Gruppe, die die erste Reihe enthält:
+Das folgende Beispiel setzt die Überlappung für die Gruppe, die die erste Serie enthält:
 
 ```py
 import aspose.slides as slides
@@ -88,7 +88,7 @@ overlap_percent = 30
 with slides.Presentation() as presentation:
     slide = presentation.slides[first_slide_index]
 
-    # Das neue Diagramm enthält Beispielreihen, Kategorien und Werte.
+    # Das neue Diagramm enthält Beispielserien, Kategorien und Werte.
     chart = slide.shapes.add_chart(charts.ChartType.CLUSTERED_COLUMN, 20, 20, 500, 200)
 
     series = chart.chart_data.series[first_series_index]
@@ -99,13 +99,13 @@ with slides.Presentation() as presentation:
 
 Das Ergebnis:
 
-![The series overlap](series_overlap.png)
+![Die Serienüberlappung](series_overlap.png)
 
-## **Füllfarbe der Reihe ändern**
+## **Füllfarbe der Serie ändern**
 
-Verwenden Sie [ChartSeries.format](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/format/), um die Standard‑Füllung für eine gesamte Reihe festzulegen. Wenn ein Punkt bereits eine explizite Füllung hat, überschreibt dessen [ChartDataPoint.format](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/format/) die Reihen‑Füllung für diesen Punkt.
+Verwenden Sie [ChartSeries.format](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/format/), um die Standard‑Füllung für eine gesamte Serie festzulegen. Wenn ein Punkt bereits eine explizite Füllung hat, überschreibt dessen [ChartDataPoint.format](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/format/) die Serien‑Füllung für diesen Punkt.
 
-Das folgende Beispiel wendet eine durchgehend blaue Füllung auf die erste Reihe an:
+Das folgende Beispiel wendet eine durchgehend blaue Füllung auf die erste Serie an:
 
 ```py
 import aspose.pydrawing as drawing
@@ -129,11 +129,11 @@ with slides.Presentation() as presentation:
 
 Das Ergebnis:
 
-![The color of the series](series_color.png)
+![Farbe der Serie](series_color.png)
 
-## **Seriennamen ändern**
+## **Serien‑Name ändern**
 
-Ein Serienname wird in der Diagramm‑Datenarbeitsmappe gespeichert und normalerweise in der Legende angezeigt. In der Standardarbeitsmappe, die für ein gruppiertes Säulendiagramm erstellt wird, befindet sich Zelle B1 in Zeile 0, Spalte 1 und enthält den Namen der ersten Reihe. Die benannten Konstanten im folgenden Beispiel machen diese Struktur explizit:
+Ein Serien‑Name wird im Diagramm‑Arbeitsbuch gespeichert und normalerweise in der Legende angezeigt. Im Standard‑Arbeitsbuch für ein gruppiertes Säulen‑Diagramm befindet sich Zelle B1 in Zeile 0, Spalte 1 und enthält den Namen der ersten Serie. Die benannten Konstanten im folgenden Beispiel machen diese Struktur explizit:
 
 ```py
 import aspose.slides as slides
@@ -156,7 +156,7 @@ with slides.Presentation() as presentation:
     presentation.save("series_name.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Sie können auch die bereits von [ChartSeries.name](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/name/) referenzierte Zelle aktualisieren. Dieser Ansatz vermeidet die Annahme einer bestimmten Zeile und Spalte in einem bestehenden Diagramm:
+Sie können auch die bereits von [ChartSeries.name](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/name/) referenzierte Zelle aktualisieren. Dieser Ansatz vermeidet Annahmen über bestimmte Zeilen und Spalten in einem vorhandenen Diagramm:
 
 ```py
 import aspose.slides as slides
@@ -180,15 +180,15 @@ with slides.Presentation() as presentation:
 
 Das Ergebnis:
 
-![The series name](series_name.png)
+![Der Serien‑Name](series_name.png)
 
 ### **Eine Serie mit einem Namen aus mehreren Zellen erstellen**
 
-Ein zusammengesetzter Serienname ist nützlich, wenn ein Produktname und ein Berichtszeitraum in separaten Arbeitsmappen­zellen gespeichert sind. Sie können beispielsweise `Product A` in B1 und `2026` in C1 zu einem einzigen Seriennamen kombinieren, wobei beide Teile mit ihren Quellzellen verknüpft bleiben.
+Ein zusammengesetzter Serien‑Name ist sinnvoll, wenn ein Produkt‑Name und ein Berichts‑Zeitraum in separaten Arbeitsblatt‑Zellen gespeichert sind. Beispiel: Sie können `Product A` in B1 und `2026` in C1 zu einem einzigen Serien‑Namen kombinieren, wobei beide Teile mit ihren Quell‑Zellen verknüpft bleiben.
 
-Verwenden Sie [ChartDataWorkbook.get_cell_collection](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/get_cell_collection/), um den Namensbereich abzurufen, und übergeben Sie diese Sammlung an [ChartSeriesCollection.add](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriescollection/add/). Das Argument `skip_hidden_cells` steuert, ob ausgeblendete Zellen einbezogen werden: `True` schließt sie aus, `False` schließt sie ein. Dieses Beispiel verwendet `False`, um jede Zelle im Namensbereich einzuschließen.
+Verwenden Sie [ChartDataWorkbook.get_cell_collection](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/get_cell_collection/), um den Namens‑Bereich abzurufen, und übergeben Sie diese Sammlung an [ChartSeriesCollection.add](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriescollection/add/). Das Argument `skip_hidden_cells` bestimmt, ob ausgeblendete Zellen einbezogen werden: `True` schließt sie aus, `False` schließt sie ein. Dieses Beispiel verwendet `False`, um jede Zelle im Namens‑Bereich einzuschließen.
 
-Das folgende Beispiel erstellt eine Präsentation mit einer Reihe und zwei Datenpunkten. Die Zellen B1:C1 liefern nur den Seriennamen; A2:A3 liefern die Kategorielabels und B2:B3 die numerischen Werte.
+Das folgende Beispiel erstellt eine Präsentation mit einer Serie und zwei Datenpunkten. Die Zellen B1:C1 liefern nur den Serien‑Namen; A2:A3 die Kategorienamen, und B2:B3 die numerischen Werte.
 
 ```py
 import aspose.slides as slides
@@ -225,15 +225,38 @@ with slides.Presentation() as presentation:
     presentation.save("composite_series_name.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Der resultierende Serienname lautet `Product A 2026`, mit einem Leerzeichen zwischen den beiden Zellwerten. Die Legende zeigt dies als einen Eintrag für beide Spalten an. Das unten stehende Bild wurde aus der gespeicherten Präsentation gerendert:
+Der resultierende Serien‑Name ist `Product A 2026`, mit einem Leerzeichen zwischen den beiden Zellwerten. Die Legende zeigt dies als einen Eintrag für beide Spalten. Das Bild unten wurde aus der gespeicherten Präsentation gerendert:
 
-![Column chart with North and South values and the composite series name Product A 2026 in the legend](composite_series_name.png)
+![Säulendiagramm mit Nord‑ und Süd‑Werten und dem zusammengesetzten Serien‑Namen Product A 2026 in der Legende](composite_series_name.png)
 
-## **Automatische Füllfarbe der Serie abrufen**
+### **Quell‑Zellen von Serien‑Namen ermitteln**
 
-[ChartSeries.get_automatic_series_color](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/get_automatic_series_color/) gibt die aus dem Serien‑Index und dem Diagramm‑Stil berechnete Farbe zurück. Dies ist die Farbe, die verwendet wird, wenn die Reihen‑Füllung nicht explizit definiert wurde. Der Methodenaufruf liest die berechnete Farbe; er weist keine neue Füllung zu.
+Um herauszufinden, woher ein Serien‑Name stammt, lesen Sie [ChartSeries.name](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/name/) und prüfen Sie dessen [data_source_type](https://reference.aspose.com/slides/python-net/aspose.slides.charts/basechartvalue/data_source_type/). Für `WORKSHEET` liefert [get_cells_address_in_workbook](https://reference.aspose.com/slides/python-net/aspose.slides.charts/stringchartvalue/get_cells_address_in_workbook/) die Adresse der Zellen, die den Namen bereitstellen. Diese Adresse schließt die numerischen Werte der Serie aus und stellt nicht den gesamten Datenbereich des Diagramms dar.
 
-Das folgende Beispiel gibt die automatische Farbe jeder Standard‑Reihe aus:
+Für andere Quell‑Typen gibt die Methode einen leeren String zurück. Eine Serie kann trotzdem einen Namen besitzen, etwa als Zeichenketten‑Literal, selbst wenn keine Arbeitsblatt‑Adresse verfügbar ist.
+
+Das folgende Beispiel geht davon aus, dass die erste Form auf der ersten Folie von `sample.pptx` ein Diagramm ist. Einige Serien‑Namen stammen aus Arbeitsblatt‑Zellen, einer ist ein Literal‑String. Das Beispiel gibt jeden Namen, dessen Quell‑Typ und, falls verfügbar, die Arbeitsblatt‑Adresse aus.
+
+```py
+import aspose.slides as slides
+
+with slides.Presentation("sample.pptx") as presentation:
+    chart = presentation.slides[0].shapes[0]
+
+    for series in chart.chart_data.series:
+        name = series.name
+        address = name.get_cells_address_in_workbook()
+
+        print(f"Series name: {name}")
+        print(f"Data source: {name.data_source_type.name}")
+        print(f"Worksheet address: {address}" if address else "No worksheet address is available for this source type.")
+```
+
+## **Automatische Serien‑Füllfarbe ermitteln**
+
+[ChartSeries.get_automatic_series_color](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/get_automatic_series_color/) liefert die Farbe, die aus dem Serien‑Index und dem Diagramm‑Stil berechnet wird. Dies ist die Farbe, die verwendet wird, wenn die Serien‑Füllung nicht explizit definiert ist. Der Aufruf der Methode liest die berechnete Farbe; er weist keine neue Füllung zu.
+
+Das folgende Beispiel gibt die automatische Farbe jeder Standard‑Serie aus:
 
 ```py
 import aspose.slides as slides
@@ -253,7 +276,7 @@ with slides.Presentation() as presentation:
         print(f"Series {series_index}: {automatic_color.name}")
 ```
 
-Beispielausgabe für den Standard‑Diagrammstil:
+Beispielausgabe für den Standard‑Diagramm‑Stil:
 
 ```text
 Series 0: ff4f81bd
@@ -261,13 +284,13 @@ Series 1: ffc0504d
 Series 2: ff9bbb59
 ```
 
-Die genauen Farben hängen vom Diagramm‑Stil und -Theme ab.
+Die genauen Farben hängen vom Diagramm‑Stil und Theme ab.
 
-## **Invertierte Füllfarbe für eine Diagrammreihe festlegen**
+## **Invertierte Füllfarbe für eine Diagramm‑Serie festlegen**
 
-Für Balken‑, Säulen‑ und Blasereihen kann [ChartSeries.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/invert_if_negative/) negative Werte mit einer anderen Füllung anzeigen. Setzen Sie die reguläre Reihen‑Füllung auf solid, aktivieren Sie die Invertierung und weisen Sie die Farbe für negative Werte über [ChartSeries.inverted_solid_fill_color](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/inverted_solid_fill_color/) zu. Negative Zahlen bleiben in der Arbeitsmappe unverändert; nur ihre Anzeige‑Farbe ändert sich.
+Bei Balken‑, Säulen‑ und Blasen‑Serien kann [ChartSeries.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/invert_if_negative/) negative Werte mit einer anderen Füllung darstellen. Setzen Sie die reguläre Serien‑Füllung auf solid, aktivieren Sie die Inversion und weisen Sie die Farbe für negative Werte über [ChartSeries.inverted_solid_fill_color](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/inverted_solid_fill_color/) zu. Negative Zahlen bleiben im Arbeitsbuch unverändert; nur ihre Anzeigefarbe ändert sich.
 
-Das folgende Beispiel ersetzt die Standard‑Diagrammdaten durch eine Reihe. Arbeitsblatt‑Zeile 0 enthält den Seriennamen, Spalte 0 die Kategorienamen und Spalte 1 die Werte:
+Das folgende Beispiel ersetzt die Standard‑Diagrammdaten durch eine Serie. Arbeitsblatt‑Zeile 0 enthält den Serien‑Namen, Spalte 0 die Kategorienamen und Spalte 1 die Werte:
 
 ```py
 import aspose.pydrawing as drawing
@@ -320,9 +343,9 @@ with slides.Presentation() as presentation:
 
 Das Ergebnis:
 
-![The inverted solid fill color](inverted_solid_fill_color.png)
+![Die invertierte solide Füllfarbe](inverted_solid_fill_color.png)
 
-Sie können die Invertierung für einen einzelnen Punkt über [ChartDataPoint.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/invert_if_negative/) aktivieren. Im folgenden Beispiel ist die Invertierung für die Reihe deaktiviert und nur für den ausgewählten Punkt aktiviert. Der Punkt erhält zudem einen negativen Wert, sodass die Wirkung sichtbar ist:
+Sie können die Inversion für einen einzelnen Punkt über [ChartDataPoint.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/invert_if_negative/) aktivieren. Im folgenden Beispiel ist die Inversion für die Serie deaktiviert und nur für den ausgewählten Punkt aktiviert. Der Punkt erhält zudem einen negativen Wert, damit die Wirkung sichtbar wird:
 
 ```py
 import aspose.pydrawing as drawing
@@ -353,11 +376,11 @@ with slides.Presentation() as presentation:
     presentation.save("data_point_invert_color_if_negative.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **Einen bestimmten Datenpunktwert löschen**
+## **Einen einzelnen Datenpunkt‑Wert löschen**
 
-Um einen Punkt leer zu machen, ohne die anderen Punkte zu entfernen, setzen Sie dessen zugrunde liegende Arbeitsmappen‑Zelle auf `None`. Für ein Säulendiagramm ist der geplottete Wert über [ChartDataPoint.value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/value/) verfügbar. Der Datenpunkt bleibt an derselben Kategorien‑Position, das Diagramm behandelt seinen Wert jedoch als leer gemäß den Einstellungen für leere Werte.
+Um einen Punkt zu leeren, ohne die anderen Punkte zu entfernen, setzen Sie dessen zugrunde liegende Arbeitsbuch‑Zelle auf `None`. Für ein Säulen‑Diagramm ist der dargestellte Wert über [ChartDataPoint.value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/value/) erreichbar. Der Datenpunkt bleibt an derselben Kategoriefposition, das Diagramm behandelt seinen Wert jedoch als leer gemäß den Diagramm‑Einstellungen für leere Werte.
 
-Das folgende Beispiel löscht nur den zweiten Punkt in der ersten Reihe:
+Das folgende Beispiel löscht nur den zweiten Punkt der ersten Serie:
 
 ```py
 import aspose.slides as slides
@@ -379,17 +402,17 @@ with slides.Presentation() as presentation:
     presentation.save("clear_data_point_value.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Streudiagramme verwenden separate X‑ und Y‑Zellen, und Blasendiagramme verwenden zudem eine Größen‑Zelle. Löschen Sie nur die Zelle, die den zu entfernenden Wert darstellt. Rufen Sie [ChartDataPointCollection.clear](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/clear/) nicht auf, wenn Sie die anderen Punkte behalten möchten, da diese Methode alle Datenpunkte aus der Sammlung entfernt.
+Streudiagramme verwenden separate X‑ und Y‑Zellen, Blasendiagramme zudem eine Größen‑Zelle. Löschen Sie nur die Zelle, die den zu entfernenden Wert darstellt. Rufen Sie nicht [ChartDataPointCollection.clear](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/clear/) auf, wenn Sie die übrigen Punkte behalten möchten, da diese Methode alle Datenpunkte aus der Sammlung entfernt.
 
 ## **Anzeige leerer Zellen steuern**
 
-Ausgeblendete Zellen, die Werte enthalten, sind ein separater Fall von leeren Zellen. Um Daten aus ausgeblendeten Arbeitsblatt‑Zeilen und -Spalten ein‑ oder auszuschließen, siehe [Include Data from Hidden Rows and Columns](/slides/de/python-net/chart-workbook/#include-data-from-hidden-rows-and-columns).
+Versteckte Zellen mit Werten stellen einen anderen Fall dar als leere Zellen. Um Daten aus ausgeblendeten Arbeitsblatt‑Zeilen und -Spalten ein‑ bzw. auszuschließen, siehe [Daten aus ausgeblendeten Zeilen und Spalten einbeziehen](/slides/de/python-net/chart-workbook/#include-data-from-hidden-rows-and-columns).
 
-Eine leere Arbeitsmappen‑Zelle steht für fehlende Daten; eine Zelle mit `0` steht für einen bekannten numerischen Wert. Setzen Sie [ChartDataCell.value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatacell/value/) auf `None`, um eine Zelle leer zu machen. Eine numerische Null bleibt eine Null, unabhängig von der Einstellung für leere Zellen.
+Eine leere Arbeitsbuch‑Zelle steht für fehlende Daten; eine Zelle mit `0` steht für einen bekannten numerischen Wert. Setzen Sie [ChartDataCell.value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatacell/value/) auf `None`, um eine Zelle zu leeren. Eine numerische Null bleibt eine Null, unabhängig von der Einstellung für leere Zellen.
 
-Verwenden Sie [Chart.display_blanks_as](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chart/display_blanks_as/), um auszuwählen, wie das Diagramm leere Zellen darstellt. Diese Einstellung gilt für das gesamte Diagramm. Sie ändert die Darstellung von Lücken, ohne die leere Arbeitsmappen‑Zelle mit Null oder einem interpolierten Wert zu füllen.
+Verwenden Sie [Chart.display_blanks_as](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chart/display_blanks_as/), um zu bestimmen, wie das Diagramm leere Zellen darstellt. Diese Einstellung gilt für das gesamte Diagramm. Sie ändert, wie Lücken geplottet werden, ohne die leere Arbeitsbuch‑Zelle mit Null oder einem interpolierten Wert zu füllen.
 
-Das folgende eigenständige Beispiel erstellt ein Liniendiagramm mit einer Reihe, löscht den Wert für Tag 3 und speichert dasselbe Diagramm für jeden Modus. Es wird keine Eingabedatei benötigt. Der [ChartDataWorkbook](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/) verwendet Arbeitsblatt 0, Spalte 0 für Kategorielabels und Spalte 1 für Werte; Zeile 0 enthält den Seriennamen. Die finalen Daten lauten `10, 20, empty, 30, 40`.
+Das folgende eigenständige Beispiel erstellt ein Liniendiagramm mit einer Serie, löscht den Wert für Tag 3 und speichert das Diagramm jeweils mit jedem Modus. Es wird keine Eingabedatei benötigt. Das [ChartDataWorkbook](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/) verwendet Arbeitsblatt 0, Spalte 0 für Kategorienamen und Spalte 1 für Werte; Zeile 0 enthält den Serien‑Namen. Die endgültigen Daten sind `10, 20, leer, 30, 40`.
 
 ```py
 import aspose.slides as slides
@@ -415,7 +438,7 @@ with slides.Presentation() as presentation:
         value_cell = workbook.get_cell(0, i + 1, 1, value)
         series.data_points.add_data_point_for_line_series(value_cell)
 
-    # Tag 3 wirklich leer lassen, während seine Kategorie und sein Datenpunkt erhalten bleiben.
+    # Tag 3 wirklich leer lassen, während Kategorie und Datenpunkt erhalten bleiben.
     workbook.get_cell(0, 3, 1).value = None
 
     modes = [("Gap", charts.DisplayBlanksAsType.GAP), ("Zero", charts.DisplayBlanksAsType.ZERO), ("Span", charts.DisplayBlanksAsType.SPAN)]
@@ -424,19 +447,19 @@ with slides.Presentation() as presentation:
         presentation.save(f"empty_cells_{mode_name}.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Jede Ausgabedatei speichert den vor dem Speichern zugewiesenen Modus: `empty_cells_Gap.pptx`, `empty_cells_Zero.pptx` und `empty_cells_Span.pptx`. Um nur eine Version zu speichern, weisen Sie den gewünschten Modus zu und speichern die Präsentation einmal statt über die Modi zu iterieren.
+Jede Ausgabedatei speichert den vor dem Speichern zugewiesenen Modus: `empty_cells_Gap.pptx`, `empty_cells_Zero.pptx` und `empty_cells_Span.pptx`. Um nur eine Version zu speichern, setzen Sie den gewünschten Modus und speichern Sie die Präsentation einmal, anstatt über alle Modi zu iterieren.
 
-Der Vergleich unten zeigt dieselben Daten in allen drei Dateien. Tag 3 ist in der Arbeitsmappe in jedem Fall leer:
+Der Vergleich unten zeigt dieselben Daten in allen drei Dateien. Tag 3 ist im Arbeitsbuch in jedem Fall leer:
 
-![Line charts with identical data: Gap breaks the line at Day 3, Zero drops the line to zero, and Span connects Day 2 to Day 4.](display_blanks_as.png)
+![Liniendiagramme mit identischen Daten: Gap erzeugt eine Unterbrechung der Linie bei Tag 3, Zero lässt die Linie auf Null fallen, und Span verbindet Tag 2 mit Tag 4.](display_blanks_as.png)
 
-Der sichtbare Effekt hängt vom Diagrammtyp ab. Ein Liniendiagramm macht alle drei Modi leicht vergleichbar. Balken‑ und Säulendiagramme haben keine Linie, die über eine fehlende Kategorie hinweg verbindet, sodass `SPAN` nicht das im Bild gezeigte Verbindungssegment erzeugen kann; eine fehlende Säule und eine Säule mit Nullhöhe können ebenfalls gleich aussehen. Ähnlich hat ein Streudiagramm mit nur Markern keine Verbindungslinie. Erwarten Sie nicht für jeden Diagrammtyp drei unterschiedliche Ergebnisse; prüfen Sie die Ausgabe für den von Ihnen genutzten Typ.
+Der sichtbare Effekt hängt vom Diagramm‑Typ ab. Ein Liniendiagramm macht alle drei Modi leicht vergleichbar. Balken‑ und Säulendiagramme haben keine Linie, die über eine fehlende Kategorie hinweg verbindet, sodass `SPAN` das oben gezeigte Verbindungssegment nicht erzeugen kann; eine fehlende Säule und eine Säule mit Höhe 0 können ebenfalls ähnlich aussehen. Analog dazu hat ein Streudiagramm mit nur Markern keine verbindende Linie. Erwarten Sie nicht für jeden Diagramm‑Typ drei unterschiedliche Ergebnisse; prüfen Sie die Ausgabe für den von Ihnen genutzten Typ.
 
-## **Lückenbreite der Serie festlegen**
+## **Abstand zwischen Serien festlegen**
 
-Die Lückenbreite ist der Abstand zwischen benachbarten Balken‑ oder Säulen‑Clustern, ausgedrückt als Prozentsatz der Balken‑ bzw. Säulenbreite. Wie die Überlappung gehört sie zur übergeordneten Reihen‑Gruppe und nicht zu einer einzelnen Reihe. Setzen Sie [ChartSeriesGroup.gap_width](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/gap_width/) einmal für die Gruppe. Ein größerer Wert erzeugt mehr Abstand zwischen den Clustern; ein kleinerer Wert macht sie dichter.
+Der Abstand ist der Raum zwischen benachbarten Balken‑ oder Säulen‑Clustern, ausgedrückt als Prozentsatz der Balken‑ bzw. Säulen‑Breite. Wie die Überlappung gehört er zur übergeordneten Serien‑Gruppe und nicht zu einer einzelnen Serie. Setzen Sie [ChartSeriesGroup.gap_width](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/gap_width/) einmal für die Gruppe. Ein größerer Wert erzeugt mehr Raum zwischen den Clustern; ein kleinerer Wert macht sie dichter.
 
-Das folgende Beispiel ändert die Lückenbreite und speichert nur die finale Präsentation:
+Das folgende Beispiel ändert den Abstand und speichert nur die endgültige Präsentation:
 
 ```py
 import aspose.slides as slides
@@ -459,15 +482,15 @@ with slides.Presentation() as presentation:
 
 Das Ergebnis:
 
-![The gap width](gap_width.png)
+![Der Abstand](gap_width.png)
 
-## **Serienlinien anzeigen oder ausblenden**
+## **Serien‑Linien ein‑ oder ausblenden**
 
-Serienlinien verbinden visuell zusammengehörige Teile eines Diagramms. Verwenden Sie [ChartSeriesGroup.has_series_lines](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/has_series_lines/), um sie in unterstützten gestapelten Balken‑ und OfPie‑Diagrammen anzuzeigen oder zu verstecken. In zweidimensionalen gestapelten Balken‑ und Säulendiagrammen verbinden sie entsprechende Stapelgrenzen über Kategorien hinweg. In Pie of Pie‑ und Bar of Pie‑Diagrammen verbinden sie das Haupt‑Plot mit dem sekundären Plot. Diese Einstellung ist kein allgemeiner Verbinder für andere Diagrammtypen.
+Serien‑Linien verbinden visuell zusammengehörige Teile eines Diagramms. Verwenden Sie [ChartSeriesGroup.has_series_lines](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/has_series_lines/), um sie in unterstützten gestapelten Balken‑ und OfPie‑Diagrammen ein‑ oder auszublenden. In zweidimensionalen gestapelten Balken‑ und Säulendiagrammen verbinden sie die entsprechenden Stapel‑Grenzen über die Kategorien hinweg. In Pie‑of‑Pie‑ und Bar‑of‑Pie‑Diagrammen verbinden sie das Haupt‑Plot mit dem sekundären Plot. Diese Einstellung ist kein universeller Verbinder für andere Diagramm‑Typen.
 
-Greifen Sie über [ChartSeries.parent_series_group](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/parent_series_group/) auf die Gruppe zu. Die Einstellung gilt für jede Reihe in dieser Gruppe. [ChartSeries.has_series_lines](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/has_series_lines/) ist schreibgeschützt und spiegelt die Einstellung der übergeordneten Gruppe wider; ändern Sie die Gruppeneigenschaft, um sie zu aktualisieren.
+Greifen Sie über [ChartSeries.parent_series_group](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/parent_series_group/) auf die Gruppe zu. Die Einstellung gilt für jede Serie in dieser Gruppe. [ChartSeries.has_series_lines](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/has_series_lines/) ist schreibgeschützt und spiegelt die Einstellung der übergeordneten Gruppe wider; ändern Sie die Gruppeneigenschaft, um sie zu aktualisieren.
 
-Das folgende Beispiel erzeugt ein [ChartType.PIE_OF_PIE](https://reference.aspose.com/slides/python-net/aspose.slides.charts/charttype/)‑Diagramm mit Standarddaten. Es speichert dasselbe Diagramm mit aktivierten und anschließend deaktivierten Serienlinien, wodurch zwei Präsentationen zum Vergleich entstehen.
+Das folgende Beispiel erstellt ein [ChartType.PIE_OF_PIE](https://reference.aspose.com/slides/python-net/aspose.slides.charts/charttype/)‑Diagramm mit Standard‑Daten. Es speichert das gleiche Diagramm einmal mit aktivierten Serien‑Linien und einmal mit deaktivierten, sodass zwei Präsentationen zum Vergleich entstehen.
 
 ```py
 import aspose.slides as slides
@@ -487,51 +510,51 @@ with slides.Presentation() as presentation:
     presentation.save("series_lines_disabled.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-| Serienlinien aktiviert | Serienlinien deaktiviert |
+| Serien‑Linien aktiviert | Serien‑Linien deaktiviert |
 | --- | --- |
-| ![Kreis‑von‑Kreis‑Diagramm mit aktivierten Serienlinien](series_lines_enabled.png) | ![Kreis‑von‑Kreis‑Diagramm mit deaktivierten Serienlinien](series_lines_disabled.png) |
-| Die beiden Linien verbinden den Hauptkreis mit dem Sekundärkreis. | Beide Kreise bleiben sichtbar, aber die Verbindungslinien sind ausgeblendet. |
+| ![Pie‑of‑Pie‑Diagramm mit aktivierten Serien‑Linien](series_lines_enabled.png) | ![Pie‑of‑Pie‑Diagramm mit deaktivierten Serien‑Linien](series_lines_disabled.png) |
+| Die beiden Linien verbinden das Haupt‑Pie mit dem sekundären Pie. | Beide Pie‑Diagramme bleiben sichtbar, die Verbindungslinien sind jedoch ausgeblendet. |
 
-Serienlinien unterscheiden sich von Datenbeschriftungs‑Verbindungslinien, die Beschriftungen mit ihren Datenpunkten verbinden; von Gitternetzlinien, die Intervalle entlang der Diagrammachsen markieren; und von den Linien in einem Liniendiagramm, die Datenwerte darstellen. Diese Einstellung steuert diese Elemente nicht.
+Serien‑Linien unterscheiden sich von Datenbeschriftungs‑Leitlinien, die Beschriftungen mit ihren Datenpunkten verbinden; von Gitternetzlinien, die Intervalle entlang der Diagrammachsen markieren; und von den Linien in einem Liniendiagramm, die Datenwerte darstellen. Diese Einstellung steuert diese Elemente nicht.
 
 ## **FAQ**
 
-**Welche Diagrammtypen unterstützen Datenreihen?**
+**Welche Diagramm‑Typen unterstützen Datenserien?**
 
-Alle Diagrammtypen, die durch die [ChartType](https://reference.aspose.com/slides/python-net/aspose.slides.charts/charttype/)‑Aufzählung dargestellt werden, verwenden Diagrammdaten, aber ihre Reihen besitzen nicht alle dieselbe Werte‑Struktur oder dieselben Einstellungen. Beispielsweise verwenden Kategoriendiagramme Kategorien und Werte, Streudiagramme X‑ und Y‑Werte und Blasendiagramme zusätzlich Blasengrößen. Verwenden Sie die Datenpunkt‑Erstellungsmethode, die zum Reihen‑Typ passt. Optionen wie Überlappung und Lückenbreite gelten nur für kompatible Balken‑ oder Säulengruppen.
+Alle Diagramm‑Typen, die durch die [ChartType](https://reference.aspose.com/slides/python-net/aspose.slides.charts/charttype/)‑Aufzählung repräsentiert werden, verwenden Diagrammdaten, jedoch haben ihre Serien nicht alle dieselbe Werte‑Struktur oder dieselben Einstellungen. Beispielsweise verwenden Kategorien‑Diagramme Kategorien und Werte, Streudiagramme X‑ und Y‑Werte und Blasendiagramme zusätzlich Blasengrößen. Verwenden Sie die Datenpunkt‑Erzeugungsmethode, die zum Seriotyp passt. Optionen wie Überlappung und Abstandsbreite gelten nur für kompatible Balken‑ oder Säulengruppen.
 
-**Was ist eine Diagrammreihen‑gruppe?**
+**Was ist eine Diagramm‑Serien‑Gruppe?**
 
-Eine [ChartSeriesGroup](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/) enthält kompatible Reihen, die gruppenweite Plot‑Einstellungen teilen. Ein Kombinationsdiagramm kann mehr als eine Gruppe enthalten, sodass das Ändern der Gruppe über eine Reihe nicht zwangsläufig jede Reihe im Diagramm ändert.
+Eine [ChartSeriesGroup](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/) enthält kompatible Serien, die gruppenweite Darstellungseinstellungen teilen. Ein Kombinations‑Diagramm kann mehr als eine Gruppe enthalten, sodass das Ändern der über eine Serie erreichten Gruppe nicht zwingend jede Serie im Diagramm beeinflusst.
 
-**Enthält ein neu erstelltes Diagramm Standarddaten?**
+**Enthält ein neu erstelltes Diagramm Standard‑Daten?**
 
-Ja. Standardmäßig erzeugt [ShapeCollection.add_chart](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_chart/) Beispielsreihen, -kategorien und -werte. Sie können diese Zellen bearbeiten oder sowohl die Reihen‑ als auch die Kategorien‑Sammlungen leeren, bevor Sie einen völlig eigenen Datensatz hinzufügen. Eine Überladung kann zudem ein Diagramm ohne Standarddaten erzeugen.
+Ja. Standardmäßig erzeugt [ShapeCollection.add_chart](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_chart/) Beispiel‑Serien, -Kategorien und -Werte. Sie können diese Zellen bearbeiten oder sowohl die Serien‑ als auch die Kategorien‑Sammlungen leeren, bevor Sie einen vollständig eigenen Datensatz hinzufügen. Eine Überladung kann ebenfalls ein Diagramm ohne Standard‑Daten erzeugen.
 
-**Wie sind Diagrammobjekte mit Arbeitsmappen‑Zellen verknüpft?**
+**Wie sind Diagramm‑Objekte mit Arbeitsblatt‑Zellen verbunden?**
 
-Seriennamen, Kategorielabels und Datenpunkt‑Werte referenzieren Zellen in einer [ChartDataWorkbook](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/). Das Ändern einer referenzierten Zelle aktualisiert das entsprechende Diagrammelement. Beim Erstellen benutzerdefinierter Daten sollten Sie Reihen‑Zeilen und Serien‑Wert‑Zeilen ausrichten, sodass jeder Punkt unter der beabsichtigten Kategorie geplottet wird.
+Serien‑Namen, Kategorien‑Beschriftungen und Datenpunkt‑Werte referenzieren Zellen in einem [ChartDataWorkbook](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/). Das Ändern einer referenzierten Zelle aktualisiert das entsprechende Diagramm‑Element. Wenn Sie eigene Daten aufbauen, halten Sie die Reihen für Kategorien und Serien‑Werte ausgerichtet, sodass jeder Punkt unter der beabsichtigten Kategorie geplottet wird.
 
-**Wie lösche ich einen einzelnen Punkt statt der gesamten Reihe?**
+**Wie lösche ich einen einzelnen Punkt statt der gesamten Serie?**
 
-Setzen Sie die betreffende Werte‑Zelle auf `None`, um den Punkt an seiner Kategorien‑Position als leeren Punkt zu behalten. Verwenden Sie [ChartDataPointCollection.clear](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/clear/) nur, wenn Sie alle Punkte dieser Reihe entfernen wollen. Entfernen Sie zudem nicht die Kategorien, ohne alle Reihen anzupassen, damit ihre Werte weiterhin zur Kategorien‑Sammlung passen.
+Setzen Sie die betreffende Werte‑Zelle auf `None`, um die Kategorie‑Position des Punktes als leeren Punkt zu behalten. Verwenden Sie [ChartDataPointCollection.clear](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/clear/) nur, wenn Sie alle Punkte dieser Serie entfernen möchten. Wenn Sie zudem Kategorien entfernen, passen Sie alle Serien an, damit deren Werte weiterhin mit der Kategorien‑Sammlung ausgerichtet bleiben.
 
-**Wie werden leere Punkte angezeigt?**
+**Wie werden leere Punkte dargestellt?**
 
-Das Ergebnis hängt vom Diagrammtyp und von [Chart.display_blanks_as](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chart/display_blanks_as/) ab. Unterstützte Diagramme können Lücken als Lücken, als Nullwerte oder durch Verbinden benachbarter Punkte darstellen. Wählen Sie die Einstellung, die der Bedeutung fehlender Daten in Ihrer Präsentation entspricht. Siehe [Anzeige leerer Zellen steuern](#anzeige-leerer-zellen-steuern) für ein vollständiges Beispiel und einen visuellen Vergleich.
+Das Ergebnis hängt vom Diagramm‑Typ und von [Chart.display_blanks_as](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chart/display_blanks_as/) ab. Unterstützte Diagramme können Lücken als Lücken, als Null‑Werte oder durch Verbinden benachbarter Punkte darstellen. Wählen Sie die Einstellung, die der Bedeutung fehlender Daten in Ihrer Präsentation entspricht. Siehe [Anzeige leerer Zellen steuern](#control-the-display-of-empty-cells) für ein vollständiges Beispiel und visuellen Vergleich.
 
 **Wie werden negative Werte formatiert?**
 
-Für unterstützte Balken‑, Säulen‑ und Blasereihen aktivieren Sie [ChartSeries.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/invert_if_negative/) und setzen [ChartSeries.inverted_solid_fill_color](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/inverted_solid_fill_color/). Sie können das Verhalten für einen einzelnen Punkt mit [ChartDataPoint.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/invert_if_negative/) überschreiben. Diese Eigenschaften beeinflussen die Formatierung, nicht die gespeicherten numerischen Werte.
+Für unterstützte Balken‑, Säulen‑ und Blasen‑Serien aktivieren Sie [ChartSeries.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/invert_if_negative/) und setzen Sie [ChartSeries.inverted_solid_fill_color](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/inverted_solid_fill_color/). Sie können das Verhalten für einen einzelnen Punkt mit [ChartDataPoint.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/invert_if_negative/) überschreiben. Diese Eigenschaften beeinflussen die Formatierung, nicht die gespeicherten numerischen Werte.
 
-**Welche Formatierung gewinnt, wenn sowohl eine Reihe als auch ein Punkt formatiert sind?**
+**Welche Formatierung gewinnt, wenn sowohl eine Serie als auch ein Punkt formatiert sind?**
 
-Explizite Datenpunkt‑Formatierung hat für diesen Punkt Vorrang. Andere Punkte verwenden weiterhin das explizite Reihen‑Format oder, wenn das Reihen‑Format nicht definiert ist, den automatischen Diagramm‑Stil und -Theme. Gruppeneigenschaften wie Überlappung und Lückenbreite steuern das Layout und sind keine punktbezogenen Formatierungs‑Überschreibungen.
+Explizite Datenpunkt‑Formatierung hat für diesen Punkt Vorrang. Andere Punkte verwenden weiterhin die explizite Serien‑Formatierung oder, wenn keine Serien‑Formatierung definiert ist, den automatischen Diagramm‑Stil und das Theme. Gruppeneigenschaften wie Überlappung und Abstandsbreite steuern das Layout und sind keine punktbezogenen Formatierungs‑Überschreibungen.
 
-**Gibt es eine Grenze für die Anzahl der Reihen, die ein Diagramm enthalten kann?**
+**Gibt es eine Begrenzung, wie viele Serien ein Diagramm enthalten kann?**
 
-Aspose.Slides erhebt keine separate feste Obergrenze für die Reihen‑Anzahl. In der Praxis bestimmen Dateigrößen‑Beschränkungen, verfügbarer Speicher, Render‑Zeit und Lesbarkeit des Diagramms eine sinnvolle Grenze.
+Aspose.Slides legt keine separate feste Obergrenze für die Serien‑Anzahl fest. In der Praxis bestimmen Dateigrößen‑Beschränkungen, verfügbarer Speicher, Render‑Zeit und Diagramm‑Lesbarkeit ein sinnvolles Limit.
 
-**Was sollte ich ändern, wenn Spalten zu eng beieinander oder zu weit auseinander liegen?**
+**Was sollte ich ändern, wenn Spalten zu eng oder zu weit auseinander liegen?**
 
-Setzen Sie [ChartSeriesGroup.gap_width](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/gap_width/) in der entsprechenden übergeordneten Reihen‑Gruppe. Erhöhen Sie den Wert, um den Abstand zwischen den Clustern zu vergrößern, oder verringern Sie ihn, um die Cluster näher zusammenrücken zu lassen.
+Setzen Sie [ChartSeriesGroup.gap_width](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/gap_width/) auf der entsprechenden übergeordneten Serien‑Gruppe. Erhöhen Sie den Wert, um den Raum zwischen den Clustern zu vergrößern, oder verringern Sie ihn, um die Cluster näher zusammenzubringen.

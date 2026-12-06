@@ -1,12 +1,12 @@
 ---
-title: Gerenciar Temas de Apresentação do PowerPoint em Python
+title: Gerenciar Temas de Apresentação PowerPoint em Python
 linktitle: Tema da Apresentação
 type: docs
 weight: 10
 url: /pt/python-net/presentation-theme/
 keywords:
-- tema do PowerPoint
-- tema da apresentação
+- tema PowerPoint
+- tema de apresentação
 - tema de slide
 - definir tema
 - alterar tema
@@ -23,23 +23,23 @@ keywords:
 - apresentação
 - Python
 - Aspose.Slides
-description: "Domine temas de apresentação no Aspose.Slides para Python via .NET para criar, personalizar e converter arquivos PowerPoint com identidade visual consistente."
+description: "Domine os temas de apresentação no Aspose.Slides para Python via .NET para criar, personalizar e converter arquivos PowerPoint com identidade visual consistente."
 ---
 ## **Introdução**
 
-Um tema de apresentação define um conjunto coordenado de cores, fontes, estilos de plano de fundo, preenchimentos, linhas e efeitos. Objetos compatíveis com tema referem‑se a essas definições compartilhadas em vez de armazenar cada propriedade visual como um valor fixo, de modo que uma alteração no tema pode atualizar muitos objetos de uma só vez.
+Um tema de apresentação define um conjunto coordenado de cores, fontes, estilos de fundo, preenchimentos, linhas e efeitos. Objetos que são sensíveis ao tema referem‑se a essas definições compartilhadas em vez de armazenar cada propriedade visual como um valor fixo, de modo que uma alteração no tema pode atualizar muitos objetos de uma só vez.
 
-No Aspose.Slides, o tema a nível de apresentação está disponível através da propriedade [Presentation.master_theme](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/master_theme/). Uma apresentação também pode conter substituições de tema em níveis inferiores. Um mestre pode substituir o tema da apresentação através de [MasterThemeManager.override_theme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/masterthememanager/override_theme/), um layout pode substituir seu tema herdado através de [BaseOverrideThemeManager.override_theme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/override_theme/), e um slide individual pode fazer o mesmo. Na prática, o tema efetivo de um slide é resolvido por meio desta cadeia de herança: tema da apresentação, substituição do mestre, substituição do layout e substituição do slide.
+No Aspose.Slides, o tema ao nível da apresentação está disponível através da propriedade [Presentation.master_theme](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/master_theme/). Uma apresentação também pode conter substituições de tema em níveis inferiores. Um mestre pode substituir o tema da apresentação através de [MasterThemeManager.override_theme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/masterthememanager/override_theme/), um layout pode substituir o tema herdado através de [BaseOverrideThemeManager.override_theme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/override_theme/), e um slide individual pode fazer o mesmo. Na prática, o tema efetivo para um slide é resolvido através desta cadeia de herança: tema da apresentação, substituição do mestre, substituição do layout e substituição do slide.
 
-![Componentes do tema: cores, fontes, estilos de plano de fundo e efeitos](theme-constituents.png)
+![Componentes do tema: cores, fontes, estilos de fundo e efeitos](theme-constituents.png)
 
-As seções abaixo mostram os fluxos de trabalho mais comuns relacionados a temas: inspecionar um tema, alterar cores e fontes, copiar ou aplicar um tema, atualizar estilos de plano de fundo e efeitos, e ler valores efetivos após a herança e as substituições serem resolvidas.
+As seções abaixo mostram os fluxos de trabalho de tema mais comuns: inspecionar um tema, alterar cores e fontes, copiar ou aplicar um tema, atualizar estilos de fundo e efeito, e ler valores efetivos após a herança e as substituições terem sido resolvidas.
 
 ## **Inspecionar um Tema**
 
-O objeto [MasterTheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/) expõe as propriedades [color_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/color_scheme/), [font_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/font_scheme/) e [format_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/format_scheme/) do tema. Inspecionar essas coleções antes de alterá‑las é especialmente útil quando uma apresentação provém de uma fonte externa, pois o número e o conteúdo das entradas de estilo podem variar.
+O objeto [MasterTheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/) expõe as propriedades [color_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/color_scheme/), [font_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/font_scheme/) e [format_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/format_scheme/) do tema. Inspecionar essas coleções antes de modificá‑las é especialmente útil quando uma apresentação vem de uma fonte externa, pois o número e o conteúdo das entradas de estilo podem variar.
 
-O exemplo a seguir lê as principais propriedades do tema e relata quantos estilos de plano de fundo, preenchimento, linha e efeito estão armazenados no tema:
+O exemplo a seguir lê as principais propriedades do tema e relata quantos estilos de fundo, preenchimento, linha e efeito estão armazenados no tema:
 
 ```python
 import aspose.slides as slides
@@ -57,11 +57,56 @@ with slides.Presentation("input.pptx") as presentation:
     print(f"Effect styles: {len(theme.format_scheme.effect_styles)}")
 ```
 
-Se um arquivo usa vários mestres, não presuma que cada slide tem o mesmo tema efetivo. Inspecione o mestre associado ao slide e use o fluxo de trabalho de tema efetivo mostrado mais adiante neste artigo quando houver substituições de layout ou de slide.
+Se um arquivo usar vários mestres, não presuma que todo slide tenha o mesmo tema efetivo. Inspecione o mestre associado ao slide e use o fluxo de trabalho de tema efetivo mostrado mais adiante neste artigo quando substituições de layout ou slide possam estar presentes.
+
+### **Obter Estilos de Preenchimento e Linha Efetivos para uma Cor Específica**
+
+Para comparar estilos de tema sem aplicá‑los a formas, chame [create_theme_effective](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/create_theme_effective/) no gerenciador de tema do slide. Use o [format_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/ithemeeffectivedata/format_scheme/) do tema resultante para chamar [get_fill_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/iformatschemeeffectivedata/get_fill_styles/) e [get_line_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/iformatschemeeffectivedata/get_line_styles/).
+
+Ambos os métodos usam `style_color` para resolver cores que dependem do valor fornecido. O tema pode aplicar transformações para produzir tons mais claros ou mais escuros. Cores fixas podem permanecer inalteradas.
+
+O exemplo a seguir compara os estilos de preenchimento e linha do tema padrão de uma nova apresentação usando vermelho e azul.
+
+```python
+import aspose.slides as slides
+
+with slides.Presentation() as presentation:
+    slide = presentation.slides[0]
+
+    theme = slide.theme_manager.create_theme_effective()
+    scheme = theme.format_scheme
+
+    color_type = type(presentation.master_theme.color_scheme.accent1.color)
+    for style_color in (color_type.red, color_type.blue):
+        print(f"Style color: {style_color.name}")
+
+        for fill in scheme.get_fill_styles(style_color):
+            print(f"Fill type: {fill.fill_type}")
+
+            if fill.fill_type == slides.FillType.SOLID:
+                print(f"  Color: {fill.solid_fill_color}")
+            elif fill.fill_type == slides.FillType.GRADIENT:
+                for stop in fill.gradient_format.gradient_stops:
+                    print(f"  Gradient stop color: {stop.color}")
+
+        for line in scheme.get_line_styles(style_color):
+            fill = line.fill_format
+            print(f"Line width: {line.width} pt, fill type: {fill.fill_type}")
+
+            if fill.fill_type == slides.FillType.SOLID:
+                print(f"  Color: {fill.solid_fill_color}")
+            elif fill.fill_type == slides.FillType.GRADIENT:
+                for stop in fill.gradient_format.gradient_stops:
+                    print(f"  Gradient stop color: {stop.color}")
+```
+
+No tema padrão, mudar de vermelho para azul altera as cores de preenchimento sólido, as cores de parada de gradiente e as cores de linha. As larguras de linha permanecem as mesmas em 0,75, 2 e 3 pontos. Outros temas podem produzir resultados diferentes.
+
+Esses métodos inspecionam estilos de tema efetivos sem alterar o tema ou atribuir estilos a formas. Formatação local pode sobrescrever esses estilos. Para inspecionar a aparência final de uma forma, veja [Shape Effective Properties](/slides/pt/python-net/shape-effective-properties/).
 
 ## **Alterar Cores do Tema**
 
-Preenchimentos, linhas e texto compatíveis com tema podem referir‑se a uma cor lógica da enumeração [SchemeColor](https://reference.aspose.com/slides/python-net/aspose.slides/schemecolor/). Quando você altera a entrada correspondente no [ColorScheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/colorscheme/) do tema, todos os objetos que ainda referenciam essa cor de tema são resolvidos contra o novo valor. Objetos que usam uma cor RGB direta não são alterados por uma atualização de cor do tema.
+Preenchimentos, linhas e textos sensíveis ao tema podem referir‑se a uma cor lógica da enumeração [SchemeColor](https://reference.aspose.com/slides/python-net/aspose.slides/schemecolor/). Quando você altera a entrada correspondente no [ColorScheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/colorscheme/) do tema, todos os objetos que ainda referenciam essa cor de tema são resolvidos contra o novo valor. Objetos que usam uma cor RGB direta não são alterados por uma atualização de cor do tema.
 
 O exemplo completo a seguir cria uma forma que usa `ACCENT4`, altera a cor `accent4` do tema para vermelho, salva a apresentação, reabre‑a e imprime a cor de preenchimento efetiva:
 
@@ -87,17 +132,16 @@ with slides.Presentation("theme-color.pptx") as saved_presentation:
     print(f"Effective fill color: {effective_fill.solid_fill_color}")
 ```
 
-Como o retângulo continua vinculado ao `ACCENT4`, sua cor visível torna‑se vermelha após a mudança de tema. Se você substituir a cor de esquema por uma cor direta na forma, alterações posteriores em `accent4` não afetarão mais esse preenchimento.
+Como o retângulo continua vinculado a `ACCENT4`, sua cor visível torna‑se vermelha após a mudança do tema. Se você substituir a cor de esquema por uma cor direta na forma, mudanças posteriores em `accent4` não afetarão mais esse preenchimento.
 
 ### **Usar Cores da Paleta Adicional**
 
-O PowerPoint deriva variantes mais claras e mais escuras de uma cor de tema aplicando transformações de cor. O Aspose.Slides expõe essas transformações por meio da enumeração [ColorTransformOperation](https://reference.aspose.com/slides/python-net/aspose.slides/colortransformoperation/).
+O PowerPoint gera variantes mais claras e mais escuras de uma cor de tema aplicando transformações de cor. O Aspose.Slides expõe essas transformações através da enumeração [ColorTransformOperation](https://reference.aspose.com/slides/python-net/aspose.slides/colortransformoperation/).
 
 ![Cores principais do tema e cores claras e escuras geradas a partir da paleta adicional](additional-palette-colors.png)
 
-**1** – Cores principais do tema.
-
-**2** – Variantes mais claras e mais escuras produzidas a partir das cores principais do tema.
+**1** – Cores principais do tema.  
+**2** – Variantes claras e escuras produzidas a partir das cores principais do tema.
 
 O exemplo a seguir cria seis retângulos baseados em `ACCENT4`, aplica transformações de luminância a cinco deles e salva o resultado:
 
@@ -146,7 +190,7 @@ Essas variantes permanecem baseadas na cor do tema. Se `accent4` mudar posterior
 
 ### **Mapear Valores `SchemeColor` para Slots `ColorScheme`**
 
-A enumeração [SchemeColor](https://reference.aspose.com/slides/python-net/aspose.slides/schemecolor/) usa `TEXT1`, `BACKGROUND1`, `TEXT2` e `BACKGROUND2`, enquanto [ColorScheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/colorscheme/) expõe os mesmos slots do tema como `dark1`, `light1`, `dark2` e `light2`. O mapeamento é fixo:
+A enumeração [SchemeColor](https://reference.aspose.com/slides/python-net/aspose.slides/schemecolor/) usa `TEXT1`, `BACKGROUND1`, `TEXT2` e `BACKGROUND2`, enquanto [ColorScheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/colorscheme/) expõe os mesmos slots de tema como `dark1`, `light1`, `dark2` e `light2`. O mapeamento é fixo:
 
 * `TEXT1` = `dark1`
 * `BACKGROUND1` = `light1`
@@ -157,7 +201,7 @@ Esses são nomes alternativos para os mesmos slots de tema; não são valores co
 
 ## **Alterar Fontes do Tema**
 
-Um esquema de fontes do tema contém um conjunto principal de fontes para títulos e um conjunto secundário para o corpo do texto. As propriedades [FontScheme.major](https://reference.aspose.com/slides/python-net/aspose.slides.theme/fontscheme/major/) e [FontScheme.minor](https://reference.aspose.com/slides/python-net/aspose.slides.theme/fontscheme/minor/) expõem esses conjuntos.
+Um esquema de fontes do tema contém um conjunto de fontes principal para títulos e um conjunto secundário para o corpo do texto. As propriedades [FontScheme.major](https://reference.aspose.com/slides/python-net/aspose.slides.theme/fontscheme/major/) e [FontScheme.minor](https://reference.aspose.com/slides/python-net/aspose.slides.theme/fontscheme/minor/) expõem esses conjuntos.
 
 Identificadores de fontes de tema compatíveis com PowerPoint podem ser usados na formatação de texto:
 
@@ -190,21 +234,21 @@ with slides.Presentation() as presentation:
     presentation.save("theme-fonts.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-O título segue a fonte principal e o texto do corpo segue a fonte secundária. Texto que possui um nome de fonte explícito em vez de um identificador de tema não mudará automaticamente quando o esquema de fontes do tema for alterado.
+O título segue a fonte principal e o texto do corpo segue a fonte secundária. Texto que possui um nome de fonte explícito em vez de um identificador de tema não mudará automaticamente quando o esquema de fontes do tema mudar.
 
 As coleções de fontes principal e secundária também podem conter mapeamentos de fontes para sistemas de escrita individuais, como cirílico, árabe, japonês, georgiano e thaana. Para inspecionar, adicionar, substituir ou remover esses mapeamentos, veja [Script-Specific Theme Fonts](/slides/pt/python-net/script-specific-font-mappings/).
 
-{{% alert color="info" title="Tip" %}}
-Para mais informações sobre fontes em apresentações, veja [PowerPoint Fonts](/slides/pt/python-net/powerpoint-fonts/).
+{{% alert color="info" title="Dica" %}}
+Para mais informações sobre fontes de apresentação, veja [PowerPoint Fonts](/slides/pt/python-net/powerpoint-fonts/).
 {{% /alert %}}
 
 ### **Resolver Referências de Fonte do Tema**
 
-Ao inspecionar texto, [FontData.font_name](https://reference.aspose.com/slides/python-net/aspose.slides/fontdata/font_name/) pode conter uma referência de tema como `+mn‑lt` em vez de um nome de família de fonte. Chame [FontData.get_font_name](https://reference.aspose.com/slides/python-net/aspose.slides/fontdata/get_font_name/) com o [IThemeEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides.theme/ithemeeffectivedata/) apropriado para resolver essa referência. Os prefixos `+mj` e `+mn` selecionam os conjuntos de fontes principal e secundário; os sufixos `-lt`, `-ea` e `-cs` selecionam, respectivamente, as fontes Latin, East Asian e Complex Script.
+Ao inspecionar texto, [FontData.font_name](https://reference.aspose.com/slides/python-net/aspose.slides/fontdata/font_name/) pode conter uma referência ao tema como `+mn‑lt` em vez de um nome de família de fonte. Chame [FontData.get_font_name](https://reference.aspose.com/slides/python-net/aspose.slides/fontdata/get_font_name/) com o [IThemeEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides.theme/ithemeeffectivedata/) apropriado para resolver essa referência. Os prefixos `+mj` e `+mn` selecionam os conjuntos de fontes principal e secundário; os sufixos `-lt`, `-ea` e `-cs` selecionam suas fontes Latin, East Asian e Complex Script, respectivamente.
 
-Obtenha o tema efetivo através de [Slide.create_theme_effective](https://reference.aspose.com/slides/python-net/aspose.slides/slide/create_theme_effective/) no objeto ao qual o tema se aplica ao texto inspecionado. Para texto comum em um slide, use `slide.create_theme_effective` para que o contexto inclua o tema herdado desse slide e as substituições locais. Ao inspecionar um layout ou mestre, use seu próprio tema efetivo. Não presuma que o tema do primeiro mestre se aplique a todos os slides.
+Obtenha o tema efetivo através de [Slide.create_theme_effective](https://reference.aspose.com/slides/python-net/aspose.slides/slide/create_theme_effective/) no objeto cujo tema se aplica ao texto inspecionado. Para texto comum em um slide, use `slide.create_theme_effective` para que o contexto inclua o tema herdado desse slide e as substituições locais. Ao inspecionar um layout ou mestre propriamente dito, use seu próprio tema efetivo. Não presuma que o tema do primeiro mestre se aplique a todos os slides.
 
-O exemplo a seguir cria uma porção de texto que referencia explicitamente a fonte Latin secundária. Ele inicializa um esquema de fontes de slide através de [OverrideTheme.init_font_scheme_from_inherited](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_font_scheme_from_inherited/) e define as famílias Latin principal e secundária como `Arial` e `Calibri`, tornando o resultado reproduzível sem um arquivo de entrada.
+O exemplo a seguir cria uma porção de texto que referencia explicitamente a fonte Latin secundária. Ele inicializa um esquema de fontes de slide através de [OverrideTheme.init_font_scheme_from_inherited](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_font_scheme_from_inherited/) e define as famílias Latin principal e secundária para `Arial` e `Calibri`, tornando o resultado reproduzível sem um arquivo de entrada.
 
 ```python
 import aspose.slides as slides
@@ -231,9 +275,9 @@ with slides.Presentation() as presentation:
     print(f"{explicit_font.font_name} -> {explicit_font.get_font_name(effective_theme)}")
 ```
 
-A saída é `+mn‑lt -> Calibri` seguida de `Verdana -> Verdana`. A referência armazenada permanece inalterada, enquanto um nome de família explícito é retornado como está. Se a porção usasse `+mj‑lt`, ela seria resolvida para `Arial` neste tema.
+A saída é `+mn‑lt -> Calibri` seguida de `Verdana -> Verdana`. A referência armazenada permanece inalterada, enquanto um nome de família explícito é retornado como‑está. Se a porção usasse `+mj‑lt`, ela resolveria para `Arial` neste tema.
 
-Resolver uma referência de tema identifica a família de fonte especificada pelo tema. Não verifica a disponibilidade da fonte nem determina o arquivo de fonte realmente usado após substituição ou fallback de glifos durante a renderização. Consulte [Font Selection Sequence](/slides/pt/python-net/font-selection-sequence/) e [Font Substitution](/slides/pt/python-net/font-substitution/) para essas etapas separadas.
+Resolver uma referência de tema identifica a família de fontes especificada pelo tema. Não verifica a disponibilidade da fonte nem determina o arquivo de fonte realmente usado após substituição ou fallback de glifos durante a renderização. Consulte [Font Selection Sequence](/slides/pt/python-net/font-selection-sequence/) e [Font Substitution](/slides/pt/python-net/font-substitution/) para essas etapas separadas.
 
 ## **Copiar ou Aplicar um Tema**
 
@@ -241,14 +285,14 @@ Os fluxos de trabalho abaixo resolvem diferentes problemas relacionados a temas.
 
 ### **Aplicar um Tema Externo a Slides Dependentes de um Mestre**
 
-Use [MasterSlide.apply_external_theme_to_depending_slides](https://reference.aspose.com/slides/python-net/aspose.slides/masterslide/apply_external_theme_to_depending_slides/) quando você possui um arquivo de tema do PowerPoint (`.thmx`) e deseja restilizar todos os slides que dependem de um mestre específico. Selecione o mestre da coleção [Presentation.masters](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/masters/) ([MasterSlideCollection](https://reference.aspose.com/slides/python-net/aspose.slides/masterslidecollection/)) e passe o caminho do arquivo de tema para o método.
+Use [MasterSlide.apply_external_theme_to_depending_slides](https://reference.aspose.com/slides/python-net/aspose.slides/masterslide/apply_external_theme_to_depending_slides/) quando você tem um arquivo de tema PowerPoint (`.thmx`) e deseja redefinir o estilo de todos os slides que dependem de um mestre específico. Selecione o mestre da coleção [Presentation.masters](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/masters/) ([MasterSlideCollection](https://reference.aspose.com/slides/python-net/aspose.slides/masterslidecollection/)) e passe o caminho do arquivo de tema para o método.
 
-O método executa as seguintes operações:
+O método realiza as seguintes operações:
 
-1. Cria um novo slide mestre baseado no mestre selecionado.
-1. Aplica o tema externo ao novo mestre.
-1. Atribui o novo mestre a todos os slides que anteriormente dependiam do mestre selecionado.
-1. Retorna o [MasterSlide](https://reference.aspose.com/slides/python-net/aspose.slides/masterslide/) recém‑criado.
+1. Cria um novo slide mestre baseado no mestre selecionado.  
+2. Aplica o tema externo ao novo mestre.  
+3. Atribui o novo mestre a todos os slides que anteriormente dependiam do mestre selecionado.  
+4. Retorna o recém‑criado [MasterSlide](https://reference.aspose.com/slides/python-net/aspose.slides/masterslide/).
 
 O exemplo a seguir aplica um tema externo aos slides que dependem do primeiro mestre e salva a apresentação:
 
@@ -264,17 +308,17 @@ with slides.Presentation("presentation.pptx") as presentation:
     presentation.save("presentation-with-external-theme.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Um tema inválido, corrompido ou não suportado pode causar [PptxException](https://reference.aspose.com/slides/python-net/aspose.slides/pptxexception/) ou uma de suas subclasses relacionadas a formato. Valide os caminhos fornecidos pelos usuários, trate falhas de acesso ao sistema de arquivos e salve a apresentação somente após o tema ter sido aplicado com sucesso.
+Um tema inválido, corrompido ou não suportado pode provocar [PptxException](https://reference.aspose.com/slides/python-net/aspose.slides/pptxexception/) ou uma de suas subclasses relacionadas a formato. Valide caminhos fornecidos por usuários, trate falhas de acesso ao sistema de arquivos e salve a apresentação somente após o tema ter sido aplicado com sucesso.
 
-Apenas os slides que dependiam do mestre selecionado são reatribuídos. Slides associados a outros mestres mantêm seus mestres e temas existentes. Cores, fontes, preenchimentos, linhas, planos de fundo e efeitos compatíveis com tema são resolvidos contra o tema externo. Cores, fontes, preenchimentos e outras formatações explicitamente atribuídas podem permanecer inalterados. Substituições a nível de layout e slide também podem ter precedência sobre valores herdados do novo mestre.
+Apenas os slides que dependiam do mestre selecionado são reatribuídos. Slides associados a outros mestres mantêm seus mestres e temas existentes. Cores, fontes, preenchimentos, linhas, fundos e efeitos sensíveis ao tema são resolvidos contra o tema externo. Cores, fontes, preenchimentos e outras formatações atribuídas diretamente podem permanecer inalterados. Substituições ao nível de layout e slide também podem prevalecer sobre valores herdados do novo mestre.
 
-O tema pode referenciar fontes que não estão disponíveis no ambiente de execução. Para renderização e exportação consistentes, instale as fontes necessárias, forneça‑as através de [fontes personalizadas](/slides/pt/python-net/custom-font/), ou configure a [substituição de fontes](/slides/pt/python-net/font-substitution/).
+O tema pode referir‑se a fontes que não estejam disponíveis no ambiente de tempo de execução. Para renderização e exportação consistentes, instale as fontes necessárias, forneça‑as via [fontes personalizadas](/slides/pt/python-net/custom-font/), ou configure [substituição de fontes](/slides/pt/python-net/font-substitution/).
 
-Este é um fluxo de trabalho direto a nível de mestre: o método aceita um caminho de arquivo `.thmx` e não requer a criação manual de substituições de tema a nível de slide ou layout.
+Este é um fluxo de trabalho direto ao nível do mestre: o método aceita um caminho de arquivo `.thmx` e não requer a criação manual de substituições de tema ao nível de slide ou layout.
 
 ### **Aplicar Temas Externos Diferentes em uma Apresentação Multi‑Mestre**
 
-Quando o mestre relevante não é conhecido previamente, obtenha‑o a partir de um slide representativo por meio de [Slide.layout_slide](https://reference.aspose.com/slides/python-net/aspose.slides/slide/layout_slide/) e [LayoutSlide.master_slide](https://reference.aspose.com/slides/python-net/aspose.slides/layoutslide/master_slide/). Armazene as referências originais dos mestres antes de aplicar quaisquer temas, pois cada chamada cria outro mestre na apresentação.
+Quando o mestre relevante não é conhecido antecipadamente, obtenha‑o a partir de um slide representativo através de [Slide.layout_slide](https://reference.aspose.com/slides/python-net/aspose.slides/slide/layout_slide/) e [LayoutSlide.master_slide](https://reference.aspose.com/slides/python-net/aspose.slides/layoutslide/master_slide/). Armazene as referências de mestre originais antes de aplicar quaisquer temas, pois cada chamada cria outro mestre na apresentação.
 
 O exemplo a seguir usa slides de duas seções para localizar seus mestres e aplica um tema externo diferente a cada grupo:
 
@@ -302,7 +346,7 @@ with slides.Presentation("multi-master-presentation.pptx") as presentation:
 
 A primeira chamada afeta apenas os slides que dependiam de `first_group_master`, e a segunda chamada afeta apenas os slides que dependiam de `second_group_master`. Slides pertencentes a qualquer outro mestre não são restilizados.
 
-### **Preservar um Tema de Origem ao Mover Slides**
+### **Preservar o Tema de Origem ao Mover Slides**
 
 Se você quiser mover um slide para outra apresentação e preservar seu design original, clone o mestre de origem na apresentação de destino com [MasterSlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/masterslidecollection/add_clone/), depois clone o slide com [SlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/slidecollection/add_clone/) e o mestre clonado. Isso transporta o mestre, seus layouts e o tema associado juntos.
 
@@ -320,11 +364,11 @@ with slides.Presentation("source-theme.pptx") as source:
         target.save("theme-preserved.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Este é o fluxo de trabalho preferido quando o slide de origem deve ter a mesma aparência no destino. Clonar apenas o conteúdo em um mestre de destino não relacionado pode alterar cores, fontes, planos de fundo e efeitos controlados por tema.
+Este é o fluxo de trabalho preferido quando o slide de origem deve permanecer visualmente igual no destino. Clonar apenas o conteúdo em um mestre de destino não relacionado pode mudar cores, fontes, fundos e efeitos controlados pelo tema.
 
 ### **Aplicar Valores de Tema a um Slide Existente**
 
-Se o slide de destino deve permanecer no mestre e layout atuais, inicialize uma substituição a nível de slide a partir do tema de origem. Os métodos [OverrideTheme.init_color_scheme_from](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_color_scheme_from/), [OverrideTheme.init_font_scheme_from](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_font_scheme_from/) e [OverrideTheme.init_format_scheme_from](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_format_scheme_from/) copiam os três componentes principais do tema para a substituição.
+Se o slide de destino deve permanecer no mestre e layout atuais, inicialize uma substituição ao nível de slide a partir do tema de origem. Os métodos [OverrideTheme.init_color_scheme_from](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_color_scheme_from/), [OverrideTheme.init_font_scheme_from](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_font_scheme_from/) e [OverrideTheme.init_format_scheme_from](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_format_scheme_from/) copiam os três principais componentes do tema para a substituição.
 
 ```python
 import aspose.slides as slides
@@ -341,11 +385,11 @@ with slides.Presentation("source-theme.pptx") as source:
         target.save("theme-applied-to-slide.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Isso altera o tema usado por esse slide sem mudar o tema herdado por outros slides. Para remover a substituição local e retornar aos valores herdados, chame [OverrideTheme.clear](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/clear/).
+Isso altera o tema usado por esse slide sem mudar o tema herdado por outros slides. Para remover a substituição local e voltar aos valores herdados, chame [OverrideTheme.clear](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/clear/).
 
 ### **Aplicar uma Substituição de Tema a um Layout**
 
-Uma substituição a nível de layout se aplica aos slides que usam esse layout, a menos que um slide específico possua sua própria substituição. Os mesmos métodos de inicialização podem ser usados através do [LayoutSlideThemeManager](https://reference.aspose.com/slides/python-net/aspose.slides.theme/layoutslidethememanager/) do layout:
+Uma substituição ao nível de layout aplica‑se a slides que usam esse layout, a menos que um slide específico tenha sua própria substituição. Os mesmos métodos de inicialização podem ser usados através do [LayoutSlideThemeManager](https://reference.aspose.com/slides/python-net/aspose.slides.theme/layoutslidethememanager/) do layout:
 
 ```python
 import aspose.slides as slides
@@ -362,17 +406,17 @@ with slides.Presentation("source-theme.pptx") as source:
         target.save("theme-applied-to-layout.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Use um tema a nível de mestre ou apresentação quando muitos layouts e slides devem compartilhar o mesmo design base, uma substituição de layout quando uma família de layouts precisa de estilo diferente, e uma substituição de slide apenas para exceções reais. Substituições excessivas a nível de slide dificultam previsões sobre mudanças globais de tema posteriores.
+Use um tema ao nível de mestre ou apresentação quando muitos layouts e slides devem compartilhar o mesmo design base, uma substituição ao nível de layout quando uma família de layouts precisa de estilo diferente, e uma substituição ao nível de slide apenas para exceções reais. Substituições excessivas ao nível de slide dificultam previsões de alterações globais de tema posteriores.
 
-## **Atualizar Estilos de Plano de Fundo do Tema**
+## **Atualizar Estilos de Fundo do Tema**
 
-Os preenchimentos de plano de fundo do tema são armazenados em [FormatScheme.background_fill_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/background_fill_styles/). O PowerPoint pode apresentar mais opções de plano de fundo em sua interface do que o número de definições de preenchimento fisicamente armazenadas nesta coleção, pois a UI pode combinar preenchimentos de tema com cores de tema e outras referências de estilo.
+Os preenchimentos de fundo do tema são armazenados em [FormatScheme.background_fill_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/background_fill_styles/). O PowerPoint pode apresentar mais opções de fundo em sua UI do que o número de definições de preenchimento fisicamente armazenadas nesta coleção, pois a UI pode combinar preenchimentos de tema com cores de tema e outras referências de estilo.
 
-![Galeria de estilos de plano de fundo do PowerPoint para um tema de apresentação](presentation-design_8.png)
+![Galeria de estilos de fundo do PowerPoint para um tema de apresentação](presentation-design_8.png)
 
-Antes de usar um estilo de plano de fundo, inspecione a coleção armazenada e o [Background.style_index](https://reference.aspose.com/slides/python-net/aspose.slides/background/style_index/) atual. `style_index` usa `0` para nenhum preenchimento temático; valores positivos são referências a estilos de plano de fundo do tema. Isso difere da indexação direta de uma coleção Python, onde `[0]` significa o primeiro item armazenado. Não presuma que toda apresentação contenha o mesmo número de estilos de preenchimento de plano de fundo.
+Antes de usar um estilo de fundo, inspecione a coleção armazenada e o [Background.style_index](https://reference.aspose.com/slides/python-net/aspose.slides/background/style_index/) atual. `style_index` usa `0` para nenhum preenchimento temático; valores positivos são referências a estilos de fundo temáticos. Isso difere da indexação direta de uma coleção Python, onde `[0]` significa o primeiro item armazenado. Não presuma que toda apresentação contenha o mesmo número de estilos de preenchimento de fundo.
 
-O exemplo a seguir informa a quantidade de preenchimentos de plano de fundo disponíveis, atribui uma referência de plano de fundo temático ao primeiro mestre e salva a apresentação:
+O exemplo a seguir relata a quantidade de preenchimentos de fundo disponíveis, atribui uma referência de fundo temático ao primeiro mestre e salva a apresentação:
 
 ```python
 import aspose.slides as slides
@@ -392,19 +436,19 @@ with slides.Presentation("input.pptx") as presentation:
     presentation.save("theme-background.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-O resultado visível depende da entrada de tema referenciada pelo mestre e de quaisquer substituições de plano de fundo no layout ou no slide. Se um slide usa seu próprio plano de fundo, alterar apenas o plano de fundo do mestre pode não mudar esse slide. Use [Background.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/background/get_effective/) quando precisar conhecer o plano de fundo final após a aplicação da herança.
+O resultado visível depende da entrada de tema referenciada pelo mestre e de quaisquer substituições de fundo ao nível de layout ou slide. Se um slide usar seu próprio fundo, mudar apenas o fundo do mestre pode não alterar esse slide. Use [Background.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/background/get_effective/) quando precisar conhecer o fundo final após a aplicação da herança.
 
-{{% alert color="warning" title="Warning" %}}
-Não trate `style_index` como um índice de coleção baseado em zero. Também evite codificar um número de estilo de um arquivo e presumir que ele tenha a mesma aparência em outro arquivo; definições de estilo de tema são específicas da apresentação.
+{{% alert color="warning" title="Aviso" %}}
+Não trate `style_index` como um índice de coleção baseado em zero. Também evite codificar um número de estilo de um arquivo e presuma que ele tenha a mesma aparência em outro arquivo; as definições de estilo do tema são específicas da apresentação.
 {{% /alert %}}
 
-{{% alert color="info" title="Tip" %}}
-Para formatação direta de plano de fundo e herança de plano de fundo, veja [Presentation Background](/slides/pt/python-net/presentation-background/).
+{{% alert color="info" title="Dica" %}}
+Para formatação direta de fundo e herança de fundo, veja [Presentation Background](/slides/pt/python-net/presentation-background/).
 {{% /alert %}}
 
 ## **Atualizar Efeitos do Tema**
 
-Um esquema de formato de tema contém coleções distintas de [FormatScheme.fill_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/fill_styles/), [FormatScheme.line_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/line_styles/) e [FormatScheme.effect_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/effect_styles/). Temas típicos do Office costumam conter três entradas principais de estilo que correspondem visualmente a formatação sutil, moderada e intensa, mas o código deve inspecionar cada coleção em vez de supor uma contagem fixa.
+Um esquema de formato de tema contém coleções separadas de [FormatScheme.fill_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/fill_styles/), [FormatScheme.line_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/line_styles/) e [FormatScheme.effect_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/effect_styles/). Temas típicos do Office costumam conter três entradas de estilo principais que correspondem visualmente a formatações sutil, moderada e intensa, mas o código deve inspecionar cada coleção ao invés de assumir uma contagem fixa.
 
 ![Efeitos de tema sutis, moderados e intensos aplicados à mesma forma](presentation-design_10.png)
 
@@ -431,15 +475,15 @@ with slides.Presentation("Subtle_Moderate_Intense.pptx") as presentation:
     presentation.save("theme-effects.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Para formas que referenciam esses slots, o primeiro estilo de linha do tema torna‑se vermelho, o terceiro estilo de preenchimento do tema torna‑se verde floresta sólido e o terceiro estilo de efeito ganha uma sombra externa com distância de 10 pontos. O resultado visual exato ainda depende de quais slots de estilo cada forma referencia e se a formatação direta sobrescreve o tema.
+Para formas que referenciam esses slots, o primeiro estilo de linha do tema torna‑se vermelho, o terceiro estilo de preenchimento do tema torna‑se verde floresta sólido, e o terceiro estilo de efeito ganha uma sombra externa com distância de 10 pontos. O resultado visual exato ainda depende de quais slots de estilo cada forma referencia e se a formatação direta sobrescreve o tema.
 
-![Estilos de efeito do tema após mudança de linha, preenchimento e sombra](presentation-design_11.png)
+![Estilos de efeito do tema após alterar linha, preenchimento e configurações de sombra](presentation-design_11.png)
 
 ## **Selecionar Estilos de Preenchimento e Linha do Tema para uma Forma**
 
-Uma forma pode selecionar seu preenchimento e contorno independentemente através de [ShapeStyle.fill_style_index](https://reference.aspose.com/slides/python-net/aspose.slides/shapestyle/fill_style_index/) e [ShapeStyle.line_style_index](https://reference.aspose.com/slides/python-net/aspose.slides/shapestyle/line_style_index/). Para ambas as propriedades, o índice `1` seleciona a primeira entrada na coleção temática correspondente (`fill_styles[0]` ou `line_styles[0]`) e o índice `2` seleciona a segunda entrada.
+Uma forma pode selecionar seu preenchimento e contorno independentemente através de [ShapeStyle.fill_style_index](https://reference.aspose.com/slides/python-net/aspose.slides/shapestyle/fill_style_index/) e [ShapeStyle.line_style_index](https://reference.aspose.com/slides/python-net/aspose.slides/shapestyle/line_style_index/). Para ambas as propriedades, o índice `1` seleciona a primeira entrada na coleção de tema correspondente (`fill_styles[0]` ou `line_styles[0]`), e o índice `2` seleciona a segunda entrada.
 
-O exemplo a seguir define dois preenchimentos (ouro e azul celeste) e dois contornos (azul escuro a 6 pt e vermelho escuro a 12 pt) no tema padrão de uma nova apresentação. Ele salva o slide em três etapas para que você possa comparar os resultados no PowerPoint.
+O exemplo a seguir define dois preenchimentos (ouro e azul celeste) e dois contornos (azul escuro a 6 pt e vermelho escuro a 12 pt) no tema padrão de uma nova apresentação. Ele salva o slide em três estágios para que você possa comparar os resultados no PowerPoint.
 
 ```python
 import aspose.slides as slides
@@ -479,23 +523,23 @@ with slides.Presentation() as presentation:
     presentation.save("03-theme-changed.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-| Estilos iniciais | Alterar o contorno da direita | Editar o primeiro preenchimento do tema |
+| Estilos iniciais | Alterar o contorno direito | Editar o primeiro preenchimento do tema |
 |:---:|:---:|:---:|
-| ![Retângulos dourado e azul-céu com contornos finos azul escuro correspondentes](theme-style-initial.png) | ![O retângulo azul-céu agora tem um contorno vermelho escuro espesso](theme-style-line-changed.png) | ![O retângulo esquerdo agora está verde e ambos os contornos permanecem inalterados](theme-style-fill-changed.png) |
+| ![Retângulos dourado e azul celeste com contornos finos escuros correspondentes](theme-style-initial.png) | ![O retângulo azul celeste agora tem um contorno vermelho escuro espesso](theme-style-line-changed.png) | ![O retângulo esquerdo agora está verde e ambos os contornos permanecem inalterados](theme-style-fill-changed.png) |
 
 Selecionar um estilo de linha diferente altera apenas o contorno do retângulo da direita. Editar o primeiro preenchimento do tema atualiza todas as formas que o utilizam. Aqui, apenas o retângulo esquerdo fica verde.
 
-Em uma forma existente, uma cor de preenchimento local, cor de linha ou espessura de linha pode sobrescrever essa parte do estilo do tema. Se mudar um índice de estilo não produzir efeito visível, verifique a [formatação direta](/slides/pt/python-net/shape-formatting/) da forma.
+Em uma forma existente, uma cor de preenchimento local, cor de linha ou espessura de linha pode sobrescrever essa parte do estilo de tema. Se mudar um índice de estilo não produzir efeito visível, verifique a [formatação direta](/slides/pt/python-net/shape-formatting/) da forma.
 
 ## **Determinar se um Preenchimento Sólido Efetivo Usa uma Cor de Tema**
 
-Um preenchimento pode ser armazenado diretamente em um objeto ou herdado de um parágrafo, layout, mestre, estilo de tema ou outro nível de formatação. Chame [FillFormat.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/fillformat/get_effective/) para resolver essa hierarquia em um [IFillFormatEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/) imutável. Primeiro verifique [IFillFormatEffectiveData.fill_type](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/fill_type/). Só quando for `FillType.SOLID` você deve ler as propriedades de preenchimento sólido.
+Um preenchimento pode ser armazenado diretamente em um objeto ou herdado de um parágrafo, layout, mestre, estilo de tema ou outro nível de formatação. Chame [FillFormat.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/fillformat/get_effective/) para resolver essa hierarquia em um [IFillFormatEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/) imutável. Primeiro verifique [IFillFormatEffectiveData.fill_type](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/fill_type/). Apenas quando for `FillType.SOLID` você deve ler as propriedades de preenchimento sólido.
 
-Para um preenchimento sólido, [IFillFormatEffectiveData.solid_fill_color](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/solid_fill_color/) retorna o valor RGB final renderizado após herança, busca no tema e aplicação de transformações de cor. [IFillFormatEffectiveData.solid_fill_scheme_color](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/solid_fill_scheme_color/) retorna o slot lógico correspondente de [SchemeColor](https://reference.aspose.com/slides/python-net/aspose.slides/schemecolor/), como `TEXT1` ou `ACCENT6`. Um valor `SchemeColor.NOT_DEFINED` significa que o preenchimento sólido efetivo não se baseia em uma cor de esquema. Em um fluxo onde preenchimentos são ou cores de tema ou cores RGB diretas, esse valor identifica um preenchimento RGB direto.
+Para um preenchimento sólido, [IFillFormatEffectiveData.solid_fill_color](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/solid_fill_color/) retorna o valor RGB final renderizado após herança, busca no tema e aplicação de transformações de cor. [IFillFormatEffectiveData.solid_fill_scheme_color](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/solid_fill_scheme_color/) devolve o slot lógico correspondente da [SchemeColor](https://reference.aspose.com/slides/python-net/aspose.slides/schemecolor/), como `TEXT1` ou `ACCENT6`. Um valor `SchemeColor.NOT_DEFINED` significa que o preenchimento sólido efetivo não se baseia em uma cor de esquema. Em um fluxo de trabalho onde preenchimentos são ou cores de tema ou cores RGB diretas, esse valor identifica um preenchimento RGB direto.
 
-Não use apenas o valor local de [ColorFormat.scheme_color](https://reference.aspose.com/slides/python-net/aspose.slides/colorformat/scheme_color/) para classificar um preenchimento. Por exemplo, uma porção de texto pode não ter cor de esquema definida localmente, portanto seu valor local é `NOT_DEFINED`, enquanto seu preenchimento efetivo herda uma cor de tema e resolve para `TEXT1` ou `ACCENT6`. Por outro lado, `solid_fill_scheme_color` indica qual slot lógico do tema produziu a cor efetiva, mas não indica se esse slot veio do objeto, parágrafo, layout, mestre ou outro nível da hierarquia.
+Não use apenas o valor local de [ColorFormat.scheme_color](https://reference.aspose.com/slides/python-net/aspose.slides/colorformat/scheme_color/) para classificar um preenchimento. Por exemplo, uma porção de texto pode não ter cor de esquema definida localmente, então seu valor local é `NOT_DEFINED`, enquanto seu preenchimento efetivo herda uma cor de tema e resolve para `TEXT1` ou `ACCENT6`. Por outro lado, `solid_fill_scheme_color` indica qual slot lógico de tema produziu a cor efetiva, mas não informa se esse slot veio do objeto, parágrafo, layout, mestre ou outro nível da hierarquia de formatação.
 
-O exemplo a seguir carrega uma apresentação, auditoria tanto os preenchimentos de formas quanto os de porções de texto, imprime cada valor RGB final e a cor de esquema associada, e destaca preenchimentos sólidos que não acompanharão alterações de cor do tema:
+O exemplo a seguir carrega uma apresentação, audita os preenchimentos de formas e de porções de texto, imprime cada valor RGB final e a cor de esquema associada, e sinaliza preenchimentos sólidos que não acompanharão alterações de cor do tema:
 
 ```python
 import aspose.slides as slides
@@ -536,13 +580,13 @@ with slides.Presentation("input.pptx") as presentation:
 
 O ramo `NOT_DEFINED` fornece uma lista de auditoria de preenchimentos sólidos que não responderão a mudanças nos slots de cor do tema. Revise esses objetos quando uma apresentação precisar seguir uma nova paleta de marca. O valor RGB reportado ainda mostra a aparência atual, enquanto o valor de esquema explica se essa aparência está conectada ao tema.
 
-Objetos de formato‑efetivo são instantâneos. Após mudar o tema da apresentação, uma substituição de tema ou qualquer formatação herdada, chame `get_effective` novamente e leia um novo objeto `IFillFormatEffectiveData` antes de comparar ou relatar cores.
+Objetos de formato efetivo são instantâneos. Depois de mudar o tema da apresentação, uma substituição de tema ou qualquer formatação herdada, chame `get_effective` novamente e leia um novo objeto `IFillFormatEffectiveData` antes de comparar ou relatar cores.
 
-## **Ler Valores de Tema Efetivos**
+## **Ler Valores Efetivos do Tema**
 
-Objetos de tema brutos informam o que está definido em um nível específico. Valores efetivos informam o que um slide ou forma realmente usa após a herança e substituições locais serem resolvidas. Para um slide, chame [BaseOverrideThemeManager.create_theme_effective](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/create_theme_effective/). Para um plano de fundo, use [Background.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/background/get_effective/), e para um preenchimento, use [FillFormat.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/fillformat/get_effective/).
+Objetos de tema bruto informam o que está definido em um determinado nível. Valores efetivos informam o que um slide ou forma realmente usa após a herança e as substituições locais serem resolvidas. Para um slide, chame [BaseOverrideThemeManager.create_theme_effective](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/create_theme_effective/). Para um fundo, use [Background.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/background/get_effective/), e para um preenchimento, use [FillFormat.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/fillformat/get_effective/).
 
-O exemplo a seguir lê o tema efetivo, o plano de fundo e o primeiro preenchimento de forma de um slide:
+O exemplo a seguir lê o tema efetivo, o fundo e o primeiro preenchimento de forma de um slide:
 
 ```python
 import aspose.slides as slides
@@ -564,7 +608,7 @@ with slides.Presentation("input.pptx") as presentation:
             print(f"First shape effective fill color: {effective_fill.solid_fill_color}")
 ```
 
-Use dados efetivos para diagnóstico de renderização, validação e comparações. Se você inspecionar apenas [Presentation.master_theme](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/master_theme/), pode perder um mestre, layout, slide ou substituição de forma que altere a aparência final.
+Use dados efetivos para diagnósticos de renderização, validação e comparações. Se você inspecionar apenas [Presentation.master_theme](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/master_theme/), pode perder um mestre, layout, slide ou substituição de forma que altere a aparência final.
 
 ## **FAQ**
 
@@ -574,11 +618,11 @@ Não. [MasterSlide.apply_external_theme_to_depending_slides](https://reference.a
 
 **Posso aplicar um tema a um único slide sem mudar o mestre?**
 
-Sim. Use o [SlideThemeManager](https://reference.aspose.com/slides/python-net/aspose.slides.theme/slidethememanager/) do slide e inicialize sua substituição de tema. A alteração permanece local a esse slide; os demais slides continuam a herdar seus temas atuais.
+Sim. Use o [SlideThemeManager](https://reference.aspose.com/slides/python-net/aspose.slides.theme/slidethememanager/) do slide e inicialize seu tema de substituição. A alteração permanece local a esse slide; os demais slides continuam a herdar seus temas atuais.
 
-**Qual é a maneira mais segura de transferir um tema de uma apresentação para outra?**
+**Qual a maneira mais segura de transferir um tema de uma apresentação para outra?**
 
-Ao mover um slide e preservar sua aparência de origem, clone o mestre de origem no destino e clone o slide com esse mestre usando [MasterSlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/masterslidecollection/add_clone/) e [SlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/slidecollection/add_clone/). Isso mantém o mestre, os layouts e o tema juntos.
+Ao mover um slide preservando sua aparência de origem, clone o mestre de origem no destino e clone o slide com esse mestre usando [MasterSlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/masterslidecollection/add_clone/) e [SlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/slidecollection/add_clone/). Isso mantém o mestre, os layouts e o tema juntos.
 
 **Como posso ver os valores efetivos após herança e substituições?**
 

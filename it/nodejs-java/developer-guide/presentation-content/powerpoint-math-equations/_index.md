@@ -1,6 +1,6 @@
 ---
-title: Aggiungi equazioni matematiche alle presentazioni PowerPoint in JavaScript
-linktitle: Equazioni matematiche PowerPoint
+title: Aggiungi Equazioni Matematiche a Presentazioni PowerPoint in JavaScript
+linktitle: Equazioni Matematiche PowerPoint
 type: docs
 weight: 80
 url: /it/nodejs-java/powerpoint-math-equations/
@@ -18,35 +18,35 @@ keywords:
 - Node.js
 - JavaScript
 - Aspose.Slides
-description: "Inserisci e modifica equazioni matematiche in PowerPoint PPT e PPTX con Aspose.Slides per Node.js via Java, supportando OMML, controlli di formattazione e chiari esempi di codice JavaScript."
+description: "Inserisci e modifica equazioni matematiche in PowerPoint PPT e PPTX con Aspose.Slides per Node.js tramite Java, supportando OMML, controlli di formattazione e chiari esempi di codice JavaScript."
 ---
 ## **Panoramica**
 
-PowerPoint memorizza le equazioni come Office Math Markup Language (OMML). Con Aspose.Slides per Node.js via Java, è possibile creare programmaticamente lo stesso tipo di contenuto matematico: frazioni, radicali, funzioni, limiti, operatori N-ari, matrici, array e blocchi matematici formattati.
+PowerPoint salva le equazioni come Office Math Markup Language (OMML). Con Aspose.Slides per Node.js tramite Java, è possibile creare lo stesso tipo di contenuto matematico in modo programmatico: frazioni, radicali, funzioni, limiti, operatori N‑ari, matrici, array e blocchi matematici formattati.
 
-In PowerPoint, gli utenti normalmente aggiungono le equazioni da **Insert > Equation**:
+In PowerPoint, gli utenti aggiungono normalmente le equazioni da **Inserisci > Equazione**:
 
-![Scheda Inserisci di PowerPoint con il comando Equazione selezionato](powerpoint-math-equations_1.png)
+![PowerPoint Insert tab with the Equation command selected](powerpoint-math-equations_1.png)
 
-Il risultato è testo matematico modificabile nella diapositiva:
+Il risultato è del testo matematico modificabile nella diapositiva:
 
-![Una diapositiva PowerPoint contenente un’equazione matematica modificabile](powerpoint-math-equations_2.png)
+![A PowerPoint slide containing an editable math equation](powerpoint-math-equations_2.png)
 
-Aspose.Slides costruisce quel testo matematico attraverso tre oggetti principali:
+Aspose.Slides costruisce quel testo matematico tramite tre oggetti principali:
 
 - Una forma matematica, creata con [addMathShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addMathShape), è la forma che contiene l’equazione.
 - [MathPortion](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathportion/) memorizza il contenuto matematico all’interno del riquadro di testo della forma.
 - [MathParagraph](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathparagraph/) contiene uno o più oggetti [MathBlock](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathblock/).
 
-La maggior parte degli esempi di seguito utilizza [MathematicalText](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathematicaltext/) e i metodi fluenti di [MathElementBase](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/) per mantenere il codice breve e leggibile.
+La maggior parte degli esempi sotto utilizza [MathematicalText](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathematicaltext/) e i metodi fluent di [MathElementBase](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/) per mantenere il codice breve e leggibile.
 
 Per scenari di esportazione MathML, vedere [Export Math Equations from Presentations in Node.js via Java](/slides/it/nodejs-java/exporting-math-equations/).
 
-## **Crea un'equazione**
+## **Crea un&rsquo;Equazione**
 
 Questo esempio utilizza [addMathShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addMathShape) per creare una forma matematica e aggiunge il teorema di Pitagora:
 
-![L'equazione c al quadrato uguale a a al quadrato più b al quadrato](powerpoint-math-equations_3.png)
+![The equation c squared equals a squared plus b squared](powerpoint-math-equations_3.png)
 
 ```javascript
 var aspose = aspose || {};
@@ -76,12 +76,14 @@ try {
 ```
 
 {{% alert color="info" title="Note" %}}
-[addMathShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addMathShape) crea una forma che contiene già un paragrafo matematico. Accedi alla prima [MathPortion](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathportion/), chiama [getMathParagraph](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathportion/#getMathParagraph) e aggiungi blocchi o elementi matematici ad esso.
+
+[addMathShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addMathShape) crea una forma che già contiene un paragrafo matematico. Accedi al primo [MathPortion](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathportion/), chiama [getMathParagraph](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathportion/#getMathParagraph) e aggiungi blocchi o elementi matematici.
+
 {{% /alert %}}
 
-### **Combina blocchi matematici**
+### **Combina Blocchi Matematici**
 
-Quando le parti di un’equazione sono costruite indipendentemente come oggetti [MathBlock](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathblock/), utilizza [joinBlock](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathblock/#joinBlock) per combinarle. L’esempio costruisce `c² =` nel blocco sinistro e `a² + b²` nel blocco destro. [setSuperscript](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#setSuperscript) crea apici matematici modificabili per tutti e tre i termini.
+Quando le parti di un’equazione sono costruite indipendentemente come oggetti [MathBlock](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathblock/), usa [joinBlock](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathblock/#joinBlock) per combinarle. L’esempio costruisce `c² =` nel blocco sinistro e `a² + b²` nel blocco destro. [setSuperscript](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#setSuperscript) crea esponenti matematici modificabili per tutte e tre le potenze.
 
 ```javascript
 const slides = require("aspose.slides.via.java");
@@ -112,15 +114,15 @@ try {
 }
 ```
 
-[joinBlock](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathblock/#joinBlock) restituisce lo stesso `leftBlock`, ora contenente entrambe le parti in ordine, e lascia `rightBlock` vuoto. Aggiungi il blocco combinato a [MathParagraph](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathparagraph/) una sola volta. Dopo aver riaperto `equation.pptx`, il paragrafo contiene un blocco che rappresenta `c² = a² + b²`, con tutti e tre gli apici preservati come apici matematici.
+[joinBlock](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathblock/#joinBlock) restituisce lo stesso `leftBlock`, ora contenente entrambe le parti in ordine, e lascia `rightBlock` vuoto. Aggiungi il blocco combinato al [MathParagraph](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathparagraph/) una sola volta. Dopo aver riaperto `equation.pptx`, il paragrafo contiene un unico blocco che rappresenta `c² = a² + b²`, con tutti e tre gli esponenti conservati come superscript matematici.
 
 Chiamare [add](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathblock/#add) come `leftBlock.add(rightBlock)` tenta invece di annidare un blocco direttamente dentro l’altro e genera `InvalidOperationException`.
 
-## **Aggiungi frazioni**
+## **Aggiungi Frazioni**
 
 Usa [divide](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#divide) per creare una frazione. Puoi scegliere uno stile di frazione con [MathFractionTypes](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathfractiontypes/).
 
-![Una frazione matematico inclinata che mostra 1 diviso x](powerpoint-math-equations_4.png)
+![A skewed math fraction showing one divided by x](powerpoint-math-equations_4.png)
 
 ```javascript
 var aspose = aspose || {};
@@ -154,11 +156,11 @@ aspose.slides = require("aspose.slides.via.java");
 let stackedFraction = new aspose.slides.MathematicalText("x + 1").divide("y - 1", aspose.slides.MathFractionTypes.Bar);
 ```
 
-## **Aggiungi radicali**
+## **Aggiungi Radicali**
 
-Usa [radical](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#radical) per creare una radice quadrata, cubica o altra radice. L’elemento corrente diventa la base, e l’argomento diventa il grado.
+Usa [radical](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#radical) per creare una radice quadrata, una radice cubica o altra radice. L’elemento corrente diventa la base, e l’argomento diventa il grado.
 
-![Un’espressione radicale n‑esima con x sotto il segno radicale](powerpoint-math-equations_5.png)
+![An n-th root radical expression with x under the radical sign](powerpoint-math-equations_5.png)
 
 ```javascript
 var aspose = aspose || {};
@@ -183,11 +185,11 @@ try {
 }
 ```
 
-### **Mostra o nascondi il grado di una radice quadrata**
+### **Mostra o Nascondi il Grado di una Radice Quadrata**
 
-Una radice quadrata può visualizzare esplicitamente il 2 o usare la notazione convenzionale √x. Il metodo [setHideDegree](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathradical/#setHideDegree) di [MathRadical](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathradical/) controlla quale forma appare. Entrambe le forme mantengono il grado 2 e il radicando x nell’equazione modificabile.
+Una radice quadrata può mostrare un 2 esplicito o usare la notazione convenzionale √x. Il metodo [setHideDegree](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathradical/#setHideDegree) di [MathRadical](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathradical/) controlla quale forma appare. Entrambe le forme conservano il grado 2 e il radicando x nell’equazione modificabile.
 
-![La stessa radice quadrata con il grado visibile a sinistra e nascosto a destra](square-root-degree.png)
+![The same square root with the degree visible on the left and hidden on the right](square-root-degree.png)
 
 L’esempio salva la stessa radice quadrata due volte. In `visible-degree.pptx`, il 2 è visibile. In `hidden-degree.pptx`, è nascosto.
 
@@ -215,11 +217,11 @@ try {
 }
 ```
 
-## **Aggiungi funzioni e limiti**
+## **Aggiungi Funzioni e Limiti**
 
 Usa [asArgumentOfFunction](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#asArgumentOfFunction) o [function](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#function) per funzioni come `sin(x)`, `log(x)` o nomi di funzioni personalizzate. Per i limiti, inserisci `lim` in un [MathLimit](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathlimit/) o usa [setLowerLimit](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#setLowerLimit).
 
-![Il limite di x quando x tende all’infinito](powerpoint-math-equations_8.png)
+![The limit of x as x approaches infinity](powerpoint-math-equations_8.png)
 
 ```javascript
 var aspose = aspose || {};
@@ -245,7 +247,7 @@ try {
 }
 ```
 
-Per un nome di funzione personalizzato, rendi il nome corrente l’elemento attuale e chiama [function](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#function) con il suo argomento:
+Per un nome di funzione personalizzato, rendi il nome della funzione l’elemento corrente e chiama [function](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#function) con il suo argomento:
 
 ```javascript
 var aspose = aspose || {};
@@ -254,11 +256,11 @@ aspose.slides = require("aspose.slides.via.java");
 let customFunction = new aspose.slides.MathematicalText("f").function("x + 1");
 ```
 
-## **Aggiungi operatori N‑ari e integrali**
+## **Aggiungi Operator​i N‑ari e Integrali**
 
-Usa [nary](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#nary) per somme, unioni, intersezioni e altri grandi operatori. Usa [integral](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#integral) per gli integrali. Entrambi i metodi consentono di impostare limiti inferiori e superiori.
+Usa [nary](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#nary) per somme, unioni, intersezioni e altri grandi operatori. Usa [integral](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#integral) per gli integrali. Entrambi i metodi consentono di impostare i limiti inferiori e superiori.
 
-![Una sommatoria con limiti inferiore e superiore](powerpoint-math-equations_7.png)
+![A summation with lower and upper limits](powerpoint-math-equations_7.png)
 
 ```javascript
 var aspose = aspose || {};
@@ -286,7 +288,7 @@ try {
 }
 ```
 
-Gli operatori N‑ari sono per operatori grandi con limiti opzionali. Gli operatori semplici come `+`, `-` e `=` vengono solitamente aggiunti come [MathematicalText](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathematicaltext/) e uniti all’espressione.
+Gli operatori N‑ari sono per grandi operatori con limiti opzionali. Operatori semplici come `+`, `-` e `=` sono solitamente aggiunti come [MathematicalText](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathematicaltext/) e uniti all’espressione.
 
 Per un integrale, usa [integral](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#integral):
 
@@ -298,11 +300,11 @@ let integralBase = new aspose.slides.MathematicalText("x").join(new aspose.slide
 let integral = integralBase.integral(aspose.slides.MathIntegralTypes.Simple, "0", "1");
 ```
 
-## **Crea un operatore composto**
+## **Crea un Operatore Composto**
 
-Per usare `==` come un singolo operatore tra due operandi, chiama [toBox](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#toBox) su [MathematicalText](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathematicaltext/) contenente entrambi i segni di uguale. Sul risultato [MathBox](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathbox/), chiama [setOperatorEmulator](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathbox/#setOperatorEmulator) con `true` così il gruppo agisce come operatore matematico. Il valore predefinito è `false`.
+Per usare `==` come singolo operatore tra due operandi, chiama [toBox](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#toBox) sul [MathematicalText](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathematicaltext/) che contiene entrambi i segni di uguale. Sul risultato [MathBox](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathbox/), chiama [setOperatorEmulator](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathbox/#setOperatorEmulator) con `true` in modo che il gruppo agisca come operatore matematico. Il valore predefinito è `false`.
 
-[setNoBreak](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathbox/#setNoBreak) controlla le interruzioni di riga dentro la casella. L’esempio imposta esplicitamente questa opzione al valore predefinito `true` per mantenere insieme i due segni di uguale. Il resto dell’equazione può comunque andare a capo.
+[setNoBreak](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathbox/#setNoBreak) controlla le interruzioni di riga all’interno della casella. L’esempio imposta esplicitamente questa opzione al valore predefinito `true` per tenere insieme i due segni di uguale. Il resto dell’equazione può ancora andare a capo.
 
 ```javascript
 var aspose = aspose || {};
@@ -328,11 +330,11 @@ try {
 }
 ```
 
-## **Aggiungi matrici**
+## **Aggiungi Matrici**
 
-Usa [MathMatrix](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathmatrix/) per righe e colonne. Per impostazione predefinita le matrici non includono parentesi, quindi racchiudi la matrice quando ti servono parentesi tonde, quadre o graffe.
+Usa [MathMatrix](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathmatrix/) per righe e colonne. Le matrici di default non includono parentesi, quindi racchiudi la matrice quando ti servono parentesi tonde, quadre o graffe.
 
-![Una matrice matematica a due righe con una cella vuota](powerpoint-math-equations_10.png)
+![A two-row math matrix with one empty cell](powerpoint-math-equations_10.png)
 
 ```javascript
 var aspose = aspose || {};
@@ -361,9 +363,9 @@ try {
 }
 ```
 
-### **Mostra o nascondi i segnaposto nelle celle vuote della matrice**
+### **Mostra o Nascondi Segnaposti nelle Celle Vuote della Matrice**
 
-Per impostazione predefinita, [MathMatrix.getHidePlaceholders](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathmatrix/#getHidePlaceholders) restituisce `false`. PowerPoint mostra una casella puntinata in ogni cella vuota durante la modifica della diapositiva. Chiama [setHidePlaceholders](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathmatrix/#setHidePlaceholders) con `true` per nascondere quelle caselle.
+Per impostazione predefinita, [MathMatrix.getHidePlaceholders](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathmatrix/#getHidePlaceholders) restituisce `false`. PowerPoint mostra una scatola puntinata in ogni cella vuota durante la modifica della diapositiva. Chiama [setHidePlaceholders](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathmatrix/#setHidePlaceholders) con `true` per nascondere quelle scatole.
 
 L’esempio seguente posiziona due matrici 2×2 una accanto all’altra. Ognuna ha `a` e `b` sulla diagonale. Le altre due celle sono lasciate `null`.
 
@@ -391,21 +393,21 @@ try {
 }
 ```
 
-Apri `matrix-placeholders.pptx` in visualizzazione Normale di PowerPoint. Fai clic all’interno di una delle equazioni per modificarla, poi fai clic in un’area vuota della diapositiva per confrontare le due matrici.
+Apri `matrix-placeholders.pptx` in visualizzazione Normale di PowerPoint. Fai clic all’interno di una delle equazioni per modificarla, poi fai clic in un’area vuota della diapositiva per confrontare entrambe le matrici.
 
 | `setHidePlaceholders(false)` | `setHidePlaceholders(true)` |
 |:---:|:---:|
-| ![PowerPoint mostra caselle puntinate nelle due celle vuote.](matrix-placeholders-visible.png) | ![PowerPoint mostra solo le voci diagonali, a e b.](matrix-placeholders-hidden.png) |
+| ![PowerPoint shows dotted boxes in the two empty cells.](matrix-placeholders-visible.png) | ![PowerPoint shows only the diagonal entries, a and b.](matrix-placeholders-hidden.png) |
 
-Nascondere i segnaposto mantiene intatte tutte le righe e colonne. Entrambe le matrici rimangono 2×2, e le celle vuote rimangono `null` senza assumere valore zero. Le caselle puntinate sono guide di modifica in PowerPoint.
+Nascondere i segnaposti mantiene intatti tutti i raggruppamenti di righe e colonne. Entrambe le matrici rimangono 2×2 e le celle vuote rimangono `null` senza assumere valore zero. Le scatole puntinate sono guide di modifica in PowerPoint.
 
-### **Modifica una matrice esistente**
+### **Modifica una Matrice Esistente**
 
-Supponi che una lezione di algebra lineare inizi con la matrice dei coefficienti in `matrix.pptx`, salvata dall’esempio precedente. Per l’esercizio successivo, mantieni la prima equazione, sostituisci la seconda con due nuove equazioni e rivisita l’insieme di variabili. Apri la matrice esistente tramite [MathMatrix](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathmatrix/) per conservare i coefficienti ancora validi.
+Supponi che una lezione di algebra lineare inizi con la matrice dei coefficienti in `matrix.pptx`, salvata dall’esempio precedente. Per il prossimo esercizio, conserva la prima equazione, sostituisci la seconda con due nuove equazioni e rivedi il set di variabili. Apri la matrice esistente tramite [MathMatrix](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathmatrix/) per mantenere i coefficienti ancora validi.
 
-![Matrice di coefficienti a due righe originale con voci 1, x e una cella vuota nella prima riga e x, 2, y nella seconda](matrix-before-edit.png)
+![Original two-row coefficient matrix with entries 1, x, and an empty cell in the first row and x, 2, and y in the second](matrix-before-edit.png)
 
-Gli indici di riga e colonna partono da zero e si riferiscono alla matrice così com’è a ciascuna chiamata. Inserire una riga prima dell’indice 1 sposta la riga originale seconda all’indice 2. Inserire dopo l’indice 2 aggiunge poi una riga. Eliminare la riga 2 rimuove l’equazione originale seconda e sposta la riga aggiunta su una posizione più alta. Le colonne si spostano allo stesso modo.
+Gli indici di riga e colonna partono da zero e si riferiscono alla matrice così com’è ad ogni chiamata. Inserire una riga prima dell’indice 1 sposta la seconda riga originale all’indice 2. Inserire dopo l’indice 2 aggiunge poi una riga. Eliminare la riga 2 rimuove l’equazione originale nella seconda riga e sposta la riga aggiunta una posizione in su. Le colonne si spostano allo stesso modo.
 
 ```javascript
 const slides = require("aspose.slides.via.java");
@@ -424,7 +426,7 @@ try {
     matrix.insertColumnAfter(3);
     matrix.deleteColumn(3);
 
-    // Le nuove celle sono inizialmente null. Imposta prima i coefficienti non zero.
+    // Le nuove celle sono inizialmente null. Imposta prima i coefficienti diversi da zero.
     matrix.set_Item(1, 0, new slides.MathematicalText("12"));
     matrix.set_Item(1, 1, new slides.MathematicalText("1"));
     matrix.set_Item(2, 2, new slides.MathematicalText("10"));
@@ -446,13 +448,13 @@ try {
 }
 ```
 
-[setColumnAlignment](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathmatrix/#setColumnAlignment) allinea la prima colonna a sinistra. [setColumnsAlignment](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathmatrix/#setColumnsAlignment) allinea tre colonne consecutive a destra, a partire dall’indice 1. In `updated-matrix.pptx`, la matrice ha tre equazioni e quattro variabili. I coefficienti originali della prima riga `1` e `x` ora appaiono nella prima e terza colonna.
+[setColumnAlignment](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathmatrix/#setColumnAlignment) allinea la prima colonna a sinistra. [setColumnsAlignment](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathmatrix/#setColumnsAlignment) allinea tre colonne consecutive a destra, a partire dall’indice 1. In `updated-matrix.pptx`, la matrice ha tre equazioni e quattro variabili. I coefficienti originali della prima riga `1` e `x` ora appaiono nella prima e nella terza colonna.
 
-![Matrice a tre righe aggiornata che mostra le righe 1, 0, x, 0; 12, 1, 0, 0; e 0, 0, 10, 1](matrix-after-edit.png)
+![Updated three-row matrix showing the rows 1, 0, x, 0; 12, 1, 0, 0; and 0, 0, 10, 1](matrix-after-edit.png)
 
-### **Imposta spaziatura di righe e colonne della matrice**
+### **Imposta Spaziatura di Righe e Colonne della Matrice**
 
-L’esempio crea una matrice 2 × 2 di frazioni con larghezza minima di colonna di 48 punti, uno spazio di colonna di 12 punti e uno spazio di riga di 1,5 linee.
+L’esempio crea una matrice 2 × 2 di frazioni con larghezza minima di colonna di 48 punti, intervallo di colonna di 12 punti e intervallo di riga di 1,5 linee.
 
 ```javascript
 const slides = require("aspose.slides.via.java");
@@ -487,15 +489,15 @@ try {
 
 [setMinColumnWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathmatrix/#setMinColumnWidth) imposta la larghezza minima di ciascuna colonna in twip (20 twip = 1 punto). [setColumnGap](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathmatrix/#setColumnGap) aggiunge spazio tra colonne adiacenti. Entrambi contribuiscono alla distanza dall’inizio di una colonna all’inizio della successiva.
 
-[setColumnGapRule](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathmatrix/#setColumnGapRule) e [setRowGapRule](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathmatrix/#setRowGapRule) selezionano il valore di [MathSpacingRules](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathspacingrules/) per ciascuna direzione. Con `Exactly`, entrambi i valori di spazio sono misurati in twip. Con `Multiple`, ogni unità passata a `setColumnGap` rappresenta 0,5 em, e ogni unità passata a [setRowGap](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathmatrix/#setRowGap) rappresenta mezza linea. Le altre regole di spaziatura delle colonne ignorano il valore passato a `setColumnGap`.
+[setColumnGapRule](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathmatrix/#setColumnGapRule) e [setRowGapRule](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathmatrix/#setRowGapRule) selezionano il valore di [MathSpacingRules](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathspacingrules/) per ciascuna direzione. Con `Exactly`, entrambi i valori di intervallo sono misurati in twip. Con `Multiple`, ogni unità passata a `setColumnGap` rappresenta 0,5 em, e ogni unità passata a [setRowGap](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathmatrix/#setRowGap) rappresenta mezza linea. Le altre regole di spaziatura delle colonne ignorano il valore passato a `setColumnGap`.
 
 Queste impostazioni si applicano all’interno della matrice. La spaziatura dei paragrafi controlla il layout del testo circostante. Per le righe all’interno di un array di equazioni, vedere [Configure Row Spacing](#configure-row-spacing).
 
-## **Aggiungi array di equazioni**
+## **Aggiungi Array di Equazioni**
 
-Usa [toMathArray](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#toMathArray) quando ti servono equazioni allineate o uno stack verticale di espressioni.
+Usa [toMathArray](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#toMathArray) quando hai bisogno di equazioni allineate o di uno stack verticale di espressioni.
 
-![Un array matematico verticale con x sopra y](powerpoint-math-equations_11.png)
+![A vertical math array with x above y](powerpoint-math-equations_11.png)
 
 ```javascript
 var aspose = aspose || {};
@@ -521,11 +523,11 @@ try {
 }
 ```
 
-### **Allinea un array con gli elementi circostanti**
+### **Allinea un Array con gli Elementi Circostanti**
 
 [setBaseJustification](https://reference.aspose.com/slides/nodejs-java/aspose.slides/matharray/#setBaseJustification) controlla l’allineamento verticale di un array rispetto agli elementi matematici accanto. L’esempio sotto confronta l’allineamento con la prima riga, il centro dell’array e l’ultima riga.
 
-L’esempio seguente crea tre array identici, ciascuno con tre righe e gli elementi adiacenti `A=` e `=B`. Tutto il testo matematico usa Cambria Math a 24 punti. Solo l’allineamento dell’array cambia.
+L’esempio successivo crea tre array identici, ciascuno con tre righe e gli elementi vicini `A=` e `=B`. Tutto il testo matematico usa Cambria Math a 24 punti. Solo l’allineamento dell’array varia.
 
 ```javascript
 const slides = require("aspose.slides.via.java");
@@ -580,15 +582,15 @@ try {
 
 Il confronto seguente mostra la presentazione salvata in PowerPoint. Nota la posizione di `A=` e `=B` accanto a ciascun array.
 
-![Array di equazioni in PowerPoint con allineamento Superiore, Centrale e Inferiore e elementi adiacenti identici](equation-array-alignment.png)
+![Equation arrays in PowerPoint with Top, Center, and Bottom alignment and identical neighboring elements](equation-array-alignment.png)
 
-### **Configura spaziatura delle righe**
+### **Configura Spaziatura delle Righe**
 
-[setRowSpacingRule](https://reference.aspose.com/slides/nodejs-java/aspose.slides/matharray/#setRowSpacingRule) seleziona la regola di spaziatura per le righe all’interno dell’array. [setRowSpacing](https://reference.aspose.com/slides/nodejs-java/aspose.slides/matharray/#setRowSpacing) fornisce un valore numerico per una regola di spaziatura esplicita ed è ignorato dalle regole predefinite.
+[setRowSpacingRule](https://reference.aspose.com/slides/nodejs-java/aspose.slides/matharray/#setRowSpacingRule) seleziona la regola di spaziatura per le righe all’interno dell’array. [setRowSpacing](https://reference.aspose.com/slides/nodejs-java/aspose.slides/matharray/#setRowSpacing) fornisce un valore numerico per una regola esplicita e viene ignorato dalle regole predefinite.
 
-Per spaziatura esatta, il valore è misurato in punti. Per spaziatura proporzionale, è misurato in mezze linee: il valore `3` nell’esempio specifica 1,5 linee. Imposta entrambe le proprietà quando specifichi un valore esplicito; modificare solo il valore numerico non seleziona una regola di spaziatura.
+Per spaziatura esatta, il valore è misurato in punti. Per spaziatura proporzionale, è misurato in metà‑linee: il valore `3` nell’esempio specifica 1,5 linee. Imposta entrambe le proprietà quando spezzi un valore esplicito; modificare solo il valore numerico non seleziona una regola di spaziatura.
 
-L’esempio sotto salva cinque presentazioni con le stesse equazioni, allineamento e impostazioni di carattere. Le prime tre usano preset; le ultime due mostrano valori espliciti.
+L’esempio sotto salva cinque presentazioni con le stesse equazioni, allineamento e impostazioni di carattere. Le prime tre usano le impostazioni predefinite; le ultime due mostrano valori espliciti.
 
 ```javascript
 const slides = require("aspose.slides.via.java");
@@ -637,11 +639,70 @@ for (let i = 0; i < rules.length; i++) {
 
 La spaziatura delle righe dell’array è separata dalla spaziatura dei paragrafi. [setSpaceBefore](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/#setSpaceBefore) e [setSpaceAfter](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/#setSpaceAfter) aggiungono spazio intorno al paragrafo contenitore, non tra le righe dell’array. Allo stesso modo, [MathParagraph.setJustification](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathparagraph/#setJustification) posiziona l’intero paragrafo matematico orizzontalmente; non sostituisce l’impostazione di allineamento verticale dell’array.
 
-## **Aggiungi funzioni trigonometriche**
+### **Distribuisci le Colonne dell’Equazione Orizzontalmente**
+
+Usa [setMaximumDistribution](https://reference.aspose.com/slides/nodejs-java/aspose.slides/matharray/#setMaximumDistribution) per espandere un array di equazioni fino alla larghezza disponibile nel contenitore, ad esempio un riquadro di testo. Usa [setObjectDistribution](https://reference.aspose.com/slides/nodejs-java/aspose.slides/matharray/#setObjectDistribution) per distribuire le colonne dell’equazione fino ai margini dell’array stesso. Per l’allineamento verticale rispetto al testo circostante, usa [setBaseJustification](https://reference.aspose.com/slides/nodejs-java/aspose.slides/matharray/#setBaseJustification). Per la spaziatura verticale tra le righe, usa [setRowSpacingRule](https://reference.aspose.com/slides/nodejs-java/aspose.slides/matharray/#setRowSpacingRule) e [setRowSpacing](https://reference.aspose.com/slides/nodejs-java/aspose.slides/matharray/#setRowSpacing).
+
+L’esempio pone le stesse tre righe in quattro riquadri di dimensioni uguali. In `x&=1&y&=2`, il primo e il terzo `&` allineano i segni di uguale nelle loro rispettive colonne. Il `&` centrale separa le colonne così che PowerPoint possa inserire spazio tra di esse. Tutti e quattro gli array usano la stessa dimensione del carattere, spaziatura delle righe e formattazione del paragrafo.
+
+```javascript
+const slides = require("aspose.slides.via.java");
+const java = require("java");
+
+function createRow(expression) {
+    const text = new slides.MathematicalText(expression);
+    text.getFormat().setFontHeight(20);
+    return text;
+}
+
+const presentation = new slides.Presentation();
+try {
+    presentation.getSlideSize().setSize(720, 440, slides.SlideSizeScaleType.DoNotScale);
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    const labels = ["Both off", "Maximum only", "Object only", "Both on"];
+    const maximumDistribution = [false, true, false, true];
+    const objectDistribution = [false, false, true, true];
+
+    let y = 5;
+    for (let i = 0; i < labels.length; i++) {
+        const label = shapes.addAutoShape(slides.ShapeType.Rectangle, 5, y, 145, 104);
+        label.getTextFrame().setText(labels[i]);
+        label.getTextFrame().getParagraphs().get_Item(0).getPortions().get_Item(0).getPortionFormat().setFontHeight(17);
+
+        const frame = shapes.addMathShape(155, y, 550, 104);
+        frame.getTextFrame().getTextFrameFormat().setAutofitType(java.newByte(slides.TextAutofitType.None));
+
+        const portion = frame.getTextFrame().getParagraphs().get_Item(0).getPortions().get_Item(0);
+        portion.getMathParagraph().setJustification(slides.MathJustification.LeftJustified);
+
+        const firstRow = createRow("x&=1&y&=2");
+        const secondRow = createRow("a+b+c&=12&z&=u+v");
+        const thirdRow = createRow("k&=0&t&=3");
+        const array = new slides.MathArray(firstRow);
+        array.getArguments().add(secondRow);
+        array.getArguments().add(thirdRow);
+        array.setMaximumDistribution(maximumDistribution[i]);
+        array.setObjectDistribution(objectDistribution[i]);
+
+        portion.getMathParagraph().add(new slides.MathBlock(array));
+        y += 108;
+    }
+    presentation.save("equation-array-distribution.pptx", slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+In PowerPoint, **Both off** e **Object only** sembrano uguali perché l’array compatto non ha larghezza extra da distribuire. Con **Maximum only**, PowerPoint lascia spazio su entrambi i lati del contenuto dell’array e tra le colonne. Con **Both on**, le colonne esterne raggiungono i bordi della larghezza disponibile e lo spazio extra cade tra di esse.
+
+![PowerPoint comparison of four distribution settings, showing compact columns, space around and between columns, and columns spread to opposite edges](equation-array-distribution.png)
+
+## **Aggiungi Funzioni Trigonometriche**
 
 Usa [asArgumentOfFunction](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#asArgumentOfFunction) quando l’argomento è l’elemento corrente e il nome della funzione è noto.
 
-![La funzione trigonometriche cos applicata a 2x](powerpoint-math-equations_6.png)
+![The trigonometric function cos applied to 2x](powerpoint-math-equations_6.png)
 
 ```javascript
 var aspose = aspose || {};
@@ -666,11 +727,11 @@ try {
 }
 ```
 
-## **Aggiungi pedici e apici**
+## **Aggiungi Pedici e Apici**
 
 Usa gli helper per pedici e apici per indici e potenze. Quando gli indici devono apparire sul lato sinistro della base, usa [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#setSubSuperscriptOnTheLeft).
 
-![Una Y maiuscola con pedice sinistro 1 e apice n](powerpoint-math-equations_9.png)
+![A capital Y with left-side subscript 1 and superscript n](powerpoint-math-equations_9.png)
 
 ```javascript
 var aspose = aspose || {};
@@ -695,11 +756,11 @@ try {
 }
 ```
 
-### **Allinea a destra pedici e apici**
+### **Allinea Pedici e Apici a Destra**
 
-Quando entrambi gli script appartengono alla stessa base, usa [MathRightSubSuperscriptElement](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathrightsubsuperscriptelement/). Il suo metodo [setAlignScripts](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathrightsubsuperscriptelement/#setAlignScripts) controlla le loro posizioni orizzontali: `false` (predefinito) li fa seguire il contorno della base, mentre `true` allinea gli script orizzontalmente fra loro.
+Quando entrambi gli script appartengono alla stessa base, usa [MathRightSubSuperscriptElement](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathrightsubsuperscriptelement/). Il suo metodo [setAlignScripts](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathrightsubsuperscriptelement/#setAlignScripts) controlla le posizioni orizzontali: `false` (predefinito) li fa seguire il contorno della base, mentre `true` allinea gli script orizzontalmente tra loro.
 
-Questo esempio posiziona due copie della stessa espressione modificabile una accanto all’altra. Entrambe usano il carattere italic matematico f (U+1D453), un pedice 1, un apice 2 e Cambria Math a 72 punti. La base inclinata rende la differenza visibile in PowerPoint. Installa Cambria Math prima di eseguire l’esempio.
+Questo esempio posiziona due copie della stessa espressione modificabile fianco a fianco. Entrambe usano il carattere matematico corsivo f (U+1D453), un pedice 1, un apice 2 e Cambria Math a 72 punti. La base inclinata rende visibile la differenza in PowerPoint. Installa Cambria Math prima di eseguire l’esempio.
 
 ```javascript
 const slides = require("aspose.slides.via.java");
@@ -737,15 +798,15 @@ try {
 }
 ```
 
-![Due espressioni modificabili in PowerPoint con setAlignScripts impostato a false a sinistra e true a destra](aligned-scripts.png)
+![Two editable expressions in PowerPoint with setAlignScripts set to false on the left and true on the right](aligned-scripts.png)
 
-A sinistra, il pedice inizia più a sinistra rispetto all’apice, seguendo il contorno della base. A destra, i due script sono allineati orizzontalmente fra loro.
+A sinistra, il pedice inizia più a sinistra rispetto all’apice, seguendo il contorno della base. A destra, i due script sono allineati orizzontalmente tra loro.
 
-## **Aggiungi delimitatori**
+## **Aggiungi Delimitatori**
 
-Usa [enclose](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#enclose) per inserire un’espressione dentro delimitatori. Puoi anche impostare un carattere separatore per espressioni delimitate che contengono più elementi.
+Usa [enclose](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#enclose) per inserire un’espressione dentro delimitatori. Puoi anche impostare un carattere separatore per espressioni con più elementi.
 
-![Un’espressione delimitata contenente x, y e z separati da barre verticali](powerpoint-math-equations_13.png)
+![A delimiter expression containing x, y, and z separated by vertical bars](powerpoint-math-equations_13.png)
 
 ```javascript
 var aspose = aspose || {};
@@ -774,11 +835,11 @@ try {
 }
 ```
 
-### **Dimensiona e allinea i delimitatori**
+### **Dimensiona e Allinea i Delimitatori**
 
-Passa `true` a [setGrowToMatchOperandHeight](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathdelimiter/#setGrowToMatchOperandHeight) per far crescere le parentesi attorno a un operando alto, o `false` per mantenerle alla dimensione normale. Usa [setDelimiterShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathdelimiter/#setDelimiterShape) con uno dei due valori di [MathDelimiterShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathdelimitershape/). `Centered` centra le parentesi sull’asse matematico, che attraversa il centro del segno di uguale. `Match` le allinea al contenuto racchiuso. Entrambe le impostazioni influenzano solo i delimitatori. L’espressione interna rimane invariata.
+Passa `true` a [setGrowToMatchOperandHeight](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathdelimiter/#setGrowToMatchOperandHeight) per far crescere le parentesi attorno a un operando alto, oppure `false` per mantenerle della dimensione normale. Usa [setDelimiterShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathdelimiter/#setDelimiterShape) con uno dei due valori di [MathDelimiterShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathdelimitershape/). `Centered` centra le parentesi sull’asse matematico, che attraversa il centro del segno di uguale. `Match` le allinea con il contenuto racchiuso. Entrambe le impostazioni influenzano solo i delimitatori. L’espressione interna rimane invariata.
 
-L’esempio inserisce una frazione nell’esponente di `x` così l’espressione si estende più in alto rispetto alla linea di base rispetto a sotto. Tutte e quattro le equazioni usano le stesse parentesi e impostazioni di carattere.
+L’esempio inserisce una frazione nell’esponente di `x` così che l’espressione si estenda più sopra la linea di base che sotto. Tutte e quattro le equazioni usano le stesse parentesi e impostazioni di carattere.
 
 ```javascript
 const slides = require("aspose.slides.via.java");
@@ -808,13 +869,13 @@ try {
 }
 ```
 
-In PowerPoint, confronta le righe per vedere l’effetto della crescita. Nella riga superiore, le parentesi crescono per racchiudere l’esponente e appaiono uguali per entrambe le forme. Nella riga inferiore, la crescita è disattivata. Le parentesi più piccole a sinistra (`Centered`) si allineano con il segno di uguale, mentre quelle a destra (`Match`) si posizionano più in alto intorno all’espressione.
+In PowerPoint, confronta le righe per vedere l’effetto della crescita. Nella riga superiore, le parentesi crescono per racchiudere l’esponente e sono uguali per entrambe le forme. Nella riga inferiore, la crescita è disattivata. Le parentesi più piccole a sinistra (`Centered`) si allineano con il segno di uguale, mentre quelle a destra (`Match`) si posizionano più in alto intorno all’espressione.
 
-![Quattro equazioni in PowerPoint con la crescita del delimitatore attiva sopra e disattiva sotto, e Centered a sinistra e Match a destra](delimiter-sizing.png)
+![Four equations in PowerPoint with delimiter growth enabled above and disabled below, and Centered on the left and Match on the right](delimiter-sizing.png)
 
-## **Aggiungi una casella di bordo**
+## **Aggiungi una Casella di Bordo**
 
-Chiama [toBorderBox](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#toBorderBox) su una frazione per incorniciare l’intera espressione. Il [MathBorderBox](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathborderbox/) restituito mostra tutti e quattro i lati per impostazione predefinita. Usa [setHideTop](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathborderbox/#setHideTop), [setHideBottom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathborderbox/#setHideBottom), [setHideLeft](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathborderbox/#setHideLeft) e [setHideRight](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathborderbox/#setHideRight) per rimuovere singoli lati.
+Chiama [toBorderBox](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#toBorderBox) su una frazione per inquadrare l’intera espressione. Il [MathBorderBox](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathborderbox/) restituito mostra tutti e quattro i lati per impostazione predefinita. Usa [setHideTop](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathborderbox/#setHideTop), [setHideBottom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathborderbox/#setHideBottom), [setHideLeft](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathborderbox/#setHideLeft) e [setHideRight](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathborderbox/#setHideRight) per rimuovere i lati individualmente.
 
 L’esempio posiziona sei copie della stessa frazione su una diapositiva. Per mostrare la cancellazione, nascondi tutti e quattro i lati e passa `true` a [setStrikethroughBottomLeftToTopRight](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathborderbox/#setStrikethroughBottomLeftToTopRight) per una diagonale ascendente (↗) o a [setStrikethroughTopLeftToBottomRight](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathborderbox/#setStrikethroughTopLeftToBottomRight) per una diagonale discendente (↘). Puoi anche usare [setStrikethroughHorizontal](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathborderbox/#setStrikethroughHorizontal) o [setStrikethroughVertical](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathborderbox/#setStrikethroughVertical) con qualsiasi combinazione di lati visibili.
 
@@ -859,24 +920,24 @@ try {
 }
 ```
 
-![Sei frazioni modificabili in PowerPoint. Riga superiore: bordo completo, laterali inferiore e sinistro, diagonale ascendente. Riga inferiore: diagonale discendente, barra orizzontale, barra verticale con bordo completo.](border-box-fractions.png)
+![Six editable fractions in PowerPoint. Top row: full border, bottom and left sides, rising diagonal. Bottom row: falling diagonal, horizontal strike, vertical strike with a full border.](border-box-fractions.png)
 
-Su questa frazione, la barra orizzontale si sovrappone alla barra della frazione. La barra verticale attraversa sia numeratore che denominatore mentre il bordo circostante resta visibile. Queste linee decorano l’intera espressione. Il classico barrato del testo si applica ai caratteri di un run di testo. Dopo aver riaperto la presentazione in PowerPoint, è ancora possibile modificare separatamente numeratore e denominatore.
+Su questa frazione, la barra orizzontale si sovrappone alla barra della frazione. La barra verticale attraversa sia il numeratore sia il denominatore mentre il bordo circostante rimane visibile. Queste linee decorano l’intera espressione. Il normale barrato del testo si applica ai caratteri di un run di testo. Dopo aver riaperto la presentazione in PowerPoint, puoi ancora modificare il numeratore e il denominatore in modo indipendente.
 
-## **Controlla visibilità e layout con elementi fantasma**
+## **Controlla Visibilità e Layout con Elementi Phantom**
 
-Avvolgi un’espressione in [MathPhantom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathphantom/) per controllare la sua visibilità e lo spazio che contribuisce a un’equazione in modo indipendente. I metodi di [MathPhantom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathphantom/) controllano quanto segue:
+Avvolgi un’espressione in [MathPhantom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathphantom/) per controllarne la visibilità e lo spazio che contribuisce a un’equazione in modo indipendente. I metodi di [MathPhantom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathphantom/) controllano quanto segue:
 
-| Metodo | Effetto |
+| Method | Effect |
 | --- | --- |
-| [setShow](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathphantom/#setShow) | Passa `false` per nascondere l’espressione. Le sue dimensioni contribuiscono comunque al layout a meno che i metodi corrispondenti sotto non ricevano `true`. |
-| [setZeroWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathphantom/#setZeroWidth) | Considera la larghezza orizzontale dell’espressione come zero, consentendo agli elementi vicini di avvicinarsi. |
-| [setZeroAsc](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathphantom/#setZeroAsc) | Considera la sua ascensione (altezza sopra la linea di base) come zero. Questo può ridurre lo spazio riservato sopra gli elementi vicini. |
-| [setZeroDesc](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathphantom/#setZeroDesc) | Considera la sua discesa (profondità sotto la linea di base) come zero. Questo può avvicinare la barra di una frazione o altro contenuto sotto l’espressione ai suoi vicini. |
+| [setShow](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathphantom/#setShow) | Passa `false` per nascondere l’espressione. Le sue dimensioni contribuiscono ancora al layout a meno che i metodi corrispondenti sotto non ricevano `true`. |
+| [setZeroWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathphantom/#setZeroWidth) | Tratta la larghezza orizzontale dell’espressione come zero, permettendo agli elementi vicini di avvicinarsi. |
+| [setZeroAsc](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathphantom/#setZeroAsc) | Tratta la sua ascendente (altezza sopra la linea di base) come zero. Questo può ridurre lo spazio riservato sopra gli elementi vicini. |
+| [setZeroDesc](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathphantom/#setZeroDesc) | Tratta la sua discendente (profondità sotto la linea di base) come zero. Questo può avvicinare una barra di frazione o altro contenuto sotto l’espressione ai vicini. |
 
-La linea di base è la linea di riferimento su cui si trovano le normali lettere matematiche. Nascondere il contenuto non ne rimuove le dimensioni, e trattare una dimensione come zero non elimina l’espressione. L’espressione sottostante resta disponibile tramite [getBase](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathphantom/#getBase). Passa `true` a [setShow](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathphantom/#setShow) per visualizzarla nuovamente; le impostazioni di dimensione rimangono invariate.
+La linea di base è la linea di riferimento su cui si posizionano le lettere matematiche comuni. Nascondere il contenuto non rimuove le sue dimensioni, e trattare una dimensione come zero non elimina l’espressione. L’espressione sottostante resta disponibile tramite [getBase](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathphantom/#getBase). Passa `true` a [setShow](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathphantom/#setShow) per visualizzarla nuovamente; le impostazioni di dimensione rimangono invariate.
 
-L’esempio sotto crea cinque varianti affiancate: una frazione visibile, una frazione nascosta che riserva spazio, e tre frazioni nascoste con una dimensione trattata come zero. Ogni variante usa la stessa espressione circostante e Cambria Math a 24 punti. Tutte le forme di equazione hanno la stessa posizione superiore, contrassegnata dalla guida grigia. Posizionare il fantasma nel numeratore di una frazione esterna rende più evidenti le variazioni di layout verticale.
+L’esempio sotto crea cinque varianti affiancate: una frazione visibile, una frazione nascosta che riserva spazio e tre frazioni nascoste con una dimensione trattata come zero. Ogni variante usa la stessa espressione circostante e Cambria Math a 24 punti. Tutte le forme di equazione hanno la stessa posizione superiore, segnata dalla guida grigia. Posizionare il phantom nel numeratore di una frazione esterna rende più facili da vedere i cambiamenti di layout verticale.
 
 ```javascript
 const slides = require("aspose.slides.via.java");
@@ -942,13 +1003,13 @@ try {
 }
 ```
 
-![Cinque equazioni in PowerPoint che confrontano una frazione visibile, una frazione nascosta che riserva spazio, e frazioni nascoste con ZeroWidth, ZeroAsc o ZeroDesc attivati](math-phantom.png)
+![Five equations in PowerPoint comparing a visible fraction, a hidden fraction that reserves space, and hidden fractions with ZeroWidth, ZeroAsc, or ZeroDesc enabled](math-phantom.png)
 
-## **Raggruppa termini**
+## **Raggruppa Termini**
 
 Usa [group](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#group) per posizionare un carattere di raggruppamento sopra o sotto un’espressione. Aggiungi un limite per etichettare i termini raggruppati.
 
-![L’espressione x più y raggruppata con l’etichetta qualsiasi testo sotto di essa](powerpoint-math-equations_15.png)
+![The expression x plus y grouped with the label any text below it](powerpoint-math-equations_15.png)
 
 ```javascript
 var aspose = aspose || {};
@@ -975,11 +1036,11 @@ try {
 }
 ```
 
-## **Formatta elementi matematici**
+## **Formatta gli Elementi Matematici**
 
-Usa gli helper di formattazione solo dove chiariscono la formula. Ad esempio, [overbar](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#overbar) inserisce una barra sopra un elemento matematico.
+Usa gli helper di formattazione solo dove chiariscono la formula. Per esempio, [overbar](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#overbar) pone una barra sopra un elemento matematico.
 
-![Un’espressione matematica ABC con una barra sopra](powerpoint-math-equations_14.png)
+![A math expression ABC with an overbar](powerpoint-math-equations_14.png)
 
 ```javascript
 var aspose = aspose || {};
@@ -1003,11 +1064,11 @@ try {
 }
 ```
 
-### **Usa un font simbolico in un’equazione**
+### **Usa un Font di Simboli in un’Equazione**
 
 Per inserire una freccia Wingdings tra due operandi, crea un elemento separato [MathematicalText](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathematicaltext/) per la freccia. Chiama [setSymbolFont](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseportionformat/#setSymbolFont) sul formato restituito da [MathematicalText.getFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathematicaltext/#getFormat). Questo assegna il font Wingdings solo alla freccia e preserva la formattazione di entrambi gli operandi.
 
-Scegli il codice del carattere e il font simbolico insieme. Wingdings visualizza `U+F0E0` come freccia a destra. Un altro font potrebbe visualizzare un glifo diverso nello stesso punto di codice o non avere alcun glifo.
+Scegli il codice carattere e il font di simboli insieme. Wingdings mostra `U+F0E0` come freccia verso destra. Un altro font può visualizzare un glifo diverso per quel punto di codice o non avere alcun glifo.
 
 ```javascript
 var aspose = aspose || {};
@@ -1037,17 +1098,17 @@ try {
 }
 ```
 
-PowerPoint visualizza l’equazione salvata come mostrato di seguito. Tutti e tre gli elementi rimangono modificabili.
+PowerPoint visualizza l’equazione salvata come mostrato sotto. Tutti e tre gli elementi rimangono modificabili.
 
-![Equazione modificabile con una freccia Wingdings a destra tra A e B](symbol-font-arrow.png)
+![Editable equation with a Wingdings right arrow between A and B](symbol-font-arrow.png)
 
-[LoadOptions.setDefaultSymbolFont](https://reference.aspose.com/slides/nodejs-java/aspose.slides/loadoptions/#setDefaultSymbolFont) configura il font simbolico predefinito durante il caricamento di una presentazione. Assegnare un font simbolico a un singolo elemento non incorpora il font nella presentazione. Wingdings deve essere disponibile nell’ambiente di rendering.
+[LoadOptions.setDefaultSymbolFont](https://reference.aspose.com/slides/nodejs-java/aspose.slides/loadoptions/#setDefaultSymbolFont) configura il font di simboli predefinito quando si carica una presentazione. Assegnare un font di simboli a un elemento singolo non incorpora il font nella presentazione. Wingdings deve essere disponibile nell’ambiente di rendering.
 
-### **Formatta testo in un’equazione esistente**
+### **Formatta il Testo in un’Equazione Esistente**
 
-Per formattare il testo in tutta un’equazione esistente, attraversa l’albero degli elementi di ciascun blocco matematico. [MathElementBase.getChildren](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#getChildren) restituisce solo i figli immediati, quindi chiamalo ricorsivamente per raggiungere il testo dentro frazioni, script, radicali e altre strutture annidate. Controlla l’elemento corrente così come i suoi figli per includere l’elemento iniziale quando è [MathematicalText](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathematicaltext/).
+Per formattare il testo in un’intera equazione esistente, attraversa l’albero degli elementi di ciascun blocco matematico. [MathElementBase.getChildren](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/#getChildren) restituisce solo i figli immediati, quindi chiamalo ricorsivamente per raggiungere il testo dentro frazioni, script, radicali e altre strutture nidificate. Controlla l’elemento corrente così come i suoi figli per includere l’elemento di partenza quando è [MathematicalText](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathematicaltext/).
 
-Questo esempio assume che `input.pptx` contenga un’equazione tipo `z = xᵢ / ∛y`, con una frazione contenente un pedice nel numeratore e un radicale nel denominatore. Processare solo gli elementi di primo livello del blocco perderebbe il testo dentro la frazione. L’esempio trova le parti matematiche nei riquadri di testo delle diapositive, accede ai loro blocchi attraverso [MathPortion.getMathParagraph](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathportion/#getMathParagraph) e usa [setFontHeight](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseportionformat/#setFontHeight) per impostare l’altezza del carattere a 28 punti tramite il metodo [getFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathematicaltext/#getFormat) di ogni elemento di testo.
+Questo esempio presuppone che `input.pptx` contenga un’equazione come `z = xᵢ / ∛y`, con una frazione contenente un pedice nel numeratore e un radicale nel denominatore. Processare solo gli elementi di livello superiore del blocco tralascierebbe il testo dentro la frazione. L’esempio individua le porzioni matematiche nei riquadri di testo delle diapositive, accede ai loro blocchi tramite [MathPortion.getMathParagraph](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathportion/#getMathParagraph) e usa [setFontHeight](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseportionformat/#setFontHeight) per impostare l’altezza del carattere a 28 punti attraverso il metodo [getFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathematicaltext/#getFormat) di ciascun elemento di testo.
 
 ```javascript
 var aspose = aspose || {};
@@ -1101,11 +1162,11 @@ try {
 }
 ```
 
-La presentazione salvata contiene la formattazione del testo aggiornata a tutti i livelli di ogni equazione elaborata, preservando il contenuto testuale e la struttura matematica.
+La presentazione salvata contiene la formattazione del testo aggiornata a tutti i livelli di ciascuna equazione elaborata, mantenendo il contenuto testuale e la struttura matematica.
 
-## **Riferimento rapido**
+## **Riferimento Rapido**
 
-| Attività | API principale |
+| Task | Main API |
 | --- | --- |
 | Crea testo matematico | [MathematicalText](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathematicaltext/) |
 | Combina elementi | [join](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathelementbase/) |
@@ -1128,10 +1189,10 @@ La presentazione salvata contiene la formattazione del testo aggiornata a tutti 
 
 Sì. Apri la presentazione, trova la forma che contiene una [MathPortion](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathportion/), chiama [getMathParagraph](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathportion/#getMathParagraph) e aggiorna i blocchi matematici in quel paragrafo.
 
-**Le equazioni vengono salvate come math modificabile di PowerPoint?**
+**Le equazioni vengono salvate come math di PowerPoint modificabile?**
 
 Sì. Quando salvi in PPTX, Aspose.Slides scrive l’equazione come contenuto Office math modificabile.
 
 **Posso esportare le equazioni in LaTeX?**
 
-Sì. Ottieni il [MathParagraph](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathparagraph/) dell’equazione dalla sua [MathPortion](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathportion/), e chiama [MathParagraph.toLatex](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathparagraph/#toLatex) per esportarla direttamente. Per un esempio completo, vedere [Export Math Equations from Presentations in Node.js via Java](/slides/it/nodejs-java/exporting-math-equations/#export-math-equations-to-latex).
+Sì. Ottieni il [MathParagraph](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathparagraph/) dell’equazione dalla sua [MathPortion](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathportion/), e chiama [MathParagraph.toLatex](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mathparagraph/#toLatex) per esportarlo direttamente. Per un esempio completo, vedere [Export Math Equations from Presentations in Node.js via Java](/slides/it/nodejs-java/exporting-math-equations/#export-math-equations-to-latex).

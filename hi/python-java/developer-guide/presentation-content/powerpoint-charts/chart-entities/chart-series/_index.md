@@ -1,49 +1,49 @@
 ---
-title: Python में प्रस्तुतियों में चार्ट डेटा श्रृंखलाएँ प्रबंधित करें
-linktitle: डेटा श्रृंखला
+title: Python में प्रस्तुतियों में चार्ट डेटा सीरीज़ प्रबंधित करें
+linktitle: डेटा सीरीज़
 type: docs
 url: /hi/python-java/chart-series/
 keywords:
-- चार्ट श्रृंखला
-- श्रृंखला ओवरलैप
-- श्रृंखला रंग
-- श्रृंखला नाम
+- चार्ट सीरीज़
+- सीरीज़ ओवरलैप
+- सीरीज़ रंग
+- सीरीज़ नाम
 - डेटा बिंदु
 - वर्कबुक सेल
-- श्रृंखला गैप
+- सीरीज़ गैप
 - नकारात्मक मान
 - PowerPoint
-- प्रस्तुति
+- प्रेज़ेंटेशन
 - Python
 - Java
 - Aspose.Slides
-description: "Aspose.Slides for Python via Java के साथ प्रस्तुतियों में चार्ट श्रृंखलाएँ, डेटा बिंदु, वर्कबुक सेल्स, फ़ॉर्मेटिंग, ओवरलैप, गैप चौड़ाई और नकारात्मक मानों को प्रबंधित करना सीखें।"
+description: "Aspose.Slides for Python via Java के साथ प्रस्तुतियों में चार्ट सीरीज़, डेटा बिंदु, वर्कबुक सेल, फ़ॉर्मेटिंग, ओवरलैप, गैप चौड़ाई और नकारात्मक मानों को प्रबंधित करना सीखें।"
 ---
-## **परिचय**
+## **अवलोकन**
 
-एक चार्ट अपने प्लॉट किए गए मानों को वर्कबुक सेल्स में या सीधे संख्यात्मक लिटरल के रूप में संग्रहीत कर सकता है। एक [ChartSeries](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/) संबंधित मानों के एक सेट का प्रतिनिधित्व करता है, और प्रत्येक [ChartDataPoint](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/) उस श्रृंखला में एक बिंदु का प्रतिनिधित्व करता है। [ChartCategory](https://reference.aspose.com/slides/python-java/aspose.slides/chartcategory/) ऑब्जेक्ट्स श्रृंखला द्वारा साझा किए गए लेबल या समूह मान प्रदान करते हैं। डिफ़ॉल्ट डेटा के साथ बनाए गए चार्टों में, श्रृंखला नाम, श्रेणियाँ और बिंदु मान चार्ट वर्कबुक से [ChartDataCell](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatacell/) ऑब्जेक्ट्स का उपयोग करते हैं।
+एक चार्ट अपने प्लॉट किए गए मानों को वर्कबुक कोशिकाओं में या सीधे संख्यात्मक लिटरल के रूप में संग्रहीत कर सकता है। एक [ChartSeries](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/) एक संबंधित मानों के सेट का प्रतिनिधित्व करता है, और हर [ChartDataPoint](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/) उस सीरीज़ में एक बिंदु का प्रतिनिधित्व करता है। [ChartCategory](https://reference.aspose.com/slides/python-java/aspose.slides/chartcategory/) वस्तुएँ लेबल या समूहिंग मान प्रदान करती हैं जो सीरीज़ द्वारा साझा किए जाते हैं। डिफ़ॉल्ट डेटा के साथ बनाए गए चार्ट में, सीरीज़ नाम, श्रेणियां, और बिंदु मान चार्ट वर्कबुक से [ChartDataCell](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatacell/) वस्तुओं का उपयोग करते हैं।
 
-एक सामान्य वर्गीकरण चार्ट के लिए, डिफ़ॉल्ट वर्कबुक पंक्ति 0 को श्रृंखला नामों के लिए, स्तंभ 0 को वर्गीकरण नामों के लिए, और शेष कोशिकाओं को श्रृंखला मानों के लिए उपयोग करता है। [ChartDataWorkbook.getCell](https://reference.aspose.com/slides/python-java/aspose.slides/chartdataworkbook/#getCell) को पास किए गए शीट, पंक्ति और स्तंभ अनुक्रमणिकाएँ शून्य‑आधारित होती हैं। यह व्यवस्था तब उपयोगी है जब आप डिफ़ॉल्ट डेटा के साथ एक चार्ट बनाते हैं, लेकिन यह मान कर न चलें कि प्रत्येक मौजूदा चार्ट इसका उपयोग करता है। लोडेड प्रेज़ेंटेशन के लिए, वर्कबुक मान बदलने से पहले श्रृंखला, वर्गीकरण और डेटा पॉइंट द्वारा संदर्भित कोशिकाओं की जाँच करें।
+एक सामान्य श्रेणी चार्ट के लिए, डिफ़ॉल्ट वर्कबुक में पंक्ति 0 में सीरीज़ नाम, स्तम्भ 0 में श्रेणी नाम, और शेष कोशिकाएँ सीरीज़ मानों के लिए रखी जाती हैं। [ChartDataWorkbook.getCell](https://reference.aspose.com/slides/python-java/aspose.slides/chartdataworkbook/#getCell) को पास किए गये कार्यपत्रक, पंक्ति और स्तम्भ अनुक्रमांक शून्य‑आधारित होते हैं। यह लेआउट तब उपयोगी होता है जब आप डिफ़ॉल्ट डेटा के साथ चार्ट बनाते हैं, लेकिन यह मान न रखें कि हर मौजूदा चार्ट इसे उपयोग करता है। लोड किए गए प्रेज़ेंटेशन के लिए, सीरीज़, श्रेणियों और डेटा बिंदुओं द्वारा संदर्भित कोशिकाओं को बदलने से पहले जाँचें।
 
-चार्ट सेटिंग्स के तीन अलग-अलग स्तर होते हैं:
+चार्ट सेटिंग्स के तीन विभिन्न स्तर होते हैं:
 
-- श्रृंखला‑स्तर सेटिंग्स, जैसे कि [ChartSeries.getFormat](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getFormat), सभी बिंदुओं के लिए डिफ़ॉल्ट रूप प्रदान करती हैं।
-- डेटा‑पॉइंट सेटिंग्स, जैसे कि [ChartDataPoint.getFormat](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getFormat), एक बिंदु के लिए श्रृंखला रूप को ओवरराइड करती हैं।
-- समूह सेटिंग्स संगत श्रृंखलाओं पर लागू होती हैं जो समान [ChartSeriesGroup](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriesgroup/) से संबंधित होती हैं। जब आपको ओवरलैप या गैप विड्थ जैसी विकल्प सेट करने की आवश्यकता हो, तो [ChartSeries.getParentSeriesGroup](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getParentSeriesGroup) के माध्यम से समूह तक पहुँचें।
+- सीरीज़‑स्तर की सेटिंग्स, जैसे [ChartSeries.getFormat](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getFormat), एक सीरीज़ में सभी बिंदुओं के लिए डिफ़ॉल्ट रूप प्रदान करती हैं।
+- डेटा‑बिंदु सेटिंग्स, जैसे [ChartDataPoint.getFormat](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getFormat), एक बिंदु के लिए सीरीज़ रूप को ओवरराइड करती हैं।
+- ग्रुप सेटिंग्स उन संगत सीरियों पर लागू होती हैं जो एक ही [ChartSeriesGroup](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriesgroup/) से संबंधित हैं। जब आपको ओवरलैप या गैप चौड़ाई जैसे विकल्प सेट करने की आवश्यकता हो, तो [ChartSeries.getParentSeriesGroup](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getParentSeriesGroup) के माध्यम से ग्रुप तक पहुँचें।
 
-जब कोई स्पष्ट बिंदु या श्रृंखला फ़िल नहीं सेट किया गया हो, तो चार्ट शैली और थीम स्वचालित रूप से रूप निर्धारित करती हैं। जब दोनों श्रृंखला और बिंदु फ़ॉर्मेटिंग मौजूद होते हैं, तो बिंदु फ़ॉर्मेटिंग उस बिंदु के लिये प्राथमिकता रखती है।
+जब कोई स्पष्ट बिंदु या सीरीज़ फ़िल नहीं सेट किया जाता है, तो चार्ट शैली और थीम स्वचालित रूप से रूप निर्धारित करती हैं। जब दोनों सीरीज़ और बिंदु फ़ॉर्मेटिंग मौजूद होते हैं, तो बिंदु फ़ॉर्मेटिंग उस बिंदु के लिए प्राथमिकता लेती है।
 
 ![चार्ट-सीरीज़-पावरपॉइंट](chart-series-powerpoint.png)
 
-क्लस्टर सिलेंडर चार्ट के लिए, देखें कि कैसे [3D श्रृंखला प्रकार या बार आकार बदलना](/slides/hi/python-java/3d-chart/#change-the-3d-series-type-and-bar-shape) प्रथम श्रृंखला को प्रभावित करता है।
+क्लस्टर्ड सिलिंडर चार्ट के लिए, देखें कि कैसे [3डी सीरीज़ प्रकार या बार आकार बदलना](/slides/hi/python-java/3d-chart/#change-the-3d-series-type-and-bar-shape) पहली सीरीज़ को प्रभावित करता है।
 
-## **संख्यात्मक लिटरल का उपयोग करके श्रृंखला मान सेट करें**
+## **संख्यात्मक लिटरल का उपयोग करके सीरीज़ मान सेट करें**
 
-जब श्रृंखला मान एप्लिकेशन डेटा या गणनाओं से आते हैं और कार्यपत्रक सेल संदर्भों की आवश्यकता नहीं होती, तो संख्यात्मक लिटरल का उपयोग करें। प्रत्येक बिंदु के [getValue](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getValue) परिणाम को [setAsLiteralDouble](https://reference.aspose.com/slides/python-java/aspose.slides/doublechartvalue/#setAsLiteralDouble) के माध्यम से असाइन करने से पहले [setDataSourceTypeForValues](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForValues) को [DataSourceType.DoubleLiterals](https://reference.aspose.com/slides/python-java/aspose.slides/datasourcetype/#DoubleLiterals) के साथ कॉल करें।
+जब सीरीज़ मान एप्लिकेशन डेटा या गणनाओं से आते हैं और उन्हें कार्यपत्रक सेल संदर्भों की आवश्यकता नहीं होती, तो संख्यात्मक लिटरल का उपयोग करें। प्रत्येक बिंदु के [getValue](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getValue) परिणाम को [setAsLiteralDouble](https://reference.aspose.com/slides/python-java/aspose.slides/doublechartvalue/#setAsLiteralDouble) के माध्यम से सौंपने से पहले [setDataSourceTypeForValues](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForValues) को [DataSourceType.DoubleLiterals](https://reference.aspose.com/slides/python-java/aspose.slides/datasourcetype/#DoubleLiterals) के साथ कॉल करें।
 
-कलेक्शन सेटिंग उस श्रृंखला में सभी बिंदु मानों के स्रोत प्रकार को नियंत्रित करती है। प्रत्येक बिंदु मान की [getDataSourceType](https://reference.aspose.com/slides/python-java/aspose.slides/basechartvalue/#getDataSourceType) मेथड चयनित प्रकार को रिपोर्ट करती है; कलेक्शन सेटिंग के माध्यम से इसे बदलें। `Worksheet` के साथ, संदर्भित सेल तक पहुँचने के लिए [getAsCell](https://reference.aspose.com/slides/python-java/aspose.slides/doublechartvalue/#getAsCell) का उपयोग करें। `DoubleLiterals` के साथ, संख्या को सीधे पढ़ने या लिखने के लिए [getAsLiteralDouble](https://reference.aspose.com/slides/python-java/aspose.slides/doublechartvalue/#getAsLiteralDouble) या `setAsLiteralDouble` का उपयोग करें।
+कलेक्शन सेटिंग उस सीरीज़ में सभी बिंदु मानों के स्रोत प्रकार को नियंत्रित करती है। प्रत्येक बिंदु मान की [getDataSourceType](https://reference.aspose.com/slides/python-java/aspose.slides/basechartvalue/#getDataSourceType) विधि चयनित प्रकार की रिपोर्ट देती है; इसे कलेक्शन सेटिंग के द्वारा बदलें। `Worksheet` के साथ, संदर्भित सेल तक पहुँचने के लिए [getAsCell](https://reference.aspose.com/slides/python-java/aspose.slides/doublechartvalue/#getAsCell) का प्रयोग करें। `DoubleLiterals` के साथ, संख्या को सीधे पढ़ने या लिखने के लिए [getAsLiteralDouble](https://reference.aspose.com/slides/python-java/aspose.slides/doublechartvalue/#getAsLiteralDouble) या `setAsLiteralDouble` का उपयोग करें।
 
-निम्न उदाहरण एक कॉलम चार्ट बनाता है जिसमें डिफ़ॉल्ट श्रृंखला और वर्गीकरण होते हैं, फिर पहले श्रृंखला के मौजूदा बिंदुओं को 10, 20 आदि के गणना किए हुए मान असाइन करता है। यह प्रेज़ेंटेशन को सहेजता है, पुनः खोलता है, और संग्रहीत मान प्रिंट करता है।
+निम्न उदाहरण एक कॉलम चार्ट बनाता है जिसमें डिफ़ॉल्ट सीरीज़ और श्रेणियां होती हैं, फिर पहले सीरीज़ के मौजूदा बिंदुओं को गणना किए गए 10, 20, … मान असाइन करता है। यह प्रेज़ेंटेशन को सहेजता है, पुनः खोलता है, और संग्रहित मानों को प्रिंट करता है।
 
 ```python
 import jpype
@@ -80,15 +80,15 @@ finally:
     reopened_presentation.dispose()
 ```
 
-बिंदु मान स्रोत प्रकार [ChartData.getDataSourceType](https://reference.aspose.com/slides/python-java/aspose.slides/chartdata/#getDataSourceType) से अलग है, जो चार्ट के आंतरिक या बाह्य वर्कबुक कॉन्फ़िगरेशन को पहचानता है। संख्यात्मक लिटरल का उपयोग करने से स्वचालित रूप से एम्बेडेड वर्कबुक हटता नहीं है। इस उदाहरण में, वर्कबुक वर्गीकरण लेबल, श्रृंखला नाम और अन्य श्रृंखलाओं के लिये उपलब्ध रहती है। वर्कबुक प्रबंधन के लिये देखें [Chart Workbook](/slides/hi/python-java/chart-workbook/)।
+बिंदु मान स्रोत प्रकार [ChartData.getDataSourceType](https://reference.aspose.com/slides/python-java/aspose.slides/chartdata/#getDataSourceType) से अलग है, जो चार्ट की आंतरिक या बाहरी वर्कबुक कॉन्फ़िगरेशन की पहचान करता है। संख्यात्मक लिटरल का उपयोग स्वयं एम्बेडेड वर्कबुक को नहीं हटाता। इस उदाहरण में, वर्कबुक श्रेणी लेबल, सीरीज़ नाम, और अन्य सीरियों के लिए उपलब्ध रहता है। वर्कबुक प्रबंधन के लिए देखें [Chart Workbook](/slides/hi/python-java/chart-workbook/)।
 
-स्कैटर और बबल चार्ट के लिये, [setDataSourceTypeForXValues](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForXValues) और [setDataSourceTypeForYValues](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForYValues) का उपयोग करके क्रमशः [getXValue](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getXValue) और [getYValue](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getYValue) के स्रोत चुनें। बबल चार्ट additionally [setDataSourceTypeForBubbleSizes](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForBubbleSizes) का प्रयोग [getBubbleSize](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getBubbleSize) के लिये करता है। प्रत्येक लागू स्रोत को `DoubleLiterals` पर सेट करें, फिर उस मान के `setAsLiteralDouble` मेथड के माध्यम से संख्याएँ असाइन करें।
+स्कैटर और बबल चार्ट के लिए, क्रमशः [setDataSourceTypeForXValues](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForXValues) और [setDataSourceTypeForYValues](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForYValues) का उपयोग करके [getXValue](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getXValue) और [getYValue](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getYValue) के स्रोत चुनें। बबल चार्ट additionally [setDataSourceTypeForBubbleSizes](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForBubbleSizes) को [getBubbleSize](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getBubbleSize) के लिए उपयोग करता है। प्रत्येक लागू स्रोत को `DoubleLiterals` पर सेट करें, फिर उस मान के `setAsLiteralDouble` द्वारा संख्याएँ असाइन करें।
 
-## **चार्ट श्रृंखला ओवरलैप सेट करें**
+## **चार्ट सीरीज़ ओवरलैप सेट करें**
 
-[ChartSeries.getOverlap](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getOverlap) बताता है कि 2D चार्ट में बार या कॉलम कितनी प्रतिशत ओवरलैप करते हैं, -100 से 100 % तक। यह पैरेंट श्रृंखला समूह पर सेटिंग का केवल पढ़ने योग्य प्रतिबिंब है। सभी संगत श्रृंखलाओं को अपडेट करने के लिये [ChartSeriesGroup.setOverlap](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriesgroup/#setOverlap) का उपयोग करें। यह विकल्प उन चार्ट प्रकारों पर लागू होता है जो समूहित बार या कॉलम दिखाते हैं; इसका संयोजन चार्ट में असंबंधित श्रृंखला समूहों पर कोई प्रभाव नहीं पड़ता।
+[ChartSeries.getOverlap](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getOverlap) रिपोर्ट करता है कि 2D चार्ट में बार या कॉलम कितने प्रतिशत तक ओवरलैप होते हैं, -100 से 100 प्रतिशत तक। यह पैरेंट सीरीज़ ग्रुप की सेटिंग का केवल‑पढ़ने‑योग्य प्रोजेक्शन है। सभी संगत सीरीज़ को अपडेट करने के लिए [ChartSeriesGroup.setOverlap](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriesgroup/#setOverlap) का प्रयोग करें। यह विकल्प उन चार्ट प्रकारों पर लागू होता है जो समूहित बार या कॉलम प्रदर्शित करते हैं; संयोजन चार्ट में असंबंधित सीरीज़ ग्रुप पर इसका कोई प्रभाव नहीं पड़ता।
 
-निम्न उदाहरण पहले श्रृंखला को सम्मिलित करने वाले समूह के लिये ओवरलैप सेट करता है:
+निम्न उदाहरण ग्रुप के ओवरलैप को सेट करता है जिसमें पहला सीरीज़ शामिल है:
 
 ```python
 import jpype
@@ -107,7 +107,7 @@ presentation = Presentation()
 try:
     slide = presentation.getSlides().get_Item(first_slide_index)
 
-    # नया चार्ट नमूना श्रृंखलाएँ, वर्गीकरण और मान शामिल करता है।
+    # नया चार्ट नमूना सीरीज़, श्रेणियां और मान शामिल करता है।
     chart = slide.getShapes().addChart(ChartType.ClusteredColumn, 20, 20, 500, 200)
 
     series = chart.getChartData().getSeries().get_Item(first_series_index)
@@ -120,13 +120,13 @@ finally:
 
 परिणाम:
 
-![श्रृंखला ओवरलैप](series_overlap.png)
+![सीरीज़ ओवरलैप](series_overlap.png)
 
-## **श्रृंखला फ़िल रंग बदलें**
+## **सीरीज़ फ़िल रंग बदलें**
 
-पूरी श्रृंखला के लिये डिफ़ॉल्ट फ़िल सेट करने हेतु [ChartSeries.getFormat](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getFormat) का उपयोग करें। यदि किसी बिंदु का फ़िल पहले से स्पष्ट रूप से सेट है, तो उसका [ChartDataPoint.getFormat](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getFormat) सेटिंग उस बिंदु के लिये श्रृंखला फ़िल को ओवरराइड करती है।
+पूरे सीरीज़ के लिए डिफ़ॉल्ट फ़िल सेट करने हेतु [ChartSeries.getFormat](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getFormat) का उपयोग करें। यदि कोई बिंदु पहले से स्पष्ट फ़िल रखता है, तो उसका [ChartDataPoint.getFormat](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getFormat) सेटिंग उस बिंदु के लिए सीरीज़ फ़िल को ओवरराइड करती है।
 
-निम्न उदाहरण पहले श्रृंखला पर ठोस नीला फ़िल लागू करता है:
+निम्न उदाहरण पहले सीरीज़ पर ठोस नीला फ़िल लागू करता है:
 
 ```python
 import jpype
@@ -159,11 +159,11 @@ finally:
 
 परिणाम:
 
-![श्रृंखला रंग](series_color.png)
+![सीरीज़ रंग](series_color.png)
 
-## **श्रृंखला नाम बदलें**
+## **सीरीज़ नाम बदलें**
 
-एक श्रृंखला नाम चार्ट डेटा वर्कबुक में संग्रहीत होता है और सामान्यतः लेजेंड में दिखाया जाता है। क्लस्टर्ड कॉलम चार्ट के लिये डिफ़ॉल्ट वर्कबुक में, सेल B1 (पंक्ति 0, स्तंभ 1) पहला श्रृंखला नाम रखती है। नीचे के उदाहरण में नामित वेरिएबल्स इस संरचना को स्पष्ट करते हैं:
+एक सीरीज़ नाम चार्ट डेटा वर्कबुक में संग्रहीत होता है और सामान्यतः लीजन में प्रदर्शित होता है। क्लस्टर्ड कॉलम चार्ट के डिफ़ॉल्ट वर्कबुक में, सेल B1 पंक्ति 0, स्तम्भ 1 पर स्थित होता है और पहला सीरीज़ नाम रखता है। नीचे दिए गये उदाहरण में नामित चर इस संरचना को स्पष्ट करते हैं:
 
 ```python
 import jpype
@@ -194,7 +194,7 @@ finally:
     presentation.dispose()
 ```
 
-आप [ChartSeries.getName](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getName) द्वारा पहले से संदर्भित सेल को भी अपडेट कर सकते हैं। यह दृष्टिकोण मौजूदा चार्ट में किसी विशिष्ट पंक्ति या स्तंभ को मानने से बचता है:
+आप [ChartSeries.getName](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getName) द्वारा पहले से संदर्भित सेल को भी अपडेट कर सकते हैं। यह तरीका मौजूदा चार्ट में किसी विशिष्ट पंक्ति और स्तम्भ को मानने से बचता है:
 
 ```python
 import jpype
@@ -226,15 +226,15 @@ finally:
 
 परिणाम:
 
-![श्रृंखला नाम](series_name.png)
+![सीरीज़ नाम](series_name.png)
 
-### **कई कोशिकाओं से नाम वाली श्रृंखला बनाएं**
+### **कई कोशिकाओं से बना नाम रखने वाली सीरीज़ बनाएं**
 
-जब उत्पाद नाम और रिपोर्टिंग अवधि अलग-अलग वर्कबुक कोशिकाओं में संग्रहीत होते हैं, तो संयुक्त श्रृंखला नाम उपयोगी होता है। उदाहरण के लिये, आप B1 में `Product A` और C1 में `2026` को मिलाकर एक ही श्रृंखला नाम बना सकते हैं, जबकि दोनों भाग स्रोत कोशिकाओं से जुड़े रहते हैं।
+जब उत्पाद नाम और रिपोर्टिंग अवधि अलग-अलग वर्कबुक कोशिकाओं में संग्रहीत हों, तब संयुक्त सीरीज़ नाम उपयोगी होता है। उदाहरण के लिये, आप `Product A` को B1 और `2026` को C1 में रख कर इन दोनों को एक ही सीरीज़ नाम में जोड़ सकते हैं, जबकि दोनों भाग अपने स्रोत कोशिकाओं से जुड़े रहें।
 
-[ChartDataWorkbook.getCellCollection](https://reference.aspose.com/slides/python-java/aspose.slides/chartdataworkbook/#getCellCollection) का उपयोग करके नाम रेंज प्राप्त करें, फिर उस कलेक्शन को [ChartSeriesCollection.add](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriescollection/#add) को पास करें। `skipHiddenCells` आर्ग्यूमेंट नियंत्रित करता है कि छिपी हुई कोशिकाएँ शामिल हों या नहीं: `True` उन्हें बाहर करता है, `False` उन्हें शामिल करता है। इस उदाहरण में `False` का प्रयोग करके नाम रेंज में प्रत्येक कोशिका को शामिल किया गया है।
+[ChartDataWorkbook.getCellCollection](https://reference.aspose.com/slides/python-java/aspose.slides/chartdataworkbook/#getCellCollection) का उपयोग करके नाम रेंज प्राप्त करें, फिर उस संग्रह को [ChartSeriesCollection.add](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriescollection/#add) को पास करें। `skipHiddenCells` तर्क यह नियंत्रित करता है कि छिपी हुई कोशिकाएँ शामिल हों या नहीं: `True` उन्हें छोड़ देता है, जबकि `False` शामिल करता है। यह उदाहरण `False` का उपयोग करके नाम रेंज की प्रत्येक कोशिका को शामिल करता है।
 
-निम्न उदाहरण एक प्रेज़ेंटेशन बनाता है जिसमें एक श्रृंखला और दो डेटा पॉइंट होते हैं। कोशिकाएँ B1:C1 केवल श्रृंखला नाम देती हैं; A2:A3 वर्गीकरण लेबल देती हैं, और B2:B3 संख्यात्मक मान देती हैं।
+निम्न उदाहरण एक प्रेज़ेंटेशन बनाता है जिसमें एक सीरीज़ और दो डेटा बिंदु होते हैं। कोशिकाएँ B1:C1 केवल सीरीज़ नाम प्रदान करती हैं; A2:A3 श्रेणी लेबल देती हैं, और B2:B3 संख्यात्मक मान देती हैं।
 
 ```python
 import jpype
@@ -258,13 +258,13 @@ try:
     workbook = chart.getChartData().getChartDataWorkbook()
     workbook.clear(0)
 
-    # इन दोनों कोशिकाओं से श्रृंखला का नाम प्राप्त होता है।
+    # ये दो कोशिकाएँ सीरीज़ नाम प्रदान करती हैं।
     workbook.getCell(0, 0, 1, "Product A")
     workbook.getCell(0, 0, 2, "2026")
     name_cells = workbook.getCellCollection("Sheet1!$B$1:$C$1", False)
     series = chart.getChartData().getSeries().add(name_cells, ChartType.ClusteredColumn)
 
-    # अलग-अलग कोशिकाओं से वर्गीकरण और संख्यात्मक डेटा बिंदु प्राप्त होते हैं।
+    # अलग-अलग कोशिकाएँ श्रेणियां और संख्यात्मक डेटा बिंदु प्रदान करती हैं।
     north_category = workbook.getCell(0, 1, 0, "North")
     south_category = workbook.getCell(0, 2, 0, "South")
     chart.getChartData().getCategories().add(north_category)
@@ -279,15 +279,52 @@ finally:
     presentation.dispose()
 ```
 
-परिणामी श्रृंखला नाम `Product A 2026` है, दो सेल मानों के बीच एक स्पेस के साथ। लेजेंड इसे दो स्तंभों के लिये एक ही प्रविष्टि के रूप में दिखाता है। नीचे की छवि परिणाम दर्शाती है:
+परिणामी सीरीज़ नाम `Product A 2026` है, दो सेल मानों के बीच एक स्पेस के साथ। लीजन इसे दोनों कॉलम के एक एकल प्रविष्टि के रूप में दिखाता है। नीचे चित्र परिणाम दर्शाता है:
 
-![उत्तरी और दक्षिणी मानों तथा संयोजित श्रृंखला नाम Product A 2026 के साथ कॉलम चार्ट](composite_series_name.png)
+![उत्पाद A 2026 संकलित सीरीज़ नाम के साथ उत्तरी और दक्षिणी मानों के साथ कॉलम चार्ट](composite_series_name.png)
 
-## **स्वचालित श्रृंखला फ़िल रंग प्राप्त करें**
+### **सीरीज़ नामों के स्रोत कोशिकाएँ प्राप्त करें**
 
-[ChartSeries.getAutomaticSeriesColor](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getAutomaticSeriesColor) श्रृंखला अनुक्रमांक और चार्ट शैली से गणना किए गए रंग को लौटाता है। यह वह रंग है जो तब उपयोग होता है जब श्रृंखला फ़िल स्पष्ट रूप से परिभाषित नहीं होती। मेथड को कॉल करने से केवल गणना किया गया रंग पढ़ा जाता है; यह नया फ़िल असाइन नहीं करता।
+सीरीज़ नाम कहाँ से आया है जानने के लिये, [ChartSeries.getName](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getName) पढ़ें और उसके [getDataSourceType](https://reference.aspose.com/slides/python-java/aspose.slides/basechartvalue/#getDataSourceType) को जांचें। `Worksheet` के लिये, [getCellsAddressInWorkbook](https://reference.aspose.com/slides/python-java/aspose.slides/stringchartvalue/#getCellsAddressInWorkbook) उन कोशिकाओं का पता लौटाता है जो नाम सप्लाई करती हैं। यह पता सीरीज़ के संख्यात्मक मानों को बाहर रखता है और चार्ट के सम्पूर्ण डेटा रेंज का प्रतिनिधित्व नहीं करता।
 
-निम्न उदाहरण प्रत्येक डिफ़ॉल्ट श्रृंखला का स्वचालित रंग प्रिंट करता है:
+अन्य स्रोत प्रकारों के लिये, विधि एक खाली स्ट्रिंग लौटाती है। किसी सीरीज़ का नाम अभी भी हो सकता है, जैसे एक स्ट्रिंग लिटरल, भले ही कार्यपत्रक पता उपलब्ध न हो।
+
+निम्न उदाहरण मानता है कि `sample.pptx` के पहले स्लाइड पर पहला शेप एक चार्ट है। कुछ सीरीज़ नाम कार्यपत्रक कोशिकाओं से आते हैं, और एक स्ट्रिंग लिटरल है। उदाहरण प्रत्येक नाम, उसका स्रोत प्रकार, और उपलब्ध होने पर उसका कार्यपत्रक पता प्रिंट करता है।
+
+```python
+import jpype
+import asposeslides
+
+if not jpype.isJVMStarted():
+    jpype.startJVM()
+
+from asposeslides.api import Chart, DataSourceType, Presentation
+
+presentation = Presentation("sample.pptx")
+try:
+    chart = presentation.getSlides().get_Item(0).getShapes().get_Item(0)
+
+    if isinstance(chart, Chart):
+        for series in chart.getChartData().getSeries():
+            name = series.getName()
+            address = name.getCellsAddressInWorkbook()
+            source_type = name.getDataSourceType()
+            source = "Worksheet" if source_type == DataSourceType.Worksheet else "StringLiterals"
+
+            print(f"Series name: {name}")
+            print(f"Data source: {source}")
+            print(f"Worksheet address: {address}" if address else "No worksheet address is available for this source type.")
+    else:
+        print("The first shape is not a chart.")
+finally:
+    presentation.dispose()
+```
+
+## **स्वचालित सीरीज़ फ़िल रंग प्राप्त करें**
+
+[ChartSeries.getAutomaticSeriesColor](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getAutomaticSeriesColor) सीरीज़ अनुक्रमांक और चार्ट शैली से गणना किया गया रंग लौटाता है। यह वही रंग है जो तब उपयोग होता है जब सीरीज़ फ़िल स्पष्ट रूप से परिभाषित नहीं हो। इस विधि को कॉल करने से गणना किया गया रंग पढ़ा जाता है; यह नया फ़िल असाइन नहीं करता।
+
+निम्न उदाहरण प्रत्येक डिफ़ॉल्ट सीरीज़ का स्वचालित रंग प्रिंट करता है:
 
 ```python
 import jpype
@@ -315,7 +352,7 @@ finally:
     presentation.dispose()
 ```
 
-डिफ़ॉल्ट चार्ट शैली के लिये उदाहरण आउटपुट:
+डिफ़ॉल्ट चार्ट शैली के लिए उदाहरण आउटपुट:
 
 ```text
 Series 0: java.awt.Color[r=79,g=129,b=189]
@@ -325,11 +362,11 @@ Series 2: java.awt.Color[r=155,g=187,b=89]
 
 सटीक रंग चार्ट शैली और थीम पर निर्भर करते हैं।
 
-## **एक चार्ट श्रृंखला के लिये इन्वर्ट फ़िल रंग सेट करें**
+## **एक चार्ट सीरीज़ के लिए इनवर्ट फ़िल रंग सेट करें**
 
-बार, कॉलम और बबल श्रृंखलाओं के लिये, [ChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#setInvertIfNegative) नकारात्मक मानों को अलग फ़िल के साथ दिखा सकता है। नियमित श्रृंखला फ़िल को ठोस सेट करें, इनवर्ज़न सक्षम करें, और नकारात्मक‑मान रंग को [ChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getInvertedSolidFillColor) के माध्यम से असाइन करें। नकारात्मक संख्याएँ वर्कबुक में अपरिवर्तित रहती हैं; केवल उनका प्रदर्शन रंग बदलता है।
+बार, कॉलम और बबल सीरीज़ के लिये, [ChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#setInvertIfNegative) नकारात्मक मानों को अलग फ़िल के साथ दिखा सकता है। नियमित सीरीज़ फ़िल को ठोस सेट करें, उलट को सक्रिय करें, और नकारात्मक‑मान रंग को [ChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getInvertedSolidFillColor) के माध्यम से असाइन करें। नकारात्मक संख्याएँ कार्यपत्रक में अपरिवर्तित रहती हैं; केवल उनके प्रदर्शन रंग बदलता है।
 
-निम्न उदाहरण डिफ़ॉल्ट चार्ट डेटा को एक श्रृंखला से बदलता है। शीट पंक्ति 0 में श्रृंखला नाम, स्तंभ 0 में वर्गीकरण नाम, और स्तंभ 1 में मान होते हैं:
+निम्न उदाहरण डिफ़ॉल्ट चार्ट डेटा को एक सीरीज़ से बदलता है। कार्यपत्रक पंक्ति 0 में सीरीज़ नाम, स्तम्भ 0 में श्रेणी नाम, और स्तम्भ 1 में मान होते हैं:
 
 ```python
 import jpype
@@ -391,9 +428,9 @@ finally:
 
 परिणाम:
 
-![इनवर्टेड ठोस फ़िल रंग](inverted_solid_fill_color.png)
+![इनवर्टेड सॉलिड फ़िल रंग](inverted_solid_fill_color.png)
 
-आप एक बिंदु के लिये इनवर्ज़न को [ChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#setInvertIfNegative) के जरिए सक्षम कर सकते हैं। नीचे के उदाहरण में, श्रृंखला के लिये इनवर्ज़न निष्क्रिय है और केवल चयनित बिंदु के लिये सक्रिय किया गया है। बिंदु को नकारात्मक मान भी असाइन किया गया है ताकि प्रभाव दिखे:
+आप एक बिंदु के लिये उलट को [ChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#setInvertIfNegative) के द्वारा सक्षम कर सकते हैं। अगले उदाहरण में, सीरीज़ के लिये उलट निष्क्रिय है और केवल चयनित बिंदु के लिये सक्षम किया गया है। इस बिंदु को भी नकारात्मक मान असाइन किया गया है ताकि प्रभाव दिखाई दे:
 
 ```python
 import jpype
@@ -433,11 +470,11 @@ finally:
     presentation.dispose()
 ```
 
-## **विशिष्ट डेटा पॉइंट मान साफ़ करें**
+## **एक विशिष्ट डेटा बिंदु मान साफ़ करें**
 
-एक बिंदु को खाली करने के लिये, उसके बैकिंग वर्कबुक सेल को `None` सेट करें, जबकि अन्य बिंदु बरकरार रहें। कॉलम चार्ट में, प्लॉट किया गया मान [ChartDataPoint.getValue](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getValue) के माध्यम से उपलब्ध है। डेटा पॉइंट वही वर्गीकरण स्थिति पर रहता है, पर चार्ट उस मान को खाली मान जैसा ट्रीट करता है।
+एक बिंदु को खाली करने के लिये, अन्य बिंदुओं को हटाए बिना, उसकी आधारभूत कार्यपत्रक कोशिका को `None` सेट करें। कॉलम चार्ट के लिये, प्लॉट किया गया मान [ChartDataPoint.getValue](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getValue) के द्वारा उपलब्ध होता है। डेटा बिंदु वही श्रेणी स्थिति में रहता है, पर चार्ट उसके मान को ब्लैंक मान सेटिंग्स के अनुसार खाली मानता है।
 
-निम्न उदाहरण पहले श्रृंखला के दूसरे बिंदु को ही साफ़ करता है:
+निम्न उदाहरण पहले सीरीज़ के केवल दूसरे बिंदु को साफ़ करता है:
 
 ```python
 import jpype
@@ -467,17 +504,17 @@ finally:
     presentation.dispose()
 ```
 
-स्कैटर चार्ट अलग‑अलग X और Y कोशिकाओं का प्रयोग करते हैं, और बबल चार्ट additionally आकार कोशिका का उपयोग करता है। केवल वह सेल साफ़ करें जो आप हटाना चाहते हैं। यदि आप अन्य बिंदु रखना चाहते हैं तो [ChartDataPointCollection.clear](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapointcollection/#clear) को न बुलाएँ, क्योंकि यह मेथड सभी डेटा पॉइंट को कलेक्शन से हटाता है।
+स्कैटर चार्ट अलग‑अलग X और Y कोशिकाओं का प्रयोग करते हैं, और बबल चार्ट additionally एक आकार कोशिका का उपयोग करता है। केवल उस कोशिका को साफ़ करें जो आप हटाना चाहते हैं। जब आप अन्य बिंदुओं को रखना चाहते हैं, तो [ChartDataPointCollection.clear](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapointcollection/#clear) को न कॉल करें, क्योंकि यह विधि पूरे कलेक्शन को हटा देती है।
 
-## **खाली कोशिकाओं के प्रदर्शन को नियंत्रित करें**
+## **खाली कोशिकाओं के प्रदर्शित होने को नियंत्रित करें**
 
-छिपी हुई कोशिकाएँ जिनमें मान होते हैं, उन्हें खाली कोशिकाओं से अलग माना जाता है। छिपी हुई पंक्तियों और स्तंभों से डेटा शामिल या बहिष्कृत करने के लिये देखें [Hidden Rows and Columns से डेटा शामिल करें](/slides/hi/python-java/chart-workbook/#include-data-from-hidden-rows-and-columns)।
+छिपी हुई कोशिकाएं जो मान रखती हैं, वे खाली कोशिकाओं से अलग मामला हैं। छिपी हुई पंक्तियों और स्तम्भों से डेटा को शामिल या बाहर रखने के लिये देखें [Include Data from Hidden Rows and Columns](/slides/hi/python-java/chart-workbook/#include-data-from-hidden-rows-and-columns)।
 
-एक खाली वर्कबुक सेल अनुपस्थित डेटा दर्शाता है; `0` वाला सेल ज्ञात संख्यात्मक मान दर्शाता है। किसी सेल को खाली करने के लिये [ChartDataCell.setValue](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatacell/#setValue) को `None` पास करें। शून्य मान सेटिंग चाहे जो भी हो, शून्य बना रहेगा।
+एक खाली कार्यपत्रक कोशिका अनुपस्थित डेटा दर्शाती है; `0` वाला कोशिका ज्ञात संख्यात्मक मान दर्शाता है। किसी कोशिका को खाली करने के लिये [ChartDataCell.setValue](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatacell/#setValue) को `None` के साथ कॉल करें। संख्या शून्य खाली‑कोशिका सेटिंग के बावजूद शून्य बना रहता है।
 
-खाली कोशिकाओं को चार्ट कैसे दिखाए, यह चुनने के लिये [Chart.setDisplayBlanksAs](https://reference.aspose.com/slides/python-java/aspose.slides/chart/#setDisplayBlanksAs) का उपयोग करें। यह सेटिंग पूरे चार्ट पर लागू होती है। यह खाली कोशिकाओं को शून्य या इंटरपोलेटेड मान से भरने के बिना प्लॉट व्यवहार को बदलती है।
+खाली कोशिकाओं के प्रदर्शित होने को चुनने के लिये [Chart.setDisplayBlanksAs](https://reference.aspose.com/slides/python-java/aspose.slides/chart/#setDisplayBlanksAs) का उपयोग करें। यह सेटिंग पूरे चार्ट पर लागू होती है और ब्लैंक्स को कैसे प्लॉट किया जायेगा, इसे बदलती है, बिना खाली कार्यपत्रक कोशिका को शून्य या इंटरपोलेटेड मान से भरने के।
 
-निम्न स्व‑निहित उदाहरण एक लाइन चार्ट बनाता है जिसमें एक श्रृंखला है, Day 3 का मान साफ़ करता है, और प्रत्येक मोड के साथ एक ही चार्ट सहेजता है। कोई इनपुट फ़ाइल आवश्यक नहीं। [ChartDataWorkbook](https://reference.aspose.com/slides/python-java/aspose.slides/chartdataworkbook/) शीट 0, स्तंभ 0 को वर्गीकरण लेबल के लिये, और स्तंभ 1 को मान के लिये उपयोग करता है; पंक्ति 0 में श्रृंखला नाम रहता है। अंतिम डेटा `10, 20, empty, 30, 40` है।
+निम्न स्व-निहित उदाहरण एक लाइन चार्ट बनाता है जिसमें एक सीरीज़ है, दिन 3 का मान साफ़ करता है, और प्रत्येक मोड के साथ समान चार्ट को सहेजता है। कोई इनपुट फ़ाइल आवश्यक नहीं है। [ChartDataWorkbook](https://reference.aspose.com/slides/python-java/aspose.slides/chartdataworkbook/) कार्यपत्रक 0, स्तम्भ 0 को श्रेणी लेबल के लिये, और स्तम्भ 1 को मानों के लिये उपयोग करता है; पंक्ति 0 में सीरीज़ नाम रखता है। अंतिम डेटा `10, 20, empty, 30, 40` है।
 
 ```python
 import jpype
@@ -521,19 +558,19 @@ finally:
     presentation.dispose()
 ```
 
-प्रत्येक आउटपुट फ़ाइल को सहेजते समय मोड का नाम दिया जाता है: `empty_cells_Gap.pptx`, `empty_cells_Zero.pptx`, और `empty_cells_Span.pptx`। केवल एक संस्करण सहेजने के लिये, इच्छित मोड सेट करें और प्रेज़ेंटेशन को एक बार सहेजें।
+प्रत्येक आउटपुट फ़ाइल उस मोड को सहेजती है जो सहेजने से पहले असाइन किया गया था: `empty_cells_Gap.pptx`, `empty_cells_Zero.pptx`, और `empty_cells_Span.pptx`। केवल एक संस्करण सहेजने के लिये, वांछित मोड असाइन करें और प्रेज़ेंटेशन को एक बार सहेजें, मोडों पर इटरशन न करें।
 
-नीचे तुलना दर्शाती है कि सभी तीन फ़ाइलों में एक ही डेटा कैसे दिखता है। Day 3 हर केस में वर्कबुक में खाली है:
+नीचे तुलना दिखाती है कि सभी तीन फ़ाइलों में समान डेटा कैसे दिखता है। दिन 3 सभी मामलों में कार्यपत्रक में खाली है:
 
-![लाइन चार्ट जिसमें समान डेटा: Gap लाइन को Day 3 पर तोड़ता है, Zero लाइन को शून्य तक गिराता है, और Span Day 2 को Day 4 से जोड़ता है।](display_blanks_as.png)
+![लाइन चार्ट में समान डेटा: गैप दिन 3 पर लाइन को तोड़ता है, ज़ीरो लाइन को शून्य पर ड्रॉप करता है, और स्पैन दिन 2 को दिन 4 से जोड़ता है।](display_blanks_as.png)
 
-दृश्यमान प्रभाव चार्ट प्रकार पर निर्भर करता है। लाइन चार्ट सभी तीन मोड को आसानी से तुलना करने देता है। बार और कॉलम चार्ट में एक गुम श्रेणी के ऊपर जोड़ने के लिये कोई लाइन नहीं होती, इसलिए `Span` उपरोक्त जैसा कनेक्टिंग सेगमेंट नहीं बना सकता; एक गुम कॉलम और शून्य‑ऊँचाई वाला कॉलम भी समान दिखाई दे सकता है। इसी प्रकार, केवल मार्कर वाले स्कैटर चार्ट में कोई कनेक्टिंग लाइन नहीं होती। प्रत्येक चार्ट प्रकार में तीन अलग-अलग परिणाम की उम्मीद न करें; अपने उपयोग के प्रकार के लिये आउटपुट की जाँच करें।
+दृश्य प्रभाव चार्ट प्रकार पर निर्भर करता है। लाइन चार्ट सभी तीन मोड्स की तुलना आसान बनाता है। बार और कॉलम चार्ट में कोई लाइन नहीं होती जो अनुपलब्ध श्रेणी के उपर जुड़ सके, इसलिए `Span` उपर्युक्त कनेक्टिंग सेगमेंट नहीं बना सकता; एक गायब कॉलम और शून्य‑ऊँचाई वाला कॉलम भी समान दिख सकते हैं। इसी प्रकार, केवल मार्कर वाले स्कैटर चार्ट में कोई कनेक्टिंग लाइन नहीं होती। हर चार्ट प्रकार के लिये तीन अलग‑अलग परिणाम की उम्मीद न रखें; अपने उपयोग के प्रकार के लिये आउटपुट जाँचें।
 
-## **श्रृंखला गैप विड्थ सेट करें**
+## **सीरीज़ गैप चौड़ाई सेट करें**
 
-गैप विड्थ समान बार या कॉलम क्लस्टर के बीच की दूरी है, जिसे बार या कॉलम की चौड़ाई के प्रतिशत में दर्शाया जाता है। ओवरलैप की तरह, यह पैरेंट श्रृंखला समूह से संबंधित है, ना कि व्यक्तिगत श्रृंखला से। समूह के लिये एक बार [ChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriesgroup/#setGapWidth) कॉल करें। बड़ा मान क्लस्टर के बीच अधिक जगह बनाता है; छोटा मान उन्हें सघन करता है।
+गैप चौड़ाई पड़ोसी बार या कॉलम क्लस्टर के बीच की जगह है, जो बार या कॉलम चौड़ाई के प्रतिशत के रूप में व्यक्त की जाती है। ओवरलैप की तरह, यह पैरेंट सीरीज़ ग्रुप से संबंधित होती है, न कि एकल सीरीज़ से। समूह के लिये एक बार [ChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriesgroup/#setGapWidth) कॉल करें। बड़ा मान क्लस्टर के बीच अधिक जगह बनाता है; छोटा मान उन्हें घना बनाता है।
 
-निम्न उदाहरण गैप विड्थ बदलता है और केवल अंतिम प्रेज़ेंटेशन को सहेजता है:
+निम्न उदाहरण गैप चौड़ाई बदलता है और केवल अंतिम प्रेज़ेंटेशन को सहेजता है:
 
 ```python
 import jpype
@@ -564,15 +601,15 @@ finally:
 
 परिणाम:
 
-![गैप विड्थ](gap_width.png)
+![गैप चौड़ाई](gap_width.png)
 
-## **श्रृंखला रेखाएँ दिखाएँ या छिपाएँ**
+## **सीरीज़ लाइनों को दिखाएँ या छिपाएँ**
 
-श्रृंखला रेखाएँ चार्ट के संबंधित भागों को दृश्य रूप से जोड़ती हैं। समर्थित स्टैक्ड बार और ऑफ‑पाई चार्ट में उन्हें दिखाने या छिपाने के लिये [ChartSeriesGroup.setSeriesLines](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriesgroup/#setSeriesLines) का उपयोग करें। दो‑आयामी स्टैक्ड बार और कॉलम चार्ट में, वे श्रेणियों के पार स्टैक सीमा को जोड़ती हैं। पाई ऑफ़ पाई और बार ऑफ़ पाई चार्ट में, वे मुख्य प्लॉट को द्वितीयक प्लॉट से जोड़ती हैं। यह सेटिंग अन्य चार्ट प्रकारों के लिये सामान्य कनेक्टर नहीं है।
+सीरीज़ लाइनों का कार्य चार्ट के संबंधित भागों को दृश्य रूप से जोड़ना है। समर्थित स्टैक्ड बार और OfPie चार्ट में इन्हें दिखाने या छिपाने के लिये [ChartSeriesGroup.setSeriesLines](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriesgroup/#setSeriesLines) का प्रयोग करें। दो‑आयामी स्टैक्ड बार और कॉलम चार्ट में, ये श्रेणियों के पार संबंधित स्टैक सीमाओं को जोड़ती हैं। Pie of Pie और Bar of Pie चार्ट में, ये मुख्य प्लॉट को द्वितीयक प्लॉट से जोड़ती हैं। यह सेटिंग अन्य चार्ट प्रकारों के लिये सामान्य कनेक्टर नहीं है।
 
-समूह तक पहुँचने के लिये [ChartSeries.getParentSeriesGroup](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getParentSeriesGroup) का उपयोग करें। यह सेटिंग समूह के प्रत्येक श्रृंखला पर लागू होती है। [ChartSeries.hasSeriesLines](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#hasSeriesLines) केवल पढ़ने योग्य है और पैरेंट समूह की सेटिंग को दर्शाता है; इसे अपडेट करने के लिये समूह के सेट्टर को कॉल करें।
+[ChartSeries.getParentSeriesGroup](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getParentSeriesGroup) के माध्यम से समूह तक पहुँचें। यह सेटिंग उस समूह की हर सीरीज़ पर लागू होती है। [ChartSeries.hasSeriesLines](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#hasSeriesLines) केवल‑पढ़ने‑योग्य है और पैरेंट समूह की सेटिंग को दर्शाता है; इसे अपडेट करने के लिये समूह के setter को कॉल करें।
 
-निम्न उदाहरण एक [PieOfPie](https://reference.aspose.com/slides/python-java/aspose.slides/charttype/#PieOfPie) चार्ट बनाता है जिसमें डिफ़ॉल्ट डेटा होता है। यह श्रृंखला रेखाएँ सक्षम और फिर निष्क्रिय करके दो प्रेज़ेंटेशन सहेजता है, तुलना के लिये।
+निम्न उदाहरण एक [PieOfPie](https://reference.aspose.com/slides/python-java/aspose.slides/charttype/#PieOfPie) चार्ट बनाता है जिसमें डिफ़ॉल्ट डेटा है। यह वही चार्ट दो प्रेज़ेंटेशन में सहेजता है—एक में सीरीज़ लाइनों को सक्षम किया गया और दूसरे में निष्क्रिय, तुलना के लिये दो फ़ाइलें बनती हैं।
 
 ```python
 import jpype
@@ -600,51 +637,51 @@ finally:
     presentation.dispose()
 ```
 
-| श्रृंखला रेखाएँ सक्षम | श्रृंखला रेखाएँ निष्क्रिय |
+| सीरीज़ लाइनों को सक्षम | सीरीज़ लाइनों को निष्क्रिय |
 | --- | --- |
-| ![श्रृंखला रेखाएँ सक्षम पाई ऑफ़ पाई चार्ट](series_lines_enabled.png) | ![श्रृंखला रेखाएँ निष्क्रिय पाई ऑफ़ पाई चार्ट](series_lines_disabled.png) |
-| दो रेखाएँ मुख्य पाई को द्वितीयक पाई से जोड़ती हैं। | दोनों पाई दिखाई देते हैं, लेकिन कनेक्टिंग रेखाएँ छिपी होती हैं। |
+| ![सीरीज़ लाइन सहित पाई ऑफ़ पाई चार्ट](series_lines_enabled.png) | ![सीरीज़ लाइन बिना पाई ऑफ़ पाई चार्ट](series_lines_disabled.png) |
+| दो लाइनों से मुख्य पाई को द्वितीयक पाई से जोड़ा जाता है। | दोनों पाई दृश्यमान रहते हैं, पर कनेक्टिंग लाइनों को छिपा दिया गया है। |
 
-श्रृंखला रेखाएँ डेटा लेबल लीडर रेखाओं से अलग होती हैं, जो लेबल को उनके डेटा बिंदुओं से जोड़ती हैं; ग्रिडलाइन, जो चार्ट अक्षों पर अंतराल को चिह्नित करती हैं; और लाइन चार्ट की रेखाएँ, जो डेटा मानों को दर्शाती हैं। यह सेटिंग उन तत्वों को नियंत्रित नहीं करती।
+सीरीज़ लाइनों का अंतर डेटा लेबल लीडर लाइनों, ग्रिडलाइन, और लाइन चार्ट की लाइनों से अलग है। यह सेटिंग उन तत्वों को नियंत्रित नहीं करती।
 
-## **अक्सर पूछे जाने वाले प्रश्न**
+## **FAQ**
 
-**कौन‑से चार्ट प्रकार डेटा श्रृंखला को समर्थन देते हैं?**
+**कौन‑से चार्ट प्रकार डेटा सीरीज़ का समर्थन करते हैं?**
 
-[ChartType](https://reference.aspose.com/slides/python-java/aspose.slides/charttype/) enumeration द्वारा प्रदर्शित सभी चार्ट प्रकार डेटा उपयोग करते हैं, लेकिन उनकी श्रृंखलाओं में मूल्य संरचना या सेटिंग्स समान नहीं हो सकती। उदाहरण के लिये, वर्गीकरण चार्ट में वर्गीकरण और मान होते हैं, स्कैटर चार्ट में X और Y मान, और बबल चार्ट में बबल आकार जोड़ते हैं। डेटा‑पॉइंट निर्माण विधि का चयन श्रृंखला प्रकार के अनुसार करें। ओवरलैप और गैप विड्थ जैसी विकल्प केवल संगत बार या कॉलम समूहों पर लागू होते हैं।
+[ChartType](https://reference.aspose.com/slides/python-java/aspose.slides/charttype/) enumeration द्वारा दर्शाए गये सभी चार्ट प्रकार डेटा का उपयोग करते हैं, पर उनकी सीरीज़ सबको समान मान संरचना या सेटिंग नहीं मिलती। उदाहरण के लिये, श्रेणी चार्ट श्रेणियों और मानों का उपयोग करते हैं, स्कैटर चार्ट X और Y मानों का, और बबल चार्ट बबल आकार जोड़ते हैं। सीरीज़ प्रकार के अनुसार डेटा‑बिंदु निर्माण विधि चुनें। ओवरलैप और गैप चौड़ाई जैसी विकल्प केवल संगत बार या कॉलम समूहों पर लागू होते हैं।
 
-**चार्ट श्रृंखला समूह क्या है?**
+**एक चार्ट सीरीज़ ग्रुप क्या है?**
 
-[ChartSeriesGroup](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriesgroup/) में संगत श्रृंखलाएँ होती हैं जो समूह‑स्तर के प्लॉट सेटिंग्स साझा करती हैं। एक संयोजन चार्ट में एक से अधिक समूह हो सकते हैं, इसलिए एक श्रृंखला के माध्यम से पहुँचा गया समूह सभी श्रृंखलाओं को आवश्यक रूप से बदल नहीं सकता।
+एक [ChartSeriesGroup](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriesgroup/) में संगत सीरीज़ होते हैं जो ग्रुप‑स्तर की प्लॉट सेटिंग्स साझा करते हैं। संयोजन चार्ट में एक से अधिक समूह हो सकते हैं, इसलिए एक सीरीज़ के माध्यम से पहुँचा गया ग्रुप बदलना हमेशा सभी सीरीज़ को प्रभावित नहीं करता।
 
-**क्या नए बनाए गए चार्ट में डिफ़ॉल्ट डेटा होता है?**
+**क्या नया बनाया गया चार्ट डिफ़ॉल्ट डेटा रखता है?**
 
-हाँ। डिफ़ॉल्ट रूप से, [ShapeCollection.addChart](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addChart) नमूना श्रृंखलाएँ, वर्गीकरण और मान बनाता है। आप इन कोशिकाओं को संपादित कर सकते हैं या पूर्णतः कस्टम डेटा सेट जोड़ने से पहले श्रृंखला एवं वर्गीकरण कलेक्शन को साफ़ कर सकते हैं। एक ओवरलोड भी डिफ़ॉल्ट डेटा के बिना चार्ट बना सकता है।
+हाँ। डिफ़ॉल्ट रूप से, [ShapeCollection.addChart](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addChart) नमूना सीरीज़, श्रेणियां, और मान बनाता है। आप उन कोशिकाओं को संपादित कर सकते हैं या पूरी तरह कस्टम डेटा सेट जोड़ने से पहले दोनों सीरीज़ और श्रेणी कलेक्शन को साफ़ कर सकते हैं। एक ओवरलोड भी डिफ़ॉल्ट डेटा के बिना चार्ट बना सकता है।
 
 **चार्ट ऑब्जेक्ट वर्कबुक कोशिकाओं से कैसे जुड़ते हैं?**
 
-श्रृंखला नाम, वर्गीकरण लेबल और डेटा‑पॉइंट मान [ChartDataWorkbook](https://reference.aspose.com/slides/python-java/aspose.slides/chartdataworkbook/) में कोशिकाओं को संदर्भित करते हैं। किसी संदर्भित कोशिका को बदलने से संबंधित चार्ट तत्व अपडेट होते हैं। कस्टम डेटा बनाते समय, सुनिश्चित करें कि वर्गीकरण पंक्तियाँ और श्रृंखला‑मान पंक्तियाँ संरेखित हों ताकि प्रत्येक बिंदु इच्छित वर्गीकरण के तहत प्लॉट हो।
+सीरीज़ नाम, श्रेणी लेबल, और डेटा‑बिंदु मान [ChartDataWorkbook](https://reference.aspose.com/slides/python-java/aspose.slides/chartdataworkbook/) की कोशिकाओं को संदर्भित करते हैं। संदर्भित कोशिका को बदलने से संबंधित चार्ट तत्व अपडेट हो जाता है। जब आप कस्टम डेटा बनाते हैं, तो श्रेणी पंक्तियों और सीरीज़‑मान पंक्तियों को इस प्रकार संरेखित रखें कि हर बिंदु इच्छित श्रेणी के अंतर्गत प्लॉट हो।
 
-**एक श्रृंखला के बजाय एक बिंदु कैसे साफ़ करूँ?**
+**मैं पूरी सीरीज़ के बजाय केवल एक बिंदु कैसे साफ़ करूँ?**
 
-`None` सेट करके संबंधित मान कोशिका को खाली रखें, जिससे बिंदु की वर्गीकरण स्थिति बनी रहती है। केवल पूरी श्रृंखला हटाने के लिये [ChartDataPointCollection.clear](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapointcollection/#clear) न उपयोग करें, क्योंकि यह सभी बिंदुओं को कलेक्शन से हटाता है।
+संबंधित मूल्य कोशिका को `None` सेट करें ताकि बिंदु की श्रेणी स्थिति एक खाली बिंदु के रूप में बनी रहे। केवल उस बिंदु को हटाने के लिये [ChartDataPointCollection.clear](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapointcollection/#clear) न कॉल करें, क्योंकि यह विधि उस सीरीज़ के सभी बिंदुओं को हटा देती है।
 
 **खाली बिंदु कैसे प्रदर्शित होते हैं?**
 
-परिणाम चार्ट प्रकार और [Chart.setDisplayBlanksAs](https://reference.aspose.com/slides/python-java/aspose.slides/chart/#setDisplayBlanksAs) द्वारा निर्धारित सेटिंग पर निर्भर करता है। समर्थित चार्ट खाली को गैप, शून्य मान या पड़ोसी बिंदुओं को जोड़कर दिखा सकते हैं। अपनी प्रस्तुति में अनुपलब्ध डेटा के अर्थ से मेल खाने वाला सेटिंग चुनें। पूर्ण उदाहरण और दृश्य तुलना के लिये देखें [खाली कोशिकाओं के प्रदर्शन को नियंत्रित करें](#control-the-display-of-empty-cells)।
+परिणाम चार्ट प्रकार और [Chart.setDisplayBlanksAs](https://reference.aspose.com/slides/python-java/aspose.slides/chart/#setDisplayBlanksAs) द्वारा कॉन्फ़िगर किए गये मान पर निर्भर करता है। समर्थित चार्ट ब्लैंक्स को गैप, शून्य मान, या पारस्परिक बिंदुओं को जोड़ कर दिखा सकते हैं। अपनी प्रस्तुति में अनुपलब्ध डेटा के अर्थ के अनुसार उपयुक्त सेटिंग चुनें। पूर्ण उदाहरण और दृश्य तुलना के लिये देखें [Control the Display of Empty Cells](#control-the-display-of-empty-cells)।
 
-**नकारात्मक मानों का फ़ॉर्मेट क्या है?**
+**नकारात्मक मानों का फॉर्मेट क्या है?**
 
-समर्थित बार, कॉलम और बबल श्रृंखलाओं के लिये, [ChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#setInvertIfNegative) को कॉल करें और [ChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getInvertedSolidFillColor) से प्राप्त रंग सेट करें। आप व्यक्तिगत बिंदु के लिये [ChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#setInvertIfNegative) से व्यवहार को ओवरराइड कर सकते हैं। ये मेथड फ़ॉर्मेटिंग को प्रभावित करते हैं, न कि संग्रहीत संख्यात्मक मानों को।
+समर्थित बार, कॉलम और बबल सीरियों के लिये, [ChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#setInvertIfNegative) को कॉल करें और [ChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getInvertedSolidFillColor) द्वारा लौटाए गये रंग को सेट करें। आप एक व्यक्तिगत बिंदु के लिये [ChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#setInvertIfNegative) से व्यवहार को ओवरराइड कर सकते हैं। ये विधियां फॉर्मेटिंग को प्रभावित करती हैं, न कि संग्रहीत संख्यात्मक मानों को।
 
-**जब श्रृंखला और बिंदु दोनों फ़ॉर्मेटेड हों, तो कौन जीतता है?**
+**जब दोनों सीरीज़ और बिंदु फॉर्मेटेड हों तो कौन‑सी सेटिंग जीतती है?**
 
-स्पष्ट डेटा‑पॉइंट फ़ॉर्मेटिंग उस बिंदु के लिये प्राथमिकता रखती है। अन्य बिंदु स्पष्ट श्रृंखला फ़ॉर्मेट या, यदि श्रृंखला फ़ॉर्मेट परिभाषित नहीं है, तो स्वचालित चार्ट शैली और थीम का उपयोग जारी रखते हैं। समूह सेटिंग्स जैसे ओवरलैप और गैप विड्थ लेआउट को नियंत्रित करती हैं और बिंदु‑स्तर के फ़ॉर्मेट ओवरराइड नहीं होतीं।
+विशिष्ट बिंदु के लिये स्पष्ट डेटा‑बिंदु फॉर्मेटिंग प्राथमिकता लेती है। अन्य बिंदु स्पष्ट सीरीज़ फॉर्मेट या, यदि सीरीज़ फॉर्मेट परिभाषित नहीं है, तो स्वचालित चार्ट शैली और थीम का उपयोग जारी रखते हैं। ओवरलैप और गैप चौड़ाई जैसी ग्रुप सेटिंग्स लेआउट को नियंत्रित करती हैं और बिंदु‑स्तर के फॉर्मेटिंग ओवरराइड नहीं हैं।
 
-**क्या किसी चार्ट में श्रृंखलाओं की संख्या पर कोई सीमा है?**
+**क्या चार्ट में सीरीज़ की संख्या पर कोई सीमा है?**
 
-Aspose.Slides कोई अलग‑से‑स्थिर श्रृंखला‑गणना सीमा नहीं लगाता। व्यावहारिक रूप से, प्रस्तुति फ़ाइल प्रतिबंध, उपलब्ध मेमोरी, रेंडरिंग समय और चार्ट की पठनीयता उपयोगी सीमा तय करती है।
+Aspose.Slides कोई अलग‑से‑निर्धारित सीरीज़‑गणना सीमा नहीं लगाता। व्यवहारिक रूप से, प्रस्तुति फ़ाइल सीमाएँ, उपलब्ध स्मृति, रेंडरिंग समय, और चार्ट की पठनीयता उपयोगी सीमा तय करती हैं।
 
-**जब कॉलम बहुत करीब या बहुत दूर हों, तो क्या बदलूँ?**
+**जब कॉलम बहुत निकट या बहुत दूर हों, तो क्या बदलना चाहिए?**
 
-उचित पैरेंट श्रृंखला समूह पर [ChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriesgroup/#setGapWidth) को कॉल करें। मान बढ़ाकर क्लस्टर के बीच की दूरी बढ़ाएँ, या घटाकर उन्हें करीब लाएँ।
+उचित पैरेंट सीरीज़ ग्रुप पर [ChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriesgroup/#setGapWidth) को कॉल करें। मान बढ़ाकर क्लस्टर के बीच की जगह बढ़ाएँ, या घटाकर क्लस्टर को करीब लाएँ।

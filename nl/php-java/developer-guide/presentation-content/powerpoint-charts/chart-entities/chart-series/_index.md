@@ -1,48 +1,48 @@
 ---
-title: Beheer grafiekreeksen in presentaties met PHP
+title: Beheer grafiekreeksen in presentaties in PHP
 linktitle: Gegevensreeksen
 type: docs
 url: /nl/php-java/chart-series/
 keywords:
-- grafiekreeks
-- reeks overlap
+- grafiekreeksen
+- overlap van reeksen
 - reeks kleur
 - reeksnaam
-- datapunt
+- datumpunt
 - werkboekcel
-- reeksgat
+- reeks tussenruimte
 - negatieve waarde
 - PowerPoint
 - presentatie
 - PHP
 - Aspose.Slides
-description: "Leer hoe u grafiekreeksen, datapunt, werkboekcellen, opmaak, overlap, gatbreedte en negatieve waarden in presentaties met PHP kunt beheren."
+description: "Leer hoe u grafiekreeksen, datapunten, werkboekcellen, opmaak, overlap, tussenruimte en negatieve waarden in presentaties kunt beheren met PHP."
 ---
 ## **Overzicht**
 
-Een grafiek kan zijn getekende waarden opslaan in werkboekcellen of rechtstreeks als numerieke literal. Een [ChartSeries](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/) vertegenwoordigt een set gerelateerde waarden, en elke [ChartDataPoint](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/) vertegenwoordigt een punt in die reeks. [ChartCategory](https://reference.aspose.com/slides/php-java/aspose.slides/chartcategory/) objecten leveren de labels of groepeerwaarden die door de reeksen worden gedeeld. In grafieken die met standaardgegevens zijn gemaakt, gebruiken reeksnamen, categorieën en puntwaarden [ChartDataCell](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatacell/) objecten uit het werkboek van de grafiek.
+Een diagram kan zijn geplotte waarden opslaan in werkboekcellen of rechtstreeks als numerieke literals. Een [ChartSeries](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/) vertegenwoordigt één set verwante waarden, en elk [ChartDataPoint](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/) vertegenwoordigt een punt in die serie. [ChartCategory](https://reference.aspose.com/slides/php-java/aspose.slides/chartcategory/)‑objecten leveren de labels of groeperingswaarden die door de series worden gedeeld. In diagrammen die met standaardgegevens zijn aangemaakt, gebruiken seriesnamen, categorieën en puntwaarden [ChartDataCell](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatacell/)‑objecten uit het diagramwerkboek.
 
-Voor een typische categorie‑grafiek gebruikt het standaardwerkboek rij 0 voor reeksnamen, kolom 0 voor categorienamen en de overige cellen voor reekswaarden. Werkblad‑, rij‑ en kolomindexen die aan [ChartDataWorkbook::getCell](https://reference.aspose.com/slides/php-java/aspose.slides/chartdataworkbook/getcell/) worden doorgegeven, zijn nul‑gebaseerd. Deze indeling is bruikbaar wanneer u een grafiek met standaardgegevens maakt, maar ga er niet van uit dat elke bestaande grafiek dit gebruikt. Voor een geladen presentatie, inspecteer de cellen waarnaar de reeksen, categorieën en datapunten verwijzen voordat u werkboekwaarden wijzigt.
+Voor een typisch categorie‑diagram gebruikt het standaardwerkboek rij 0 voor seriesnamen, kolom 0 voor categoriale namen, en de resterende cellen voor serieswaarden. Werkblad‑, rij‑ en kolom‑indexen die aan [ChartDataWorkbook::getCell](https://reference.aspose.com/slides/php-java/aspose.slides/chartdataworkbook/#getCell) worden doorgegeven, zijn nul‑gebaseerd. Deze indeling is handig wanneer je een diagram maakt met standaardgegevens, maar ga er niet van uit dat elk bestaand diagram dit gebruikt. Voor een geladen presentatie, inspecteer de cellen waarnaar de series, categorieën en datapunten verwijzen voordat je werkboekwaarden wijzigt.
 
-Grafiekinstellingen hebben drie verschillende scopes:
+Diagraminstellingen hebben drie verschillende scopes:
 
-- Instellingen op reeksniveau, zoals [ChartSeries::getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/getformat/), bepalen de standaardweergave voor alle punten in één reeks.
-- Instellingen op datapuntniveau, zoals [ChartDataPoint::getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/getformat/), overschrijven de reeksweergave voor één punt.
-- Groepsinstellingen zijn van toepassing op compatibele reeksen die tot dezelfde [ChartSeriesGroup](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/) behoren. Toegang tot de groep via [ChartSeries::getParentSeriesGroup](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/getparentseriesgroup/) wanneer u opties zoals overlap of gatbreedte moet instellen.
+- Instellingen op serieniveau, zoals [ChartSeries::getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getFormat), bieden de standaardvormgeving voor alle punten in één serie.
+- Instellingen per datumpunt, zoals [ChartDataPoint::getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/#getFormat), overschrijven de series‑vormgeving voor één punt.
+- Groepsinstellingen gelden voor compatibele series die tot dezelfde [ChartSeriesGroup](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/) behoren. Open de groep via [ChartSeries::getParentSeriesGroup](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getParentSeriesGroup) wanneer je opties wilt instellen zoals overlap of tussenruimte.
 
-Wanneer er geen expliciete vulling voor punt of reeks is ingesteld, bepalen de grafiekstijl en het thema het automatische uiterlijk. Wanneer zowel reeks‑ als puntopmaak aanwezig zijn, heeft de puntopmaak voorrang voor dat punt.
+Wanneer er geen expliciete punt‑ of series‑vulling is ingesteld, bepalen de diagramstijl en het themabeeld de automatische weergave. Wanneer zowel series‑ als punt‑vormgeving aanwezig zijn, heeft de punt‑vormgeving voorrang voor dat punt.
 
 ![chart-series-powerpoint](chart-series-powerpoint.png)
 
-Voor een gekloonde cilindergrafiek, zie hoe [het wijzigen van het 3D-reeks‑type of de balkvorm](/slides/nl/php-java/3d-chart/#change-the-3d-series-type-and-bar-shape) de eerste reeks beïnvloedt.
+Voor een gegroepeerd cilinderdia­gram kun je zien hoe [changing the 3D series type or bar shape](/slides/nl/php-java/3d-chart/#change-the-3d-series-type-and-bar-shape) de eerste serie beïnvloedt.
 
-## **Reekswaarden instellen met numerieke literal**
+## **Serieswaarden instellen met numerieke literals**
 
-Gebruik numerieke literal wanneer reekswaarden afkomstig zijn van toepassingsdata of berekeningen en geen verwijzingen naar werkbladcellen nodig hebben. Roep [setDataSourceTypeForValues](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/setdatasourcetypeforvalues/) aan met [DataSourceType::DoubleLiterals](https://reference.aspose.com/slides/php-java/aspose.slides/datasourcetype/) voordat u het resultaat van elk punt's [getValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/getvalue/) toewijst via [setAsLiteralDouble](https://reference.aspose.com/slides/php-java/aspose.slides/doublechartvalue/setasliteraldouble/).
+Gebruik numerieke literals wanneer serie‑waarden afkomstig zijn van applicatiedata of berekeningen en geen verwijzingen naar werkbladcellen nodig hebben. Roep [setDataSourceTypeForValues](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForValues) aan met [DataSourceType::DoubleLiterals](https://reference.aspose.com/slides/php-java/aspose.slides/datasourcetype/) voordat je voor elk punt het resultaat van [getValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/#getValue) toewijst via [setAsLiteralDouble](https://reference.aspose.com/slides/php-java/aspose.slides/doublechartvalue/#setAsLiteralDouble).
 
-De collectie‑instelling bepaalt het brontype van alle puntwaarden in die reeks. De [getDataSourceType](https://reference.aspose.com/slides/php-java/aspose.slides/basechartvalue/) methode van elke puntwaarde meldt het geselecteerde type; wijzig het via de collectie‑instelling. Met `Worksheet` gebruikt u [getAsCell](https://reference.aspose.com/slides/php-java/aspose.slides/doublechartvalue/getascell/) om de referentiecel te benaderen. Met `DoubleLiterals` gebruikt u [getAsLiteralDouble](https://reference.aspose.com/slides/php-java/aspose.slides/doublechartvalue/getasliteraldouble/) of `setAsLiteralDouble` om het getal rechtstreeks te lezen of te schrijven.
+De collectiesetting bepaalt het brontype van alle puntwaarden in die serie. Elke puntwaarde‑[getDataSourceType](https://reference.aspose.com/slides/php-java/aspose.slides/basechartvalue/)‑methode geeft het geselecteerde type terug; wijzig het via de collectiesetting. Met `Worksheet` gebruik je [getAsCell](https://reference.aspose.com/slides/php-java/aspose.slides/doublechartvalue/#getAsCell) om de verwezen cel op te vragen. Met `DoubleLiterals` gebruik je [getAsLiteralDouble](https://reference.aspose.com/slides/php-java/aspose.slides/doublechartvalue/#getAsLiteralDouble) of `setAsLiteralDouble` om het getal rechtstreeks te lezen of te schrijven.
 
-Het volgende voorbeeld maakt een kolomgrafiek met standaardreeksen en -categorieën, en kent vervolgens berekende waarden van 10, 20, enzovoort toe aan de bestaande punten van de eerste reeks. Het slaat de presentatie op, opent deze opnieuw, en drukt de opgeslagen waarden af.
+Het volgende voorbeeld maakt een kolomdiagram met standaard series en categorieën, en kent vervolgens berekende waarden 10, 20, enz. toe aan de bestaande punten van de eerste serie. Het slaat de presentatie op, opent deze opnieuw, en drukt de opgeslagen waarden af.
 
 ```php
 use aspose\slides\ChartType;
@@ -83,15 +83,15 @@ try {
 }
 ```
 
-Het brontype van de puntwaarde staat los van [ChartData::getDataSourceType](https://reference.aspose.com/slides/php-java/aspose.slides/chartdata/getdatasourcetype/), dat de interne of externe werkboekconfiguratie van de grafiek identificeert. Het gebruik van numerieke literal verwijdert niet automatisch het ingebedde werkboek. In dit voorbeeld blijft het werkboek beschikbaar voor categorielabels, reeksnamen en de andere reeksen. Zie [Chart Workbook](/slides/nl/php-java/chart-workbook/) voor werkboekbeheer.
+Het brontype van de puntwaarde staat los van [ChartData::getDataSourceType](https://reference.aspose.com/slides/php-java/aspose.slides/chartdata/#getDataSourceType), dat de interne of externe werkboekconfiguratie van het diagram identificeert. Het gebruik van numerieke literals verwijdert op zichzelf de ingebedde werkmap niet. In dit voorbeeld blijft de werkmap beschikbaar voor categorielabels, seriesnamen en de andere series. Zie [Chart Workbook](/slides/nl/php-java/chart-workbook/) voor werkboekbeheer.
 
-Voor spreidings‑ en bubbelfiguren gebruikt u [setDataSourceTypeForXValues](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/setdatasourcetypeforxvalues/) en [setDataSourceTypeForYValues](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/setdatasourcetypeforyvalues/) om de bronnen voor [getXValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/getxvalue/) en [getYValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/getyvalue/) te kiezen. Bubbelfiguren gebruiken ook [setDataSourceTypeForBubbleSizes](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/setdatasourcetypeforbubblesizes/) voor [getBubbleSize](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/getbubblesize/). Stel elke toepasbare bron in op `DoubleLiterals` voordat u getallen toewijst via de `setAsLiteralDouble`‑methode van die waarde.
+Voor spreidings‑ en bubbel‑diagrammen gebruik je [setDataSourceTypeForXValues](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForXValues) en [setDataSourceTypeForYValues](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForYValues) om de bronnen voor [getXValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/#getXValue) en [getYValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/#getYValue) te kiezen. Bubbel‑diagrammen gebruiken ook [setDataSourceTypeForBubbleSizes](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForBubbleSizes) voor [getBubbleSize](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/#getBubbleSize). Stel elke toepasselijke bron in op `DoubleLiterals` voordat je getallen via de `setAsLiteralDouble`‑methode van die waarde toekent.
 
-## **Overlap van de grafiekrreeks instellen**
+## **Overlap van de diagramserie instellen**
 
-[ChartSeries::getOverlap](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/getoverlap/) geeft aan hoeveel balken of kolommen overlappen in een 2D‑grafiek, van -100 tot 100 procent. Het is een alleen‑lezen projectie van de instelling op de bovenliggende reeksgroep. Gebruik [ChartSeriesGroup::setOverlap](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/setoverlap/) om elke compatibele reeks in die groep bij te werken. Deze optie is van toepassing op grafiektypes die gegroepeerde balken of kolommen tonen; hij beïnvloedt geen niet‑gerelateerde reeksgroepen in een combinatie‑grafiek.
+[ChartSeries::getOverlap](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getOverlap) geeft aan hoeveel balken of kolommen overlappen in een 2D‑diagram, van –100 tot 100 percent. Het is een alleen‑lezen projectie van de instelling op de bovenliggende series‑groep. Gebruik [ChartSeriesGroup::setOverlap](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/#setOverlap) om elke compatibele serie in die groep bij te werken. Deze optie is van toepassing op diagramtypen die gegroepeerde balken of kolommen weergeven; hij beïnvloedt geen niet‑gerelateerde series‑groepen in een combinatiediagram.
 
-Het volgende voorbeeld stelt de overlap in voor de groep die de eerste reeks bevat:
+Het volgende voorbeeld stelt de overlap in voor de groep die de eerste serie bevat:
 
 ```php
 $firstSlideIndex = 0;
@@ -102,7 +102,7 @@ $presentation = new Presentation();
 try {
     $slide = $presentation->getSlides()->get_Item($firstSlideIndex);
 
-    // De nieuwe grafiek bevat voorbeeldreeksen, categorieën en waarden.
+    // Het nieuwe diagram bevat voorbeeldseries, categorieën en waarden.
     $chart = $slide->getShapes()->addChart(ChartType::ClusteredColumn, 20, 20, 500, 200);
 
     $series = $chart->getChartData()->getSeries()->get_Item($firstSeriesIndex);
@@ -120,11 +120,11 @@ Het resultaat:
 
 ![The series overlap](series_overlap.png)
 
-## **De vulkleur van de reeks wijzigen**
+## **De vulkleur van de serie wijzigen**
 
-Gebruik [ChartSeries::getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/getformat/) om de standaardvulling voor een volledige reeks in te stellen. Als een punt al een expliciete vulling heeft, overschrijft de [ChartDataPoint::getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/getformat/) instelling de reeksvulling voor dat punt.
+Gebruik [ChartSeries::getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getFormat) om de standaardvulling voor een volledige serie in te stellen. Als een punt al een expliciete vulling heeft, overschrijft de [ChartDataPoint::getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/#getFormat)‑instelling de serie‑vulling voor dat punt.
 
-Het volgende voorbeeld past een effen blauwe vulling toe op de eerste reeks:
+Het volgende voorbeeld past een egale blauwe vulling toe op de eerste serie:
 
 ```php
 $firstSlideIndex = 0;
@@ -153,9 +153,9 @@ Het resultaat:
 
 ![The color of the series](series_color.png)
 
-## **De naam van de reeks wijzigen**
+## **De seriesnaam wijzigen**
 
-Een reeksnaam wordt opgeslagen in het grafiek‑werkboek en wordt normaal weergegeven in de legenda. In het standaardwerkboek dat voor een gekloonde kolomgrafiek wordt aangemaakt, bevindt cel B1 zich op rij 0, kolom 1 en bevat de naam van de eerste reeks. De benoemde variabelen in het volgende voorbeeld maken die structuur expliciet:
+Een seriesnaam wordt opgeslagen in het diagram‑werkboek en meestal weergegeven in de legenda. In het standaardwerkboek dat voor een gegroepeerd kolomdiagram wordt aangemaakt, bevindt cel B1 zich op rij 0, kolom 1 en bevat de naam van de eerste serie. De benoemde variabelen in het volgende voorbeeld maken die structuur expliciet:
 
 ```php
 $firstSlideIndex = 0;
@@ -181,7 +181,7 @@ try {
 }
 ```
 
-U kunt ook de cel bijwerken die al wordt verwezen door [ChartSeries::getName](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/getname/). Deze aanpak voorkomt dat u een specifieke rij en kolom in een bestaande grafiek moet aannemen:
+Je kunt ook de cel bijwerken die al wordt verwezen door [ChartSeries::getName](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getName). Deze aanpak voorkomt dat je uitgaat van een specifieke rij‑ en kolompositie in een bestaand diagram:
 
 ```php
 $firstSlideIndex = 0;
@@ -210,13 +210,13 @@ Het resultaat:
 
 ![The series name](series_name.png)
 
-### **Een reeks maken met een naam uit meerdere cellen**
+### **Een serie maken met een naam uit meerdere cellen**
 
-Een samengestelde reeksnamen is nuttig wanneer een productnaam en een rapportageperiode in afzonderlijke werkboekcellen staan. Bijvoorbeeld, u kunt `Product A` in B1 en `2026` in C1 combineren tot één reeksnamen terwijl beide delen gekoppeld blijven aan hun broncellen.
+Een samengestelde seriesnaam is handig wanneer een productnaam en een rapportageperiode in afzonderlijke werkboekcellen zijn opgeslagen. Je kunt bijvoorbeeld `Product A` in B1 en `2026` in C1 combineren tot één seriesnaam, terwijl beide delen gekoppeld blijven aan hun broncellen.
 
-Gebruik [ChartDataWorkbook::getCellCollection](https://reference.aspose.com/slides/php-java/aspose.slides/chartdataworkbook/getcellcollection/) om het naam‑bereik op te halen, en geef die collectie vervolgens door aan [ChartSeriesCollection::add](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriescollection/add/). Het argument `skipHiddenCells` bepaalt of verborgen cellen worden meegenomen: `true` sluit ze uit, `false` neemt ze op. Dit voorbeeld gebruikt `false` om elke cel in het naam‑bereik op te nemen.
+Gebruik [ChartDataWorkbook::getCellCollection](https://reference.aspose.com/slides/php-java/aspose.slides/chartdataworkbook/#getCellCollection) om het naam‑bereik op te halen, en geef die collectie vervolgens door aan [ChartSeriesCollection::add](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriescollection/#add). Het argument `skipHiddenCells` bepaalt of verborgen cellen worden meegenomen: `true` sluit ze uit, `false` neemt ze op. Dit voorbeeld gebruikt `false` om elke cel in het naam‑bereik op te nemen.
 
-Het volgende voorbeeld maakt een presentatie met één reeks en twee datapunten. Cellen B1:C1 leveren alleen de reeksnamen; A2:A3 leveren de categorielabels, en B2:B3 leveren de numerieke waarden.
+Het volgende voorbeeld maakt een presentatie met één serie en twee gegevenspunten. Cellen B1:C1 leveren alleen de seriesnaam; A2:A3 leveren de categorielabels, en B2:B3 de numerieke waarden.
 
 ```php
 use aspose\slides\ChartType;
@@ -236,7 +236,7 @@ try {
     $workbook = $chart->getChartData()->getChartDataWorkbook();
     $workbook->clear(0);
 
-    // Deze twee cellen leveren de reeksnaam.
+    // Deze twee cellen leveren de seriesnaam.
     $workbook->getCell(0, 0, 1, "Product A");
     $workbook->getCell(0, 0, 2, "2026");
     $nameCells = $workbook->getCellCollection('Sheet1!$B$1:$C$1', false);
@@ -258,15 +258,48 @@ try {
 }
 ```
 
-De resulterende reeksnamen is `Product A 2026`, met een spatie tussen de twee celwaarden. De legenda toont dit als één invoer voor beide kolommen. De afbeelding hieronder illustreert het resultaat:
+De resulterende seriesnaam is `Product A 2026`, met een spatie tussen de twee celwaarden. De legenda toont dit als één entry voor beide kolommen. De afbeelding hieronder illustreert het resultaat:
 
 ![Column chart with North and South values and the composite series name Product A 2026 in the legend](composite_series_name.png)
 
-## **De automatische vulkleur van een reeks ophalen**
+### **De broncellen van seriesnamen ophalen**
 
-[ChartSeries::getAutomaticSeriesColor](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/getautomaticseriescolor/) retourneert de kleur die is berekend op basis van het reeks‑index en de grafiekstijl. Dit is de kleur die wordt gebruikt wanneer de reeks‑vulling niet expliciet is gedefinieerd. Het aanroepen van de methode leest de berekende kleur; het wijzigt geen vulling.
+Om te achterhalen waar een seriesnaam vandaan komt, lees je [ChartSeries::getName](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getName) en controleer je de bijbehorende [getDataSourceType](https://reference.aspose.com/slides/php-java/aspose.slides/basechartvalue/#getDataSourceType). Voor `Worksheet` geeft [getCellsAddressInWorkbook](https://reference.aspose.com/slides/php-java/aspose.slides/stringchartvalue/#getCellsAddressInWorkbook) het adres van de cellen die de naam leveren. Dit adres sluit de numerieke waarden van de serie uit en vertegenwoordigt niet het volledige gegevensbereik van het diagram.
 
-Het volgende voorbeeld drukt de automatische kleur van elke standaardreeks af:
+Voor andere brontypen retourneert de methode een lege string. Een serie kan nog steeds een naam hebben, bijvoorbeeld een string‑literal, zelfs wanneer er geen werkbladadres beschikbaar is.
+
+Het volgende voorbeeld gaat ervan uit dat de eerste vorm op de eerste dia van `sample.pptx` een diagram is. Sommige seriesnamen komen uit werkbladcellen, en één is een string‑literal. Het voorbeeld drukt elke naam, het brontype en (indien beschikbaar) het werkbladadres af.
+
+```php
+use aspose\slides\DataSourceType;
+use aspose\slides\Presentation;
+
+$presentation = new Presentation("sample.pptx");
+try {
+    $chart = $presentation->getSlides()->get_Item(0)->getShapes()->get_Item(0);
+
+    $seriesCollection = $chart->getChartData()->getSeries();
+    $seriesCount = java_values($seriesCollection->size());
+    for ($i = 0; $i < $seriesCount; $i++) {
+        $name = $seriesCollection->get_Item($i)->getName();
+        $address = java_values($name->getCellsAddressInWorkbook());
+        $sourceType = java_values($name->getDataSourceType());
+        $source = $sourceType == DataSourceType::Worksheet ? "Worksheet" : "StringLiterals";
+
+        echo "Series name: ", $name, PHP_EOL;
+        echo "Data source: ", $source, PHP_EOL;
+        echo ($address === null || $address === "" ? "No worksheet address is available for this source type." : "Worksheet address: " . $address), PHP_EOL;
+    }
+} finally {
+    $presentation->dispose();
+}
+```
+
+## **De automatische vulkleur van de serie ophalen**
+
+[ChartSeries::getAutomaticSeriesColor](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getAutomaticSeriesColor) retourneert de kleur die wordt berekend op basis van de serie‑index en de diagramstijl. Dit is de kleur die wordt gebruikt wanneer de serie‑vulling niet expliciet is gedefinieerd. Het aanroepen van de methode leest de berekende kleur; hij wijzigt geen vulling.
+
+Het volgende voorbeeld drukt de automatische kleur van elke standaardserie af:
 
 ```php
 $firstSlideIndex = 0;
@@ -293,7 +326,7 @@ try {
 }
 ```
 
-Voorbeeldoutput voor de standaardgrafiekstijl:
+Voorbeeldoutput voor de standaarddiagramstijl:
 
 ```text
 Series 0: java.awt.Color[r=79,g=129,b=189]
@@ -301,13 +334,13 @@ Series 1: java.awt.Color[r=192,g=80,b=77]
 Series 2: java.awt.Color[r=155,g=187,b=89]
 ```
 
-De exacte kleuren hangen af van de grafiekstijl en het thema.
+De exacte kleuren hangen af van de diagramstijl en het thema.
 
-## **Omgekeerde vulkleur voor een grafiekreeks instellen**
+## **Vulkleur omkeren voor een diagramserie**
 
-Voor balk‑, kolom‑ en bubbelsreeks kan [ChartSeries::setInvertIfNegative](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/setinvertifnegative/) negatieve waarden met een andere vulling weergeven. Stel de gewone reeksvulling in op effen, schakel inversie in, en wijs de negatieve‑kleur toe via [ChartSeries::getInvertedSolidFillColor](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/getinvertedsolidfillcolor/). Negatieve getallen blijven ongewijzigd in het werkboek; alleen hun weergavekleur verandert.
+Voor balk‑, kolom‑ en bubbel‑series kan [ChartSeries::setInvertIfNegative](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#setInvertIfNegative) negatieve waarden met een andere vulling weergeven. Stel de reguliere serie‑vulling in op een solide kleur, schakel omkering in, en wijs de negatieve‑kleur toe via [ChartSeries::getInvertedSolidFillColor](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getInvertedSolidFillColor). Negatieve getallen blijven ongewijzigd in het werkboek; alleen hun weergavekleur verandert.
 
-Het volgende voorbeeld vervangt de standaardgrafiekgegevens door één reeks. Werkblad‑rij 0 bevat de reeksnamen, kolom 0 bevat categorienamen, en kolom 1 bevat de waarden:
+Het volgende voorbeeld vervangt de standaarddiagramgegevens door één serie. Werkbladrij 0 bevat de seriesnaam, kolom 0 de categorienamen, en kolom 1 de waarden:
 
 ```php
 $firstSlideIndex = 0;
@@ -367,7 +400,7 @@ Het resultaat:
 
 ![The inverted solid fill color](inverted_solid_fill_color.png)
 
-U kunt inversie voor één punt inschakelen via [ChartDataPoint::setInvertIfNegative](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/setinvertifnegative/). In het volgende voorbeeld is inversie uitgeschakeld voor de reeks en alleen ingeschakeld voor het geselecteerde punt. Het punt krijgt ook een negatieve waarde zodat het effect zichtbaar is:
+Je kunt omkering voor één punt inschakelen via [ChartDataPoint::setInvertIfNegative](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/#setInvertIfNegative). In het volgende voorbeeld is omkering uitgeschakeld voor de serie en alleen ingeschakeld voor het geselecteerde punt. Het punt krijgt ook een negatieve waarde zodat het effect zichtbaar is:
 
 ```php
 $firstSlideIndex = 0;
@@ -401,11 +434,11 @@ try {
 }
 ```
 
-## **Een specifieke datapuntwaarde wissen**
+## **Een specifieke datumpuntwaarde wissen**
 
-Om één punt leeg te maken zonder de andere punten te verwijderen, stelt u de achterliggende werkboekcel in op `null`. Voor een kolomgrafiek is de getekende waarde beschikbaar via [ChartDataPoint::getValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/getvalue/). Het datapunt blijft op dezelfde categorielocatie, maar de grafiek behandelt de waarde als leeg volgens de instellingen voor lege waarden.
+Om één punt leeg te maken zonder de andere punten te verwijderen, stel je de onderliggende werkboekcel in op `null`. Voor een kolomdiagram is de geplotte waarde beschikbaar via [ChartDataPoint::getValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/#getValue). Het datumpunt blijft op dezelfde categorische positie staan, maar het diagram behandelt de waarde als leeg volgens de instellingen voor lege waarden.
 
-Het volgende voorbeeld wist alleen het tweede punt in de eerste reeks:
+Het volgende voorbeeld wist alleen het tweede punt in de eerste serie:
 
 ```php
 $firstSlideIndex = 0;
@@ -430,17 +463,17 @@ try {
 }
 ```
 
-Spreidingsgrafieken gebruiken afzonderlijke X‑ en Y‑cellen, en bubbelfiguren gebruiken ook een groottecel. Wis alleen de cel die de waarde vertegenwoordigt die u wilt verwijderen. Roep [ChartDataPointCollection::clear](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/clear/) niet aan wanneer u de andere punten wilt behouden, want die methode verwijdert elk datapunt uit de collectie.
+Spreiding‑diagrammen gebruiken aparte X‑ en Y‑cellen, en bubbel‑diagrammen ook een grootte‑cel. Wis alleen de cel die de waarde vertegenwoordigt die je wilt verwijderen. Roep [ChartDataPointCollection::clear](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/#clear) niet aan wanneer je de andere punten wilt behouden, want die methode verwijdert elk datumpunt uit de collectie.
 
-## **Weergave van lege cellen beheren**
+## **Weergave van lege cellen regelen**
 
-Verborgen cellen die waarden bevatten zijn een ander geval dan lege cellen. Zie [Gegevens opnemen uit verborgen rijen en kolommen](/slides/nl/php-java/chart-workbook/#include-data-from-hidden-rows-and-columns) om data uit verborgen werkbladrijen en -kolommen op te nemen of uit te sluiten.
+Verborgen cellen die waarden bevatten vormen een apart geval van lege cellen. Om gegevens uit verborgen werkbladrijen en -kolommen op te nemen of uit te sluiten, zie [Include Data from Hidden Rows and Columns](/slides/nl/php-java/chart-workbook/#include-data-from-hidden-rows-and-columns).
 
-Een lege werkboekcel staat voor ontbrekende data; een cel met `0` staat voor een bekende numerieke waarde. Roep [ChartDataCell::setValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatacell/setvalue/) aan met `null` om een cel leeg te maken. Een numerieke nul blijft een nul, ongeacht de instelling voor lege cellen.
+Een lege werkboekcel staat voor ontbrekende gegevens; een cel die `0` bevat staat voor een bekende numerieke waarde. Roep [ChartDataCell::setValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatacell/#setValue) aan met `null` om een cel leeg te maken. Een numerieke nul blijft een nul, ongeacht de instelling voor lege cellen.
 
-Gebruik [Chart::setDisplayBlanksAs](https://reference.aspose.com/slides/php-java/aspose.slides/chart/setdisplayblanksas/) om te kiezen hoe de grafiek lege cellen weergeeft. Deze instelling geldt voor de hele grafiek. Ze verandert hoe lege punten worden getekend, zonder de lege werkboekcel te vullen met nul of een geïnterpoleerde waarde.
+Gebruik [Chart::setDisplayBlanksAs](https://reference.aspose.com/slides/php-java/aspose.slides/chart/#setDisplayBlanksAs) om te kiezen hoe het diagram lege cellen weergeeft. Deze instelling geldt voor het gehele diagram. Hij verandert hoe leegtes worden geplot, zonder de lege werkboekcel te vullen met nul of een geïnterpoleerde waarde.
 
-Het volgende zelf‑containende voorbeeld maakt een lijngrafiek met één reeks, wist de waarde voor Dag 3, en slaat dezelfde grafiek op met elk modus. Er is geen invoerbestand vereist. De [ChartDataWorkbook](https://reference.aspose.com/slides/php-java/aspose.slides/chartdataworkbook/) gebruikt werkblad 0, kolom 0 voor categorielabels, en kolom 1 voor waarden; rij 0 bevat de reeksnamen. De uiteindelijke data is `10, 20, leeg, 30, 40`.
+Het volgende zelfstandige voorbeeld maakt een lijndiagram met één serie, wist de waarde voor Dag 3, en slaat hetzelfde diagram op met elke modus. Er is geen invoerbestand nodig. De [ChartDataWorkbook](https://reference.aspose.com/slides/php-java/aspose.slides/chartdataworkbook/) gebruikt werkblad 0, kolom 0 voor categorielabels en kolom 1 voor waarden; rij 0 bevat de seriesnaam. De uiteindelijke data zijn `10, 20, empty, 30, 40`.
 
 ```php
 use aspose\slides\ChartType;
@@ -470,7 +503,7 @@ try {
         $series->getDataPoints()->addDataPointForLineSeries($valueCell);
     }
 
-    // Laat Dag 3 echt leeg, terwijl de categorie en het datapunt behouden blijven.
+    // Laat Dag 3 echt leeg, terwijl de categorie en het datumpunt behouden blijven.
     $workbook->getCell(0, 3, 1)->setValue(null);
 
     $modes = [DisplayBlanksAsType::Gap, DisplayBlanksAsType::Zero, DisplayBlanksAsType::Span];
@@ -484,19 +517,19 @@ try {
 }
 ```
 
-Elke uitvoer‑bestand slaat de modus op die vóór het opslaan is ingesteld: `empty_cells_Gap.pptx`, `empty_cells_Zero.pptx` en `empty_cells_Span.pptx`. Om slechts één versie op te slaan, stelt u de gewenste modus in en slaat u de presentatie één keer op in plaats van te itereren over de modi.
+Elk uitvoerbestand bevat de modus die vóór het opslaan is ingesteld: `empty_cells_Gap.pptx`, `empty_cells_Zero.pptx` en `empty_cells_Span.pptx`. Om slechts één versie op te slaan, stel je de gewenste modus in en sla je de presentatie één keer op in plaats van over de modi te itereren.
 
 De vergelijking hieronder toont dezelfde data in alle drie de bestanden. Dag 3 is in elk geval leeg in het werkboek:
 
 ![Line charts with identical data: Gap breaks the line at Day 3, Zero drops the line to zero, and Span connects Day 2 to Day 4.](display_blanks_as.png)
 
-Het zichtbare effect hangt af van het grafiektype. Een lijngrafiek maakt het makkelijk om alle drie de modi te vergelijken. Balk‑ en kolomgrafieken hebben geen lijn om over een ontbrekende categorie te verbinden, zodat `Span` geen verbindingssegment kan produceren zoals hierboven getoond; een ontbrekende kolom en een kolom met nulhoogte kunnen er ook vergelijkbaar uitzien. Evenzo heeft een spreidingsgrafiek met alleen markers geen verbindingslijn. Verwacht geen drie verschillende resultaten voor elk grafiektype; controleer de output voor het type dat u gebruikt.
+Het zichtbare effect hangt af van het diagramtype. Een lijndiagram maakt alle drie de modi gemakkelijk te vergelijken. Balk‑ en kolom‑diagrammen hebben geen lijn om een ontbrekende categorie te verbinden, zodat `Span` geen verbindingssegment kan produceren; een ontbrekende kolom en een kolom met nulhoogte kunnen er ook vergelijkbaar uitzien. Evenzo heeft een spreiding‑diagram met alleen markers geen verbindingslijn. Verwacht niet drie verschillende resultaten voor elk diagramtype; controleer de output voor het type dat je gebruikt.
 
-## **De gatbreedte van de reeks instellen**
+## **De tussenruimte van de serie instellen**
 
-Gatbreedte is de ruimte tussen aangrenzende balk‑ of kolomclusters, uitgedrukt als een percentage van de balk‑ of kolombreedte. Net als overlap behoort dit tot de bovenliggende reeksgroep en niet tot een enkele reeks. Roep [ChartSeriesGroup::setGapWidth](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/setgapwidth/) eenmaal aan voor de groep. Een grotere waarde maakt meer ruimte tussen clusters; een kleinere waarde maakt ze dichter op elkaar.
+De tussenruimte is de ruimte tussen aangrenzende balk‑ of kolomclusters, uitgedrukt als een percentage van de balk‑ of kolombreedte. Net als overlap behoort hij tot de bovenliggende series‑groep in plaats van tot één serie. Roep [ChartSeriesGroup::setGapWidth](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/#setGapWidth) eenmaal voor de groep aan. Een grotere waarde creëert meer ruimte tussen clusters; een kleinere waarde maakt ze dichter op elkaar.
 
-Het volgende voorbeeld wijzigt de gatbreedte en slaat alleen de uiteindelijke presentatie op:
+Het volgende voorbeeld wijzigt de tussenruimte en slaat alleen de uiteindelijke presentatie op:
 
 ```php
 $firstSlideIndex = 0;
@@ -524,13 +557,13 @@ Het resultaat:
 
 ![The gap width](gap_width.png)
 
-## **Reeks‑lijnen weergeven of verbergen**
+## **Series‑lijnen tonen of verbergen**
 
-Reeks‑lijnen verbinden visueel gerelateerde delen van een grafiek. Gebruik [ChartSeriesGroup::setSeriesLines](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/setserieslines/) om ze in ondersteunde gestapelde balk‑ en OfPie‑grafieken te tonen of te verbergen. In tweedimensionale gestapelde balk‑ en kolomgrafieken verbinden ze overeenkomstige stapelgrenzen over categorieën. In Pie‑of‑Pie‑ en Bar‑of‑Pie‑grafieken verbinden ze de hoofd‑plot met de secundaire plot. Deze instelling is geen algemene connector voor andere grafiektypes.
+Series‑lijnen verbinden visueel verwante delen van een diagram. Gebruik [ChartSeriesGroup::setSeriesLines](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/#setSeriesLines) om ze in ondersteunde gestapelde balk‑ en OfPie‑diagrammen te tonen of te verbergen. In twee‑dimensionale gestapelde balk‑ en kolomdiagrammen verbinden ze de corresponderende stapelgrenzen over categorieën heen. In Pie‑of‑Pie‑ en Bar‑of‑Pie‑diagrammen verbinden ze de hoofdplot met de secundaire plot. Deze instelling is geen algemeen verbindingsmiddel voor andere diagramtypen.
 
-Krijg toegang tot de groep via [ChartSeries::getParentSeriesGroup](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/getparentseriesgroup/). De instelling geldt voor elke reeks in die groep. [ChartSeries::hasSeriesLines](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/hasserieslines/) is alleen‑lezen en weerspiegelt de instelling van de bovenliggende groep; roep de setter van de groep aan om deze bij te werken.
+Open de groep via [ChartSeries::getParentSeriesGroup](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getParentSeriesGroup). De instelling geldt voor elke serie in die groep. [ChartSeries::hasSeriesLines](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#hasSeriesLines) is alleen‑lezen en geeft de instelling van de bovenliggende groep weer; roep de setter van de groep aan om deze bij te werken.
 
-Het volgende voorbeeld maakt één [ChartType::PieOfPie](https://reference.aspose.com/slides/php-java/aspose.slides/charttype/) grafiek met standaarddata. Het slaat dezelfde grafiek op met reeks‑lijnen ingeschakeld en vervolgens uitgeschakeld, waardoor twee presentaties voor vergelijking ontstaan.
+Het volgende voorbeeld maakt één [ChartType::PieOfPie](https://reference.aspose.com/slides/php-java/aspose.slides/charttype/) diagram met standaardgegevens. Het slaat hetzelfde diagram op met series‑lijnen ingeschakeld en vervolgens uitgeschakeld, waardoor twee presentaties voor vergelijking ontstaan.
 
 ```php
 use aspose\slides\ChartType;
@@ -555,51 +588,51 @@ try {
 }
 ```
 
-| Reeks‑lijnen ingeschakeld | Reeks‑lijnen uitgeschakeld |
+| Series lines enabled | Series lines disabled |
 | --- | --- |
 | ![Pie of Pie chart with series lines enabled](series_lines_enabled.png) | ![Pie of Pie chart with series lines disabled](series_lines_disabled.png) |
-| De twee lijnen verbinden de hoofd‑pie met de secundaire pie. | Beide pies blijven zichtbaar, maar de verbindingslijnen zijn verborgen. |
+| The two lines connect the main pie to the secondary pie. | Both pies remain visible, but the connecting lines are hidden. |
 
-Reeks‑lijnen verschillen van “leader lines” van gegevenslabels, die labels met hun datapunten verbinden; van rasterlijnen, die intervallen langs de assen markeren; en van de lijnen in een lijngrafiek, die data‑waarden representeren. Deze instelling bestuurt die elementen niet.
+Series‑lijnen verschillen van begeleidingslijnen voor gegevenslabels, die labels met hun datapunten verbinden; van rasterlijnen, die intervallen langs de diagramassen markeren; en van de lijnen in een lijndiagram, die de gegevenswaarden weergeven. Deze instelling regelt die elementen niet.
 
 ## **FAQ**
 
-**Welke grafiektypes ondersteunen reeksen?**
+**Welke diagramtypen ondersteunen dataseries?**
 
-Alle grafiektypes die worden vertegenwoordigd door de [ChartType](https://reference.aspose.com/slides/php-java/aspose.slides/charttype/) enumeratie gebruiken grafiekdata, maar hun reeksen hebben niet allemaal dezelfde waardestructuur of instellingen. Bijvoorbeeld, categorie‑grafieken gebruiken categorieën en waarden, spreidingsgrafieken gebruiken X‑ en Y‑waarden, en bubbelfiguren voegen bubbelaantallen toe. Gebruik de methode voor datapuntcreatie die overeenkomt met het type reeks. Opties zoals overlap en gatbreedte gelden alleen voor compatibele balk‑ of kolomgroepen.
+Alle diagramtypen die worden weergegeven door de [ChartType](https://reference.aspose.com/slides/php-java/aspose.slides/charttype/)‑enumeratie gebruiken diagramdata, maar hun series hebben niet allemaal dezelfde waardestructuur of instellingen. Categorie‑diagrammen gebruiken bijvoorbeeld categorieën en waarden, spreidings‑diagrammen X‑ en Y‑waarden, en bubbel‑diagrammen bubbelaantallen. Gebruik de datumpunt‑creatiemethode die overeenkomt met het serietype. Opties zoals overlap en tussenruimte gelden alleen voor compatibele balk‑ of kolomgroepen.
 
-**Wat is een grafiek‑reeks‑groep?**
+**Wat is een diagramseries‑groep?**
 
-Een [ChartSeriesGroup](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/) bevat compatibele reeksen die groeps‑niveau plotinstellingen delen. Een combinatie‑grafiek kan meer dan één groep bevatten, dus het wijzigen van de groep die via één reeks wordt bereikt, verandert niet per se elke reeks in de grafiek.
+Een [ChartSeriesGroup](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/) bevat compatibele series die groeps‑niveau plotinstellingen delen. Een combinatiediagram kan meer dan één groep bevatten, zodat het wijzigen van de groep die via één serie wordt bereikt niet per se elke serie in het diagram wijzigt.
 
-**Bevat een nieuw aangemaakte grafiek standaarddata?**
+**Bevat een nieuw aangemaakt diagram standaarddata?**
 
-Ja. Standaard maakt [ShapeCollection::addChart](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/addchart/) voorbeeldreeksen, -categorieën en -waarden aan. U kunt die cellen bewerken of zowel de reeksen‑ als categoricollecties wissen voordat u een volledig eigen dataset toevoegt. Een overload kan ook een grafiek zonder standaarddata aanmaken.
+Ja. Standaard maakt [ShapeCollection::addChart](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addChart) voorbeeld‑series, -categorieën en -waarden aan. Je kunt die cellen bewerken of zowel de series‑ als categorieverzamelingen wissen voordat je een volledig aangepaste dataset toevoegt. Een overload kan ook een diagram zonder standaarddata creëren.
 
-**Hoe zijn grafiekobjecten gekoppeld aan werkboekcellen?**
+**Hoe zijn diagramobjecten gekoppeld aan werkboekcellen?**
 
-Reeksnamen, categorielabels en datapuntwaarden verwijzen naar cellen in een [ChartDataWorkbook](https://reference.aspose.com/slides/php-java/aspose.slides/chartdataworkbook/). Het wijzigen van een verwezen cel werkt het overeenkomstige grafiekelement bij. Wanneer u eigen data opbouwt, houd dan categorie‑rijen en reeks‑waarde‑rijen op één lijn zodat elk punt onder de juiste categorie wordt getekend.
+Seriesnamen, categorielabels en datumpuntwaarden verwijzen naar cellen in een [ChartDataWorkbook](https://reference.aspose.com/slides/php-java/aspose.slides/chartdataworkbook/). Het wijzigen van een verwezen cel werkt het corresponderende diagramonderdeel bij. Wanneer je aangepaste data bouwt, houd de rijen voor categorieën en de rijen voor series‑waarden uitgelijnd zodat elk punt onder de gewenste categorie wordt geplot.
 
-**Hoe wis ik één punt in plaats van de hele reeks?**
+**Hoe wis ik één punt in plaats van de hele serie?**
 
-Stel de relevante waarde‑cel in op `null` om de positie van het punt in de categorie te behouden als een leeg punt. Gebruik [ChartDataPointCollection::clear](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/clear/) alleen wanneer u alle punten uit die reeks wilt verwijderen. Als u ook categorieën verwijdert, werk dan elke reeks bij zodat hun waarden nog steeds op één lijn staan met de categoricollectie.
+Stel de betreffende waardecel in op `null` om de punt‑categoriepositie te behouden als een leeg punt. Gebruik [ChartDataPointCollection::clear](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/#clear) alleen wanneer je alle punten uit die serie wilt verwijderen, want die methode verwijdert elk datumpunt uit de collectie.
 
 **Hoe worden lege punten weergegeven?**
 
-Het resultaat hangt af van het grafiektype en de waarde die is geconfigureerd via [Chart::setDisplayBlanksAs](https://reference.aspose.com/slides/php-java/aspose.slides/chart/setdisplayblanksas/). Ondersteunde grafieken kunnen lege punten weergeven als gaten, als nul‑waarden, of door aangrenzende punten te verbinden. Kies de instelling die past bij de betekenis van ontbrekende data in uw presentatie. Zie [Weergave van lege cellen beheren](#control-the-display-of-empty-cells) voor een volledig voorbeeld en visuele vergelijking.
+Het resultaat hangt af van het diagramtype en de waarde die is ingesteld via [Chart::setDisplayBlanksAs](https://reference.aspose.com/slides/php-java/aspose.slides/chart/#setDisplayBlanksAs). Ondersteunde diagrammen kunnen leegtes weergeven als gaten, als nulwaarden, of door naburige punten te verbinden. Kies de instelling die aansluit bij de betekenis van ontbrekende data in je presentatie. Zie [Control the Display of Empty Cells](#control-the-display-of-empty-cells) voor een volledig voorbeeld en visuele vergelijking.
 
 **Hoe worden negatieve waarden opgemaakt?**
 
-Voor ondersteunde balk‑, kolom‑ en bubbelsreeksen, roep [ChartSeries::setInvertIfNegative](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/setinvertifnegative/) aan en stel de kleur in die wordt geretourneerd door [ChartSeries::getInvertedSolidFillColor](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/getinvertedsolidfillcolor/). U kunt het gedrag voor een individueel punt overschrijven met [ChartDataPoint::setInvertIfNegative](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/setinvertifnegative/). Deze methoden beïnvloeden alleen de opmaak, niet de opgeslagen numerieke waarden.
+Voor ondersteunde balk‑, kolom‑ en bubbel‑series roep je [ChartSeries::setInvertIfNegative](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#setInvertIfNegative) aan en stel je de kleur in die wordt geretourneerd door [ChartSeries::getInvertedSolidFillColor](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getInvertedSolidFillColor). Je kunt het gedrag voor een individueel punt overschrijven met [ChartDataPoint::setInvertIfNegative](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/#setInvertIfNegative). Deze methoden beïnvloeden de vormgeving, niet de opgeslagen numerieke waarden.
 
-**Welke opmaak wint wanneer zowel een reeks als een punt zijn opgemaakt?**
+**Welke vormgeving heeft voorrang wanneer zowel een serie als een punt zijn opgemaakt?**
 
-Expliciete datapunt‑opmaak heeft voorrang voor dat punt. Andere punten blijven de expliciete reeks‑opmaak gebruiken of, wanneer de reeks‑opmaak niet is gedefinieerd, de automatische grafiekstijl en -thema. Groepsinstellingen zoals overlap en gatbreedte regelen de lay‑out en zijn geen vervangende opmaak op puntniveau.
+Expliciete datumpunt‑vormgeving heeft voorrang voor dat punt. Andere punten blijven de expliciete series‑vormgeving gebruiken of, wanneer die niet is gedefinieerd, de automatische diagramstijl en het thema. Groepsinstellingen zoals overlap en tussenruimte regelen de lay‑out en zijn geen overschrijvingen op punt‑niveau.
 
-**Is er een limiet aan het aantal reeksen dat een grafiek kan bevatten?**
+**Is er een limiet voor het aantal series dat een diagram kan bevatten?**
 
-Aspose.Slides legt geen afzonderlijke vaste limiet op voor het aantal reeksen. In de praktijk bepalen beperkingen van het presentatie‑bestand, beschikbaar geheugen, render‑tijd en leesbaarheid van de grafiek een praktisch limiet.
+Aspose.Slides legt geen aparte vaste limiet op voor het aantal series. In de praktijk bepalen bestandslimieten, beschikbaar geheugen, render‑tijd en de leesbaarheid van het diagram de praktische limiet.
 
-**Wat moet ik aanpassen wanneer kolommen te dicht of te ver uit elkaar staan?**
+**Wat moet ik aanpassen wanneer kolommen te dicht bij elkaar staan of te ver uit elkaar?**
 
-Roep [ChartSeriesGroup::setGapWidth](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/setgapwidth/) aan op de juiste bovenliggende reeksgroep. Verhoog de waarde om de ruimte tussen clusters te vergroten, of verlaag hem om de clusters dichter bij elkaar te brengen.
+Roep [ChartSeriesGroup::setGapWidth](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/#setGapWidth) aan op de relevante bovenliggende series‑groep. Verhoog de waarde om de ruimte tussen clusters te vergroten, of verlaag hem om de clusters dichter bij elkaar te brengen.

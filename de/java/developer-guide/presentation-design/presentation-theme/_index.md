@@ -1,5 +1,5 @@
 ---
-title: Verwalten von Präsentationsthemen in Java
+title: Präsentationsthemen in Java verwalten
 linktitle: Präsentationsthema
 type: docs
 weight: 10
@@ -11,35 +11,35 @@ keywords:
 - Thema festlegen
 - Thema ändern
 - Thema verwalten
-- Externes Thema
+- externes Thema
 - THMX
 - Themenfarbe
-- Zusätzliche Palette
-- Themenschriftart
+- zusätzliche Palette
+- Themen-Schriftart
 - Themenstil
-- Theme-Effekt
+- Themen-Effekt
 - PowerPoint
 - OpenDocument
 - Präsentation
 - Java
 - Aspose.Slides
-description: "Master-Präsentationsthemen in Aspose.Slides für Java zum Erstellen, Anpassen und Konvertieren von PowerPoint-Dateien mit konsistenter Markenidentität."
+description: "Master‑Präsentationsthemen in Aspose.Slides für Java zum Erstellen, Anpassen und Konvertieren von PowerPoint‑Dateien mit einheitlicher Markenidentität."
 ---
-## **Einleitung**
+## **Einführung**
 
-Ein Präsentationsthema definiert einen koordinierten Satz von Farben, Schriftarten, Hintergrundstilen, Füllungen, Linien und Effekten. Thema‑bewusste Objekte verweisen auf diese gemeinsamen Definitionen, anstatt jede visuelle Eigenschaft als festen Wert zu speichern, sodass ein Themenwechsel viele Objekte gleichzeitig aktualisieren kann.
+Ein Präsentationsthema definiert ein koordiniertes Set von Farben, Schriften, Hintergrundstilen, Füllungen, Linien und Effekten. Themenbewusste Objekte beziehen sich auf diese gemeinsamen Definitionen, anstatt jede visuelle Eigenschaft als festen Wert zu speichern, sodass eine Themenänderung viele Objekte gleichzeitig aktualisieren kann.
 
-In Aspose.Slides ist das Präsentations‑Thema über [Presentation.getMasterTheme](https://reference.aspose.com/slides/java/com.aspose.slides/presentation/) verfügbar. Eine Präsentation kann zudem Themen‑Überschreibungen auf unteren Ebenen enthalten. Ein Master kann das Präsentationsthema über [MasterThemeManager.getOverrideTheme](https://reference.aspose.com/slides/java/com.aspose.slides/masterthememanager/) überschreiben, während ein Layout oder eine einzelne Folie ihr geerbtes Thema über [BaseOverrideThemeManager.getOverrideTheme](https://reference.aspose.com/slides/java/com.aspose.slides/baseoverridethememanager/) überschreiben kann. In der Praxis wird das wirksame Thema für eine Folie über diese Vererbungskette aufgelöst: Präsentationsthema, Master‑Überschreibung, Layout‑Überschreibung und Folien‑Überschreibung.
+In Aspose.Slides ist das Themen‑Level der Präsentation über [Presentation.getMasterTheme](https://reference.aspose.com/slides/java/com.aspose.slides/presentation/) verfügbar. Eine Präsentation kann zudem Themen‑Überschreibungen auf niedrigeren Ebenen enthalten. Ein Master kann das Präsentationsthema über [MasterThemeManager.getOverrideTheme](https://reference.aspose.com/slides/java/com.aspose.slides/masterthememanager/) überschreiben, während ein Layout oder eine einzelne Folie sein geerbtes Thema über [BaseOverrideThemeManager.getOverrideTheme](https://reference.aspose.com/slides/java/com.aspose.slides/baseoverridethememanager/) überschreiben kann. In der Praxis wird das effektive Thema einer Folie über diese Vererbungskette aufgelöst: Präsentationsthema, Master‑Überschreibung, Layout‑Überschreibung und Folien‑Überschreibung.
 
-![Themen‑Komponenten: Farben, Schriftarten, Hintergrundstile und Effekte](theme-constituents.png)
+![Themenkomponenten: Farben, Schriften, Hintergrundstile und Effekte](theme-constituents.png)
 
-Die nachfolgenden Abschnitte zeigen die gebräuchlichsten Themen‑Workflows: ein Thema inspizieren, Farben und Schriftarten ändern, ein Thema kopieren oder anwenden, Hintergrund‑ und Effektstile aktualisieren und wirksame Werte nach Vererbung und Überschreibungen auslesen.
+Die nachfolgenden Abschnitte zeigen die häufigsten Themen‑Workflows: ein Thema untersuchen, Farben und Schriften ändern, ein Thema kopieren oder anwenden, Hintergrund‑ und Effektstile aktualisieren und effektive Werte nach Vererbung und Überschreibungen auslesen.
 
-## **Ein Thema inspizieren**
+## **Thema untersuchen**
 
-Das [MasterTheme](https://reference.aspose.com/slides/java/com.aspose.slides/mastertheme/)‑Objekt stellt das Farbschema, das Schriftartenschema und das Formatschema des Themas über [MasterTheme.getColorScheme](https://reference.aspose.com/slides/java/com.aspose.slides/mastertheme/), [MasterTheme.getFontScheme](https://reference.aspose.com/slides/java/com.aspose.slides/mastertheme/) und [MasterTheme.getFormatScheme](https://reference.aspose.com/slides/java/com.aspose.slides/mastertheme/) bereit. Diese Sammlungen vor Änderungen zu inspizieren ist besonders nützlich, wenn eine Präsentation aus einer externen Quelle stammt, weil die Anzahl und der Inhalt der Stilelemente variieren können.
+Das [MasterTheme](https://reference.aspose.com/slides/java/com.aspose.slides/mastertheme/)‑Objekt stellt das Farbschema, Schriften‑Schema und Format‑Schema des Themas über [MasterTheme.getColorScheme](https://reference.aspose.com/slides/java/com.aspose.slides/mastertheme/), [MasterTheme.getFontScheme](https://reference.aspose.com/slides/java/com.aspose.slides/mastertheme/) und [MasterTheme.getFormatScheme](https://reference.aspose.com/slides/java/com.aspose.slides/mastertheme/) bereit. Das Untersuchen dieser Sammlungen, bevor sie geändert werden, ist besonders nützlich, wenn eine Präsentation aus einer externen Quelle stammt, da die Anzahl und der Inhalt von Stileinträgen variieren können.
 
-Das folgende Beispiel liest die wichtigsten Theme‑Eigenschaften und gibt an, wie viele Hintergrund‑, Füll‑, Linien‑ und Effektstile im Theme gespeichert sind:
+Das folgende Beispiel liest die wichtigsten Themen‑Eigenschaften aus und gibt an, wie viele Hintergrund‑, Füll‑, Linien‑ und Effektstile im Thema gespeichert sind:
 
 ```java
 import com.aspose.slides.*;
@@ -60,13 +60,69 @@ try {
 }
 ```
 
-Verwendet eine Datei mehrere Master, darf man nicht davon ausgehen, dass jede Folie dasselbe wirksame Theme hat. Inspizieren Sie den dem Folien‑Layout zugehörigen Master und nutzen Sie den später im Artikel gezeigten wirksamen‑Theme‑Workflow, wenn Layout‑ oder Folien‑Überschreibungen vorhanden sein können.
+Verwendet eine Datei mehrere Master, darf man nicht davon ausgehen, dass jede Folie dasselbe effektive Thema hat. Untersuchen Sie den dem jeweiligen Folien‑Master zugeordneten Master und verwenden Sie den später in diesem Artikel gezeigten effektiven‑Thema‑Workflow, wenn Layout‑ oder Folien‑Überschreibungen vorhanden sein können.
 
-## **Theme‑Farben ändern**
+### **Effektive Füll‑ und Linienstile für eine bestimmte Farbe abrufen**
 
-Thema‑bewusste Füllungen, Linien und Texte können auf eine logische Farbe aus der Aufzählung [SchemeColor](https://reference.aspose.com/slides/java/com.aspose.slides/schemecolor/) verweisen. Wenn Sie den entsprechenden Eintrag im [IColorScheme](https://reference.aspose.com/slides/java/com.aspose.slides/icolorscheme/) ändern, werden alle Objekte, die noch auf diese Themenfarbe verweisen, gegen den neuen Wert aufgelöst. Objekte, die eine direkte RGB‑Farbe verwenden, werden durch eine Themen‑Farb‑Aktualisierung nicht verändert.
+Um Themenstile zu vergleichen, ohne sie auf Shapes anzuwenden, rufen Sie [createThemeEffective](https://reference.aspose.com/slides/java/com.aspose.slides/baseoverridethememanager/#createThemeEffective--) im Theme‑Manager der Folie auf. Verwenden Sie das resultierende Thema, um über [getFormatScheme](https://reference.aspose.com/slides/java/com.aspose.slides/ithemeeffectivedata/#getFormatScheme--) die Methoden [getFillStyles](https://reference.aspose.com/slides/java/com.aspose.slides/iformatschemeeffectivedata/#getFillStyles-java.awt.Color-) und [getLineStyles](https://reference.aspose.com/slides/java/com.aspose.slides/iformatschemeeffectivedata/#getLineStyles-java.awt.Color-) aufzurufen.
 
-Das folgende End‑to‑End‑Beispiel erstellt eine Form, die `Accent4` verwendet, ändert die Theme‑Farbe `Accent4` zu Rot, speichert die Präsentation, öffnet sie erneut und gibt die wirksame Füllfarbe aus:
+Beide Methoden nutzen `styleColor`, um Farben zu ermitteln, die vom übergebenen Wert abhängen. Das Thema kann Transformationen anwenden, um hellere oder dunklere Schattierungen zu erzeugen. Fest definierte Farben können unverändert bleiben.
+
+Das folgende Beispiel vergleicht die Füll‑ und Linienstile des Standardthemas einer neuen Präsentation mit Rot und Blau:
+
+```java
+import com.aspose.slides.*;
+import java.awt.Color;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    IThemeEffectiveData theme = slide.getThemeManager().createThemeEffective();
+    IFormatSchemeEffectiveData scheme = theme.getFormatScheme();
+
+    for (Color styleColor : new Color[] { Color.RED, Color.BLUE }) {
+        System.out.println("Style color: " + styleColor);
+
+        for (IFillFormatEffectiveData fill : scheme.getFillStyles(styleColor)) {
+            System.out.println("Fill type: " + fill.getFillType());
+
+            if (fill.getFillType() == FillType.Solid) {
+                System.out.println("  Color: " + fill.getSolidFillColor());
+            } else if (fill.getFillType() == FillType.Gradient) {
+                for (IGradientStopEffectiveData stop : fill.getGradientFormat().getGradientStops()) {
+                    System.out.println("  Gradient stop color: " + stop.getColor());
+                }
+            }
+        }
+
+        for (ILineFormatEffectiveData line : scheme.getLineStyles(styleColor)) {
+            ILineFillFormatEffectiveData fill = line.getFillFormat();
+            System.out.println("Line width: " + line.getWidth() + " pt, fill type: " + fill.getFillType());
+
+            if (fill.getFillType() == FillType.Solid) {
+                System.out.println("  Color: " + fill.getSolidFillColor());
+            } else if (fill.getFillType() == FillType.Gradient) {
+                for (IGradientStopEffectiveData stop : fill.getGradientFormat().getGradientStops()) {
+                    System.out.println("  Gradient stop color: " + stop.getColor());
+                }
+            }
+        }
+    }
+} finally {
+    presentation.dispose();
+}
+```
+
+Im Standardthema bewirkt das Wechseln von Rot zu Blau Änderungen bei den einfarbigen Füllfarben, den Farbwerten von Farbverläufen und den Linienfarben. Die Linienstärken bleiben bei 0,75, 2 und 3 Punkten gleich. Andere Themen können andere Ergebnisse liefern.
+
+Diese Methoden untersuchen effektive Themenstile, ohne das Thema zu ändern oder Stile Shapes zuzuweisen. Lokale Formatierungen können diese Stile überschreiben. Um das endgültige Erscheinungsbild eines Shapes zu prüfen, siehe [Shape Effective Properties](/slides/de/java/shape-effective-properties/).
+
+## **Themenfarben ändern**
+
+Themenbewusste Füllungen, Linien und Texte können sich auf eine logische Farbe aus der Aufzählung [SchemeColor](https://reference.aspose.com/slides/java/com.aspose.slides/schemecolor/) beziehen. Wenn Sie den entsprechenden Eintrag in der [IColorScheme](https://reference.aspose.com/slides/java/com.aspose.slides/icolorscheme/) ändern, werden alle Objekte, die weiterhin auf diese Themenfarbe verweisen, gegen den neuen Wert aufgelöst. Objekte, die eine direkte RGB‑Farbe verwenden, werden durch eine Themen‑Farb‑Aktualisierung nicht geändert.
+
+Das folgende End‑to‑End‑Beispiel erstellt ein Shape, das `Accent4` verwendet, ändert die Themenfarbe `Accent4` zu Rot, speichert die Präsentation, öffnet sie erneut und gibt die effektive Füllfarbe aus:
 
 ```java
 import com.aspose.slides.*;
@@ -99,19 +155,18 @@ try {
 }
 ```
 
-Da das Rechteck weiterhin mit `Accent4` verknüpft ist, wird seine sichtbare Farbe rot, nachdem das Theme geändert wurde. Ersetzen Sie die Schema‑Farbe durch eine direkte Farbe auf der Form, wirken spätere Änderungen an `Accent4` nicht mehr auf diese Füllung.
+Da das Rechteck mit `Accent4` verknüpft bleibt, wird seine sichtbare Farbe nach der Themenänderung Rot. Ersetzen Sie die Schema‑Farbe durch eine direkte Farbe im Shape, wirken spätere Änderungen an `Accent4` nicht mehr auf diese Füllung.
 
 ### **Farben aus der zusätzlichen Palette verwenden**
 
-PowerPoint erzeugt hellere und dunklere Varianten einer Themenfarbe durch Farb‑Transformationen. Aspose.Slides stellt diese Transformationen über die Aufzählung [ColorTransformOperation](https://reference.aspose.com/slides/java/com.aspose.slides/colortransformoperation/) bereit.
+PowerPoint leitet hellere und dunklere Varianten einer Themenfarbe ab, indem Farb‑Transformationen angewendet werden. Aspose.Slides stellt diese Transformationen über die Aufzählung [ColorTransformOperation](https://reference.aspose.com/slides/java/com.aspose.slides/colortransformoperation/) bereit.
 
-![Haupt‑Themenfarben und hellere sowie dunklere Farben, erzeugt aus der zusätzlichen Palette](additional-palette-colors.png)
+![Hauptthemenfarben und hellere sowie dunklere Farben, die aus der zusätzlichen Palette generiert werden](additional-palette-colors.png)
 
-**1** – Haupt‑Themenfarben.
+**1** – Hauptthemenfarben.  
+**2** – Hellere und dunklere Varianten, die aus den Hauptthemenfarben erzeugt werden.
 
-**2** – Hellere und dunklere Varianten, erzeugt aus den Haupt‑Themenfarben.
-
-Das folgende Beispiel erzeugt sechs Rechtecke auf Basis von `Accent4`, wendet Luminanz‑Transformationen auf fünf davon an und speichert das Ergebnis:
+Das folgende Beispiel erstellt sechs Rechtecke basierend auf `Accent4`, wendet auf fünf von ihnen Luminanz‑Transformationen an und speichert das Ergebnis:
 
 ```java
 import com.aspose.slides.*;
@@ -158,33 +213,33 @@ try {
 }
 ```
 
-Diese Varianten bleiben an die Themenfarbe gebunden. Ändert sich `Accent4` später, werden die transformierten Farben aus dem neuen `Accent4`‑Wert neu berechnet.
+Diese Varianten bleiben auf der Themenfarbe basierend. Ändert sich `Accent4` später, werden die transformierten Farben aus dem neuen `Accent4`‑Wert neu berechnet.
 
-### **`SchemeColor`‑Werte zu `IColorScheme`‑Slots zuordnen**
+### **`SchemeColor`‑Werte den `IColorScheme`‑Plätzen zuordnen**
 
-Die Aufzählung [SchemeColor](https://reference.aspose.com/slides/java/com.aspose.slides/schemecolor/) verwendet `Text1`, `Background1`, `Text2` und `Background2`, während das [IColorScheme](https://reference.aspose.com/slides/java/com.aspose.slides/icolorscheme/) dieselben Theme‑Slots als `Dark1`, `Light1`, `Dark2` und `Light2` bereitstellt. Die Zuordnung ist fest:
+Die Aufzählung [SchemeColor](https://reference.aspose.com/slides/java/com.aspose.slides/schemecolor/) verwendet `Text1`, `Background1`, `Text2` und `Background2`, während die [IColorScheme](https://reference.aspose.com/slides/java/com.aspose.slides/icolorscheme/) dieselben Themenplätze als `Dark1`, `Light1`, `Dark2` und `Light2` bereitstellt. Die Zuordnung ist fest:
 
 * `Text1` = `Dark1`
 * `Background1` = `Light1`
 * `Text2` = `Dark2`
 * `Background2` = `Light2`
 
-Dies sind alternative Bezeichnungen für dieselben Theme‑Slots; sie sind keine Werte, die dynamisch von einer Form in die andere konvertiert werden.
+Dies sind alternative Bezeichnungen für dieselben Themenplätze; sie sind keine Werte, die dynamisch von einer Form in die andere konvertiert werden.
 
-## **Theme‑Schriftarten ändern**
+## **Themen‑Schriftarten ändern**
 
-Ein Theme‑Schriftartenschema enthält einen Haupt‑Schriftartensatz für Überschriften und einen Neben‑Schriftartensatz für Fließtext. Die Methoden [IFontScheme.getMajor](https://reference.aspose.com/slides/java/com.aspose.slides/ifontscheme/) und [IFontScheme.getMinor](https://reference.aspose.com/slides/java/com.aspose.slides/ifontscheme/) geben diese Sätze frei.
+Ein Thema‑Schriftartenschema enthält einen Hauptschriftartensatz für Überschriften und einen Nebenschriftartensatz für Fließtext. Die Methoden [IFontScheme.getMajor](https://reference.aspose.com/slides/java/com.aspose.slides/ifontscheme/) und [IFontScheme.getMinor](https://reference.aspose.com/slides/java/com.aspose.slides/ifontscheme/) stellen diese Sätze bereit.
 
-PowerPoint‑kompatible Theme‑Schriftarten‑Bezeichner können in der Textformatierung verwendet werden:
+PowerPoint‑kompatible Themen‑Schriftidentifikatoren können in der Textformatierung verwendet werden:
 
-* `+mn-lt` – Fließtext‑Schriftart Lateinisch (Minor Latin Font)
-* `+mj-lt` – Überschrift‑Schriftart Lateinisch (Major Latin Font)
-* `+mn-ea` – Fließtext‑Schriftart Ostasiatisch (Minor East Asian Font)
-* `+mj-ea` – Überschrift‑Schriftart Ostasiatisch (Major East Asian Font)
-* `+mn-cs` – Fließtext‑Schriftart Komplexes Skript (Minor Complex Script Font)
-* `+mj-cs` – Überschrift‑Schriftart Komplexes Skript (Major Complex Script Font)
+* `+mn‑lt` – Body Font Latin (Nebenschrift Latin)
+* `+mj‑lt` – Heading Font Latin (Hauptschrift Latin)
+* `+mn‑ea` – Body Font East Asian (Nebenschrift Ostasiatisch)
+* `+mj‑ea` – Heading Font East Asian (Hauptschrift Ostasiatisch)
+* `+mn‑cs` – Body Font Complex Script (Nebenschrift Komplexes Skript)
+* `+mj‑cs` – Heading Font Complex Script (Hauptschrift Komplexes Skript)
 
-Das folgende Beispiel erstellt eine Überschrift, die die Haupt‑Latein‑Theme‑Schriftart verwendet, und eine Textzeile, die die Neben‑Latein‑Theme‑Schriftart verwendet. Anschließend werden die Theme‑Schriftarten geändert und das Ergebnis gespeichert:
+Das folgende Beispiel erzeugt eine Überschrift, die die Haupt‑Latin‑Themen‑Schriftart verwendet, und eine Textzeile, die die Nebenschrift‑Latin‑Themen‑Schriftart nutzt. Anschließend werden die Themen‑Schriftarten geändert und das Ergebnis gespeichert:
 
 ```java
 import com.aspose.slides.*;
@@ -210,21 +265,21 @@ try {
 }
 ```
 
-Die Überschrift folgt der Haupt‑Schriftart und der Fließtext der Neben‑Schriftart. Text, der einen expliziten Schriftartnamen statt eines Theme‑Bezeichners enthält, wechselt nicht automatisch, wenn das Theme‑Schriftartenschema geändert wird.
+Die Überschrift folgt der Hauptschriftart, der Fließtext der Nebenschrift. Ein Text, dem ein expliziter Schriftname anstelle eines Themen‑Identifiers zugewiesen wurde, wechselt nicht automatisch, wenn das Themen‑Schriftartenschema geändert wird.
 
-Die Haupt‑ und Neben‑Schriftartensammlungen können zudem Zuordnungen für einzelne Schriftsysteme enthalten, z. B. Kyrillisch, Arabisch, Japanisch, Georgisch und Thaana. Zum Inspizieren, Hinzufügen, Ersetzen oder Entfernen dieser Zuordnungen siehe [Script‑Specific Theme Fonts](/slides/de/java/script-specific-font-mappings/).
+Die Haupt‑ und Nebenschrift‑Sammlungen können außerdem Schriftzuordnungen für einzelne Schriftsysteme wie Kyrillisch, Arabisch, Japanisch, Georgisch und Thaana enthalten. Zur Untersuchung, zum Hinzufügen, Ersetzen oder Entfernen dieser Zuordnungen siehe [Script‑Specific Theme Fonts](/slides/de/java/script-specific-font-mappings/).
 
 {{% alert color="info" title="Tip" %}}
-Weitere Informationen zu Präsentations‑Schriftarten finden Sie unter [PowerPoint Fonts](/slides/de/java/powerpoint-fonts/).
+Weitere Informationen zu Präsentationsschriften finden Sie unter [PowerPoint-Schriften](/slides/de/java/powerpoint-fonts/).
 {{% /alert %}}
 
-### **Theme‑Schriftart‑Referenzen auflösen**
+### **Theme‑Schriftreferenzen auflösen**
 
-Beim Inspizieren von Text kann [IFontData.getFontName](https://reference.aspose.com/slides/java/com.aspose.slides/ifontdata/#getFontName--) einen Theme‑Verweis wie `+mn-lt` statt eines Schriftfamiliennamens zurückgeben. Rufen Sie [IFontData.getFontName](https://reference.aspose.com/slides/java/com.aspose.slides/ifontdata/#getFontName-com.aspose.slides.IThemeEffectiveData-) mit dem passenden [IThemeEffectiveData](https://reference.aspose.com/slides/java/com.aspose.slides/ithemeeffectivedata/) auf, um diesen Verweis aufzulösen. Die Präfixe `+mj` und `+mn` wählen den Haupt‑ bzw. Neben‑Schriftartensatz; die Suffixe `-lt`, `-ea` und `-cs` wählen deren Latein‑, Ostasien‑ bzw. Komplex‑Skript‑Schriftarten.
+Beim Untersuchen von Text kann [IFontData.getFontName](https://reference.aspose.com/slides/java/com.aspose.slides/ifontdata/#getFontName--) einen Themen‑Verweis wie `+mn‑lt` zurückgeben, anstatt eines Schriftfamiliennamens. Rufen Sie [IFontData.getFontName](https://reference.aspose.com/slides/java/com.aspose.slides/ifontdata/#getFontName-com.aspose.slides.IThemeEffectiveData-) mit dem passenden [IThemeEffectiveData](https://reference.aspose.com/slides/java/com.aspose.slides/ithemeeffectivedata/) auf, um diesen Verweis aufzulösen. Die Präfixe `+mj` und `+mn` wählen den Haupt‑ bzw. Nebenschrift‑Satz; die Suffixe `-lt`, `-ea` und `-cs` wählen deren Latin‑, Ostasien‑ bzw. Komplex‑Skript‑Schriftarten.
 
-Ermitteln Sie das wirksame Theme über [IThemeable.createThemeEffective](https://reference.aspose.com/slides/java/com.aspose.slides/ithemeable/#createThemeEffective--) am Objekt, dessen Theme auf den zu inspizierenden Text angewendet wird. Für normalen Text auf einer Folie rufen Sie diese Methode an der Folie selbst auf, damit der Kontext das vererbte Theme der Folie und lokale Überschreibungen enthält. Beim Inspizieren eines Layouts oder Masters verwenden Sie dessen eigenes wirksames Theme. Gehen Sie nicht davon aus, dass das Theme des ersten Masters für jede Folie gilt.
+Ermitteln Sie das effektive Thema über [IThemeable.createThemeEffective](https://reference.aspose.com/slides/java/com.aspose.slides/ithemeable/#createThemeEffective--) am Objekt, dessen Thema für den zu untersuchenden Text gilt. Für gewöhnlichen Text auf einer Folie rufen Sie diese Methode auf der Folie auf, damit der Kontext das geerbte Folienthema und lokale Überschreibungen einschließt. Beim Untersuchen eines Layouts oder Masters verwenden Sie dessen eigenes effektives Thema. Gehen Sie nicht davon aus, dass das Thema des ersten Masters für jede Folie gilt.
 
-Das folgende Beispiel erzeugt einen Textabschnitt, der explizit die Neben‑Latein‑Schriftart referenziert. Es initialisiert das Folien‑Schriftartenschema über [IOverrideTheme.initFontSchemeFromInherited](https://reference.aspose.com/slides/java/com.aspose.slides/ioverridetheme/#initFontSchemeFromInherited--) und setzt die Haupt‑ und Neben‑Latein‑Familien auf `Arial` bzw. `Calibri`, sodass das Ergebnis ohne Eingabedatei reproduzierbar ist:
+Das folgende Beispiel erzeugt einen Textabschnitt, der explizit die Nebenschrift‑Latin‑Schriftart referenziert. Es initialisiert ein Folien‑Schriftartenschema über [IOverrideTheme.initFontSchemeFromInherited](https://reference.aspose.com/slides/java/com.aspose.slides/ioverridetheme/#initFontSchemeFromInherited--) und setzt die Haupt‑ und Nebenschrift‑Latin‑Familien auf `Arial` bzw. `Calibri`, sodass das Ergebnis reproduzierbar ist, ohne eine Eingabedatei zu benötigen.
 
 ```java
 import com.aspose.slides.*;
@@ -255,26 +310,26 @@ try {
 }
 ```
 
-Die Ausgabe lautet `+mn-lt -> Calibri` gefolgt von `Verdana -> Verdana`. Der gespeicherte Verweis bleibt unverändert, während ein expliziter Familienname unverändert zurückgegeben wird. Wäre der Abschnitt `+mj-lt` verwendet worden, würde er in diesem Theme zu `Arial` aufgelöst.
+Die Ausgabe lautet `+mn‑lt -> Calibri` gefolgt von `Verdana -> Verdana`. Der gespeicherte Verweis bleibt unverändert, während ein expliziter Familienname unverändert zurückgegeben wird. Wäre `+mj‑lt` verwendet worden, hätte er in diesem Thema zu `Arial` aufgelöst.
 
-Das Auflösen eines Theme‑Verweises bestimmt die durch das Theme angegebene Schriftfamilie. Es prüft nicht die Verfügbarkeit der Schriftart oder welche Schriftdatei letztlich nach Substitution oder Glyph‑Fallback beim Rendern verwendet wird. Siehe [Font Selection Sequence](/slides/de/java/font-selection-sequence/) und [Font Substitution](/slides/de/java/font-substitution/) für diese separaten Schritte.
+Das Auflösen eines Themen‑Verweises identifiziert die vom Thema festgelegte Schriftfamilie. Es prüft nicht die Verfügbarkeit der Schrift oder ermittelt die letztlich beim Rendering verwendete Schriftdatei. Siehe [Font Selection Sequence](/slides/de/java/font-selection-sequence/) und [Font Substitution](/slides/de/java/font-substitution/) für diese separaten Schritte.
 
-## **Ein Theme kopieren oder anwenden**
+## **Thema kopieren oder anwenden**
 
-Die nachfolgenden Workflows lösen unterschiedliche problemstellungen rund um Themes.
+Die nachfolgenden Workflows lösen unterschiedliche themenbezogene Probleme.
 
-### **Ein externes Theme auf Folien anwenden, die von einem Master abhängen**
+### **Ein externes Thema auf die von einem Master abhängigen Folien anwenden**
 
-Verwenden Sie [IMasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/java/com.aspose.slides/imasterslide/), wenn Sie eine PowerPoint‑Theme‑Datei (`.thmx`) haben und jede Folie neu stylen möchten, die von einem bestimmten Master abhängt. Wählen Sie den Master aus der [Presentation.getMasters](https://reference.aspose.com/slides/java/com.aspose.slides/presentation/)‑Sammlung, die [IMasterSlideCollection](https://reference.aspose.com/slides/java/com.aspose.slides/imasterslidecollection/) implementiert, und übergeben Sie den Pfad zur Theme‑Datei an die Methode.
+Verwenden Sie [IMasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/java/com.aspose.slides/imasterslide/), wenn Sie eine PowerPoint‑Themedatei (`.thmx`) haben und jede Folie, die von einem bestimmten Master abhängt, neu stylen möchten. Wählen Sie den Master aus der [Presentation.getMasters](https://reference.aspose.com/slides/java/com.aspose.slides/presentation/)‑Sammlung, die [IMasterSlideCollection](https://reference.aspose.com/slides/java/com.aspose.slides/imasterslidecollection/) implementiert, und übergeben Sie den Pfad zur Themedatei an die Methode.
 
-Die Methode führt die folgenden Schritte aus:
+Die Methode führt folgende Schritte aus:
 
 1. Erstellt einen neuen Master‑Slide basierend auf dem ausgewählten Master.  
-2. Wendet das externe Theme auf den neuen Master an.  
-3. Ordnet den neuen Master allen Folien zu, die zuvor vom ausgewählten Master abhingen.  
-4. Gibt den neu erstellten [IMasterSlide](https://reference.aspose.com/slides/java/com.aspose.slides/imasterslide/) zurück.
+1. Wendet das externe Thema auf den neuen Master an.  
+1. Ordnet den neuen Master allen Folien zu, die zuvor vom ausgewählten Master abhingen.  
+1. Gibt den neu erstellten [IMasterSlide](https://reference.aspose.com/slides/java/com.aspose.slides/imasterslide/) zurück.
 
-Das folgende Beispiel wendet ein externes Theme auf die Folien an, die vom ersten Master abhängen, und speichert die Präsentation:
+Das folgende Beispiel wendet ein externes Thema auf die Folien an, die vom ersten Master abhängen, und speichert die Präsentation:
 
 ```java
 import com.aspose.slides.*;
@@ -292,19 +347,19 @@ try {
 }
 ```
 
-Ein ungültiges, beschädigtes oder nicht unterstütztes Theme kann eine [PptxReadException](https://reference.aspose.com/slides/java/com.aspose.slides/pptxreadexception/) auslösen. Validieren Sie von Benutzern bereitgestellte Pfade, behandeln Sie Zugriffsfehler auf das Dateisystem und speichern Sie die Präsentation erst, nachdem das Theme erfolgreich angewendet wurde.
+Ein ungültiges, beschädigtes oder nicht unterstütztes Thema kann eine [PptxReadException](https://reference.aspose.com/slides/java/com.aspose.slides/pptxreadexception/) auslösen. Validieren Sie von Benutzern übergebene Pfade, behandeln Sie Zugriffsfehler im Dateisystem und speichern Sie die Präsentation erst, nachdem das Thema erfolgreich angewendet wurde.
 
-Nur die Folien, die vom ausgewählten Master abhingen, werden neu zugeordnet. Folien, die anderen Mastern zugeordnet sind, behalten ihre bestehenden Master und Themes. Thema‑bewusste Farben, Schriftarten, Füllungen, Linien, Hintergründe und Effekte werden gegen das externe Theme aufgelöst. Direkt zugewiesene Farben, Schriftarten, Füllungen und andere explizite Formatierungen können unverändert bleiben. Layout‑ und Folien‑Überschreibungen können ebenfalls Vorrang vor Werten haben, die vom neuen Master geerbt wurden.
+Nur die Folien, die vom ausgewählten Master abhingen, werden neu zugeordnet. Folien, die anderen Mastern zugeordnet sind, behalten ihre bestehenden Master und Themen. Themen‑bewusste Farben, Schriften, Füllungen, Linien, Hintergründe und Effekte werden gegen das externe Thema aufgelöst. Direkt zugewiesene Farben, Schriften, Füllungen und andere explizite Formatierungen können unverändert bleiben. Überschreibungen auf Layout‑ und Folien‑Ebene können ebenfalls Vorrang vor Werten haben, die vom neuen Master geerbt wurden.
 
-Das Theme kann Schriftarten referenzieren, die in der Laufzeitumgebung nicht verfügbar sind. Für ein konsistentes Rendering und Export installieren Sie die erforderlichen Schriftarten, stellen Sie sie über [custom font sources](/slides/de/java/custom-font/) bereit oder konfigurieren Sie [font substitution](/slides/de/java/font-substitution/).
+Das Thema kann Schriftarten referenzieren, die in der Laufzeitumgebung nicht verfügbar sind. Für konsistentes Rendering und Export installieren Sie die benötigten Schriften, stellen Sie sie über [custom font sources](/slides/de/java/custom-font/) bereit oder konfigurieren Sie [font substitution](/slides/de/java/font-substitution/).
 
-Dies ist ein direkter Master‑Level‑Workflow: Die Methode akzeptiert einen Dateipfad zu einer `.thmx`‑Datei und erfordert kein manuelles Erzeugen von Folien‑ oder Layout‑Theme‑Überschreibungen.
+Dies ist ein direkter Master‑Level‑Workflow: Die Methode akzeptiert einen Dateipfad zu einer `.thmx`‑Datei und erfordert keine manuelle Erstellung von Folien‑ oder Layout‑Überschreibungen.
 
-### **Unterschiedliche externe Themes in einer Multi‑Master‑Präsentation anwenden**
+### **Verschiedene externe Themen in einer Multi‑Master‑Präsentation anwenden**
 
-Wenn der relevante Master im Voraus nicht bekannt ist, ermitteln Sie ihn über eine repräsentative Folie mittels [ISlide.getLayoutSlide](https://reference.aspose.com/slides/java/com.aspose.slides/islide/) und [ILayoutSlide.getMasterSlide](https://reference.aspose.com/slides/java/com.aspose.slides/ilayoutslide/). Speichern Sie die ursprünglichen Master‑Referenzen, bevor Sie Themes anwenden, da jeder Aufruf einen weiteren Master in der Präsentation erzeugt.
+Wenn der relevante Master nicht im Voraus bekannt ist, ermitteln Sie ihn über eine repräsentative Folie mithilfe von [ISlide.getLayoutSlide](https://reference.aspose.com/slides/java/com.aspose.slides/islide/) und [ILayoutSlide.getMasterSlide](https://reference.aspose.com/slides/java/com.aspose.slides/ilayoutslide/). Speichern Sie die ursprünglichen Master‑Referenzen, bevor Sie Themen anwenden, da jeder Aufruf einen weiteren Master in der Präsentation erzeugt.
 
-Das folgende Beispiel verwendet Folien aus zwei Abschnitten, ermittelt deren Master und wendet jeweils ein unterschiedliches externes Theme an:
+Das folgende Beispiel nutzt Folien aus zwei Bereichen, ermittelt deren Master und wendet jeweils ein unterschiedliches externes Thema auf jede Gruppe an:
 
 ```java
 import com.aspose.slides.*;
@@ -334,11 +389,11 @@ try {
 }
 ```
 
-Der erste Aufruf wirkt nur auf Folien, die von `firstGroupMaster` abhingen, der zweite Aufruf nur auf Folien, die von `secondGroupMaster` abhingen. Folien, die einem anderen Master zugeordnet sind, werden nicht neu gestaltet.
+Der erste Aufruf wirkt nur auf Folien, die vom `firstGroupMaster` abhängen, der zweite Aufruf nur auf Folien, die vom `secondGroupMaster` abhängen. Folien, die einem anderen Master zugeordnet sind, werden nicht neu gestaltet.
 
-### **Ein Quell‑Theme beim Verschieben von Folien erhalten**
+### **Ein Quell‑Thema beim Verschieben von Folien erhalten**
 
-Möchten Sie eine Folie in eine andere Präsentation verschieben und dabei ihr ursprüngliches Design bewahren, klonen Sie den Quell‑Master in die Ziel‑Präsentation mit [IMasterSlideCollection.addClone](https://reference.aspose.com/slides/java/com.aspose.slides/imasterslidecollection/), dann klonen Sie die Folie mit [ISlideCollection.addClone](https://reference.aspose.com/slides/java/com.aspose.slides/islidecollection/) und dem geklonten Master. Damit werden Master, Layouts und das zugehörige Theme zusammengeführt.
+Möchten Sie eine Folie in eine andere Präsentation verschieben und dabei ihr ursprüngliches Design beibehalten, klonen Sie den Quell‑Master in die Ziel‑Präsentation mit [IMasterSlideCollection.addClone](https://reference.aspose.com/slides/java/com.aspose.slides/imasterslidecollection/), anschließend klonen Sie die Folie mit [ISlideCollection.addClone](https://reference.aspose.com/slides/java/com.aspose.slides/islidecollection/) und dem geklonten Master. Damit werden Master, dessen Layouts und das zugehörige Thema gemeinsam übertragen.
 
 ```java
 import com.aspose.slides.*;
@@ -363,11 +418,11 @@ try {
 }
 ```
 
-Dies ist der bevorzugte Workflow, wenn die Quell‑Folie im Ziel exakt gleich aussehen soll. Das reine Klonen von Inhalten auf einen nicht zugehörigen Ziel‑Master kann Thema‑gesteuerte Farben, Schriftarten, Hintergründe und Effekte ändern.
+Dies ist der empfohlene Workflow, wenn die Quell‑Folie im Ziel exakt gleich aussehen soll. Das bloße Klonen von Inhalten auf einen nicht zugehörigen Ziel‑Master kann themenbasierte Farben, Schriften, Hintergründe und Effekte ändern.
 
-### **Theme‑Werte auf eine bestehende Folie anwenden**
+### **Themenwerte auf einer bestehenden Folie anwenden**
 
-Muss die Ziel‑Folie auf ihrem aktuellen Master und Layout verbleiben, initialisieren Sie eine Folien‑Überschreibung aus dem Quell‑Theme. Die Methoden [OverrideTheme.initColorSchemeFrom](https://reference.aspose.com/slides/java/com.aspose.slides/overridetheme/), [OverrideTheme.initFontSchemeFrom](https://reference.aspose.com/slides/java/com.aspose.slides/overridetheme/) und [OverrideTheme.initFormatSchemeFrom](https://reference.aspose.com/slides/java/com.aspose.slides/overridetheme/) kopieren die drei Haupt‑Theme‑Komponenten in die Überschreibung.
+Muss die Ziel‑Folie auf ihrem aktuellen Master und Layout bleiben, initialisieren Sie eine Folien‑Überschreibung aus dem Quell‑Thema. Die Methoden [OverrideTheme.initColorSchemeFrom](https://reference.aspose.com/slides/java/com.aspose.slides/overridetheme/), [OverrideTheme.initFontSchemeFrom](https://reference.aspose.com/slides/java/com.aspose.slides/overridetheme/) und [OverrideTheme.initFormatSchemeFrom](https://reference.aspose.com/slides/java/com.aspose.slides/overridetheme/) kopieren die drei Haupt‑Themenkomponenten in die Überschreibung.
 
 ```java
 import com.aspose.slides.*;
@@ -392,11 +447,11 @@ try {
 }
 ```
 
-Damit wird das von dieser Folie verwendete Theme geändert, ohne das von anderen Folien geerbte Theme zu beeinflussen. Um die lokale Überschreibung zu entfernen und zu den geerbten Werten zurückzukehren, rufen Sie [OverrideTheme.clear](https://reference.aspose.com/slides/java/com.aspose.slides/overridetheme/) auf.
+Damit wird das von dieser Folie genutzte Thema geändert, ohne das von anderen Folien geerbte Thema zu beeinflussen. Um die lokale Überschreibung zu entfernen und zu den geerbten Werten zurückzukehren, rufen Sie [OverrideTheme.clear](https://reference.aspose.com/slides/java/com.aspose.slides/overridetheme/) auf.
 
-### **Ein Theme‑Override auf ein Layout anwenden**
+### **Eine Themen‑Überschreibung auf ein Layout anwenden**
 
-Eine Layout‑Überschreibung gilt für alle Folien, die dieses Layout verwenden, sofern eine bestimmte Folie nicht ihre eigene Überschreibung besitzt. Die gleichen Initialisierungsmethoden können über den [LayoutSlideThemeManager](https://reference.aspose.com/slides/java/com.aspose.slides/layoutslidethememanager/) verwendet werden:
+Eine Layout‑Überschreibung gilt für alle Folien, die dieses Layout verwenden, sofern eine bestimmte Folie nicht ihre eigene Überschreibung hat. Die gleichen Initialisierungsmethoden können über den [LayoutSlideThemeManager](https://reference.aspose.com/slides/java/com.aspose.slides/layoutslidethememanager/) verwendet werden:
 
 ```java
 import com.aspose.slides.*;
@@ -422,23 +477,23 @@ try {
 }
 ```
 
-Verwenden Sie ein Master‑ oder Präsentations‑Theme, wenn viele Layouts und Folien dasselbe Basis‑Design teilen sollen, ein Layout‑Override, wenn eine Layout‑Familie ein anderes Styling benötigt, und ein Folien‑Override nur für echte Ausnahmen. Übermäßige Folien‑Overrides erschweren spätere globale Theme‑Änderungen.
+Verwenden Sie ein Master‑ oder Präsentations‑Thema, wenn viele Layouts und Folien dasselbe Grunddesign teilen sollen, eine Layout‑Überschreibung, wenn eine Layout‑Familie ein abweichendes Styling benötigt, und eine Folien‑Überschreibung nur für echte Ausnahmen. Übermäßige Folien‑Überschreibungen erschweren spätere globale Themen‑Änderungen.
 
 <!-- visual-explanation:presentation-theme:start -->
-[![Ein Master‑Theme speist zwei Layouts; ein Layout‑Override beeinflusst seine Folien, außer einer Folie mit einem lokaleren Override.](visual-presentation-theme-20ad12f2193b.svg)](visual-presentation-theme-20ad12f2193b.svg)
+[![A master theme feeds two layouts; a layout override affects its slides except a slide with a more local override.](visual-presentation-theme-20ad12f2193b.svg)](visual-presentation-theme-20ad12f2193b.svg)
 
-*Ein Layout‑Override gilt für Folien, die dieses Layout verwenden, sofern die Folie keinen eigenen Override besitzt. Themenbasierte Werte folgen ihrem aufgelösten Schema; explizit formatierte Objekte können ihr lokales Erscheinungsbild beibehalten. Halten Sie Overrides so eng wie die beabsichtigte Design‑Ausnahme.*
+*A layout override applies to slides using that layout unless a slide supplies its own override. Theme-based values follow their resolved scheme; explicitly formatted objects can retain their local appearance. Keep overrides as narrow as the intended design exception.*
 <!-- visual-explanation:presentation-theme:end -->
 
-## **Theme‑Hintergrundstile aktualisieren**
+## **Themen‑Hintergrundstile aktualisieren**
 
-Die Hintergrund‑Füllungen des Themes werden über [IFormatScheme.getBackgroundFillStyles](https://reference.aspose.com/slides/java/com.aspose.slides/iformatscheme/) gespeichert. PowerPoint kann im UI mehr Hintergrund‑Optionen anzeigen, als tatsächlich in dieser Sammlung definiert sind, weil das UI Theme‑Füllungen mit Theme‑Farben und anderen Stil‑Referenzen kombinieren kann.
+Die Hintergrund‑Füllungen des Themas werden über [IFormatScheme.getBackgroundFillStyles](https://reference.aspose.com/slides/java/com.aspose.slides/iformatscheme/) gespeichert. PowerPoint kann in seiner Benutzeroberfläche mehr Hintergrundoptionen anbieten, als die tatsächlich in dieser Sammlung gespeicherten Fülldefinitionen vorhanden sind, da die UI Themen‑Füllungen mit Themen‑Farben und anderen Stil‑Referenzen kombinieren kann.
 
-![PowerPoint‑Hintergrundstil‑Galerie für ein Präsentations‑Theme](presentation-design_8.png)
+![PowerPoint-Hintergrundstilgalerie für ein Präsentationsthema](presentation-design_8.png)
 
-Bevor Sie einen Hintergrundstil verwenden, inspizieren Sie die gespeicherte Sammlung und den aktuellen [Background.getStyleIndex](https://reference.aspose.com/slides/java/com.aspose.slides/background/). Ein Stil‑Index von `0` bedeutet keine thematisierte Füllung; positive Werte sind Referenzen auf thematisierte Hintergrund‑Stile. Dies unterscheidet sich vom direkten Indexieren der Java‑Sammlung, bei dem `get_Item(0)` das erste gespeicherte Element bedeutet. Gehen Sie nicht davon aus, dass jede Präsentation dieselbe Anzahl von Hintergrund‑Füllstil‑Einträgen enthält.
+Bevor Sie einen Hintergrundstil verwenden, untersuchen Sie die gespeicherte Sammlung und den aktuellen [Background.getStyleIndex](https://reference.aspose.com/slides/java/com.aspose.slides/background/). Ein Stil‑Index von `0` bedeutet keine themenbasierte Füllung; positive Werte sind Referenzen auf themenbasierte Hintergrundstile. Das unterscheidet sich vom direkten Indexieren der Java‑Sammlung, bei dem `get_Item(0)` das erste gespeicherte Element bezeichnet. Gehen Sie nicht davon aus, dass jede Präsentation dieselbe Anzahl an Hintergrund‑Füllstilen enthält.
 
-Das folgende Beispiel meldet die verfügbare Anzahl von Hintergrund‑Füllungen, weist dem ersten Master eine thematisierte Hintergrund‑Referenz zu und speichert die Präsentation:
+Das folgende Beispiel gibt die verfügbare Anzahl an Hintergrund‑Füllstilen aus, weist dem ersten Master eine themenbasierte Hintergrund‑Referenz zu und speichert die Präsentation:
 
 ```java
 import com.aspose.slides.*;
@@ -461,25 +516,25 @@ try {
 }
 ```
 
-Das sichtbare Ergebnis hängt vom Theme‑Eintrag ab, auf den der Master verweist, sowie von etwaigen Hintergrund‑Overrides auf Layout‑ oder Folien‑Ebene. Verwendet eine Folie ihren eigenen Hintergrund, ändert das Ändern nur des Master‑Hintergrunds diese Folie möglicherweise nicht. Nutzen Sie [Background.getEffective](https://reference.aspose.com/slides/java/com.aspose.slides/background/), wenn Sie den endgültigen Hintergrund nach angewandter Vererbung wissen müssen.
+Das sichtbare Ergebnis hängt vom vom Master referenzierten Themen‑Eintrag sowie von etwaigen Hintergrund‑Überschreibungen auf Layout‑ oder Folien‑Ebene ab. Verwendet eine Folie ihren eigenen Hintergrund, bewirkt das Ändern nur des Master‑Hintergrunds möglicherweise keine Änderung dieser Folie. Verwenden Sie [Background.getEffective](https://reference.aspose.com/slides/java/com.aspose.slides/background/), wenn Sie den finalen Hintergrund nach angewandter Vererbung ermitteln müssen.
 
 {{% alert color="warning" title="Warning" %}}
-Betrachten Sie den Stil‑Index nicht als nullbasierten Sammlungs‑Index. Vermeiden Sie außerdem das Hard‑Coden einer Stil‑Nummer aus einer Datei und die Annahme, dass sie in einer anderen Datei das gleiche Aussehen hat; Theme‑Stil‑Definitionen sind presentationsspezifisch.
+Behandeln Sie den Stil‑Index nicht als nullbasierten Sammlungs‑Index. Vermeiden Sie zudem das Hard‑Coden einer Stild‑Nummer aus einer Datei und die Annahme, dass sie in einer anderen Datei identisch aussieht; Themen‑Stil‑Definitionen sind presentationsspezifisch.
 {{% /alert %}}
 
 {{% alert color="info" title="Tip" %}}
 Für direkte Hintergrundformatierung und Hintergrund‑Vererbung siehe [Presentation Background](/slides/de/java/presentation-background/).
 {{% /alert %}}
 
-## **Theme‑Effekte aktualisieren**
+## **Thema‑Effekte aktualisieren**
 
-Ein Theme‑Formatschema enthält separate Sammlungen für Füll‑, Linien‑ und Effekt‑Stile, die über [IFormatScheme.getFillStyles](https://reference.aspose.com/slides/java/com.aspose.slides/iformatscheme/), [IFormatScheme.getLineStyles](https://reference.aspose.com/slides/java/com.aspose.slides/iformatscheme/) und [IFormatScheme.getEffectStyles](https://reference.aspose.com/slides/java/com.aspose.slides/iformatscheme/) zugänglich sind. Typische Office‑Themes enthalten oft drei Haupteinträge, die visuell subtil, moderat und intensiv formatiert sind, aber der Code sollte jede Sammlung inspizieren, anstatt von einer festen Anzahl auszugehen.
+Ein Themen‑Format‑Schema enthält getrennte Sammlungen für Füll‑, Linien‑ und Effekt‑Stile, die über [IFormatScheme.getFillStyles](https://reference.aspose.com/slides/java/com.aspose.slides/iformatscheme/), [IFormatScheme.getLineStyles](https://reference.aspose.com/slides/java/com.aspose.slides/iformatscheme/) und [IFormatScheme.getEffectStyles](https://reference.aspose.com/slides/java/com.aspose.slides/iformatscheme/) bereitgestellt werden. Typische Office‑Themen enthalten häufig drei Haupteinträge, die visuell dezent, moderat und intensiv formatieren, doch sollte der Code jede Sammlung prüfen, anstatt von einer festen Anzahl auszugehen.
 
-![Subtile, moderate und intensive Theme‑Effekte, angewendet auf dieselbe Form](presentation-design_10.png)
+![Subtle, moderate, and intense theme effects applied to the same shape](presentation-design_10.png)
 
-Greift man in Java auf diese Sammlungen zu, ist der Index nullbasiert: `get_Item(0)` ist der erste gespeicherte Stil und `get_Item(2)` der dritte. Die Stil‑Referenz‑Indizes einer Form sind ein separates Konzept, das über [IShapeStyle](https://reference.aspose.com/slides/java/com.aspose.slides/ishapestyle/) bereitgestellt wird. Das Ändern eines Theme‑Stils wirkt sich auf Formen aus, die diesen Theme‑Stil referenzieren; Formen mit direkter Formatierung bleiben unverändert.
+Beim Zugriff auf diese Sammlungen in Java ist der Sammlungs‑Index nullbasiert: `get_Item(0)` ist der erste gespeicherte Stil und `get_Item(2)` der dritte. Die Stil‑Referenz‑Indizes eines Shapes sind ein separates Konzept, das über [IShapeStyle](https://reference.aspose.com/slides/java/com.aspose.slides/ishapestyle/) bereitgestellt wird. Das Ändern eines Themen‑Stils beeinflusst Shapes, die diesen Themen‑Stil referenzieren; Shapes mit direkter Formatierung bleiben unverändert.
 
-Das folgende Beispiel prüft, ob die erforderlichen Stil‑Einträge vorhanden sind, ändert den ersten Linien‑Stil, den dritten Füll‑Stil und aktiviert einen äußeren Schatten im dritten Effekt‑Stil, und speichert das Ergebnis:
+Das folgende Beispiel prüft, ob die erforderlichen Stileinträge existieren, ändert den ersten Linienstil, ändert den dritten Füllstil, aktiviert einen äußeren Schatten im dritten Effekt‑Stil und speichert das Ergebnis:
 
 ```java
 import com.aspose.slides.*;
@@ -505,15 +560,15 @@ try {
 }
 ```
 
-Für Formen, die diese Slots referenzieren, wird der erste Theme‑Linien‑Stil rot, der dritte Theme‑Füll‑Stil zu solidem Waldgrün und der dritte Effekt‑Stil erhält einen äußeren Schatten mit einer Distanz von 10 Punkten. Das genaue visuelle Ergebnis hängt weiterhin davon ab, welche Stil‑Slots jede Form referenziert und ob direkte Formatierung den Theme‑Wert überschreibt.
+Für Shapes, die diese Plätze referenzieren, wird der erste Themen‑Linienstil Rot, der dritte Themen‑Füllstil zu einem einfarbigen Waldgrün und der dritte Effekt‑Stil erhält einen äußeren Schatten mit einem Abstand von 10 Punkten. Das genaue visuelle Ergebnis hängt weiterhin davon ab, welche Stil‑Plätze jedes Shape referenziert und ob direkte Formatierung den Themen‑Stil überschreibt.
 
-![Theme‑Effekt‑Stile nach Änderung von Linie, Füllung und Schatten‑Einstellungen](presentation-design_11.png)
+![Theme effect styles after changing line, fill, and shadow settings](presentation-design_11.png)
 
-## **Theme‑Füll‑ und Linien‑Stile für eine Form auswählen**
+## **Themen‑Füll‑ und Linienstile für ein Shape auswählen**
 
-Eine Form kann ihre Füllung und Kontur unabhängig über [IShapeStyle.setFillStyleIndex](https://reference.aspose.com/slides/java/com.aspose.slides/ishapestyle/#setFillStyleIndex-short-) bzw. [IShapeStyle.setLineStyleIndex](https://reference.aspose.com/slides/java/com.aspose.slides/ishapestyle/#setLineStyleIndex-int-) auswählen. Für beide Methoden wählt Index `1` den ersten Eintrag in der jeweiligen Theme‑Sammlung (`get_Item(0)`), Index `2` den zweiten (`get_Item(1)`).
+Ein Shape kann seine Füllung und Kontur unabhängig über [IShapeStyle.setFillStyleIndex](https://reference.aspose.com/slides/java/com.aspose.slides/ishapestyle/#setFillStyleIndex-short-) bzw. [IShapeStyle.setLineStyleIndex](https://reference.aspose.com/slides/java/com.aspose.slides/ishapestyle/#setLineStyleIndex-int-) festlegen. Für beide Methoden wählt Index `1` den ersten Eintrag in der jeweiligen Themen‑Sammlung (`get_Item(0)`), Index `2` den zweiten (`get_Item(1)`).
 
-Das folgende Beispiel legt zwei Füll‑Stile (Gold und Himmelblau) und zwei Linien‑Stile (dunkelblau 6 pt und dunkelrot 12 pt) im Standard‑Theme einer neuen Präsentation an. Es speichert die Folie in drei Phasen, sodass Sie die Ergebnisse in PowerPoint vergleichen können:
+Das folgende Beispiel legt im Standardthema einer neuen Präsentation zwei Füllstile (Gold und Himmelblau) und zwei Linienstile (dunkelblau mit 6 pt und dunkelrot mit 12 pt) an. Es speichert die Folie in drei Phasen, sodass Sie die Ergebnisse in PowerPoint vergleichen können.
 
 ```java
 import com.aspose.slides.*;
@@ -558,23 +613,23 @@ try {
 }
 ```
 
-| Anfangsstile | Rechte Kontur ändern | Erster Theme‑Füllstil bearbeiten |
+| Ursprüngliche Stile | Rechte Kontur ändern | Ersten Themenfüllstil bearbeiten |
 |:---:|:---:|:---:|
-| ![Gold‑ und Himmelblau‑Rechtecke mit passender dünner dunkelblauer Kontur](theme-style-initial.png) | ![Das Himmelblau‑Rechteck hat jetzt eine dicke dunkelrote Kontur](theme-style-line-changed.png) | ![Das linke Rechteck ist jetzt grün, beide Konturen bleiben unverändert](theme-style-fill-changed.png) |
+| ![Goldene und himmelblaue Rechtecke mit passenden dünnen dunkelblauen Konturen](theme-style-initial.png) | ![Das himmelblaue Rechteck hat jetzt eine dicke dunkelrote Kontur](theme-style-line-changed.png) | ![Das linke Rechteck ist jetzt grün und beide Konturen sind unverändert](theme-style-fill-changed.png) |
 
-Das Auswählen eines anderen Linien‑Stils ändert nur die Kontur des rechten Rechtecks. Das Bearbeiten des ersten Theme‑Füllstils aktualisiert jede Form, die ihn verwendet. Hier wird nur das linke Rechteck grün.
+Das Auswählen eines anderen Linienstils ändert nur die Kontur des rechten Rechtecks. Das Bearbeiten des ersten Themenfüllstils aktualisiert jedes Shape, das ihn verwendet. Hier wird nur das linke Rechteck grün.
 
-Auf einer bestehenden Form kann eine lokale Füll‑, Linien‑ oder Linien‑Breiten‑Farbe diesen Teil des Theme‑Stils überschreiben. Wenn das Ändern eines Stil‑Indexes keine sichtbare Wirkung zeigt, prüfen Sie die [direct formatting](/slides/de/java/shape-formatting/) der Form.
+Bei einem bestehenden Shape kann eine lokale Füllfarbe, Linienfarbe oder Linienbreite diesen Teil des Themen‑Stils überschreiben. Wenn das Ändern eines Stil‑Indexes keine sichtbare Wirkung zeigt, prüfen Sie die [direct formatting](/slides/de/java/shape-formatting/) des Shapes.
 
-## **Ermitteln, ob eine wirksame Voll‑Füllung eine Theme‑Farbe verwendet**
+## **Ermitteln, ob eine effektive einfarbige Füllung eine Themenfarbe verwendet**
 
-Eine Füllung kann direkt auf einem Objekt gespeichert sein oder von einem Absatz, Layout, Master, Theme‑Stil oder einer anderen Formatierungsebene geerbt werden. Rufen Sie [IFillFormat.getEffective](https://reference.aspose.com/slides/java/com.aspose.slides/ifillformat/) auf, um diese Hierarchie in ein unveränderliches [IFillFormatEffectiveData](https://reference.aspose.com/slides/java/com.aspose.slides/ifillformateffectivedata/) aufzulösen. Prüfen Sie zuerst [IFillFormatEffectiveData.getFillType](https://reference.aspose.com/slides/java/com.aspose.slides/ifillformateffectivedata/). Nur wenn dieser `FillType.Solid` ist, sollten Sie die Eigenschaften einer Voll‑Füllung auslesen.
+Eine Füllung kann direkt am Objekt gespeichert sein oder aus einem Absatz, Layout, Master, Themen‑Stil oder einer anderen Formatierungsebene geerbt werden. Rufen Sie [IFillFormat.getEffective](https://reference.aspose.com/slides/java/com.aspose.slides/ifillformat/) auf, um diese Hierarchie in ein unveränderliches [IFillFormatEffectiveData](https://reference.aspose.com/slides/java/com.aspose.slides/ifillformateffectivedata/) zu überführen. Prüfen Sie zunächst [IFillFormatEffectiveData.getFillType](https://reference.aspose.com/slides/java/com.aspose.slides/ifillformateffectivedata/). Nur wenn sie `FillType.Solid` zurückgibt, sollten Sie die einfarbigen Füll‑Eigenschaften auslesen.
 
-Für eine Voll‑Füllung liefert [IFillFormatEffectiveData.getSolidFillColor](https://reference.aspose.com/slides/java/com.aspose.slides/ifillformateffectivedata/) den finalen gerenderten RGB‑Wert nach Vererbung, Theme‑Lookup und Farb‑Transformationen. [IFillFormatEffectiveData.getSolidFillSchemeColor](https://reference.aspose.com/slides/java/com.aspose.slides/ifillformateffectivedata/) gibt das zugehörige logische [SchemeColor](https://reference.aspose.com/slides/java/com.aspose.slides/schemecolor/)‑Slot zurück, z. B. `Text1` oder `Accent6`. Ein Wert von `SchemeColor.NotDefined` bedeutet, dass die wirksame Voll‑Füllung nicht auf einer Schema‑Farbe basiert. In einem Workflow, in dem Füllungen entweder Theme‑Farben oder direkte RGB‑Farben sind, identifiziert dieser Wert eine direkte RGB‑Füllung.
+Für eine einfarbige Füllung liefert [IFillFormatEffectiveData.getSolidFillColor](https://reference.aspose.com/slides/java/com.aspose.slides/ifillformateffectivedata/) den endgültigen gerenderten RGB‑Wert nach Vererbung, Themen‑Nachschlag und Farb‑Transformationen. [IFillFormatEffectiveData.getSolidFillSchemeColor](https://reference.aspose.com/slides/java/com.aspose.slides/ifillformateffectivedata/) gibt den zugehörigen logischen [SchemeColor](https://reference.aspose.com/slides/java/com.aspose.slides/schemecolor/)‑Platz zurück, z. B. `Text1` oder `Accent6`. Ein Wert von `SchemeColor.NotDefined` bedeutet, dass die effektive einfarbige Füllung nicht auf einer Schema‑Farbe basiert. In einem Workflow, bei dem Füllungen entweder Themen‑Farben oder direkte RGB‑Farben sind, identifiziert dieser Wert eine direkte RGB‑Füllung.
 
-Verwenden Sie nicht allein den lokalen Wert von [IColorFormat.getSchemeColor](https://reference.aspose.com/slides/java/com.aspose.slides/icolorformat/) zur Klassifizierung einer Füllung. Ein Textabschnitt kann lokal keinen Schema‑Farbwert haben (also `NotDefined`), während seine wirksame Füllung eine Theme‑Farbe erbt und zu `Text1` oder `Accent6` aufgelöst wird. Umgekehrt sagt Ihnen `getSolidFillSchemeColor`, welches logische Theme‑Slot die wirksame Farbe erzeugt hat, nicht jedoch, von welchem Objekt, Absatz, Layout, Master oder anderer Ebene es stammt.
+Verwenden Sie nicht allein den lokalen [IColorFormat.getSchemeColor](https://reference.aspose.com/slides/java/com.aspose.slides/icolorformat/)‑Wert, um eine Füllung zu klassifizieren. Beispielsweise kann ein Textabschnitt keine lokal definierte Schema‑Farbe besitzen, sodass sein lokaler Wert `NotDefined` ist, während seine effektive Füllung eine Themenfarbe erbt und zu `Text1` bzw. `Accent6` aufgelöst wird. Im Gegensatz dazu gibt `getSolidFillSchemeColor` an, welcher logische Themen‑Platz die effektive Farbe erzeugt hat, jedoch nicht, ob dieser Platz vom Objekt, Absatz, Layout, Master oder einer anderen Ebene stammt.
 
-Das folgende Beispiel lädt eine Präsentation, prüft sowohl Form‑Füllungen als auch Text‑Abschnitt‑Füllungen, gibt jeden finalen RGB‑Wert und den zugehörigen Schema‑Farbwert aus und markiert Voll‑Füllungen, die Theme‑Farbänderungen nicht folgen:
+Das folgende Beispiel lädt eine Präsentation, prüft sowohl Shape‑Füllungen als auch Text‑Abschnitt‑Füllungen, gibt jeden finalen RGB‑Wert und den zugehörigen Schema‑Farbwert aus und markiert einfarbige Füllungen, die Theme‑Farb‑Änderungen nicht folgen:
 
 ```java
 import com.aspose.slides.*;
@@ -636,15 +691,15 @@ try {
 }
 ```
 
-Der `NotDefined`‑Zweig liefert eine Prüf‑Liste von Voll‑Füllungen, die nicht auf Theme‑Farb‑Slots reagieren. Überprüfen Sie diese Objekte, wenn eine Präsentation einer neuen Marken‑Palette folgen muss. Der gemeldete RGB‑Wert zeigt weiterhin das aktuelle Aussehen, während der Schema‑Wert erklärt, ob dieses Aussehen mit dem Theme verknüpft ist.
+Der `NotDefined`‑Zweig liefert eine Prüfliste einfarbiger Füllungen, die nicht auf Änderungen in Themen‑Farb‑Plätzen reagieren. Überprüfen Sie diese Objekte, wenn eine Präsentation einer neuen Marken‑Palette folgen muss. Der gemeldete RGB‑Wert zeigt weiterhin das aktuelle Erscheinungsbild, während der Schema‑Wert erklärt, ob dieses Erscheinungsbild mit dem Thema verbunden ist.
 
-Wirksame‑Format‑Objekte sind Momentaufnahmen. Nachdem Sie das Präsentations‑Theme, ein Theme‑Override oder irgendeine vererbte Formatierung geändert haben, rufen Sie erneut `getEffective` auf und lesen ein neues `IFillFormatEffectiveData`‑Objekt, bevor Sie Farben vergleichen oder melden.
+Effektive Format‑Objekte sind Momentaufnahmen. Nachdem das Präsentationsthema, eine Themen‑Überschreibung oder irgendeine geerbte Formatierung geändert wurde, rufen Sie `getEffective` erneut auf und lesen ein neues `IFillFormatEffectiveData`‑Objekt, bevor Sie Farben vergleichen oder melden.
 
-## **Wirksame Theme‑Werte auslesen**
+## **Effektive Themenwerte lesen**
 
-Roh‑Theme‑Objekte zeigen, was auf einer bestimmten Ebene definiert ist. Wirksame Werte zeigen, was eine Folie oder Form tatsächlich nach Vererbung und lokalen Overrides verwendet. Für eine Folie rufen Sie [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/java/com.aspose.slides/baseoverridethememanager/) auf. Für einen Hintergrund verwenden Sie [Background.getEffective](https://reference.aspose.com/slides/java/com.aspose.slides/background/), und für eine Füllung [FillFormat.getEffective](https://reference.aspose.com/slides/java/com.aspose.slides/fillformat/).
+Roh‑Thema‑Objekte zeigen, was auf einer bestimmten Ebene definiert ist. Effektive Werte zeigen, was eine Folie oder ein Shape tatsächlich nach Vererbung und lokalen Überschreibungen verwendet. Für eine Folie rufen Sie [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/java/com.aspose.slides/baseoverridethememanager/) auf. Für einen Hintergrund verwenden Sie [Background.getEffective](https://reference.aspose.com/slides/java/com.aspose.slides/background/), und für eine Füllung [FillFormat.getEffective](https://reference.aspose.com/slides/java/com.aspose.slides/fillformat/).
 
-Das folgende Beispiel liest das wirksame Theme, den Hintergrund und die erste Form‑Füllung einer Folie aus:
+Das folgende Beispiel liest das effektive Thema, den Hintergrund und die erste Shape‑Füllung einer Folie:
 
 ```java
 import com.aspose.slides.*;
@@ -672,22 +727,22 @@ try {
 }
 ```
 
-Verwenden Sie wirksame Daten für Rendering‑Diagnosen, Validierung und Vergleiche. Wenn Sie nur [Presentation.getMasterTheme](https://reference.aspose.com/slides/java/com.aspose.slides/presentation/) inspizieren, können Sie einen Master, Layout, Folien‑ oder Form‑Override übersehen, der das finale Erscheinungsbild ändert.
+Verwenden Sie effektive Daten für Rendering‑Diagnosen, Validierung und Vergleiche. Wenn Sie ausschließlich [Presentation.getMasterTheme](https://reference.aspose.com/slides/java/com.aspose.slides/presentation/) prüfen, können Sie einen Master‑, Layout‑, Folien‑ oder Shape‑Überschreibung übersehen, die das endgültige Erscheinungsbild verändert.
 
 ## **FAQ**
 
-**Wirkt das Anwenden eines externen Themes auf jede Folie der Präsentation?**
+**Hat das Anwenden eines externen Themas Auswirkungen auf jede Folie in der Präsentation?**
 
-Nein. [IMasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/java/com.aspose.slides/imasterslide/) weist nur die Folien neu zu, die vom ausgewählten Master abhängen. Folien, die andere Master nutzen, behalten ihre bestehenden Themes.
+Nein. [IMasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/java/com.aspose.slides/imasterslide/) weist nur die Folien neu zu, die vom ausgewählten Master abhängen. Folien, die andere Master verwenden, behalten ihre bestehenden Themen bei.
 
-**Kann ich ein Theme auf eine einzelne Folie anwenden, ohne den Master zu ändern?**
+**Kann ich ein Thema auf eine einzelne Folie anwenden, ohne den Master zu ändern?**
 
-Ja. Verwenden Sie den [SlideThemeManager](https://reference.aspose.com/slides/java/com.aspose.slides/slidethememanager/) der Folie und initialisieren Sie dessen Override‑Theme. Die Änderung bleibt lokal für diese Folie; andere Folien erben weiterhin ihre vorhandenen Themes.
+Ja. Verwenden Sie den [SlideThemeManager](https://reference.aspose.com/slides/java/com.aspose.slides/slidethememanager/) der Folie und initialisieren Sie dessen Überschreibungsthema. Die Änderung bleibt lokal auf dieser Folie; andere Folien erben weiterhin ihre bestehenden Themen.
 
-**Was ist der sicherste Weg, ein Theme von einer Präsentation in eine andere zu übertragen?**
+**Was ist der sicherste Weg, ein Thema von einer Präsentation in eine andere zu übertragen?**
 
-Beim Verschieben einer Folie und dem Erhalt ihres Quell‑Designs klonen Sie den Quell‑Master in das Ziel und klonen die Folie mit diesem Master über [IMasterSlideCollection.addClone](https://reference.aspose.com/slides/java/com.aspose.slides/imasterslidecollection/) und [ISlideCollection.addClone](https://reference.aspose.com/slides/java/com.aspose.slides/islidecollection/). So bleiben Master, Layouts und Theme zusammen.
+Wenn Sie eine Folie verschieben und ihr ursprüngliches Aussehen bewahren möchten, klonen Sie den Quell‑Master in das Ziel und klonen Sie die Folie mit diesem Master mithilfe von [IMasterSlideCollection.addClone](https://reference.aspose.com/slides/java/com.aspose.slides/imasterslidecollection/) und [ISlideCollection.addClone](https://reference.aspose.com/slides/java/com.aspose.slides/islidecollection/). Dadurch werden Master, Layouts und Thema gemeinsam übertragen.
 
-**Wie kann ich die wirksamen Werte nach Vererbung und Overrides sehen?**
+**Wie kann ich die effektiven Werte nach Vererbung und Überschreibungen sehen?**
 
-Verwenden Sie [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/java/com.aspose.slides/baseoverridethememanager/) für ein Folien‑ oder Layout‑Theme und die entsprechenden wirksamen‑Daten‑Methoden für Format‑Objekte wie [Background.getEffective](https://reference.aspose.com/slides/java/com.aspose.slides/background/) und [FillFormat.getEffective](https://reference.aspose.com/slides/java/com.aspose.slides/fillformat/). Diese APIs geben die aufgelösten Werte nach Vererbung und Overrides zurück.
+Verwenden Sie [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/java/com.aspose.slides/baseoverridethememanager/) für ein Folien‑ oder Layout‑Thema und die entsprechenden effektiven‑Daten‑Methoden für Format‑Objekte wie [Background.getEffective](https://reference.aspose.com/slides/java/com.aspose.slides/background/) und [FillFormat.getEffective](https://reference.aspose.com/slides/java/com.aspose.slides/fillformat/). Diese APIs geben die aufgelösten Werte nach Anwendung von Vererbung und Überschreibungen zurück.

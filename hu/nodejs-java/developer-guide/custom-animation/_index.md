@@ -1,46 +1,46 @@
 ---
-title: Egyéni animációs viselkedések létrehozása és módosítása JavaScriptben
-linktitle: Egyéni animáció
+title: "Egyéni animációs viselkedések létrehozása és módosítása JavaScriptben"
+linktitle: "Egyéni animáció"
 type: docs
 weight: 151
 url: /hu/nodejs-java/custom-animation/
 keywords:
-- egyéni animáció
-- animációs viselkedés
-- mozgási útvonal
-- PowerPoint
-- prezentáció
-- Node.js
-- JavaScript
-- Aspose.Slides
-description: "Egyéni animációs viselkedések és szerkeszthető mozgási útvonalak létrehozása, vizsgálata és módosítása PowerPoint prezentációkban az Aspose.Slides for Node.js Java segítségével."
+- "egyéni animáció"
+- "animációs viselkedés"
+- "mozgási útvonal"
+- "PowerPoint"
+- "prezentáció"
+- "Node.js"
+- "JavaScript"
+- "Aspose.Slides"
+description: "Az egyéni animációs viselkedések és szerkeszthető mozgási útvonalak létrehozása, ellenőrzése és módosítása PowerPoint prezentációkban az Aspose.Slides for Node.js Java segítségével."
 ---
 ## **Áttekintés**
 
-Az egyéni animációs viselkedések lehetővé teszik, hogy az animációs hatáselemek egyes műveleteit irányítsuk, például egy szín módosítását, egy alakzat forgatását vagy egy szerkeszthető mozgási útvonal követését. Ez az útmutató bemutatja, hogyan hozhatunk létre és kombinálhatunk viselkedéseket, hogyan konfigurálhatjuk azok időzítését, hogyan ellenőrizhetjük és módosíthatjuk a meglévő animációkat, valamint hogyan ellenőrizhetjük, hogy a tulajdonságaik megmaradnak‑e a prezentáció mentése és újra megnyitása után.
+Az egyéni animációs viselkedések lehetővé teszik az animációs hatás egyes műveleteinek vezérlését, például egy szín megváltoztatását, egy alakzat forgatását vagy egy szerkeszthető mozgási útvonal követését. Ez az útmutató bemutatja, hogyan hozhatunk létre és kombinálhatunk viselkedéseket, hogyan konfigurálhatjuk az időzítésüket, hogyan vizsgálhatjuk és módosíthatjuk a meglévő animációkat, valamint hogy hogyan ellenőrizhetjük, hogy a tulajdonságaik megmaradnak-e a prezentáció mentése és újbóli megnyitása után.
 
-Az előre meghatározott hatások és kattintási aktiválók tekintetében lásd a [Alakzat animáció](/slides/hu/nodejs-java/shape-animation/) cikket.
+Az előre definiált hatások és kattintásindítók esetén lásd a [Shape Animation](/slides/hu/nodejs-java/shape-animation/) oldalát.
 
-## **A animációs modell megértése**
+## **Az animációs modell megértése**
 
-Az animáció a **Timeline → Sequence → Effect → Behaviors** szerkezetben van felépítve:
+Az animáció **Idővonal → Sorozat → Hatás → Viselkedések** struktúrában van felépítve:
 
-- A [getTimeline](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/baseslide/#getTimeline) metódus visszaadja a dia idővonalát, amely tartalmazza a fő sorozatot és az interaktív sorozatokat.
-- Egy [Sequence](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/sequence/) hatásokat tartalmaz, amelyek különböző alakzatokra irányulhatnak.
-- Egy [Effect](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/effect/) azonosítja a célalakzatot, az alapbeállítást, az alosztályt és az effektus időzítését.
-- Az [Effect.getBehaviors](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/effect/#getBehaviors) által visszaadott gyűjtemény tartalmazza a hatást megvalósító műveleteket: színváltoztatás, mozgatás, forgatás, tulajdonság beállítása stb.
+- A [getTimeline](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseslide/#getTimeline) metódus visszaadja a diavetítés idővonalát, amely tartalmazza a fő sorozatot és a interaktív sorozatokat.
+- Egy [Sequence](https://reference.aspose.com/slides/nodejs-java/aspose.slides/sequence/) tartalmaz hatásokat, amelyek esetleg különböző alakzatokat céloznak.
+- Egy [Effect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effect/) azonosítja a célalakzatot, az előre beállított típust, az al típust és a hatás időzítését.
+- Az [Effect.getBehaviors](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effect/#getBehaviors) által visszaadott gyűjtemény tartalmazza azokat a műveleteket, amelyek megvalósítják a hatást: színváltoztatás, mozgás, forgatás, tulajdonság beállítása stb.
 
-## **Egyéni viselkedések létrehozása**
+## **Egyedi viselkedések létrehozása**
 
-A [Sequence.addEffect](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/sequence/#addEffect) meghívásával hozhatunk létre egy hatást, majd elérhetjük a [getBehaviors](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/effect/#getBehaviors) gyűjteményt. Egy alapbeállítás automatikusan feltöltheti ezt a gyűjteményt. Tartsa meg a műveleteket a preset kibővítésekor, vagy használja a [clear](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/behaviorcollection/#clear) metódust, ha szándékosan helyettesíti őket.
+A [Sequence.addEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/sequence/#addEffect) hívásával hozhatunk létre egy hatást, és elérhetjük a [getBehaviors](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effect/#getBehaviors) gyűjteményt. Egy előre beállított hatás automatikusan feltöltheti ezt a gyűjteményt. Tartsuk meg a műveleteket a sablon bővítésekor, vagy használjuk a [clear](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/#clear) metódust, ha szándékosan felül akarjuk írni őket.
 
-A [BehaviorFactory](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/behaviorfactory/) nyolc viselkedéstípust hoz létre az alább illusztráltak szerint. A mozgás a [Build a Motion Path](#build-a-motion-path) szekcióban kerül tárgyalásra. Minden kódrészlet tartalmazza a modulimportot, és Node.js‑ként futtatható a `aspose.slides.via.java` és `java` csomagok telepítése után. Futtassa a fájl‑létrehozó példákat a kimenetet olvasó példák előtt. A későbbi szerkesztési példák megadják, melyik kimeneti fájlt használják.
+A [BehaviorFactory](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/) nyolc viselkedéstípust hoz létre, amely az alább illusztrált. A mozgást a [Build a Motion Path](#build-a-motion-path) rész tárgyalja. Minden kódrészlet tartalmazza a modulimportokat, és Node.js scriptként futtatható az `aspose.slides.via.java` és `java` csomagok telepítése után. Futtassuk a fájl létrehozó példákat a kimenetet olvasó példák előtt. A későbbi szerkesztő példák megadják, melyik kimeneti fájlt használják.
 
 ### **Forgatás**
 
-Használja a [createRotationEffect](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/behaviorfactory/#createRotationEffect) metódust forgatás létrehozásához. A [getBy](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/rotationeffect/#getBy) relatív szöget fokban ad meg; a [getFrom](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/rotationeffect/#getFrom) és a [getTo](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/rotationeffect/#getTo) a végpontokat.
+Használjuk a [createRotationEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createRotationEffect) metódust forgatás létrehozásához. A [getBy](https://reference.aspose.com/slides/nodejs-java/aspose.slides/rotationeffect/#getBy) relatív szöget ad meg fokban; a [getFrom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/rotationeffect/#getFrom) és a [getTo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/rotationeffect/#getTo) a végpontokat határozza meg.
 
-A példa egy Spin hatással indul, lecseréli annak előre beállított műveleteit egy forgatási viselkedésre, és két másodperces időtartamot ad ennek. A 90 fokos relatív szög egy negyedfordulatot jelent a alakzat kiinduló orientációjához képest, így nem szükséges külön kezdőszöget megadni.
+A példa egy Spin hatással kezd, lecseréli a sablon műveleteit egy forgatási viselkedésre, és két másodperces időtartamot ad ennek a műveletnek. A 90 fokos relatív szög egy negyedfordulást jelent a alakzat kiinduló tájolásához képest, így nem szükséges explicit kiinduló szöget megadni.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -68,13 +68,13 @@ try {
 }
 ```
 
-`rotation.pptx` egy alakzatot és egy forgatási viselkedést tartalmaz. Az alábbi gyűjtemény‑, időzítés‑ és forgatás‑szerkesztési példák ezt a fájlt használják.
+`rotation.pptx` egy alakzatot és egy forgatási viselkedést tartalmaz. Az alább található gyűjtemény, időzítés és forgatás‑szerkesztő példák ezt a fájlt használják.
 
 ### **Méretezés**
 
-Használja a [createScaleEffect](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/behaviorfactory/#createScaleEffect) metódust X/Y százalékokkal: a [getFrom](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/scaleeffect/#getFrom) és a [getTo](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/scaleeffect/#getTo) a kiinduló és a végső méretet írja le, míg a [getBy](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/scaleeffect/#getBy) egy relatív változást ad meg. Itt a 100 az eredeti méretet jelenti.
+Használjuk a [createScaleEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createScaleEffect) metódust X/Y százalékokkal: a [getFrom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/scaleeffect/#getFrom) és a [getTo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/scaleeffect/#getTo) a kezdő és végméretet írja le, míg a [getBy](https://reference.aspose.com/slides/nodejs-java/aspose.slides/scaleeffect/#getBy) egy relatív változást ad meg. Itt a 100 az eredeti méretet jelenti.
 
-A példa a két dimenziót 100 %‑ról 125 %-ra növeli két másodperc alatt. A vízszintes és függőleges százalékok egyenlő megadása megőrzi az alakzat arányait; eltérő értékek esetén egyik dimenzió nyújtva lesz a másiknál.
+A példa mindkét dimenziót 100 %‑ról 125 %‑ra növeli két másodperc alatt. Azonos vízszintes és függőleges százalékok megőrzik az alakzat arányait; eltérő százalékok egyik dimenziót nagyobbra nyújtják, mint a másikat.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -105,9 +105,9 @@ try {
 
 ### **Szín**
 
-Használja a [createColorEffect](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/behaviorfactory/#createColorEffect) metódust a kitöltés kékből narancssárgára változtatásához. A [getFrom](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/coloreffect/#getFrom) és a [getTo](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/coloreffect/#getTo) színek; a [getBy](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/coloreffect/#getBy) színeltolás. A [Behavior.getProperties](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/behavior/#getProperties) határozza meg, mely attribútumot animálja.
+Válasszuk ki, hogy a PowerPoint hogyan interpolál a [getFrom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/coloreffect/#getFrom) és a [getTo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/coloreffect/#getTo) kitöltőszínek között a [ColorEffect.setColorSpace](https://reference.aspose.com/slides/nodejs-java/aspose.slides/coloreffect/#setColorSpace) segítségével. A [ColorSpace.RGB](https://reference.aspose.com/slides/nodejs-java/aspose.slides/colorspace/#RGB) a vörös, zöld és kék csatornákat interpolálja. A HSL árnyalatot, telítettséget és fényességet használ. HSL esetén a [ColorEffect.setDirection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/coloreffect/#setDirection) a [óra járásával vagy azzal ellentétesen](https://reference.aspose.com/slides/nodejs-java/aspose.slides/colordirection/) haladást választja a színkerék körül. Mindkét irány a kiinduló színről a végső színre animál, miközben az alakzat a helyén marad.
 
-Az alakzat szilárd kitöltése kék színűre van inicializálva, ami megegyezik az animáció kezdőszínével. A kitöltő‑szín attribútum kiválasztása meghatározza, melyik részt kell módosítani; a színegyenletek önmagukban nem azonosítják azt az attribútumot. A mentett hatás két másodperces átmenetet ír le a narancssárgára.
+A példa a [createColorEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createColorEffect) metódust használja három téglalap kitöltésének animálásához pirosról kékre. Mindhárom egyszerre indul, és hat másodpercig fut.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -117,34 +117,51 @@ const presentation = new aspose.slides.Presentation();
 try {
     const slide = presentation.getSlides().get_Item(0);
 
-    const shape = slide.getShapes().addAutoShape(aspose.slides.ShapeType.Rectangle, 100, 100, 160, 80);
-    shape.getFillFormat().setFillType(java.newByte(aspose.slides.FillType.Solid));
-    shape.getFillFormat().getSolidFillColor().setColor(java.getStaticFieldValue("java.awt.Color", "BLUE"));
-
-    const effect = slide.getTimeline().getMainSequence().addEffect(shape, aspose.slides.EffectType.ChangeFillColor, aspose.slides.EffectSubtype.None, aspose.slides.EffectTriggerType.OnClick);
-    effect.getBehaviors().clear();
-
     const factory = new aspose.slides.BehaviorFactory();
-    const color = factory.createColorEffect();
-    color.getProperties().add(aspose.slides.BehaviorProperty.getFillColor().getValue());
-    color.getFrom().setColor(java.getStaticFieldValue("java.awt.Color", "BLUE"));
-    const orange = java.newInstanceSync("java.awt.Color", 255, 165, 0);
-    color.getTo().setColor(orange);
-    color.getTiming().setDuration(2);
 
-    effect.getBehaviors().add(color);
+    const red = java.getStaticFieldValue("java.awt.Color", "RED");
+    const blue = java.getStaticFieldValue("java.awt.Color", "BLUE");
+    const labels = ["RGB", "HSL clockwise", "HSL counterclockwise"];
+    const spaces = [aspose.slides.ColorSpace.RGB, aspose.slides.ColorSpace.HSL, aspose.slides.ColorSpace.HSL];
+    const directions = [aspose.slides.ColorDirection.Clockwise, aspose.slides.ColorDirection.Clockwise, aspose.slides.ColorDirection.CounterClockwise];
 
-    presentation.save("color.pptx", aspose.slides.SaveFormat.Pptx);
+    let x = 30;
+    for (let i = 0; i < labels.length; i++) {
+        const shape = slide.getShapes().addAutoShape(aspose.slides.ShapeType.Rectangle, x, 190, 210, 120);
+        shape.addTextFrame(labels[i]);
+        shape.getFillFormat().setFillType(java.newByte(aspose.slides.FillType.Solid));
+        shape.getFillFormat().getSolidFillColor().setColor(red);
+
+        const effect = slide.getTimeline().getMainSequence().addEffect(shape, aspose.slides.EffectType.ChangeFillColor, aspose.slides.EffectSubtype.None, aspose.slides.EffectTriggerType.WithPrevious);
+        effect.getBehaviors().clear();
+
+        const color = factory.createColorEffect();
+        color.getProperties().add(aspose.slides.BehaviorProperty.getFillColor().getValue());
+        color.getFrom().setColor(red);
+        color.getTo().setColor(blue);
+        color.setColorSpace(spaces[i]);
+        color.setDirection(directions[i]);
+        color.getTiming().setDuration(6);
+        effect.getBehaviors().add(color);
+
+        x += 225;
+    }
+
+    presentation.save("color-spaces.pptx", aspose.slides.SaveFormat.Pptx);
 } finally {
     presentation.dispose();
 }
 ```
 
+Nyissuk meg a `color-spaces.pptx` fájlt PowerPointben, majd nyomjuk meg az **F5**‑öt a diavetítés indításához. Figyeljük meg a kitöltéseket az átvitel közepén. Az RGB téglalap sötét lila, a óramenetes HSL kékes zöld, a ellentétes irányú HSL pedig élénk magenta színen halad át.
+
+![Három téglalap pirosról kékre változik PowerPointben, sötét lila, zöld és magenta színeken keresztül.](color-spaces.gif)
+
 ### **Szűrő**
 
-Használja a [createFilterEffect](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/behaviorfactory/#createFilterEffect) metódust egy tisztításhoz. A [getType](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/filtereffect/#getType), a [getSubtype](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/filtereffect/#getSubtype) és a [getReveal](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/filtereffect/#getReveal) határozzák meg a szűrőt, az irányt és azt, hogy a alakzatot felfedje vagy elrejtse.
+Használjuk a [createFilterEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createFilterEffect) metódust egy tisztításhoz. A [getType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/filtereffect/#getType), a [getSubtype](https://reference.aspose.com/slides/nodejs-java/aspose.slides/filtereffect/#getSubtype) és a [getReveal](https://reference.aspose.com/slides/nodejs-java/aspose.slides/filtereffect/#getReveal) a szűrőt, az irányt és azt határozzák meg, hogy a alakzatot felfedje vagy elrejtse.
 
-Ez a példa egy két másodperces tisztítást konfigurál, amely a jobb irányú alosztály segítségével fedi fel az alakzatot. A szűrőbeállítások a viselkedésen belül vannak, így a preset eredeti műveleteinek eltávolítása után kerülnek konfigurálásra.
+Ez a példa egy két másodperces tisztítást konfigurál, amely a jobb‑irányú al típust használja a forma felfedéséhez. A szűrőbeállítások a hatáson belüli viselkedéshez tartoznak, ezért a sablon eredeti műveletei eltávolítása után kerülnek beállításra.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -176,9 +193,9 @@ try {
 
 ### **Tulajdonság**
 
-Használja a [createPropertyEffect](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/behaviorfactory/#createPropertyEffect) metódust az átlátszóság animálásához. A [getFrom](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/propertyeffect/#getFrom), a [getTo](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/propertyeffect/#getTo) és a [getBy](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/propertyeffect/#getBy) karakterláncok, amelyeket a [getValueType](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/propertyeffect/#getValueType) és a [getCalcMode](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/propertyeffect/#getCalcMode) értelmez. Válasszon végpontokat vagy relatív eltolást, ne állítsa be mindhárom értéket egyszerre.
+Használjuk a [createPropertyEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createPropertyEffect) metódust az átlátszóság animálásához. A [getFrom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/propertyeffect/#getFrom), a [getTo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/propertyeffect/#getTo) és a [getBy](https://reference.aspose.com/slides/nodejs-java/aspose.slides/propertyeffect/#getBy) karakterláncok a [getValueType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/propertyeffect/#getValueType) és a [getCalcMode](https://reference.aspose.com/slides/nodejs-java/aspose.slides/propertyeffect/#getCalcMode) alapján vannak értelmezve. Válasszunk végpontokat vagy egy relatív eltolást, ahelyett, hogy mindhárom értéket egyszerre állítanánk be.
 
-Itt a kiválasztott attribútum az átlátszóság, és a numerikus karakterláncok a 25 %‑os átlátszóságtól a teljes átlátszóságig terjedő változást jelentik. A lineáris interpoláció fokozatos változást ír le ezek között az értékek között. Ha ezt a példát más attribútumra alkalmazza, válasszon a tulajdonságnak megfelelő értéktípust és végértékeket.
+Itt a kiválasztott attribútum az átlátszóság, és a numerikus karakterláncok a 25 % átlátszóságról a teljes átlátszóságra történő változást jelentik. A lineáris interpoláció fokozatos változást ír le ezek között az értékek között. Ha ezt a példát más attribútumra alkalmazzuk, válasszunk megfelelő értéktípust és végponti értékeket az adott attribútumhoz.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -212,9 +229,9 @@ try {
 
 ### **Beállítás**
 
-Használja a [createSetEffect](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/behaviorfactory/#createSetEffect) metódust a láthatóság hozzárendeléséhez a [getTo](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/seteffect/#getTo) segítségével. A set viselkedés nem interpolál a végpontok között.
+Használjuk a [createSetEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createSetEffect) metódust láthatóság hozzárendeléséhez a [getTo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/seteffect/#getTo) segítségével. A set viselkedés nem interpolál a végpontok között.
 
-A példa a láthatóság attribútumot választja, és a viselkedés futásakor a `visible` karakterláncot rendeli hozzá. A téglalap már látható ebben a minimális prezentációban, ezért a hozzárendelés önmagában nem biztos, hogy nyilvánvaló vizuális változást eredményez. Ilyen művelet hasznos nagyobb hatás részeként, amely szabályozza, mikor válik az alakzat rejtett vagy látható állapotba.
+A példa a láthatóság attribútumot választja ki, és a viselkedés futása során a `visible` karakterláncot rendeli hozzá. A téglalap már látható ebben a minimális prezentációban, ezért a hozzárendelés önmagában nem biztos, hogy nyilvánvaló vizuális változást eredményez. Egy ilyen művelet nagyobb hatás részeként hasznos, amely egyúttal szabályozza, hogy mikor legyen a forma elrejtve vagy látható.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -244,9 +261,9 @@ try {
 
 ### **Parancs**
 
-Használja a [createCommandEffect](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/behaviorfactory/#createCommandEffect) metódust, és konfigurálja a [getType](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/commandeffect/#getType), a [getCommandString](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/commandeffect/#getCommandString) és a [getShapeTarget](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/commandeffect/#getShapeTarget) értékeket. Helyezze a `sample.wav` nevű WAV‑felvételt a munkakönyvtárba. Ez a példa a [addAudioFrameEmbedded](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/shapecollection/#addAudioFrameEmbedded) segítségével beágyazza, és lejátszási parancsot csatol a hang kerethez.
+Használjuk a [createCommandEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createCommandEffect) metódust, és konfiguráljuk a [getType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/commandeffect/#getType), a [getCommandString](https://reference.aspose.com/slides/nodejs-java/aspose.slides/commandeffect/#getCommandString) és a [getShapeTarget](https://reference.aspose.com/slides/nodejs-java/aspose.slides/commandeffect/#getShapeTarget) értékeket. Helyezzük a `sample.wav` nevű WAV felvételt a munkakönyvtárba. Ez a példa a [addAudioFrameEmbedded](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addAudioFrameEmbedded) használatával beágyazza, és egy lejátszási parancsot csatol a hangkerethez.
 
-A hangkeret egyszerre a hatás és a parancs célja. Ez összekapcsolja a lejátszási kérést a beágyazott felvétellel; egy parancs karakterlánc önmagában nem határozza meg, melyik médiaobjektumot kell vezérelni. A hatás úgy van konfigurálva, hogy a diavetítés közben kattintásra induljon.
+A hangkeret egyszerre a hatás célja és a parancs célja. Ez a lejátszási kérést a beágyazott felvételhez kapcsolja; egy önmagában lévő parancs karakterlánc nem határozza meg, hogy melyik médiatárgyat kell vezérelni. A hatás úgy van beállítva, hogy egy kattintásra induljon a diavetítési módban.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -280,13 +297,13 @@ try {
 }
 ```
 
-A mentés a `command.pptx` fájlba helyezi a parancsot; a felvételt nem játssza le. Lejátszáshoz olyan diavetítőre van szükség, amely támogatja a parancsot és annak média‑célját.
+A mentés a `command.pptx` fájlba tárolja a parancsot; ez nem játssza le a felvételt. A lejátszáshoz olyan diavetítést kell használnunk, amely támogatja a parancsot és a médiacélját.
 
-## **A viselkedésgyűjtemény kezelése**
+## **A Viselkedés Gyűjtemény kezelése**
 
-A [BehaviorCollection](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/behaviorcollection/) támogatja a [add](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/behaviorcollection/#add), [insert](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/behaviorcollection/#insert), [remove](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/behaviorcollection/#remove) és a [removeAt](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/behaviorcollection/#removeAt) műveleteket. Ez a példa megnyitja a `rotation.pptx`‑t, hozzáad egy méretezést, a forgatás elé helyezi, majd eltávolítja a forgatást. Egy objektum eltávolítása és újra beszúrása módosítja a tárolt pozíciót anélkül, hogy másolatot készítene.
+A [BehaviorCollection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/) támogatja az [add](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/#add), az [insert](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/#insert), a [remove](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/#remove) és a [removeAt](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/#removeAt) metódusokat. Ez a példa megnyitja a `rotation.pptx`‑t, hozzáad egy méretezést, a forgatás előtt helyezi el, majd eltávolítja a forgatást. Az ugyanazon objektum eltávolítása és újbóli beszúrása megváltoztatja a tárolt pozícióját anélkül, hogy másolatot készítene.
 
-A szerkesztések sorozata a gyűjteményt a forgatás–méretezés sorrendról méretezés–forgatásra, majd csak méretezésre változtatja. Az indexek az aktuális gyűjteményre vonatkoznak, ezért az eltávolítás a forgatás új indexét használja az átrendezés után. A végső felsorolás megerősíti, melyik viselkedés lesz mentve.
+A szerkesztések sorozata a gyűjteményt a forgatás‑méretezés → méretezés‑forgatás, majd csak méretezés állapotra módosítja. Az indexek az aktuális gyűjteményre vonatkoznak, ezért az eltávolítás a forgatás új indexét használja az átrendezés után. A végső felsorolás megerősíti, melyik viselkedés lesz mentve.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -319,17 +336,17 @@ try {
 }
 ```
 
-A kimenet `ScaleEffect`: csak a méretezés marad meg. A gyűjtemény sorrendje önmagában nem ütemezi a viselkedéseket egymás után. A gyűjteményt csak akkor tisztítsa, ha az összes műveletet helyettesíti.
+A kimenet `ScaleEffect`: csak a méretezés maradt. A gyűjtemény sorrendje önmagában nem ütemezi a viselkedéseket egymás után. A gyűjteményt csak akkor tisztítsuk, ha az összes műveletet cserélni akarjuk.
 
 ## **Viselkedés időzítésének konfigurálása**
 
-A [Behavior.getTiming](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/behavior/#getTiming) visszaadja a [Timing](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/timing/) objektumot, függetlenül az [Effect.getTiming](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/effect/#getTiming)‑tól. Az effektus időzítése az egész hatást ütemezi; a viselkedés időzítése egy műveletet ír le benne.
+A [Behavior.getTiming](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behavior/#getTiming) a [Timing](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/) objektumot adja vissza, függetlenül a [Effect.getTiming](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effect/#getTiming) időzítésétől. A hatás időzítése az egész hatást ütemezi; a viselkedés időzítése egy műveletet ír le benne.
 
 ### **Időtartam, késleltetés, ismétlés és gyorsulás beállítása**
 
-Nyissa meg a `rotation.pptx`‑t, és állítsa be a másodpercben megadott időtartamot ([getDuration](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/timing/#getDuration)) és a trigger késleltetést ([getTriggerDelayTime](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/timing/#getTriggerDelayTime)). Ezután konfigurálja az ismétlésszámot a [setRepeatCount](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/timing/#setRepeatCount) segítségével. A [getAccelerate](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/timing/#getAccelerate) és a [getDecelerate](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/timing/#getDecelerate) a teljes időtartam tört részét jelentik; a két érték összege legfeljebb 1 legyen.
+Nyissuk meg a `rotation.pptx`‑t, és állítsuk be a [getDuration](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getDuration) által visszaadott időtartamot, valamint a [getTriggerDelayTime](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getTriggerDelayTime) késleltetést másodpercben, majd a [setRepeatCount](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#setRepeatCount) segítségével határozzuk meg az ismétlésszámot. A [getAccelerate](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getAccelerate) és a [getDecelerate](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getDecelerate) a időtartam hányadosai; a sumájuk legyen legfeljebb 1.
 
-A bemeneti fájl a forgatás példában létrehozott fájl, ahol az első viselkedés egy forgatás. Ez a példa csak ennek a viselkedésnek az időzítését módosítja; a 90‑fokos szög változatlan marad. A szög és az időzítés szétválasztása megkönnyíti a sebesség beállítását anélkül, hogy újraépítené az animációt.
+A bemeneti fájl a forgatás‑példában már létrehozott fájl, ahol az első viselkedés ismert, hogy forgatás. Ez a példa csak ennek a viselkedésnek az időzítését módosítja; a 90‑fokos szög érintetlen marad. A szög és az időzítés szétválasztása egyszerűbbé teszi a tempó módosítását anélkül, hogy újra kellene építeni az animációt.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -352,33 +369,33 @@ try {
 }
 ```
 
-A viselkedés két másodperces időtartamot, félmásodperces késleltetést és 3‑as ismétlésszámot használ. Az időtartam első és utolsó 20 %-a a gyorsulásra és lassulásra van fenntartva.
+A viselkedés két másodperces időtartamot, félmásodperces késleltetést és három ismétlést kap. Az időtartam első és utolsó 20 %-a gyorsulásra és lassulásra van fenntartva.
 
-Az egyéb ismétlési politikák közé tartozik a [getRepeatDuration](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/timing/#getRepeatDuration), a [getRepeatUntilEndSlide](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/timing/#getRepeatUntilEndSlide) és a [getRepeatUntilNextClick](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/timing/#getRepeatUntilNextClick); válasszon egy politikát ahelyett, hogy egyszerre mindet engedélyezné. A [getAutoReverse](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/timing/#getAutoReverse) a folyamatot visszafelé játssza le a előrehaladás után. A gyorsulás és lassulás folytonos változásokra, nem pedig diszkrét hozzárendelésekre vagy parancsokra vonatkozik.
+Egyéb ismétlési szabályok: [getRepeatDuration](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getRepeatDuration), [getRepeatUntilEndSlide](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getRepeatUntilEndSlide) és [getRepeatUntilNextClick](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getRepeatUntilNextClick); válasszunk egyet, ahelyett, hogy mindet egyszerre engedélyeznénk. A [getAutoReverse](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getAutoReverse) a forward futás után visszafelé játssza le az animációt. A gyorsulás és lassulás folytonos változásokra vonatkozik, nem pedig diszkrét hozzárendelésekre vagy parancsokra.
 
-## **Mozgásútvonal felépítése**
+## **Mozgó útvonal létrehozása**
 
-Használja a [createMotionEffect](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/behaviorfactory/#createMotionEffect) metódust mozgás létrehozásához. A [getFrom](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/motioneffect/#getFrom), a [getTo](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/motioneffect/#getTo) és a [getBy](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/motioneffect/#getBy) százalékos koordinátákat vagy eltolásokat ír le. Szerkeszthető útvonalhoz hozzon létre egy [MotionPath](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/motionpath/) objektumot, és rendelje hozzá a [MotionEffect.setPath](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/motioneffect/#setPath)‑el. A [MotionPath](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/motionpath/) tárolja az útvonalparancsokat.
+Használjuk a [createMotionEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createMotionEffect) metódust mozgás létrehozásához. A [getFrom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioneffect/#getFrom), a [getTo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioneffect/#getTo) és a [getBy](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioneffect/#getBy) százalékos koordinátákat vagy eltolásokat ír le. Szerkeszthető útvonalhoz hozhatunk létre egy [MotionPath](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motionpath/) objektumot, és a [MotionEffect.setPath](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioneffect/#setPath) segítségével rendeljük hozzá. A [MotionPath](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motionpath/) tárolja az útvonalparancsokat.
 
-A [MotionCommandPathType](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/motioncommandpathtype/) választja ki a műveletet:
+A [MotionCommandPathType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioncommandpathtype/) a műveletet választja ki:
 
 | Parancs | Pontok | Jelentés |
 | --- | --- | --- |
-| MoveTo | One | Beállítja a kiindulási pozíciót. |
-| LineTo | One | Egy egyenes szakaszon mozog a végpontjáig. |
-| CurveTo | Three | Követ egy köbikus ívet, amelyet két irányító pont és egy végpont definiál. |
-| CloseLoop | None | Visszatér a kiindulási pozícióba. |
-| End | None | Befejezi az útvonalat. |
+| MoveTo | Egy | A kezdőpozíció beállítása. |
+| LineTo | Egy | Egy egyenes szegmens mentén mozog a végpont felé. |
+| CurveTo | Három | Egy köbös görbét követ, amelyet két irányító pont és egy végpont határoz meg. |
+| CloseLoop | Nincs | Visszatér a kiindulási pozícióba. |
+| End | Nincs | Az útvonal befejezése. |
 
-A [MotionPathPointsType](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/motionpathpointstype/) leírja a pontszerkesztési jellemzőket, például sarok‑ vagy sima pontokat. Nem helyettesíti a parancstípust. A görbe példa alatti görbeponttípust, a egyenes szakaszokhoz pedig sarokponttípust használja.
+A [MotionPathPointsType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motionpathpointstype/) a pontszerkesztés jellemzőit írja le, például sarkos vagy sima pontok. Nem helyettesíti a parancstípust. Használjunk görbe ponttípust az alábbi görbe példához, és sarkos ponttípust az egyenes szegmensekhez.
 
-Az útvonal koordinátái a dia méreteihez vannak normalizálva: egy 0,25‑ös X‑elmozdulás a dia szélességének egynegyedét jelenti, nem 0,25 pontot. A pozitív Y lefelé mutat. Az abszolút parancsok a koordináta‑rendszerben adnak meg pozíciókat; a relatív parancsok az aktuális pozícióhoz képest adnak eltolást. Ez különbözik a [getOrigin](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/motioneffect/#getOrigin)‑tól, amely az útvonal referenciakeretét választja, és a [getPathEditMode](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/motioneffect/#getPathEditMode)‑tól, amely azt szabályozza, hogyan mozog az útvonal, ha az alakzatot mozgatják.
+Az útvonal koordinátái a diák méreteihez vannak normalizálva: a 0.25‑ös X eltolás a dia szélességének egynegyedét jelenti, nem 0.25 pontot. A pozitív Y lefelé fut. Az abszolút parancsok a koordináta‑rendszerben adják meg a pozíciókat; a relatív parancsok a jelenlegi pozícióhoz képest adnak eltolást. Ez különáll a [getOrigin](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioneffect/#getOrigin) metódustól, amely az útvonal referenciarendszerét választja, és a [getPathEditMode](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioneffect/#getPathEditMode) módjától, amely szabályozza, hogyan mozog az útvonal, ha az alakzatot mozgassuk.
 
 ### **Egyenes útvonal létrehozása**
 
-Hozzon létre egy mozgási viselkedést egy kiinduló ponttal, egy egyenes szegmenssel és egy befejező paranccsal. A [MotionPath.add](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/motionpath/#add) a parancs típusát, a pontjait, a ponttípust és a relatív‑koordináta‑jelzőt veszi fel.
+Hozzunk létre egy mozgási viselkedést egy kezdőponttal, egy egyenes szegmenssel és egy végparanccsal. A [MotionPath.add](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motionpath/#add) a parancstípust, annak pontjait, a ponttípust és a relatív‑koordináta‑jelzőt veszi át.
 
-A kiinduló parancs (0, 0)-t állít be, a vonal pedig (0.25, 0)-ra végződik, így a útvonal a dia szélességének egynegyedét teszi ki vízszintesen. A befejező parancsnak nincs koordinátapontja. Miután az útvonal hozzá van rendelve, a mozgási viselkedés hozzáadása az effektushoz összekapcsolja ezt az útvonalat a téglalappal.
+A kezdőparancs (0, 0)-t állít be, a vonal (0.25, 0)-ra végződik, ez a szakasz egy negyed slide‑szélességet jelent vízszintesen. A végparancsnak nincs koordinátapontja. Miután az útvonalat hozzárendeltük, a mozgási viselkedés hozzáadása a hatáshoz összekapcsolja ezt az útvonalat a téglalappal.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -412,13 +429,13 @@ try {
 }
 ```
 
-`motion.pptx` egy mozgási viselkedést három útvonalkommandóval tartalmaz. Az alábbi fájlszerkesztési példák ezt a struktúrát használják.
+A `motion.pptx` egy mozgási viselkedést tartalmaz három útvonalparancssal. Az alábbi fájlszerkesztő példák ezt a struktúrát használják.
 
 ### **Abszolút és relatív koordináták összehasonlítása**
 
-Ez a két útvonal‑objektum ugyanazt a szakaszt írja le. Az abszolút parancs (0.3, 0.1)-nél ér véget; a relatív parancs (0.1, 0.1)-et ad hozzá a jelenlegi pozícióhoz, amely (0.2, 0).
+Ez a két útvonalobjektum ugyanazt az útvonalat írja le. Az abszolút parancs (0.3, 0.1)-nél végződik; a relatív parancs a jelenlegi pozícióhoz (0.1, 0.1)-et ad, így (0.2, 0) lesz az új végpont.
 
-Mindkét útvonal ugyanott kezdődik. A relatív vonal esetén az X és Y eltolást hozzá kell adni a jelenlegi pozícióhoz, hogy megkapjuk a végpontot; az abszolút vonalnál a végpont közvetlenül olvasható. A jelző megcserélése anélkül, hogy a koordinátákat átalakítanánk, egy eltérő útvonalat eredményezne.
+Mindkét útvonal ugyanonnan indul. Relatív vonal esetén a X és Y eltolásokat a jelenlegi pozícióhoz hozzáadva kapjuk a végpontot; abszolút vonal esetén a végpontot közvetlenül olvassuk. A jelző megváltoztatása koordináták konvertálása nélkül más útvonalat eredményezne.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -433,13 +450,13 @@ relativePath.add(aspose.slides.MotionCommandPathType.MoveTo, java.newArray("java
 relativePath.add(aspose.slides.MotionCommandPathType.LineTo, java.newArray("java.awt.geom.Point2D$Float", [java.newInstanceSync("java.awt.geom.Point2D$Float", java.newFloat(0.1), java.newFloat(0.1))]), aspose.slides.MotionPathPointsType.Corner, true);
 ```
 
-Rendeljen az egyik útvonalat egy mozgási viselkedéshez, hogy prezentációban használja. A végső logikai argumentum a relatív koordinátákat választja ki ehhez a parancshoz.
+Rendeljük hozzá a választott útvonalat egy mozgási viselkedéshez a prezentációban. Az utolsó Boolean argumentum a relatív koordinátákat választja ki az adott parancshoz.
 
-### **Vonal cseréje görbére**
+### **Vonal cseréje görbével**
 
-Nyissa meg a `motion.pptx`‑t, és cserélje le a vonalparancsát egy köbös görbére. Előbb adja meg a két irányító pontot, majd a végpontot.
+Nyissuk meg a `motion.pptx`‑t, és cseréljük le a vonalparancsot egy köbös görbére. Először adjuk meg a két irányító pontot, majd a végpontot.
 
-A kiinduló pozíciót az előző parancs biztosítja. Az első két pont alakítja a görbét, míg a harmadik a célpont; nem három egymást követő célpontról van szó. A parancstípus, a pontszerkesztési típus és a ponttömb egyidejű módosítása biztosítja a szegmens konzisztenciáját az új geometriai alakzattal.
+A kezdőpozíciót az előző parancs biztosítja. Az első két pont formálja a görbét, a harmadik a végcél; nem három egymást követő célpontokról van szó. A parancstípus, a pontszerkesztési típus és a ponttömb együttes frissítése biztosítja, hogy a szegmens összhangban legyen az új geometriával.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -461,17 +478,24 @@ try {
 }
 ```
 
-A `curve.pptx` útvonal továbbra is három parancsot tartalmaz; a középső parancs most már egy görbét definiál.
+A `curve.pptx` útvonalában továbbra is három parancs van; a középső parancs most egy görbét definiál.
 
-## **Mentett útvonal ellenőrzése és szerkesztése**
 
-Minden [MotionCmdPath](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/motioncmdpath/) kiadja a [getPoints](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/motioncmdpath/#getPoints), a [getCommandType](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/motioncmdpath/#getCommandType), a [getPointsType](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/motioncmdpath/#getPointsType) és az [isRelative](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/motioncmdpath/#isRelative) információkat. Az alábbi példák a `motion.pptx`‑ben ismert háromparancsos útvonalat használják. Általános bemenet esetén keresse meg a célhatást, és szerkesztés előtt ellenőrizze a parancstípusokat és pontszámokat index szerint.
+<!-- visual-explanation:custom-animation:start -->
+[![A narancssárga egyenes szegmens .25,0‑nál végződik; kék köbös helyettesítése két jelölt irányító pontot használ és .3,.1‑nél végződik.](visual-custom-animation-b1f00ab59d82.svg)](visual-custom-animation-b1f00ab59d82.svg)
+
+*Az eredeti vonal (0.25, 0)-nél végződik. A köbös helyettesítő két irányító pontot (0.1, 0) és (0.2, 0.1) használ, majd (0.3, 0.1)-nél ér véget. Az előző parancs biztosítja a kezdést; az irányító pontok nem egymást követő célpontok.*
+<!-- visual-explanation:custom-animation:end -->
+
+## **Mentett útvonal vizsgálata és szerkesztése**
+
+Minden [MotionCmdPath](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioncmdpath/) a [getPoints](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioncmdpath/#getPoints), a [getCommandType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioncmdpath/#getCommandType), a [getPointsType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioncmdpath/#getPointsType) és az [isRelative](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioncmdpath/#isRelative) metódusokat exponálja. A következő példák a `motion.pptx`‑ben található háromparancsos útvonalra épülnek. Általános bemenet esetén előbb keressük meg a kívánt hatást, és ellenőrizzük a parancstípusokat és a pontszámokat, mielőtt index alapján szerkesztenénk.
 
 ### **Parancsok és koordináták olvasása**
 
-Olvassa be az útvonalat módosítás nélkül. A befejező és a záró‑ciklus parancsoknak nincs pontjuk, ezért engedje meg a null ponttömböt.
+Olvassuk be az útvonalat változtatás nélkül. A vég‑ és záró‑ciklus parancsoknak nincs szükségük pontokra, ezért engedélyezzük a null ponttömböt.
 
-A kimenet minden numerikus parancstípust a relatív‑koordináta‑jelzővel párosít, mielőtt felsoroznák a pontokat. Ez lehetővé teszi, hogy a pontok módosítása előtt megkülönböztesse a végpontot az eltolástól. A görbe három pontot sorol fel, míg ebben a fájlban az egyenes csak egyet.
+A kimenet minden numerikus parancstípust a relatív‑koordináta‑jelzővel párosít, majd felsorolja a pontokat. Ez lehetővé teszi, hogy a módosítás előtt megkülönböztessük a végpontot az eltolástól. A görbe három pontot listáz, míg a jelenlegi fájlból származó egyenes vonal csak egyet.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -498,13 +522,13 @@ try {
 }
 ```
 
-A lista egy kiindulási pontot, egy abszolút vonalat (0.25, 0) és egy befejező parancsot tartalmaz.
+A felsorolás egy kezdőpontot, egy abszolút vonalat (0.25, 0)-nél végződve, és egy end‑parancsot tartalmaz.
 
 ### **Végpont módosítása**
 
-Nyissa meg a `motion.pptx`‑t, és cserélje le a vonal ponttömbjét a végpont eltolására.
+Nyissuk meg a `motion.pptx`‑t, és cseréljük le a vonal ponttömbjét, hogy megváltoztassuk a végpontját.
 
-A bemeneti fájlban a 0‑s index a kiindulási parancs, az 1‑es index a vonal. A vonal egyetlen pontjának cseréje megváltoztatja a célpontot anélkül, hogy módosítaná a parancstípust, az időzítést vagy a gyűjteményben elfoglalt helyet. Mivel a parancs abszolút koordinátákat használ, az új páros egy pozíciót ad meg, nem egy hozzáadott eltolást.
+A bemeneti fájlban a 0‑s index a kezdőparancsot, az 1‑es index a vonalat jelöli. A vonal egyetlen pontjának cseréje megváltoztatja a célpontot anélkül, hogy a parancstípust, az időzítést vagy a gyűjteményben betöltött helyét módosítaná. Mivel a parancs abszolút koordinátákat használ, az új pár egy pozíciót, nem eltolást határoz meg.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -523,13 +547,13 @@ try {
 }
 ```
 
-A `motion-endpoint.pptx`‑ben a vonal (0.4, 0.1)‑nél végződik; az eredeti fájl változatlan marad.
+A `motion-endpoint.pptx` fájlban a vonal (0.4, 0.1)-nél végződik; az eredeti fájl változatlan marad.
 
 ### **Szegmens cseréje**
 
-Használja a [insert](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/motionpath/#insert) és a [removeAt](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/motionpath/#removeAt) metódusokat a `motion.pptx` vonalának cseréjéhez. Beszúráskor a régi vonal a 2‑es indexre kerül.
+Használjuk az [insert](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motionpath/#insert) és a [removeAt](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motionpath/#removeAt) metódusokat a `motion.pptx`‑ben lévő vonal cseréjéhez. Az inserció az eredeti vonalat a 2‑es indexre toltja.
 
-Ez a módszer egy parancsobjektus helyettesítését mutatja, nem a meglévő koordináták szerkesztését. Beszúrás után a gyűjtemény ideiglenesen a kiindulási parancsot, az új vonalat, a régi vonalat és a befejező parancsot tartalmazza. A 2‑es index eltávolítása eldobja a régi vonalat, a új útvonal pedig a helyén marad.
+Ez bemutatja egy parancsobjektum cseréjét a meglévő koordináták szerkesztése helyett. Beszúrás után a gyűjtemény ideiglenesen a kezdőparancsot, az új vonalat, a régi vonalat és a végparancsot tartalmazza. A 2‑es index eltávolítása megszünteti a régi vonalat, és az új útvonal marad helyén.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -550,13 +574,13 @@ try {
 }
 ```
 
-A mentett útvonal továbbra is három parancsot tartalmaz; az új vonal (0.2, 0.1)‑nél végződik, a befejező parancs marad utolsó.
+A mentett útvonal továbbra is három parancsot tartalmaz, az új vonal (0.2, 0.1)-nél végződik, a végparancs pedig az utolsó.
 
 ## **Meglévő viselkedés módosítása és ellenőrzése**
 
-Ha a viselkedés indexe ismeretlen, válassza ki típusa alapján. Ez a példa megnyitja a `rotation.pptx`‑t, megtalálja a [RotationEffect](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/rotationeffect/)‑et, módosítja a szöget, majd a újbóli megnyitás után ellenőrzi a mentett értéket.
+Amikor a viselkedés indexe ismeretlen, válasszuk ki típus szerint. Ez a példa megnyitja a `rotation.pptx`‑t, megtalálja a [RotationEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/rotationeffect/)‑et, módosítja a szöget, majd a újbóli megnyitás után ellenőrzi a mentett értéket.
 
-A típusellenőrzés lehetővé teszi, hogy a ciklus átugorja a nem forgatási viselkedéseket. A második betöltés a mentett fájlt egy külön prezentációs objektumba olvassa be, így az összehasonlítás a megőrzött adatokat ellenőrzi, nem a memóriában lévő aktuális értéket. Ez a példa továbbra is feltételezi, hogy a ismert hatás az első a fő sorozatban; típus szerinti választás nem találja meg a helyes hatást egy tetszőleges prezentációban.
+A típuselemzés miatt a ciklus átugorja a nem forgatási viselkedéseket. A második betöltés egy külön prezentációobjektumba olvassa be a mentett fájlt, így a összehasonlítás a valóban perszisztensek adatokat ellenőrzi, nem pedig a memóriában lévő értéket. Ez a példa továbbra is feltételezi, hogy a known‑effect az első a fő sorozatban; típus szerinti választás nem biztos, hogy egy tetszőleges prezentációban a megfelelő hatást találja meg.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -595,41 +619,41 @@ try {
 }
 ```
 
-A kimenet: `Rotation preserved: true`. Alkalmazza ugyanazt a típusellenőrző mintát más viselkedésekre is. Teljes megőrzés ellenőrzéséhez hasonlítsa össze a célalakzatot, az effektust, a viselkedéstípusokat és azok sorrendjét, az időzítést és az útvonalparancsokat. Lebegőpontos értékekhez használjon numerikus toleranciát. Ismeretlen animációs elrendezésű prezentáció esetén lásd a [Olvasd el az alakzat animációkat](/slides/hu/nodejs-java/shape-animation/#read-shape-animations) útmutatót a fő és interaktív sorozatok bejárásához.
+A kimenet: `Rotation preserved: true`. Alkalmazzuk ugyanazt a típus‑ellenőrző mintát más viselkedésekre is. Teljes megőrzés ellenőrzéséhez hasonlítsuk össze a célalakzatot, a hatást, a viselkedéstípusokat és sorrendet, az időzítést, valamint az útvonalparancsokat. A lebegőpontos értékekhez használjunk numerikus toleranciát. Ismeretlen animációs elrendezésű prezentáció esetén lásd a [Read Shape Animations](/slides/hu/nodejs-java/shape-animation/#read-shape-animations) oldalt a fő és interaktív sorozatok bejárásához.
 
-## **Viselkedés sorrend, presetek és lejátszás**
+## **Viselkedés sorrend, sablonok és lejátszás**
 
-A [BehaviorCollection](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/behaviorcollection/) sorrendje az effektus műveleteinek tárolt sorrendje. Nem egy lejátszási lista, amelyben minden viselkedés automatikusan megvárja az előzőt. Az időzítés és a körülötte lévő effektus határozza meg a ütemezést. A viselkedések átfedhetnek, és az ugyanazon tulajdonságon végzett műveletek kölcsönhatásba léphetnek a [getAdditive](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/behavior/#getAdditive) és a [getAccumulate](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/behavior/#getAccumulate) segítségével. Ne csak a gyűjtemény átrendezésével ütemezze a „mozgatás, majd forgatás” sorrendet; használjon explicit időzítést vagy külön hatásokat, ahogy a [Alakzat animáció](/slides/hu/nodejs-java/shape-animation/) leírja.
+A [BehaviorCollection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/) sorrendje egy hatás műveleteinek tárolt sorrendje. Nem egy lejátszási lista, ahol minden viselkedés automatikusan vár a megelőzőre. Az időzítés és a környező hatás határozza meg a ütemezést. A viselkedések átfedhetnek, és ugyanazon tulajdonságra vonatkozó műveletek kölcsönhatásba léphetnek a [getAdditive](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behavior/#getAdditive) és a [getAccumulate](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behavior/#getAccumulate) segítségével. Ne használjuk a gyűjtemény újrarendezését kizárólag a „mozgatás, majd forgatás” ütemezésére; használjunk explicit időzítést vagy külön hatásokat, ahogy a [Shape Animation](/slides/hu/nodejs-java/shape-animation/) leírja.
 
-Az effektus [getType](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/effect/#getType) és [getSubtype](https://reference.aspose.com/slides/hu/nodejs-java/aspose.slides/effect/#getSubtype) a presetet írja le. Ezek nem adnak teljes leírást egy szerkesztett viselkedésfáról. Válassza ki a presetet és az alosztályt, mielőtt testre szabná a viselkedéseket: a preset megváltoztatása újraépítheti a gyűjteményt, és eldobhatja az egyedi műveleteket. Például egy testreszabott Spin hatás Fade‑re változtatása lecserélheti a forgatási viselkedést set‑ és filter‑viselkedésekre. A preset vagy alosztály módosítása után ellenőrizze újra a gyűjteményt. A preset viselkedéseinek törlése is eltávolíthatja a láthatóságot vagy az inicializációs műveleteket, amelyekre a presetnek szüksége van. A példák szándékosan látható alakzatokat használnak, és a viselkedéseket helyettesítik; nem rekonstruálják minden preset teljes implementációját.
+A hatás [getType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effect/#getType) és [getSubtype](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effect/#getSubtype) a sablont írja le. Ezek nem adják meg az szerkesztett viselkedésfa teljes leírását. Válasszuk ki a sablont és al típust a viselkedések testreszabása előtt: a sablon módosítása újraépítheti a gyűjteményt, és eltávolíthatja a saját műveleteinket. Például egy testreszabott Spin hatás Fade‑re változtatása lecserélheti a forgatási viselkedést set és filter viselkedésekre. A sablon vagy al típus módosítása után ellenőrizzük újra a gyűjteményt. A sablon viselkedéseinek törlése szintén eltávolíthat láthatóság‑ vagy inicializációs műveleteket, amelyek a sablon számára szükségesek. A példák szándékosan látható alakzatokat használnak, és a viselkedéseket cserélik; nem rekonstruálják minden sablon megvalósítását.
 
-## **Formátum kompatibilitás**
+## **Formátumkompatibilitás**
 
-Egy megőrzött viselkedésfa nem garantálja az azonos lejátszást minden megjelenítőben vagy export‑renderelőben. Vizsgálja meg a mentett adatokat és a renderelt kimenetet külön-külön.
+A megőrzött viselkedésfa nem garantálja az azonos lejátszást minden megjelenítőben vagy export‑renderelőben. Ellenőrizzük a mentett adatokat és a renderelt kimenetet különválasztva.
 
-| Formátum vagy kimenet | Ellenőrzendő |
+| Formátum vagy kimenet | Mit kell ellenőrizni |
 | --- | --- |
-| PPTX | Használja elsődleges formátumként a példákhoz. Nyissa meg újból a szerkeszthető viselkedésfa ellenőrzéséhez, majd ellenőrizze a lejátszást a célzott PowerPoint‑verzióban. |
-| PPT | A régi bináris reprezentáció eltérhet a PPTX‑től. Végezzen külön mentés‑újra‑megnyitás ciklust és lejátszási tesztet; ne vonjon le következtetést a PPTX‑sikeres kimenetből minden egyedi kombináció támogatásáról. |
-| PDF, PNG, JPEG és egyéb statikus diaképek | Statikus diaképet tartalmaznak, nem lejátszható viselkedésidővonalat vagy garantált véganimációs képkockát. |
-| [HTML5](/slides/hu/nodejs-java/export-to-html5/) | Lejátszhatja a támogatott animációkat, ha az exportopciókban engedélyezve van az alakzat‑animáció. Tesztelje az egyedi kombinációkat a böngészőben. |
-| [Animated GIF](/slides/hu/nodejs-java/convert-powerpoint-to-animated-gif/) | Renderelt képkockákat tárol, nem szerkeszthető viselkedéseket vagy kattintás‑vezérelt interakciót. Ellenőrizze a tényleges renderelt mozgást. |
-| [Video](/slides/hu/nodejs-java/convert-powerpoint-to-video/) | Rendereli az animációs képkockákat és videóként kódolja őket. A támogatás korlátozott a renderelő [támogatott animációi és effektusai](/slides/hu/nodejs-java/convert-powerpoint-to-video/#supported-animations-and-effects) szerint; a parancsok és interaktív események nem válnak szerkeszthető idővonalra. |
+| PPTX | Használjuk elsődleges formátumként ezeket a példákat. Nyissuk meg újra a fájlt a szerkeszthető viselkedésfa ellenőrzéséhez, majd ellenőrizzük a lejátszást a kívánt PowerPoint‑verzióban. |
+| PPT | A régi bináris reprezentáció eltérhet a PPTX‑től. Teszteljünk külön mentés‑újra‑megnyitás ciklust és lejátszást; ne vonjunk le támogatást minden egyedi kombinációra sikeres PPTX‑kimenet alapján. |
+| PDF, PNG, JPEG és egyéb statikus diakép | Statikus diakép, nem tartalmaz lejátszható viselkedési idővonalat vagy garantált végső animációs képkockát. |
+| [HTML5](/slides/hu/nodejs-java/export-to-html5/) | Támogatott animációkat le tud játszani, ha a shape animation engedélyezve van az export beállításaiban. Teszteljük az egyedi kombinációkat a böngészőben. |
+| [Animated GIF](/slides/hu/nodejs-java/convert-powerpoint-to-animated-gif/) | Renderelt képkockákat tárol, nem szerkeszthető viselkedéseket vagy kattintás‑indított interakciót. Ellenőrizzük a ténylegesen renderelt mozgást. |
+| [Video](/slides/hu/nodejs-java/convert-powerpoint-to-video/) | Rendereli az animációs képkockákat, és videóként kódolja őket. A támogatás a renderelő [supported animations and effects](/slides/hu/nodejs-java/convert-powerpoint-to-video/#supported-animations-and-effects) listájára korlátozódik; a parancsok és interaktív események nem válnak szerkeszthető idővonalá.—
 
 ## **GYIK**
 
-**Miért tartalmaz egy hatás viselkedéseket, még mielőtt hozzáadnék bármit?**
+**Miért tartalmaz a hatás viselkedéseket már a hozzáadás előtt?**
 
-Egy előre meghatározott hatás létrehozhatja az alapvető műveleteket. Vizsgálja meg őket, mielőtt eldönti, hogy a presetet kibővíti vagy a viselkedéseket helyettesíti.
+Előre definiált hatás létrehozása előfordulhat, hogy létrehozza az alapvető műveleteket. Vizsgáljuk meg őket, mielőtt döntenénk, hogy a sablont bővítjük vagy a viselkedéseket lecseréljük.
 
-**A viselkedés elejére helyezése garantálja, hogy először játssza le?**
+**Az elejére helyezett viselkedés előbb játszódik le?**
 
-Nem feltétlenül. A gyűjtemény sorrendje nem helyettesíti az időzítést. Ellenőrizze a késleltetéseket, időtartamokat és az ugyanazon tulajdonságon végzett műveletek kölcsönhatását.
+Nem feltétlenül. A gyűjtemény sorrendje nem helyettesíti az időzítést. Ellenőrizzük a késleltetéseket, a időtartamokat és a ugyanazon tulajdonságon végzett műveletek közti kölcsönhatásokat.
 
-**Miért nincs pontja a befejező parancsnak?**
+**Miért nincs pontja egy end‑parancsnak?**
 
-Ez a parancs az útvonal végét jelöli, és nem igényel koordinátákat. Útvonal olvasásakor ellenőrizze, hogy a ponttömb null‑e.
+Ez jelzi az útvonal végét, és nem igényel koordinátákat. A fájlból beolvasott útvonal ellenőrzésekor figyeljünk a null ponttömbre.
 
-**Elég egy sikeres körút a lejátszás megerősítésére?**
+**Elég-e egy sikeres körkörös mentés a lejátszás megerősítéséhez?**
 
-Nem. Az újbóli megnyitás csak a vizsgált tulajdonságok megőrzését igazolja. A diavetítő vagy az animált export külön tesztelése szükséges a vizuális viselkedés megerősítéséhez.
+Nem. Az újbóli megnyitás csak a ellenőrzött tulajdonságok megmaradását erősíti meg. A diavetítőt vagy az animált exportot külön kell tesztelni a vizuális viselkedés megerősítéséhez.

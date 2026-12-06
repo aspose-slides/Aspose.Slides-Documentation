@@ -7,39 +7,39 @@ url: /es/java/custom-animation/
 keywords:
 - animación personalizada
 - comportamiento de animación
-- ruta de movimiento
+- trayectoria de movimiento
 - PowerPoint
 - presentación
 - Java
 - Aspose.Slides
-description: "Crear, inspeccionar y modificar comportamientos de animación personalizados y rutas de movimiento editables en presentaciones de PowerPoint con Aspose.Slides para Java."
+description: "Crear, inspeccionar y modificar comportamientos de animación personalizados y trayectorias de movimiento editables en presentaciones de PowerPoint con Aspose.Slides para Java."
 ---
 ## **Visión general**
 
-Los comportamientos de animación personalizados le permiten controlar operaciones individuales dentro de un efecto de animación, como cambiar un color, rotar una forma o seguir una ruta de movimiento editable. Esta guía muestra cómo crear y combinar comportamientos, configurar su temporización, inspeccionar y modificar animaciones existentes, y verificar que sus propiedades sobrevivan al guardar y volver a abrir una presentación.
+Los comportamientos de animación personalizados le permiten controlar operaciones individuales dentro de un efecto de animación, como cambiar un color, rotar una forma o seguir una trayectoria de movimiento editable. Esta guía muestra cómo crear y combinar comportamientos, configurar su sincronización, inspeccionar y modificar animaciones existentes, y comprobar que sus propiedades sobreviven al guardado y a la reapertura de una presentación.
 
-Para efectos predefinidos y disparadores de clic, vea [Animación de forma](/slides/es/java/shape-animation/).
+Para efectos predefinidos y disparadores de clic, consulte [Animación de forma](/slides/es/java/shape-animation/).
 
 ## **Comprender el modelo de animación**
 
-Una animación se organiza como **Línea de tiempo → Secuencia → Efecto → Comportamientos**:
+Una animación se organiza como **Timeline → Sequence → Effect → Behaviors**:
 
-- El método [getTimeline](https://reference.aspose.com/slides/es/java/com.aspose.slides/ibaseslide/#getTimeline--) devuelve la línea de tiempo de la diapositiva, que contiene su secuencia principal y secuencias interactivas.
-- Un [ISequence](https://reference.aspose.com/slides/es/java/com.aspose.slides/isequence/) contiene efectos, que pueden dirigirse a diferentes formas.
-- Un [IEffect](https://reference.aspose.com/slides/es/java/com.aspose.slides/ieffect/) identifica una forma objetivo, preset, subtipo y temporización del efecto.
-- La colección devuelta por [IEffect.getBehaviors](https://reference.aspose.com/slides/es/java/com.aspose.slides/ieffect/#getBehaviors--) contiene las operaciones que implementan el efecto: cambiar color, mover, rotar, establecer una propiedad, etc.
+- El método [getTimeline](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseslide/#getTimeline--) devuelve la línea de tiempo de la diapositiva, que contiene su secuencia principal y secuencias interactivas.
+- Un [ISequence](https://reference.aspose.com/slides/java/com.aspose.slides/isequence/) contiene efectos, potencialmente dirigidos a diferentes formas.
+- Un [IEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffect/) identifica una forma objetivo, un ajuste preestablecido, un subtipo y la sincronización del efecto.
+- La colección devuelta por [IEffect.getBehaviors](https://reference.aspose.com/slides/java/com.aspose.slides/ieffect/#getBehaviors--) contiene las operaciones que implementan el efecto: cambio de color, movimiento, rotación, asignación de una propiedad, etc.
 
 ## **Crear comportamientos individuales**
 
-Llame a [ISequence.addEffect](https://reference.aspose.com/slides/es/java/com.aspose.slides/isequence/#addEffect-com.aspose.slides.IShape-int-int-int-) para crear un efecto y acceder a la colección [getBehaviors](https://reference.aspose.com/slides/es/java/com.aspose.slides/ieffect/#getBehaviors--). Un preset puede rellenar esta colección automáticamente. Mantenga sus operaciones al ampliar el preset, o use [clear](https://reference.aspose.com/slides/es/java/com.aspose.slides/ibehaviorcollection/#clear--) cuando reemplace deliberadamente las mismas.
+Llame a [ISequence.addEffect](https://reference.aspose.com/slides/java/com.aspose.slides/isequence/#addEffect-com.aspose.slides.IShape-int-int-int-) para crear un efecto y acceder a la colección [getBehaviors](https://reference.aspose.com/slides/java/com.aspose.slides/ieffect/#getBehaviors--). Un ajuste preestablecido puede rellenar esta colección automáticamente. Mantenga sus operaciones al ampliar el ajuste preestablecido, o use [clear](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorcollection/#clear--) cuando las reemplace deliberadamente.
 
-[IBehaviorFactory](https://reference.aspose.com/slides/es/java/com.aspose.slides/ibehaviorfactory/) crea los ocho tipos de comportamiento ilustrados a continuación. El movimiento se cubre en [Build a Motion Path](#build-a-motion-path). Cada fragmento incluye sus importaciones; coloque sus sentencias ejecutables dentro de un método. Los ejemplos de edición posterior indican qué archivo de salida utilizan.
+[IBehaviorFactory](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorfactory/) crea los ocho tipos de comportamiento ilustrados a continuación. El movimiento se trata en [Crear una trayectoria de movimiento](#build-a-motion-path). Cada fragmento incluye sus importaciones; coloque sus sentencias ejecutables dentro de un método. Los ejemplos de edición posteriores indican qué archivo de salida utilizan.
 
 ### **Rotación**
 
-Utilice [createRotationEffect](https://reference.aspose.com/slides/es/java/com.aspose.slides/ibehaviorfactory/#createRotationEffect--) para crear una rotación. [getBy](https://reference.aspose.com/slides/es/java/com.aspose.slides/irotationeffect/#getBy--) especifica un ángulo relativo en grados; [getFrom](https://reference.aspose.com/slides/es/java/com.aspose.slides/irotationeffect/#getFrom--) y [getTo](https://reference.aspose.com/slides/es/java/com.aspose.slides/irotationeffect/#getTo--) especifican los puntos finales.
+Use [createRotationEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorfactory/#createRotationEffect--) para crear una rotación. [getBy](https://reference.aspose.com/slides/java/com.aspose.slides/irotationeffect/#getBy--) especifica un ángulo relativo en grados; [getFrom](https://reference.aspose.com/slides/java/com.aspose.slides/irotationeffect/#getFrom--) y [getTo](https://reference.aspose.com/slides/java/com.aspose.slides/irotationeffect/#getTo--) especifican los puntos finales.
 
-El ejemplo comienza con un efecto Spin, reemplaza sus operaciones de preset con un comportamiento de rotación y asigna a esa operación una duración de dos segundos. Un ángulo relativo de 90 grados representa un cuarto de vuelta desde la orientación inicial de la forma, por lo que no se necesita un ángulo inicial explícito.
+El ejemplo comienza con un efecto Spin, sustituye sus operaciones preestablecidas por un comportamiento de rotación y asigna a esa operación una duración de dos segundos. Un ángulo relativo de 90 grados expresa un cuarto de vuelta respecto a la orientación inicial de la forma, por lo que no se necesita un ángulo inicial explícito.
 
 ```java
 import com.aspose.slides.*;
@@ -66,13 +66,13 @@ try {
 }
 ```
 
-`rotation.pptx` contiene una forma y un comportamiento de rotación. La colección, la temporización y los ejemplos de edición de rotación a continuación utilizan este archivo.
+`rotation.pptx` contiene una forma y un comportamiento de rotación. La colección, la sincronización y los ejemplos de edición de rotación que aparecen a continuación utilizan este archivo.
 
 ### **Escala**
 
-Utilice [createScaleEffect](https://reference.aspose.com/slides/es/java/com.aspose.slides/ibehaviorfactory/#createScaleEffect--) con porcentajes X/Y: [getFrom](https://reference.aspose.com/slides/es/java/com.aspose.slides/iscaleeffect/#getFrom--) y [getTo](https://reference.aspose.com/slides/es/java/com.aspose.slides/iscaleeffect/#getTo--) describen el tamaño inicial y final, mientras que [getBy](https://reference.aspose.com/slides/es/java/com.aspose.slides/iscaleeffect/#getBy--) describe un cambio relativo. Aquí, 100 significa el tamaño original.
+Use [createScaleEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorfactory/#createScaleEffect--) con porcentajes X/Y: [getFrom](https://reference.aspose.com/slides/java/com.aspose.slides/iscaleeffect/#getFrom--) y [getTo](https://reference.aspose.com/slides/java/com.aspose.slides/iscaleeffect/#getTo--) describen el tamaño inicial y final, mientras que [getBy](https://reference.aspose.com/slides/java/com.aspose.slides/iscaleeffect/#getBy--) describe un cambio relativo. Aquí, 100 representa el tamaño original.
 
-El ejemplo incrementa ambas dimensiones del 100 % al 125 % en dos segundos. Usar porcentajes horizontales y verticales iguales mantiene las proporciones de la forma; diferentes porcentajes estirarían una dimensión más que la otra.
+El ejemplo aumenta ambas dimensiones del 100 % al 125 % durante dos segundos. Usar porcentajes iguales horizontal y verticalmente mantiene las proporciones de la forma; porcentajes diferentes estirarían una dimensión más que la otra.
 
 ```java
 import com.aspose.slides.*;
@@ -103,9 +103,9 @@ try {
 
 ### **Color**
 
-Utilice [createColorEffect](https://reference.aspose.com/slides/es/java/com.aspose.slides/ibehaviorfactory/#createColorEffect--) para cambiar el relleno de azul a naranja. [getFrom](https://reference.aspose.com/slides/es/java/com.aspose.slides/icoloreffect/#getFrom--) y [getTo](https://reference.aspose.com/slides/es/java/com.aspose.slides/icoloreffect/#getTo--) son colores; [getBy](https://reference.aspose.com/slides/es/java/com.aspose.slides/icoloreffect/#getBy--) es un desplazamiento de color. [IBehavior.getProperties](https://reference.aspose.com/slides/es/java/com.aspose.slides/ibehavior/#getProperties--) identifica el atributo que se anima.
+Elija cómo PowerPoint interpola entre los colores de relleno [getFrom](https://reference.aspose.com/slides/java/com.aspose.slides/icoloreffect/#getFrom--) y [getTo](https://reference.aspose.com/slides/java/com.aspose.slides/icoloreffect/#getTo--) con [IColorEffect.setColorSpace](https://reference.aspose.com/slides/java/com.aspose.slides/icoloreffect/#setColorSpace-int-). [ColorSpace.RGB](https://reference.aspose.com/slides/java/com.aspose.slides/colorspace/#RGB) interpola los canales rojo, verde y azul. HSL usa matiz, saturación y luminosidad. Para HSL, [IColorEffect.setDirection](https://reference.aspose.com/slides/java/com.aspose.slides/icoloreffect/#setDirection-int-) selecciona la trayectoria [horaria o antihoraria](https://reference.aspose.com/slides/java/com.aspose.slides/colordirection/) alrededor de la rueda de matices. Ambas direcciones reproducen del color inicial al final mientras la forma permanece en su posición.
 
-El relleno sólido de la forma se inicializa en azul, coincidiendo con el color inicial de la animación. Seleccionar el atributo de color de relleno indica al comportamiento qué parte de la forma cambiar; los extremos de color por sí solos no identifican ese atributo. El efecto guardado describe una transición de dos segundos a naranja.
+El ejemplo usa [createColorEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorfactory/#createColorEffect--) para animar el relleno de tres rectángulos de rojo a azul. Los tres empiezan simultáneamente y se ejecutan durante seis segundos.
 
 ```java
 import com.aspose.slides.*;
@@ -115,34 +115,49 @@ Presentation presentation = new Presentation();
 try {
     ISlide slide = presentation.getSlides().get_Item(0);
 
-    IAutoShape shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, 100, 100, 160, 80);
-    shape.getFillFormat().setFillType(FillType.Solid);
-    shape.getFillFormat().getSolidFillColor().setColor(Color.BLUE);
-
-    IEffect effect = slide.getTimeline().getMainSequence().addEffect(shape, EffectType.ChangeFillColor, EffectSubtype.None, EffectTriggerType.OnClick);
-    effect.getBehaviors().clear();
-
     IBehaviorFactory factory = new BehaviorFactory();
-    IColorEffect color = factory.createColorEffect();
-    color.getProperties().add(BehaviorProperty.getFillColor().getValue());
-    color.getFrom().setColor(Color.BLUE);
-    Color orange = new Color(255, 165, 0);
-    color.getTo().setColor(orange);
-    color.getTiming().setDuration(2f);
 
-    effect.getBehaviors().add(color);
+    String[] labels = { "RGB", "HSL clockwise", "HSL counterclockwise" };
+    int[] spaces = { ColorSpace.RGB, ColorSpace.HSL, ColorSpace.HSL };
+    int[] directions = { ColorDirection.Clockwise, ColorDirection.Clockwise, ColorDirection.CounterClockwise };
 
-    presentation.save("color.pptx", SaveFormat.Pptx);
+    int x = 30;
+    for (int i = 0; i < labels.length; i++) {
+        IAutoShape shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, x, 190, 210, 120);
+        shape.addTextFrame(labels[i]);
+        shape.getFillFormat().setFillType(FillType.Solid);
+        shape.getFillFormat().getSolidFillColor().setColor(Color.RED);
+
+        IEffect effect = slide.getTimeline().getMainSequence().addEffect(shape, EffectType.ChangeFillColor, EffectSubtype.None, EffectTriggerType.WithPrevious);
+        effect.getBehaviors().clear();
+
+        IColorEffect color = factory.createColorEffect();
+        color.getProperties().add(BehaviorProperty.getFillColor().getValue());
+        color.getFrom().setColor(Color.RED);
+        color.getTo().setColor(Color.BLUE);
+        color.setColorSpace(spaces[i]);
+        color.setDirection(directions[i]);
+        color.getTiming().setDuration(6f);
+        effect.getBehaviors().add(color);
+
+        x += 225;
+    }
+
+    presentation.save("color-spaces.pptx", SaveFormat.Pptx);
 } finally {
     presentation.dispose();
 }
 ```
 
+Abra `color-spaces.pptx` en PowerPoint y pulse **F5** para iniciar la presentación. Observe los rellenos a mitad de la transición. El rectángulo RGB atraviesa un púrpura oscuro, el rectángulo HSL horario atraviesa verde y el rectángulo HSL antihorario atraviesa magenta brillante.
+
+![Tres rectángulos que cambian de rojo a azul en PowerPoint pasando por púrpura oscuro, verde y magenta respectivamente.](color-spaces.gif)
+
 ### **Filtro**
 
-Utilice [createFilterEffect](https://reference.aspose.com/slides/es/java/com.aspose.slides/ibehaviorfactory/#createFilterEffect--) para seleccionar una borradura. [getType](https://reference.aspose.com/slides/es/java/com.aspose.slides/ifiltereffect/#getType--), [getSubtype](https://reference.aspose.com/slides/es/java/com.aspose.slides/ifiltereffect/#getSubtype--), y [getReveal](https://reference.aspose.com/slides/es/java/com.aspose.slides/ifiltereffect/#getReveal--) especifican el filtro, la dirección y si revelar o ocultar la forma.
+Use [createFilterEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorfactory/#createFilterEffect--) para seleccionar una máscara. [getType](https://reference.aspose.com/slides/java/com.aspose.slides/ifiltereffect/#getType--), [getSubtype](https://reference.aspose.com/slides/java/com.aspose.slides/ifiltereffect/#getSubtype--), y [getReveal](https://reference.aspose.com/slides/java/com.aspose.slides/ifiltereffect/#getReveal--) especifican el filtro, la dirección y si revelar o ocultar la forma.
 
-Este ejemplo configura una borradura de dos segundos que revela la forma usando el subtipo de dirección derecha. La configuración del filtro pertenece al comportamiento dentro del efecto, por lo que se configura después de haber eliminado las operaciones originales del preset.
+Este ejemplo configura una máscara de dos segundos que revela la forma usando el subtipo de dirección derecha. Los ajustes del filtro pertenecen al comportamiento dentro del efecto, por lo que se configuran después de eliminar las operaciones originales del ajuste preestablecido.
 
 ```java
 import com.aspose.slides.*;
@@ -173,9 +188,9 @@ try {
 
 ### **Propiedad**
 
-Utilice [createPropertyEffect](https://reference.aspose.com/slides/es/java/com.aspose.slides/ibehaviorfactory/#createPropertyEffect--) para animar la opacidad. [getFrom](https://reference.aspose.com/slides/es/java/com.aspose.slides/ipropertyeffect/#getFrom--), [getTo](https://reference.aspose.com/slides/es/java/com.aspose.slides/ipropertyeffect/#getTo--), y [getBy](https://reference.aspose.com/slides/es/java/com.aspose.slides/ipropertyeffect/#getBy--) son cadenas interpretadas mediante [getValueType](https://reference.aspose.com/slides/es/java/com.aspose.slides/ipropertyeffect/#getValueType--) y [getCalcMode](https://reference.aspose.com/slides/es/java/com.aspose.slides/ipropertyeffect/#getCalcMode--). Elija extremos o un desplazamiento relativo en lugar de establecer los tres indiscriminadamente.
+Use [createPropertyEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorfactory/#createPropertyEffect--) para animar la opacidad. [getFrom](https://reference.aspose.com/slides/java/com.aspose.slides/ipropertyeffect/#getFrom--), [getTo](https://reference.aspose.com/slides/java/com.aspose.slides/ipropertyeffect/#getTo--), y [getBy](https://reference.aspose.com/slides/java/com.aspose.slides/ipropertyeffect/#getBy--) son cadenas interpretadas mediante [getValueType](https://reference.aspose.com/slides/java/com.aspose.slides/ipropertyeffect/#getValueType--) y [getCalcMode](https://reference.aspose.com/slides/java/com.aspose.slides/ipropertyeffect/#getCalcMode--). Elija puntos finales o un desplazamiento relativo en lugar de establecer los tres indiscriminadamente.
 
-Aquí, el atributo seleccionado es opacidad, y las cadenas numéricas representan un cambio del 25 % de opacidad a opacidad completa. La interpolación lineal describe un cambio gradual entre esos valores. Al adaptar este ejemplo a otro atributo, elija un tipo de valor y valores de extremo apropiados para ese atributo.
+Aquí, el atributo seleccionado es opacidad, y las cadenas numéricas representan un cambio del 25 % de opacidad a opacidad total. La interpolación lineal describe un cambio gradual entre esos valores. Al adaptar este ejemplo a otro atributo, elija un tipo de valor y valores de punto final apropiados para ese atributo.
 
 ```java
 import com.aspose.slides.*;
@@ -206,11 +221,11 @@ try {
 }
 ```
 
-### **Establecer**
+### **Asignación**
 
-Utilice [createSetEffect](https://reference.aspose.com/slides/es/java/com.aspose.slides/ibehaviorfactory/#createSetEffect--) para asignar visibilidad mediante [getTo](https://reference.aspose.com/slides/es/java/com.aspose.slides/iseteffect/#getTo--). Un comportamiento de tipo set no interpola entre los extremos.
+Use [createSetEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorfactory/#createSetEffect--) para asignar visibilidad mediante [getTo](https://reference.aspose.com/slides/java/com.aspose.slides/iseteffect/#getTo--). Un comportamiento de asignación no interpola entre puntos finales.
 
-El ejemplo selecciona el atributo de visibilidad y asigna la cadena `visible` cuando se ejecuta el comportamiento. El rectángulo ya es visible en esta presentación mínima, por lo que la asignación puede no producir un cambio visual evidente por sí sola. Esta operación es útil como parte de un efecto mayor que también controla cuándo la forma se oculta o se muestra.
+El ejemplo selecciona el atributo de visibilidad y asigna la cadena `visible` cuando se ejecuta el comportamiento. El rectángulo ya es visible en esta presentación mínima, por lo que la asignación puede no producir un cambio visual evidente por sí sola. Esta operación es útil como parte de un efecto mayor que también controla cuándo la forma pasa a estar oculta o visible.
 
 ```java
 import com.aspose.slides.*;
@@ -239,9 +254,9 @@ try {
 
 ### **Comando**
 
-Utilice [createCommandEffect](https://reference.aspose.com/slides/es/java/com.aspose.slides/ibehaviorfactory/#createCommandEffect--) y configure [getType](https://reference.aspose.com/slides/es/java/com.aspose.slides/icommandeffect/#getType--), [getCommandString](https://reference.aspose.com/slides/es/java/com.aspose.slides/icommandeffect/#getCommandString--), y [getShapeTarget](https://reference.aspose.com/slides/es/java/com.aspose.slides/icommandeffect/#getShapeTarget--). Coloque una grabación WAV llamada `sample.wav` en el directorio de trabajo. Este ejemplo la incrusta con [addAudioFrameEmbedded](https://reference.aspose.com/slides/es/java/com.aspose.slides/ishapecollection/#addAudioFrameEmbedded-float-float-float-float-java.io.InputStream-) y adjunta un comando de reproducción al marco de audio.
+Use [createCommandEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorfactory/#createCommandEffect--) y configure [getType](https://reference.aspose.com/slides/java/com.aspose.slides/icommandeffect/#getType--), [getCommandString](https://reference.aspose.com/slides/java/com.aspose.slides/icommandeffect/#getCommandString--), y [getShapeTarget](https://reference.aspose.com/slides/java/com.aspose.slides/icommandeffect/#getShapeTarget--). Coloque una grabación WAV llamada `sample.wav` en el directorio de trabajo. Este ejemplo la incrusta con [addAudioFrameEmbedded](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addAudioFrameEmbedded-float-float-float-float-java.io.InputStream-) y adjunta un comando de reproducción al marco de audio.
 
-El marco de audio es tanto el objetivo del efecto como el objetivo del comando. Esto conecta la solicitud de reproducción con la grabación incrustada; una cadena de comando por sí sola no identifica qué objeto multimedia controlar. El efecto se configura para iniciarse con un clic durante la presentación.
+El marco de audio es tanto el objetivo del efecto como el objetivo del comando. Esto conecta la solicitud de reproducción a la grabación incrustada; una cadena de comando por sí sola no identifica qué objeto multimedia controlar. El efecto está configurado para iniciar con un clic durante la presentación.
 
 ```java
 import com.aspose.slides.*;
@@ -275,13 +290,13 @@ try {
 }
 ```
 
-Guardar almacena el comando en `command.pptx`; no reproduce la grabación. La reproducción requiere un reproductor de presentaciones que admita el comando y su objetivo multimedia.
+Al guardarse, el comando se almacena en `command.pptx`; no reproduce la grabación. La reproducción requiere un reproductor de presentación que admita el comando y su objetivo multimedia.
 
 ## **Gestionar la colección de comportamientos**
 
-[IBehaviorCollection](https://reference.aspose.com/slides/es/java/com.aspose.slides/ibehaviorcollection/) admite [add](https://reference.aspose.com/slides/es/java/com.aspose.slides/ibehaviorcollection/#add-com.aspose.slides.IBehavior-), [insert](https://reference.aspose.com/slides/es/java/com.aspose.slides/ibehaviorcollection/#insert-int-com.aspose.slides.IBehavior-), [remove](https://reference.aspose.com/slides/es/java/com.aspose.slides/ibehaviorcollection/#remove-com.aspose.slides.IBehavior-), y [removeAt](https://reference.aspose.com/slides/es/java/com.aspose.slides/ibehaviorcollection/#removeAt-int-). Este ejemplo abre `rotation.pptx`, agrega una escala, la mueve antes de la rotación y elimina la rotación. Eliminar y volver a insertar el mismo objeto cambia su posición almacenada sin crear una copia.
+[IBehaviorCollection](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorcollection/) admite [add](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorcollection/#add-com.aspose.slides.IBehavior-), [insert](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorcollection/#insert-int-com.aspose.slides.IBehavior-), [remove](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorcollection/#remove-com.aspose.slides.IBehavior-), y [removeAt](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorcollection/#removeAt-int-). Este ejemplo abre `rotation.pptx`, añade una escala, la inserta antes de la rotación y elimina la rotación. Eliminar y volver a insertar el mismo objeto cambia su posición almacenada sin crear una copia.
 
-La secuencia de ediciones cambia la colección de rotación‑escala a escala‑rotación y, después, solo a escala. Los índices se refieren a la colección actual, por lo que la eliminación usa el nuevo índice de la rotación tras el reordenamiento. La enumeración final confirma qué comportamiento se guardará.
+La secuencia de ediciones cambia la colección de rotación‑escala a escala‑rotación, y luego a solo escala. Los índices se refieren a la colección actual, por lo que la eliminación utiliza el nuevo índice de la rotación tras el reordenamiento. La enumeración final confirma qué comportamiento se guardará.
 
 ```java
 import com.aspose.slides.*;
@@ -312,17 +327,17 @@ try {
 }
 ```
 
-La salida es `ScaleEffect`: solo queda la escala. El orden de la colección no programa, por sí mismo, los comportamientos uno tras otro. Vacíe la colección solo cuando reemplace todas sus operaciones.
+La salida es `ScaleEffect`: solo queda la escala. El orden de la colección, por sí mismo, no programa los comportamientos uno tras otro. Vacíe la colección solo cuando reemplace todas sus operaciones.
 
-## **Configurar la temporización del comportamiento**
+## **Configurar la sincronización de los comportamientos**
 
-[IBehavior.getTiming](https://reference.aspose.com/slides/es/java/com.aspose.slides/ibehavior/#getTiming--) expone [ITiming](https://reference.aspose.com/slides/es/java/com.aspose.slides/itiming/), de forma independiente de [IEffect.getTiming](https://reference.aspose.com/slides/es/java/com.aspose.slides/ieffect/#getTiming--). La temporización del efecto programa el efecto contenedor; la temporización del comportamiento describe una operación dentro de él.
+[IBehavior.getTiming](https://reference.aspose.com/slides/java/com.aspose.slides/ibehavior/#getTiming--) expone [ITiming](https://reference.aspose.com/slides/java/com.aspose.slides/itiming/), independientemente de [IEffect.getTiming](https://reference.aspose.com/slides/java/com.aspose.slides/ieffect/#getTiming--). La sincronización del efecto programa el efecto contenedor; la sincronización del comportamiento describe una operación dentro de él.
 
-### **Establecer duración, retraso, repetición y aceleración**
+### **Establecer duración, retardo, repetición y aceleración**
 
-Abra `rotation.pptx` y establezca la duración ([getDuration](https://reference.aspose.com/slides/es/java/com.aspose.slides/itiming/#getDuration--)) y el retraso del disparador ([getTriggerDelayTime](https://reference.aspose.com/slides/es/java/com.aspose.slides/itiming/#getTriggerDelayTime--)) en segundos, luego configure el recuento de repeticiones mediante [setRepeatCount](https://reference.aspose.com/slides/es/java/com.aspose.slides/itiming/#setRepeatCount-float-). [getAccelerate](https://reference.aspose.com/slides/es/java/com.aspose.slides/itiming/#getAccelerate--) y [getDecelerate](https://reference.aspose.com/slides/es/java/com.aspose.slides/itiming/#getDecelerate--) son fracciones de la duración; mantenga su suma como máximo 1.
+Abra `rotation.pptx` y establezca la duración ([getDuration](https://reference.aspose.com/slides/java/com.aspose.slides/itiming/#getDuration--)) y el retardo del disparador ([getTriggerDelayTime](https://reference.aspose.com/slides/java/com.aspose.slides/itiming/#getTriggerDelayTime--)) en segundos, luego configure el recuento de repeticiones mediante [setRepeatCount](https://reference.aspose.com/slides/java/com.aspose.slides/itiming/#setRepeatCount-float-). [getAccelerate](https://reference.aspose.com/slides/java/com.aspose.slides/itiming/#getAccelerate--) y [getDecelerate](https://reference.aspose.com/slides/java/com.aspose.slides/itiming/#getDecelerate--) son fracciones de la duración; mantenga su suma como máximo 1.
 
-El archivo de entrada es el creado en el ejemplo de rotación, donde se sabe que el primer comportamiento es una rotación. Este ejemplo modifica solo la temporización de ese comportamiento; su ángulo de 90 grados permanece intacto. Mantener el ángulo y la temporización separados facilita ajustar el ritmo sin reconstruir la animación.
+El archivo de entrada es el creado en el ejemplo de rotación, donde se sabe que el primer comportamiento es una rotación. Este ejemplo modifica solo la sincronización de ese comportamiento; su ángulo de 90 ° permanece intacto. Mantener ángulo y sincronización separados facilita ajustar el ritmo sin reconstruir la animación.
 
 ```java
 import com.aspose.slides.*;
@@ -344,33 +359,33 @@ try {
 }
 ```
 
-El comportamiento usa una duración de dos segundos, un retraso de medio segundo y un recuento de repeticiones de 3. El primer y último 20 % de su duración se usan para aceleración y desaceleración.
+El comportamiento usa una duración de dos segundos, un retardo de medio segundo y un recuento de repeticiones de 3. El primer y último 20 % de su duración se emplean para aceleración y desaceleración.
 
-Otras políticas de repetición incluyen [getRepeatDuration](https://reference.aspose.com/slides/es/java/com.aspose.slides/itiming/#getRepeatDuration--), [getRepeatUntilEndSlide](https://reference.aspose.com/slides/es/java/com.aspose.slides/itiming/#getRepeatUntilEndSlide--), y [getRepeatUntilNextClick](https://reference.aspose.com/slides/es/java/com.aspose.slides/itiming/#getRepeatUntilNextClick--); elija una política en lugar de activarlas todas a la vez. [getAutoReverse](https://reference.aspose.com/slides/es/java/com.aspose.slides/itiming/#getAutoReverse--) reproduce la animación al revés después de la pasada directa. La aceleración y desaceleración se aplican a cambios continuos, no a asignaciones discretas ni a comandos.
+Otras políticas de repetición incluyen [getRepeatDuration](https://reference.aspose.com/slides/java/com.aspose.slides/itiming/#getRepeatDuration--), [getRepeatUntilEndSlide](https://reference.aspose.com/slides/java/com.aspose.slides/itiming/#getRepeatUntilEndSlide--), y [getRepeatUntilNextClick](https://reference.aspose.com/slides/java/com.aspose.slides/itiming/#getRepeatUntilNextClick--); elija una política en lugar de habilitarlas todas a la vez. [getAutoReverse](https://reference.aspose.com/slides/java/com.aspose.slides/itiming/#getAutoReverse--) reproduce la animación al revés después del paso hacia adelante. La aceleración y desaceleración se aplican a cambios continuos, no a asignaciones discretas o comandos.
 
-## **Crear una ruta de movimiento**
+## **Crear una trayectoria de movimiento**
 
-Utilice [createMotionEffect](https://reference.aspose.com/slides/es/java/com.aspose.slides/ibehaviorfactory/#createMotionEffect--) para crear un movimiento. Sus [getFrom](https://reference.aspose.com/slides/es/java/com.aspose.slides/imotioneffect/#getFrom--), [getTo](https://reference.aspose.com/slides/es/java/com.aspose.slides/imotioneffect/#getTo--), y [getBy](https://reference.aspose.com/slides/es/java/com.aspose.slides/imotioneffect/#getBy--) describen coordenadas o desplazamientos basados en porcentajes. Para una ruta editable, cree un [MotionPath](https://reference.aspose.com/slides/es/java/com.aspose.slides/motionpath/) y asígnelo con [IMotionEffect.setPath](https://reference.aspose.com/slides/es/java/com.aspose.slides/imotioneffect/#setPath-com.aspose.slides.IMotionPath-). [IMotionPath](https://reference.aspose.com/slides/es/java/com.aspose.slides/imotionpath/) almacena los comandos de la ruta.
+Use [createMotionEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorfactory/#createMotionEffect--) para crear movimiento. Sus [getFrom](https://reference.aspose.com/slides/java/com.aspose.slides/imotioneffect/#getFrom--), [getTo](https://reference.aspose.com/slides/java/com.aspose.slides/imotioneffect/#getTo--), y [getBy](https://reference.aspose.com/slides/java/com.aspose.slides/imotioneffect/#getBy--) describen coordenadas o desplazamientos basados en porcentajes. Para una ruta editable, cree un [MotionPath](https://reference.aspose.com/slides/java/com.aspose.slides/motionpath/) y asígnelo con [IMotionEffect.setPath](https://reference.aspose.com/slides/java/com.aspose.slides/imotioneffect/#setPath-com.aspose.slides.IMotionPath-). [IMotionPath](https://reference.aspose.com/slides/java/com.aspose.slides/imotionpath/) almacena los comandos de la ruta.
 
-[MotionCommandPathType](https://reference.aspose.com/slides/es/java/com.aspose.slides/motioncommandpathtype/) selecciona la operación:
+[MotionCommandPathType](https://reference.aspose.com/slides/java/com.aspose.slides/motioncommandpathtype/) selecciona la operación:
 
 | Comando | Puntos | Significado |
 | --- | --- | --- |
-| MoveTo | One | Establece la posición inicial. |
-| LineTo | One | Mueve a lo largo de un segmento recto hasta su punto final. |
-| CurveTo | Three | Sigue una curva cúbica definida por dos puntos de control y un punto final. |
-| CloseLoop | None | Vuelve a la posición inicial. |
-| End | None | Finaliza la ruta. |
+| MoveTo | Uno | Establecer la posición inicial. |
+| LineTo | Uno | Moverse a lo largo de un segmento recto hasta su punto final. |
+| CurveTo | Tres | Seguir una curva cúbica definida por dos puntos de control y un punto final. |
+| CloseLoop | Ninguno | Volver a la posición inicial. |
+| End | Ninguno | Finalizar la ruta. |
 
-[MotionPathPointsType](https://reference.aspose.com/slides/es/java/com.aspose.slides/motionpathpointstype/) describe características de edición de puntos, como esquinas o puntos suaves. No sustituye al tipo de comando. Use un tipo de punto de curva para el ejemplo de curva más abajo, y un tipo de punto de esquina para los segmentos rectos.
+[MotionPathPointsType](https://reference.aspose.com/slides/java/com.aspose.slides/motionpathpointstype/) describe características de edición de puntos, como puntos de esquina o suaves. No sustituye al tipo de comando. Use un tipo de punto de curva para el ejemplo de curva a continuación, y un tipo de punto de esquina para los segmentos rectos.
 
-Las coordenadas de la ruta se normalizan a las dimensiones de la diapositiva: un desplazamiento X de 0.25 representa una cuarta parte del ancho de la diapositiva, no 0.25 puntos. El eje Y positivo avanza hacia abajo. Los comandos absolutos especifican posiciones en el sistema de coordenadas de la ruta; los comandos relativos especifican desplazamientos desde la posición actual. Esto es independiente de [getOrigin](https://reference.aspose.com/slides/es/java/com.aspose.slides/imotioneffect/#getOrigin--), que selecciona el marco de referencia de la ruta, y de [getPathEditMode](https://reference.aspose.com/slides/es/java/com.aspose.slides/imotioneffect/#getPathEditMode--), que controla cómo se mueve la ruta cuando se desplaza la forma.
+Las coordenadas de la ruta se normalizan a las dimensiones de la diapositiva: un desplazamiento X de 0.25 representa un cuarto del ancho de la diapositiva, no 0.25 puntos. Y positivo avanza hacia abajo. Los comandos absolutos especifican posiciones en el sistema de coordenadas de la ruta; los comandos relativos especifican desplazamientos respecto a la posición actual. Esto es independiente de [getOrigin](https://reference.aspose.com/slides/java/com.aspose.slides/imotioneffect/#getOrigin--), que selecciona el marco de referencia de la ruta, y de [getPathEditMode](https://reference.aspose.com/slides/java/com.aspose.slides/imotioneffect/#getPathEditMode--), que controla cómo se mueve la ruta cuando la forma se desplaza.
 
 ### **Crear una ruta recta**
 
-Cree un comportamiento de movimiento con un punto de inicio, un segmento recto y un comando de fin. [IMotionPath.add](https://reference.aspose.com/slides/es/java/com.aspose.slides/imotionpath/#add-int-java.awt.geom.Point2D.Float---int-boolean-) recibe el tipo de comando, sus puntos, el tipo de punto y una bandera de coordenada relativa.
+Cree un comportamiento de movimiento con un punto inicial, un segmento recto y un comando final. [IMotionPath.add](https://reference.aspose.com/slides/java/com.aspose.slides/imotionpath/#add-int-java.awt.geom.Point2D.Float---int-boolean-) recibe el tipo de comando, sus puntos, el tipo de punto y una marca de coordenada relativa.
 
-El comando de inicio establece (0, 0), y la línea termina en (0.25, 0), dando a la ruta un desplazamiento horizontal de una cuarta parte del ancho de la diapositiva. El comando de fin no tiene puntos de coordenada. Una vez asignada la ruta, agregar el comportamiento de movimiento al efecto conecta esa ruta al rectángulo.
+El comando inicial establece (0, 0), y la línea termina en (0.25, 0), dando a la ruta un desplazamiento horizontal de un cuarto del ancho de la diapositiva. El comando final no tiene puntos de coordenada. Una vez asignada la ruta, añadir el comportamiento de movimiento al efecto conecta esa ruta al rectángulo.
 
 ```java
 import com.aspose.slides.*;
@@ -404,13 +419,13 @@ try {
 }
 ```
 
-`motion.pptx` contiene un comportamiento de movimiento con tres comandos de ruta. Los siguientes ejemplos de edición de archivo utilizan esta estructura conocida.
+`motion.pptx` contiene un comportamiento de movimiento con tres comandos de ruta. Los siguientes ejemplos de edición de archivos utilizan esta estructura conocida.
 
 ### **Comparar coordenadas absolutas y relativas**
 
-Estos dos objetos de ruta describen la misma trayectoria. El comando absoluto termina en (0.3, 0.1); el comando relativo añade (0.1, 0.1) a la posición actual, (0.2, 0).
+Estos dos objetos de ruta describen la misma ruta. El comando absoluto termina en (0.3, 0.1); el comando relativo añade (0.1, 0.1) a la posición actual, (0.2, 0).
 
-Ambas rutas comienzan en la misma posición. Para la línea relativa, sume sus desplazamientos X y Y a la posición actual para obtener el punto final; para la línea absoluta, lea directamente el punto final. Cambiar la bandera sin convertir las coordenadas describiría una ruta distinta.
+Ambas rutas empiezan en la misma posición. Para la línea relativa, sume sus desplazamientos X y Y a la posición actual para obtener el punto final; para la línea absoluta, lea directamente el punto final. Cambiar la marca sin convertir las coordenadas describiría una ruta distinta.
 
 ```java
 import com.aspose.slides.*;
@@ -427,11 +442,11 @@ relativePath.add(MotionCommandPathType.LineTo, new Point2D.Float[] { new Point2D
 
 Asigne cualquiera de las rutas a un comportamiento de movimiento para usarla en una presentación. El argumento booleano final selecciona coordenadas relativas para ese comando.
 
-### **Reemplazar una línea con una curva**
+### **Reemplazar una línea por una curva**
 
-Abra `motion.pptx` y reemplace su comando de línea con una curva cúbica. Proporcione primero los dos puntos de control y, a continuación, el punto final.
+Abra `motion.pptx` y reemplace su comando de línea por una curva cúbica. Proporcione primero los dos puntos de control, seguidos del punto final.
 
-La posición de inicio está suministrada por el comando precedente. Los dos primeros puntos dan forma a la curva, mientras que el tercero es su destino; no son tres destinos sucesivos. Actualizar simultáneamente el tipo de comando, el tipo de edición de puntos y la matriz de puntos mantiene el segmento coherente con su nueva geometría.
+La posición inicial la suministra el comando anterior. Los dos primeros puntos modelan la curva, mientras que el tercero es su destino; no son tres destinos sucesivos. Actualizar simultáneamente el tipo de comando, el tipo de edición de puntos y la matriz de puntos mantiene el segmento coherente con su nueva geometría.
 
 ```java
 import com.aspose.slides.*;
@@ -453,17 +468,24 @@ try {
 }
 ```
 
-La ruta en `curve.pptx` sigue teniendo tres comandos; su comando intermedio ahora define una curva.
+La ruta en `curve.pptx` sigue teniendo tres comandos; su comando del medio ahora define una curva.
+
+
+<!-- visual-explanation:custom-animation:start -->
+[![El segmento recto naranja termina en .25,0; su sustituto cúbico azul usa dos puntos de control etiquetados y termina en .3,.1.](visual-custom-animation-b1f00ab59d82.svg)](visual-custom-animation-b1f00ab59d82.svg)
+
+*La línea original termina en (0.25, 0). Su sustituto cúbico usa puntos de control (0.1, 0) y (0.2, 0.1), y después termina en (0.3, 0.1). El comando anterior suministra el inicio; los puntos de control no son destinos sucesivos.*
+<!-- visual-explanation:custom-animation:end -->
 
 ## **Inspeccionar y editar una ruta guardada**
 
-Cada [IMotionCmdPath](https://reference.aspose.com/slides/es/java/com.aspose.slides/imotioncmdpath/) expone [getPoints](https://reference.aspose.com/slides/es/java/com.aspose.slides/imotioncmdpath/#getPoints--), [getCommandType](https://reference.aspose.com/slides/es/java/com.aspose.slides/imotioncmdpath/#getCommandType--), [getPointsType](https://reference.aspose.com/slides/es/java/com.aspose.slides/imotioncmdpath/#getPointsType--), y [isRelative](https://reference.aspose.com/slides/es/java/com.aspose.slides/imotioncmdpath/#isRelative--). Los ejemplos siguientes usan la ruta conocida de tres comandos en `motion.pptx`. Para entradas arbitrarias, localice el efecto deseado y verifique los tipos de comando y la cantidad de puntos antes de editar por índice.
+Cada [IMotionCmdPath](https://reference.aspose.com/slides/java/com.aspose.slides/imotioncmdpath/) expone [getPoints](https://reference.aspose.com/slides/java/com.aspose.slides/imotioncmdpath/#getPoints--), [getCommandType](https://reference.aspose.com/slides/java/com.aspose.slides/imotioncmdpath/#getCommandType--), [getPointsType](https://reference.aspose.com/slides/java/com.aspose.slides/imotioncmdpath/#getPointsType--), y [isRelative](https://reference.aspose.com/slides/java/com.aspose.slides/imotioncmdpath/#isRelative--). Los ejemplos siguientes usan la ruta conocida de tres comandos en `motion.pptx`. Para entradas arbitrarias, localice el efecto deseado y compruebe los tipos de comando y la cantidad de puntos antes de editar por índice.
 
 ### **Leer comandos y coordenadas**
 
-Lea la ruta sin modificarla. Los comandos de fin y cerrar bucle no necesitan puntos, por lo que se debe permitir una matriz de puntos nula.
+Lea la ruta sin modificarla. Los comandos End y CloseLoop no requieren puntos, así que permita una matriz de puntos nula.
 
-La salida asocia cada tipo de comando numérico con su bandera de coordenada relativa antes de enumerar sus puntos. Esto permite distinguir un punto final de un desplazamiento antes de modificar la ruta. Una curva listaría tres puntos, mientras que la línea recta en este archivo solo lista uno.
+La salida muestra cada tipo de comando numérico con su marca de coordenada relativa antes de enumerar sus puntos. Esto le permite distinguir un punto final de un desplazamiento antes de modificar la ruta. Una curva listaría tres puntos, mientras que la línea recta en este archivo lista solo uno.
 
 ```java
 import com.aspose.slides.*;
@@ -487,13 +509,13 @@ try {
 }
 ```
 
-El listado contiene un punto de inicio, una línea absoluta que termina en (0.25, 0), y un comando de fin.
+El listado contiene un punto inicial, una línea absoluta que termina en (0.25, 0), y un comando End.
 
 ### **Cambiar un punto final**
 
 Abra `motion.pptx` y reemplace la matriz de puntos de la línea para mover su punto final.
 
-En el archivo de entrada, el índice 0 es el comando de inicio y el índice 1 es la línea. Reemplazar el único punto de la línea cambia su destino sin alterar el tipo de comando, la temporización o la posición en la colección. Como el comando usa coordenadas absolutas, el nuevo par especifica una posición en lugar de un desplazamiento añadido.
+En el archivo de entrada, el índice 0 corresponde al comando de inicio y el índice 1 a la línea. Reemplazar el único punto de la línea cambia su destino sin alterar el tipo de comando, la sincronización o la posición en la colección. Como el comando usa coordenadas absolutas, el nuevo par especifica una posición en lugar de un desplazamiento añadido.
 
 ```java
 import com.aspose.slides.*;
@@ -516,9 +538,9 @@ La línea en `motion-endpoint.pptx` termina en (0.4, 0.1); el archivo original p
 
 ### **Reemplazar un segmento**
 
-Use [insert](https://reference.aspose.com/slides/es/java/com.aspose.slides/imotionpath/#insert-int-int-java.awt.geom.Point2D.Float---int-boolean-) y [removeAt](https://reference.aspose.com/slides/es/java/com.aspose.slides/imotionpath/#removeAt-int-) para reemplazar la línea en `motion.pptx`. Insertar desplaza la línea antigua al índice 2.
+Use [insert](https://reference.aspose.com/slides/java/com.aspose.slides/imotionpath/#insert-int-int-java.awt.geom.Point2D.Float---int-boolean-) y [removeAt](https://reference.aspose.com/slides/java/com.aspose.slides/imotionpath/#removeAt-int-) para reemplazar la línea en `motion.pptx`. La inserción desplaza la línea antigua al índice 2.
 
-Esto demuestra cómo reemplazar un objeto de comando en vez de editar sus coordenadas existentes. Después de la inserción, la colección temporalmente contiene el comando de inicio, la nueva línea, la línea antigua y el comando de fin. Eliminar el índice 2 descarta la línea antigua y deja la nueva ruta en su lugar.
+Esto demuestra cómo sustituir un objeto de comando en lugar de editar sus coordenadas existentes. Tras la inserción, la colección contiene temporalmente el comando de inicio, la nueva línea, la línea antigua y el comando End. Eliminar el índice 2 descarta la línea antigua y deja la nueva ruta en su lugar.
 
 ```java
 import com.aspose.slides.*;
@@ -539,13 +561,13 @@ try {
 }
 ```
 
-La ruta guardada sigue teniendo tres comandos, con la nueva línea terminando en (0.2, 0.1) y el comando de fin al final.
+La ruta guardada sigue teniendo tres comandos, con la nueva línea terminando en (0.2, 0.1) y el comando End al final.
 
-## **Modificar y verificar un comportamiento existente**
+## **Modificar y comprobar un comportamiento existente**
 
-Cuando se desconoce el índice del comportamiento, selecciónelo por tipo. Este ejemplo abre `rotation.pptx`, encuentra su [IRotationEffect](https://reference.aspose.com/slides/es/java/com.aspose.slides/irotationeffect/), cambia el ángulo y comprueba el valor guardado tras volver a abrirlo.
+Cuando se desconoce el índice del comportamiento, selecciónelo por tipo. Este ejemplo abre `rotation.pptx`, encuentra su [IRotationEffect](https://reference.aspose.com/slides/java/com.aspose.slides/irotationeffect/), cambia el ángulo y verifica el valor guardado después de volver a abrirlo.
 
-La verificación de tipo permite que el bucle omita los comportamientos que no son rotaciones. La segunda carga lee el archivo guardado en un objeto de presentación separado, de modo que la comparación verifica los datos persistentes en lugar del valor que aún permanece en memoria. Este ejemplo sigue asumiendo que el efecto conocido es el primero en la secuencia principal; seleccionar un comportamiento por tipo no ubica el efecto correcto en una presentación arbitraria.
+La comprobación de tipo permite al bucle omitir comportamientos que no sean rotaciones. La segunda carga lee el archivo guardado en un objeto de presentación separado, de modo que la comparación verifica los datos persistidos y no el valor que aún está en memoria. Este ejemplo sigue suponiendo que el efecto conocido es el primero en la secuencia principal; seleccionar un comportamiento por tipo no localiza el efecto correcto en una presentación arbitraria.
 
 ```java
 import com.aspose.slides.*;
@@ -583,41 +605,41 @@ try {
 }
 ```
 
-La salida es `Rotation preserved: true`. Aplique el mismo patrón de verificación por tipo a otros comportamientos. Para una comprobación completa de preservación, compare la forma objetivo, el efecto, los tipos y el orden de los comportamientos, la temporización y los comandos de ruta. Use una tolerancia numérica para valores de punto flotante. Para una presentación con una disposición de animación desconocida, vea [Read Shape Animations](/slides/es/java/shape-animation/#read-shape-animations) para recorrer las secuencias principal e interactiva.
+La salida es `Rotation preserved: true`. Aplique el mismo patrón de comprobación de tipo a otros comportamientos. Para una verificación completa de conservación, compare la forma objetivo, el efecto, los tipos y el orden de los comportamientos, la sincronización y los comandos de ruta. Use una tolerancia numérica para valores de punto flotante. Para una presentación con un diseño de animación desconocido, consulte [Read Shape Animations](/slides/es/java/shape-animation/#read-shape-animations) para recorrer las secuencias principal e interactivas.
 
-## **Orden de comportamiento, presets y reproducción**
+## **Orden de los comportamientos, ajustes preestablecidos y reproducción**
 
-El orden en [IBehaviorCollection](https://reference.aspose.com/slides/es/java/com.aspose.slides/ibehaviorcollection/) es el orden almacenado de las operaciones de un efecto. No es una lista de reproducción en la que cada comportamiento espere automáticamente al anterior. La temporización y el efecto contenedor determinan la programación. Los comportamientos pueden solaparse, y las operaciones sobre la misma propiedad pueden interactuar mediante [getAdditive](https://reference.aspose.com/slides/es/java/com.aspose.slides/ibehavior/#getAdditive--) y [getAccumulate](https://reference.aspose.com/slides/es/java/com.aspose.slides/ibehavior/#getAccumulate--). No utilice solo el reordenamiento de la colección para programar “mover, luego rotar”; use temporización explícita o efectos separados como se describe en [Animación de forma](/slides/es/java/shape-animation/).
+El orden en [IBehaviorCollection](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorcollection/) es el orden almacenado de las operaciones de un efecto. No es una lista de reproducción en la que cada comportamiento espera automáticamente al anterior. La sincronización y el efecto contenedor determinan la programación. Los comportamientos pueden solaparse, y las operaciones sobre la misma propiedad pueden interactuar mediante [getAdditive](https://reference.aspose.com/slides/java/com.aspose.slides/ibehavior/#getAdditive--) y [getAccumulate](https://reference.aspose.com/slides/java/com.aspose.slides/ibehavior/#getAccumulate--). No use solo el reordenamiento de la colección para programar “mover, luego rotar”; emplee sincronización explícita o efectos separados como se describe en [Animación de forma](/slides/es/java/shape-animation/).
 
-El [getType](https://reference.aspose.com/slides/es/java/com.aspose.slides/ieffect/#getType--) y el [getSubtype](https://reference.aspose.com/slides/es/java/com.aspose.slides/ieffect/#getSubtype--) del efecto describen su preset. No son una descripción completa de un árbol de comportamientos editado. Elija el preset y el subtipo antes de personalizar los comportamientos: cambiar el preset puede reconstruir la colección y descartar sus operaciones personalizadas. Por ejemplo, cambiar un efecto Spin personalizado a Fade puede sustituir su comportamiento de rotación por comportamientos de set y filter. Inspeccione la colección nuevamente tras cambiar un preset o subtipo. Vaciar los comportamientos del preset también puede eliminar operaciones de visibilidad o inicialización que el preset necesita. Los ejemplos usan deliberadamente formas visibles y reemplazan los comportamientos; no reconstruyen la implementación de cada preset.
+Los métodos [getType](https://reference.aspose.com/slides/java/com.aspose.slides/ieffect/#getType--) y [getSubtype](https://reference.aspose.com/slides/java/com.aspose.slides/ieffect/#getSubtype--) del efecto describen su ajuste preestablecido. No son una descripción completa de un árbol de comportamientos editado. Elija el ajuste preestablecido y el subtipo antes de personalizar los comportamientos: cambiar el ajuste preestablecido puede reconstruir la colección y descartar sus operaciones personalizadas. Por ejemplo, cambiar un efecto Spin personalizado a Fade puede sustituir su comportamiento de rotación por comportamientos de asignación y filtro. Inspeccione la colección nuevamente después de cambiar un ajuste preestablecido o subtipo. Vaciar los comportamientos del ajuste preestablecido también puede eliminar operaciones de visibilidad o inicialización que el ajuste necesite. Los ejemplos usan deliberadamente formas visibles y sustituyen los comportamientos; no reconstruyen la implementación de cada ajuste preestablecido.
 
 ## **Compatibilidad de formatos**
 
-Un árbol de comportamientos preservado no garantiza una reproducción idéntica en todos los visores o motores de exportación. Verifique los datos guardados y la salida renderizada por separado.
+Un árbol de comportamientos preservado no garantiza una reproducción idéntica en todos los visores o renderizadores de exportación. Verifique los datos guardados y la salida renderizada por separado.
 
 | Formato o salida | Qué verificar |
 | --- | --- |
-| PPTX | Utilizar como formato principal para estos ejemplos. Reabrir para verificar el árbol de comportamientos editable, luego comprobar la reproducción en la versión de PowerPoint deseada. |
-| PPT | La representación binaria heredada puede diferir de PPTX. Pruebe un ciclo separado de guardar‑abrir y reproducción; no infiera compatibilidad para cada combinación personalizada a partir de un resultado exitoso en PPTX. |
-| PDF, PNG, JPEG y otras imágenes estáticas de diapositivas | Contienen una representación estática de la diapositiva, no una línea de tiempo reproducible ni un cuadro de animación final garantizado. |
+| PPTX | Utilícelo como formato principal para estos ejemplos. Vuelva a abrirlo para confirmar el árbol de comportamientos editable y, después, compruebe la reproducción en la versión de PowerPoint deseada. |
+| PPT | La representación binaria heredada puede diferir de PPTX. Pruebe un ciclo separado de guardado‑reapertura y reproducción; no infiera compatibilidad para cada combinación personalizada a partir de un éxito con PPTX. |
+| PDF, PNG, JPEG y otras imágenes estáticas de diapositivas | Contienen una representación estática de la diapositiva, no una línea de tiempo reproducible ni un fotograma final garantizado de la animación. |
 | [HTML5](/slides/es/java/export-to-html5/) | Puede reproducir animaciones compatibles cuando la animación de forma está habilitada en las opciones de exportación. Pruebe combinaciones personalizadas en el navegador. |
-| [Animated GIF](/slides/es/java/convert-powerpoint-to-animated-gif/) | Almacena fotogramas renderizados, no comportamientos editables ni interacción activada por clic. Verifique el movimiento renderizado real. |
-| [Video](/slides/es/java/convert-powerpoint-to-video/) | Renderiza fotogramas de animación y los codifica como vídeo. El soporte está limitado a las [animaciones y efectos compatibles](/slides/es/java/convert-powerpoint-to-video/#supported-animations-and-effects) del renderizador; los comandos y eventos interactivos no se convierten en una línea de tiempo editable. |
+| [Animated GIF](/slides/es/java/convert-powerpoint-to-animated-gif/) | Almacena fotogramas renderizados, no comportamientos editables ni interacción disparada por clic. Verifique el movimiento realmente renderizado. |
+| [Video](/slides/es/java/convert-powerpoint-to-video/) | Renderiza fotogramas de animación y los codifica como video. El soporte está limitado a las [animaciones y efectos compatibles](/slides/es/java/convert-powerpoint-to-video/#supported-animations-and-effects); los comandos y eventos interactivos no se convierten en una línea de tiempo editable. |
 
 ## **Preguntas frecuentes**
 
-**¿Por qué mi efecto contiene comportamientos antes de añadir ninguno?**
+**¿Por qué mi efecto contiene comportamientos antes de que añada alguno?**
 
-Crear un efecto predefinido puede crear sus operaciones subyacentes. Inspecciónelas antes de decidir si ampliar el preset o reemplazar sus comportamientos.
+Crear un efecto predefinido puede generar sus operaciones subyacentes. Inspecciónelas antes de decidir si ampliar el ajuste preestablecido o sustituir sus comportamientos.
 
 **¿Mover un comportamiento al principio hace que se reproduzca primero?**
 
-No necesariamente. El orden de la colección no sustituye a la temporización. Verifique retrasos, duraciones e interacciones entre operaciones sobre la misma propiedad.
+No necesariamente. El orden de la colección no sustituye a la sincronización. Compruebe los retardos, duraciones e interacciones entre operaciones sobre la misma propiedad.
 
-**¿Por qué un comando de fin no tiene puntos?**
+**¿Por qué un comando End no tiene puntos?**
 
-Marca el final de la ruta y no necesita coordenadas. Al inspeccionar una ruta leída de un archivo, compruebe una matriz de puntos nula.
+Marca el final de la ruta y no necesita coordenadas. Cuando inspeccione una ruta leída de un archivo, busque una matriz de puntos nula.
 
-**¿Es suficiente un viaje de ida y vuelta exitoso para confirmar la reproducción?**
+**¿Es suficiente un ciclo exitoso de guardado‑reapertura para confirmar la reproducción?**
 
-No. Reabrir confirma la preservación de las propiedades que verificó. Pruebe el reproductor de presentaciones o la exportación animada por separado para confirmar su comportamiento visual.
+No. Reabrir confirma la conservación de las propiedades verificadas. Pruebe el reproductor de presentación o la exportación animada por separado para confirmar su comportamiento visual.

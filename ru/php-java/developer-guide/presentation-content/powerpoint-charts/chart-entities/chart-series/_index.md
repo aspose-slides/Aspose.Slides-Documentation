@@ -1,48 +1,48 @@
 ---
-title: Управление данными серии диаграммы в презентациях на PHP
-linktitle: Серия данных
+title: Управление сериями данных диаграммы в презентациях на PHP
+linktitle: Серии данных
 type: docs
 url: /ru/php-java/chart-series/
 keywords:
-- серия диаграммы
-- перекрытие серии
+- серии диаграммы
+- перекрытие серий
 - цвет серии
 - имя серии
 - точка данных
 - ячейка рабочей книги
-- промежуток серии
+- промежуток между сериями
 - отрицательное значение
 - PowerPoint
 - презентация
 - PHP
 - Aspose.Slides
-description: "Узнайте, как управлять сериями диаграмм, точками данных, ячейками рабочей книги, форматированием, перекрытием, шириной промежутка и отрицательными значениями в презентациях с PHP."
+description: "Узнайте, как управлять сериями диаграмм, точками данных, ячейками рабочей книги, форматированием, перекрытием, шириной промежутка и отрицательными значениями в презентациях с помощью PHP."
 ---
 ## **Обзор**
 
-Диаграмма может хранить построенные значения в ячейках рабочей книги или напрямую как числовые литералы. [ChartSeries](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/) представляет один набор связанных значений, а каждый [ChartDataPoint](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/) представляет точку в этом наборе. Объекты [ChartCategory](https://reference.aspose.com/slides/php-java/aspose.slides/chartcategory/) предоставляют метки или группирующие значения, общие для всех наборов. В диаграммах, созданных с данными по умолчанию, имена наборов, категории и значения точек используют объекты [ChartDataCell](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatacell/) из рабочей книги диаграммы.
+Диаграмма может хранить построенные значения в ячейках рабочей книги или непосредственно как числовые литералы. [ChartSeries](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/) представляет один набор связанных значений, а каждый [ChartDataPoint](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/) представляет точку в этом наборе. Объекты [ChartCategory](https://reference.aspose.com/slides/php-java/aspose.slides/chartcategory/) предоставляют метки или группировочные значения, общие для серий. В диаграммах, созданных с данными по умолчанию, имена серий, категории и значения точек используют объекты [ChartDataCell](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatacell/) из рабочей книги диаграммы.
 
-Для типичной категориальной диаграммы рабочая книга по умолчанию использует строку 0 для имён наборов, столбец 0 для имён категорий и остальные ячейки для значений наборов. Индексы листа, строки и столбца, передаваемые в [ChartDataWorkbook::getCell](https://reference.aspose.com/slides/php-java/aspose.slides/chartdataworkbook/getcell/), начинаются с 0. Такой макет удобен при создании диаграммы с данными по умолчанию, но не следует полагать, что каждая существующая диаграмма использует его. Для загруженной презентации проверьте ячейки, на которые ссылаются наборы, категории и точки данных, прежде чем менять значения в рабочей книге.
+Для типичной столбчатой диаграммы рабочая книга по умолчанию использует строку 0 для имён серий, столбец 0 для имён категорий и остальные ячейки — для значений серий. Индексы листа, строки и столбца, передаваемые в [ChartDataWorkbook::getCell](https://reference.aspose.com/slides/php-java/aspose.slides/chartdataworkbook/#getCell), начинаются с 0. Такая раскладка удобна при создании диаграммы с данными по умолчанию, но не следует полагаться, что каждый существующий график использует её. Для загруженной презентации просмотрите ячейки, на которые ссылаются серии, категории и точки данных, перед изменением значений в рабочей книге.
 
-Настройки диаграммы имеют три разных уровня:
+Настройки диаграммы имеют три различных области действия:
 
-- Настройки уровня набора, такие как [ChartSeries::getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/getformat/), задают внешний вид по умолчанию для всех точек в наборе.
-- Настройки отдельной точки, такие как [ChartDataPoint::getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/getformat/), переопределяют внешний вид набора для конкретной точки.
-- Групповые настройки применяются к совместимым наборам, принадлежащим одному [ChartSeriesGroup](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/). Доступ к группе осуществляется через [ChartSeries::getParentSeriesGroup](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/getparentseriesgroup/), когда нужно задать параметры, такие как перекрытие или ширина промежутка.
+- Настройки уровня серии, такие как [ChartSeries::getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getFormat), задают внешний вид по умолчанию для всех точек одной серии.
+- Настройки отдельной точки, такие как [ChartDataPoint::getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/#getFormat), переопределяют внешний вид серии для одной точки.
+- Настройки группы применяются к совместимым сериям, принадлежащим к одному [ChartSeriesGroup](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/). Доступ к группе осуществляется через [ChartSeries::getParentSeriesGroup](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getParentSeriesGroup), когда необходимо задать параметры, такие как перекрытие или ширина промежутка.
 
-Если явным образом не задано заполнение точки или набора, стиль и тема диаграммы определяют автоматический внешний вид. Когда присутствуют оба формата — набора и точки — формат точки имеет приоритет для этой точки.
+Если явно не задано заполнение точки или серии, стиль и тема диаграммы определяют автоматический внешний вид. Когда присутствует и форматирование серии, и форматирование точки, форматирование точки имеет приоритет для этой точки.
 
 ![chart-series-powerpoint](chart-series-powerpoint.png)
 
-Для сгруппированной цилиндрической диаграммы посмотрите, как [изменение 3D‑типа набора или формы столбца](/slides/ru/php-java/3d-chart/#change-the-3d-series-type-and-bar-shape) влияет на первый набор.
+Для сгруппированной цилиндрической диаграммы посмотрите, как [changing the 3D series type or bar shape](/slides/ru/php-java/3d-chart/#change-the-3d-series-type-and-bar-shape) влияет на первую серию.
 
-## **Задать значения набора с помощью числовых литералов**
+## **Установить значения серии с использованием числовых литералов**
 
-Используйте числовые литералы, когда значения набора получаются из данных приложения или вычислений и не требуют ссылок на ячейки листа. Вызовите [setDataSourceTypeForValues](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/setdatasourcetypeforvalues/) с [DataSourceType::DoubleLiterals](https://reference.aspose.com/slides/php-java/aspose.slides/datasourcetype/) перед назначением результата [getValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/getvalue/) каждой точки через [setAsLiteralDouble](https://reference.aspose.com/slides/php-java/aspose.slides/doublechartvalue/setasliteraldouble/).
+Используйте числовые литералы, когда значения серии получаются из данных приложения или вычислений и не требуют ссылок на ячейки листа. Вызовите [setDataSourceTypeForValues](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForValues) с [DataSourceType::DoubleLiterals](https://reference.aspose.com/slides/php-java/aspose.slides/datasourcetype/) перед назначением каждому результату [getValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/#getValue) через [setAsLiteralDouble](https://reference.aspose.com/slides/php-java/aspose.slides/doublechartvalue/#setAsLiteralDouble).
 
-Настройка коллекции контролирует тип источника всех значений точек в наборе. Метод [getDataSourceType](https://reference.aspose.com/slides/php-java/aspose.slides/basechartvalue/) каждой точки возвращает выбранный тип; измените его через настройку коллекции. С `Worksheet` используйте [getAsCell](https://reference.aspose.com/slides/php-java/aspose.slides/doublechartvalue/getascell/) для доступа к ссылочной ячейке. С `DoubleLiterals` используйте [getAsLiteralDouble](https://reference.aspose.com/slides/php-java/aspose.slides/doublechartvalue/getasliteraldouble/) или `setAsLiteralDouble` для чтения или записи числа напрямую.
+Настройка коллекции управляет типом источника всех значений точек в этой серии. Метод [getDataSourceType](https://reference.aspose.com/slides/php-java/aspose.slides/basechartvalue/) каждой точки сообщает выбранный тип; измените его через настройку коллекции. С `Worksheet` используйте [getAsCell](https://reference.aspose.com/slides/php-java/aspose.slides/doublechartvalue/#getAsCell) для доступа к ссылочной ячейке. С `DoubleLiterals` используйте [getAsLiteralDouble](https://reference.aspose.com/slides/php-java/aspose.slides/doublechartvalue/#getAsLiteralDouble) или `setAsLiteralDouble` для прямого чтения или записи числа.
 
-В примере ниже создаётся столбчатая диаграмма с наборами и категориями по умолчанию, затем вычисленные значения 10, 20 и т.д. присваиваются существующим точкам первого набора. Презентация сохраняется, открывается вновь и выводит сохранённые значения.
+В следующем примере создаётся столбчатая диаграмма с сериями и категориями по умолчанию, затем расчётные значения 10, 20 и т.д. присваиваются существующим точкам её первой серии. Пример сохраняет презентацию, открывает её повторно и выводит сохранённые значения.
 
 ```php
 use aspose\slides\ChartType;
@@ -83,15 +83,15 @@ try {
 }
 ```
 
-Тип источника значения точки отделён от [ChartData::getDataSourceType](https://reference.aspose.com/slides/php-java/aspose.slides/chartdata/getdatasourcetype/), который определяет конфигурацию внутренней или внешней рабочей книги диаграммы. Применение числовых литералов само по себе не удаляет встроенную рабочую книгу. В этом примере рабочая книга остаётся доступной для меток категорий, имён наборов и остальных наборов. См. [Chart Workbook](/slides/ru/php-java/chart-workbook/) для управления рабочей книгой.
+Тип источника значения точки отделён от [ChartData::getDataSourceType](https://reference.aspose.com/slides/php-java/aspose.slides/chartdata/#getDataSourceType), который определяет конфигурацию внутренней или внешней рабочей книги диаграммы. Использование числовых литералов само по себе не удаляет встроенную рабочую книгу. В этом примере рабочая книга остаётся доступной для меток категорий, имён серий и остальных серий. См. [Chart Workbook](/slides/ru/php-java/chart-workbook/) для управления рабочей книгой.
 
-Для точечных и пузырьковых диаграмм используйте [setDataSourceTypeForXValues](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/setdatasourcetypeforxvalues/) и [setDataSourceTypeForYValues](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/setdatasourcetypeforyvalues/) чтобы выбрать источники для [getXValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/getxvalue/) и [getYValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/getyvalue/). Пузырьковые диаграммы также используют [setDataSourceTypeForBubbleSizes](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/setdatasourcetypeforbubblesizes/) для [getBubbleSize](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/getbubblesize/). Установите каждый применимый источник в `DoubleLiterals` перед присваиванием чисел через метод `setAsLiteralDouble` соответствующего значения.
+Для точечных и пузырьковых диаграмм используйте [setDataSourceTypeForXValues](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForXValues) и [setDataSourceTypeForYValues](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForYValues), чтобы выбрать источники для [getXValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/#getXValue) и [getYValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/#getYValue). Пузырьковые диаграммы также используют [setDataSourceTypeForBubbleSizes](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForBubbleSizes) для [getBubbleSize](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/#getBubbleSize). Установите каждый применимый источник в `DoubleLiterals` перед присваиванием чисел через метод `setAsLiteralDouble` соответствующего значения.
 
-## **Задать перекрытие наборов диаграммы**
+## **Установить перекрытие серий диаграммы**
 
-[ChartSeries::getOverlap](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/getoverlap/) сообщает, насколько столбцы или бары перекрываются в 2D‑диаграмме, от -100 до 100 процентов. Это только чтение проекции настройки в родительской группе наборов. Чтобы обновить все совместимые наборы в группе, используйте [ChartSeriesGroup::setOverlap](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/setoverlap/). Этот параметр применяется к типам диаграмм, отображающих сгруппированные столбцы или бары; он не влияет на несвязанные группы наборов в комбинированной диаграмме.
+[ChartSeries::getOverlap](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getOverlap) показывает, насколько столбцы или столбцы перекрываются в 2‑D диаграмме, от -100 до 100 процентов. Это только чтение проекции настройки группы родительской серии. Используйте [ChartSeriesGroup::setOverlap](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/#setOverlap), чтобы обновить каждую совместимую серию в этой группе. Эта опция применяется к типам диаграмм, отображающих сгруппированные столбцы или столбцы; она не влияет на несвязанные группы серий в комбинированной диаграмме.
 
-Пример ниже задаёт перекрытие для группы, содержащей первый набор:
+В следующем примере задаётся перекрытие для группы, содержащей первую серию:
 
 ```php
 $firstSlideIndex = 0;
@@ -102,7 +102,7 @@ $presentation = new Presentation();
 try {
     $slide = $presentation->getSlides()->get_Item($firstSlideIndex);
 
-    // Новая диаграмма содержит образцовые серии, категории и значения.
+    // Новая диаграмма содержит примерные серии, категории и значения.
     $chart = $slide->getShapes()->addChart(ChartType::ClusteredColumn, 20, 20, 500, 200);
 
     $series = $chart->getChartData()->getSeries()->get_Item($firstSeriesIndex);
@@ -120,11 +120,11 @@ try {
 
 ![The series overlap](series_overlap.png)
 
-## **Изменить цвет заливки набора**
+## **Изменить цвет заливки серии**
 
-Используйте [ChartSeries::getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/getformat/) для задания заливки по умолчанию для всего набора. Если у точки уже задана явная заливка, её настройка [ChartDataPoint::getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/getformat/) переопределяет заливку набора для этой точки.
+Используйте [ChartSeries::getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getFormat), чтобы задать заливку по умолчанию для всей серии. Если у точки уже задана явная заливка, её настройка [ChartDataPoint::getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/#getFormat) переопределяет заливку серии для этой точки.
 
-Пример ниже применяет сплошную синюю заливку к первому набору:
+В следующем примере применяется сплошная синяя заливка к первой серии:
 
 ```php
 $firstSlideIndex = 0;
@@ -153,9 +153,9 @@ try {
 
 ![The color of the series](series_color.png)
 
-## **Изменить имя набора**
+## **Изменить имя серии**
 
-Имя набора хранится в рабочей книге данных диаграммы и обычно отображается в легенде. В рабочей книге по умолчанию для сгруппированной столбчатой диаграммы ячейка B1 находится в строке 0, столбце 1 и содержит имя первого набора. Именованные переменные в примере ниже делают эту структуру явной:
+Имя серии хранится в рабочей книге данных диаграммы и обычно отображается в легенде. В рабочей книге по умолчанию, созданной для сгруппированной столбчатой диаграммы, ячейка B1 находится в строке 0, столбце 1 и содержит имя первой серии. Именованные переменные в следующем примере делают эту структуру явной:
 
 ```php
 $firstSlideIndex = 0;
@@ -181,7 +181,7 @@ try {
 }
 ```
 
-Вы также можете обновить ячейку, уже возвращаемую [ChartSeries::getName](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/getname/). Такой подход избавляет от предположений о конкретных строках и столбцах в существующей диаграмме:
+Вы также можете обновить ячейку, уже выбранную через [ChartSeries::getName](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getName). Такой подход исключает предположение о конкретных строке и столбце в существующей диаграмме:
 
 ```php
 $firstSlideIndex = 0;
@@ -210,13 +210,13 @@ try {
 
 ![The series name](series_name.png)
 
-### **Создать набор с именем из нескольких ячеек**
+### **Создать серию с именем из нескольких ячеек**
 
-Составное имя набора полезно, когда название продукта и отчетный период хранятся в разных ячейках рабочей книги. Например, можно объединить `Product A` в B1 и `2026` в C1 в одно имя набора, при этом обе части остаются связаны со своими исходными ячейками.
+Составное имя серии удобно, когда название продукта и отчетный период хранятся в отдельных ячейках рабочей книги. Например, можно объединить `Product A` из B1 и `2026` из C1 в одно имя серии, сохранив ссылки обеих частей на их исходные ячейки.
 
-Используйте [ChartDataWorkbook::getCellCollection](https://reference.aspose.com/slides/php-java/aspose.slides/chartdataworkbook/getcellcollection/) для получения диапазона имён, а затем передайте эту коллекцию в [ChartSeriesCollection::add](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriescollection/add/). Параметр `skipHiddenCells` определяет, включать ли скрытые ячейки: `true` — исключает, `false` — включает. В примере используется `false`, чтобы включить каждую ячейку диапазона имён.
+Используйте [ChartDataWorkbook::getCellCollection](https://reference.aspose.com/slides/php-java/aspose.slides/chartdataworkbook/#getCellCollection) для получения диапазона имён, затем передайте эту коллекцию в [ChartSeriesCollection::add](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriescollection/#add). Параметр `skipHiddenCells` определяет, включать ли скрытые ячейки: `true` — исключает, `false` — включает. В данном примере используется `false`, чтобы включить каждую ячейку в диапазон имён.
 
-Пример ниже создаёт презентацию с одним набором и двумя точками данных. Ячейки B1:C1 содержат только имя набора; A2:A3 — метки категорий, B2:B3 — числовые значения.
+В следующем примере создаётся презентация с одной серией и двумя точками данных. Ячейки B1:C1 поставляют только имя серии; A2:A3 — метки категорий, а B2:B3 — числовые значения.
 
 ```php
 use aspose\slides\ChartType;
@@ -258,15 +258,48 @@ try {
 }
 ```
 
-Полученное имя набора — `Product A 2026`, между двумя значениями ячеек пробел. Легенда отображает его как одну запись для обоих столбцов. Ниже изображён результат:
+Полученное имя серии — `Product A 2026`, между значениями ячеек вставлен пробел. Легенда отображает это как одну запись для обеих колонок. Ниже изображён результат:
 
 ![Column chart with North and South values and the composite series name Product A 2026 in the legend](composite_series_name.png)
 
-## **Получить автоматический цвет заливки набора**
+### **Получить исходные ячейки имён серий**
 
-[ChartSeries::getAutomaticSeriesColor](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/getautomaticseriescolor/) возвращает цвет, вычисленный из индекса набора и стиля диаграммы. Это цвет, используемый, когда заливка набора не задана явно. Вызов метода только читает вычисленный цвет; он не устанавливает новую заливку.
+Чтобы узнать, откуда берётся имя серии, прочитайте [ChartSeries::getName](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getName) и проверьте её [getDataSourceType](https://reference.aspose.com/slides/php-java/aspose.slides/basechartvalue/#getDataSourceType). Для `Worksheet` метод [getCellsAddressInWorkbook](https://reference.aspose.com/slides/php-java/aspose.slides/stringchartvalue/#getCellsAddressInWorkbook) возвращает адрес ячеек, предоставляющих имя. Этот адрес не включает числовые значения серии и не представляет полный диапазон данных диаграммы.
 
-Пример ниже выводит автоматический цвет каждого набора по умолчанию:
+Для остальных типов источников метод возвращает пустую строку. Серия всё равно может иметь имя, например строковый литерал, даже если адрес листа недоступен.
+
+В следующем примере считается, что первая фигура на первом слайде `sample.pptx` — это диаграмма. Некоторые имена серий берутся из ячеек листа, а одно — из строкового литерала. Пример выводит каждое имя, его тип источника и адрес листа, если он существует.
+
+```php
+use aspose\slides\DataSourceType;
+use aspose\slides\Presentation;
+
+$presentation = new Presentation("sample.pptx");
+try {
+    $chart = $presentation->getSlides()->get_Item(0)->getShapes()->get_Item(0);
+
+    $seriesCollection = $chart->getChartData()->getSeries();
+    $seriesCount = java_values($seriesCollection->size());
+    for ($i = 0; $i < $seriesCount; $i++) {
+        $name = $seriesCollection->get_Item($i)->getName();
+        $address = java_values($name->getCellsAddressInWorkbook());
+        $sourceType = java_values($name->getDataSourceType());
+        $source = $sourceType == DataSourceType::Worksheet ? "Worksheet" : "StringLiterals";
+
+        echo "Series name: ", $name, PHP_EOL;
+        echo "Data source: ", $source, PHP_EOL;
+        echo ($address === null || $address === "" ? "No worksheet address is available for this source type." : "Worksheet address: " . $address), PHP_EOL;
+    }
+} finally {
+    $presentation->dispose();
+}
+```
+
+## **Получить автоматический цвет заливки серии**
+
+[ChartSeries::getAutomaticSeriesColor](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getAutomaticSeriesColor) возвращает цвет, вычисленный из индекса серии и стиля диаграммы. Это цвет, используемый, когда заливка серии не задана явно. Вызов метода лишь читает рассчитанный цвет; он не задаёт новую заливку.
+
+В следующем примере выводится автоматический цвет каждой серии по умолчанию:
 
 ```php
 $firstSlideIndex = 0;
@@ -303,11 +336,11 @@ Series 2: java.awt.Color[r=155,g=187,b=89]
 
 Точные цвета зависят от стиля и темы диаграммы.
 
-## **Задать инвертированный цвет заливки для набора диаграммы**
+## **Установить инвертированный цвет заливки для серии диаграммы**
 
-Для наборов баров, столбцов и пузырей [ChartSeries::setInvertIfNegative](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/setinvertifnegative/) может отображать отрицательные значения другим цветом. Задайте обычную заливку набора как сплошную, включите инверсию и задайте цвет отрицательного значения через [ChartSeries::getInvertedSolidFillColor](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/getinvertedsolidfillcolor/). Отрицательные числа в рабочей книге остаются без изменений; меняется только их цвет отображения.
+Для столбчатых, колонных и пузырьковых серий [ChartSeries::setInvertIfNegative](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#setInvertIfNegative) может отображать отрицательные значения другим цветом заливки. Установите обычную заливку серии сплошной, включите инверсию и задайте цвет отрицательного значения через [ChartSeries::getInvertedSolidFillColor](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getInvertedSolidFillColor). Отрицательные числа в рабочей книге остаются без изменений; меняется только их отображаемый цвет.
 
-Пример ниже заменяет данные диаграммы на один набор. Строка 0 листа содержит имя набора, столбец 0 — имена категорий, столбец 1 — значения:
+В следующем примере заменяется данные диаграммы одной серией. Строка 0 листа содержит имя серии, столбец 0 — имена категорий, столбец 1 — значения:
 
 ```php
 $firstSlideIndex = 0;
@@ -367,7 +400,7 @@ try {
 
 ![The inverted solid fill color](inverted_solid_fill_color.png)
 
-Можно включить инверсию для одной точки через [ChartDataPoint::setInvertIfNegative](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/setinvertifnegative/). В примере ниже инверсия отключена для набора и включена только для выбранной точки, которой также присвоено отрицательное значение, чтобы эффект был виден:
+Можно включить инверсию для одной точки через [ChartDataPoint::setInvertIfNegative](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/#setInvertIfNegative). В следующем примере инверсия отключена для серии и включена только для выбранной точки. Точке также назначено отрицательное значение, чтобы эффект был виден:
 
 ```php
 $firstSlideIndex = 0;
@@ -401,11 +434,11 @@ try {
 }
 ```
 
-## **Очистить конкретное значение точки данных**
+## **Очистить значение конкретной точки данных**
 
-Чтобы сделать одну точку пустой, не удаляя остальные, установите её ячейку в рабочей книге в `null`. Для столбчатой диаграммы значение доступно через [ChartDataPoint::getValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/getvalue/). Точка остаётся на той же позиции категории, но диаграмма рассматривает её значение как пустое согласно настройкам обработки пустых значений.
+Чтобы сделать одну точку пустой, не удаляя остальные, установите её ячейку в рабочей книге в `null`. Для столбчатой диаграммы значение доступно через [ChartDataPoint::getValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/#getValue). Точка остаётся на той же позиции категории, но диаграмма рассматривает её как пустую в соответствии с настройками обработки пустых значений.
 
-Пример ниже очищает только вторую точку в первом наборе:
+В следующем примере очищается только вторая точка первой серии:
 
 ```php
 $firstSlideIndex = 0;
@@ -430,17 +463,17 @@ try {
 }
 ```
 
-Точечные диаграммы используют отдельные ячейки X и Y, а пузырьковые — также ячейку размера. Очищайте только ту ячейку, которая представляет значение, которое хотите убрать. Не вызывайте [ChartDataPointCollection::clear](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/clear/) если хотите сохранить остальные точки, потому что этот метод удаляет все точки из коллекции.
+Точечные диаграммы используют отдельные ячейки X и Y, а пузырьковые — также ячейку размера. Очищайте только ту ячейку, которая представляет значение, которое вы хотите удалить. Не вызывайте [ChartDataPointCollection::clear](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/#clear), если хотите сохранить остальные точки, поскольку этот метод удаляет все точки из коллекции.
 
-## **Управление отображением пустых ячеек**
+## **Управлять отображением пустых ячеек**
 
-Скрытые ячейки, содержащие значения, — отдельный случай от пустых ячеек. Чтобы включать или исключать данные из скрытых строк и столбцов листа, см. [Include Data from Hidden Rows and Columns](/slides/ru/php-java/chart-workbook/#include-data-from-hidden-rows-and-columns).
+Скрытые ячейки, содержащие значения, – отдельный случай от пустых ячеек. Чтобы включать или исключать данные из скрытых строк и столбцов листа, см. [Include Data from Hidden Rows and Columns](/slides/ru/php-java/chart-workbook/#include-data-from-hidden-rows-and-columns).
 
-Пустая ячейка рабочей книги представляет отсутствие данных; ячейка со значением `0` представляет известное числовое значение. Вызовите [ChartDataCell::setValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatacell/setvalue/) с `null`, чтобы сделать ячейку пустой. Числовой ноль остаётся нулём независимо от настройки обработки пустых ячеек.
+Пустая ячейка рабочей книги обозначает отсутствие данных; ячейка, содержащая `0`, обозначает известное числовое значение. Вызовите [ChartDataCell::setValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatacell/#setValue) с `null`, чтобы сделать ячейку пустой. Числовой ноль остаётся нулём независимо от настройки отображения пустых ячеек.
 
-Используйте [Chart::setDisplayBlanksAs](https://reference.aspose.com/slides/php-java/aspose.slides/chart/setdisplayblanksas/) чтобы выбрать, как диаграмма будет отображать пустые ячейки. Эта настройка применяется к всей диаграмме. Она меняет способ построения пустот, не заполняя пустую ячейку нулём или интерполированным значением.
+Используйте [Chart::setDisplayBlanksAs](https://reference.aspose.com/slides/php-java/aspose.slides/chart/#setDisplayBlanksAs), чтобы выбрать, как диаграмма отображает пустые ячейки. Эта настройка применяется ко всей диаграмме. Она меняет способ построения пробелов без заполнения пустой ячейки нулём или интерполированным значением.
 
-Пример ниже создаёт линейную диаграмму с одним набором, очищает значение для Day 3 и сохраняет ту же диаграмму в каждом из режимов. Входной файл не требуется. [ChartDataWorkbook](https://reference.aspose.com/slides/php-java/aspose.slides/chartdataworkbook/) использует лист 0, столбец 0 для меток категорий и столбец 1 для значений; строка 0 содержит имя набора. Итоговые данные: `10, 20, empty, 30, 40`.
+В следующем самостоятельном примере создаётся линейная диаграмма с одной серией, очищается значение для 3‑го дня и сохраняется три версии диаграммы с разными режимами. Входной файл не требуется. [ChartDataWorkbook](https://reference.aspose.com/slides/php-java/aspose.slides/chartdataworkbook/) использует лист 0, столбец 0 для меток категорий и столбец 1 для значений; строка 0 хранит имя серии. Финальные данные — `10, 20, empty, 30, 40`.
 
 ```php
 use aspose\slides\ChartType;
@@ -470,7 +503,7 @@ try {
         $series->getDataPoints()->addDataPointForLineSeries($valueCell);
     }
 
-    // Оставьте день 3 действительно пустым, при этом сохранив его категорию и точку данных.
+    // Оставить 3‑й день действительно пустым, сохранив его категорию и точку данных.
     $workbook->getCell(0, 3, 1)->setValue(null);
 
     $modes = [DisplayBlanksAsType::Gap, DisplayBlanksAsType::Zero, DisplayBlanksAsType::Span];
@@ -484,19 +517,19 @@ try {
 }
 ```
 
-Каждый выходной файл сохраняет режим, выбранный перед сохранением: `empty_cells_Gap.pptx`, `empty_cells_Zero.pptx` и `empty_cells_Span.pptx`. Чтобы сохранить только одну версию, задайте нужный режим и сохраните презентацию один раз вместо перебора режимов.
+Каждый выходной файл сохраняет режим, выбранный перед сохранением: `empty_cells_Gap.pptx`, `empty_cells_Zero.pptx` и `empty_cells_Span.pptx`. Чтобы сохранять только одну версию, задайте нужный режим и сохраните презентацию один раз вместо перебора режимов.
 
-Сравнение ниже показывает одинаковые данные во всех трёх файлах. Day 3 пуст в рабочей книге во всех случаях:
+Сравнение ниже показывает одинаковые данные во всех трёх файлах. 3‑й день пуст в рабочей книге во всех случаях:
 
 ![Line charts with identical data: Gap breaks the line at Day 3, Zero drops the line to zero, and Span connects Day 2 to Day 4.](display_blanks_as.png)
 
-Видимый эффект зависит от типа диаграммы. Линейная диаграмма позволяет легко сравнить все три режима. Баровые и столбчатые диаграммы не имеют линии, соединяющей пропущенную категорию, поэтому `Span` не может создать соединительный сегмент, показанный выше; отсутствующий столбец и столбец нулевой высоты могут выглядеть одинаково. Аналогично, точечная диаграмма только с маркерами не имеет соединительной линии. Не ожидайте три разных результата для каждого типа диаграммы; проверьте вывод для используемого типа.
+Видимый эффект зависит от типа диаграммы. Линейная диаграмма позволяет легко сравнивать все три режима. Для столбчатых и колонных диаграмм нет линии, соединяющей отсутствующие категории, поэтому `Span` не может создать соединительный сегмент, показанный выше; пустой столбец и столбец нулевой высоты могут выглядеть одинаково. Аналогично, точечная диаграмма только с маркерами не имеет соединительной линии. Не ожидайте трёх разных результатов для каждого типа диаграммы; проверьте вывод для используемого типа.
 
-## **Задать ширину промежутка между наборами**
+## **Установить ширину промежутка между сериями**
 
-Ширина промежутка — это пространство между соседними кластерами столбцов или баров, выраженное в процентах от их ширины. Как и перекрытие, она относится к родительской группе наборов, а не к отдельному набору. Вызовите [ChartSeriesGroup::setGapWidth](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/setgapwidth/) один раз для группы. Большее значение увеличивает пространство между кластерами; меньшее делает их более плотными.
+Ширина промежутка — это пространство между соседними кластерами столбцов или колонн, выраженное в процентах от их ширины. Как и перекрытие, она принадлежит родительской группе серий, а не отдельной серии. Вызовите [ChartSeriesGroup::setGapWidth](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/#setGapWidth) один раз для группы. Большее значение создаёт больше пространства между кластерами; меньшее — делает их плотнее.
 
-Пример ниже меняет ширину промежутка и сохраняет только окончательную презентацию:
+В следующем примере изменяется ширина промежутка и сохраняется только финальная презентация:
 
 ```php
 $firstSlideIndex = 0;
@@ -524,13 +557,13 @@ try {
 
 ![The gap width](gap_width.png)
 
-## **Показать или скрыть линии наборов**
+## **Показать или скрыть линии серии**
 
-Линии наборов визуально соединяют связанные части диаграммы. Используйте [ChartSeriesGroup::setSeriesLines](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/setserieslines/) чтобы показать или скрыть их в поддерживаемых сложенных баровых и PieOfPie диаграммах. В двумерных сложенных баровых и столбчатых диаграммах они соединяют соответствующие границы стопок между категориями. В Pie of Pie и Bar of Pie они соединяют основной график со вторичным. Эта настройка не является универсальным соединителем для других типов диаграмм.
+Линии серии визуально соединяют связанные части диаграммы. Используйте [ChartSeriesGroup::setSeriesLines](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/#setSeriesLines), чтобы показать или скрыть их в поддерживаемых сгруппированных столбчатых и PieOfPie диаграммах. В двумерных сгруппированных столбчатых и колонных диаграммах они соединяют соответствующие границы стеков по категориям. В Pie of Pie и Bar of Pie диаграммах они соединяют основную диаграмму со второй диаграммой. Эта настройка не является универсальным соединителем для других типов диаграмм.
 
-Доступ к группе осуществляется через [ChartSeries::getParentSeriesGroup](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/getparentseriesgroup/). Настройка применяется ко всем наборам в этой группе. [ChartSeries::hasSeriesLines](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/hasserieslines/) только для чтения и отражает настройку группы; вызывайте сеттер группы, чтобы изменить её.
+Получите группу через [ChartSeries::getParentSeriesGroup](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getParentSeriesGroup). Настройка применяется ко всем сериям в этой группе. [ChartSeries::hasSeriesLines](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#hasSeriesLines) только для чтения и отражает настройку родительской группы; вызывайте сеттер группы для её изменения.
 
-Пример ниже создаёт одну диаграмму [ChartType::PieOfPie](https://reference.aspose.com/slides/php-java/aspose.slides/charttype/) с данными по умолчанию. Он сохраняет одну и ту же диаграмму с включёнными линиями наборов, а затем с отключёнными, получая две презентации для сравнения.
+В следующем примере создаётся одна диаграмма [ChartType::PieOfPie](https://reference.aspose.com/slides/php-java/aspose.slides/charttype/) с данными по умолчанию. Диаграмма сохраняется с включёнными линиями серии, а затем с отключёнными, получая две презентации для сравнения.
 
 ```php
 use aspose\slides\ChartType;
@@ -555,51 +588,51 @@ try {
 }
 ```
 
-| Линии наборов включены | Линии наборов отключены |
+| Линии серии включены | Линии серии отключены |
 | --- | --- |
 | ![Pie of Pie chart with series lines enabled](series_lines_enabled.png) | ![Pie of Pie chart with series lines disabled](series_lines_disabled.png) |
 | Две линии соединяют основной круг со вторичным. | Оба круга остаются видимыми, но соединительные линии скрыты. |
 
-Линии наборов отличаются от указательных линий подписи данных, которые соединяют подписи с их точками; от сеток, которые отмечают интервалы по осям; и от линий в линейных диаграммах, которые представляют значения. Эта настройка не управляет этими элементами.
+Линии серии отличаются от линий‑указателей подписей данных, которые соединяют подписи с их точками; от линий сетки, отмечающих интервалы по осям; и от линий в линейных диаграммах, представляющих сами данные. Эта настройка не управляет этими элементами.
 
 ## **FAQ**
 
-**Какие типы диаграмм поддерживают наборы данных?**
+**Какие типы диаграмм поддерживают серии данных?**
 
-Все типы диаграмм, представленные в перечислении [ChartType](https://reference.aspose.com/slides/php-java/aspose.slides/charttype/), используют данные диаграммы, но их наборы не всегда имеют одинаковую структуру значений или параметры. Например, категориальные диаграммы используют категории и значения, точечные — X и Y, а пузырьковые — добавляют размеры пузырей. Выбирайте метод создания точек, соответствующий типу набора. Параметры, такие как перекрытие и ширина промежутка, применимы только к совместимым группам баров или столбцов.
+Все типы диаграмм, представленные перечислением [ChartType](https://reference.aspose.com/slides/php-java/aspose.slides/charttype/), используют данные диаграммы, но их серии не всегда имеют одинаковую структуру значений или настройки. Например, категориальные диаграммы используют категории и значения, точечные — X и Y, а пузырьковые — добавляют размеры пузырей. Используйте метод создания точек, соответствующий типу серии. Параметры, такие как перекрытие и ширина промежутка, применимы только к совместимым группам столбцов или колонн.
 
-**Что такое группа наборов диаграммы?**
+**Что такое группа серий диаграммы?**
 
-[ChartSeriesGroup](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/) содержит совместимые наборы, которые используют общие параметры построения уровня группы. Комбинированная диаграмма может содержать более одной группы, поэтому изменение группы, полученной через один набор, не обязательно меняет каждый набор в диаграмме.
+[ChartSeriesGroup](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/) содержит совместимые серии, которые разделяют групповые настройки построения. Комбинированная диаграмма может включать более одной группы, поэтому изменение группы, полученной через одну серию, не обязательно изменит все серии в диаграмме.
 
-**Создаёт ли новая диаграмма данные по умолчанию?**
+**Содержит ли вновь созданная диаграмма данные по умолчанию?**
 
-Да. По умолчанию [ShapeCollection::addChart](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/addchart/) создаёт образцовые наборы, категории и значения. Вы можете изменить эти ячейки или очистить как наборы, так и коллекции категорий перед добавлением полностью пользовательского набора данных. Существует перегрузка, позволяющая создать диаграмму без данных по умолчанию.
+Да. По умолчанию [ShapeCollection::addChart](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addChart) создаёт примерные серии, категории и значения. Вы можете изменить эти ячейки или очистить коллекции серий и категорий перед добавлением полностью кастомного набора данных. Существует перегрузка, позволяющая создать диаграмму без данных по умолчанию.
 
 **Как объекты диаграммы связаны с ячейками рабочей книги?**
 
-Имена наборов, метки категорий и значения точек данных ссылаются на ячейки в [ChartDataWorkbook](https://reference.aspose.com/slides/php-java/aspose.slides/chartdataworkbook/). Изменение связанной ячейки обновляет соответствующий элемент диаграммы. При построении пользовательских данных сохраняйте выравнивание строк категорий и строк значений наборов, чтобы каждая точка отображалась под нужной категорией.
+Имена серий, метки категорий и значения точек данных ссылаются на ячейки в [ChartDataWorkbook](https://reference.aspose.com/slides/php-java/aspose.slides/chartdataworkbook/). Изменение ссылки ячейки обновляет соответствующий элемент диаграммы. При построении пользовательских данных держите строки категорий и строки значений серий согласованными, чтобы каждая точка отображалась под ожидаемой категорией.
 
-**Как очистить одну точку, а не весь набор?**
+**Как очистить одну точку, а не всю серию?**
 
-Установите соответствующую ячейку со значением в `null`, чтобы оставить позицию категории точки пустой. Используйте [ChartDataPointCollection::clear](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/clear/) только тогда, когда хотите удалить все точки из набора, так как этот метод удаляет каждый пункт коллекции.
+Установите соответствующую ячейку значения в `null`, чтобы сохранить позицию категории точки как пустой. Используйте [ChartDataPointCollection::clear](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/#clear) только тогда, когда хотите удалить все точки из серии, так как этот метод удаляет каждую точку коллекции.
 
 **Как отображаются пустые точки?**
 
-Результат зависит от типа диаграммы и значения, установленного через [Chart::setDisplayBlanksAs](https://reference.aspose.com/slides/php-java/aspose.slides/chart/setdisplayblanksas/). Поддерживаемые диаграммы могут показывать пустоты как разрывы, как нулевые значения или соединяя соседние точки. Выберите настройку, соответствующую смыслу отсутствующих данных в вашей презентации. См. [Control the Display of Empty Cells](#control-the-display-of-empty-cells) для полного примера и визуального сравнения.
+Результат зависит от типа диаграммы и значения, заданного через [Chart::setDisplayBlanksAs](https://reference.aspose.com/slides/php-java/aspose.slides/chart/#setDisplayBlanksAs). Поддерживаемые диаграммы могут отображать пустоты как промежутки, как нулевые значения или соединяя соседние точки. Выберите настройку, соответствующую смыслу отсутствующих данных в вашей презентации. См. раздел [Control the Display of Empty Cells](#control-the-display-of-empty-cells) для полного примера и визуального сравнения.
 
 **Как форматируются отрицательные значения?**
 
-Для поддерживаемых баровых, столбцовых и пузырьковых наборов вызовите [ChartSeries::setInvertIfNegative](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/setinvertifnegative/) и задайте цвет, возвращаемый [ChartSeries::getInvertedSolidFillColor](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/getinvertedsolidfillcolor/). Поведение для отдельной точки можно переопределить с помощью [ChartDataPoint::setInvertIfNegative](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/setinvertifnegative/). Эти методы влияют только на форматирование, а не на сохранённые числовые значения.
+Для поддерживаемых столбчатых, колонных и пузырьковых серий вызовите [ChartSeries::setInvertIfNegative](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#setInvertIfNegative) и задайте цвет, возвращаемый [ChartSeries::getInvertedSolidFillColor](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getInvertedSolidFillColor). Вы можете переопределить поведение для отдельной точки с помощью [ChartDataPoint::setInvertIfNegative](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/#setInvertIfNegative). Эти методы влияют на форматирование, а не на сохранённые числовые значения.
 
-**Какой формат имеет приоритет, когда и набор, и точка отформатированы?**
+**Какой формат выигрывает, когда и серия, и точка отформатированы?**
 
-Явное форматирование точки имеет приоритет для этой точки. Другие точки продолжают использовать явный формат набора или, если он не определён, автоматический стиль и тему диаграммы. Групповые настройки, такие как перекрытие и ширина промежутка, управляют расположением и не переопределяют форматирование точек.
+Явное форматирование точки имеет приоритет для этой точки. Другие точки продолжают использовать явное форматирование серии или, если формат серии не задан, автоматический стиль и тему диаграммы. Настройки группы, такие как перекрытие и ширина промежутка, управляют расположением и не переопределяют форматирование точек.
 
-**Есть ли ограничение на количество наборов в диаграмме?**
+**Есть ли ограничение на количество серий в диаграмме?**
 
-Aspose.Slides не вводит отдельного фиксированного лимита количества наборов. На практике ограничения задают размер файла презентации, доступная память, время рендеринга и читаемость диаграммы.
+Aspose.Slides не вводит отдельного фиксированного лимита количества серий. На практике ограничения файла презентации, доступная память, время рендеринга и читаемость диаграммы определяют практический предел.
 
-**Что изменить, когда столбцы слишком близко или слишком далеко друг от друга?**
+**Что менять, если столбцы слишком близко или слишком далеко друг от друга?**
 
-Вызовите [ChartSeriesGroup::setGapWidth](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/setgapwidth/) для соответствующей родительской группы наборов. Увеличьте значение, чтобы расширить пространство между кластерами, или уменьшите, чтобы собрать их ближе.
+Вызовите [ChartSeriesGroup::setGapWidth](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/#setGapWidth) у соответствующей родительской группы серий. Увеличьте значение, чтобы расширить промежуток между кластерами, или уменьшите, чтобы собрать кластеры ближе.

@@ -5,45 +5,45 @@ type: docs
 url: /nl/python-java/chart-series/
 keywords:
 - grafiekreeks
-- reeksoverlap
-- reeskleur
+- reeks overlap
+- reeks kleur
 - reeksnaam
 - datapunt
 - werkboekcel
-- reeksafstand
+- reeks tussenruimte
 - negatieve waarde
 - PowerPoint
 - presentatie
 - Python
 - Java
 - Aspose.Slides
-description: "Leer hoe u grafiekreeksen, datapunten, werkboekcellen, opmaak, overlap, gatbreedte en negatieve waarden in presentaties kunt beheren met Aspose.Slides voor Python via Java."
+description: "Leer hoe u grafiekreeksen, datapunten, werkboekcellen, opmaak, overlap, tussenafstand en negatieve waarden in presentaties kunt beheren met Aspose.Slides voor Python via Java."
 ---
 ## **Overzicht**
 
-Een grafiek kan zijn geplotte waarden opslaan in werkboekcellen of rechtstreeks als numerieke literalwaarden. Een [ChartSeries](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/) representeert één set gerelateerde waarden, en elk [ChartDataPoint](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/) representeert een punt in die reeks. [ChartCategory](https://reference.aspose.com/slides/python-java/aspose.slides/chartcategory/) objecten leveren de labels of groepeerwaarden die door de series worden gedeeld. In diagrammen die met standaardgegevens zijn aangemaakt, gebruiken seriesnamen, categorieën en puntwaarden [ChartDataCell](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatacell/) objecten uit het diagramwerkboek.
+Een diagram kan zijn geplotte waarden opslaan in werkboekcellen of direct als numerieke lettertekens. Een [ChartSeries](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/) vertegenwoordigt een set verwante waarden, en elk [ChartDataPoint](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/) vertegenwoordigt een punt in die reeks. [ChartCategory](https://reference.aspose.com/slides/python-java/aspose.slides/chartcategory/) objecten leveren de labels of groeperingswaarden die door de reeksen worden gedeeld. In diagrammen die met standaardgegevens zijn gemaakt, gebruiken reeksenamen, categorieën en puntwaarden [ChartDataCell](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatacell/) objecten uit het diagram‑werkboek.
 
-Voor een typische categoriegrafiek gebruikt het standaardwerkboek rij 0 voor serienamen, kolom 0 voor categorienamen, en de overige cellen voor serieswaarden. Werkblad‑, rij‑ en kolom‑indexen die worden doorgegeven aan [ChartDataWorkbook.getCell](https://reference.aspose.com/slides/python-java/aspose.slides/chartdataworkbook/#getCell) zijn nul‑gebaseerd. Deze indeling is handig wanneer je een diagram maakt met standaardgegevens, maar ga er niet van uit dat elk bestaand diagram dit gebruikt. Voor een geladen presentatie, inspecteer de cellen waarnaar de series, categorieën en datapoints verwijzen voordat je werkboekwaarden wijzigt.
+Voor een typisch categorie‑diagram gebruikt het standaardwerkboek rij 0 voor reeksnamen, kolom 0 voor categorienamen en de overige cellen voor reekswerte. Werkblad‑, rij‑ en kolomindexen die aan [ChartDataWorkbook.getCell](https://reference.aspose.com/slides/python-java/aspose.slides/chartdataworkbook/#getCell) worden doorgegeven, zijn nul‑gebaseerd. Deze indeling is handig wanneer u een diagram met standaardgegevens maakt, maar ga er niet vanuit dat elk bestaand diagram dit gebruikt. Voor een geladen presentatie inspecteert u de cellen waarnaar de reeksen, categorieën en datapunten verwijzen voordat u werkboekwaarden wijzigt.
 
 Diagraminstellingen hebben drie verschillende scopes:
 
-- Instellingen op seriesniveau, zoals [ChartSeries.getFormat](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getFormat), bieden de standaardweergave voor alle punten in één serie.
-- Instellingen voor datapunt, zoals [ChartDataPoint.getFormat](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getFormat), overschrijven de serie‑weergave voor één punt.
-- Groepsinstellingen gelden voor compatibele series die tot dezelfde [ChartSeriesGroup](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriesgroup/) behoren. Toegang tot de groep verkrijg je via [ChartSeries.getParentSeriesGroup](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getParentSeriesGroup) wanneer je opties wilt instellen zoals overlap of gatbreedte.
+- Instellingen op reeksniveau, zoals [ChartSeries.getFormat](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getFormat), bieden het standaard uiterlijk voor alle punten in één reeks.
+- Instellingen per datumpunt, zoals [ChartDataPoint.getFormat](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getFormat), overschrijven het reekseffect voor één punt.
+- Groepsinstellingen zijn van toepassing op compatibele reeksen die tot dezelfde [ChartSeriesGroup](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriesgroup/) behoren. Benader de groep via [ChartSeries.getParentSeriesGroup](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getParentSeriesGroup) wanneer u opties wilt instellen zoals overlap of breedte van de tussenruimte.
 
-Wanneer er geen expliciete punt‑ of series‑vulling is ingesteld, bepalen de diagramstijl en het thema de automatische weergave. Wanneer zowel series‑ als puntopmaak aanwezig zijn, heeft de puntopmaak voor dat punt voorrang.
+Wanneer geen expliciete vulling voor punt of reeks is ingesteld, bepalen de diagramstijl en het thema het automatische uiterlijk. Wanneer zowel reeksen‑ als punt‑opmaak aanwezig zijn, heeft de punt‑opmaak voorrang voor dat punt.
 
 ![chart-series-powerpoint](chart-series-powerpoint.png)
 
-Voor een gegroepeerd cilindergrafiek, zie hoe [changing the 3D series type or bar shape](/slides/nl/python-java/3d-chart/#change-the-3d-series-type-and-bar-shape) de eerste serie beïnvloedt.
+Voor een gegroepeerd cilinderdia­gram, zie hoe [het wijzigen van het 3D‑reeks‑type of de staafvorm](/slides/nl/python-java/3d-chart/#change-the-3d-series-type-and-bar-shape) de eerste reeks beïnvloedt.
 
-## **Stel serieswaarden in met numerieke literalwaarden**
+## **Reekswerte instellen met numerieke lettertekens**
 
-Gebruik numerieke literalwaarden wanneer serieswaarden afkomstig zijn van toepassingsdata of berekeningen en geen verwijzingen naar werkbladcellen nodig hebben. Roep [setDataSourceTypeForValues](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForValues) aan met [DataSourceType.DoubleLiterals](https://reference.aspose.com/slides/python-java/aspose.slides/datasourcetype/#DoubleLiterals) voordat je het [getValue](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getValue)‑resultaat van elk punt toewijst via [setAsLiteralDouble](https://reference.aspose.com/slides/python-java/aspose.slides/doublechartvalue/#setAsLiteralDouble).
+Gebruik numerieke lettertekens wanneer reekswerte afkomstig zijn van applicatiegegevens of berekeningen en geen verwijzingen naar werkbladcellen nodig hebben. Roep [setDataSourceTypeForValues](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForValues) aan met [DataSourceType.DoubleLiterals](https://reference.aspose.com/slides/python-java/aspose.slides/datasourcetype/#DoubleLiterals) voordat u het resultaat van elk punt‑[getValue](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getValue) toewijst via [setAsLiteralDouble](https://reference.aspose.com/slides/python-java/aspose.slides/doublechartvalue/#setAsLiteralDouble).
 
-De collectiesetting regelt het brontype van alle puntwaarden in die serie. Elke puntwaarde‑[getDataSourceType](https://reference.aspose.com/slides/python-java/aspose.slides/basechartvalue/#getDataSourceType)‑methode geeft het geselecteerde type weer; wijzig het via de collectiesetting. Met `Worksheet` gebruik je [getAsCell](https://reference.aspose.com/slides/python-java/aspose.slides/doublechartvalue/#getAsCell) om de gerefereerde cel te benaderen. Met `DoubleLiterals` gebruik je [getAsLiteralDouble](https://reference.aspose.com/slides/python-java/aspose.slides/doublechartvalue/#getAsLiteralDouble) of `setAsLiteralDouble` om het getal direct te lezen of te schrijven.
+De collectie‑instelling bepaalt het brontype van alle puntwaarden in die reeks. De [getDataSourceType](https://reference.aspose.com/slides/python-java/aspose.slides/basechartvalue/#getDataSourceType)‑methode van elke puntwaarde rapporteert het geselecteerde type; wijzig dit via de collectie‑instelling. Met `Worksheet` gebruikt u [getAsCell](https://reference.aspose.com/slides/python-java/aspose.slides/doublechartvalue/#getAsCell) om de betreffende cel te benaderen. Met `DoubleLiterals` gebruikt u [getAsLiteralDouble](https://reference.aspose.com/slides/python-java/aspose.slides/doublechartvalue/#getAsLiteralDouble) of `setAsLiteralDouble` om het getal direct te lezen of te schrijven.
 
-Het volgende voorbeeld maakt een kolomgrafiek met standaardseries en -categorieën, en kent vervolgens berekende waarden van 10, 20, enzovoort toe aan de bestaande punten van de eerste serie. Het slaat de presentatie op, opent deze opnieuw en drukt de opgeslagen waarden af.
+Het volgende voorbeeld maakt een kolomdiagram met standaardreeksen en -categorieën, en kent vervolgens berekende waarden 10, 20, enzovoort toe aan de bestaande punten van de eerste reeks. Het slaat de presentatie op, opent deze opnieuw en drukt de opgeslagen waarden af.
 
 ```python
 import jpype
@@ -80,15 +80,15 @@ finally:
     reopened_presentation.dispose()
 ```
 
-Het brontype van de puntwaarde staat los van [ChartData.getDataSourceType](https://reference.aspose.com/slides/python-java/aspose.slides/chartdata/#getDataSourceType), dat de interne of externe werkboekconfiguratie van het diagram identificeert. Het gebruik van numerieke literalwaarden verwijdert op zichzelf niet het ingesloten werkboek. In dit voorbeeld blijft het werkboek beschikbaar voor categorielabels, serienamen en de andere series. Zie [Diagram werkboek](/slides/nl/python-java/chart-workbook/) voor werkboekbeheer.
+Het brontype van de puntwaarde staat los van [ChartData.getDataSourceType](https://reference.aspose.com/slides/python-java/aspose.slides/chartdata/#getDataSourceType), dat de interne of externe werkboekconfiguratie van het diagram identificeert. Het gebruik van numerieke lettertekens verwijdert niet automatisch het geïntegreerde werkboek. In dit voorbeeld blijft het werkboek beschikbaar voor categorielabels, reeksnamen en de overige reeksen. Zie [Chart Workbook](/slides/nl/python-java/chart-workbook/) voor werkboekbeheer.
 
-Voor spreidings‑ en bubbelgrafieken gebruik je [setDataSourceTypeForXValues](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForXValues) en [setDataSourceTypeForYValues](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForYValues) om de bronnen te kiezen voor [getXValue](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getXValue) en [getYValue](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getYValue). Bubbelgrafieken gebruiken ook [setDataSourceTypeForBubbleSizes](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForBubbleSizes) voor [getBubbleSize](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getBubbleSize). Stel elke toepasselijke bron in op `DoubleLiterals` voordat je nummers toewijst via de `setAsLiteralDouble`‑methode van die waarde.
+Voor spreidings‑ en bubbel‑diagrammen gebruikt u [setDataSourceTypeForXValues](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForXValues) en [setDataSourceTypeForYValues](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForYValues) om de bronnen voor [getXValue](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getXValue) en [getYValue](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getYValue) te kiezen. Bubbel‑diagrammen gebruiken ook [setDataSourceTypeForBubbleSizes](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForBubbleSizes) voor [getBubbleSize](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getBubbleSize). Stel elke toepasselijke bron in op `DoubleLiterals` voordat u nummers toewijst via de `setAsLiteralDouble`‑methode van die waarde.
 
-## **Stel de overlap van de serie in**
+## **Overlap van reeksen instellen**
 
-[ChartSeries.getOverlap](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getOverlap) geeft weer hoeveel balken of kolommen overlappen in een 2D‑grafiek, van -100 tot 100 procent. Het is een alleen‑lezen projectie van de instelling op de bovenliggende seriesgroep. Gebruik [ChartSeriesGroup.setOverlap](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriesgroup/#setOverlap) om elke compatibele serie in die groep bij te werken. Deze optie is van toepassing op diagramtypen die gegroepeerde balken of kolommen weergeven; het beïnvloedt geen niet‑gerelateerde seriesgroepen in een combinatie‑grafiek.
+[ChartSeries.getOverlap](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getOverlap) rapporteert hoeveel staven of kolommen overlappen in een 2D‑diagram, van -100 tot 100 percent. Het is een alleen‑lezen projectie van de instelling op de bovenliggende reeksgroep. Gebruik [ChartSeriesGroup.setOverlap](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriesgroup/#setOverlap) om elke compatibele reeks in die groep bij te werken. Deze optie is van toepassing op diagramtypen die gegroepeerde staven of kolommen weergeven; hij heeft geen invloed op niet‑gerelateerde reeksgroepen in een combinatie‑diagram.
 
-Het volgende voorbeeld stelt de overlap in voor de groep die de eerste serie bevat:
+Het volgende voorbeeld stelt de overlap in voor de groep die de eerste reeks bevat:
 
 ```python
 import jpype
@@ -107,7 +107,7 @@ presentation = Presentation()
 try:
     slide = presentation.getSlides().get_Item(first_slide_index)
 
-    # Het nieuwe diagram bevat voorbeeldseries, categorieën en waarden.
+    # Het nieuwe diagram bevat voorbeeldreeksen, categorieën en waarden.
     chart = slide.getShapes().addChart(ChartType.ClusteredColumn, 20, 20, 500, 200)
 
     series = chart.getChartData().getSeries().get_Item(first_series_index)
@@ -118,15 +118,15 @@ finally:
     presentation.dispose()
 ```
 
-Het resultaat:
+Resultaat:
 
-![De serie-overlap](series_overlap.png)
+![The series overlap](series_overlap.png)
 
-## **Wijzig de vulkleur van de serie**
+## **Vulkleur van de reeks wijzigen**
 
-Gebruik [ChartSeries.getFormat](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getFormat) om de standaardvulling voor een hele serie in te stellen. Als een punt al een expliciete vulling heeft, overschrijft de [ChartDataPoint.getFormat](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getFormat)‑instelling de serie‑vulling voor dat punt.
+Gebruik [ChartSeries.getFormat](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getFormat) om de standaardvulling voor een hele reeks in te stellen. Als een punt al een expliciete vulling heeft, overschrijft de [ChartDataPoint.getFormat](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getFormat) instelling de reeksvulling voor dat punt.
 
-Het volgende voorbeeld past een effen blauwe vulling toe op de eerste serie:
+Het volgende voorbeeld past een egale blauwe vulling toe op de eerste reeks:
 
 ```python
 import jpype
@@ -157,13 +157,13 @@ finally:
     presentation.dispose()
 ```
 
-Het resultaat:
+Resultaat:
 
-![De kleur van de serie](series_color.png)
+![The color of the series](series_color.png)
 
-## **Wijzig de serienaam**
+## **Naam van de reeks wijzigen**
 
-Een serienaam wordt opgeslagen in het diagram‑datwerkboek en wordt normaal weergegeven in de legende. In het standaardwerkboek dat wordt aangemaakt voor een gegroepeerde kolomgrafiek, bevindt cel B1 zich op rij 0, kolom 1 en bevat de naam van de eerste serie. De benoemde variabelen in het volgende voorbeeld maken die structuur expliciet:
+Een reekstenaam wordt opgeslagen in het diagram‑data‑werkboek en normaal gesproken weergegeven in de legenda. In het standaardwerkboek dat wordt aangemaakt voor een gegroepeerd kolomdiagram, staat cel B1 op rij 0, kolom 1 en bevat de naam van de eerste reeks. De benoemde variabelen in het volgende voorbeeld maken die structuur expliciet:
 
 ```python
 import jpype
@@ -194,7 +194,7 @@ finally:
     presentation.dispose()
 ```
 
-Je kunt ook de cel bijwerken die al wordt verwezen door [ChartSeries.getName](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getName). Deze aanpak voorkomt dat je een specifieke rij en kolom in een bestaand diagram aanneemt:
+U kunt ook de cel bijwerken die al door [ChartSeries.getName](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getName) wordt gerefereerd. Deze aanpak voorkomt veronderstellingen over een specifieke rij en kolom in een bestaand diagram:
 
 ```python
 import jpype
@@ -224,17 +224,17 @@ finally:
     presentation.dispose()
 ```
 
-Het resultaat:
+Resultaat:
 
-![De serienaam](series_name.png)
+![The series name](series_name.png)
 
-### **Maak een serie met een naam uit meerdere cellen**
+### **Een reeks met een naam uit meerdere cellen maken**
 
-Een samengestelde serienaam is handig wanneer een productnaam en een rapportageperiode in aparte werkboekcellen zijn opgeslagen. Bijvoorbeeld, je kunt `Product A` in B1 en `2026` in C1 combineren tot één serienaam, terwijl beide delen aan hun broncellen gekoppeld blijven.
+Een samengestelde reekstenaam is handig wanneer een productnaam en een rapportageperiode in afzonderlijke werkboekcellen zijn opgeslagen. Bijvoorbeeld, u kunt `Product A` in B1 en `2026` in C1 combineren tot één reekstenaam, terwijl beide delen gekoppeld blijven aan hun broncellen.
 
-Gebruik [ChartDataWorkbook.getCellCollection](https://reference.aspose.com/slides/python-java/aspose.slides/chartdataworkbook/#getCellCollection) om het naambereik op te halen, en geef die collectie door aan [ChartSeriesCollection.add](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriescollection/#add). Het argument `skipHiddenCells` bepaalt of verborgen cellen worden meegenomen: `True` sluit ze uit, terwijl `False` ze opneemt. In dit voorbeeld wordt `False` gebruikt om elke cel in het naambereik op te nemen.
+Gebruik [ChartDataWorkbook.getCellCollection](https://reference.aspose.com/slides/python-java/aspose.slides/chartdataworkbook/#getCellCollection) om het naam‑bereik op te halen, en geef die collectie vervolgens door aan [ChartSeriesCollection.add](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriescollection/#add). Het argument `skipHiddenCells` bepaalt of verborgen cellen worden opgenomen: `True` sluit ze uit, `False` neemt ze op. In dit voorbeeld gebruiken we `False` om elke cel in het naam‑bereik mee te nemen.
 
-Het volgende voorbeeld maakt een presentatie met één serie en twee datapoints. Cellen B1:C1 leveren alleen de serienaam; A2:A3 leveren de categorielabels, en B2:B3 leveren de numerieke waarden.
+Het volgende voorbeeld maakt een presentatie met één reeks en twee datapunten. Cellen B1:C1 leveren alleen de reekstenaam; A2:A3 leveren de categorielabels, en B2:B3 leveren de numerieke waarden.
 
 ```python
 import jpype
@@ -258,13 +258,13 @@ try:
     workbook = chart.getChartData().getChartDataWorkbook()
     workbook.clear(0)
 
-    # Deze twee cellen leveren de serienaam.
+    # Deze twee cellen leveren de naam van de reeks.
     workbook.getCell(0, 0, 1, "Product A")
     workbook.getCell(0, 0, 2, "2026")
     name_cells = workbook.getCellCollection("Sheet1!$B$1:$C$1", False)
     series = chart.getChartData().getSeries().add(name_cells, ChartType.ClusteredColumn)
 
-    # Aparte cellen leveren de categorieën en numerieke datapunten.
+    # Afzonderlijke cellen leveren de categorieën en numerieke datapunten.
     north_category = workbook.getCell(0, 1, 0, "North")
     south_category = workbook.getCell(0, 2, 0, "South")
     chart.getChartData().getCategories().add(north_category)
@@ -279,15 +279,52 @@ finally:
     presentation.dispose()
 ```
 
-De resulterende serienaam is `Product A 2026`, met een spatie tussen de twee celwaarden. De legende toont dit als één item voor beide kolommen. De afbeelding hieronder illustreert het resultaat:
+De resulterende reekstenaam is `Product A 2026`, met een spatie tussen de twee celwaarden. De legenda toont dit als één item voor beide kolommen. De afbeelding hieronder illustreert het resultaat:
 
-![Kolomgrafiek met Noord- en Zuid-waarden en de samengestelde serienaam Product A 2026 in de legende](composite_series_name.png)
+![Column chart with North and South values and the composite series name Product A 2026 in the legend](composite_series_name.png)
 
-## **Haal de automatische vulkleur van de serie op**
+### **Broncellen van reeksnamen ophalen**
 
-[ChartSeries.getAutomaticSeriesColor](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getAutomaticSeriesColor) retourneert de kleur die wordt berekend op basis van de serie‑index en de diagramstijl. Dit is de kleur die wordt gebruikt wanneer de serie‑vulling niet expliciet is gedefinieerd. Het aanroepen van de methode leest de berekende kleur; het wijst geen nieuwe vulling toe.
+Om te achterhalen waar een reekstenaam vandaan komt, leest u [ChartSeries.getName](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getName) en controleert u de [getDataSourceType](https://reference.aspose.com/slides/python-java/aspose.slides/basechartvalue/#getDataSourceType). Voor `Worksheet` geeft [getCellsAddressInWorkbook](https://reference.aspose.com/slides/python-java/aspose.slides/stringchartvalue/#getCellsAddressInWorkbook) het adres van de cellen die de naam leveren. Dit adres sluit de numerieke waarden van de reeks uit en vertegenwoordigt niet het volledige gegevensbereik van het diagram.
 
-Het volgende voorbeeld drukt de automatische kleur van elke standaardserie af:
+Voor andere bron‑types retourneert de methode een lege tekenreeks. Een reeks kan nog steeds een naam hebben, bijvoorbeeld een string‑letterteken, zelfs wanneer er geen werkblad‑adres beschikbaar is.
+
+Het volgende voorbeeld gaat ervan uit dat de eerste vorm op de eerste dia van `sample.pptx` een diagram is. Sommige reeksnamen komen uit werkbladcellen, en één is een string‑letterteken. Het voorbeeld drukt elke naam, het bron‑type en het werkbladadres (indien beschikbaar) af.
+
+```python
+import jpype
+import asposeslides
+
+if not jpype.isJVMStarted():
+    jpype.startJVM()
+
+from asposeslides.api import Chart, DataSourceType, Presentation
+
+presentation = Presentation("sample.pptx")
+try:
+    chart = presentation.getSlides().get_Item(0).getShapes().get_Item(0)
+
+    if isinstance(chart, Chart):
+        for series in chart.getChartData().getSeries():
+            name = series.getName()
+            address = name.getCellsAddressInWorkbook()
+            source_type = name.getDataSourceType()
+            source = "Worksheet" if source_type == DataSourceType.Worksheet else "StringLiterals"
+
+            print(f"Series name: {name}")
+            print(f"Data source: {source}")
+            print(f"Worksheet address: {address}" if address else "No worksheet address is available for this source type.")
+    else:
+        print("The first shape is not a chart.")
+finally:
+    presentation.dispose()
+```
+
+## **Automatische vulkleur van de reeks ophalen**
+
+[ChartSeries.getAutomaticSeriesColor](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getAutomaticSeriesColor) retourneert de kleur die wordt berekend op basis van de reeksenindex en de diagramstijl. Dit is de kleur die wordt gebruikt wanneer de reeksvulling niet expliciet is gedefinieerd. Het aanroepen van de methode leest de berekende kleur; hij wijzigt geen vulling.
+
+Het volgende voorbeeld drukt de automatische kleur van elke standaardreeks af:
 
 ```python
 import jpype
@@ -315,7 +352,7 @@ finally:
     presentation.dispose()
 ```
 
-Voorbeeldoutput voor de standaarddiagramstijl:
+Voorbeeldoutput voor de standaard diagramstijl:
 
 ```text
 Series 0: java.awt.Color[r=79,g=129,b=189]
@@ -325,11 +362,11 @@ Series 2: java.awt.Color[r=155,g=187,b=89]
 
 De exacte kleuren hangen af van de diagramstijl en het thema.
 
-## **Stel de omgekeerde vulkleur in voor een diagramserie**
+## **Omgekeerde vullingkleur voor een reeksen‑diagram instellen**
 
-Voor staaf‑, kolom‑ en bubbel‑series kan [ChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#setInvertIfNegative) negatieve waarden met een andere vulling weergeven. Stel de reguliere serie‑vulling in op effen, schakel inversie in, en wijs de kleur voor negatieve waarden toe via [ChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getInvertedSolidFillColor). Negatieve getallen blijven ongewijzigd in het werkboek; alleen hun weergavekleur verandert.
+Voor staven, kolommen en bubbels kan [ChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#setInvertIfNegative) negatieve waarden met een andere vulling weergeven. Stel de reguliere reeksvulling in op een egale kleur, schakel inversie in, en wijs de negatieve‑waarde‑kleur toe via [ChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getInvertedSolidFillColor). Negatieve getallen blijven ongewijzigd in het werkboek; alleen hun weergavekleur verandert.
 
-Het volgende voorbeeld vervangt de standaard diagramdata door één serie. Werkblad‑rij 0 bevat de serienaam, kolom 0 bevat categorienamen en kolom 1 bevat de waarden:
+Het volgende voorbeeld vervangt de standaard diagramgegevens door één reeks. Werkbladrij 0 bevat de reekstenaam, kolom 0 bevat categorienamen, en kolom 1 bevat de waarden:
 
 ```python
 import jpype
@@ -389,11 +426,11 @@ finally:
     presentation.dispose()
 ```
 
-Het resultaat:
+Resultaat:
 
-![De omgekeerde effen vulkleur](inverted_solid_fill_color.png)
+![The inverted solid fill color](inverted_solid_fill_color.png)
 
-Je kunt inversie voor één punt inschakelen via [ChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#setInvertIfNegative). In het volgende voorbeeld is inversie uitgeschakeld voor de serie en alleen ingeschakeld voor het geselecteerde punt. Het punt krijgt ook een negatieve waarde zodat het effect zichtbaar is:
+U kunt inversie voor één punt activeren via [ChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#setInvertIfNegative). In het volgende voorbeeld is inversie uitgeschakeld voor de reeks en alleen ingeschakeld voor het geselecteerde punt. Het punt krijgt tevens een negatieve waarde zodat het effect zichtbaar is:
 
 ```python
 import jpype
@@ -433,11 +470,11 @@ finally:
     presentation.dispose()
 ```
 
-## **Wis een specifieke datapuntwaarde**
+## **Specifieke datumpuntwaarde wissen**
 
-Om één punt leeg te maken zonder de andere punten te verwijderen, stel je de onderliggende werkboekcel in op `None`. Voor een kolomgrafiek is de geplotte waarde beschikbaar via [ChartDataPoint.getValue](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getValue). Het datapunt blijft op dezelfde categoriepstatie, maar het diagram behandelt de waarde als leeg volgens de instellingen voor lege waarden van het diagram.
+Om één punt leeg te maken zonder de andere punten te verwijderen, stelt u de onderliggende werkboekcel in op `None`. Voor een kolomdiagram is de geplotte waarde beschikbaar via [ChartDataPoint.getValue](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getValue). Het datumpunt blijft op dezelfde categoripositie, maar het diagram behandelt de waarde als leeg volgens de instellingen voor lege waarden.
 
-Het volgende voorbeeld wist alleen het tweede punt in de eerste serie:
+Het volgende voorbeeld wis alleen het tweede punt in de eerste reeks:
 
 ```python
 import jpype
@@ -467,17 +504,17 @@ finally:
     presentation.dispose()
 ```
 
-Spreidingsgrafieken gebruiken afzonderlijke X‑ en Y‑cellen, en bubbelgrafieken gebruiken ook een grootte‑cel. Wis alleen de cel die de waarde vertegenwoordigt die je wilt verwijderen. Roep [ChartDataPointCollection.clear](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapointcollection/#clear) niet aan wanneer je de andere punten wilt behouden, omdat die methode elk datapunt uit de collectie verwijdert.
+Spreidings‑diagrammen gebruiken afzonderlijke X‑ en Y‑cellen, en bubbel‑diagrammen gebruiken bovendien een grootte‑cel. Wis alleen de cel die de waarde vertegenwoordigt die u wilt verwijderen. Roep niet [ChartDataPointCollection.clear](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapointcollection/#clear) aan wanneer u de andere punten wilt behouden, want die methode verwijdert elk datumpunt uit de collectie.
 
-## **Beheer de weergave van lege cellen**
+## **Weergave van lege cellen beheersen**
 
-Verborgen cellen die waarden bevatten vormen een apart geval ten opzichte van lege cellen. Zie [Gegevens opnemen vanuit verborgen rijen en kolommen](/slides/nl/python-java/chart-workbook/#include-data-from-hidden-rows-and-columns) om gegevens van verborgen werkbladrijen en -kolommen op te nemen of uit te sluiten.
+Verborgen cellen die waarden bevatten vormen een afzonderlijk geval van lege cellen. Zie [Data opnemen uit verborgen rijen en kolommen](/slides/nl/python-java/chart-workbook/#include-data-from-hidden-rows-and-columns) om verborgen werkbladrijen en -kolommen al dan niet mee te nemen.
 
-Een lege werkboekcel staat voor ontbrekende gegevens; een cel die `0` bevat staat voor een bekende numerieke waarde. Roep [ChartDataCell.setValue](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatacell/#setValue) aan met `None` om een cel leeg te maken. Een numerieke nul blijft een nul, ongeacht de instelling voor lege cellen.
+Een lege werkboekcel vertegenwoordigt ontbrekende gegevens; een cel met `0` vertegenwoordigt een bekende numerieke waarde. Roep [ChartDataCell.setValue](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatacell/#setValue) aan met `None` om een cel leeg te maken. Een numerieke nul blijft een nul, ongeacht de instelling voor lege cellen.
 
-Gebruik [Chart.setDisplayBlanksAs](https://reference.aspose.com/slides/python-java/aspose.slides/chart/#setDisplayBlanksAs) om te kiezen hoe het diagram lege cellen weergeeft. Deze instelling geldt voor het gehele diagram. Het wijzigt hoe lege ruimtes worden geplot, zonder de lege werkboekcel te vullen met nul of een geïnterpoleerde waarde.
+Gebruik [Chart.setDisplayBlanksAs](https://reference.aspose.com/slides/python-java/aspose.slides/chart/#setDisplayBlanksAs) om te kiezen hoe het diagram lege cellen weergeeft. Deze instelling geldt voor het gehele diagram. Ze wijzigt de weergave van leegtes zonder de lege werkboekcel te vullen met nul of een geïnterpoleerde waarde.
 
-Het volgende zelfstandige voorbeeld maakt een lijngrafiek met één serie, wist de waarde voor Dag 3, en slaat hetzelfde diagram op in elke modus. Er is geen invoerbestand nodig. De [ChartDataWorkbook](https://reference.aspose.com/slides/python-java/aspose.slides/chartdataworkbook/) gebruikt werkblad 0, kolom 0 voor categorielabels en kolom 1 voor waarden; rij 0 bevat de serienaam. De uiteindelijke data is `10, 20, leeg, 30, 40`.
+Het volgende zelfstandige voorbeeld maakt een lijndiagram met één reeks, wist de waarde voor Dag 3, en slaat hetzelfde diagram op met elke modus. Er is geen invoerbestand vereist. De [ChartDataWorkbook](https://reference.aspose.com/slides/python-java/aspose.slides/chartdataworkbook/) gebruikt werkblad 0, kolom 0 voor categorielabels en kolom 1 voor waarden; rij 0 bevat de reekstenaam. De uiteindelijke gegevens zijn `10, 20, leeg, 30, 40`.
 
 ```python
 import jpage
@@ -509,7 +546,7 @@ try:
         value_cell = workbook.getCell(0, i + 1, 1, jpype.JInt(value))
         series.getDataPoints().addDataPointForLineSeries(value_cell)
 
-    # Laat dag 3 echt leeg, terwijl de categorie en het datapunt behouden blijven.
+    # Laat Dag 3 echt leeg, terwijl u de categorie en het datumpunt behoudt.
     workbook.getCell(0, 3, 1).setValue(None)
 
     modes = [DisplayBlanksAsType.Gap, DisplayBlanksAsType.Zero, DisplayBlanksAsType.Span]
@@ -521,19 +558,19 @@ finally:
     presentation.dispose()
 ```
 
-Elk uitvoerbestand slaat de vóór het opslaan toegewezen modus op: `empty_cells_Gap.pptx`, `empty_cells_Zero.pptx` en `empty_cells_Span.pptx`. Om slechts één versie op te slaan, wijs je de gewenste modus toe en sla je de presentatie één keer op in plaats van over de modi te itereren.
+Elk uitvoerbestand slaat de modus op die is ingesteld vóór het opslaan: `empty_cells_Gap.pptx`, `empty_cells_Zero.pptx` en `empty_cells_Span.pptx`. Om slechts één versie op te slaan, stelt u de gewenste modus in en slaat u de presentatie één keer op in plaats van over de modi te itereren.
 
-De vergelijking hieronder toont dezelfde data in alle drie de bestanden. Dag 3 is in elk geval leeg in het werkboek:
+De vergelijking hieronder toont dezelfde gegevens in alle drie de bestanden. Dag 3 is in elk geval leeg in het werkboek:
 
-![Lijngrafieken met identieke data: Gap onderbreekt de lijn op Dag 3, Zero laat de lijn naar nul zakken, en Span verbindt Dag 2 met Dag 4.](display_blanks_as.png)
+![Line charts with identical data: Gap breaks the line at Day 3, Zero drops the line to zero, and Span connects Day 2 to Day 4.](display_blanks_as.png)
 
-Het zichtbare effect hangt af van het diagramtype. Een lijngrafiek maakt alle drie de modi gemakkelijk vergelijkbaar. Staaf‑ en kolomgrafieken hebben geen lijn om over een ontbrekende categorie te verbinden, zodat `Span` niet het hierboven getoonde verbindingssegment kan produceren; een ontbrekende kolom en een kolom met nulhoogte kunnen er ook gelijk uitzien. Evenzo heeft een spreidingsgrafiek met alleen markeringen geen verbindingslijn. Verwacht niet drie verschillende resultaten voor elk diagramtype; controleer de output voor het type dat je gebruikt.
+Het zichtbare effect hangt af van het diagramtype. Een lijndiagram maakt alle drie de modi gemakkelijk vergelijkbaar. Staaf‑ en kolomdiagrammen hebben geen lijn om over een ontbrekende categorie heen te verbinden, dus `Span` kan niet het verbindende segment bovenstaand produceren; een ontbrekende kolom en een kolom met nul hoogte kunnen er ook gelijk uitzien. Evenzo heeft een spreidings‑diagram met alleen markers geen verbindingslijn. Verwacht geen drie verschillende resultaten voor elk diagramtype; controleer de output voor het type dat u gebruikt.
 
-## **Stel de gatbreedte van de serie in**
+## **Breedte van de tussenruimte van de reeks instellen**
 
-Gatbreedte is de ruimte tussen aangrenzende balk‑ of kolomclusters, uitgedrukt als een percentage van de breedte van de balk of kolom. Net als overlap behoort het tot de bovenliggende seriesgroep in plaats van tot één serie. Roep [ChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriesgroup/#setGapWidth) één keer voor de groep aan. Een grotere waarde creëert meer ruimte tussen de clusters; een kleinere waarde maakt ze dichter.
+De breedte van de tussenruimte is de ruimte tussen aangrenzende staaf‑ of kolomclusters, uitgedrukt als een percentage van de staaf‑ of kolombreedte. Net als overlap behoort dit tot de bovenliggende reeksgroep in plaats van tot één reeks. Roep [ChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriesgroup/#setGapWidth) één keer per groep aan. Een hogere waarde creëert meer ruimte tussen clusters; een lagere waarde maakt ze dichter.
 
-Het volgende voorbeeld wijzigt de gatbreedte en slaat alleen de uiteindelijke presentatie op:
+Het volgende voorbeeld wijzigt de breedte van de tussenruimte en slaat alleen de definitieve presentatie op:
 
 ```python
 import jpype
@@ -562,17 +599,17 @@ finally:
     presentation.dispose()
 ```
 
-Het resultaat:
+Resultaat:
 
-![De gatbreedte](gap_width.png)
+![The gap width](gap_width.png)
 
-## **Toon of verberg serielijnen**
+## **Reekslijnen weergeven of verbergen**
 
-Serielijnen verbinden visueel gerelateerde delen van een diagram. Gebruik [ChartSeriesGroup.setSeriesLines](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriesgroup/#setSeriesLines) om ze te tonen of te verbergen in ondersteunde gestapelde staaf‑ en OfPie‑grafieken. In tweedimensionale gestapelde staaf‑ en kolomgrafieken verbinden ze overeenkomstige stapelgrenzen over categorieën. In Pie of Pie‑ en Bar of Pie‑grafieken verbinden ze de hoofdplot met de secundaire plot. Deze instelling is geen algemene connector voor andere diagramtypen.
+Reekslijnen verbinden visueel gerelateerde delen van een diagram. Gebruik [ChartSeriesGroup.setSeriesLines](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriesgroup/#setSeriesLines) om ze in ondersteunde gestapelde staaf‑ en OfPie‑diagrammen weer te geven of te verbergen. In tweedimensionale gestapelde staaf‑ en kolomdiagrammen verbinden ze de overeenkomstige stapelgrenzen over categorieën heen. In Pie of Pie‑ en Bar of Pie‑diagrammen verbinden ze de hoofdplot met de secundaire plot. Deze instelling is geen algemene connector voor andere diagramtypen.
 
-Toegang tot de groep verkrijg je via [ChartSeries.getParentSeriesGroup](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getParentSeriesGroup). De instelling geldt voor elke serie in die groep. [ChartSeries.hasSeriesLines](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#hasSeriesLines) is alleen‑lezen en weerspiegelt de instelling van de bovenliggende groep; roep de setter van de groep aan om deze bij te werken.
+Benader de groep via [ChartSeries.getParentSeriesGroup](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getParentSeriesGroup). De instelling geldt voor elke reeks in die groep. [ChartSeries.hasSeriesLines](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#hasSeriesLines) is alleen‑lezen en geeft de instelling van de bovenliggende groep weer; roep de setter van de groep aan om deze bij te werken.
 
-Het volgende voorbeeld maakt één [PieOfPie](https://reference.aspose.com/slides/python-java/aspose.slides/charttype/#PieOfPie) diagram met standaarddata. Het slaat hetzelfde diagram eerst op met serielijnen ingeschakeld en vervolgens uitgeschakeld, waardoor twee presentaties voor vergelijking ontstaan.
+Het volgende voorbeeld maakt één [PieOfPie](https://reference.aspose.com/slides/python-java/aspose.slides/charttype/#PieOfPie) diagram met standaardgegevens. Het slaat hetzelfde diagram op met reekslijnen ingeschakeld en daarna uitgeschakeld, waardoor twee presentaties voor vergelijking ontstaan.
 
 ```python
 import jpype
@@ -600,51 +637,51 @@ finally:
     presentation.dispose()
 ```
 
-| Serielijnen ingeschakeld | Serielijnen uitgeschakeld |
+| Reekslijnen ingeschakeld | Reekslijnen uitgeschakeld |
 | --- | --- |
-| ![Pie of Pie-diagram met serielijnen ingeschakeld](series_lines_enabled.png) | ![Pie of Pie-diagram met serielijnen uitgeschakeld](series_lines_disabled.png) |
+| ![Pie of Pie chart with series lines enabled](series_lines_enabled.png) | ![Pie of Pie chart with series lines disabled](series_lines_disabled.png) |
 | De twee lijnen verbinden de hoofd‑pie met de secundaire pie. | Beide pies blijven zichtbaar, maar de verbindingslijnen zijn verborgen. |
 
-Serielijnen verschillen van datalabel‑leidingslijnen, die labels met hun datapoints verbinden; rasterlijnen, die intervallen langs de assen markeren; en de lijnen in een lijngrafiek, die gegevenswaarden weergeven. Deze instelling beheert die elementen niet.
+Reekslijnen verschillen van leiderslijnen van gegevenslabels, die labels verbinden met hun datapunten; rasterlijnen, die intervallen langs de diagramassen markeren; en de lijnen in een lijndiagram, die de gegevenswaarden weergeven. Deze instelling beheert die elementen niet.
 
 ## **FAQ**
 
-**Welke diagramtypen ondersteunen dataseries?**
+**Welke diagramtypen ondersteunen reeksen?**
 
-Alle diagramtypen die worden vertegenwoordigd door de [ChartType](https://reference.aspose.com/slides/python-java/aspose.slides/charttype/) enumeratie gebruiken diagramgegevens, maar hun series hebben niet allemaal dezelfde waardestructuur of instellingen. Bijvoorbeeld, categoriegrafieken gebruiken categorieën en waarden, spreidingsgrafieken gebruiken X‑ en Y‑waarden, en bubbelgrafieken voegen bubbelgroottes toe. Gebruik de datapunt‑creatiemethode die overeenkomt met het serietype. Opties zoals overlap en gatbreedte gelden alleen voor compatibele balk‑ of kolomgroepen.
+Alle diagramtypen die door de [ChartType](https://reference.aspose.com/slides/python-java/aspose.slides/charttype/)‑enumeratie worden vertegenwoordigd, gebruiken diagramgegevens, maar hun reeksen hebben niet allemaal dezelfde waardestructuur of instellingen. Bijvoorbeeld, categorie‑diagrammen gebruiken categorieën en waarden, spreidings‑diagrammen gebruiken X‑ en Y‑waarden, en bubbel‑diagrammen voegen bubbelaantallen toe. Gebruik de methode voor datumpuntcreatie die bij het type reeks past. Opties zoals overlap en breedte van de tussenruimte gelden alleen voor compatibele staaf‑ of kolomgroepen.
 
-**Wat is een diagram‑seriesgroep?**
+**Wat is een reeksgroep voor diagrammen?**
 
-Een [ChartSeriesGroup](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriesgroup/) bevat compatibele series die groeps‑niveau plotinstellingen delen. Een combinatie‑diagram kan meer dan één groep bevatten, dus het wijzigen van de groep die via één serie wordt bereikt, verandert niet per se elke serie in het diagram.
+Een [ChartSeriesGroup](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriesgroup/) bevat compatibele reeksen die groepsniveau‑plotinstellingen delen. Een combinatie‑diagram kan meer dan één groep bevatten, dus het wijzigen van de groep die via één reeks wordt bereikt, verandert niet per se elke reeks in het diagram.
 
 **Bevat een nieuw aangemaakt diagram standaardgegevens?**
 
-Ja. Standaard maakt [ShapeCollection.addChart](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addChart) voorbeeldseries, -categorieën en -waarden aan. Je kunt die cellen bewerken of zowel de serie‑ als categorieverzamelingen wissen voordat je een volledig aangepaste dataset toevoegt. Een overload kan ook een diagram zonder standaardgegevens maken.
+Ja. Standaard maakt [ShapeCollection.addChart](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addChart) voorbeeldreeksen, -categorieën en -waarden aan. U kunt die cellen bewerken of zowel de reeksen‑ als categorieverzamelingen wissen voordat u een volledig aangepaste dataset toevoegt. Een overload kan ook een diagram zonder standaardgegevens maken.
 
-**Hoe zijn diagramobjecten verbonden met werkboekcellen?**
+**Hoe zijn diagramobjecten gekoppeld aan werkboekcellen?**
 
-Serienamen, categorielabels en datapuntwaarden verwijzen naar cellen in een [ChartDataWorkbook](https://reference.aspose.com/slides/python-java/aspose.slides/chartdataworkbook/). Het wijzigen van een verwezen cel werkt het corresponderende diagramonderdeel bij. Wanneer je aangepaste data maakt, houd je de categorierijen en serie‑waardrijen op één lijn zodat elk punt onder de beoogde categorie wordt geplot.
+Reeksnamen, categorielabels en datumpuntwaarden verwijzen naar cellen in een [ChartDataWorkbook](https://reference.aspose.com/slides/python-java/aspose.slides/chartdataworkbook/). Het wijzigen van een gerefereerde cel werkt het overeenkomstige diagramonderdeel bij. Wanneer u aangepaste gegevens opbouwt, houdt u reeksrĳen en -waarde‑rĳen op één lijn zodat elk punt onder de beoogde categorie wordt geplot.
 
-**Hoe wis ik één punt in plaats van de hele serie?**
+**Hoe wis ik één punt in plaats van de hele reeks?**
 
-Stel de betreffende waarde‑cel in op `None` om de categoriepstatie van het punt als een leeg punt te behouden. Gebruik [ChartDataPointCollection.clear](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapointcollection/#clear) alleen wanneer je alle punten uit die serie wilt verwijderen. Als je ook categorieën verwijdert, werk je elke serie bij zodat hun waarden nog steeds overeenkomen met de categorieverzameling.
+Stel de betreffende waardecel in op `None` om de punt‑categoriepositie als een lege punt te behouden. Gebruik [ChartDataPointCollection.clear](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapointcollection/#clear) alleen wanneer u alle punten uit die reeks wilt verwijderen. Als u ook categorieën verwijdert, werk dan elke reeks bij zodat hun waarden uitgelijnd blijven met de categorieverzameling.
 
 **Hoe worden lege punten weergegeven?**
 
-Het resultaat hangt af van het diagramtype en de waarde geconfigureerd via [Chart.setDisplayBlanksAs](https://reference.aspose.com/slides/python-java/aspose.slides/chart/#setDisplayBlanksAs). Ondersteunde diagrammen kunnen lege waarden weergeven als gaten, als nulwaarden, of door naburige punten te verbinden. Kies de instelling die overeenkomt met de betekenis van ontbrekende gegevens in je presentatie. Zie [Beheer de weergave van lege cellen](#control-the-display-of-empty-cells) voor een volledig voorbeeld en een visuele vergelijking.
+Het resultaat hangt af van het diagramtype en de waarde die is geconfigureerd via [Chart.setDisplayBlanksAs](https://reference.aspose.com/slides/python-java/aspose.slides/chart/#setDisplayBlanksAs). Ondersteunde diagrammen kunnen lege waarden weergeven als gaten, als nul‑waarden, of door naburige punten te verbinden. Kies de instelling die past bij de betekenis van ontbrekende gegevens in uw presentatie. Zie [Controleer de weergave van lege cellen](#control-the-display-of-empty-cells) voor een volledig voorbeeld en visuele vergelijking.
 
 **Hoe worden negatieve waarden opgemaakt?**
 
-Voor ondersteunde balk‑, kolom‑ en bubbel‑series roep je [ChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#setInvertIfNegative) aan en stel je de kleur in die wordt geretourneerd door [ChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getInvertedSolidFillColor). Je kunt het gedrag voor een individueel punt overschrijven met [ChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#setInvertIfNegative). Deze methoden beïnvloeden de opmaak, niet de opgeslagen numerieke waarden.
+Voor ondersteunde staaf‑, kolom‑ en bubbelreeksen roept u [ChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#setInvertIfNegative) aan en stelt u de kleur in die wordt geretourneerd door [ChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getInvertedSolidFillColor). U kunt het gedrag voor een individueel punt overschrijven met [ChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#setInvertIfNegative). Deze methoden beïnvloeden de opmaak, niet de opgeslagen numerieke waarden.
 
-**Welke opmaak heeft voorrang wanneer zowel een serie als een punt zijn opgemaakt?**
+**Welke opmaak wint wanneer zowel een reeks als een punt zijn opgemaakt?**
 
-Expliciete datapunt‑opmaak heeft voorrang voor dat punt. Andere punten blijven de expliciete serie‑opmaak gebruiken of, wanneer de serie‑opmaak niet gedefinieerd is, de automatische diagramstijl en het thema. Groepsinstellingen zoals overlap en gatbreedte regelen de lay‑out en zijn geen overrides op punt‑niveau.
+Expliciete datumpunt‑opmaak heeft voorrang voor dat punt. Andere punten blijven de expliciete reeks‑opmaak gebruiken of, wanneer de reeks‑opmaak niet is gedefinieerd, de automatische diagramstijl en het thema. Groepsinstellingen zoals overlap en breedte van de tussenruimte bepalen de lay‑out en zijn geen punt‑niveau opmaak‑overschrijvingen.
 
-**Is er een limiet aan het aantal series dat een diagram kan bevatten?**
+**Is er een limiet aan het aantal reeksen dat een diagram kan bevatten?**
 
-Aspose.Slides stelt geen afzonderlijke vaste limiet voor het aantal series. In de praktijk bepalen bestandsbeperkingen van de presentatie, beschikbare geheugen, render‑tijd en leesbaarheid van het diagram een praktische limiet.
+Aspose.Slides legt geen afzonderlijke vaste limiet op voor het aantal reeksen. In de praktijk bepalen de bestandsbeperkingen van de presentatie, beschikbaar geheugen, render‑tijd en leesbaarheid van het diagram een praktisch maximum.
 
 **Wat moet ik aanpassen wanneer kolommen te dicht bij elkaar of te ver uit elkaar staan?**
 
-Roep [ChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriesgroup/#setGapWidth) aan op de juiste bovenliggende seriesgroep. Verhoog de waarde om de ruimte tussen de clusters te vergroten, of verlaag deze om de clusters dichter bij elkaar te brengen.
+Roep [ChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriesgroup/#setGapWidth) aan op de juiste bovenliggende reeksgroep. Verhoog de waarde om de ruimte tussen clusters te vergroten, of verlaag deze om de clusters dichter bij elkaar te brengen.

@@ -1,11 +1,11 @@
 ---
-title: .NET'te Sunumlarda Grafik Veri Serilerini Yönetme
+title: Sunumlarda .NET'te Grafik Veri Serilerini Yönetme
 linktitle: Veri Serileri
 type: docs
 url: /tr/net/chart-series/
 keywords:
-- grafik serisi
-- seri üst üste gelme
+- grafik serileri
+- seri örtüşmesi
 - seri rengi
 - kategori rengi
 - seri adı
@@ -16,33 +16,33 @@ keywords:
 - .NET
 - C#
 - Aspose.Slides
-description: "C# ile sunumlarda grafik serilerini, veri noktalarını, çalışma kitabı hücrelerini, biçimlendirmeyi, üst üste gelmeyi, boşluk genişliğini ve negatif değerleri nasıl yöneteceğinizi öğrenin."
+description: "C# ile sunumlardaki grafik serilerini, veri noktalarını, çalışma kitabı hücrelerini, biçimlendirmeyi, örtüşmeyi, boşluk genişliğini ve negatif değerleri nasıl yöneteceğinizi öğrenin."
 ---
 ## **Genel Bakış**
 
-Bir grafik, çizilen değerlerini çalışma kitabı hücrelerinde veya doğrudan sayısal sabitler olarak depolayabilir. Bir [IChartSeries](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/) bir dizi ilgili değeri temsil eder ve her [IChartDataPoint](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/) o serideki bir noktayı temsil eder. [IChartCategory](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartcategory/) nesneleri, seriler tarafından paylaşılan etiketleri veya gruplama değerlerini sağlar. Varsayılan verilerle oluşturulan grafiklerde, seri adları, kategoriler ve nokta değerleri grafik çalışma kitabındaki [IChartDataCell](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatacell/) nesnelerini kullanır.
+Bir grafik, çizilen değerlerini çalışma kitabı hücrelerinde veya doğrudan sayısal literal olarak depolayabilir. Bir [IChartSeries](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/) bir dizi ilgili değeri temsil eder ve her bir [IChartDataPoint](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/) o serideki bir noktayı temsil eder. [IChartCategory](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartcategory/) nesneleri, seri tarafından paylaşılan etiketleri veya grup değerlerini sağlar. Varsayılan verilerle oluşturulan grafiklerde, seri adları, kategoriler ve nokta değerleri grafik çalışma kitabından [IChartDataCell](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatacell/) nesnelerini kullanır.
 
-Tipik bir kategori grafiği için, varsayılan çalışma kitabı seri adları için satır 0, kategori adları için sütun 0 ve kalan hücreleri seri değerleri için kullanır. [IChartDataWorkbook.GetCell](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdataworkbook/getcell/) metoduna iletilen çalışma sayfası, satır ve sütun indeksleri sıfır‑bazlıdır. Bu düzen, varsayılan veriyle bir grafik oluştururken yararlıdır, ancak mevcut her grafiğin bunu kullandığını varsaymayın. Yüklenmiş bir sunumda, çalışma kitabı değerlerini değiştirmeden önce seriler, kategoriler ve veri noktaları tarafından başvurulan hücreleri inceleyin.
+Tipik bir kategori grafiği için, varsayılan çalışma kitabı seri adları için satır 0, kategori adları için sütun 0 ve kalan hücreleri seri değerleri için kullanır. [IChartDataWorkbook.GetCell](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdataworkbook/getcell/) yöntemine aktarılan çalışma sayfası, satır ve sütun indisleri sıfır‑tabanlıdır. Bu düzen, varsayılan verilerle bir grafik oluştururken yararlıdır, ancak mevcut her grafiğin bunu kullandığını varsaymayın. Yüklenmiş bir sunumda, çalışma kitabı değerlerini değiştirmeden önce seriler, kategoriler ve veri noktaları tarafından başvurulan hücreleri inceleyin.
 
 Grafik ayarlarının üç farklı kapsamı vardır:
 
-- Bir serinin tüm noktaları için varsayılan görünümü sağlayan, [IChartSeries.Format](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/format/) gibi seri‑seviyesi ayarlar.
-- Tek bir nokta için serinin görünümünü geçersiz kılan, [IChartDataPoint.Format](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/format/) gibi veri‑nokta ayarları.
-- Aynı [IChartSeriesGroup](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/) içinde bulunan uyumlu serilere uygulanan grup ayarları. Üst üste gelme veya boşluk genişliği gibi seçenekleri ayarlamanız gerektiğinde, bu grubu [IChartSeries.ParentSeriesGroup](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/parentseriesgroup/) üzerinden erişin.
+- Seri düzeyindeki ayarlar, örneğin [IChartSeries.Format](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/format/), bir serideki tüm noktalar için varsayılan görünümü sağlar.
+- Veri noktası ayarları, örneğin [IChartDataPoint.Format](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/format/), bir nokta için seri görünümünü geçersiz kılar.
+- Grup ayarları, aynı [IChartSeriesGroup](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/) içinde bulunan uyumlu serilere uygulanır. Örtüşme veya boşluk genişliği gibi seçenekleri ayarlamanız gerektiğinde, grup ayarına [IChartSeries.ParentSeriesGroup](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/parentseriesgroup/) üzerinden erişin.
 
-Açıkça bir nokta veya seri doldurması ayarlanmamışsa, grafik stili ve teması otomatik görünümü belirler. Hem seri hem de nokta biçimlendirmesi mevcut olduğunda, nokta biçimlendirmesi o nokta için önceliklidir.
+Açık bir nokta veya seri doldurması ayarlanmamışsa, grafik stili ve teması otomatik görünümü belirler. Hem seri hem de nokta biçimlendirmesi mevcut olduğunda, nokta biçimlendirmesi o nokta için önceliklidir.
 
-![chart-series-powerpoint](chart-series-powerpoint.png)
+![grafik-serileri-powerpoint](chart-series-powerpoint.png)
 
-Kümelenmiş silindir grafik için, [changing the 3D series type or bar shape](/slides/tr/net/3d-chart/#change-the-3d-series-type-and-bar-shape) bağlantısının ilk seriyi nasıl etkilediğine bakın.
+Küme silindir grafiği için, [3D seri tipini veya çubuk şeklini değiştirme](/slides/tr/net/3d-chart/#change-the-3d-series-type-and-bar-shape) ilk seriyi nasıl etkilediğine bakın.
 
-## **Seri Değerlerini Sayısal Sabitlerle Ayarlama**
+## **Seri Değerlerini Sayısal Literaller Kullanarak Ayarlama**
 
-Seri değerleri uygulama verilerinden veya hesaplamalardan geliyorsa ve çalışma sayfası hücre başvurularına ihtiyaç duymuyorsa sayısal sabitler kullanın. Her noktanın [Value](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/value/) özelliğini [AsLiteralDouble](https://reference.aspose.com/slides/net/aspose.slides.charts/idoublechartvalue/asliteraldouble/) aracılığıyla atamadan önce [DataSourceTypeForValues](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/datasourcetypeforvalues/) özelliğini [DataSourceType.DoubleLiterals](https://reference.aspose.com/slides/net/aspose.slides.charts/datasourcetype/) olarak ayarlayın.
+Seri değerleri uygulama verileri veya hesaplamalarından geliyorsa ve çalışma sayfası hücre başvurularına ihtiyaç duyulmuyorsa sayısal literaller kullanın. Her bir noktanın [Value](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/value/) özelliğini [AsLiteralDouble](https://reference.aspose.com/slides/net/aspose.slides.charts/idoublechartvalue/asliteraldouble/) aracılığıyla atamadan önce [DataSourceTypeForValues](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/datasourcetypeforvalues/) özelliğini [DataSourceType.DoubleLiterals](https://reference.aspose.com/slides/net/aspose.slides.charts/datasourcetype/) olarak ayarlayın.
 
-Koleksiyon ayarı, o serideki tüm nokta değerlerinin kaynak türünü kontrol eder. Her noktanın [Value.DataSourceType](https://reference.aspose.com/slides/net/aspose.slides.charts/ibasechartvalue/datasourcetype/) seçilen türü raporlar; koleksiyon ayarıyla değiştirin. `Worksheet` ile başvurulan hücreye erişmek için [AsCell](https://reference.aspose.com/slides/net/aspose.slides.charts/isinglecellchartvalue/ascell/) kullanın. `DoubleLiterals` ile sayıyı doğrudan okumak veya yazmak için `AsLiteralDouble` kullanın.
+Koleksiyon ayarı, o serideki tüm nokta değerlerinin kaynak türünü kontrol eder. Her noktanın [Value.DataSourceType](https://reference.aspose.com/slides/net/aspose.slides.charts/ibasechartvalue/datasourcetype/) seçili türü bildirir; türü koleksiyon ayarıyla değiştirin. `Worksheet` ile başvurulan hücreye erişmek için [AsCell](https://reference.aspose.com/slides/net/aspose.slides.charts/isinglecellchartvalue/ascell/) kullanın. `DoubleLiterals` ile sayıyı doğrudan okumak veya yazmak için `AsLiteralDouble` kullanın.
 
-Aşağıdaki örnek, varsayılan seri ve kategorilere sahip bir sütun grafiği oluşturur, ardından ilk serinin mevcut noktalarına 10, 20 vb. hesaplanmış değerleri atar. Sunumu kaydeder, tekrar açar ve saklanan değerleri yazdırır.
+Aşağıdaki örnek, varsayılan seriler ve kategorilerle bir sütun grafiği oluşturur, ardından ilk serinin mevcut noktalarına 10, 20 vb. hesaplanmış değerleri atar. Sunumu kaydeder, yeniden açar ve saklanan değerleri yazdırır.
 
 ```cs
 using System;
@@ -74,15 +74,15 @@ foreach (var point in reopenedSeries.DataPoints)
 }
 ```
 
-Nokta değeri kaynak türü, grafiğin iç veya dış çalışma kitabı yapılandırmasını belirten [IChartData.DataSourceType](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdata/datasourcetype/) özelliğinden bağımsızdır. Sayısal sabitler kullanmak, yerleşik çalışma kitabını yalnız başına kaldırmaz. Bu örnekte, çalışma kitabı hâlâ kategori etiketleri, seri adları ve diğer seriler için kullanılabilir. Çalışma kitabı yönetimi için [Chart Workbook](/slides/tr/net/chart-workbook/) bölümüne bakın.
+Nokta değeri kaynak türü, grafiğin iç ya da dış çalışma kitabı yapılandırmasını belirten [IChartData.DataSourceType](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdata/datasourcetype/) özelliğinden ayrıktır. Sayısal literaller kullanmak, gömülü çalışma kitabını otomatik olarak kaldırmaz. Bu örnekte çalışma kitabı, kategori etiketleri, seri adları ve diğer seriler için hâlâ kullanılabilir. Çalışma kitabı yönetimi için [Chart Workbook](/slides/tr/net/chart-workbook/) bölümüne bakın.
 
-Dağılım ve baloncuk grafikler için, [XValue](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/xvalue/) ve [YValue](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/yvalue/) kaynaklarını seçmek üzere sırasıyla [DataSourceTypeForXValues](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/datasourcetypeforxvalues/) ve [DataSourceTypeForYValues](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/datasourcetypeforyvalues/) ayarlayın. Baloncuk grafikler ayrıca [BubbleSize](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/bubblesize/) için [DataSourceTypeForBubbleSizes](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/datasourcetypeforbubblesizes/) kullanır. Her uygulanabilir kaynağı `DoubleLiterals` olarak ayarlayın ve sayıları ilgili değerin `AsLiteralDouble` özelliği üzerinden atayın.
+Dağılım (scatter) ve balon grafiklerinde, [XValue](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/xvalue/) ve [YValue](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/yvalue/) için kaynakları seçmek üzere sırasıyla [DataSourceTypeForXValues](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/datasourcetypeforxvalues/) ve [DataSourceTypeForYValues](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/datasourcetypeforyvalues/) ayarlayın. Balon grafikleri ayrıca [BubbleSize](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/bubblesize/) için [DataSourceTypeForBubbleSizes](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/datasourcetypeforbubblesizes/) kullanır. Her ilgili kaynağı `DoubleLiterals` olarak ayarlayın, ardından sayıyı `AsLiteralDouble` özelliğiyle atayın.
 
-## **Grafik Serisi Üst Üste Gelme Ayarı**
+## **Grafik Serisi Örtüşmesini Ayarlama**
 
-[IChartSeries.Overlap](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/overlap/) 2D bir grafikte çubuk ya da sütunların ne kadar üst üste geldiğini –% -100’den % 100’e kadar – raporlar. Bu, üst grup üzerindeki ayarın yalnızca okunabilir bir yansımasıdır. Tüm uyumlu serileri güncellemek için [IChartSeriesGroup.Overlap](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/overlap/) ayarlayın. Bu seçenek, gruplanmış çubuk veya sütun gösteren grafik türleri için geçerlidir; birleşik bir grafikte bağımsız seri gruplarını etkilemez.
+[IChartSeries.Overlap](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/overlap/) 2D grafikte çubukların veya sütunların ne kadar üst üste bindiğini -%100 ile %100 arasında bir yüzde olarak raporlar. Bu, üst grup üzerindeki ayarın yalnızca okunabilir bir yansımasıdır. Gruptaki tüm uyumlu serileri güncellemek için [IChartSeriesGroup.Overlap](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/overlap/) ayarlayın. Bu seçenek, gruplanmış çubuk veya sütun gösteren grafik türleri için geçerlidir; kombinasyon grafiğindeki bağımsız seri gruplarını etkilemez.
 
-Aşağıdaki örnek, ilk seriyi içeren grubun üst üste gelme değerini ayarlar:
+Aşağıdaki örnek, ilk seriyi içeren grubun örtüşmesini ayarlar:
 
 ```cs
 using Aspose.Slides;
@@ -96,7 +96,7 @@ const sbyte overlapPercent = 30;
 using var presentation = new Presentation();
 var slide = presentation.Slides[firstSlideIndex];
 
-// Yeni grafik örnek seriler, kategoriler ve değerler içerir.
+// Yeni grafik, örnek serileri, kategorileri ve değerleri içerir.
 var chart = slide.Shapes.AddChart(ChartType.ClusteredColumn, 20, 20, 500, 200);
 
 var series = chart.ChartData.Series[firstSeriesIndex];
@@ -107,11 +107,11 @@ presentation.Save("series_overlap.pptx", SaveFormat.Pptx);
 
 Sonuç:
 
-![The series overlap](series_overlap.png)
+![Seri örtüşmesi](series_overlap.png)
 
 ## **Seri Dolgu Rengini Değiştirme**
 
-Tüm bir seri için varsayılan dolguyu ayarlamak üzere [IChartSeries.Format](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/format/) kullanın. Bir noktanın açıkça bir dolgusu varsa, onun [IChartDataPoint.Format](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/format/) ayarı seri dolgusunu o nokta için geçersiz kılar.
+Bir bütün serinin varsayılan dolgusunu ayarlamak için [IChartSeries.Format](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/format/) kullanın. Bir noktanın açıkça bir dolgu değeri varsa, onun [IChartDataPoint.Format](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/format/) ayarı o nokta için seri dolgusunu geçersiz kılar.
 
 Aşağıdaki örnek, ilk seriye katı mavi bir dolgu uygular:
 
@@ -138,11 +138,11 @@ presentation.Save("series_color.pptx", SaveFormat.Pptx);
 
 Sonuç:
 
-![The color of the series](series_color.png)
+![Seri rengi](series_color.png)
 
 ## **Seri Adını Değiştirme**
 
-Seri adı grafik veri çalışma kitabında tutulur ve genellikle lejanda görüntülenir. Kümelenmiş sütun grafiği için oluşturulan varsayılan çalışma kitabında B1 hücresi (satır 0, sütun 1) ilk serinin adını içerir. Aşağıdaki örnekteki isimlendirilmiş sabitler bu yapıyı açıkça gösterir:
+Seri adı grafik veri çalışma kitabında saklanır ve genellikle lejanda görüntülenir. Küme sütun grafiği için oluşturulan varsayılan çalışma kitabında, B1 hücresi (satır 0, sütun 1) ilk serinin adını içerir. Aşağıdaki örnekteki adlandırılmış sabitler bu yapıyı açıkça gösterir:
 
 ```cs
 using Aspose.Slides;
@@ -166,7 +166,7 @@ seriesNameCell.Value = "Revenue";
 presentation.Save("series_name.pptx", SaveFormat.Pptx);
 ```
 
-Ayrıca [IChartSeries.Name](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/name/) tarafından zaten başvurulan hücreyi doğrudan güncelleyebilirsiniz. Bu yaklaşım, mevcut bir grafikte belirli bir satır ve sütun varsayımını ortadan kaldırır:
+Ayrıca, [IChartSeries.Name](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/name/) tarafından zaten başvurulan hücreyi güncelleyebilirsiniz. Bu yaklaşım, mevcut bir grafikte belirli bir satır ve sütun varsayımından kaçınır:
 
 ```cs
 using Aspose.Slides;
@@ -191,15 +191,15 @@ presentation.Save("series_name.pptx", SaveFormat.Pptx);
 
 Sonuç:
 
-![The series name](series_name.png)
+![Seri adı](series_name.png)
 
-### **Birden Fazla Hücreden Oluşan Seri Adı Oluşturma**
+### **Birden Çok Hücreden Oluşan Seri Adı Oluşturma**
 
-Ürün adı ve raporlama dönemi ayrı hücrelerde tutulurken birleşik bir seri adı oluşturmak faydalı olabilir. Örneğin B1 hücresindeki `Product A` ve C1 hücresindeki `2026` değerlerini tek bir seri adı olarak birleştirip her iki kısmın da kaynak hücrelerine bağlı kalabilirsiniz.
+Ürün adı ve raporlama dönemi ayrı çalışma kitabı hücrelerinde tutulduğunda, birleşik bir seri adı oluşturmak faydalıdır. Örneğin, B1 deki `Product A` ve C1 deki `2026` değerlerini tek bir seri adı olarak birleştirirken her iki kısmı da kaynak hücrelerine bağlı tutabilirsiniz.
 
-[ IChartDataWorkbook.GetCellCollection](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdataworkbook/getcellcollection/) ile ad aralığını alın, ardından bu koleksiyonu [IChartSeriesCollection.Add](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriescollection/add/) metoduna gönderin. `skipHiddenCells` argümanı gizli hücrelerin dahil edilip edilmediğini kontrol eder: `true` hariç tutar, `false` dahil eder. Bu örnek, ad aralığındaki her hücreyi dahil etmek için `false` kullanır.
+İsim aralığını almak için [IChartDataWorkbook.GetCellCollection](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdataworkbook/getcellcollection/) kullanın, ardından bu koleksiyonu [IChartSeriesCollection.Add](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriescollection/add/) metoduna geçirin. `skipHiddenCells` argümanı gizli hücrelerin dahil edilip edilmeyeceğini kontrol eder: `true` gizli hücreleri dışlar, `false` dahil eder. Bu örnek, isim aralığındaki her hücreyi dahil etmek için `false` kullanır.
 
-Aşağıdaki örnek, bir seri ve iki veri noktasına sahip bir sunum oluşturur. B1:C1 yalnızca seri adını sağlar; A2:A3 kategori etiketlerini, B2:B3 sayısal değerleri sağlar.
+Aşağıdaki örnek, bir seri ve iki veri noktasına sahip bir sunum oluşturur. B1:C1 yalnızca seri adını, A2:A3 kategori etiketlerini, B2:B3 ise sayısal değerleri sağlar.
 
 ```cs
 using Aspose.Slides;
@@ -237,13 +237,40 @@ series.DataPoints.AddDataPointForBarSeries(southValue);
 presentation.Save("composite_series_name.pptx", SaveFormat.Pptx);
 ```
 
-Ortaya çıkan seri adı, iki hücre değerinin arasına bir boşluk koyularak `Product A 2026` olur. Lejanda bu, iki sütun için tek bir giriş olarak gösterilir. Aşağıdaki görsel, kaydedilen sunumdan oluşturulmuştur:
+Ortaya çıkan seri adı `Product A 2026` şeklindedir; iki hücre değeri arasında bir boşluk bulunur. Lejanda bu, iki sütun için tek bir giriş olarak gösterilir. Aşağıdaki görüntü kaydedilen sunumdan oluşturulmuştur:
 
-![Column chart with North and South values and the composite series name Product A 2026 in the legend](composite_series_name.png)
+![Kuzey ve Güney değerleri ile birleşik seri adı Product A 2026 içeren sütun grafiği](composite_series_name.png)
+
+### **Seri Adlarının Kaynak Hücrelerini Alma**
+
+Bir seri adının nereden geldiğini öğrenmek için [IChartSeries.Name](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/name/) okuyun ve onun [DataSourceType](https://reference.aspose.com/slides/net/aspose.slides.charts/ibasechartvalue/datasourcetype/) öğesini kontrol edin. `Worksheet` tipinde ise [GetCellsAddressInWorkbook](https://reference.aspose.com/slides/net/aspose.slides.charts/istringchartvalue/getcellsaddressinworkbook/) metoduyla adı sağlayan hücrelerin adresi alınır. Bu adres, serinin sayısal değerlerini içermez ve grafiğin tam veri aralığını temsil etmez.
+
+Diğer kaynak türlerinde yöntem boş bir dize döndürür. Çalışma sayfası adresi olmasa bile bir seri, örneğin bir dize literalı, bir ada sahip olabilir.
+
+Aşağıdaki örnek, `sample.pptx` dosyasının ilk slaydındaki ilk şeklin bir grafik olduğunu varsayar. Bazı seri adları çalışma sayfası hücrelerinden gelir, biri ise dize literalıdır. Örnek, her adı, kaynak tipini ve varsa çalışma sayfası adresini yazdırır.
+
+```cs
+using System;
+using Aspose.Slides;
+using Aspose.Slides.Charts;
+
+using var presentation = new Presentation("sample.pptx");
+var chart = (IChart)presentation.Slides[0].Shapes[0];
+
+foreach (var series in chart.ChartData.Series)
+{
+    var name = series.Name;
+    var address = name.GetCellsAddressInWorkbook();
+
+    Console.WriteLine($"Series name: {name}");
+    Console.WriteLine($"Data source: {name.DataSourceType}");
+    Console.WriteLine(string.IsNullOrEmpty(address) ? "No worksheet address is available for this source type." : $"Worksheet address: {address}");
+}
+```
 
 ## **Otomatik Seri Dolgu Rengini Alma**
 
-[IChartSeries.GetAutomaticSeriesColor](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/getautomaticseriescolor/) yöntemi, seri indeksine ve grafik stiline göre hesaplanan rengi döndürür. Bu, seri dolgusu açıkça tanımlanmamışsa kullanılan renktir. Yöntem, renk değerini okur; yeni bir dolgu atamaz.
+[IChartSeries.GetAutomaticSeriesColor](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/getautomaticseriescolor/) metodu, seri indeksine ve grafik stiline göre hesaplanan rengi döndürür. Bu, seri dolgu explicit olarak tanımlanmadığında kullanılan renktir. Metodu çağırmak rengi okur; yeni bir dolgu atamaz.
 
 Aşağıdaki örnek, her varsayılan serinin otomatik rengini yazdırır:
 
@@ -276,13 +303,13 @@ Series 1: ffc0504d
 Series 2: ff9bbb59
 ```
 
-Tam renkler, grafik stiline ve temaya bağlıdır.
+Kesin renkler grafik stiline ve temaya bağlıdır.
 
-## **Bir Grafik Serisi İçin Negatif Durumda Dolgu Rengini Ters Çevirme**
+## **Bir Grafik Serisi için Negatif Değer Dolgusunu Tersine Çevirme**
 
-Çubuk, sütun ve baloncuk serileri için, negatif değerler farklı bir dolgu ile gösterilebilsin diye [IChartSeries.InvertIfNegative](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/invertifnegative/) özelliği kullanılabilir. Normal seri dolgusunu katı olarak ayarlayın, ters çevirme özelliğini etkinleştirin ve negatif değer rengine [IChartSeries.InvertedSolidFillColor](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/invertedsolidfillcolor/) üzerinden atayın. Negatif sayılar çalışma kitabında aynı kalır; yalnızca gösterim rengi değişir.
+Çubuk, sütun ve balon serileri için negatif değerleri farklı bir dolgu ile göstermek amacıyla [IChartSeries.InvertIfNegative](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/invertifnegative/) kullanılabilir. Normal seri dolgusunu katı olarak ayarlayın, tersine çevirme özelliğini etkinleştirin ve negatif değer rengi için [IChartSeries.InvertedSolidFillColor](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/invertedsolidfillcolor/) ayarlayın. Negatif sayılar çalışma kitabında aynı kalır; yalnızca görüntü rengi değişir.
 
-Aşağıdaki örnek, varsayılan grafik verisini tek bir seriyle değiştirir. Çalışma sayfası satır 0 seri adını, sütun 0 kategori adlarını ve sütun 1 değerleri içerir:
+Aşağıdaki örnek, varsayılan grafik verisini tek bir seriyle değiştirir. Çalışma sayfası satır 0 seri adını, sütun 0 kategori adlarını, sütun 1 ise değerleri içerir:
 
 ```cs
 using System.Drawing;
@@ -337,9 +364,9 @@ presentation.Save("inverted_solid_fill_color.pptx", SaveFormat.Pptx);
 
 Sonuç:
 
-![The inverted solid fill color](inverted_solid_fill_color.png)
+![Tersine katı dolgu rengi](inverted_solid_fill_color.png)
 
-Bir nokta için ters çevirme, [IChartDataPoint.InvertIfNegative](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/invertifnegative/) ile etkinleştirilebilir. Aşağıdaki örnekte, seri için ters çevirme devre dışı bırakılmış, sadece seçilen nokta için etkinleştirilmiştir. Etkiyi göstermek amacıyla nokta negatif bir değer alır:
+Bir nokta için tersine çevirme, [IChartDataPoint.InvertIfNegative](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/invertifnegative/) ile etkinleştirilebilir. Aşağıdaki örnekte, seri için tersine çevirme devre dışı bırakılmış ve yalnızca seçilen nokta için etkinleştirilmiştir. Etkiyi görmek için nokta negatif bir değer almıştır:
 
 ```cs
 using System.Drawing;
@@ -373,9 +400,9 @@ presentation.Save("data_point_invert_color_if_negative.pptx", SaveFormat.Pptx);
 
 ## **Belirli Bir Veri Noktası Değerini Temizleme**
 
-Diğer noktaları silmeden bir noktayı boş bırakmak için, onun arka plan hücresini `null` olarak ayarlayın. Sütun grafiğinde, çizilen değer [IChartDataPoint.YValue](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/yvalue/) aracılığıyla elde edilir. Veri noktası aynı kategori konumunda kalır, ancak grafik boş‑değer ayarına göre değeri boş olarak işler.
+Diğer noktaları silmeden bir noktayı boş bırakmak için, onun arka plan hücresini `null` olarak ayarlayın. Sütun grafiğinde çizilen değer, [IChartDataPoint.YValue](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/yvalue/) aracılığıyla erişilebilir. Veri noktası aynı kategori konumunda kalır, ancak grafik boş‑değer ayarlarına göre değerini boş kabul eder.
 
-Aşağıdaki örnek, ilk serideki yalnızca ikinci noktayı temizler:
+Aşağıdaki örnek, ilk serinin sadece ikinci noktasını temizler:
 
 ```cs
 using Aspose.Slides;
@@ -398,17 +425,17 @@ dataPoint.YValue.AsCell.Value = null;
 presentation.Save("clear_data_point_value.pptx", SaveFormat.Pptx);
 ```
 
-Dağılım grafiklerinde X ve Y hücreleri ayrı, baloncuk grafiklerinde ise ek bir boyut hücresi bulunur. Kaldırmak istediğiniz değeri temsil eden hücreyi yalnızca temizleyin. Diğer noktaları korumak istediğinizde [IChartDataPointCollection.Clear](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/clear/) yöntemini çağırmayın; bu yöntem serideki tüm veri noktalarını siler.
+Dağılım grafiklerinde X ve Y hücreleri ayrı ayrı, balon grafiklerinde ise ek bir boyut hücresi bulunur. Kaldırmak istediğiniz değere karşılık gelen hücreyi temizleyin. Diğer noktaları korumak istediğinizde [IChartDataPointCollection.Clear](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/clear/) metodunu çağırmayın; bu yöntem serideki tüm veri noktalarını siler.
 
-## **Boş Hücrelerin Görünümünü Kontrol Etme**
+## **Boş Hücrelerin Görüntülenmesini Kontrol Etme**
 
-Değer içeren gizli hücreler, boş hücrelerden farklı bir durumdur. Gizli çalışma sayfası satır ve sütunlarından veri eklemek ya da çıkarmak için [Include Data from Hidden Rows and Columns](/slides/tr/net/chart-workbook/#include-data-from-hidden-rows-and-columns) bölümüne bakın.
+Değer içeren gizli hücreler, boş hücrelerden ayrı bir durumdur. Gizli satır ve sütunlardaki verileri dahil etmek veya hariç tutmak için [Include Data from Hidden Rows and Columns](/slides/tr/net/chart-workbook/#include-data-from-hidden-rows-and-columns) bölümüne bakın.
 
-Boş bir çalışma kitabı hücresi eksik veriyi temsil eder; `0` içeren bir hücre bilinen bir sayısal değeri temsil eder. Hücreyi boş yapmak için [IChartDataCell.Value](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatacell/value/) özelliğini `null` olarak ayarlayın. Sayısal sıfır, boş‑hücre ayarından bağımsız olarak sıfır olarak kalır.
+Boş bir çalışma kitabı hücresi eksik veriyi, `0` içeren bir hücre ise bilinen bir sayısal değeri temsil eder. Hücreyi boş yapmak için [IChartDataCell.Value](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatacell/value/) özelliğini `null` olarak ayarlayın. Sayısal sıfır, boş‑hücre ayarından bağımsız olarak sıfır olarak kalır.
 
-Boş hücrelerin grafik üzerinde nasıl gösterileceğini seçmek için [IChart.DisplayBlanksAs](https://reference.aspose.com/slides/net/aspose.slides.charts/ichart/displayblanksas/) özelliğini kullanın. Bu ayar tüm grafik için geçerlidir. Boşlukların nasıl çizileceğini değiştirir; boş çalışma kitabı hücresini sıfır ya da ara değerle doldurmaz.
+Grafiğin boş hücreleri nasıl göstereceğini seçmek için [IChart.DisplayBlanksAs](https://reference.aspose.com/slides/net/aspose.slides.charts/ichart/displayblanksas/) kullanın. Bu ayar tüm grafik için geçerlidir ve boş değerlerin nasıl çizileceğini değiştirir; hücreyi sıfır ya da ara değerle doldurmaz.
 
-Aşağıdaki bağımsız örnek, bir çizgi grafiği oluşturur, 3. Gün değerini temizler ve her modu ayrı ayrı kaydeder. Girdi dosyasına gerek yoktur. [IChartDataWorkbook](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdataworkbook/) çalışma sayfası 0, kategori etiketleri için sütun 0, değerler için sütun 1 kullanır; satır 0 seri adını tutar. Son veri `10, 20, empty, 30, 40` şeklindedir.
+Aşağıdaki bağımsız örnek, bir satır grafik oluşturur, 3. Gün değerini temizler ve her modda aynı grafiği kaydeder. Giriş dosyası gerekmez. [IChartDataWorkbook](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdataworkbook/) çalışma sayfası 0, kategori etiketleri için sütun 0 ve değerler için sütun 1 kullanır; satır 0 seri adını tutar. Son veri `10, 20, boş, 30, 40` şeklindedir.
 
 ```cs
 using Aspose.Slides;
@@ -437,7 +464,7 @@ for (var i = 0; i < values.Length; i++)
     series.DataPoints.AddDataPointForLineSeries(valueCell);
 }
 
-// 3. Günü gerçekten boş bırakın, ancak kategori ve veri noktasını koruyun.
+// Leave Day 3 genuinely empty, while retaining its category and data point.
 workbook.GetCell(0, 3, 1).Value = null;
 
 var modes = new[] { DisplayBlanksAsType.Gap, DisplayBlanksAsType.Zero, DisplayBlanksAsType.Span };
@@ -448,19 +475,19 @@ foreach (var mode in modes)
 }
 ```
 
-Her çıktı dosyası, kaydetmeden önce atanan modu içerir: `empty_cells_Gap.pptx`, `empty_cells_Zero.pptx` ve `empty_cells_Span.pptx`. Tek bir sürüm kaydetmek için istediğiniz modu ayarlayıp sunumu bir kez kaydedin; modlar arasında döngü yapmayın.
+Her çıktı dosyası, kaydetmeden önce atanmış modu yansıtır: `empty_cells_Gap.pptx`, `empty_cells_Zero.pptx` ve `empty_cells_Span.pptx`. Tek bir sürüm kaydetmek isterseniz, istediğiniz modu belirleyip sunumu yalnızca bir kez kaydedin.
 
-Aşağıdaki karşılaştırma, aynı verinin üç dosyada nasıl göründüğünü gösterir. 3. Gün her durumda çalışma kitabında boştur:
+Aşağıdaki karşılaştırma aynı veriyi üç dosyada gösterir. 3. Gün her durumda çalışma kitabında boştur:
 
-![Line charts with identical data: Gap breaks the line at Day 3, Zero drops the line to zero, and Span connects Day 2 to Day 4.](display_blanks_as.png)
+![Günlük eksik hücreler: Boşluk (Gap) çizgiyi 3. günde kırar, Sıfır (Zero) çizgiyi sıfıra indirir, Uzatma (Span) 2. günü 4. güne bağlar.](display_blanks_as.png)
 
-Görünüm etkisi grafik türüne bağlıdır. Çizgi grafiği, üç modu da kolayca karşılaştırmanıza olanak tanır. Çubuk ve sütun grafiklerinde eksik bir kategoriye bağlanacak bir çizgi olmadığı için `Span` yukarıdaki bağlayıcı segmenti oluşturamaz; eksik bir sütun ve sıfır‑yüksekliğinde bir sütun da benzer görünebilir. Benzer şekilde, yalnızca belirteçleri olan dağılım grafiğinde bağlayıcı çizgi yoktur. Her grafik türü için üç ayrı sonuç beklemeyin; kullandığınız tipe göre çıktıyı kontrol edin.
+Görünüm, grafik türüne bağlıdır. Satır grafiği bu üç modu kolayca karşılaştırır. Çubuk ve sütun grafiklerinde eksik bir kategori için bağlayacak bir çizgi olmadığından `Span` yukarıdaki bağlayıcı segmenti oluşturamaz; eksik bir sütun ve sıfır‑yükseklikli bir sütun da benzer görünebilir. Benzer şekilde, yalnızca işaretçileri olan dağılım grafiğinde de bağlayıcı çizgi yoktur. Her grafik türü için üç ayrı sonuç beklemeyin; kullandığınız türdeki çıktıyı kontrol edin.
 
 ## **Seri Boşluk Genişliğini Ayarlama**
 
-Boşluk genişliği, yan yana çubuk veya sütun kümeleri arasındaki boşluk olup, çubuk veya sütun genişliğinin yüzde olarak ifadesidir. Üst üste gelme gibi, bu da tek bir seriye değil, üst grup seviyesine aittir. Grup için bir kez [IChartSeriesGroup.GapWidth](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/gapwidth/) ayarlayın. Daha büyük bir değer kümeler arasındaki alanı artırır; daha küçük bir değer onları daha sık hâle getirir.
+Boşluk genişliği, yan yana çubuk veya sütun kümeleri arasındaki boşluk olup, çubuk veya sütun genişliğinin yüzde olarak ifadesidir. Örtüşme gibi, bu ayar da tek bir seriye değil, üst seri grubuna aittir. Grup için bir kez [IChartSeriesGroup.GapWidth](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/gapwidth/) ayarlayın. Daha büyük bir değer kümeler arasında daha fazla boşluk, daha küçük bir değer ise kümeleri daha yoğun hâle getirir.
 
-Aşağıdaki örnek, boşluk genişliğini değiştirir ve yalnızca son sunumu kaydeder:
+Aşağıdaki örnek boşluk genişliğini değiştirir ve yalnızca son sunumu kaydeder:
 
 ```cs
 using Aspose.Slides;
@@ -484,15 +511,15 @@ presentation.Save("gap_width_30.pptx", SaveFormat.Pptx);
 
 Sonuç:
 
-![The gap width](gap_width.png)
+![Boşluk genişliği](gap_width.png)
 
 ## **Seri Çizgilerini Gösterme veya Gizleme**
 
-Seri çizgileri, bir grafiğin ilgili bölümlerini görsel olarak birbirine bağlar. Desteklenen yığılmış çubuk ve OfPie grafiklerinde göstermek veya gizlemek için [IChartSeriesGroup.HasSeriesLines](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/hasserieslines/) kullanın. İki boyutlu yığılmış çubuk ve sütun grafiklerinde, kategoriler arasında ilgili yığın sınırlarını bağlar. Pie of Pie ve Bar of Pie grafiklerinde, ana grafiği ikincil grafiğe bağlar. Bu ayar, diğer grafik türleri için genel bir bağlayıcı değildir.
+Seri çizgileri, grafiğin ilgili bölümlerini görsel olarak birbirine bağlar. Desteklenen yığılmış çubuk ve OfPie grafiklerinde, [IChartSeriesGroup.HasSeriesLines](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/hasserieslines/) kullanarak gösterimini açıp kapatabilirsiniz. İki boyutlu yığılmış çubuk ve sütun grafiklerinde, bu çizgiler kategori bazında karşılık gelen yığın sınırlarını bağlar. Pie of Pie ve Bar of Pie grafiklerinde ise ana çizimi ikincil çizime bağlar. Bu ayar diğer grafik türleri için genel bir bağlayıcı değildir.
 
-Gruba, [IChartSeries.ParentSeriesGroup](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/parentseriesgroup/) üzerinden erişin. Ayar, gruptaki tüm serileri etkiler. [IChartSeries.HasSeriesLines](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/hasserieslines/) yalnızca okuma amaçlıdır ve üst grup ayarını yansıtır; güncellemek için grup özelliğini değiştirin.
+Gruba, [IChartSeries.ParentSeriesGroup](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/parentseriesgroup/) üzerinden erişin. Ayar, gruptaki tüm serileri etkiler. [IChartSeries.HasSeriesLines](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/hasserieslines/) yalnızca okunabilir ve üst grup ayarını yansıtır; güncellemek için grup özelliğini değiştirin.
 
-Aşağıdaki örnek, varsayılan veriye sahip bir [PieOfPie](https://reference.aspose.com/slides/net/aspose.slides.charts/charttype/) grafiği oluşturur. Aynı grafiği, seri çizgileri etkinleştirilmiş ve devre dışı bırakılmış olarak kaydeder; karşılaştırma için iki sunum oluşturur.
+Aşağıdaki örnek, varsayılan verilerle bir [PieOfPie](https://reference.aspose.com/slides/net/aspose.slides.charts/charttype/) grafiği oluşturur. Aynı grafiği seri çizgileri etkinleştirilmiş ve devre dışı bırakılmış iki sunum olarak kaydeder, karşılaştırma için iki dosya üretir.
 
 ```cs
 using Aspose.Slides;
@@ -515,49 +542,49 @@ presentation.Save("series_lines_disabled.pptx", SaveFormat.Pptx);
 
 | Seri çizgileri etkin | Seri çizgileri devre dışı |
 | --- | --- |
-| ![Pie of Pie chart with series lines enabled](series_lines_enabled.png) | ![Pie of Pie chart with series lines disabled](series_lines_disabled.png) |
-| İki çizgi, ana pasta ile ikincil pastayı bağlar. | Her iki pasta da görünür, ancak bağlayıcı çizgiler gizlenir. |
+| ![Seri çizgileri etkin Pie of Pie grafiği](series_lines_enabled.png) | ![Seri çizgileri devre dışı Pie of Pie grafiği](series_lines_disabled.png) |
+| İki çizgi, ana dilimi ikincil dilime bağlar. | Her iki dilim de görünür, ancak bağlayıcı çizgiler gizlidir. |
 
-Seri çizgileri, etiket lider çizgileri (etiketleri veri noktalarına bağlayan), eksen ızgaraları (grafik eksenlerinde aralıkları işaretleyen) ve veri değerlerini temsil eden çizgi grafik çizgileri gibi öğelerden farklıdır. Bu ayar, bu öğeleri kontrol etmez.
+Seri çizgileri, veri etiketi kılavuz çizgileri (etiketleri veri noktalarına bağlayan), ızgara çizgileri (eksenlerdeki aralıkları işaretleyen) ve satır grafiğindeki veri değerlerini temsil eden çizgilerden farklıdır. Bu ayar bu öğeleri kontrol etmez.
 
 ## **SSS**
 
 **Hangi grafik türleri veri serilerini destekler?**
 
-[ChartType](https://reference.aspose.com/slides/net/aspose.slides.charts/charttype/) enumu tarafından temsil edilen tüm grafik türleri veri kullanır, ancak serileri aynı değer yapısına veya ayarlara sahip değildir. Örneğin kategori grafikler kategori ve değer, dağılım grafikler X ve Y değeri, baloncuk grafikler ise baloncuk boyutları kullanır. Seri tipine uygun veri‑nokta oluşturma yöntemini kullanın. Üst üste gelme ve boşluk genişliği gibi seçenekler yalnızca uyumlu çubuk veya sütun grupları için geçerlidir.
+[ChartType](https://reference.aspose.com/slides/net/aspose.slides.charts/charttype/) enumunda temsil edilen tüm grafik türleri veri kullanır, ancak serilerin değer yapısı ve ayarları aynı değildir. Örneğin, kategori grafiklerinde kategori ve değer, dağılım grafiklerinde X ve Y değerleri, balon grafiklerinde ise ek olarak balon boyutları bulunur. Seri tipine uygun veri‑nokta oluşturma yöntemini kullanın. Örtüşme ve boşluk genişliği gibi seçenekler yalnızca uyumlu çubuk veya sütun grupları için geçerlidir.
 
 **Bir grafik serisi grubu nedir?**
 
-[IChartSeriesGroup](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/) aynı grup‑seviyesi çizim ayarlarını paylaşan uyumlu serileri içerir. Kombinasyon grafiği birden fazla grup içerebilir; bir seri üzerinden erişilen grup ayarını değiştirmek, grafikteki tüm serileri zorunlu olarak değiştirmez.
+[IChartSeriesGroup](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/) aynı grup‑düzeyinde çizim ayarlarını paylaşan uyumlu serileri içerir. Kombinasyon grafiği birden fazla grup içerebilir; bir seriden ulaşılan grup ayarını değiştirmek, grafik içindeki tüm serileri zorunlu olarak değiştirmez.
 
 **Yeni oluşturulan bir grafik varsayılan veri içerir mi?**
 
-Evet. Varsayılan olarak, [IShapeCollection.AddChart](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addchart/) örnek seriler, kategoriler ve değerler oluşturur. Bu hücreleri düzenleyebilir veya tamamen özel bir veri kümesi eklemeden önce serileri ve kategori koleksiyonlarını temizleyebilirsiniz. Bir başka aşırı yük, varsayılan veri olmadan grafik oluşturabilir.
+Evet. Varsayılan olarak, [IShapeCollection.AddChart](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addchart/) örnek seriler, kategoriler ve değerler oluşturur. Bu hücreleri düzenleyebilir veya tamamen özel bir veri kümesi eklemeden önce serileri ve kategori koleksiyonlarını temizleyebilirsiniz. Bir aşırı yükleme, varsayılan veri olmadan da grafik oluşturabilir.
 
 **Grafik nesneleri çalışma kitabı hücrelerine nasıl bağlanır?**
 
-Seri adları, kategori etiketleri ve veri‑nokta değerleri, bir [IChartDataWorkbook](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdataworkbook/) içindeki hücrelere başvurur. Başvurulan bir hücre değiştirildiğinde ilgili grafik öğesi güncellenir. Özel veri oluştururken, her noktanın istenen kategori altında çizildiğinden emin olmak için kategori satırları ve seri‑değer satırlarını hizalı tutun.
+Seri adları, kategori etiketleri ve veri‑nokta değerleri, bir [IChartDataWorkbook](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdataworkbook/) içinde hücrelere başvurur. Başvurulan bir hücre değiştirildiğinde ilgili grafik öğesi güncellenir. Özel veri oluştururken kategori satırları ve seri‑değer satırlarını hizalı tutun; böylece her nokta istenen kategori altında çizilir.
 
-**Bir seri yerine yalnızca bir noktayı nasıl temizlerim?**
+**Bir seriyi tamamen kaldırmadan tek bir noktayı nasıl temizlerim?**
 
-İlgili değer hücresini `null` yaparak, noktanın kategori konumunu boş bir nokta olarak koruyabilirsiniz. Diğer noktaları tutmak istediğinizde, sadece bu hücreyi temizleyin. [IChartDataPointCollection.Clear](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/clear/) yalnızca tüm noktaları kaldırmak istediğinizde kullanılmalıdır; aksi takdirde seri içindeki diğer noktalar da silinir. Kategorileri de kaldırıyorsanız, tüm serileri güncelleyerek değerlerin kategori koleksiyonuyla hizalı kalmasını sağlayın.
+İlgili değer hücresini `null` yaparak noktayı boş bırakın. Bu, noktanın kategori konumunu korur ancak grafiğin boş‑değer ayarlarına göre değeri boş olarak değerlendirilir. [IChartDataPointCollection.Clear](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/clear/) yalnızca serideki tüm noktaları kaldırmak istediğinizde kullanın; aksi takdirde diğer noktalar silinir.
 
-**Boş noktalar nasıl gösterilir?**
+**Boş noktalar nasıl görüntülenir?**
 
-Sonuç, grafik türüne ve [IChart.DisplayBlanksAs](https://reference.aspose.com/slides/net/aspose.slides.charts/ichart/displayblanksas/) ayarına bağlıdır. Desteklenen grafikler, boşlukları boşluk olarak, sıfır değeri olarak ya da komşu noktaları bağlayarak gösterebilir. Sunumunuzdaki eksik verinin anlamına en uygun ayarı seçin. Tam bir örnek ve görsel karşılaştırma için [Control the Display of Empty Cells](#control-the-display-of-empty-cells) bölümüne bakın.
+Sonuç, grafik türüne ve [IChart.DisplayBlanksAs](https://reference.aspose.com/slides/net/aspose.slides.charts/ichart/displayblanksas/) ayarına bağlıdır. Desteklenen grafikler boşluklar, sıfır değerler veya komşu noktaların bağlanması şeklinde boşlukları gösterebilir. Sunumunuzdaki eksik veri anlamına en uygun ayarı seçin. Tam örnek ve görsel karşılaştırma için [Boş Hücrelerin Görüntülenmesini Kontrol Etme](#control-the-display-of-empty-cells) bölümüne bakın.
 
 **Negatif değerler nasıl biçimlendirilir?**
 
-Desteklenen çubuk, sütun ve baloncuk serileri için, [IChartSeries.InvertIfNegative](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/invertifnegative/) özelliğini etkinleştirip [IChartSeries.InvertedSolidFillColor](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/invertedsolidfillcolor/) ile negatif değer rengini ayarlayın. Bireysel bir nokta için davranışı [IChartDataPoint.InvertIfNegative](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/invertifnegative/) ile geçersiz kılabilirsiniz. Bu özellikler biçimlendirmeyi etkiler, saklanan sayısal değeri değiştirmez.
+Desteklenen çubuk, sütun ve balon serileri için [IChartSeries.InvertIfNegative](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/invertifnegative/) etkinleştirip [IChartSeries.InvertedSolidFillColor](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/invertedsolidfillcolor/) ayarlanabilir. Bireysel bir nokta için davranışı [IChartDataPoint.InvertIfNegative](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/invertifnegative/) ile geçersiz kılabilirsiniz. Bu özellikler biçimlendirmeyi etkiler, saklanan sayısal değerleri etkilemez.
 
-**Seri ve nokta her ikisi de biçimlendirilmişse hangi biçimlendirme geçerli olur?**
+**Seri ve nokta aynı anda biçimlendirildiğinde hangi biçimlendirme kazanır?**
 
-Açıkça ayarlanmış veri‑nokta biçimlendirmesi, o nokta için önceliklidir. Diğer noktalar, açıkça bir seri biçimi tanımlanmadıysa otomatik grafik stili ve teması kullanır. Üst üste gelme ve boşluk genişliği gibi grup özellikleri düzeni kontrol eder; nokta‑seviyesi biçimlendirme geçersiz kılmaz.
+Açık veri‑nokta biçimlendirmesi o nokta için önceliklidir. Diğer noktalar, seri için açık bir biçimlendirme tanımlıysa onu, tanımlı değilse otomatik grafik stili ve temasını kullanır. Örtüşme ve boşluk genişliği gibi grup özellikleri düzen yerleşimini kontrol eder; nokta‑düzeyi biçimlendirme geçersiz kılmaz.
 
-**Bir grafiğin içerebileceği seri sayısı için bir sınır var mı?**
+**Bir grafik kaç seriyi içerebilir? Bir sınır var mı?**
 
-Aspose.Slides, ayrı bir sabit seri sayısı sınırı uygulamaz. Pratik olarak, sunum dosyası kısıtlamaları, kullanılabilir bellek, işleme süresi ve grafik okunabilirliği faydalı bir sınır belirler.
+Aspose.Slides, ayrı bir sabit seri sayısı sınırı getirmez. Uygulamada, dosya formatı sınırlamaları, kullanılabilir bellek, işleme süresi ve grafik okunabilirliği pratik bir sınır belirler.
 
 **Sütunlar çok yakın ya da çok uzak olduğunda ne yapmalıyım?**
 
-Uygun üst grup serisi üzerinde [IChartSeriesGroup.GapWidth](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/gapwidth/) ayarını değiştirin. Değeri artırarak kümeler arasındaki boşluğu genişletin, azaltarak kümeleri birbirine daha yakın hâle getirin.
+Uygun üst seri grubunda [IChartSeriesGroup.GapWidth](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/gapwidth/) ayarını değiştirin. Değeri artırmak kümeler arasındaki boşluğu genişletir, azaltmak ise kümeleri birbirine yaklaştırır.

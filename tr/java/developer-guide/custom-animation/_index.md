@@ -1,5 +1,5 @@
 ---
-title: Java'da Özel Animasyon Davranışlarını Oluşturma ve Değiştirme
+title: Java'da Özel Animasyon Davranışları Oluşturma ve Değiştirme
 linktitle: Özel Animasyon
 type: docs
 weight: 151
@@ -12,34 +12,34 @@ keywords:
 - sunum
 - Java
 - Aspose.Slides
-description: "Aspose.Slides for Java ile PowerPoint sunumlarındaki özel animasyon davranışlarını ve düzenlenebilir hareket yollarını oluşturun, inceleyin ve değiştirin."
+description: "Aspose.Slides for Java ile PowerPoint sunumlarında özel animasyon davranışları ve düzenlenebilir hareket yolları oluşturun, inceleyin ve değiştirin."
 ---
 ## **Genel Bakış**
 
-Özel animasyon davranışları, bir renk değişikliği, bir şeklin döndürülmesi veya düzenlenebilir bir hareket yolu izlenmesi gibi bir animasyon etkisi içindeki bireysel işlemleri kontrol etmenizi sağlar. Bu kılavuz, davranışların nasıl oluşturulup birleştirileceğini, zamanlamalarının nasıl yapılandırılacağını, mevcut animasyonların nasıl inceleneceğini ve değiştirileceğini ve özelliklerin bir sunumun kaydedilip yeniden açılması sonrasında korunup korunmadığını gösterir.
+Özel animasyon davranışları, bir animasyon efekti içinde renk değiştirme, şekil döndürme veya düzenlenebilir bir hareket yolu izleme gibi bireysel işlemleri kontrol etmenizi sağlar. Bu kılavuz, davranışların nasıl oluşturulup birleştirileceğini, zamanlamalarının nasıl yapılandırılacağını, mevcut animasyonların nasıl inceleneceğini ve değiştirileceğini ve özelliklerinin bir sunumu kaydedip yeniden açtıktan sonra da korunup korunmadığını gösterir.
 
-Önceden tanımlı etkiler ve tıkla tetikleyiciler için [Şekil Animasyonu](/slides/tr/java/shape-animation/) bölümüne bakın.
+Önceden tanımlı efektler ve tıklama tetikleyicileri için, **[Şekil Animasyonu](/slides/tr/java/shape-animation/)** bölümüne bakın.
 
-## **Animasyon Modelini Anlama**
+## **Animasyon Modelini Anlamak**
 
-Bir animasyon **Zaman Çizelgesi → Sıra → Etki → Davranışlar** olarak düzenlenir:
+Bir animasyon **Zaman Çizelgesi → Sıra → Efekt → Davranışlar** olarak düzenlenir:
 
-- The [getTimeline](https://reference.aspose.com/slides/tr/java/com.aspose.slides/ibaseslide/#getTimeline--) method returns the slide timeline, which contains its main sequence and interactive sequences.
-- An [ISequence](https://reference.aspose.com/slides/tr/java/com.aspose.slides/isequence/) contains effects, potentially targeting different shapes.
-- An [IEffect](https://reference.aspose.com/slides/tr/java/com.aspose.slides/ieffect/) identifies a target shape, preset, subtype, and effect timing.
-- The collection returned by [IEffect.getBehaviors](https://reference.aspose.com/slides/tr/java/com.aspose.slides/ieffect/#getBehaviors--) contains the operations that implement the effect: changing color, moving, rotating, setting a property, and so on.
+- [getTimeline](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseslide/#getTimeline--) yöntemi, ana sırasını ve etkileşimli sıralarını içeren slayt zaman çizelgesini döndürür.
+- [ISequence](https://reference.aspose.com/slides/java/com.aspose.slides/isequence/) farklı şekillere yönelik olabilecek efektleri içerir.
+- [IEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ieffect/) hedef şekli, ön ayarı, alt türü ve efekt zamanlamasını tanımlar.
+- [IEffect.getBehaviors](https://reference.aspose.com/slides/java/com.aspose.slides/ieffect/#getBehaviors--) tarafından döndürülen koleksiyon, efekti uygulayan işlemleri (renk değiştirme, hareket, döndürme, bir özelliği ayarlama vb.) içerir.
 
-## **Bireysel Davranışları Oluşturma**
+## **Bireysel Davranışlar Oluşturma**
 
-Call [ISequence.addEffect](https://reference.aspose.com/slides/tr/java/com.aspose.slides/isequence/#addEffect-com.aspose.slides.IShape-int-int-int-) to create an effect and access the [getBehaviors](https://reference.aspose.com/slides/tr/java/com.aspose.slides/ieffect/#getBehaviors--) collection. A preset can populate this collection automatically. Keep its operations when extending the preset, or use [clear](https://reference.aspose.com/slides/tr/java/com.aspose.slides/ibehaviorcollection/#clear--) when deliberately replacing them.
+Bir efekt oluşturmak ve [getBehaviors](https://reference.aspose.com/slides/java/com.aspose.slides/ieffect/#getBehaviors--) koleksiyonuna erişmek için [ISequence.addEffect](https://reference.aspose.com/slides/java/com.aspose.slides/isequence/#addEffect-com.aspose.slides.IShape-int-int-int-) yöntemini çağırın. Bir ön ayar, bu koleksiyonu otomatik olarak doldurabilir. Ön ayarı genişletirken işlemlerini koruyun veya kasıtlı olarak değiştirmek istediğinizde [clear](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorcollection/#clear--) yöntemini kullanın.
 
-[IBehaviorFactory](https://reference.aspose.com/slides/tr/java/com.aspose.slides/ibehaviorfactory/) creates the eight behavior types illustrated below. Motion is covered in [Build a Motion Path](#build-a-motion-path). Each snippet includes its imports; place its executable statements inside a method. Later editing examples state which output file they use.
+[IBehaviorFactory](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorfactory/) aşağıda gösterilen sekiz davranış türünü oluşturur. Hareket, **[Bir Hareket Yolu Oluşturma](#build-a-motion-path)** bölümünde ele alınır. Her snippet, gerekli importları içerir; yürütülebilir ifadelerini bir metoda yerleştirin. Sonraki düzenleme örnekleri hangi çıktı dosyasını kullandıklarını belirtir.
 
-### **Dönme**
+### **Döndürme**
 
-Use [createRotationEffect](https://reference.aspose.com/slides/tr/java/com.aspose.slides/ibehaviorfactory/#createRotationEffect--) to create a rotation. [getBy](https://reference.aspose.com/slides/tr/java/com.aspose.slides/irotationeffect/#getBy--) specifies a relative angle in degrees; [getFrom](https://reference.aspose.com/slides/tr/java/com.aspose.slides/irotationeffect/#getFrom--) and [getTo](https://reference.aspose.com/slides/tr/java/com.aspose.slides/irotationeffect/#getTo--) specify endpoints.
+Bir döndürme oluşturmak için [createRotationEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorfactory/#createRotationEffect--) yöntemini kullanın. [getBy](https://reference.aspose.com/slides/java/com.aspose.slides/irotationeffect/#getBy--) göreceli açı (derece) belirler; [getFrom](https://reference.aspose.com/slides/java/com.aspose.slides/irotationeffect/#getFrom--) ve [getTo](https://reference.aspose.com/slides/java/com.aspose.slides/irotationeffect/#getTo--) ise uç noktaları tanımlar.
 
-The example starts with a Spin effect, replaces its preset operations with one rotation behavior, and gives that operation a two-second duration. A relative angle of 90 degrees expresses a quarter-turn from the shape's starting orientation, so no explicit starting angle is needed.
+Örnek, bir Spin efektiyle başlar, ön ayar işlemlerini tek bir döndürme davranışıyla değiştirir ve bu işleme iki saniyelik bir süre verir. 90 derece göreceli açı, şeklin başlangıç yönünden çeyrek dönüş anlamına gelir; bu nedenle açık bir başlangıç açısına gerek yoktur.
 
 ```java
 import com.aspose.slides.*;
@@ -66,13 +66,13 @@ try {
 }
 ```
 
-`rotation.pptx` contains one shape and one rotation behavior. The collection, timing, and rotation-editing examples below use this file.
+`rotation.pptx` bir şekil ve bir döndürme davranışı içerir. Aşağıdaki koleksiyon, zamanlama ve döndürme‑düzenleme örnekleri bu dosyayı kullanır.
 
-### **Ölçeklendirme**
+### **Ölçekleme**
 
-Use [createScaleEffect](https://reference.aspose.com/slides/tr/java/com.aspose.slides/ibehaviorfactory/#createScaleEffect--) with X/Y percentages: [getFrom](https://reference.aspose.com/slides/tr/java/com.aspose.slides/iscaleeffect/#getFrom--) and [getTo](https://reference.aspose.com/slides/tr/java/com.aspose.slides/iscaleeffect/#getTo--) describe the starting and ending size, while [getBy](https://reference.aspose.com/slides/tr/java/com.aspose.slides/iscaleeffect/#getBy--) describes a relative change. Here, 100 means the original size.
+[X/Y] yüzde değerleriyle [createScaleEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorfactory/#createScaleEffect--) yöntemini kullanın: [getFrom](https://reference.aspose.com/slides/java/com.aspose.slides/iscaleeffect/#getFrom--) ve [getTo](https://reference.aspose.com/slides/java/com.aspose.slides/iscaleeffect/#getTo--) başlangıç ve bitiş boyutunu, [getBy](https://reference.aspose.com/slides/java/com.aspose.slides/iscaleeffect/#getBy--) ise göreceli değişimi tanımlar. Burada 100, özgün boyutu ifade eder.
 
-The example grows both dimensions from 100% to 125% over two seconds. Using equal horizontal and vertical percentages keeps the shape's proportions; different percentages would stretch one dimension more than the other.
+Örnek, iki saniye içinde her iki boyutu %100’den %125’e büyütür. Yatay ve dikey yüzde değerleri eşit olduğunda şeklin oranı korunur; farklı yüzdeler bir boyutu diğerinden daha fazla uzatır.
 
 ```java
 import com.aspose.slides.*;
@@ -103,9 +103,9 @@ try {
 
 ### **Renk**
 
-Use [createColorEffect](https://reference.aspose.com/slides/tr/java/com.aspose.slides/ibehaviorfactory/#createColorEffect--) to change the fill from blue to orange. [getFrom](https://reference.aspose.com/slides/tr/java/com.aspose.slides/icoloreffect/#getFrom--) and [getTo](https://reference.aspose.com/slides/tr/java/com.aspose.slides/icoloreffect/#getTo--) are colors; [getBy](https://reference.aspose.com/slides/tr/java/com.aspose.slides/icoloreffect/#getBy--) is a color offset. [IBehavior.getProperties](https://reference.aspose.com/slides/tr/java/com.aspose.slides/ibehavior/#getProperties--) identifies the attribute being animated.
+[İcolorEffect.setColorSpace](https://reference.aspose.com/slides/java/com.aspose.slides/icoloreffect/#setColorSpace-int-) ile [getFrom](https://reference.aspose.com/slides/java/com.aspose.slides/icoloreffect/#getFrom--) ve [getTo](https://reference.aspose.com/slides/java/com.aspose.slides/icoloreffect/#getTo--) dolgu renkleri arasında PowerPoint’in nasıl ara değer üreteceğini seçin. [ColorSpace.RGB](https://reference.aspose.com/slides/java/com.aspose.slides/colorspace/#RGB) kırmızı, yeşil ve mavi kanalları arasında ara değer üretir. HSL ise renk tonu, doygunluk ve parlaklık kullanır. HSL için, [IColorEffect.setDirection](https://reference.aspose.com/slides/java/com.aspose.slides/icoloreffect/#setDirection-int-) yöntemi, renk tonu çarkı etrafında **[saat yönünde veya saat yönünün tersinde](https://reference.aspose.com/slides/java/com.aspose.slides/colordirection/)** yolu seçer. Her iki yön de şekil yerinde iken başlangıç rengine doğru bitiş rengine geçiş yapar.
 
-The shape's solid fill is initialized to blue, matching the animation's starting color. Selecting the fill-color attribute tells the behavior which part of the shape to change; the color endpoints alone do not identify that attribute. The saved effect describes a two-second transition to orange.
+Örnek, üç dikdörtgenin dolgusunu kırmızıdan maviye animasyonla değiştirmek için [createColorEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorfactory/#createColorEffect--) yöntemini kullanır. Üçü aynı anda başlar ve altı saniye sürer.
 
 ```java
 import com.aspose.slides.*;
@@ -115,34 +115,49 @@ Presentation presentation = new Presentation();
 try {
     ISlide slide = presentation.getSlides().get_Item(0);
 
-    IAutoShape shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, 100, 100, 160, 80);
-    shape.getFillFormat().setFillType(FillType.Solid);
-    shape.getFillFormat().getSolidFillColor().setColor(Color.BLUE);
-
-    IEffect effect = slide.getTimeline().getMainSequence().addEffect(shape, EffectType.ChangeFillColor, EffectSubtype.None, EffectTriggerType.OnClick);
-    effect.getBehaviors().clear();
-
     IBehaviorFactory factory = new BehaviorFactory();
-    IColorEffect color = factory.createColorEffect();
-    color.getProperties().add(BehaviorProperty.getFillColor().getValue());
-    color.getFrom().setColor(Color.BLUE);
-    Color orange = new Color(255, 165, 0);
-    color.getTo().setColor(orange);
-    color.getTiming().setDuration(2f);
 
-    effect.getBehaviors().add(color);
+    String[] labels = { "RGB", "HSL clockwise", "HSL counterclockwise" };
+    int[] spaces = { ColorSpace.RGB, ColorSpace.HSL, ColorSpace.HSL };
+    int[] directions = { ColorDirection.Clockwise, ColorDirection.Clockwise, ColorDirection.CounterClockwise };
 
-    presentation.save("color.pptx", SaveFormat.Pptx);
+    int x = 30;
+    for (int i = 0; i < labels.length; i++) {
+        IAutoShape shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, x, 190, 210, 120);
+        shape.addTextFrame(labels[i]);
+        shape.getFillFormat().setFillType(FillType.Solid);
+        shape.getFillFormat().getSolidFillColor().setColor(Color.RED);
+
+        IEffect effect = slide.getTimeline().getMainSequence().addEffect(shape, EffectType.ChangeFillColor, EffectSubtype.None, EffectTriggerType.WithPrevious);
+        effect.getBehaviors().clear();
+
+        IColorEffect color = factory.createColorEffect();
+        color.getProperties().add(BehaviorProperty.getFillColor().getValue());
+        color.getFrom().setColor(Color.RED);
+        color.getTo().setColor(Color.BLUE);
+        color.setColorSpace(spaces[i]);
+        color.setDirection(directions[i]);
+        color.getTiming().setDuration(6f);
+        effect.getBehaviors().add(color);
+
+        x += 225;
+    }
+
+    presentation.save("color-spaces.pptx", SaveFormat.Pptx);
 } finally {
     presentation.dispose();
 }
 ```
 
+`color-spaces.pptx` dosyasını PowerPoint’te açın ve **F5** tuşuna basarak slayt gösterisini başlatın. Doldurmanın geçişin ortasındaki haline bakın. RGB dikdörtgeni koyu mor üzerinden, saat yönündeki HSL dikdörtgeni yeşil üzerinden, saat yönünün tersindeki HSL dikdörtgeni ise parlak macenta üzerinden geçer.
+
+![Koyu mor, yeşil ve macenta üzerinden sırasıyla kırmızıdan maviye değişen üç dikdörtgen.](color-spaces.gif)
+
 ### **Filtre**
 
-Use [createFilterEffect](https://reference.aspose.com/slides/tr/java/com.aspose.slides/ibehaviorfactory/#createFilterEffect--) to select a wipe. [getType](https://reference.aspose.com/slides/tr/java/com.aspose.slides/ifiltereffect/#getType--), [getSubtype](https://reference.aspose.com/slides/tr/java/com.aspose.slides/ifiltereffect/#getSubtype--), and [getReveal](https://reference.aspose.com/slides/tr/java/com.aspose.slides/ifiltereffect/#getReveal--) specify the filter, direction, and whether to reveal or hide the shape.
+Bir silme efekti seçmek için [createFilterEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorfactory/#createFilterEffect--) yöntemini kullanın. [getType](https://reference.aspose.com/slides/java/com.aspose.slides/ifiltereffect/#getType--), [getSubtype](https://reference.aspose.com/slides/java/com.aspose.slides/ifiltereffect/#getSubtype--) ve [getReveal](https://reference.aspose.com/slides/java/com.aspose.slides/ifiltereffect/#getReveal--) sırasıyla filtrenin, yönün ve şeklin gösterilip gizleneceğini belirler.
 
-This example configures a two-second wipe that reveals the shape using the right-direction subtype. The filter settings belong to the behavior inside the effect, so they are configured after the preset's original operations have been removed.
+Bu örnek, sağ yönde bir alt tür kullanarak şekli iki saniyelik bir silme efektiyle ortaya çıkarır. Filtre ayarları, efektin içindeki davranışa aittir; bu nedenle ön ayarın orijinal işlemleri kaldırıldıktan sonra yapılandırılır.
 
 ```java
 import com.aspose.slides.*;
@@ -173,9 +188,9 @@ try {
 
 ### **Özellik**
 
-Use [createPropertyEffect](https://reference.aspose.com/slides/tr/java/com.aspose.slides/ibehaviorfactory/#createPropertyEffect--) to animate opacity. [getFrom](https://reference.aspose.com/slides/tr/java/com.aspose.slides/ipropertyeffect/#getFrom--), [getTo](https://reference.aspose.com/slides/tr/java/com.aspose.slides/ipropertyeffect/#getTo--), and [getBy](https://reference.aspose.com/slides/tr/java/com.aspose.slides/ipropertyeffect/#getBy--) are strings interpreted using [getValueType](https://reference.aspose.com/slides/tr/java/com.aspose.slides/ipropertyeffect/#getValueType--) and [getCalcMode](https://reference.aspose.com/slides/tr/java/com.aspose.slides/ipropertyeffect/#getCalcMode--). Choose endpoints or a relative offset rather than setting all three indiscriminately.
+Şeffaflığı animasyonlamak için [createPropertyEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorfactory/#createPropertyEffect--) yöntemini kullanın. [getFrom](https://reference.aspose.com/slides/java/com.aspose.slides/ipropertyeffect/#getFrom--), [getTo](https://reference.aspose.com/slides/java/com.aspose.slides/ipropertyeffect/#getTo--) ve [getBy](https://reference.aspose.com/slides/java/com.aspose.slides/ipropertyeffect/#getBy--) dizeleri, [getValueType](https://reference.aspose.com/slides/java/com.aspose.slides/ipropertyeffect/#getValueType--) ve [getCalcMode](https://reference.aspose.com/slides/java/com.aspose.slides/ipropertyeffect/#getCalcMode--) ile yorumlanır. Üçünü aynı anda rastgele ayarlamak yerine uç noktaları ya da göreceli offset’i seçin.
 
-Here, the selected attribute is opacity, and the numeric strings represent a change from 25% opacity to full opacity. Linear interpolation describes a gradual change between those values. When adapting this example to another attribute, choose a value type and endpoint values appropriate to that attribute.
+Burada seçilen öznitelik şeffaflık olup, sayısal dizeler %25 şeffaflıktan tam şeffaflığa bir değişimi temsil eder. Doğrusal ara değer, bu iki değer arasında kademeli bir değişim tanımlar. Başka bir özniteliğe uyarlarken, o öznitelik için uygun bir değer türü ve uç değerleri seçin.
 
 ```java
 import com.aspose.slides.*;
@@ -206,11 +221,11 @@ try {
 }
 ```
 
-### **Ayarla**
+### **Ayarlama**
 
-Use [createSetEffect](https://reference.aspose.com/slides/tr/java/com.aspose.slides/ibehaviorfactory/#createSetEffect--) to assign visibility through [getTo](https://reference.aspose.com/slides/tr/java/com.aspose.slides/iseteffect/#getTo--). A set behavior does not interpolate between endpoints.
+Görünürlüğü atamak için [createSetEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorfactory/#createSetEffect--) yöntemini kullanın ve [getTo](https://reference.aspose.com/slides/java/com.aspose.slides/iseteffect/#getTo--) ile değeri belirleyin. Bir set davranışı, uç noktalar arasında ara değer üretmez.
 
-The example selects the visibility attribute and assigns the string `visible` when the behavior runs. The rectangle is already visible in this minimal presentation, so the assignment may not produce an obvious visual change on its own. Such an operation is useful as part of a larger effect that also controls when the shape becomes hidden or visible.
+Örnek, görünürlük özniteliğini seçer ve davranış çalıştığında dize `visible` atar. Dikdörtgen bu minimal sunumda zaten görünür olduğundan, atama tek başına belirgin bir görsel değişiklik yaratmayabilir. Bu tür bir işlem, şeklin gizlenip gösterileceğini de kontrol eden daha büyük bir efektin parçası olarak yararlıdır.
 
 ```java
 import com.aspose.slides.*;
@@ -239,9 +254,9 @@ try {
 
 ### **Komut**
 
-Use [createCommandEffect](https://reference.aspose.com/slides/tr/java/com.aspose.slides/ibehaviorfactory/#createCommandEffect--) and configure [getType](https://reference.aspose.com/slides/tr/java/com.aspose.slides/icommandeffect/#getType--), [getCommandString](https://reference.aspose.com/slides/tr/java/com.aspose.slides/icommandeffect/#getCommandString--), and [getShapeTarget](https://reference.aspose.com/slides/tr/java/com.aspose.slides/icommandeffect/#getShapeTarget--). Place a WAV recording named `sample.wav` in the working directory. This example embeds it with [addAudioFrameEmbedded](https://reference.aspose.com/slides/tr/java/com.aspose.slides/ishapecollection/#addAudioFrameEmbedded-float-float-float-float-java.io.InputStream-) and attaches a play command to the audio frame.
+[createCommandEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorfactory/#createCommandEffect--) yöntemini kullanın ve [getType](https://reference.aspose.com/slides/java/com.aspose.slides/icommandeffect/#getType--), [getCommandString](https://reference.aspose.com/slides/java/com.aspose.slides/icommandeffect/#getCommandString--), [getShapeTarget](https://reference.aspose.com/slides/java/com.aspose.slides/icommandeffect/#getShapeTarget--) ayarlarını yapın. Çalışma dizinine `sample.wav` adlı bir WAV kaydı yerleştirin. Bu örnek, kaydı [addAudioFrameEmbedded](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addAudioFrameEmbedded-float-float-float-float-java.io.InputStream-) ile gömer ve ses çerçevesine bir oynatma komutu ekler.
 
-The audio frame is both the effect's target and the command's target. This connects the play request to the embedded recording; a command string by itself does not identify which media object to control. The effect is configured to start on a click during the slideshow.
+Ses çerçevesi hem efektin hem de komutun hedefidir. Bu, oynatma isteğini gömülü kayda bağlar; yalnız bir komut dizesi hangi medya nesnesinin kontrol edileceğini belirtmez. Efekt, slayt gösterisi sırasında bir tıklama ile başlaması için yapılandırılır.
 
 ```java
 import com.aspose.slides.*;
@@ -275,13 +290,13 @@ try {
 }
 ```
 
-Saving stores the command in `command.pptx`; it does not play the recording. Playback requires a slideshow player that supports the command and its media target.
+Kaydetme, komutu `command.pptx` içinde saklar; kayıt otomatik olarak çalınmaz. Oynatma, komutu ve medya hedefini destekleyen bir slayt gösterisi oynatıcı gerektirir.
 
 ## **Davranış Koleksiyonunu Yönetme**
 
-[IBehaviorCollection](https://reference.aspose.com/slides/tr/java/com.aspose.slides/ibehaviorcollection/) supports [add](https://reference.aspose.com/slides/tr/java/com.aspose.slides/ibehaviorcollection/#add-com.aspose.slides.IBehavior-), [insert](https://reference.aspose.com/slides/tr/java/com.aspose.slides/ibehaviorcollection/#insert-int-com.aspose.slides.IBehavior-), [remove](https://reference.aspose.com/slides/tr/java/com.aspose.slides/ibehaviorcollection/#remove-com.aspose.slides.IBehavior-), and [removeAt](https://reference.aspose.com/slides/tr/java/com.aspose.slides/ibehaviorcollection/#removeAt-int-). This example opens `rotation.pptx`, adds scaling, moves it before rotation, and removes the rotation. Removing and reinserting the same object changes its stored position without making a copy.
+[IBehaviorCollection](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorcollection/) **[add](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorcollection/#add-com.aspose.slides.IBehavior-)**, **[insert](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorcollection/#insert-int-com.aspose.slides.IBehavior-)**, **[remove](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorcollection/#remove-com.aspose.slides.IBehavior-)** ve **[removeAt](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorcollection/#removeAt-int-)** yöntemlerini destekler. Bu örnek, `rotation.pptx` dosyasını açar, ölçekleme ekler, ölçeklemeyi döndürmeden önce yerleştirir ve döndürmeyi kaldırır. Aynı nesneyi kaldırıp yeniden eklemek, kopya oluşturmadan konumunu değiştirir.
 
-The sequence of edits changes the collection from rotation–scale to scale–rotation, then to scale only. Indices refer to the current collection, so the removal uses the rotation's new index after reordering. The final enumeration confirms which behavior will be saved.
+Düzenlemeler sırasıyla koleksiyonu **döndürme–ölçekleme** → **ölçekleme–döndürme** → **yalnız ölçekleme** şeklinde değiştirir. İndeksler geçerli koleksiyona göre değerlendirilir; kaldırma işlemi, yeniden sıralamadan sonraki döndürmenin yeni indeksini kullanır. Son sayma, kaydedilecek davranışı doğrular.
 
 ```java
 import com.aspose.slides.*;
@@ -312,17 +327,17 @@ try {
 }
 ```
 
-The output is `ScaleEffect`: only scaling remains. Collection order does not, by itself, schedule behaviors one after another. Clear the collection only when replacing all its operations.
+Çıktı `ScaleEffect`’tir: yalnızca ölçekleme kalır. Koleksiyon sırası, davranışları otomatik olarak birbiri ardına zamanlamaz; yalnız **clear** tüm işlemleri değiştirmek istediğinizde kullanılmalıdır.
 
 ## **Davranış Zamanlamasını Yapılandırma**
 
-[IBehavior.getTiming](https://reference.aspose.com/slides/tr/java/com.aspose.slides/ibehavior/#getTiming--) exposes [ITiming](https://reference.aspose.com/slides/tr/java/com.aspose.slides/itiming/), independently of [IEffect.getTiming](https://reference.aspose.com/slides/tr/java/com.aspose.slides/ieffect/#getTiming--). Effect timing schedules the enclosing effect; behavior timing describes an operation inside it.
+[IBehavior.getTiming](https://reference.aspose.com/slides/java/com.aspose.slides/ibehavior/#getTiming--) **[ITiming](https://reference.aspose.com/slides/java/com.aspose.slides/itiming/)**’i **[IEffect.getTiming](https://reference.aspose.com/slides/java/com.aspose.slides/ieffect/#getTiming--)**’den bağımsız olarak ortaya çıkar. Efekt zamanlaması kapsayan efekti planlarken, davranış zamanlaması içinde gerçekleşen bir işlemi tanımlar.
 
-### **Süre, Gecikme, Tekrar ve Hızlanma Ayarlama**
+### **Süre, Gecikme, Tekrar ve İvme Ayarlama**
 
-Open `rotation.pptx` and set the duration ([getDuration](https://reference.aspose.com/slides/tr/java/com.aspose.slides/itiming/#getDuration--)) and trigger delay ([getTriggerDelayTime](https://reference.aspose.com/slides/tr/java/com.aspose.slides/itiming/#getTriggerDelayTime--)) in seconds, then configure the repeat count through [setRepeatCount](https://reference.aspose.com/slides/tr/java/com.aspose.slides/itiming/#setRepeatCount-float-). [getAccelerate](https://reference.aspose.com/slides/tr/java/com.aspose.slides/itiming/#getAccelerate--) and [getDecelerate](https://reference.aspose.com/slides/tr/java/com.aspose.slides/itiming/#getDecelerate--) are fractions of the duration; keep their sum at most 1.
+`rotation.pptx` dosyasını açın ve saniye cinsinden **[getDuration](https://reference.aspose.com/slides/java/com.aspose.slides/itiming/#getDuration--)** ile süreyi, **[getTriggerDelayTime](https://reference.aspose.com/slides/java/com.aspose.slides/itiming/#getTriggerDelayTime--)** ile tetikleme gecikmesini ayarlayın; ardından **[setRepeatCount](https://reference.aspose.com/slides/java/com.aspose.slides/itiming/#setRepeatCount-float-)** ile tekrar sayısını belirleyin. **[getAccelerate](https://reference.aspose.com/slides/java/com.aspose.slides/itiming/#getAccelerate--)** ve **[getDecelerate](https://reference.aspose.com/slides/java/com.aspose.slides/itiming/#getDecelerate--)** değerleri sürenin kesirleridir; toplamları en fazla 1 olmalıdır.
 
-The input file is the one created in the rotation example, where the first behavior is known to be a rotation. This example changes only that behavior's timing; its 90-degree angle remains intact. Keeping the angle and timing separate makes it easier to adjust the pace without rebuilding the animation.
+Girdi dosyası, döndürme örneğinde oluşturulan dosyadır; ilk davranışın bir döndürme olduğu bilinir. Bu örnek yalnız o davranışın zamanlamasını değiştirir; 90‑derecelik açı aynı kalır. Açıyı ve zamanlamayı ayrı tutmak, animasyonu yeniden inşa etmeden hızı ayarlamayı kolaylaştırır.
 
 ```java
 import com.aspose.slides.*;
@@ -344,33 +359,33 @@ try {
 }
 ```
 
-The behavior uses a two-second duration, a half-second delay, and a repeat count of 3. The first and last 20% of its duration are used for acceleration and deceleration.
+Davranış iki saniyelik bir süre, yarım saniyelik bir gecikme ve 3 tekrar sayısı kullanır. Sürenin ilk ve son %20’lik kısmı ivme ve yavaşlama için ayrılmıştır.
 
-Other repeat policies include [getRepeatDuration](https://reference.aspose.com/slides/tr/java/com.aspose.slides/itiming/#getRepeatDuration--), [getRepeatUntilEndSlide](https://reference.aspose.com/slides/tr/java/com.aspose.slides/itiming/#getRepeatUntilEndSlide--), and [getRepeatUntilNextClick](https://reference.aspose.com/slides/tr/java/com.aspose.slides/itiming/#getRepeatUntilNextClick--); choose a policy rather than enabling them all together. [getAutoReverse](https://reference.aspose.com/slides/tr/java/com.aspose.slides/itiming/#getAutoReverse--) plays the animation backwards after the forward pass. Acceleration and deceleration apply to continuous changes, not discrete assignments or commands.
+Diğer tekrar politikaları **[getRepeatDuration](https://reference.aspose.com/slides/java/com.aspose.slides/itiming/#getRepeatDuration--)**, **[getRepeatUntilEndSlide](https://reference.aspose.com/slides/java/com.aspose.slides/itiming/#getRepeatUntilEndSlide--)**, **[getRepeatUntilNextClick](https://reference.aspose.com/slides/java/com.aspose.slides/itiming/#getRepeatUntilNextClick--)**; hepsini aynı anda etkinleştirmek yerine birini seçin. **[getAutoReverse](https://reference.aspose.com/slides/java/com.aspose.slides/itiming/#getAutoReverse--)** ileri geçişten sonra animasyonu tersine oynatır. İvme ve yavaşlama sürekli değişimlere uygulanır; kesikli atamaları veya komutları etkilemez.
 
 ## **Bir Hareket Yolu Oluşturma**
 
-Use [createMotionEffect](https://reference.aspose.com/slides/tr/java/com.aspose.slides/ibehaviorfactory/#createMotionEffect--) to create motion. Its [getFrom](https://reference.aspose.com/slides/tr/java/com.aspose.slides/imotioneffect/#getFrom--), [getTo](https://reference.aspose.com/slides/tr/java/com.aspose.slides/imotioneffect/#getTo--), and [getBy](https://reference.aspose.com/slides/tr/java/com.aspose.slides/imotioneffect/#getBy--) describe percentage-based coordinates or offsets. For an editable route, create a [MotionPath](https://reference.aspose.com/slides/tr/java/com.aspose.slides/motionpath/) and assign it with [IMotionEffect.setPath](https://reference.aspose.com/slides/tr/java/com.aspose.slides/imotioneffect/#setPath-com.aspose.slides.IMotionPath-). [IMotionPath](https://reference.aspose.com/slides/tr/java/com.aspose.slides/imotionpath/) stores the path commands.
+Hareket oluşturmak için [createMotionEffect](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorfactory/#createMotionEffect--) yöntemini kullanın. **[getFrom](https://reference.aspose.com/slides/java/com.aspose.slides/imotioneffect/#getFrom--)**, **[getTo](https://reference.aspose.com/slides/java/com.aspose.slides/imotioneffect/#getTo--)** ve **[getBy](https://reference.aspose.com/slides/java/com.aspose.slides/imotioneffect/#getBy--)**, yüzde‑tabanlı koordinatları veya offset’leri tanımlar. Düzenlenebilir bir rota için **[MotionPath](https://reference.aspose.com/slides/java/com.aspose.slides/motionpath/)** oluşturun ve **[IMotionEffect.setPath](https://reference.aspose.com/slides/java/com.aspose.slides/imotioneffect/#setPath-com.aspose.slides.IMotionPath-)** ile atayın. **[IMotionPath](https://reference.aspose.com/slides/java/com.aspose.slides/imotionpath/)** yol komutlarını saklar.
 
-[MotionCommandPathType](https://reference.aspose.com/slides/tr/java/com.aspose.slides/motioncommandpathtype/) selects the operation:
+**[MotionCommandPathType](https://reference.aspose.com/slides/java/com.aspose.slides/motioncommandpathtype/)** işlemi seçer:
 
-| Command | Points | Meaning |
+| Komut | Nokta Sayısı | Anlamı |
 | --- | --- | --- |
-| MoveTo | One | Set the starting position. |
-| LineTo | One | Move along a straight segment to its endpoint. |
-| CurveTo | Three | Follow a cubic curve defined by two control points and an endpoint. |
-| CloseLoop | None | Return to the starting position. |
-| End | None | Finish the path. |
+| MoveTo | One | Başlangıç konumunu ayarlar. |
+| LineTo | One | Düz bir segment boyunca son noktasına hareket eder. |
+| CurveTo | Three | İki kontrol noktası ve bir son nokta tarafından tanımlanan kübik bir eğriyi izler. |
+| CloseLoop | None | Başlangıç konumuna geri döner. |
+| End | None | Yolu sonlandırır. |
 
-[MotionPathPointsType](https://reference.aspose.com/slides/tr/java/com.aspose.slides/motionpathpointstype/) describes point-editing characteristics, such as corner or smooth points. It does not replace the command type. Use a curve point type for the curve example below, and a corner point type for the straight segments.
+**[MotionPathPointsType](https://reference.aspose.com/slides/java/com.aspose.slides/motionpathpointstype/)** nokta‑düzenleme özelliklerini (köşe veya yumuşak nokta) tanımlar; komut türünün yerini tutmaz. Aşağıdaki eğri örneği için bir eğri nokta türü, düz segmentler için bir köşe nokta türü kullanın.
 
-Path coordinates are normalized to slide dimensions: an X displacement of 0.25 represents one quarter of the slide width, not 0.25 points. Positive Y runs downward. Absolute commands specify positions in the path coordinate system; relative commands specify offsets from the current position. This is separate from [getOrigin](https://reference.aspose.com/slides/tr/java/com.aspose.slides/imotioneffect/#getOrigin--), which selects the path's reference frame, and [getPathEditMode](https://reference.aspose.com/slides/tr/java/com.aspose.slides/imotioneffect/#getPathEditMode--), which controls how the path moves when the shape is moved.
+Yol koordinatları slayt boyutlarına göre normalleştirilir: X eksenindeki 0.25 kaydırma, slayt genişliğinin dörtte birini temsil eder, 0.25 puan değil. Pozitif Y aşağı doğru gider. **Absolute** komutlar yol koordinat sisteminde konum belirler; **relative** komutlar geçerli konuma offset ekler. Bu, **[getOrigin](https://reference.aspose.com/slides/java/com.aspose.slides/imotioneffect/#getOrigin--)** ile yolun referans çerçevesini, **[getPathEditMode](https://reference.aspose.com/slides/java/com.aspose.slides/imotioneffect/#getPathEditMode--)** ile şekil hareket ettirildiğinde yolun nasıl hareket edeceğini belirlemekten farklıdır.
 
-### **Düz Bir Yol Oluşturma**
+### **Doğru Bir Yol Oluşturma**
 
-Create a motion behavior with a starting point, one straight segment, and an end command. [IMotionPath.add](https://reference.aspose.com/slides/tr/java/com.aspose.slides/imotionpath/#add-int-java.awt.geom.Point2D.Float---int-boolean-) takes the command type, its points, the point type, and a relative-coordinate flag.
+Başlangıç noktası, bir düz segment ve bir **End** komutu içeren bir hareket davranışı oluşturun. **[IMotionPath.add](https://reference.aspose.com/slides/java/com.aspose.slides/imotionpath/#add-int-java.awt.geom.Point2D.Float---int-boolean-)** komut tipini, noktalarını, nokta tipini ve göreceli‑koordinat bayrağını alır.
 
-The starting command establishes (0, 0), and the line ends at (0.25, 0), giving the route a horizontal displacement of one quarter of the slide width. The ending command has no coordinate points. Once the path is assigned, adding the motion behavior to the effect connects that route to the rectangle.
+Başlangıç komutu **(0, 0)** oluşturur ve çizgi **(0.25, 0)** noktasında sona erer; bu, rotanın slayt genişliğinin dörtte birine yatay bir kaydırma yapması demektir. **End** komutunun koordinat noktası yoktur. Yol atandıktan sonra, hareket davranışı efekte eklenerek bu rotayı dikdörtgene bağlar.
 
 ```java
 import com.aspose.slides.*;
@@ -404,13 +419,13 @@ try {
 }
 ```
 
-`motion.pptx` contains one motion behavior with three path commands. The following file-editing examples use this known structure.
+`motion.pptx` bir hareket davranışı ve üç yol komutu içerir. Aşağıdaki dosya‑düzenleme örnekleri bu yapı üzerine kuruludur.
 
 ### **Mutlak ve Göreceli Koordinatları Karşılaştırma**
 
-These two path objects describe the same route. The absolute command ends at (0.3, 0.1); the relative command adds (0.1, 0.1) to the current position, (0.2, 0).
+Bu iki yol nesnesi aynı rotayı tanımlar. Mutlak komut **(0.3, 0.1)** noktasında biter; göreceli komut mevcut konuma **(0.1, 0.1)** ekleyerek **(0.2, 0)** noktasına ulaşır.
 
-Both paths start at the same position. For the relative line, add its X and Y offsets to the current position to obtain the endpoint; for the absolute line, read the endpoint directly. Switching the flag without converting the coordinates would describe a different route.
+Her iki yol da aynı konumdan başlar. Göreceli çizgi için, X ve Y offset’lerini mevcut konuma ekleyerek son noktayı elde edin; mutlak çizgi için son noktayı doğrudan okuyun. Bayrağı dönüştürmeden değiştirmek farklı bir rota tanımlar.
 
 ```java
 import com.aspose.slides.*;
@@ -425,13 +440,13 @@ relativePath.add(MotionCommandPathType.MoveTo, new Point2D.Float[] { new Point2D
 relativePath.add(MotionCommandPathType.LineTo, new Point2D.Float[] { new Point2D.Float(0.1f, 0.1f) }, MotionPathPointsType.Corner, true);
 ```
 
-Assign either path to a motion behavior to use it in a presentation. The final Boolean argument selects relative coordinates for that command.
+Her iki yolu da bir hareket davranışına atayarak bir sunumda kullanabilirsiniz. Son **Boolean** argüman, o komut için göreceli koordinatları seçer.
 
 ### **Bir Çizgiyi Eğriyle Değiştirme**
 
-Open `motion.pptx` and replace its line command with a cubic curve. Supply the two control points first, followed by the endpoint.
+`motion.pptx` dosyasını açın ve çizgi komutunu bir kübik eğriyle değiştirin. Önce iki kontrol noktasını, ardından son noktayı sağlayın.
 
-The starting position is supplied by the preceding command. The first two points shape the curve, while the third is its destination; they are not three successive destinations. Updating the command type, point-editing type, and point array together keeps the segment consistent with its new geometry.
+Başlangıç konumu, önceki komut tarafından sağlanır. İlk iki nokta eğriyi şekillendirirken, üçüncü nokta hedefidir; üçü de ardışık hedefler değildir. Komut tipini, nokta‑düzenleme tipini ve nokta dizisini birlikte güncellemek, segmentin yeni geometrisiyle tutarlı kalmasını sağlar.
 
 ```java
 import com.aspose.slides.*;
@@ -453,17 +468,23 @@ try {
 }
 ```
 
-The path in `curve.pptx` still has three commands; its middle command now defines a curve.
+`curve.pptx` içindeki yol hâlâ üç komut içerir; orta komut artık bir eğri tanımlar.
+
+<!-- visual-explanation:custom-animation:start -->
+[![Turuncu düz segment .25,0’da sona erer; mavi kübik ikame iki işaretli kontrol noktasını ve .3,.1’de sona erer.](visual-custom-animation-b1f00ab59d82.svg)](visual-custom-animation-b1f00ab59d82.svg)
+
+*Orijinal çizgi (0.25, 0) noktasında biter. Kübik ikamesi (0.1, 0) ve (0.2, 0.1) kontrol noktalarını kullanır, ardından (0.3, 0.1)’de sona erer. Önceki komut başlangıcı sağlar; kontrol noktaları ardışık hedefler değildir.*
+<!-- visual-explanation:custom-animation:end -->
 
 ## **Kaydedilmiş Bir Yolu İnceleme ve Düzenleme**
 
-Each [IMotionCmdPath](https://reference.aspose.com/slides/tr/java/com.aspose.slides/imotioncmdpath/) exposes [getPoints](https://reference.aspose.com/slides/tr/java/com.aspose.slides/imotioncmdpath/#getPoints--), [getCommandType](https://reference.aspose.com/slides/tr/java/com.aspose.slides/imotioncmdpath/#getCommandType--), [getPointsType](https://reference.aspose.com/slides/tr/java/com.aspose.slides/imotioncmdpath/#getPointsType--), and [isRelative](https://reference.aspose.com/slides/tr/java/com.aspose.slides/imotioncmdpath/#isRelative--). The following examples use the known three-command path in `motion.pptx`. For arbitrary input, locate the intended effect and check command types and point counts before editing by index.
+Her **[IMotionCmdPath](https://reference.aspose.com/slides/java/com.aspose.slides/imotioncmdpath/)**, **[getPoints](https://reference.aspose.com/slides/java/com.aspose.slides/imotioncmdpath/#getPoints--)**, **[getCommandType](https://reference.aspose.com/slides/java/com.aspose.slides/imotioncmdpath/#getCommandType--)**, **[getPointsType](https://reference.aspose.com/slides/java/com.aspose.slides/imotioncmdpath/#getPointsType--)** ve **[isRelative](https://reference.aspose.com/slides/java/com.aspose.slides/imotioncmdpath/#isRelative--)** metodlarını ortaya çıkarır. Aşağıdaki örnekler `motion.pptx` içindeki üç‑komutlu yolu kullanır. Rastgele bir girdi için, düzenlemeden önce hedef efekti bulun, komut türlerini ve nokta sayılarını kontrol edin.
 
 ### **Komutları ve Koordinatları Okuma**
 
-Read the path without changing it. End and close-loop commands need no points, so allow for a null point array.
+Yolu değiştirmeden okuyun. **End** ve **CloseLoop** komutları nokta gerektirmez; bu nedenle null nokta dizisine izin verin.
 
-The output pairs each numeric command type with its relative-coordinate flag before listing its points. This lets you distinguish an endpoint from an offset before modifying the path. A curve would list three points, whereas the straight line in this file lists only one.
+Çıktı, her sayısal komut türünü göreceli‑koordinat bayrağıyla eşleştirir ve ardından noktalarını listeler. Bu, bir noktanın uç değer mi yoksa offset mi olduğunu değişiklik yapmadan önce ayırt etmenizi sağlar. Eğri üç nokta listeler; bu dosyadaki düz çizgi yalnız bir nokta listeler.
 
 ```java
 import com.aspose.slides.*;
@@ -487,13 +508,13 @@ try {
 }
 ```
 
-The listing contains a starting point, an absolute line ending at (0.25, 0), and an end command.
+Liste bir başlangıç noktası, **(0.25, 0)**’da biten mutlak bir çizgi ve bir **End** komutu içerir.
 
-### **Bir Uç Noktayı Değiştirme**
+### **Uç Noktayı Değiştirme**
 
-Open `motion.pptx` and replace the line's point array to move its endpoint.
+`motion.pptx` dosyasını açın ve çizginin nokta dizisini değiştirerek uç noktasını taşıyın.
 
-In the input file, index 0 is the starting command and index 1 is the line. Replacing the line's single point changes its destination without changing its command type, timing, or position in the collection. Because the command uses absolute coordinates, the new pair specifies a position rather than an added offset.
+Girdi dosyasında, indeks 0 başlangıç komutu, indeks 1 çizgidir. Çizginin tek noktasını değiştirmek, komut türünü, zamanlamasını veya koleksiyondaki konumunu etkilemeden hedefi değiştirir. Komut mutlak koordinat kullandığından, yeni çift bir konumu (offset değil) belirtir.
 
 ```java
 import com.aspose.slides.*;
@@ -512,13 +533,13 @@ try {
 }
 ```
 
-The line in `motion-endpoint.pptx` ends at (0.4, 0.1); the original file is unchanged.
+`motion-endpoint.pptx` içindeki çizgi **(0.4, 0.1)** noktasında biter; orijinal dosya değişmeden kalır.
 
 ### **Bir Segmenti Değiştirme**
 
-Use [insert](https://reference.aspose.com/slides/tr/java/com.aspose.slides/imotionpath/#insert-int-int-java.awt.geom.Point2D.Float---int-boolean-) and [removeAt](https://reference.aspose.com/slides/tr/java/com.aspose.slides/imotionpath/#removeAt-int-) to replace the line in `motion.pptx`. Inserting shifts the old line to index 2.
+`motion.pptx` içinde çizgiyi değiştirmek için **[insert](https://reference.aspose.com/slides/java/com.aspose.slides/imotionpath/#insert-int-int-java.awt.geom.Point2D.Float---int-boolean-)** ve **[removeAt](https://reference.aspose.com/slides/java/com.aspose.slides/imotionpath/#removeAt-int-)** yöntemlerini kullanın. Ekleme, eski çizgiyi indeks 2’ye kaydırır.
 
-This demonstrates replacing a command object rather than editing its existing coordinates. After insertion, the collection temporarily contains the starting command, the new line, the old line, and the end command. Removing index 2 discards the old line and leaves the new route in place.
+Bu, mevcut koordinatları düzenlemek yerine bir komut nesnesini değiştirmeyi gösterir. Eklemeden sonra koleksiyon geçici olarak **başlangıç komutu, yeni çizgi, eski çizgi, End** içerir. İndeks 2’yi kaldırmak eski çizgiyi atar ve yeni rotayı yerinde bırakır.
 
 ```java
 import com.aspose.slides.*;
@@ -539,13 +560,13 @@ try {
 }
 ```
 
-The saved path still has three commands, with the new line ending at (0.2, 0.1) and the end command last.
+Kaydedilmiş yol hâlâ üç komut içerir; yeni çizgi **(0.2, 0.1)** noktasında biter ve **End** komutu son konumdadır.
 
-## **Mevcut Bir Davranışı Değiştirme ve Doğrulama**
+## **Mevcut Bir Davranışı Değiştirip Doğrulama**
 
-When the behavior's index is unknown, select it by type. This example opens `rotation.pptx`, finds its [IRotationEffect](https://reference.aspose.com/slides/tr/java/com.aspose.slides/irotationeffect/), changes the angle, and checks the saved value after reopening.
+Davranışın indeksi bilinmiyorsa, tipine göre seçin. Bu örnek `rotation.pptx` dosyasını açar, **[IRotationEffect](https://reference.aspose.com/slides/java/com.aspose.slides/irotationeffect/)** bulur, açıyı değiştirir ve yeniden açtıktan sonra kaydedilen değeri kontrol eder.
 
-The type check allows the loop to skip behaviors that are not rotations. The second load reads the saved file into a separate presentation object, so the comparison checks persisted data rather than the value still held in memory. This example still assumes the known effect is first in the main sequence; selecting a behavior by type does not locate the correct effect in an arbitrary presentation.
+Tip kontrolü, döndürme olmayan davranışları atlayarak döngünün yalnızca döndürme davranışlarını işlemesini sağlar. İkinci yükleme, dosyayı ayrı bir sunum nesnesine okur; böylece karşılaştırma bellekte hâlen tutulan değeri değil, kalıcı veriyi denetler. Bu örnek, bilinen etkinin ana sırada ilk olduğu varsayımını sürdürür; tip‑bazlı seçim, rastgele bir sunumda doğru etkinin bulunmasını garantilemez.
 
 ```java
 import com.aspose.slides.*;
@@ -583,41 +604,37 @@ try {
 }
 ```
 
-The output is `Rotation preserved: true`. Apply the same type-checking pattern to other behaviors. For a complete preservation check, compare the target shape, effect, behavior types and order, timing, and path commands. Use a numeric tolerance for floating-point values. For a presentation with an unknown animation layout, see [Read Shape Animations](/slides/tr/java/shape-animation/#read-shape-animations) for traversal of main and interactive sequences.
+Çıktı `Rotation preserved: true` olur. Aynı tip‑kontrol desenini diğer davranışlara da uygulayın. Tam bir korunma denetimi için hedef şekil, efekt, davranış tipleri ve sırası, zamanlama ve yol komutlarını karşılaştırın. Ondalık değerler için sayısal bir tolerans kullanın. Animasyon düzeni bilinmeyen bir sunum için **[Şekil Animasyonlarını Oku](/slides/tr/java/shape-animation/#read-shape-animations)** bölümüne bakın.
 
 ## **Davranış Sırası, Ön Ayarlar ve Oynatma**
 
-The order in [IBehaviorCollection](https://reference.aspose.com/slides/tr/java/com.aspose.slides/ibehaviorcollection/) is the stored order of an effect's operations. It is not a playlist in which every behavior automatically waits for the preceding one. Timing and the enclosing effect determine scheduling. Behaviors can overlap, and operations on the same property may interact through [getAdditive](https://reference.aspose.com/slides/tr/java/com.aspose.slides/ibehavior/#getAdditive--) and [getAccumulate](https://reference.aspose.com/slides/tr/java/com.aspose.slides/ibehavior/#getAccumulate--). Do not use collection reordering alone to schedule “move, then rotate”; use explicit timing or separate effects as described in [Şekil Animasyonu](/slides/tr/java/shape-animation/).
+[IBehaviorCollection](https://reference.aspose.com/slides/java/com.aspose.slides/ibehaviorcollection/) içindeki sıra, bir efektin işlemlerinin saklanan sırasıdır. Bu, her davranışın otomatik olarak öncekini beklediği bir çalma listesi değildir; zamanlama ve kapsayan efekt planlamayı belirler. Davranışlar üst‑üstüne binerek çalışabilir ve aynı özelliğe yönelik işlemler **[getAdditive](https://reference.aspose.com/slides/java/com.aspose.slides/ibehavior/#getAdditive--)** ve **[getAccumulate](https://reference.aspose.com/slides/java/com.aspose.slides/ibehavior/#getAccumulate--)** ile etkileşebilir. “Taşı, sonra döndür” gibi bir sıralama için yalnız koleksiyon yeniden sıralaması yeterli değildir; **[Şekil Animasyonu](/slides/tr/java/shape-animation/)** bölümünde açıklandığı gibi açık zamanlama ya da ayrı efektler kullanın.
 
-The effect's [getType](https://reference.aspose.com/slides/tr/java/com.aspose.slides/ieffect/#getType--) and [getSubtype](https://reference.aspose.com/slides/tr/java/com.aspose.slides/ieffect/#getSubtype--) describe its preset. They are not a complete description of an edited behavior tree. Choose the preset and subtype before customizing behaviors: changing the preset can rebuild the collection and discard your custom operations. For example, changing a customized Spin effect to Fade can replace its rotation behavior with set and filter behaviors. Inspect the collection again after changing a preset or subtype. Clearing preset behaviors can also remove visibility or initialization operations that the preset needs. The examples deliberately use visible shapes and replace the behaviors; they do not reconstruct every preset's implementation.
+Efektin **[getType](https://reference.aspose.com/slides/java/com.aspose.slides/ieffect/#getType--)** ve **[getSubtype](https://reference.aspose.com/slides/java/com.aspose.slides/ieffect/#getSubtype--)** ön ayarını tanımlar; bu, düzenlenmiş bir davranış ağacının tam açıklaması değildir. Ön ayar ve alt türü, davranışları özelleştirmeden önce seçin: ön ayarı değiştirmek koleksiyonu yeniden oluşturur ve özel işlemlerinizi silebilir. Örneğin, özelleştirilmiş bir Spin efektini Fade’a dönüştürmek, döndürme davranışını set ve filter davranışlarıyla değiştirebilir. Bir ön ayar veya alt tür değiştirildikten sonra koleksiyonu tekrar inceleyin. Ön ayar davranışlarını temizlemek, ön ayarın gerektirdiği görünürlük veya başlatma işlemlerini de kaldırabilir. Örnekler, görünür şekiller kullanır ve davranışları değiştirir; her ön ayarın bütün uygulamasını yeniden oluşturmaz.
 
-## **Format Uyumluluğu**
+## **Biçim Uyumluluğu**
 
-A preserved behavior tree does not guarantee identical playback in every viewer or export renderer. Check the saved data and the rendered output separately.
+Korunan bir davranış ağacı, her görüntüleyicide veya dışa aktarım render’ında aynı oynatmayı garantilemez. Kaydedilen veriyi ve render edilen çıktıyı ayrı ayrı kontrol edin.
 
-| Format or output | What to verify |
+| Biçim veya çıktı | Doğrulanması gereken |
 | --- | --- |
-| PPTX | Use as the primary format for these examples. Reopen it to verify the editable behavior tree, then check playback in the intended PowerPoint version. |
-| PPT | Legacy binary representation can differ from PPTX. Test a separate save-and-reopen cycle and playback; do not infer support for every custom combination from successful PPTX output. |
-| PDF, PNG, JPEG, and other static slide images | Contain a static slide representation, not a playable behavior timeline or a guaranteed final animation frame. |
-| [HTML5](/slides/tr/java/export-to-html5/) | Can play supported animations when shape animation is enabled in the export options. Test custom combinations in the browser. |
-| [Animated GIF](/slides/tr/java/convert-powerpoint-to-animated-gif/) | Stores rendered frames, not editable behaviors or click-triggered interaction. Check the actual rendered motion. |
-| [Video](/slides/tr/java/convert-powerpoint-to-video/) | Render animation frames and encode them as video. Support is limited to the renderer's [supported animations and effects](/slides/tr/java/convert-powerpoint-to-video/#supported-animations-and-effects); commands and interactive events do not become an editable timeline. |
+| PPTX | Bu örneklerde birincil biçim olarak kullanılır. Düzenlenebilir davranış ağacını doğrulamak için yeniden açın, ardından hedef PowerPoint sürümünde oynatmayı test edin. |
+| PPT | Eski ikili temsili PPTX’ten farklı olabilir. Ayrı bir kaydet‑aç‑oynat döngüsü test edin; PPTX çıktısının başarılı olması, her özel kombinasyonun desteklendiği anlamına gelmez. |
+| PDF, PNG, JPEG ve diğer statik slayt görüntüleri | Statik slayt temsilidir; oynatılabilir bir zaman çizelgesi veya garantili bir nihai animasyon çerçevesi içermez. |
+| [HTML5](/slides/tr/java/export-to-html5/) | Dışa aktarım seçeneklerinde **şekil animasyonu** etkinleştirildiğinde desteklenen animasyonları oynatabilir. Tarayıcıda özel kombinasyonları test edin. |
+| [Animasyonlu GIF](/slides/tr/java/convert-powerpoint-to-animated-gif/) | İşlenmiş kareleri saklar; düzenlenebilir davranışları veya tıklama‑tetiklemeli etkileşimi içermez. Gerçek render edilen hareketi kontrol edin. |
+| [Video](/slides/tr/java/convert-powerpoint-to-video/) | Animasyon karelerini render eder ve video olarak kodlar. Destek, renderlayıcının **[desteklenen animasyonlar ve efektler](/slides/tr/java/convert-powerpoint-to-video/#supported-animations-and-effects)** ile sınırlıdır; komutlar ve etkileşimli olaylar düzenlenebilir bir zaman çizelgesi haline gelmez. |
 
 ## **SSS**
 
-**Neden bir etki, hiç davranış eklemediğim halde davranışlar içeriyor?**
+**Neden bir efekt, herhangi bir davranış eklemeden önce zaten davranışlar içeriyor?**  
+Önceden tanımlı bir efekt, temel işlemlerini otomatik olarak oluşturabilir. Ön ayarı genişletmek mi yoksa davranışlarını değiştirmek mi istediğinize karar vermeden önce bunları inceleyin.
 
-Creating a predefined effect can create its underlying operations. Inspect them before deciding whether to extend the preset or replace its behaviors.
+**Bir davranışı başa taşımak, önce oynatılmasını sağlar mı?**  
+Gerekli değildir. Koleksiyon sırası zamanlamanın yerini tutmaz. Gecikmeleri, süreleri ve aynı özelliğe yönelik işlemler arasındaki etkileşimleri kontrol edin.
 
-**Bir davranışı en başa taşımak, onu önce oynatılmasını sağlar mı?**
+**Neden bir **End** komutunun nokta yoktur?**  
+Yolun sonunu işaret eder ve koordinat gerekmez. Dosyadan okunan bir yolu incelerken null nokta dizisine izin verin.
 
-Not necessarily. Collection order is not a substitute for timing. Check delays, durations, and interactions between operations on the same property.
-
-**Neden bir end komutunun noktaları yok?**
-
-It marks the end of the path and needs no coordinates. Check for a null point array when inspecting a path read from a file.
-
-**Başarılı bir round‑trip, oynatmayı doğrulamak için yeterli mi?**
-
-No. Reopening confirms preservation of the properties you checked. Test the slideshow player or animated export separately to confirm its visual behavior.
+**Başarılı bir tur dönüş, oynatmayı onaylamak için yeterli mi?**  
+Hayır. Yeniden açmak, kontrol ettiğiniz özelliklerin korunmasını teyit eder. Görsel davranışı onaylamak için slayt gösterisi oynatıcıyı veya animasyon‑dışı dışa aktarımları ayrı ayrı test edin.

@@ -1,10 +1,10 @@
 ---
-title: "Python'da Sunumlarda Grafik Veri Serilerini Yönetme"
-linktitle: "Veri Serileri"
+title: Sunumlarda Python ile Grafik Veri Serilerini Yönetme
+linktitle: Veri Serileri
 type: docs
 url: /tr/python-java/chart-series/
 keywords:
-- grafik serileri
+- grafik serisi
 - seri örtüşmesi
 - seri rengi
 - seri adı
@@ -17,33 +17,33 @@ keywords:
 - Python
 - Java
 - Aspose.Slides
-description: "Aspose.Slides for Python via Java ile sunumlarda grafik serilerini, veri noktalarını, çalışma kitabı hücrelerini, biçimlendirmeyi, örtüşmeyi, boşluk genişliğini ve negatif değerleri nasıl yöneteceğinizi öğrenin."
+description: "Aspose.Slides for Python via Java kullanarak sunumlarda grafik serilerini, veri noktalarını, çalışma kitabı hücrelerini, biçimlendirmeyi, örtüşmeyi, boşluk genişliğini ve negatif değerleri nasıl yöneteceğinizi öğrenin."
 ---
 ## **Genel Bakış**
 
-Bir grafik, çizilen değerlerini çalışma kitabı hücrelerinde veya doğrudan sayısal sabitler olarak saklayabilir. Bir [ChartSeries](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/) bir ilgili değer kümesini temsil eder ve her [ChartDataPoint](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/) bu serideki bir noktayı temsil eder. [ChartCategory](https://reference.aspose.com/slides/python-java/aspose.slides/chartcategory/) nesneleri seriler tarafından paylaşılan etiketleri veya gruplama değerlerini sağlar. Varsayılan verilerle oluşturulan grafiklerde, seri adları, kategoriler ve nokta değerleri grafik çalışma kitabı içindeki [ChartDataCell](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatacell/) nesneleri kullanılarak tutulur.
+Bir grafik, çizilen değerlerini çalışma kitabı hücrelerinde veya doğrudan sayısal sabitler olarak depolayabilir. Bir [ChartSeries](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/) bir değer kümesini temsil eder ve her [ChartDataPoint](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/) bu serideki bir noktayı temsil eder. [ChartCategory](https://reference.aspose.com/slides/python-java/aspose.slides/chartcategory/) nesneleri, seriler tarafından paylaşılan etiketleri veya grup değerlerini sağlar. Varsayılan veri ile oluşturulan grafiklerde, seri adları, kategoriler ve nokta değerleri, grafiğin çalışma kitabındaki [ChartDataCell](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatacell/) nesnelerini kullanır.
 
-Tipik bir kategori grafiği için, varsayılan çalışma kitabı seri adları için satır 0, kategori adları için sütun 0 ve kalan hücreler seri değerleri için kullanır. [ChartDataWorkbook.getCell](https://reference.aspose.com/slides/python-java/aspose.slides/chartdataworkbook/#getCell) metoduna geçirilen çalışma sayfası, satır ve sütun indisleri sıfır‑tabanlıdır. Bu düzen, varsayılan verilerle bir grafik oluşturduğunuzda kullanışlıdır, ancak mevcut her grafiğin bunu kullandığını varsaymayın. Yüklenmiş bir sunumda, çalışma kitabı değerlerini değiştirmeden önce seriler, kategoriler ve veri noktaları tarafından kullanılan hücreleri inceleyin.
+Tipik bir kategori grafiği için varsayılan çalışma kitabı, seri adları için satır 0, kategori adları için sütun 0 ve kalan hücreleri seri değerleri için kullanır. [ChartDataWorkbook.getCell](https://reference.aspose.com/slides/python-java/aspose.slides/chartdataworkbook/#getCell) metoduna geçirilen çalışma sayfası, satır ve sütun indeksleri sıfır temellidir. Bu düzenleme, varsayılan veriyle bir grafik oluşturduğunuzda kullanışlıdır, ancak mevcut her grafiğin bunu kullandığını varsaymayın. Yüklü bir sunum için, çalışma kitabı değerlerini değiştirmeden önce seriler, kategoriler ve veri noktaları tarafından başvurulan hücreleri inceleyin.
 
-Grafik ayarları üç farklı kapsamda bulunur:
+Grafik ayarlarının üç farklı kapsamı vardır:
 
-- Bir seriye özgü ayarlar, örneğin [ChartSeries.getFormat](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getFormat), bir serideki tüm noktalar için varsayılan görünümü sağlar.
-- Veri‑nokta ayarları, örneğin [ChartDataPoint.getFormat](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getFormat), bir nokta için serinin görünümünü geçersiz kılar.
-- Grup ayarları, aynı [ChartSeriesGroup](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriesgroup/) içinde bulunan uyumlu serilere uygulanır. Örtüşme veya boşluk genişliği gibi seçenekleri ayarlamanız gerektiğinde, [ChartSeries.getParentSeriesGroup](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getParentSeriesGroup) üzerinden gruba erişin.
+- Seri‑ düzeyi ayarlar, örneğin [ChartSeries.getFormat](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getFormat), bir serideki tüm noktalar için varsayılan görünümü sağlar.
+- Veri‑nokta ayarları, örneğin [ChartDataPoint.getFormat](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getFormat), tek bir nokta için seri görünümünü geçersiz kılar.
+- Grup ayarları, aynı [ChartSeriesGroup](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriesgroup/) içinde yer alan uyumlu serilere uygulanır. Örtüşme veya boşluk genişliği gibi seçenekleri ayarlamanız gerektiğinde [ChartSeries.getParentSeriesGroup](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getParentSeriesGroup) aracılığıyla gruba erişin.
 
-Açık bir nokta ya da seri dolgu ayarı belirlenmemişse, grafik stili ve teması otomatik görünümü belirler. Hem seri hem de nokta biçimlendirmesi mevcutsa, nokta biçimlendirmesi o nokta için önceliklidir.
+Açıkça bir nokta ya da seri doldurması ayarlanmamışsa, grafik stili ve teması otomatik görünümü belirler. Hem seri hem de nokta biçimlendirmesi mevcutsa, nokta biçimlendirmesi o nokta için öncelikli olur.
 
-![grafik-seri-powerpoint](chart-series-powerpoint.png)
+![chart-series-powerpoint](chart-series-powerpoint.png)
 
-Küme silindir grafiği için, [3D seri tipini veya çubuk şekli değiştirme](/slides/tr/python-java/3d-chart/#change-the-3d-series-type-and-bar-shape) ilk seriyi nasıl etkilediğine bakın.
+Kümelenmiş bir silindir grafiği için, [changing the 3D series type or bar shape](/slides/tr/python-java/3d-chart/#change-the-3d-series-type-and-bar-shape) ilk seriyi nasıl etkilediğine bakın.
 
-## **Seri Değerlerini Sayısal Sabitlerle Ayarlama**
+## **Seri Değerlerini Sayısal Sabitler Olarak Ayarlama**
 
-Seri değerleri uygulama verilerinden veya hesaplamalarından geliyorsa ve çalışma sayfası hücre referansına ihtiyaç duymuyorsa sayısal sabitleri kullanın. Her noktanın [getValue](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getValue) sonucunu [setAsLiteralDouble](https://reference.aspose.com/slides/python-java/aspose.slides/doublechartvalue/#setAsLiteralDouble) üzerinden atamadan önce [setDataSourceTypeForValues](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForValues) metodunu [DataSourceType.DoubleLiterals](https://reference.aspose.com/slides/python-java/aspose.slides/datasourcetype/#DoubleLiterals) ile çağırın.
+Seri değerleri uygulama verilerinden veya hesaplamalardan geliyorsa ve çalışma sayfası hücre referansına ihtiyaç duymuyorsa sayısal sabitler kullanın. Her noktanın [getValue](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getValue) sonucunu [setAsLiteralDouble](https://reference.aspose.com/slides/python-java/aspose.slides/doublechartvalue/#setAsLiteralDouble) aracılığıyla atamadan önce [setDataSourceTypeForValues](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForValues) ile [DataSourceType.DoubleLiterals](https://reference.aspose.com/slides/python-java/aspose.slides/datasourcetype/#DoubleLiterals) belirtin.
 
-Koleksiyon ayarı, serideki tüm nokta değerlerinin kaynak türünü kontrol eder. Her nokta değerinin [getDataSourceType](https://reference.aspose.com/slides/python-java/aspose.slides/basechartvalue/#getDataSourceType) metodu seçili türü raporlar; koleksiyon ayarıyla değiştirin. `Worksheet` ile referans alınan hücreye erişmek için [getAsCell](https://reference.aspose.com/slides/python-java/aspose.slides/doublechartvalue/#getAsCell) kullanın. `DoubleLiterals` ile sayıyı doğrudan okumak veya yazmak için [getAsLiteralDouble](https://reference.aspose.com/slides/python-java/aspose.slides/doublechartvalue/#getAsLiteralDouble) ya da `setAsLiteralDouble` kullanın.
+Koleksiyon ayarı, o serideki tüm nokta değerlerinin kaynak türünü kontrol eder. Her nokta değerinin [getDataSourceType](https://reference.aspose.com/slides/python-java/aspose.slides/basechartvalue/#getDataSourceType) metodu seçili türü raporlar; koleksiyon ayarıyla değiştirin. `Worksheet` kullanıyorsanız başvurulan hücreye erişmek için [getAsCell](https://reference.aspose.com/slides/python-java/aspose.slides/doublechartvalue/#getAsCell) kullanın. `DoubleLiterals` için doğrudan sayıyı okumak veya yazmak amacıyla [getAsLiteralDouble](https://reference.aspose.com/slides/python-java/aspose.slides/doublechartvalue/#getAsLiteralDouble) veya `setAsLiteralDouble` kullanın.
 
-Aşağıdaki örnek, varsayılan seri ve kategorilere sahip bir sütun grafiği oluşturur, ardından ilk serisinin mevcut noktalarına 10, 20 vb. hesaplanmış değerleri atar. Sunumu kaydeder, yeniden açar ve saklanan değerleri yazdırır.
+Aşağıdaki örnek, varsayılan seriler ve kategorilerle bir sütun grafiği oluşturur, ardından ilk serisinin mevcut noktalarına 10, 20 vb. hesaplanmış değerleri atar. Sunumu kaydeder, yeniden açar ve depolanan değerleri yazdırır.
 
 ```python
 import jpype
@@ -80,18 +80,18 @@ finally:
     reopened_presentation.dispose()
 ```
 
-Nokta değeri kaynak türü, grafiğin iç veya dış çalışma kitabı yapılandırmasını belirleyen [ChartData.getDataSourceType](https://reference.aspose.com/slides/python-java/aspose.slides/chartdata/#getDataSourceType) metodundan ayrı bir özelliktir. Sayısal sabitlerin kullanılması, gömülü çalışma kitabını tek başına kaldırmaz. Bu örnekte, çalışma kitabı hâlâ kategori etiketleri, seri adları ve diğer seriler için kullanılabilir. Çalışma kitabı yönetimi için [Chart Workbook](/slides/tr/python-java/chart-workbook/) sayfasına bakın.
+Nokta değeri kaynağı türü, grafiğin iç veya dış çalışma kitabı yapılandırmasını belirten [ChartData.getDataSourceType](https://reference.aspose.com/slides/python-java/aspose.slides/chartdata/#getDataSourceType) yönteminden ayrıktır. Sayısal sabitler kullanmak, gömülü çalışma kitabını otomatik olarak kaldırmaz. Bu örnekte çalışma kitabı, kategori etiketleri, seri adları ve diğer seriler için hâlâ kullanılmaktadır. Çalışma kitabı yönetimi için [Chart Workbook](/slides/tr/python-java/chart-workbook/) bölümüne bakın.
 
-Serpilme ve balon grafiklerinde, [setDataSourceTypeForXValues](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForXValues) ve [setDataSourceTypeForYValues](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForYValues) metodları sırasıyla [getXValue](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getXValue) ve [getYValue](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getYValue) için kaynak seçer. Balon grafikleri ayrıca [setDataSourceTypeForBubbleSizes](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForBubbleSizes) metodunu [getBubbleSize](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getBubbleSize) için kullanır. Her ilgili kaynağı `DoubleLiterals` olarak ayarlayın, ardından o değerin `setAsLiteralDouble` yöntemiyle sayıyı atayın.
+Dağılım ve balon grafiklerinde, [setDataSourceTypeForXValues](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForXValues) ve [setDataSourceTypeForYValues](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForYValues) kullanarak sırasıyla [getXValue](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getXValue) ve [getYValue](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getYValue) kaynaklarını seçin. Balon grafikleri ayrıca [setDataSourceTypeForBubbleSizes](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForBubbleSizes) ile [getBubbleSize](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getBubbleSize) kaynaklarını belirler. Her ilgili kaynağı `DoubleLiterals` olarak ayarlayın ve ardından o değerin `setAsLiteralDouble` yöntemiyle sayıları atayın.
 
 ## **Grafik Serisi Örtüşmesini Ayarlama**
 
-[ChartSeries.getOverlap](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getOverlap) 2D bir grafikte çubukların veya kolonların ne kadar örtüştüğünü %-100 ile -100 arasında raporlar. Bu, üst seri grubundaki ayarın salt okunur bir yansımasıdır. Grup içindeki uyumlu tüm serileri güncellemek için [ChartSeriesGroup.setOverlap](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriesgroup/#setOverlap) metodunu kullanın. Bu seçenek, gruplanmış çubuk veya kolon gösteren grafik tipleri için geçerlidir; birleşik bir grafikte ilgisiz seri gruplarını etkilemez.
+[ChartSeries.getOverlap](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getOverlap) 2D grafiklerde çubukların veya sütunların -%100 ile %100 arasında ne kadar örtüştüğünü raporlar. Bu, üst seri grubundaki ayarın yalnızca okunabilir bir yansımasıdır. Uyumluluk gösteren tüm serileri güncellemek için [ChartSeriesGroup.setOverlap](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriesgroup/#setOverlap) kullanın. Bu seçenek, gruplanmış çubuk veya sütun gösteren grafik türlerine uygulanır; birleşik bir grafikte ilgili olmayan seri gruplarını etkilemez.
 
 Aşağıdaki örnek, ilk seriyi içeren grup için örtüşmeyi ayarlar:
 
 ```python
-import jpase
+import jpype
 import asposeslides
 
 if not jpype.isJVMStarted():
@@ -120,11 +120,11 @@ finally:
 
 Sonuç:
 
-![Seri örtüşmesi](series_overlap.png)
+![The series overlap](series_overlap.png)
 
 ## **Seri Dolgu Rengini Değiştirme**
 
-Tüm bir seri için varsayılan dolguyu ayarlamak üzere [ChartSeries.getFormat](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getFormat) kullanın. Bir noktanın zaten açık bir dolgusu varsa, onun [ChartDataPoint.getFormat](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getFormat) ayarı, o nokta için seri dolgusunu geçersiz kılar.
+Tüm bir seri için varsayılan dolgu ayarlamak amacıyla [ChartSeries.getFormat](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getFormat) kullanın. Bir noktanın açık bir dolgusu varsa, onun [ChartDataPoint.getFormat](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getFormat) ayarı bu nokta için seri dolgusunu geçersiz kılar.
 
 Aşağıdaki örnek, ilk seriye katı mavi bir dolgu uygular:
 
@@ -159,11 +159,11 @@ finally:
 
 Sonuç:
 
-![Seri rengi](series_color.png)
+![The color of the series](series_color.png)
 
 ## **Seri Adını Değiştirme**
 
-Seri adı grafik veri çalışma kitabında saklanır ve genellikle lejende gösterilir. Küme sütun grafiği için oluşturulan varsayılan çalışma kitabında, B1 hücresi (satır 0, sütun 1) ilk serinin adını içerir. Aşağıdaki örnekteki adlandırılmış değişkenler bu yapıyı açıkça gösterir:
+Seri adı grafik veri çalışma kitabında depolanır ve genellikle lejanda gösterilir. Kümelenmiş bir sütun grafiği için oluşturulan varsayılan çalışma kitabında, B1 hücresi (satır 0, sütun 1) ilk serinin adını içerir. Aşağıdaki örnekteki adlandırılmış değişkenler bu yapıyı açıkça gösterir:
 
 ```python
 import jpype
@@ -194,7 +194,7 @@ finally:
     presentation.dispose()
 ```
 
-Ayrıca, [ChartSeries.getName](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getName) tarafından zaten referans edilen hücreyi güncelleyebilirsiniz. Bu yaklaşım, mevcut bir grafikte belirli bir satır ve sütun varsayımını ortadan kaldırır:
+Ayrıca [ChartSeries.getName](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getName) tarafından zaten başvurulan hücreyi güncelleyebilirsiniz. Bu yaklaşım, mevcut bir grafikte belirli bir satır ve sütun varsayımını ortadan kaldırır:
 
 ```python
 import jpype
@@ -226,15 +226,15 @@ finally:
 
 Sonuç:
 
-![Seri adı](series_name.png)
+![The series name](series_name.png)
 
 ### **Birden Çok Hücreden Oluşan Seri Adı Oluşturma**
 
-Ürün adı ve raporlama dönemi ayrı çalışma kitabı hücrelerinde tutuluyorsa birleşik bir seri adı faydalı olur. Örneğin, B1 hücresindeki `Product A` ile C1 hücresindeki `2026` değerlerini tek bir seri adı olarak birleştirirken her iki kısmın da kaynak hücrelerine bağlı kalabilirsiniz.
+Ürün adı ve raporlama dönemi ayrı hücrelerde saklanıyorsa birleşik bir seri adı faydalıdır. Örneğin, B1 hücresindeki `Product A` ile C1 hücresindeki `2026` değerlerini tek bir seri adı olarak birleştirirken her iki kısmın da kaynak hücrelerine bağlı kalabilirsiniz.
 
-İsim aralığını almak için [ChartDataWorkbook.getCellCollection](https://reference.aspose.com/slides/python-java/aspose.slides/chartdataworkbook/#getCellCollection) metodunu kullanın, ardından bu koleksiyonu [ChartSeriesCollection.add](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriescollection/#add) metoduna geçirin. `skipHiddenCells` parametresi gizli hücrelerin dahil edilip edilmeyeceğini kontrol eder: `True` gizli hücreleri dışarı bırakır, `False` ise dahil eder. Bu örnek, isim aralığındaki tüm hücreleri dahil etmek için `False` kullanır.
+İsim aralığını elde etmek için [ChartDataWorkbook.getCellCollection](https://reference.aspose.com/slides/python-java/aspose.slides/chartdataworkbook/#getCellCollection) kullanın ve ardından bu koleksiyonu [ChartSeriesCollection.add](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriescollection/#add) metoduna iletin. `skipHiddenCells` argümanı gizli hücrelerin dahil edilip edilmediğini kontrol eder: `True` gizli hücreleri hariç tutar, `False` ise dahil eder. Bu örnek, isim aralığındaki tüm hücreleri dahil etmek için `False` kullanır.
 
-Aşağıdaki örnek, bir seri ve iki veri noktasına sahip bir sunum oluşturur. B1:C1 hücreleri yalnızca seri adını, A2:A3 hücreleri kategori etiketlerini, B2:B3 hücreleri ise sayısal değerleri sağlar.
+Aşağıdaki örnek, bir seri ve iki veri noktası içeren bir sunum oluşturur. B1:C1 hücreleri yalnızca seri adını sağlar; A2:A3 kategori etiketlerini, B2:B3 ise sayısal değerleri sağlar.
 
 ```python
 import jpype
@@ -279,13 +279,50 @@ finally:
     presentation.dispose()
 ```
 
-Oluşan seri adı `Product A 2026` şeklinde, iki hücre değeri arasına bir boşluk eklenerek elde edilir. Lejende bu, iki sütun için tek bir giriş olarak gösterilir. Aşağıdaki görüntü sonucu gösterir:
+Ortaya çıkan seri adı, iki hücre değerinin arasında boşluk olacak şekilde `Product A 2026` biçimindedir. Lejand bu iki sütunu tek bir giriş olarak gösterir. Sonuç aşağıdaki görselde gösterilmiştir:
 
-![Kuzey ve Güney değerleri ile birleşik seri adı Product A 2026 olan sütun grafiği](composite_series_name.png)
+![Column chart with North and South values and the composite series name Product A 2026 in the legend](composite_series_name.png)
+
+### **Seri Adlarının Kaynak Hücrelerini Alma**
+
+Bir seri adının nereden geldiğini öğrenmek için [ChartSeries.getName](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getName) okuduktan sonra [getDataSourceType](https://reference.aspose.com/slides/python-java/aspose.slides/basechartvalue/#getDataSourceType) metoduyla kaynak türünü kontrol edin. `Worksheet` ise [getCellsAddressInWorkbook](https://reference.aspose.com/slides/python-java/aspose.slides/stringchartvalue/#getCellsAddressInWorkbook) isim sağlayan hücrelerin adresini döndürür. Bu adres, serinin sayısal değerlerini içermez ve grafiğin tam veri aralığını temsil etmez.
+
+Diğer kaynak türleri için metod boş bir dize döndürür. Çalışma sayfası adresi olmasa bile bir seri, örneğin bir dize sabiti, yine de bir ada sahip olabilir.
+
+Aşağıdaki örnek, `sample.pptx` dosyasının ilk slaydındaki ilk şeklin bir grafik olduğunu varsayar. Bazı seri adları çalışma sayfası hücrelerinden, bir tanesi ise dize sabitinden gelir. Örnek, her adı, kaynak türünü ve mevcutsa çalışma sayfası adresini yazdırır.
+
+```python
+import jpype
+import asposeslides
+
+if not jpype.isJVMStarted():
+    jpype.startJVM()
+
+from asposeslides.api import Chart, DataSourceType, Presentation
+
+presentation = Presentation("sample.pptx")
+try:
+    chart = presentation.getSlides().get_Item(0).getShapes().get_Item(0)
+
+    if isinstance(chart, Chart):
+        for series in chart.getChartData().getSeries():
+            name = series.getName()
+            address = name.getCellsAddressInWorkbook()
+            source_type = name.getDataSourceType()
+            source = "Worksheet" if source_type == DataSourceType.Worksheet else "StringLiterals"
+
+            print(f"Series name: {name}")
+            print(f"Data source: {source}")
+            print(f"Worksheet address: {address}" if address else "No worksheet address is available for this source type.")
+    else:
+        print("The first shape is not a chart.")
+finally:
+    presentation.dispose()
+```
 
 ## **Otomatik Seri Dolgu Rengini Alma**
 
-[ChartSeries.getAutomaticSeriesColor](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getAutomaticSeriesColor) metodu, seri indeksi ve grafik stiline göre hesaplanan rengi döndürür. Seri dolgu açıkça tanımlanmadığında kullanılan renktir. Metodun çağrılması sadece hesaplanan rengi okur; yeni bir dolgu tanımlamaz.
+[ChartSeries.getAutomaticSeriesColor](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getAutomaticSeriesColor) serinin indeksine ve grafik stiline göre hesaplanan rengi döndürür. Bu, seri dolgu açıkça tanımlanmadığında kullanılan renktir. Metod, hesaplanan rengi okur; yeni bir dolgu atamaz.
 
 Aşağıdaki örnek, her varsayılan serinin otomatik rengini yazdırır:
 
@@ -325,11 +362,11 @@ Series 2: java.awt.Color[r=155,g=187,b=89]
 
 Kesin renkler grafik stiline ve temaya bağlıdır.
 
-## **Bir Grafik Serisi İçin Negatif Dolgu Rengini Ters Çevirme**
+## **Bir Grafik Serisi İçin Negatif Değerlerde Dolgu Rengini Tersine Çevirme**
 
-Çubuk, kolon ve balon serileri için, [ChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#setInvertIfNegative) yöntemi negatif değerleri farklı bir dolgu ile gösterebilir. Normal seri dolgusunu katı olarak ayarlayın, ters çevirme özelliğini etkinleştirin ve negatif değer rengi için [ChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getInvertedSolidFillColor) metodunu kullanın. Negatif sayılar çalışma kitabında değişmeden kalır; yalnızca gösterim rengi değişir.
+Çubuk, sütun ve balon serileri için [ChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#setInvertIfNegative) negatif değerleri farklı bir dolgu ile gösterebilir. Normal seri dolgusunu katı olarak ayarlayın, tersine çevirme özelliğini etkinleştirin ve negatif değer rengi için [ChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getInvertedSolidFillColor) metodunu kullanın. Negatif sayılar çalışma kitabında değişmeden kalır; yalnızca gösterim rengi değişir.
 
-Aşağıdaki örnek, varsayılan grafik verisini tek bir seri ile değiştirir. Çalışma sayfası satır 0 seri adını, sütun 0 kategori adlarını, sütun 1 ise değerleri içerir:
+Aşağıdaki örnek, varsayılan grafik verisini tek bir seriyle değiştirir. Çalışma sayfası satır 0 seri adını, sütun 0 kategori adlarını, sütun 1 ise değerleri içerir:
 
 ```python
 import jpype
@@ -391,9 +428,9 @@ finally:
 
 Sonuç:
 
-![Ters çevrilmiş katı dolgu rengi](inverted_solid_fill_color.png)
+![The inverted solid fill color](inverted_solid_fill_color.png)
 
-Bir nokta için ters çevirme, [ChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#setInvertIfNegative) ile etkinleştirilebilir. Aşağıdaki örnekte, seri için ters çevirme devre dışı bırakılır ve yalnızca seçili nokta için etkinleştirilir. Etkiyi görmek için nokta negatif bir değer alır:
+Bir nokta için tersine çevirme, [ChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#setInvertIfNegative) ile etkinleştirilebilir. Aşağıdaki örnekte, tersine çevirme seri için devre dışı bırakılmış, yalnızca seçili noktada etkinleştirilmiştir. Etkiyi göstermek için nokta negatif bir değer almıştır:
 
 ```python
 import jpype
@@ -433,9 +470,9 @@ finally:
     presentation.dispose()
 ```
 
-## **Belirli Bir Veri Noktasının Değerini Temizleme**
+## **Belirli Bir Veri Noktası Değerini Temizleme**
 
-Diğer noktaları kaldırmadan bir noktayı boş bırakmak için, onun destekleyen çalışma kitabı hücresini `None` olarak ayarlayın. Bir sütun grafiğinde, çizilen değer [ChartDataPoint.getValue](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getValue) üzerinden elde edilebilir. Veri noktası aynı kategori konumunda kalır, ancak grafik değeri boş olarak değerlendirir ve boş‑değer ayarlarına göre işlenir.
+Diğer noktaları kaldırmadan bir noktayı boş bırakmak için ilgili çalışma kitabı hücresini `None` yapın. Bir sütun grafiğinde, çizilen değer [ChartDataPoint.getValue](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#getValue) üzerinden elde edilebilir. Veri noktası aynı kategori konumunda kalır, ancak grafik boş‑değer ayarlarına göre değeri boş olarak kabul eder.
 
 Aşağıdaki örnek, ilk serideki yalnızca ikinci noktayı temizler:
 
@@ -467,20 +504,20 @@ finally:
     presentation.dispose()
 ```
 
-Serpilme ve balon grafiklerinde X ve Y hücreleri ayrı, balon grafiklerinde ayrıca bir boyut hücresi bulunur. Silmek istediğiniz değeri temsil eden hücreyi yalnızca temizleyin. Diğer noktaları korumak istiyorsanız [ChartDataPointCollection.clear](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapointcollection/#clear) metodunu çağırmayın; bu metod bütün veri noktalarını koleksiyondan kaldırır.
+Dağılım grafiklerinde X ve Y hücreleri ayrı, balon grafiklerinde ise bir boyut hücresi de bulunur. Kaldırmak istediğiniz değeri temsil eden hücreyi yalnızca temizleyin. [ChartDataPointCollection.clear](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapointcollection/#clear) metodunu, diğer noktaları da tutmak istiyorsanız çağırmayın; bu metod serideki tüm veri noktalarını kaldırır.
 
 ## **Boş Hücrelerin Görüntülenmesini Kontrol Etme**
 
-Değer içeren gizli hücreler, boş hücrelerden ayrı bir durumdur. Gizli çalışma sayfası satırları ve sütunlarından veri dahil etme veya hariç tutma hakkında bilgi için [Gizli Satır ve Sütunlardan Veri Dahil Etme](/slides/tr/python-java/chart-workbook/#include-data-from-hidden-rows-and-columns) sayfasına bakın.
+Değer içeren gizli hücreler, boş hücrelerden ayrı durumdur. Gizli çalışma sayfası satır ve sütunlarındaki verileri dahil etmek veya hariç tutmak için [Include Data from Hidden Rows and Columns](/slides/tr/python-java/chart-workbook/#include-data-from-hidden-rows-and-columns) bölümüne bakın.
 
-Boş bir çalışma kitabı hücresi eksik veriyi temsil eder; `0` içeren bir hücre ise bilinen sayısal bir değerdir. Hücreyi boş yapmak için [ChartDataCell.setValue](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatacell/#setValue) metodunu `None` ile çağırın. Sayısal sıfır, boş‑hücre ayarından bağımsız olarak sıfır olarak kalır.
+Boş bir çalışma kitabı hücresi eksik veriyi temsil eder; `0` içeren bir hücre bilinen sayısal bir değeri temsil eder. Bir hücreyi boş yapmak için [ChartDataCell.setValue](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatacell/#setValue) metodunu `None` ile çağırın. Sayısal sıfır, boş‑hücre ayarından bağımsız olarak sıfır olarak kalır.
 
-Boş hücrelerin grafikte nasıl gösterileceğini seçmek için [Chart.setDisplayBlanksAs](https://reference.aspose.com/slides/python-java/aspose.slides/chart/#setDisplayBlanksAs) metodunu kullanın. Bu ayar tüm grafik için geçerlidir ve boşların nasıl çizileceğini belirler; boş hücreyi sıfır ya da ara değerle doldurmaz.
+Boş hücrelerin grafikte nasıl gösterileceğini seçmek için [Chart.setDisplayBlanksAs](https://reference.aspose.com/slides/python-java/aspose.slides/chart/#setDisplayBlanksAs) metodunu kullanın. Bu ayar tüm grafik için geçerlidir ve boş değerlerin nasıl çizileceğini değiştirir; boş çalışma kitabı hücresini sıfır ya da ara bir değerle doldurmaz.
 
-Aşağıdaki bağımsız örnek, bir satır grafiği oluşturur, 3. Gün değerini temizler ve her modda aynı grafiği kaydeder. Giriş dosyasına ihtiyaç yoktur. [ChartDataWorkbook](https://reference.aspose.com/slides/python-java/aspose.slides/chartdataworkbook/) çalışma sayfası 0, kategori etiketleri için sütun 0 ve değerler için sütun 1 kullanır; satır 0 seri adını tutar. Son veri `10, 20, boş, 30, 40` şeklindedir.
+Aşağıdaki bağımsız örnek, bir satır grafik oluşturur, 3. Gün değeri temizlenir ve aynı grafiği her modda kaydeder. Giriş dosyası gerekmez. [ChartDataWorkbook](https://reference.aspose.com/slides/python-java/aspose.slides/chartdataworkbook/) çalışma sayfası 0, kategori etiketleri için sütun 0 ve değerler için sütun 1 kullanır; satır 0 seri adını tutar. Son veri `10, 20, empty, 30, 40` şeklindedir.
 
 ```python
-import jpype
+import jpage
 import asposeslides
 
 if not jpype.isJVMStarted():
@@ -509,7 +546,7 @@ try:
         value_cell = workbook.getCell(0, i + 1, 1, jpype.JInt(value))
         series.getDataPoints().addDataPointForLineSeries(value_cell)
 
-    #     Day 3'ü gerçekten boş bırak, ancak kategorisini ve veri noktasını koru.
+    # 3. günü gerçekten boş bırak, ancak kategorisini ve veri noktasını koru.
     workbook.getCell(0, 3, 1).setValue(None)
 
     modes = [DisplayBlanksAsType.Gap, DisplayBlanksAsType.Zero, DisplayBlanksAsType.Span]
@@ -521,17 +558,17 @@ finally:
     presentation.dispose()
 ```
 
-Her çıktı dosyası, kaydedilmeden önce atanan modu dosya adında saklar: `empty_cells_Gap.pptx`, `empty_cells_Zero.pptx` ve `empty_cells_Span.pptx`. Tek bir sürüm kaydetmek isterseniz, istenen modu atayın ve sunumu bir kez kaydedin.
+Her çıktı dosyası, kaydetmeden önce atanmış modu içerir: `empty_cells_Gap.pptx`, `empty_cells_Zero.pptx` ve `empty_cells_Span.pptx`. Tek bir sürüm kaydetmek isterseniz, istediğiniz modu belirleyip sunumu bir kez kaydedin, tüm modları döngüyle kaydetmek yerine.
 
-Aşağıdaki karşılaştırma, üç dosyada aynı veriyi gösterir. Gün 3 her durumda çalışma kitabında boştur:
+Aşağıdaki karşılaştırma, aynı verinin üç dosyada nasıl göründüğünü gösterir. 3. Gün her dosyada çalışma kitabında boştur:
 
-![Gün 3 boş olan aynı veri: Gap çizgiyi Gün 3’te keser, Zero çizgiyi sıfıra indirebilir, Span ise Gün 2’yi Gün 4’e bağlar.](display_blanks_as.png)
+![Line charts with identical data: Gap breaks the line at Day 3, Zero drops the line to zero, and Span connects Day 2 to Day 4.](display_blanks_as.png)
 
-Görünüm etkisi grafik tipine bağlıdır. Çizgi grafiği üç modu da net bir şekilde karşılaştırmaya izin verir. Çubuk ve kolon grafiklerinde eksik bir kategori için bağlayıcı bir çizgi olmadığı için `Span` yukarıdaki gibi bir bağlayıcı segment üretmez; eksik bir kolon ve sıfır‑yükseklikli bir kolon da benzer görünebilir. Benzer şekilde, sadece işaretçilerle bir serpilme grafiği de bağlayıcı çizgi içermez. Her grafik tipinde üç ayrı sonuç beklemeyin; kullandığınız tip için çıktıyı kontrol edin.
+Görünür etki, grafik tipine bağlıdır. Çizgi grafiği üç modu da kolayca karşılaştırmanıza olanak tanır. Çubuk ve sütun grafiklerinde, eksik bir kategoriye bağlanacak bir çizgi olmadığından `Span` yukarıdaki bağlayıcı segmenti oluşturamaz; eksik bir sütun ve sıfır‑yükseklikte bir sütun da benzer görünebilir. Benzer şekilde yalnızca işaretçi içeren dağılım grafiğinde de bağlayıcı bir çizgi yoktur. Her grafik tipinde üç ayrı sonuç beklemeyin; kullandığınız tip için çıktıyı kontrol edin.
 
 ## **Seri Boşluk Genişliğini Ayarlama**
 
-Boşluk genişliği, yan yana çubuk veya kolon kümeleri arasındaki boşluktur ve çubuk/kolon genişliğinin yüzdesi olarak ifade edilir. Örtüşme gibi, bu ayar tek bir seriye değil, üst seriler grubuna aittir. Grup için bir kez [ChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriesgroup/#setGapWidth) çağırın. Daha büyük bir değer kümeler arasındaki boşluğu artırır; daha küçük bir değer onları daha sıklaştırır.
+Boşluk genişliği, yan yana çubuk veya sütun kümeleri arasındaki boşluk olup çubuk veya sütun genişliğinin yüzdesi olarak ifade edilir. Örtüşme gibi, bu da bireysel bir seriye değil, üst seri grubuna aittir. Grup için bir kez [ChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriesgroup/#setGapWidth) çağırın. Daha büyük bir değer kümeler arasındaki boşluğu artırır; daha küçük bir değer onları daha yoğun hâle getirir.
 
 Aşağıdaki örnek boşluk genişliğini değiştirir ve yalnızca son sunumu kaydeder:
 
@@ -564,15 +601,15 @@ finally:
 
 Sonuç:
 
-![Boşluk genişliği](gap_width.png)
+![The gap width](gap_width.png)
 
 ## **Seri Çizgilerini Gösterme veya Gizleme**
 
-Seri çizgileri, bir grafiğin ilgili bölümlerini görsel olarak bağlar. Desteklenen yığılmış çubuk ve OfPie grafiklerinde çizgileri göstermek veya gizlemek için [ChartSeriesGroup.setSeriesLines](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriesgroup/#setSeriesLines) metodunu kullanın. İki boyutlu yığılmış çubuk ve kolon grafiklerinde, bu çizgiler kategori boyunca karşılık gelen yığın sınırlarını birleştirir. Pie of Pie ve Bar of Pie grafiklerinde, ana grafiği ikincil grafiğe bağlar. Bu ayar, diğer grafik tipleri için genel bir bağlayıcı değildir.
+Seri çizgileri, grafiğin ilgili bölümlerini görsel olarak bağlar. Desteklenen istifli çubuk ve OfPie grafiklerinde çizgileri göstermek veya gizlemek için [ChartSeriesGroup.setSeriesLines](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriesgroup/#setSeriesLines) kullanın. İki boyutlu istifli çubuk ve sütun grafiklerinde, bu çizgiler kategoriler arasında karşılık gelen yığın sınırlarını bağlar. Pie of Pie ve Bar of Pie grafiklerinde ise ana grafiği ikincil grafiğe bağlar. Bu ayar, diğer grafik tipleri için genel bir bağlayıcı değildir.
 
-Grup, [ChartSeries.getParentSeriesGroup](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getParentSeriesGroup) üzerinden erişilir. Ayar, grup içindeki her seri için geçerlidir. [ChartSeries.hasSeriesLines](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#hasSeriesLines) sadece salt okunur bir özelliktir ve üst grup ayarını yansıtır; güncellemek için grup ayarlayıcısını çağırın.
+Gruba, [ChartSeries.getParentSeriesGroup](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getParentSeriesGroup) aracılığıyla erişin. Ayar, o gruptaki her seriye uygulanır. [ChartSeries.hasSeriesLines](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#hasSeriesLines) yalnızca okunabilir olup üst grup ayarını yansıtır; güncellemek için grup ayar metodunu çağırın.
 
-Aşağıdaki örnek, varsayılan veriyle bir [PieOfPie](https://reference.aspose.com/slides/python-java/aspose.slides/charttype/#PieOfPie) grafiği oluşturur. Grafik iki kez kaydedilir; birinde seri çizgileri etkin, diğerinde devre dışı bırakılır ve karşılaştırma için iki sunum elde edilir.
+Aşağıdaki örnek, varsayılan veriyle bir [PieOfPie](https://reference.aspose.com/slides/python-java/aspose.slides/charttype/#PieOfPie) grafiği oluşturur. Grafik, seri çizgileri etkinleştirilmiş ve ardından devre dışı bırakılmış olarak iki kez kaydedilir; karşılaştırma için iki sunum elde edilir.
 
 ```python
 import jpype
@@ -600,51 +637,51 @@ finally:
     presentation.dispose()
 ```
 
-| Seri çizgileri etkin | Seri çizgileri devre dışı |
+| Series lines enabled | Series lines disabled |
 | --- | --- |
-| ![Seri çizgileri etkin Pie of Pie grafiği](series_lines_enabled.png) | ![Seri çizgileri devre dışı Pie of Pie grafiği](series_lines_disabled.png) |
-| İki çizgi, ana dilimi ikincil dilime bağlar. | Her iki dilim de görünür, ancak bağlayıcı çizgiler gizlidir. |
+| ![Pie of Pie chart with series lines enabled](series_lines_enabled.png) | ![Pie of Pie chart with series lines disabled](series_lines_disabled.png) |
+| İki çizgi, ana pasta ile ikincil pastayı bağlar. | Her iki pasta da görünür, ancak bağlayıcı çizgiler gizlenir. |
 
-Seri çizgileri, veri etiketi kılavuz çizgileri (etiketleri veri noktalarına bağlayan), eksen üzerindeki ızgara çizgileri ve bir çizgi grafiğindeki veri noktalarını gösteren çizgilerden farklıdır. Bu ayar, bu öğeleri kontrol etmez.
+Seri çizgileri, veri etiketi lider çizgilerinden, ızgara çizgilerinden ve çizgi grafiğindeki veri değerlerini temsil eden çizgilerden farklıdır. Bu ayar bu öğeleri kontrol etmez.
 
 ## **SSS**
 
 **Hangi grafik tipleri veri serilerini destekler?**
 
-[ChartType](https://reference.aspose.com/slides/python-java/aspose.slides/charttype/) enum’u ile temsil edilen tüm grafik tipleri veri kullanır, ancak serilerin değer yapısı ve ayarları farklıdır. Örneğin, kategori grafiklerinde kategori ve değer, serpilme grafiklerinde X ve Y değer, balon grafiklerinde ise balon boyutları bulunur. Seri tipine uygun veri‑nokta oluşturma metodunu kullanın. Örtüşme ve boşluk genişliği gibi seçenekler yalnızca uyumlu çubuk veya kolon gruplarına uygulanır.
+[ChartType](https://reference.aspose.com/slides/python-java/aspose.slides/charttype/) enumʼu tarafından temsil edilen tüm grafik tipleri veri kullanır, ancak serilerinin değer yapısı ve ayarları aynı olmayabilir. Örneğin, kategori grafiklerinde kategori ve değer, dağılım grafiklerinde X ve Y değerleri, balon grafiklerinde ise balon boyutları bulunur. Seri tipine uygun veri‑nokta oluşturma yöntemini kullanın. Örtüşme ve boşluk genişliği gibi seçenekler yalnızca uyumlu çubuk veya sütun gruplarında geçerlidir.
 
-**Grafik serisi grubu nedir?**
+**Grafik seri grubu nedir?**
 
-[ChartSeriesGroup](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriesgroup/) aynı grup‑seviye çizim ayarlarını paylaşan uyumlu serileri içerir. Kombinasyon grafiği birden fazla grup içerebilir; bir seriden erişilen grup ayarlarını değiştirmek, grafikteki tüm serileri zorunlu olarak etkilemez.
+[ChartSeriesGroup](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriesgroup/) uyumlu serileri, grup‑düzeyi çizim ayarlarını paylaşarak bir arada tutar. Bir birleşik grafik birden fazla grup içerebilir; bir seriden erişilen grup ayarını değiştirmek, grafikteki tüm serileri mutlaka etkilemez.
 
 **Yeni oluşturulan bir grafik varsayılan veri içerir mi?**
 
-Evet. Varsayılan olarak, [ShapeCollection.addChart](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addChart) örnek seriler, kategoriler ve değerler oluşturur. Bu hücreleri düzenleyebilir veya tamamen özel bir veri kümesi eklemeden önce serileri ve kategorileri temizleyebilirsiniz. Bir aşırı yüklü (overload) metodla varsayılan veri olmadan da grafik oluşturulabilir.
+Evet. Varsayılan olarak, [ShapeCollection.addChart](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addChart) örnek serileri, kategorileri ve değerleri oluşturur. Bu hücreleri düzenleyebilir veya tamamen özel bir veri kümesi eklemeden önce seri ve kategori koleksiyonlarını temizleyebilirsiniz. Bir aşırı yükleme, varsayılan veri olmadan da grafik oluşturabilir.
 
-**Grafik nesneleri çalışma kitabı hücrelerine nasıl bağlanır?**
+**Grafik nesneleri çalışma kitabı hücreleriyle nasıl ilişkilendirilir?**
 
-Seri adları, kategori etiketleri ve veri‑nokta değerleri bir [ChartDataWorkbook](https://reference.aspose.com/slides/python-java/aspose.slides/chartdataworkbook/) içindeki hücrelere referans verir. Referans verilen bir hücreyi değiştirmek ilgili grafik öğesini günceller. Özel veri oluştururken, her noktanın doğru kategori altında çizildiğinden emin olmak için kategori satırları ile seri‑değer satırlarını hizalı tutun.
+Seri adları, kategori etiketleri ve veri‑nokta değerleri, bir [ChartDataWorkbook](https://reference.aspose.com/slides/python-java/aspose.slides/chartdataworkbook/) içindeki hücrelere başvurur. Başvurulan bir hücreyi değiştirmek, karşılık gelen grafik öğesini günceller. Özel veri oluştururken, kategori satırları ve seri‑değer satırlarının hizalı olmasına dikkat edin; böylece her nokta istenen kategori altında çizilir.
 
-**Bir seriyi değil tek bir noktayı nasıl temizlerim?**
+**Bir serinin tümünü değil, yalnızca bir noktayı nasıl temizlerim?**
 
-İlgili değer hücresini `None` olarak ayarlayın; böylece nokta aynı kategori konumunda kalır ancak değeri boş olarak işlenir. [ChartDataPointCollection.clear](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapointcollection/#clear) metodunu sadece serinin tüm noktalarını kaldırmak istediğinizde kullanın; aksi takdirde diğer noktalar silinir.
+Diğer noktaları tutmak için ilgili değer hücresini `None` yapın; bu, noktanın kategori konumunu boş bir nokta olarak bırakır. [ChartDataPointCollection.clear](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapointcollection/#clear) metodunu yalnızca serideki tüm noktaları kaldırmak istediğinizde kullanın; aksi takdirde diğer noktalar silinir. Kategorileri de kaldırıyorsanız, her serinin değerlerini kategori koleksiyonuyla hizalı tutacak şekilde güncelleyin.
 
 **Boş noktalar nasıl gösterilir?**
 
-Sonuç, grafik tipine ve [Chart.setDisplayBlanksAs](https://reference.aspose.com/slides/python-java/aspose.slides/chart/#setDisplayBlanksAs) ile yapılandırılmış değere bağlıdır. Desteklenen grafikler boşları boşluk, sıfır değeri veya komşu noktaları bağlayarak gösterebilir. Sunumunuzdaki eksik verinin anlamına uygun ayarı seçin. Tam örnek ve görsel karşılaştırma için [Boş Hücrelerin Görüntülenmesini Kontrol Etme](#control-the-display-of-empty-cells) bölümüne bakın.
+Sonuç, grafik tipi ve [Chart.setDisplayBlanksAs](https://reference.aspose.com/slides/python-java/aspose.slides/chart/#setDisplayBlanksAs) üzerinden yapılandırılan değere bağlıdır. Desteklenen grafikler, boşlukları boşluk olarak, sıfır değeri olarak veya komşu noktaları bağlayarak gösterebilir. Sunumunuzdaki eksik verinin anlamına uygun ayarı seçin. Tam bir örnek ve görsel karşılaştırma için [Control the Display of Empty Cells](#control-the-display-of-empty-cells) bölümüne bakın.
 
 **Negatif değerler nasıl biçimlendirilir?**
 
-Desteklenen çubuk, kolon ve balon serileri için [ChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#setInvertIfNegative) metodunu çağırın ve [ChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getInvertedSolidFillColor) tarafından döndürülen rengi ayarlayın. Bireysel bir nokta için davranışı [ChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#setInvertIfNegative) ile geçersiz kılabilirsiniz. Bu yöntemler biçimlendirmeyi etkiler, saklanan sayısal değerleri değil.
+Desteklenen çubuk, sütun ve balon serileri için [ChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#setInvertIfNegative) metodunu çağırın ve [ChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/python-java/aspose.slides/chartseries/#getInvertedSolidFillColor) ile dönen rengi ayarlayın. Bireysel bir nokta için davranışı, [ChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/python-java/aspose.slides/chartdatapoint/#setInvertIfNegative) ile geçersiz kılabilirsiniz. Bu metodlar biçimlendirmeyi etkiler, saklanan sayısal değerleri değiştirmez.
 
-**Seri ve nokta aynı anda biçimlendirilmişse hangisi kazanır?**
+**Seri ve nokta her ikisi de biçimlendirilmişse hangi biçimlendirme kazanır?**
 
-Açık veri‑nokta biçimlendirmesi o nokta için önceliklidir. Diğer noktalar açık seri biçimlendirmesini ya da seri biçimi tanımlı değilse otomatik grafik stil ve temayı kullanır. Örtüşme ve boşluk genişliği gibi grup ayarları düzeni kontrol eder ve nokta‑seviyesinde bir biçimlendirme geçersizliği oluşturmaz.
+Açıkça belirlenmiş veri‑nokta biçimlendirmesi o nokta için önceliklidir. Diğer noktalar, açıkça tanımlı bir seri biçimi yoksa otomatik grafik stili ve temasını kullanır. Örtüşme ve boşluk genişliği gibi grup ayarları düzeni belirler ve nokta‑düzeyi biçimlendirme geçersiz kılmaz.
 
-**Bir grafiğin içerebileceği seri sayısında bir limit var mı?**
+**Bir grafiğin içerebileceği seri sayısında bir sınırlama var mı?**
 
-Aspose.Slides ayrı bir sabit seri sayısı limiti getirmez. Pratikte, sunum dosyası kısıtlamaları, kullanılabilir bellek, render süresi ve grafik okunabilirliği faydalı bir sınır belirler.
+Aspose.Slides, ayrı bir sabit seri sayısı sınırlaması getirmez. Pratikte, sunum dosyası kısıtlamaları, kullanılabilir bellek, oluşturma süresi ve grafik okunabilirliği faydalı bir sınır belirler.
 
-**Sütunlar çok yakın veya çok uzak olduğunda ne yapılmalı?**
+**Sütunlar çok yakın mı yoksa çok uzak mı olduğunda ne değiştirilmeli?**
 
-Uygun üst seri grubunda [ChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriesgroup/#setGapWidth) metodunu çağırın. Değeri artırarak kümeler arasındaki boşluğu genişletin, azaltarak kümeleri birbirine yakınlaştırın.
+Uygun üst seri grubunda [ChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/python-java/aspose.slides/chartseriesgroup/#setGapWidth) metodunu çağırın. Değeri artırmak, kümeler arasındaki boşluğu genişletir; azaltmak ise kümeleri birbirine yaklaştırır.

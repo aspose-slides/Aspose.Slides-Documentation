@@ -24,23 +24,23 @@ keywords:
 - Android
 - Java
 - Aspose.Slides
-description: "Az Aspose.Slides for Android Java-on keresztül a fő prezentációs témák kezelése a PowerPoint fájlok egységes márkázással történő létrehozásához, testreszabásához és konvertálásához."
+description: "A prezentáció fő témáit az Aspose.Slides for Android Java segítségével kezelhetjük, létrehozhatjuk, testre szabhatjuk és konvertálhatjuk a PowerPoint fájlokat következetes márkaarculattal."
 ---
 ## **Bevezetés**
 
-A prezentációs téma egy összehangolt szín-, betűtípus-, háttérstílus-, kitöltés-, vonal- és effektus-készletet határoz meg. A témával kompatibilis objektumok ezeket a megosztott definíciókat hivatkozzák ahelyett, hogy minden vizuális tulajdonságot rögzített értékként tárolnának, így egy téma módosítása egyszerre sok objektumot frissíthet.
+A prezentációs téma egy koordinált szín-, betűtípus-, háttérstílus-, kitöltés-, vonal- és effektuskészletet definiál. A témát figyelembe vevő objektumok ezekre a megosztott definíciókra hivatkoznak, ahelyett, hogy minden vizuális tulajdonságot állandó értékként tárolnának, így egy téma változtatás egyszerre sok objektumot frissíthet.
 
-Az Aspose.Slides-ben a prezentáció szintű téma elérhető a [Presentation.getMasterTheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presentation/) segítségével. A prezentáció alacsonyabb szinteken is tartalmazhat téma felülbírálókat. A master felülbírálhatja a prezentáció témát a [MasterThemeManager.getOverrideTheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/masterthememanager/) segítségével, míg egy elrendezés vagy egy egyedi dia felülbírálhatja az örökölt témát a [BaseOverrideThemeManager.getOverrideTheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/baseoverridethememanager/) segítségével. Gyakorlatban a dia hatékony témája ezen öröklődési láncon keresztül határozható meg: prezentációs téma, master felülbírálás, elrendezés felülbírálás és dia felülbírálás.
+Az Aspose.Slides-ban a prezentáció szintű téma a [Presentation.getMasterTheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presentation/) segítségével érhető el. A prezentáció alacsonyabb szinteken is tartalmazhat téma‑felülírásokat. Egy master felülírhatja a prezentáció témáját a [MasterThemeManager.getOverrideTheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/masterthememanager/) segítségével, míg egy elrendezés vagy egy egyedi dia felülírhatja az örökölt témát a [BaseOverrideThemeManager.getOverrideTheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/baseoverridethememanager/) segítségével. Gyakorlatban egy dia hatékony témáját ez a öröklődési lánc oldja fel: prezentációs téma, master‑felülírás, elrendezés‑felülírás és dia‑felülírás.
 
-![Téma összetevők: színek, betűtípusok, háttérstílusok és effektusok](theme-constituents.png)
+![Témaelemek: színek, betűtípusok, háttérstílusok és effektusok](theme-constituents.png)
 
-Az alábbi szakaszok a leggyakoribb téma munkafolyamatokat mutatják be: egy téma ellenőrzése, színek és betűkészletek módosítása, téma másolása vagy alkalmazása, háttér- és effektusstílusok frissítése, valamint az öröklődés és felülbírálások után kapott hatékony értékek kiolvasása.
+Az alábbi szakaszok a leggyakoribb téma‑munkafolyamatokat mutatják be: téma ellenőrzése, színek és betűtípusok módosítása, téma másolása vagy alkalmazása, háttér‑ és effektusstílusok frissítése, valamint a hatékony értékek kiolvasása az öröklődés és a felülírások feloldása után.
 
-## **Egy Téma Ellenőrzése**
+## **Téma ellenőrzése**
 
-A [MasterTheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mastertheme/) objektum a téma színsémáját, betűkészletét és formátumsémáját teszi elérhetővé a [MasterTheme.getColorScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mastertheme/), a [MasterTheme.getFontScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mastertheme/) és a [MasterTheme.getFormatScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mastertheme/) segítségével. Ezeknek a gyűjteményeknek az ellenőrzése a módosítások előtt különösen hasznos, ha a prezentáció külső forrásból származik, mivel a stílustelemek száma és tartalma változhat.
+A [MasterTheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mastertheme/) objektum a téma szín‑sémáját, betűtípus‑sémáját és formátumsémáját a [MasterTheme.getColorScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mastertheme/), a [MasterTheme.getFontScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mastertheme/) és a [MasterTheme.getFormatScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mastertheme/) segítségével teszi elérhetővé. Ezeknek a gyűjteményeknek az ellenőrzése a módosítások előtt különösen hasznos, ha a prezentáció külső forrásból származik, mivel a stílusbejegyzések száma és tartalma változhat.
 
-Az alábbi példa beolvassa a fő téma tulajdonságait, és jelentést készít arról, hogy hány háttér-, kitöltés-, vonal- és effektus-stílus van tárolva a témában:
+Az alábbi példa beolvassa a fő téma tulajdonságait, és jelentést készít arról, hogy hány háttér‑, kitöltés‑, vonal‑ és effektusstílus van tárolva a témában:
 
 ```java
 import com.aspose.slides.*;
@@ -64,13 +64,69 @@ try {
 }
 ```
 
-Ha egy fájl több masterrel rendelkezik, ne feltételezze, hogy minden dia ugyanazzal a hatékony témával rendelkezik. Ellenőrizze a diához tartozó mastert, és használja az alább bemutatott hatékony téma munkafolyamatot, ha elrendezési vagy dia felülbírálások lehetnek jelen.
+Ha a fájl több master‑t használ, ne feltételezze, hogy minden dia ugyanazzal a hatékony témával rendelkezik. Ellenőrizze a diával kapcsolatos master‑t, és használja a később ebben a cikkben bemutatott hatékony‑téma munkafolyamatot, amikor elrendezés‑ vagy dia‑felülírások is jelen lehetnek.
 
-## **Téma Színeinek Módosítása**
+### **Egy adott színhez tartozó hatékony kitöltés‑ és vonal‑stílusok lekérése**
 
-A témával kompatibilis kitöltések, vonalak és szöveg hivatkozhat logikai színre a [SchemeColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/schemecolor/) felsorolásból. Ha módosítja a megfelelő bejegyzést az [IColorScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icolorscheme/) gyűjteményben, minden objektum, amely még mindig a témaszínre hivatkozik, az új értékre lesz feloldva. Azok az objektumok, amelyek közvetlen RGB színt használnak, nem változnak meg a téma‑szín frissítésekor.
+A téma‑stílusok összehasonlításához anélkül, hogy azokat formákra alkalmazná, hívja meg a [createThemeEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/baseoverridethememanager/#createThemeEffective--) metódust a dia témakezelőjén. Használja a kapott téma [getFormatScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ithemeeffectivedata/#getFormatScheme--) metódusát, majd hívja meg a [getFillStyles](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iformatschemeeffectivedata/#getFillStyles-java.lang.Integer-) és a [getLineStyles](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iformatschemeeffectivedata/#getLineStyles-java.lang.Integer-) metódusokat.
 
-Az alábbi vég‑vég példában egy alakzatot hozunk létre, amely az `Accent4` színt használja, megváltoztatjuk a téma `Accent4` színét pirosra, elmentjük a prezentációt, újra megnyitjuk, és kiírjuk a hatékony kitöltési színt:
+Mindkét metódus a `styleColor` paraméterrel oldja fel a színeket, amelyek a megadott értéktől függenek. A téma fényesebb vagy sötétebb árnyalatok előállításához átalakításokat alkalmazhat. A fix színek változatlanul maradhatnak.
+
+Az alábbi példa összehasonlítja egy új prezentáció alapértelmezett témájának kitöltés‑ és vonal‑stílusait piros és kék színnel:
+
+```java
+import com.aspose.slides.*;
+import android.graphics.Color;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    IThemeEffectiveData theme = slide.getThemeManager().createThemeEffective();
+    IFormatSchemeEffectiveData scheme = theme.getFormatScheme();
+
+    for (int styleColor : new int[] { Color.RED, Color.BLUE }) {
+        System.out.println("Style color: " + styleColor);
+
+        for (IFillFormatEffectiveData fill : scheme.getFillStyles(styleColor)) {
+            System.out.println("Fill type: " + fill.getFillType());
+
+            if (fill.getFillType() == FillType.Solid) {
+                System.out.println("  Color: " + fill.getSolidFillColor());
+            } else if (fill.getFillType() == FillType.Gradient) {
+                for (IGradientStopEffectiveData stop : fill.getGradientFormat().getGradientStops()) {
+                    System.out.println("  Gradient stop color: " + stop.getColor());
+                }
+            }
+        }
+
+        for (ILineFormatEffectiveData line : scheme.getLineStyles(styleColor)) {
+            ILineFillFormatEffectiveData fill = line.getFillFormat();
+            System.out.println("Line width: " + line.getWidth() + " pt, fill type: " + fill.getFillType());
+
+            if (fill.getFillType() == FillType.Solid) {
+                System.out.println("  Color: " + fill.getSolidFillColor());
+            } else if (fill.getFillType() == FillType.Gradient) {
+                for (IGradientStopEffectiveData stop : fill.getGradientFormat().getGradientStops()) {
+                    System.out.println("  Gradient stop color: " + stop.getColor());
+                }
+            }
+        }
+    }
+} finally {
+    presentation.dispose();
+}
+```
+
+Az alapértelmezett témában a pirosról kékre váltás módosítja a szilárd kitöltés színeit, a színátmenet‑állomás színeit és a vonal színeit. A vonalvastagságok 0,75, 2 és 3 pont maradnak. Más témák más eredményeket hozhatnak.
+
+Ezek a metódusok a hatékony téma‑stílusokat vizsgálják anélkül, hogy a témát módosítanák vagy a stílusokat formákra alkalmaznák. A helyi formázás felülírhatja ezeket a stílusokat. Egy forma végső megjelenésének ellenőrzéséhez lásd a [Shape Effective Properties](/slides/hu/androidjava/shape-effective-properties/) oldalt.
+
+## **Téma színeinek módosítása**
+
+A témára érzékeny kitöltések, vonalak és szövegek a [SchemeColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/schemecolor/) felsorolás logikai színére hivatkozhatnak. Amikor a [IColorScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icolorscheme/) megfelelő bejegyzését módosítja, az összes objektum, amely még mindig a témaszínre hivatkozik, az új értékhez lesz rendelve. Az RGB‑színt közvetlenül megadott objektumok nem változnak a téma‑szín frissítésekor.
+
+Az alábbi vég‑végi példa létrehoz egy alakzatot, amely az `Accent4` színt használja, megváltoztatja a téma `Accent4` színét pirosra, elmenti a prezentációt, újra megnyitja, és kiírja a hatékony kitöltési színt:
 
 ```java
 import com.aspose.slides.*;
@@ -104,19 +160,19 @@ try {
 }
 ```
 
-Mivel a téglalap továbbra is az `Accent4` színhez van kötve, látható színe pirosra változik a téma módosítása után. Ha a képlet színét közvetlen színnel helyettesíti, a későbbi `Accent4` változtatások már nem befolyásolják azt a kitöltést.
+Mivel a téglalap továbbra is az `Accent4`‑hez van kapcsolva, látható színe pirosra vált a téma módosítása után. Ha a séma‑színt közvetlen színre cseréli az alakzaton, a későbbi `Accent4` változások már nem befolyásolják azt a kitöltést.
 
-### **Színek Használata a Kiegészítő Palettából**
+### **Színek használata a kiegészítő palettáról**
 
-A PowerPoint könnyebb és sötétebb változatokat származtat a téma színéből színtranszformációk alkalmazásával. Az Aspose.Slides ezeket a transzformációkat a [ColorTransformOperation](https://reference.aspose.com/slides/androidjava/com.aspose.slides/colortransformoperation/) felsorolásban teszi elérhetővé.
+A PowerPoint a téma‑színből könnyebb és sötétebb változatokat hoz létre színátalakítások alkalmazásával. Az Aspose.Slides ezeket az átalakításokat a [ColorTransformOperation](https://reference.aspose.com/slides/androidjava/com.aspose.slides/colortransformoperation/) felsorolással teszi elérhetővé.
 
-![Fő téma színek és a kiegészítő palettából generált könnyebb és sötétebb színek](additional-palette-colors.png)
+![Alap téma színek és a kiegészítő palettáról generált könnyebb és sötétebb színek](additional-palette-colors.png)
 
-**1** – Fő téma színek.
+**1** – Alap téma színek.
 
-**2** – A fő téma színekből előállított könnyebb és sötétebb változatok.
+**2** – A fő téma színeiből előállított könnyebb és sötétebb változatok.
 
-Az alábbi példa hat téglalapot hoz létre az `Accent4` alapjan, ötötön színtranszformációt alkalmaz, és elmenti az eredményt:
+Az alábbi példa hat téglalapot hoz létre az `Accent4` alapján, ötön átalakítja a fényességet, majd elmenti az eredményt:
 
 ```java
 import com.aspose.slides.*;
@@ -163,33 +219,33 @@ try {
 }
 ```
 
-Ezek a változatok a téma színre épülnek. Ha később az `Accent4` megváltozik, a transzformált színek az új `Accent4` értékből újraszámításra kerülnek.
+Ezek a variánsok a téma‑színen alapulnak. Ha később az `Accent4` megváltozik, az átalakított színek az új `Accent4` értékből kerülnek újraszámításra.
 
-### **A `SchemeColor` Értékek Leképezése az `IColorScheme` Foglalatokra**
+### **A `SchemeColor` értékek leképezése az `IColorScheme` slotokra**
 
-A [SchemeColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/schemecolor/) felsorolás a `Text1`, `Background1`, `Text2` és `Background2` mezőket használja, míg az [IColorScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icolorscheme/) ugyanazokat a témahelyeket `Dark1`, `Light1`, `Dark2` és `Light2` néven teszi elérhetővé. A leképezés rögzített:
+A [SchemeColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/schemecolor/) felsorolás a `Text1`, `Background1`, `Text2` és `Background2` értékeket használja, míg az [IColorScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icolorscheme/) ugyanazokat a téma‑slotokat a `Dark1`, `Light1`, `Dark2` és `Light2` néven teszi elérhetővé. A leképezés rögzített:
 
 * `Text1` = `Dark1`
 * `Background1` = `Light1`
 * `Text2` = `Dark2`
 * `Background2` = `Light2`
 
-Ezek ugyanazon témahelyek alternatív nevei; nem dinamikusan konvertált értékek.
+Ezek ugyanazon téma‑slotok alternatív elnevezései; nem értékek, amelyeket dinamikusan konvertálnak egyik formából a másikba.
 
-## **Téma Betűkészletek Módosítása**
+## **Téma betűtípusainak módosítása**
 
-A téma betűkészlet tartalmaz egy fő betűkészletet a címsorokhoz és egy kisebb betűkészletet a törzsszöveghez. Az [IFontScheme.getMajor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifontscheme/) és az [IFontScheme.getMinor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifontscheme/) metódusok teszik ezeket elérhetővé.
+Egy téma‑betűtípus‑sémája egy fő betűkészletet tartalmaz a címsorokhoz és egy kisebb betűkészletet a törzsszöveghez. A [IFontScheme.getMajor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifontscheme/) és a [IFontScheme.getMinor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifontscheme/) metódusok ezeket a készleteket teszik elérhetővé.
 
-A PowerPoint‑kompatibilis téma betűazonosítók a szövegformázásban használhatók:
+A PowerPoint-kompatibilis téma‑betűtípus azonosítókat a szövegformázásban lehet használni:
 
-* `+mn-lt` – Body Font Latin (Minor Latin Font)
-* `+mj-lt` – Heading Font Latin (Major Latin Font)
-* `+mn-ea` – Body Font East Asian (Minor East Asian Font)
-* `+mj-ea` – Heading Font East Asian (Major East Asian Font)
-* `+mn-cs` – Body Font Complex Script (Minor Complex Script Font)
-* `+mj-cs` – Heading Font Complex Script (Major Complex Script Font)
+* `+mn‑lt` – Body Font Latin (Minor Latin Font)
+* `+mj‑lt` – Heading Font Latin (Major Latin Font)
+* `+mn‑ea` – Body Font East Asian (Minor East Asian Font)
+* `+mj‑ea` – Heading Font East Asian (Major East Asian Font)
+* `+mn‑cs` – Body Font Complex Script (Minor Complex Script Font)
+* `+mj‑cs` – Heading Font Complex Script (Major Complex Script Font)
 
-Az alábbi példa egy címsort hoz létre, amely a fő Latin téma betűt használ, és egy törzssort, amely a kisebb Latin téma betűt használja. Ezután módosítja a téma betűkészleteket és elmenti az eredményt:
+Az alábbi példa egy címsort hoz létre, amely a fő latin téma‑betűtípust használja, valamint egy törzssorot, amely a kisebb latin téma‑betűtípust használja. Ezután módosítja a téma betűtípusait és elmenti az eredményt:
 
 ```java
 import com.aspose.slides.*;
@@ -215,21 +271,23 @@ try {
 }
 ```
 
-A címsor a fő betűt, a törzsszöveg a kisebb betűt követi. A kifejezett betűnévvel ellátott szöveg nem vált automatikusan, ha a téma betűkészlete megváltozik.
+A címsor a fő betűtípust, a törzsszöveg pedig a kisebb betűtípust követi. Az explicit betűtípus‑névvel megadott szöveg nem vált automatikusan, ha a téma‑betűtípus‑sémája megváltozik.
 
-A fő és kisebb betűgyűjtemények tartalmazhatnak betűtérképezéseket egyedi írásrendszerekhez, például cirill, arab, japán, grúz és thaana. Ezek ellenőrzéséhez, hozzáadásához, cseréjéhez vagy eltávolításához lásd a [Script‑Specific Theme Fonts](/slides/hu/androidjava/script-specific-font-mappings/).
+A fő és a kisebb betűtípus‑gyűjtemény tartalmazhat betűtípus‑leképezéseket is egyedi írásrendszerekhez, például cirill, arab, japán, georgiai és thaana. Ezeknek a leképezéseknek az ellenőrzéséhez, hozzáadásához, cseréjéhez vagy eltávolításához lásd a [Script‑Specific Theme Fonts](/slides/hu/androidjava/script-specific-font-mappings/) oldalt.
 
 {{% alert color="info" title="Tip" %}}
-További információért a prezentáció betűtípusairól, lásd [PowerPoint Fonts](/slides/hu/androidjava/powerpoint-fonts/).
+
+További információk a prezentáció‑betűtípusokról: [PowerPoint Fonts](/slides/hu/androidjava/powerpoint-fonts/).
+
 {{% /alert %}}
 
-### **Téma Betűhivatkozások Feloldása**
+### **Téma‑betűtípus hivatkozások feloldása**
 
-Szöveg ellenőrzésekor az [IFontData.getFontName](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifontdata/#getFontName--) visszaadhat egy témahivatkozást, például `+mn-lt`, a betűcsalád neve helyett. Hívja az [IFontData.getFontName](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifontdata/#getFontName-com.aspose.slides.IThemeEffectiveData-) metódust a megfelelő [IThemeEffectiveData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ithemeeffectivedata/) objektummal a hivatkozás feloldásához. A `+mj` és `+mn` előtagok a fő és kisebb betűkészleteket választják; a `-lt`, `-ea` és `-cs` utótagok a latin, kelet‑ázsiai és komplex szkript betűket jelölik.
+Szöveg ellenőrzésekor a [IFontData.getFontName](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifontdata/#getFontName--) visszaadhat egy téma‑hivatkozást, például `+mn‑lt`, a betűcsaládnév helyett. Hívja meg a [IFontData.getFontName](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifontdata/#getFontName-com.aspose.slides.IThemeEffectiveData-) metódust a megfelelő [IThemeEffectiveData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ithemeeffectivedata/) objektummal a hivatkozás feloldásához. A `+mj` és `+mn` előtagok a fő és kisebb betűkészleteket jelölik; a `-lt`, `-ea` és `-cs` utótagok a latin, kelet‑ázsiai és komplex írásrendszerek betűtípusait választják.
 
-Szerezze be a hatékony témát a [IThemeable.createThemeEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ithemeable/#createThemeEffective--) metódussal azon objektumon, amelynek témája az ellenőrzött szövegre vonatkozik. Általános szövegnél egy dián hívja ezt a metódust, hogy a kontextus tartalmazza a dia örökölt témáját és helyi felülbírálásait. Elrendezés vagy master ellenőrzésekor használja annak saját hatékony témáját. Ne feltételezze, hogy az első master témája minden diára vonatkozik.
+Szerezze be a hatékony témát a [IThemeable.createThemeEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ithemeable/#createThemeEffective--) metódussal azon objektumon, amelynek a témája a vizsgálandó szövegre vonatkozik. Egy diához tartozó szokásos szöveg esetén hívja meg ezt a metódust a dián, hogy a kontextus tartalmazza a dia örökölt témáját és a helyi felülírásokat. Elrendezés vagy master ellenőrzésekor használja saját hatékony témáját. Ne feltételezze, hogy az első master témája minden diára vonatkozik.
 
-Az alábbi példa egy szövegrészt hoz létre, amely kifejezetten a kisebb Latin betűre hivatkozik. A [IOverrideTheme.initFontSchemeFromInherited](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioverridetheme/#initFontSchemeFromInherited--) segítségével inicializál egy dia betűkészletet, és beállítja a fő és kisebb Latin családokat `Arial`‑ra és `Calibri`‑ra, így az eredmény bemeneti fájl nélkül reprodukálható.
+Az alábbi példa egy szövegrészt hoz létre, amely kifejezetten a kisebb latin betűtípust (`+mn‑lt`) hivatkozza. Inicializálja a dia betűtípus‑sémáját a [IOverrideTheme.initFontSchemeFromInherited](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioverridetheme/#initFontSchemeFromInherited--) segítségével, és beállítja a fő és kisebb latin családokat `Arial`‑ra és `Calibri`‑ra, így az eredmény reprodukálható bemeneti fájl nélkül.
 
 ```java
 import com.aspose.slides.*;
@@ -260,26 +318,26 @@ try {
 }
 ```
 
-A kimenet `+mn-lt -> Calibri` lesz, majd `Verdana -> Verdana`. A tárolt hivatkozás változatlan marad, míg a kifejezett családnevet változatlanul visszaadja. Ha a rész `+mj-lt`-t használna, akkor ebben a témában `Arial`-ra oldódna fel.
+A kimenet `+mn‑lt -> Calibri`, majd `Verdana -> Verdana`. A tárolt hivatkozás változatlan marad, míg az explicit családnév változatlanul visszatér. Ha a rész `+mj‑lt`‑t használna, akkor ebben a témában `Arial`‑ra oldódna fel.
 
-A téma hivatkozás feloldása meghatározza a téma által megadott betűcsaládot. Nem ellenőrzi a betű elérhetőségét vagy a helyettesítési / glyph fallback folyamatot. Lásd a [Font Selection Sequence](/slides/hu/androidjava/font-selection-sequence/) és a [Font Substitution](/slides/hu/androidjava/font-substitution/) oldalakat a külön lépésekhez.
+A téma‑hivatkozás feloldása meghatározza a téma által megadott betűcsaládot. Nem ellenőrzi a betűkészlet elérhetőségét, és nem határozza meg a helyettesítési vagy glyf‑fallback során végül használt betűfájlt. Lásd a [Font Selection Sequence](/slides/hu/androidjava/font-selection-sequence/) és a [Font Substitution](/slides/hu/androidjava/font-substitution/) oldalakat az ezekhez a külön lépésekhez.
 
-## **Téma Másolása vagy Alkalmazása**
+## **Téma másolása vagy alkalmazása**
 
-Az alábbi munkafolyamatok különböző téma‑kapcsolódó problémákat oldanak meg.
+Az alábbi munkafolyamatok különböző téma‑problémákat oldanak meg.
 
-### **Külső Téma Alkalmazása Egy Master Függő Diákra**
+### **Külső téma alkalmazása a master függő diákra**
 
-Használja a [IMasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslide/) metódust, ha egy PowerPoint témafájlt (`.thmx`) szeretne alkalmazni, és minden, a megadott mastertől függő diát újraformázni. Válassza ki a mastert a [Presentation.getMasters](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presentation/) gyűjteményből, amely a [IMasterSlideCollection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslidecollection/) interfészt valósítja, és adja át a témafájlt az úthoz.
+Használja a [IMasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslide/) metódust, ha rendelkezik egy PowerPoint témafájllal (`.thmx`), és minden olyan diát újra szeretne formázni, amely egy adott master‑re támaszkodik. Válassza ki a master‑t a [Presentation.getMasters](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presentation/) gyűjteményből, amely a [IMasterSlideCollection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslidecollection/) interfészt valósítja meg, és adja át a témafájl elérési útját a metódusnak.
 
 A metódus a következő műveleteket hajtja végre:
 
-1. Létrehoz egy új master diát a kiválasztott master alapján.
-1. Alkalmazza a külső témát az új masterre.
-1. A korábban a kiválasztott masterhez tartozó diákra rendeli az új mastert.
+1. Létrehoz egy új master‑diát a kiválasztott master alapján.
+1. Alkalmazza a külső témát az új master‑re.
+1. Hozzárendeli az új master‑t minden olyan diához, amely korábban a kiválasztott master‑re támaszkodott.
 1. Visszaadja az újonnan létrehozott [IMasterSlide](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslide/) objektumot.
 
-Az alábbi példa egy külső témát alkalmaz a első masterhez tartozó diákra, majd elmenti a prezentációt:
+Az alábbi példa külső témát alkalmaz az első master‑re függő diákra, majd elmenti a prezentációt:
 
 ```java
 import com.aspose.slides.*;
@@ -297,19 +355,19 @@ try {
 }
 ```
 
-Érvénytelen, sérült vagy nem támogatott téma [PptxReadException](https://reference.aspose.com/slides/androidjava/com.aspose.slides/pptxreadexception/)-t okozhat. Ellenőrizze a felhasználók által megadott útvonalakat, kezelje a fájlrendszer‑hozzáférési hibákat, és csak a téma sikeres alkalmazása után mentse a prezentációt.
+Egy érvénytelen, sérült vagy nem támogatott téma [PptxReadException](https://reference.aspose.com/slides/androidjava/com.aspose.slides/pptxreadexception/)-t eredményezhet. Ellenőrizze a felhasználók által megadott útvonalakat, kezelje a fájlrendszer‑hozzáférési hibákat, és csak a téma sikeres alkalmazása után mentse a prezentációt.
 
-Csak a kiválasztott masterhez tartozó diák kerülnek újraosztásra. Más masterekhez tartozó diák megtartják meglévő masterüket és témájukat. A témalapú színek, betűk, kitöltések, vonalak, háttér és effektusok a külső témához igazodnak. A közvetlenül hozzárendelt színek, betűk, kitöltések és egyéb explicit formázás változatlan maradhat. Az elrendezés‑ és dia‑szintű felülbírálások szintén felülírhatják az új mastertől örökölt értékeket.
+Csak azok a diák kerülnek átállításra, amelyek a kiválasztott master‑re támaszkodtak. Más master‑hez kapcsolódó diák megtartják meglévő master‑eiket és témáikat. A téma‑érzékeny színek, betűtípusok, kitöltések, vonalak, háttér‑ és effektusok a külső témára lesznek feloldva. A közvetlenül hozzárendelt színek, betűtípusok, kitöltések és egyéb explicit formázás változatlan maradhat. Az elrendezés‑ és dia‑szintű felülírások szintén elsőbbséget élvezhetnek az új master‑ből örökölt értékekkel szemben.
 
-A téma olyan betűket hivatkozhat, amelyek nincsenek telepítve a futtatási környezetben. A következetes renderelés és export érdekében telepítse a szükséges betűket, biztosítsa őket a [custom font sources](/slides/hu/androidjava/custom-font/) segítségével, vagy konfigurálja a [font substitution](/slides/hu/androidjava/font-substitution/) beállításokat.
+A téma hivatkozhat olyan betűtípusokra, amelyek nem érhetők el a futtatási környezetben. A konzisztens megjelenítés és export érdekében telepítse a szükséges betűtípusokat, biztosítsa őket a [custom font sources](/slides/hu/androidjava/custom-font/) segítségével, vagy állítsa be a [font substitution](/slides/hu/androidjava/font-substitution/) opciót.
 
-Ez egy közvetlen master‑szintű munkafolyamat: a metódus egy `.thmx` fájl elérési útját várja, és nem igényel manuális dia‑ vagy elrendezés‑szintű téma felülbírálás létrehozását.
+Ez egy közvetlen master‑szintű munkafolyamat: a metódus egy `.thmx` fájl elérési útját várja, és nem igényel manuális dia‑ vagy elrendezés‑szintű téma‑felülírások létrehozását.
 
-### **Különböző Külső Témák Alkalmazása Több‑Masteres Prezentációban**
+### **Különböző külső témák alkalmazása több‑masteres prezentációban**
 
-Ha a releváns master előre nem ismert, szerezze be egy reprezentatív dia segítségével a [ISlide.getLayoutSlide](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islide/) és a [ILayoutSlide.getMasterSlide](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilayoutslide/) metódusokkal. Tárolja az eredeti master hivatkozásokat a témák alkalmazása előtt, mivel minden hívás egy új mastert hoz létre a prezentációban.
+Ha a releváns master előre nem ismert, szerezze be egy reprezentatív dia segítségével a [ISlide.getLayoutSlide](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islide/) és a [ILayoutSlide.getMasterSlide](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilayoutslide/) metódusokkal. Tárolja el az eredeti master‑hivatkozásokat, mielőtt bármelyik témát alkalmazná, mert minden hívás egy új master‑t hoz létre a prezentációban.
 
-Az alábbi példa két szekció diáit használja a masterek megtalálásához, és minden csoporthoz külön külső témát alkalmaz:
+Az alábbi példa két szekcióból származó diák segítségével megtalálja azok master‑eit, és különböző külső témákat alkalmaz minden csoporton:
 
 ```java
 import com.aspose.slides.*;
@@ -339,11 +397,11 @@ try {
 }
 ```
 
-Az első hívás csak a `firstGroupMaster`‑hez tartozó diákra hat, a második csak a `secondGroupMaster`‑hez tartozó diákra. A többi masterhez tartozó diákok nincsenek újraformázva.
+Az első hívás csak a `firstGroupMaster`‑re támaszkodó diákra hat, a második csak a `secondGroupMaster`‑re támaszkodó diákra. A többi masterhez tartozó diákok nem kapnak új stílust.
 
-### **Forrástéma Megőrzése Diákok Mozgatása Közben**
+### **Forrástéma megőrzése diák áthelyezésekor**
 
-Ha egy diát másik prezentációba szeretne mozgatni, miközben megőrizné az eredeti megjelenést, klónozza a forrás mastert a célprezentációba a [IMasterSlideCollection.addClone](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslidecollection/) segítségével, majd klónozza a diát a [ISlideCollection.addClone](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islidecollection/) és a klónozott master segítségével. Így a master, az elrendezései és a kapcsolódó téma együtt kerül átvitelre.
+Ha egy diát egy másik prezentációba szeretne helyezni, miközben megőrzi az eredeti megjelenést, klónozza a forrás‑master‑t a célnak a [IMasterSlideCollection.addClone](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslidecollection/) segítségével, majd a diát a [ISlideCollection.addClone](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islidecollection/) és a klónozott master segítségével klónozza. Így a master, az elrendezései és a kapcsolódó téma együtt kerül átvitelre.
 
 ```java
 import com.aspose.slides.*;
@@ -368,11 +426,11 @@ try {
 }
 ```
 
-Ez a preferált munkafolyamat, ha a forrás dia megjelenésének változatlanságát szeretné a célban. A tartalom egyszerű klónozása egy nem kapcsolódó cél‑masterre megváltoztathatja a téma‑alapú színeket, betűket, háttereket és effektusokat.
+Ez a preferált munkafolyamat, amikor a forrásdia megjelenését a célban pontosan meg kell őrizni. A tartalom egyszerű klónozása egy nem kapcsolódó cél‑masterre megváltoztathatja a téma‑vezérelt színeket, betűtípusokat, háttér‑ és effektus‑stílusokat.
 
-### **Téma Értékek Alkalmazása Egy Létező Diára**
+### **Témaértékek alkalmazása létező diára**
 
-Ha a cél dia a saját masterén és elrendezésén marad, inicializáljon egy dia‑szintű felülbírálást a forrástémából. A [OverrideTheme.initColorSchemeFrom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/overridetheme/), a [OverrideTheme.initFontSchemeFrom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/overridetheme/) és a [OverrideTheme.initFormatSchemeFrom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/overridetheme/) metódusok a három fő témaösszetevőt másolják a felülbírálásba.
+Ha a cél‑dia a saját master‑én és elrendezésén marad, inicializáljon egy dia‑szintű felülírást a forrás‑témából. A [OverrideTheme.initColorSchemeFrom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/overridetheme/), a [OverrideTheme.initFontSchemeFrom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/overridetheme/) és a [OverrideTheme.initFormatSchemeFrom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/overridetheme/) metódusok a három fő téma‑komponenst másolják a felülírásba.
 
 ```java
 import com.aspose.slides.*;
@@ -397,11 +455,11 @@ try {
 }
 ```
 
-Ez megváltoztatja a dia által használt témát anélkül, hogy a többi dia örökölt témáját módosítaná. A helyi felülbírálás eltávolításához és az örökölt értékek visszaállításához hívja a [OverrideTheme.clear](https://reference.aspose.com/slides/androidjava/com.aspose.slides/overridetheme/) metódust.
+Ez megváltoztatja a diára alkalmazott témát, anélkül, hogy a többi diára örökölt témát módosítaná. A helyi felülírás eltávolításához és az örökölt értékek visszaállításához hívja meg a [OverrideTheme.clear](https://reference.aspose.com/slides/androidjava/com.aspose.slides/overridetheme/) metódust.
 
-### **Téma Felülbírálás Alkalmazása Egy Elrendezésre**
+### **Téma‑felülírás alkalmazása egy elrendezésre**
 
-Egy elrendezés‑szintű felülbírálás az arra épülő diákra vonatkozik, kivéve ha egy adott dia saját felülbírálással rendelkezik. Ugyanezeket az inicializáló metódusokat használhatja a [LayoutSlideThemeManager](https://reference.aspose.com/slides/androidjava/com.aspose.slides/layoutslidethememanager/) segítségével:
+Az elrendezés‑szintű felülírás az azon elrendezést használó diákra vonatkozik, hacsak egy adott dia nem rendelkezik saját felülírással. Ugyanezeket a inicializáló metódusokat a [LayoutSlideThemeManager](https://reference.aspose.com/slides/androidjava/com.aspose.slides/layoutslidethememanager/) segítségével is használhatja:
 
 ```java
 import com.aspose.slides.*;
@@ -427,24 +485,24 @@ try {
 }
 ```
 
-Használjon master vagy prezentáció‑szintű témát, ha sok elrendezésnek és diának közös alapdizájnra van szüksége, elrendezés‑felülbírálást, ha egy elrendezéscsaládnak más stílusra van szüksége, és dia‑felülbírálást csak valódi kivételekhez. A túlzott dia‑szintű felülbírálások nehezebbé teszik a későbbi globális téma‑változtatások előrejelzését.
+Használjon master‑ vagy prezentáció‑szintű témát, ha sok elrendezésnek és diának egységes alaptervet kell követnie, egy elrendezés‑felülírást, ha egy elrendezés‑családnak különböző stílusra van szüksége, és egy dia‑felülírást csak valódi kivételek esetén. A túlzott dia‑szintű felülírások megnehezítik a későbbi globális téma‑változtatások előrejelzését.
 
 
 <!-- visual-explanation:presentation-theme:start -->
-[![A master theme feeds two layouts; a layout override affects its slides except a slide with a more local override.](visual-presentation-theme-20ad12f2193b.svg)](visual-presentation-theme-20ad12f2193b.svg)
+[![Egy master‑téma két elrendezést lát, egy elrendezés‑felülírás a diákra hat, kivéve egy helyi felülírású diát.](visual-presentation-theme-20ad12f2193b.svg)](visual-presentation-theme-20ad12f2193b.svg)
 
-*A layout override applies to slides using that layout unless a slide supplies its own override. Theme-based values follow their resolved scheme; explicitly formatted objects can retain their local appearance. Keep overrides as narrow as the intended design exception.*
+*Egy elrendezés‑felülírás az azon elrendezést használó diákra vonatkozik, hacsak egy dia nem biztosít saját felülírást. A téma‑alapú értékek a feloldott sémát követik; az explicit formázású objektumok megtarthatják helyi megjelenésüket. Tartsa a felülírásokat olyan szűken, amilyen a tervezett kivétel.*
 <!-- visual-explanation:presentation-theme:end -->
 
-## **Téma Háttérstílusainak Frissítése**
+## **Téma háttér‑stílusainak frissítése**
 
-A téma háttérkitöltései az [IFormatScheme.getBackgroundFillStyles](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iformatscheme/) gyűjteményben tárolódnak. A PowerPoint a felhasználói felületén több háttérválasztékot jeleníthet meg, mint ahány kitöltés‑definíció fizikailag tárolva van ebben a gyűjteményben, mivel a UI kombinálhat téma‑kitöltéseket téma‑színekkel és más stílushivatkozásokkal.
+A téma háttér‑kitöltései a [IFormatScheme.getBackgroundFillStyles](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iformatscheme/) segítségével érhetők el. A PowerPoint a felhasználói felületén több háttérválasztási lehetőséget jeleníthet meg, mint ahány kitöltés‑definíció fizikailag tárolva van ebben a gyűjteményben, mivel a felület kombinálhat téma‑kitöltéseket téma‑színekkel és egyéb stílushivatkozásokkal.
 
-![PowerPoint háttérstílus galéria egy prezentációs témához](presentation-design_8.png)
+![PowerPoint háttér‑stílus galéria egy prezentációs témához](presentation-design_8.png)
 
-Mielőtt háttérstílust használna, ellenőrizze a tárolt gyűjteményt és az aktuális [Background.getStyleIndex](https://reference.aspose.com/slides/androidjava/com.aspose.slides/background/) értéket. A `0` stílusindex azt jelenti, hogy nincs téma‑kitöltés; a pozitív értékek a téma háttér‑stílus‑hivatkozások. Ez eltér a Java gyűjtemény közvetlen indexelésétől, ahol a `get_Item(0)` az első tárolt elemet jelenti. Ne feltételezze, hogy minden prezentáció ugyanannyi háttér‑kitöltési stílussal rendelkezik.
+Mielőtt háttér‑stílust használna, ellenőrizze a tárolt gyűjteményt és az aktuális [Background.getStyleIndex](https://reference.aspose.com/slides/androidjava/com.aspose.slides/background/) értéket. A `0` index azt jelenti, hogy nincs témához kapcsolódó kitöltés; a pozitív értékek téma‑háttér‑stílus‑referenciák. Ez eltér a Java‑gyűjtemény közvetlen indexelésétől, ahol a `get_Item(0)` az első tárolt elemet jelenti. Ne feltételezze, hogy minden prezentáció ugyanannyi háttér‑kitöltési stílussal rendelkezik.
 
-Az alábbi példa jelenti, hogy hány háttér‑kitöltés áll rendelkezésre, egy témához rendeli a tematizált háttér‑hivatkozást az első masterhez, és elmenti a prezentációt:
+Az alábbi példa jelentést készít a rendelkezésre álló háttér‑kitöltések számáról, egy témához kapcsolódó háttér‑referenciát rendel az első masterhez, majd elmenti a prezentációt:
 
 ```java
 import com.aspose.slides.*;
@@ -467,25 +525,29 @@ try {
 }
 ```
 
-A látható eredmény a master által hivatkozott téma bejegyzéstől és az elrendezés‑ vagy dia‑szintű háttér‑felülbírálásoktól függ. Ha egy dia saját háttérrel rendelkezik, csak a master háttér módosítása nem feltétlenül változtatja meg azt a diát. Használja a [Background.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/background/) metódust, ha a végső háttérre van szüksége az öröklődés után.
+A látható eredmény a master által hivatkozott téma‑bejegyzéstől és az elrendezés‑ vagy dia‑szintű háttér‑felülírásoktól függ. Ha egy dia saját hátteret használ, a csak a master háttérének módosítása nem változtatja meg azt a diát. Használja a [Background.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/background/) metódust, ha a végső háttérre van szüksége az öröklődés után.
 
 {{% alert color="warning" title="Warning" %}}
-Ne kezelje a stílusindexet null‑alapú gyűjtemény‑indexként. Kerülje a egy fájlból származó számból származó index hard‑kódolását és annak más fájlban való használatát; a téma‑stílusdefiníciók prezentáció‑specifikusak.
+
+Ne kezelje a stílus‑indexet null‑alapú gyűjtemény‑indexként. Kerülje el a stílus‑számok „kemény” kódolását egy fájlból, és ne feltételezze, hogy ugyanaz a megjelenés másik fájlban is ugyanúgy jelenik meg; a téma‑stílusdefiníciók prezentációnként eltérőek.
+
 {{% /alert %}}
 
 {{% alert color="info" title="Tip" %}}
-Közvetlen háttér‑formázáshoz és háttér‑öröklődéshez lásd a [Presentation Background](/slides/hu/androidjava/presentation-background/).
+
+A közvetlen háttérformázáshoz és háttér‑öröklődéshez lásd a [Presentation Background](/slides/hu/androidjava/presentation-background/) oldalt.
+
 {{% /alert %}}
 
-## **Téma Efektusainak Frissítése**
+## **Téma effektusainak frissítése**
 
-A téma formátumsémája külön kitöltés‑, vonal‑ és effektus‑stílus‑gyűjteményeket tartalmaz, amelyeket a [IFormatScheme.getFillStyles](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iformatscheme/), a [IFormatScheme.getLineStyles](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iformatscheme/) és a [IFormatScheme.getEffectStyles](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iformatscheme/) metódusok tesznek elérhetővé. A tipikus Office‑témák gyakran három fő stílusbejegyzést tartalmaznak, amelyek vizuálisan a finom, közepes és intenzív formázásnak felelnek meg, de a kódnak minden gyűjteményt ellenőriznie kell, és nem szabad rögzített számra feltételezni.
+A téma‑formátumséma külön‑külön kitöltés‑, vonal‑ és effektus‑stílus‑gyűjteményeket tartalmaz a [IFormatScheme.getFillStyles](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iformatscheme/), a [IFormatScheme.getLineStyles](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iformatscheme/) és a [IFormatScheme.getEffectStyles](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iformatscheme/) segítségével. A tipikus Office‑témák gyakran három fő stílus‑bejegyzést tartalmaznak, amelyek vizuálisan finom, mérsékelt és intenzív formázásnak felelnek meg, de a kódnak minden gyűjteményt ellenőriznie kell, ahelyett, hogy egy rögzített számra támaszkodna.
 
-![Finom, közepes és intenzív témaeffektusok ugyanazon alakzaton](presentation-design_10.png)
+![Finom, mérsékelt és intenzív téma‑effektusok egyforma alakzaton](presentation-design_10.png)
 
-Java‑ban a gyűjtemény‑index nulla‑alapú: a `get_Item(0)` az első tárolt stílus, a `get_Item(2)` a harmadik. Egy alakzat stílushivatkozási indexei egy külön koncepció, amelyet az [IShapeStyle](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapestyle/) tesz elérhetővé. Egy téma‑stílus módosítása azokra az alakzatokra hat, amelyek hivatkoznak arra a téma‑stílusra; a közvetlen formázású alakzatok változatlanok maradhatnak.
+Java‑ban ezeknek a gyűjteményeknek az indexelése null‑alapú: a `get_Item(0)` az első tárolt stílus, a `get_Item(2)` a harmadik. Egy alakzat stílushivatkozási indexe egy külön koncepció, amelyet a [IShapeStyle](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapestyle/) tesz elérhetővé. Egy téma‑stílus módosítása azokat az alakzatokat érinti, amelyek arra a téma‑stílusra hivatkoznak; a közvetlen formázással rendelkező alakzatok változatlanok maradhatnak.
 
-Az alábbi példa ellenőrzi, hogy a szükséges stílusbejegyzések léteznek, módosítja az első vonal‑stílust, a harmadik kitöltés‑stílust, aktivál egy külső árnyékot a harmadik effektus‑stílusban, majd elmenti az eredményt:
+Az alábbi példa ellenőrzi, hogy a szükséges stílus‑bejegyzések léteznek-e, megváltoztatja az első vonal‑stílust, a harmadik kitöltés‑stílust, engedélyezi egy külső árnyékot a harmadik effektus‑stílusban, és elmenti az eredményt:
 
 ```java
 import com.aspose.slides.*;
@@ -511,15 +573,15 @@ try {
 }
 ```
 
-Az ezekre a helyekre hivatkozó alakzatok esetén az első téma‑vonal‑stílus pirosra változik, a harmadik téma‑kitöltés‑stílus szilárd erdegbarnára, és a harmadik effektus‑stílus egy 10 pont távolságú külső árnyékot kap. A pontos vizuális eredmény továbbra is függ attól, hogy melyik stílushelyet hivatkozza az egyes alakzat, és hogy a közvetlen formázás felülbírálja-e a témát.
+Az ezekre a slotokra hivatkozó alakzatoknál az első téma‑vonal‑stílus piros lesz, a harmadik téma‑kitöltés‑stílus szilárd erdei zöld, a harmadik effektus‑stílus pedig egy 10 pont távolságú külső árnyékot kap. A pontos vizuális eredmény attól függ, hogy mely slotokra hivatkozik az egyes alakzat, illetve hogy a közvetlen formázás felülírja‑e a témát.
 
-![Téma effektus‑stílusok a vonal, kitöltés és árnyék beállítások módosítása után](presentation-design_11.png)
+![Téma‑effektus‑stílusok változtatás után: vonal, kitöltés és árnyék beállítása](presentation-design_11.png)
 
-## **Alakzat Kitöltés‑ és Vonal‑Stílusainak Kiválasztása a Témában**
+## **Alakzat számára téma‑kitöltés és vonal‑stílus kiválasztása**
 
-Egy alakzat függetlenül választhat kitöltést és körvonalat a [IShapeStyle.setFillStyleIndex](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapestyle/#setFillStyleIndex-short-) és a [IShapeStyle.setLineStyleIndex](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapestyle/#setLineStyleIndex-int-) metódusokkal. Mindkét esetben az `1` index a megfelelő téma‑gyűjtemény első bejegyzését (`get_Item(0)`) jelenti, a `2` index a másodikat (`get_Item(1)`).
+Egy alakzat önállóan választhat kitöltést és körvonalat a [IShapeStyle.setFillStyleIndex](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapestyle/#setFillStyleIndex-short-) és a [IShapeStyle.setLineStyleIndex](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapestyle/#setLineStyleIndex-int-) metódusokkal. Mindkét esetben az `1` index a megfelelő téma‑gyűjtemény első bejegyzését (`get_Item(0)`) választja, a `2` index a másodikat (`get_Item(1)`).
 
-Az alábbi példa két kitöltés‑stílust (arany és égkék) és két vonal‑stílust (sötétkék 6 pt‑ben és sötétvörös 12 pt‑ben) hoz létre egy új prezentáció alap‑témájában. A diát három állapotban menti, hogy a PowerPoint‑ben összehasonlíthassa az eredményeket.
+Az alábbi példa két kitöltési stílust (arany és égkék) és két vonal‑stílust (sötétkék 6 pt, sötétvörös 12 pt) állít be egy új prezentáció alapértelmezett témájában. Három szakaszban elmenti a diát, hogy össze tudja hasonlítani az eredményeket a PowerPointban.
 
 ```java
 import com.aspose.slides.*;
@@ -564,23 +626,23 @@ try {
 }
 ```
 
-| Kezdeti stílusok | A jobb körvonal módosítása | Az első téma kitöltés szerkesztése |
+| Kezdeti stílusok | A jobb körvonal módosítása | Az első téma‑kitöltés szerkesztése |
 |:---:|:---:|:---:|
-| ![Arany és égkék téglalapok illeszkedő vékony sötétkék körvonallal](theme-style-initial.png) | ![Az égkék téglalap most vastag sötétvörös körvonallal rendelkezik](theme-style-line-changed.png) | ![A bal téglalap most zöld, a körvonalak változatlanok](theme-style-fill-changed.png) |
+| ![Arany és égkék téglalapok vékony sötétkék körvonallal](theme-style-initial.png) | ![Az égkék téglalap most vastag sötétvörös körvonallal rendelkezik](theme-style-line-changed.png) | ![A bal téglalap most zöld, a körvonalak változatlanok](theme-style-fill-changed.png) |
 
-Egy másik vonal‑stílus kiválasztása csak a jobb téglalap körvonalát módosítja. Az első téma‑kitöltés szerkesztése minden olyan alakzatra hat, amely azt használja; itt csak a bal téglalap lesz zöld.
+Más vonal‑stílus kiválasztása csak a jobb téglalap körvonalát változtatja. Az első téma‑kitöltés szerkesztése minden, azt használó alakzatot frissít. Itt csak a bal téglalap válik zölddé.
 
-Egy meglévő alakzaton a helyi kitöltő‑szín, vonal‑szín vagy vonal‑vastagság felülbírálhatja a téma‑stílus ezen részét. Ha egy stílus‑index módosítása nem hoz látható változást, ellenőrizze az alakzat [direct formatting](/slides/hu/androidjava/shape-formatting/) beállításait.
+Egy meglévő alakzaton a helyi kitöltő‑szín, vonalszín vagy vonalvastagság felülírhatja a téma‑stílus ennek a részének hozzárendelését. Ha egy stílus‑index módosítása nem hoz látható változást, ellenőrizze az alakzat [direct formatting](/slides/hu/androidjava/shape-formatting/) beállításait.
 
-## **Megállapítás, Hogy a Hatékony Szilárd Kitöltés Téma‑Színt Használ-e**
+## **Annak meghatározása, hogy egy hatékony szilárd kitöltés téma‑színt használ‑e**
 
-Egy kitöltés tárolható közvetlenül egy objektumon vagy örökölhető bekezdésből, elrendezésből, masterből, téma‑stílusból vagy más formázási szintről. Hívja a [IFillFormat.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifillformat/) metódust, hogy a hierarchiát egy változtathatatlan [IFillFormatEffectiveData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifillformateffectivedata/) objektumba feloldja. Először ellenőrizze az [IFillFormatEffectiveData.getFillType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifillformateffectivedata/) értékét. Csak akkor olvassa a szilárd‑kitöltés tulajdonságait, ha az `FillType.Solid`.
+A kitöltés tárolható közvetlenül egy objektumon vagy örökölhető egy bekezdésből, elrendezésből, master‑ből, téma‑stílusból vagy egy másik formázási szintből. Hívja a [IFillFormat.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifillformat/) metódust, hogy ezt a hierarchiát egy immutábilis [IFillFormatEffectiveData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifillformateffectivedata/) objektumba oldja fel. Először ellenőrizze a [IFillFormatEffectiveData.getFillType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifillformateffectivedata/) értékét. Csak akkor, ha ez `FillType.Solid`, olvassa a szilárd‑kitöltés tulajdonságait.
 
-Szilárd kitöltés esetén a [IFillFormatEffectiveData.getSolidFillColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifillformateffectivedata/) visszaadja a végső renderelt RGB értéket az öröklődés, téma‑keresés és színtranszformációk alkalmazása után. A [IFillFormatEffectiveData.getSolidFillSchemeColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifillformateffectivedata/) a megfelelő logikai [SchemeColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/schemecolor/) helyet adja vissza, például `Text1` vagy `Accent6`. A `SchemeColor.NotDefined` érték azt jelenti, hogy a hatékony szilárd kitöltés nem egy sémaszín alapján van.
+Szilárd kitöltés esetén a [IFillFormatEffectiveData.getSolidFillColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifillformateffectivedata/) visszaadja a végső renderelt RGB‑értéket az öröklődés, a téma‑keresés és a színátalakítások után. A [IFillFormatEffectiveData.getSolidFillSchemeColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifillformateffectivedata/) visszaadja a megfelelő logikai [SchemeColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/schemecolor/) slotot, például `Text1` vagy `Accent6`. A `SchemeColor.NotDefined` érték azt jelenti, hogy a hatékony szilárd kitöltés nem egy séma‑színre épül. Egy olyan munkafolyamatban, ahol a kitöltések csak téma‑színek vagy közvetlen RGB‑színek lehetnek, ez az érték egy közvetlen RGB‑kitöltést azonosít.
 
-Ne csak a helyi [IColorFormat.getSchemeColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icolorformat/) értéket használja egy kitöltés osztályozásához. Például egy szövegrésznek lehet nincs helyi sémaszíne (`NotDefined`), miközben a hatékony kitöltése egy téma‑színt örököl és `Text1`‑re vagy `Accent6`‑ra oldódik fel. Ezzel szemben a `getSolidFillSchemeColor` megmondja, melyik logikai témahely állította elő a hatékony színt, de nem jelzi, hogy a hely a objektumból, bekezdésből, elrendezésből, masterből vagy más szintről származik.
+Ne csak a helyi [IColorFormat.getSchemeColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icolorformat/) értéket használja a kitöltés osztályozásához. Például egy szövegrésznek lehet, hogy nincs helyi séma‑színe (`NotDefined`), miközben a hatékony kitöltése egy téma‑színre örököl, és `Text1` vagy `Accent6` értékre oldódik fel. Ezzel szemben a `getSolidFillSchemeColor` megmondja, mely logikai téma‑slot hozta létre a hatékony színt, de nem mutatja meg, hogy ez a slot az objektum, bekezdés, elrendezés, master vagy egy másik hierarchia‑szintből származik.
 
-Az alábbi példa betölti egy prezentációt, auditálja a forma‑ és szövegrész‑kitöltéseket, kiírja minden végső RGB értéket és a kapcsolódó sémaszínt, valamint jelzi azokat a szilárd kitöltéseket, amelyek nem követik a téma‑szín változásait:
+Az alábbi példa betölti egy prezentációt, auditálja az alakzat‑ és szövegrész‑kitöltéseket, kiírja minden végső RGB‑értéket és a hozzárendelt séma‑színt, valamint megjelöli a szilárd kitöltéseket, amelyek nem követik a téma‑szín változásait:
 
 ```java
 import com.aspose.slides.*;
@@ -642,15 +704,15 @@ try {
 }
 ```
 
-A `NotDefined` ágba a szilárd kitöltések audit listája kerül, amelyek nem fognak reagálni a téma‑színhelyek változásaira. Tekintse át ezeket az objektumokat, ha egy prezentációnak új márkaszínpalettát kell követnie. A jelentett RGB érték továbbra is a jelenlegi megjelenést mutatja, míg a sémakód megmagyarázza, hogy ez a megjelenés kapcsolódik‑e a témához.
+A `NotDefined` ág egy auditlista a szilárd kitöltésekről, amelyek nem reagálnak a téma‑szín‑slotok változására. Ezeket az objektumokat kell felülvizsgálni, amikor egy prezentációnak új márka‑palettát kell követnie. A jelentett RGB‑érték továbbra is a jelenlegi megjelenést mutatja, míg a séma‑érték elmagyarázza, hogy ez a megjelenés kapcsolódik‑e a témához.
 
-A hatékony‑formátum objektumok pillanatfelvételek. A prezentáció témájának, egy téma‑felülbírálásnak vagy bármely örökölt formázás módosítása után hívja újra a `getEffective`‑et, és olvassa be az új `IFillFormatEffectiveData` objektumot a színek összehasonlítása vagy jelentése előtt.
+A hatékony‑formátumú objektumok pillanatfelvételek. A prezentáció téma, egy téma‑felülírás vagy bármely örökölt formázás módosítása után hívja újra a `getEffective`‑et, és olvassa ki az új `IFillFormatEffectiveData` objektumot a színek összehasonlítása vagy jelentése előtt.
 
-## **Hatékony Témaértékek Kiolvasása**
+## **Hatékony témaértékek kiolvasása**
 
-A nyers témaobjektumok megmutatják, mi van meghatározva egy adott szinten. A hatékony értékek azt mutatják, amit egy dia vagy alakzat valójában használ az öröklődés és helyi felülbírálások feloldása után. Egy dia esetén hívja a [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/baseoverridethememanager/). Háttérhez használja a [Background.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/background/), kitöltéshez a [FillFormat.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/fillformat/).
+A nyers téma‑objektumok azt mutatják, mi van definiálva egy adott szinten. A hatékony értékek azt mutatják, mit használ egy dia vagy alakzat az öröklődés és a helyi felülírások feloldása után. Diára a [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/baseoverridethememanager/) metódust kell hívni. Háttérre a [Background.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/background/)‑t, kitöltésre pedig a [FillFormat.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/fillformat/)‑t.
 
-Az alábbi példa kiolvassa a hatékony témát, a háttért és az első alakzat kitöltését egy diáról:
+Az alábbi példa kiolvassa a hatékony témát, a hátteret és az első alakzat kitöltését egy diáról:
 
 ```java
 import com.aspose.slides.*;
@@ -680,22 +742,22 @@ try {
 }
 ```
 
-Használja a hatékony adatokat diagnosztikához, validáláshoz és összehasonlításhoz. Ha csak a [Presentation.getMasterTheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presentation/) metódust ellenőrzi, kihagyhat egy master, elrendezés, dia vagy alakzat felülbírálást, amely megváltoztatja a végső megjelenést.
+Használja a hatékony adatokat renderelési diagnosztikához, validáláshoz és összehasonlításhoz. Ha csak a [Presentation.getMasterTheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presentation/)‑t vizsgálja, előfordulhat, hogy egy master, elrendezés, dia vagy alakzat felülírását mellőzi, amely megváltoztatja a végső megjelenést.
 
 ## **GYIK**
 
-**Érint-e egy külső téma minden diát a prezentációban?**
+**A külső téma alkalmazása minden diára kiterjed a prezentációban?**
 
-Nem. Az [IMasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslide/) csak a kiválasztott masterhez tartozó diákat rendeli újra. A más mastereket használó diák megtartják meglévő témájukat.
+Nem. Az [IMasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslide/) csak azoknak a diáknak a hozzárendelését változtatja, amelyek a kiválasztott master‑re függnek. A más master‑hez tartozó diák megtartják meglévő témáikat.
 
-**Alkalmazhatok-e témát egyetlen diára a master megváltoztatása nélkül?**
+**Alkalmazhatok témát egyetlen diára anélkül, hogy a master‑t módosítanám?**
 
-Igen. Használja a dia [SlideThemeManager](https://reference.aspose.com/slides/androidjava/com.aspose.slides/slidethememanager/)‑t, és inicializálja annak felülbíráló témáját. A változás csak az adott diára hat, a többi dia továbbra is a meglévő témáját örökli.
+Igen. Használja a dia [SlideThemeManager](https://reference.aspose.com/slides/androidjava/com.aspose.slides/slidethememanager/)‑t, és inicializálja annak felülírás‑témáját. A módosítás csak arra a diára vonatkozik; a többi dia továbbra is a meglévő témáit örökli.
 
 **Mi a legbiztonságosabb módja egy téma átvitelének egy prezentációból a másikba?**
 
-Diák áthelyezésekor és a forrásmegjelenés megőrzésekor klónozza a forrás mastert a célba, és klónozza a diát azzal a masterrel a [IMasterSlideCollection.addClone](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslidecollection/) és a [ISlideCollection.addClone](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islidecollection/) segítségével. Így a master, elrendezések és téma együtt marad.
+Diák áthelyezésekor és a forrás‑megjelenés megőrzésekor klónozza a forrás‑master‑t a célba, majd a diát a klónozott master‑rel együtt a [IMasterSlideCollection.addClone](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslidecollection/) és a [ISlideCollection.addClone](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islidecollection/) metódusokkal. Így a master, az elrendezések és a téma együtt marad.
 
-**Hogyan tekinthetem meg a hatékony értékeket az öröklődés és felülbírálások után?**
+**Hogyan láthatom a hatékony értékeket az öröklődés és a felülírások után?**
 
-Használja a [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/baseoverridethememanager/) egy dia vagy elrendezés témához, és a megfelelő hatékony‑adat metódusokat a formátumobjektumokhoz, például a [Background.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/background/) és a [FillFormat.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/fillformat/). Ezek az API‑k az öröklődés és felülbírálások után feloldott értékeket adják vissza.
+Használja a [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/baseoverridethememanager/)‑t egy dia vagy elrendezés témához, valamint a megfelelő hatékony‑adat‑metódusokat a formátum‑objektumokhoz, például a [Background.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/background/) és a [FillFormat.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/fillformat/) metódusokhoz. Ezek az API‑k az öröklődés és a felülírások alkalmazása után feloldott értékeket adják vissza.

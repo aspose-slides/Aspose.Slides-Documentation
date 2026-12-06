@@ -1,5 +1,5 @@
 ---
-title: إضافة معادلات رياضية إلى عروض PowerPoint في .NET
+title: إضافة معادلات رياضية إلى عروض PowerPoint التقديمية في .NET
 linktitle: معادلات رياضية PowerPoint
 type: docs
 weight: 80
@@ -18,33 +18,33 @@ keywords:
 - .NET
 - C#
 - Aspose.Slides
-description: "إدراج وتحرير المعادلات الرياضية في PowerPoint PPT و PPTX باستخدام Aspose.Slides لـ .NET، مع دعم OMML، والتحكم في التنسيق، وأمثلة شفرة C# واضحة."
+description: "إدراج وتحرير المعادلات الرياضية في عروض PowerPoint PPT و PPTX باستخدام Aspose.Slides لـ .NET، مع دعم OMML، وأدوات تنسيق، وعينات كود C# واضحة."
 ---
 ## **نظرة عامة**
 
-يخزن PowerPoint المعادلات بصيغة Office Math Markup Language (OMML). باستخدام Aspose.Slides لـ .NET، يمكنك إنشاء نفس نوع محتوى الرياضيات برمجيًا: الكسور، الجذور، الدوال، الحدود، المشغلات ذات المتعددية، المصفوفات، المصفوفات المتعددة الأبعاد، وكتل الرياضيات المنسقة.
+PowerPoint يخزن المعادلات بصيغة Office Math Markup Language (OMML). باستخدام Aspose.Slides لـ .NET، يمكنك إنشاء نفس نوع محتوى الرياضيات برمجيًا: الكسور، الجذور، الدوال، الحدود، العمليات N-ary، المصفوفات، المصفوفات، والكتل الرياضية المنسّقة.
 
-في PowerPoint، يضيف المستخدمون المعادلات عادةً من **Insert > Equation**:
+في PowerPoint، عادةً ما يضيف المستخدمون المعادلات من **Insert > Equation**:
 
-![علامة تبويب إدراج PowerPoint مع أمر المعادلة المحدد](powerpoint-math-equations_1.png)
+![علامة تبويب Insert في PowerPoint مع تحديد أمر Equation](powerpoint-math-equations_1.png)
 
 النتيجة هي نص رياضي قابل للتحرير على الشريحة:
 
 ![شريحة PowerPoint تحتوي على معادلة رياضية قابلة للتحرير](powerpoint-math-equations_2.png)
 
-يقوم Aspose.Slides بإنشاء ذلك النص الرياضي عبر ثلاثة كائنات رئيسية:
+Aspose.Slides يبني ذلك النص الرياضي من خلال ثلاثة كائنات رئيسية:
 
-- شكل رياضي، يُنشأ باستخدام [AddMathShape](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addmathshape/)، وهو الشكل الذي يحتوي على المعادلة.
-- [MathPortion](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathportion/) يخزن محتوى الرياضيات داخل إطار النص في الشكل.
-- [MathParagraph](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathparagraph/) يحتوي على كائن واحد أو أكثر من [MathBlock](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathblock/).
+- شكل رياضي، يُنشئ باستخدام [AddMathShape](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addmathshape/)، هو الشكل الذي يحتوي على المعادلة.
+- [MathPortion](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathportion/) يخزن المحتوى الرياضي داخل إطار نص الشكل.
+- [MathParagraph](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathparagraph/) يحتوي على كائن واحد أو أكثر من [MathBlock](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathblock/) .
 
-تستخدم معظم الأمثلة أدناه [MathematicalText](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathematicaltext/) والطرق المتتابعة من [IMathElement](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/) لتقليل طول الشيفرة وجعلها قابلة للقراءة.
+معظم الأمثلة أدناه تستخدم [MathematicalText](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathematicaltext/) والطرق المتسلسلة من [IMathElement](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/) لجعل الكود قصيرًا وسهل القراءة.
 
-للحالات التي تتطلب تصدير MathML، راجع [Export Math Equations from Presentations in .NET](/slides/ar/net/exporting-math-equations/).
+للتعامل مع تصدير MathML، راجع [Export Math Equations from Presentations in .NET](/slides/ar/net/exporting-math-equations/).
 
 ## **إنشاء معادلة**
 
-يستخدم هذا المثال [AddMathShape](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addmathshape/) لإنشاء شكل رياضي ويضيف نظرية فيثاغورث:
+هذا المثال يستخدم [AddMathShape](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addmathshape/) لإنشاء شكل رياضي ويضيف نظرية فيثاغوراس:
 
 ![المعادلة c² = a² + b²](powerpoint-math-equations_3.png)
 
@@ -72,12 +72,12 @@ presentation.Save("pythagorean-theorem.pptx", SaveFormat.Pptx);
 ```
 
 {{% alert color="info" title="Note" %}}
-[AddMathShape](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addmathshape/) ينشئ شكلًا يحتوي بالفعل على فقرة رياضية. احصل على أول [MathPortion](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathportion/)، ثم احصل على [MathParagraph](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathportion/mathparagraph/) الخاص به، وأضف كتل رياضية أو عناصر رياضية إليه.
+[AddMathShape](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addmathshape/) ينشئ شكلاً يحتوي بالفعل على فقرة رياضية. احصل على أول [MathPortion](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathportion/)، ثم احصل على [MathParagraph](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathportion/mathparagraph/)، وأضف كتلًا رياضية أو عناصر رياضية إليها.
 {{% /alert %}}
 
 ### **دمج كتل الرياضيات**
 
-عند بناء أجزاء المعادلة بشكل مستقل ككائنات [IMathBlock](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathblock/)، استخدم [JoinBlock](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathblock/joinblock/) لدمجها. يبني المثال `c² =` في الكتلة اليسرى و`a² + b²` في الكتلة اليمنى. [SetSuperscript](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/setsuperscript/) ينشئ أسس رياضية قابلة للتحرير لجميع القوى الثلاث.
+عند بناء أجزاء من المعادلة بشكل مستقل ككائنات [IMathBlock](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathblock/)، استخدم [JoinBlock](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathblock/joinblock/) لدمجها. المثال يبني `c² =` في الكتلة اليسرى و`a² + b²` في الكتلة اليمنى. [SetSuperscript](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/setsuperscript/) ينشئ علويات رياضية قابلة للتحرير للثلاث قوى.
 
 ```csharp
 using Aspose.Slides;
@@ -105,13 +105,13 @@ mathParagraph.Add(combinedBlock);
 presentation.Save("equation.pptx", SaveFormat.Pptx);
 ```
 
-[JoinBlock](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathblock/joinblock/) تُعيد `leftBlock` نفسها، الآن تحتوي على الجزئين بالترتيب، وتترك `rightBlock` فارغة. أضف الكتلة المدمجة إلى [IMathParagraph](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathparagraph/) مرة واحدة فقط. بعد إعادة فتح `equation.pptx`، تحتوي الفقرة على كتلة واحدة تمثل `c² = a² + b²`، مع الحفاظ على جميع الأسس الثلاثة كأسس رياضية.
+[JoinBlock](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathblock/joinblock/) يُعيد `leftBlock` نفسه، الآن يحتوي على الجزأين بالترتيب، ويترك `rightBlock` فارغًا. أضف الكتلة المدمجة إلى [IMathParagraph](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathparagraph/) مرة واحدة فقط. بعد إعادة فتح `equation.pptx`، الفقرة تحتوي على كتلة واحدة تمثل `c² = a² + b²`، مع الحفاظ على الثلاث علويات كعلات رياضية.
 
-استدعاء [Add](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelementcollection/add/) كـ `leftBlock.Add(rightBlock)` يحاول تعشيش كتلة داخل أخرى مباشرةً ويتسبب في رمي `InvalidOperationException`.
+استدعاء [Add](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelementcollection/add/) كـ `leftBlock.Add(rightBlock)` يحاول أن يضع كتلة داخل أخرى مباشرةً ويسبب استثناء `InvalidOperationException`.
 
 ## **إضافة كسور**
 
-استخدم [Divide](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/divide/) لإنشاء كسر. يمكنك اختيار نمط كسر عبر [MathFractionTypes](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathfractiontypes/).
+استخدم [Divide](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/divide/) لإنشاء كسر. يمكنك اختيار نمط الكسر باستخدام [MathFractionTypes](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathfractiontypes/).
 
 ![كسر رياضي مائل يُظهر 1 مقسومًا على x](powerpoint-math-equations_4.png)
 
@@ -134,7 +134,7 @@ mathParagraph.Add(new MathBlock(fraction));
 presentation.Save("fraction.pptx", SaveFormat.Pptx);
 ```
 
-للحصول على كسر مكدس، استخدم [MathFractionTypes.Bar](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathfractiontypes/):
+لإنشاء كسر مكدس، استخدم [MathFractionTypes.Bar](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathfractiontypes/):
 
 ```csharp
 using Aspose.Slides.MathText;
@@ -144,7 +144,7 @@ var stackedFraction = new MathematicalText("x + 1").Divide("y - 1", MathFraction
 
 ## **إضافة جذور**
 
-استخدم [Radical](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/radical/) لإنشاء جذر تربيعي، جذر مكعب، أو أي جذر آخر. يصبح العنصر الحالي هو القاعدة، وتصبح الوسيطة هي الدرجة.
+استخدم [Radical](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/radical/) لإنشاء جذر تربيعي، جذر مكعب، أو أي جذر آخر. العنصر الحالي يصبح الأساس، والوسيط يصبح الدرجة.
 
 ![تعبير جذري من الدرجة n مع x تحت علامة الجذر](powerpoint-math-equations_5.png)
 
@@ -169,11 +169,11 @@ presentation.Save("radical.pptx", SaveFormat.Pptx);
 
 ### **إظهار أو إخفاء درجة الجذر التربيعي**
 
-يمكن للجذر التربيعي إظهار 2 صريحة أو استخدام الترميز التقليدي √x. تتحكم الخاصية [HideDegree](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathradical/hidedegree/) في [IMathRadical](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathradical/) في أي شكل يُظهر. كلا الشكلين يحتفظان بالدرجة 2 والمُجرّ (radicand) x في المعادلة القابلة للتحرير.
+يمكن للجذر التربيعي إظهار الرقم 2 صريحًا أو استخدام الترميز التقليدي √x. خاصية [HideDegree](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathradical/hidedegree/) في [IMathRadical](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathradical/) تتحكم في الشكل الظاهر. كلا الشكلين يحتفظان بالدرجة 2 والجزء تحت الجذر x في المعادلة القابلة للتحرير.
 
 ![نفس الجذر التربيعي مع HideDegree = false على اليسار وtrue على اليمين](square-root-degree.png)
 
-يحفظ المثال نفس الجذر مرتين. في `visible-degree.pptx` تكون الـ2 مرئية. في `hidden-degree.pptx` تكون مخفية.
+المثال يحفظ نفس الجذر التربيعي مرتين. في `visible-degree.pptx` يكون الرقم 2 ظاهرًا. في `hidden-degree.pptx` يكون مخفيًا.
 
 ```csharp
 using Aspose.Slides;
@@ -200,7 +200,7 @@ presentation.Save("hidden-degree.pptx", SaveFormat.Pptx);
 
 استخدم [AsArgumentOfFunction](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/asargumentoffunction/) أو [Function](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/function/) للدوال مثل `sin(x)`, `log(x)`, أو أسماء دوال مخصصة. للحدود، ضع `lim` في [MathLimit](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathlimit/) أو استخدم [SetLowerLimit](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/setlowerlimit/).
 
-![حد x عندما يقترب x من ما لا نهاية](powerpoint-math-equations_8.png)
+![حد x مع اقتراب x من اللانهاية](powerpoint-math-equations_8.png)
 
 ```csharp
 using Aspose.Slides;
@@ -222,7 +222,7 @@ mathParagraph.Add(new MathBlock(limit));
 presentation.Save("functions-and-limits.pptx", SaveFormat.Pptx);
 ```
 
-لإعطاء اسم دالة مخصص، اجعل اسم الدالة هو العنصر الحالي واستدعِ [Function](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/function/) مع وسيلتها:
+لإعطاء اسم دالة مخصص، اجعل اسم الدالة هو العنصر الحالي ثم استدعِ [Function](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/function/) مع وسيطها:
 
 ```csharp
 using Aspose.Slides.MathText;
@@ -230,11 +230,11 @@ using Aspose.Slides.MathText;
 var customFunction = new MathematicalText("f").Function("x + 1");
 ```
 
-## **إضافة مشغلات متعددة الحدود وتكاملات**
+## **إضافة عمليات N-ary وتكاملات**
 
-استخدم [Nary](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/nary/) للجمعيات، الاتحادات، التقاطعات، وغيرها من المشغلات الكبيرة. استخدم [Integral](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/integral/) للتكاملات. كلا الطريقتين يتيحان ضبط الحدين السفلي والعليا.
+استخدم [Nary](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/nary/) للتجميعات، الاتحاد، التقاطع، وغيرها من العمليات الكبيرة. استخدم [Integral](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/integral/) للتكاملات. كلا الطريقتين تسمحان بتحديد الحدود السفلية والعلوية.
 
-![جمعية مع حدود سفلية وعليا](powerpoint-math-equations_7.png)
+![جامع مع حدود سفلية وعلوية](powerpoint-math-equations_7.png)
 
 ```csharp
 using Aspose.Slides;
@@ -258,9 +258,9 @@ mathParagraph.Add(new MathBlock(summation));
 presentation.Save("nary-operators.pptx", SaveFormat.Pptx);
 ```
 
-المشغلات ذات المتعددية تُستخدم للمشغلات الكبيرة مع حدود اختيارية. المشغلات البسيطة مثل `+`، `-`، و`=` تُضاف عادةً كـ [MathematicalText](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathematicaltext/) وتُدمج في التعبير.
+العمليات N-ary مخصصة للعمليات الكبيرة ذات حدود اختيارية. العمليات البسيطة مثل `+`, `-`, و`=` تُضاف عادةً كـ [MathematicalText](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathematicaltext/) وتُدمج في التعبير.
 
-للتكامل، استخدم [Integral](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/integral/):
+لإنشاء تكامل، استخدم [Integral](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/integral/):
 
 ```csharp
 using Aspose.Slides.MathText;
@@ -269,11 +269,11 @@ var integralBase = new MathematicalText("x").Join(new MathematicalText("dx").ToB
 var integral = integralBase.Integral(MathIntegralTypes.Simple, "0", "1");
 ```
 
-## **إنشاء مشغل مركب**
+## **إنشاء عامل مركب**
 
-لاستخدام `==` كمشغل واحد بين معاملين، استدعِ [ToBox](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/tobox/) على الـ [MathematicalText](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathematicaltext/) الذي يحتوي على علامتي التساوي. على الـ [IMathBox](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathbox/) الناتج، اضبط [OperatorEmulator](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathbox/operatoremulator/) إلى `true` لكي يتصرف المجموعة كمشغل رياضي. القيمة الافتراضية هي `false`.
+لاستخدام `==` كعامل واحد بين مُعاملَين، استدعِ [ToBox](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/tobox/) على الـ [MathematicalText](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathematicaltext/) الذي يحتوي كلا إشارتي المساواة. على الـ [IMathBox](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathbox/) الناتج، عيّن [OperatorEmulator](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathbox/operatoremulator/) إلى `true` حتى يتصرف المجموعة كعامل رياضي. القيمة الافتراضية هي `false`.
 
-[NoBreak](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathbox/nobreak/) يتحكم في فواصل الأسطر داخل الصندوق. يحدد المثال صراحةً قيمته إلى الافتراضية `true` لإبقاء علامتي التساوي معًا. يمكن للمعادلة المتبقية أن تنكسر إذا لزم الأمر.
+[NoBreak](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathbox/nobreak/) يتحكم في كسر السطر داخل الصندوق. المثال يضبطه صراحةً إلى قيمته الافتراضية `true` للحفاظ على إشارتي المساواة معًا. باقي المعادلة لا يزال بإمكانه الالتفاف.
 
 ```csharp
 using Aspose.Slides;
@@ -298,9 +298,9 @@ presentation.Save("compound-operator.pptx", SaveFormat.Pptx);
 
 ## **إضافة مصفوفات**
 
-استخدم [MathMatrix](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathmatrix/) للصفوف والأعمدة. لا تُدرج الأقواس تلقائيًا، لذا ضع المصفوفة بين الأقواس أو القوسين أو الأقواس المعقوفة عندما تحتاج ذلك.
+استخدم [MathMatrix](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathmatrix/) لإنشاء الصفوف والأعمدة. المصفوفات لا تشمل الأقواس افتراضيًا، لذا احطها بأقواس أو أقواس معقوفة حسب الحاجة.
 
-![مصفوفة رياضية من صفّين مع خلية فارغة واحدة](powerpoint-math-equations_10.png)
+![مصفوفة رياضية بصفّين وخلية واحدة فارغة](powerpoint-math-equations_10.png)
 
 ```csharp
 using Aspose.Slides;
@@ -325,11 +325,11 @@ mathParagraph.Add(new MathBlock(matrix));
 presentation.Save("matrix.pptx", SaveFormat.Pptx);
 ```
 
-### **إظهار أو إخفاء العناصر النائبة في الخلايا الفارغة**
+### **إظهار أو إخفاء العناصر النائبة في الخلايا الفارغة للمصفوفة**
 
-افتراضيًا، تكون القيمة [IMathMatrix.HidePlaceholders](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/hideplaceholders/) هي `false`. يُظهر PowerPoint صندوقًا منقّطًا في كل خلية فارغة أثناء تحرير الشريحة. اضبط الخاصية إلى `true` لإخفاء تلك الصناديق.
+افتراضيًا، [IMathMatrix.HidePlaceholders](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/hideplaceholders/) يساوي `false`. PowerPoint يُظهر صندوقًا منقّطًا في كل خلية فارغة أثناء تحرير الشريحة. عيّن الخاصية إلى `true` لإخفاء تلك الصناديق.
 
-المثال التالي يضع مصفوفتين 2×2 جنبًا إلى جنب. كل منهما يحتوي على `a` و`b` في القطر. الخلايا الأخرى تُترك `null`.
+المثال التالي يضع مصفوفتين 2×2 جنبًا إلى جنب. كل واحدة تحتوي على `a` و`b` على القطر. الخلية الأخريين تُترك `null`.
 
 ```csharp
 using Aspose.Slides;
@@ -354,21 +354,21 @@ foreach (bool hide in new[] { false, true })
 presentation.Save("matrix-placeholders.pptx", SaveFormat.Pptx);
 ```
 
-افتح `matrix-placeholders.pptx` في عرض Normal في PowerPoint. انقر داخل أي معادلة لتعديلها، ثم انقر على مساحة فارغة في الشريحة لمقارنة المصفوفتين.
+افتح `matrix-placeholders.pptx` في عرض Normal في PowerPoint. انقر داخل أي معادلة لتحريرها، ثم انقر على مساحة فارغة للمقارنة بين المصفوفتين.
 
 | `HidePlaceholders = false` | `HidePlaceholders = true` |
 |:---:|:---:|
-| ![PowerPoint يُظهر صناديق منقّطة في الخليتين الفارغتين.](matrix-placeholders-visible.png) | ![PowerPoint يُظهر فقط العناصر القطرية a و b.](matrix-placeholders-hidden.png) |
+| ![PowerPoint يُظهر صناديق منقطة في الخليتين الفارغتين.](matrix-placeholders-visible.png) | ![PowerPoint يُظهر فقط العناصر القطرية، a و b.](matrix-placeholders-hidden.png) |
 
-إخفاء العناصر النائبة يحافظ على كل صف وعمود دون تغيير. تظل كلتا المصفوفتين 2×2، وتبقى الخلايا الفارغة `null` دون أن تُصبح قيمة صفرية. الصناديق المنقّطة هي دليل تحرير في PowerPoint.
+إخفاء العناصر النائبة يحافظ على كل صف وعمود دون تغيير. كلا المصفوفتين يبقيان 2×2، وتبقى الخلايا الفارغة `null` دون الحصول على قيمة صفرية. الصناديق المنقطة هي مجرد دليل تحرير في PowerPoint.
 
-### **تحرير مصفوفة موجودة**
+### **تعديل مصفوفة موجودة**
 
-افترض أن درس الجبر الخطي يبدأ بمصفوفة المعاملات في `matrix.pptx`، التي تم حفظها بالمثال السابق. للتمرين التالي، احتفظ بالمعادلة الأولى، استبدل الثانية بمعادلتين جديدتين، وعدّل مجموعة المتغيّرات. افتح المصفوفة الموجودة عبر [IMathMatrix](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/) للإبقاء على المعاملات التي لا تزال صالحة.
+افترض أن درس الجبر الخطي يبدأ بمصفوفة المعاملات في `matrix.pptx`، التي حفظها المثال السابق. للتمرين التالي، احتفظ بالمعادلة الأولى، استبدل الثانية بمعادلتين جديدتين، وعدّل مجموعة المتغيرات. افتح المصفوفة الموجودة عبر [IMathMatrix](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/) لتبقى المعاملات التي لا تزال صالحة.
 
-![المصفوفة الأصلية ذات صفّين مع القيم 1، x، وخلية فارغة في الصف الأول وx، 2، y في الصف الثاني](matrix-before-edit.png)
+![المصفوفة الأصلية بصفّين ومعاملات 1، x، وخلية فارغة في الصف الأول، وx، 2، وy في الصف الثاني](matrix-before-edit.png)
 
-تبدأ فهارس الصفوف والأعمدة من الصفر وتشير إلى المصفوفة كما هي في كل استدعاء. إدراج صف قبل الفهرس 1 يحرك الصف الثاني الأصلي إلى الفهرس 2. الإدراج بعد الفهرس 2 يضيف صفًا. حذف الصف 2 يزيل المعادلة الثانية الأصلية ويحرك الصف المضاف لأعلى موضعًا واحدًا. الأعمدة تتحرك بالطريقة نفسها.
+فهارس الصفوف والأعمدة تبدأ من الصفر وتشير إلى المصفوفة كما هي في كل استدعاء. إدراج صف قبل الفهرس 1 ينقل الصف الأصلي الثاني إلى الفهرس 2. الإدراج بعد الفهرس 2 يضيف صفًا. حذف الصف 2 يزيل المعادلة الأصلية الثانية وينقل الصف المضاف لأعلى موضعه. الأعمدة تتحرك بنفس الطريقة.
 
 ```csharp
 using Aspose.Slides;
@@ -389,7 +389,7 @@ matrix.InsertColumnBefore(1);
 matrix.InsertColumnAfter(3);
 matrix.DeleteColumn(3);
 
-// الخلايا الجديدة تكون في البداية null. قم بتعيين المعاملات غير الصفرية أولاً.
+// الخلايا الجديدة مبدئيًا null. اضبط المعاملات غير الصفرية أولاً.
 matrix[1, 0] = new MathematicalText("12");
 matrix[1, 1] = new MathematicalText("1");
 matrix[2, 2] = new MathematicalText("10");
@@ -408,13 +408,13 @@ matrix.SetColumnsAlignment(1, 3, MathHorizontalAlignment.Right);
 presentation.Save("updated-matrix.pptx", SaveFormat.Pptx);
 ```
 
-[SetColumnAlignment](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/setcolumnalignment/) يضبط المحاذاة اليسرى للعمود الأول. [SetColumnsAlignment](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/setcolumnsalignment/) يضبط محاذاة ثلاثة أعمدة متتالية إلى اليمين، بدءًا من الفهرس 1. في `updated-matrix.pptx`، تحتوي المصفوفة على ثلاث معادلات وأربع متغيّرات. تظهر معاملات الصف الأول الأصلية `1` و`x` الآن في العمودين الأول والثالث.
+[SetColumnAlignment](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/setcolumnalignment/) يجرّب المحاذاة إلى اليسار للعمود الأول. [SetColumnsAlignment](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/setcolumnsalignment/) يجرّب محاذاة ثلاثة أعمدة متتالية إلى اليمين، بدءًا من الفهرس 1. في `updated-matrix.pptx`، المصفوفة تحتوي على ثلاث معادلات وأربعة متغيّرات. المعاملات الأصلية للصف الأول `1` و`x` تظهر الآن في العمودين الأول والثالث.
 
-![مصفوفة محدثة من ثلاثة صفوف تُظهر الصفوف 1, 0, x, 0؛ 12, 1, 0, 0؛ و0, 0, 10, 1](matrix-after-edit.png)
+![المصفوفة المحدثة ذات الثلاث صفوف تظهر الصفوف 1، 0، x، 0؛ 12، 1، 0، 0؛ و0، 0، 10، 1](matrix-after-edit.png)
 
-### **تعيين تباعد الصفوف والأعمدة في المصفوفة**
+### **ضبط تباعد الصفوف والأعمدة للمصفوفة**
 
-يبني المثال مصفوفة 2 × 2 من الكسور بعرض عمود أدنى مقداره 48 نقطة، وفجوة عمود 12 نقطة، وفجوة صف 1.5 سطر.
+المثال يُنشئ مصفوفة 2 × 2 من الكسور بأدنى عرض للعمود 48 نقطة، وفجوة عمود 12 نقطة، وفجوة صف 1.5 سطر.
 
 ```csharp
 using Aspose.Slides;
@@ -444,15 +444,15 @@ portion.MathParagraph.Add(new MathBlock(matrix));
 presentation.Save("matrix-spacing.pptx", SaveFormat.Pptx);
 ```
 
-[MinColumnWidth](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/mincolumnwidth/) يحدد الحد الأدنى لعرض كل عمود بوحدة twips (20 twips = 1 نقطة). [ColumnGap](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/columngap/) يضيف مساحة بين الأعمدة المتقاربة. كلاهما يساهم في المسافة من بداية عمود إلى بداية العمود التالي.
+[MinColumnWidth](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/mincolumnwidth/) يحدّد الحد الأدنى لعرض كل عمود بوحدة twips (20 twips = 1 نقطة). [ColumnGap](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/columngap/) يضيف مساحة بين الأعمدة المتجاورة. كلاهما يساهم في المسافة من بداية عمود إلى بداية العمود التالي.
 
-[ColumnGapRule](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/columngaprule/) و[RowGapRule](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/rowgaprule/) يحددان قيمة [MathSpacingRules](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathspacingrules/) لكل اتجاه. مع `Exactly` تُقاس قيم الفجوة بوحدة twips. مع `Multiple` يمثل كل وحدة من `ColumnGap` نصف em، وكل وحدة من [RowGap](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/rowgap/) نصف سطر. قواعد تباعد الأعمدة الأخرى تتجاهل `ColumnGap`.
+[ColumnGapRule](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/columngaprule/) و[RowGapRule](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/rowgaprule/) يحددان قيمة [MathSpacingRules](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathspacingrules/) لكل اتجاه. مع `Exactly` تُقاس القيمتان بوحدة twips. مع `Multiple` يمثل كل وحدة من `ColumnGap` نصف em، وكل وحدة من [RowGap](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/rowgap/) نصف سطر. قواعد تباعد الأعمدة الأخرى تتجاهل `ColumnGap`.
 
-تنطبق هذه الإعدادات داخل المصفوفة. يتحكم تباعد الفقرات في تخطيط النص المحيط. للصفوف داخل مصفوفة المعادلات، راجع [Configure Row Spacing](#configure-row-spacing).
+هذه الإعدادات تُطبق داخل المصفوفة. تباعد الفقرة يتحكم في تنسيق النص المحيط. لصفوف داخل مصفوفة معادلات، راجع [Configure Row Spacing](#configure-row-spacing).
 
 ## **إضافة مصفوفات معادلات**
 
-استخدم [ToMathArray](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/tomatharray/) عندما تحتاج إلى معادلات محاذاة أو رص عمودي للتعبيرات.
+استخدم [ToMathArray](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/tomatharray/) عندما تحتاج إلى معادلات محاذاة أو مجموعة عمودية من التعبيرات.
 
 ![مصفوفة رياضية عمودية مع x فوق y](powerpoint-math-equations_11.png)
 
@@ -476,11 +476,11 @@ mathParagraph.Add(new MathBlock(equationArray));
 presentation.Save("equation-array.pptx", SaveFormat.Pptx);
 ```
 
-### **محاذاة مصفوفة مع العناصر المجاورة**
+### **محاذاة المصفوفة مع العناصر المحيطة**
 
-[IMathArray.BaseJustification](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imatharray/basejustification/) يتحكم في المحاذاة الرأسية للمصفوفة بالنسبة للعناصر الرياضية بجوارها. يقارن المثال أدناه المحاذاة مع الصف الأول، وسط المصفوفة، والصف الأخير.
+[IMathArray.BaseJustification](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imatharray/basejustification/) يتحكم في المحاذاة العمودية للمصفوفة بالنسبة للعناصر الرياضية المجاورة. المثال أدناه يقارن المحاذاة باستخدام الصف الأول، وسط المصفوفة، والصف الأخير.
 
-ينشئ المثال التالي ثلاث مصفوفات متطابقة، كل واحدة بثلاث صفوف والعناصر المجاورة `A=` و`=B`. جميع النصوص الرياضية تستخدم Cambria Math بحجم 24 نقطة. يتغير فقط محاذاة المصفوفة.
+المثال التالي يُنشئ ثلاث مصفوفات متطابقة، كل واحدة بثلاث صفوف والعناصر المجاورة `A=` و`=B`. كل النص الرياضي يستخدم Cambria Math بحجم 24 نقطة. تتغيّر فقط محاذاة المصفوفة.
 
 ```csharp
 using Aspose.Slides;
@@ -527,17 +527,17 @@ MathematicalText CreateText(string value)
 }
 ```
 
-تظهر المقارنة التالية العرض المحفوظ في PowerPoint. لاحظ موقع `A=` و`=B` بجانب كل مصفوفة.
+المقارنة التالية تُظهر العرض المحفوظ في PowerPoint. لاحظ موضع `A=` و`=B` بجانب كل مصفوفة.
 
-![مصفوفات معادلات في PowerPoint مع محاذاة أعلى، وسط، وأسفل وعناصر مجاورة متطابقة](equation-array-alignment.png)
+![مصفوفات معادلة في PowerPoint مع محاذاة أعلى، وسط، وأسفل مع عناصر مجاورة متطابقة](equation-array-alignment.png)
 
 ### **تكوين تباعد الصفوف**
 
-[RowSpacingRule](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imatharray/rowspacingrule/) يختار قاعدة التباعد للصفوف داخل المصفوفة. [RowSpacing](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imatharray/rowspacing/) يزود قيمة رقمية لقاعدة تباعد صريحة ويُتجاهل عند اختيار القواعد المسبقة.
+[RowSpacingRule](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imatharray/rowspacingrule/) يحدّد قاعدة التباعد للصفوف داخل المصفوفة. [RowSpacing](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imatharray/rowspacing/) يزود قيمة رقمية لقاعدة صريحة ويُتَجاهَل عندما تُختار قواعد مسبقة.
 
-للتباعد الدقيق، تُقاس القيمة بالنقاط. للتباعد المتناسب، تُقاس بالنصف سطر: القيمة `3` في المثال تعني 1.5 سطر. اضبط الخاصيتين معًا عند تحديد قيمة صريحة؛ تعديل القيمة الرقمية وحدها لا يختار قاعدة التباعد.
+للتباعد الدقيق، تُقاس القيمة بالنقاط. للتباعد النسبي، تُقاس بنصف سطر: القيمة `3` في المثال تُعني 1.5 سطر. عيّن كلتا الخاصيتين عند تحديد قيمة صريحة؛ تغيير القيمة الرقمية وحدها لا يغيّر القاعدة.
 
-يحفظ المثال أدناه خمس عروض تقديمية بنفس المعادلات، والمحاذاة، وإعدادات الخط. الثلاثة الأولى تستخدم قواعد مسبقة؛ الأخيرة تُظهر قيمًا صريحة.
+المثال أدناه يحفظ خمس عروض تقديمية بنفس المعادلات، المحاذاة، وإعدادات الخط. الثلاثة الأولى تستخدم إعدادات مسبقة؛ الأخيرة تُظهر قيمًا صريحة.
 
 ```csharp
 using Aspose.Slides;
@@ -587,7 +587,64 @@ MathematicalText CreateText(string value)
 }
 ```
 
-تباعد صفوف المصفوفة منفصل عن تباعد الفقرات. [SpaceBefore](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/spacebefore/) و[SpaceAfter](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/spaceafter/) يضيفان مساحة حول الفقرة المحتوية، وليس بين صفوف المصفوفة. وبالمثل، [IMathParagraph.Justification](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathparagraph/justification/) يحدد موضع الفقرة الرياضية بأكملها أفقيا؛ ولا يُستبدل إعداد المحاذاة الرأسية للمصفوفة.
+تباعد صفوف المصفوفة مستقل عن تباعد الفقرة. [SpaceBefore](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/spacebefore/) و[SpaceAfter](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/spaceafter/) يضيفان مساحة حول الفقرة الحاوية، لا بين صفوف المصفوفة. بالمثل، [IMathParagraph.Justification](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathparagraph/justification/) يحدد موضع الفقرة الرياضية بالكامل أفقياً؛ لا يستبدل إعداد المحاذاة العمودية للمصفوفة.
+
+### **توزيع أعمدة المعادلة أفقياً**
+
+استخدم [MaximumDistribution](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imatharray/maximumdistribution/) لتوسيع مصفوفة المعادلة إلى العرض المتاح في حاويها، مثل إطار النص. استخدم [ObjectDistribution](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imatharray/objectdistribution/) لنشر أعمدة المعادلة إلى حواف المصفوفة نفسها. للمحاذاة العمودية بالنسبة للنص المحيط، استخدم [BaseJustification](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imatharray/basejustification/). للتباعد العمودي بين الصفوف، استخدم [RowSpacingRule](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imatharray/rowspacingrule/) و[RowSpacing](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imatharray/rowspacing/).
+
+المثال يضع نفس الثلاث صفوف في أربع إطارات متساوية الحجم. في `x&=1&y&=2`، أول وثالث `&` يحددان موضع إشارات المساواة داخل عموديهما. الـ `&` الوسطى تفصل الأعمدة حتى يضيف PowerPoint مسافة بينها. جميع المصفوفات الأربعة تستخدم نفس حجم الخط، تباعد الصفوف، وتنسيق الفقرة.
+
+```csharp
+using Aspose.Slides;
+using Aspose.Slides.Export;
+using Aspose.Slides.MathText;
+
+using var presentation = new Presentation();
+presentation.SlideSize.SetSize(720, 440, SlideSizeScaleType.DoNotScale);
+var shapes = presentation.Slides[0].Shapes;
+
+var settings = new (string Label, bool Maximum, bool Object)[] {
+    ("Both off", false, false),
+    ("Maximum only", true, false),
+    ("Object only", false, true),
+    ("Both on", true, true)
+};
+
+int y = 5;
+foreach (var setting in settings)
+{
+    var label = shapes.AddAutoShape(ShapeType.Rectangle, 5, y, 145, 104);
+    label.TextFrame.Text = setting.Label;
+    label.TextFrame.Paragraphs[0].Portions[0].PortionFormat.FontHeight = 17;
+
+    var frame = shapes.AddMathShape(155, y, 550, 104);
+    frame.TextFrame.TextFrameFormat.AutofitType = TextAutofitType.None;
+
+    var portion = (IMathPortion)frame.TextFrame.Paragraphs[0].Portions[0];
+    portion.MathParagraph.Justification = MathJustification.LeftJustified;
+
+    var rows = new[] { Row("x&=1&y&=2"), Row("a+b+c&=12&z&=u+v"), Row("k&=0&t&=3") };
+    var array = new MathArray(rows);
+    array.MaximumDistribution = setting.Maximum;
+    array.ObjectDistribution = setting.Object;
+
+    portion.MathParagraph.Add(new MathBlock(array));
+    y += 108;
+}
+presentation.Save("equation-array-distribution.pptx", SaveFormat.Pptx);
+
+MathematicalText Row(string expression)
+{
+    var text = new MathematicalText(expression);
+    text.Format.FontHeight = 20;
+    return text;
+}
+```
+
+في PowerPoint، **Both off** و**Object only** يبدوان متشابهين لأن المصفوفة المدمجة لا تملك عرضًا إضافيًا لتوزيع. مع **Maximum only**، يترك PowerPoint مساحة على كلا الجانبين من محتوى المصفوفة وبين الأعمدة. مع **Both on**, تصل الأعمدة الخارجية إلى حواف العرض المتاح وتُوزّع المسافة المتبقية بينها.
+
+![مقارنة في PowerPoint لأربع إعدادات توزيع، تُظهر أعمدة مدمجة، مساحة حول وبين الأعمدة، وأعمدة مُنتشرة إلى الحواف المتقابلة](equation-array-distribution.png)
 
 ## **إضافة دوال مثلثية**
 
@@ -614,11 +671,11 @@ mathParagraph.Add(new MathBlock(cosine));
 presentation.Save("trigonometric-function.pptx", SaveFormat.Pptx);
 ```
 
-## **إضافة أسفل وتحتية**
+## **إضافة مؤشرات وعلويّات**
 
-استخدم مساعدي الأسفل والتحتية للمؤشرات والأسس. عندما يجب أن تظهر المؤشرات على الجانب الأيسر للقاعدة، استخدم [SetSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/setsubsuperscriptontheleft/).
+استخدم المساعدين للمتدرجات والعلويّات للمؤشرات والقوى. عندما يجب أن تظهر المؤشرات على الجانب الأيسر للأساس، استخدم [SetSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/setsubsuperscriptontheleft/).
 
-![حرف Y كبير مع أسفل على اليسار 1 وتحتية n](powerpoint-math-equations_9.png)
+![حرف Y كبير مع مؤشر سفلي 1 وعلوية n على اليسار](powerpoint-math-equations_9.png)
 
 ```csharp
 using Aspose.Slides;
@@ -639,11 +696,11 @@ mathParagraph.Add(new MathBlock(scripts));
 presentation.Save("subscript-superscript.pptx", SaveFormat.Pptx);
 ```
 
-### **محاذاة الأسفل والتحتية إلى اليمين**
+### **محاذاة المؤشرات والعلويّات اليمنى**
 
-عند انتماء كل من الأسفل والتحتية إلى نفس القاعدة، استخدم [MathRightSubSuperscriptElement](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathrightsubsuperscriptelement/). الخاصية [AlignScripts](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathrightsubsuperscriptelement/alignscripts/) تتحكم في مواضعهما الأفقية: `false` (الافتراضي) يجعلهما يتبعان شكل القاعدة، بينما `true` يساويهما أفقيا.
+عندما تنتمي كل من المؤشرات والعلويّات إلى نفس الأساس، استخدم [MathRightSubSuperscriptElement](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathrightsubsuperscriptelement/). خاصية [AlignScripts](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathrightsubsuperscriptelement/alignscripts/) تتحكم في مواضعهما الأفقية: `false` (الافتراضي) يتيح لهما اتباع شكل الأساس، بينما `true` يحدّد محاذاة أفقية بينهما.
 
-يضع هذا المثال نسختين من التعبير القابل للتحرير جنبًا إلى جنب. كلاهما يستخدم الحرف المائل الرياضي f (U+1D453)، أسفل 1، وتحتية 2، وCambria Math بحجم 72 نقطة. القاعدة المائلة تجعل الفرق واضحًا في PowerPoint. ثبّت Cambria Math قبل تشغيل المثال.
+هذا المثال يضع نسختين من التعبير القابل للتحرير جنبًا إلى جنب. كلاهما يستخدم الحرف المائل الرياضي f (U+1D453)، مؤشر سفلي 1، مؤشر علوي 2، وCambria Math بحجم 72 نقطة. القاعدة المائلة تُظهر الفرق في PowerPoint. تأكد من تثبيت Cambria Math قبل تشغيل المثال.
 
 ```csharp
 using Aspose.Slides;
@@ -682,13 +739,13 @@ presentation.Save("aligned-scripts.pptx", SaveFormat.Pptx);
 
 ![تعبيران قابلان للتحرير في PowerPoint مع AlignScripts = false على اليسار وtrue على اليمين](aligned-scripts.png)
 
-في اليسار، يبدأ الأسفل أبعد إلى اليسار من التحتية، متبعًا شكل القاعدة. في اليمين، يُحاذى الأسفل والتحتية أفقيا معًا.
+على اليسار، يبدأ المؤشر السفلي إلى اليسار أكثر من العلوية ويتبع شكل الأساس. على اليمين، يتماشى المؤشران أفقياً معًا.
 
 ## **إضافة محددات**
 
 استخدم [Enclose](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/enclose/) لوضع تعبير داخل محددات. يمكنك أيضًا تعيين حرف فاصل لتعبيرات محددات تحتوي على عدة عناصر.
 
-![تعبير محدد يحتوي على x و y و z مفصول بأشرطة رأسية](powerpoint-math-equations_13.png)
+![تعبير محدد يحتوي على x وy وz مفصولًا بأشرطة عمودية](powerpoint-math-equations_13.png)
 
 ```csharp
 using Aspose.Slides;
@@ -712,11 +769,11 @@ mathParagraph.Add(new MathBlock(delimiter));
 presentation.Save("delimiters.pptx", SaveFormat.Pptx);
 ```
 
-### **تحجيم وتنسيق المحددات**
+### **حجم ومحاذاة المحددات**
 
-اضبط [GrowToMatchOperandHeight](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathdelimiter/growtomatchoperandheight/) إلى `true` لتسمح للأقواس بالنمو حول عامل مرتفع، أو إلى `false` لإبقائها بحجمها الطبيعي. [DelimiterShape](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathdelimiter/delimitershape/) يأخذ أحد قيمتي [MathDelimiterShape](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathdelimitershape/). `Centered` يوسّط الأقواس على محور الرياضيات، الذي يمر عبر منتصف علامة التساوي. `Match` يوازيها مع المحتوى المُغلق. كلا الإعدادين يؤثران فقط على المحددات. يبقى التعبير داخلها كما هو.
+عيّن [GrowToMatchOperandHeight](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathdelimiter/growtomatchoperandheight/) إلى `true` للسماح للأقواس بالنمو حول عامل طويل، أو إلى `false` للحفاظ على الحجم الطبيعي. [DelimiterShape](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathdelimiter/delimitershape/) يقبل إحدى قيمتي [MathDelimiterShape](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathdelimitershape/). `Centered` يوسّط الأقواس على محور الرياضيات، وهو المحور الذي يمر بمنتصف علامة المساواة. `Match` يطابقها مع المحتوى المضمّن. كلا الإعدادين يؤثران فقط على المحددات؛ يبقى التعبير داخلها كما هو.
 
-يضع المثال كسرًا في أسس `x` بحيث يمتد التعبير أعلى الخط الأساسي أكثر من أسفله. جميع المعادلات الأربعة تستخدم نفس الأقواس وإعدادات الخط.
+المثال يضع كسرًا في أس السطح `x` بحيث يمتد التعبير أعلى القاعدة أكثر من أسفلها. جميع المعادلات الأربعة تستخدم نفس الأقواس وإعدادات الخط.
 
 ```csharp
 using Aspose.Slides;
@@ -749,15 +806,15 @@ AddExpression(350, 140, false, MathDelimiterShape.Match);
 presentation.Save("delimiter-sizing.pptx", SaveFormat.Pptx);
 ```
 
-في PowerPoint، قارن الصفوف لرؤية تأثير النمو. في الصف العلوي، تنمو الأقواس لتغلف الأسس وتتشابه الشكلين. في الصف السفلي، يكون النمو معطلاً. الأقواس الأصغر على اليسار (`Centered`) تتوسط علامة التساوي، بينما الأقواس على اليمين (`Match`) تجلس أعلى حول التعبير.
+في PowerPoint، قارن الصفوف لملاحظة تأثير النمو. في الصف العلوي، تنمو الأقواس لتحتوي الأس، وتظهر متطابقة في الشكلين. في الصف السفلي، يكون النمو متوقفًا. الأقواس الصغيرة على اليسار (`Centered`) تُوسّط مع علامة المساواة، بينما الأقواس على اليمين (`Match`) تعلو التعبير.
 
-![أربع معادلات في PowerPoint مع تمكين نمو المحددات أعلاه وتعطيله أدناه، وCentered على اليسار وMatch على اليمين](delimiter-sizing.png)
+![أربع معادلات في PowerPoint مع تمكين نمو المحددات في الأعلى وتعطيلها في الأسفل، وCentered على اليسار وMatch على اليمين](delimiter-sizing.png)
 
-## **إضافة صندوق حدود**
+## **إضافة صندوق حد**
 
-استدعِ [ToBorderBox](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/toborderbox/) على كسر لتأطير التعبير الكامل. الصندوق [IMathBorderBox](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathborderbox/) المرجع يُظهر جميع الجوانب الأربعة بشكل افتراضي. استخدم [HideTop](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathborderbox/hidetop/)، [HideBottom](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathborderbox/hidebottom/)، [HideLeft](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathborderbox/hideleft/)، و[HideRight](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathborderbox/hideright/) لإزالة جوانب معينة.
+استدعِ [ToBorderBox](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/toborderbox/) على كسر لتأطير التعبير بالكامل. الـ [IMathBorderBox](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathborderbox/) المُرجع يظهر الأربعة جوانب افتراضيًا. استخدم [HideTop](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathborderbox/hidetop/)، [HideBottom](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathborderbox/hidebottom/)، [HideLeft](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathborderbox/hideleft/)، و[HideRight](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathborderbox/hideright/) لإزالة جانٍ معين.
 
-يوضّح المثال ست نسخ من نفس الكسر على شريحة واحدة. لإظهار الإلغاء، أخفِ جميع الجوانب الأربعة واضبط [StrikethroughBottomLeftToTopRight](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathborderbox/strikethroughbottomlefttotopright/) للحصول على خط قطري صاعد (↗) أو [StrikethroughTopLeftToBottomRight](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathborderbox/strikethroughtoplefttobottomright/) للحصول على خط قطري هابط (↘). يمكنك أيضًا استخدام [StrikethroughHorizontal](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathborderbox/strikethroughhorizontal/) أو [StrikethroughVertical](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathborderbox/strikethroughvertical/) مع أي تركيبة من الجوانب المرئية.
+المثال يضع ست نسخ من نفس الكسر على شريحة واحدة. لإظهار الإلغاء، أخفِ جميع الجوانب الأربعة وعين [StrikethroughBottomLeftToTopRight](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathborderbox/strikethroughbottomlefttotopright/) لقطر صاعد (↗) أو [StrikethroughTopLeftToBottomRight](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathborderbox/strikethroughtoplefttobottomright/) لقطر هابط (↘). يمكنك أيضًا استخدام [StrikethroughHorizontal](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathborderbox/strikethroughhorizontal/) أو [StrikethroughVertical](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathborderbox/strikethroughvertical/) مع أي تركيبة من الجوانب الظاهرة.
 
 ```csharp
 using Aspose.Slides;
@@ -795,24 +852,24 @@ AddFraction(370, 120).StrikethroughVertical = true;
 presentation.Save("border-box.pptx", SaveFormat.Pptx);
 ```
 
-![ست كسور قابلة للتحرير في PowerPoint. الصف العلوي: حدود كاملة، الجوانب السفلية واليسارية، خط قطري صاعد. الصف السفلي: خط قطري هابط، خط أفقي، خط عمودي مع حد كامل.](border-box-fractions.png)
+![ستة كسور قابلة للتحرير في PowerPoint. الصف العلوي: حد كامل، جانبي الأسفل واليسار، قطر صاعد. الصف السفلي: قطر هابط، خط أفقي، خط عمودي مع حد كامل.](border-box-fractions.png)
 
-في هذا الكسر، يتقاطع الخط الأفقي مع شريط الكسر. الخط العمودي يمر عبر البسط والمقام بينما يبقى الحد المحيط مرئيًا. هذه الخطوط تُزيّن التعبير بأكمله. يُطبق خط الشطب العادي على الأحرف في مقطع النص. بعد إعادة فتح العرض في PowerPoint، لا يزال بإمكانك تحرير البسط والمقام بشكل مستقل.
+على هذا الكسر، يتقاطع الخط الأفقي مع شريط الكسر. الخط العمودي يقطع كلًا من البسط والمقام بينما يظل الحد المحيط مرئيًا. تُزيّن هذه الخطوط التعبير بأكمله. الخط المشطوب العادي يُطبق على الأحرف داخل مقطع نصي. بعد إعادة فتح العرض في PowerPoint، لا يزال بإمكانك تحرير البسط والمقام بشكل مستقل.
 
-## **التحكم في الرؤية والتنسيق باستخدام عناصر شبحية**
+## **التحكم في الظهور والتنسيق باستخدام عناصر شبحية**
 
-اغلق تعبيرًا داخل [MathPhantom](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathphantom/) للتحكم في رؤيته والمساحة التي يساهم بها في المعادلة بشكل مستقل. تتحكم خصائص [IMathPhantom](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathphantom/) بما يلي:
+غلف تعبيرًا داخل [MathPhantom](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathphantom/) للتحكم في ظهوره والمساحة التي يضيفها إلى المعادلة بشكل مستقل. خصائص [IMathPhantom](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathphantom/) تتحكم في ما يلي:
 
-| الخاصية | التأثير |
+| Property | Effect |
 | --- | --- |
-| [Show](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathphantom/show/) | اضبط إلى `false` لإخفاء التعبير. أبعاده لا تزال تُساهم في التخطيط ما لم تكن الخصائص المقابلة أدناه `true`. |
-| [ZeroWidth](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathphantom/zerowidth/) | اعتبر عرض التعبير الأفقي صفرًا، مما يسمح للعناصر المجاورة بالاقتراب. |
-| [ZeroAsc](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathphantom/zeroasc/) | اعتبر ارتفاعه فوق الخط الأساسي (ascender) صفرًا. يمكن أن يقلل هذا من المسافة المخصصة فوق العناصر المجاورة. |
-| [ZeroDesc](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathphantom/zerodesc/) | اعتبر ارتفاعه تحت الخط الأساسي (descender) صفرًا. يمكن أن يقرّب شريط الكسر أو محتوى آخر أسفل التعبير من الجيران. |
+| [Show](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathphantom/show/) | اضبط إلى `false` لإخفاء التعبير. أبعاده لا تزال تُساهم في التخطيط إلا إذا كانت الخصائص المقابلة أدناه `true`. |
+| [ZeroWidth](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathphantom/zerowidth/) | عالج العرض الأفقي للتعبير كصفر، مما يسمح للعناصر المجاورة بالاقتراب. |
+| [ZeroAsc](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathphantom/zeroasc/) | عالج الصعود (الارتفاع فوق الخط الأساسي) كصفر، ما قد يقلل المسافة المحجوزة أعلاه. |
+| [ZeroDesc](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathphantom/zerodesc/) | عالج النزول (العمق أسفل الخط الأساسي) كصفر، ما قد يقرّب شريط الكسر أو محتوى آخر أسفل التعبير من الجيران. |
 
-الخط الأساسي هو الخط المرجعي الذي تُوضع عليه الأحرف الرياضية العادية. إخفاء المحتوى لا يزيل أبعاده، ومعالجة البعد كصفر لا تحذف التعبير. يبقى التعبير الأساسي متاحًا عبر [Base](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathphantom/base/). اضبط [Show](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathphantom/show/) إلى `true` لإظهارها مرة أخرى؛ تظل إعدادات الأبعاد دون تغيير.
+الخط الأساسي هو الخط المرجعي الذي تجلس عليه الأحرف الرياضية العادية. إخفاء المحتوى لا يزيل أبعاده، ومعالجة بُعد كصفر لا يحذف التعبير. يبقى التعبير الأساسي متاحًا عبر [Base](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathphantom/base/). اضبط [Show](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathphantom/show/) مرة أخرى إلى `true` لإظهاره؛ تبقى إعدادات الأبعاد كما هي.
 
-ينشئ المثال التالي خمس صيغ جنبًا إلى جنب: كسر مرئي، كسر مخفي يحجز مساحة، وثلاث كسور مخفية مع معالجة بعد واحد كصفر. كل صيغة تستخدم التعبير المحيط نفسه وCambria Math بحجم 24 نقطة. جميع أشكال المعادلات لها نفس الموضع العلوي، محددًا بخط إرشادي رمادي. وضع الشبح في بسط كسر خارجي يجعل تغييرات التخطيط العمودي أسهل للانتباه.
+المثال أدناه يُنشئ خمس متغيّرات جنبًا إلى جنب: كسر ظاهر، كسر مخفي يحافظ على المسافة، وثلاثة أكسرات مخفية مع معالجة بُعد واحد كصفر. كل متغيّر يستخدم نفس التعبير المحيط وCambria Math بحجم 24 نقطة. جميع أشكال المعادلة لها نفس الموضع العلوي، مُمَّيزًا بخط إرشادي رمادي. وضع الـ phantom في بسط كسر خارجي يجعل تغيّر تخطيط العمودي أسهل للملاحظة.
 
 ```csharp
 using Aspose.Slides;
@@ -871,14 +928,13 @@ MathematicalText CreateText(string value)
 }
 ```
 
-![خمسة معادلات في PowerPoint تقارن كسرًا مرئيًا، وكسرًا مخفيًا يحجز مساحة، وكسرًا مخفيًا مع ZeroWidth أو ZeroAsc أو ZeroDesc مفعّلين](math-phantom.png)
-
+![خمس معادلات في PowerPoint تقارن كسرًا ظاهرًا، كسرًا مخفيًا يحجز مساحة، وأكسرات مخفية مع تفعيل ZeroWidth أو ZeroAsc أو ZeroDesc](math-phantom.png)
 
 ## **تجميع المصطلحات**
 
-استخدم [Group](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/group/) لوضع رمز تجميع فوق أو تحت تعبير. أضف حدًا لتسمية المصطلحات المجمعة.
+استخدم [Group](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/group/) لوضع حرف تجميع فوق أو تحت تعبير. أضف حدًا لتسمية المصطلحات المجمعة.
 
-![التعبير x + y مُجَمَّع مع تسمية أي نص تحته](powerpoint-math-equations_15.png)
+![التعبير x + y مُجمّع مع التسمية أي نص أسفله](powerpoint-math-equations_15.png)
 
 ```csharp
 using Aspose.Slides;
@@ -902,7 +958,7 @@ presentation.Save("grouped-terms.pptx", SaveFormat.Pptx);
 
 ## **تنسيق عناصر الرياضيات**
 
-استخدم مساعدي التنسيق فقط حيث يوضح الصيغة. على سبيل المثال، [Overbar](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/overbar/) يضع شريطًا فوق عنصر رياضي.
+استخدم مساعدات التنسيق فقط حيث توضح الصيغة. على سبيل المثال، [Overbar](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/overbar/) يضع شريطًا فوق عنصر رياضي.
 
 ![تعبير رياضي ABC مع شريط فوقه](powerpoint-math-equations_14.png)
 
@@ -926,9 +982,9 @@ presentation.Save("overbar.pptx", SaveFormat.Pptx);
 
 ### **استخدام خط رمزي في معادلة**
 
-لإدراج سهم Wingdings بين معاملين، أنشئ عنصرًا منفصلًا من نوع [MathematicalText](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathematicaltext/) للسهم. اضبط خاصية [SymbolFont](https://reference.aspose.com/slides/net/aspose.slides/ibaseportionformat/symbolfont/) عبر [MathematicalText.Format](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathematicaltext/format/). سيُطبق هذا الخط فقط على السهم مع الحفاظ على تنسيق كلا المعاملين.
+لإدراج سهم Wingdings بين عاملين، أنشئ عنصرًا منفصلًا من [MathematicalText](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathematicaltext/) للسهم. عيّن [SymbolFont](https://reference.aspose.com/slides/net/aspose.slides/ibaseportionformat/symbolfont/) عبر [MathematicalText.Format](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathematicaltext/format/). هذا يمنح السهم فقط خط Wingdings ويحافظ على تنسيق كلا العاملين.
 
-اختر رمزًا ورمز الخط معًا. يعرض Wingdings `U+F0E0` كسهم إلى اليمين. قد يعرض خط آخر رمزًا مختلفًا عند نفس نقطة الكود أو لا يعرض رمزًا على الإطلاق.
+اختر رمزًا وخط الرمز معًا. Wingdings يعرض `U+F0E0` كسهم يمين. قد يعرض خط آخر رمزًا مختلفًا عند نفس الرمز أو لا يعرض أي رمز.
 
 ```csharp
 using Aspose.Slides;
@@ -955,17 +1011,17 @@ mathPortion.MathParagraph.Add(block);
 presentation.Save("symbol-font-arrow.pptx", SaveFormat.Pptx);
 ```
 
-يعرض PowerPoint المعادلة المحفوظة كما هو موضح أدناه. تظل جميع العناصر الثلاثة قابلة للتحرير.
+PowerPoint يعرض المعادلة المحفوظة كما في الأسفل. تبقى جميع العناصر الثلاثة قابلة للتحرير.
 
-![معادلة قابلة للتحرير مع سهم Wingdings إلى اليمين بين A و B](symbol-font-arrow.png)
+![معادلة قابلة للتحرير مع سهم Wingdings يمين بين A و B](symbol-font-arrow.png)
 
-[LoadOptions.DefaultSymbolFont](https://reference.aspose.com/slides/net/aspose.slides/loadoptions/defaultsymbolfont/) يحدد الخط الرمزي الافتراضي عند تحميل عرض تقديمي. تعيين خط رمزي لعنصر فردي لا يدمج الخط في العرض. يجب أن يكون Wingdings متاحًا في بيئة العرض.
+[LoadOptions.DefaultSymbolFont](https://reference.aspose.com/slides/net/aspose.slides/loadoptions/defaultsymbolfont/) يُكوّن خط الرمز الافتراضي عند تحميل عرض تقديمي. تعيين خط رمزي لعنصر فردي لا يدمج الخط في العرض. يجب أن يكون Wingdings متاحًا في بيئة العرض.
 
 ### **تنسيق النص في معادلة موجودة**
 
-لتنسيق النص عبر معادلة موجودة، استعرض شجرة عناصر كل كتلة رياضية. تُعيد [IMathElement.GetChildren](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/getchildren/) الأطفال المباشرين فقط، لذا استدعِها بشكل متكرر للوصول إلى النص داخل الكسور، الأسفل، الجذور، والهياكل المتداخلة الأخرى. تحقق من العنصر الحالي وكذلك أطفاله لتشمل العنصر البديهي عندما يكون [MathematicalText](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathematicaltext/).
+لتنسيق النص في معادلة موجودة بالكامل، استعرض شجرة عناصر كل كتلة رياضية. [IMathElement.GetChildren](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/getchildren/) تُعيد فقط الأطفال المباشرين، لذا استدعها بشكل متكرر للوصول إلى النص داخل الكسور، المؤشرات، الجذور، والهياكل المتداخلة الأخرى. افحص العنصر الحالي بالإضافة إلى أطفاله لتضمين العنصر الابتدائي عندما يكون [MathematicalText](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathematicaltext/).
 
-يفترض هذا المثال أن عرضًا تقديميًا يحتوي على معادلة مثل `z = xᵢ / ∛y`، حيث يحتوي الكسر على أسفل في البسط وجذر في المقام. سيؤدي معالجة العناصر ذات المستوى الأعلى فقط إلى إغفال النص داخل الكسر. يجد المثال أجزاء رياضية في إطارات نص الشرائح، ويصل إلى كتلها عبر [IMathPortion.MathParagraph](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathportion/mathparagraph/)، ويضبط [FontHeight](https://reference.aspose.com/slides/net/aspose.slides/baseportionformat/fontheight/) إلى 28 نقطة عبر خاصية [Format](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathematicaltext/format/) لكل عنصر نصي.
+يفترض هذا المثال أن عرضًا يحتوي على معادلة مثل `z = xᵢ / ∛y`، حيث يحتوي الكسر على مؤشر سفلي في البسط وجذر في المقام. معالجة العناصر العليا فقط ستفوت النص داخل الكسر. يجد المثال أجزاء رياضية في إطارات نص الشرائح، يصل إلى كتلها عبر [IMathPortion.MathParagraph](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathportion/mathparagraph/)، ويضبط [FontHeight](https://reference.aspose.com/slides/net/aspose.slides/baseportionformat/fontheight/) إلى 28 نقطة عبر خاصية [Format](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathematicaltext/format/) لكل عنصر نصي.
 
 ```csharp
 using Aspose.Slides;
@@ -1007,37 +1063,37 @@ void FormatMathText(IMathElement element)
 }
 ```
 
-العرض المحفوظ يحتوي على تنسيق نص محدث في كل مستوى من كل معادلة معالجة، مع الحفاظ على محتوى النص والبنية الرياضية.
+العرض المحفوظ يحتوي على تنسيق النص المحدث في كل مستوى من كل معادلة معالجة، مع الحفاظ على محتوى النص والبنية الرياضية.
 
 ## **مرجع سريع**
 
-| المهمة | API الرئيسي |
+| Task | Main API |
 | --- | --- |
 | إنشاء نص رياضي | [MathematicalText](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathematicaltext/) |
 | دمج العناصر | [IMathElement.Join](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/join/) |
 | إنشاء كسور | [IMathElement.Divide](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/divide/) |
-| إضافة أسفل أو تحتية | [SetSuperscript](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/setsuperscript/), [SetSubscript](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/setsubscript/) |
+| إضافة علوية أو سفليّة | [SetSuperscript](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/setsuperscript/), [SetSubscript](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/setsubscript/) |
 | إضافة دوال | [Function](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/function/), [AsArgumentOfFunction](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/asargumentoffunction/) |
 | إضافة جذور | [IMathElement.Radical](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/radical/) |
 | إضافة حدود | [SetLowerLimit](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/setlowerlimit/), [SetUpperLimit](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/setupperlimit/) |
-| إضافة أسفل على اليسار | [SetSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/setsubsuperscriptontheleft/) |
-| إضافة جمعيات وتكاملات | [Nary](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/nary/), [Integral](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/integral/) |
+| إضافة مؤشرات على اليسار | [SetSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/setsubsuperscriptontheleft/) |
+| إضافة جامعات وتكاملات | [Nary](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/nary/), [Integral](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/integral/) |
 | إضافة مصفوفات | [MathMatrix](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathmatrix/) |
 | إضافة مصفوفات معادلات | [ToMathArray](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/tomatharray/) |
 | إضافة محددات | [Enclose](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/enclose/) |
 | إضافة أشرطة وحدود | [Overbar](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/overbar/), [ToBorderBox](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/toborderbox/) |
 | تجميع المصطلحات | [Group](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/group/) |
 
-## **الأسئلة الشائعة**
+## **الأسئلة المتكررة**
 
 **هل يمكنني تعديل معادلة PowerPoint موجودة؟**
 
-نعم. افتح العرض، ابحث عن الشكل الذي يحتوي على [MathPortion](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathportion/)، احصل على [MathParagraph](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathportion/mathparagraph/) الخاص به، وقم بتحديث كتل الرياضيات في تلك الفقرة.
+نعم. افتح العرض، ابحث عن الشكل الذي يحتوي على [MathPortion](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathportion/)، احصل على [MathParagraph](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathportion/mathparagraph/)، وقم بتحديث كتل الرياضيات في تلك الفقرة.
 
 **هل تُحفظ المعادلات كرياضيات PowerPoint قابلة للتحرير؟**
 
-نعم. عند حفظ الملف بصيغة PPTX، يكتب Aspose.Slides المعادلة ك محتوى Office Math قابل للتحرير.
+نعم. عند الحفظ بتنسيق PPTX، يكتب Aspose.Slides المعادلة كمحتوى Office Math قابل للتحرير.
 
 **هل يمكنني تصدير المعادلات إلى LaTeX؟**
 
-نعم. احصل على [IMathParagraph](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathparagraph/) من [MathPortion](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathportion/) الخاص به، واستدعِ [IMathParagraph.ToLatex](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathparagraph/tolatex/) لتصديرها مباشرة. للحصول على مثال كامل، راجع [Export Math Equations from Presentations in .NET](/slides/ar/net/exporting-math-equations/#export-math-equations-to-latex).
+نعم. احصل على [IMathParagraph](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathparagraph/) للمعادلة عبر [MathPortion](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathportion/)، واستدعِ [IMathParagraph.ToLatex](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathparagraph/tolatex/) لتصديره مباشرة. للحصول على مثال كامل، راجع [Export Math Equations from Presentations in .NET](/slides/ar/net/exporting-math-equations/#export-math-equations-to-latex).

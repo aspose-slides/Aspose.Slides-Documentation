@@ -14,7 +14,7 @@ keywords:
 - ธีมภายนอก
 - THMX
 - สีธีม
-- พาเล็ตเพิ่มเติม
+- พาเลตเพิ่มเติม
 - ฟอนต์ธีม
 - สไตล์ธีม
 - เอฟเฟกต์ธีม
@@ -23,23 +23,23 @@ keywords:
 - การนำเสนอ
 - PHP
 - Aspose.Slides
-description: "ควบคุมธีมการนำเสนอใน Aspose.Slides สำหรับ PHP ผ่าน Java เพื่อสร้าง ปรับแต่ง และแปลงไฟล์ PowerPoint ให้มีการแบรนด์ที่สอดคล้องกัน."
+description: "จัดการธีมการนำเสนอหลักใน Aspose.Slides สำหรับ PHP ผ่าน Java เพื่อสร้าง ปรับแต่ง และแปลงไฟล์ PowerPoint ด้วยการแบรนด์ที่สอดคล้องกัน."
 ---
 ## **บทนำ**
 
-ธีมงานนำเสนอกำหนดชุดสี, ฟอนต์, สไตล์พื้นหลัง, การเติม, เส้น, และเอฟเฟกต์ที่สอดคล้องกัน วัตถุที่รับรู้ธีมจะอ้างอิงถึงการกำหนดที่ใช้ร่วมกันเหล่านี้แทนการเก็บค่าคุณสมบัติวิดีโอแต่ละอย่างเป็นค่าคงที่ ดังนั้นการเปลี่ยนธีมจึงสามารถอัพเดตหลายวัตถุพร้อมกันได้
+ธีมการนำเสนอกำหนดชุดสี ฟอนต์ รูปแบบพื้นหลัง การเติม สีเส้น และเอฟเฟกต์ที่ประสานกัน วัตถุที่รับรู้ธีมจะอ้างอิงถึงคำนิยามที่ใช้ร่วมกันเหล่านี้แทนการจัดเก็บคุณสมบัติภาพแบบคงที่ ดังนั้นการเปลี่ยนธีมจึงสามารถอัปเดตวัตถุหลายๆ ตัวพร้อมกันได้
 
-ใน Aspose.Slides ธีมระดับงานนำเสนอสามารถเข้าถึงได้ผ่าน [Presentation::getMasterTheme](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/) งานนำเสนออาจมีการเขียนทับธีมในระดับที่ต่ำกว่า มาสเตอร์สามารถเขียนทับธีมงานนำเสนอผ่าน [MasterThemeManager::getOverrideTheme](https://reference.aspose.com/slides/php-java/aspose.slides/masterthememanager/) ขณะที่เลเอาต์หรือสไลด์แต่ละสไลด์สามารถเขียนทับธีมที่สืบทอดมาผ่าน [BaseOverrideThemeManager::getOverrideTheme](https://reference.aspose.com/slides/php-java/aspose.slides/baseoverridethememanager/) ในการปฏิบัติธีมที่ได้ผลสำหรับสไลด์หนึ่งจะถูกแก้ไขผ่านสายการสืบทอดนี้: ธีมงานนำเสนอ → การเขียนทับมาสเตอร์ → การเขียนทับเลเอาต์ → การเขียนทับสไลด์
+ใน Aspose.Slides ธีมระดับการนำเสนอสามารถเข้าถึงได้ผ่าน [Presentation::getMasterTheme](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/)。การนำเสนออาจมีการแทนที่ธีมในระดับที่ต่ำลงได้ มาสเตอร์สามารถแทนที่ธีมการนำเสนอผ่าน [MasterThemeManager::getOverrideTheme](https://reference.aspose.com/slides/php-java/aspose.slides/masterthememanager/)，ขณะที่เลเอาต์หรือสไลด์แต่ละสไลด์สามารถแทนที่ธีมที่สืบทอดมาผ่าน [BaseOverrideThemeManager::getOverrideTheme](https://reference.aspose.com/slides/php-java/aspose.slides/baseoverridethememanager/)。โดยทั่วไป ธีมที่มีผลสำหรับสไลด์จะถูกแกะรอยผ่านลำดับการสืบทอดนี้: ธีมการนำเสนอ → การแทนที่ของมาสเตอร์ → การแทนที่ของเลเอาต์ → การแทนที่ของสไลด์
 
-![ส่วนประกอบของธีม: สี, ฟอนต์, สไตล์พื้นหลัง, และเอฟเฟกต์](theme-constituents.png)
+![Theme components: colors, fonts, background styles, and effects](theme-constituents.png)
 
-ส่วนต่อไปนี้แสดงขั้นตอนการทำงานกับธีมที่พบมากที่สุด: ตรวจสอบธีม, เปลี่ยนสีและฟอนต์, คัดลอกหรือใช้ธีม, อัปเดตสไตล์พื้นหลังและเอฟเฟกต์, และอ่านค่าที่มีผลหลังจากสืบทอดและการเขียนทับได้รับการแก้ไข
+ส่วนต่อไปนี้จะแสดงเวิร์กโฟลว์ธีมที่พบบ่อยที่สุด: การตรวจสอบธีม, การเปลี่ยนสีและฟอนต์, การคัดลอกหรือใช้ธีม, การอัปเดตสไตล์พื้นหลังและเอฟเฟกต์, และการอ่านค่าที่มีผลหลังจากการสืบทอดและการแทนที่ได้ถูกแก้ไขแล้ว
 
 ## **ตรวจสอบธีม**
 
-วัตถุ [MasterTheme](https://reference.aspose.com/slides/php-java/aspose.slides/mastertheme/) เปิดเผยโครงการสี, โครงการฟอนต์, และโครงการรูปแบบของธีมผ่าน [MasterTheme::getColorScheme](https://reference.aspose.com/slides/php-java/aspose.slides/mastertheme/), [MasterTheme::getFontScheme](https://reference.aspose.com/slides/php-java/aspose.slides/mastertheme/), และ [MasterTheme::getFormatScheme](https://reference.aspose.com/slides/php-java/aspose.slides/mastertheme/) การตรวจสอบคอลเล็กชันเหล่านี้ก่อนทำการเปลี่ยนแปลงเป็นประโยชน์เป็นพิเศษเมื่อไฟล์งานนำมาจากแหล่งภายนอก เพราะจำนวนและเนื้อหาของรายการสไตล์อาจแตกต่างกัน
+อ็อบเจกต์ [MasterTheme](https://reference.aspose.com/slides/php-java/aspose.slides/mastertheme/) เปิดเผยโครงการสีของธีม, โครงการฟอนต์ และโครงการฟอร์แมตผ่าน [MasterTheme::getColorScheme](https://reference.aspose.com/slides/php-java/aspose.slides/mastertheme/), [MasterTheme::getFontScheme](https://reference.aspose.com/slides/php-java/aspose.slides/mastertheme/), และ [MasterTheme::getFormatScheme](https://reference.aspose.com/slides/php-java/aspose.slides/mastertheme/)。การตรวจสอบคอลเลกชันเหล่านี้ก่อนทำการเปลี่ยนแปลงเป็นประโยชน์อย่างยิ่งเมื่อการนำเสนอมาจากแหล่งภายนอกเพราะจำนวนและเนื้อหาของรายการสไตล์อาจแตกต่างกัน
 
-ตัวอย่างต่อไปนี้อ่านคุณสมบัติธีมหลักและรายงานจำนวนสไตล์พื้นหลัง, การเติม, เส้น, และเอฟเฟกต์ที่จัดเก็บไว้ในธีม:
+ตัวอย่างต่อไปนี้อ่านคุณสมบัติธีมหลักและรายงานจำนวนสไตล์พื้นหลัง, การเติม, เส้น, และเอฟเฟกต์ที่จัดเก็บอยู่ในธีม:
 
 ```php
 use aspose\slides\Presentation;
@@ -61,13 +61,79 @@ try {
 }
 ```
 
-หากไฟล์ใช้หลายมาสเตอร์ อย่าสมมติว่าสไลด์ทุกสไลด์มีธีมที่ได้ผลเดียวกัน ตรวจสอบมาสเตอร์ที่เชื่อมโยงกับสไลด์, และใช้ขั้นตอนการทำงานกับธีมที่ได้ผลที่แสดงต่อไปในบทนี้เมื่ออาจมีการเขียนทับที่ระดับเลเอาต์หรือสไลด์อยู่
+หากไฟล์ใช้หลายมาสเตอร์ อย่าสรุปว่าทุกสไลด์มีธีมที่มีผลเดียวกัน ตรวจสอบมาสเตอร์ที่เชื่อมโยงกับสไลด์ และใช้เวิร์กโฟลว์ธีมที่มีผลที่แสดงต่อไปนี้เมื่อต้องมีการแทนที่ในเลเอาต์หรือสไลด์
+
+### **รับสไตล์การเติมและเส้นที่มีผลสำหรับสีเฉพาะ**
+
+เพื่อเปรียบเทียบสไตล์ธีมโดยไม่ต้องนำไปใช้กับรูปร่าง ให้เรียก [createThemeEffective](https://reference.aspose.com/slides/php-java/aspose.slides/baseoverridethememanager/#createThemeEffective) บน Theme Manager ของสไลด์ ใช้ `getFormatScheme` ของธีมที่ได้มาเพื่อเรียก `getFillStyles` และ `getLineStyles`
+
+ทั้งสองเมธอดใช้ `styleColor` เพื่อแก้ไขสีที่ขึ้นอยู่กับค่าที่ส่งเข้าไป ธีมสามารถประยุกต์การแปลงเพื่อสร้างเฉดสีอ่อนหรือเข้มขึ้น สีคงที่จะคงเดิมไม่เปลี่ยน
+
+ตัวอย่างต่อไปนี้เปรียบเทียบการเติมและเส้นของธีมเริ่มต้นของการนำเสนอใหม่โดยใช้สีแดงและสีน้ำเงิน:
+
+```php
+use aspose\slides\FillType;
+use aspose\slides\Presentation;
+
+$presentation = new Presentation();
+try {
+    $slide = $presentation->getSlides()->get_Item(0);
+
+    $theme = $slide->getThemeManager()->createThemeEffective();
+    $scheme = $theme->getFormatScheme();
+
+    foreach ([java("java.awt.Color")->RED, java("java.awt.Color")->BLUE] as $styleColor) {
+        echo "Style color: " . $styleColor . PHP_EOL;
+
+        $fillIterator = $scheme->getFillStyles($styleColor)->iterator();
+        while (java_values($fillIterator->hasNext())) {
+            $fill = $fillIterator->next();
+            $fillType = java_values($fill->getFillType());
+            echo "Fill type: " . $fillType . PHP_EOL;
+
+            if ($fillType == FillType::Solid) {
+                echo "  Color: " . $fill->getSolidFillColor() . PHP_EOL;
+            } elseif ($fillType == FillType::Gradient) {
+                $stopIterator = $fill->getGradientFormat()->getGradientStops()->iterator();
+                while (java_values($stopIterator->hasNext())) {
+                    $stop = $stopIterator->next();
+                    echo "  Gradient stop color: " . $stop->getColor() . PHP_EOL;
+                }
+            }
+        }
+
+        $lineIterator = $scheme->getLineStyles($styleColor)->iterator();
+        while (java_values($lineIterator->hasNext())) {
+            $line = $lineIterator->next();
+            $fill = $line->getFillFormat();
+            $fillType = java_values($fill->getFillType());
+            echo "Line width: " . java_values($line->getWidth()) . " pt, fill type: " . $fillType . PHP_EOL;
+
+            if ($fillType == FillType::Solid) {
+                echo "  Color: " . $fill->getSolidFillColor() . PHP_EOL;
+            } elseif ($fillType == FillType::Gradient) {
+                $stopIterator = $fill->getGradientFormat()->getGradientStops()->iterator();
+                while (java_values($stopIterator->hasNext())) {
+                    $stop = $stopIterator->next();
+                    echo "  Gradient stop color: " . $stop->getColor() . PHP_EOL;
+                }
+            }
+        }
+    }
+} finally {
+    $presentation->dispose();
+}
+```
+
+ในธีมเริ่มต้น การสลับจากสีแดงเป็นสีน้ำเงินจะเปลี่ยนสีการเติมแบบทึบ, สีจุดหยุดของไล่ระดับ, และสีเส้น ส่วนความหนาของเส้นจะคงที่ที่ 0.75, 2, และ 3 จุด ธีมอื่นอาจให้ผลลัพธ์ที่ต่างออกไป
+
+เมธอดเหล่านี้ตรวจสอบสไตล์ธีมที่มีผลโดยไม่ต้องเปลี่ยนธีมหรือกำหนดสไตล์ให้กับรูปร่าง การจัดรูปแบบในระดับโลคัลสามารถแทนที่สไตล์เหล่านั้นได้ หากต้องการตรวจสอบลักษณะสุดท้ายของรูปร่าง ดูที่ [Shape Effective Properties](/slides/th/php-java/shape-effective-properties/)
 
 ## **เปลี่ยนสีธีม**
 
-การเติม, เส้น, และข้อความที่รับรู้ธีมสามารถอ้างอิงถึงสีเชิงตรรกะจากรายการ [SchemeColor](https://reference.aspose.com/slides/php-java/aspose.slides/schemecolor/) เมื่อคุณเปลี่ยนรายการที่สอดคล้องกันใน [ColorScheme](https://reference.aspose.com/slides/php-java/aspose.slides/colorscheme/) วัตถุทั้งหมดที่ยังอ้างอิงสีธีมนั้นจะถูกแก้ไขให้ตรงกับค่าที่ใหม่ วัตถุที่ใช้สี RGB โดยตรงจะไม่ถูกเปลี่ยนแปลงโดยการอัพเดตสีธีม
+การเติม, เส้น, และข้อความที่รับรู้ธีมสามารถอ้างอิงสีเชิงตรรกะจาก enum [SchemeColor](https://reference.aspose.com/slides/php-java/aspose.slides/schemecolor/) เมื่อตำแหน่งที่สอดคล้องใน [ColorScheme](https://reference.aspose.com/slides/php-java/aspose.slides/colorscheme/) ถูกเปลี่ยน ค่าที่ยังอ้างอิงสีธีมนั้นจะได้รับการอัปเดตตามค่าใหม่ วัตถุที่ใช้สี RGB โดยตรงจะไม่เปลี่ยนแปลงจากการอัปเดตสีธีม
 
-ตัวอย่างต่อไปนี้สร้างรูปทรงที่ใช้ `Accent4`, เปลี่ยนสีธีม `Accent4` เป็นสีแดง, บันทึกงานนำเสนอ, เปิดใหม่, และพิมพ์สีเติมที่ได้ผล:
+ตัวอย่างต่อไปนี้สร้างรูปร่างที่ใช้ `Accent4`, เปลี่ยนสี `Accent4` ของธีมเป็นสีแดง, บันทึกการนำเสนอ, เปิดใหม่อีกครั้ง, แล้วพิมพ์สีการเติมที่มีผล:
 
 ```php
 use aspose\slides\FillType;
@@ -103,19 +169,19 @@ try {
 }
 ```
 
-เนื่องจากสี่เหลี่ยมยังคงเชื่อมต่อกับ `Accent4` สีที่มองเห็นจึงกลายเป็นสีแดงหลังจากเปลี่ยนธีม หากคุณแทนที่สีสคีมด้วยสีโดยตรงบนรูปทรง การเปลี่ยนแปลงต่อ `Accent4` ในภายหลังจะไม่ส่งผลต่อการเติมนั้นอีกต่อไป
+เพราะสี่เหลี่ยมยังคงเชื่อมต่อกับ `Accent4` สีที่มองเห็นจะกลายเป็นสีแดงหลังจากธีมเปลี่ยน หากคุณเปลี่ยนสีสคีมเป็นสีตรงบนรูปร่าง การเปลี่ยนแปลงต่อ `Accent4` ในภายหลังจะไม่มีผลต่อการเติมนั้น
 
-### **ใช้สีจากพาเล็ตเพิ่มเติม**
+### **ใช้สีจากพาเลตเพิ่มเติม**
 
-PowerPoint สร้างสีที่อ่อนและสีที่เข้มจากสีธีมโดยใช้การแปลงสี Aspose.Slides เปิดเผยการแปลงเหล่านี้ผ่านรายการ [ColorTransformOperation](https://reference.aspose.com/slides/php-java/aspose.slides/colortransformoperation/)
+PowerPoint สร้างสีอ่อนและเข้มจากสีธีมโดยทำการแปลงสี Aspose.Slides เปิดเผยการแปลงเหล่านี้ผ่าน enum [ColorTransformOperation](https://reference.aspose.com/slides/php-java/aspose.slides/colortransformoperation/)
 
-![สีธีมหลักและสีที่อ่อนและเข้มที่สร้างจากพาเล็ตเพิ่มเติม](additional-palette-colors.png)
+![Main theme colors and lighter and darker colors generated from the additional palette](additional-palette-colors.png)
 
 **1** – สีธีมหลัก
 
-**2** – สีอ่อนและสีเข้าที่ผลิตจากสีธีมหลัก
+**2** – สีอ่อนและสีเข้มที่ได้จากสีธีมหลัก
 
-ตัวอย่างต่อไปนี้สร้างสี่เหลี่ยมแบบหกรูปที่อิงจาก `Accent4`, ใช้การแปลงความสว่างกับห้ารูป, และบันทึกผลลัพธ์:
+ตัวอย่างต่อไปนี้สร้างสี่เหลี่ยมหกรูปโดยอิงจาก `Accent4`, ปรับการแปลงความสว่างให้กับห้ารูป, แล้วบันทึกผลลัพธ์:
 
 ```php
 use aspose\slides\ColorTransformOperation;
@@ -167,33 +233,33 @@ try {
 }
 ```
 
-ตัวแปรเหล่านี้ยังคงอิงจากสีธีม หาก `Accent4` เปลี่ยนภายหลัง สีที่ถูกแปลงจะถูกคำนวณใหม่จากค่า `Accent4` ใหม่
+ตัวแปรเหล่านี้ยังคงอิงจากสีธีม หาก `Accent4` เปลี่ยนในภายหลัง สีที่แปลงแล้วจะถูกคำนวณใหม่จากค่า `Accent4` ใหม่
 
-### **แมปค่า `SchemeColor` ไปยังช่อง `ColorScheme`**
+### **แมพค่า `SchemeColor` ไปยังช่อง `ColorScheme`**
 
-รายการ [SchemeColor](https://reference.aspose.com/slides/php-java/aspose.slides/schemecolor/) ใช้ `Text1`, `Background1`, `Text2`, และ `Background2` ขณะที่ [ColorScheme](https://reference.aspose.com/slides/php-java/aspose.slides/colorscheme/) เปิดเผยช่องธีมเดียวกันเป็น `Dark1`, `Light1`, `Dark2`, และ `Light2` การแมปคงที่ดังนี้:
+enum [SchemeColor](https://reference.aspose.com/slides/php-java/aspose.slides/schemecolor/) ใช้ `Text1`, `Background1`, `Text2`, `Background2` ในขณะที่ [ColorScheme](https://reference.aspose.com/slides/php-java/aspose.slides/colorscheme/) เปิดเผยช่องธีมเดียวกันเป็น `Dark1`, `Light1`, `Dark2`, `Light2` การแมพเป็นแบบคงที่:
 
 * `Text1` = `Dark1`
 * `Background1` = `Light1`
 * `Text2` = `Dark2`
 * `Background2` = `Light2`
 
-เหล่านี้เป็นชื่อทางเลือกของช่องธีมเดียวกัน; ไม่ได้เป็นค่าที่แปลงแบบไดนามิกระหว่างรูปแบบต่าง ๆ
+เหล่านี้เป็นชื่ออื่นของช่องธีมเดียวกัน ไม่ได้เป็นค่าที่แปลงแบบไดนามิกจากรูปแบบหนึ่งเป็นอีกรูปแบบหนึ่ง
 
 ## **เปลี่ยนฟอนต์ธีม**
 
-โครงการฟอนต์ธีมประกอบด้วยชุดฟอนต์หลักสำหรับหัวเรื่องและชุดฟอนต์รองสำหรับข้อความหลัก วิธี [FontScheme::getMajor](https://reference.aspose.com/slides/php-java/aspose.slides/fontscheme/) และ [FontScheme::getMinor](https://reference.aspose.com/slides/php-java/aspose.slides/fontscheme/) เปิดเผยชุดเหล่านั้น
+โครงการฟอนต์ธีมประกอบด้วยชุดฟอนต์หลักสำหรับหัวเรื่องและชุดฟอนต์รองสำหรับข้อความหลัก เมธอด [FontScheme::getMajor](https://reference.aspose.com/slides/php-java/aspose.slides/fontscheme/) และ [FontScheme::getMinor](https://reference.aspose.com/slides/php-java/aspose.slides/fontscheme/) เปิดเผยชุดเหล่านั้น
 
-ตัวระบุฟอนต์ธีมที่เข้ากันกับ PowerPoint สามารถใช้ในการจัดรูปแบบข้อความได้:
+ตัวระบุฟอนต์ธีมที่เข้ากันได้กับ PowerPoint สามารถใช้ในการจัดรูปแบบข้อความได้:
 
-* `+mn-lt` – ฟอนต์ Body Latin (ฟอนต์ Latin รอง)
-* `+mj-lt` – ฟอนต์ Heading Latin (ฟอนต์ Latin หลัก)
-* `+mn-ea` – ฟอนต์ Body East Asian (ฟอนต์ East Asian รอง)
-* `+mj-ea` – ฟอนต์ Heading East Asian (ฟอนต์ East Asian หลัก)
-* `+mn-cs` – ฟอนต์ Body Complex Script (ฟอนต์ Complex Script รอง)
-* `+mj-cs` – ฟอนต์ Heading Complex Script (ฟอนต์ Complex Script หลัก)
+* `+mn-lt` – ฟอนต์เนื้อหา Latin (Minor Latin Font)
+* `+mj-lt` – ฟอนต์หัวเรื่อง Latin (Major Latin Font)
+* `+mn-ea` – ฟอนต์เนื้อหา East Asian (Minor East Asian Font)
+* `+mj-ea` – ฟอนต์หัวเรื่อง East Asian (Major East Asian Font)
+* `+mn-cs` – ฟอนต์เนื้อหา Complex Script (Minor Complex Script Font)
+* `+mj-cs` – ฟอนต์หัวเรื่อง Complex Script (Major Complex Script Font)
 
-ตัวอย่างต่อไปนี้สร้างหัวเรื่องหนึ่งที่ใช้ฟอนต์ Latin หลักของธีมและบรรทัดข้อความหลักหนึ่งที่ใช้ฟอนต์ Latin รองของธีม จากนั้นเปลี่ยนฟอนต์ธีมและบันทึกผลลัพธ์:
+ตัวอย่างต่อไปนี้สร้างหัวเรื่องหนึ่งที่ใช้ฟอนต์ Latin หลักและบรรทัดเนื้อหาหนึ่งที่ใช้ฟอนต์ Latin รอง จากนั้นเปลี่ยนฟอนต์ธีมและบันทึกผลลัพธ์:
 
 ```php
 use aspose\slides\FontData;
@@ -222,21 +288,23 @@ try {
 }
 ```
 
-หัวเรื่องจะตามฟอนต์หลักและข้อความหลักจะตามฟอนต์รอง ข้อความที่มีการระบุชื่อฟอนต์โดยตรงแทนตัวระบุธีมจะไม่สลับโดยอัตโนมัติเมื่อโครงการฟอนต์ธีมเปลี่ยน
+หัวเรื่องจะใช้ฟอนต์หลักและข้อความหลักจะใช้ฟอนต์รอง ข้อความที่ระบุชื่อฟอนต์โดยตรงแทนตัวระบุธีมจะไม่สลับอัตโนมัติเมื่อโครงการฟอนต์ธีมเปลี่ยน
 
-คอลเล็กชันฟอนต์หลักและรองยังสามารถมีการแมปฟอนต์สำหรับระบบการเขียนแบบบุคคล เช่น Cyrillic, Arabic, Japanese, Georgian, และ Thaana เพื่อดู, เพิ่ม, แทนที่, หรือเอาการแมปเหล่านี้ออก ดู [Script-Specific Theme Fonts](/slides/th/php-java/script-specific-font-mappings/)
+คอลเลกชันฟอนต์หลักและรองยังสามารถมีการแมพฟอนต์สำหรับระบบการเขียนแยกต่างหาก เช่น Cyrillic, Arabic, Japanese, Georgian, และ Thaana เพื่อทำการตรวจสอบ, เพิ่ม, แทนที่, หรือเอาออก ให้ดูที่ [Script-Specific Theme Fonts](/slides/th/php-java/script-specific-font-mappings/)
 
-{{% alert color="info" title="Tip" %}}
-สำหรับข้อมูลเพิ่มเติมเกี่ยวกับฟอนต์ในงานนำเสนอ ดูที่ [PowerPoint Fonts](/slides/th/php-java/powerpoint-fonts/)
+{{% alert color="info" title="เคล็ดลับ" %}}
+
+สำหรับข้อมูลเพิ่มเติมเกี่ยวกับฟอนต์การนำเสนอ ดูที่ [PowerPoint Fonts](/slides/th/php-java/powerpoint-fonts/)
+
 {{% /alert %}}
 
-### **แก้ไขการอ้างอิงฟอนต์ธีม**
+### **การแก้ไขอ้างอิงฟอนต์ธีม**
 
-เมื่อทำการตรวจสอบข้อความ, [FontData::getFontName](https://reference.aspose.com/slides/php-java/aspose.slides/fontdata/) สามารถคืนค่าการอ้างอิงธีมเช่น `+mn-lt` แทนชื่อฟอนต์ครอบครัว ใช้ [FontData::getFontName](https://reference.aspose.com/slides/php-java/aspose.slides/fontdata/) พร้อมข้อมูลธีมที่ได้ผลที่เหมาะสมเพื่อตีความการอ้างอิงนั้น คำ prefix `+mj` และ `+mn` เลือกชุดฟอนต์หลักและรอง; suffix `-lt`, `-ea`, และ `-cs` เลือกฟอนต์ Latin, East Asian, และ Complex Script ตามลำดับ
+เมื่อทำการตรวจสอบข้อความ, [FontData::getFontName](https://reference.aspose.com/slides/php-java/aspose.slides/fontdata/) อาจคืนค่าการอ้างอิงธีมเช่น `+mn-lt` แทนชื่อฟอนต์จริง ให้เรียก [FontData::getFontName](https://reference.aspose.com/slides/php-java/aspose.slides/fontdata/) พร้อมข้อมูลธีมที่มีผลเพื่อแก้ไขการอ้างอิงนั้น คำนำหน้า `+mj` และ `+mn` เลือกชุดฟอนต์หลักหรือรอง; ส่วนต่อท้าย `-lt`, `-ea`, `-cs` เลือกฟอนต์ Latin, East Asian, หรือ Complex Script ตามลำดับ
 
-รับธีมที่ได้ผลผ่าน [Slide::createThemeEffective](https://reference.aspose.com/slides/php-java/aspose.slides/slide/) บนวัตถุที่ธีมของมันนำไปใช้กับข้อความที่ตรวจสอบ สำหรับข้อความทั่วไปบนสไลด์ เรียกเมธอดนี้บนสไลด์เพื่อให้บริบทรวมถึงธีมที่สืบทอดจากสไลด์นั้นและการเขียนทับท้องถิ่น เมื่อทำการตรวจสอบเลเอาต์หรือมาสเตอร์โดยตรง ให้ใช้ธีมที่ได้ผลของมันเอง อย่าสมมติว่าธีมของมาสเตอร์คนแรกจะใช้กับสไลด์ทุกสไลด์
+รับธีมที่มีผลผ่าน [Slide::createThemeEffective](https://reference.aspose.com/slides/php-java/aspose.slides/slide/) บนอ็อบเจกต์ที่ธีมของมันใช้กับข้อความที่ตรวจสอบ สำหรับข้อความทั่วไปบนสไลด์ ให้เรียกเมธอดนี้บนสไลด์เพื่อให้บริบทรวมถึงธีมที่สืบทอดและการแทนที่โลคัล เมื่อทำการตรวจสอบเลเอาต์หรือมาสเตอร์เอง ให้ใช้ธีมที่มีผลของมันเอง อย่าสรุปว่าธีมของมาสเตอร์แรกใช้กับทุกสไลด์
 
-ตัวอย่างต่อไปนี้สร้างส่วนข้อความที่อ้างอิงฟอนต์ Latin รองอย่างชัดเจน เริ่มต้นโครงการฟอนต์สไลด์ผ่าน [OverrideTheme::initFontSchemeFromInherited](https://reference.aspose.com/slides/php-java/aspose.slides/overridetheme/) และกำหนดครอบครัว Latin หลักและรองเป็น `Arial` และ `Calibri` ทำให้ผลลัพธ์สืบเนื่องได้โดยไม่ต้องมีไฟล์อินพุต:
+ตัวอย่างต่อไปนี้สร้างส่วนข้อความที่อ้างอิงฟอนต์ Latin รองอย่างชัดเจน เริ่มต้นโครงการฟอนต์สไลด์ผ่าน [OverrideTheme::initFontSchemeFromInherited](https://reference.aspose.com/slides/php-java/aspose.slides/overridetheme/) และตั้งค่าฟีมิลี Latin หลักและรองเป็น `Arial` และ `Calibri` ทำให้ผลลัพธ์ทำซ้ำได้โดยไม่ต้องใช้ไฟล์อินพุต:
 
 ```php
 use aspose\slides\FontData;
@@ -269,26 +337,26 @@ try {
 }
 ```
 
-ผลลัพธ์คือ `+mn-lt -> Calibri` ตามด้วย `Verdana -> Verdana` การอ้างอิงที่เก็บอยู่ยังคงไม่เปลี่ยนแปลง ในขณะที่ชื่อครอบครัวที่ระบุโดยตรงจะถูกคืนค่าไว้ หากส่วนนี้ใช้ `+mj-lt` จะตีความเป็น `Arial` ในธีมนี้
+ผลลัพธ์คือ `+mn-lt -> Calibri` ตามด้วย `Verdana -> Verdana` การอ้างอิงที่เก็บไว้คงที่ ส่วนชื่อฟอนต์ที่ระบุโดยตรงจะถูกส่งกลับดังเดิม หากส่วนข้อความใช้ `+mj-lt` จะถูกแก้เป็น `Arial` ในธีมนี้
 
-การตีความการอ้างอิงธีมจะบอกฟอนต์ครอบครัวที่ธีกําหนด ไม่ได้ตรวจสอบว่าฟอนต์นั้นพร้อมใช้หรือระบุไฟล์ฟอนต์ที่ใช้จริงหลังจากการแทนที่หรือการ fallback ของ glyph ระหว่างการเรนเดอร์ ดูที่ [Font Selection Sequence](/slides/th/php-java/font-selection-sequence/) และ [Font Substitution](/slides/th/php-java/font-substitution/) สำหรับขั้นตอนแยกต่างหากเหล่านี้
+การแก้ไขอ้างอิงธีมบ่งบอกฟีมิลีฟอนต์ที่ธีรกำหนด ไม่ได้ตรวจสอบความพร้อมของฟอนต์หรือกำหนดไฟล์ฟอนต์ที่ใช้จริงหลังจากการทดแทนหรือ fallback ของ glyph ในขั้นตอนการเรนเดอร์ ดูที่ [Font Selection Sequence](/slides/th/php-java/font-selection-sequence/) และ [Font Substitution](/slides/th/php-java/font-substitution/) สำหรับขั้นตอนเหล่านั้น
 
 ## **คัดลอกหรือใช้ธีม**
 
-ขั้นตอนต่อไปนี้แก้ไขปัญหาที่เกี่ยวข้องกับธีมต่าง ๆ
+เวิร์กโฟลว์ต่อไปนี้แก้ปัญหาเรื่องธีมที่ต่างกัน
 
-### **ใช้ธีมภายนอกกับสไลด์ที่ขึ้นอยู่กับมาสเตอร์**
+### **ใช้ธีมภายนอกกับสไลด์ที่ขึ้นกับมาสเตอร์**
 
-ใช้ [MasterSlide::applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/php-java/aspose.slides/masterslide/) เมื่อคุณมีไฟล์ธีม PowerPoint (`.thmx`) และต้องการปรับสไตล์ทุกสไลด์ที่ขึ้นอยู่กับมาสเตอร์เฉพาะ เลือกมาสเตอร์จากคอลเล็กชัน [Presentation::getMasters](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/) ซึ่งเป็นตัวแทนโดย [MasterSlideCollection](https://reference.aspose.com/slides/php-java/aspose.slides/masterslidecollection/) แล้วส่งพาธไฟล์ธีมไปยังเมธอด
+ใช้ [MasterSlide::applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/php-java/aspose.slides/masterslide/) เมื่อคุณมีไฟล์ธีม PowerPoint (`.thmx`) และต้องการจัดสไตล์ใหม่ให้ทุกสไลด์ที่ขึ้นกับมาสเตอร์เฉพาะ เลือกมาสเตอร์จากคอลเลกชัน [Presentation::getMasters](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/) ซึ่งเป็น [MasterSlideCollection](https://reference.aspose.com/slides/php-java/aspose.slides/masterslidecollection/) แล้วส่งพาธไฟล์ธีมให้เมธอด
 
-เมธอดทำงานต่อไปนี้:
+เมธอดทำงานดังนี้:
 
-1. สร้างมาสเตอร์สไลด์ใหม่โดยอิงจากมาสเตอร์ที่เลือก
+1. สร้างมาสเตอร์สไลด์ใหม่จากมาสเตอร์ที่เลือก
 1. ใช้ธีมภายนอกกับมาสเตอร์ใหม่
-1. กำหนดมาสเตอร์ใหม่ให้กับสไลด์ทั้งหมดที่เคยขึ้นอยู่กับมาสเตอร์ที่เลือก
+1. กำหนดมาสเตอร์ใหม่ให้กับสไลด์ทั้งหมดที่เคยขึ้นกับมาสเตอร์ที่เลือก
 1. คืนค่า [MasterSlide](https://reference.aspose.com/slides/php-java/aspose.slides/masterslide/) ที่สร้างใหม่
 
-ตัวอย่างต่อไปนี้ใช้ธีมภายนอกกับสไลด์ที่ขึ้นอยู่กับมาสเตอร์แรกและบันทึกงานนำเสนอ:
+ตัวอย่างต่อไปนี้ใช้ธีมภายนอกกับสไลด์ที่ขึ้นกับมาสเตอร์แรกและบันทึกการนำเสนอ:
 
 ```php
 use aspose\slides\Presentation;
@@ -307,19 +375,19 @@ try {
 }
 ```
 
-ธีมที่ไม่ถูกต้อง, เสียหาย, หรือไม่รองรับอาจทำให้เกิด [PptxReadException](https://reference.aspose.com/slides/php-java/aspose.slides/pptxreadexception/) ตรวจสอบพาธที่ผู้ใช้ระบุ, จัดการข้อผิดพลาดการเข้าถึงระบบไฟล์, และบันทึกงานนำเสนอเฉพาะหลังจากธีมถูกนำไปใช้สำเร็จ
+ธีมที่ไม่ถูกต้อง, เสียหรือไม่รองรับอาจทำให้เกิด [PptxReadException](https://reference.aspose.com/slides/php-java/aspose.slides/pptxreadexception/)。ตรวจสอบพาธที่ผู้ใช้ใส่, จัดการความล้มเหลวของการเข้าถึงไฟล์ระบบ, และบันทึกการนำเสนอหลังจากธีมถูกใช้สำเร็จเท่านั้น
 
-เฉพาะสไลด์ที่ขึ้นอยู่กับมาสเตอร์ที่เลือกเท่านั้นที่ถูกกำหนดใหม่ สไลด์ที่เชื่อมโยงกับมาสเตอร์อื่นจะคงมาสเตอร์และธีมเดิมไว้ สี, ฟอนต์, การเติม, เส้น, พื้นหลัง, และเอฟเฟกต์ที่รับรู้ธีมจะอิงกับธีมภายนอก สีหรือฟอนต์ที่กำหนดโดยตรงอาจคงอยู่ การเขียนทับระดับเลเอาต์และระดับสไลด์อาจมีลำดับความสำคัญเหนือค่าที่สืบทอดจากมาสเตอร์ใหม่
+เฉพาะสไลด์ที่ขึ้นกับมาสเตอร์ที่เลือกเท่านั้นที่ถูกกำหนดใหม่ สไลด์ที่เชื่อมกับมาสเตอร์อื่นจะคงมาสเตอร์และธีมเดิมไว้ การเติมสี, ฟอนต์, การเติม, เส้น, พื้นหลังและเอฟเฟกต์ที่รับรู้ธีมจะถูกแก้ไขตามธีมภายนอก สี, ฟอนต์, การเติมและการจัดรูปแบบโดยตรงอาจคงเดิม การแทนที่ในระดับเลเอาต์หรือสไลด์ก็อาจมีอิทธิพลเหนือค่าที่สืบทอดจากมาสเตอร์ใหม่ได้
 
-ธีมอาจอ้างอิงฟอนต์ที่ไม่มีในสภาพแวดล้อมรันไทม์ เพื่อให้การเรนเดอร์และการส่งออกสอดคล้องกัน ให้ติดตั้งฟอนต์ที่จำเป็น, ให้บริการผ่าน [custom font sources](/slides/th/php-java/custom-font/), หรือกำหนด [font substitution](/slides/th/php-java/font-substitution/)
+ธีมอาจอ้างอิงฟอนต์ที่ไม่มีในสภาพแวดล้อมรันไทม์ เพื่อให้การเรนเดอร์และการส่งออกสอดคล้อง ให้ติดตั้งฟอนต์ที่ต้องการ, ให้บริการผ่าน [custom font sources](/slides/th/php-java/custom-font/), หรือกำหนด [font substitution](/slides/th/php-java/font-substitution/)
 
-นี่เป็นขั้นตอนการทำงานระดับมาสเตอร์โดยตรง: เมธอดรับพาธไฟล์ `.thmx` และไม่ต้องสร้างการเขียนทับธีมระดับสไลด์หรือเลเอาต์ด้วยตนเอง
+นี่คือเวิร์กโฟลว์ระดับมาสเตอร์โดยตรง: เมธอดรับพาธไฟล์ `.thmx` และไม่ต้องสร้างการแทนที่ธีมระดับสไลด์หรือเลเอาต์ด้วยตนเอง
 
-### **ใช้ธีมภายนอกต่าง ๆในงานนำเสนอหลายมาสเตอร์**
+### **ใช้ธีมภายนอกที่แตกต่างกันในการนำเสนอหลายมาสเตอร์**
 
-เมื่อไม่ทราบมาสเตอร์ที่เกี่ยวข้องล่วงหน้า ให้ดึงมาสเตอร์นั้นจากสไลด์ตัวอย่างผ่าน [Slide::getLayoutSlide](https://reference.aspose.com/slides/php-java/aspose.slides/slide/) และ [LayoutSlide::getMasterSlide](https://reference.aspose.com/slides/php-java/aspose.slides/layoutslide/) เก็บอ้างอิงมาสเตอร์เดิมก่อนทำการใช้ธีมใด ๆ เนื่องจากแต่ละการเรียกจะสร้างมาสเตอร์ใหม่ในงานนำเสนอ
+เมื่อไม่รู้มาสเตอร์ที่ต้องการล่วงหน้า ให้ดึงมาสเตอร์จากสไลด์ตัวแทนผ่าน [Slide::getLayoutSlide](https://reference.aspose.com/slides/php-java/aspose.slides/slide/) และ [LayoutSlide::getMasterSlide](https://reference.aspose.com/slides/php-java/aspose.slides/layoutslide/)。เก็บอ้างอิงมาสเตอร์ดั้งเดิมก่อนใช้ธีมใด ๆ เพราะแต่ละครั้งที่เรียกจะสร้างมาสเตอร์ใหม่ในงานนำเสนอ
 
-ตัวอย่างต่อไปนี้ใช้สไลด์จากสองส่วนเพื่อระบุมาสเตอร์ของพวกมันและใช้ธีมภายนอกที่แตกต่างกันกับแต่ละกลุ่ม:
+ตัวอย่างต่อไปนี้ใช้สไลด์จากสองส่วนเพื่อหามาสเตอร์ของพวกมันและใช้ธีมภายนอกที่แตกต่างกันกับแต่ละกลุ่ม:
 
 ```php
 use aspose\slides\Presentation;
@@ -350,11 +418,11 @@ try {
 }
 ```
 
-การเรียกครั้งแรกมีผลต่อสไลด์ที่ขึ้นอยู่กับ `$firstGroupMaster` เท่านั้น, การเรียกครั้งที่สองมีผลต่อสไลด์ที่ขึ้นอยู่กับ `$secondGroupMaster` เท่านั้น สไลด์ที่เชื่อมโยงกับมาสเตอร์อื่นจะไม่ถูกปรับสไตล์
+การเรียกครั้งแรกมีผลต่อสไลด์ที่ขึ้นกับ `$firstGroupMaster` เท่านั้น, การเรียกครั้งที่สองมีผลต่อสไลด์ที่ขึ้นกับ `$secondGroupMaster` เท่านั้น สไลด์ที่อยู่ภายใต้มาสเตอร์อื่นจะไม่ถูกจัดสไตล์ใหม่
 
-### **รักษาธีมต้นฉบับเมื่อย้ายสไลด์**
+### **รักษาธีมต้นทางเมื่อนำสไลด์ไปยังงานนำเข้าอื่น**
 
-หากต้องการย้ายสไลด์ไปยังงานนำเสนออื่นและคงการออกแบบเดิม ให้คัดลอกมาสเตอร์ต้นฉบับไปยังงานนำเป้าหมายด้วย [MasterSlideCollection::addClone](https://reference.aspose.com/slides/php-java/aspose.slides/masterslidecollection/) จากนั้นคัดลอกสไลด์ด้วย [SlideCollection::addClone](https://reference.aspose.com/slides/php-java/aspose.slides/slidecollection/) และมาสเตอร์ที่คัดลอกมา วิธีนี้จะนำมาสเตอร์, เลเอาต์, และธีมที่เกี่ยวข้องมาด้วยกัน
+หากต้องการย้ายสไลด์ไปยังการนำเสนออื่นและรักษาการออกแบบเดิม ให้คัดลอกมาสเตอร์ต้นทางไปยังการนำเสนอเป้าหมายด้วย [MasterSlideCollection::addClone](https://reference.aspose.com/slides/php-java/aspose.slides/masterslidecollection/) แล้วคัดลอกสไลด์ด้วย [SlideCollection::addClone](https://reference.aspose.com/slides/php-java/aspose.slides/slidecollection/) พร้อมมาสเตอร์ที่คัดลอก นั่นจะพิมพ์มาสเตอร์, เลเอาต์, และธีมที่เชื่อมโยงมาด้วยกัน
 
 ```php
 use aspose\slides\Presentation;
@@ -380,11 +448,11 @@ try {
 }
 ```
 
-นี่เป็นขั้นตอนที่แนะนำเมื่อสไลด์ต้นฉบับต้องดูเหมือนเดิมในปลายทาง การคัดลอกเนื้อหาไปยังมาสเตอร์ปลายทางที่ไม่มีความสัมพันธ์อาจทำให้สี, ฟอนต์, พื้นหลัง, และเอฟเฟกต์ที่อิงธีมเปลี่ยนไป
+นี่เป็นเวิร์กโฟลว์ที่แนะนำเมื่อสไลด์ต้นทางต้องแสดงผลแบบเดียวกันในปลายทาง การคัดลอกเนื้อหาไปยังมาสเตอร์ปลายทางที่ไม่เกี่ยวข้องอาจทำให้สี, ฟอนต์, พื้นหลังและเอฟเฟกต์ที่ขับเคลื่อนด้วยธีมเปลี่ยนไป
 
-### **ใช้ค่าธีมกับสไลด์ที่มีอยู่**
+### **ใช้ค่าธีมกับสไลด์ที่มีอยู่แล้ว**
 
-หากสไลด์เป้าหมายต้องคงอยู่บนมาสเตอร์และเลเอาต์ปัจจุบัน ให้เริ่มการเขียนทับระดับสไลด์จากธีมต้นฉบับ เมธอด [OverrideTheme::initColorSchemeFrom](https://reference.aspose.com/slides/php-java/aspose.slides/overridetheme/), [OverrideTheme::initFontSchemeFrom](https://reference.aspose.com/slides/php-java/aspose.slides/overridetheme/), และ [OverrideTheme::initFormatSchemeFrom](https://reference.aspose.com/slides/php-java/aspose.slides/overridetheme/) คัดลอกส่วนประกอบธีมหลักสามส่วนเข้าสู่การเขียนทับ
+หากสไลด์เป้าหมายต้องคงอยู่บนมาสเตอร์และเลเอาต์ปัจจุบัน ให้เริ่มการแทนที่ระดับสไลด์จากธีมต้นทาง เมธอด [OverrideTheme::initColorSchemeFrom](https://reference.aspose.com/slides/php-java/aspose.slides/overridetheme/), [OverrideTheme::initFontSchemeFrom](https://reference.aspose.com/slides/php-java/aspose.slides/overridetheme/), และ [OverrideTheme::initFormatSchemeFrom](https://reference.aspose.com/slides/php-java/aspose.slides/overridetheme/) คัดลอกสามส่วนประกอบหลักของธีมไปยังการแทนที่
 
 ```php
 use aspose\slides\Presentation;
@@ -410,11 +478,11 @@ try {
 }
 ```
 
-การทำเช่นนี้เปลี่ยนธีมที่สไลด์ใช้โดยไม่กระทบธีมที่สืบทอดโดยสไลด์อื่น ๆ เพื่อเอาการเขียนทับท้องถิ่นออกและกลับสู่ค่าที่สืบทอด ให้เรียก [OverrideTheme::clear](https://reference.aspose.com/slides/php-java/aspose.slides/overridetheme/)
+การทำเช่นนี้จะเปลี่ยนธีมที่สไลด์นั้นใช้โดยไม่กระทบต่อธีมที่สืบทอดจากสไลด์อื่น ๆ เพื่อเอาการแทนที่โลคัลออกและกลับไปใช้ค่าที่สืบทอด ให้เรียก [OverrideTheme::clear](https://reference.aspose.com/slides/php-java/aspose.slides/overridetheme/)
 
-### **ใช้การเขียนทับธีมกับเลเอาต์**
+### **ใช้การแทนที่ธีมกับเลเอาต์**
 
-การเขียนทับระดับเลเอาต์จะใช้กับสไลด์ที่ใช้เลเอาต์นั้น เว้นแต่สไลด์ใด ๆ จะมีการเขียนทับของตนเอง วิธีการเริ่มต้นเดียวกันสามารถใช้ผ่าน [LayoutSlideThemeManager](https://reference.aspose.com/slides/php-java/aspose.slides/layoutslidethememanager/):
+การแทนที่ระดับเลเอาต์จะมีผลกับสไลด์ที่ใช้เลเอาต์นั้น เว้นแต่สไลด์ใดสไลด์หนึ่งจะมีการแทนที่ของตนเอง วิธีการเริ่มต้นเดียวกันสามารถใช้ได้ผ่าน [LayoutSlideThemeManager](https://reference.aspose.com/slides/php-java/aspose.slides/layoutslidethememanager/):
 
 ```php
 use aspose\slides\Presentation;
@@ -440,17 +508,17 @@ try {
 }
 ```
 
-ใช้ธีมระดับมาสเตอร์หรือระดับงานนำเสนอเมื่อหลายเลเอาต์และสไลด์ต้องการใช้การออกแบบฐานเดียวกัน, ใช้การเขียนทับเลเอาต์เมื่อครอบครัวเลเอาต์หนึ่งต้องการสไตล์ที่แตกต่าง, และใช้การเขียนทับสไลด์เฉพาะเมื่อเป็นข้อยกเว้นจริง ๆ การเขียนทับระดับสไลด์มากเกินไปทำให้การเปลี่ยนแปลงธีมทั่วโลกในภายหลังคาดเดายาก
+ใช้ธีมระดับมาสเตอร์หรือการนำเสนอเมื่อหลายเลเอาต์และสไลด์ควรแชร์การออกแบบฐานเดียวกัน ใช้การแทนที่ระดับเลเอาต์เมื่อครอบครัวเลเอาต์หนึ่งต้องการสไตล์ที่ต่างออกไป และใช้การแทนที่ระดับสไลด์เฉพาะกรณีพิเศษ การแทนที่ระดับสไลด์มากเกินไปทำให้การเปลี่ยนธีมทั่วโลกในภายหลังทำนายได้ยาก
 
 ## **อัปเดตสไตล์พื้นหลังของธีม**
 
-การเติมพื้นหลังของธีมถูกจัดเก็บใน [FormatScheme::getBackgroundFillStyles](https://reference.aspose.com/slides/php-java/aspose.slides/formatscheme/) PowerPoint สามารถแสดงตัวเลือกพื้นหลังมากกว่าที่มีการกำหนดในคอลเล็กชันนี้ เนื่องจาก UI สามารถผสานการเติมธีมกับสีธีมและการอ้างอิงสไตล์อื่น ๆ
+การเติมพื้นหลังของธีมจะจัดเก็บใน [FormatScheme::getBackgroundFillStyles](https://reference.aspose.com/slides/php-java/aspose.slides/formatscheme/)。PowerPoint สามารถแสดงตัวเลือกพื้นหลังได้มากกว่าจำนวนการกำหนดการเติมที่จัดเก็บจริงในคอลเลกชันนี้ เพราะ UI สามารถผสานการเติมธีมกับสีธีมและอ้างอิงสไตล์อื่น ๆ
 
-![แกลเลอรีสไตล์พื้นหลังของ PowerPoint สำหรับธีมงานนำเสนอ](presentation-design_8.png)
+![PowerPoint background style gallery for a presentation theme](presentation-design_8.png)
 
-ก่อนใช้สไตล์พื้นหลัง, ตรวจสอบคอลเล็กชันที่จัดเก็บและค่า [Background::getStyleIndex](https://reference.aspose.com/slides/php-java/aspose.slides/background/) ปัจจุบัน ดัชนีสไตล์ `0` หมายถึงไม่มีการเติมธีม; ค่าบวกเป็นการอ้างอิงสไตล์พื้นหลังของธีม ซึ่งต่างจากการทำดัชนีคอลเล็กชัน PHP โดยตรงที่ `get_Item(0)` หมายถึงรายการแรกที่จัดเก็บ อย่าสมมติว่าทุกงานนำเสนอมีจำนวนสไตล์เติมพื้นหลังเท่าเดียวกัน
+ก่อนใช้สไตล์พื้นหลัง ให้ตรวจสอบคอลเลกชันที่จัดเก็บและค่า [Background::getStyleIndex](https://reference.aspose.com/slides/php-java/aspose.slides/background/) ปัจจุบัน ดัชนีสไตล์ `0` หมายถึงไม่มีการเติมธีม; ค่าบวกเป็นอ้างอิงสไตล์พื้นหลังธีม นี่แตกต่างจากการอ้างอิงดัชนีของคอลเลกชัน PHP โดยตรงที่ `get_Item(0)` หมายถึงรายการแรกที่จัดเก็บ อย่าสรุปว่าการนำเสนอทุกไฟล์มีจำนวนสไตล์การเติมพื้นหลังเท่ากัน
 
-ตัวอย่างต่อไปนี้รายงานจำนวนการเติมพื้นหลังที่มี, กำหนดการอ้างอิงพื้นหลังธีมให้กับมาสเตอร์แรก, และบันทึกงานนำเสนอ:
+ตัวอย่างต่อไปนี้รายงานจำนวนการเติมพื้นหลังที่มีอยู่, กำหนดอ้างอิงพื้นหลังธีมให้กับมาสเตอร์แรก, แล้วบันทึกการนำเสนอ:
 
 ```php
 use aspose\slides\BackgroundType;
@@ -475,25 +543,29 @@ try {
 }
 ```
 
-ผลลัพธ์ที่มองเห็นขึ้นอยู่กับรายการธีมที่มาสเตอร์อ้างอิงและการเขียนทับพื้นหลังที่เลเออต์หรือสไลด์ หากสไลด์ใช้พื้นหลังของตนเอง การเปลี่ยนเฉพาะพื้นหลังมาสเตอร์อาจไม่ทำให้สไลด์นั้นเปลี่ยน ใช้ [Background::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/background/) เมื่อคุณต้องการทราบพื้นหลังสุดท้ายหลังจากการสืบทอดถูกนำไปใช้
+ผลลัพธ์ที่มองเห็นขึ้นอยู่กับรายการธีมที่มาสเตอร์อ้างอิงและการแทนที่พื้นหลังระดับเลเอาต์หรือสไลด์ หากสไลด์ใช้พื้นหลังของตนเอง การเปลี่ยนพื้นหลังมาสเตอร์อย่างเดียวอาจไม่ทำให้สไลด์นั้นเปลี่ยน ใช้ [Background::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/background/) เมื่อคุณต้องการทราบพื้นหลังสุดท้ายหลังจากการสืบทอด
 
-{{% alert color="warning" title="Warning" %}}
-อย่าอ้างอิงดัชนีสไตล์เป็นดัชนีคอลเล็กชันที่เริ่มจากศูนย์ และหลีกเลี่ยงการกำหนดหมายเลขสไตล์จากไฟล์หนึ่งแล้วสมมติว่ามีลักษณะเดียวกันในอีกไฟล์หนึ่ง; การกำหนดสไตล์ธีมเป็นลักษณะเฉพาะของงานนำเสนอ
+{{% alert color="warning" title="คำเตือน" %}}
+
+อย่าใช้ดัชนีสไตล์เป็นดัชนีคอลเลกชันที่เริ่มจากศูนย์ รวมทั้งหลีกเลี่ยงการกำหนดค่าตัวเลขสไตล์จากไฟล์หนึ่งและสันนิษฐานว่ามีลักษณะเดียวกันในไฟล์อื่น; คำจำกัดความสไตล์ของธีมเป็นแบบเฉพาะการนำเสนอ
+
 {{% /alert %}}
 
-{{% alert color="info" title="Tip" %}}
+{{% alert color="info" title="เคล็ดลับ" %}}
+
 สำหรับการจัดรูปแบบพื้นหลังโดยตรงและการสืบทอดพื้นหลัง ดูที่ [Presentation Background](/slides/th/php-java/presentation-background/)
+
 {{% /alert %}}
 
 ## **อัปเดตเอฟเฟกต์ของธีม**
 
-โครงการรูปแบบธีมประกอบด้วยคอลเล็กชันการเติม, เส้น, และเอฟเฟกต์ที่แยกกัน ซึ่งเปิดเผยผ่าน [FormatScheme::getFillStyles](https://reference.aspose.com/slides/php-java/aspose.slides/formatscheme/), [FormatScheme::getLineStyles](https://reference.aspose.com/slides/php-java/aspose.slides/formatscheme/), และ [FormatScheme::getEffectStyles](https://reference.aspose.com/slides/php-java/aspose.slides/formatscheme/) ธีมของ Office ส่วนใหญ่มีรายการสไตล์หลักสามรายการที่ตรงกับการจัดรูปแบบแบบละเอียด, ปานกลาง, และเข้ม อย่างไรก็ตามโค้ดควรตรวจสอบแต่ละคอลเล็กชันแทนการสมมติว่ามีจำนวนคงที่
+โครงการฟอร์แมตของธีมมีคอลเลกชันการเติม, เส้น, และเอฟเฟกต์แยกกันที่เปิดเผยผ่าน [FormatScheme::getFillStyles](https://reference.aspose.com/slides/php-java/aspose.slides/formatscheme/), [FormatScheme::getLineStyles](https://reference.aspose.com/slides/php-java/aspose.slides/formatscheme/), และ [FormatScheme::getEffectStyles](https://reference.aspose.com/slides/php-java/aspose.slides/formatscheme/)。ธีม Office ปกติมักมีสามรายการสไตล์หลักที่สื่อภาพเป็นแบบ Subtle, Moderate, และ Intense, แต่ควรตรวจสอบแต่ละคอลเลกชันแทนการสันนิษฐานว่าจำนวนคงที่
 
-![เอฟเฟกต์ธีมแบบละเอียด, ปานกลาง, และเข้มที่ใช้กับรูปเดียวกัน](presentation-design_10.png)
+![Subtle, moderate, and intense theme effects applied to the same shape](presentation-design_10.png)
 
-เมื่อเข้าถึงคอลเล็กชันเหล่านี้ใน PHP ดัชนีคอลเล็กชันเริ่มจากศูนย์: `get_Item(0)` คือสไตล์แรกที่จัดเก็บและ `get_Item(2)` คือสไตล์ที่สาม Shape’s style‑reference indexes เป็นแนวคิดแยกที่เผยผ่าน [ShapeStyle](https://reference.aspose.com/slides/php-java/aspose.slides/shapestyle/) การแก้ไขสไตล์ธีมจะส่งผลต่อรูปที่อ้างอิงสไตล์ธีมนั้น; รูปที่มีการจัดรูปแบบโดยตรงอาจคงเดิม
+เมื่อเข้าถึงคอลเลกชันเหล่านี้ใน PHP ดัชนีคอลเลกชันเริ่มจาก 0: `get_Item(0)` คือสไตล์แรกที่จัดเก็บ, `get_Item(2)` คือสไตล์ที่สาม การอ้างอิงสไตล์ของรูปร่างเป็นแนวคิดแยกต่างหากที่เปิดเผยผ่าน [ShapeStyle](https://reference.aspose.com/slides/php-java/aspose.slides/shapestyle/)。การแก้ไขสไตล์ธีมจะมีผลต่อรูปร่างที่อ้างอิงสไตล์นั้น; รูปร่างที่มีการจัดรูปแบบโดยตรงอาจคงเดิม
 
-ตัวอย่างต่อไปนี้ตรวจสอบว่ามีรายการสไตล์ที่ต้องการหรือไม่, เปลี่ยนสไตล์เส้นแรก, เปลี่ยนสไตล์การเติมที่สาม, เปิดใช้งานเงานอกในสไตล์เอฟเฟกต์ที่สาม, และบันทึกผลลัพธ์:
+ตัวอย่างต่อไปนี้ตรวจสอบว่ามีรายการสไตล์ที่ต้องการหรือไม่, เปลี่ยนสไตล์เส้นแรก, เปลี่ยนสไตล์เติมที่สาม, เปิดใช้งานเงานอกในสไตล์เอฟเฟกต์ที่สาม, แล้วบันทึกผลลัพธ์:
 
 ```php
 use aspose\slides\FillType;
@@ -521,15 +593,15 @@ try {
 }
 ```
 
-สำหรับรูปที่อ้างอิงช่องเหล่านี้ สไตล์เส้นธีมแรกจะกลายเป็นสีแดง, สไตล์การเติมธีมที่สามจะเป็นสีเขียวป่าแบบทึบ, และสไตล์เอฟเฟกต์ที่สามจะเพิ่มเงานอกระยะ 10 pt ผลลัพธ์ภาพที่แน่นอนยังคงขึ้นกับว่ารูปใดอ้างอิงช่องสไตล์ใดและการจัดรูปแบบโดยตรงอาจเขียนทับธีมหรือไม่
+สำหรับรูปร่างที่อ้างอิงช่องเหล่านี้ สไตล์เส้นธีมแรกจะเป็นสีแดง, สไตล์เติมธีมที่สามจะเป็นสีเขียวฝิ่นทึบ, และสไตล์เอฟเฟกต์ที่สามจะได้รับเงานอกระยะ 10 จุด ผลลัพธ์ภาพจริงยังคงขึ้นอยู่กับว่ารูปร่างอ้างอิงช่องสไตล์ใดและการจัดรูปแบบโดยตรงอาจแทนที่ธีมหรือไม่
 
-![สไตล์เอฟเฟกต์ธีมหลังจากเปลี่ยนการตั้งค่าเส้น, การเติม, และเงา](presentation-design_11.png)
+![Theme effect styles after changing line, fill, and shadow settings](presentation-design_11.png)
 
-## **เลือกสไตล์เติมและเส้นของธีมสำหรับรูปร่าง**
+## **เลือกสไตล์การเติมและเส้นของธีมสำหรับรูปร่าง**
 
-รูปร่างสามารถเลือกการเติมและขอบโดยอิสระผ่าน [ShapeStyle::setFillStyleIndex](https://reference.aspose.com/slides/php-java/aspose.slides/shapestyle/#setFillStyleIndex) และ [ShapeStyle::setLineStyleIndex](https://reference.aspose.com/slides/php-java/aspose.slides/shapestyle/#setLineStyleIndex) สำหรับเมธอดใด ๆ ดัชนี `1` เลือกรายการแรกในคอลเล็กชันธีมที่สอดคล้อง (`get_Item(0)`), และดัชนี `2` เลือกรายการที่สอง (`get_Item(1)`)
+รูปร่างสามารถเลือกการเติมและเส้นขอบแยกกันผ่าน [ShapeStyle::setFillStyleIndex](https://reference.aspose.com/slides/php-java/aspose.slides/shapestyle/#setFillStyleIndex) และ [ShapeStyle::setLineStyleIndex](https://reference.aspose.com/slides/php-java/aspose.slides/shapestyle/#setLineStyleIndex)。สำหรับเมธอดใดเมธอดหนึ่ง ดัชนี `1` เลือกรายการแรกในคอลเลกชันธีมที่สอดคล้อง (`get_Item(0)`), ดัชนี `2` เลือกรายการที่สอง (`get_Item(1)`)
 
-ตัวอย่างต่อไปนี้ตั้งค่าสไตล์เติมสองแบบ (สีทองและสีฟ้าอ่อน) และสไตล์เส้นสองแบบ (สีน้ำเงินเข้ม 6 pt และสีแดงเข้ม 12 pt) ในธีมเริ่มต้นของงานนำเสนอใหม่ จากนั้นบันทึกสไลด์ในสามขั้นตอนเพื่อให้คุณเปรียบเทียบผลใน PowerPoint
+ตัวอย่างต่อไปนี้ตั้งค่าสองสไตล์เติม (ทองและฟ้าอากาศ) และสองสไตล์เส้น (สีน้ำเงินเข้ม 6 pt และสีแดงเข้ม 12 pt) ในธีมเริ่มต้นของการนำเสนอใหม่ แล้วบันทึกสไลด์ในสามขั้นตอนเพื่อให้คุณเปรียบเทียบผลลัพธ์ใน PowerPoint
 
 ```php
 use aspose\slides\FillType;
@@ -576,23 +648,23 @@ try {
 }
 ```
 
-| สไตล์เริ่มต้น | เปลี่ยนขอบด้านขวา | แก้ไขการเติมธีมแรก |
+| สไตล์เริ่มต้น | เปลี่ยนเส้นขอบขวา | แก้ไขสไตล์เติมธีมแรก |
 |:---:|:---:|:---:|
-| ![สี่เหลี่ยมสีทองและสีฟ้าอ่อนกับขอบสีน้ำเงินเข้มเรียบบางที่ตรงกัน](theme-style-initial.png) | ![สี่เหลี่ยมสีฟ้าอ่อนตอนนี้มีขอบสีแดงเข้มหนา](theme-style-line-changed.png) | ![สี่เหลี่ยมทางซ้ายตอนนี้เป็นสีเขียวและขอบทั้งสองคงเดิม](theme-style-fill-changed.png) |
+| ![Gold and sky-blue rectangles with matching thin dark blue outlines](theme-style-initial.png) | ![The sky-blue rectangle now has a thick dark red outline](theme-style-line-changed.png) | ![The left rectangle is now green and both outlines are unchanged](theme-style-fill-changed.png) |
 
-การเลือกสไตล์เส้นที่ต่างกันจะเปลี่ยนเฉพาะขอบของสี่เหลี่ยมขวา การแก้ไขการเติมธีมแรกจะอัพเดตทุกรูปที่ใช้มัน ที่นี่เพียงสี่เหลี่ยมซ้ายเท่านั้นที่เปลี่ยนเป็นสีเขียว
+การเลือกสไตล์เส้นที่ต่างกันจะเปลี่ยนเฉพาะเส้นขอบของสี่เหลี่ยมขวา การแก้ไขสไตล์เติมแรกจะอัปเดตทุกรูปร่างที่ใช้สไตล์นั้น ที่นี่สี่เหลี่ยมซ้ายจะเปลี่ยนเป็นสีเขียว
 
-บนรูปที่มีอยู่แล้ว สีเติมท้องถิ่น, สีเส้น, หรือความกว้างเส้นสามารถเขียนทับส่วนของสไตล์ธีมนั้นได้ หากการเปลี่ยนดัชนีสไตล์ไม่มีผลปรากฏ ตรวจสอบ [direct formatting](/slides/th/php-java/shape-formatting/) ของรูป
+บนรูปร่างที่มีอยู่แล้ว สีเติมโลคัล, สีเส้น, หรือความหนาของเส้นอาจแทนที่ส่วนของสไตล์ธีม หากการเปลี่ยนดัชนีสไตล์ไม่มีผลให้มองเห็น ให้ตรวจสอบ [การจัดรูปแบบโดยตรง](/slides/th/php-java/shape-formatting/) ของรูปร่าง
 
-## **ตรวจสอบว่าการเติมสีทึบที่ได้ผลใช้สีธีมหรือไม่**
+## **ตรวจสอบว่าการเติมแบบทึบที่มีผลใช้สีธีมหรือไม่**
 
-การเติมอาจถูกจัดเก็บโดยตรงบนวัตถุหรือสืบทอดจากย่อหน้า, เลเอาต์, มาสเตอร์, สไตล์ธีม, หรือระดับการจัดรูปแบบอื่น เรียก [FillFormat::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/fillformat/) เพื่อแก้ไขลำดับชั้นนั้นเป็นข้อมูลการเติมที่คงที่ หลังจากนั้นตรวจสอบผลลัพธ์ `getFillType` เพียงเมื่อเป็น `FillType::Solid` จึงอ่านคุณสมบัติการเติมสีทึบ
+การเติมอาจถูกจัดเก็บโดยตรงบนวัตถุหรือสืบทอดจากย่อหน้า, เลเอาต์, มาสเตอร์, สไตล์ธีม, หรือระดับการจัดรูปแบบอื่น ๆ ให้เรียก [FillFormat::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/fillformat/) เพื่อแกะรอยลำดับนั้นเป็นข้อมูลการเติมที่ไม่เปลี่ยนแปลงได้แรก ตรวจสอบผลลัพธ์ของ `getFillType` ก่อน หากผลลัพธ์คือ `FillType::Solid` ให้อ่านคุณสมบัติการเติมแบบทึบ
 
-สำหรับการเติมสีทึบ `getSolidFillColor` คืนค่ารหัส RGB สุดท้ายหลังจากสืบทอด, การค้นหาธีม, และการแปลงสี `getSolidFillSchemeColor` คืนค่าช่อง [SchemeColor](https://reference.aspose.com/slides/php-java/aspose.slides/schemecolor/) ตรงกัน เช่น `Text1` หรือ `Accent6` ค่า `SchemeColor::NotDefined` หมายความว่าการเติมสีทึบที่ได้ผลไม่ได้อิงจากสีสคีม ในเวิร์กฟลว์ที่เติมเป็นสีธีมหรือสี RGB โดยตรง ค่านี้จะแยกเป็นการเติมสี RGB โดยตรง
+สำหรับการเติมแบบทึบ, `getSolidFillColor` คืนค่า RGB ที่เรนเดอร์สุดท้ายหลังจากสืบทอด, การค้นหาธีม, และการแปลงสี `getSolidFillSchemeColor` คืนค่าช่อง [SchemeColor](https://reference.aspose.com/slides/php-java/aspose.slides/schemecolor/) เช่น `Text1` หรือ `Accent6` ค่า `SchemeColor::NotDefined` หมายความว่าการเติมแบบทึบที่มีผลไม่ได้อิงจากสีสคีม ในเวิร์กโฟลว์ที่การเติมเป็นสีธีมหรือสี RGB โดยตรง ค่าดังกล่าวบ่งบอกการเติมแบบ RGB โดยตรง
 
-อย่าใช้ค่า [ColorFormat::getSchemeColor](https://reference.aspose.com/slides/php-java/aspose.slides/colorformat/) ของระดับท้องถิ่นเพียงอย่างเดียวเพื่อจำแนกการเติม ตัวอย่างเช่น ส่วนข้อความอาจไม่มีสีสคีมที่กำหนดในระดับท้องถิ่น ดังนั้นค่าท้องถิ่นจะเป็น `NotDefined` ในขณะที่การเติมที่ได้ผลสืบทอดสีธีมและแก้เป็น `Text1` หรือ `Accent6` ตรงกันข้าม `getSolidFillSchemeColor` บอกว่าช่องธีมเชิงตรรกะใดสร้างสีที่ได้ผล แต่ไม่บอกว่าช่องนั้นมาจากวัตถุ, ย่อหน้า, เลเอาต์, มาสเตอร์ หรือระดับอื่นของลำดับชั้นการจัดรูปแบบ
+อย่าใช้ค่า [ColorFormat::getSchemeColor](https://reference.aspose.com/slides/php-java/aspose.slides/colorformat/) ในระดับโลคัลเพียงอย่างเดียวเพื่อจำแนกการเติม ตัวอย่างเช่น ส่วนข้อความอาจไม่มีการกำหนดสคีมสีในระดับโลคัล จึงค่า `NotDefined` แต่การเติมที่มีผลสืบทอดอาจอิงสีธีมและแก้เป็น `Text1` หรือ `Accent6` ในทางกลับกัน `getSolidFillSchemeColor` บอกว่าช่องสคีมใดสร้างสีที่มีผล แต่ไม่ได้บอกว่าช่องนั้นมาจากวัตถุ, ย่อหน้า, เลเอาต์, มาสเตอร์ หรือระดับอื่น
 
-ตัวอย่างต่อไปนี้โหลดงานนำเสนอ, ตรวจสอบการเติมของรูปและการเติมของส่วนข้อความ, พิมพ์ค่า RGB สุดท้ายและสคีมที่เกี่ยวข้อง, และทำเครื่องหมายการเติมสีทึบที่ไม่ติดตามการเปลี่ยนแปลงสีธีม:
+ตัวอย่างต่อไปนี้โหลดการนำเสนอ, ตรวจสอบการเติมของรูปร่างและส่วนข้อความ, พิมพ์ค่า RGB สุดท้ายและสคีมสีที่สัมพันธ์, แล้วระบุการเติมแบบทึบที่ไม่ติดตามการเปลี่ยนสีธีม:
 
 ```php
 use aspose\slides\FillType;
@@ -654,15 +726,15 @@ try {
 }
 ```
 
-สาขา `NotDefined` ให้รายการตรวจสอบของการเติมสีทึบที่ไม่ตอบสนองต่อการเปลี่ยนแปลงช่องสีธีม ตรวจสอบวัตถุเหล่านั้นเมื่องานนำเสนอจำเป็นต้องสอดคล้องกับพาเล็ตแบรนด์ใหม่ ค่า RGB ที่รายงานยังแสดงลักษณะปัจจุบัน ส่วนค่าสคีมอธิบายว่าลักษณะนั้นเชื่อมต่อกับธีมหรือไม่
+สาขา `NotDefined` ให้รายการตรวจสอบการเติมแบบทึบที่ไม่ตอบสนองต่อการเปลี่ยนสคีมสีของธีม ตรวจสอบวัตถุเหล่านั้นเมื่อการนำเสนอจำเป็นต้องสอดคล้องกับพาเลตแบรนด์ใหม่ ค่า RGB ที่รายงานยังคงแสดงลักษณะปัจจุบัน ในขณะที่ค่าสคีมอธิบายว่าการแสดงผลนั้นเชื่อมต่อกับธีมหรือไม่
 
-วัตถุที่ได้ผลเป็นสแนปชอต หลังจากเปลี่ยนธีมงานนำเสนอ, การเขียนทับธีมหรือการจัดรูปแบบที่สืบทอดใด ๆ ให้เรียก `getEffective` อีกครั้งและอ่านข้อมูลการเติมที่ได้ผลใหม่ก่อนทำการเปรียบเทียบหรือรายงานสี
+อ็อบเจกต์ที่มีค่าแบบมีผลเป็นสแนปช็อต หลังจากเปลี่ยนธีมการนำเสนอ, การแทนที่ธีม, หรือการจัดรูปแบบที่สืบทอดใด ๆ ให้เรียก `getEffective` อีกครั้งและอ่านข้อมูลการเติมที่มีผลใหม่ก่อนทำการเปรียบเทียบหรือรายงานสี
 
-## **อ่านค่าธีมที่ได้ผล**
+## **อ่านค่าธีมที่มีผล**
 
-วัตถุธีมดิบบอกสิ่งที่กำหนดที่ระดับใดระดับหนึ่ง ค่าที่ได้ผลบอกสิ่งที่สไลด์หรือรูปใช้จริงหลังจากสืบทอดและการเขียนทับท้องถิ่นได้รับการแก้ไข สำหรับสไลด์ ให้เรียก [BaseOverrideThemeManager::createThemeEffective](https://reference.aspose.com/slides/php-java/aspose.slides/baseoverridethememanager/) สำหรับพื้นหลัง ใช้ [Background::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/background/) และสำหรับการเติม ใช้ [FillFormat::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/fillformat/)
+อ็อบเจกต์ธีมดิบบอกว่ามีการกำหนดอะไรที่ระดับนั้น ค่าที่มีผลบอกว่าหน่วยสไลด์หรือรูปร่างใช้อะไรจริงหลังจากสืบทอดและการแทนที่แบบโลคัล สำหรับสไลด์ ให้เรียก [BaseOverrideThemeManager::createThemeEffective](https://reference.aspose.com/slides/php-java/aspose.slides/baseoverridethememanager/) สำหรับพื้นหลัง ใช้ [Background::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/background/), และสำหรับการเติมใช้ [FillFormat::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/fillformat/)
 
-ตัวอย่างต่อไปนี้อ่านธีมที่ได้ผล, พื้นหลัง, และการเติมรูปแรกจากสไลด์:
+ตัวอย่างต่อไปนี้อ่านธีมที่มีผล, พื้นหลัง, และการเติมของรูปร่างแรกจากสไลด์:
 
 ```php
 use aspose\slides\FillType;
@@ -692,22 +764,22 @@ try {
 }
 ```
 
-ใช้ข้อมูลที่ได้ผลสำหรับการวินิจฉัยการเรนเดอร์, การตรวจสอบคุณภาพ, และการเปรียบเทียบ หากคุณตรวจสอบเฉพาะ [Presentation::getMasterTheme](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/) อาจพลาดการเขียนทับที่มาจากมาสเตอร์, เลเอาต์, สไลด์, หรือรูปที่เปลี่ยนลักษณะสุดท้าย
+ใช้ข้อมูลที่มีผลสำหรับการวินิจฉัยการเรนเดอร์, การตรวจสอบความถูกต้อง, และการเปรียบเทียบ หากคุณตรวจสอบเฉพาะ [Presentation::getMasterTheme](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/) อาจพลาดการแทนที่ของมาสเตอร์, เลเอาต์, สไลด์, หรือรูปร่างที่เปลี่ยนลักษณะสุดท้าย
 
-## **คำถามที่พบบ่อย**
+## **FAQ**
 
-**การใช้ธีมภายนอกมีผลต่อทุกสไลด์ในงานนำเสนอหรือไม่?**
+**การใช้ธีมภายนอกจะส่งผลต่อสไลด์ทุกสไลด์ในการนำเสนอหรือไม่?**
 
 ไม่. [MasterSlide::applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/php-java/aspose.slides/masterslide/) จะกำหนดใหม่เฉพาะสไลด์ที่ขึ้นกับมาสเตอร์ที่เลือก สไลด์ที่ใช้มาสเตอร์อื่นจะคงธีมเดิม
 
 **ฉันสามารถใช้ธีมกับสไลด์เดียวโดยไม่เปลี่ยนมาสเตอร์ได้หรือไม่?**
 
-ได้. ใช้ [SlideThemeManager](https://reference.aspose.com/slides/php-java/aspose.slides/slidethememanager/) ของสไลด์และเริ่มต้นการเขียนทับธีม การเปลี่ยนแปลงจะอยู่เฉพาะสไลด์นั้น; สไลด์อื่น ๆ ยังคงสืบทอดธีมเดิม
+ได้. ใช้ [SlideThemeManager](https://reference.aspose.com/slides/php-java/aspose.slides/slidethememanager/) ของสไลด์และเริ่มต้นการแทนที่ธีมของมัน การเปลี่ยนแปลงจะอยู่เฉพาะสไลด์นั้น; สไลด์อื่นจะยังคงสืบทอดธีมเดิม
 
-**วิธีที่ปลอดภัยที่สุดในการพาธีมจากงานนำเสนอหนึ่งไปยังงานนำเสนออื่นคืออะไร?**
+**วิธีที่ปลอดภัยที่สุดในการนำธีมจากการนำเสนอหนึ่งไปยังอีกการนำเสนอคืออะไร?**
 
-เมื่อย้ายสไลด์และคงลักษณะต้นฉบับ, ให้คัดลอกมาสเตอร์ต้นฉบับไปยังปลายทางและคัดลอกสไลด์ด้วยมาสเตอร์นั้นโดยใช้ [MasterSlideCollection::addClone](https://reference.aspose.com/slides/php-java/aspose.slides/masterslidecollection/) และ [SlideCollection::addClone](https://reference.aspose.com/slides/php-java/aspose.slides/slidecollection/) วิธีนี้ทำให้มาสเตอร์, เลเอาต์, และธีมอยู่ด้วยกัน
+เมื่อนำสไลด์และรักษาการออกแบบต้นทาง ให้คัดลอกมาสเตอร์ต้นทางไปยังปลายทางและคัดลอกสไลด์พร้อมมาสเตอร์นั้นโดยใช้ [MasterSlideCollection::addClone](https://reference.aspose.com/slides/php-java/aspose.slides/masterslidecollection/) และ [SlideCollection::addClone](https://reference.aspose.com/slides/php-java/aspose.slides/slidecollection/) วิธีนี้จะเก็บมาสเตอร์, เลเอาต์, และธีมไว้ด้วยกัน
 
-**ฉันจะดูค่าที่ได้ผลหลังจากสืบทอดและการเขียนทับได้อย่างไร?**
+**ฉันจะดูค่าสำเร็จหลังการสืบทอดและการแทนที่ได้อย่างไร?**
 
-ใช้ [BaseOverrideThemeManager::createThemeEffective](https://reference.aspose.com/slides/php-java/aspose.slides/baseoverridethememanager/) สำหรับสไลด์หรือธีมเลเอาต์ และเมธอดข้อมูลที่ได้ผลที่สอดคล้องสำหรับวัตถุรูปแบบเช่น [Background::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/background/) และ [FillFormat::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/fillformat/) API เหล่านี้จะคืนค่าที่แก้ไขแล้วหลังจากสืบทอดและการเขียนทับถูกนำไปใช้
+ใช้ [BaseOverrideThemeManager::createThemeEffective](https://reference.aspose.com/slides/php-java/aspose.slides/baseoverridethememanager/) สำหรับสไลด์หรือธีมเลเอาต์และเมธอดข้อมูลที่มีผลที่สอดคล้องสำหรับอ็อบเจกต์ฟอร์แมตเช่น [Background::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/background/) และ [FillFormat::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/fillformat/) API เหล่านี้คืนค่าที่แก้ไขแล้วหลังจากการสืบทอดและการแทนที่ถูกนำไปใช้  

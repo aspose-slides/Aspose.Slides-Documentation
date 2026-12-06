@@ -18,11 +18,11 @@ keywords:
 - Python
 - Java
 - Aspose.Slides
-description: "Insertar y editar ecuaciones matemáticas en archivos PPT y PPTX de PowerPoint con Aspose.Slides para Python a través de Java, compatible con OMML, controles de formato y ejemplos de código Python claros."
+description: "Insertar y editar ecuaciones matemáticas en PowerPoint PPT y PPTX con Aspose.Slides para Python mediante Java, compatible con OMML, controles de formato y ejemplos de código Python claros."
 ---
 ## **Visión general**
 
-PowerPoint almacena las ecuaciones como Office Math Markup Language (OMML). Con Aspose.Slides para Python a través de Java, puedes crear el mismo tipo de contenido matemático de forma programática: fracciones, radicales, funciones, límites, operadores N‑ario, matrices, arreglos y bloques matemáticos con formato.
+PowerPoint almacena ecuaciones como Office Math Markup Language (OMML). Con Aspose.Slides para Python mediante Java, puedes crear el mismo tipo de contenido matemático de forma programática: fracciones, radicales, funciones, límites, operadores N-arios, matrices, arreglos y bloques matemáticos con formato.
 
 En PowerPoint, los usuarios normalmente añaden ecuaciones desde **Insert > Equation**:
 
@@ -32,19 +32,19 @@ El resultado es texto matemático editable en la diapositiva:
 
 ![A PowerPoint slide containing an editable math equation](powerpoint-math-equations_2.png)
 
-Aspose.Slides construye ese texto matemático mediante tres objetos principales:
+Aspose.Slides genera ese texto matemático a través de tres objetos principales:
 
 - Una forma matemática, creada con [addMathShape](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addMathShape), es la forma que contiene la ecuación.
 - [MathPortion](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/) almacena el contenido matemático dentro del marco de texto de la forma.
 - [MathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/) contiene uno o más objetos [MathBlock](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/).
 
-La mayoría de los ejemplos a continuación usan [MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/) y los métodos fluidos de [MathElementBase](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/) para mantener el código corto y legible.
+La mayoría de los ejemplos a continuación utilizan [MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/) y los métodos fluidos de [MathElementBase](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/) para mantener el código corto y legible.
 
-Para escenarios de exportación a MathML, consulte [Exportar ecuaciones matemáticas de presentaciones en Python](/slides/es/python-java/exporting-math-equations/).
+Para escenarios de exportación a MathML, consulta [Export Math Equations from Presentations in Python](/slides/es/python-java/exporting-math-equations/).
 
 ## **Crear una ecuación**
 
-Este ejemplo usa [addMathShape](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addMathShape) para crear una forma matemática y añade el teorema de Pitágoras:
+Este ejemplo utiliza [addMathShape](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addMathShape) para crear una forma matemática y añade el teorema de Pitágoras:
 
 ![The equation c squared equals a squared plus b squared](powerpoint-math-equations_3.png)
 
@@ -75,13 +75,15 @@ finally:
     presentation.dispose()
 ```
 
-{{% alert color="info" title="Note" %}}
-[addMathShape](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addMathShape) crea una forma que ya contiene un párrafo matemático. Accede al primer [MathPortion](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/), llama a [getMathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/#getMathParagraph) y añade bloques matemáticos o elementos matemáticos a él.
+{{% alert color="info" title="Nota" %}}
+
+[addMathShape](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addMathShape) crea una forma que ya contiene un párrafo matemático. Accede a la primera [MathPortion](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/), llama a [getMathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/#getMathParagraph) y añade bloques o elementos matemáticos a él.
+
 {{% /alert %}}
 
 ### **Combinar bloques matemáticos**
 
-Cuando las partes de una ecuación se crean de forma independiente como objetos [MathBlock](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/), usa [joinBlock](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/#joinBlock) para combinarlas. El ejemplo crea `c² =` en el bloque izquierdo y `a² + b²` en el bloque derecho. [setSuperscript](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setSuperscript) crea superíndices matemáticos editables para los tres exponentes.
+Cuando partes de una ecuación se construyen independientemente como objetos [MathBlock](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/), usa [joinBlock](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/#joinBlock) para combinarlos. El ejemplo construye `c² =` en el bloque izquierdo y `a² + b²` en el bloque derecho. [setSuperscript](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setSuperscript) crea superíndices matemáticos editables para los tres exponentes.
 
 ```python
 import jpype
@@ -117,13 +119,13 @@ finally:
     presentation.dispose()
 ```
 
-[joinBlock](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/#joinBlock) devuelve el propio `left_block`, ahora con ambas partes en orden, y deja `right_block` vacío. Añade el bloque combinado al [MathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/) solo una vez. Después de volver a abrir `equation.pptx`, el párrafo contiene un bloque que representa `c² = a² + b²`, con los tres exponentes conservados como superíndices matemáticos.
+[joinBlock](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/#joinBlock) devuelve el propio `left_block`, que ahora contiene ambas partes en orden, y deja `right_block` vacío. Añade el bloque combinado al [MathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/) solo una vez. Después de volver a abrir `equation.pptx`, el párrafo contiene un bloque que representa `c² = a² + b²`, con los tres exponentes conservados como superíndices matemáticos.
 
 Llamar a [add](https://reference.aspose.com/slides/python-java/aspose.slides/mathblock/#add) como `left_block.add(right_block)` intenta anidar un bloque dentro de otro y genera `InvalidOperationException`.
 
 ## **Añadir fracciones**
 
-Usa [divide](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#divide) para crear una fracción. Puedes elegir un estilo de fracción con [MathFractionTypes](https://reference.aspose.com/slides/python-java/aspose.slides/mathfractiontypes/).
+Utiliza [divide](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#divide) para crear una fracción. Puedes elegir un estilo de fracción con [MathFractionTypes](https://reference.aspose.com/slides/python-java/aspose.slides/mathfractiontypes/).
 
 ![A skewed math fraction showing one divided by x](powerpoint-math-equations_4.png)
 
@@ -169,7 +171,7 @@ stacked_fraction = MathematicalText("x + 1").divide("y - 1", MathFractionTypes.B
 
 ## **Añadir radicales**
 
-Usa [radical](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#radical) para crear una raíz cuadrada, cúbica u otra raíz. El elemento actual se convierte en la base y el argumento en el grado.
+Utiliza [radical](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#radical) para crear una raíz cuadrada, cúbica u otra raíz. El elemento actual se convierte en la base, y el argumento en el grado.
 
 ![An n-th root radical expression with x under the radical sign](powerpoint-math-equations_5.png)
 
@@ -205,7 +207,7 @@ Una raíz cuadrada puede mostrar explícitamente el 2 o usar la notación conven
 
 ![The same square root with the degree visible on the left and hidden on the right](square-root-degree.png)
 
-El ejemplo guarda la misma raíz cuadrada dos veces. En `visible-degree.pptx` el 2 es visible. En `hidden-degree.pptx` está oculto.
+El ejemplo guarda la misma raíz cuadrada dos veces. En `visible-degree.pptx`, el 2 es visible. En `hidden-degree.pptx`, está oculto.
 
 ```python
 import jpype
@@ -238,16 +240,16 @@ finally:
 
 ## **Añadir funciones y límites**
 
-Usa [asArgumentOfFunction](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#asArgumentOfFunction) o [function](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#function) para funciones como `sin(x)`, `log(x)` o nombres de funciones personalizados. Para límites, coloca `lim` en un [MathLimit](https://reference.aspose.com/slides/python-java/aspose.slides/mathlimit/) o usa [setLowerLimit](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setLowerLimit).
+Utiliza [asArgumentOfFunction](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#asArgumentOfFunction) o [function](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#function) para funciones como `sin(x)`, `log(x)` o nombres de funciones personalizados. Para límites, coloca `lim` en un [MathLimit](https://reference.aspose.com/slides/python-java/aspose.slides/mathlimit/) o usa [setLowerLimit](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setLowerLimit).
 
 ![The limit of x as x approaches infinity](powerpoint-math-equations_8.png)
 
 ```python
-import jpype
+import jpile
 import asposeslides
 
-if not jpype.isJVMStarted():
-    jpype.startJVM()
+if not jpile.isJVMStarted():
+    jpile.startJVM()
 
 from asposeslides.api import MathBlock, MathematicalText, Presentation, SaveFormat
 
@@ -268,7 +270,7 @@ finally:
     presentation.dispose()
 ```
 
-Para un nombre de función personalizado, convierte el nombre de la función en el elemento actual y llama a [function](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#function) con su argumento:
+Para un nombre de función personalizado, haz que el nombre de la función sea el elemento actual y llama a [function](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#function) con su argumento:
 
 ```python
 import jpype
@@ -282,9 +284,9 @@ from asposeslides.api import MathematicalText
 custom_function = MathematicalText("f").function("x + 1")
 ```
 
-## **Añadir operadores N‑ario e integrales**
+## **Añadir operadores N-arios e integrales**
 
-Usa [nary](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#nary) para sumas, uniones, intersecciones y otros operadores grandes. Usa [integral](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#integral) para integrales. Ambos métodos permiten establecer límites inferior y superior.
+Utiliza [nary](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#nary) para sumas, uniones, intersecciones y otros operadores grandes. Utiliza [integral](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#integral) para integrales. Ambos métodos permiten establecer límites inferior y superior.
 
 ![A summation with lower and upper limits](powerpoint-math-equations_7.png)
 
@@ -317,7 +319,7 @@ finally:
     presentation.dispose()
 ```
 
-Los operadores N‑ario son para operadores grandes con límites opcionales. Los operadores simples como `+`, `-` y `=` se añaden normalmente como [MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/) y se unen a la expresión.
+Los operadores N-arios son para operadores grandes con límites opcionales. Operadores simples como `+`, `-` y `=` se añaden normalmente como [MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/) y se unen a la expresión.
 
 Para una integral, usa [integral](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#integral):
 
@@ -337,9 +339,9 @@ integral = integral_base.integral(MathIntegralTypes.Simple, "0", "1")
 
 ## **Crear un operador compuesto**
 
-Para usar `==` como un solo operador entre dos operandos, llama a [toBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#toBox) sobre el [MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/) que contiene ambos signos de igualdad. Sobre el [MathBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathbox/) resultante, llama a [setOperatorEmulator](https://reference.aspose.com/slides/python-java/aspose.slides/mathbox/#setOperatorEmulator) con `True` para que el grupo actúe como operador matemático. Por defecto es `False`.
+Para usar `==` como un solo operador entre dos operandos, llama a [toBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#toBox) sobre el [MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/) que contiene ambos signos de igualdad. En el [MathBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathbox/) resultante, llama a [setOperatorEmulator](https://reference.aspose.com/slides/python-java/aspose.slides/mathbox/#setOperatorEmulator) con `True` para que el grupo actúe como un operador matemático. El valor predeterminado es `False`.
 
-[setNoBreak](https://reference.aspose.com/slides/python-java/aspose.slides/mathbox/#setNoBreak) controla los saltos de línea dentro de la caja. El ejemplo establece explícitamente esta opción a su valor predeterminado `True` para mantener los dos signos de igualdad juntos. El resto de la ecuación puede seguir ajustándose.
+[setNoBreak](https://reference.aspose.com/slides/python-java/aspose.slides/mathbox/#setNoBreak) controla los saltos de línea dentro del cuadro. El ejemplo establece explícitamente esta opción a su valor predeterminado `True` para mantener juntos los dos signos de igualdad. El resto de la ecuación aún puede ajustarse.
 
 ```python
 import jpype
@@ -371,7 +373,7 @@ finally:
 
 ## **Añadir matrices**
 
-Usa [MathMatrix](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/) para filas y columnas. Las matrices no incluyen corchetes por defecto, por lo que debes envolver la matriz cuando necesites paréntesis, corchetes o llaves.
+Utiliza [MathMatrix](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/) para filas y columnas. Las matrices no incluyen corchetes por defecto, por lo que debes rodearlas con paréntesis, corchetes o llaves cuando necesites dichos delimitadores.
 
 ![A two-row math matrix with one empty cell](powerpoint-math-equations_10.png)
 
@@ -411,7 +413,7 @@ finally:
     presentation.dispose()
 ```
 
-### **Mostrar u ocultar marcadores de posición en celdas vacías**
+### **Mostrar u ocultar marcadores de posición en celdas vacías de la matriz**
 
 Por defecto, [MathMatrix.getHidePlaceholders](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#getHidePlaceholders) devuelve `False`. PowerPoint muestra un cuadro punteado en cada celda vacía mientras editas la diapositiva. Llama a [setHidePlaceholders](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setHidePlaceholders) con `True` para ocultar esos cuadros.
 
@@ -445,21 +447,21 @@ finally:
     presentation.dispose()
 ```
 
-Abre `matrix-placeholders.pptx` en la vista Normal de PowerPoint. Haz clic dentro de cualquiera de las ecuaciones para editarlas, luego haz clic en un área en blanco de la diapositiva para comparar ambas matrices.
+Abre `matrix-placeholders.pptx` en la vista Normal de PowerPoint. Haz clic dentro de cualquiera de las ecuaciones para editarla, luego haz clic en un área vacía de la diapositiva para comparar ambas matrices.
 
 | `setHidePlaceholders(False)` | `setHidePlaceholders(True)` |
 |:---:|:---:|
 | ![PowerPoint shows dotted boxes in the two empty cells.](matrix-placeholders-visible.png) | ![PowerPoint shows only the diagonal entries, a and b.](matrix-placeholders-hidden.png) |
 
-Ocultar los marcadores mantiene intactas todas las filas y columnas. Ambas matrices siguen siendo 2×2, y las celdas vacías siguen siendo `None` sin adquirir un valor cero. Los cuadros punteados son guías de edición en PowerPoint.
+Ocultar los marcadores mantiene intactas todas las filas y columnas. Ambas matrices siguen siendo 2×2, y las celdas vacías permanecen `None` sin adquirir un valor cero. Los cuadros punteados son guías de edición en PowerPoint.
 
 ### **Editar una matriz existente**
 
-Supongamos que una lección de álgebra lineal comienza con la matriz de coeficientes en `matrix.pptx`, guardada por el ejemplo anterior. Para el siguiente ejercicio, conserva la primera ecuación, reemplaza la segunda por dos ecuaciones nuevas y revisa el conjunto de variables. Abre la matriz existente mediante [MathMatrix](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/) para conservar los coeficientes que aún son válidos.
+Supongamos que una lección de álgebra lineal comienza con la matriz de coeficientes en `matrix.pptx`, guardada por el ejemplo anterior. Para el siguiente ejercicio, mantiene la primera ecuación, reemplaza la segunda con dos nuevas ecuaciones y revisa el conjunto de variables. Abre la matriz existente mediante [MathMatrix](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/) para conservar los coeficientes que aún son válidos.
 
 ![Original two-row coefficient matrix with entries 1, x, and an empty cell in the first row and x, 2, and y in the second](matrix-before-edit.png)
 
-Los índices de fila y columna comienzan en cero y se refieren a la matriz tal como está en cada llamada. Insertar una fila antes del índice 1 desplaza la segunda fila original al índice 2. Insertar después del índice 2 añade una fila al final. Eliminar la fila 2 quita la segunda ecuación original y mueve la fila añadida una posición arriba. Las columnas se desplazan de la misma forma.
+Los índices de fila y columna comienzan en cero y se refieren a la matriz tal como está en cada llamada. Insertar una fila antes del índice 1 desplaza la fila original segunda a la posición 2. Insertar después del índice 2 añade una fila. Eliminar la fila 2 quita la ecuación original segunda y mueve la fila añadida una posición hacia arriba. Las columnas se desplazan de la misma forma.
 
 ```python
 import jpype
@@ -502,13 +504,13 @@ finally:
     presentation.dispose()
 ```
 
-[setColumnAlignment](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setColumnAlignment) alinea la primera columna a la izquierda. [setColumnsAlignment](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setColumnsAlignment) alinea las tres columnas restantes a la derecha, comenzando en el índice 1. En `updated-matrix.pptx`, la matriz tiene tres ecuaciones y cuatro variables. Los coeficientes originales de la primera fila `1` y `x` aparecen ahora en la primera y tercera columnas.
+[setColumnAlignment](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setColumnAlignment) alinea la primera columna a la izquierda. [setColumnsAlignment](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setColumnsAlignment) alinea las tres columnas restantes a la derecha, a partir del índice 1. En `updated-matrix.pptx`, la matriz tiene tres ecuaciones y cuatro variables. Los coeficientes originales de la primera fila `1` y `x` aparecen ahora en la primera y tercera columna.
 
 ![Updated three-row matrix showing the rows 1, 0, x, 0; 12, 1, 0, 0; and 0, 0, 10, 1](matrix-after-edit.png)
 
-### **Establecer el espaciado de filas y columnas de la matriz**
+### **Establecer espaciado de filas y columnas de la matriz**
 
-El ejemplo crea una matriz 2 × 2 de fracciones con un ancho mínimo de columna de 48 puntos, un espacio entre columnas de 12 puntos y un espacio entre filas de 1,5 líneas.
+El ejemplo crea una matriz 2 × 2 de fracciones con un ancho mínimo de columna de 48 puntos, una separación de columnas de 12 puntos y una separación de filas de 1,5 líneas.
 
 ```python
 import jpype
@@ -545,11 +547,11 @@ finally:
     presentation.dispose()
 ```
 
-[setMinColumnWidth](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setMinColumnWidth) define el ancho mínimo de cada columna en twips (20 twips = 1 punto). [setColumnGap](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setColumnGap) añade espacio entre columnas adyacentes. Ambos contribuyen a la distancia desde el inicio de una columna hasta el inicio de la siguiente.
+[setMinColumnWidth](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setMinColumnWidth) define el ancho mínimo de cada columna en twips (20 twips = 1 punto). [setColumnGap](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setColumnGap) añade espacio entre columnas adyacentes. Ambos contribuyen a la distancia entre el inicio de una columna y el inicio de la siguiente.
 
-[setColumnGapRule](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setColumnGapRule) y [setRowGapRule](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setRowGapRule) seleccionan el valor de [MathSpacingRules](https://reference.aspose.com/slides/python-java/aspose.slides/mathspacingrules/) para cada dirección. Con `Exactly`, ambos valores de espacio se miden en twips. Con `Multiple`, cada unidad pasada a `setColumnGap` representa 0,5 em, y cada unidad pasada a [setRowGap](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setRowGap) representa media línea. Las demás reglas de espaciado de columnas ignoran el valor pasado a `setColumnGap`.
+[setColumnGapRule](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setColumnGapRule) y [setRowGapRule](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setRowGapRule) seleccionan el valor de [MathSpacingRules](https://reference.aspose.com/slides/python-java/aspose.slides/mathspacingrules/) para cada dirección. Con `Exactly`, ambos valores de separación se miden en twips. Con `Multiple`, cada unidad pasada a `setColumnGap` representa 0,5 em, y cada unidad pasada a [setRowGap](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/#setRowGap) representa media línea. Las demás reglas de espaciado de columnas ignoran el valor pasado a `setColumnGap`.
 
-Estos ajustes se aplican dentro de la matriz. El espaciado de párrafo controla el diseño del texto circundante. Para filas dentro de un arreglo de ecuaciones, consulte [Configure Row Spacing](#configure-row-spacing).
+Estos ajustes se aplican dentro de la matriz. El espaciado de párrafo controla la disposición del texto circundante. Para filas dentro de un arreglo de ecuaciones, consulta [Configure Row Spacing](#configure-row-spacing).
 
 ## **Añadir arreglos de ecuaciones**
 
@@ -641,15 +643,15 @@ finally:
     presentation.dispose()
 ```
 
-La comparación siguiente muestra la presentación guardada en PowerPoint. Observa la posición de `A=` y `=B` junto a cada arreglo.
+La siguiente comparación muestra la presentación guardada en PowerPoint. Observa la posición de `A=` y `=B` junto a cada arreglo.
 
 ![Equation arrays in PowerPoint with Top, Center, and Bottom alignment and identical neighboring elements](equation-array-alignment.png)
 
-### **Configurar el espaciado de filas**
+### **Configurar espaciado de filas**
 
-[setRowSpacingRule](https://reference.aspose.com/slides/python-java/aspose.slides/matharray/#setRowSpacingRule) selecciona la regla de espaciado para las filas dentro del arreglo. [setRowSpacing](https://reference.aspose.com/slides/python-java/aspose.slides/matharray/#setRowSpacing) proporciona un valor numérico para una regla de espaciado explícita y es ignorado por las reglas predefinidas.
+[setRowSpacingRule](https://reference.aspose.com/slides/python-java/aspose.slides/matharray/#setRowSpacingRule) selecciona la regla de espaciado para filas dentro del arreglo. [setRowSpacing](https://reference.aspose.com/slides/python-java/aspose.slides/matharray/#setRowSpacing) proporciona un valor numérico para una regla de espaciado explícita y es ignorado por las reglas preestablecidas.
 
-Para espaciado exacto, el valor se mide en puntos. Para espaciado proporcional, se mide en medias líneas: el valor `3` en el ejemplo indica 1,5 líneas. Establece ambas propiedades cuando especificas un valor explícito; cambiar sólo el valor numérico no selecciona una regla de espaciado.
+Para un espaciado exacto, el valor se mide en puntos. Para un espaciado proporcional, se mide en medias líneas: el valor `3` en el ejemplo especifica 1,5 líneas. Establece ambas propiedades cuando especifiques un valor explícito; cambiar solo el valor numérico no selecciona una regla de espaciado.
 
 El ejemplo a continuación guarda cinco presentaciones con las mismas ecuaciones, alineación y configuración de fuente. Las tres primeras usan valores predefinidos; las dos últimas muestran valores explícitos.
 
@@ -695,11 +697,74 @@ for name, rule, spacing in settings:
         presentation.dispose()
 ```
 
-El espaciado de filas del arreglo es independiente del espaciado de párrafo. [setSpaceBefore](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setSpaceBefore) y [setSpaceAfter](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setSpaceAfter) añaden espacio alrededor del párrafo contenedor, no entre filas del arreglo. Del mismo modo, [MathParagraph.setJustification](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/#setJustification) posiciona todo el párrafo matemático horizontalmente; no reemplaza la configuración de alineación vertical del arreglo.
+El espaciado de filas del arreglo es independiente del espaciado de párrafo. [setSpaceBefore](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setSpaceBefore) y [setSpaceAfter](https://reference.aspose.com/slides/python-java/aspose.slides/paragraphformat/#setSpaceAfter) añaden espacio alrededor del párrafo contenedor, no entre filas del arreglo. Del mismo modo, [MathParagraph.setJustification](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/#setJustification) posiciona todo el párrafo matemático horizontalmente; no sustituye la configuración de alineación vertical del arreglo.
+
+### **Distribuir columnas de ecuaciones horizontalmente**
+
+Utiliza [setMaximumDistribution](https://reference.aspose.com/slides/python-java/aspose.slides/matharray/#setMaximumDistribution) para expandir un arreglo de ecuaciones al ancho disponible en su contenedor, como un marco de texto. Usa [setObjectDistribution](https://reference.aspose.com/slides/python-java/aspose.slides/matharray/#setObjectDistribution) para distribuir las columnas de la ecuación hasta los bordes del propio arreglo. Para la alineación vertical respecto al texto circundante, usa [setBaseJustification](https://reference.aspose.com/slides/python-java/aspose.slides/matharray/#setBaseJustification). Para el espaciado vertical entre filas, usa [setRowSpacingRule](https://reference.aspose.com/slides/python-java/aspose.slides/matharray/#setRowSpacingRule) y [setRowSpacing](https://reference.aspose.com/slides/python-java/aspose.slides/matharray/#setRowSpacing).
+
+El ejemplo coloca las mismas tres filas en cuatro marcos de tamaño igual. En `x&=1&y&=2`, el primer y tercer `&` alinean los signos de igualdad dentro de sus respectivas columnas. El `&` del medio separa las columnas para que PowerPoint inserte espacio entre ellas. Los cuatro arreglos usan el mismo tamaño de fuente, espaciado de filas y formato de párrafo.
+
+```python
+import jpype
+import asposeslides
+
+if not jpype.isJVMStarted():
+    jpype.startJVM()
+
+from asposeslides.api import MathArray, MathBlock, MathJustification, MathematicalText, Presentation, SaveFormat, ShapeType, SlideSizeScaleType, TextAutofitType
+
+def create_row(expression):
+    text = MathematicalText(expression)
+    text.getFormat().setFontHeight(20)
+    return text
+
+
+presentation = Presentation()
+try:
+    presentation.getSlideSize().setSize(720, 440, SlideSizeScaleType.DoNotScale)
+    shapes = presentation.getSlides().get_Item(0).getShapes()
+
+    labels = ("Both off", "Maximum only", "Object only", "Both on")
+    maximum_distribution = (False, True, False, True)
+    object_distribution = (False, False, True, True)
+
+    y = 5
+    for i, caption in enumerate(labels):
+        label = shapes.addAutoShape(ShapeType.Rectangle, 5, y, 145, 104)
+        label.getTextFrame().setText(caption)
+        label.getTextFrame().getParagraphs().get_Item(0).getPortions().get_Item(0).getPortionFormat().setFontHeight(17)
+
+        frame = shapes.addMathShape(155, y, 550, 104)
+        frame.getTextFrame().getTextFrameFormat().setAutofitType(TextAutofitType.None_)
+
+        portion = frame.getTextFrame().getParagraphs().get_Item(0).getPortions().get_Item(0)
+        portion.getMathParagraph().setJustification(MathJustification.LeftJustified)
+
+        first_row = create_row("x&=1&y&=2")
+        second_row = create_row("a+b+c&=12&z&=u+v")
+        third_row = create_row("k&=0&t&=3")
+        equation_array = MathArray(first_row)
+        equation_array.getArguments().add(second_row)
+        equation_array.getArguments().add(third_row)
+        equation_array.setMaximumDistribution(maximum_distribution[i])
+        equation_array.setObjectDistribution(object_distribution[i])
+
+        portion.getMathParagraph().add(MathBlock(equation_array))
+        y += 108
+
+    presentation.save("equation-array-distribution.pptx", SaveFormat.Pptx)
+finally:
+    presentation.dispose()
+```
+
+En PowerPoint, **Both off** y **Object only** se ven igual porque el arreglo compacto no tiene ancho adicional para distribuir. Con **Maximum only**, PowerPoint deja espacio a ambos lados del contenido del arreglo y entre las columnas. Con **Both on**, las columnas externas llegan a los bordes del ancho disponible y el espacio extra queda entre ellas.
+
+![PowerPoint comparison of four distribution settings, showing compact columns, space around and between columns, and columns spread to opposite edges](equation-array-distribution.png)
 
 ## **Añadir funciones trigonométricas**
 
-Usa [asArgumentOfFunction](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#asArgumentOfFunction) cuando el argumento es el elemento actual y el nombre de la función es conocido.
+Usa [asArgumentOfFunction](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#asArgumentOfFunction) cuando el argumento sea el elemento actual y el nombre de la función sea conocido.
 
 ![The trigonometric function cos applied to 2x](powerpoint-math-equations_6.png)
 
@@ -731,7 +796,7 @@ finally:
 
 ## **Añadir subíndices y superíndices**
 
-Usa los ayudantes de subíndice y superíndice para índices y exponentes. Cuando los índices deben aparecer en el lado izquierdo de la base, usa [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setSubSuperscriptOnTheLeft).
+Utiliza los ayudantes de subíndice y superíndice para índices y potencias. Cuando los índices deben aparecer a la izquierda de la base, usa [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setSubSuperscriptOnTheLeft).
 
 ![A capital Y with left-side subscript 1 and superscript n](powerpoint-math-equations_9.png)
 
@@ -765,7 +830,7 @@ finally:
 
 Cuando un subíndice y un superíndice comparten la misma base, usa [MathRightSubSuperscriptElement](https://reference.aspose.com/slides/python-java/aspose.slides/mathrightsubsuperscriptelement/). Su método [setAlignScripts](https://reference.aspose.com/slides/python-java/aspose.slides/mathrightsubsuperscriptelement/#setAlignScripts) controla sus posiciones horizontales. Con el valor predeterminado `False`, cada script sigue el contorno de la base. Con `True`, los scripts comienzan en la misma posición horizontal.
 
-Este ejemplo coloca dos copias de la misma expresión editable una al lado de la otra. Ambas usan una f cursiva matemática (U+1D453) con subíndice 1 y superíndice 2 en Cambria Math a 72 puntos. La inclinación de la f hace visible la diferencia en PowerPoint. Instala Cambria Math antes de ejecutar el ejemplo.
+Este ejemplo coloca dos copias de la misma expresión editable una al lado de la otra. Ambas usan una f en cursiva matemática (U+1D453) con subíndice 1 y superíndice 2 en Cambria Math a 72 puntos. La inclinación de la f hace visible la diferencia en PowerPoint. Instala Cambria Math antes de ejecutar el ejemplo.
 
 ```python
 import jpype
@@ -808,11 +873,11 @@ finally:
 
 ![Two editable expressions in PowerPoint with setAlignScripts set to False on the left and True on the right](aligned-scripts.png)
 
-A la izquierda, el subíndice comienza más a la izquierda que el superíndice, siguiendo el contorno de la f. A la derecha, los bordes izquierdos de ambos scripts se alinean.
+A la izquierda, el subíndice comienza más a la izquierda que el superíndice, siguiendo el contorno de la f. A la derecha, los bordes izquierdos de ambos scripts están alineados.
 
 ## **Añadir delimitadores**
 
-Usa [enclose](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#enclose) para colocar una expresión dentro de delimitadores. También puedes establecer un carácter separador para expresiones delimitadas que contengan varios elementos.
+Usa [enclose](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#enclose) para envolver una expresión entre delimitadores. También puedes establecer un carácter separador para expresiones delimitadas que contengan varios elementos.
 
 ![A delimiter expression containing x, y, and z separated by vertical bars](powerpoint-math-equations_13.png)
 
@@ -845,9 +910,9 @@ finally:
 
 ### **Tamaño y alineación de delimitadores**
 
-Pasa `True` a [setGrowToMatchOperandHeight](https://reference.aspose.com/slides/python-java/aspose.slides/mathdelimiter/#setGrowToMatchOperandHeight) para que los paréntesis crezcan alrededor de un operando alto, o pasa `False` para mantener su tamaño normal. Usa [setDelimiterShape](https://reference.aspose.com/slides/python-java/aspose.slides/mathdelimiter/#setDelimiterShape) con uno de los dos valores de [MathDelimiterShape](https://reference.aspose.com/slides/python-java/aspose.slides/mathdelimitershape/). `Centered` centra los paréntesis en el eje matemático, que atraviesa el medio del signo de igualdad. `Match` los alinea con el contenido encerrado. Ambas configuraciones solo afectan a los delimitadores. La expresión interna permanece igual.
+Pasa `True` a [setGrowToMatchOperandHeight](https://reference.aspose.com/slides/python-java/aspose.slides/mathdelimiter/#setGrowToMatchOperandHeight) para que los paréntesis crezcan alrededor de un operando alto, o `False` para mantener su tamaño normal. Usa [setDelimiterShape](https://reference.aspose.com/slides/python-java/aspose.slides/mathdelimiter/#setDelimiterShape) con uno de los dos valores de [MathDelimiterShape](https://reference.aspose.com/slides/python-java/aspose.slides/mathdelimitershape/). `Centered` centra los paréntesis en el eje matemático, que pasa por el medio del signo de igualdad. `Match` los alinea con el contenido incluido. Ambos ajustes afectan solo a los delimitadores. La expresión interna permanece igual.
 
-El ejemplo coloca una fracción en el exponente de `x` de modo que la expresión se extienda más arriba de la línea base que abajo. Las cuatro ecuaciones usan los mismos paréntesis y configuración tipográfica.
+El ejemplo coloca una fracción en el exponente de `x` de modo que la expresión se extienda más arriba de la línea base que abajo. Las cuatro ecuaciones usan los mismos paréntesis y configuraciones de fuente.
 
 ```python
 import jpype
@@ -880,13 +945,13 @@ finally:
     presentation.dispose()
 ```
 
-En PowerPoint, compara las filas para ver el efecto del crecimiento. En la fila superior, los paréntesis crecen para encerrar el exponente y son iguales para ambas formas. En la fila inferior, el crecimiento está desactivado. Los paréntesis más pequeños a la izquierda (`Centered`) se alinean con el signo de igualdad, mientras que los de la derecha (`Match`) se sitúan más altos alrededor de la expresión.
+En PowerPoint, compara las filas para ver el efecto del crecimiento. En la fila superior, los paréntesis crecen para encerrar el exponente y se ven iguales para ambas formas. En la fila inferior, el crecimiento está desactivado. Los paréntesis más pequeños de la izquierda (`Centered`) se alinean con el signo de igualdad, mientras que los de la derecha (`Match`) se sitúan más arriba alrededor de la expresión.
 
 ![Four equations in PowerPoint with delimiter growth enabled above and disabled below, and Centered on the left and Match on the right](delimiter-sizing.png)
 
-## **Añadir una caja con borde**
+## **Añadir un cuadro de borde**
 
-Llama a [toBorderBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#toBorderBox) sobre una fracción para encuadrar toda la expresión. El [MathBorderBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/) devuelto muestra los cuatro lados por defecto. Usa [setHideTop](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setHideTop), [setHideBottom](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setHideBottom), [setHideLeft](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setHideLeft) y [setHideRight](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setHideRight) para eliminar lados individuales.
+Llama a [toBorderBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#toBorderBox) sobre una fracción para enmarcar toda la expresión. El [MathBorderBox](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/) devuelto muestra los cuatro lados por defecto. Usa [setHideTop](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setHideTop), [setHideBottom](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setHideBottom), [setHideLeft](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setHideLeft) y [setHideRight](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setHideRight) para eliminar lados individuales.
 
 El ejemplo coloca seis copias de la misma fracción en una diapositiva. Para mostrar cancelación, oculta los cuatro lados y pasa `True` a [setStrikethroughBottomLeftToTopRight](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setStrikethroughBottomLeftToTopRight) para una diagonal ascendente (↗) o a [setStrikethroughTopLeftToBottomRight](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setStrikethroughTopLeftToBottomRight) para una diagonal descendente (↘). También puedes usar [setStrikethroughHorizontal](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setStrikethroughHorizontal) o [setStrikethroughVertical](https://reference.aspose.com/slides/python-java/aspose.slides/mathborderbox/#setStrikethroughVertical) con cualquier combinación de lados visibles.
 
@@ -935,24 +1000,24 @@ finally:
     presentation.dispose()
 ```
 
-![Six editable fractions in PowerPoint. Top row: full border, bottom and left sides, rising diagonal. Bottom row: falling diagonal, horizontal strike, vertical strike with a full border.](border-box-fractions.png)
+![Six editable fractions in PowerPoint. Top row: full border, bottom and left sides, rising diagonal. Bottom row: falling diagonal, horizontal strike, vertical strike with a full border](border-box-fractions.png)
 
-En esta fracción, la línea horizontal se superpone a la barra de la fracción. La línea vertical atraviesa tanto el numerador como el denominador mientras el borde circundante permanece visible. Estas líneas decoran toda la expresión. El tachado de texto ordinario se aplica a los caracteres de una ejecución de texto. Después de volver a abrir la presentación en PowerPoint, aún puedes editar el numerador y el denominador de forma independiente.
+En esta fracción, la línea horizontal se superpone a la barra de la fracción. La línea vertical cruza tanto el numerador como el denominador mientras el borde circundante sigue visible. Estas líneas decoran toda la expresión. El tachado de texto ordinario se aplica a los caracteres de una ejecución de texto. Después de volver a abrir la presentación en PowerPoint, aún puedes editar el numerador y el denominador de forma independiente.
 
 ## **Controlar visibilidad y diseño con elementos fantasma**
 
 Envuelve una expresión en [MathPhantom](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/) para controlar su visibilidad y el espacio que aporta a una ecuación de forma independiente. Los métodos de [MathPhantom](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/) controlan lo siguiente:
 
-| Method | Effect |
+| Método | Efecto |
 | --- | --- |
-| [setShow](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setShow) | Pasa `False` para ocultar la expresión. Sus dimensiones siguen contribuyendo al diseño a menos que los métodos correspondientes a continuación reciban `True`. |
-| [setZeroWidth](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setZeroWidth) | Trata el ancho horizontal de la expresión como cero, permitiendo que los elementos vecinos se acerquen. |
-| [setZeroAsc](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setZeroAsc) | Trata su ascenso (altura por encima de la línea base) como cero. Esto puede reducir el espacio reservado encima de los elementos vecinos. |
-| [setZeroDesc](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setZeroDesc) | Trata su descenso (profundidad bajo la línea base) como cero. Esto puede acercar una barra de fracción u otro contenido bajo la expresión a sus vecinos. |
+| [setShow](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setShow) | Pasa `False` para ocultar la expresión. Sus dimensiones siguen aportando al diseño a menos que los métodos correspondientes reciban `True`. |
+| [setZeroWidth](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setZeroWidth) | Trata el ancho horizontal de la expresión como cero, permitiendo que los elementos vecinos se acerquen más. |
+| [setZeroAsc](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setZeroAsc) | Trata su ascendente (altura sobre la línea base) como cero. Esto puede reducir el espacio reservado sobre los elementos vecinos. |
+| [setZeroDesc](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setZeroDesc) | Trata su descendente (profundidad bajo la línea base) como cero. Esto puede acercar una barra de fracción u otro contenido situado bajo la expresión a sus vecinos. |
 
-La línea base es la línea de referencia sobre la que se asientan las letras matemáticas normales. Ocultar contenido no elimina sus dimensiones, y tratar una dimensión como cero no elimina la expresión. La expresión subyacente sigue disponible mediante [getBase](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#getBase). Pasa `True` a [setShow](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setShow) para volver a mostrarla; la configuración de dimensiones permanece sin cambios.
+La línea base es la referencia sobre la que se sitúan las letras matemáticas habituales. Ocultar contenido no elimina sus dimensiones, y tratar una dimensión como cero no borra la expresión. La expresión subyacente sigue disponible a través de [getBase](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#getBase). Pasa `True` a [setShow](https://reference.aspose.com/slides/python-java/aspose.slides/mathphantom/#setShow) para volver a mostrarla; la configuración de dimensiones permanece sin cambios.
 
-El ejemplo a continuación crea cinco variantes una al lado de la otra: una fracción visible, una fracción oculta que reserva espacio y tres fracciones ocultas con una dimensión tratada como cero. Cada variante usa la misma expresión circundante y Cambria Math a 24 puntos. Todas las formas de ecuación tienen la misma posición superior, marcada por la guía gris. Colocar el fantasma en el numerador de una fracción externa facilita ver los cambios de diseño vertical.
+El ejemplo a continuación crea cinco variantes una al lado de la otra: una fracción visible, una fracción oculta que reserva espacio y tres fracciones ocultas con una dimensión tratada como cero. Cada variante usa la misma expresión circundante y Cambria Math a 24 puntos. Todas las formas de ecuación tienen la misma posición superior, marcada por la guía gris. Colocar el fantasma en el numerador de una fracción externa facilita la visualización de los cambios de diseño vertical.
 
 ```python
 import jpype
@@ -1058,7 +1123,7 @@ finally:
 
 ## **Dar formato a los elementos matemáticos**
 
-Usa los ayudantes de formato solo donde clarifiquen la fórmula. Por ejemplo, [overbar](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#overbar) coloca una barra sobre un elemento matemático.
+Utiliza los ayudantes de formato solo donde clarifiquen la fórmula. Por ejemplo, [overbar](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#overbar) coloca una barra sobre un elemento matemático.
 
 ![A math expression ABC with an overbar](powerpoint-math-equations_14.png)
 
@@ -1090,9 +1155,9 @@ finally:
 
 ### **Usar una fuente de símbolos en una ecuación**
 
-Para insertar una flecha Wingdings entre dos operandos, crea un elemento [MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/) separado para la flecha. Llama a [setSymbolFont](https://reference.aspose.com/slides/python-java/aspose.slides/baseportionformat/#setSymbolFont) en el formato devuelto por [MathematicalText.getFormat](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/#getFormat). Esto asigna la fuente Wingdings solo a la flecha y preserva el formato de ambos operandos.
+Para insertar una flecha Wingdings entre dos operandos, crea un elemento [MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/) separado para la flecha. Llama a [setSymbolFont](https://reference.aspose.com/slides/python-java/aspose.slides/baseportionformat/#setSymbolFont) en el formato devuelto por [MathematicalText.getFormat](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/#getFormat). Así solo la flecha recibe la fuente Wingdings y se preserva el formato de ambos operandos.
 
-Elige el código de carácter y la fuente de símbolos conjuntamente. Wingdings muestra `U+F0E0` como una flecha derecha. Otra fuente puede mostrar un glifo diferente en ese punto de código o no tener ninguno.
+Elige el código de carácter y la fuente de símbolos conjuntamente. Wingdings muestra `U+F0E0` como una flecha derecha. Otra fuente puede mostrar un glifo diferente en ese punto de código o no tener ningún glifo.
 
 ```python
 import jpype
@@ -1134,9 +1199,9 @@ PowerPoint muestra la ecuación guardada como se ve a continuación. Los tres el
 
 ### **Dar formato al texto en una ecuación existente**
 
-Para dar formato al texto en una ecuación existente, recorre el árbol de elementos de cada bloque matemático. [MathElementBase.getChildren](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#getChildren) devuelve solo los hijos inmediatos, así que llámalo recursivamente para alcanzar texto dentro de fracciones, scripts, radicales y otras estructuras anidadas. Comprueba el elemento actual así como sus hijos para incluir el elemento inicial cuando sea [MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/).
+Para dar formato al texto en toda una ecuación existente, recorre el árbol de elementos de cada bloque matemático. [MathElementBase.getChildren](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#getChildren) devuelve solo los hijos inmediatos, por lo que debes llamarlo recursivamente para alcanzar el texto dentro de fracciones, scripts, radicales y otras estructuras anidadas. Comprueba también el elemento actual además de sus hijos para incluir el elemento inicial cuando sea [MathematicalText](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/).
 
-Este ejemplo supone que `input.pptx` contiene una ecuación como `z = xᵢ / ∛y`, con una fracción que contiene un subíndice en el numerador y un radical en el denominador. Procesar solo los elementos de nivel superior del bloque perdería el texto dentro de la fracción. El ejemplo encuentra porciones matemáticas en los marcos de texto de las diapositivas, accede a sus bloques mediante [MathPortion.getMathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/#getMathParagraph) y usa [setFontHeight](https://reference.aspose.com/slides/python-java/aspose.slides/baseportionformat/#setFontHeight) para fijar el tamaño de fuente a 28 puntos a través del método [getFormat](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/#getFormat) de cada elemento de texto.
+Este ejemplo parte de que `input.pptx` contiene una ecuación como `z = xᵢ / ∛y`, con una fracción que contiene un subíndice en el numerador y un radical en el denominador. Procesar solo los elementos de nivel superior del bloque omitirá el texto dentro de la fracción. El ejemplo encuentra porciones matemáticas en los marcos de texto de las diapositivas, accede a sus bloques mediante [MathPortion.getMathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/#getMathParagraph) y usa [setFontHeight](https://reference.aspose.com/slides/python-java/aspose.slides/baseportionformat/#setFontHeight) para fijar el tamaño de fuente a 28 puntos a través del método [getFormat](https://reference.aspose.com/slides/python-java/aspose.slides/mathematicaltext/#getFormat) de cada elemento de texto.
 
 ```python
 import jpype
@@ -1177,7 +1242,7 @@ finally:
     presentation.dispose()
 ```
 
-La presentación guardada contiene el formato de texto actualizado en todos los niveles de cada ecuación procesada, conservando su contenido textual y estructura matemática.
+La presentación guardada contiene el formato de texto actualizado en cada nivel de cada ecuación procesada, manteniendo su contenido textual y su estructura matemática.
 
 ## **Referencia rápida**
 
@@ -1190,7 +1255,7 @@ La presentación guardada contiene el formato de texto actualizado en todos los 
 | Añadir funciones | [function](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#function), [asArgumentOfFunction](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#asArgumentOfFunction) |
 | Añadir radicales | [MathElementBase.radical](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#radical) |
 | Añadir límites | [setLowerLimit](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setLowerLimit), [setUpperLimit](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setUpperLimit) |
-| Añadir scripts del lado izquierdo | [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setSubSuperscriptOnTheLeft) |
+| Añadir scripts a la izquierda | [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#setSubSuperscriptOnTheLeft) |
 | Añadir sumas e integrales | [nary](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#nary), [integral](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#integral) |
 | Añadir matrices | [MathMatrix](https://reference.aspose.com/slides/python-java/aspose.slides/mathmatrix/) |
 | Añadir arreglos de ecuaciones | [toMathArray](https://reference.aspose.com/slides/python-java/aspose.slides/mathelementbase/#toMathArray) |
@@ -1200,14 +1265,14 @@ La presentación guardada contiene el formato de texto actualizado en todos los 
 
 ## **Preguntas frecuentes**
 
-**¿Puedo editar una ecuación existente de PowerPoint?**
+**¿Puedo editar una ecuación de PowerPoint existente?**
 
-Sí. Abre la presentación, localiza la forma que contiene un [MathPortion](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/), llama a [getMathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/#getMathParagraph) y actualiza los bloques matemáticos en ese párrafo.
+Sí. Abre la presentación, encuentra la forma que contiene una [MathPortion](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/), llama a [getMathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/#getMathParagraph) y actualiza los bloques matemáticos en ese párrafo.
 
-**¿Las ecuaciones se guardan como matemáticas editables de PowerPoint?**
+**¿Las ecuaciones se guardan como matemáticas de PowerPoint editables?**
 
-Sí. Al guardar en PPTX, Aspose.Slides escribe la ecuación como contenido matemático de Office editable.
+Sí. Al guardar en PPTX, Aspose.Slides escribe la ecuación como contenido de Office Math editable.
 
 **¿Puedo exportar ecuaciones a LaTeX?**
 
-Sí. Obtén el [MathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/) de su [MathPortion](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/), y llama a [MathParagraph.toLatex](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/#toLatex) para exportarla directamente. Para un ejemplo completo, vea [Exportar ecuaciones matemáticas de presentaciones en Python](/slides/es/python-java/exporting-math-equations/#export-math-equations-to-latex).
+Sí. Obtén el [MathParagraph](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/) de su [MathPortion](https://reference.aspose.com/slides/python-java/aspose.slides/mathportion/), y llama a [MathParagraph.toLatex](https://reference.aspose.com/slides/python-java/aspose.slides/mathparagraph/#toLatex) para exportarla directamente. Para un ejemplo completo, consulta [Export Math Equations from Presentations in Python](/slides/es/python-java/exporting-math-equations/#export-math-equations-to-latex).

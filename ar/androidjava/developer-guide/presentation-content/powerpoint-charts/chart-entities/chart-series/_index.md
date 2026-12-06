@@ -1,5 +1,5 @@
 ---
-title: إدارة سلاسل بيانات المخطط في العروض التقديمية على Android
+title: إدارة سلاسل بيانات المخطط في العروض التقديمية على نظام Android
 linktitle: سلسلة البيانات
 type: docs
 url: /ar/androidjava/chart-series/
@@ -8,7 +8,7 @@ keywords:
 - تداخل السلسلة
 - لون السلسلة
 - اسم السلسلة
-- نقطة البيانات
+- نقطة بيانات
 - خلية دفتر العمل
 - فجوة السلسلة
 - قيمة سلبية
@@ -17,33 +17,33 @@ keywords:
 - Android
 - Java
 - Aspose.Slides
-description: "تعلم كيفية إدارة سلاسل المخطط، نقاط البيانات، خلايا دفتر العمل، التنسيق، التداخل، عرض الفجوة، والقيم السلبية في العروض التقديمية على Android."
+description: "تعلم كيفية إدارة سلاسل المخطط، نقاط البيانات، خلايا دفتر العمل، التنسيق، التداخل، عرض الفجوة، والقيم السلبية في العروض التقديمية على نظام Android."
 ---
 ## **نظرة عامة**
 
-يمكن للمخطط تخزين القيم المرسومة إما في خلايا دفتر عمل أو مباشرةً كقواعد عددية. يمثل [IChartSeries](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/) مجموعة واحدة من القيم المرتبطة، ويُمثل كل [IChartDataPoint](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/) نقطة في تلك المجموعة. توفر كائنات [IChartCategory](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartcategory/) التسميات أو قيم التجميع المشتركة بين المجموعات. في المخططات التي تم إنشاؤها ببيانات افتراضية، تستخدم أسماء السلاسل والفئات وقيم النقاط كائنات [IChartDataCell](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatacell/) من دفتر عمل المخطط.
+يمكن للمخطط تخزين القيم المرسومة إما في خلايا دفتر العمل أو مباشرةً كقيم عددية صريحة. يمثل [IChartSeries](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/) مجموعة واحدة من القيم المتعلقة، وكل [IChartDataPoint](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/) يمثل نقطة في تلك السلسلة. توفر كائنات [IChartCategory](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartcategory/) التسميات أو قيم التجميع المشتركة بين السلاسل. في المخططات التي تم إنشاؤها ببيانات افتراضية، تُستخدم أسماء السلاسل والفئات وقيم النقاط كائنات [IChartDataCell](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatacell/) من دفتر عمل المخطط.
 
-في مخطط الفئة النموذجي، يستخدم دفتر العمل الافتراضي الصف 0 لأسماء السلاسل، والعمود 0 لأسماء الفئات، وتُستخدم الخلايا المتبقية لقيم السلاسل. فهارس الورقة، الصف، والعمود التي تُمرَّر إلى [IChartDataWorkbook.getCell](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdataworkbook/#getCell-int-int-int-) هي فهارس تبدأ من الصفر. هذا التخطيط مفيد عندما تنشئ مخططاً ببيانات افتراضية، لكن لا تفرض أن كل مخطط موجود يستخدمه. بالنسبة إلى عرض تقديمي محمَّل، افحص الخلايا التي تشير إليها السلاسل، الفئات، والنقاط قبل تغيير قيم دفتر العمل.
+في مخطط فئة نموذجي، يستخدم دفتر العمل الافتراضي الصف 0 لأسماء السلاسل، والعمود 0 لأسماء الفئات، وتُخصص الخلايا المتبقية لقيم السلاسل. فهارس ورقة العمل والصف والعمود التي تُمرّر إلى [IChartDataWorkbook.getCell](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdataworkbook/#getCell-int-int-int-) هي بصفرية. هذا التخطيط مفيد عند إنشاء مخطط ببيانات افتراضية، لكن لا تفترض أن كل مخطط موجود يستخدمه. بالنسبة لعرض تقديمي تم تحميله، افحص الخلايا التي تشير إليها السلاسل والفئات ونقاط البيانات قبل تعديل قيم دفتر العمل.
 
-إعدادات المخطط لها ثلاث نطاقات مختلفة:
+لإعدادات المخطط ثلاث نطاقات مختلفة:
 
-- إعدادات على مستوى السلسلة، مثل [IChartSeries.getFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getFormat--)، تُقدِّم المظهر الافتراضي لجميع النقاط في سلسلة واحدة.
-- إعدادات على مستوى النقطة، مثل [IChartDataPoint.getFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/#getFormat--)، تُعيد كتابة مظهر السلسلة لنقطة واحدة.
-- إعدادات المجموعة تُطبق على السلاسل المتوافقة التي تنتمي إلى نفس [IChartSeriesGroup](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseriesgroup/). استخدم [IChartSeries.getParentSeriesGroup](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getParentSeriesGroup--) عندما تحتاج إلى ضبط خيارات مثل التداخل أو عرض الفجوة.
+- إعدادات على مستوى السلسلة، مثل [IChartSeries.getFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getFormat--)، تُعطي المظهر الافتراضي لجميع النقاط في سلسلة واحدة.
+- إعدادات على مستوى النقطة، مثل [IChartDataPoint.getFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/#getFormat--)، تتجاوز مظهر السلسلة لنقطة واحدة.
+- إعدادات المجموعة تنطبق على السلاسل المتوافقة التي تنتمي إلى نفس [IChartSeriesGroup](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseriesgroup/). يمكن الوصول إلى المجموعة عبر [IChartSeries.getParentSeriesGroup](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getParentSeriesGroup--) عندما تحتاج إلى تعيين خيارات مثل التداخل أو عرض الفجوة.
 
-عند عدم تعيين تعبئة صريحة للنقطة أو السلسلة، يحدَّد نمط المخطط والموضوع المظهر التلقائي. عندما تكون كلٌّ من تنسيقات السلسلة والنقطة موجودة، تُعطى أولوية لتنسيق النقطة لتلك النقطة.
+عندما لا يتم تعيين تعبئة صريحة للنقطة أو السلسلة، يحدد نمط المخطط والموضوع المظهر التلقائي. عندما يتوفر تنسيق لكل من السلسلة والنقطة، يأخذ تنسيق النقطة الأسبقية لتلك النقطة.
 
 ![chart-series-powerpoint](chart-series-powerpoint.png)
 
-في مخطط أسطواني مُجمَّع، راجع كيف أن [changing the 3D series type or bar shape](/slides/ar/androidjava/3d-chart/#change-the-3d-series-type-and-bar-shape) يؤثر على السلسلة الأولى.
+في مخطط أسطواني متكتل، انظر كيف يؤثر [changing the 3D series type or bar shape](/slides/ar/androidjava/3d-chart/#change-the-3d-series-type-and-bar-shape) على السلسلة الأولى.
 
-## **تعيين قيم السلسلة باستخدام القواعد العددية**
+## **تعيين قيم السلسلة باستخدام القيم العددية الصريحة**
 
-استخدم القواعد العددية عندما تأتي قيم السلسلة من بيانات التطبيق أو الحسابات ولا تحتاج إلى مراجع خلايا ورقة العمل. استدعِ [setDataSourceTypeForValues](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapointcollection/#setDataSourceTypeForValues-int-) مع [DataSourceType.DoubleLiterals](https://reference.aspose.com/slides/androidjava/com.aspose.slides/datasourcetype/#DoubleLiterals) قبل إسناد نتيجة [getValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/#getValue--) لكل نقطة عبر [setAsLiteralDouble](https://reference.aspose.com/slides/androidjava/com.aspose.slides/idoublechartvalue/#setAsLiteralDouble-double-).
+استخدم القيم العددية الصريحة عندما تأتي قيم السلسلة من بيانات التطبيق أو حسابات ولا تحتاج إلى مراجع خلايا ورقة العمل. استدعِ [setDataSourceTypeForValues](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapointcollection/#setDataSourceTypeForValues-int-) مع [DataSourceType.DoubleLiterals](https://reference.aspose.com/slides/androidjava/com.aspose.slides/datasourcetype/#DoubleLiterals) قبل تعيين نتيجة [getValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/#getValue--) لكل نقطة عبر [setAsLiteralDouble](https://reference.aspose.com/slides/androidjava/com.aspose.slides/idoublechartvalue/#setAsLiteralDouble-double-).
 
-يتحكم إعداد المجموعة في نوع مصدر جميع قيم النقاط في تلك السلسلة. تُعيد طريقة [getDataSourceType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibasechartvalue/#getDataSourceType--) لكل قيمة نقطة النوع المحدد؛ غيّره عبر إعداد المجموعة. مع `Worksheet`، استخدم [getAsCell](https://reference.aspose.com/slides/androidjava/com.aspose.slides/isinglecellchartvalue/#getAsCell--) للوصول إلى الخلية المشار إليها. مع `DoubleLiterals`، استخدم [getAsLiteralDouble](https://reference.aspose.com/slides/androidjava/com.aspose.slides/idoublechartvalue/#getAsLiteralDouble--) أو `setAsLiteralDouble` لقراءة أو كتابة الرقم مباشرة.
+تتحكم إعدادات المجموعة في نوع مصدر جميع قيم النقاط في تلك السلسلة. تُظهر طريقة [getDataSourceType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibasechartvalue/#getDataSourceType--) لكل قيمة نقطة النوع المحدد؛ غيّره عبر إعداد المجموعة. مع `Worksheet`، استخدم [getAsCell](https://reference.aspose.com/slides/androidjava/com.aspose.slides/isinglecellchartvalue/#getAsCell--) للوصول إلى الخلية المشار إليها. مع `DoubleLiterals`، استخدم [getAsLiteralDouble](https://reference.aspose.com/slides/androidjava/com.aspose.slides/idoublechartvalue/#getAsLiteralDouble--) أو `setAsLiteralDouble` لقراءة أو كتابة العدد مباشرة.
 
-المثال التالي ينشئ مخطط أعمدة مع سلاسل وفئات افتراضية، ثم يُسند القيم المحسوبة 10 و 20 وما إلى ذلك إلى النقاط الموجودة في السلسلة الأولى. يحفظ العرض التقديمي، يعيده للفتح، ويطبع القيم المخزنة.
+المثال التالي ينشئ مخطط عمودي بأسماء وفئات افتراضية، ثم يعيّن القيم المحسوبة 10، 20، وهكذا للنقاط الموجودة في السلسلة الأولى. يَحفظ العرض التقديمي، يعيد فتحه، ويطبع القيم المخزنة.
 
 ```java
 import com.aspose.slides.*;
@@ -78,13 +78,13 @@ try {
 }
 ```
 
-نوع مصدر قيمة النقطة منفصل عن [IChartData.getDataSourceType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdata/#getDataSourceType--) الذي يحدِّد تكوين دفتر العمل الداخلي أو الخارجي للمخطط. لا يؤدي استخدام القواعد العددية بحد ذاته إلى إزالة دفتر العمل المضمّن. في هذا المثال، يظل دفتر العمل متاحاً لتسميات الفئات، أسماء السلاسل، والسلاسل الأخرى. راجع [Chart Workbook](/slides/ar/androidjava/chart-workbook/) لإدارة دفتر العمل.
+نوع مصدر قيمة النقطة منفصل عن [IChartData.getDataSourceType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdata/#getDataSourceType--)، الذي يحدد تكوين دفتر العمل الداخلي أو الخارجي للمخطط. لا يؤدي استخدام القيم العددية الصريحة بحد ذاته إلى إزالة دفتر العمل المضمن. في هذا المثال، يظل دفتر العمل متاحًا لتسميات الفئات، أسماء السلاسل، والسلسلة الأخرى. راجع [Chart Workbook](/slides/ar/androidjava/chart-workbook/) لإدارة دفتر العمل.
 
-بالنسبة إلى مخططات التشتت والفقاعات، استخدم [setDataSourceTypeForXValues](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapointcollection/#setDataSourceTypeForXValues-int-) و [setDataSourceTypeForYValues](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapointcollection/#setDataSourceTypeForYValues-int-) لاختيار المصادر لـ [getXValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/#getXValue--) و [getYValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/#getYValue--). تستخدم مخططات الفقاعات أيضاً [setDataSourceTypeForBubbleSizes](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapointcollection/#setDataSourceTypeForBubbleSizes-int-) لـ [getBubbleSize](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/#getBubbleSize--). عيّن كل مصدر مناسب إلى `DoubleLiterals` قبل إسناد الأرقام عبر طريقة `setAsLiteralDouble` لتلك القيمة.
+للمخططات النثرية ومخططات الفقاعات، استخدم [setDataSourceTypeForXValues](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapointcollection/#setDataSourceTypeForXValues-int-) و[setDataSourceTypeForYValues](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapointcollection/#setDataSourceTypeForYValues-int-) لاختيار المصادر لـ[getXValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/#getXValue--) و[getYValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/#getYValue--). تستخدم مخططات الفقاعات أيضًا [setDataSourceTypeForBubbleSizes](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapointcollection/#setDataSourceTypeForBubbleSizes-int-) لـ[getBubbleSize](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/#getBubbleSize--). عيّن كل مصدر مناسب إلى `DoubleLiterals` قبل تعيين الأعداد عبر طريقة `setAsLiteralDouble` الخاصة بتلك القيمة.
 
 ## **تعيين تداخل سلاسل المخطط**
 
-تقارير [IChartSeries.getOverlap](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getOverlap--) مقدار تداخل الأعمدة أو الأشرطة في مخطط ثنائي الأبعاد، من -100 إلى 100 ٪. هي إسقاط للقراءة فقط لإعداد المجموعة الأصلية. استخدم [IChartSeriesGroup.setOverlap](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseriesgroup/#setOverlap-byte-) لتحديث كل السلاسل المتوافقة في تلك المجموعة. ينطبق هذا الخيار على أنواع المخططات التي تعرض أشرطة أو أعمدة مُجمَّعة؛ ولا يؤثر على مجموعات السلاسل غير المرتبطة في مخطط مركب.
+يُظهر [IChartSeries.getOverlap](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getOverlap--) مقدار تداخل الأعمدة أو الأشرطة في مخطط ثنائي الأبعاد، من -100 إلى 100 بالمائة. هو إسقاط للقراءة فقط للإعداد على مجموعة السلاسل الأصلية. استخدم [IChartSeriesGroup.setOverlap](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseriesgroup/#setOverlap-byte-) لتحديث كل السلاسل المتوافقة في تلك المجموعة. ينطبق هذا الخيار على أنواع المخططات التي تعرض أشرطة أو أعمدة مجمعة؛ لا يؤثر على مجموعات السلاسل غير المتعلقة في مخطط مركب.
 
 المثال التالي يعيّن التداخل للمجموعة التي تحتوي على السلسلة الأولى:
 
@@ -99,7 +99,7 @@ Presentation presentation = new Presentation();
 try {
     ISlide slide = presentation.getSlides().get_Item(firstSlideIndex);
 
-    // المخطط الجديد يحتوي على سلاسل وعينات وفئات وقيم.
+    // المخطط الجديد يحتوي على سلاسل عينة وفئات وقيم.
     IChart chart = slide.getShapes().addChart(ChartType.ClusteredColumn, 20, 20, 500, 200);
 
     IChartSeries series = chart.getChartData().getSeries().get_Item(firstSeriesIndex);
@@ -117,9 +117,9 @@ try {
 
 ## **تغيير لون تعبئة السلسلة**
 
-استخدم [IChartSeries.getFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getFormat--) لتعيين التعبئة الافتراضية لسلسلة كاملة. إذا كان للنقطة تعبئة صريحة، فإن إعداد [IChartDataPoint.getFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/#getFormat--) يتجاوز تعبئة السلسلة لتلك النقطة.
+استخدم [IChartSeries.getFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getFormat--) لتعيين التعبئة الافتراضية لسلسلة بالكامل. إذا كانت النقطة لديها تعبئة صريحة بالفعل، فإن إعداد [IChartDataPoint.getFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/#getFormat--) يتجاوز تعبئة السلسلة لتلك النقطة.
 
-المثال التالي يطبّق تعبئة صلبة زرقاء على السلسلة الأولى:
+المثال التالي يطبق تعبئة صلبة زرقاء على السلسلة الأولى:
 
 ```java
 import com.aspose.slides.*;
@@ -150,7 +150,7 @@ try {
 
 ## **تغيير اسم السلسلة**
 
-يُخزن اسم السلسلة في دفتر عمل بيانات المخطط وعادةً ما يُعرض في المفتاح. في دفتر العمل الافتراضي الذي يُنشأ لمخطط أعمدة مُجمَّع، تكون الخلية B1 في الصف 0، العمود 1 وتحتوي على اسم السلسلة الأولى. الثوابت المسماة في المثال التالي تجعل هذا الهيكل واضحًا:
+يُخزن اسم السلسلة في دفتر بيانات المخطط ويظهر عادةً في وسيلة الإيضاح. في دفتر العمل الافتراضي المُنشأ لمخطط عمودي متكتل، الخلية B1 تقع في الصف 0، العمود 1 وتحتوي على اسم السلسلة الأولى. الثوابت المسماة في المثال التالي تجعل هذا الهيكل واضحًا:
 
 ```java
 import com.aspose.slides.*;
@@ -176,7 +176,7 @@ try {
 }
 ```
 
-يمكنك أيضًا تحديث الخلية التي يُشير إليها [IChartSeries.getName](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getName--) بالفعل. يتيح هذا النهج تجنُّب الافتراض بوجود صف وعمود محددين في مخطط موجود:
+يمكنك أيضًا تحديث الخلية التي يُشير إليها بالفعل [IChartSeries.getName](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getName--). يتيح هذا الأسلوب تجنب الافتراض بوجود صف أو عمود معين في مخطط موجود:
 
 ```java
 import com.aspose.slides.*;
@@ -205,13 +205,13 @@ try {
 
 ![The series name](series_name.png)
 
-### **إنشاء سلسلة باسم من خلايا متعددة**
+### **إنشاء سلسلة باسم متكوّن من خلايا متعددة**
 
-يكون اسم السلسلة المركب مفيدًا عندما يُخزن اسم المنتج وفترة التقرير في خلايا دفتر عمل منفصلة. على سبيل المثال، يمكنك دمج `Product A` في B1 و `2026` في C1 في اسم سلسلة واحد مع إبقاء الجزأين مرتبطين بخلايا المصدر.
+اسم سلسلة مركّب مفيد عندما يتم تخزين اسم المنتج وفترة التقرير في خلايا دفتر عمل منفصلة. على سبيل المثال، يمكنك دمج `Product A` في B1 و`2026` في C1 ضمن اسم سلسلة واحد مع إبقاء الجزأين مرتبطين بخلايا المصدر.
 
-استخدم [IChartDataWorkbook.getCellCollection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdataworkbook/#getCellCollection-java.lang.String-boolean-) لاسترجاع نطاق الاسم، ثم مرّر ذلك التجميع إلى [IChartSeriesCollection.add](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseriescollection/#add-com.aspose.slides.IChartCellCollection-int-). يتحكم معامل `skipHiddenCells` فيما إذا كانت الخلايا المخفية تُدرج: `true` تُستثنى، و `false` تُضمَّن. يستخدم هذا المثال `false` لتضمين كل خلية في نطاق الاسم.
+استخدم [IChartDataWorkbook.getCellCollection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdataworkbook/#getCellCollection-java.lang.String-boolean-) لاسترجاع نطاق الاسم، ثم مرّر ذلك التجميع إلى [IChartSeriesCollection.add](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseriescollection/#add-com.aspose.slides.IChartCellCollection-int-). تتحكم الوسيطة `skipHiddenCells` فيما إذا كانت الخلايا المخفية تُضمّن: `true` تستثنيها، و`false` تُضمّنها. يستخدم هذا المثال `false` لتضمين كل الخلايا في نطاق الاسم.
 
-المثال التالي ينشئ عرض تقديمي بسلسلة واحدة ونقطتي بيانات. تُزوِّد الخلايا B1:C1 فقط باسم السلسلة؛ وتُزوِّد A2:A3 تسميات الفئات، وتُزوِّد B2:B3 القيم العددية.
+المثال التالي ينشئ عرضًا تقديميًا بسلسلة واحدة ونقطتي بيانات. الخلايا B1:C1 تُزود فقط باسم السلسلة؛ A2:A3 تُزود تسميات الفئات، وB2:B3 تُزود القيم العددية.
 
 ```java
 import com.aspose.slides.*;
@@ -229,7 +229,7 @@ try {
     IChartDataWorkbook workbook = chart.getChartData().getChartDataWorkbook();
     workbook.clear(0);
 
-    // هاتان الخليتان توفران اسم السلسلة.
+    // هذه الخليتان توفران اسم السلسلة.
     workbook.getCell(0, 0, 1, "Product A");
     workbook.getCell(0, 0, 2, "2026");
     IChartCellCollection nameCells = workbook.getCellCollection("Sheet1!$B$1:$C$1", false);
@@ -251,13 +251,43 @@ try {
 }
 ```
 
-اسم السلسلة الناتج هو `Product A 2026` مع مسافة بين القيمتين من الخليتين. يعرض المفتاح هذا كمدخل واحد لكل العمودين. توضح الصورة أدناه النتيجة:
+اسم السلسلة الناتج هو `Product A 2026`، مع مسافة بين القيمتين من الخليتين. تُظهر وسيلة الإيضاح هذا كإدخال واحد لكلا العمودين. يوضح الشكل أدناه النتيجة:
 
 ![Column chart with North and South values and the composite series name Product A 2026 in the legend](composite_series_name.png)
 
+### **الحصول على خلايا المصدر لأسماء السلاسل**
+
+لمعرفة مصدر اسم السلسلة، اقرأ [IChartSeries.getName](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getName--) وتحقق من [getDataSourceType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibasechartvalue/#getDataSourceType--). بالنسبة لـ `Worksheet`، تُعيد [getCellsAddressInWorkbook](https://reference.aspose.com/slides/androidjava/com.aspose.slides/istringchartvalue/#getCellsAddressInWorkbook--) عنوان الخلايا التي تزود الاسم. هذا العنوان يستثني القيم العددية للسلسلة ولا يمثل النطاق الكامل للبيانات في المخطط.
+
+بالنسبة للأنواع المصدرية الأخرى، تُعيد الطريقة سلسلة فارغة. لا تزال السلسلة يمكن أن يكون لها اسم، مثل قيمة حرفية، حتى عندما لا يتوفر عنوان ورقة عمل.
+
+المثال التالي يفترض أن الشكل الأول على الشريحة الأولى من `sample.pptx` هو مخطط. بعض أسماء السلاسل تُستمد من خلايا ورقة العمل، وواحدة هي حرفية. يطبع المثال كل اسم، نوع مصدره، وعنوان ورقة العمل إذا كان متوفرًا.
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation("sample.pptx");
+try {
+    IChart chart = (IChart) presentation.getSlides().get_Item(0).getShapes().get_Item(0);
+
+    for (IChartSeries series : chart.getChartData().getSeries()) {
+        IStringChartValue name = series.getName();
+        String address = name.getCellsAddressInWorkbook();
+        int sourceType = name.getDataSourceType();
+        String source = sourceType == DataSourceType.Worksheet ? "Worksheet" : "StringLiterals";
+
+        System.out.println("Series name: " + name);
+        System.out.println("Data source: " + source);
+        System.out.println(address == null || address.isEmpty() ? "No worksheet address is available for this source type." : "Worksheet address: " + address);
+    }
+} finally {
+    presentation.dispose();
+}
+```
+
 ## **الحصول على لون تعبئة السلسلة التلقائي**
 
-تُعيد [IChartSeries.getAutomaticSeriesColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getAutomaticSeriesColor--) اللون المحسوب من فهرس السلسلة ونمط المخطط كعدد صحيح من نوع Android ARGB. هذا هو اللون المستخدم عندما لم تُحدَّد تعبئة السلسلة صراحة. قراءة الطريقة تُعيد اللون المحسوب؛ لا تُعيّن تعبئة جديدة.
+يرجع [IChartSeries.getAutomaticSeriesColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getAutomaticSeriesColor--) اللون المحسوب من فهرس السلسلة ونمط المخطط كعدد صحيح لون Android ARGB. هذا هو اللون المستخدم عندما لا تُحدد تعبئة السلسلة صراحة. قراءة الطريقة لا تُعيّن تعبئة جديدة.
 
 المثال التالي يطبع عدد اللون التلقائي لكل سلسلة افتراضية:
 
@@ -283,13 +313,13 @@ try {
 }
 ```
 
-القيم الصحيحة الدقيقة تعتمد على نمط المخطط والموضوع.
+تعتمد القيم الصحيحة الدقيقة على نمط المخطط والموضوع.
 
-## **تعيين تعبئة عكسية للون لسلسلة مخطط**
+## **تعيين تعبئة مقلوبة لسلسلة المخطط**
 
-لسلاسل الأعمدة، الأشرطة، والفقاعات، يمكن لـ [IChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#setInvertIfNegative-boolean-) عرض القيم السالبة بتعبئة مختلفة. عيّن التعبئة العادية للسلسلة إلى صلبة، فعل العكس، وعيّن لون القيمة السالبة عبر [IChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getInvertedSolidFillColor--). تبقى الأرقام السالبة دون تغيير في دفتر العمل؛ يتغيّر لون العرض فقط.
+لسلاسل الأعمدة، الأشرطة، والفقاعات، يمكن لـ [IChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#setInvertIfNegative-boolean-) عرض القيم السلبية بتعبئة مختلفة. عيّن تعبئة السلسلة العادية إلى صلبة، فعل الانقلاب، وعيّن لون القيمة السلبية عبر [IChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getInvertedSolidFillColor--). تظل الأرقام السالبة دون تغيير في دفتر العمل؛ يتغير لون العرض فقط.
 
-المثال التالي يستبدل بيانات المخطط الافتراضية بسلسلة واحدة. يحتوي الصف 0 من الورقة على اسم السلسلة، العمود 0 على أسماء الفئات، والعمود 1 على القيم:
+المثال التالي يستبدل بيانات المخطط الافتراضية بسلسلة واحدة. الصف 0 في ورقة العمل يحتوي على اسم السلسلة، العمود 0 يحتوي على أسماء الفئات، والعمود 1 يحتوي على القيم:
 
 ```java
 import com.aspose.slides.*;
@@ -348,7 +378,7 @@ try {
 
 ![The inverted solid fill color](inverted_solid_fill_color.png)
 
-يمكنك تفعيل العكس لنقطة واحدة عبر [IChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/#setInvertIfNegative-boolean-). في المثال التالي يُعطَّل العكس للسلسلة ويُفعَّل فقط للنقطة المختارة. تُعيَّن النقطة كذلك قيمة سالبة لتظهر التأثير:
+يمكنك تمكين الانقلاب لنقطة واحدة عبر [IChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/#setInvertIfNegative-boolean-). في المثال التالي، يُعطل الانقلاب للسلسلة ويُفعّل فقط للنقطة المحددة. تُعيّن النقطة أيضًا قيمة سلبية لإظهار التأثير:
 
 ```java
 import com.aspose.slides.*;
@@ -382,11 +412,11 @@ try {
 }
 ```
 
-## **مسح قيمة نقطة بيانات محددة**
+## **مسح قيمة نقطة بيانات معينة**
 
-لجعل نقطة واحدة فارغة دون إزالة النقاط الأخرى، عيّن خلية دفتر العمل الداعمة لها إلى `null`. بالنسبة إلى مخطط الأعمدة، تتوفر القيمة المرسومة عبر [IChartDataPoint.getValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/#getValue--). تبقى نقطة البيانات في نفس موقع الفئة، لكن المخطط يتعامل مع قيمتها كقيمة فارغة وفق إعدادات القيم الفارغة للمخطط.
+لجعل نقطة واحدة فارغة دون إزالة باقي النقاط، عيّن خلية دفتر العمل الداعمة لها إلى `null`. في مخطط عمودي، تكون القيمة المرسومة متاحة عبر [IChartDataPoint.getValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/#getValue--). تبقى نقطة البيانات في موقع الفئة نفسه، لكن المخطط يتعامل مع قيمتها كفراغ وفقًا لإعدادات القيم الفارغة للمخطط.
 
-المثال التالي يمسح النقطة الثانية فقط في السلسلة الأولى:
+المثال التالي يمسح فقط النقطة الثانية في السلسلة الأولى:
 
 ```java
 import com.aspose.slides.*;
@@ -411,17 +441,17 @@ try {
 }
 ```
 
-تستخدم مخططات التشتت خلايا X و Y منفصلة، وتستخدم مخططات الفقاعات أيضاً خلية حجم. امسح فقط الخلية التي تمثل القيمة التي تريد إزالتها. لا تستدعِ [IChartDataPointCollection.clear](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapointcollection/#clear--) عندما ترغب في إبقاء باقي النقاط، إذ سيؤدي ذلك إلى إزالة كل نقاط البيانات من التجميع.
+تستخدم المخططات النثرية خلايا X وY منفصلة، وتستخدم مخططات الفقاعات أيضًا خلية حجم. امسح فقط الخلية التي تمثل القيمة التي تريد إزالتها. لا تستدعِ [IChartDataPointCollection.clear](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapointcollection/#clear--) عندما تريد الإبقاء على باقي النقاط، لأن هذه الطريقة تزيل كل نقاط البيانات من التجميع.
 
 ## **التحكم في عرض الخلايا الفارغة**
 
-الخلايا المخفية التي تحتوي على قيم هي حالة منفصلة عن الخلايا الفارغة. لتضمين أو استبعاد البيانات من صفوف وأعمدة الورقة المخفية، راجع [Include Data from Hidden Rows and Columns](/slides/ar/androidjava/chart-workbook/#include-data-from-hidden-rows-and-columns).
+الخلايا المخفية التي تحتوي على قيم هي حالة منفصلة عن الخلايا الفارغة. لتضمين أو استبعاد البيانات من الصفوف والأعمدة المخفية في ورقة العمل، راجع [Include Data from Hidden Rows and Columns](/slides/ar/androidjava/chart-workbook/#include-data-from-hidden-rows-and-columns).
 
-تمثل خلية دفتر العمل الفارغة بيانات مفقودة؛ بينما تمثل الخلية التي تحتوي على `0` قيمة عددية معروفة. استدعِ [IChartDataCell.setValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatacell/#setValue-java.lang.Object-) مع `null` لجعل الخلية فارغة. يظل الصفر العددي صفرًا بغض النظر عن إعداد الخلايا الفارغة.
+تمثل الخلية الفارغة في دفتر العمل بيانات مفقودة؛ الخلية التي تحتوي على `0` تمثل قيمة عددية معروفة. استدعِ [IChartDataCell.setValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatacell/#setValue-java.lang.Object-) مع `null` لجعل الخلية فارغة. يبقى الصفر الرقمي صفرًا بغض النظر عن إعداد الخلايا الفارغة.
 
-استخدم [IChart.setDisplayBlanksAs](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichart/#setDisplayBlanksAs-int-) لاختيار طريقة عرض المخطط للخلايا الفارغة. يطبق هذا الإعداد على المخطط كاملًا. يغيّر طريقة رسم الفراغات دون ملء خلية دفتر العمل الفارغة بصفر أو قيمة مُق interpolation.
+استخدم [IChart.setDisplayBlanksAs](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichart/#setDisplayBlanksAs-int-) لاختيار طريقة عرض المخطط للخلايا الفارغة. يطبّق هذا الإعداد على المخطط بأكمله. يغيّر طريقة رسم الفواصل دون ملء الخلية الفارغة بصفر أو قيمة مُتوسطة.
 
-المثال التالي المستقل يُنشئ مخططًا خطيًا بسلسلة واحدة، يمسح القيمة لليوم 3، ويحفظ المخطط نفسه بثلاث وضعيات. لا يُطلَب ملف إدخال. يستخدم [IChartDataWorkbook](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdataworkbook/) الورقة 0، العمود 0 لتسميات الفئات، والعمود 1 للقيم؛ الصف 0 يحمل اسم السلسلة. البيانات النهائية هي `10, 20, empty, 30, 40`.
+المثال المتكامل التالي يُنشئ مخطط خط مع سلسلة واحدة، يمسح القيمة لليوم 3، ويحفظ المخطط نفسه مع كل وضع. لا يلزم ملف إدخال. يستخدم [IChartDataWorkbook](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdataworkbook/) ورقة عمل 0، العمود 0 لتسميات الفئات، والعمود 1 للقيم؛ الصف 0 يحمل اسم السلسلة. البيانات النهائية هي `10, 20, empty, 30, 40`.
 
 ```java
 import com.aspose.slides.*;
@@ -448,7 +478,7 @@ try {
         series.getDataPoints().addDataPointForLineSeries(valueCell);
     }
 
-    // اترك اليوم 3 فارغًا فعليًا، مع الاحتفاظ بفئته ونقطة البيانات الخاصة به.
+    // اترك اليوم الثالث فارغًا فعليًا، مع الحفاظ على فئته ونقطة البيانات الخاصة به.
     workbook.getCell(0, 3, 1).setValue(null);
 
     int[] modes = { DisplayBlanksAsType.Gap, DisplayBlanksAsType.Zero, DisplayBlanksAsType.Span };
@@ -462,19 +492,19 @@ try {
 }
 ```
 
-كل ملف إخراج يخزن الوضع المُعيَّن قبل الحفظ: `empty_cells_Gap.pptx`، `empty_cells_Zero.pptx`، و `empty_cells_Span.pptx`. لحفظ نسخة واحدة فقط، عيّن الوضع المطلوب واحفظ العرض التقديمي مرة واحدة بدلًا من التكرار على جميع الأوضاع.
+كل ملف ناتج يخزن الوضع المُعيّن قبل الحفظ: `empty_cells_Gap.pptx`، `empty_cells_Zero.pptx`، و`empty_cells_Span.pptx`. لحفظ نسخة واحدة فقط، عيّن الوضع المطلوب واحفظ العرض التقديمي مرة واحدة بدلاً من التكرار على جميع الأوضاع.
 
-المقارنة أدناه تُظهر نفس البيانات في الملفات الثلاثة. اليوم 3 فارغ في دفتر العمل في كل حالة:
+المقارنة أدناه تُظهر نفس البيانات في جميع الملفات الثلاثة. اليوم 3 فارغ في دفتر العمل في كل حالة:
 
 ![Line charts with identical data: Gap breaks the line at Day 3, Zero drops the line to zero, and Span connects Day 2 to Day 4.](display_blanks_as.png)
 
-يعتمد التأثير الظاهر على نوع المخطط. يجعل مخطط الخط الثلاث أوضاع سهلة المقارنة. لا تمتلك مخططات الأعمدة والشرائح خطًا لربط الفواصل، لذا لا يمكن لـ `Span` إنتاج قطعة ربط كما في الأعلى؛ قد تبدو عمود مفقود وعمود صفر الارتفاع متشابهان. وبالمثل، لا يُظهر مخطط التشتت مع مؤشرات فقط خطًا رابطًا. لا تتوقع ثلاث نتائج مميزة لكل نوع مخطط؛ تحقق من الإخراج للنوع الذي تستخدمه.
+يعتمد التأثير الظاهري على نوع المخطط. يجعل مخطط الخط جميع الأوضاع الثلاثة سهلة المقارنة. لا تمتلك مخططات الأعمدة والشريط خطًا للربط عبر فئة مفقودة، لذا لا يمكن لـ `Span` إنتاج الجزء المتصل الموضح أعلاه؛ يمكن أن تبدو العمود المفقود وعمود الصفر بنفس الشكل. بالمثل، لا يحتوي مخطط النثر مع العلامات فقط على خط رابط. لا تتوقع ثلاث نتائج متميزة لكل نوع مخطط؛ تحقق من المخرجات للنوع الذي تستخدمه.
 
-## **تعيين عرض فجوة السلسلة**
+## **تعيين عرض الفجوة بين السلاسل**
 
-عرض الفجوة هو المسافة بين عنقود الأعمدة أو الأشرطة المتجاورة، تُعبر عنها كنسبة مئوية من عرض العمود أو الشريط. مثل التداخل، ينتمي إلى مجموعة السلسلة الأصلية وليس إلى سلسلة واحدة. استدعِ [IChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseriesgroup/#setGapWidth-int-) مرة واحدة للمجموعة. القيمة الأكبر تُنشئ مساحة أكبر بين العناقيد؛ والقيمة الأصغر تجعلها أكثر كثافة.
+عرض الفجوة هو المسافة بين مجموعات الأشرطة أو الأعمدة المتجاورة، يُعبّر عنه بنسبة من عرض العمود أو الشريط. مثل التداخل، ينتمي إلى مجموعة السلسلة الأصلية وليس إلى سلسلة واحدة. استدعِ [IChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseriesgroup/#setGapWidth-int-) مرة واحدة للمجموعة. القيمة الأكبر تُنشئ مساحة أكبر بين المجموعات؛ القيمة الأصغر تجعلها أكثر كثافة.
 
-المثال التالي يغيّر عرض الفجوة ويحفظ العرض التقديمي النهائي فقط:
+المثال التالي يُغيّر عرض الفجوة ويحفظ العرض التقديمي النهائي فقط:
 
 ```java
 import com.aspose.slides.*;
@@ -504,11 +534,11 @@ try {
 
 ## **إظهار أو إخفاء خطوط السلسلة**
 
-خطوط السلسلة تربط بصريًا الأجزاء المرتبطة من المخطط. استخدم [IChartSeriesGroup.setSeriesLines](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseriesgroup/#setSeriesLines-boolean-) لإظهارها أو إخفائها في مخططات الشريط المرتبطة المدعومة ومخططات Pie of Pie. في مخططات الشريط والعمود المتراكم ثنائي الأبعاد، تربط حدود الكومة المقابلة عبر الفئات. في مخططات Pie of Pie و Bar of Pie، تربط المخطط الرئيسي بالمخطط الثانوي. هذا الإعداد ليس موصلًا عامًا لأنواع مخططات أخرى.
+خطوط السلسلة تربط بصريًا أجزاءً متعلقة من المخطط. استخدم [IChartSeriesGroup.setSeriesLines](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseriesgroup/#setSeriesLines-boolean-) لإظهارها أو إخفائها في المخططات المدعومة من نوع شريط مكدس وPie of Pie. في مخططات شريط وعمود مكدس ثنائية الأبعاد، تربط حدود المكدس المقابلة عبر الفئات. في مخططات Pie of Pie وBar of Pie، تربط المخطط الرئيسي بالمخطط الثانوي. هذا الإعداد ليس موصلًا عامًا لأنواع المخططات الأخرى.
 
-الوصول إلى المجموعة عبر [IChartSeries.getParentSeriesGroup](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getParentSeriesGroup--). يُطبق الإعداد على كل سلسلة في تلك المجموعة. تُعَدُّ [IChartSeries.hasSeriesLines](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#hasSeriesLines--) للقراءة فقط وتعكس إعداد المجموعة الأصلية؛ استدعِ مُعِد المجموعة لتحديثه.
+الوصول إلى المجموعة يكون عبر [IChartSeries.getParentSeriesGroup](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getParentSeriesGroup--). ينطبق الإعداد على كل سلسلة في تلك المجموعة. [IChartSeries.hasSeriesLines](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#hasSeriesLines--) للقراءة فقط ويعكس إعداد المجموعة الأصلية؛ استدعِ مُعيّن المجموعة لتحديثه.
 
-المثال التالي ينشئ مخططًا واحدًا من نوع [PieOfPie](https://reference.aspose.com/slides/androidjava/com.aspose.slides/charttype/#PieOfPie) ببيانات افتراضية. يحفظ المخطط نفسه مع تمكين خطوط السلسلة ثم تعطيلها، مُنتجًا عرضين تقديميين للمقارنة.
+المثال التالي ينشئ مخطط [PieOfPie](https://reference.aspose.com/slides/androidjava/com.aspose.slides/charttype/#PieOfPie) واحد ببيانات افتراضية. يحفظ المخطط نفسه مع تمكين خطوط السلسلة ثم تعطيلها، منتجًا عرضين تقديميين للمقارنة.
 
 ```java
 import com.aspose.slides.*;
@@ -531,51 +561,51 @@ try {
 }
 ```
 
-| Series lines enabled | Series lines disabled |
+| تمكين خطوط السلسلة | تعطيل خطوط السلسلة |
 | --- | --- |
 | ![Pie of Pie chart with series lines enabled](series_lines_enabled.png) | ![Pie of Pie chart with series lines disabled](series_lines_disabled.png) |
-| The two lines connect the main pie to the secondary pie. | Both pies remain visible, but the connecting lines are hidden. |
+| الخطان يربطان الفطيرة الرئيسية بالفطيرة الثانوية. | تبقى الفطيرتان مرئيتين، لكن خطوط الربط مخفية. |
 
-تختلف خطوط السلسلة عن خطوط القادة لتسميات البيانات التي تربط التسميات بنقاطها، وعن خطوط الشبكة التي تُحدِّد الفواصل على محاور المخطط، وعن خطوط المخططات الخطية التي تمثل قيم البيانات. هذا الإعداد لا يتحكم في تلك العناصر.
+تختلف خطوط السلسلة عن خطوط القادة لتسميات البيانات، التي تربط التسميات بنقاط البيانات؛ خطوط الشبكة التي تحدد الفواصل على محاور المخطط؛ وخطوط المخطط الخطي التي تمثل قيم البيانات. لا يتحكم هذا الإعداد في هذه العناصر.
 
 ## **الأسئلة المتكررة**
 
 **ما أنواع المخططات التي تدعم سلاسل البيانات؟**
 
-جميع أنواع المخططات المتضمنة في تعداد [ChartType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/charttype/) تستخدم بيانات المخطط، لكن سلاسِلها لا تتشارك دائمًا نفس هيكل القيم أو الإعدادات. على سبيل المثال، تستخدم المخططات الفئوية فئاتًا وقيمًا، وتستخدم مخططات التشتت قيم X و Y، وتضيف مخططات الفقاعات أحجام الفقاعات. استخدم طريقة إنشاء النقطة التي تتطابق مع نوع السلسلة. تنطبق خيارات مثل التداخل وعرض الفجوة فقط على مجموعات الأعمدة أو الأشرطة المتوافقة.
+جميع أنواع المخططات الممثلة في تعداد [ChartType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/charttype/) تستخدم بيانات المخطط، لكن سلاسلها لا تشترك جميعًا في نفس هيكل القيم أو الإعدادات. على سبيل المثال، تستخدم مخططات الفئات الفئات والقيم، وتستخدم مخططات النثر قيم X وY، وتضيف مخططات الفقاعات أحجام الفقاعات. استخدم طريقة إنشاء نقطة البيانات التي تتطابق مع نوع السلسلة. تنطبق الخيارات مثل التداخل وعرض الفجوة فقط على مجموعات الأشرطة أو الأعمدة المتوافقة.
 
-**ما هو مجموعة سلاسل المخطط؟**
+**ما هي مجموعة سلاسل المخطط؟**
 
-يحتوي [IChartSeriesGroup](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseriesgroup/) على سلاسل متوافقة تشترك في إعدادات تخطيط على مستوى المجموعة. يمكن أن يحتوي مخطط مركب على أكثر من مجموعة، لذلك لا يفرض تغيير المجموعة التي يُصل إليها من خلال سلسلة واحدة تعديل كل السلاسل في المخطط.
+تحتوي [IChartSeriesGroup](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseriesgroup/) على سلاسل متوافقة تشترك في إعدادات التخطيط على مستوى المجموعة. يمكن أن يحتوي مخطط مركب على أكثر من مجموعة، لذا فإن تغيير المجموعة التي تُوصل من خلال سلسلة واحدة لا يغيّر بالضرورة كل السلاسل في المخطط.
 
 **هل يحتوي المخطط الذي تم إنشاؤه حديثًا على بيانات افتراضية؟**
 
-نعم. بشكل افتراضي، يُنشئ [IShapeCollection.addChart](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapecollection/#addChart-int-float-float-float-float-) سلاسل، فئات، وقيم نموذجية. يمكنك تعديل تلك الخلايا أو مسح كل من مجموعات السلاسل والفئات قبل إضافة مجموعة بيانات مخصَّصة تمامًا. يمكن أيضًا تحميل نسخة تُنشئ مخططًا بدون بيانات افتراضية.
+نعم. بشكل افتراضي، تنشئ [IShapeCollection.addChart](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapecollection/#addChart-int-float-float-float-float-) سلاسل وعناصر فئة وقيم تجريبية. يمكنك تعديل تلك الخلايا أو مسح مجموعات السلاسل والفئات قبل إضافة مجموعة بيانات مخصصة بالكامل. يمكن أيضًا لعملية تحميل مفرطة إنشاء مخطط بدون بيانات افتراضية.
 
 **كيف ترتبط كائنات المخطط بخلايا دفتر العمل؟**
 
-تشير أسماء السلاسل، تسميات الفئات، وقيم نقاط البيانات إلى خلايا في [IChartDataWorkbook](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdataworkbook/). يؤدي تعديل خلية مُشار إليها إلى تحديث العنصر المقابل في المخطط. عند بناء بيانات مخصَّصة، حافظ على توافق صفوف الفئات وصفوف قيم السلاسل بحيث تُرسم كل نقطة تحت الفئة المقصودة.
+تشير أسماء السلاسل، تسميات الفئات، وقيم نقاط البيانات إلى خلايا في [IChartDataWorkbook](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdataworkbook/). يؤدي تغيير الخلية المشار إليها إلى تحديث العنصر المقابل في المخطط. عند بناء بيانات مخصصة، احرص على أن تكون صفوف الفئات وصفوف قيم السلسلة محاذية بحيث تُرسم كل نقطة تحت الفئة المقصودة.
 
-**كيف أقوم بمسح نقطة واحدة بدلًا من مسح السلسلة بأكملها؟**
+**كيف يمكن مسح نقطة واحدة بدلاً من السلسلة بأكملها؟**
 
-عيّن خلية القيمة ذات الصلة إلى `null` للاحتفاظ بموضع الفئة للنقطة كقيمة فارغة. استخدم [IChartDataPointCollection.clear](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapointcollection/#clear--) فقط عندما ترغب في إزالة جميع النقاط من تلك السلسلة.
+عيّن خلية القيمة ذات الصلة إلى `null` للحفاظ على موقع الفئة للنقطة كقيمة فارغة. استخدم [IChartDataPointCollection.clear](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapointcollection/#clear--) فقط عندما تكون نية حذف جميع النقاط من تلك السلسلة. إذا أزلت الفئات أيضًا، حدّث كل السلاسل بحيث تظل قيمها متوافقة مع مجموعة الفئات.
 
-**كيف تُعرَض النقاط الفارغة؟**
+**كيف تُعرض النقاط الفارغة؟**
 
-النتيجة تعتمد على نوع المخطط والقيمة المكوَّنة عبر [IChart.setDisplayBlanksAs](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichart/#setDisplayBlanksAs-int-). يمكن للمخططات المدعومة عرض الفراغات ك فجوات، كقيم صفرية، أو بربط النقاط المجاورة. اختر الإعداد الذي يعكس معنى البيانات المفقودة في عرضك. راجع [Control the Display of Empty Cells](#control-the-display-of-empty-cells) للحصول على مثال كامل ومقارنة بصرية.
+النتيجة تعتمد على نوع المخطط والقيمة المُضبوطة عبر [IChart.setDisplayBlanksAs](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichart/#setDisplayBlanksAs-int-). يمكن للمخططات المدعومة عرض الفراغات كفجوات، كقيم صفرية، أو بربط النقاط المجاورة. اختر الإعداد الذي يتماشى مع معنى البيانات المفقودة في العرض التقديمي الخاص بك. طالع [Control the Display of Empty Cells](#control-the-display-of-empty-cells) للحصول على مثال كامل ومقارنة بصرية.
 
 **كيف يتم تنسيق القيم السالبة؟**
 
-بالنسبة إلى السلاسل المدعومة من الأشرطة، الأعمدة، والفقاعات، استدعِ [IChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#setInvertIfNegative-boolean-) وعين اللون العائد من [IChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getInvertedSolidFillColor--). يمكنك تجاوز السلوك لنقطة فردية باستخدام [IChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/#setInvertIfNegative-boolean-). تؤثر هذه الأساليب على التنسيق، وليس على القيم الرقمية المخزنة.
+بالنسبة لسلاسل الأعمدة، الأشرطة، والفقاعات المدعومة، استدعِ [IChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#setInvertIfNegative-boolean-) وعين اللون الناتج عبر [IChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getInvertedSolidFillColor--). يمكنك تجاوز السلوك لنقطة معينة باستخدام [IChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/#setInvertIfNegative-boolean-). تؤثر هذه الأساليب على التنسيق، وليس على القيم العددية المخزنة.
 
-**أي تنسيق ينتصر عندما يتم تنسيق كل من السلسلة والنقطة؟**
+**أي تنسيق ينتصر عندما يُنسق كل من السلسلة والنقطة؟**
 
-تأخذ تنسيقات النقطة الصريحة الأولوية لتلك النقطة. تستمر النقاط الأخرى في استخدام تنسيق السلسلة الصريح أو، عندما لا يُعرَّف تنسيق السلسلة، النمط والموضوع التلقائي للمخطط. تتحكم إعدادات المجموعة مثل التداخل وعرض الفجوة في التخطيط ولا تُعيد كتابة تنسيق النقطة.
+يتفوق تنسيق النقطة الصريحة لتلك النقطة. تستمر النقاط الأخرى في استخدام تنسيق السلسلة الصريح أو، عندما لا يُعرَّف تنسيق السلسلة، النمط والموضوع التلقائي للمخطط. تتحكم إعدادات المجموعة مثل التداخل وعرض الفجوة في التخطيط ولا تُعطل تنسيقات النقاط الفردية.
 
-**هل هناك حد لعدد السلاسل التي يمكن أن يحتويها المخطط؟**
+**هل هناك حد لعدد السلاسل التي يمكن للمخطط احتواؤها؟**
 
-لا يفرض Aspose.Slides حدًا ثابتًا منفصلًا لعدد السلاسل. في الواقع، تحدد قيود ملف العرض التقديمي، الذاكرة المتاحة، وقت العرض، وقابلية قراءة المخطط حدًا عمليًا.
+لا يفرض Aspose.Slides حدًا ثابتًا منفصلًا لعدد السلاسل. في الممارسة العملية، تحدد قيود ملف العرض التقديمي، الذاكرة المتاحة، زمن التقديم، وقابلية قراءة المخطط حدًا عمليًا.
 
-**ماذا يجب أن أغيّر عندما تكون الأعمدة قريبة جدًا من بعضها أو بعيدًا جدًا؟**
+**ماذا يجب تعديل عندما تكون الأعمدة قريبة جدًا من بعضها أو متباعدة كثيرًا؟**
 
-استدعِ [IChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseriesgroup/#setGapWidth-int-) على مجموعة السلاسل الأصلية المناسبة. زِد القيمة لتوسيع المسافة بين العناقيد، أو قلّلها لتقريب العناقيد من بعضها.
+استدعِ [IChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseriesgroup/#setGapWidth-int-) على مجموعة السلسلة الأصلية المناسبة. زد القيمة لتوسيع المسافة بين المجموعات، أو قللها لتقريب المجموعات من بعضها.

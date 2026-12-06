@@ -1,5 +1,5 @@
 ---
-title: Egyéni animációs viselkedések létrehozása és módosítása C++-ban
+title: Egyéni animációs viselkedések létrehozása és módosítása C++‑ban
 linktitle: Egyéni animáció
 type: docs
 weight: 151
@@ -12,34 +12,34 @@ keywords:
 - prezentáció
 - C++
 - Aspose.Slides
-description: "Egyéni animációs viselkedések és szerkeszthető mozgásútvonalak létrehozása, ellenőrzése és módosítása PowerPoint prezentációkban az Aspose.Slides for C++ segítségével."
+description: "Egyéni animációs viselkedések és szerkeszthető mozgásútvonalak létrehozása, megtekintése és módosítása PowerPoint‑prezentációkban az Aspose.Slides for C++ segítségével."
 ---
 ## **Áttekintés**
 
-Az egyéni animációs viselkedések lehetővé teszik, hogy egy animációs effektuson belül egyedi műveleteket irányítsunk, például szín megváltoztatását, alakzat forgatását vagy egy szerkeszthető mozgási útvonal követését. Ez az útmutató bemutatja, hogyan hozhatunk létre és kombinálhatunk viselkedéseket, hogyan állíthatjuk be azok időzítését, hogyan vizsgálhatjuk és módosíthatjuk a meglévő animációkat, valamint hogyan ellenőrizhetjük, hogy a tulajdonságaik megmaradnak-e a prezentáció mentése és újbóli megnyitása után.
+Az egyedi animációs viselkedések lehetővé teszik egy animációs hatás egyes műveleteinek vezérlését, például színcsere, alakzat forgatása vagy szerkeszthető mozgásútvonal követése. Ez az útmutató bemutatja, hogyan hozhatók létre és kombinálhatók a viselkedések, hogyan állítható be azok időzítése, hogyan vizsgálhatók és módosíthatók a meglévő animációk, valamint hogyan ellenőrizhető, hogy a tulajdonságok megmaradnak-e a prezentáció mentése és újra megnyitása után.
 
-Előre meghatározott effektusok és kattintás‑aktiválók esetén lásd a [Shape Animation](/slides/hu/cpp/shape-animation/)-t.
+Az előre definiált hatások és kattintásindítók tekintetében lásd a [Alakzatanimáció](/slides/hu/cpp/shape-animation/) oldalt.
 
-## **Az animációs modell megértése**
+## **Ismerje meg az animációmodellt**
 
-Az animáció a következő struktúrában van szervezve: **Timeline → Sequence → Effect → Behaviors**:
+Az animáció a **Idővonal → Szekvencia → Hatás → Viselkedések** struktúrában van szervezve:
 
-- A dián található [get_Timeline](https://reference.aspose.com/slides/hu/cpp/aspose.slides/ibaseslide/get_timeline/) a fő szekvenciát és az interaktív szekvenciákat tartalmazza.
-- Egy [ISequence](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/isequence/) effektusokat tartalmaz, amelyek különböző alakzatokra irányulhatnak.
-- Egy [IEffect](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/ieffect/) meghatározza a célt alakzatot, az előre beállított effektust, az al‑típust és az effektus időzítését.
-- [IEffect::get_Behaviors](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/ieffect/get_behaviors/) tartalmazza azokat a műveleteket, amelyek megvalósítják az effektust: szín megváltoztatása, mozgatás, forgatás, tulajdonság beállítása stb.
+- A dia [get_Timeline](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_timeline/) tartalmazza a fő szekvenciát és az interaktív szekvenciákat.
+- Egy [ISequence](https://reference.aspose.com/slides/cpp/aspose.slides.animation/isequence/) hatásokat tartalmaz, amelyek különböző alakzatokra célozhatnak.
+- Egy [IEffect](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ieffect/) meghatározza a célalakzatot, az előre beállított hatást, az al típust és az időzítést.
+- Az [IEffect::get_Behaviors](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ieffect/get_behaviors/) a hatást megvalósító műveleteket tartalmazza: színcsere, mozgatás, forgatás, tulajdonság beállítása stb.
 
-## **Egyéni viselkedések létrehozása**
+## **Egyedi viselkedések létrehozása**
 
-Hívja meg az [ISequence::AddEffect](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/isequence/addeffect/) metódust egy effektus létrehozásához, majd érje el annak [get_Behaviors](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/ieffect/get_behaviors/) gyűjteményét. Egy előre beállított effektus automatikusan feltöltheti ezt a gyűjteményt. Bővítse a preset műveleteit, vagy használja a [Clear](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/ibehaviorcollection/clear/) metódust, ha szándékosan felül akarja írni őket.
+Használja az [ISequence::AddEffect](https://reference.aspose.com/slides/cpp/aspose.slides.animation/isequence/addeffect/) metódust egy hatás létrehozásához, majd a [get_Behaviors](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ieffect/get_behaviors/) gyűjtemény eléréséhez. Egy előre beállított hatás automatikusan feltöltheti ezt a gyűjteményt. Tartsa meg a műveleteket az előre beállított kibővítésekor, vagy használja a [Clear](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorcollection/clear/) metódust, ha szándékosan lecseréli őket.
 
-[IBehaviorFactory](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/ibehaviorfactory/) a lent illusztrált nyolc viselkedéstípust hozza létre. A mozgás a [Build a Motion Path](#build-a-motion-path) szekcióban kerül tárgyalásra. Minden létrehozási példa egy önálló kódrészlet, amely egy függvényen belül futtatható; a későbbi szerkesztési példák megadják, melyik kimeneti fájlt használják.
+[IBehaviorFactory](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorfactory/) a nyolc alábbi viselkedéstípust hozza létre. A mozgás a [Mozgásútvonal felépítése](#build-a-motion-path) szekcióban van leírva. Minden létrehozási példakód önálló függvényen belül futtatható; a későbbi szerkesztési példák jelzik, melyik kimeneti fájlt használják.
 
 ### **Forgatás**
 
-Használja a [CreateRotationEffect](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/ibehaviorfactory/createrotationeffect/) metódust egy forgatás létrehozásához. A [get_By](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/irotationeffect/get_by/) relatív szöget ad meg fokban; a [get_From](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/irotationeffect/get_from/) és a [get_To](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/irotationeffect/get_to/) a kezdő‑ és végpontokat határozzák meg.
+Használja a [CreateRotationEffect](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorfactory/createrotationeffect/) metódust forgatás létrehozásához. A [get_By](https://reference.aspose.com/slides/cpp/aspose.slides.animation/irotationeffect/get_by/) relatív szöget fokban ad meg; a [get_From](https://reference.aspose.com/slides/cpp/aspose.slides.animation/irotationeffect/get_from/) és a [get_To](https://reference.aspose.com/slides/cpp/aspose.slides.animation/irotationeffect/get_to/) a végpontokat határozza meg.
 
-A példa egy Spin effektussal indul, lecseréli annak preset műveleteit egy forgatásra, és két másodperces időtartamot ad neki. A 90 fokos relatív szög egy negyedfordulatot jelent az alakzat kiinduló orientációjához képest, ezért a kezdő szög megadása nem szükséges.
+A példa egy Spin hatással indul, az előre beállított műveleteket egy forgatási viselkedésre cseréli, és ennek a műveletnek két másodperces időtartamot ad. A 90 fokos relatív szög egy negyed kör fordulatát jelenti az alakzat kiinduló tájolásához képest, így nincs szükség kifejezett kezdőszögre.
 
 ```cpp
 #include <DOM/Animation/BehaviorFactory.h>
@@ -84,13 +84,13 @@ presentation->Save(u"rotation.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-`rotation.pptx` egy alakzatot és egy forgatási viselkedést tartalmaz. Az alábbi gyűjtemény‑, időzítési‑ és forgatás‑szerkesztési példák ehhez a fájlhoz kapcsolódnak.
+`rotation.pptx` egy alakzatot és egy forgatási viselkedést tartalmaz. Az alábbi gyűjtemény, időzítési és forgatás‑szerkesztési példák ezt a fájlt használják.
 
 ### **Méretezés**
 
-Használja a [CreateScaleEffect](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/ibehaviorfactory/createscaleeffect/) metódust X/Y százalékos értékekkel: a [get_From](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/iscaleeffect/get_from/) és a [get_To](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/iscaleeffect/get_to/) a kiinduló és végső méretet írják le, míg a [get_By](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/iscaleeffect/get_by/) egy relatív változást ad meg. Itt a 100 az eredeti méretet jelenti.
+Használja a [CreateScaleEffect](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorfactory/createscaleeffect/) metódust X/Y százalékokkal: a [get_From](https://reference.aspose.com/slides/cpp/aspose.slides.animation/iscaleeffect/get_from/) és a [get_To](https://reference.aspose.com/slides/cpp/aspose.slides.animation/iscaleeffect/get_to/) a kezdő‑ és végméretet írja le, míg a [get_By](https://reference.aspose.com/slides/cpp/aspose.slides.animation/iscaleeffect/get_by/) egy relatív változást ad meg. Itt a 100 az eredeti méretet jelenti.
 
-A példa mindkét dimenziót 100 %‑ról 125 %‑ra növeli két másodperc alatt. Azonos vízszintes és függőleges százalékok megtartják az alakzat arányait; különböző százalékok nyújtanak egy dimenziót a másikhoz képest.
+A példa mindkét dimenziót 100 %‑ról 125 %‑ra növeli két másodperc alatt. Azonos vízszintes és függőleges százalékok megőrzik az alakzat arányait; eltérő százalékok az egyik dimenziót jobban nyújtják a másiknál.
 
 ```cpp
 #include <DOM/Animation/BehaviorFactory.h>
@@ -141,13 +141,15 @@ presentation->Dispose();
 
 ### **Szín**
 
-Használja a [CreateColorEffect](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/ibehaviorfactory/createcoloreffect/) metódust a kitöltés kék színről narancssárgára változtatásához. A [get_From](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/icoloreffect/get_from/) és a [get_To](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/icoloreffect/get_to/) színek; a [get_By](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/icoloreffect/get_by/) színeltolást jelent. Az [IBehavior::get_Properties](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/ibehavior/get_properties/) az animált attribútumot azonosítja.
+Válassza ki, hogyan interpoláljon a PowerPoint a [get_From](https://reference.aspose.com/slides/cpp/aspose.slides.animation/icoloreffect/get_from/) és a [get_To](https://reference.aspose.com/slides/cpp/aspose.slides.animation/icoloreffect/get_to/) kitöltőszínek között az [IColorEffect::get_ColorSpace](https://reference.aspose.com/slides/cpp/aspose.slides.animation/icoloreffect/get_colorspace/) segítségével. A [ColorSpace::RGB](https://reference.aspose.com/slides/cpp/aspose.slides.animation/colorspace/) a vörös, zöld és kék csatornákat interpolálja. A HSL a árnyalat, telítettség és fényerő szerint dolgozik. HSL esetén az [IColorEffect::get_Direction](https://reference.aspose.com/slides/cpp/aspose.slides.animation/icoloreffect/get_direction/) a [óramutató járásával megegyező vagy ellentétes](https://reference.aspose.com/slides/cpp/aspose.slides.animation/colordirection/) útvonalat választja a színkerék körül. Mindkét irány a kezdőszíntől a végszínig animál, miközben az alakzat a helyén marad.
 
-Az alakzat szilárd kitöltése kék színre van inicializálva, ami megegyezik az animáció kezdőszínével. A kitöltés‑szín attribútum kiválasztása azt mondja a viselkedésnek, melyik alakzatrészt kell módosítania; a színek önmagukban nem határozzák meg az attribútumot. A mentett effektus két másodperces átmenetet ír le narancssárgára.
+A példa a [CreateColorEffect](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorfactory/createcoloreffect/) segítségével animálja három téglalap kitöltését pirosról kékre. Mindhárom egyszerre indul és hat másodpercig fut.
 
 ```cpp
 #include <DOM/Animation/BehaviorFactory.h>
 #include <DOM/Animation/BehaviorProperty.h>
+#include <DOM/Animation/ColorDirection.h>
+#include <DOM/Animation/ColorSpace.h>
 #include <DOM/Animation/EffectSubtype.h>
 #include <DOM/Animation/EffectTriggerType.h>
 #include <DOM/Animation/EffectType.h>
@@ -178,32 +180,58 @@ using namespace System::Drawing;
 auto presentation = MakeObject<Presentation>();
 auto slide = presentation->get_Slide(0);
 
-auto shape = slide->get_Shapes()->AddAutoShape(ShapeType::Rectangle, 100, 100, 160, 80);
-shape->get_FillFormat()->set_FillType(FillType::Solid);
-shape->get_FillFormat()->get_SolidFillColor()->set_Color(Color::get_Blue());
-
-auto effect = slide->get_Timeline()->get_MainSequence()->AddEffect(shape, EffectType::ChangeFillColor, EffectSubtype::None, EffectTriggerType::OnClick);
-effect->get_Behaviors()->Clear();
-
 auto factory = MakeObject<BehaviorFactory>();
-auto color = factory->CreateColorEffect();
-color->get_Properties()->Add(BehaviorProperty::get_FillColor()->get_Value());
-color->get_From()->set_Color(Color::get_Blue());
-color->get_To()->set_Color(Color::get_Orange());
-color->get_Timing()->set_Duration(2.0f);
 
-effect->get_Behaviors()->Add(color);
+struct ColorSetting
+{
+    String label;
+    ColorSpace space;
+    ColorDirection direction;
+};
+const ColorSetting settings[] =
+{
+    {u"RGB", ColorSpace::RGB, ColorDirection::Clockwise},
+    {u"HSL clockwise", ColorSpace::HSL, ColorDirection::Clockwise},
+    {u"HSL counterclockwise", ColorSpace::HSL, ColorDirection::CounterClockwise}
+};
 
-presentation->Save(u"color.pptx", SaveFormat::Pptx);
+auto x = 30;
+for (const auto& setting : settings)
+{
+    auto shape = slide->get_Shapes()->AddAutoShape(ShapeType::Rectangle, x, 190, 210, 120);
+    shape->AddTextFrame(setting.label);
+    shape->get_FillFormat()->set_FillType(FillType::Solid);
+    shape->get_FillFormat()->get_SolidFillColor()->set_Color(Color::get_Red());
+
+    auto effect = slide->get_Timeline()->get_MainSequence()->AddEffect(shape, EffectType::ChangeFillColor, EffectSubtype::None, EffectTriggerType::WithPrevious);
+    effect->get_Behaviors()->Clear();
+
+    auto color = factory->CreateColorEffect();
+    color->get_Properties()->Add(BehaviorProperty::get_FillColor()->get_Value());
+    color->get_From()->set_Color(Color::get_Red());
+    color->get_To()->set_Color(Color::get_Blue());
+    color->set_ColorSpace(setting.space);
+    color->set_Direction(setting.direction);
+    color->get_Timing()->set_Duration(6.0f);
+    effect->get_Behaviors()->Add(color);
+
+    x += 225;
+}
+
+presentation->Save(u"color-spaces.pptx", SaveFormat::Pptx);
 
 presentation->Dispose();
 ```
 
+Nyissa meg a `color-spaces.pptx`‑et PowerPointben, és nyomja meg az **F5**‑öt a diavetítés indításához. Figyelje meg a kitöltések középponti állapotát. Az RGB téglalap sötét lila színben, az óramutató járásával megegyező HSL téglalap zöldben, az ellentétes HSL téglalap élénk magentában halad át.
+
+![Three rectangles changing from red to blue in PowerPoint through dark purple, green, and magenta respectively.](color-spaces.gif)
+
 ### **Szűrő**
 
-Használja a [CreateFilterEffect](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/ibehaviorfactory/createfiltereffect/) metódust egy törlés kiválasztásához. A [get_Type](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/ifiltereffect/get_type/), a [get_Subtype](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/ifiltereffect/get_subtype/) és a [get_Reveal](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/ifiltereffect/get_reveal/) a szűrőt, az irányt és azt határozzák meg, hogy a forma megjelenik vagy elrejtődik.
+Használja a [CreateFilterEffect](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorfactory/createfiltereffect/) metódust egy áttörlés (wipe) kiválasztásához. A [get_Type](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ifiltereffect/get_type/), a [get_Subtype](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ifiltereffect/get_subtype/) és a [get_Reveal](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ifiltereffect/get_reveal/) a szűrőt, az irányt és azt határozza meg, hogy a alakzatot felfedje vagy elrejtse.
 
-Ez a példa egy két másodperces törlést konfigurál, amely a jobb‑irányú al‑típussal jeleníti meg az alakzatot. A szűrő beállítások a viselkedéshez tartoznak az effektuson belül, ezért a preset eredeti műveleteinek eltávolítása után kerülnek beállításra.
+Ez a példa egy kétszegundos áttörlést konfigurál, amely a jobb‑irányú al típussal fedi fel az alakzatot. A szűrőbeállítások a viselkedésre vonatkoznak a hatáson belül, ezért az eredeti műveletek eltávolítása után állítjuk be őket.
 
 ```cpp
 #include <DOM/Animation/BehaviorFactory.h>
@@ -255,9 +283,9 @@ presentation->Dispose();
 
 ### **Tulajdonság**
 
-Használja a [CreatePropertyEffect](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/ibehaviorfactory/createpropertyeffect/) metódust az átlátszóság animálásához. A [get_From](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/ipropertyeffect/get_from/), a [get_To](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/ipropertyeffect/get_to/) és a [get_By](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/ipropertyeffect/get_by/) karakterláncok, amelyeket a [get_ValueType](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/ipropertyeffect/get_valuetype/) és a [get_CalcMode](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/ipropertyeffect/get_calcmode/) értelmez. Válasszon végpontokat vagy relatív eltolást, ahelyett, hogy mindhárom értéket egyszerre állítaná be.
+Használja a [CreatePropertyEffect](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorfactory/createpropertyeffect/) metódust az átlátszóság animálásához. A [get_From](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ipropertyeffect/get_from/), a [get_To](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ipropertyeffect/get_to/) és a [get_By](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ipropertyeffect/get_by/) karakterláncok a [get_ValueType](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ipropertyeffect/get_valuetype/) és a [get_CalcMode](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ipropertyeffect/get_calcmode/) alapján értelmeződnek. Válasszon végpontokat vagy relatív eltolást, ne állítson be egyszerre mindhárom értéket.
 
-Itt a kiválasztott attribútum az átlátszóság, a numerikus karakterláncok pedig a 25 %‑os átlátszóságtól a teljes átlátszóságig tartó változást jelentik. A lineáris interpoláció fokozatos változást ír le ezek között az értékek között. Ha a példát más attribútumra alkalmazza, válassza ki a megfelelő értéktípust és végpontértékeket.
+Itt a kiválasztott attribútum az átlátszóság, a numerikus karakterláncok 25 % átlátszóságtól teljes átlátszóságig tartó változást jelentenek. A lineáris interpoláció fokozatos változást ír le ezen értékek között. Más attribútumra átültetve válasszon megfelelő értéktípust és végponti értékeket.
 
 ```cpp
 #include <DOM/Animation/BehaviorFactory.h>
@@ -312,9 +340,9 @@ presentation->Dispose();
 
 ### **Beállítás**
 
-Használja a [CreateSetEffect](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/ibehaviorfactory/createseteffect/) metódust a láthatóság hozzárendeléséhez a [get_To](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/iseteffect/get_to/) segítségével. A set viselkedés nem interpolál a végpontok között.
+Használja a [CreateSetEffect](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorfactory/createseteffect/) metódust láthatóság beállításához a [get_To](https://reference.aspose.com/slides/cpp/aspose.slides.animation/iseteffect/get_to/) segítségével. A set viselkedés nem interpolál a végpontok között.
 
-A példa a láthatóság attribútumát választja, és a viselkedés futásakor a `visible` karakterláncot állítja be. C++‑ban a karakterláncot objektummá kell csomagolni, mielőtt a set viselkedésnek átadná. A téglalap már látható ebben a minimális prezentációban, ezért a beállítás önmagában nem biztos, hogy nyilvánvaló vizuális változást eredményez. Egy ilyen művelet hasznos lehet egy nagyobb effektus részeként, amely szabályozza, mikor válik az alakzat rejtetté vagy láthatóvá.
+A példa a láthatóság attribútumot választja, és a `visible` karakterláncot rendeli hozzá, amikor a viselkedés fut. C++‑ban a karakterláncot objektummá kell csomagolni, mielőtt a set viselkedésnek átadná. A téglalap ebben a minimális bemutatóban már látható, ezért a beállítás önmagában nem biztos, hogy nyilvánvaló vizuális változást eredményez. Az ilyen művelet hasznos lehet egy nagyobb hatás részeként, amely vezérli, mikor legyen az alakzat rejtett vagy látható.
 
 ```cpp
 #include <DOM/Animation/BehaviorFactory.h>
@@ -364,9 +392,9 @@ presentation->Dispose();
 
 ### **Parancs**
 
-Használja a [CreateCommandEffect](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/ibehaviorfactory/createcommandeffect/) metódust, és konfigurálja a [get_Type](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/icommandeffect/get_type/), a [get_CommandString](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/icommandeffect/get_commandstring/) és a [get_ShapeTarget](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/icommandeffect/get_shapetarget/) értékeket. Helyezze a `sample.wav` nevű WAV‑felvételt a munkakönyvtárba. Ez a példa a [AddAudioFrameEmbedded](https://reference.aspose.com/slides/hu/cpp/aspose.slides/ishapecollection/addaudioframeembedded/) segítségével ágyazza be, és egy lejátszási parancsot csatol az audio‑kerethez.
+Használja a [CreateCommandEffect](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorfactory/createcommandeffect/) metódust, és állítsa be a [get_Type](https://reference.aspose.com/slides/cpp/aspose.slides.animation/icommandeffect/get_type/), a [get_CommandString](https://reference.aspose.com/slides/cpp/aspose.slides.animation/icommandeffect/get_commandstring/) és a [get_ShapeTarget](https://reference.aspose.com/slides/cpp/aspose.slides.animation/icommandeffect/get_shapetarget/) értékeket. Helyezze a `sample.wav` nevű WAV‑felvételt a munkakönyvtárba. Ez a példa a [AddAudioFrameEmbedded](https://reference.aspose.com/slides/cpp/aspose.slides/ishapecollection/addaudioframeembedded/) segítségével ágyazza be, és egy lejátszó parancsot csatol az audio kerethez.
 
-Az audio‑keret egyszerre az effektus célpontja és a parancs célpontja. Így a lejátszási kérés az beágyazott felvételhez kapcsolódik; a parancskarakterlánc önmagában nem határozza meg, melyik médiaobjektumot kell vezérelni. Az effektust kattintásra, a diavetítés közben indítják el.
+Az audio keret egyszerre a hatás és a parancs célja. Így a lejátszási kérés az ágyazott felvételhez kapcsolódik; egy parancs karakterlánc önmagában nem határozza meg, melyik médiaobjektumot kell vezérelni. A hatás úgy van beállítva, hogy a diavetítés során kattintásra induljon.
 
 ```cpp
 #include <DOM/Animation/BehaviorFactory.h>
@@ -416,13 +444,13 @@ audioStream->Close();
 presentation->Dispose();
 ```
 
-A mentés a `command.pptx` fájlba helyezi a parancsot; ez nem játsza le a felvételt. A lejátszáshoz olyan diavetítést kell használni, amely támogatja a parancsot és a média‑célpontot.
+Mentéskor a parancs a `command.pptx`‑ben tárolódik; a felvételt nem játssza le. Lejátszáshoz olyan diavetítőre van szükség, amely támogatja a parancsot és a média‑célját.
 
-## **A viselkedésgyűjtemény kezelése**
+## **A viselkedégyűjtemény kezelése**
 
-[IBehaviorCollection](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/ibehaviorcollection/) támogatja az [Add](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/ibehaviorcollection/add/), [Insert](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/ibehaviorcollection/insert/), [Remove](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/ibehaviorcollection/remove/) és a [RemoveAt](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/ibehaviorcollection/removeat/) metódusokat. Ez a példa megnyitja a `rotation.pptx` fájlt, hozzáad egy méretezést, a forgatás előtt helyezi el, majd eltávolítja a forgatást. Egy objektum eltávolítása és újra beszúrása megváltoztatja a tárolt pozíciót, anélkül, hogy másolatot hozna létre.
+[IBehaviorCollection](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorcollection/) támogatja az [Add](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorcollection/add/), [Insert](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorcollection/insert/), [Remove](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorcollection/remove/) és [RemoveAt](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorcollection/removeat/) metódusokat. Ez a példa megnyitja a `rotation.pptx`‑et, méretezést ad hozzá, a forgatás elé helyezi, majd eltávolítja a forgatást. Egy objektum eltávolítása és újbóli beszúrása a tárolt pozíciót módosítja anélkül, hogy másolatot készítene.
 
-A szerkesztések sorozata a gyűjteményt a forgatás‑méretezésről méretezés‑forgatásra, majd csak méretezésre módosítja. Az indexek az aktuális gyűjteményre vonatkoznak, ezért az eltávolítás a forgatás új indexét használja a rendezés után. A végső felsorolás megmutatja, melyik viselkedés lesz mentve.
+A szerkesztések sorozata a gyűjteményt forgatás‑méretezésről méretezés‑forgatásra, végül csak méretezésre változtatja. A indexek az aktuális gyűjteményre vonatkoznak, ezért az eltávolítás a forgatás új indexét használja az átrendezés után. A végső felsorolás megerősíti, melyik viselkedés lesz mentve.
 
 ```cpp
 #include <DOM/Animation/BehaviorFactory.h>
@@ -468,17 +496,17 @@ presentation->Save(u"collection-edited.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-A kimenet `ScaleEffect`: csak a méretezés maradt. A gyűjtemény sorrendje önmagában nem ütemezi a viselkedéseket egymás után. A gyűjteményt csak akkor kell törölni, ha az összes műveletet felül kívánja írni.
+A kimenet `ScaleEffect`: csak a méretezés marad. A gyűjtemény sorrendje önmagában nem ütemezi a viselkedéseket egymás után. A gyűjteményt csak akkor törölje, ha az összes műveletet felcseréli.
 
-## **A viselkedés időzítésének beállítása**
+## **Viselkedés időzítésének beállítása**
 
-[IBehavior::get_Timing](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/ibehavior/get_timing/) a [ITiming](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/itiming/) objektumot teszi elérhetővé, függetlenül az [IEffect::get_Timing](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/ieffect/get_timing/)-tól. Az effektus időzítése az egész effektust időzíti; a viselkedés időzítése egy adott műveletet belül.
+[IBehavior::get_Timing](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehavior/get_timing/) az [ITiming](https://reference.aspose.com/slides/cpp/aspose.slides.animation/itiming/) felületet exponálja, függetlenül az [IEffect::get_Timing](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ieffect/get_timing/)‑tól. A hatás időzítése az egész hatást ütemezi; a viselkedés időzítése egy műveletet ír le benne.
 
-### **Időtartam, késleltetés, ismétlés és gyorsulás beállítása**
+### **Időtartam, késleltetés, ismétlés és gyorsítás beállítása**
 
-Nyissa meg a `rotation.pptx` fájlt, és állítsa be a [get_Duration](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/itiming/get_duration/) és a [get_TriggerDelayTime](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/itiming/get_triggerdelaytime/) értékeket másodpercben, majd konfigurálja a [get_RepeatCount](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/itiming/get_repeatcount/)-ot. A [get_Accelerate](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/itiming/get_accelerate/) és a [get_Decelerate](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/itiming/get_decelerate/) a teljes időtartam tört részei; azok összege legfeljebb 1 legyen.
+Nyissa meg a `rotation.pptx`‑et, és állítsa be a [get_Duration](https://reference.aspose.com/slides/cpp/aspose.slides.animation/itiming/get_duration/) és a [get_TriggerDelayTime](https://reference.aspose.com/slides/cpp/aspose.slides.animation/itiming/get_triggerdelaytime/) értékét másodpercben, majd konfigurálja a [get_RepeatCount](https://reference.aspose.com/slides/cpp/aspose.slides.animation/itiming/get_repeatcount/)‑et. A [get_Accelerate](https://reference.aspose.com/slides/cpp/aspose.slides.animation/itiming/get_accelerate/) és a [get_Decelerate](https://reference.aspose.com/slides/cpp/aspose.slides.animation/itiming/get_decelerate/) a teljes időtartam tört részei; összege legyen legfeljebb 1.
 
-A bemeneti fájl a forgatási példában létrehozott fájl, ahol az első viselkedés ismert, hogy forgatás. Ez a példa csak ennek a viselkedésnek az időzítését módosítja; a 90‑fokos szög változatlan marad. Az időzítés és a szög szétválasztása megkönnyíti a tempó módosítását anélkül, hogy újra felépítené az animációt.
+A bemeneti fájl a forgatás‑példában lett létrehozva, ahol az első viselkedés ismert, hogy forgatás. Ez a példa csak ennek a viselkedésnek az időzítését módosítja; a 90‑fokos szög változatlan marad. Az időzítés és a szög szétválasztása megkönnyíti a tempó módosítását anélkül, hogy újra kellene építeni az animációt.
 
 ```cpp
 #include <DOM/Animation/IBehaviorCollection.h>
@@ -512,33 +540,33 @@ presentation->Save(u"timing.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-A viselkedés két másodperces időtartammal, fél másodperces késleltetéssel és 3‑szori ismétléssel rendelkezik. Az időtartam első és utolsó 20 %-a a gyorsulásra és lassulásra van fenntartva.
+A viselkedés két másodperces időtartamot, fél másodperces késleltetést és 3‑as ismétlésszámot használ. Időtartamának az első és az utolsó 20 %-a a gyorsításhoz és lassításhoz van fenntartva.
 
-Egyéb ismétlési beállítások: [get_RepeatDuration](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/itiming/get_repeatduration/), [get_RepeatUntilEndSlide](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/itiming/get_repeatuntilendslide/), és [get_RepeatUntilNextClick](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/itiming/get_repeatuntilnextclick/); válasszon egyet, ahelyett, hogy mindet egyszerre engedélyezné. A [get_AutoReverse](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/itiming/get_autoreverse/) a animációt visszafelé játssza le a előrehaladást követően. A gyorsulás és lassulás folytonos változásokra vonatkozik, nem pedig diszkrét hozzárendelésekre vagy parancsokra.
+Egyéb ismétlési szabályok közé tartozik a [get_RepeatDuration](https://reference.aspose.com/slides/cpp/aspose.slides.animation/itiming/get_repeatduration/), a [get_RepeatUntilEndSlide](https://reference.aspose.com/slides/cpp/aspose.slides.animation/itiming/get_repeatuntilendslide/), és a [get_RepeatUntilNextClick](https://reference.aspose.com/slides/cpp/aspose.slides.animation/itiming/get_repeatuntilnextclick/); válasszon egy szabályt, ne engedélyezze őket egyszerre. A [get_AutoReverse](https://reference.aspose.com/slides/cpp/aspose.slides.animation/itiming/get_autoreverse/) a animációt hátrafelé játsza le a előrehaladást követően. A gyorsítás és lassítás folytonos változásokra vonatkozik, nem pedig diszkrét hozzárendelésekre vagy parancsokra.
 
-## **Mozgásútvonal létrehozása**
+## **Mozgásútvonal felépítése**
 
-Használja a [CreateMotionEffect](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/ibehaviorfactory/createmotioneffect/) metódust a mozgás létrehozásához. A [get_From](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/imotioneffect/get_from/), a [get_To](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/imotioneffect/get_to/) és a [get_By](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/imotioneffect/get_by/) százalékos koordinátákat vagy eltolásokat ír le. Szerkeszthető útvonalhoz hozza létre a [MotionPath](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/motionpath/) objektumot, és rendelje hozzá az [IMotionEffect::get_Path](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/imotioneffect/get_path/)‑hez. Az [IMotionPath](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/imotionpath/) tárolja az útparancsokat.
+Használja a [CreateMotionEffect](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorfactory/createmotioneffect/) metódust mozgás létrehozásához. Az [get_From](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotioneffect/get_from/), [get_To](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotioneffect/get_to/) és [get_By](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotioneffect/get_by/) százalékos koordinátákat vagy eltolásokat határoznak meg. Szerkeszthető útvonalhoz hozza létre a [MotionPath](https://reference.aspose.com/slides/cpp/aspose.slides.animation/motionpath/)‑t, és rendelje hozzá az [IMotionEffect::get_Path](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotioneffect/get_path/)‑hez. Az [IMotionPath](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotionpath/) tárolja az útvonalparancsokat.
 
-[MotionCommandPathType](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/motioncommandpathtype/) a műveletet választja ki:
+[MotionCommandPathType](https://reference.aspose.com/slides/cpp/aspose.slides.animation/motioncommandpathtype/) a műveletet választja ki:
 
 | Parancs | Pontok | Jelentés |
 | --- | --- | --- |
-| MoveTo | Egy | A kezdőpozíció beállítása. |
+| MoveTo | Egy | A kiinduló pozíció beállítása. |
 | LineTo | Egy | Egyenes szegmens mentén mozog a végpontjáig. |
-| CurveTo | Három | Követ egy köbös ívet két vezérlőponttal és egy végponttal. |
-| CloseLoop | Nincs | Visszatér a kezdőpozícióba. |
+| CurveTo | Három | Egy köbös görbe követése két irányító és egy végpont segítségével. |
+| CloseLoop | Nincs | Visszatérés a kiinduló pozícióba. |
 | End | Nincs | Az útvonal befejezése. |
 
-[MotionPathPointsType](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/motionpathpointstype/) a pontszerkesztési jellemzőket írja le, például sarok‑ vagy sima pontokat. Nem helyettesíti a parancstípust. Használjon ív‑pont típust az alább látható ív‑példához, és sarok‑pont típust az egyenes szakaszokhoz.
+[MotionPathPointsType](https://reference.aspose.com/slides/cpp/aspose.slides.animation/motionpathpointstype/) a pontok szerkesztési sajátosságait írja le, például sarok‑ vagy sima pontok. Nem helyettesíti a parancs típust. A görbe példához használjon görbepont‑típust, egyenes szegmensekhez sarok‑pontot.
 
-Az útvonal koordinátái a diák méreteihez vannak normalizálva: a 0.25‑os X‑eltolás a dia szélességének egynegyedét jelenti, nem 0.25 pontot. A pozitív Y lefelé fut. Az abszolút parancsok a koordináta‑rendszerben határozzák meg a pozíciót; a relatív parancsok a jelenlegi pozícióhoz viszonyított eltolást jelölik. Ez különbözik a [get_Origin](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/imotioneffect/get_origin/) beállítástól, amely az útvonal referenciakeretét választja, és a [get_PathEditMode](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/imotioneffect/get_patheditmode/)-tól, amely szabályozza, hogyan mozog az útvonal, ha az alakzatot mozgatják.
+Az útvonal koordinátái a dia méreteihez vannak normalizálva: egy 0.25‑os X‑eltolás a dia szélességének egynegyedét jelenti, nem 0.25 pontot. A pozitív Y lefelé fut. Az abszolút parancsok a koordináta‑rendszerben megadott pozíciókat, a relatív parancsok a jelenlegi pozícióhoz viszonyított eltolásokat határozzák meg. Ez különáll a [get_Origin](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotioneffect/get_origin/)‑tól, amely az útvonal referenciakeretét választja, és a [get_PathEditMode](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotioneffect/get_patheditmode/)‑tól, amely szabályozza, hogyan mozog az útvonal az alakzat mozgatásakor.
 
 ### **Egyenes útvonal létrehozása**
 
-Hozzon létre egy mozgás‑viselkedést egy kezdőponttal, egy egyenes szegmenssel és egy befejező parancssal. Az [IMotionPath::Add](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/imotionpath/add/) a parancstípust, annak pontjait, a ponttípust és a relatív‑koordináta jelzőt veszi fel.
+Hozzon létre egy mozgás‑viselkedést kiindulási ponttal, egy egyenes szegmenssel és egy befejező parancssal. Az [IMotionPath::Add](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotionpath/add/) a parancstípust, a pontokat, a ponttípust és a relatív‑koordináta‑jelzőt veszi fel.
 
-A kezdőparancs (0, 0)-t állít be, a vonal pedig (0.25, 0)-ra végződik, így a útvonal a dia szélességének egynegyedét teszi ki vízszintesen. A befejező parancsnak nincsenek koordinátapontjai. Az útvonal hozzárendelése után a mozgás‑viselkedés hozzáadása az effektushoz összekapcsolja az útvonalat a téglalappal.
+A kiindulási parancs (0, 0)-t állít be, a vonal pedig (0.25, 0)-nál ér véget, így a útvonal a dia szélességének negyedével vízszintesen eltolódik. A befejező parancsnak nincs koordinátapontja. Az útvonal hozzárendelése után a mozgás‑viselkedés hozzáadása a hatáshoz összekapcsolja az útvonalat a téglalappal.
 
 ```cpp
 #include <DOM/Animation/BehaviorFactory.h>
@@ -558,7 +586,7 @@ A kezdőparancs (0, 0)-t állít be, a vonal pedig (0.25, 0)-ra végződik, így
 #include <DOM/Animation/MotionPathPointsType.h>
 #include <DOM/IAnimationTimeLine.h>
 #include <DOM/IAutoShape.h>
-#include <DOM/IShapeCollection.h>
+#include <DOM/IShapeCollection>
 #include <DOM/ISlide.h>
 #include <DOM/Presentation.h>
 #include <DOM/ShapeType.h>
@@ -601,13 +629,13 @@ presentation->Save(u"motion.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-`motion.pptx` egy mozgás‑viselkedést három útparancssal tartalmaz. Az alábbi fájlszerkesztési példák ezt a struktúrát használják.
+`motion.pptx` egy mozgás‑viselkedést három útvonalkommandossal tartalmaz. Az alábbi fájlszerkesztési példák ezt a szerkezetet használják.
 
 ### **Abszolút és relatív koordináták összehasonlítása**
 
-Ez a két útobjektum ugyanazt az útvonalat írja le. Az abszolút parancs (0.3, 0.1)-re végződik; a relatív parancs (0.1, 0.1)-et ad a jelenlegi pozícióhoz, ez pedig (0.2, 0)-t eredményez.
+Ez a két útvonal‑objektum ugyanazt az útvonalat írja le. Az abszolút parancs (0.3, 0.1)-nél végződik; a relatív parancs (0.1, 0.1)-et ad a jelenlegi pozícióhoz (0.2, 0).
 
-Mindkét út ugyanazzal a pozícióval indul. Relatív vonal esetén adja hozzá az X és Y eltolásokat a jelenlegi pozícióhoz a végpont meghatározásához; abszolút vonal esetén a végpontot közvetlenül olvassa. A jelző megváltoztatása a koordináták konvertálása nélkül más útvonalat eredményezne.
+Mindkét útvonal ugyanabban a kiindulási pozícióban kezdődik. Relatív vonal esetén az X‑ és Y‑eltolásokat a jelenlegi pozícióhoz adva kapjuk a végpontot; abszolút vonal esetén a végpontot közvetlenül olvassuk. A jelző cseréje koordináták átalakítása nélkül másik útvonalat eredményezne.
 
 ```cpp
 #include <DOM/Animation/IMotionCmdPath.h>
@@ -636,13 +664,20 @@ auto relativeOffsets = MakeArray<PointF>({ PointF(0.1f, 0.1f) });
 relativePath->Add(MotionCommandPathType::LineTo, relativeOffsets, MotionPathPointsType::Corner, true);
 ```
 
-Rendelje hozzá bármelyik útvonalat egy mozgás‑viselkedéshez, hogy használja a prezentációban. A végső logikai argumentum a relatív koordinátákat jelöli azon parancshoz.
+Rendeljen az egyik útvonalat egy mozgás‑viselkedéshez, hogy prezentációban használhassa. Az utolsó Boolean argumentum a relatív koordinátákat választja ki a parancshoz.
 
-### **Vonal helyettesítése ívvel**
 
-Nyissa meg a `motion.pptx` fájlt, és cserélje le a vonalparancsot egy köbös ívre. Először adja meg a két vezérlőpontot, majd a végpontot.
+<!-- visual-explanation:custom-animation:start -->
+[![Az ekvivalens útvonalak .2,0‑nál indulnak és .3,.1‑nél érnek véget, akár abszolút végpont, akár relatív .1,.1‑es eltolás használatával.](visual-custom-animation-2b5c03cbaedf.svg)](visual-custom-animation-2b5c03cbaedf.svg)
 
-A kezdőpozíciót az előző parancs biztosítja. Az első két pont formálja az ívet, a harmadik a célpont; nem három egymást követő célpontokról van szó. A parancstípus, a pontszerkesztési típus és a ponttömb egyszerre történő frissítése teszi a szegmenst konzisztenssé az új geometriával.
+*Mindkét útvonalkommandó (0.3, 0.1)-nél ér véget. Az abszolút parancs ezt a végpontot adja meg; a relatív parancs (0.1, 0.1)-et ad a jelenlegi (0.2, 0) pozícióhoz. A diagramok az útvonal‑koordináta‑aritmetikát mutatják, nem a dia pixeljeit.*
+<!-- visual-explanation:custom-animation:end -->
+
+### **Vonal cseréje görbére**
+
+Nyissa meg a `motion.pptx`‑et, és cserélje le a vonal‑parancsot egy köbös görbére. Először adja meg a két irányító pontot, majd a végpontot.
+
+A kiindulási pozíciót az előző parancs biztosítja. Az első két pont a görbe alakját adja, a harmadik a célpontot; ezek nem három egymást követő célpontok. A parancs típusának, a pont‑szerkesztési típusnak és a pont‑tömbnek együttes frissítése biztosítja a szegmens konzisztenciáját az új geometriával.
 
 ```cpp
 #include <DOM/Animation/IBehaviorCollection.h>
@@ -682,17 +717,17 @@ presentation->Save(u"curve.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-A `curve.pptx` útvonalban továbbra is három parancs van; a középső parancs most egy ívet definiál.
+A `curve.pptx`‑ben lévő útvonal továbbra is három parancsot tartalmaz; a középső parancs most már egy görbét definiál.
 
 ## **Mentett útvonal vizsgálata és szerkesztése**
 
-Minden [IMotionCmdPath](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/imotioncmdpath/) a [get_Points](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/imotioncmdpath/get_points/), a [get_CommandType](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/imotioncmdpath/get_commandtype/), a [get_PointsType](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/imotioncmdpath/get_pointstype/) és a [get_IsRelative](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/imotioncmdpath/get_isrelative/) metódusokat biztosítja. Az alábbi példák a `motion.pptx` háromparancsos útvonalat használják. Általános bemenet esetén keresse meg a kívánt effektust, és ellenőrizze a parancstípusokat és a pontszámokat, mielőtt indexek alapján szerkesztené.
+Minden [IMotionCmdPath](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotioncmdpath/) a [get_Points](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotioncmdpath/get_points/), a [get_CommandType](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotioncmdpath/get_commandtype/), a [get_PointsType](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotioncmdpath/get_pointstype/) és a [get_IsRelative](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotioncmdpath/get_isrelative/) metódusokat exponálja. Az alábbi példák a `motion.pptx`‑ben lévő három‑parancsos útvonalra épülnek. Általános bemenet esetén előbb keresse meg a kívánt hatást, és ellenőrizze a parancs típusokat és pontszámokat index alapján, mielőtt szerkesztené.
 
 ### **Parancsok és koordináták olvasása**
 
-Olvassa be az útvonalat változtatás nélkül. A vég‑ és a close‑loop parancsok nem igényelnek pontokat, ezért engedélyezze a null ponttömböt.
+Olvassa be az útvonalat módosítás nélkül. A befejező és a záró‑ciklus parancsoknak nincs pontja, ezért engedélyezzen null ponttömböt.
 
-A kimenet minden parancshoz hozzárendeli a relatív‑koordináta jelzőjét, mielőtt felsorolja a pontjait. Ez lehetővé teszi, hogy a módosítás előtt megkülönböztesse a végpontot az eltolástól. Egy ív három pontot sorol fel, míg ebben a fájlban a egyenes vonal csak egyet.
+A kimenet minden parancshoz hozzárendeli a relatív‑koordináta‑jelzőt, mielőtt felsorolja a pontokat. Ez lehetővé teszi, hogy a módosítás előtt megkülönböztesse a végpontot az eltolástól. A görbe három pontot sorol fel, míg a fájlban lévő egyenes vonal csak egyet.
 
 ```cpp
 #include <DOM/Animation/IBehaviorCollection.h>
@@ -730,13 +765,13 @@ for (auto segment : path)
 presentation->Dispose();
 ```
 
-A lista egy kezdőpontot, egy abszolút vonalat (0.25, 0) végponttal és egy end‑parancsot tartalmaz.
+A listázás egy kiinduló pontot, egy (0.25, 0) végpontú abszolút vonalat és egy befejező parancsot tartalmaz.
 
 ### **Végpont módosítása**
 
-Nyissa meg a `motion.pptx` fájlt, és cserélje le a vonal ponttömbjét a végpont áthelyezéséhez.
+Nyissa meg a `motion.pptx`‑et, és cserélje le a vonal ponttömbjét, hogy a végpontot eltolja.
 
-A bemeneti fájlban a 0‑s index a kezdőparancs, az 1‑es index a vonal. A vonal egyetlen pontjának cseréje megváltoztatja a célpontot, anélkül, hogy a parancstípust, az időzítést vagy a gyűjteményben elfoglalt helyét módosítaná. Mivel a parancs abszolút koordinátákat használ, az új pár egy pozíciót ad meg, nem egy eltolást.
+A bemeneti fájlban a 0‑ás index a kiinduló parancs, az 1‑es a vonal. A vonal egyetlen pontjának cseréje a célpontot változtatja meg, anélkül hogy a parancs típusa, időzítése vagy a gyűjteményben betöltött pozíciója módosulna. Mivel a parancs abszolút koordinátákat használ, az új pár egy pozíciót ad meg, nem egy hozzáadott eltolást.
 
 ```cpp
 #include <DOM/Animation/IBehaviorCollection.h>
@@ -771,13 +806,13 @@ presentation->Save(u"motion-endpoint.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-A `motion-endpoint.pptx` fájlban a vonal (0.4, 0.1)-re végződik; az eredeti fájl változatlan marad.
+A `motion-endpoint.pptx`‑ben a vonal (0.4, 0.1)-nél végződik; az eredeti fájl változatlan marad.
 
-### **Szakasz cseréje**
+### **Szegmens cseréje**
 
-Használja a [Insert](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/imotionpath/insert/) és a [RemoveAt](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/imotionpath/removeat/) metódusokat a vonal cseréjéhez a `motion.pptx`‑ben. A beszúrás a régi vonalat a 2‑es indexre helyezi.
+Használja a [Insert](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotionpath/insert/) és a [RemoveAt](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotionpath/removeat/) metódusokat a `motion.pptx`‑ben lévő vonal cseréjéhez. Beszúrásra a régi vonal a 2‑es indexre kerül.
 
-Ez bemutatja egy parancsobjektum cseréjét a meglévő koordináták szerkesztése helyett. A beszúrás után a gyűjtemény ideiglenesen a kezdőparancsot, az új vonalat, a régi vonalat és a end‑parancsot tartalmazza. A 2‑es index eltávolítása eltávolítja a régi vonalat, és az új útvonal marad helyben.
+Ez demonstrálja egy parancsobjektum cseréjét a meglévő koordináták szerkesztése helyett. Beszúrás után a gyűjtemény ideiglenesen tartalmazza a kiinduló parancsot, az új vonalat, a régi vonalat és a befejező parancsot. A 2‑es index eltávolítása eldobja a régi vonalat, és a új útvonal marad meg.
 
 ```cpp
 #include <DOM/Animation/IBehaviorCollection.h>
@@ -816,13 +851,13 @@ presentation->Save(u"motion-edited.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-A mentett útvonal továbbra is három parancsot tartalmaz, az új vonal (0.2, 0.1)-re végződik, az end‑parancs pedig utoljára szerepel.
+A mentett útvonal továbbra is három parancsot tartalmaz, az új vonal (0.2, 0.1)-nél, a befejező parancs pedig a végén áll.
 
 ## **Meglévő viselkedés módosítása és ellenőrzése**
 
-Ha a viselkedés indexe ismeretlen, válassza ki típus szerint. Ez a példa megnyitja a `rotation.pptx`‑t, megtalálja az [IRotationEffect](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/irotationeffect/)‑et, módosítja a szöget, majd a megnyitás után ellenőrzi a mentett értéket.
+Ha a viselkedés indexe nem ismert, válassza ki típus szerint. Ez a példa megnyitja a `rotation.pptx`‑et, megtalálja az [IRotationEffect](https://reference.aspose.com/slides/cpp/aspose.slides.animation/irotationeffect/)‑et, módosítja a szöget, és a megnyitás után ellenőrzi a mentett értéket.
 
-A típusellenőrzés lehetővé teszi, hogy a ciklus átugorja a nem forgatási viselkedéseket. A második betöltés a mentett fájlt egy külön prezentációobjektumba olvassa be, így az összehasonlítás a perszisztált adatokat vizsgálja, nem a memóriában lévő értéket. Ez a példa továbbra is feltételezi, hogy a ismert effektus az első a fő szekvenciában; a típus szerinti kiválasztás nem feltétlenül helyezi el a megfelelő effektust egy tetszőleges prezentációban.
+A típusellenőrzés lehetővé teszi, hogy a ciklus átugorja a nem forgatási viselkedéseket. A második betöltés a mentett fájlt egy külön prezentációs objektumba olvassa be, így a összehasonlítás a tartósan mentett adatot vizsgálja, nem a memóriában még lévő értéket. A példa továbbra is azt feltételezi, hogy a ismert hatás az első a fő szekvenciában; a típus szerinti kiválasztás nem feltétlenül találja meg a helyes hatást tetszőleges prezentációban.
 
 ```cpp
 #include <DOM/Animation/IBehaviorCollection.h>
@@ -868,41 +903,41 @@ presentation->Dispose();
 reopened->Dispose();
 ```
 
-A kimenet `Rotation preserved: True`. Alkalmazza ugyanezt a típus‑ellenőrzési mintát más viselkedésekre is. Teljes megőrzés ellenőrzéséhez hasonlítsa össze a célalakzatot, az effektust, a viselkedéstípusokat és sorrendet, az időzítést, valamint az útparancsokat. A lebegőpontos értékekhez használjon numerikus tűréshatárt. Ismeretlen animációs elrendezésű prezentációkhoz lásd a [Read Shape Animations](/slides/hu/cpp/shape-animation/#read-shape-animations) útmutatót a fő‑ és interaktív szekvenciák bejárásához.
+A kimenet `Rotation preserved: True`. Alkalmazza ugyanazt a típusellenőrzési mintát más viselkedésekre is. Teljes megőrzési ellenőrzéshez hasonlítsa össze a célalakzatot, a hatást, a viselkedéstípusokat és sorrendet, az időzítést és az útvonal‑parancsokat. Lebegőpontos értékekhez használjon numerikus toleranciát. Ismeretlen animációs felépítésű prezentáció esetén lásd a [Alakzatanimációk olvasása](/slides/hu/cpp/shape-animation/#read-shape-animations) oldalt a fő‑ és interaktív szekvenciák bejárásához.
 
-## **Viselkedés sorrend, presetek és lejátszás**
+## **Viselkedés sorrend, előre beállítottak és lejátszás**
 
-Az [IBehaviorCollection](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/ibehaviorcollection/) sorrendje az effektus műveleteinek tárolt sorrendje. Nem egy lejátszási lista, ahol minden viselkedés automatikusan megvárja az előzőt. Az időzítés és a körülvevő effektus határozza meg az ütemezést. A viselkedések átfedhetnek, és ugyanazon tulajdonságra vonatkozó műveletek kölcsönhatásba léphetnek a [get_Additive](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/ibehavior/get_additive/) és a [get_Accumulate](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/ibehavior/get_accumulate/) segítségével. Ne használja csak a gyűjtemény újrarendezését a „mozgatás, majd forgatás” ütemezésére; használjon explicit időzítést vagy külön effektusokat, ahogy a [Shape Animation](/slides/hu/cpp/shape-animation/)-ban le van írva.
+Az [IBehaviorCollection](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorcollection/) sorrendje az effektus műveleteinek tárolt sorrendje. Nem egy lejátszási lista, ahol minden viselkedés automatikusan vár a megelőzőre. Az időzítés és a körülvevő hatás határozza meg az ütemezést. A viselkedések átfedhetnek, és ugyanazon tulajdonságra vonatkozó műveletek kölcsönhatásba léphetnek a [get_Additive](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehavior/get_additive/) és a [get_Accumulate](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehavior/get_accumulate/) segítségével. Ne használja csak a gyűjtemény átrendezését a „mozgatás, majd forgatás” ütemezéséhez; használjon explicit időzítést vagy külön hatásokat, ahogy a [Alakzatanimáció](/slides/hu/cpp/shape-animation/) leírja.
 
-Az effektus [get_Type](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/ieffect/get_type/) és [get_Subtype](https://reference.aspose.com/slides/hu/cpp/aspose.slides.animation/ieffect/get_subtype/) leírja a presetet. Ezek nem adnak teljes leírást egy szerkesztett viselkedésfáról. Válassza ki a presetet és az al‑típust, mielőtt testreszabná a viselkedéseket: a preset módosítása újraépítheti a gyűjteményt, és eldobhatja az egyéni műveleteket. Például egy testreszabott Spin effektus Fade‑re változtatása felcserélheti a forgatási viselkedést set‑ és filter‑viselkedésekkel. A preset vagy al‑típus módosítása után ellenőrizze újra a gyűjteményt. A preset viselkedéseinek törlése eltávolíthatja a láthatóságot vagy inicializálást biztosító műveleteket is, amelyeket a preset igényel. A példák szándékosan látható alakzatokat használnak, és a viselkedéseket helyettesítik; nem építik újra minden preset implementációját.
+A hatás [get_Type](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ieffect/get_type/) és [get_Subtype](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ieffect/get_subtype/) a presetet írja le. Ezek nem adnak teljes leírást egy szerkesztett viselkedési fáról. Válassza ki a presetet és az al típust, mielőtt testreszabná a viselkedéseket: a preset módosítása újraépítheti a gyűjteményt és eldobhatja az egyedi műveleteket. Például egy testreszabott Spin hatás Fade‑re változtatása lecserélheti a forgatási viselkedést set‑ és filter‑viselkedésekre. Ellenőrizze a gyűjteményt újra a preset vagy al típus módosítása után. A preset viselkedéseinek törlése eltávolíthatja a láthatóságot vagy inicializációt biztosító műveleteket is. A példák tudatosan látható alakzatokat használnak, és cserélik a viselkedéseket; nem építik újra minden preset teljes megvalósítását.
 
 ## **Formátumkompatibilitás**
 
-Egy megőrzött viselkedésfa nem garantálja az azonos lejátszást minden nézőben vagy exportálási renderelőben. Ellenőrizze a mentett adatokat és a renderelt kimenetet külön-külön.
+A megőrzött viselkedési fa nem garantálja az azonos lejátszást minden megjelenítőben vagy export‑renderelőben. Ellenőrizze a mentett adatokat és a renderelt kimenetet külön‑külön.
 
 | Formátum vagy kimenet | Mit kell ellenőrizni |
 | --- | --- |
-| PPTX | Használja elsődleges formátumként ezeket a példákat. Nyissa meg újra a fájlt a szerkeszthető viselkedésfa ellenőrzéséhez, majd ellenőrizze a lejátszást a cél PowerPoint‑verzióban. |
-| PPT | Az örökölt bináris ábrázolás eltérhet a PPTX‑től. Teszteljen külön mentés‑újra‑megnyitás ciklust és lejátszást; ne vonjon le következtetést minden egyéni kombináció támogatottságáról a sikeres PPTX‑kimenet alapján. |
-| PDF, PNG, JPEG és egyéb statikus diaképek | Statikus diaábrázolást tartalmaznak, nem játszható viselkedésidővonalat vagy garantált véganimációs képkockát. |
-| [HTML5](/slides/hu/cpp/export-to-html5/) | Lejátszhatja a támogatott animációkat, ha a shape animation engedélyezve van az exportbeállításokban. Tesztelje az egyéni kombinációkat a böngészőben. |
-| [Animated GIF](/slides/hu/cpp/convert-powerpoint-to-animated-gif/) | Renderelt képkockákat tárol, nem szerkeszthető viselkedéseket vagy kattintás‑alapú interakciót. Ellenőrizze a tényleges renderelt mozgást. |
-| [Video](/slides/hu/cpp/convert-powerpoint-to-video/) | Rendereli az animációs képkockákat, és videóként kódolja. A támogatás korlátozott a renderelő [supported animations and effects](/slides/hu/cpp/convert-powerpoint-to-video/#supported-animations-and-effects) listájára; a parancsok és interaktív események nem válnak szerkeszthető idővonalárrá. |
+| PPTX | Használja elsődleges formátumként a példákhoz. Nyissa meg újra a fájlt a szerkeszthető viselkedési fa ellenőrzéséhez, majd tesztelje a lejátszást a célzott PowerPoint‑verzióban. |
+| PPT | A régi bináris reprezentáció eltérhet a PPTX‑től. Végezzen külön mentés‑újra‑megnyitás ciklust és lejátszási tesztet; ne vonjon le támogatást minden egyedi kombinációra a sikeres PPTX‑kimenetből. |
+| PDF, PNG, JPEG és egyéb statikus dia‑képek | Statikus diaábrázolást tartalmaznak, nem lejátszható viselkedési idővonalat vagy garantált véganimációs keretet. |
+| [HTML5](/slides/hu/cpp/export-to-html5/) | Támogatott animációkat játszhat le, ha az export opciókban engedélyezve van a shape animation. Tesztelje a saját kombinációkat a böngészőben. |
+| [Animated GIF](/slides/hu/cpp/convert-powerpoint-to-animated-gif/) | Renderelt képkockákat tárol, nem szerkeszthető viselkedéseket vagy kattintás‑indított interakciót. Ellenőrizze a tényleges renderelt mozgást. |
+| [Video](/slides/hu/cpp/convert-powerpoint-to-video/) | Az animációs képkockákat videóként kódolja. A támogatás korlátozott a renderelő [támogatott animációira és hatásaira](/slides/hu/cpp/convert-powerpoint-to-video/#supported-animations-and-effects); a parancsok és interaktív események nem válnak szerkeszthető idővonalához. |
 
 ## **GYIK**
 
-**Miért tartalmaz effektusom viselkedéseket már a hozzáadás előtt?**
+**Miért tartalmaz a hatás viselkedéseket, mielőtt hozzáadnék valamit?**
 
-Egy előre definiált effektus létrehozhatja a mögöttes műveleteket. Tekintse át őket, mielőtt döntene a preset kibővítéséről vagy a viselkedéseinek helyettesítéséről.
+Előre definiált hatás létrehozása a mögöttes műveleteket is létrehozhatja. Ellenőrizze ezeket, mielőtt eldöntené, hogy a presetet kibővítse vagy a viselkedéseket lecserélje.
 
-**Ha a viselkedést a kezdetre helyezi, akkor először játszódik le?**
+**A viselkedés a elejére helyezése biztosan először játszik le?**
 
-Nem feltétlenül. A gyűjtemény sorrendje nem helyettesíti az időzítést. Ellenőrizze a késleltetéseket, időtartamokat és a ugyanazon tulajdonságon végzett műveletek kölcsönhatását.
+Nem feltétlenül. A gyűjtemény sorrendje nem helyettesíti az időzítést. Ellenőrizze a késleltetéseket, időtartamokat és az azonos tulajdonságra vonatkozó műveletek kölcsönhatását.
 
-**Miért nincs pontja egy end‑parancsnak?**
+**Miért nincs pont a befejező parancsnál?**
 
-Az end‑parancs jelzi az útvonal végét, és nincs szüksége koordinátákra. Az útvonal fájlból való beolvasásakor ellenőrizze a null ponttömböt.
+A befejező parancs az útvonal végét jelöli, és nem igényel koordinátákat. Olvassa ki a null ponttömböt, amikor egy fájlból beolvasott útvonalat vizsgál. 
 
 **Elég egy sikeres körkörös mentés a lejátszás megerősítéséhez?**
 
-Nem. A megnyitás csak a vizsgált tulajdonságok megőrzését erősíti meg. A diavetítő vagy az animált export külön tesztelése szükséges a vizuális viselkedés megerősítéséhez.
+Nem. A megnyitás csak a ellenőrzött tulajdonságok megőrzését igazolja. Tesztelje a diavetítő lejátszót vagy az animált exportot külön, hogy megerősítse a vizuális viselkedést.

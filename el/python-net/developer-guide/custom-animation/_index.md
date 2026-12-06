@@ -12,34 +12,34 @@ keywords:
 - παρουσίαση
 - Python
 - Aspose.Slides
-description: "Δημιουργήστε, εξετάστε και τροποποιήστε προσαρμοσμένες συμπεριφορές κίνησης και επεξεργάσιμες διαδρομές κίνησης σε παρουσιάσεις PowerPoint με το Aspose.Slides για Python μέσω .NET."
+description: "Δημιουργήστε, επιθεωρήστε και τροποποιήστε προσαρμοσμένες συμπεριφορές κίνησης και επεξεργάσιμες διαδρομές κίνησης σε παρουσιάσεις PowerPoint με το Aspose.Slides για Python μέσω .NET."
 ---
 ## **Επισκόπηση**
 
-Οι προσαρμοσμένες συμπεριφορές κίνησης σάς επιτρέπουν να ελέγχετε μεμονωμένες λειτουργίες μέσα σε ένα εφέ κίνησης, όπως η αλλαγή χρώματος, η περιστροφή ενός σχήματος ή η ακολουθία επεξεργάσιμης διαδρομής κίνησης. Αυτός ο οδηγός δείχνει πώς να δημιουργείτε και να συνδυάζετε συμπεριφορές, να ρυθμίζετε τον χρόνο τους, να εξετάζετε και να τροποποιείτε υπάρχουσες κινήσεις, και να επαληθεύετε ότι οι ιδιότητές τους παραμένουν μετά την αποθήκευση και το άνοιγμα ξανά μιας παρουσίασης.
+Οι προσαρμοσμένες συμπεριφορές κίνησης σάς επιτρέπουν να ελέγχετε μεμονωμένες λειτουργίες μέσα σε ένα εφέ κίνησης, όπως η αλλαγή χρώματος, η περιστροφή σχήματος ή η ακολουθία επεξεργάσιμης διαδρομής κίνησης. Αυτός ο οδηγός δείχνει πώς να δημιουργήσετε και να συνδυάσετε συμπεριφορές, να διαμορφώσετε το χρονοπρόγραμμά τους, να εξετάσετε και να τροποποιήσετε υπάρχουσες κινήσεις και να επαληθεύσετε ότι οι ιδιότητές τους παραμένουν μετά την αποθήκευση και το ξαναάνοιγμα μιας παρουσίασης.
 
-Για προεπιλεγμένα εφέ και ενεργοποιήσεις με κλικ, δείτε [Κίνηση Σχήματος](/slides/el/python-net/shape-animation/).
+Για προεγκατεστημένα εφέ και ενεργοποιήσεις κλικ, δείτε [Shape Animation](/slides/el/python-net/shape-animation/).
 
 ## **Κατανόηση του Μοντέλου Κίνησης**
 
 Μια κίνηση οργανώνεται ως **Timeline → Sequence → Effect → Behaviors**:
 
-- Η [timeline] της διαφάνειας (https://reference.aspose.com/slides/el/python-net/aspose.slides/baseslide/timeline/) περιέχει την κύρια ακολουθία της και τις αλληλεπιδραστικές ακολουθίες.
-- Μια [Sequence] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/sequence/) περιλαμβάνει εφέ, ενδεχομένως σε διαφορετικά σχήματα.
-- Ένα [Effect] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/effect/) προσδιορίζει το σχήμα-στόχο, το preset, το subtype και το χρονισμό του εφέ.
-- Τα [Effect.behaviors] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/effect/behaviors/) περιέχουν τις λειτουργίες που υλοποιούν το εφέ: αλλαγή χρώματος, μετακίνηση, περιστροφή, ορισμός ιδιότητας κ.λπ.
+- Το [timeline](https://reference.aspose.com/slides/python-net/aspose.slides/baseslide/timeline/) της διαφάνειας περιέχει την κύρια ακολουθία και τις διαδραστικές ακολουθίες.
+- Ένα [Sequence](https://reference.aspose.com/slides/python-net/aspose.slides.animation/sequence/) περιέχει εφέ, ενδεχομένως με διαφορετικά σχήματα-στόχους.
+- Ένα [Effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/effect/) προσδιορίζει σχήμα-στόχο, προεπιλογή, υποτύπο και χρονοπρόγραμμα εφέ.
+- Το [Effect.behaviors](https://reference.aspose.com/slides/python-net/aspose.slides.animation/effect/behaviors/) περιέχει τις λειτουργίες που υλοποιούν το εφέ: αλλαγή χρώματος, μετακίνηση, περιστροφή, ορισμός ιδιότητας κ.ά.
 
 ## **Δημιουργία Μεμονωμένων Συμπεριφορών**
 
-Καλέστε [Sequence.add_effect] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/sequence/add_effect/) για να δημιουργήσετε ένα εφέ και να αποκτήσετε πρόσβαση στη συλλογή [behaviors] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/effect/behaviors/). Ένα preset μπορεί να γεμίσει αυτόματα τη συλλογή. Διατηρήστε τις λειτουργίες του όταν επεκτείνετε το preset ή χρησιμοποιήστε [clear] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/behaviorcollection/clear/) όταν τις αντικαθιστάτε σκόπιμα.
+Κλήστε το [Sequence.add_effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/sequence/add_effect/) για να δημιουργήσετε ένα εφέ και να αποκτήσετε πρόσβαση στη συλλογή [behaviors](https://reference.aspose.com/slides/python-net/aspose.slides.animation/effect/behaviors/). Μια προεπιλογή μπορεί να συμπληρώσει αυτόματα αυτή τη συλλογή. Διατηρήστε τις λειτουργίες της όταν επεκτείνετε την προεπιλογή, ή χρησιμοποιήστε το [clear](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorcollection/clear/) όταν τις αντικαθιστάτε σκόπιμα.
 
-[BehaviorFactory] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/behaviorfactory/) δημιουργεί τους οκτώ τύπους συμπεριφοράς που απεικονίζονται παρακάτω. Η κίνηση καλύπτεται στο [Δημιουργία Διαδρομής Κίνησης](#build-a-motion-path). Κάθε παράδειγμα δημιουργίας είναι πλήρες πρόγραμμα· τα παραδείγματα επεξεργασίας αναφέρουν το αρχείο εξόδου που χρησιμοποιούν.
+[BehaviorFactory](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorfactory/) δημιουργεί τους οχτώ τύπους συμπεριφορών που απεικονίζονται παρακάτω. Η κίνηση καλύπτεται στο [Build a Motion Path](#build-a-motion-path). Κάθε παράδειγμα δημιουργίας είναι πλήρης πρόγραμμα· τα παραδείγματα επεξεργασίας στο τέλος δηλώνουν ποιο αρχείο εξόδου χρησιμοποιούν.
 
-### **Περιστροφή**
+### **Rotation**
 
-Χρησιμοποιήστε [create_rotation_effect] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/behaviorfactory/create_rotation_effect/) για να δημιουργήσετε μια περιστροφή. Το [by] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/rotationeffect/by/) ορίζει μια σχετική γωνία σε μοίρες· τα [from_address] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/rotationeffect/from_address/) και [to] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/rotationeffect/to/) ορίζουν τα άκρα.
+Χρησιμοποιήστε το [create_rotation_effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorfactory/create_rotation_effect/) για να δημιουργήσετε μια περιστροφή. Το [by](https://reference.aspose.com/slides/python-net/aspose.slides.animation/rotationeffect/by/) ορίζει σχετική γωνία σε μοίρες· τα [from_](https://reference.aspose.com/slides/python-net/aspose.slides.animation/rotationeffect/from_/) και [to](https://reference.aspose.com/slides/python-net/aspose.slides.animation/rotationeffect/to/) ορίζουν τα άκρα.
 
-Το παράδειγμα ξεκινά με ένα εφέ Spin, αντικαθιστά τις προεπιλεγμένες λειτουργίες του με μία συμπεριφορά περιστροφής και δίνει στη λειτουργία αυτή διάρκεια δύο δευτερολέπτων. Μια σχετική γωνία 90 μοιρών εκφράζει τέταρτη περιστροφή από την αρχική κλίση του σχήματος, οπότε δεν απαιτείται ρητή αρχική γωνία.
+Το παράδειγμα ξεκινά με ένα εφέ Spin, αντικαθιστά τις προεπιλεγμένες λειτουργίες του με μια περιστροφή και δίνει στην ενέργεια διάρκεια δύο δευτερολέπτων. Μια σχετική γωνία 90 μοιρών εκφράζει τέταρτο πλήρους περιστροφής από την αρχική προσανατολισμό του σχήματος, οπότε δεν χρειάζεται ρητή αρχική γωνία.
 
 ```python
 import aspose.slides as slides
@@ -62,16 +62,15 @@ with slides.Presentation() as presentation:
     presentation.save("rotation.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-`rotation.pptx` περιέχει ένα σχήμα και μία συμπεριφορά περιστροφής. Η συλλογή, ο χρονισμός και τα παραδείγματα επεξεργασίας περιστροφής παρακάτω χρησιμοποιούν αυτό το αρχείο.
+`rotation.pptx` περιέχει ένα σχήμα και μια περιστροφή. Η συλλογή, το χρονοπρόγραμμα και τα παραδείγματα επεξεργασίας περιστροφής παρακάτω χρησιμοποιούν αυτό το αρχείο.
 
-### **Κλίμακα**
+### **Scale**
 
-Χρησιμοποιήστε [create_scale_effect] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/behaviorfactory/create_scale_effect/) με ποσοστά X/Y: τα [from_address] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/scaleeffect/from_address/) και [to] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/scaleeffect/to/) περιγράφουν το αρχικό και το τελικό μέγεθος, ενώ το [by] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/scaleeffect/by/) περιγράφει μια σχετική μεταβολή. Εδώ, 100 σημαίνει το αρχικό μέγεθος.
+Χρησιμοποιήστε το [create_scale_effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorfactory/create_scale_effect/) με ποσοστά X/Y: τα [from_](https://reference.aspose.com/slides/python-net/aspose.slides.animation/scaleeffect/from_/) και [to](https://reference.aspose.com/slides/python-net/aspose.slides.animation/scaleeffect/to/) περιγράφουν το αρχικό και το τελικό μέγεθος, ενώ το [by](https://reference.aspose.com/slides/python-net/aspose.slides.animation/scaleeffect/by/) περιγράφει σχετική αλλαγή. Εδώ, 100 σημαίνει το αρχικό μέγεθος.
 
-Το παράδειγμα αυξάνει και τις δύο διαστάσεις από 100 % σε 125 % σε δύο δευτερόλεπτα. Η χρήση ίσων οριζόντιων και κάθετων ποσοστών διατηρεί τις αναλογίες του σχήματος· διαφορετικά ποσοστά θα τεντώσουν τη μία διάσταση περισσότερο από την άλλη.
+Το παράδειγμα αυξάνει και τις δύο διαστάσεις από 100 % σε 125 % μέσα σε δύο δευτερόλεπτα. Χρησιμοποιώντας ίσα οριζόντια και κατακόρυφα ποσοστά διατηρείται η αναλογία του σχήματος· διαφορετικά ποσοστά θα τεντώσουν τη μία διάσταση περισσότερο από την άλλη.
 
 ```python
-import aspose.pydrawing as draw
 import aspose.slides as slides
 
 with slides.Presentation() as presentation:
@@ -84,8 +83,8 @@ with slides.Presentation() as presentation:
 
     factory = slides.animation.BehaviorFactory()
     scale = factory.create_scale_effect()
-    scale.from_address = draw.PointF(100, 100)
-    scale.to = draw.PointF(125, 125)
+    scale.from_ = slides.PointF(100, 100)
+    scale.to = slides.PointF(125, 125)
     scale.timing.duration = 2
 
     effect.behaviors.add(scale)
@@ -93,43 +92,59 @@ with slides.Presentation() as presentation:
     presentation.save("scale.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-### **Χρώμα**
+### **Color**
 
-Χρησιμοποιήστε [create_color_effect] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/behaviorfactory/create_color_effect/) για να αλλάξετε τη γέμιση από το μπλε στο πορτοκαλί. Τα [from_address] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/coloreffect/from_address/) και [to] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/coloreffect/to/) είναι χρώματα· το [by] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/coloreffect/by/) είναι μετατόπιση χρώματος. Τα [Behavior.properties] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/behavior/properties/) προσδιορίζουν το χαρακτηριστικό που αναπαράγεται.
+Επιλέξτε πώς το PowerPoint παρεμβάλει μεταξύ των χρωμάτων [from_](https://reference.aspose.com/slides/python-net/aspose.slides.animation/coloreffect/from_/) και [to](https://reference.aspose.com/slides/python-net/aspose.slides.animation/coloreffect/to/) γεμίσματος με το [ColorEffect.color_space](https://reference.aspose.com/slides/python-net/aspose.slides.animation/coloreffect/color_space/). Το [ColorSpace.RGB](https://reference.aspose.com/slides/python-net/aspose.slides.animation/colorspace/) παρεμβάλλει τα κόκκινα, πράσινα και μπλε κανάλια. Το HSL χρησιμοποιεί απόχρωση, κορεσμός και φωτεινότητα. Για HSL, το [ColorEffect.direction](https://reference.aspose.com/slides/python-net/aspose.slides.animation/coloreffect/direction/) επιλέγει τη διαδρομή [clockwise or counterclockwise](https://reference.aspose.com/slides/python-net/aspose.slides.animation/colordirection/) γύρω από τον χρωματικό τροχό. Και οι δύο κατευθύνσεις προβάλλονται από το αρχικό χρώμα στο τελικό χρώμα ενώ το σχήμα παραμένει στη θέση του.
 
-Η συμπαγής γέμιση του σχήματος αρχικοποιείται σε μπλε, ταιριάζοντας με το αρχικό χρώμα του εφέ. Η επιλογή του χαρακτηριστικού γέμισης λέει στη συμπεριφορά ποιο τμήμα του σχήματος να αλλάξει· τα άκρα χρώματος μόνο δεν προσδιορίζουν το χαρακτηριστικό. Το αποθηκευμένο εφέ περιγράφει μια διώροφη μετάβαση στο πορτοκαλί.
+Το παράδειγμα χρησιμοποιεί το [create_color_effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorfactory/create_color_effect/) για να κινήσει το γέμισμα τριών ορθογωνίων από κόκκινο σε μπλε. Και τα τρία ξεκινούν μαζί και τρέχουν για έξι δευτερόλεπτα.
 
 ```python
-import aspose.pydrawing as draw
 import aspose.slides as slides
 
 with slides.Presentation() as presentation:
     slide = presentation.slides[0]
 
-    shape = slide.shapes.add_auto_shape(slides.ShapeType.RECTANGLE, 100, 100, 160, 80)
-    shape.fill_format.fill_type = slides.FillType.SOLID
-    shape.fill_format.solid_fill_color.color = draw.Color.blue
-
-    effect = slide.timeline.main_sequence.add_effect(shape, slides.animation.EffectType.CHANGE_FILL_COLOR, slides.animation.EffectSubtype.NONE, slides.animation.EffectTriggerType.ON_CLICK)
-    effect.behaviors.clear()
-
     factory = slides.animation.BehaviorFactory()
-    color = factory.create_color_effect()
-    color.properties.add(slides.animation.BehaviorProperty.fill_color.value)
-    color.from_address.color = draw.Color.blue
-    color.to.color = draw.Color.orange
-    color.timing.duration = 2
 
-    effect.behaviors.add(color)
+    settings = [
+        ("RGB", slides.animation.ColorSpace.RGB, slides.animation.ColorDirection.CLOCKWISE),
+        ("HSL clockwise", slides.animation.ColorSpace.HSL, slides.animation.ColorDirection.CLOCKWISE),
+        ("HSL counterclockwise", slides.animation.ColorSpace.HSL, slides.animation.ColorDirection.COUNTER_CLOCKWISE),
+    ]
 
-    presentation.save("color.pptx", slides.export.SaveFormat.PPTX)
+    x = 30
+    for label, space, direction in settings:
+        shape = slide.shapes.add_auto_shape(slides.ShapeType.RECTANGLE, x, 190, 210, 120)
+        shape.add_text_frame(label)
+        shape.fill_format.fill_type = slides.FillType.SOLID
+        shape.fill_format.solid_fill_color.color = slides.Color.red
+
+        effect = slide.timeline.main_sequence.add_effect(shape, slides.animation.EffectType.CHANGE_FILL_COLOR, slides.animation.EffectSubtype.NONE, slides.animation.EffectTriggerType.WITH_PREVIOUS)
+        effect.behaviors.clear()
+
+        color = factory.create_color_effect()
+        color.properties.add(slides.animation.BehaviorProperty.fill_color.value)
+        color.from_.color = slides.Color.red
+        color.to.color = slides.Color.blue
+        color.color_space = space
+        color.direction = direction
+        color.timing.duration = 6
+        effect.behaviors.add(color)
+
+        x += 225
+
+    presentation.save("color-spaces.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-### **Φίλτρο**
+Ανοίξτε το `color-spaces.pptx` στο PowerPoint και πατήστε **F5** για να ξεκινήσει η παρουσίαση. Παρατηρήστε τα γεμίσματα στη μέση της μετάβασης. Το ορθογώνιο RGB περνάει από σκούρο μωβ, το HSL‑clockwise από πράσινο και το HSL‑counterclockwise από φωτεινό ματζέντα.
 
-Χρησιμοποιήστε [create_filter_effect] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/behaviorfactory/create_filter_effect/) για να επιλέξετε ένα wipe. Τα [type] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/filtereffect/type/), [subtype] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/filtereffect/subtype/) και [reveal] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/filtereffect/reveal/) δηλώνουν το φίλτρο, την κατεύθυνση και αν θα αποκαλυφθεί ή θα κρυφτεί το σχήμα.
+![Three rectangles changing from red to blue in PowerPoint through dark purple, green, and magenta respectively.](color-spaces.gif)
 
-Το παράδειγμα ρυθμίζει ένα διώροφο wipe που αποκαλύπτει το σχήμα χρησιμοποιώντας το subtype διεύθυνσης δεξιά. Οι ρυθμίσεις του φίλτρου ανήκουν στη συμπεριφορά μέσα στο εφέ, επομένως ρυθμίζονται αφού αφαιρεθούν οι αρχικές λειτουργίες του preset.
+### **Filter**
+
+Χρησιμοποιήστε το [create_filter_effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorfactory/create_filter_effect/) για να επιλέξετε ένα ξέσπασμα (wipe). Τα [type](https://reference.aspose.com/slides/python-net/aspose.slides.animation/filtereffect/type/), [subtype](https://reference.aspose.com/slides/python-net/aspose.slides.animation/filtereffect/subtype/), και [reveal](https://reference.aspose.com/slides/python-net/aspose.slides.animation/filtereffect/reveal/) καθορίζουν το φίλτρο, την κατεύθυνση και το αν θα εμφανιστεί ή θα κρυφτεί το σχήμα.
+
+Αυτό το παράδειγμα ρυθμίζει ένα ξέσπασμα δύο δευτερολέπτων που εμφανίζει το σχήμα χρησιμοποιώντας τον υποτύπο δεξιά. Οι ρυθμίσεις του φίλτρου ανήκουν στη συμπεριφορά μέσα στο εφέ, οπότε διαμορφώνονται μετά την αφαίρεση των αρχικών λειτουργιών της προεπιλογής.
 
 ```python
 import aspose.slides as slides
@@ -154,11 +169,11 @@ with slides.Presentation() as presentation:
     presentation.save("filter.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-### **Ιδιότητα**
+### **Property**
 
-Χρησιμοποιήστε [create_property_effect] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/behaviorfactory/create_property_effect/) για να αναπαράγετε τη διαφάνεια. Τα [from_address] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/propertyeffect/from_address/), [to] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/propertyeffect/to/) και [by] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/propertyeffect/by/) είναι συμβολοσειρές που ερμηνεύονται μέσω του [value_type] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/propertyeffect/value_type/) και του [calc_mode] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/propertyeffect/calc_mode/). Επιλέξτε άκρα ή σχετική μετατόπιση αντί να ορίσετε και τα τρία ανεξάρτητα.
+Χρησιμοποιήστε το [create_property_effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorfactory/create_property_effect/) για να κινήσετε τη διαφάνεια. Τα [from_](https://reference.aspose.com/slides/python-net/aspose.slides.animation/propertyeffect/from_/), [to](https://reference.aspose.com/slides/python-net/aspose.slides.animation/propertyeffect/to/), και [by](https://reference.aspose.com/slides/python-net/aspose.slides.animation/propertyeffect/by/) είναι συμβολοσειρές που ερμηνεύονται με χρήση του [value_type](https://reference.aspose.com/slides/python-net/aspose.slides.animation/propertyeffect/value_type/) και του [calc_mode](https://reference.aspose.com/slides/python-net/aspose.slides.animation/propertyeffect/calc_mode/). Επιλέξτε άκρα ή σχετικό όγκο αντί να ορίσετε και τα τρία αδιάκριτα.
 
-Εδώ, το επιλεγμένο χαρακτηριστικό είναι η διαφάνεια, και οι αριθμητικές συμβολοσειρές αντιπροσωπεύουν αλλαγή από 25 % διαφάνειας σε πλήρη διαφάνεια. Η γραμμική παρεμβολή περιγράφει μια ομαλή μεταβολή μεταξύ των τιμών. Όταν προσαρμόζετε αυτό το παράδειγμα σε άλλη ιδιότητα, διαλέξτε τύπο τιμής και τιμές άκρων κατάλληλες για τη συγκεκριμένη ιδιότητα.
+Εδώ, το επιλεγμένο χαρακτηριστικό είναι η διαφάνεια, και οι αριθμητικές συμβολοσειρές αντιπροσωπεύουν αλλαγή από 25 % διαφάνειας σε πλήρη διαφάνεια. Η γραμμική παρεμβολή περιγράφει ομαλή αλλαγή μεταξύ των τιμών. Όταν προσαρμόζετε αυτό το παράδειγμα σε άλλο χαρακτηριστικό, επιλέξτε τύπο τιμής και τιμές άκρων κατάλληλες για το συγκεκριμένο χαρακτηριστικό.
 
 ```python
 import aspose.slides as slides
@@ -176,7 +191,7 @@ with slides.Presentation() as presentation:
     property_behavior.properties.add(slides.animation.BehaviorProperty.style_opacity.value)
     property_behavior.value_type = slides.animation.PropertyValueType.NUMBER
     property_behavior.calc_mode = slides.animation.PropertyCalcModeType.LINEAR
-    property_behavior.from_address = "0.25"
+    property_behavior.from_ = "0.25"
     property_behavior.to = "1"
     property_behavior.timing.duration = 2
 
@@ -185,11 +200,11 @@ with slides.Presentation() as presentation:
     presentation.save("property.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-### **Ορισμός**
+### **Set**
 
-Χρησιμοποιήστε [create_set_effect] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/behaviorfactory/create_set_effect/) για να εκχωρήσετε ορατότητα μέσω του [to] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/seteffect/to/). Μια συμπεριφορά set δεν παρεμβάλλει μεταξύ των άκρων.
+Χρησιμοποιήστε το [create_set_effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorfactory/create_set_effect/) για να ορίσετε την ορατότητα μέσω του [to](https://reference.aspose.com/slides/python-net/aspose.slides.animation/seteffect/to/). Μια συμπεριφορά set δεν παρεμβάλλει μεταξύ των άκρων.
 
-Το παράδειγμα επιλέγει το χαρακτηριστικό ορατότητας και εκχωρεί τη συμβολοσειρά `visible` όταν εκτελείται η συμπεριφορά. Το ορθογώνιο είναι ήδη ορατό σε αυτήν την ελάχιστη παρουσίαση, έτσι η εκχώρηση μπορεί να μην προκαλέσει εμφανή οπτική αλλαγή μόνη της. Μια τέτοια ενέργεια είναι χρήσιμη ως μέρος μεγαλύτερου εφέ που ελέγχει επίσης πότε το σχήμα γίνεται κρυφό ή ορατό.
+Το παράδειγμα επιλέγει το χαρακτηριστικό ορατότητας και ορίζει τη συμβολοσειρά `visible` όταν εκτελείται η συμπεριφορά. Το ορθογώνιο είναι ήδη ορατό σε αυτήν την ελάχιστη παρουσίαση, έτσι η ανάθεση μπορεί να μην δημιουργήσει προφανή οπτική αλλαγή από μόνη της. Μια τέτοια ενέργεια είναι χρήσιμη ως μέρος ενός μεγαλύτερου εφέ που ελέγχει επίσης πότε το σχήμα κρύβεται ή εμφανίζεται.
 
 ```python
 import aspose.slides as slides
@@ -212,11 +227,11 @@ with slides.Presentation() as presentation:
     presentation.save("set.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-### **Εντολή**
+### **Command**
 
-Χρησιμοποιήστε [create_command_effect] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/behaviorfactory/create_command_effect/) και ρυθμίστε τα [type] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/commandeffect/type/), [command_string] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/commandeffect/command_string/) και [shape_target] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/commandeffect/shape_target/). Τοποθετήστε ένα αρχείο ήχου WAV με όνομα `sample.wav` στον τρέχοντα φάκελο. Αυτό το παράδειγμα το ενσωματώνει με το [add_audio_frame_embedded] (https://reference.aspose.com/slides/el/python-net/aspose.slides/shapecollection/add_audio_frame_embedded/) και προσθέτει εντολή αναπαραγωγής στο πλαίσιο ήχου.
+Χρησιμοποιήστε το [create_command_effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorfactory/create_command_effect/) και ρυθμίστε τα [type](https://reference.aspose.com/slides/python-net/aspose.slides.animation/commandeffect/type/), [command_string](https://reference.aspose.com/slides/python-net/aspose.slides.animation/commandeffect/command_string/), και [shape_target](https://reference.aspose.com/slides/python-net/aspose.slides.animation/commandeffect/shape_target/). Τοποθετήστε ένα αρχείο ήχου WAV με όνομα `sample.wav` στον τρέχοντα φάκελο. Αυτό το παράδειγμα το ενσωματώνει με το [add_audio_frame_embedded](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_audio_frame_embedded/) και προσθέτει μια εντολή αναπαραγωγής στο πλαίσιο ήχου.
 
-Το πλαίσιο ήχου είναι τόσο ο στόχος του εφέ όσο και ο στόχος της εντολής. Αυτό συνδέει το αίτημα αναπαραγωγής με την ενσωματωμένη ηχογράφηση· μια εντολή μόνη της δεν καθορίζει ποιο αντικείμενο πολυμέσων να ελέγξει. Το εφέ ρυθμίζεται να ξεκινά με κλικ κατά τη διάρκεια της παρουσίασης.
+Το πλαίσιο ήχου είναι τόσο ο στόχος του εφέ όσο και του εντολής. Αυτό συνδέει το αίτημα αναπαραγωγής με την ενσωματωμένη εγγραφή· μια αλφαριθμητική εντολή από μόνη της δεν προσδιορίζει ποιο αντικείμενο πολυμέσων να ελεγχθεί. Το εφέ ρυθμίζεται να ξεκινά με κλικ κατά τη διάρκεια της παρουσίασης.
 
 ```python
 import aspose.slides as slides
@@ -241,13 +256,13 @@ with slides.Presentation() as presentation:
     presentation.save("command.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Η αποθήκευση αποθηκεύει την εντολή στο `command.pptx`; δεν αναπαράγει την ηχογράφηση. Η αναπαραγωγή απαιτεί πρόγραμμα προβολής που υποστηρίζει την εντολή και το μέσο‑στόχο της.
+Η αποθήκευση αποθηκεύει την εντολή στο `command.pptx`; δεν αναπαράγει την εγγραφή. Η αναπαραγωγή απαιτεί πρόγραμμα προβολής παρουσίασης που υποστηρίζει την εντολή και τον στόχο πολυμέσων της.
 
 ## **Διαχείριση της Συλλογής Συμπεριφορών**
 
-Η [BehaviorCollection] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/behaviorcollection/) υποστηρίζει τα [add] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/behaviorcollection/add/), [insert] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/behaviorcollection/insert/), [remove] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/behaviorcollection/remove/) και [remove_at] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/behaviorcollection/remove_at/). Το παράδειγμα αυτό ανοίγει το `rotation.pptx`, προσθέτει κλίμακα, τη μετακινεί πριν από την περιστροφή και αφαιρεί την περιστροφή. Η αφαίρεση και η επανεισαγωγή του ίδιου αντικειμένου αλλάζει τη θέση του χωρίς να κάνει αντίγραφο.
+Το [BehaviorCollection](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorcollection/) υποστηρίζει τις μεθόδους [add](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorcollection/add/), [insert](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorcollection/insert/), [remove](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorcollection/remove/), και [remove_at](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorcollection/remove_at/). Αυτό το παράδειγμα ανοίγει το `rotation.pptx`, προσθέτει κλίμακα, τη μετακινεί πριν από την περιστροφή και αφαιρεί την περιστροφή. Η αφαίρεση και η επανεισαγωγή του ίδιου αντικειμένου αλλάζει τη θέση του στην αποθήκη χωρίς να δημιουργήσει αντίγραφο.
 
-Η σειρά των επεξεργασιών αλλάζει τη συλλογή από περιστροφή–κλίμακα σε κλίμακα–περιστροφή, έπειτα μόνο σε κλίμακα. Οι δείκτες αναφέρονται στην τρέχουσα συλλογή, οπότε η αφαίρεση χρησιμοποιεί το νέο δείκτη της περιστροφής μετά την αναδιάταξη. Η τελική απαρίθμηση επιβεβαιώνει ποια συμπεριφορά θα αποθηκευτεί.
+Η σειρά επεξεργασιών αλλάζει τη συλλογή από περιστροφή–κλίμακα σε κλίμακα–περιστροφή, και τέλος σε μόνο κλίμακα. Οι δείκτες αναφέρονται στη τρέχουσα συλλογή, έτσι η αφαίρεση χρησιμοποιεί το νέο δείκτη της περιστροφής μετά την αναδιάταξη. Η τελική απαρίθμηση επιβεβαιώνει ποια συμπεριφορά θα αποθηκευτεί.
 
 ```python
 import aspose.pydrawing as draw
@@ -273,17 +288,17 @@ with slides.Presentation("rotation.pptx") as presentation:
     presentation.save("collection-edited.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Το αποτέλεσμα είναι `ScaleEffect`: παραμένει μόνο η κλίμακα. Η σειρά στη συλλογή δεν προγραμματίζει αυτόματα τις συμπεριφορές η μία μετά την άλλη. Αδειάστε τη συλλογή μόνο όταν αντικαθιστάτε όλες τις λειτουργίες της.
+Η έξοδος είναι `ScaleEffect`: παραμένει μόνο η κλίμακα. Η σειρά της συλλογής δεν προγραμματίζει από μόνη της τις συμπεριφορές η μία μετά την άλλη. Καθαρίστε τη συλλογή μόνο όταν αντικαθιστάτε όλες τις λειτουργίες της.
 
-## **Ρύθμιση Χρονισμού Συμπεριφοράς**
+## **Διαμόρφωση Χρονοπρογράμματος Συμπεριφοράς**
 
-Το [Behavior.timing] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/behavior/timing/) εκθέτει το [Timing] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/timing/), ανεξάρτητα από το [Effect.timing] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/effect/timing/). Ο χρονισμός του εφέ προγραμματίζει ολόκληρο το εφέ· ο χρονισμός της συμπεριφοράς περιγράφει μια λειτουργία εντός αυτού.
+Το [Behavior.timing](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behavior/timing/) εκθέτει το [Timing](https://reference.aspose.com/slides/python-net/aspose.slides.animation/timing/), ανεξάρτητα από το [Effect.timing](https://reference.aspose.com/slides/python-net/aspose.slides.animation/effect/timing/). Το χρονοπρόγραμμα εφέ προγραμματίζει το εξωτερικό εφέ· το χρονοπρόγραμμα συμπεριφοράς περιγράφει μια λειτουργία μέσα σε αυτό.
 
 ### **Ορισμός Διάρκειας, Καθυστέρησης, Επανάληψης και Επιτάχυνσης**
 
-Ανοίξτε το `rotation.pptx` και ορίστε το [duration] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/timing/duration/) και το [trigger_delay_time] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/timing/trigger_delay_time/) (σε δευτερόλεπτα), έπειτα ρυθμίστε το [repeat_count] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/timing/repeat_count/). Τα [accelerate] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/timing/accelerate/) και [decelerate] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/timing/decelerate/) είναι κλασματικά της διάρκειας· διατηρήστε το άθροισμά τους το πολύ 1.
+Ανοίξτε το `rotation.pptx` και ορίστε το [duration](https://reference.aspose.com/slides/python-net/aspose.slides.animation/timing/duration/) και το [trigger_delay_time](https://reference.aspose.com/slides/python-net/aspose.slides.animation/timing/trigger_delay_time/) σε δευτερόλεπτα, μετά ρυθμίστε το [repeat_count](https://reference.aspose.com/slides/python-net/aspose.slides.animation/timing/repeat_count/). Τα [accelerate](https://reference.aspose.com/slides/python-net/aspose.slides.animation/timing/accelerate/) και [decelerate](https://reference.aspose.com/slides/python-net/aspose.slides.animation/timing/decelerate/) είναι κλάσματα της διάρκειας· διατηρήστε το άθροισμά τους το πολύ 1.
 
-Το αρχείο εισόδου είναι εκείνο που δημιουργήθηκε στο παράδειγμα περιστροφής, όπου η πρώτη συμπεριφορά είναι γνωστή ως περιστροφή. Αυτό το παράδειγμα αλλάζει μόνο το χρονισμό εκείνης της συμπεριφοράς· η γωνία των 90 μοιρών παραμένει αμετάβλητη. Η διατήρηση ξεχωριστών γωνίας και χρονισμού διευκολύνει την τροποποίηση του ρυθμού χωρίς επαναδημιουργία της κίνησης.
+Το αρχείο εισόδου είναι αυτό που δημιουργήθηκε στο παράδειγμα περιστροφής, όπου η πρώτη συμπεριφορά είναι γνωστή ως περιστροφή. Αυτό το παράδειγμα αλλάζει μόνο το χρονοπρόγραμμα της συγκεκριμένης συμπεριφοράς· η γωνία των 90 μοιρών παραμένει αμετάβλητη. Η διαχωρισμένη διαχείριση γωνίας και χρονοπρογράμματος διευκολύνει την προσαρμογή του ρυθμού χωρίς ξαναδημιουργία της κίνησης.
 
 ```python
 import aspose.slides as slides
@@ -301,33 +316,33 @@ with slides.Presentation("rotation.pptx") as presentation:
     presentation.save("timing.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Η συμπεριφορά χρησιμοποιεί διάρκεια δυο δευτερολέπτων, καθυστέρηση μισού δευτερολέπτου και επανάληψη 3 φορές. Το πρώτο και το τελευταίο 20 % της διάρκειάς της χρησιμοποιείται για επιτάχυνση και επιβράδυνση.
+Η συμπεριφορά χρησιμοποιεί διάρκεια δύο δευτερολέπτων, καθυστέρηση μισού δευτερολέπτου και επανάληψη 3 φορές. Το πρώτο και το τελευταίο 20 % της διάρκειας χρησιμοποιούνται για επιτάχυνση και επιβράδυνση.
 
-Άλλες πολιτικές επανάληψης περιλαμβάνουν το [repeat_duration] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/timing/repeat_duration/), το [repeat_until_end_slide] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/timing/repeat_until_end_slide/) και το [repeat_until_next_click] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/timing/repeat_until_next_click/); επιλέξτε μία πολιτική αντί να τις ενεργοποιήσετε όλες μαζί. Το [auto_reverse] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/timing/auto_reverse/) παίζει το εφέ προς τα πίσω μετά την προώθηση. Η επιτάχυνση και η επιβράδυνση εφαρμόζονται σε συνεχείς αλλαγές, όχι σε διακριτές εκχωρήσεις ή εντολές.
+Άλλες πολιτικές επανάληψης περιλαμβάνουν το [repeat_duration](https://reference.aspose.com/slides/python-net/aspose.slides.animation/timing/repeat_duration/), το [repeat_until_end_slide](https://reference.aspose.com/slides/python-net/aspose.slides.animation/timing/repeat_until_end_slide/), και το [repeat_until_next_click](https://reference.aspose.com/slides/python-net/aspose.slides.animation/timing/repeat_until_next_click/); επιλέξτε μια πολιτική αντί να τις ενεργοποιήσετε όλες ταυτόχρονα. Το [auto_reverse](https://reference.aspose.com/slides/python-net/aspose.slides.animation/timing/auto_reverse/) παίζει την κίνηση ανάποδα μετά την προώθηση. Η επιτάχυνση και η επιβράδυνση ισχύουν σε συνεχείς αλλαγές, όχι σε διακριτές αναθέσεις ή εντολές.
 
 ## **Δημιουργία Διαδρομής Κίνησης**
 
-Χρησιμοποιήστε [create_motion_effect] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/behaviorfactory/create_motion_effect/) για να δημιουργήσετε κίνηση. Τα [from_address] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/motioneffect/from_address/), [to] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/motioneffect/to/) και [by] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/motioneffect/by/) περιγράφουν συντεταγμένες ή μετατοπίσεις με βάση το ποσοστό. Για επεξεργάσιμη διαδρομή, δημιουργήστε ένα [MotionPath] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/motionpath/) και αναθέστε το στο [MotionEffect.path] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/motioneffect/path/). Τα [MotionPath] αποθηκεύουν τις εντολές διαδρομής.
+Χρησιμοποιήστε το [create_motion_effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorfactory/create_motion_effect/) για να δημιουργήσετε κίνηση. Τα [from_](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioneffect/from_/), [to](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioneffect/to/), και [by](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioneffect/by/) περιγράφουν συντεταγμένες ή μετατοπίσεις βάσει ποσοστών. Για επεξεργάσιμη διαδρομή, δημιουργήστε ένα [MotionPath](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motionpath/) και αναθέστε το στο [MotionEffect.path](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioneffect/path/). Το [MotionPath](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motionpath/) αποθηκεύει τις εντολές διαδρομής.
 
-Το [MotionCommandPathType] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/motioncommandpathtype/) επιλέγει τη λειτουργία:
+Το [MotionCommandPathType](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioncommandpathtype/) επιλέγει τη λειτουργία:
 
-| Εντολή | Σημεία | Σημασία |
+| Command | Points | Meaning |
 | --- | --- | --- |
-| MOVE_TO | Ένα | Ορίζει τη θέση εκκίνησης. |
-| LINE_TO | Ένα | Μετακινεί κατά ευθεία γραμμή στο άκρο του τμήματος. |
-| CURVE_TO | Τρία | Ακολουθεί κυρτή καμπύλη ορισμένη από δύο σημεία ελέγχου και ένα άκρο. |
-| CLOSE_LOOP | Κανένα | Επιστρέφει στη θέση εκκίνησης. |
-| END | Κανένα | Ολοκληρώνει τη διαδρομή. |
+| MOVE_TO | One | Set the starting position. |
+| LINE_TO | One | Move along a straight segment to its endpoint. |
+| CURVE_TO | Three | Follow a cubic curve defined by two control points and an endpoint. |
+| CLOSE_LOOP | None | Return to the starting position. |
+| END | None | Finish the path. |
 
-Το [MotionPathPointsType] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/motionpathpointstype/) περιγράφει τα χαρακτηριστικά επεξεργασίας των σημείων, όπως γωνία ή λείο σημείο. Δεν αντικαθιστά τον τύπο εντολής. Χρησιμοποιήστε τύπο σημείου καμπύλης για το παράδειγμα καμπύλης παρακάτω και τύπο σημείου γωνίας για τα ευθύγραμμα τμήματα.
+Το [MotionPathPointsType](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motionpathpointstype/) περιγράφει χαρακτηριστικά επεξεργασίας σημείων, όπως γωνιακά ή λείο σημεία. Δεν αντικαθιστά τον τύπο εντολής. Χρησιμοποιήστε τύπο σημείου καμπύλης για το παράδειγμα καμπύλης παρακάτω, και τύπο σημείου γωνίας για τις ευθείες ενότητες.
 
-Οι συντεταγμένες της διαδρομής είναι κανονικοποιημένες ως ποσοστά διαστάσεων της διαφάνειας: μετατόπιση X = 0.25 σημαίνει ένα τέταρτο του πλάτους της διαφάνειας, όχι 0.25 points. Θετικό Y τρέχει προς τα κάτω. Οι απόλυτες εντολές ορίζουν θέσεις στο σύστημα συντεταγμένων της διαδρομής· οι σχετικές εντολές ορίζουν μετατοπίσεις από τη τρέχουσα θέση. Αυτό είναι ξεχωριστό από το [origin] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/motioneffect/origin/), που επιλέγει το πλαίσιο αναφοράς της διαδρομής, και το [path_edit_mode] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/motioneffect/path_edit_mode/), που ελέγχει πώς κινείται η διαδρομή όταν το σχήμα μετακινείται.
+Οι συντεταγμένες της διαδρομής κανονικοποιούνται ως ποσοστά των διαστάσεων της διαφάνειας: μια μετατόπιση X 0.25 αντιπροσωπεύει το ένα τέταρτο του πλάτους της διαφάνειας, όχι 0.25 σημεία. Η θετική τιμή Y τρέχει προς τα κάτω. Οι απόλυτες εντολές καθορίζουν θέσεις στο σύστημα συντεταγμένων της διαδρομής· οι σχετικές εντολές καθορίζουν μετατοπίσεις από τη τρέχουσα θέση. Αυτό είναι ξεχωριστό από το [origin](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioneffect/origin/), που επιλέγει το πλαίσιο αναφοράς της διαδρομής, και το [path_edit_mode](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioneffect/path_edit_mode/), που ελέγχει πώς η διαδρομή κινείται όταν το σχήμα μετακινείται.
 
 ### **Δημιουργία Ευθείας Διαδρομής**
 
-Δημιουργήστε μια συμπεριφορά κίνησης με σημείο εκκίνησης, ένα ευθύγραμμο τμήμα και εντολή λήξης. Το [MotionPath.add] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/motionpath/add/) δέχεται τον τύπο εντολής, τα σημεία της, τον τύπο σημείου και τη σημαία σχετικής συντεταγμένης.
+Δημιουργήστε μια συμπεριφορά κίνησης με σημείο εκκίνησης, μία ευθεία ενότητα και εντολή λήξης. Το [MotionPath.add](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motionpath/add/) δέχεται τον τύπο εντολής, τα σημεία της, τον τύπο σημείου και μια σημαία σχετικών συντεταγμένων.
 
-Η εντολή εκκίνησης θέτει (0, 0) και η γραμμή λήγει στο (0.25, 0), δίνοντας στη διαδρομή οριζόντια μετατόπιση ενός τετάρτου του πλάτους της διαφάνειας. Η εντολή λήξης δεν έχει σημεία συντεταγμένων. Μόλις η διαδρομή ανατεθεί, η προσθήκη της συμπεριφοράς κίνησης στο εφέ συνδέει τη διαδρομή με το ορθογώνιο.
+Η εντολή εκκίνησης καθορίζει (0, 0), και η ευθεία λήγει στο (0.25, 0), δίνοντας στη διαδρομή οριζόντια μετατόπιση ενός τετάρτου του πλάτους της διαφάνειας. Η εντολή λήξης δεν έχει σημεία συντεταγμένων. Μόλις η διαδρομή ανατεθεί, η προσθήκη της συμπεριφοράς κίνησης στο εφέ συνδέει αυτή τη διαδρομή με το ορθογώνιο.
 
 ```python
 import aspose.pydrawing as draw
@@ -357,13 +372,13 @@ with slides.Presentation() as presentation:
     presentation.save("motion.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-`motion.pptx` περιέχει μία συμπεριφορά κίνησης με τρεις εντολές διαδρομής. Τα παραδείγματα επεξεργασίας αρχείων που ακολουθούν χρησιμοποιούν αυτή τη γνωστή δομή.
+`motion.pptx` περιέχει μία συμπεριφορά κίνησης με τρεις εντολές διαδρομής. Τα παρακάτω παραδείγματα επεξεργασίας αρχείου χρησιμοποιούν αυτή τη γνωστή δομή.
 
 ### **Σύγκριση Απόλυτων και Σχετικών Συντεταγμένων**
 
-Αυτά τα δύο αντικείμενα διαδρομής περιγράφουν την ίδια διαδρομή. Η απόλυτη εντολή λήγει στο (0.3, 0.1); η σχετική προσθέτει (0.1, 0.1) στη τρέχουσα θέση, (0.2, 0).
+Αυτά τα δύο αντικείμενα διαδρομής περιγράφουν την ίδια διαδρομή. Η απόλυτη εντολή λήγει στο (0.3, 0.1); η σχετική εντολή προσθέτει (0.1, 0.1) στη τρέχουσα θέση, (0.2, 0).
 
-Και οι δύο διαδρομές ξεκινούν από την ίδια θέση. Για τη σχετική γραμμή, προσθέστε τις μετατοπίσεις X και Y στη τρέχουσα θέση για να πάρετε το άκρο· για την απόλυτη, διαβάστε το άκρο άμεσα. Η αλλαγή της σημαίας χωρίς μετατροπή των συντεταγμένων θα περιέγραφε διαφορετική διαδρομή.
+Και οι δύο διαδρομές ξεκινούν από την ίδια θέση. Για τη σχετική ευθεία, προσθέστε τις μετατοπίσεις X και Y στη τρέχουσα θέση για να πάρετε το άκρο· για την απόλυτη, διαβάζετε απευθείας το άκρο. Η αλλαγή της σημαίας χωρίς μετατροπή των συντεταγμένων θα περιγράψει διαφορετική διαδρομή.
 
 ```python
 import aspose.pydrawing as draw
@@ -378,13 +393,19 @@ relative_path.add(slides.animation.MotionCommandPathType.MOVE_TO, [draw.PointF(0
 relative_path.add(slides.animation.MotionCommandPathType.LINE_TO, [draw.PointF(0.1, 0.1)], slides.animation.MotionPathPointsType.CORNER, True)
 ```
 
-Αναθέστε οποιαδήποτε διαδρομή σε συμπεριφορά κίνησης για χρήση στην παρουσίαση. Το τελικό λογικό όρισμα επιλέγει σχετικές συντεταγμένες για εκείνη την εντολή.
+Αναθέστε όποια διαδρομή σε μια συμπεριφορά κίνησης για χρήση στην παρουσίαση. Το τελικό λογικό όρισμα επιλέγει σχετικές συντεταγμένες για εκείνη την εντολή.
 
-### **Αντικατάσταση Γραμμής με Καμπύλη**
+<!-- visual-explanation:custom-animation:start -->
+[![Equivalent routes start at .2,0 and end at .3,.1, using either an absolute endpoint or a relative .1,.1 offset.](visual-custom-animation-2b5c03cbaedf.svg)](visual-custom-animation-2b5c03cbaedf.svg)
 
-Ανοίξτε το `motion.pptx` και αντικαταστήστε την εντολή γραμμής με μία κυρτή καμπύλη. Δώστε πρώτα τα δύο σημεία ελέγχου, μετά το άκρο.
+*Both path commands end at (0.3, 0.1). The absolute command specifies that endpoint; the relative command adds (0.1, 0.1) to the current position (0.2, 0). The diagrams show path-coordinate arithmetic, not measured slide pixels.*
+<!-- visual-explanation:custom-animation:end -->
 
-Η θέση εκκίνησης παρέχεται από την προηγούμενη εντολή. Τα πρώτα δύο σημεία διαμορφώνουν την καμπύλη, ενώ το τρίτο είναι ο προορισμός· δεν είναι τρία διαδοχικά σημεία προορισμού. Η ενημέρωση του τύπου εντολής, του τύπου σημείου και του πίνακα σημείων μαζί διατηρεί το τμήμα συνεπές με τη νέα γεωμετρία του.
+### **Αντικατάσταση Ευθείας με Καμπύλη**
+
+Ανοίξτε το `motion.pptx` και αντικαταστήστε την εντολή ευθείας με μια κυβάσια καμπύλη. Παρέχετε πρώτα τα δύο σημεία ελέγχου, ακολουθούμενα από το άκρο.
+
+Η θέση εκκίνησης παρέχεται από την προηγούμενη εντολή. Τα πρώτα δύο σημεία διαμορφώνουν την καμπύλη, ενώ το τρίτο είναι ο προορισμός της· δεν είναι τρία διαδοχικά άκρα. Η ενημέρωση του τύπου εντολής, του τύπου επεξεργασίας σημείου και του πίνακα σημείων μαζί διατηρεί το τμήμα συνεπές με τη νέα του γεωμετρία.
 
 ```python
 import aspose.pydrawing as draw
@@ -402,17 +423,17 @@ with slides.Presentation("motion.pptx") as presentation:
     presentation.save("curve.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Η διαδρομή στο `curve.pptx` έχει ακόμη τρεις εντολές· η μεσαία εντολή τώρα ορίζει μια καμπύλη.
+Η διαδρομή στο `curve.pptx` εξακολουθεί να έχει τρεις εντολές· η μεσαία εντολή τώρα ορίζει μια καμπύλη.
 
-## **Εξέταση και Επεξεργασία Αποθηκευμένης Διαδρομής**
+## **Επιθεώρηση και Επεξεργασία Αποθηκευμένης Διαδρομής**
 
-Κάθε [MotionCmdPath] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/motioncmdpath/) εκθέτει τα [points] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/motioncmdpath/points/), [command_type] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/motioncmdpath/command_type/), [points_type] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/motioncmdpath/points_type/) και [is_relative] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/motioncmdpath/is_relative/). Τα παρακάτω παραδείγματα χρησιμοποιούν τη γνωστή διαδρομή τριών εντολών στο `motion.pptx`. Για τυχαία είσοδο, εντοπίστε το επιθυμητό εφέ και ελέγξτε τους τύπους εντολών και το πλήθος σημείων πριν επεξεργαστείτε με δείκτη.
+Κάθε [MotionCmdPath](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioncmdpath/) εκθέτει [points](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioncmdpath/points/), [command_type](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioncmdpath/command_type/), [points_type](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioncmdpath/points_type/), και [is_relative](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioncmdpath/is_relative/). Τα παρακάτω παραδείγματα χρησιμοποιούν τη γνωστή τρι-εντολών διαδρομή στο `motion.pptx`. Για τυχαία είσοδο, εντοπίστε το επιθυμητό εφέ και ελέγξτε τους τύπους εντολών και τις ποσότητες σημείων πριν την επεξεργασία με δείκτη.
 
 ### **Ανάγνωση Εντολών και Συντεταγμένων**
 
-Διαβάστε τη διαδρομή χωρίς αλλαγή. Οι εντολές End και Close‑Loop δεν χρειάζονται σημεία, έτσι επιτρέψτε έναν πίνακα σημείων `None`.
+Διαβάστε τη διαδρομή χωρίς αλλαγές. Οι εντολές λήξης και κλεισίματος δεν χρειάζονται σημεία, επομένως επιτρέψτε έναν πίνακα σημείων `None`.
 
-Η έξοδος ζεύγει κάθε εντολή με τη σημαία σχετικής‑συντεταγμένης πριν απαριθμήσει τα σημεία της. Αυτό σας επιτρέπει να διακρίνετε ένα άκρο από μια μετατόπιση πριν τροποποιήσετε τη διαδρομή. Η καμπύλη θα εμφανίσει τρία σημεία, ενώ η ευθεία γραμμή σε αυτό το αρχείο εμφανίζει μόνο ένα.
+Η έξοδος αντιστοιχίζει κάθε εντολή με τη σημαία σχετικής συντεταγμένης πριν καταγράψει τα σημεία της. Αυτό σας επιτρέπει να διακρίνετε άκρο από μετατόπιση πριν τροποποιήσετε τη διαδρομή. Μια καμπύλη θα εμφανίσει τρία σημεία, ενώ η ευθεία σε αυτό το αρχείο εμφανίζει μόνο ένα.
 
 ```python
 import aspose.slides as slides
@@ -428,13 +449,13 @@ with slides.Presentation("motion.pptx") as presentation:
                 print(f"X={point.x}, Y={point.y}")
 ```
 
-Η λίστα περιλαμβάνει σημείο εκκίνησης, απόλυτη γραμμή που λήγει στο (0.25, 0) και εντολή λήξης.
+Η λίστα περιέχει ένα σημείο εκκίνησης, μια απόλυτη ευθεία που λήγει στο (0.25, 0), και μια εντολή λήξης.
 
 ### **Αλλαγή Άκρου**
 
-Ανοίξτε το `motion.pptx` και αντικαταστήστε τον πίνακα σημείων της γραμμής για να μετακινήσετε το άκρο της.
+Ανοίξτε το `motion.pptx` και αντικαταστήστε τον πίνακα σημείων της ευθείας για να μετακινήσετε το άκρο της.
 
-Στο αρχείο εισόδου, ο δείκτης 0 είναι η εντολή εκκίνησης και ο δείκτης 1 η γραμμή. Η αντικατάσταση του μοναδικού σημείου της γραμμής αλλάζει τον προορισμό χωρίς να αλλάξει τον τύπο εντολής, το χρονισμό ή τη θέση του στη συλλογή. Επειδή η εντολή χρησιμοποιεί απόλυτές συντεταγμένες, το νέο ζεύγος ορίζει θέση και όχι πρόσθετη μετατόπιση.
+Στο αρχείο εισόδου, ο δείκτης 0 είναι η εντολή εκκίνησης και ο δείκτης 1 η ευθεία. Η αντικατάσταση του μοναδικού σημείου της ευθείας αλλάζει τον προορισμό της χωρίς αλλαγή τύπου εντολής, χρονοπρογράμματος ή θέσης στη συλλογή. Επειδή η εντολή χρησιμοποιεί απόλυτες συντεταγμένες, το νέο ζεύγος καθορίζει θέση και όχι προστιθέμενη μετατόπιση.
 
 ```python
 import aspose.pydrawing as draw
@@ -449,13 +470,13 @@ with slides.Presentation("motion.pptx") as presentation:
     presentation.save("motion-endpoint.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Η γραμμή στο `motion-endpoint.pptx` λήγει στο (0.4, 0.1); το αρχικό αρχείο παραμένει αμετάβλητο.
+Η ευθεία στο `motion-endpoint.pptx` λήγει στο (0.4, 0.1); το αρχικό αρχείο παραμένει αμετάβλητο.
 
-### **Αντικατάσταση Τμηματος**
+### **Αντικατάσταση Τμήματος**
 
-Χρησιμοποιήστε [insert] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/motionpath/insert/) και [remove_at] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/motionpath/remove_at/) για να αντικαταστήσετε τη γραμμή στο `motion.pptx`. Η εισαγωγή μετακινεί την παλιά γραμμή στον δείκτη 2.
+Χρησιμοποιήστε τις μεθόδους [insert](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motionpath/insert/) και [remove_at](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motionpath/remove_at/) για να αντικαταστήσετε την ευθεία στο `motion.pptx`. Η εισαγωγή μετακινεί την παλιά ευθεία στο δείκτη 2.
 
-Αυτό δείχνει αντικατάσταση αντικειμένου εντολής αντί για επεξεργασία των υπάρχουσων συντεταγμένων. Μετά την εισαγωγή, η συλλογή περιέχει προσωρινά την εντολή εκκίνησης, τη νέα γραμμή, την παλιά γραμμή και την εντολή λήξης. Η αφαίρεση του δείκτη 2 διαγράφει την παλιά γραμμή και αφήνει τη νέα διαδρομή στη θέση της.
+Αυτό δείχνει αντικατάσταση αντικειμένου εντολής αντί της επεξεργασίας των υπαρχουσών συντεταγμένων. Μετά την εισαγωγή, η συλλογή περιέχει προσωρινά την εντολή εκκίνησης, τη νέα ευθεία, την παλιά ευθεία και την εντολή λήξης. Η αφαίρεση του δείκτη 2 καταργεί την παλιά ευθεία και αφήνει τη νέα διαδρομή στη θέση της.
 
 ```python
 import aspose.pydrawing as draw
@@ -472,13 +493,13 @@ with slides.Presentation("motion.pptx") as presentation:
     presentation.save("motion-edited.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Η αποθηκευμένη διαδρομή εξακολουθεί να έχει τρεις εντολές, με τη νέα γραμμή να λήγει στο (0.2, 0.1) και την εντολή END στο τέλος.
+Η αποθηκευμένη διαδρομή διατηρεί τρεις εντολές, με τη νέα ευθεία να λήγει στο (0.2, 0.1) και την εντολή λήξης ως τελευταία.
 
 ## **Τροποποίηση και Επαλήθευση Υπάρχουσας Συμπεριφοράς**
 
-Όταν δεν γνωρίζετε το δείκτη της συμπεριφοράς, επιλέξτε τη βάση τύπου. Αυτό το παράδειγμα ανοίγει το `rotation.pptx`, εντοπίζει το [RotationEffect] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/rotationeffect/), αλλάζει τη γωνία, και ελέγχει την αποθηκευμένη τιμή μετά το άνοιγμα ξανά.
+Όταν ο δείκτης της συμπεριφοράς είναι άγνωστος, επιλέξτε την κατά τύπο. Αυτό το παράδειγμα ανοίγει το `rotation.pptx`, βρίσκει το [RotationEffect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/rotationeffect/), αλλάζει τη γωνία και ελέγχει την αποθηκευμένη τιμή μετά το ξαναάνοιγμα.
 
-Ο έλεγχος τύπου επιτρέπει στην βρόχο να παραλείψει συμπεριφορές που δεν είναι περιστροφές. Η δεύτερη φόρτωση διαβάζει το αποθηκευμένο αρχείο σε ξεχωριστό αντικείμενο παρουσίασης, έτσι η σύγκριση ελέγχει τα δεδομένα που διατηρήθηκαν, όχι την τιμή που παραμένει στη μνήμη. Αυτό το παράδειγμα υποθέτει ότι το γνωστό εφέ είναι πρώτο στην κύρια ακολουθία· η επιλογή συμπεριφοράς βάσει τύπου δεν εντοπίζει σωστά το εφέ σε αυθαίρετη παρουσίαση.
+Ο έλεγχος τύπου επιτρέπει στο βρόχο να παραλείψει συμπεριφορές που δεν είναι περιστροφές. Το δεύτερο φόρτωμα διαβάζει το αποθηκευμένο αρχείο σε ξεχωριστό αντικείμενο παρουσίασης, ώστε η σύγκριση να ελέγχει τα δεδομένα που έχουν διατηρηθεί και όχι την τιμή που παραμένει στη μνήμη. Αυτό το παράδειγμα υποθέτει ότι το γνωστό εφέ είναι πρώτο στην κύρια ακολουθία· η επιλογή συμπεριφοράς κατά τύπο δεν εντοπίζει το σωστό εφέ σε τυχαία παρουσίαση.
 
 ```python
 import aspose.slides as slides
@@ -500,41 +521,41 @@ with slides.Presentation("rotation-edited.pptx") as reopened:
             print(f"Rotation preserved: {abs(behavior.by - 180) < 0.001}")
 ```
 
-Η έξοδος είναι `Rotation preserved: True`. Εφαρμόστε το ίδιο μοτίβο ελέγχου τύπου σε άλλες συμπεριφορές. Για ολοκληρωμένο έλεγχο διατήρησης, συγκρίνετε το σχήμα‑στόχο, το εφέ, τους τύπους και τη σειρά των συμπεριφορών, τον χρονισμό, και τις εντολές διαδρομής. Χρησιμοποιήστε αριθμητική ανοχή για τιμές κινητής υποδιαστολής. Για παρουσίαση με άγνωστη διάταξη κίνησης, δείτε [Read Shape Animations](/slides/el/python-net/shape-animation/#read-shape-animations) για περιήγηση των κύριων και αλληλεπιδραστικών ακολουθιών.
+Η έξοδος είναι `Rotation preserved: True`. Εφαρμόστε το ίδιο μοτίβο ελέγχου τύπου σε άλλες συμπεριφορές. Για πλήρη έλεγχο διατήρησης, συγκρίνετε το σχήμα‑στόχο, το εφέ, τους τύπους και τη σειρά των συμπεριφορών, το χρονοπρόγραμμα και τις εντολές διαδρομής. Χρησιμοποιήστε αριθμητική ανοχή για δεκαδικές τιμές. Για παρουσίαση με άγνωστη διάταξη κίνησης, δείτε [Read Shape Animations](/slides/el/python-net/shape-animation/#read-shape-animations) για περιήγηση στις κύριες και διαδραστικές ακολουθίες.
 
-## **Σειρά Συμπεριφορών, Presets και Αναπαραγωγή**
+## **Σειρά Συμπεριφορών, Προεπιλογές και Αναπαραγωγή**
 
-Η σειρά στη [BehaviorCollection] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/behaviorcollection/) είναι η αποθηκευμένη σειρά των λειτουργιών ενός εφέ. Δεν είναι λίστα αναπαραγωγής όπου κάθε συμπεριφορά περιμένει αυτόματα την προηγούμενη. Ο χρονισμός και το περιεχόμενο εφέ καθορίζουν τον προγραμματισμό. Οι συμπεριφορές μπορούν να επικαλύπτονται, και οι λειτουργίες στην ίδια ιδιότητα μπορεί να αλληλεπιδρούν μέσω των [additive] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/behavior/additive/) και [accumulate] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/behavior/accumulate/). Μην χρησιμοποιείτε μόνο την αναδιαρρύθμιση της συλλογής για να προγραμματίσετε «μετακίνηση, μετά περιστροφή»· χρησιμοποιήστε ρητό χρονισμό ή ξεχωριστά εφέ όπως περιγράφεται στην [Κίνηση Σχήματος](/slides/el/python-net/shape-animation/).
+Η σειρά στο [BehaviorCollection](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorcollection/) είναι η αποθηκευμένη σειρά των λειτουργιών ενός εφέ. Δεν είναι λίστα αναπαραγωγής όπου κάθε συμπεριφορά περιμένει αυτόματα την προηγούμενη. Το χρονοπρόγραμμα και το εξωτερικό εφέ καθορίζουν τον προγραμματισμό. Οι συμπεριφορές μπορούν να επικαλύπτονται, και οι λειτουργίες στην ίδια ιδιότητα μπορεί να αλληλεπιδρούν μέσω των [additive](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behavior/additive/) και [accumulate](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behavior/accumulate/). Μην χρησιμοποιείτε μόνο την επαναταξινόμηση της συλλογής για προγραμματισμό “μετακίνηση, μετά περιστροφή”; χρησιμοποιήστε ρητό χρονοπρόγραμμα ή χωριστά εφέ όπως περιγράφεται στο [Shape Animation](/slides/el/python-net/shape-animation/).
 
-Ο [type] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/effect/type/) και ο [subtype] (https://reference.aspose.com/slides/el/python-net/aspose.slides.animation/effect/subtype/) του εφέ περιγράφουν το preset. Δεν αποτελούν πλήρη περιγραφή ενός επεξεργασμένου δέντρου συμπεριφορών. Διαλέξτε το preset και το subtype πριν προσαρμόσετε τις συμπεριφορές: η αλλαγή του preset μπορεί να ξαναχτίσει τη συλλογή και να απορρίψει τις προσαρμοσμένες λειτουργίες σας. Για παράδειγμα, η αλλαγή ενός προσαρμοσμένου εφέ Spin σε Fade μπορεί να αντικαταστήσει τη συμπεριφορά περιστροφής με set και filter. Εξετάστε ξανά τη συλλογή μετά την αλλαγή preset ή subtype. Η εκκαθάριση των preset συμπεριφορών μπορεί επίσης να αφαιρέσει λειτουργίες ορατότητας ή αρχικοποίησης που χρειάζεται το preset. Τα παραδείγματα χρησιμοποιούν ορατά σχήματα και αντικαθιστούν τις συμπεριφορές· δεν ξαναχτίζουν την υλοποίηση κάθε preset.
+Το [type](https://reference.aspose.com/slides/python-net/aspose.slides.animation/effect/type/) και το [subtype](https://reference.aspose.com/slides/python-net/aspose.slides.animation/effect/subtype/) του εφέ περιγράφουν την προεπιλογή του. Δεν αποτελούν πλήρη περιγραφή ενός επεξεργασμένου δέντρου συμπεριφορών. Επιλέξτε την προεπιλογή και τον υποτύπο πριν προσαρμόσετε τις συμπεριφορές: η αλλαγή της προεπιλογής μπορεί να ξαναδημιουργήσει τη συλλογή και να διαγράψει τις προσαρμοσμένες λειτουργίες σας. Για παράδειγμα, η αλλαγή ενός προσαρμοσμένου εφέ Spin σε Fade μπορεί να αντικαταστήσει τη συμπεριφορά περιστροφής με set και filter. Ελέγξτε ξανά τη συλλογή μετά την αλλαγή προεπιλογής ή υποτύπου. Η εκκαθάριση των προεπιλεγμένων συμπεριφορών μπορεί επίσης να αφαιρέσει λειτουργίες ορατότητας ή αρχικοποίησης που απαιτούνται από την προεπιλογή. Τα παραδείγματα χρησιμοποιούν ορατά σχήματα και αντικαθιστούν τις λειτουργίες· δεν ανακατασκευάζουν την υλοποίηση κάθε προεπιλογής.
 
 ## **Συμβατότητα Μορφής**
 
-Ένα διατηρημένο δέντρο συμπεριφορών δεν εγγυάται ταυτόσημη αναπαραγωγή σε κάθε προβολέα ή εξαγωγέα. Ελέγξτε τα αποθηκευμένα δεδομένα και την αποδοθέν output χωριστά.
+Ένα διατηρημένο δέντρο συμπεριφορών δεν εγγυάται ίδιο ντεμπλέι στο κάθε πρόγραμμα προβολής ή εξαγωγέα. Ελέγξτε τα αποθηκευμένα δεδομένα και την παραγόμενη έξοδο ξεχωριστά.
 
-| Μορφή ή έξοδος | Τι να ελεγχθεί |
+| Format or output | What to verify |
 | --- | --- |
-| PPTX | Χρησιμοποιήστε ως κύρια μορφή για αυτά τα παραδείγματα. Ανοίξτε ξανά για επαλήθευση του επεξεργάσιμου δέντρου συμπεριφοράς, έπειτα ελέγξτε την αναπαραγωγή στην επιθυμητή έκδοση του PowerPoint. |
-| PPT | Η παλιά δυαδική μορφή μπορεί να διαφέρει από το PPTX. Δοκιμάστε κύκλο αποθήκευσης‑ανοίγματος και την αναπαραγωγή· μην υποθέτετε υποστήριξη για κάθε προσαρμοστικό συνδυασμό από την επιτυχία του PPTX. |
-| PDF, PNG, JPEG και άλλες στατικές εικόνες διαφάνειας | Περιέχουν στατική αναπαράσταση διαφάνειας, όχι εκτελεστή χρονοδιάγραμμα ή εγγυημένο τελικό καρέ κίνησης. |
-| [HTML5](/slides/el/python-net/export-to-html5/) | Μπορεί να αναπαράγει υποστηριζόμενες κινήσεις όταν η κίνηση σχήματος είναι ενεργοποιημένη στις επιλογές εξαγωγής. Δοκιμάστε προσαρμοσμένους συνδυασμούς στον πλοηγό. |
-| [Animated GIF](/slides/el/python-net/convert-powerpoint-to-animated-gif/) | Αποθηκεύει αποδιδόμενα πλαίσια, όχι επεξεργάσιμες συμπεριφορές ή κλικ‑ενεργοποίηση. Ελέγξτε την πραγματική κίνηση που αποδίδεται. |
-| [Video](/slides/el/python-net/convert-powerpoint-to-video/) | Εξάγει καρέ κίνησης και τα κωδικοποιεί ως βίντεο. Η υποστήριξη περιορίζεται στην λίστα [supported animations and effects](/slides/el/python-net/convert-powerpoint-to-video/#supported-animations-and-effects)· εντολές και διαδραστικά γεγονότα δεν γίνονται επεξεργάσιμο χρονοδιάγραμμα. |
+| PPTX | Use as the primary format for these examples. Reopen it to verify the editable behavior tree, then check playback in the intended PowerPoint version. |
+| PPT | Legacy binary representation can differ from PPTX. Test a separate save-and-reopen cycle and playback; do not infer support for every custom combination from successful PPTX output. |
+| PDF, PNG, JPEG, and other static slide images | Contain a static slide representation, not a playable behavior timeline or a guaranteed final animation frame. |
+| [HTML5](/slides/el/python-net/export-to-html5/) | Can play supported animations when shape animation is enabled in the export options. Test custom combinations in the browser. |
+| [Animated GIF](/slides/el/python-net/convert-powerpoint-to-animated-gif/) | Stores rendered frames, not editable behaviors or click-triggered interaction. Check the actual rendered motion. |
+| [Video](/slides/el/python-net/convert-powerpoint-to-video/) | Render animation frames and encode them as video. Support is limited to the renderer's [supported animations and effects](/slides/el/python-net/convert-powerpoint-to-video/#supported-animations-and-effects); commands and interactive events do not become an editable timeline. |
 
-## **Συχνές Ερωτήσεις**
+## **FAQ**
 
-**Γιατί το εφέ μου περιέχει συμπεριφορές πριν προσθέσω τίποτα;**
+**Why does my effect contain behaviors before I add any?**
 
-Η δημιουργία ενός προεπιλεγμένου εφέ μπορεί να δημιουργήσει τις υποκείμενες λειτουργίες του. Εξετάστε τες πριν αποφασίσετε αν θα επεκτείνετε το preset ή θα τις αντικαταστήσετε.
+Creating a predefined effect can create its underlying operations. Inspect them before deciding whether to extend the preset or replace its behaviors.
 
-**Η μετακίνηση μιας συμπεριφοράς στην αρχή την κάνει να παίζει πρώτη;**
+**Does moving a behavior to the beginning make it play first?**
 
-Δεν απαραίτητα. Η σειρά στη συλλογή δεν αντικαθιστά τον χρονισμό. Ελέγξτε καθυστερήσεις, διάρκειες και αλληλεπιδράσεις μεταξύ λειτουργιών στην ίδια ιδιότητα.
+Not necessarily. Collection order is not a substitute for timing. Check delays, durations, and interactions between operations on the same property.
 
-**Γιατί η εντολή END δεν έχει σημεία;**
+**Why does an end command have no points?**
 
-Σηματοδοτεί το τέλος της διαδρομής και δεν χρειάζεται συντεταγμένες. Ελέγξτε για πίνακα σημείων `None` όταν εξετάζετε μια διαδρομή που διαβάζεται από αρχείο.
+It marks the end of the path and needs no coordinates. Check for a `None` point array when inspecting a path read from a file.
 
-**Είναι η επιτυχημένη κυκλική αποθήκευση επαρκής για επιβεβαίωση της αναπαραγωγής;**
+**Is a successful round trip sufficient to confirm playback?**
 
-Όχι. Η ξαναφόρτωση επιβεβαιώνει τη διατήρηση των ιδιοτήτων που ελέγξατε. Δοκιμάστε τον προγράμματος προβολής ή την εξαγωγή animation ξεχωριστά για να επιβεβαιώσετε τη οπτική συμπεριφορά.
+No. Reopening confirms preservation of the properties you checked. Test the slideshow player or animated export separately to confirm its visual behavior.

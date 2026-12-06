@@ -1,6 +1,6 @@
 ---
-title: "Matematikai egyenletek hozzáadása PowerPoint prezentációkhoz PHP-ben"
-linktitle: "PowerPoint matematikai egyenletek"
+title: Matematika egyenletek hozzáadása PowerPoint prezentációkhoz PHP-ben
+linktitle: PowerPoint matematikai egyenletek
 type: docs
 weight: 80
 url: /hu/php-java/powerpoint-math-equations/
@@ -17,15 +17,15 @@ keywords:
 - prezentáció
 - PHP
 - Aspose.Slides
-description: "Matematikai egyenletek beszúrása és szerkesztése PowerPoint PPT és PPTX fájlokban az Aspose.Slides for PHP via Java segítségével, OMML támogatással, formázási vezérléssel és áttekinthető PHP kódmintákkal."
+description: "Matematikai egyenletek beszúrása és szerkesztése PowerPoint PPT és PPTX fájlokban az Aspose.Slides for PHP via Java segítségével, OMML támogatással, formázási vezérlőkkel és áttekinthető PHP kódpéldákkal."
 ---
 ## **Áttekintés**
 
-A PowerPoint egyenleteket Office Math Markup Language (OMML) formátumban tárolja. Az Aspose.Slides for PHP via Java segítségével programozottan ugyanilyen matematikai tartalmakat hozhat létre: törtök, gyökök, függvények, határok, N-árnyú operátorok, mátrixok, tömbök és formázott matematikai blokkok.
+A PowerPoint az egyenleteket az Office Math Markup Language (OMML) formátumban tárolja. Az Aspose.Slides for PHP via Java segítségével programozottan ugyanilyen típusú matematikai tartalmakat hozhat létre: törtöket, gyököket, függvényeket, határokat, N‑áris operátorokat, mátrixokat, tömböket és formázott matematikai blokkokat.
 
 A PowerPointban a felhasználók általában a **Insert > Equation** menüből adnak hozzá egyenleteket:
 
-![PowerPoint Insert fül az Equation parancs kijelölve](powerpoint-math-equations_1.png)
+![PowerPoint beillesztés lap a Képlet parancs kijelölve](powerpoint-math-equations_1.png)
 
 Az eredmény egy szerkeszthető matematikai szöveg a dián:
 
@@ -33,19 +33,19 @@ Az eredmény egy szerkeszthető matematikai szöveg a dián:
 
 Az Aspose.Slides három fő objektumon keresztül építi fel ezt a matematikai szöveget:
 
-- Egy matematikai alakzat, amelyet a [addMathShape](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addMathShape) hoz létre, a képletet tartalmazó alakzat.
-- A [MathPortion](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/) a matematikai tartalmat tárolja az alakzat szövegdobozában.
+- A matematikai alakzat, amelyet a [addMathShape](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addMathShape) hoz létre, az az alakzat, amely az egyenletet tartalmazza.
+- A [MathPortion](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/) tárolja a matematikai tartalmat az alakzat szövegkeretében.
 - A [MathParagraph](https://reference.aspose.com/slides/php-java/aspose.slides/mathparagraph/) egy vagy több [MathBlock](https://reference.aspose.com/slides/php-java/aspose.slides/mathblock/) objektumot tartalmaz.
 
-Az alábbi példák többsége a [MathematicalText](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/) és a [MathElementBase](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) folyékony módszereit használja a kód rövid és olvasható tartásához.
+A lenti példák többsége a [MathematicalText](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/) és a [MathElementBase](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) folyékony módszereit használja a kód rövid és olvasható tartásához.
 
-MathML exportálási esetekhez tekintse meg a [Export Math Equations from Presentations in PHP via Java](/slides/hu/php-java/exporting-math-equations/) oldalt.
+MathML exportálási esetekhez lásd a [Export Math Equations from Presentations in PHP via Java](/slides/hu/php-java/exporting-math-equations/).
 
 ## **Egyenlet létrehozása**
 
 Ez a példa a [addMathShape](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addMathShape) használatával hoz létre egy matematikai alakzatot, és hozzáadja a Pitagorasz‑tételt:
 
-![c² = a² + b² egyenlet](powerpoint-math-equations_3.png)
+![Az egyenlet: c négyzeten egyenlő a négyzeten plusz b négyzeten](powerpoint-math-equations_3.png)
 
 ```php
 $presentation = new Presentation();
@@ -74,14 +74,12 @@ try {
 ```
 
 {{% alert color="info" title="Note" %}}
-
-[addMathShape](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addMathShape) olyan alakzatot hoz létre, amely már tartalmaz egy matematikai bekezdést. Az első [MathPortion](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/) elérésével hívja a [getMathParagraph](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/#getMathParagraph), majd adjon hozzá matematikai blokkokat vagy elemeket.
-
+[addMathShape](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addMathShape) egy olyan alakzatot hoz létre, amely már tartalmaz egy matematikai bekezdést. Hozzáférés az első [MathPortion](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/), hívd meg a [getMathParagraph](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/#getMathParagraph), és adj hozzá matematikai blokkokat vagy elemeket.
 {{% /alert %}}
 
-### **Matematikai blokkok kombinálása**
+### **Matematikai blokkok összekapcsolása**
 
-Ha egy egyenlet részei függetlenül [MathBlock](https://reference.aspose.com/slides/php-java/aspose.slides/mathblock/) objektumokként épülnek, a [joinBlock](https://reference.aspose.com/slides/php-java/aspose.slides/mathblock/#joinBlock) segítségével kombinálhatók. A példa a `c² =` szöveget a bal blokkban, a `a² + b²`‑t pedig a jobb blokkban állítja elő. A [setSuperscript](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#setSuperscript) szerkeszthető felső indexeket hoz létre mindhárom hatványhoz.
+Ha az egyenlet részei önállóan [MathBlock](https://reference.aspose.com/slides/php-java/aspose.slides/mathblock/) objektumokként épülnek, akkor a [joinBlock](https://reference.aspose.com/slides/php-java/aspose.slides/mathblock/#joinBlock) segítségével kapcsolhatók össze. A példa a bal blokkban a `c² =`‑t, a jobb blokkban pedig az `a² + b²`‑t építi fel. A [setSuperscript](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#setSuperscript) szerkeszthető matematikai felső indexeket hoz létre mindhárom hatványhoz.
 
 ```php
 use aspose\slides\MathBlock;
@@ -115,15 +113,15 @@ try {
 }
 ```
 
-[joinBlock](https://reference.aspose.com/slides/php-java/aspose.slides/mathblock/#joinBlock) a `$leftBlock`‑ot adja vissza, amely most már sorban tartalmazza mindkét részt, és a `$rightBlock` üres marad. A kombinált blokkot csak egyszer adja hozzá a [MathParagraph](https://reference.aspose.com/slides/php-java/aspose.slides/mathparagraph/)-hez. Az `equation.pptx` újbóli megnyitása után a bekezdés egy blokkot tartalmaz, amely a `c² = a² + b²` egyenletet jelenti, a három hatvány pedig matematikai felső indexként marad meg.
+[joinBlock](https://reference.aspose.com/slides/php-java/aspose.slides/mathblock/#joinBlock) visszaadja magát `$leftBlock`‑ként, amely most már a két részt sorrendben tartalmazza, és `$rightBlock`‑ot üresen hagyja. A kombinált blokkot csak egyszer kell hozzáadni a [MathParagraph](https://reference.aspose.com/slides/php-java/aspose.slides/mathparagraph/)-hez. Az `equation.pptx` újra megnyitása után a bekezdés egyetlen blokkot tartalmaz, amely a `c² = a² + b²` egyenletet képviseli, és mindhárom hatvány megtartja a matematikai felső indexet.
 
-A [add](https://reference.aspose.com/slides/php-java/aspose.slides/mathblock/#add) meghívása `$leftBlock->add($rightBlock)` helyett egy blokk közvetlen beágyazására kísérletet tesz, és `InvalidOperationException`‑t dob.
+A [add](https://reference.aspose.com/slides/php-java/aspose.slides/mathblock/#add) `$leftBlock->add($rightBlock)`‑ként való meghívása helyette azt próbálja meg, hogy egy blokkot közvetlenül egy másikba ágyazzon, és `InvalidOperationException`‑t dob.
 
-## **Törtek hozzáadása**
+## **Törtök hozzáadása**
 
-A [divide](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#divide) használatával hozhat létre törtet. A tört stílusát a [MathFractionTypes](https://reference.aspose.com/slides/php-java/aspose.slides/mathfractiontypes/) segítségével állíthatja be.
+A [divide](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#divide) segítségével hozhat létre törtet. A [MathFractionTypes](https://reference.aspose.com/slides/php-java/aspose.slides/mathfractiontypes/) segítségével választhat törttípust.
 
-![Döntött tört, egy osztva x‑szel](powerpoint-math-equations_4.png)
+![Ferde matematikai tört, melyben egyet osztunk x‑szel](powerpoint-math-equations_4.png)
 
 ```php
 $presentation = new Presentation();
@@ -155,9 +153,9 @@ $stackedFraction = (new MathematicalText("x + 1"))->divide("y - 1", MathFraction
 
 ## **Gyökök hozzáadása**
 
-A [radical](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#radical) segítségével hozhat létre négyzetgyököt, köbgyököt vagy más gyököt. Az aktuális elem lesz az alap, az argumentum pedig a fok.
+A [radical](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#radical) segítségével hozhat létre négyzetgyököt, köbgyököt vagy más fokú gyököt. A jelenlegi elem lesz a kitevő, az argumentum pedig a fok.
 
-![n‑edik gyök x alatt a gyökjelben](powerpoint-math-equations_5.png)
+![n‑edik gyök radikális kifejezés, x a gyökjel alatt](powerpoint-math-equations_5.png)
 
 ```php
 $presentation = new Presentation();
@@ -183,11 +181,11 @@ try {
 
 ### **A négyzetgyök fokának megjelenítése vagy elrejtése**
 
-A négyzetgyök kifejezheti a 2‑t kifejezetten, vagy használhatja a hagyományos √x jelölést. A [setHideDegree](https://reference.aspose.com/slides/php-java/aspose.slides/mathradical/#setHideDegree) metódus a [MathRadical](https://reference.aspose.com/slides/php-java/aspose.slides/mathradical/)‑ban szabályozza, melyik forma jelenik meg. Mindkét forma megtartja a 2‑es fokot és az x‑et a szerkeszthető egyenletben.
+A négyzetgyök jeleníthet 2‑es fokot, vagy a hagyományos √x jelölést használhatja. A [MathRadical](https://reference.aspose.com/slides/php-java/aspose.slides/mathradical/) [setHideDegree](https://reference.aspose.com/slides/php-java/aspose.slides/mathradical/#setHideDegree) metódusa szabályozza, hogy melyik forma jelenik meg. Mindkét forma megtartja a 2‑es fokot és a radikandus x‑et a szerkeszthető egyenletben.
 
-![Ugyanaz a négyzetgyök bal oldalon a fok látható, jobb oldalon rejtett](square-root-degree.png)
+![Ugyanaz a négyzetgyök bal oldalon látható fokkal, jobb oldalon rejtve](square-root-degree.png)
 
-A példa ugyanazt a négyzetgyököt kétszer menti. A `visible-degree.pptx`‑ben a 2 látható, a `hidden-degree.pptx`‑ben rejtett.
+A példa ugyanazt a négyzetgyököt kétszer menti. A `visible-degree.pptx`‑ben a 2 látható. A `hidden-degree.pptx`‑ben rejtve van.
 
 ```php
 use aspose\slides\MathBlock;
@@ -217,9 +215,9 @@ try {
 
 ## **Függvények és határok hozzáadása**
 
-Használja az [asArgumentOfFunction](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#asArgumentOfFunction) vagy a [function](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#function) metódust olyan függvényekhez, mint a `sin(x)`, `log(x)` vagy egyedi függvénynevek. Határok esetén helyezze a `lim`‑et egy [MathLimit](https://reference.aspose.com/slides/php-java/aspose.slides/mathlimit/)‑ba, vagy használja a [setLowerLimit](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#setLowerLimit)‑t.
+Használja a [asArgumentOfFunction](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#asArgumentOfFunction) vagy a [function](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#function) metódust olyan függvényekhez, mint a `sin(x)`, `log(x)` vagy egyedi függvénynevek. Határok esetén helyezze a `lim`‑et egy [MathLimit](https://reference.aspose.com/slides/php-java/aspose.slides/mathlimit/)‑be, vagy használja a [setLowerLimit](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#setLowerLimit) metódust.
 
-![x határa, ahogy x a végtelen felé tart](powerpoint-math-equations_8.png)
+![Az x határa, amikor x a végtelen felé tart](powerpoint-math-equations_8.png)
 
 ```php
 $presentation = new Presentation();
@@ -244,17 +242,17 @@ try {
 }
 ```
 
-Egy egyéni függvénynévhez tegye a függvénynevet az aktuális elemmé, majd hívja a [function](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#function)‑t a paraméterével:
+Egyedi függvénynév esetén tegye a függvény nevet a jelenlegi elemmé, és hívja meg a [function](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#function)‑t az argumentummal:
 
 ```php
 $customFunction = (new MathematicalText("f"))->function("x + 1");
 ```
 
-## **N‑árnyú operátorok és integrálok hozzáadása**
+## **N‑áris operátorok és integrálok hozzáadása**
 
-Az [nary](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#nary) használható összegzésekhez, uniókhoz, metszetekhez és más nagy operátorokhoz. Az [integral](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#integral) integrálokhoz. Mindkét metódus lehetővé teszi alsó és felső határ megadását.
+Használja a [nary](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#nary) metódust összegekkel, uniókkal, metszetekkel és más nagy operátorokkal. Integrálokhoz a [integral](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#integral) metódust használja. Mindkét módszer lehetővé teszi az alsó és felső határok beállítását.
 
-![Összegzés alsó és felső határral](powerpoint-math-equations_7.png)
+![Összeg alsó és felső határokkal](powerpoint-math-equations_7.png)
 
 ```php
 $presentation = new Presentation();
@@ -281,9 +279,9 @@ try {
 }
 ```
 
-Az N‑árnyú operátorok nagy operátorok opcionális határral. Az egyszerű operátorok, mint a `+`, `-`, `=` általában [MathematicalText](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/)‑ként kerülnek hozzáadásra, majd az kifejezésbe illesztik.
+Az N‑áris operátorok nagy operátorok opcionális határokkal. Az egyszerű operátorok, mint a `+`, `-` és `=` általában a [MathematicalText](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/)‑val kerülnek be, és az kifejezésbe illesztik.
 
-Integrál esetén használja az [integral](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#integral)‑t:
+Integrál esetén használja a [integral](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#integral)‑t:
 
 ```php
 $integralBase = (new MathematicalText("x"))->join((new MathematicalText("dx"))->toBox());
@@ -292,9 +290,9 @@ $integral = $integralBase->integral(MathIntegralTypes::Simple, "0", "1");
 
 ## **Összetett operátor létrehozása**
 
-Ahhoz, hogy a `==` egyetlen operátor legyen két operandus között, hívja a [toBox](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#toBox)‑t a mindkét egyenlőségjelet tartalmazó [MathematicalText](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/)‑on. Az eredményül kapott [MathBox](https://reference.aspose.com/slides/php-java/aspose.slides/mathbox/)-on hívja a [setOperatorEmulator](https://reference.aspose.com/slides/php-java/aspose.slides/mathbox/#setOperatorEmulator)‑t `true`‑ra, hogy a csoport matematikai operátorként működjön. Alapértelmezés szerint `false`.
+Ahhoz, hogy a `==` egyetlen operátorként működjön két operandus között, hívja meg a [toBox](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#toBox)‑t azon [MathematicalText](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/)‑on, amely a két egyenlőségjelet tartalmazza. Az így kapott [MathBox](https://reference.aspose.com/slides/php-java/aspose.slides/mathbox/)-on hívja meg a [setOperatorEmulator](https://reference.aspose.com/slides/php-java/aspose.slides/mathbox/#setOperatorEmulator)‑t `true`‑val, hogy a csoport matematikai operátorként viselkedjen. Alapértelmezett érték `false`.
 
-A [setNoBreak](https://reference.aspose.com/slides/php-java/aspose.slides/mathbox/#setNoBreak) szabályozza a sortöréseket a dobozon belül. A példa kifejezetten `true`‑ra állítja ezt az opciót, hogy a két egyenlőségjel együtt maradjon. A többi rész továbbra is tördelődhet.
+A [setNoBreak](https://reference.aspose.com/slides/php-java/aspose.slides/mathbox/#setNoBreak) szabályozza a sortöréseket a dobozon belül. A példa kife explicit módon `true`‑ra állítja ezt az opciót, hogy a két egyenlőségjel együtt maradjon. A többi rész továbbra is tördelhető.
 
 ```php
 use aspose\slides\MathematicalText;
@@ -323,7 +321,7 @@ try {
 
 ## **Mátrixok hozzáadása**
 
-Használja a [MathMatrix](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/)‑t sorok és oszlopok létrehozásához. A mátrixok alapértelmezés szerint nem tartalmaznak zárójeleket, ezért a szükséges esetekben zárójelek, szögletes vagy kapcsos zárójelek között kell elhelyezni.
+Használja a [MathMatrix](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/)‑t sorok és oszlopok kezeléséhez. A mátrixok alapértelmezés szerint nem tartalmaznak zárójeleket, ezért szögletes, kerek vagy kapcsos zárójeleket kell a mátrix köré tenni, ha szükséges.
 
 ![Két soros matematikai mátrix egy üres cellával](powerpoint-math-equations_10.png)
 
@@ -353,11 +351,11 @@ try {
 }
 ```
 
-### **Üres mátrixcellák helyőrzőinek megjelenítése vagy elrejtése**
+### **A helyőrzők megjelenítése vagy elrejtése üres mátrixcellákban**
 
-Alapértelmezés szerint a [MathMatrix::getHidePlaceholders](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#getHidePlaceholders) `false`‑t ad vissza. A PowerPoint pontozott keretet jelenít meg minden üres cellában, amikor szerkeszti a diát. Hívja a [setHidePlaceholders](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setHidePlaceholders)‑t `true`‑ra a dobozok elrejtéséhez.
+Alapértelmezés szerint a [MathMatrix::getHidePlaceholders](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#getHidePlaceholders) `false`‑t ad vissza. A PowerPoint pontozott keretet mutat minden üres cellában a szerkesztés során. A [setHidePlaceholders](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setHidePlaceholders) `true`‑ra állítása elrejti ezeket a kereteket.
 
-Az alábbi példa két 2 × 2 mátrixot helyez egymás mellé. Mindegyiknek a főátlóban `a` és `b` van. A többi két cella `null` marad.
+Az alábbi példa két 2×2 mátrixot helyez el egymás mellett. Mindkettőnek a diagonálon `a` és `b` szerepel, a többi cella `null`.
 
 ```php
 use aspose\slides\MathBlock;
@@ -387,21 +385,21 @@ try {
 }
 ```
 
-Nyissa meg a `matrix-placeholders.pptx`‑et a PowerPoint Normál nézetében. Kattintson bármelyik egyenletre a szerkesztéshez, majd kattintson a dia üres részére a két mátrix összehasonlításához.
+Nyissa meg a `matrix-placeholders.pptx`‑et a PowerPoint Normál nézetben. Kattintson egy egyenletre a szerkesztéshez, majd kattintson egy üres területre a két mátrix összehasonlításához.
 
 | `setHidePlaceholders(false)` | `setHidePlaceholders(true)` |
 |:---:|:---:|
-| ![PowerPoint pontozott keretekkel a két üres cellában.](matrix-placeholders-visible.png) | ![PowerPoint csak a főátlós elemekkel, a és b‑vel.](matrix-placeholders-hidden.png) |
+| ![PowerPoint pontozott keretekkel a két üres cellában.](matrix-placeholders-visible.png) | ![PowerPoint csak a diagonális elemeket, a‑t és b‑t mutatja.](matrix-placeholders-hidden.png) |
 
-A helyőrzők elrejtése megőrzi minden sor és oszlop integritását. Mindkét mátrix 2 × 2 marad, az üres cellák `null`‑ként maradnak, értékük nem változik. A pontozott dobozok csak szerkesztési segédelemként jelennek meg a PowerPointban.
+A helyőrzők elrejtése megőrzi minden sor és oszlop integritását. Mindkét mátrix 2×2 marad, és az üres cellák `null`‑ként maradnak, anélkül, hogy null értéket kapnának. A pontozott keretek csak szerkesztési segédeszközök a PowerPointban.
 
-### **Meglévő mátrix szerkesztése**
+### **Létező mátrix szerkesztése**
 
-Tegyük fel, hogy egy lineáris algebrai lecke a `matrix.pptx`‑ben lévő koefficiens mátrixzal kezdődik, amit az előző példa mentett. A következő feladatnál tartsa meg az első egyenletet, cserélje le a másodikat két új egyenletre, és módosítsa a változók halmazát. A meglévő mátrixot a [MathMatrix](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/)‑on keresztül nyissa meg, hogy megőrizze a még érvényes koeffienseket.
+Tegyük fel, hogy egy lineáris algebra órán a `matrix.pptx`‑ben lévő koefficiens mátrix a korábbi példával van elmentve. A következő feladatnál tartsa meg az első egyenletet, cserélje le a másodikat két új egyenletre, és módosítsa a változók halmazát. Nyissa meg a meglévő mátrixot a [MathMatrix](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/)‑on keresztül, hogy a továbbra is érvényes koefficienseket megtartsa.
 
-![Eredeti két soros koefficiens mátrix 1, x és egy üres cella az első sorban, x, 2 és y a második sorban](matrix-before-edit.png)
+![Eredeti két soros koefficiens mátrix 1, x és egy üres cella az első sorban, valamint x, 2 és y a második sorban](matrix-before-edit.png)
 
-A sor‑ és oszlop‑indexek nullától indulnak, és a mátrix aktuális állapotára vonatkoznak minden hívásnál. Sor beszúrása az 1‑es index előtt a második sort 2‑re mozgatja. Beszúrás index 2 után egy új sort ad hozzá. A 2. sor törlése eltávolítja az eredeti második egyenletet, és a hozzáadott sort egy pozícióval feljebb hozza. Az oszlopok ugyanezt a módot követik.
+A sor‑ és oszlop‑indexek nullától indulnak, és a mátrix aktuális állapotára vonatkoznak minden hívásnál. Sor beszúrása az 1‑es index előtt az eredeti második sort 2‑re viszi. Sor beszúrása az 2‑es index után új sort ad hozzá. Sor törlése a 2‑nél eltávolítja az eredeti második egyenletet, és az új sort egy pozícióval feljebb hozza. Az oszlopok ugyanígy eltolódnak.
 
 ```php
 use aspose\slides\MathematicalText;
@@ -424,7 +422,7 @@ try {
     $matrix->insertColumnAfter(3);
     $matrix->deleteColumn(3);
 
-    // Az új cellák kezdetben null értékűek. Először állítsa be a nem nulla együtthatókat.
+    // Az új cellák kezdetben null értékűek. Először állítsa be a nem null együtthatókat.
     $matrix->set_Item(1, 0, new MathematicalText("12"));
     $matrix->set_Item(1, 1, new MathematicalText("1"));
     $matrix->set_Item(2, 2, new MathematicalText("10"));
@@ -449,13 +447,13 @@ try {
 }
 ```
 
-A [setColumnAlignment](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setColumnAlignment) a első oszlopot balra illeszti. A [setColumnsAlignment](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setColumnsAlignment) három egymást követő oszlopot jobbra igazít index 1‑től kezdve. A `updated-matrix.pptx`‑ben a mátrix három egyenletet és négy változót tartalmaz. Az eredeti első sor koefficiensei `1` és `x` most az első és a harmadik oszlopban jelennek meg.
+A [setColumnAlignment](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setColumnAlignment) balra igazítja az első oszlopot. A [setColumnsAlignment](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setColumnsAlignment) három egymást követő oszlopot jobbra igazít, az 1‑es indextől kezdve. A `updated-matrix.pptx`‑ben a mátrix három egyenletet és négy változót tartalmaz. Az eredeti első‑sori koefficiensek `1` és `x` most az első és a harmadik oszlopban jelennek meg.
 
-![Frissített három soros mátrix a sorokkal 1, 0, x, 0; 12, 1, 0, 0; és 0, 0, 10, 1](matrix-after-edit.png)
+![Frissített három soros mátrix, sorok: 1, 0, x, 0; 12, 1, 0, 0; és 0, 0, 10, 1](matrix-after-edit.png)
 
 ### **Mátrix sor‑ és oszloptávolság beállítása**
 
-A példa egy 2 × 2 törtmátrixot hoz létre minimális oszloptávolsággal 48 pont, oszloptávolsággal 12 pont és sor‑távolsággal 1,5 sor.
+A példa egy 2 × 2 mátrixot hoz létre törtökkel, amelynek minimális oszlopszélessége 48 pont, oszloptávolsága 12 pont, és sorköz 1,5 sor.
 
 ```php
 use aspose\slides\MathBlock;
@@ -492,17 +490,17 @@ try {
 }
 ```
 
-A [setMinColumnWidth](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setMinColumnWidth) a minimális szélességet twip‑ben állítja (20 twip = 1 pont). A [setColumnGap](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setColumnGap) távolságot ad szomszédos oszlopok között. Mindkettő a két oszlop kezdőpontja közti távolságra van hatással.
+A [setMinColumnWidth](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setMinColumnWidth) a minimum oszlopszélességet twipben állítja (20 twip = 1 pont). A [setColumnGap](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setColumnGap) helyet ad az egymás melletti oszlopok között. Mindkettő hozzájárul a két oszlop kezdete közti távolsághoz.
 
-A [setColumnGapRule](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setColumnGapRule) és a [setRowGapRule](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setRowGapRule) a [MathSpacingRules](https://reference.aspose.com/slides/php-java/aspose.slides/mathspacingrules/) értéket állítja be az egyes irányokhoz. `Exactly` esetén mindkét hézag értéke twip‑ben van megadva. `Multiple` esetén a `setColumnGap`‑nek átadott egység 0,5 em‑nek felel meg, a [setRowGap](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setRowGap) egysége pedig félsor. A többi oszloptávolság szabály figyelmen kívül hagyja a `setColumnGap`‑nek átadott értéket.
+A [setColumnGapRule](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setColumnGapRule) és a [setRowGapRule](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setRowGapRule) kiválasztja a [MathSpacingRules](https://reference.aspose.com/slides/php-java/aspose.slides/mathspacingrules/) értékét minden irányhoz. `Exactly` esetén a gap érték twipben van mérve. `Multiple` esetén a `setColumnGap`‑nek átadott egység 0,5 em‑nek felel meg, a [setRowGap](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/#setRowGap) egysége pedig fél sornak. A többi oszloptávolsági szabály figyelmen kívül hagyja a `setColumnGap`‑nek átadott értéket.
 
-Ezek a beállítások a mátrixon belül érvényesek. A bekezdés távolság a környező szöveg elrendezését szabályozza. A képletek tömbjeiben lévő sorokhoz lásd a [Configure Row Spacing](#configure-row-spacing) részt.
+Ezek a beállítások csak a mátrixon belül érvényesek. A bekezdéstávolság szabályozza a környező szöveg elrendezését. Egyenlet‑tömbök sorainak beállításához lásd a [Configure Row Spacing](#configure-row-spacing) részt.
 
-## **Egyenlettömbök hozzáadása**
+## **Egyenlet‑tömbök hozzáadása**
 
-Használja a [toMathArray](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#toMathArray)‑t, ha igazított egyenletekre vagy függőlegesen egymásra rakott kifejezésekre van szüksége.
+Használja a [toMathArray](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#toMathArray)‑t, ha igazított egyenletekre vagy függőleges kifejezéstackra van szüksége.
 
-![Függőleges matematikai tömb, x felül y‑vel](powerpoint-math-equations_11.png)
+![Függőleges matematika tömb x‑el felül y‑el alul](powerpoint-math-equations_11.png)
 
 ```php
 $presentation = new Presentation();
@@ -527,11 +525,11 @@ try {
 }
 ```
 
-### **Tömb igazítása a szomszédos elemekhez**
+### **Tömb igazítása környező elemekhez**
 
-A [setBaseJustification](https://reference.aspose.com/slides/php-java/aspose.slides/matharray/#setBaseJustification) szabályozza a tömb függőleges igazítását a mellette lévő matematikai elemekhez képest. Az alábbi példa összehasonlítja az igazítást első sor, a tömb közepe és az utolsó sor alapján.
+A [setBaseJustification](https://reference.aspose.com/slides/php-java/aspose.slides/matharray/#setBaseJustification) szabályozza a tömb függőleges igazítását a mellette lévő matematikai elemekhez képest. Az alábbi példa összehasonlítja az igazítást az első sor, a tömb középső sor és az utolsó sor alapján.
 
-A következő példa három azonos tömböt hoz létre, mindegyik három sorral és a szomszédos `A=` és `=B` elemekkel. Az összes matematikai szöveg Cambria Math betűtípussal, 24 pontos mérettel van, csak a tömb igazítása változik.
+A következő példa három azonos tömböt hoz létre, mindegyik három sorral és a szomszédos elemekkel `A=` és `=B`. Minden matematikai szöveg Cambria Math, 24 pont méretű. Csak a tömb igazítása változik.
 
 ```php
 use aspose\slides\FillType;
@@ -595,17 +593,17 @@ try {
 }
 ```
 
-Az alábbi összehasonlítás a mentett prezentációt mutatja a PowerPointban. Figyelje meg az `A=` és `=B` pozícióját minden tömb mellett.
+Az alábbi összehasonlítás a PowerPointben mentett prezentációt mutatja. Figyelje meg az `A=` és `=B` pozícióját minden tömb mellett.
 
-![Egyenlettömbök a PowerPointban felső, középső és alsó igazítással, azonos szomszédos elemekkel](equation-array-alignment.png)
+![Egyenlet‑tömbök PowerPointban felső, középső és alsó igazítással, azonos szomszédos elemekkel](equation-array-alignment.png)
 
-### **Sor távolságának beállítása**
+### **Sor‑távolság beállítása**
 
-A [setRowSpacingRule](https://reference.aspose.com/slides/php-java/aspose.slides/matharray/#setRowSpacingRule) a tömbön belüli sorok távolságszabályát választja. A [setRowSpacing](https://reference.aspose.com/slides/php-java/aspose.slides/matharray/#setRowSpacing) numerikus értéket ad meg egy explicit szabályhoz, és a beépített szabályok figyelmen kívül hagyják.
+A [setRowSpacingRule](https://reference.aspose.com/slides/php-java/aspose.slides/matharray/#setRowSpacingRule) kiválasztja a sor‑távolsági szabályt a tömbön belül. A [setRowSpacing](https://reference.aspose.com/slides/php-java/aspose.slides/matharray/#setRowSpacing) numerikus értéket ad egy explicit szabályhoz, és a beépített szabályok figyelmen kívül hagyják.
 
-Pontos távolság esetén az érték pontban van megadva. Arányos távolság esetén fél sorokban: a példában a `3` érték 1,5 sort jelent. Mindkét tulajdonságot meg kell adni explicit érték esetén; csak a numerikus érték módosítása nem választ szabályt.
+Pontos távolság esetén az érték pontban mérve. Arányos távolság esetén fél sorokban: a példában a `3` érték 1,5 sort jelent. Mindkét tulajdonságot meg kell adni explicit érték esetén; csak a numerikus érték megváltoztatása nem választ szabályt.
 
-Az alábbi példa öt prezentációt ment ugyanazzal a képlettel, igazítással és betűtípussal. Az első három beépített szabályt használ, az utolsó kettő explicit értékeket mutat.
+Az alábbi példa öt prezentációt ment el ugyanazzal az egyenlettel, igazítással és betűtípus-beállítással. Az első három előre definiált szabályt használ, az utolsó kettő explicit értékeket mutat.
 
 ```php
 use aspose\slides\FontData;
@@ -663,13 +661,79 @@ foreach ($settings as $name => [$rule, $spacing]) {
 }
 ```
 
-A tömb sor távolsága különbözik a bekezdés távolságától. A [setSpaceBefore](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setSpaceBefore) és a [setSpaceAfter](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setSpaceAfter) a környező bekezdés körül ad távolságot, nem a tömb sorai között. Hasonlóképpen a [MathParagraph::setJustification](https://reference.aspose.com/slides/php-java/aspose.slides/mathparagraph/#setJustification) a teljes matematikai bekezdést vízszintesen pozícionálja; nem helyettesíti a tömb függőleges igazítási beállítását.
+A tömb sor‑távolsága különbözik a bekezdés‑távolságtól. A [setSpaceBefore](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setSpaceBefore) és [setSpaceAfter](https://reference.aspose.com/slides/php-java/aspose.slides/paragraphformat/#setSpaceAfter) a tartalmazó bekezdés körül helyez el helyet, nem a tömb sorai között. Hasonlóképpen a [MathParagraph::setJustification](https://reference.aspose.com/slides/php-java/aspose.slides/mathparagraph/#setJustification) a teljes matematikai bekezdést vízszintesen helyezi, nem a tömb függőleges igazítását felülírja.
+
+### **Az egyenlet‑oszlopok vízszintes elosztása**
+
+Használja a [setMaximumDistribution](https://reference.aspose.com/slides/php-java/aspose.slides/matharray/#setMaximumDistribution)‑t, hogy egyenlet‑tömböt a rendelkezésre álló szélességre nyújtson, például egy szövegkeretben. A [setObjectDistribution](https://reference.aspose.com/slides/php-java/aspose.slides/matharray/#setObjectDistribution)‑t használja az egyenlet‑oszlopok szélességének a tömb szélein való elosztásához. Függőleges igazításhoz a környező szöveghez a [setBaseJustification](https://reference.aspose.com/slides/php-java/aspose.slides/matharray/#setBaseJustification)‑t. Függőleges sor‑távolsághoz a [setRowSpacingRule](https://reference.aspose.com/slides/php-java/aspose.slides/matharray/#setRowSpacingRule)‑t és a [setRowSpacing](https://reference.aspose.com/slides/php-java/aspose.slides/matharray/#setRowSpacing)‑t.
+
+A példa ugyanazt a három sort négy egyenlő méretű keretbe helyezi. Az `x&=1&y&=2` kifejezésben az első és a harmadik `&` az egyenlőségjeleket igazítja a megfelelő oszlopokban. A középső `&` oszlopokat választja el, hogy a PowerPoint helyet illeszthessen őket. Mind a négy tömb ugyanazt a betűméretet, sor‑távolságot és bekezdés‑formázást használja.
+
+```php
+use aspose\slides\MathArray;
+use aspose\slides\MathBlock;
+use aspose\slides\MathJustification;
+use aspose\slides\MathematicalText;
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+use aspose\slides\ShapeType;
+use aspose\slides\SlideSizeScaleType;
+use aspose\slides\TextAutofitType;
+
+$createRow = static function (string $expression) {
+    $text = new MathematicalText($expression);
+    $text->getFormat()->setFontHeight(20);
+    return $text;
+};
+
+$presentation = new Presentation();
+try {
+    $presentation->getSlideSize()->setSize(720, 440, SlideSizeScaleType::DoNotScale);
+    $shapes = $presentation->getSlides()->get_Item(0)->getShapes();
+
+    $labels = ["Both off", "Maximum only", "Object only", "Both on"];
+    $maximumDistribution = [false, true, false, true];
+    $objectDistribution = [false, false, true, true];
+
+    $y = 5;
+    foreach ($labels as $i => $labelText) {
+        $label = $shapes->addAutoShape(ShapeType::Rectangle, 5, $y, 145, 104);
+        $label->getTextFrame()->setText($labelText);
+        $label->getTextFrame()->getParagraphs()->get_Item(0)->getPortions()->get_Item(0)->getPortionFormat()->setFontHeight(17);
+
+        $frame = $shapes->addMathShape(155, $y, 550, 104);
+        $frame->getTextFrame()->getTextFrameFormat()->setAutofitType(TextAutofitType::None);
+
+        $mathParagraph = $frame->getTextFrame()->getParagraphs()->get_Item(0)->getPortions()->get_Item(0)->getMathParagraph();
+        $mathParagraph->setJustification(MathJustification::LeftJustified);
+
+        $firstRow = $createRow("x&=1&y&=2");
+        $secondRow = $createRow("a+b+c&=12&z&=u+v");
+        $thirdRow = $createRow("k&=0&t&=3");
+        $array = new MathArray($firstRow);
+        $array->getArguments()->add($secondRow);
+        $array->getArguments()->add($thirdRow);
+        $array->setMaximumDistribution($maximumDistribution[$i]);
+        $array->setObjectDistribution($objectDistribution[$i]);
+
+        $mathParagraph->add(new MathBlock($array));
+        $y += 108;
+    }
+    $presentation->save("equation-array-distribution.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
+```
+
+PowerPointben a **Both off** és **Object only** hasonlóak, mert a kompakt tömbnek nincs extra szélessége az elosztáshoz. **Maximum only** esetén a PowerPoint mindkét oldalra helyet hagy a tömb tartalma és az oszlopok között. **Both on** esetén a külső oszlopok elérik a rendelkezésre álló szélesség szélét, a felesleges hely pedig azok között oszlik el.
+
+![PowerPoint összehasonlítása négy elosztási beállítással: kompakt oszlopok, hely a oszlopok körül és között, valamint széthúzott oszlopok a szél felé](equation-array-distribution.png)
 
 ## **Trigonometrikus függvények hozzáadása**
 
-Használja az [asArgumentOfFunction](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#asArgumentOfFunction)‑t, ha a argumentum az aktuális elem, és a függvény neve ismert.
+Használja a [asArgumentOfFunction](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#asArgumentOfFunction)‑t, ha az argumentum a jelenlegi elem, és a függvény neve ismert.
 
-![Trigonometrikus cos függvény 2x‑re alkalmazva](powerpoint-math-equations_6.png)
+![A trigonometrikus függvény cos alkalmazva 2x‑re](powerpoint-math-equations_6.png)
 
 ```php
 $presentation = new Presentation();
@@ -693,11 +757,11 @@ try {
 }
 ```
 
-## **Alsó- és felső indexek hozzáadása**
+## **Alsó‑ és felső indexek hozzáadása**
 
-Használja az alsó‑ és felső index segédfüggvényeket indexekhez és hatványokhoz. Ha az indexeknek a bázis bal oldalán kell megjelenniük, használja a [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#setSubSuperscriptOnTheLeft)‑t.
+Használja az alsó‑ és felső‑index segédeszközöket indexek és hatványok számára. Ha az indexeknek a bázis bal oldalán kell megjelenniük, használja a [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#setSubSuperscriptOnTheLeft)‑t.
 
-![Nagy Y baloldali alsó index 1 és felső index n](powerpoint-math-equations_9.png)
+![Nagy Y betű baloldali alsó index 1‑el és felső index n‑nel](powerpoint-math-equations_9.png)
 
 ```php
 $presentation = new Presentation();
@@ -723,9 +787,9 @@ try {
 
 ### **Jobb oldali alsó‑ és felső indexek igazítása**
 
-Ha a két index ugyanahhoz a bázishoz tartozik, használja a [MathRightSubSuperscriptElement](https://reference.aspose.com/slides/php-java/aspose.slides/mathrightsubsuperscriptelement/)-et. A [setAlignScripts](https://reference.aspose.com/slides/php-java/aspose.slides/mathrightsubsuperscriptelement/#setAlignScripts) metódus a vízszintes pozíciókat szabályozza: `false` (alapértelmezett) engedi, hogy a bázis körvonalát kövessék, míg `true` a scripteket egymáshoz vízszintesen igazítja.
+Ha mindkét index ugyanahhoz a bázishoz tartozik, használja a [MathRightSubSuperscriptElement](https://reference.aspose.com/slides/php-java/aspose.slides/mathrightsubsuperscriptelement/)-et. A [setAlignScripts](https://reference.aspose.com/slides/php-java/aspose.slides/mathrightsubsuperscriptelement/#setAlignScripts) metódus szabályozza a vízszintes elhelyezkedésüket: `false` (alapértelmezett) esetén a bázis kontúrját követik, `true` esetén a szkriptek vízszintesen igazodnak egymáshoz.
 
-Ez a példa két példányt helyez egymás mellé. Mindkettő matematikai dőlt f betűt (U+1D453) használ, alulindex 1, felsőindex 2, és Cambria Math 72 pontot. A dőlt bázis a különbséget láthatóvá teszi a PowerPointban. Telepítse a Cambria Math‑ot a példa futtatása előtt.
+Ez a példa két ugyanolyan szerkeszthető kifejezést helyez egymás mellé. Mindkettő matematikai dőlt f betűt (U+1D453) használ, alsó index 1‑et, felső index 2‑t, és Cambria Math, 72 pont betűmérettel. A lejtős bázis miatt a különbség jól látható a PowerPointban. Telepítse a Cambria Math‑ot a példa futtatása előtt.
 
 ```php
 use aspose\slides\FontData;
@@ -770,15 +834,15 @@ try {
 }
 ```
 
-![Két szerkeszthető kifejezés a PowerPointban, a bal oldalon setAlignScripts false, a jobb oldalon true](aligned-scripts.png)
+![Két szerkeszthető kifejezés PowerPointban, bal oldalon setAlignScripts false, jobb oldalon true](aligned-scripts.png)
 
-Bal oldalon az alsó index balra kezdődik a felső indexnél, követve a bázis körvonalát. Jobb oldalon a két index vízszintesen egymáshoz igazodik.
+Bal oldalon az alsó index balra indul a felső indexnél, a bázis kontúrját követve. Jobb oldalon a két index vízszintesen igazodik egymáshoz.
 
-## **Elválasztók hozzáadása**
+## **Határolók hozzáadása**
 
-Használja a [enclose](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#enclose)‑t egy kifejezés elválasztók közé helyezéséhez. Több elemet tartalmazó elválasztók esetén beállíthat egy elválasztó karaktert is.
+Használja a [enclose](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#enclose)‑t, hogy egy kifejezést határolók közé helyezzen. Több elemet tartalmazó határoló kifejezéseknél elválasztó karaktert is beállíthat.
 
-![Elválasztó kifejezés x, y és z, függőleges vonalakkal elválasztva](powerpoint-math-equations_13.png)
+![Határoló kifejezés x, y és z, függőleges vonalakkal elválasztva](powerpoint-math-equations_13.png)
 
 ```php
 $presentation = new Presentation();
@@ -805,11 +869,11 @@ try {
 }
 ```
 
-### **Elválasztók mérete és igazítása**
+### **Határolók méretezése és igazítása**
 
-Adjon `true`‑t a [setGrowToMatchOperandHeight](https://reference.aspose.com/slides/php-java/aspose.slides/mathdelimiter/#setGrowToMatchOperandHeight)‑nek, hogy a zárójelek egy magas operandus körül növekedjenek, vagy `false`‑t, hogy normál méretben maradjanak. Használja a [setDelimiterShape](https://reference.aspose.com/slides/php-java/aspose.slides/mathdelimiter/#setDelimiterShape)‑t egy a [MathDelimiterShape](https://reference.aspose.com/slides/php-java/aspose.slides/mathdelimitershape/) értékek közül. A `Centered` a zárójeleket a matematikai tengely közepére helyezi, amely az egyenlőségjel közepén halad. A `Match` a zárójeleket a tartalomhoz igazítja. Mindkét beállítás csak az elválasztókra hat, a kifejezés belseje változatlan.
+A [setGrowToMatchOperandHeight](https://reference.aspose.com/slides/php-java/aspose.slides/mathdelimiter/#setGrowToMatchOperandHeight)‑nek `true` értéket adva a zárójelek a magas operandus köré növekednek, `false`‑val normál méretűek maradnak. A [setDelimiterShape](https://reference.aspose.com/slides/php-java/aspose.slides/mathdelimiter/#setDelimiterShape)‑et egyik [MathDelimiterShape](https://reference.aspose.com/slides/php-java/aspose.slides/mathdelimitershape/) értékkel használja. A `Centered` a zárójeleket a matematikai tengely középpontjába helyezi, amely az egyenlőségjel közepén halad. A `Match` a tartalomhoz igazítja őket. Mindkét beállítás csak a határolókat érinti; a kifejezés maga változatlan.
 
-A példa egy törtet helyez az `x` kitevőjébe, így a kifejezés a bázisvonal fölött magasabb, mint alatta. Mind a négy egyenlet ugyanazt a zárójelet és betűtípust használja.
+A példa egy törtet helyez az `x` exponensébe, így a kifejezés a vonal felett magasabb, mint alatta. Mind a négy egyenlet ugyanazt a zárójelet és betűbeállítást használja.
 
 ```php
 use aspose\slides\MathDelimiterShape;
@@ -843,15 +907,15 @@ try {
 }
 ```
 
-PowerPointban hasonlítsa össze a sorokat a növekedés hatását. A felső sorban a zárójelek nőnek, hogy befoglalják a kitevőt, és mindkét alakzat hasonlóan néz ki. Az alsó sorban a növekedés ki van kapcsolva. A kisebb bal oldali zárójelek (`Centered`) az egyenlőségjelhez igazodnak, míg a jobb oldali (`Match`) magasabban helyezkednek el a kifejezés körül.
+PowerPointben hasonlítsa össze a sorokat a növekedés hatásának megtekintéséhez. A felső sorban a zárójelek nőnek, hogy befogadják az exponenset, mindkét alakzat hasonló. Az alsó sorban a növekedés ki van kapcsolva. A bal oldali kisebb zárójelek (`Centered`) az egyenlőségjelhez igazodnak, míg a jobb oldali (`Match`) magasabban ülnek a kifejezés körül.
 
-![Négy egyenlet a PowerPointban, a zárójelek növekedése fent engedélyezve, alul letiltva, a bal oldalon Centered, a jobb oldalon Match](delimiter-sizing.png)
+![Négy egyenlet PowerPointban, növekedő határoló felül, letiltott alul, bal oldalon Centered, jobb oldalon Match](delimiter-sizing.png)
 
-## **Keretes doboz hozzáadása**
+## **Határolódoboz hozzáadása**
 
-Hívja a [toBorderBox](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#toBorderBox)‑t egy törtön, hogy a teljes kifejezést keretbe tegye. A visszaadott [MathBorderBox](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/) alapértelmezés szerint mind a négy oldalt megjeleníti. A [setHideTop](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setHideTop), [setHideBottom](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setHideBottom), [setHideLeft](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setHideLeft) és a [setHideRight](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setHideRight) egyes oldalak eltüntetésére szolgál.
+Hívja meg a [toBorderBox](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#toBorderBox)‑t egy törtön, hogy az egész kifejezést keretezze. A visszaadott [MathBorderBox](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/) alapértelmezés szerint minden oldalát megjeleníti. A [setHideTop](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setHideTop), [setHideBottom](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setHideBottom), [setHideLeft](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setHideLeft) és [setHideRight](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setHideRight) egyes oldalakat távolít el.
 
-A példa hat példányt helyez el ugyanabból a törtből egy dián. A törlés megjelenítéséhez rejtse el mind a négy oldalt, és adja `true`‑ra a [setStrikethroughBottomLeftToTopRight](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setStrikethroughBottomLeftToTopRight)‑t egy feljebb-emelkedő átlóhoz (↗), vagy a [setStrikethroughTopLeftToBottomRight](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setStrikethroughTopLeftToBottomRight)‑t egy lejjebb-süllyedő átlóhoz (↘). Használhatja a [setStrikethroughHorizontal](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setStrikethroughHorizontal) vagy a [setStrikethroughVertical](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setStrikethroughVertical) metódusokat is, bármely kombinációban látható oldalakkal.
+A példa hat másolatot helyez egy diára ugyanabból a törtből. Az egyszerűsítéshez a négy oldalt elrejti, és a [setStrikethroughBottomLeftToTopRight](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setStrikethroughBottomLeftToTopRight)‑t `true`‑ra állítja egy felhúzó átló (↗) esetén, vagy a [setStrikethroughTopLeftToBottomRight](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setStrikethroughTopLeftToBottomRight)‑t egy leereszkedő átló (↘) esetén. Használhatja a [setStrikethroughHorizontal](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setStrikethroughHorizontal) vagy a [setStrikethroughVertical](https://reference.aspose.com/slides/php-java/aspose.slides/mathborderbox/#setStrikethroughVertical) metódusokat bármilyen kombinációval látható oldalakkal.
 
 ```php
 use aspose\slides\MathBlock;
@@ -898,24 +962,24 @@ try {
 }
 ```
 
-![Hat szerkeszthető tört a PowerPointban. Felső sor: teljes keret, alsó és bal oldal, feljebb-emelkedő átló. Alsó sor: lejjebb-süllyedő átló, vízszintes átló, függőleges átló teljes kerettel.](border-box-fractions.png)
+![Hat szerkeszthető tört PowerPointban. Felső sor: teljes keret, alsó és bal oldal, felhúzó átló. Alsó sor: leereszkedő átló, vízszintes áthúzás, függőleges áthúzás teljes kerettel.](border-box-fractions.png)
 
-Ezen tört esetén a vízszintes átló átfedi a törtvonalat. A függőleges átló áthalad mind a számláló, mind a nevező felett, miközben a környező keret látható marad. Ezek a vonalak a teljes kifejezést díszítik. A hagyományos szöveg áthúzása a szövegrész karaktereire vonatkozik. A prezentáció újra megnyitása után a számláló és a nevező továbbra is önállóan szerkeszthető marad.
+Ezen tört esetében a vízszintes áthúzás átfedi a törtvonalat. A függőleges áthúzás mind a számlálót, mind a nevezőt átszeli, miközben a környező keret látható marad. Ezek a vonalak az egész kifejezést díszítik. Az egyszerű szöveges áthúzás csak a szövegfutam karaktereire vonatkozik. A prezentáció újbóli megnyitása után továbbra is önállóan szerkeszthetőek a számláló és a nevező.
 
-## **Phantom elemekkel láthatóság és elrendezés vezérlése**
+## **Láthatóság és elrendezés vezérlése fantom elemekkel**
 
-Egy kifejezést a [MathPhantom](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/)‑ba ágyazva szabályozhatja annak láthatóságát és az egyenlethez hozzájáruló helyet. A [MathPhantom](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/) metódusai a következőket szabályozzák:
+Csomagolja egy kifejezést a [MathPhantom](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/)‑be, hogy önállóan szabályozza a láthatóságát és az egyenlethez járuló helyet. A [MathPhantom](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/) metódusai a következőt szabályozzák:
 
 | Method | Effect |
 | --- | --- |
-| [setShow](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#setShow) | `false` megadásával elrejti a kifejezést. Méretei továbbra is részt vesznek az elrendezésben, hacsak az alábbi metódusok nem kapnak `true`‑t. |
-| [setZeroWidth](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#setZeroWidth) | A kifejezés vízszintes szélességét nullára állítja, így a szomszédos elemek közelebb kerülhetnek egymáshoz. |
-| [setZeroAsc](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#setZeroAsc) | A felülre nyúló magasságot nullára állítja, csökkentve a szomszédos elemek fölött lefoglalt helyet. |
-| [setZeroDesc](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#setZeroDesc) | A lejjebb nyúló magasságot nullára állítja, így egy törtvonal vagy más tartalom a kifejezés alatt közelebb kerülhet a szomszédokhoz. |
+| [setShow](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#setShow) | `false` esetén elrejti a kifejezést. Méretei továbbra is beleszámítanak az elrendezésbe, hacsak a lentebb lévő metódusok nem kapnak `true`‑t. |
+| [setZeroWidth](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#setZeroWidth) | A kifejezés vízszintes szélességét nullának tekinti, így a szomszédos elemek közelebb kerülnek egymáshoz. |
+| [setZeroAsc](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#setZeroAsc) | A kifejezés felülmagasságát (a vonal feletti részt) nullának tekinti, ez csökkentheti a szomszédos elemek fölötti helyet. |
+| [setZeroDesc](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#setZeroDesc) | A kifejezés alsó mélységét (a vonal alatti részt) nullának tekinti, ez közelebb hozhatja a törtvonalat vagy egyéb tartalmat a szomszédos elemekhez. |
 
-Az alapvonal a referencia vonal, amelyen a szokásos matematikai betűk ülnek. A tartalom elrejtése nem távolítja el a méreteket, a méret nullára állítása pedig nem törli a kifejezést. Az alapkifejezés a [getBase](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#getBase)‑on keresztül továbbra is elérhető. A [setShow](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#setShow)‑t `true`‑ra állítva megjelenítheti újra; a méretbeállítások változatlanok maradnak.
+A baseline az a referencia vonal, amelyen a szokásos matematikai betűk állnak. A tartalom elrejtése nem távolítja el a méreteket, a méret nullának tekintése nem törli a kifejezést. A vonatkozó kifejezés a [getBase](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#getBase)‑on keresztül továbbra is elérhető. A [setShow](https://reference.aspose.com/slides/php-java/aspose.slides/mathphantom/#setShow) `true`‑ra állításával újra megjelenítheti; a méretbeállítások változatlanok maradnak.
 
-Az alábbi példa öt egymás mellé helyezett változatot hoz létre: egy látható tört, egy rejtett tört, amely helyet foglal, és három rejtett tört, amelynek egy dimenziója nullára van állítva. Minden változat ugyanazt a környező kifejezést és Cambria Math 24 pontot használ. Az összes egyenlet alakzat ugyanazzal a felső pozícióval rendelkezik, amit a szürke segédvonal jelöl. A phantom elhelyezése a külső tört számlálójában könnyebben láthatóvá teszi a függőleges elrendezésváltozásokat.
+Az alábbi példa öt egymás mellé helyezett változatot hoz létre: egy látható törtet, egy elrejtett törtet, amely helyet tart fenn, és három elrejtett törtet, amelyek egy dimenziót nullának tekintenek. Minden változat ugyanazt a környező kifejezést és Cambria Math, 24 pont betűméretet használja. Minden egyenlet alakzat ugyanazt a felső pozíciót kapja, a szürke segédvonal jelzi. A fantom elhelyezése a külső tört számlálójában megkönnyíti a függőleges elrendezési változások láthatóságát.
 
 ```php
 use aspose\slides\FillType;
@@ -991,15 +1055,13 @@ try {
 }
 ```
 
-![Öt egyenlet a PowerPointban, látható tört, rejtett tö
-
-tt, ami helyet tart, és rejtett tört, ahol ZeroWidth, ZeroAsc vagy ZeroDesc be van kapcsolva](math-phantom.png)
+![Öt egyenlet PowerPointban, látható tört, helyet fenntartó elrejtett tört, illetve ZeroWidth, ZeroAsc vagy ZeroDesc beállított elrejtett tört](math-phantom.png)
 
 ## **Kifejezések csoportosítása**
 
-Használja a [group](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#group)‑t, hogy egy csoportosító karaktert helyezzen egy kifejezés fölé vagy alá. Adj hozzá egy határt a csoportosított kifejezések megcímkézéséhez.
+Használja a [group](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#group)‑ot, hogy egy csoportosító karaktert helyezzen egy kifejezés fölé vagy alá. Adj hozzá egy határt a csoportosított tagok címkézéséhez.
 
-![x + y kifejezés csoportosítva alulra „any text” felirattal](powerpoint-math-equations_15.png)
+![Az x + y kifejezés csoportosítva, alatta a címke „bármilyen szöveg”](powerpoint-math-equations_15.png)
 
 ```php
 $presentation = new Presentation();
@@ -1026,9 +1088,9 @@ try {
 
 ## **Matematikai elemek formázása**
 
-Csak akkor használjon formázási segédfüggvényeket, ha a képletet tisztábbá teszik. Például az [overbar](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#overbar) egy vonalat helyez az elem fölé.
+Használja a formázó segédeszközöket csak ott, ahol a képlet egyértelműbbé válik. Például a [overbar](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#overbar) egy sávot helyez a matematikai elem fölé.
 
-![ABC kifejezés overbar‑ral](powerpoint-math-equations_14.png)
+![Matematikai kifejezés ABC, felette egy overbar](powerpoint-math-equations_14.png)
 
 ```php
 $presentation = new Presentation();
@@ -1051,11 +1113,11 @@ try {
 }
 ```
 
-### **Szimbólum betűtípus használata egy egyenletben**
+### **Szimbólum betűtípus használata egyenletben**
 
-Ahhoz, hogy egy Wingdings nyilat helyezzen be két operandus közé, hozzon létre egy külön [MathematicalText](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/) elemet a nyílnak. Hívja a [setSymbolFont](https://reference.aspose.com/slides/php-java/aspose.slides/baseportionformat/#setSymbolFont)‑t a [MathematicalText::getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/#getFormat) által visszaadott formázáson. Ez csak a nyílnak adja a Wingdings betűtípust, és megőrzi mindkét operandus formázását.
+Wingdings nyíl beszúrásához két operandus között, hozzon létre egy külön [MathematicalText](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/) elemet a nyíl számára. Hívja meg a [setSymbolFont](https://reference.aspose.com/slides/php-java/aspose.slides/baseportionformat/#setSymbolFont)‑t a [MathematicalText::getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/#getFormat) által visszaadott formázáson. Így csak a nyíl kapja a Wingdings betűtípust, és mindkét operandus formázása megmarad.
 
-Válassza ki a karakterkódot és a szimbólum betűtípust együtt. A Wingdings a `U+F0E0`‑t jobb nyílként jeleníti meg. Más betűtípusok más glyph‑ot vagy egyáltalán nem jeleníthetnek meg ezen a kódon.
+Válassza ki a karakterkódot és a szimbólum betűtípust együtt. A Wingdings a `U+F0E0`‑t jobb nyílként jeleníti meg. Más betűtípus más glifet jeleníthet meg ugyanazon kódponton, vagy egyáltalán nem rendelkezik glifével.
 
 ```php
 use aspose\slides\FontData;
@@ -1090,15 +1152,15 @@ try {
 
 A PowerPoint a mentett egyenletet az alábbiak szerint jeleníti meg. Mindhárom elem szerkeszthető marad.
 
-![Szerkeszthető egyenlet Wingdings jobb nyíllal az A és B között](symbol-font-arrow.png)
+![Szerkeszthető egyenlet Wingdings jobb nyíllal A és B között](symbol-font-arrow.png)
 
-A [LoadOptions::setDefaultSymbolFont](https://reference.aspose.com/slides/php-java/aspose.slides/loadoptions/#setDefaultSymbolFont) beállítja az alapértelmezett szimbólum betűtípust a prezentáció betöltésekor. Egy egyedi elemhez rendelt szimbólum betűtípus nem ágyazódik be a prezentációba. A Wingdingsnak elérhetőnek kell lennie a renderelési környezetben.
+A [LoadOptions::setDefaultSymbolFont](https://reference.aspose.com/slides/php-java/aspose.slides/loadoptions/#setDefaultSymbolFont) a betöltéskor a szimbólum betűtípust állítja be alapértelmezettnek. Az egyes elemekhez rendelt szimbólum betűtípus nem ágyazza be a betűtípust a prezentációba. A Wingdingsnak elérhetőnek kell lennie a megjelenítési környezetben.
 
-### **Meglévő egyenlet szövegének formázása**
+### **Szöveg formázása meglévő egyenletben**
 
-A meglévő egyenlet szövegének formázásához járja be minden matematikai blokk elemfáját. A [MathElementBase::getChildren](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#getChildren) csak a közvetlen gyermekeket adja vissza, ezért rekurzívan kell hívni, hogy elérje a törtek, szkriptek, gyökök és egyéb beágyazott struktúrák szövegét. Ellenőrizze a jelenlegi elemet és annak gyermekeit, hogy a [MathematicalText](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/) elemet is belefoglalja.
+A szöveg formázásához egy meglévő egyenletben járja be minden matematikai blokk elemfáját. A [MathElementBase::getChildren](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/#getChildren) csak a közvetlen gyermekeket adja vissza, ezért rekurzívan kell hívni, hogy elérje a törtek, indexek, gyökök és egyéb beágyazott struktúrák belsejében lévő szöveget. Ellenőrizze a jelenlegi elemet és a gyermekeit is, hogy a kezdő elem is bele legyen számolva, ha az [MathematicalText](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/) típusú.
 
-Ez a példa feltételezi, hogy az `input.pptx` egy olyan egyenletet tartalmaz, mint `z = xᵢ / ∛y`, melyben a tört számlálójában alsó index, a nevezőben gyök van. Ha csak a blokk legfelső szintű elemeit dolgozná fel, a tört szövegét elmulasztaná. A példa megtalálja a matematikai részeket a diák szövegdobozaiban, a blokkokat a [MathPortion::getMathParagraph](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/#getMathParagraph)‑on keresztül érheti el, és a [setFontHeight](https://reference.aspose.com/slides/php-java/aspose.slides/baseportionformat/#setFontHeight)‑et használja a betűmagasság 28 pontra állításához minden szövegelemen keresztül a [getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/#getFormat) metódussal.
+Ez a példa feltételezi, hogy a `input.pptx` egy olyan egyenletet tartalmaz, például `z = xᵢ / ∛y`, amelyben egy tört szerepel alulírással a számlálóban és egy gyök a nevezőben. Ha csak a blokk felső szintű elemeit dolgozza fel, a törtben lévő szöveget kihagyja. A példa megtalálja a matematikai részeket a diák szövegkereteiben, hozzáfér a blokkokhoz a [MathPortion::getMathParagraph](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/#getMathParagraph) segítségével, és a [setFontHeight](https://reference.aspose.com/slides/php-java/aspose.slides/baseportionformat/#setFontHeight)‑et használja a betűmagasság 28 pontra állításához minden [getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/#getFormat) metódusú szövegelemnél.
 
 ```php
 use aspose\slides\Presentation;
@@ -1154,37 +1216,37 @@ try {
 }
 ```
 
-A mentett prezentáció frissített szövegformázást tartalmaz minden feldolgozott egyenlet minden szintjén, miközben megőrzi a szövegtartalmat és a matematikai struktúrát.
+A mentett prezentáció frissített szövegformázást tartalmaz minden szinten a feldolgozott egyenletekben, miközben megőrzi a szövegtartalmat és a matematikai struktúrát.
 
-## **Gyors referenciák**
+## **Gyorsreferencia**
 
 | Task | Main API |
 | --- | --- |
-| Create math text | [MathematicalText](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/) |
-| Combine elements | [join](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
-| Create fractions | [divide](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
-| Add superscript or subscript | [setSuperscript](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/), [setSubscript](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
-| Add functions | [function](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/), [asArgumentOfFunction](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
-| Add radicals | [radical](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
-| Add limits | [setLowerLimit](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/), [setUpperLimit](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
-| Add left-side scripts | [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
-| Add summations and integrals | [nary](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/), [integral](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
-| Add matrices | [MathMatrix](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/) |
-| Add equation arrays | [toMathArray](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
-| Add delimiters | [enclose](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
-| Add bars and borders | [overbar](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/), [toBorderBox](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
-| Group terms | [group](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
+| Matematikai szöveg létrehozása | [MathematicalText](https://reference.aspose.com/slides/php-java/aspose.slides/mathematicaltext/) |
+| Elemek összekapcsolása | [join](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
+| Törtök létrehozása | [divide](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
+| Felső‑ vagy alsóindex hozzáadása | [setSuperscript](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/), [setSubscript](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
+| Függvények hozzáadása | [function](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/), [asArgumentOfFunction](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
+| Gyökök hozzáadása | [radical](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
+| Határok hozzáadása | [setLowerLimit](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/), [setUpperLimit](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
+| Baloldali indexek hozzáadása | [setSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
+| Összegeket és integrálokat hozzáadása | [nary](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/), [integral](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
+| Mátrixok hozzáadása | [MathMatrix](https://reference.aspose.com/slides/php-java/aspose.slides/mathmatrix/) |
+| Egyenlet‑tömbök hozzáadása | [toMathArray](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
+| Határolók hozzáadása | [enclose](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
+| Sávok és keretek hozzáadása | [overbar](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/), [toBorderBox](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
+| Kifejezések csoportosítása | [group](https://reference.aspose.com/slides/php-java/aspose.slides/mathelementbase/) |
 
 ## **GYIK**
 
-**Szerkeszthetem a meglévő PowerPoint egyenletet?**
+**Szerkeszthetem egy meglévő PowerPoint egyenletet?**
 
-Igen. Nyissa meg a prezentációt, keresse meg azt az alakzatot, amely [MathPortion](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/)‑t tartalmaz, hívja a [getMathParagraph](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/#getMathParagraph)‑t, és frissítse az adott bekezdés matematikai blokkjait.
+Igen. Nyissa meg a prezentációt, találja meg a [MathPortion](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/)‑t tartalmazó alakzatot, hívja meg a [getMathParagraph](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/#getMathParagraph)‑t, és frissítse a bekezdésben lévő matematikai blokkokat.
 
-**A egyenletek szerkeszthető PowerPoint mathként vannak mentve?**
+**Az egyenletek szerkeszthető PowerPoint‑matematikaként kerülnek mentésre?**
 
-Igen. PPTX formátumba mentéskor az Aspose.Slides az egyenletet szerkeszthető Office math tartalomként írja.
+Igen. PPTX‑ként mentéskor az Aspose.Slides az egyenletet szerkeszthető Office‑math tartalomként írja.
 
 **Exportálhatom az egyenleteket LaTeX‑be?**
 
-Igen. Az egyenlet [MathParagraph](https://reference.aspose.com/slides/php-java/aspose.slides/mathparagraph/)‑ját a [MathPortion](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/)‑ból lekérve hívja a [MathParagraph::toLatex](https://reference.aspose.com/slides/php-java/aspose.slides/mathparagraph/#toLatex)‑t a közvetlen exporthoz. Teljes példáért tekintse meg a [Export Math Equations from Presentations in PHP via Java](/slides/hu/php-java/exporting-math-equations/#export-math-equations-to-latex) oldalt.
+Igen. Szerezze meg az egyenlet [MathParagraph](https://reference.aspose.com/slides/php-java/aspose.slides/mathparagraph/)‑ját a [MathPortion](https://reference.aspose.com/slides/php-java/aspose.slides/mathportion/)‑ból, és hívja meg a [MathParagraph::toLatex](https://reference.aspose.com/slides/php-java/aspose.slides/mathparagraph/#toLatex)‑t a közvetlen exportáláshoz. Teljes példáért lásd a [Export Math Equations from Presentations in PHP via Java](/slides/hu/php-java/exporting-math-equations/#export-math-equations-to-latex).

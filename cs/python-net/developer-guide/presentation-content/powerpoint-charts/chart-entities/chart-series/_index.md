@@ -15,31 +15,33 @@ keywords:
 - prezentace
 - Python
 - Aspose.Slides
-description: "Zjistěte, jak spravovat série grafů, datové body, buňky pracovního sešitu, formátování, překrytí, šířku mezery a záporné hodnoty v prezentacích pomocí Pythonu."
+description: "Naučte se, jak spravovat série grafu, datové body, buňky pracovního sešitu, formátování, překrytí, šířku mezery a záporné hodnoty v prezentacích pomocí Pythonu."
 ---
 ## **Přehled**
 
-Graf může ukládat své vykreslené hodnoty do buněk pracovního sešitu nebo přímo jako číselné literály. [ChartSeries](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/) představuje jednu sadu souvisejících hodnot a každý [ChartDataPoint](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/) představuje bod v této sérii. Objekt [ChartCategory](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartcategory/) poskytuje štítky nebo hodnoty seskupení sdílené sériemi. V grafech vytvořených s výchozími daty se názvy sérií, kategorie a hodnoty bodů používají objekty [ChartDataCell](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatacell/) z pracovního sešitu grafu.
+Graf může ukládat své vykreslené hodnoty v buňkách sešitu nebo přímo jako číselné literály. [ChartSeries](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/) představuje jeden soubor souvisejících hodnot a každý [ChartDataPoint](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/) představuje bod v tomto souboru. Objekt [ChartCategory](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartcategory/) poskytuje popisky nebo hodnoty seskupení sdílené sériemi. V grafech vytvořených s výchozími daty používají názvy sérií, kategorie a hodnoty bodů objekty [ChartDataCell](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatacell/) z pracovního sešitu grafu.
 
-Pro typický kategoriální graf výchozí sešit používá řádek 0 pro názvy sérií, sloupec 0 pro názvy kategorií a zbývající buňky pro hodnoty sérií. Indexy listu, řádku a sloupce předávané metodě [ChartDataWorkbook.get_cell](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/get_cell/) jsou nulové. Toto rozvržení je užitečné při tvorbě grafu s výchozími daty, ale nemělo by se předpokládat, že jej používá každý existující graf. Pro načtenou prezentaci před změnou hodnot v sešitu zkontrolujte buňky, na které odkazují série, kategorie a datové body.
+Pro typický kategoriální graf výchozí pracovní sešit používá řádek 0 pro názvy sérií, sloupec 0 pro názvy kategorií a zbývající buňky pro hodnoty sérií. Indexy listu, řádku a sloupce předávané metodě [ChartDataWorkbook.get_cell](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/get_cell/) jsou nulové. Toto rozložení je užitečné při vytváření grafu s výchozími daty, ale nepředpokládejte, že každý existující graf jej používá. U načtené prezentace před změnou hodnot v pracovním sešitu zkontrolujte buňky, na které odkazují série, kategorie a datové body.
 
 Nastavení grafu mají tři různé úrovně:
 
 - Nastavení na úrovni série, například [ChartSeries.format](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/format/), poskytuje výchozí vzhled pro všechny body v jedné sérii.
-- Nastavení datového bodu, například [ChartDataPoint.format](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/format/), přebíjí vzhled série pro jeden bod.
-- Skupinová nastavení se vztahují na kompatibilní série, které patří do stejné [ChartSeriesGroup](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/). Přístup ke skupině získáte přes [ChartSeries.parent_series_group](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/parent_series_group/) když potřebujete nastavit možnosti jako překrytí nebo šířku mezery.
+- Nastavení datového bodu, například [ChartDataPoint.format](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/format/), přepíše vzhled série pro jeden bod.
+- Skupinová nastavení se vztahují na kompatibilní série, které patří do stejné [ChartSeriesGroup](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/). Přistupujte ke skupině přes [ChartSeries.parent_series_group](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/parent_series_group/), když potřebujete nastavit možnosti jako překrytí nebo šířku mezery.
 
-Když není nastaven výplňový styl pro bod ani sérii, určuje automatický vzhled styl grafu a motiv. Když jsou přítomny formátování série i bodu, má přednost formátování bodu.
+Když není explicitně nastaveno vyplnění bodu ani série, určuje automatický vzhled styl grafu a motiv. Pokud jsou přítomna jak nastavení série, tak bodu, převáží formátování bodu pro daný bod.
 
-![graf-serie-powerpoint](chart-series-powerpoint.png)
+![chart-series-powerpoint](chart-series-powerpoint.png)
 
-## **Nastavení hodnot sérií pomocí číselných literálů**
+U shlukovaného válcového grafu se podívejte, jak [změna typu 3D série nebo tvaru sloupce](/slides/cs/python-net/3d-chart/#change-the-3d-series-type-and-bar-shape) ovlivňuje první sérii.
 
-Používejte číselné literály, když hodnoty sérií pocházejí z aplikací nebo výpočtů a nepotřebují odkazy na buňky listu. Nastavte [data_source_type_for_values](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/data_source_type_for_values/) na [DataSourceType.DOUBLE_LITERALS](https://reference.aspose.com/slides/python-net/aspose.slides.charts/datasourcetype/) před přiřazením [value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/value/) každého bodu pomocí [as_literal_double](https://reference.aspose.com/slides/python-net/aspose.slides.charts/doublechartvalue/as_literal_double/).
+## **Nastavení hodnot série pomocí číselných literálů**
 
-Nastavení kolekce řídí typ zdroje všech hodnot bodů v dané sérii. Každý bod vrací [value.data_source_type](https://reference.aspose.com/slides/python-net/aspose.slides.charts/basechartvalue/data_source_type/) vybraný typ; změňte jej přes nastavení kolekce. S typem `WORKSHEET` použijte [as_cell](https://reference.aspose.com/slides/python-net/aspose.slides.charts/doublechartvalue/as_cell/) pro přístup k odkazované buňce. S typem `DOUBLE_LITERALS` použijte `as_literal_double` pro přímý zápis nebo čtení čísla.
+Používejte číselné literály, když hodnoty série pocházejí z dat aplikace nebo výpočtů a nepotřebují odkazy na buňky listu. Nastavte [data_source_type_for_values](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/data_source_type_for_values/) na [DataSourceType.DOUBLE_LITERALS](https://reference.aspose.com/slides/python-net/aspose.slides.charts/datasourcetype/) před přiřazením [value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/value/) každého bodu pomocí [as_literal_double](https://reference.aspose.com/slides/python-net/aspose.slides.charts/doublechartvalue/as_literal_double/).
 
-Následující příklad vytváří sloupcový graf s výchozími sériemi a kategoriemi a přiřazuje vypočtené hodnoty 10, 20 … k existujícím bodům první série. Uloží prezentaci, znovu ji otevře a vypíše uložené hodnoty.
+Nastavení kolekce řídí typ zdroje všech hodnot bodů v dané sérii. [value.data_source_type](https://reference.aspose.com/slides/python-net/aspose.slides.charts/basechartvalue/data_source_type/) každého bodu uvádí vybraný typ; změňte jej přes nastavení kolekce. S `WORKSHEET` použijte [as_cell](https://reference.aspose.com/slides/python-net/aspose.slides.charts/doublechartvalue/as_cell/) pro přístup k odkazované buňce. S `DOUBLE_LITERALS` použijte `as_literal_double` pro přímé čtení nebo zápis čísla.
+
+Následující příklad vytvoří sloupcový graf s výchozími sériemi a kategoriemi a poté přiřadí vypočítané hodnoty 10, 20, … k existujícím bodům první série. Prezentaci uloží, znovu otevře a vytiskne uložené hodnoty.
 
 ```py
 import aspose.slides as slides
@@ -65,15 +67,15 @@ with slides.Presentation("numeric_literals.pptx") as reopened_presentation:
         print(point.value.as_literal_double)
 ```
 
-Typ zdroje hodnoty bodu je oddělený od [ChartData.data_source_type](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdata/data_source_type/), který určuje konfiguraci interního nebo externího sešitu grafu. Použití číselných literálů samo o sobě neodstraňuje vložený sešit. V tomto příkladu sešit zůstává dostupný pro popisky kategorií, názvy sérií a další série. Viz [Chart Workbook](/slides/cs/python-net/chart-workbook/) pro správu sešitu.
+Typ zdroje hodnot bodu je oddělený od [ChartData.data_source_type](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdata/data_source_type/), který identifikuje interní nebo externí konfiguraci pracovního sešitu grafu. Použití číselných literálů samo o sobě neodstraňuje vložený sešit. V tomto příkladu zůstává sešit dostupný pro popisky kategorií, názvy sérií a ostatní série. Viz [Chart Workbook](/slides/cs/python-net/chart-workbook/) pro správu sešitu.
 
 Pro rozptylové a bublinové grafy nastavte [data_source_type_for_x_values](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/data_source_type_for_x_values/) a [data_source_type_for_y_values](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/data_source_type_for_y_values/) a vyberte zdroje pro [x_value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/x_value/) a [y_value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/y_value/). Bublinové grafy také používají [data_source_type_for_bubble_sizes](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/data_source_type_for_bubble_sizes/) pro [bubble_size](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/bubble_size/). Nastavte každý relevantní zdroj na `DOUBLE_LITERALS` před přiřazením čísel přes vlastnost `as_literal_double`.
 
-## **Nastavení překrytí sérií grafu**
+## **Nastavení překrytí sérií v grafu**
 
-[ChartSeries.overlap](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/overlap/) udává, jak moc se překrývají pruhy nebo sloupce ve 2D grafu, v rozmezí –100 % až 100 %. Jedná se o pouze ke čtení projekci nastavení na nadřazenou skupinu sérií. Nastavte [ChartSeriesGroup.overlap](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/overlap/) a aktualizujete tak všechny kompatibilní série ve skupině. Tato možnost se vztahuje na typy grafů, které zobrazují seskupené pruhy nebo sloupce; neovlivní nesouvisející skupiny sérií v kombinovaném grafu.
+[ChartSeries.overlap](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/overlap/) udává, kolik procent se sloupce či pruhy překrývají v 2D grafu, v rozmezí -100 až 100 %. Jedná se o jen‑read‑only projekci nastavení v nadřazené skupině sérií. Nastavte [ChartSeriesGroup.overlap](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/overlap/) pro aktualizaci všech kompatibilních sérií v dané skupině. Tato volba se vztahuje na typy grafů zobrazující seskupené pruhy nebo sloupce; neovlivní nesouvisející skupiny sérií v kombinovaném grafu.
 
-Následující příklad nastavuje překrytí pro skupinu, která obsahuje první sérii:
+Následující příklad nastaví překrytí pro skupinu, která obsahuje první sérii:
 
 ```py
 import aspose.slides as slides
@@ -101,9 +103,9 @@ Výsledek:
 
 ## **Změna barvy výplně série**
 
-Použijte [ChartSeries.format](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/format/) k nastavení výchozí výplně celé série. Pokud má bod explicitně nastavenou výplň, její nastavení [ChartDataPoint.format](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/format/) přebije výplň série pro tento bod.
+Pomocí [ChartSeries.format](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/format/) nastavte výchozí výplň pro celou sérii. Pokud má bod již explicitní výplň, jeho nastavení [ChartDataPoint.format](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/format/) přepíše výplň série pro daný bod.
 
-Následující příklad aplikuje jednolitou modrou výplň na první sérii:
+Následující příklad použije jednolitou modrou výplň na první sérii:
 
 ```py
 import aspose.pydrawing as drawing
@@ -131,7 +133,7 @@ Výsledek:
 
 ## **Změna názvu série**
 
-Název série je uložen v pracovním sešitu grafu a obvykle se zobrazuje v legendě. Ve výchozím sešitu vytvořeném pro seskupený sloupcový graf je buňka B1 v řádku 0, sloupci 1 a obsahuje název první série. Následující pojmenované konstanty dělají tuto strukturu explicitní:
+Název série je uložen v pracovním sešitu grafu a normálně se zobrazuje v legendě. V výchozím sešitu vytvořeném pro shlukovaný sloupcový graf je buňka B1 na řádku 0, sloupci 1 a obsahuje název první série. V následujícím příkladu jsou pojmenované konstanty použity k jasnému vyjádření této struktury:
 
 ```py
 import aspose.slides as slides
@@ -182,11 +184,11 @@ Výsledek:
 
 ### **Vytvoření série s názvem z více buněk**
 
-Složený název série je užitečný, když jsou název produktu a vykazovací období uloženy v samostatných buňkách sešitu. Například můžete zkombinovat `Product A` v B1 a `2026` v C1 do jednoho názvu série při zachování propojení na zdrojové buňky.
+Kompozitní název série je užitečný, když je název produktu a období reportování uloženy v samostatných buňkách sešitu. Například můžete zkombinovat `Product A` v B1 a `2026` v C1 do jednoho názvu série a přitom zachovat oba díly propojené s jejich zdrojovými buňkami.
 
-Použijte [ChartDataWorkbook.get_cell_collection](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/get_cell_collection/) k získání rozsahu názvu a tento sběr předávejte metodě [ChartSeriesCollection.add](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriescollection/add/). Argument `skip_hidden_cells` určuje, zda jsou zahrnuty skryté buňky: `True` je vyloučí, `False` zahrne. Tento příklad používá `False` pro zahrnutí všech buněk v rozsahu názvu.
+Použijte [ChartDataWorkbook.get_cell_collection](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/get_cell_collection/) k získání rozsahu názvu a potom tento kolekci předáte metodě [ChartSeriesCollection.add](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriescollection/add/). Argument `skip_hidden_cells` určuje, zda jsou skryté buňky zahrnuty: `True` je vyloučí, `False` zahrne. V tomto příkladu použijeme `False`, aby byly zahrnuty všechny buňky v rozsahu názvu.
 
-Následující příklad vytváří prezentaci s jednou sérií a dvěma datovými body. Buňky B1:C1 obsahují jen název série; A2:A3 dodávají štítky kategorií a B2:B3 číselné hodnoty.
+Následující příklad vytvoří prezentaci s jednou sérií a dvěma datovými body. Buňky B1:C1 poskytují pouze název série; A2:A3 dodávají popisky kategorií a B2:B3 numerické hodnoty.
 
 ```py
 import aspose.slides as slides
@@ -223,15 +225,38 @@ with slides.Presentation() as presentation:
     presentation.save("composite_series_name.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Výsledný název série je `Product A 2026` s mezerou mezi dvěma hodnotami buněk. Legenda zobrazuje tuto kombinaci jako jednu položku pro oba sloupce. Obrázek níže byl vygenerován ze uložené prezentace:
+Výsledný název série je `Product A 2026` s mezerou mezi dvěma hodnotami buněk. Legenda zobrazí tuto hodnotu jako jeden záznam pro oba sloupce. Obrázek níže byl vygenerován ze uložené prezentace:
 
-![Sloupcový graf s hodnotami Sever a Jih a složeným názvem série Product A 2026 v legendě](composite_series_name.png)
+![Sloupcový graf s hodnotami North a South a kompozitním názvem série Product A 2026 v legendě](composite_series_name.png)
+
+### **Získání zdrojových buněk názvů sérií**
+
+Pro zjištění, odkud název série pochází, přečtěte [ChartSeries.name](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/name/) a podívejte se na jeho [data_source_type](https://reference.aspose.com/slides/python-net/aspose.slides.charts/basechartvalue/data_source_type/). Pro `WORKSHEET` metoda [get_cells_address_in_workbook](https://reference.aspose.com/slides/python-net/aspose.slides.charts/stringchartvalue/get_cells_address_in_workbook/) vrací adresu buněk, které název dodávají. Tato adresa nezahrnuje číselné hodnoty série a nepředstavuje úplný datový rozsah grafu.
+
+U jiných typů zdroje metoda vrací prázdný řetězec. Série může mít i nadále název, například jako řetězcový literál, i když není k dispozici adresa v listu.
+
+Následující příklad předpokládá, že první tvar na první snímku souboru `sample.pptx` je graf. Některé názvy sérií pocházejí z buněk listu a jeden je řetězcový literál. Příklad vytiskne každý název, jeho typ zdroje a adresu listu, pokud je dostupná.
+
+```py
+import aspose.slides as slides
+
+with slides.Presentation("sample.pptx") as presentation:
+    chart = presentation.slides[0].shapes[0]
+
+    for series in chart.chart_data.series:
+        name = series.name
+        address = name.get_cells_address_in_workbook()
+
+        print(f"Series name: {name}")
+        print(f"Data source: {name.data_source_type.name}")
+        print(f"Worksheet address: {address}" if address else "No worksheet address is available for this source type.")
+```
 
 ## **Získání automatické barvy výplně série**
 
-[ChartSeries.get_automatic_series_color](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/get_automatic_series_color/) vrací barvu vypočtenou z indexu série a stylu grafu. Jedná se o barvu používanou, pokud výplň série není explicitně definována. Volání metody pouze čte vypočtenou barvu; nenastavuje novou výplň.
+[ChartSeries.get_automatic_series_color](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/get_automatic_series_color/) vrací barvu vypočtenou z indexu série a stylu grafu. Toto je barva použitá, když výplň série není explicitně definována. Volání metody pouze načte vypočtenou barvu; nenastavuje novou výplň.
 
-Následující příklad vypisuje automatickou barvu každé výchozí série:
+Následující příklad vytiskne automatickou barvu každé výchozí série:
 
 ```py
 import aspose.slides as slides
@@ -251,7 +276,7 @@ with slides.Presentation() as presentation:
         print(f"Series {series_index}: {automatic_color.name}")
 ```
 
-Výstup pro výchozí styl grafu:
+Ukázkový výstup pro výchozí styl grafu:
 
 ```text
 Series 0: ff4f81bd
@@ -263,9 +288,9 @@ Přesné barvy závisí na stylu a motivu grafu.
 
 ## **Nastavení inverzní barvy výplně pro sérii grafu**
 
-U sloupcových, pruhových a bublinových sérií může [ChartSeries.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/invert_if_negative/) zobrazovat záporné hodnoty jinou výplní. Nastavte běžnou výplň série na plnou barvu, povolte inverzi a přiřaďte barvu záporných hodnot pomocí [ChartSeries.inverted_solid_fill_color](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/inverted_solid_fill_color/). Záporná čísla v sešitu zůstávají beze změny; mění se jen jejich barva při vykreslení.
+U pruhových, sloupcových a bublinových sérií může [ChartSeries.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/invert_if_negative/) zobrazovat záporné hodnoty jinou výplní. Nastavte běžnou výplň série na jednolitou, povolte inverzi a přiřaďte barvu záporných hodnot pomocí [ChartSeries.inverted_solid_fill_color](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/inverted_solid_fill_color/). Záporná čísla zůstávají v pracovním sešitu nezměněna; mění se pouze jejich zobrazovací barva.
 
-Následující příklad nahrazuje výchozí data grafu jednou sérií. Řádek 0 listu obsahuje název série, sloupec 0 názvy kategorií a sloupec 1 hodnoty:
+Následující příklad nahradí výchozí data grafu jednou sérií. Řádek 0 listu obsahuje název série, sloupec 0 obsahuje názvy kategorií a sloupec 1 hodnoty:
 
 ```py
 import aspose.pydrawing as drawing
@@ -318,9 +343,9 @@ with slides.Presentation() as presentation:
 
 Výsledek:
 
-![Invertovaná plná barva](inverted_solid_fill_color.png)
+![Inverzní jednolitá výplň](inverted_solid_fill_color.png)
 
-Inverzi můžete povolit pro jeden bod pomocí [ChartDataPoint.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/invert_if_negative/). V následujícím příkladu je inverze vypnuta pro sérii a zapnuta pouze pro vybraný bod. Bod také získá zápornou hodnotu, aby byl efekt viditelný:
+Inverzi můžete povolit jen pro jeden bod pomocí [ChartDataPoint.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/invert_if_negative/). V následujícím příkladu je inverze zakázána pro sérii a povolena jen pro vybraný bod. Bod má také přiřazenou zápornou hodnotu, aby byl efekt viditelný:
 
 ```py
 import aspose.pydrawing as drawing
@@ -353,9 +378,9 @@ with slides.Presentation() as presentation:
 
 ## **Vymazání konkrétní hodnoty datového bodu**
 
-Chcete-li udělat jeden bod prázdný bez odebrání ostatních bodů, nastavte jeho odkazovanou buňku v sešitu na `None`. U sloupcového grafu je vykreslená hodnota dostupná přes [ChartDataPoint.value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/value/). Datový bod zůstane na stejné pozici kategorie, ale graf ho bude považovat za prázdný podle nastavení prázdných hodnot grafu.
+Chcete‑li jeden bod učinit prázdným, aniž byste odstranili ostatní body, nastavte jeho buňku v pracovním sešitu na `None`. U sloupcového grafu je vykreslená hodnota dostupná přes [ChartDataPoint.value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/value/). Datový bod zůstane na stejném místě kategorie, ale graf s ním bude zacházet jako s prázdným podle nastavení prázdných hodnot grafu.
 
-Následující příklad vymaže pouze druhý bod v první sérii:
+Následující příklad vyprázdní jen druhý bod v první sérii:
 
 ```py
 import aspose.slides as slides
@@ -377,17 +402,17 @@ with slides.Presentation() as presentation:
     presentation.save("clear_data_point_value.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Rozptylové grafy používají samostatné buňky X a Y a bublinové grafy také buňku velikosti. Vymažte jen buňku, která představuje hodnotu, kterou chcete odstranit. Nepoužívejte [ChartDataPointCollection.clear](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/clear/) pokud chcete zachovat ostatní body, protože tato metoda odstraní všechny datové body ze sbírky.
+Rozptylové grafy používají oddělené buňky X a Y a bublinové grafy také buňku velikosti. Vymažte jen buňku, která představuje hodnotu, kterou chcete odstranit. Nepoužívejte [ChartDataPointCollection.clear](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/clear/) pokud chcete zachovat ostatní body, protože tato metoda odstraní všechny datové body ze sbírky.
 
-## **Řízení zobrazení prázdných buněk**
+## **Ovládání zobrazení prázdných buněk**
 
-Skryté buňky, které obsahují hodnoty, jsou odlišné od prázdných buněk. Pro zahrnutí nebo vyloučení dat ze skrytých řádků a sloupců listu viz [Include Data from Hidden Rows and Columns](/slides/cs/python-net/chart-workbook/#include-data-from-hidden-rows-and-columns).
+Skryté buňky obsahující hodnoty představují samostatný případ oproti prázdným buňkám. Pro zahrnutí nebo vyloučení dat ze skrytých řádků a sloupců listu viz [Include Data from Hidden Rows and Columns](/slides/cs/python-net/chart-workbook/#include-data-from-hidden-rows-and-columns).
 
-Prázdná buňka v sešitu představuje chybějící data; buňka obsahující `0` představuje známou číselnou hodnotu. Nastavte [ChartDataCell.value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatacell/value/) na `None`, aby buňka byla prázdná. Číselná nula zůstává nulou bez ohledu na nastavení prázdných buněk.
+Prázdná buňka pracovního sešitu představuje chybějící data; buňka obsahující `0` představuje známou číselnou hodnotu. Nastavte [ChartDataCell.value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatacell/value/) na `None`, aby se buňka stala prázdnou. Numerická nula zůstává nulou bez ohledu na nastavení prázdných buněk.
 
-Použijte [Chart.display_blanks_as](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chart/display_blanks_as/) k výběru, jak má graf zobrazovat prázdné buňky. Toto nastavení se vztahuje na celý graf. Mění způsob vykreslování mezer, aniž by prázdná buňka byla vyplněna nulou či interpolovanou hodnotou.
+Pomocí [Chart.display_blanks_as](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chart/display_blanks_as/) vyberte, jak má graf zobrazovat prázdné buňky. Toto nastavení se vztahuje na celý graf. Mění způsob vykreslování mezer, aniž by prázdná buňka byla vyplněna nulou nebo interpolovanou hodnotou.
 
-Následující samostatný příklad vytváří čárový graf s jednou sérií, vymaže hodnotu pro den 3 a uloží stejný graf ve všech třech režimech. Nepotřebuje vstupní soubor. [ChartDataWorkbook](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/) používá list 0, sloupec 0 pro štítky kategorií a sloupec 1 pro hodnoty; řádek 0 obsahuje název série. Výsledná data jsou `10, 20, empty, 30, 40`.
+Následující samostatný příklad vytvoří čárový graf s jednou sérií, vyprázdní hodnotu pro den 3 a uloží graf ve všech režimech. Vstupní soubor není vyžadován. [ChartDataWorkbook](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/) používá list 0, sloupec 0 pro popisky kategorií a sloupec 1 pro hodnoty; řádek 0 obsahuje název série. Konečná data jsou `10, 20, empty, 30, 40`.
 
 ```py
 import aspose.slides as slides
@@ -413,7 +438,7 @@ with slides.Presentation() as presentation:
         value_cell = workbook.get_cell(0, i + 1, 1, value)
         series.data_points.add_data_point_for_line_series(value_cell)
 
-    # Nechte den 3 skutečně prázdný, přičemž zachováte jeho kategorii a datový bod.
+    # Nechte den 3 skutečně prázdný a přitom zachovejte jeho kategorii a datový bod.
     workbook.get_cell(0, 3, 1).value = None
 
     modes = [("Gap", charts.DisplayBlanksAsType.GAP), ("Zero", charts.DisplayBlanksAsType.ZERO), ("Span", charts.DisplayBlanksAsType.SPAN)]
@@ -422,19 +447,19 @@ with slides.Presentation() as presentation:
         presentation.save(f"empty_cells_{mode_name}.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Každý výstupní soubor ukládá režim přiřazený před uložením: `empty_cells_Gap.pptx`, `empty_cells_Zero.pptx` a `empty_cells_Span.pptx`. Pro uložení pouze jedné verze nastavte požadovaný režim a uložte prezentaci jednou místo iterace přes režimy.
+Každý výstupní soubor ukládá režim nastavený před uložením: `empty_cells_Gap.pptx`, `empty_cells_Zero.pptx` a `empty_cells_Span.pptx`. Pro uložení jen jedné verze nastavte požadovaný režim a prezentaci uložte jednou místo iterace přes režimy.
 
-Srovnání níže ukazuje stejná data ve všech třech souborech. Den 3 je v sešitu v každém případě prázdný:
+Porovnání níže ukazuje stejná data ve všech třech souborech. Den 3 je v pracovním sešitu v každém případě prázdný:
 
-![Čárové grafy se stejnými daty: Gap přeruší čáru v den 3, Zero sníží čáru na nulu a Span spojí den 2 s den 4.](display_blanks_as.png)
+![Čárové grafy se stejnými daty: Gap přeruší čáru v den 3, Zero spustí čáru na nulu a Span spojí den 2 s dnem 4.](display_blanks_as.png)
 
-Viditelný efekt závisí na typu grafu. Čárový graf umožňuje snadné srovnání všech tří režimů. Bar a sloupcové grafy nemají čáru, kterou by spojovaly chybějící kategorii, takže `SPAN` nemůže vytvořit spojovací úsek; prázdný sloupec a sloupec nulové výšky mohou vypadat podobně. Podobně rozptylový graf s pouze značkami nemá spojovací čáru. Neočekávejte tři odlišné výsledky pro každý typ grafu; ověřte výstup pro typ, který používáte.
+Viditelný efekt závisí na typu grafu. Čárový graf umožňuje snadno porovnat všechny tři režimy. U pruhových a sloupcových grafů neexistuje čára, která by spojuje chybějící kategorii, takže `SPAN` nemůže vytvořit spojovací segment zobrazený výše; chybějící sloupec a sloupec s nulovou výškou mohou vypadat podobně. Podobně u rozptylového grafu s pouze značkami chybí spojovací čára. Neočekávejte tři odlišné výsledky u každého typu grafu; zkontrolujte výstup pro typ, který používáte.
 
 ## **Nastavení šířky mezery mezi sériemi**
 
-Šířka mezery je prostor mezi sousedními shluky pruhů nebo sloupců, vyjádřený jako procento šířky pruhu nebo sloupce. Stejně jako překrytí patří k nadřazené skupině sérií, nikoli k jedné sérii. Nastavte [ChartSeriesGroup.gap_width](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/gap_width/) jednou pro celou skupinu. Větší hodnota vytvoří více prostoru mezi shluky; menší hodnota je učiní hustšími.
+Šířka mezery je prostor mezi sousedními shluky pruhů nebo sloupců, vyjádřený jako procento šířky pruhu nebo sloupce. Stejně jako překrytí patří k nadřazené skupině sérií, nikoli k jedné sérii. Nastavte [ChartSeriesGroup.gap_width](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/gap_width/) jednou pro skupinu. Větší hodnota vytvoří více prostoru mezi shluky; menší hodnota je učiní hustšími.
 
-Následující příklad mění šířku mezery a ukládá pouze finální prezentaci:
+Následující příklad změní šířku mezery a uloží pouze finální prezentaci:
 
 ```py
 import aspose.slides as slides
@@ -459,44 +484,77 @@ Výsledek:
 
 ![Šířka mezery](gap_width.png)
 
+## **Zobrazení nebo skrytí čar sérií**
+
+Čáry sérií vizuálně spojují související části grafu. Použijte [ChartSeriesGroup.has_series_lines](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/has_series_lines/) pro zobrazení nebo skrytí v podporovaných vrstvených pruhových a Pie‑of‑Pie grafech. Ve dvourozměrných vrstvených pruhových a sloupcových grafech spojují odpovídající hranice stacku napříč kategoriemi. V grafech Pie of Pie a Bar of Pie spojují hlavní výseč se sekundární výsečí. Toto nastavení není obecně použitelné pro jiné typy grafů.
+
+Přistupujte ke skupině přes [ChartSeries.parent_series_group](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/parent_series_group/). Nastavení se vztahuje na každou sérii ve skupině. [ChartSeries.has_series_lines](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/has_series_lines/) je jen‑read‑only a odráží nastavení nadřazené skupiny; změňte vlastnost skupiny k jeho aktualizaci.
+
+Následující příklad vytvoří jeden graf typu [ChartType.PIE_OF_PIE](https://reference.aspose.com/slides/python-net/aspose.slides.charts/charttype/) s výchozími daty. Uloží stejný graf se zapnutými čarami sérií a pak se vypnutými, čímž vzniknou dvě prezentace pro porovnání.
+
+```py
+import aspose.slides as slides
+import aspose.slides.charts as charts
+
+with slides.Presentation() as presentation:
+    slide = presentation.slides[0]
+
+    chart = slide.shapes.add_chart(charts.ChartType.PIE_OF_PIE, 50, 50, 600, 400)
+    series = chart.chart_data.series[0]
+    series_group = series.parent_series_group
+
+    series_group.has_series_lines = True
+    presentation.save("series_lines_enabled.pptx", slides.export.SaveFormat.PPTX)
+
+    series_group.has_series_lines = False
+    presentation.save("series_lines_disabled.pptx", slides.export.SaveFormat.PPTX)
+```
+
+| Čáry sérií zapnuté | Čáry sérií vypnuté |
+| --- | --- |
+| ![Pie of Pie graf s čarami sérií zapnutými](series_lines_enabled.png) | ![Pie of Pie graf s čarami sérií vypnutými](series_lines_disabled.png) |
+| Dvě čáry spojují hlavní výseč se sekundární výsečí. | Obě výseče zůstávají viditelné, ale spojující čáry jsou skryté. |
+
+Čáry sérií se liší od čar vůdců datových popisků, které spojují popisky s jejich datovými body; od mřížkových čar, které označují intervaly podél os grafu; a od čar v čárovém grafu, které představují datové hodnoty. Toto nastavení neovlivňuje tyto prvky.
+
 ## **Často kladené otázky**
 
 **Které typy grafů podporují datové série?**
 
-Všechny typy grafů reprezentované výčtem [ChartType](https://reference.aspose.com/slides/python-net/aspose.slides.charts/charttype/) používají data grafu, ale jejich série nemají vždy stejnou strukturu hodnot nebo nastavení. Například kategoriální grafy používají kategorie a hodnoty, rozptylové grafy používají X a Y hodnoty a bublinové grafy přidávají velikosti bublin. Používejte metodu tvorby datových bodů, která odpovídá typu série. Nastavení jako překrytí a šířka mezery se vztahují jen na kompatibilní skupiny pruhů nebo sloupců.
+Všechny typy grafů reprezentované výčtem [ChartType](https://reference.aspose.com/slides/python-net/aspose.slides.charts/charttype/) používají datové grafy, ale jejich série nemají vždy stejnou strukturu hodnot ani nastavení. Například kategoriální grafy používají kategorie a hodnoty, rozptylové grafy X a Y hodnoty a bublinové grafy přidávají velikosti bublin. Používejte metodu tvorby datových bodů, která odpovídá typu série. Možnosti jako překrytí a šířka mezery se vztahují jen na kompatibilní pruhové nebo sloupcové skupiny.
 
 **Co je skupina sérií grafu?**
 
-[ChartSeriesGroup](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/) obsahuje kompatibilní série, které sdílejí nastavení úrovně skupiny. Kombinovaný graf může obsahovat více než jednu skupinu, takže změna skupiny získané přes jednu sérii nemusí nutně změnit všechny série v grafu.
+[ChartSeriesGroup](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/) obsahuje kompatibilní série, které sdílejí nastavení na úrovni skupiny. Kombinovaný graf může obsahovat více než jednu skupinu, takže změna skupiny přes jednu sérii nemusí nutně změnit všechny série v grafu.
 
 **Obsahuje nově vytvořený graf výchozí data?**
 
-Ano. Ve výchozím nastavení metoda [ShapeCollection.add_chart](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_chart/) vytváří ukázkové série, kategorie a hodnoty. Tyto buňky můžete upravit nebo vymazat obě kolekce sérií i kategorií před přidáním zcela vlastního datového souboru. Přetížená verze může také vytvořit graf bez výchozích dat.
+Ano. Ve výchozím nastavení metoda [ShapeCollection.add_chart](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_chart/) vytvoří vzorové série, kategorie a hodnoty. Můžete tyto buňky upravit nebo vymazat jak série, tak kolekce kategorií před přidáním zcela vlastního datového souboru. Přetížení může také vytvořit graf bez výchozích dat.
 
-**Jak jsou objekty grafu propojeny s buňkami sešitu?**
+**Jak jsou grafické objekty propojeny s buňkami pracovního sešitu?**
 
-Názvy sérií, štítky kategorií a hodnoty datových bodů odkazují na buňky v [ChartDataWorkbook](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/). Změna odkazované buňky aktualizuje odpovídající prvek grafu. Při vytváření vlastních dat udržujte řádky kategorií a řádky hodnot sérií zarovnané, aby každý bod byl vykreslen pod zamýšlenou kategorií.
+Názvy sérií, popisky kategorií a hodnoty datových bodů odkazují na buňky v [ChartDataWorkbook](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/). Změna odkazované buňky aktualizuje odpovídající prvek grafu. Při vytváření vlastních dat udržujte řádky kategorií a řádky hodnot sérií zarovnané, aby každý bod byl vykreslen pod zamýšlenou kategorií.
 
 **Jak vymazat jeden bod místo celé série?**
 
-Nastavte příslušnou buňku hodnoty na `None`, aby bod zůstal na své pozici kategorie jako prázdný bod. Používejte [ChartDataPointCollection.clear](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/clear/) jen pokud chcete odstranit všechny body z dané série. Pokud také odstraňujete kategorie, aktualizujte všechny série, aby jejich hodnoty zůstaly v souladu s kolekcí kategorií.
+Nastavte příslušnou buňku hodnoty na `None`, aby se zachovala pozice kategorie bodu jako prázdný bod. Používejte [ChartDataPointCollection.clear](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/clear/) jen když chcete odstranit všechny body ze série. Pokud také odstraňujete kategorie, aktualizujte všechny série, aby jejich hodnoty zůstaly zarovnané s kolekcí kategorií.
 
-**Jak jsou prázdné body zobrazeny?**
+**Jak jsou prázdné body zobrazovány?**
 
-Výsledek závisí na typu grafu a na [Chart.display_blanks_as](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chart/display_blanks_as/). Podporované grafy mohou zobrazovat mezery jako prázdná místa, jako nuly nebo spojením sousedních bodů. Vyberte nastavení, které odpovídá významu chybějících dat ve vaší prezentaci. Viz [Control the Display of Empty Cells](#control-the-display-of-empty-cells) pro kompletní příklad a vizuální srovnání.
+Výsledek závisí na typu grafu a na [Chart.display_blanks_as](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chart/display_blanks_as/). Podporované grafy mohou zobrazovat mezery, nulové hodnoty nebo propojit sousední body. Vyberte nastavení, které odpovídá významu chybějících dat ve vaší prezentaci. Viz [Ovládání zobrazení prázdných buněk](#control-the-display-of-empty-cells) pro kompletní příklad a vizuální srovnání.
 
 **Jak jsou formátovány záporné hodnoty?**
 
-U podporovaných pruhových, sloupcových a bublinových sérií povolte [ChartSeries.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/invert_if_negative/) a nastavte [ChartSeries.inverted_solid_fill_color](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/inverted_solid_fill_color/). Chování můžete přepsat pro jednotlivý bod pomocí [ChartDataPoint.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/invert_if_negative/). Tyto vlastnosti ovlivňují formátování, nikoli uložené číselné hodnoty.
+U podporovaných pruhových, sloupcových a bublinových sérií povolte [ChartSeries.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/invert_if_negative/) a nastavte [ChartSeries.inverted_solid_fill_color](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/inverted_solid_fill_color/). Chování můžete přepsat pro jednotlivý bod pomocí [ChartDataPoint.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/invert_if_negative/). Tyto vlastnosti ovlivňují formátování, ne uložené číselné hodnoty.
 
 **Které formátování má přednost, když je formátována jak série, tak bod?**
 
-Explicitní formátování datového bodu má přednost pro tento bod. Ostatní body nadále používají explicitní formátování série nebo, pokud není definováno, automatický styl a motiv grafu. Vlastnosti skupiny, jako jsou překrytí a šířka mezery, řídí rozvržení a nejsou přepsanými formáty na úrovni bodu.
+Explicitní formátování datového bodu má přednost pro daný bod. Ostatní body nadále používají explicitní formát série nebo, pokud formát série není definován, automatický styl a motiv grafu. Skupinové vlastnosti, jako překrytí a šířka mezery, řídí rozložení a nejsou přepisovány na úrovni bodu.
 
-**Existuje limit počtu sérií, které může graf obsahovat?**
+**Je omezení počtu sérií, které může graf obsahovat?**
 
-Aspose.Slides neukládá samostatný pevný limit počtu sérií. V praxi určují praktické limity omezení souboru prezentace, dostupná paměť, doba vykreslování a čitelnost grafu.
+Aspose.Slides neukládá žádné samostatné pevné omezení počtu sérií. Prakticky omezení určují omezení souboru prezentace, dostupná paměť, čas renderování a čitelnost grafu.
 
 **Co změnit, když jsou sloupce příliš blízko nebo příliš daleko od sebe?**
 
-Nastavte [ChartSeriesGroup.gap_width](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/gap_width/) na příslušné nadřazené skupině sérií. Zvýšením hodnoty rozšíříte prostor mezi shluky, snížením ho přiblížíte.
+Nastavte [ChartSeriesGroup.gap_width](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/gap_width/) na příslušné nadřazené skupině sérií. Zvyšte hodnotu pro rozšíření prostoru mezi shluky nebo ji snižte, aby se shluky přiblížily.

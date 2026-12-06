@@ -5,41 +5,41 @@ type: docs
 weight: 151
 url: /pl/php-java/custom-animation/
 keywords:
-- niestandardowa animacja
+- animacja niestandardowa
 - zachowanie animacji
 - ścieżka ruchu
 - PowerPoint
 - prezentacja
 - PHP
 - Aspose.Slides
-description: "Twórz, przeglądaj i modyfikuj niestandardowe zachowania animacji oraz edytowalne ścieżki ruchu w prezentacjach PowerPoint przy użyciu Aspose.Slides dla PHP poprzez Java."
+description: "Tworzenie, przeglądanie i modyfikowanie niestandardowych zachowań animacji oraz edytowalnych ścieżek ruchu w prezentacjach PowerPoint przy użyciu Aspose.Slides dla PHP poprzez Java."
 ---
 ## **Przegląd**
 
-Niestandardowe zachowania animacji pozwalają kontrolować poszczególne operacje w ramach efektu animacji, takie jak zmiana koloru, obracanie kształtu lub podążanie za edytowalną ścieżką ruchu. Ten przewodnik pokazuje, jak tworzyć i łączyć zachowania, konfigurować ich synchronizację, przeglądać i modyfikować istniejące animacje oraz weryfikować, że ich właściwości przetrwają zapisanie i ponowne otwarcie prezentacji.
+Niestandardowe zachowania animacji umożliwiają kontrolowanie poszczególnych operacji w ramach efektu animacji, takich jak zmiana koloru, obrót kształtu czy podążanie za edytowalną ścieżką ruchu. Ten przewodnik pokazuje, jak tworzyć i łączyć zachowania, konfigurować ich synchronizację, przeglądać i modyfikować istniejące animacje oraz weryfikować, że ich właściwości przetrwają zapis i ponowne otwarcie prezentacji.
 
-Dla predefiniowanych efektów i wyzwalaczy kliknięcia zobacz [Animacja kształtów](/slides/pl/php-java/shape-animation/).
+W przypadku wstępnie zdefiniowanych efektów i wyzwalaczy kliknięcia zobacz [Animacja kształtów](/slides/pl/php-java/shape-animation/).
 
 ## **Zrozumienie modelu animacji**
 
-Animacja jest zorganizowana jako **Oś czasu → Sekwencja → Efekt → Zachowania**:
+Animacja jest zorganizowana jako **Timeline → Sequence → Effect → Behaviors**:
 
-- Każdy slajd posiada oś czasu zawierającą główną sekwencję oraz sekwencje interaktywne.
-- Sekwencja ([Sequence](https://reference.aspose.com/slides/pl/php-java/aspose.slides/sequence/)) zawiera efekty, które mogą dotyczyć różnych kształtów.
-- Efekt ([Effect](https://reference.aspose.com/slides/pl/php-java/aspose.slides/effect/)) określa docelowy kształt, preset, podtyp i synchronizację efektu.
-- Kolekcja zwracana przez [Effect::getBehaviors](https://reference.aspose.com/slides/pl/php-java/aspose.slides/effect/getbehaviors/) zawiera operacje implementujące efekt: zmianę koloru, przemieszczanie, obracanie, ustawianie właściwości itp.
+- Każdy slajd ma oś czasu zawierającą główną sekwencję oraz sekwencje interaktywne.
+- [Sequence](https://reference.aspose.com/slides/php-java/aspose.slides/sequence/) zawiera efekty, potencjalnie skierowane do różnych kształtów.
+- [Effect](https://reference.aspose.com/slides/php-java/aspose.slides/effect/) identyfikuje docelowy kształt, preset, podtyp i synchronizację efektu.
+- Kolekcja zwracana przez [Effect::getBehaviors](https://reference.aspose.com/slides/php-java/aspose.slides/effect/#getBehaviors) zawiera operacje realizujące efekt: zmianę koloru, przemieszczenie, obrót, ustawienie właściwości i tak dalej.
 
 ## **Tworzenie pojedynczych zachowań**
 
-Wywołaj [Sequence::addEffect](https://reference.aspose.com/slides/pl/php-java/aspose.slides/sequence/addeffect/) aby utworzyć efekt i uzyskać dostęp do kolekcji [getBehaviors](https://reference.aspose.com/slides/pl/php-java/aspose.slides/effect/getbehaviors/). Preset może automatycznie wypełnić tę kolekcję. Zachowaj jego operacje przy rozszerzaniu presetu lub użyj [clear](https://reference.aspose.com/slides/pl/php-java/aspose.slides/behaviorcollection/clear/) gdy świadomie je zastępujesz.
+Wywołaj [Sequence::addEffect](https://reference.aspose.com/slides/php-java/aspose.slides/sequence/#addEffect), aby utworzyć efekt i uzyskać dostęp do kolekcji [getBehaviors](https://reference.aspose.com/slides/php-java/aspose.slides/effect/#getBehaviors). Preset może automatycznie wypełnić tę kolekcję. Zachowaj jego operacje przy rozszerzaniu presetu lub użyj [clear](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorcollection/#clear) przy zamierzonej ich zamianie.
 
-[BehaviorFactory](https://reference.aspose.com/slides/pl/php-java/aspose.slides/behaviorfactory/) tworzy osiem typów zachowań przedstawionych poniżej. Ruch jest opisany w sekcji [Build a Motion Path](#build-a-motion-path). Każdy fragment kodu zawiera importy i zakłada, że PHP/Java Bridge oraz biblioteka Aspose.Slides PHP zostały załadowane. Przykłady edycji podają, którego pliku wyjściowego używają.
+[BehaviorFactory](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/) tworzy osiem typów zachowań zilustrowanych poniżej. Ruch jest opisany w sekcji [Zbuduj ścieżkę ruchu](#build-a-motion-path). Każdy fragment kodu zawiera niezbędne importy i zakłada, że most PHP/Java oraz biblioteka Aspose.Slides PHP zostały załadowane. Przykłady edycji podają, jaki plik wynikowy jest używany.
 
 ### **Obrót**
 
-Użyj [createRotationEffect](https://reference.aspose.com/slides/pl/php-java/aspose.slides/behaviorfactory/createrotationeffect/) aby utworzyć obrót. [getBy](https://reference.aspose.com/slides/pl/php-java/aspose.slides/rotationeffect/getby/) określa względny kąt w stopniach; [getFrom](https://reference.aspose.com/slides/pl/php-java/aspose.slides/rotationeffect/getfrom/) i [getTo](https://reference.aspose.com/slides/pl/php-java/aspose.slides/rotationeffect/getto/) określają punkty końcowe.
+Użyj [createRotationEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createRotationEffect), aby utworzyć obrót. [getBy](https://reference.aspose.com/slides/php-java/aspose.slides/rotationeffect/#getBy) określa względny kąt w stopniach; [getFrom](https://reference.aspose.com/slides/php-java/aspose.slides/rotationeffect/#getFrom) i [getTo](https://reference.aspose.com/slides/php-java/aspose.slides/rotationeffect/#getTo) określają punkty końcowe.
 
-Przykład rozpoczyna się od efektu Spin, zastępuje jego operacje presetowe jednym zachowaniem obrotu i nadaje temu zachowaniu dwusekundowy czas trwania. Względny kąt 90 stopni oznacza ćwierć obrotu od początkowej orientacji kształtu, więc nie jest potrzebny wyraźny kąt początkowy.
+Przykład zaczyna od efektu Spin, zamienia jego operacje presetowe na jedno zachowanie obrotu i nadaje temu zachowaniu dwusekundowy czas trwania. Względny kąt 90 stopni oznacza ćwierć obrotu od początkowej orientacji kształtu, więc nie jest potrzebny jawny kąt początkowy.
 
 ```php
 use aspose\slides\BehaviorFactory;
@@ -76,11 +76,11 @@ try {
 
 `rotation.pptx` zawiera jeden kształt i jedno zachowanie obrotu. Kolekcja, synchronizacja i przykłady edycji obrotu poniżej używają tego pliku.
 
-### **Skala**
+### **Skalowanie**
 
-Użyj [createScaleEffect](https://reference.aspose.com/slides/pl/php-java/aspose.slides/behaviorfactory/createscaleeffect/) z wartościami procentowymi X/Y: [getFrom](https://reference.aspose.com/slides/pl/php-java/aspose.slides/scaleeffect/getfrom/) i [getTo](https://reference.aspose.com/slides/pl/php-java/aspose.slides/scaleeffect/getto/) opisują początkowy i końcowy rozmiar, natomiast [getBy](https://reference.aspose.com/slides/pl/php-java/aspose.slides/scaleeffect/getby/) opisuje zmianę względną. Tutaj 100 oznacza rozmiar oryginalny.
+Użyj [createScaleEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createScaleEffect) z procentami X/Y: [getFrom](https://reference.aspose.com/slides/php-java/aspose.slides/scaleeffect/#getFrom) i [getTo](https://reference.aspose.com/slides/php-java/aspose.slides/scaleeffect/#getTo) opisują początkowy i końcowy rozmiar, natomiast [getBy](https://reference.aspose.com/slides/php-java/aspose.slides/scaleeffect/#getBy) opisuje zmianę względną. Tutaj 100 oznacza rozmiar oryginalny.
 
-Przykład zwiększa oba wymiary z 100 % do 125 % w ciągu dwóch sekund. Użycie równych wartości poziomych i pionowych zachowuje proporcje kształtu; różne wartości rozciągną jedną z osi bardziej niż drugą.
+Przykład zwiększa oba wymiary z 100 % do 125 % w ciągu dwóch sekund. Użycie równych wartości poziomych i pionowych zachowuje proporcje kształtu; różne wartości rozciągną jedną oś bardziej niż drugą.
 
 ```php
 use aspose\slides\BehaviorFactory;
@@ -121,13 +121,15 @@ try {
 
 ### **Kolor**
 
-Użyj [createColorEffect](https://reference.aspose.com/slides/pl/php-java/aspose.slides/behaviorfactory/createcoloreffect/) aby zmienić wypełnienie z niebieskiego na pomarańczowy. [getFrom](https://reference.aspose.com/slides/pl/php-java/aspose.slides/coloreffect/getfrom/) i [getTo](https://reference.aspose.com/slides/pl/php-java/aspose.slides/coloreffect/getto/) są kolorami; [getBy](https://reference.aspose.com/slides/pl/php-java/aspose.slides/coloreffect/getby/) jest przesunięciem koloru. [BehaviorPropertyCollection] zachowania identyfikuje atrybut, który jest animowany.
+Wybierz sposób interpolacji wypełnienia pomiędzy kolorami [getFrom](https://reference.aspose.com/slides/php-java/aspose.slides/coloreffect/#getFrom) i [getTo](https://reference.aspose.com/slides/php-java/aspose.slides/coloreffect/#getTo) przy pomocy [ColorEffect::setColorSpace](https://reference.aspose.com/slides/php-java/aspose.slides/coloreffect/#setColorSpace). [ColorSpace::RGB](https://reference.aspose.com/slides/php-java/aspose.slides/colorspace/) interpoluje kanały czerwony, zielony i niebieski. HSL używa odcienia, nasycenia i jasności. Dla HSL, [ColorEffect::setDirection](https://reference.aspose.com/slides/php-java/aspose.slides/coloreffect/#setDirection) wybiera ścieżkę [zgodną z ruchem wskazówek zegara lub przeciwną](https://reference.aspose.com/slides/php-java/aspose.slides/colordirection/) wokół koła odcieni. Obie ścieżki odtwarzają od koloru początkowego do końcowego, przy czym kształt pozostaje w miejscu.
 
-Stałe wypełnienie kształtu jest zainicjowane jako niebieskie, pasujące do początkowego koloru animacji. Wybranie atrybutu fill-color informuje zachowanie, którą część kształtu zmienić; same końcowe kolory nie określają tego atrybutu. Zapisany efekt opisuje dwusekundową przejście do pomarańczowego.
+Przykład używa [createColorEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createColorEffect), aby animować wypełnienie trzech prostokątów od czerwonego do niebieskiego. Wszystkie trzy zaczynają jednocześnie i trwają sześć sekund.
 
 ```php
 use aspose\slides\BehaviorFactory;
 use aspose\slides\BehaviorProperty;
+use aspose\slides\ColorDirection;
+use aspose\slides\ColorSpace;
 use aspose\slides\EffectSubtype;
 use aspose\slides\EffectTriggerType;
 use aspose\slides\EffectType;
@@ -138,40 +140,56 @@ use aspose\slides\ShapeType;
 
 $baseDirectory = getcwd();
 
+$red = new Java("java.awt.Color", 255, 0, 0);
 $blue = new Java("java.awt.Color", 0, 0, 255);
 
 $presentation = new Presentation();
 try {
     $slide = $presentation->getSlides()->get_Item(0);
 
-    $shape = $slide->getShapes()->addAutoShape(ShapeType::Rectangle, 100, 100, 160, 80);
-    $shape->getFillFormat()->setFillType(FillType::Solid);
-    $shape->getFillFormat()->getSolidFillColor()->setColor($blue);
-
-    $effect = $slide->getTimeline()->getMainSequence()->addEffect($shape, EffectType::ChangeFillColor, EffectSubtype::None, EffectTriggerType::OnClick);
-    $effect->getBehaviors()->clear();
-
     $factory = new BehaviorFactory();
-    $color = $factory->createColorEffect();
-    $color->getProperties()->add(BehaviorProperty::getFillColor()->getValue());
-    $color->getFrom()->setColor($blue);
-    $orange = new Java("java.awt.Color", 255, 165, 0);
-    $color->getTo()->setColor($orange);
-    $color->getTiming()->setDuration(2);
 
-    $effect->getBehaviors()->add($color);
+    $labels = ["RGB", "HSL clockwise", "HSL counterclockwise"];
+    $spaces = [ColorSpace::RGB, ColorSpace::HSL, ColorSpace::HSL];
+    $directions = [ColorDirection::Clockwise, ColorDirection::Clockwise, ColorDirection::CounterClockwise];
 
-    $presentation->save($baseDirectory . DIRECTORY_SEPARATOR . "color.pptx", SaveFormat::Pptx);
+    $x = 30;
+    foreach ($labels as $i => $label) {
+        $shape = $slide->getShapes()->addAutoShape(ShapeType::Rectangle, $x, 190, 210, 120);
+        $shape->addTextFrame($label);
+        $shape->getFillFormat()->setFillType(FillType::Solid);
+        $shape->getFillFormat()->getSolidFillColor()->setColor($red);
+
+        $effect = $slide->getTimeline()->getMainSequence()->addEffect($shape, EffectType::ChangeFillColor, EffectSubtype::None, EffectTriggerType::WithPrevious);
+        $effect->getBehaviors()->clear();
+
+        $color = $factory->createColorEffect();
+        $color->getProperties()->add(BehaviorProperty::getFillColor()->getValue());
+        $color->getFrom()->setColor($red);
+        $color->getTo()->setColor($blue);
+        $color->setColorSpace($spaces[$i]);
+        $color->setDirection($directions[$i]);
+        $color->getTiming()->setDuration(6);
+        $effect->getBehaviors()->add($color);
+
+        $x += 225;
+    }
+
+    $presentation->save($baseDirectory . DIRECTORY_SEPARATOR . "color-spaces.pptx", SaveFormat::Pptx);
 } finally {
     $presentation->dispose();
 }
 ```
 
+Otwórz `color-spaces.pptx` w PowerPoint i naciśnij **F5**, aby rozpocząć pokaz slajdów. Obserwuj wypełnienia w połowie przejścia. Prostokąt RGB przechodzi przez ciemny fiolet, prostokąt HSL w kierunku zgodnym z ruchem wskazówek zegara przez zielony, a prostokąt HSL w kierunku przeciwnym – przez jasny magenta.
+
+![Trzy prostokąty zmieniające kolor z czerwonego na niebieski w PowerPoint, przechodząc odpowiednio przez ciemny fiolet, zielony i magentę.](color-spaces.gif)
+
 ### **Filtr**
 
-Użyj [createFilterEffect](https://reference.aspose.com/slides/pl/php-java/aspose.slides/behaviorfactory/createfiltereffect/) aby wybrać wycieranie. [getType](https://reference.aspose.com/slides/pl/php-java/aspose.slides/filtereffect/gettype/), [getSubtype](https://reference.aspose.com/slides/pl/php-java/aspose.slides/filtereffect/getsubtype/), i [getReveal](https://reference.aspose.com/slides/pl/php-java/aspose.slides/filtereffect/getreveal/) określają filtr, kierunek oraz czy odsłonić czy ukryć kształt.
+Użyj [createFilterEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createFilterEffect), aby wybrać przetarcie. [getType](https://reference.aspose.com/slides/php-java/aspose.slides/filtereffect/#getType), [getSubtype](https://reference.aspose.com/slides/php-java/aspose.slides/filtereffect/#getSubtype) i [getReveal](https://reference.aspose.com/slides/php-java/aspose.slides/filtereffect/#getReveal) określają filtr, kierunek oraz to, czy odsłonić, czy ukryć kształt.
 
-Ten przykład konfiguruje dwusekundowe wycieranie, które odsłania kształt przy użyciu podtypu w prawo. Ustawienia filtru należą do zachowania wewnątrz efektu, więc są konfigurowane po usunięciu pierwotnych operacji presetu.
+Ten przykład konfiguruje dwusekundowe przetarcie odsłaniające kształt przy użyciu podtypu w kierunku prawej. Ustawienia filtru należą do zachowania wewnątrz efektu, więc są konfigurowane po usunięciu oryginalnych operacji presetu.
 
 ```php
 use aspose\slides\BehaviorFactory;
@@ -213,9 +231,9 @@ try {
 
 ### **Właściwość**
 
-Użyj [createPropertyEffect](https://reference.aspose.com/slides/pl/php-java/aspose.slides/behaviorfactory/createpropertyeffect/) aby animować krycie. [getFrom](https://reference.aspose.com/slides/pl/php-java/aspose.slides/propertyeffect/getfrom/), [getTo](https://reference.aspose.com/slides/pl/php-java/aspose.slides/propertyeffect/getto/), i [getBy](https://reference.aspose.com/slides/pl/php-java/aspose.slides/propertyeffect/getby/) są ciągami znaków interpretowanymi przy użyciu [getValueType](https://reference.aspose.com/slides/pl/php-java/aspose.slides/propertyeffect/getvaluetype/) i [getCalcMode](https://reference.aspose.com/slides/pl/php-java/aspose.slides/propertyeffect/getcalcmode/). Wybierz końcowe wartości lub przesunięcie względne zamiast ustawiania wszystkich trzech jednocześnie.
+Użyj [createPropertyEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createPropertyEffect), aby animować krycie (opacity). [getFrom](https://reference.aspose.com/slides/php-java/aspose.slides/propertyeffect/#getFrom), [getTo](https://reference.aspose.com/slides/php-java/aspose.slides/propertyeffect/#getTo) i [getBy](https://reference.aspose.com/slides/php-java/aspose.slides/propertyeffect/#getBy) są ciągami znaków interpretowanymi przy użyciu [getValueType](https://reference.aspose.com/slides/php-java/aspose.slides/propertyeffect/#getValueType) i [getCalcMode](https://reference.aspose.com/slides/php-java/aspose.slides/propertyeffect/#getCalcMode). Wybierz punkty końcowe lub offset względny, zamiast ustawiać wszystkie trzy jednocześnie.
 
-W tym przykładzie wybranym atrybutem jest krycie, a numeryczne ciągi reprezentują zmianę z 25 % krycia do pełnego krycia. Liniowa interpolacja opisuje stopniową zmianę pomiędzy tymi wartościami. Przy dostosowywaniu tego przykładu do innego atrybutu, wybierz typ wartości i wartości końcowe odpowiednie dla tego atrybutu.
+W tym przykładzie wybraną atrybutem jest krycie, a ciągi liczbowe reprezentują zmianę z 25 % krycia do pełnego krycia. Interpolacja liniowa opisuje stopniową zmianę między tymi wartościami. Przy dostosowywaniu tego przykładu do innego atrybutu wybierz odpowiedni typ wartości oraz wartości końcowe adekwatne do tego atrybutu.
 
 ```php
 use aspose\slides\BehaviorFactory;
@@ -257,11 +275,11 @@ try {
 }
 ```
 
-### **Ustaw**
+### **Ustawienie**
 
-Użyj [createSetEffect](https://reference.aspose.com/slides/pl/php-java/aspose.slides/behaviorfactory/createseteffect/) aby przypisać widoczność przy użyciu [getTo](https://reference.aspose.com/slides/pl/php-java/aspose.slides/seteffect/getto/). Zachowanie typu set nie interpoluje pomiędzy punktami końcowymi.
+Użyj [createSetEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createSetEffect), aby przypisać widoczność przy pomocy [getTo](https://reference.aspose.com/slides/php-java/aspose.slides/seteffect/#getTo). Zachowanie typu set nie interpoluje pomiędzy punktami końcowymi.
 
-Przykład wybiera atrybut widoczności i przypisuje ciąg `visible` podczas wykonywania zachowania. Prostokąt jest już widoczny w tej minimalnej prezentacji, więc przypisanie może nie wywołać wyraźnej zmiany wizualnej samo w sobie. Taka operacja jest przydatna jako część większego efektu, który również kontroluje, kiedy kształt zostaje ukryty lub widoczny.
+Przykład wybiera atrybut widoczności i przypisuje ciąg `visible` w momencie uruchomienia zachowania. Prostokąt jest już widoczny w tej minimalnej prezentacji, więc przypisanie może nie wywołać oczywistej zmiany wizualnej samo w sobie. Takie działanie jest przydatne jako część większego efektu, który również kontroluje moment ukrycia lub pokazania kształtu.
 
 ```php
 use aspose\slides\BehaviorFactory;
@@ -299,9 +317,9 @@ try {
 
 ### **Polecenie**
 
-Użyj [createCommandEffect](https://reference.aspose.com/slides/pl/php-java/aspose.slides/behaviorfactory/createcommandeffect/) i skonfiguruj [getType](https://reference.aspose.com/slides/pl/php-java/aspose.slides/commandeffect/gettype/), [getCommandString](https://reference.aspose.com/slides/pl/php-java/aspose.slides/commandeffect/getcommandstring/), oraz [getShapeTarget](https://reference.aspose.com/slides/pl/php-java/aspose.slides/commandeffect/getshapetarget/). Umieść nagranie WAV o nazwie `sample.wav` w katalogu roboczym. Ten przykład osadza je przy pomocy [addAudioFrameEmbedded](https://reference.aspose.com/slides/pl/php-java/aspose.slides/shapecollection/addaudioframeembedded/) i dołącza polecenie odtworzenia do ramki audio.
+Użyj [createCommandEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createCommandEffect) i skonfiguruj [getType](https://reference.aspose.com/slides/php-java/aspose.slides/commandeffect/#getType), [getCommandString](https://reference.aspose.com/slides/php-java/aspose.slides/commandeffect/#getCommandString) oraz [getShapeTarget](https://reference.aspose.com/slides/php-java/aspose.slides/commandeffect/#getShapeTarget). Umieść nagranie WAV o nazwie `sample.wav` w katalogu roboczym. Ten przykład osadza je przy pomocy [addAudioFrameEmbedded](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addAudioFrameEmbedded) i dołącza polecenie odtwarzania do ramki audio.
 
-Rama audio jest zarówno celem efektu, jak i celem polecenia. Łączy to żądanie odtworzenia z osadzonym nagraniem; sam ciąg polecenia nie określa, który obiekt multimedialny ma być kontrolowany. Efekt jest skonfigurowany tak, by rozpocząć się po kliknięciu podczas pokazu slajdów.
+Rama audio jest zarówno celem efektu, jak i celem polecenia. Łączy to żądanie odtworzenia z osadzonym nagraniem; sam ciąg polecenia nie wskazuje, który obiekt multimedialny ma być kontrolowany. Efekt jest skonfigurowany, aby uruchomić się po kliknięciu podczas pokazu slajdów.
 
 ```php
 use aspose\slides\BehaviorFactory;
@@ -343,13 +361,13 @@ try {
 }
 ```
 
-Zapis zapisuje polecenie w pliku `command.pptx`; nie odtwarza nagrania. Odtwarzanie wymaga odtwarzacza pokazu slajdów, który obsługuje polecenie i jego docelowy media.
+Zapis zapisuje polecenie w `command.pptx`; nie odtwarza nagrania. Odtwarzanie wymaga odtwarzacza pokazu slajdów, który obsługuje polecenie i jego cel medialny.
 
 ## **Zarządzanie kolekcją zachowań**
 
-[BehaviorCollection](https://reference.aspose.com/slides/pl/php-java/aspose.slides/behaviorcollection/) obsługuje [add](https://reference.aspose.com/slides/pl/php-java/aspose.slides/behaviorcollection/add/), [insert](https://reference.aspose.com/slides/pl/php-java/aspose.slides/behaviorcollection/insert/), [remove](https://reference.aspose.com/slides/pl/php-java/aspose.slides/behaviorcollection/remove/), oraz [removeAt](https://reference.aspose.com/slides/pl/php-java/aspose.slides/behaviorcollection/removeat/). Ten przykład otwiera `rotation.pptx`, dodaje skalowanie, przenosi je przed obrót i usuwa obrót. Usunięcie i ponowne wstawienie tego samego obiektu zmienia jego zapisane położenie bez tworzenia kopii.
+[BehaviorCollection](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorcollection/) obsługuje [add](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorcollection/#add), [insert](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorcollection/#insert), [remove](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorcollection/#remove) i [removeAt](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorcollection/#removeAt). Ten przykład otwiera `rotation.pptx`, dodaje skalowanie, przenosi je przed obrót i usuwa obrót. Usunięcie i ponowne wstawienie tego samego obiektu zmienia jego pozycję w kolekcji bez tworzenia kopii.
 
-Ciąg edycji zmienia kolekcję z rotation–scale na scale–rotation, a następnie na sam scale. Indeksy odnoszą się do bieżącej kolekcji, więc usunięcie używa nowego indeksu obrotu po przestawieniu. Ostateczna enumeracja potwierdza, które zachowanie zostanie zapisane.
+Sekwencja edycji zmienia kolekcję z rotacja–skalowanie na skalowanie–rotacja, a następnie tylko skalowanie. Indeksy odnoszą się do bieżącej kolekcji, więc usunięcie korzysta z nowego indeksu rotacji po reorderze. Końcowe wyliczenie potwierdza, które zachowanie zostanie zapisane.
 
 ```php
 use aspose\slides\BehaviorFactory;
@@ -388,17 +406,17 @@ try {
 }
 ```
 
-Wynik to `ScaleEffect`: pozostaje tylko skalowanie. Kolejność w kolekcji nie planuje zachowań jedno po drugim. Czyść kolekcję tylko wtedy, gdy zastępujesz wszystkie jej operacje.
+Wynikowy efekt to `ScaleEffect`: pozostaje tylko skalowanie. Sam porządek kolekcji nie planuje zachowań jedno po drugim. Czyść kolekcję tylko wtedy, gdy zamierzasz zastąpić wszystkie jej operacje.
 
-## **Konfiguracja czasu zachowania**
+## **Konfigurowanie synchronizacji zachowań**
 
-Zachowanie ma własny [Timing](https://reference.aspose.com/slides/pl/php-java/aspose.slides/timing/), niezależny od czasu zwracanego przez [Effect::getTiming](https://reference.aspose.com/slides/pl/php-java/aspose.slides/effect/gettiming/). Czas efektu planuje otaczający efekt; czas zachowania opisuje operację wewnątrz niego.
+Zachowanie posiada własny [Timing](https://reference.aspose.com/slides/php-java/aspose.slides/timing/), niezależny od synchronizacji zwracanej przez [Effect::getTiming](https://reference.aspose.com/slides/php-java/aspose.slides/effect/#getTiming). Synchronizacja efektu planuje otaczający efekt; synchronizacja zachowania opisuje operację wewnątrz niego.
 
 ### **Ustawienie czasu trwania, opóźnienia, powtórzeń i przyspieszenia**
 
-Otwórz `rotation.pptx` i ustaw czas trwania ([getDuration](https://reference.aspose.com/slides/pl/php-java/aspose.slides/timing/getduration/)) oraz opóźnienie wyzwalacza ([getTriggerDelayTime](https://reference.aspose.com/slides/pl/php-java/aspose.slides/timing/gettriggerdelaytime/)) w sekundach, a następnie skonfiguruj liczbę powtórzeń przy pomocy [setRepeatCount](https://reference.aspose.com/slides/pl/php-java/aspose.slides/timing/setrepeatcount/). [getAccelerate](https://reference.aspose.com/slides/pl/php-java/aspose.slides/timing/getaccelerate/) i [getDecelerate](https://reference.aspose.com/slides/pl/php-java/aspose.slides/timing/getdecelerate/) są ułamkami czasu trwania; ich suma nie powinna przekraczać 1.
+Otwórz `rotation.pptx` i ustaw czas trwania ([getDuration](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getDuration)) oraz opóźnienie wyzwalacza ([getTriggerDelayTime](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getTriggerDelayTime)) w sekundach, a następnie skonfiguruj liczbę powtórzeń przy pomocy [setRepeatCount](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#setRepeatCount). [getAccelerate](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getAccelerate) i [getDecelerate](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getDecelerate) są ułamkami czasu trwania; ich sumę utrzymuj nieprzekraczającą 1.
 
-Plik wejściowy to ten utworzony w przykładzie obrotu, w którym pierwsze zachowanie jest znanym obrotem. Ten przykład zmienia tylko czas tego zachowania; jego kąt 90 stopni pozostaje niezmieniony. Rozdzielenie kąta i czasu ułatwia dostosowanie tempa bez przebudowywania animacji.
+Plik wejściowy to ten utworzony w przykładzie obrotu, gdzie pierwsze zachowanie jest znane jako obrót. Ten przykład zmienia tylko synchronizację tego zachowania; jego kąt 90 stopni pozostaje niezmieniony. Oddzielenie kąta od synchronizacji ułatwia dostosowanie tempa bez przebudowy animacji.
 
 ```php
 use aspose\slides\Presentation;
@@ -423,31 +441,33 @@ try {
 }
 ```
 
-Zachowanie używa dwusekundowego czasu trwania, półsekundowego opóźnienia i liczby powtórzeń 3. Pierwsze i ostatnie 20 % jego czasu trwania służą do przyspieszenia i zwolnienia.
+Zachowanie używa dwusekundowego czasu trwania, półsekundowego opóźnienia i trzykrotnego powtórzenia. Pierwsze i ostatnie 20 % czasu trwania przeznaczone jest na przyspieszenie i zwolnienie.
 
-Inne polityki powtarzania obejmują [getRepeatDuration](https://reference.aspose.com/slides/pl/php-java/aspose.slides/timing/getrepeatduration/), [getRepeatUntilEndSlide](https://reference.aspose.com/slides/pl/php-java/aspose.slides/timing/getrepeatuntilendslide/), i [getRepeatUntilNextClick](https://reference.aspose.com/slides/pl/php-java/aspose.slides/timing/getrepeatuntilnextclick/); wybierz jedną politykę zamiast włączania ich wszystkich jednocześnie. [getAutoReverse](https://reference.aspose.com/slides/pl/php-java/aspose.slides/timing/getautoreverse/) odtwarza animację wstecz po przejściu w przód. Przyspieszenie i zwolnienie mają zastosowanie do ciągłych zmian, a nie do dyskretnych przypisań lub poleceń.
+Inne polityki powtórzeń obejmują [getRepeatDuration](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getRepeatDuration), [getRepeatUntilEndSlide](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getRepeatUntilEndSlide) i [getRepeatUntilNextClick](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getRepeatUntilNextClick); wybierz jedną politykę zamiast włączania ich wszystkich jednocześnie. [getAutoReverse](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getAutoReverse) odtwarza animację wstecz po przejściu w przód. Przyspieszenie i zwolnienie mają zastosowanie do ciągłych zmian, nie do dyskretnych przypisań ani poleceń.
 
-## **Budowanie ścieżki ruchu**
+## **Zbuduj ścieżkę ruchu**
 
-Użyj [createMotionEffect](https://reference.aspose.com/slides/pl/php-java/aspose.slides/behaviorfactory/createmotioneffect/) aby utworzyć ruch. Jego [getFrom](https://reference.aspose.com/slides/pl/php-java/aspose.slides/motioneffect/getfrom/), [getTo](https://reference.aspose.com/slides/pl/php-java/aspose.slides/motioneffect/getto/), i [getBy](https://reference.aspose.com/slides/pl/php-java/aspose.slides/motioneffect/getby/) opisują współrzędne lub przesunięcia wyrażone w procentach. Aby uzyskać edytowalną trasę, utwórz [MotionPath](https://reference.aspose.com/slides/pl/php-java/aspose.slides/motionpath/) i przypisz ją przy pomocy [MotionEffect::setPath](https://reference.aspose.com/slides/pl/php-java/aspose.slides/motioneffect/setpath/). [MotionPath] przechowuje polecenia ścieżki.
+Użyj [createMotionEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createMotionEffect), aby utworzyć ruch. Jego [getFrom](https://reference.aspose.com/slides/php-java/aspose.slides/motioneffect/#getFrom), [getTo](https://reference.aspose.com/slides/php-java/aspose.slides/motioneffect/#getTo) i [getBy](https://reference.aspose.com/slides/php-java/aspose.slides/motioneffect/#getBy) opisują współrzędne lub offsety wyrażone w procentach. Dla edytowalnej trasy utwórz [MotionPath](https://reference.aspose.com/slides/php-java/aspose.slides/motionpath/) i przypisz ją przy pomocy [MotionEffect::setPath](https://reference.aspose.com/slides/php-java/aspose.slides/motioneffect/#setPath). [MotionPath](https://reference.aspose.com/slides/php-java/aspose.slides/motionpath/) przechowuje komendy ścieżki.
 
-| Polecenie | Punkty | Znaczenie |
+[MotionCommandPathType](https://reference.aspose.com/slides/php-java/aspose.slides/motioncommandpathtype/) wybiera operację:
+
+| Command | Points | Meaning |
 | --- | --- | --- |
-| MoveTo | One | Ustaw początkową pozycję. |
-| LineTo | One | Przemieść się wzdłuż prostej do jej punktu końcowego. |
-| CurveTo | Three | Podążaj za krzywą sześcienną określoną przez dwa punkty kontrolne i punkt końcowy. |
+| MoveTo | One | Ustaw pozycję początkową. |
+| LineTo | One | Przemieść się wzdłuż odcinka prostego do jego punktu końcowego. |
+| CurveTo | Three | Podążaj po krzywej sześciennej zdefiniowanej dwoma punktami kontrolnymi i punktem końcowym. |
 | CloseLoop | None | Powróć do pozycji początkowej. |
 | End | None | Zakończ ścieżkę. |
 
-[MotionPathPointsType](https://reference.aspose.com/slides/pl/php-java/aspose.slides/motionpathpointstype/) opisuje charakterystyki edycji punktów, takie jak punkt narożny lub wygładzony. Nie zastępuje to typu polecenia. Użyj typu punktu krzywej w przykładzie krzywej poniżej oraz typu punktu narożnego dla segmentów prostych.
+[MotionPathPointsType](https://reference.aspose.com/slides/php-java/aspose.slides/motionpathpointstype/) opisuje charakterystykę edycji punktów, np. wierzchołki narożne lub wygładzone. Nie zastępuje on typu komendy. Użyj typu punktu krzywej dla przykładu krzywej poniżej oraz typu punktu narożnego dla odcinków prostych.
 
-Współrzędne ścieżki są normalizowane do wymiarów slajdu: przemieszczenie X o 0,25 oznacza jedną czwartą szerokości slajdu, a nie 0,25 punktu. Dodatni Y biegnie w dół. Polecenia bezwzględne określają pozycje w układzie współrzędnych ścieżki; polecenia względne określają przesunięcia od bieżącej pozycji. To jest oddzielne od [getOrigin](https://reference.aspose.com/slides/pl/php-java/aspose.slides/motioneffect/getorigin/), które wybiera ramkę odniesienia ścieżki, oraz [getPathEditMode](https://reference.aspose.com/slides/pl/php-java/aspose.slides/motioneffect/getpatheditmode/), które steruje, jak ścieżka porusza się, gdy kształt jest przesuwany.
+Współrzędne ścieżki są znormalizowane do wymiarów slajdu: przesunięcie X o 0,25 oznacza jedną czwartą szerokości slajdu, a nie 0,25 punktu. Dodatni Y rośnie w dół. Komendy absolutne określają pozycje w układzie współrzędnych ścieżki; komendy względne określają offsety od bieżącej pozycji. To jest oddzielne od [getOrigin](https://reference.aspose.com/slides/php-java/aspose.slides/motioneffect/#getOrigin), który wybiera ramę odniesienia ścieżki, oraz [getPathEditMode](https://reference.aspose.com/slides/php-java/aspose.slides/motioneffect/#getPathEditMode), który steruje ruchem ścieżki przy przemieszczaniu kształtu.
 
-### **Utworzenie prostej ścieżki**
+### **Utworzenie ścieżki prostej**
 
-Utwórz zachowanie ruchu z punktem początkowym, jednym prostym segmentem i poleceniem końcowym. [MotionPath::add](https://reference.aspose.com/slides/pl/php-java/aspose.slides/motionpath/add/) przyjmuje typ polecenia, jego punkty, typ punktu oraz flagę współrzędnych względnych.
+Utwórz zachowanie ruchu z punktem początkowym, jednym odcinkiem prostym i komendą końcową. [MotionPath::add](https://reference.aspose.com/slides/php-java/aspose.slides/motionpath/#add) przyjmuje typ komendy, jej punkty, typ punktu oraz flagę współrzędnych względnych.
 
-Polecenie początkowe ustawia (0, 0), a linia kończy się w (0,25, 0), co daje trasie poziome przemieszczenie o jedną czwartą szerokości slajdu. Polecenie końcowe nie ma punktów współrzędnych. Po przypisaniu ścieżki, dodanie zachowania ruchu do efektu łączy tę trasę z prostokątem.
+Komenda początkowa ustala (0, 0), a linia kończy się w (0,25, 0), dając trasę o poziomym przesunięciu jednej czwartej szerokości slajdu. Komenda końcowa nie ma punktów współrzędnych. Po przypisaniu ścieżki dodanie zachowania ruchu do efektu łączy tę trasę z prostokątem.
 
 ```php
 use aspose\slides\BehaviorFactory;
@@ -495,13 +515,13 @@ try {
 }
 ```
 
-`motion.pptx` zawiera jedno zachowanie ruchu z trzema poleceniami ścieżki. Następujące przykłady edycji pliku używają tej znanej struktury.
+`motion.pptx` zawiera jedno zachowanie ruchu z trzema komendami ścieżki. Poniższe przykłady edycji pliku wykorzystują tę znaną strukturę.
 
-### **Porównanie współrzędnych bezwzględnych i względnych**
+### **Porównanie współrzędnych absolutnych i względnych**
 
-Te dwa obiekty ścieżki opisują tę samą trasę. Polecenie bezwzględne kończy się w (0,3, 0,1); polecenie względne dodaje (0,1, 0,1) do bieżącej pozycji, czyli (0,2, 0).
+Te dwa obiekty ścieżki opisują tę samą trasę. Komenda absolutna kończy się w (0,3, 0,1); komenda względna dodaje (0,1, 0,1) do bieżącej pozycji (0,2, 0).
 
-Obie ścieżki zaczynają się w tej samej pozycji. Dla linii względnej, dodaj jej przesunięcia X i Y do bieżącej pozycji, aby uzyskać punkt końcowy; dla linii bezwzględnej, odczytaj punkt końcowy bezpośrednio. Zmiana flagi bez przeliczania współrzędnych opisałaby inną trasę.
+Obie ścieżki zaczynają się w tym samym miejscu. Dla linii względnej dodaj jej offsety X i Y do bieżącej pozycji, aby uzyskać punkt końcowy; dla linii absolutnej odczytaj punkt końcowy bezpośrednio. Przełączenie flagi bez przeliczenia współrzędnych opisałoby inną trasę.
 
 ```php
 use aspose\slides\MotionCommandPathType;
@@ -522,13 +542,20 @@ $relativeOffset = [new Point2DFloat(0.1, 0.1)];
 $relativePath->add(MotionCommandPathType::LineTo, $relativeOffset, MotionPathPointsType::Corner, true);
 ```
 
-Przypisz dowolną ścieżkę do zachowania ruchu, aby użyć jej w prezentacji. Ostatni argument typu Boolean wybiera współrzędne względne dla tego polecenia.
+Przypisz dowolną z tych ścieżek do zachowania ruchu, aby użyć jej w prezentacji. Ostatni argument logiczny wybiera współrzędne względne dla tej komendy.
 
-### **Zamiana linii na krzywą**
 
-Otwórz `motion.pptx` i zamień jego polecenie linii na krzywą sześcienną. Najpierw podaj dwa punkty kontrolne, a następnie punkt końcowy.
+<!-- visual-explanation:custom-animation:start -->
+[![Ścieżki równoważne zaczynają się w .2,0 i kończą w .3,.1, używając albo punktu końcowego absolutnego, albo offsetu względnego .1,.1.](visual-custom-animation-2b5c03cbaedf.svg)](visual-custom-animation-2b5c03cbaedf.svg)
 
-Pozycja początkowa jest dostarczona przez poprzednie polecenie. Pierwsze dwa punkty kształtują krzywą, a trzeci jest jej docelowym punktem; nie są to trzy kolejne cele. Aktualizacja typu polecenia, typu edycji punktów i tablicy punktów razem utrzymuje segment spójny z nową geometrią.
+*Obie komendy ścieżki kończą się w (0,3, 0,1). Komenda absolutna podaje ten punkt końcowy; komenda względna dodaje (0,1, 0,1) do bieżącej pozycji (0,2, 0). Diagramy pokazują arytmetykę współrzędnych ścieżki, a nie mierzone piksele slajdu.*
+<!-- visual-explanation:custom-animation:end -->
+
+### **Zastąpienie linii krzywą**
+
+Otwórz `motion.pptx` i zamień jej komendę linii na krzywą sześcienną. Najpierw podaj dwa punkty kontrolne, a na końcu punkt docelowy.
+
+Pozycja początkowa jest podana przez poprzednią komendę. Pierwsze dwa punkty kształtują krzywą, trzeci jest jej docelowym punktem; nie są to trzy kolejne cele. Aktualizacja typu komendy, typu edycji punktów i tablicy punktów jednocześnie utrzymuje segment spójny z nową geometrią.
 
 ```php
 use aspose\slides\MotionCommandPathType;
@@ -556,17 +583,17 @@ try {
 }
 ```
 
-Ścieżka w `curve.pptx` nadal ma trzy polecenia, a środkowe polecenie teraz definiuje krzywą.
+Ścieżka w `curve.pptx` nadal ma trzy komendy; jej środkowa komenda teraz definiuje krzywą.
 
-## **Inspekcja i edycja zapisanej ścieżki**
+## **Przegląd i edycja zapisanej ścieżki**
 
-Każdy [MotionCmdPath](https://reference.aspose.com/slides/pl/php-java/aspose.slides/motioncmdpath/) udostępnia [getPoints](https://reference.aspose.com/slides/pl/php-java/aspose.slides/motioncmdpath/getpoints/), [getCommandType](https://reference.aspose.com/slides/pl/php-java/aspose.slides/motioncmdpath/getcommandtype/), [getPointsType](https://reference.aspose.com/slides/pl/php-java/aspose.slides/motioncmdpath/getpointstype/), oraz [isRelative](https://reference.aspose.com/slides/pl/php-java/aspose.slides/motioncmdpath/isrelative/). Poniższe przykłady używają znanej trójpoleceniowej ścieżki w `motion.pptx`. Dla dowolnego wejścia, znajdź zamierzony efekt i sprawdź typy poleceń oraz liczbę punktów przed edycją według indeksu.
+Każdy [MotionCmdPath](https://reference.aspose.com/slides/php-java/aspose.slides/motioncmdpath/) udostępnia [getPoints](https://reference.aspose.com/slides/php-java/aspose.slides/motioncmdpath/#getPoints), [getCommandType](https://reference.aspose.com/slides/php-java/aspose.slides/motioncmdpath/#getCommandType), [getPointsType](https://reference.aspose.com/slides/php-java/aspose.slides/motioncmdpath/#getPointsType) i [isRelative](https://reference.aspose.com/slides/php-java/aspose.slides/motioncmdpath/#isRelative). Poniższe przykłady używają znanej trzykomendowej ścieżki w `motion.pptx`. Dla dowolnego wejścia najpierw znajdź docelowy efekt i sprawdź typy komend oraz liczbę punktów przed edycją według indeksu.
 
-### **Odczyt poleceń i współrzędnych**
+### **Odczyt komend i współrzędnych**
 
-Odczytaj ścieżkę bez jej modyfikacji. Polecenia End i CloseLoop nie wymagają punktów, więc uwzględnij możliwość pustej tablicy punktów.
+Odczytaj ścieżkę bez jej modyfikacji. Komendy końcowe i zamknięcia pętli nie potrzebują punktów, więc przewiduj możliwość tablicy punktów równej null.
 
-Wynik paruje każdy numeryczny typ polecenia z flagą współrzędnych względnych przed wypisaniem jego punktów. Pozwala to odróżnić punkt końcowy od przesunięcia przed modyfikacją ścieżki. Krzywa wypisałaby trzy punkty, natomiast prosta linia w tym pliku wypisuje tylko jeden.
+Wynik paruje każdy numeryczny typ komendy z flagą współrzędnych względnych, a następnie wypisuje jej punkty. Dzięki temu można odróżnić punkt końcowy od offsetu przed modyfikacją ścieżki. Krzywa wypisze trzy punkty, natomiast prosta linia w tym pliku wypisuje tylko jeden.
 
 ```php
 use aspose\slides\Presentation;
@@ -597,13 +624,13 @@ try {
 }
 ```
 
-Lista zawiera punkt początkowy, bezwzględną linię kończącą się w (0,25, 0) oraz polecenie end.
+Wymiennik zawiera punkt początkowy, absolutną linię kończącą się w (0,25, 0) i komendę końcową.
 
-### **Zmiana punktu końcowego**
+### **Zmienianie punktu końcowego**
 
 Otwórz `motion.pptx` i zamień tablicę punktów linii, aby przenieść jej punkt końcowy.
 
-W pliku wejściowym indeks 0 to polecenie początkowe, a indeks 1 to linia. Zamiana jednego punktu linii zmienia jej docelową pozycję bez zmiany typu polecenia, czasu ani pozycji w kolekcji. Ponieważ polecenie używa współrzędnych bezwzględnych, nowa para określa pozycję, a nie dodatkowe przesunięcie.
+W pliku wejściowym indeks 0 to komenda początkowa, a indeks 1 to linia. Zastąpienie jedynego punktu linii zmienia jej cel bez zmiany typu komendy, synchronizacji ani pozycji w kolekcji. Ponieważ komenda używa współrzędnych absolutnych, nowa para określa pozycję, a nie dodatkowy offset.
 
 ```php
 use aspose\slides\Point2DFloat;
@@ -628,11 +655,11 @@ try {
 
 Linia w `motion-endpoint.pptx` kończy się w (0,4, 0,1); oryginalny plik pozostaje niezmieniony.
 
-### **Zamiana segmentu**
+### **Zastąpienie segmentu**
 
-Użyj [insert](https://reference.aspose.com/slides/pl/php-java/aspose.slides/motionpath/insert/) i [removeAt](https://reference.aspose.com/slides/pl/php-java/aspose.slides/motionpath/removeat/) aby zamienić linię w `motion.pptx`. Wstawienie przesuwa starą linię do indeksu 2.
+Użyj [insert](https://reference.aspose.com/slides/php-java/aspose.slides/motionpath/#insert) i [removeAt](https://reference.aspose.com/slides/php-java/aspose.slides/motionpath/#removeAt), aby zastąpić linię w `motion.pptx`. Wstawienie przesuwa starą linię do indeksu 2.
 
-To pokazuje zamianę obiektu polecenia zamiast edytowania jego istniejących współrzędnych. Po wstawieniu kolekcja tymczasowo zawiera polecenie początkowe, nową linię, starą linię i polecenie end. Usunięcie indeksu 2 usuwa starą linię i pozostawia nową trasę.
+To pokazuje zamianę obiektu komendy zamiast edycji istniejących współrzędnych. Po wstawieniu kolekcja tymczasowo zawiera komendę początkową, nową linię, starą linię i komendę końcową. Usunięcie indeksu 2 eliminuje starą linię i pozostawia nową trasę.
 
 ```php
 use aspose\slides\MotionCommandPathType;
@@ -659,13 +686,13 @@ try {
 }
 ```
 
-Zapisana ścieżka nadal ma trzy polecenia, przy czym nowa linia kończy się w (0,2, 0,1) a polecenie end jest ostatnie.
+Zapisana ścieżka nadal ma trzy komendy, przy czym nowa linia kończy się w (0,2, 0,1), a komenda końcowa pozostaje ostatnia.
 
 ## **Modyfikacja i weryfikacja istniejącego zachowania**
 
-Gdy indeks zachowania jest nieznany, wybierz je według typu. Ten przykład otwiera `rotation.pptx`, znajduje jego [RotationEffect](https://reference.aspose.com/slides/pl/php-java/aspose.slides/rotationeffect/), zmienia kąt i sprawdza zapisaną wartość po ponownym otwarciu.
+Gdy indeks zachowania jest nieznany, wybierz je według typu. Ten przykład otwiera `rotation.pptx`, znajduje jego [RotationEffect](https://reference.aspose.com/slides/php-java/aspose.slides/rotationeffect/), zmienia kąt i sprawdza zapisaną wartość po ponownym otwarciu.
 
-Sprawdzenie typu pozwala pętli pominąć zachowania, które nie są obrotami. Drugi odczyt wczytuje zapisany plik do osobnego obiektu prezentacji, więc porównanie sprawdza trwałe dane, a nie wartość wciąż trzymaną w pamięci. Ten przykład nadal zakłada, że znany efekt jest pierwszy w głównej sekwencji; wybieranie zachowania według typu nie znajduje właściwego efektu w dowolnej prezentacji.
+Sprawdzenie typu pozwala pętli pomijać zachowania, które nie są obrotami. Drugi odczyt wczytuje zapisany plik do osobnego obiektu prezentacji, więc porównanie sprawdza utrwalone dane, a nie wartość wciąż trzymaną w pamięci. Przykład nadal zakłada, że znany efekt jest pierwszy w głównej sekwencji; wybieranie zachowania według typu nie znajduje właściwego efektu w dowolnej prezentacji.
 
 ```php
 use aspose\slides\Presentation;
@@ -713,37 +740,41 @@ try {
 }
 ```
 
-Wynik to `Rotation preserved: true`. Zastosuj ten sam wzorzec sprawdzania typu do innych zachowań. Dla pełnej weryfikacji zachowania porównaj docelowy kształt, efekt, typy i kolejność zachowań, czas oraz polecenia ścieżki. Użyj tolerancji numerycznej dla wartości zmiennoprzecinkowych. Dla prezentacji o nieznanym układzie animacji, zobacz [Read Shape Animations](/slides/pl/php-java/shape-animation/#read-shape-animations) w celu przeglądu głównych i interaktywnych sekwencji.
+Wynik to `Rotation preserved: true`. Zastosuj ten sam wzorzec sprawdzania typu do innych zachowań. Dla pełnej weryfikacji zachowań porównaj docelowy kształt, efekt, typy i kolejność zachowań, synchronizację oraz komendy ścieżki. Użyj tolerancji numerycznej dla wartości zmiennoprzecinkowych. Dla prezentacji o nieznanej strukturze animacji zobacz [Read Shape Animations](/slides/pl/php-java/shape-animation/#read-shape-animations) w celu przejścia po głównych i interaktywnych sekwencjach.
 
 ## **Kolejność zachowań, presety i odtwarzanie**
 
-Kolejność w [BehaviorCollection](https://reference.aspose.com/slides/pl/php-java/aspose.slides/behaviorcollection/) jest zapisaną kolejnością operacji efektu. Nie jest to playlista, w której każde zachowanie automatycznie czeka na poprzednie. Synchronizacja i otaczający efekt określają harmonogram. Zachowania mogą się nakładać, a operacje na tej samej właściwości mogą oddziaływać poprzez ustawienia [additive](https://reference.aspose.com/slides/pl/php-java/aspose.slides/behavioradditivetype/) i [accumulation](https://reference.aspose.com/slides/pl/php-java/aspose.slides/behavioraccumulatetype/). Nie używaj samego przestawiania kolekcji, aby zaplanować „przesuń, a potem obróć”; użyj wyraźnej synchronizacji lub osobnych efektów, jak opisano w [Shape Animation](/slides/pl/php-java/shape-animation/).
+Kolejność w [BehaviorCollection](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorcollection/) to zapisany porządek operacji efektu. Nie jest to lista odtwarzania, w której każde zachowanie automatycznie czeka na poprzednie. Synchronizacja oraz otaczający efekt decydują o planowaniu. Zachowania mogą się nakładać, a operacje na tej samej właściwości mogą oddziaływać poprzez ustawienia [additive](https://reference.aspose.com/slides/php-java/aspose.slides/behavioradditivetype/) i [accumulation](https://reference.aspose.com/slides/php-java/aspose.slides/behavioraccumulatetype/). Nie używaj samego przestawiania kolekcji, aby zaplanować „przesuń, a potem obróć”; użyj wyraźnej synchronizacji lub oddzielnych efektów, jak opisano w [Animacja kształtów](/slides/pl/php-java/shape-animation/).
 
-[getType](https://reference.aspose.com/slides/pl/php-java/aspose.slides/effect/gettype/) i [getSubtype](https://reference.aspose.com/slides/pl/php-java/aspose.slides/effect/getsubtype/) efektu opisują jego preset. Nie stanowią one pełnego opisu edytowanego drzewa zachowań. Wybierz preset i podtyp przed dostosowaniem zachowań: zmiana presetu może przebudować kolekcję i usunąć Twoje niestandardowe operacje. Na przykład, zmiana spersonalizowanego efektu Spin na Fade może zamienić jego zachowanie obrotu na zachowania set i filter. Ponownie sprawdź kolekcję po zmianie presetu lub podtypu. Czyszczenie zachowań presetu może również usunąć operacje widoczności lub inicjalizacji, których preset wymaga. Przykłady celowo używają widocznych kształtów i zastępują zachowania; nie rekonstruują one implementacji każdego presetu.
+[Effect::getType](https://reference.aspose.com/slides/php-java/aspose.slides/effect/#getType) i [Effect::getSubtype](https://reference.aspose.com/slides/php-java/aspose.slides/effect/#getSubtype) opisują preset efektu. Nie są one pełnym opisem edytowanego drzewa zachowań. Wybierz preset i podtyp przed dostosowywaniem zachowań: zmiana presetu może odbudować kolekcję i usunąć twoje niestandardowe operacje. Na przykład zmiana spersonalizowanego efektu Spin na Fade może zastąpić zachowanie obrotu zachowaniami set i filter. Po zmianie presetu lub podtypu ponownie przejrzyj kolekcję. Czyszczenie zachowań presetu może także usunąć operacje widoczności lub inicjalizacji, które preset wymaga. Przykłady celowo używają widocznych kształtów i zastępują zachowania; nie odtwarzają pełnej implementacji każdego presetu.
 
 ## **Kompatybilność formatów**
 
-Zachowane drzewo zachowań nie gwarantuje identycznego odtwarzania we wszystkich przeglądarkach czy narzędziach eksportu. Sprawdź oddzielnie zapisane dane i wygenerowany wynik.
+Zachowane drzewo zachowań nie gwarantuje identycznego odtwarzania w każdym odtwarzaczu lub rendererze eksportu. Sprawdzaj osobno zapisane dane i wygenerowany wynik.
 
-| Format lub wyjście | Co zweryfikować |
+| Format lub wyjście | Co weryfikować |
 | --- | --- |
-| PPTX | Używaj jako głównego formatu w tych przykładach. Otwórz ponownie, aby zweryfikować edytowalne drzewo zachowań, a następnie sprawdź odtwarzanie w docelowej wersji PowerPointa. |
-| PPT | Starsza reprezentacja binarna może różnić się od PPTX. Przetestuj osobny cykl zapisu‑i‑ponownego otwarcia oraz odtwarzanie; nie zakładaj wsparcia dla każdej niestandardowej kombinacji na podstawie udanego wyniku PPTX. |
-| PDF, PNG, JPEG i inne statyczne obrazy slajdów | Zawierają statyczną reprezentację slajdu, nie odtwarzalną oś czasu zachowań ani gwarantowaną finalną klatkę animacji. |
-| [HTML5](/slides/pl/php-java/export-to-html5/) | Może odtwarzać obsługiwane animacje, gdy animacja kształtów jest włączona w opcjach eksportu. Przetestuj niestandardowe kombinacje w przeglądarce. |
-| [Animated GIF](/slides/pl/php-java/convert-powerpoint-to-animated-gif/) | Zawiera renderowane klatki, nie edytowalne zachowania ani interakcję wyzwalaną kliknięciem. Sprawdź rzeczywisty rendowany ruch. |
-| [Video](/slides/pl/php-java/convert-powerpoint-to-video/) | Renderuje klatki animacji i koduje je jako wideo. Obsługa jest ograniczona do [obsługiwanych animacji i efektów](/slides/pl/php-java/convert-powerpoint-to-video/#supported-animations-and-effects) renderera; polecenia i zdarzenia interaktywne nie stają się edytowalną osią czasu. |
+| PPTX | Używaj jako głównego formatu w tych przykładach. Otwórz ponownie, aby zweryfikować edytowalne drzewo zachowań, a następnie sprawdź odtwarzanie w docelowej wersji PowerPoint. |
+| PPT | Starsza reprezentacja binarna może różnić się od PPTX. Przetestuj oddzielny cykl zapis‑odtwórz i odtwarzanie; nie wnioskować o wsparciu wszystkich niestandardowych kombinacji na podstawie udanej wyjściowej PPTX. |
+| PDF, PNG, JPEG i inne statyczne obrazy slajdów | Zawierają statyczną reprezentację slajdu, nie odtwarzalną oś czasu zachowań ani gwarantowaną ostatnią klatkę animacji. |
+| [HTML5](/slides/pl/php-java/export-to-html5/) | Może odtwarzać obsługiwane animacje, gdy w opcjach eksportu włączono animację kształtów. Testuj niestandardowe kombinacje w przeglądarce. |
+| [Animated GIF](/slides/pl/php-java/convert-powerpoint-to-animated-gif/) | Zapisuje wyrenderowane klatki, nie edytowalne zachowania ani interakcje wyzwalane kliknięciem. Sprawdź rzeczywisty wyrenderowany ruch. |
+| [Video](/slides/pl/php-java/convert-powerpoint-to-video/) | Renderuje klatki animacji i koduje je jako wideo. Wsparcie jest ograniczone do [obsługiwanych animacji i efektów](/slides/pl/php-java/convert-powerpoint-to-video/#supported-animations-and-effects); polecenia i zdarzenia interaktywne nie stają się edytowalną osią czasu. |
 
 ## **FAQ**
 
-**Dlaczego mój efekt zawiera zachowania zanim coś dodałem?**  
-Tworzenie predefiniowanego efektu może generować jego podstawowe operacje. Przejrzyj je przed podjęciem decyzji, czy rozszerzyć preset, czy zastąpić jego zachowania.
+**Dlaczego mój efekt zawiera zachowania przed ich dodaniem?**
 
-**Czy przeniesienie zachowania na początek sprawia, że odtwarzane jest najpierw?**  
-Niekoniecznie. Kolejność w kolekcji nie zastępuje synchronizacji. Sprawdź opóźnienia, czasy trwania oraz interakcje między operacjami na tej samej właściwości.
+Utworzenie wstępnie zdefiniowanego efektu może utworzyć jego podstawowe operacje. Przejrzyj je przed podjęciem decyzji o rozszerzeniu presetu lub zastąpieniu jego zachowań.
 
-**Dlaczego polecenie end nie ma punktów?**  
-Zaznacza koniec ścieżki i nie wymaga współrzędnych. Sprawdź, czy tablica punktów nie jest pusta przy inspekcji ścieżki odczytanej z pliku.
+**Czy przeniesienie zachowania na początek sprawi, że odtworzy się jako pierwsze?**
 
-**Czy udana pełna pętla wystarczy, aby potwierdzić odtwarzanie?**  
-Nie. Ponowne otwarcie potwierdza zachowanie sprawdzonych właściwości. Przetestuj odtwarzacz pokazu slajdów lub eksport animacji osobno, aby zweryfikować jego zachowanie wizualne.
+Niekoniecznie. Kolejność w kolekcji nie zastępuje synchronizacji. Sprawdź opóźnienia, czasy trwania oraz interakcje pomiędzy operacjami na tej samej właściwości.
+
+**Dlaczego komenda końcowa nie ma punktów?**
+
+Oznacza koniec ścieżki i nie wymaga współrzędnych. Przy przeglądzie ścieżki odczytanej z pliku sprawdzaj, czy tablica punktów jest null.
+
+**Czy udany cykl zapisu‑odczytu wystarczy, aby potwierdzić odtwarzanie?**
+
+Nie. Otworzenie potwierdza zachowanie sprawdzonych właściwości. Przetestuj odtwarzacz pokazu slajdów lub eksport animacji osobno, aby potwierdzić zachowanie wizualne.

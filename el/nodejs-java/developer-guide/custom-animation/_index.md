@@ -1,6 +1,6 @@
 ---
-title: "Δημιουργία και Τροποποίηση Προσαρμοσμένων Συμπεριφορών Κίνησης σε JavaScript"
-linktitle: "Προσαρμοσμένη Κίνηση"
+title: Δημιουργία και Τροποποίηση Προσαρμοσμένων Συμπεριφορών Κίνησης σε JavaScript
+linktitle: Προσαρμοσμένη Κίνηση
 type: docs
 weight: 151
 url: /el/nodejs-java/custom-animation/
@@ -13,34 +13,34 @@ keywords:
 - Node.js
 - JavaScript
 - Aspose.Slides
-description: "Δημιουργήστε, επιθεωρήστε και τροποποιήστε προσαρμοσμένες συμπεριφορές κίνησης και επεξεργάσιμες διαδρομές κίνησης σε παρουσιάσεις PowerPoint με το Aspose.Slides για Node.js μέσω Java."
+description: "Δημιουργήστε, ελέγξτε και τροποποιήστε προσαρμοσμένες συμπεριφορές κίνησης και επεξεργάσιμες διαδρομές κίνησης σε παρουσιάσεις PowerPoint με το Aspose.Slides για Node.js μέσω Java."
 ---
 ## **Επισκόπηση**
 
-Οι προσαρμοσμένες συμπεριφορές κίνησης σάς επιτρέπουν να ελέγχετε μεμονωμένες λειτουργίες μέσα σε ένα εφέ κίνησης, όπως η αλλαγή χρώματος, η περιστροφή ενός σχήματος ή η ακολουθία επεξεργάσιμης διαδρομής κίνησης. Αυτός ο οδηγός δείχνει πώς να δημιουργήσετε και να συνδυάσετε συμπεριφορές, να ρυθμίσετε το χρόνο τους, να επιθεωρήσετε και να τροποποιήσετε υπάρχουσες κινήσεις και να επαληθεύσετε ότι οι ιδιότητές τους παραμένουν μετά την αποθήκευση και το άνοιγμα ξανά μιας παρουσίασης.
+Οι προσαρμοσμένες συμπεριφορές κίνησης σάς επιτρέπουν να ελέγχετε μεμονωμένες ενέργειες μέσα σε ένα εφέ κίνησης, όπως η αλλαγή χρώματος, η περιστροφή σχήματος ή η ακολουθία επεξεργάσιμης διαδρομής κίνησης. Αυτός ο οδηγός δείχνει πώς να δημιουργήσετε και να συνδυάσετε συμπεριφορές, να ρυθμίσετε το χρονισμό τους, να ελέγξετε και να τροποποιήσετε υπάρχουσες κινήσεις και να επαληθεύσετε ότι οι ιδιότητές τους διατηρούνται μετά την αποθήκευση και το άνοιγμα ξανά μιας παρουσίασης.
 
-Για προεπιλεγμένα εφέ και ενεργοποιητές κλικ, δείτε [Κίνηση Σχήματος](/slides/el/nodejs-java/shape-animation/).
+Για προορισμένα εφέ και ενεργοποίηση με κλικ, δείτε [Κίνηση Σχήματος](/slides/el/nodejs-java/shape-animation/).
 
 ## **Κατανόηση του Μοντέλου Κίνησης**
 
-Μία κίνηση οργανώνεται ως **Γραμμή Χρόνου → Ακολουθία → Εφέ → Συμπεριφορές**:
+Μια κίνηση οργανώνεται ως **Timeline → Sequence → Effect → Behaviors**:
 
-- Η μέθοδος [getTimeline](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/baseslide/#getTimeline) επιστρέφει τη γραμμή χρόνου της διαφάνειας, η οποία περιλαμβάνει την κύρια ακολουθία της και τις διαδραστικές ακολουθίες.
-- Μια [Sequence](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/sequence/) περιέχει εφέ, ενδέχεται στοχεύοντας σε διαφορετικά σχήματα.
-- Ένα [Effect](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/effect/) προσδιορίζει ένα σχήμα στόχο, προεγκατεστημένο εφέ, υποτύπο και χρόνο εφέ.
-- Η συλλογή που επιστρέφεται από το [Effect.getBehaviors](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/effect/#getBehaviors) περιέχει τις λειτουργίες που εφαρμόζουν το εφέ: αλλαγή χρώματος, κίνηση, περιστροφή, ορισμό ιδιότητας κ.λπ.
+- Η μέθοδος [getTimeline](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseslide/#getTimeline) επιστρέφει τη χρονογραμμή της διαφάνειας, η οποία περιέχει την κύρια ακολουθία και τις διαδραστικές ακολουθίες.
+- Μια [Sequence](https://reference.aspose.com/slides/nodejs-java/aspose.slides/sequence/) περιέχει εφέ, πιθανόν με διαφορετικά σχήματα-στόχους.
+- Ένα [Effect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effect/) προσδιορίζει το σχήμα-στόχο, το preset, τον υποτύπο και το χρονισμό του εφέ.
+- Η συλλογή που επιστρέφει το [Effect.getBehaviors](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effect/#getBehaviors) περιλαμβάνει τις ενέργειες που υλοποιούν το εφέ: αλλαγή χρώματος, μετακίνηση, περιστροφή, ορισμός ιδιότητας κ.λπ.
 
 ## **Δημιουργία Μεμονωμένων Συμπεριφορών**
 
-Καλείτε το [Sequence.addEffect](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/sequence/#addEffect) για να δημιουργήσετε ένα εφέ και να έχετε πρόσβαση στη συλλογή [getBehaviors](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/effect/#getBehaviors). Ένα προεπιλεγμένο εφέ μπορεί να γεμίσει αυτή τη συλλογή αυτόματα. Διατηρήστε τις λειτουργίες του όταν επεκτείνετε το προεπιλεγμένο εφέ, ή χρησιμοποιήστε το [clear](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/behaviorcollection/#clear) όταν το αντικαθιστάτε σκόπιμα.
+Καλέστε το [Sequence.addEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/sequence/#addEffect) για να δημιουργήσετε ένα εφέ και να αποκτήσετε πρόσβαση στη συλλογή [getBehaviors](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effect/#getBehaviors). Ένα preset μπορεί να γεμίσει αυτόματα τη συλλογή. Κρατήστε τις ενέργειές του όταν επεκτείνετε το preset ή χρησιμοποιήστε το [clear](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/#clear) όταν προοριζόμενα τις αντικαθιστάτε.
 
-Η [BehaviorFactory](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/behaviorfactory/) δημιουργεί τους οκτώ τύπους συμπεριφορών που απεικονίζονται παρακάτω. Η κίνηση καλύπτεται στην ενότητα [Δημιουργία Διαδρομής Κίνησης](#build-a-motion-path). Κάθε απόσπασμα κώδικα περιλαμβάνει τις εισαγωγές των μονάδων του και μπορεί να εκτελεστεί ως σενάριο Node.js με τα πακέτα `aspose.slides.via.java` και `java` εγκατεστημένα. Εκτελέστε τα παραδείγματα δημιουργίας αρχείων πριν από τα παραδείγματα που διαβάζουν το αποτέλεσμα τους. Τα παραδείγματα επεξεργασίας που ακολουθούν αναφέρουν ποιο αρχείο εξόδου χρησιμοποιούν.
+[BehaviorFactory](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/) δημιουργεί τους οκτώ τύπους συμπεριφοράς που φαίνονται παρακάτω. Η κίνηση καλύπτεται στο [Δημιουργία Διαδρομής Κίνησης](#build-a-motion-path). Κάθε απόσπασμα περιλαμβάνει τις εισαγωγές του module του και μπορεί να τρέξει ως script Node.js με τα πακέτα `aspose.slides.via.java` και `java` εγκατεστημένα. Εκτελέστε τα παραδείγματα δημιουργίας αρχείων πριν από τα παραδείγματα ανάγνωσης των εξόδων τους. Τα παραδείγματα επεξεργασίας αναφέρουν ποιο αρχείο εξόδου χρησιμοποιούν.
 
 ### **Περιστροφή**
 
-Χρησιμοποιήστε το [createRotationEffect](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/behaviorfactory/#createRotationEffect) για να δημιουργήσετε μια περιστροφή. Το [getBy](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/rotationeffect/#getBy) καθορίζει μια σχετική γωνία σε μοίρες· τα [getFrom](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/rotationeffect/#getFrom) και [getTo](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/rotationeffect/#getTo) καθορίζουν τα άκρα.
+Χρησιμοποιήστε το [createRotationEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createRotationEffect) για να δημιουργήσετε μια περιστροφή. Το [getBy](https://reference.aspose.com/slides/nodejs-java/aspose.slides/rotationeffect/#getBy) ορίζει μια σχετική γωνία σε μοίρες· τα [getFrom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/rotationeffect/#getFrom) και [getTo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/rotationeffect/#getTo) ορίζουν τα άκρα.
 
-Το παράδειγμα ξεκινά με ένα εφέ Spin, αντικαθιστά τις προεγκατεστημένες λειτουργίες του με μία συμπεριφορά περιστροφής και δίνει σε αυτή τη λειτουργία διάρκεια δύο δευτερολέπτων. Μία σχετική γωνία 90 μοιρών εκφράζει μια τεταρτημόρροια περιστροφή από την αρχική προσανατολισμό του σχήματος, επομένως δεν απαιτείται ρητή αρχική γωνία.
+Το παράδειγμα ξεκινά με ένα εφέ Spin, αντικαθιστά τις προεπιλεγμένες ενέργειές του με μία συμπεριφορά περιστροφής και δίνει σε αυτήν διάρκεια δύο δευτερολέπτων. Μία σχετική γωνία 90 μοιρών εκφράζει μια τέταρτη στροφή από την αρχική προσανατολισμό του σχήματος, οπότε δεν χρειάζεται ρητή αρχική γωνία.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -68,13 +68,13 @@ try {
 }
 ```
 
-`rotation.pptx` περιέχει ένα σχήμα και μια συμπεριφορά περιστροφής. Η συλλογή, ο χρόνος και τα παραδείγματα επεξεργασίας περιστροφής παρακάτω χρησιμοποιούν αυτό το αρχείο.
+`rotation.pptx` περιέχει ένα σχήμα και μία συμπεριφορά περιστροφής. Τα παραδείγματα συλλογής, χρονισμού και επεξεργασίας περιστροφής παρακάτω χρησιμοποιούν αυτό το αρχείο.
 
 ### **Κλιμάκωση**
 
-Χρησιμοποιήστε το [createScaleEffect](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/behaviorfactory/#createScaleEffect) με ποσοστά X/Y: τα [getFrom](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/scaleeffect/#getFrom) και [getTo](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/scaleeffect/#getTo) περιγράφουν το αρχικό και τελικό μέγεθος, ενώ το [getBy](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/scaleeffect/#getBy) περιγράφει μια σχετική αλλαγή. Εδώ, το 100 σημαίνει το αρχικό μέγεθος.
+Χρησιμοποιήστε το [createScaleEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createScaleEffect) με ποσοστά X/Y: τα [getFrom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/scaleeffect/#getFrom) και [getTo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/scaleeffect/#getTo) περιγράφουν το αρχικό και το τελικό μέγεθος, ενώ το [getBy](https://reference.aspose.com/slides/nodejs-java/aspose.slides/scaleeffect/#getBy) περιγράφει μια σχετική αλλαγή. Εδώ, 100 σημαίνει το αρχικό μέγεθος.
 
-Το παράδειγμα αυξάνει και τις δύο διαστάσεις από 100% σε 125% σε δύο δευτερόλεπτα. Η χρήση ίσων οριζόντιων και κατακόρυφων ποσοστών διατηρεί τις αναλογίες του σχήματος· διαφορετικά ποσοστά θα τράβηξαν τη μία διάσταση περισσότερο από την άλλη.
+Το παράδειγμα αυξάνει και τις δύο διαστάσεις από 100 % σε 125 % σε δύο δευτερόλεπτα. Η χρήση ίσων οριζόντιων και κάθετων ποσοστών διατηρεί τις αναλογίες του σχήματος· διαφορετικά ποσοστά θα τεντώσουν τη μία διάσταση περισσότερο από την άλλη.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -105,9 +105,9 @@ try {
 
 ### **Χρώμα**
 
-Χρησιμοποιήστε το [createColorEffect](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/behaviorfactory/#createColorEffect) για να αλλάξετε τη γέμιση από μπλε σε πορτοκαλί. Τα [getFrom](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/coloreffect/#getFrom) και [getTo](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/coloreffect/#getTo) είναι χρώματα· το [getBy](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/coloreffect/#getBy) είναι μια μετατόπιση χρώματος. Το [Behavior.getProperties](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/behavior/#getProperties) προσδιορίζει το χαρακτηριστικό που ανιματίζεται.
+Επιλέξτε πώς το PowerPoint παρεμβάλλει μεταξύ των χρωμάτων γεμίσματος [getFrom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/coloreffect/#getFrom) και [getTo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/coloreffect/#getTo) με το [ColorEffect.setColorSpace](https://reference.aspose.com/slides/nodejs-java/aspose.slides/coloreffect/#setColorSpace). Το [ColorSpace.RGB](https://reference.aspose.com/slides/nodejs-java/aspose.slides/colorspace/#RGB) παρεμβάλλει τα κανάλια κόκκινο, πράσινο και μπλε. Το HSL χρησιμοποιεί απόχρωση, κορεσμό και φωτεινότητα. Για HSL, το [ColorEffect.setDirection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/coloreffect/#setDirection) επιλέγει τη διαδρομή [clockwise or counterclockwise](https://reference.aspose.com/slides/nodejs-java/aspose.slides/colordirection/) γύρω από τον χρωματικό τροχό. Και οι δύο κατευθύνσεις παίζουν από το αρχικό χρώμα στο τελικό, ενώ το σχήμα παραμένει στη θέση του.
 
-Η στήριξη γεμίσματος του σ.shapeμάτος αρχικοποιείται σε μπλε, ταιριάζοντας με το αρχικό χρώμα της κίνησης. Η επιλογή του χαρακτηριστικού fill-color λέει στη συμπεριφορά ποιο τμήμα του σχήματος να αλλάξει· τα άκρα χρώματος από μόνα τους δεν προσδιορίζουν αυτό το χαρακτηριστικό. Το αποθηκευμένο εφέ περιγράφει μια δις δευτερολέπτων μετάβαση στο πορτοκαλί.
+Το παράδειγμα χρησιμοποιεί το [createColorEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createColorEffect) για να κινήσει το γέμισμα τριών ορθογωνίων από κόκκινο σε μπλε. Και τα τρία ξεκινούν μαζί και τρέχουν για έξι δευτερόλεπτα.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -117,34 +117,51 @@ const presentation = new aspose.slides.Presentation();
 try {
     const slide = presentation.getSlides().get_Item(0);
 
-    const shape = slide.getShapes().addAutoShape(aspose.slides.ShapeType.Rectangle, 100, 100, 160, 80);
-    shape.getFillFormat().setFillType(java.newByte(aspose.slides.FillType.Solid));
-    shape.getFillFormat().getSolidFillColor().setColor(java.getStaticFieldValue("java.awt.Color", "BLUE"));
-
-    const effect = slide.getTimeline().getMainSequence().addEffect(shape, aspose.slides.EffectType.ChangeFillColor, aspose.slides.EffectSubtype.None, aspose.slides.EffectTriggerType.OnClick);
-    effect.getBehaviors().clear();
-
     const factory = new aspose.slides.BehaviorFactory();
-    const color = factory.createColorEffect();
-    color.getProperties().add(aspose.slides.BehaviorProperty.getFillColor().getValue());
-    color.getFrom().setColor(java.getStaticFieldValue("java.awt.Color", "BLUE"));
-    const orange = java.newInstanceSync("java.awt.Color", 255, 165, 0);
-    color.getTo().setColor(orange);
-    color.getTiming().setDuration(2);
 
-    effect.getBehaviors().add(color);
+    const red = java.getStaticFieldValue("java.awt.Color", "RED");
+    const blue = java.getStaticFieldValue("java.awt.Color", "BLUE");
+    const labels = ["RGB", "HSL clockwise", "HSL counterclockwise"];
+    const spaces = [aspose.slides.ColorSpace.RGB, aspose.slides.ColorSpace.HSL, aspose.slides.ColorSpace.HSL];
+    const directions = [aspose.slides.ColorDirection.Clockwise, aspose.slides.ColorDirection.Clockwise, aspose.slides.ColorDirection.CounterClockwise];
 
-    presentation.save("color.pptx", aspose.slides.SaveFormat.Pptx);
+    let x = 30;
+    for (let i = 0; i < labels.length; i++) {
+        const shape = slide.getShapes().addAutoShape(aspose.slides.ShapeType.Rectangle, x, 190, 210, 120);
+        shape.addTextFrame(labels[i]);
+        shape.getFillFormat().setFillType(java.newByte(aspose.slides.FillType.Solid));
+        shape.getFillFormat().getSolidFillColor().setColor(red);
+
+        const effect = slide.getTimeline().getMainSequence().addEffect(shape, aspose.slides.EffectType.ChangeFillColor, aspose.slides.EffectSubtype.None, aspose.slides.EffectTriggerType.WithPrevious);
+        effect.getBehaviors().clear();
+
+        const color = factory.createColorEffect();
+        color.getProperties().add(aspose.slides.BehaviorProperty.getFillColor().getValue());
+        color.getFrom().setColor(red);
+        color.getTo().setColor(blue);
+        color.setColorSpace(spaces[i]);
+        color.setDirection(directions[i]);
+        color.getTiming().setDuration(6);
+        effect.getBehaviors().add(color);
+
+        x += 225;
+    }
+
+    presentation.save("color-spaces.pptx", aspose.slides.SaveFormat.Pptx);
 } finally {
     presentation.dispose();
 }
 ```
 
-### **Φίλτρο**
+Ανοίξτε το `color-spaces.pptx` στο PowerPoint και πατήστε **F5** για να ξεκινήσει η παρουσίαση. Παρακολουθήστε τα γέμισματα στη μέση της μετάβασης. Το ορθογώνιο RGB περνάει από σκούρο μωβ, το HSL με τη φορά του ρολογιού περνάει από πράσινο, και το HSL αντίθετης φοράς περνάει από φωτεινό ματζέντα.
 
-Χρησιμοποιήστε το [createFilterEffect](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/behaviorfactory/#createFilterEffect) για να επιλέξετε ένα ξέσαμα. Τα [getType](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/filtereffect/#getType), [getSubtype](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/filtereffect/#getSubtype) και [getReveal](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/filtereffect/#getReveal) καθορίζουν το φίλτρο, την κατεύθυνση και το αν θα αποκαλυφθεί ή θα κρυφτεί το σχήμα.
+![Τρία ορθογώνια που αλλάζουν από κόκκινο σε μπλε στο PowerPoint μέσω σκούρου μωβ, πράσινου και ματζέντα αντίστοιχα.](color-spaces.gif)
 
-Αυτό το παράδειγμα ρυθμίζει ένα ξέσαμα δύο δευτερολέπτων που αποκαλύπτει το σχήμα χρησιμοποιώντας τον υποτύπο κατεύθυνσης δεξιά. Οι ρυθμίσεις του φίλτρου ανήκουν στη συμπεριφορά μέσα στο εφέ, οπότε ρυθμίζονται αφού αφαιρεθούν οι αρχικές λειτουργίες του προεπιλεγμένου εφέ.
+### **Φιλτράρισμα**
+
+Χρησιμοποιήστε το [createFilterEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createFilterEffect) για να επιλέξετε ένα wipe. Τα [getType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/filtereffect/#getType), [getSubtype](https://reference.aspose.com/slides/nodejs-java/aspose.slides/filtereffect/#getSubtype) και [getReveal](https://reference.aspose.com/slides/nodejs-java/aspose.slides/filtereffect/#getReveal) προσδιορίζουν το φίλτρο, την κατεύθυνση και εάν θα αποκαλύψουν ή θα κρύψουν το σχήμα.
+
+Αυτό το παράδειγμα ρυθμίζει ένα wipe δύο δευτερολέπτων που αποκαλύπτει το σχήμα με υποτύπο κατεύθυνσης δεξιά. Οι ρυθμίσεις του φίλτρου ανήκουν στη συμπεριφορά μέσα στο εφέ, επομένως διαμορφώνονται αφού αφαιρεθούν οι αρχικές ενέργειες του preset.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -176,9 +193,9 @@ try {
 
 ### **Ιδιότητα**
 
-Χρησιμοποιήστε το [createPropertyEffect](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/behaviorfactory/#createPropertyEffect) για να ανιματίσετε τη διαφάνεια. Τα [getFrom](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/propertyeffect/#getFrom), [getTo](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/propertyeffect/#getTo) και [getBy](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/propertyeffect/#getBy) είναι συμβολοσειρές που ερμηνεύονται χρησιμοποιώντας τα [getValueType](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/propertyeffect/#getValueType) και [getCalcMode](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/propertyeffect/#getCalcMode). Επιλέξτε άκρα ή μια σχετική μετατόπιση αντί να ορίζετε και τα τρία αδράξια.
+Χρησιμοποιήστε το [createPropertyEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createPropertyEffect) για να κινήσετε την απενεδρία (opacity). Τα [getFrom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/propertyeffect/#getFrom), [getTo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/propertyeffect/#getTo) και [getBy](https://reference.aspose.com/slides/nodejs-java/aspose.slides/propertyeffect/#getBy) είναι συμβολοσειρές που ερμηνεύονται μέσω των [getValueType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/propertyeffect/#getValueType) και [getCalcMode](https://reference.aspose.com/slides/nodejs-java/aspose.slides/propertyeffect/#getCalcMode). Επιλέξτε άκρα ή σχετικό offset αντί να ορίσετε και τα τρία ακατάσχετα.
 
-Εδώ, το επιλεγμένο χαρακτηριστικό είναι η διαφάνεια, και οι αριθμητικές συμβολοσειρές αντιπροσωπεύουν μια αλλαγή από 25% διαφάνεια σε πλήρη διαφάνεια. Η γραμμική παρεμβολή περιγράφει μια βαθμιαία αλλαγή μεταξύ αυτών των τιμών. Όταν προσαρμόζετε αυτό το παράδειγμα σε άλλο χαρακτηριστικό, επιλέξτε τύπο τιμής και τιμές άκρων κατάλληλες για το συγκεκριμένο χαρακτηριστικό.
+Εδώ, το επιλεγμένο χαρακτηριστικό είναι η απενεδρία, και οι αριθμητικές συμβολοσειρές αντιπροσωπεύουν αλλαγή από 25 % απενεδρίας σε πλήρη απενεδρία. Η γραμμική παρεμβολή περιγράφει μια ομαλή αλλαγή μεταξύ των τιμών. Όταν προσαρμόζετε αυτό το παράδειγμα σε άλλο χαρακτηριστικό, επιλέξτε τύπο τιμής και τιμές άκρων κατάλληλες για το χαρακτηριστικό.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -212,9 +229,9 @@ try {
 
 ### **Ορισμός**
 
-Χρησιμοποιήστε το [createSetEffect](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/behaviorfactory/#createSetEffect) για να ορίσετε ορατότητα μέσω του [getTo](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/seteffect/#getTo). Μια συμπεριφορά ορισμού δεν κάνει παρεμβολή μεταξύ των άκρων.
+Χρησιμοποιήστε το [createSetEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createSetEffect) για να ορίσετε την ορατότητα μέσω του [getTo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/seteffect/#getTo). Μία συμπεριφορά set δεν παρεμβάλλει μεταξύ των άκρων.
 
-Το παράδειγμα επιλέγει το χαρακτηριστικό ορατότητας και αναθέτει τη συμβολοσειρά `visible` όταν εκτελείται η συμπεριφορά. Το ορθογώνιο είναι ήδη ορατό σε αυτή τη μίνιμυ παρουσίαση, οπότε η ανάθεση μπορεί να μην παράγει εμφανή οπτική αλλαγή από μόνη της. Μια τέτοια λειτουργία είναι χρήσιμη ως μέρος ενός μεγαλύτερου εφέ που ελέγχει επίσης πότε το σχήμα κρύβεται ή γίνεται ορατό.
+Το παράδειγμα επιλέγει το χαρακτηριστικό ορατότητας και θέτει τη συμβολοσειρά `visible` όταν εκτελείται η συμπεριφορά. Το ορθογώνιο είναι ήδη ορατό σε αυτή την ελάχιστη παρουσίαση, οπότε η ανάθεση ίσως να μην παράγει εμφανή οπτική αλλαγή από μόνη της. Μια τέτοια ενέργεια είναι χρήσιμη ως μέρος ενός μεγαλύτερου εφέ που ελέγχει επίσης πότε το σχήμα κρύβεται ή γίνεται ορατό.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -244,9 +261,9 @@ try {
 
 ### **Εντολή**
 
-Χρησιμοποιήστε το [createCommandEffect](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/behaviorfactory/#createCommandEffect) και ρυθμίστε τα [getType](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/commandeffect/#getType), [getCommandString](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/commandeffect/#getCommandString), και [getShapeTarget](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/commandeffect/#getShapeTarget). Τοποθετήστε μια ηχογράφημα WAV με όνομα `sample.wav` στον τρέχοντα φάκελο. Αυτό το παράδειγμα το ενσωματώνει με το [addAudioFrameEmbedded](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/shapecollection/#addAudioFrameEmbedded) και συνδέει μια εντολή αναπαραγωγής στο πλαίσιο ήχου.
+Χρησιμοποιήστε το [createCommandEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createCommandEffect) και διαμορφώστε τα [getType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/commandeffect/#getType), [getCommandString](https://reference.aspose.com/slides/nodejs-java/aspose.slides/commandeffect/#getCommandString) και [getShapeTarget](https://reference.aspose.com/slides/nodejs-java/aspose.slides/commandeffect/#getShapeTarget). Τοποθετήστε μια εγγραφή WAV με όνομα `sample.wav` στον τρέχοντα φάκελο. Αυτό το παράδειγμα την ενσωματώνει με το [addAudioFrameEmbedded](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addAudioFrameEmbedded) και προσθέτει εντολή αναπαραγωγής στο audio frame.
 
-Το πλαίσιο ήχου είναι τόσο ο στόχος του εφέ όσο και ο στόχος της εντολής. Αυτό συνδέει το αίτημα αναπαραγωγής με την ενσωματωμένη ηχογράφηση· μια συμβολοσειρά εντολής από μόνη της δεν προσδιορίζει ποιο αντικείμενο πολυμέσων να ελέγξει. Το εφέ ρυθμίζεται να ξεκινά με κλικ κατά τη διάρκεια της παρουσίασης.
+Το audio frame είναι τόσο ο στόχος του εφέ όσο και του εντολής. Αυτό συνδέει το αίτημα αναπαραγωγής με την ενσωματωμένη εγγραφή· μια αλφαριθμητική εντολή από μόνη της δεν προσδιορίζει ποιο αντικείμενο πολυμέσων θα ελεγχθεί. Το εφέ ρυθμίζεται να ξεκινά με κλικ κατά τη διάρκεια της παρουσίασης.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -280,13 +297,13 @@ try {
 }
 ```
 
-Η αποθήκευση αποθηκεύει την εντολή στο `command.pptx`; δεν αναπαράγει την ηχογράφηση. Η αναπαραγωγή απαιτεί έναν αναπαραγωγό παρουσίασης που υποστηρίζει την εντολή και τον στόχο πολυμέσων.
+Η αποθήκευση αποθηκεύει την εντολή στο `command.pptx`; δεν αναπαράγει την εγγραφή. Για αναπαραγωγή απαιτείται πρόγραμμα παρουσίασης που υποστηρίζει την εντολή και το μέσο-στόχο της.
 
-## **Διαχείριση της Συλλογής Συμπεριφορών**
+## **Διαχείριση Συλλογής Συμπεριφορών**
 
-Η [BehaviorCollection](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/behaviorcollection/) υποστηρίζει τις λειτουργίες [add](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/behaviorcollection/#add), [insert](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/behaviorcollection/#insert), [remove](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/behaviorcollection/#remove), και [removeAt](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/behaviorcollection/#removeAt). Αυτό το παράδειγμα ανοίγει το `rotation.pptx`, προσθέτει κλιμάκωση, τη μετακινεί πριν από την περιστροφή και αφαιρεί την περιστροφή. Η αφαίρεση και η επανεισαγωγή του ίδιου αντικειμένου αλλάζει τη θέση του στην αποθηκευμένη σειρά χωρίς να δημιουργηθεί αντίγραφο.
+Η [BehaviorCollection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/) υποστηρίζει τις μεθόδους [add](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/#add), [insert](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/#insert), [remove](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/#remove) και [removeAt](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/#removeAt). Αυτό το παράδειγμα ανοίγει το `rotation.pptx`, προσθέτει κλιμάκωση, τη μετακινεί πριν από την περιστροφή και αφαιρεί την περιστροφή. Η αφαίρεση και η επαναεισαγωγή του ίδιου αντικειμένου αλλάζει τη θέση του στην αποθήκευση χωρίς να δημιουργηθεί αντίγραφο.
 
-Η σειρά των επεξεργασιών αλλάζει τη συλλογή από περιστροφή–κλιμάκωση σε κλιμάκωση–περιστροφή, και μετά μόνο σε κλιμάκωση. Οι δείκτες αναφέρονται στην τρέχουσα συλλογή, έτσι η αφαίρεση χρησιμοποιεί το νέο δείκτη της περιστροφής μετά την αναδιάταξη. Η τελική απαρίθμηση επιβεβαιώνει ποια συμπεριφορά θα αποθηκευτεί.
+Η ακολουθία επεξεργασιών αλλάζει τη συλλογή από περιστροφή–κλιμάκωση σε κλιμάκωση–περιστροφή, και στη συνέχεια μόνο σε κλιμάκωση. Οι δείκτες αναφέρονται στην τρέχουσα συλλογή, έτσι η αφαίρεση χρησιμοποιεί το νέο δείκτη της περιστροφής μετά την αναδιάταξη. Η τελική απαρίθμηση επιβεβαιώνει ποια συμπεριφορά θα αποθηκευτεί.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -319,17 +336,17 @@ try {
 }
 ```
 
-Η έξοδος είναι `ScaleEffect`: παραμένει μόνο η κλιμάκωση. Η σειρά στη συλλογή δεν προγραμματίζει από μόνη της τις συμπεριφορές μία μετά την άλλη. Αδειάστε τη συλλογή μόνο όταν αντικαθιστάτε όλες τις λειτουργίες της.
+Το αποτέλεσμα είναι `ScaleEffect`: μένει μόνο η κλιμάκωση. Η σειρά της συλλογής δεν προγραμματίζει αυτόματα τις συμπεριφορές τη μία μετά την άλλη. Καθαρίστε τη συλλογή μόνο όταν αντικαθιστάτε όλες τις ενέργειές της.
 
-## **Παραμετροποίηση Χρόνου Συμπεριφοράς**
+## **Διαμόρφωση Χρονισμού Συμπεριφοράς**
 
-Η [Behavior.getTiming](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/behavior/#getTiming) αποκαλύπτει το [Timing](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/timing/), ανεξάρτητα από το [Effect.getTiming](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/effect/#getTiming). Ο χρόνος του εφέ προγραμματίζει το περιβάλλον εφέ· ο χρόνος της συμπεριφοράς περιγράφει μια λειτουργία μέσα σε αυτό.
+Η μέθοδος [Behavior.getTiming](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behavior/#getTiming) εκθέτει το [Timing](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/), ανεξάρτητα από το [Effect.getTiming](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effect/#getTiming). Ο χρονισμός του εφέ προγραμματίζει το περιβάλλον εφέ· ο χρονισμός της συμπεριφοράς περιγράφει μια ενέργεια μέσα σε αυτό.
 
 ### **Ορισμός Διάρκειας, Καθυστέρησης, Επανάληψης και Επιτάχυνσης**
 
-Ανοίξτε το `rotation.pptx` και ορίστε τη διάρκεια ([getDuration](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/timing/#getDuration)) και την καθυστέρηση ενεργοποίησης ([getTriggerDelayTime](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/timing/#getTriggerDelayTime)) σε δευτερόλεπτα, έπειτα ρυθμίστε τον αριθμό επαναλήψεων μέσω του [setRepeatCount](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/timing/#setRepeatCount). Τα [getAccelerate](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/timing/#getAccelerate) και [getDecelerate](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/timing/#getDecelerate) είναι κλάσματα της διάρκειας· διατηρήστε το άθροισμά τους το πολύ 1.
+Ανοίξτε το `rotation.pptx` και ορίστε τη διάρκεια ([getDuration](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getDuration)) και την καθυστέρηση ενεργοποίησης ([getTriggerDelayTime](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getTriggerDelayTime)) σε δευτερόλεπτα, έπειτα ρυθμίστε τον αριθμό επαναλήψεων με το [setRepeatCount](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#setRepeatCount). Τα [getAccelerate](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getAccelerate) και [getDecelerate](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getDecelerate) είναι κλάσματα της διάρκειας· διατηρήστε το άθροισμά τους το πολύ 1.
 
-Το αρχείο εισόδου είναι αυτό που δημιουργήθηκε στο παράδειγμα περιστροφής, όπου η πρώτη συμπεριφορά είναι γνωστό ότι είναι περιστροφή. Αυτό το παράδειγμα αλλάζει μόνο το χρόνο αυτής της συμπεριφοράς· η γωνία των 90 μοιρών παραμένει αμετάβλητη. Η διαχωρισμένη διαχείριση γωνίας και χρόνου καθιστά ευκολότερη την προσαρμογή του ρυθμού χωρίς να ξαναχτίζει την κίνηση.
+Το αρχείο εισόδου είναι αυτό που δημιουργήθηκε στο παράδειγμα περιστροφής, όπου η πρώτη συμπεριφορά είναι γνωστή ως περιστροφή. Αυτό το παράδειγμα αλλάζει μόνο το χρονισμό εκείνης της συμπεριφοράς· η γωνία των 90 μοίρων παραμένει αμετάβλητη. Η διατήρηση της γωνίας και του χρονισμού ξεχωριστά διευκολύνει την προσαρμογή του ρυθμού χωρίς επαναδημιουργία της κίνησης.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -352,31 +369,33 @@ try {
 }
 ```
 
-Η συμπεριφορά χρησιμοποιεί διάρκεια δύο δευτερολέπτων, καθυστέρηση μισού δευτερολέπτου, και αριθμό επαναλήψεων 3. Το πρώτο και το τελευταίο 20% της διάρκειας χρησιμοποιούνται για επιτάχυνση και επιβράδυνση.
+Η συμπεριφορά χρησιμοποιεί διάρκεια δύο δευτερολέπτων, καθυστέρηση μισού δευτερολέπτου και αριθμό επαναλήψεων 3. Το πρώτο και το τελευταίο 20 % της διάρκειάς της χρησιμοποιείται για επιτάχυνση και επιβράδυνση.
 
-Άλλες πολιτικές επανάληψης περιλαμβάνουν τα [getRepeatDuration](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/timing/#getRepeatDuration), [getRepeatUntilEndSlide](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/timing/#getRepeatUntilEndSlide), και [getRepeatUntilNextClick](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/timing/#getRepeatUntilNextClick); επιλέξτε μια πολιτική αντί να τις ενεργοποιείτε όλες μαζί. Το [getAutoReverse](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/timing/#getAutoReverse) παίζει την κίνηση ανάποδα μετά το εμπρός πέρασμα. Η επιτάχυνση και η επιβράδυνση εφαρμόζονται σε συνεχείς αλλαγές, όχι σε διακριτές αναθέσεις ή εντολές.
+Άλλες πολιτικές επανάληψης περιλαμβάνουν τα [getRepeatDuration](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getRepeatDuration), [getRepeatUntilEndSlide](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getRepeatUntilEndSlide) και [getRepeatUntilNextClick](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getRepeatUntilNextClick)· επιλέξτε μία πολιτική αντί να τις ενεργοποιήσετε όλες μαζί. Η μέθοδος [getAutoReverse](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getAutoReverse) παίζει την κίνηση ανάποδα μετά την προώθηση. Η επιτάχυνση και η επιβράδυνση εφαρμόζονται σε συνεχείς αλλαγές, όχι σε διακριτές αναθέσεις ή εντολές.
 
 ## **Δημιουργία Διαδρομής Κίνησης**
 
-Χρησιμοποιήστε το [createMotionEffect](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/behaviorfactory/#createMotionEffect) για να δημιουργήσετε κίνηση. Τα [getFrom](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/motioneffect/#getFrom), [getTo](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/motioneffect/#getTo), και [getBy](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/motioneffect/#getBy) περιγράφουν συντεταγμένες ή μετατοπίσεις με βάση το ποσοστό. Για επεξεργάσιμη διαδρομή, δημιουργήστε ένα [MotionPath](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/motionpath/) και αναθέστε το με το [MotionEffect.setPath](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/motioneffect/#setPath). Το [MotionPath](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/motionpath/) αποθηκεύει τις εντολές της διαδρομής.
+Χρησιμοποιήστε το [createMotionEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createMotionEffect) για να δημιουργήσετε κίνηση. Τα [getFrom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioneffect/#getFrom), [getTo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioneffect/#getTo) και [getBy](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioneffect/#getBy) περιγράφουν συντεταγμένες ή offset με βάση τα ποσοστά. Για μια επεξεργάσιμη διαδρομή, δημιουργήστε ένα [MotionPath](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motionpath/) και το αναθέστε με το [MotionEffect.setPath](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioneffect/#setPath). Το [MotionPath](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motionpath/) αποθηκεύει τις εντολές διαδρομής.
 
-| Εντολή | Σημεία | Σημασία |
+[MotionCommandPathType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioncommandpathtype/) επιλέγει την ενέργεια:
+
+| Εντολή | Σημεία | Νόημα |
 | --- | --- | --- |
-| MoveTo | One | Ορίζει την αρχική θέση. |
-| LineTo | One | Μετακινείται κατά μήκος μιας ευθείας κατεύθυνσης μέχρι το άκρο της. |
-| CurveTo | Three | Ακολουθεί μια κυβική καμπύλη που ορίζεται από δύο σημεία ελέγχου και ένα άκρο. |
-| CloseLoop | None | Επιστρέφει στην αρχική θέση. |
-| End | None | Ολοκληρώνει τη διαδρομή. |
+| MoveTo | One | Ορισμός της αρχικής θέσης. |
+| LineTo | One | Μετακίνηση κατά ευθύ τμήμα προς το άκρο του. |
+| CurveTo | Three | Ακολούθηση κυρτής καμπύλης που ορίζεται από δύο σημεία ελέγχου και ένα άκρο. |
+| CloseLoop | None | Επιστροφή στην αρχική θέση. |
+| End | None | Λήξη της διαδρομής. |
 
-Το [MotionPathPointsType](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/motionpathpointstype/) περιγράφει χαρακτηριστικά επεξεργασίας σημείων, όπως γωνιακά ή λείες σημεία. Δεν αντικαθιστά τον τύπο εντολής. Χρησιμοποιήστε τύπο σημείου καμπύλης για το παράδειγμα καμπύλης παρακάτω και τύπο σημείου γωνίας για τα ευθύγραμμα τμήματα.
+[MotionPathPointsType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motionpathpointstype/) περιγράφει χαρακτηριστικά επεξεργασίας σημείων, όπως γωνιακά ή λυμένα σημεία. Δεν αντικαθιστά τον τύπο εντολής. Χρησιμοποιήστε τύπο σημείου καμπύλης για το παράδειγμα καμπύλης παρακάτω και τύπο σημείου γωνίας για τα ευθύ τμήματα.
 
-Οι συντεταγμένες της διαδρομής είναι κανονικοποιημένες στις διαστάσεις της διαφάνειας: μια μετατόπιση X 0.25 αντιπροσωπεύει το ένα τέταρτο του πλάτους της διαφάνειας, όχι 0.25 μονάδες. Θετικό Y κατευθύνεται προς τα κάτω. Οι απόλυτες εντολές καθορίζουν θέσεις στο σύστημα συντεταγμένων της διαδρομής· οι σχετικές εντολές καθορίζουν μετατοπίσεις από την τρέχουσα θέση. Αυτό είναι διαφορετικό από το [getOrigin](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/motioneffect/#getOrigin), το οποίο επιλέγει το πλαίσιο αναφοράς της διαδρομής, και το [getPathEditMode](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/motioneffect/#getPathEditMode), το οποίο ελέγχει πώς η διαδρομή κινείται όταν το σχήμα μετακινείται.
+Οι συντεταγμένες της διαδρομής είναι κανονικοποιημένες στις διαστάσεις της διαφάνειας: μια μετατόπιση X 0.25 αντιπροσωπεύει το ένα τέταρτο του πλάτους της διαφάνειας, όχι 0.25 points. Θετικό Y τρέχει προς τα κάτω. Οι απόλυτες εντολές καθορίζουν θέσεις στο σύστημα συντεταγμένων της διαδρομής· οι σχετικές εντολές καθορίζουν offset από την τρέχουσα θέση. Αυτό ξεχωρίζεται από το [getOrigin](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioneffect/#getOrigin), που επιλέγει το πλαίσιο αναφοράς της διαδρομής, και το [getPathEditMode](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioneffect/#getPathEditMode), που ελέγχει πώς η διαδρομή κινείται όταν το σχήμα μετακινείται.
 
 ### **Δημιουργία Ευθείας Διαδρομής**
 
-Δημιουργήστε μια συμπεριφορά κίνησης με ένα αρχικό σημείο, ένα ευθύ τμήμα και μια εντολή λήξης. Το [MotionPath.add](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/motionpath/#add) δέχεται τον τύπο εντολής, τα σημεία της, τον τύπο σημείου και μια ένδειξη σχετικών συντεταγμένων.
+Δημιουργήστε μια κίνηση με σημείο εκκίνησης, ένα ευθύ τμήμα και εντολή λήξης. Η μέθοδος [MotionPath.add](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motionpath/#add) παίρνει τον τύπο εντολής, τα σημεία της, τον τύπο σημείου και μια σημαία σχετικής-συντεταγμένης.
 
-Η αρχική εντολή καθιερώνει (0, 0), και η γραμμή λήγει στο (0.25, 0), δίνοντας στη διαδρομή οριζόντια μετατόπιση ενός τέταρτου του πλάτους της διαφάνειας. Η εντολή λήξης δεν έχει σημεία συντεταγμένων. Μόλις η διαδρομή ανατεθεί, η προσθήκη της συμπεριφοράς κίνησης στο εφέ συνδέει αυτή τη διαδρομή με το ορθογώνιο.
+Η εντολή εκκίνησης θέτει (0, 0) και η γραμμή λήγει στο (0.25, 0), δίνοντας στη διαδρομή μετατόπιση οριζόντιας ενός τετάρτου του πλάτους της διαφάνειας. Η εντολή λήξης δεν έχει σημεία. Μόλις η διαδρομή ανατεθεί, η προσθήκη της κίνησης στο εφέ συνδέει τη διαδρομή με το ορθογώνιο.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -410,13 +429,13 @@ try {
 }
 ```
 
-`motion.pptx` περιέχει μια συμπεριφορά κίνησης με τρεις εντολές διαδρομής. Τα παρακάτω παραδείγματα επεξεργασίας αρχείου χρησιμοποιούν αυτή τη γνωστή δομή.
+`motion.pptx` περιέχει μία κίνηση με τρεις εντολές διαδρομής. Τα παραδείγματα επεξεργασίας αρχείων που ακολουθούν χρησιμοποιούν αυτή τη γνωστή δομή.
 
 ### **Σύγκριση Απόλυτων και Σχετικών Συντεταγμένων**
 
-Αυτά τα δύο αντικείμενα διαδρομής περιγράφουν την ίδια διαδρομή. Η απόλυτη εντολή λήγει στο (0.3, 0.1); η σχετική εντολή προσθέτει (0.1, 0.1) στην τρέχουσα θέση, (0.2, 0).
+Αυτά τα δύο αντικείμενα διαδρομής περιγράφουν την ίδια διαδρομή. Η απόλυτη εντολή λήγει στο (0.3, 0.1); η σχετική εντολή προσθέτει (0.1, 0.1) στη τρέχουσα θέση, (0.2, 0).
 
-Και οι δύο διαδρομές ξεκινούν από την ίδια θέση. Για τη σχετική γραμμή, προσθέστε τις μετατοπίσεις X και Y στην τρέχουσα θέση για να λάβετε το άκρο· για την απόλυτη γραμμή, διαβάστε το άκρο άμεσα. Η αλλαγή του σημαιού χωρίς να μετατρέψετε τις συντεταγμένες θα περιγράψει διαφορετική διαδρομή.
+Και οι δύο διαδρομές ξεκινούν στην ίδια θέση. Για τη σχετική γραμμή, προσθέστε τα offset X και Y στη τρέχουσα θέση για να λάβετε το άκρο· για την απόλυτη, διαβάστε το άκρο άμεσα. Η αλλαγή της σημαίας χωρίς μετατροπή των συντεταγμένων θα περιγράψει διαφορετική διαδρομή.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -431,13 +450,13 @@ relativePath.add(aspose.slides.MotionCommandPathType.MoveTo, java.newArray("java
 relativePath.add(aspose.slides.MotionCommandPathType.LineTo, java.newArray("java.awt.geom.Point2D$Float", [java.newInstanceSync("java.awt.geom.Point2D$Float", java.newFloat(0.1), java.newFloat(0.1))]), aspose.slides.MotionPathPointsType.Corner, true);
 ```
 
-Αντιστοιχίστε οποιαδήποτε από τις διαδρομές σε μια συμπεριφορά κίνησης για να τη χρησιμοποιήσετε σε μια παρουσίαση. Το τελικό λογικό επιχείρημα επιλέγει σχετικές συντεταγμένες για αυτή την εντολή.
+Αναθέστε τη μία ή την άλλη διαδρομή σε μια κίνηση για χρήση στην παρουσίαση. Το τελικό λογικό όρισμα επιλέγει σχετικές συντεταγμένες για εκείνη την εντολή.
 
 ### **Αντικατάσταση Γραμμής με Καμπύλη**
 
-Ανοίξτε το `motion.pptx` και αντικαταστήστε την εντολή γραμμής του με μια κυβική καμπύλη. Δώστε πρώτα τα δύο σημεία ελέγχου, ακολουθούμενα από το άκρο.
+Ανοίξτε το `motion.pptx` και αντικαταστήστε την εντολή γραμμής με μια κυρτή καμπύλη. Πρώτα δώστε τα δύο σημεία ελέγχου, έπειτα το άκρο.
 
-Η αρχική θέση παρέχεται από την προηγούμενη εντολή. Τα πρώτα δύο σημεία διαμορφώνουν την καμπύλη, ενώ το τρίτο είναι ο προορισμός της· δεν είναι τρία διαδοχικά σημεία προορισμού. Η ενημέρωση του τύπου εντολής, του τύπου επεξεργασίας σημείων και του πίνακα σημείων μαζί διατηρεί το τμήμα συνεπές με τη νέα του γεωμετρία.
+Η αρχική θέση παρέχεται από την προηγούμενη εντολή. Τα πρώτα δύο σημεία σχηματίζουν την καμπύλη, ενώ το τρίτο είναι ο προορισμός· δεν πρόκειται για τρία διαδοχικά άκρα. Η ενημέρωση του τύπου εντολής, του τύπου επεξεργασίας σημείου και του πίνακα σημείων μαζί διατηρεί το τμήμα συνεπές με τη νέα του γεωμετρία.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -459,17 +478,23 @@ try {
 }
 ```
 
-Η διαδρομή στο `curve.pptx` εξακολουθεί να έχει τρεις εντολές· η μεσαία εντολή τώρα ορίζει μια καμπύλη.
+Η διαδρομή στο `curve.pptx` εξακολουθεί να έχει τρεις εντολές· η μεσαία εντολή ορίζεται τώρα ως καμπύλη.
+
+<!-- visual-explanation:custom-animation:start -->
+[![Το πορτοκαλί ευθύ τμήμα λήγει στο .25,0· η μπλε κυρτή αντικατάσταση χρησιμοποιεί δύο σημειωμένα σημεία ελέγχου και λήγει στο .3,.1.](visual-custom-animation-b1f00ab59d82.svg)](visual-custom-animation-b1f00ab59d82.svg)
+
+*Η αρχική γραμμή λήγει στο (0.25, 0). Η κυρτή αντικατάστασή της χρησιμοποιεί σημεία ελέγχου (0.1, 0) και (0.2, 0.1) και λήγει στο (0.3, 0.1). Η προηγούμενη εντολή παρέχει την έναρξη· τα σημεία ελέγχου δεν είναι διαδοχικοί προορισμοί.*
+<!-- visual-explanation:custom-animation:end -->
 
 ## **Επιθεώρηση και Επεξεργασία Αποθηκευμένης Διαδρομής**
 
-Κάθε [MotionCmdPath](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/motioncmdpath/) αποκαλύπτει τα [getPoints](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/motioncmdpath/#getPoints), [getCommandType](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/motioncmdpath/#getCommandType), [getPointsType](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/motioncmdpath/#getPointsType), και [isRelative](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/motioncmdpath/#isRelative). Τα παρακάτω παραδείγματα χρησιμοποιούν τη γνωστή διαδρομή τριών εντολών στο `motion.pptx`. Για αυθαίρετη είσοδο, εντοπίστε το επιθυμητό εφέ και ελέγξτε τους τύπους εντολών και τον αριθμό σημείων πριν την επεξεργασία κατά δείκτη.
+Κάθε [MotionCmdPath](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioncmdpath/) εκθέτει τις μεθόδους [getPoints](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioncmdpath/#getPoints), [getCommandType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioncmdpath/#getCommandType), [getPointsType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioncmdpath/#getPointsType) και [isRelative](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioncmdpath/#isRelative). Τα παρακάτω παραδείγματα χρησιμοποιούν τη γνωστή τριεντολή διαδρομή στο `motion.pptx`. Για αυθαίρετη είσοδο, εντοπίστε το επιθυμητό εφέ και ελέγξτε τους τύπους εντολών και αριθμό σημείων πριν την επεξεργασία με δείκτη.
 
-#### **Ανάγνωση Εντολών και Συντεταγμένων**
+### **Ανάγνωση Εντολών και Συντεταγμένων**
 
-Διαβάστε τη διαδρομή χωρίς να την αλλάξετε. Οι εντολές End και CloseLoop δεν χρειάζονται σημεία, έτσι επιτρέψτε έναν μηδενικό πίνακα σημείων.
+Διαβάστε τη διαδρομή χωρίς να την τροποποιήσετε. Οι εντολές End και CloseLoop δεν χρειάζονται σημεία, επομένως θέστε δυνατότητα για null array σημείων.
 
-Η έξοδος ζεύγεται κάθε αριθμητικό τύπο εντολής με τη σημαία σχετικών συντεταγμένων πριν καταγράψει τα σημεία του. Αυτό σας επιτρέπει να ξεχωρίσετε ένα άκρο από μια μετατόπιση πριν τροποποιήσετε τη διαδρομή. Μια καμπύλη θα κατέγραφε τρία σημεία, ενώ η ευθεία γραμμή σε αυτό το αρχείο καταγράφει μόνο ένα.
+Η έξοδος ζευγάρει κάθε αριθμητικό τύπο εντολής με τη σημαία σχετικών συντεταγμένων πριν καταγράψει τα σημεία του. Αυτό σας επιτρέπει να ξεχωρίσετε ένα άκρο από ένα offset πριν επεξεργαστείτε τη διαδρομή. Μια καμπύλη θα καταγράψει τρία σημεία, ενώ η ευθεία γραμμή σε αυτό το αρχείο καταγράφει μόνο ένα.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -496,13 +521,13 @@ try {
 }
 ```
 
-Η λίστα περιέχει ένα αρχικό σημείο, μια απόλυτη γραμμή που λήγει στο (0.25, 0), και μια εντολή λήξης.
+Η λίστα περιλαμβάνει σημείο εκκίνησης, ευθεία γραμμή απόλυτη στο (0.25, 0) και εντολή End.
 
-#### **Αλλαγή Άκρου**
+### **Αλλαγή Τελικού Σημείου**
 
 Ανοίξτε το `motion.pptx` και αντικαταστήστε τον πίνακα σημείων της γραμμής για να μετακινήσετε το άκρο της.
 
-Στο αρχείο εισόδου, ο δείκτης 0 είναι η αρχική εντολή και ο δείκτης 1 η γραμμή. Η αντικατάσταση του μοναδικού σημείου της γραμμής αλλάζει τον προορισμό της χωρίς να αλλάζει τον τύπο εντολής, τον χρόνο ή τη θέση της στη συλλογή. Επειδή η εντολή χρησιμοποιεί απόλυτες συντεταγμένες, το νέο ζευγάρι καθορίζει θέση αντί μετατόπισης.
+Στο αρχείο εισόδου, ο δείκτης 0 είναι η εντολή εκκίνησης και ο 1 είναι η γραμμή. Η αντικατάσταση του μοναδικού σημείου της γραμμής αλλάζει τον προορισμό της χωρίς να αλλάζει τον τύπο εντολής, τον χρονισμό ή τη θέση της στη συλλογή. Επειδή η εντολή χρησιμοποιεί απόλυτες συντεταγμένες, το νέο ζεύγος καθορίζει θέση και όχι πρόσθετο offset.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -523,11 +548,11 @@ try {
 
 Η γραμμή στο `motion-endpoint.pptx` λήγει στο (0.4, 0.1); το αρχικό αρχείο παραμένει αμετάβλητο.
 
-#### **Αντικατάσταση Τμήματος**
+### **Αντικατάσταση Τμήματος**
 
-Χρησιμοποιήστε τα [insert](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/motionpath/#insert) και [removeAt](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/motionpath/#removeAt) για να αντικαταστήσετε τη γραμμή στο `motion.pptx`. Η εισαγωγή μετατοπίζει την παλιά γραμμή στον δείκτη 2.
+Χρησιμοποιήστε τις μεθόδους [insert](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motionpath/#insert) και [removeAt](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motionpath/#removeAt) για να αντικαταστήσετε τη γραμμή στο `motion.pptx`. Η εισαγωγή μετατοπίζει την παλιά γραμμή στο δείκτη 2.
 
-Αυτό δείχνει την αντικατάσταση ενός αντικειμένου εντολής αντί για επεξεργασία των υφιστάμενων συντεταγμένων. Μετά την εισαγωγή, η συλλογή περιέχει προσωρινά την αρχική εντολή, τη νέα γραμμή, την παλιά γραμμή και την εντολή λήξης. Η αφαίρεση του δείκτη 2 απορρίπτει την παλιά γραμμή και αφήνει τη νέα διαδρομή στη θέση της.
+Αυτή η προσέγγιση αντικαθιστά ένα αντικείμενο εντολής αντί να επεξεργαστεί τις υπάρχουσες συντεταγμένες του. Μετά την εισαγωγή, η συλλογή περιέχει προσωρινά την εντολή εκκίνησης, τη νέα γραμμή, την παλιά γραμμή και την εντολή End. Η αφαίρεση του δείκτη 2 απορρίπτει την παλιά γραμμή και αφήνει τη νέα διαδρομή στη θέση της.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -548,13 +573,13 @@ try {
 }
 ```
 
-Η αποθηκευμένη διαδρομή εξακολουθεί να έχει τρεις εντολές, με τη νέα γραμμή να λήγει στο (0.2, 0.1) και την εντολή λήξης τέλος.
+Το αποθηκευμένο μονοπάτι διατηρεί τρεις εντολές, με τη νέα γραμμή να λήγει στο (0.2, 0.1) και την εντολή End στο τέλος.
 
 ## **Τροποποίηση και Επαλήθευση Υπάρχουσας Συμπεριφοράς**
 
-Όταν δεν είναι γνωστός ο δείκτης της συμπεριφοράς, επιλέξτε το με βάση τον τύπο. Αυτό το παράδειγμα ανοίγει το `rotation.pptx`, εντοπίζει το [RotationEffect](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/rotationeffect/), αλλάζει την γωνία και ελέγχει την αποθηκευμένη τιμή μετά το ξανά άνοιγμα.
+Όταν ο δείκτης της συμπεριφοράς είναι άγνωστος, επιλέξτε την κατά τύπο. Αυτό το παράδειγμα ανοίγει το `rotation.pptx`, εντοπίζει το [RotationEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/rotationeffect/), αλλάζει τη γωνία και ελέγχει την αποθηκευμένη τιμή μετά το άνοιγμα ξανά.
 
-Ο έλεγχος τύπου επιτρέπει στο βρόχο να παραλείψει συμπεριφορές που δεν είναι περιστροφές. Το δεύτερο φόρτωμα διαβάζει το αποθηκευμένο αρχείο σε ξεχωριστό αντικείμενο παρουσίασης, έτσι η σύγκριση ελέγχει τα αποθηκευμένα δεδομένα αντί της τιμής που παραμένει στη μνήμη. Αυτό το παράδειγμα υποθέτει ακόμη ότι το γνωστό εφέ είναι πρώτο στην κύρια ακολουθία· η επιλογή συμπεριφοράς με βάση τον τύπο δεν εντοπίζει το σωστό εφέ σε αυθαίρετη παρουσίαση.
+Ο έλεγχος τύπου επιτρέπει στο βρόχο να παραλείψει συμπεριφορές που δεν είναι περιστροφές. Το δεύτερο φόρτωμα διαβάζει το αποθηκευμένο αρχείο σε ξεχωριστό αντικείμενο παρουσίασης, έτσι η σύγκριση ελέγχει δεδομένα που διατηρήθηκαν, όχι την τιμή που παραμένει στη μνήμη. Το παράδειγμα υποθέτει ακόμα ότι το γνωστό εφέ είναι το πρώτο στην κύρια ακολουθία· η επιλογή με βάση τον τύπο δεν εντοπίζει σωστά το εφέ σε αυθαίρετη παρουσίαση.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -593,41 +618,41 @@ try {
 }
 ```
 
-Η έξοδος είναι `Rotation preserved: true`. Εφαρμόστε το ίδιο μοτίβο ελέγχου τύπου σε άλλες συμπεριφορές. Για πλήρη έλεγχο διατήρησης, συγκρίνετε το σχήμα-στόχο, το εφέ, τους τύπους και τη σειρά των συμπεριφορών, το χρόνο και τις εντολές διαδρομής. Χρησιμοποιήστε αριθμητική ανοχή για τιμές κινητής υποδιαστολής. Για παρουσίαση με άγνωστο σχεδιασμό κίνησης, δείτε [Ανάγνωση Κινήσεων Σχημάτων](/slides/el/nodejs-java/shape-animation/#read-shape-animations) για τη διέλευση των κύριων και διαδραστικών ακολουθιών.
+Το αποτέλεσμα είναι `Rotation preserved: true`. Εφαρμόστε το ίδιο μοτίβο ελέγχου τύπου σε άλλες συμπεριφορές. Για πλήρη έλεγχο διατήρησης, συγκρίνετε το σχήμα-στόχο, το εφέ, τους τύπους και τη σειρά των συμπεριφορών, τον χρονισμό και τις εντολές διαδρομής. Χρησιμοποιήστε αριθμητική ανοχή για τιμές κινητής υποδιαστολής. Για παρουσίαση με άγνωστη διάταξη κίνησης, δείτε [Read Shape Animations](/slides/el/nodejs-java/shape-animation/#read-shape-animations) για την εξερεύνηση των κύριων και διαδραστικών ακολουθιών.
 
 ## **Σειρά Συμπεριφορών, Προεπιλογές και Αναπαραγωγή**
 
-Η σειρά στη [BehaviorCollection](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/behaviorcollection/) είναι η αποθηκευμένη σειρά των λειτουργιών ενός εφέ. Δεν είναι λίστα αναπαραγωγής όπου κάθε συμπεριφορά περιμένει αυτόματα την προηγούμενη. Ο χρόνος και το περιβάλλον εφέ καθορίζουν το χρονοπρόγραμμα. Οι συμπεριφορές μπορούν να επικαλύπτονται, και λειτουργίες στο ίδιο χαρακτηριστικό μπορεί να αλληλεπιδρούν μέσω των [getAdditive](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/behavior/#getAdditive) και [getAccumulate](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/behavior/#getAccumulate). Μην χρησιμοποιείτε μόνο την επαναταξινόμηση της συλλογής για να προγραμματίσετε «μετακίνηση, στη συνέχεια περιστροφή»· χρησιμοποιήστε ρητό χρόνο ή ξεχωριστά εφέ όπως περιγράφεται στην ενότητα [Κίνηση Σχήματος](/slides/el/nodejs-java/shape-animation/).
+Η σειρά στην [BehaviorCollection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/) είναι η αποθηκευμένη σειρά των ενέργειών του εφέ. Δεν αποτελεί λίστα αναπαραγωγής όπου κάθε συμπεριφορά περιμένει αυτόματα την προηγούμενη. Ο χρονισμός και το περιβάλλον εφέ καθορίζουν το πρόγραμμα. Οι συμπεριφορές μπορούν να επικαλύπτονται, και οι ενέργειες στην ίδια ιδιότητα μπορεί να αλληλεπιδρούν μέσω των [getAdditive](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behavior/#getAdditive) και [getAccumulate](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behavior/#getAccumulate). Μην χρησιμοποιείτε μόνο την επαναδιαρρύθμιση της συλλογής για να προγραμματίσετε «μετακίνηση, μετά περιστροφή»· χρησιμοποιήστε ρητό χρονισμό ή ξεχωριστά εφέ όπως περιγράφεται στο [Κίνηση Σχήματος](/slides/el/nodejs-java/shape-animation/).
 
-Τα [getType](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/effect/#getType) και [getSubtype](https://reference.aspose.com/slides/el/nodejs-java/aspose.slides/effect/#getSubtype) του εφέ περιγράφουν το προεπιλεγμένο εφέ του. Δεν αποτελούν πλήρη περιγραφή ενός επεξεργασμένου δένδρου συμπεριφορών. Επιλέξτε το προεπιλεγμένο εφέ και τον υποτύπο πριν προσαρμόσετε τις συμπεριφορές: η αλλαγή του προεπιλεγμένου εφέ μπορεί να ξαναχτίσει τη συλλογή και να διαγράψει τις προσαρμοσμένες σας λειτουργίες. Για παράδειγμα, η αλλαγή ενός προσαρμοσμένου εφέ Spin σε Fade μπορεί να αντικαταστήσει τη συμπεριφορά περιστροφής με συμπεριφορές set και filter. Ελέγξτε ξανά τη συλλογή μετά την αλλαγή του προεπιλεγμένου εφέ ή του υποτύπου. Η εκκαθάριση των προεπιλεγμένων συμπεριφορών μπορεί επίσης να αφαιρέσει λειτουργίες ορατότητας ή εκκίνησης που απαιτούνται από το προεπιλεγμένο εφέ. Τα παραδείγματα χρησιμοποιούν εκ προθέσεως ορατά σχήματα και αντικαθιστούν τις συμπεριφορές· δεν ανακατασκευάζουν κάθε υλοποίηση προεπιλογής.
+Το [getType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effect/#getType) και το [getSubtype](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effect/#getSubtype) του εφέ περιγράφουν το preset του. Δεν αποτελούν πλήρη περιγραφή ενός επεξεργασμένου δέντρου συμπεριφορών. Επιλέξτε το preset και τον υποτύπο πριν προσαρμόσετε τις συμπεριφορές: η αλλαγή του preset μπορεί να ξαναχτίσει τη συλλογή και να αφαιρέσει τις προσαρμοσμένες ενέργειές σας. Για παράδειγμα, η αλλαγή ενός προσαρμοσμένου εφέ Spin σε Fade μπορεί να αντικαταστήσει τη συμπεριφορά περιστροφής με συμπεριφορές set και filter. Ελέγξτε ξανά τη συλλογή μετά την αλλαγή preset ή υποτύπου. Η εκκαθάριση των συμπεριφορών preset μπορεί επίσης να αφαιρέσει ενέργειες ορατότητας ή αρχικοποίησης που απαιτεί το preset. Τα παραδείγματα χρησιμοποιούν σχήματα ορατά και αντικαθιστούν τις συμπεριφορές· δεν επαναδημιουργούν την υλοποίηση κάθε preset.
 
-## **Συμβατότητα Μορφών**
+## **Συμβατότητα Μορφής**
 
-Ένα διατηρημένο δένδρο συμπεριφορών δεν εγγυάται την ίδια αναπαραγωγή σε κάθε προγράμμα προβολής ή μηχανή εξαγωγής. Ελέγξτε τα αποθηκευμένα δεδομένα και το παραγόμενο αποτέλεσμα ξεχωριστά.
+Ένα διατηρημένο δέντρο συμπεριφορών δεν εγγυάται την ίδια αναπαραγωγή σε κάθε πρόγραμμα προβολής ή εξαγωγέα. Ελέγξτε τα αποθηκευμένα δεδομένα και την παραχθείσα έξοδο χωριστά.
 
-| Μορφή ή έξοδος | Τι πρέπει να ελεγχθεί |
+| Μορφή ή έξοδος | Τι να επαληθευτεί |
 | --- | --- |
-| PPTX | Χρησιμοποιήστε το ως κύρια μορφή για αυτά τα παραδείγματα. Ανοίξτε το ξανά για να επαληθεύσετε το επεξεργάσιμο δένδρο συμπεριφορών, έπειτα ελέγξτε την αναπαραγωγή στην επιθυμητή έκδοση του PowerPoint. |
-| PPT | Η παλαιότερη δυαδική αναπαράσταση μπορεί να διαφέρει από το PPTX. Δοκιμάστε έναν ξεχωριστό κύκλο αποθήκευσης-ανοίγματος και αναπαραγωγής· μην θεωρείτε ότι υποστηρίζεται κάθε προσαρμοσμένος συνδυασμός με επιτυχία του PPTX. |
-| PDF, PNG, JPEG, and other static slide images | Περιέχουν μια στατική αναπαράσταση της διαφάνειας, όχι μια αναγγέλλσιμη χρονογραμμή κίνησης ή εγγυημένο τελικό καρέ κίνησης. |
-| [HTML5](/slides/el/nodejs-java/export-to-html5/) | Μπορεί να αναπαράγει υποστηριζόμενες κινήσεις όταν η κίνηση σχήματος είναι ενεργοποιημένη στις επιλογές εξαγωγής. Δοκιμάστε προσαρμοσμένους συνδυασμούς στον περιηγητή. |
-| [Animated GIF](/slides/el/nodejs-java/convert-powerpoint-to-animated-gif/) | Αποθηκεύει τα καρέ που αποτυπώνονται, όχι επεξεργάσιμες συμπεριφορές ή αλληλεπιδράσεις που ενεργοποιούνται με κλικ. Ελέγξτε την πραγματική κίνηση που αποτυπώθηκε. |
-| [Video](/slides/el/nodejs-java/convert-powerpoint-to-video/) | Αποδίδει τα καρέ κίνησης και τα κωδικοποιεί ως βίντεο. Η υποστήριξη περιορίζεται στις [υποστηριζόμενες κινήσεις και εφέ](/slides/el/nodejs-java/convert-powerpoint-to-video/#supported-animations-and-effects) του εξαγωγέα· οι εντολές και τα διαδραστικά γεγονότα δεν γίνονται επεξεργάσιμη χρονογραμμή. |
+| PPTX | Χρησιμοποιήστε το ως κύρια μορφή για αυτά τα παραδείγματα. Ανοίξτε το ξανά για να ελέγξετε το επεξεργάσιμο δέντρο συμπεριφορών, έπειτα ελέγξτε την αναπαραγωγή στην ενδεδειγμένη έκδοση του PowerPoint. |
+| PPT | Η παλαιότερη δυαδική αναπαράσταση μπορεί να διαφέρει από το PPTX. Δοκιμάστε ξεχωριστό κύκλο αποθήκευσης‑ανοίγματος και αναπαραγωγής· μην υποθέτετε υποστήριξη για κάθε συνδυασμό από την επιτυχία του PPTX. |
+| PDF, PNG, JPEG και άλλες στατικές εικόνες διαφάνειας | Περιέχουν στατική αναπαράσταση διαφάνειας, όχι αναγνώσιμο χρονοδιάγραμμα κίνησης ή εγγυημένο τελικό καρέ κίνησης. |
+| [HTML5](/slides/el/nodejs-java/export-to-html5/) | Μπορεί να παίξει υποστηριζόμενες κινήσεις όταν η κίνηση σχήματος είναι ενεργοποιημένη στις επιλογές εξαγωγής. Δοκιμάστε προσαρμοσμένους συνδυασμούς στο πρόγραμμα περιήγησης. |
+| [Animated GIF](/slides/el/nodejs-java/convert-powerpoint-to-animated-gif/) | Αποθηκεύει καρέ που αποδόθηκαν, όχι επεξεργάσιμες συμπεριφορές ή αλληλεπίδραση κλικ. Ελέγξτε την πραγματική κίνηση που αποδόθηκε. |
+| [Video](/slides/el/nodejs-java/convert-powerpoint-to-video/) | Αποδίδει καρέ κίνησης και τα κωδικοποιεί ως βίντεο. Η υποστήριξη περιορίζεται στις [supported animations and effects](/slides/el/nodejs-java/convert-powerpoint-to-video/#supported-animations-and-effects) του renderer· οι εντολές και τα διαδραστικά γεγονότα δεν γίνονται επεξεργάσιμο χρονοδιάγραμμα. |
 
 ## **Συχνές Ερωτήσεις**
 
-**Γιατί το εφέ μου περιέχει συμπεριφορές πριν προσθέσω κάτι;**
+**Γιατί το εφέ μου περιέχει συμπεριφορές πριν προσθέσω καμία;**
 
-Δημιουργώντας ένα προεπιλεγμένο εφέ μπορεί να δημιουργήσει τις υποκείμενες λειτουργίες του. Επιθεωρήστε τις πριν αποφασίσετε αν θα επεκτείνετε το προεπιλεγμένο εφέ ή θα αντικαταστήσετε τις συμπεριφορές του.
+Η δημιουργία προεπιλεγμένου εφέ μπορεί να δημιουργήσει τις υποκείμενες ενέργειές του. Εξετάστε τες πριν αποφασίσετε αν θα επεκτείνετε το preset ή θα αντικαταστήσετε τις συμπεριφορές του.
 
-**Κάνει η μετακίνηση μιας συμπεριφοράς στην αρχή να παίζει πρώτη;**
+**Κάνει η μετακίνηση μιας συμπεριφοράς στην αρχή το να παιχθεί πρώτη;**
 
-Δεν είναι απαραίτητα. Η σειρά της συλλογής δεν υποκαθιστά τον χρόνο. Ελέγξτε τις καθυστερήσεις, τις διάρκειες και τις αλληλεπιδράσεις μεταξύ λειτουργιών στο ίδιο χαρακτηριστικό.
+Όχι απαραίτητα. Η σειρά της συλλογής δεν αντικαθιστά τον χρονισμό. Ελέγξτε τις καθυστερήσεις, τις διάρκειες και τις αλληλεπιδράσεις μεταξύ των εντολών στην ίδια ιδιότητα.
 
-**Γιατί μια εντολή λήξης δεν έχει σημεία;**
+**Γιατί μια εντολή End δεν έχει σημεία;**
 
-Σηματοδοτεί το τέλος της διαδρομής και δεν χρειάζονται συντεταγμένες. Ελέγξτε για έναν μηδενικό πίνακα σημείων όταν επιθεωρείτε μια διαδρομή που διαβάζεται από αρχείο.
+Σηματοδοτεί το τέλος της διαδρομής και δεν χρειάζεται συντεταγμένες. Ελέγξτε για null array σημείων όταν εξετάζετε μια διαδρομή που διαβάζεται από αρχείο.
 
-**Είναι ένα επιτυχημένο κύκλο γύρο αρκετό για να επιβεβαιώσει την αναπαραγωγή;**
+**Είναι ένα επιτυχημένο round‑trip επαρκές για την επιβεβαίωση της αναπαραγωγής;**
 
-Όχι. Το άνοιγμα ξανά επιβεβαιώνει τη διατήρηση των ιδιοτήτων που ελέγξατε. Δοκιμάστε τον αναπαραγωγό παρουσίασης ή την εξαγωγή με κινούμενα γραφικά ξεχωριστά για να επιβεβαιώσετε τη μορφή συμπεριφοράς του.
+Όχι. Η επαναφορά ελέγχει μόνο τη διατήρηση των ιδιοτήτων που ελέγξατε. Δοκιμάστε τον προορισμένο προγραμματιστή παρουσίασης ή την εξαγωγή animation ξεχωριστά για να επιβεβαιώσετε τη οπτική συμπεριφορά.

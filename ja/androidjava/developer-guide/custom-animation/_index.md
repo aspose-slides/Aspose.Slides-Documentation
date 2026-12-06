@@ -1,5 +1,5 @@
 ---
-title: Androidでカスタム アニメーション ビヘイビアを作成および変更する
+title: Androidでカスタム アニメーション ビヘイビアを作成および変更
 linktitle: カスタム アニメーション
 type: docs
 weight: 151
@@ -13,34 +13,34 @@ keywords:
 - Android
 - Java
 - Aspose.Slides
-description: "Java を使用した Android 用 Aspose.Slides で、PowerPoint プレゼンテーションのカスタム アニメーション ビヘイビアおよび編集可能なモーション パスを作成、検査、変更します。"
+description: "Aspose.Slides for Android via Java を使用して、PowerPoint プレゼンテーションでカスタム アニメーション ビヘイビアと編集可能なモーション パスを作成、検査、変更します。"
 ---
 ## **概要**
 
-カスタム アニメーション ビヘイビアを使用すると、カラーの変更、シェイプの回転、編集可能なモーション パスの追従など、アニメーション効果内の個々の操作を制御できます。このガイドでは、ビヘイビアの作成と組み合わせ、タイミングの設定、既存アニメーションの検査と変更、そしてプレゼンテーションの保存と再オープン後もプロパティが保持されることを確認する方法を示します。
+カスタム アニメーション ビヘイビアは、色の変更、シェイプの回転、編集可能なモーション パスの追従など、アニメーション効果内の個々の操作を制御できます。本ガイドでは、ビヘイビアの作成と組み合わせ、タイミングの設定、既存アニメーションの検査と変更、そしてプロパティが保存後やプレゼンテーションの再オープン後も保持されることを確認する方法を示します。
 
-事前定義済みの効果やクリック トリガーについては、[シェイプ アニメーション](/slides/ja/androidjava/shape-animation/)をご覧ください。
+事前定義されたエフェクトとクリック トリガーについては、[シェイプ アニメーション](/slides/ja/androidjava/shape-animation/) を参照してください。
 
-## **アニメーション モデルの理解**
+## **アニメーションモデルの理解**
 
-アニメーションは **Timeline → Sequence → Effect → Behaviors** と構成されます。
+アニメーションは **Timeline → Sequence → Effect → Behaviors** の階層で構成されます:
 
-- The [getTimeline](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/ibaseslide/#getTimeline--) メソッドはスライドのタイムラインを返し、メイン シーケンスとインタラクティブ シーケンスが含まれます。
-- An [ISequence](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/isequence/) は効果を含み、異なるシェイプを対象にすることがあります。
-- An [IEffect](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/ieffect/) は対象シェイプ、プリセット、サブタイプ、効果のタイミングを識別します。
-- The collection returned by [IEffect.getBehaviors](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/ieffect/#getBehaviors--) が返すコレクションには、効果を実装する操作（カラーの変更、移動、回転、プロパティの設定など）が含まれます。
+- The [getTimeline](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibaseslide/#getTimeline--) メソッドはスライドのタイムラインを返し、メインシーケンスとインタラクティブシーケンスを含みます。
+- An [ISequence](https://reference.aspose.com/slides/androidjava/com.aspose.slides/isequence/) はエフェクトを含み、異なるシェイプを対象にすることがあります。
+- An [IEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffect/) は対象シェイプ、プリセット、サブタイプ、エフェクトのタイミングを識別します。
+- The collection returned by [IEffect.getBehaviors](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffect/#getBehaviors--) には、色の変更、移動、回転、プロパティ設定など、エフェクトを実装する操作が含まれます。
 
 ## **個別ビヘイビアの作成**
 
-[ISequence.addEffect](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/isequence/#addEffect-com.aspose.slides.IShape-int-int-int-) を呼び出して効果を作成し、[getBehaviors] コレクションにアクセスします。プリセットはこのコレクションを自動的に構成できます。プリセットを拡張する場合はその操作を保持し、意図的に置き換える場合は [clear](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/ibehaviorcollection/#clear--) を使用します。
+Call [ISequence.addEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/isequence/#addEffect-com.aspose.slides.IShape-int-int-int-) to create an effect and access the [getBehaviors](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffect/#getBehaviors--) collection. A preset can populate this collection automatically. Keep its operations when extending the preset, or use [clear](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorcollection/#clear--) when deliberately replacing them.
 
-[IBehaviorFactory](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/ibehaviorfactory/) は下記に示す 8 つのビヘイビア タイプを作成します。モーションは [モーション パスの作成](#build-a-motion-path) で取り上げられています。各スニペットにはインポートが含まれ、実行文はメソッド内に配置してください。後の編集例では使用する出力ファイルが示されています。Android では、サンプルファイル名をアプリがアクセス可能なディレクトリ（例：アプリの files ディレクトリ）内の完全パスに置き換えてください。
+[IBehaviorFactory](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorfactory/) は下記の 8 種類のビヘイビアを作成します。モーションは [Build a Motion Path](#build-a-motion-path) で取り上げます。各スニペットにはインポートが含まれています; 実行可能ステートメントはメソッド内に配置してください。後の編集例では使用する出力ファイルを示します。Android では、サンプル ファイル名をアプリがアクセスできるディレクトリ (例: アプリの files ディレクトリ) のフルパスに置き換えてください。
 
 ### **回転**
 
-[createRotationEffect](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/ibehaviorfactory/#createRotationEffect--) を使用して回転を作成します。[getBy](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/irotationeffect/#getBy--) は相対角度（度）を指定し、[getFrom](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/irotationeffect/#getFrom--) と [getTo](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/irotationeffect/#getTo--) は終点を指定します。
+Use [createRotationEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorfactory/#createRotationEffect--) to create a rotation. [getBy](https://reference.aspose.com/slides/androidjava/com.aspose.slides/irotationeffect/#getBy--) specifies a relative angle in degrees; [getFrom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/irotationeffect/#getFrom--) and [getTo](https://reference.aspose.com/slides/androidjava/com.aspose.slides/irotationeffect/#getTo--) specify endpoints.
 
-例では Spin 効果から開始し、プリセットの操作を 1 つの回転ビヘイビアに置き換え、その操作に 2 秒の期間を設定します。90 度の相対角度はシェイプの開始向きからの 1/4 回転を表すため、明示的な開始角度は不要です。
+例では Spin エフェクトから開始し、プリセットの操作を 1 つの回転ビヘイビアに置き換え、その操作に 2 秒の継続時間を設定します。90 度の相対角度はシェイプの開始向きからの1/4回転を表すため、明示的な開始角度は不要です。
 
 ```java
 import com.aspose.slides.*;
@@ -67,13 +67,13 @@ try {
 }
 ```
 
-`rotation.pptx` には 1 つのシェイプと 1 つの回転ビヘイビアが含まれます。以下のコレクション、タイミング、回転編集の例はこのファイルを使用します。
+`rotation.pptx` には 1 つのシェイプと 1 つの回転ビヘイビアが含まれます。以下のコレクション、タイミング、回転編集例はこのファイルを使用します。
 
-### **拡大縮小**
+### **スケール**
 
-[createScaleEffect](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/ibehaviorfactory/#createScaleEffect--) を X/Y パーセンテージで使用します。[getFrom](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/iscaleeffect/#getFrom--) と [getTo](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/iscaleeffect/#getTo--) は開始サイズと終了サイズを表し、[getBy](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/iscaleeffect/#getBy--) は相対変化を表します。ここで 100 は元のサイズを意味します。
+Use [createScaleEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorfactory/#createScaleEffect--) with X/Y percentages: [getFrom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iscaleeffect/#getFrom--) and [getTo](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iscaleeffect/#getTo--) describe the starting and ending size, while [getBy](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iscaleeffect/#getBy--) describes a relative change. Here, 100 means the original size.
 
-例では両方の次元を 100% から 125% に 2 秒かけて拡大します。水平・垂直のパーセンテージを同じにするとシェイプの比率が保たれ、異なるパーセンテージにすると一方の次元がより伸びます。
+例では両方の次元を 100% から 125% に 2 秒かけて拡大します。水平・垂直のパーセンテージを同等にするとシェイプの比率が保たれ、異なるパーセンテージにすると一方の次元が伸びます。
 
 ```java
 import com.aspose.slides.*;
@@ -104,9 +104,9 @@ try {
 
 ### **カラー**
 
-[createColorEffect](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/ibehaviorfactory/#createColorEffect--) を使用して塗りを青からオレンジに変更します。[getFrom](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/icoloreffect/#getFrom--) と [getTo](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/icoloreffect/#getTo--) はカラーで、[getBy](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/icoloreffect/#getBy--) はカラーオフセットです。[IBehavior.getProperties](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/ibehavior/#getProperties--) はアニメーション対象の属性を特定します。
+Choose how PowerPoint interpolates between the [getFrom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icoloreffect/#getFrom--) and [getTo](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icoloreffect/#getTo--) fill colors with [IColorEffect.setColorSpace](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icoloreffect/#setColorSpace-int-). [ColorSpace.RGB](https://reference.aspose.com/slides/androidjava/com.aspose.slides/colorspace/#RGB) interpolates the red, green, and blue channels. HSL uses hue, saturation, and lightness. For HSL, [IColorEffect.setDirection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icoloreffect/#setDirection-int-) selects the [clockwise or counterclockwise](https://reference.aspose.com/slides/androidjava/com.aspose.slides/colordirection/) path around the hue wheel. Both directions play from the starting color to the ending color while the shape stays in place.
 
-シェイプの単色塗りは青で初期化され、アニメーションの開始カラーに一致します。塗りカラー属性を選択することで、ビヘイビアがシェイプのどの部分を変更すべきかが決まります。カラーの終点だけでは属性は特定できません。保存された効果は 2 秒でオレンジに遷移することを記述しています。
+例では [createColorEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorfactory/#createColorEffect--) を使用して、3 つの矩形の塗りを赤から青へアニメーションさせます。すべて同時に開始し、6 秒間実行します。
 
 ```java
 import com.aspose.slides.*;
@@ -116,34 +116,49 @@ Presentation presentation = new Presentation();
 try {
     ISlide slide = presentation.getSlides().get_Item(0);
 
-    IAutoShape shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, 100, 100, 160, 80);
-    shape.getFillFormat().setFillType(FillType.Solid);
-    shape.getFillFormat().getSolidFillColor().setColor(Color.BLUE);
-
-    IEffect effect = slide.getTimeline().getMainSequence().addEffect(shape, EffectType.ChangeFillColor, EffectSubtype.None, EffectTriggerType.OnClick);
-    effect.getBehaviors().clear();
-
     IBehaviorFactory factory = new BehaviorFactory();
-    IColorEffect color = factory.createColorEffect();
-    color.getProperties().add(BehaviorProperty.getFillColor().getValue());
-    color.getFrom().setColor(Color.BLUE);
-    int orange = Color.rgb(255, 165, 0);
-    color.getTo().setColor(orange);
-    color.getTiming().setDuration(2f);
 
-    effect.getBehaviors().add(color);
+    String[] labels = { "RGB", "HSL clockwise", "HSL counterclockwise" };
+    int[] spaces = { ColorSpace.RGB, ColorSpace.HSL, ColorSpace.HSL };
+    int[] directions = { ColorDirection.Clockwise, ColorDirection.Clockwise, ColorDirection.CounterClockwise };
 
-    presentation.save("color.pptx", SaveFormat.Pptx);
+    int x = 30;
+    for (int i = 0; i < labels.length; i++) {
+        IAutoShape shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, x, 190, 210, 120);
+        shape.addTextFrame(labels[i]);
+        shape.getFillFormat().setFillType(FillType.Solid);
+        shape.getFillFormat().getSolidFillColor().setColor(Color.RED);
+
+        IEffect effect = slide.getTimeline().getMainSequence().addEffect(shape, EffectType.ChangeFillColor, EffectSubtype.None, EffectTriggerType.WithPrevious);
+        effect.getBehaviors().clear();
+
+        IColorEffect color = factory.createColorEffect();
+        color.getProperties().add(BehaviorProperty.getFillColor().getValue());
+        color.getFrom().setColor(Color.RED);
+        color.getTo().setColor(Color.BLUE);
+        color.setColorSpace(spaces[i]);
+        color.setDirection(directions[i]);
+        color.getTiming().setDuration(6f);
+        effect.getBehaviors().add(color);
+
+        x += 225;
+    }
+
+    presentation.save("color-spaces.pptx", SaveFormat.Pptx);
 } finally {
     presentation.dispose();
 }
 ```
 
+`color-spaces.pptx` を PowerPoint で開き **F5** キーでスライドショーを開始します。遷移の途中で塗りの変化を確認してください。RGB 矩形は濃い紫を通過し、時計回り HSL 矩形は緑を、反時計回り HSL 矩形は明るいマゼンタを通ります。
+
+![PowerPoint で赤から青へ変化する 3 つの矩形。暗い紫、緑、マゼンタをそれぞれ通過します。](color-spaces.gif)
+
 ### **フィルタ**
 
-[createFilterEffect](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/ibehaviorfactory/#createFilterEffect--) を使用してワイプを選択します。[getType](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/ifiltereffect/#getType--)、[getSubtype](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/ifiltereffect/#getSubtype--)、[getReveal](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/ifiltereffect/#getReveal--) がフィルタ、方向、そしてシェイプを表示するか隠すかを指定します。
+Use [createFilterEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorfactory/#createFilterEffect--) to select a wipe. [getType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifiltereffect/#getType--), [getSubtype](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifiltereffect/#getSubtype--), and [getReveal](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifiltereffect/#getReveal--) specify the filter, direction, and whether to reveal or hide the shape.
 
-この例では右方向サブタイプでシェイプを表示する 2 秒間のワイプを設定します。フィルタ設定は効果内のビヘイビアに属するため、プリセットの元の操作を削除した後に構成します。
+この例では、右方向サブタイプを使用した 2 秒のワイプでシェイプを表示するように構成します。フィルタ設定はエフェクト内部のビヘイビアに属するため、プリセットの元の操作を削除した後に設定します。
 
 ```java
 import com.aspose.slides.*;
@@ -174,9 +189,9 @@ try {
 
 ### **プロパティ**
 
-[createPropertyEffect](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/ibehaviorfactory/#createPropertyEffect--) を使用して不透明度をアニメーションします。[getFrom](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/ipropertyeffect/#getFrom--)、[getTo](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/ipropertyeffect/#getTo--)、[getBy](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/ipropertyeffect/#getBy--) は文字列で、[getValueType](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/ipropertyeffect/#getValueType--) と [getCalcMode](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/ipropertyeffect/#getCalcMode--) によって解釈されます。すべてのパラメータを同時に設定するのではなく、終点または相対オフセットを選択してください。
+Use [createPropertyEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorfactory/#createPropertyEffect--) to animate opacity. [getFrom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ipropertyeffect/#getFrom--), [getTo](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ipropertyeffect/#getTo--), and [getBy](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ipropertyeffect/#getBy--) are strings interpreted using [getValueType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ipropertyeffect/#getValueType--) and [getCalcMode](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ipropertyeffect/#getCalcMode--). Choose endpoints or a relative offset rather than setting all three indiscriminately.
 
-ここでは属性として不透明度を選択し、文字列は 25% の不透明度から完全不透明度への変化を表します。線形補間によりこれらの値の間を徐々に変化します。この例を別の属性に適用する場合は、その属性に適した値タイプと終点値を選択してください。
+ここでは属性として不透明度を選択し、数値文字列は 25% の不透明度から完全な不透明度への変化を表します。線形補間により徐々に変化します。この例を別の属性に適用する場合は、属性に適した値タイプとエンドポイントを選択してください。
 
 ```java
 import com.aspose.slides.*;
@@ -207,11 +222,11 @@ try {
 }
 ```
 
-### **設定**
+### **セット**
 
-[createSetEffect](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/ibehaviorfactory/#createSetEffect--) を使用して [getTo](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/iseteffect/#getTo--) により可視性を割り当てます。Set ビヘイビアは終点間を補間しません。
+Use [createSetEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorfactory/#createSetEffect--) to assign visibility through [getTo](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iseteffect/#getTo--). A set behavior does not interpolate between endpoints.
 
-例では可視性属性を選択し、ビヘイビア実行時に文字列 `visible` を設定します。最小限のプレゼンテーションでは矩形は既に可視なので、単独では明確な視覚変化は見られないかもしれません。この操作は、シェイプの表示/非表示を制御する他のビヘイビアと組み合わせる際に有用です。
+例では visibility 属性を選択し、ビヘイビア実行時に文字列 `visible` を割り当てます。この最小プレゼンテーションでは矩形は既に表示されているため、単独では目立った変化はないでしょう。大きなエフェクトの一部として、シェイプの表示/非表示を制御する際に有用です。
 
 ```java
 import com.aspose.slides.*;
@@ -240,9 +255,9 @@ try {
 
 ### **コマンド**
 
-[createCommandEffect](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/ibehaviorfactory/#createCommandEffect--) を使用し、[getType](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/icommandeffect/#getType--)、[getCommandString](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/icommandeffect/#getCommandString--)、[getShapeTarget](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/icommandeffect/#getShapeTarget--) を構成します。作業ディレクトリに `sample.wav` という WAV 録音を配置してください。この例では [addAudioFrameEmbedded](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/ishapecollection/#addAudioFrameEmbedded-float-float-float-float-java.io.InputStream-) で埋め込み、再生コマンドをオーディオ フレームに付加します。
+Use [createCommandEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorfactory/#createCommandEffect--) and configure [getType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icommandeffect/#getType--), [getCommandString](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icommandeffect/#getCommandString--), and [getShapeTarget](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icommandeffect/#getShapeTarget--). Place a WAV recording named `sample.wav` in the working directory. This example embeds it with [addAudioFrameEmbedded](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapecollection/#addAudioFrameEmbedded-float-float-float-float-java.io.InputStream-) and attaches a play command to the audio frame.
 
-オーディオ フレームは効果のターゲットでもあり、コマンドのターゲットでもあります。これにより再生要求が埋め込み録音に結び付けられます。コマンド文字列単体ではどのメディアオブジェクトを制御するか特定できません。効果はスライドショー中のクリックで開始するよう構成されています。
+オーディオフレームはエフェクトの対象でもあり、コマンドの対象でもあります。これにより、埋め込み録音の再生要求がフレームに結び付けられます。コマンド文字列単体ではどのメディアオブジェクトを制御するかは特定できません。エフェクトはスライドショー中のクリックで開始するように構成されています。
 
 ```java
 import com.aspose.slides.*;
@@ -276,13 +291,13 @@ try {
 }
 ```
 
-保存するとコマンドは `command.pptx` に格納されますが、録音は再生されません。再生にはコマンドとメディアターゲットをサポートするスライドショー プレーヤーが必要です。
+保存するとコマンドは `command.pptx` に格納されますが、録音は再生されません。再生にはコマンドとメディア対象をサポートするスライドショー プレイヤーが必要です。
 
-## **ビヘイビア コレクションの管理**
+## **ビヘイビアコレクションの管理**
 
-[IBehaviorCollection](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/ibehaviorcollection/) は [add](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/ibehaviorcollection/#add-com.aspose.slides.IBehavior-)、[insert](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/ibehaviorcollection/#insert-int-com.aspose.slides.IBehavior-)、[remove](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/ibehaviorcollection/#remove-com.aspose.slides.IBehavior-)、[removeAt](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/ibehaviorcollection/#removeAt-int-) をサポートします。この例では `rotation.pptx` を開き、拡大縮小を追加し、回転の前に移動させ、回転を削除します。同じオブジェクトを削除して再挿入すると、コピーを作らずに格納位置が変更されます。
+[IBehaviorCollection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorcollection/) は [add](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorcollection/#add-com.aspose.slides.IBehavior-)、[insert](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorcollection/#insert-int-com.aspose.slides.IBehavior-)、[remove](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorcollection/#remove-com.aspose.slides.IBehavior-)、[removeAt](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorcollection/#removeAt-int-) をサポートします。この例では `rotation.pptx` を開き、スケーリングを追加し、回転の前に移動させ、回転を削除します。同じオブジェクトを削除して再挿入するとコピーされずに位置が変更されます。
 
-編集のシーケンスによりコレクションは rotation–scale → scale–rotation → scale の順に変化します。インデックスは現在のコレクションを基準にするため、再配置後の回転の新しいインデックスを使用して削除します。最終的な列挙で保存されるビヘイビアが確認できます。
+編集の順序によりコレクションは rotation–scale → scale–rotation → scale の順に変化します。インデックスは現在のコレクションを指すため、削除は再配置後の回転の新しいインデックスを使用します。最終的な列挙で保存されるビヘイビアを確認します。
 
 ```java
 import com.aspose.slides.*;
@@ -313,17 +328,17 @@ try {
 }
 ```
 
-出力は `ScaleEffect`：拡大縮小のみが残ります。コレクション順序自体はビヘイビアを連続して実行させるスケジューリングにはなりません。すべての操作を置き換えるときだけコレクションをクリアしてください。
+出力は `ScaleEffect` だけです。コレクションの順序自体がビヘイビアを連続再生させるわけではありません。すべての操作を置き換える場合のみ、コレクションをクリアしてください。
 
-## **ビヘイビア タイミングの構成**
+## **ビヘイビアのタイミング設定**
 
-[IBehavior.getTiming](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/ibehavior/#getTiming--) は [ITiming](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/itiming/) を公開し、[IEffect.getTiming](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/ieffect/#getTiming--) とは独立しています。効果のタイミングはエンclosing effect をスケジュールし、ビヘイビアのタイミングはその内部の操作を記述します。
+[IBehavior.getTiming](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehavior/#getTiming--) は [IEffect.getTiming](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffect/#getTiming--) とは独立して [ITiming](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itiming/) を公開します。エフェクトのタイミングはエフェクト全体をスケジュールし、ビヘイビアのタイミングはその内部の操作を記述します。
 
 ### **期間、遅延、繰り返し、加速の設定**
 
-`rotation.pptx` を開き、秒単位で期間 ([getDuration](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/itiming/#getDuration--)) とトリガー遅延 ([getTriggerDelayTime](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/itiming/#getTriggerDelayTime--)) を設定し、[setRepeatCount](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/itiming/#setRepeatCount-float-) で繰り返し回数を構成します。[getAccelerate](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/itiming/#getAccelerate--) と [getDecelerate](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/itiming/#getDecelerate--) は期間の分数であり、合計は最大で 1 にしてください。
+`rotation.pptx` を開き、秒単位で期間 ([getDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itiming/#getDuration--)) とトリガー遅延 ([getTriggerDelayTime](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itiming/#getTriggerDelayTime--)) を設定し、[setRepeatCount](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itiming/#setRepeatCount-float-) で繰り返し回数を構成します。[getAccelerate](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itiming/#getAccelerate--) と [getDecelerate](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itiming/#getDecelerate--) は期間の分数であり、合計は最大で 1 にしてください。
 
-入力ファイルは回転例で作成したものです。最初のビヘイビアが回転であることが分かっています。この例ではそのビヘイビアのタイミングだけを変更し、90 度の角度はそのまま保持します。角度とタイミングを分離しておくと、アニメーション全体を再構築せずに速度調整が容易になります。
+入力ファイルは回転例で作成したものです。最初のビヘイビアは回転であることが分かっています。この例ではそのビヘイビアのタイミングだけを変更し、90 度の角度は保持します。角度とタイミングを分離しておくと、アニメーションを再構築せずに速度調整が容易になります。
 
 ```java
 import com.aspose.slides.*;
@@ -347,31 +362,31 @@ try {
 
 ビヘイビアは 2 秒の期間、0.5 秒の遅延、繰り返し回数 3 回を使用します。期間の最初と最後の 20% が加速と減速に使われます。
 
-他の繰り返しポリシーとしては [getRepeatDuration](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/itiming/#getRepeatDuration--)、[getRepeatUntilEndSlide](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/itiming/#getRepeatUntilEndSlide--)、[getRepeatUntilNextClick](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/itiming/#getRepeatUntilNextClick--) があり、すべて同時に有効にせずにポリシーを選択してください。[getAutoReverse](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/itiming/#getAutoReverse--) は前方再生の後に逆方向でアニメーションを再生します。加速と減速は連続した変化に適用され、離散的な代入やコマンドには適用されません。
+他の繰り返しポリシーとして [getRepeatDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itiming/#getRepeatDuration--)、[getRepeatUntilEndSlide](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itiming/#getRepeatUntilEndSlide--)、[getRepeatUntilNextClick](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itiming/#getRepeatUntilNextClick--) があり、すべてを同時に有効にするのではなくポリシーを選択してください。[getAutoReverse](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itiming/#getAutoReverse--) は前方再生後に逆再生します。加速と減速は連続的な変化に適用され、離散的な代入やコマンドには適用されません。
 
 ## **モーション パスの作成**
 
-[createMotionEffect](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/ibehaviorfactory/#createMotionEffect--) を使用してモーションを作成します。その [getFrom](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/imotioneffect/#getFrom--)、[getTo](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/imotioneffect/#getTo--)、[getBy](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/imotioneffect/#getBy--) はパーセンテージベースの座標またはオフセットを表します。編集可能なルートを作成するには [MotionPath](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/motionpath/) を生成し、[IMotionEffect.setPath](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/imotioneffect/#setPath-com.aspose.slides.IMotionPath-) で割り当てます。[IMotionPath] はパスコマンドを格納します。
+Use [createMotionEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorfactory/#createMotionEffect--) to create motion. Its [getFrom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotioneffect/#getFrom--), [getTo](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotioneffect/#getTo--), and [getBy](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotioneffect/#getBy--) describe percentage-based coordinates or offsets. For an editable route, create a [MotionPath](https://reference.aspose.com/slides/androidjava/com.aspose.slides/motionpath/) and assign it with [IMotionEffect.setPath](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotioneffect/#setPath-com.aspose.slides.IMotionPath-). [IMotionPath](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotionpath/) stores the path commands.
 
-[MotionCommandPathType] は操作を選択します：
+[MotionCommandPathType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/motioncommandpathtype/) selects the operation:
 
-| Command | Points | Meaning |
+| コマンド | ポイント数 | 意味 |
 | --- | --- | --- |
-| MoveTo | One | 開始位置を設定します。 |
-| LineTo | One | 直線セグメントに沿って終点まで移動します。 |
-| CurveTo | Three | 2 つの制御点と終点で定義される三次ベジエ曲線に沿って移動します。 |
-| CloseLoop | None | 開始位置に戻ります。 |
-| End | None | パスを終了します。 |
+| MoveTo | 1 | 開始位置を設定します。 |
+| LineTo | 1 | 直線セグメントを終点まで移動します。 |
+| CurveTo | 3 | 2 つの制御点と終点で定義される立方曲線に従います。 |
+| CloseLoop | 0 | 開始位置に戻ります。 |
+| End | 0 | パスを終了します。 |
 
-[MotionPathPointsType] はコーナー点やスムーズ点など、点の編集特性を示します。コマンドタイプの代替ではありません。下の曲線例では CurvePointType、直線セグメントでは CornerPointType を使用してください。
+[MotionPathPointsType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/motionpathpointstype/) describes point-editing characteristics, such as corner or smooth points. It does not replace the command type. Use a curve point type for the curve example below, and a corner point type for the straight segments.
 
-パス座標はスライドのサイズに正規化されます。X の 0.25 はスライド幅の 1/4 を表し、0.25 ポイントではありません。Y は下方向が正です。Absolute コマンドはパス座標系で位置を指定し、Relative コマンドは現在位置からのオフセットを指定します。これは [getOrigin](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/imotioneffect/#getOrigin--) がパスの基準フレームを選択し、[getPathEditMode](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/imotioneffect/#getPathEditMode--) がシェイプ移動時のパスの動作を制御することとは別です。
+Path coordinates are normalized to slide dimensions: an X displacement of 0.25 represents one quarter of the slide width, not 0.25 points. Positive Y runs downward. Absolute commands specify positions in the path coordinate system; relative commands specify offsets from the current position. This is separate from [getOrigin](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotioneffect/#getOrigin--), which selects the path's reference frame, and [getPathEditMode](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotioneffect/#getPathEditMode--), which controls how the path moves when the shape is moved.
 
 ### **直線パスの作成**
 
-開始点、1 本の直線セグメント、終了コマンドで構成されるモーションビヘイビアを作成します。[IMotionPath.add](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/imotionpath/#add-int-android.graphics.PointF---int-boolean-) はコマンドタイプ、点配列、点タイプ、相対座標フラグを受け取ります。
+Create a motion behavior with a starting point, one straight segment, and an end command. [IMotionPath.add](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotionpath/#add-int-android.graphics.PointF---int-boolean-) takes the command type, its points, the point type, and a relative-coordinate flag.
 
-開始コマンドは (0, 0) を設定し、線は (0.25, 0) で終了し、スライド幅の 1/4 の水平変位になります。終了コマンドには座標点がありません。パスを割り当てた後、モーションビヘイビアを効果に追加すると、そのルートが矩形に接続されます。
+The starting command establishes (0, 0), and the line ends at (0.25, 0), giving the route a horizontal displacement of one quarter of the slide width. The ending command has no coordinate points. Once the path is assigned, adding the motion behavior to the effect connects that route to the rectangle.
 
 ```java
 import com.aspose.slides.*;
@@ -405,13 +420,13 @@ try {
 }
 ```
 
-`motion.pptx` には 3 つのパスコマンドを持つ 1 つのモーションビヘイビアが含まれます。以下のファイル編集例はこの構造を前提としています。
+`motion.pptx` contains one motion behavior with three path commands. The following file-editing examples use this known structure.
 
 ### **絶対座標と相対座標の比較**
 
-この 2 つのパスオブジェクトは同じルートを表します。絶対コマンドは (0.3, 0.1) で終了し、相対コマンドは現在位置に (0.1, 0.1) を加えて (0.2, 0) にします。
+These two path objects describe the same route. The absolute command ends at (0.3, 0.1); the relative command adds (0.1, 0.1) to the current position, (0.2, 0).
 
-両方のパスは同じ位置から開始します。相対線の場合は X と Y のオフセットを現在位置に加えて終点を求め、絶対線の場合は直接終点を読み取ります。座標変換せずにフラグだけ切り替えると別のルートになります。
+Both paths start at the same position. For the relative line, add its X and Y offsets to the current position to obtain the endpoint; for the absolute line, read the endpoint directly. Switching the flag without converting the coordinates would describe a different route.
 
 ```java
 import com.aspose.slides.*;
@@ -426,13 +441,13 @@ relativePath.add(MotionCommandPathType.MoveTo, new PointF[] { new PointF(0.2f, 0
 relativePath.add(MotionCommandPathType.LineTo, new PointF[] { new PointF(0.1f, 0.1f) }, MotionPathPointsType.Corner, true);
 ```
 
-どちらかのパスをモーションビヘイビアに割り当ててプレゼンテーションで使用します。最後の Boolean 引数はそのコマンドの座標が相対かどうかを選択します。
+Assign either path to a motion behavior to use it in a presentation. The final Boolean argument selects relative coordinates for that command.
 
 ### **直線を曲線に置き換える**
 
-`motion.pptx` を開き、直線コマンドを三次ベジエ曲線に置き換えます。最初に 2 つの制御点、次に終点を指定します。
+Open `motion.pptx` and replace its line command with a cubic curve. Supply the two control points first, followed by the endpoint.
 
-開始位置は直前のコマンドで供給されます。最初の 2 点が曲線の形状を決め、3 番目が目的地です。コマンドタイプ、点編集タイプ、点配列を同時に更新すると、セグメントが新しいジオメトリと整合します。
+The starting position is supplied by the preceding command. The first two points shape the curve, while the third is its destination; they are not three successive destinations. Updating the command type, point-editing type, and point array together keeps the segment consistent with its new geometry.
 
 ```java
 import com.aspose.slides.*;
@@ -454,17 +469,23 @@ try {
 }
 ```
 
-`curve.pptx` のパスは依然として 3 つのコマンドを持ち、中央のコマンドが曲線になっています。
+The path in `curve.pptx` still has three commands; its middle command now defines a curve.
+
+<!-- visual-explanation:custom-animation:start -->
+[![オレンジの直線セグメントは .25,0 で終了し、青の立方体置換は2つのラベル付き制御点を使用し、.3,.1 で終了します。](visual-custom-animation-b1f00ab59d82.svg)](visual-custom-animation-b1f00ab59d82.svg)
+
+*元の直線は (0.25, 0) で終了し、青の立方体置換は制御点 (0.1, 0) と (0.2, 0.1) を使用して (0.3, 0.1) で終了します。前のコマンドが開始位置を供給し、制御点は連続した目的地点ではありません。*
+<!-- visual-explanation:custom-animation:end -->
 
 ## **保存されたパスの検査と編集**
 
-各 [IMotionCmdPath](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/imotioncmdpath/) は [getPoints](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/imotioncmdpath/#getPoints--)、[getCommandType](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/imotioncmdpath/#getCommandType--)、[getPointsType](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/imotioncmdpath/#getPointsType--)、[isRelative](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/imotioncmdpath/#isRelative--) を公開します。以下の例は `motion.pptx` の既知の 3 コマンドパスを使用します。任意の入力では、編集前に対象効果を特定し、コマンドタイプと点数をインデックスで編集する前に確認してください。
+Each [IMotionCmdPath](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotioncmdpath/) exposes [getPoints](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotioncmdpath/#getPoints--), [getCommandType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotioncmdpath/#getCommandType--), [getPointsType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotioncmdpath/#getPointsType--), and [isRelative](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotioncmdpath/#isRelative--). The following examples use the known three-command path in `motion.pptx`. For arbitrary input, locate the intended effect and check command types and point counts before editing by index.
 
 ### **コマンドと座標の読み取り**
 
-パスを変更せずに読み取ります。End と CloseLoop コマンドは点が不要なため、null の点配列を許容します。
+Read the path without changing it. End and close-loop commands need no points, so allow for a null point array.
 
-出力は各数値コマンドタイプと相対座標フラグをペアで示し、その後に点を列挙します。これにより、パスを変更する前に終点とオフセットを区別できます。曲線は 3 点を、直線は 1 点だけを一覧表示します。
+The output pairs each numeric command type with its relative-coordinate flag before listing its points. This lets you distinguish an endpoint from an offset before modifying the path. A curve would list three points, whereas the straight line in this file lists only one.
 
 ```java
 import com.aspose.slides.*;
@@ -488,13 +509,13 @@ try {
 }
 ```
 
-リストには開始点、(0.25, 0) で終了する絶対線、そして End コマンドが含まれます。
+The listing contains a starting point, an absolute line ending at (0.25, 0), and an end command.
 
-### **終点の変更**
+### **エンドポイントの変更**
 
-`motion.pptx` を開き、線の点配列を置き換えて終点を移動します。
+Open `motion.pptx` and replace the line's point array to move its endpoint.
 
-入力ファイルではインデックス 0 が開始コマンド、インデックス 1 が線です。線の単一点を置き換えることで、コマンドタイプ、タイミング、コレクション内の位置を変更せずに目的地だけ変更できます。コマンドが絶対座標であるため、新しいペアは位置を指定し、オフセットを加えるわけではありません。
+In the input file, index 0 is the starting command and index 1 is the line. Replacing the line's single point changes its destination without changing its command type, timing, or position in the collection. Because the command uses absolute coordinates, the new pair specifies a position rather than an added offset.
 
 ```java
 import com.aspose.slides.*;
@@ -513,13 +534,13 @@ try {
 }
 ```
 
-`motion-endpoint.pptx` の線は (0.4, 0.1) で終了し、元のファイルは変更されていません。
+The line in `motion-endpoint.pptx` ends at (0.4, 0.1); the original file is unchanged.
 
 ### **セグメントの置き換え**
 
-[insert](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/imotionpath/#insert-int-int-android.graphics.PointF---int-boolean-) と [removeAt](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/imotionpath/#removeAt-int-) を使用して `motion.pptx` の線を置き換えます。挿入により古い線はインデックス 2 にシフトします。
+Use [insert](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotionpath/#insert-int-int-android.graphics.PointF---int-boolean-) and [removeAt](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotionpath/#removeAt-int-) to replace the line in `motion.pptx`. Inserting shifts the old line to index 2.
 
-この操作は既存座標を編集するのではなく、コマンドオブジェクト自体を置き換える例です。挿入後、コレクションは一時的に開始コマンド、新しい線、古い線、End コマンドの順に含まれます。インデックス 2 を削除すると古い線が廃棄され、新しいルートが残ります。
+This demonstrates replacing a command object rather than editing its existing coordinates. After insertion, the collection temporarily contains the starting command, the new line, the old line, and the end command. Removing index 2 discards the old line and leaves the new route in place.
 
 ```java
 import com.aspose.slides.*;
@@ -540,13 +561,13 @@ try {
 }
 ```
 
-保存されたパスは依然として 3 つのコマンドを持ち、新しい線は (0.2, 0.1) で終了し、最後は End コマンドです。
+The saved path still has three commands, with the new line ending at (0.2, 0.1) and the end command last.
 
 ## **既存ビヘイビアの変更と検証**
 
-ビヘイビアのインデックスが不明な場合はタイプで選択します。この例では `rotation.pptx` を開き、[IRotationEffect] を見つけて角度を変更し、再オープン後に保存された値を確認します。
+When the behavior's index is unknown, select it by type. This example opens `rotation.pptx`, finds its [IRotationEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/irotationeffect/), changes the angle, and checks the saved value after reopening.
 
-タイプチェックにより、回転でないビヘイビアはループでスキップされます。2 回目のロードでは保存されたファイルを別のプレゼンテーションオブジェクトに読み込み、比較はメモリ上の値ではなく永続化されたデータを確認します。この例は効果がメインシーケンスの最初にあることを前提としていますが、タイプでビヘイビアを選択しても任意のプレゼンテーションで正しい効果を特定できるわけではありません。
+The type check allows the loop to skip behaviors that are not rotations. The second load reads the saved file into a separate presentation object, so the comparison checks persisted data rather than the value still held in memory. This example still assumes the known effect is first in the main sequence; selecting a behavior by type does not locate the correct effect in an arbitrary presentation.
 
 ```java
 import com.aspose.slides.*;
@@ -584,35 +605,41 @@ try {
 }
 ```
 
-出力は `Rotation preserved: true` です。その他のビヘイビアにも同様のタイプチェックパターンを適用してください。完全な保存チェックを行うには、対象シェイプ、効果、ビヘイビアタイプと順序、タイミング、パスコマンドを比較し、浮動小数点値には数値許容差を使用します。アニメーション構成が不明なプレゼンテーションについては、[シェイプ アニメーションの読み取り](/slides/ja/androidjava/shape-animation/#read-shape-animations) を参照してメインシーケンスとインタラクティブシーケンスを走査してください。
+The output is `Rotation preserved: true`. Apply the same type-checking pattern to other behaviors. For a complete preservation check, compare the target shape, effect, behavior types and order, timing, and path commands. Use a numeric tolerance for floating-point values. For a presentation with an unknown animation layout, see [シェイプ アニメーションの読み取り](/slides/ja/androidjava/shape-animation/#read-shape-animations) for traversal of main and interactive sequences.
 
-## **ビヘイビアの順序、プリセット、再生**
+## **ビヘイビア順序、プリセット、再生**
 
-[IBehaviorCollection] の順序は効果の操作の保存順序です。各ビヘイビアが自動的に前のビヘイビアを待つプレイリストではありません。タイミングとエンclosing effect がスケジューリングを決定します。ビヘイビアは重複して実行でき、同一プロパティに対する操作は [getAdditive](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/ibehavior/#getAdditive--) と [getAccumulate](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/ibehavior/#getAccumulate--) によって相互作用することがあります。単にコレクションの順序を変更して「移動、次に回転」を実現しようとしないでください。明示的なタイミングまたは別々の効果を使用してください（[シェイプ アニメーション](/slides/ja/androidjava/shape-animation/) を参照）。
+The order in [IBehaviorCollection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorcollection/) is the stored order of an effect's operations. It is not a playlist in which every behavior automatically waits for the preceding one. Timing and the enclosing effect determine scheduling. Behaviors can overlap, and operations on the same property may interact through [getAdditive](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehavior/#getAdditive--) and [getAccumulate](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehavior/#getAccumulate--). Do not use collection reordering alone to schedule “move, then rotate”; use explicit timing or separate effects as described in [シェイプ アニメーション](/slides/ja/androidjava/shape-animation/).
 
-効果の [getType](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/ieffect/#getType--) と [getSubtype](https://reference.aspose.com/slides/ja/androidjava/com.aspose.slides/ieffect/#getSubtype--) はプリセットを記述しますが、編集されたビヘイビアツリー全体の説明にはなりません。ビヘイビアをカスタマイズする前にプリセットとサブタイプを選択してください。プリセットを変更するとコレクションが再構築され、カスタム操作が失われる可能性があります。たとえば、カスタマイズされた Spin 効果を Fade に変更すると、回転ビヘイビアが Set や Filter ビヘイビアに置き換わります。プリセットやサブタイプを変更した後は必ずコレクションを再検査してください。プリセットビヘイビアをクリアすると、プリセットが必要とする可視性や初期化操作も削除されることがあります。例では可視シェイプを使用し、ビヘイビアを置き換えているため、すべてのプリセット実装を再構築しているわけではありません。
+The effect's [getType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffect/#getType--) and [getSubtype](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffect/#getSubtype--) describe its preset. They are not a complete description of an edited behavior tree. Choose the preset and subtype before customizing behaviors: changing the preset can rebuild the collection and discard your custom operations. For example, changing a customized Spin effect to Fade can replace its rotation behavior with set and filter behaviors. Inspect the collection again after changing a preset or subtype. Clearing preset behaviors can also remove visibility or initialization operations that the preset needs. The examples deliberately use visible shapes and replace the behaviors; they do not reconstruct every preset's implementation.
 
-## **形式互換性**
+## **フォーマット互換性**
 
-| 形式または出力 | 確認項目 |
+A preserved behavior tree does not guarantee identical playback in every viewer or export renderer. Check the saved data and the rendered output separately.
+
+| フォーマットまたは出力 | 確認項目 |
 | --- | --- |
-| PPTX | これらの例の主な形式として使用します。再度開いて編集可能なビヘイビア ツリーを確認し、目的の PowerPoint バージョンで再生をチェックします。 |
-| PPT | レガシーのバイナリ表現は PPTX と異なる場合があります。別途保存→再オープンサイクルと再生をテストし、PPTX の成功だけですべてのカスタム組み合わせがサポートされると推測しないでください。 |
-| PDF、PNG、JPEG、その他の静的スライド画像 | 静的なスライド表現であり、再生可能なビヘイビア タイムラインや最終アニメーションフレームの保証はありません。 |
-| [HTML5](/slides/ja/androidjava/export-to-html5/) | エクスポートオプションでシェイプ アニメーションを有効にすれば、サポートされたアニメーションをブラウザで再生できます。カスタム組み合わせはブラウザでテストしてください。 |
-| [Animated GIF](/slides/ja/androidjava/convert-powerpoint-to-animated-gif/) | レンダリングされたフレームを保存しますが、編集可能なビヘイビアやクリックトリガーは含まれません。実際のレンダリングされた動きを確認してください。 |
-| [Video](/slides/ja/androidjava/convert-powerpoint-to-video/) | アニメーションフレームをレンダリングし、動画としてエンコードします。サポートはレンダラの [supported animations and effects](/slides/ja/androidjava/convert-powerpoint-to-video/#supported-animations-and-effects) に限定され、コマンドやインタラクティブイベントは編集可能なタイムラインにはなりません。 |
+| PPTX | 本例の主要フォーマットとして使用してください。再オープンして編集可能なビヘイビアツリーを確認し、対象の PowerPoint バージョンで再生をチェックします。 |
+| PPT | レガシーのバイナリ形式は PPTX と異なる場合があります。別途保存‑再オープンサイクルと再生をテストし、PPTX の成功だけで全てのカスタム組み合わせがサポートされていると推測しないでください。 |
+| PDF、PNG、JPEG などの静的スライド画像 | 静的なスライド表現であり、再生可能なビヘイビアタイムラインや最終フレームの保証はありません。 |
+| [HTML5](/slides/ja/androidjava/export-to-html5/) | エクスポートオプションでシェイプ アニメーションを有効にすれば、対応するアニメーションを再生できます。ブラウザでカスタム組み合わせをテストしてください。 |
+| [Animated GIF](/slides/ja/androidjava/convert-powerpoint-to-animated-gif/) | レンダリングされたフレームを保存します。ビヘイビアやクリックトリガーは編集不可です。実際のモーションが正しく描画されているか確認してください。 |
+| [Video](/slides/ja/androidjava/convert-powerpoint-to-video/) | アニメーションフレームをレンダリングし、ビデオとしてエンコードします。サポートはレンダラーの [supported animations and effects](/slides/ja/androidjava/convert-powerpoint-to-video/#supported-animations-and-effects) に限定され、コマンドやインタラクティブイベントは編集可能なタイムラインになりません。 |
 
-## **よくある質問**
+## **FAQ**
 
-**Why does my effect contain behaviors before I add any?**  
-プリセット効果を作成すると、その基礎となる操作が自動的に生成されることがあります。拡張するか置き換えるかを決める前にそれらを検査してください。
+**なぜビヘイビアが追加されているのに、私が何も追加していないのですか？**
 
-**Does moving a behavior to the beginning make it play first?**  
-必ずしもそうとは限りません。コレクション順序はタイミングの代替ではありません。遅延、期間、同一プロパティ上の操作間の相互作用を確認してください。
+事前定義されたエフェクトを作成すると、内部の操作が自動的に生成されることがあります。ビヘイビアを拡張するか置き換えるか決める前にそれらを検査してください。
 
-**Why does an end command have no points?**  
-End コマンドはパスの終了を示すだけで座標は不要です。ファイルから読み取ったパスを検査する際は、点配列が null である可能性を考慮してください。
+**ビヘイビアを先頭に移動すれば最初に再生されますか？**
 
-**Is a successful round trip sufficient to confirm playback?**  
-いいえ。再オープンはプロパティの保持を確認しますが、スライドショー プレーヤーやアニメーションのエクスポートで実際の再生を別途テストして、視覚的な動作を確認する必要があります。
+必ずしもそうではありません。コレクション順序はタイミングの代替にはなりません。遅延、期間、同一プロパティへの操作間の相互作用を確認してください。
+
+**エンドコマンドにポイントがないのはなぜですか？**
+
+エンドコマンドはパスの終了を示すだけで座標は不要です。ファイルから読み取ったパスを検査するときは、ポイント配列が null であることを考慮してください。
+
+**往復保存だけで再生が保証されますか？**
+
+いいえ。再オープンはプロパティの保持を確認しますが、スライドショー プレイヤーやアニメーションエクスポートでの実際の再生は別途テストする必要があります。

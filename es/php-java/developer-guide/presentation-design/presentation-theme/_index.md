@@ -5,39 +5,39 @@ type: docs
 weight: 10
 url: /es/php-java/presentation-theme/
 keywords:
-- Tema PowerPoint
-- Tema de presentación
-- Tema de diapositiva
-- Establecer tema
-- Cambiar tema
-- Gestionar tema
-- Tema externo
+- tema de PowerPoint
+- tema de presentación
+- tema de diapositiva
+- establecer tema
+- cambiar tema
+- gestionar tema
+- tema externo
 - THMX
-- Color del tema
-- Paleta adicional
-- Fuente del tema
-- Estilo del tema
-- Efecto del tema
+- color del tema
+- paleta adicional
+- fuente del tema
+- estilo del tema
+- efecto del tema
 - PowerPoint
 - OpenDocument
 - presentación
 - PHP
 - Aspose.Slides
-description: "Temas maestros de presentación en Aspose.Slides para PHP vía Java para crear, personalizar y convertir archivos PowerPoint con una marca coherente."
+description: "Temas maestros de presentación en Aspose.Slides para PHP mediante Java para crear, personalizar y convertir archivos PowerPoint con una marca consistente."
 ---
 ## **Introducción**
 
-Un tema de presentación define un conjunto coordinado de colores, fuentes, estilos de fondo, rellenos, líneas y efectos. Los objetos conscientes del tema hacen referencia a estas definiciones compartidas en lugar de almacenar cada propiedad visual como un valor fijo, de modo que un cambio de tema puede actualizar muchos objetos a la vez.
+Un tema de presentación define un conjunto coordinado de colores, tipografías, estilos de fondo, rellenos, líneas y efectos. Los objetos sensibles al tema se refieren a estas definiciones compartidas en lugar de almacenar cada propiedad visual como un valor fijo, por lo que un cambio de tema puede actualizar muchos objetos a la vez.
 
-En Aspose.Slides, el tema a nivel de presentación está disponible a través de [Presentation::getMasterTheme](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/). Una presentación también puede contener anulaciones de tema en niveles inferiores. Un master puede anular el tema de la presentación mediante [MasterThemeManager::getOverrideTheme](https://reference.aspose.com/slides/php-java/aspose.slides/masterthememanager/), mientras que un diseño o una diapositiva individual pueden anular su tema heredado mediante [BaseOverrideThemeManager::getOverrideTheme](https://reference.aspose.com/slides/php-java/aspose.slides/baseoverridethememanager/). En la práctica, el tema efectivo para una diapositiva se resuelve mediante esta cadena de herencia: tema de presentación, anulación del master, anulación del diseño y anulación de la diapositiva.
+En Aspose.Slides, el tema a nivel de presentación está disponible a través de [Presentation::getMasterTheme](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/). Una presentación también puede contener sobrescrituras de tema en niveles inferiores. Un maestro puede sobrescribir el tema de la presentación mediante [MasterThemeManager::getOverrideTheme](https://reference.aspose.com/slides/php-java/aspose.slides/masterthememanager/), mientras que un diseño o una diapositiva individual pueden sobrescribir su tema heredado mediante [BaseOverrideThemeManager::getOverrideTheme](https://reference.aspose.com/slides/php-java/aspose.slides/baseoverridethememanager/). En la práctica, el tema eficaz para una diapositiva se resuelve a través de esta cadena de herencia: tema de presentación, sobrescritura del maestro, sobrescritura del diseño y sobrescritura de la diapositiva.
 
-![Componentes del tema: colores, fuentes, estilos de fondo y efectos](theme-constituents.png)
+![Componentes del tema: colores, tipografías, estilos de fondo y efectos](theme-constituents.png)
 
-Las siguientes secciones muestran los flujos de trabajo de tema más comunes: inspeccionar un tema, cambiar colores y fuentes, copiar o aplicar un tema, actualizar estilos de fondo y efectos, y leer valores efectivos después de que la herencia y las anulaciones se hayan resuelto.
+Las secciones siguientes muestran los flujos de trabajo de tema más habituales: inspeccionar un tema, cambiar colores y tipografías, copiar o aplicar un tema, actualizar estilos de fondo y de efecto, y leer valores eficaces después de que la herencia y las sobrescrituras se hayan resuelto.
 
-## **Inspeccionar un tema**
+## **Inspeccionar un Tema**
 
-El objeto [MasterTheme](https://reference.aspose.com/slides/php-java/aspose.slides/mastertheme/) expone el esquema de colores, el esquema de fuentes y el esquema de formato del tema a través de [MasterTheme::getColorScheme](https://reference.aspose.com/slides/php-java/aspose.slides/mastertheme/), [MasterTheme::getFontScheme](https://reference.aspose.com/slides/php-java/aspose.slides/mastertheme/) y [MasterTheme::getFormatScheme](https://reference.aspose.com/slides/php-java/aspose.slides/mastertheme/). Inspeccionar estas colecciones antes de modificarlas es especialmente útil cuando una presentación proviene de una fuente externa, ya que el número y el contenido de las entradas de estilo pueden variar.
+El objeto [MasterTheme](https://reference.aspose.com/slides/php-java/aspose.slides/mastertheme/) expone el esquema de colores, el esquema de tipografías y el esquema de formato del tema a través de [MasterTheme::getColorScheme](https://reference.aspose.com/slides/php-java/aspose.slides/mastertheme/), [MasterTheme::getFontScheme](https://reference.aspose.com/slides/php-java/aspose.slides/mastertheme/) y [MasterTheme::getFormatScheme](https://reference.aspose.com/slides/php-java/aspose.slides/mastertheme/). Inspeccionar estas colecciones antes de modificarlas es especialmente útil cuando una presentación proviene de una fuente externa, ya que el número y el contenido de las entradas de estilo pueden variar.
 
 El siguiente ejemplo lee las propiedades principales del tema e informa cuántos estilos de fondo, relleno, línea y efecto están almacenados en el tema:
 
@@ -61,13 +61,79 @@ try {
 }
 ```
 
-Si un archivo utiliza varios masters, no asuma que cada diapositiva tiene el mismo tema efectivo. Inspeccione el master asociado a la diapositiva y utilice el flujo de trabajo de tema efectivo que se muestra más adelante en este artículo cuando puedan existir anulaciones de diseño o de diapositiva.
+Si un archivo utiliza varios maestros, no asuma que cada diapositiva tiene el mismo tema eficaz. Inspeccione el maestro asociado a la diapositiva y use el flujo de trabajo de tema eficaz que se muestra más adelante en este artículo cuando puedan existir sobrescrituras de diseño o de diapositiva.
+
+### **Obtener estilos de relleno y línea eficaces para un color específico**
+
+Para comparar los estilos del tema sin aplicarlos a las formas, llame a [createThemeEffective](https://reference.aspose.com/slides/php-java/aspose.slides/baseoverridethememanager/#createThemeEffective) en el administrador de temas de la diapositiva. Utilice el `getFormatScheme` del tema resultante para llamar a `getFillStyles` y `getLineStyles`.
+
+Ambos métodos usan `styleColor` para resolver colores que dependen del valor suministrado. El tema puede aplicar transformaciones para producir tonos más claros o más oscuros. Los colores fijos pueden permanecer sin cambios.
+
+El siguiente ejemplo compara los estilos de relleno y línea del tema predeterminado de una presentación nueva usando rojo y azul.
+
+```php
+use aspose\slides\FillType;
+use aspose\slides\Presentation;
+
+$presentation = new Presentation();
+try {
+    $slide = $presentation->getSlides()->get_Item(0);
+
+    $theme = $slide->getThemeManager()->createThemeEffective();
+    $scheme = $theme->getFormatScheme();
+
+    foreach ([java("java.awt.Color")->RED, java("java.awt.Color")->BLUE] as $styleColor) {
+        echo "Style color: " . $styleColor . PHP_EOL;
+
+        $fillIterator = $scheme->getFillStyles($styleColor)->iterator();
+        while (java_values($fillIterator->hasNext())) {
+            $fill = $fillIterator->next();
+            $fillType = java_values($fill->getFillType());
+            echo "Fill type: " . $fillType . PHP_EOL;
+
+            if ($fillType == FillType::Solid) {
+                echo "  Color: " . $fill->getSolidFillColor() . PHP_EOL;
+            } elseif ($fillType == FillType::Gradient) {
+                $stopIterator = $fill->getGradientFormat()->getGradientStops()->iterator();
+                while (java_values($stopIterator->hasNext())) {
+                    $stop = $stopIterator->next();
+                    echo "  Gradient stop color: " . $stop->getColor() . PHP_EOL;
+                }
+            }
+        }
+
+        $lineIterator = $scheme->getLineStyles($styleColor)->iterator();
+        while (java_values($lineIterator->hasNext())) {
+            $line = $lineIterator->next();
+            $fill = $line->getFillFormat();
+            $fillType = java_values($fill->getFillType());
+            echo "Line width: " . java_values($line->getWidth()) . " pt, fill type: " . $fillType . PHP_EOL;
+
+            if ($fillType == FillType::Solid) {
+                echo "  Color: " . $fill->getSolidFillColor() . PHP_EOL;
+            } elseif ($fillType == FillType::Gradient) {
+                $stopIterator = $fill->getGradientFormat()->getGradientStops()->iterator();
+                while (java_values($stopIterator->hasNext())) {
+                    $stop = $stopIterator->next();
+                    echo "  Gradient stop color: " . $stop->getColor() . PHP_EOL;
+                }
+            }
+        }
+    }
+} finally {
+    $presentation->dispose();
+}
+```
+
+En el tema predeterminado, cambiar de rojo a azul modifica los colores de relleno sólido, los colores de parada del degradado y los colores de línea. Los grosores de línea se mantienen en 0,75, 2 y 3 puntos. Otros temas pueden producir resultados diferentes.
+
+Estos métodos inspeccionan los estilos eficaces del tema sin cambiar el tema ni asignar estilos a las formas. El formato local puede sobrescribir esos estilos. Para inspeccionar la apariencia final de una forma, vea [Propiedades eficaces de la forma](/slides/es/php-java/shape-effective-properties/).
 
 ## **Cambiar colores del tema**
 
-Los rellenos, líneas y textos conscientes del tema pueden referirse a un color lógico de la enumeración [SchemeColor](https://reference.aspose.com/slides/php-java/aspose.slides/schemecolor/). Cuando cambia la entrada correspondiente en el [ColorScheme](https://reference.aspose.com/slides/php-java/aspose.slides/colorscheme/), todos los objetos que aún hacen referencia a ese color del tema se resuelven con el nuevo valor. Los objetos que utilizan un color RGB directo no se modifican con una actualización de color del tema.
+Los rellenos, líneas y textos sensibles al tema pueden referirse a un color lógico de la enumeración [SchemeColor](https://reference.aspose.com/slides/php-java/aspose.slides/schemecolor/). Cuando cambia la entrada correspondiente en el [ColorScheme](https://reference.aspose.com/slides/php-java/aspose.slides/colorscheme/), todos los objetos que siguen referenciando ese color del tema se resuelven con el nuevo valor. Los objetos que usan un color RGB directo no se modifican con la actualización del color del tema.
 
-El siguiente ejemplo integral crea una forma que usa `Accent4`, cambia el color `Accent4` del tema a rojo, guarda la presentación, la vuelve a abrir e imprime el color de relleno efectivo:
+El siguiente ejemplo completo crea una forma que usa `Accent4`, cambia el color `Accent4` del tema a rojo, guarda la presentación, la vuelve a abrir y muestra el color de relleno eficaz:
 
 ```php
 use aspose\slides\FillType;
@@ -103,17 +169,16 @@ try {
 }
 ```
 
-Porque el rectángulo sigue vinculado a `Accent4`, su color visible se vuelve rojo tras el cambio del tema. Si sustituye el color del esquema por un color directo en la forma, los cambios posteriores de `Accent4` ya no afectarán a ese relleno.
+Como el rectángulo sigue vinculado a `Accent4`, su color visible se vuelve rojo tras el cambio de tema. Si reemplaza el color del esquema por un color directo en la forma, los cambios posteriores de `Accent4` ya no afectarán a ese relleno.
 
 ### **Usar colores de la paleta adicional**
 
-PowerPoint genera variantes más claras y más oscuras de un color del tema aplicando transformaciones de color. Aspose.Slides expone estas transformaciones a través de la enumeración [ColorTransformOperation](https://reference.aspose.com/slides/php-java/aspose.slides/colortransformoperation/).
+PowerPoint genera variantes más claras y más oscuras a partir de un color del tema aplicando transformaciones de color. Aspose.Slides expone estas transformaciones mediante la enumeración [ColorTransformOperation](https://reference.aspose.com/slides/php-java/aspose.slides/colortransformoperation/).
 
 ![Colores principales del tema y colores más claros y oscuros generados a partir de la paleta adicional](additional-palette-colors.png)
 
-**1** - Colores principales del tema.
-
-**2** - Variantes más claras y más oscuras generadas a partir de los colores principales del tema.
+**1** - Colores principales del tema.  
+**2** - Variantes más claras y más oscuras producidas a partir de los colores principales del tema.
 
 El siguiente ejemplo crea seis rectángulos basados en `Accent4`, aplica transformaciones de luminancia a cinco de ellos y guarda el resultado:
 
@@ -167,7 +232,7 @@ try {
 }
 ```
 
-Estas variantes siguen basándose en el color del tema. Si `Accent4` cambia posteriormente, los colores transformados se recalculan a partir del nuevo valor de `Accent4`.
+Estas variantes siguen basadas en el color del tema. Si `Accent4` cambia más adelante, los colores transformados se recalculan a partir del nuevo valor de `Accent4`.
 
 ### **Mapear valores de `SchemeColor` a ranuras de `ColorScheme`**
 
@@ -178,22 +243,22 @@ La enumeración [SchemeColor](https://reference.aspose.com/slides/php-java/aspos
 * `Text2` = `Dark2`
 * `Background2` = `Light2`
 
-Estos son nombres alternativos para las mismas ranuras del tema; no son valores que se convierten dinámicamente de una forma a otra.
+Estos son nombres alternativos para las mismas ranuras del tema; no son valores convertidos dinámicamente de una forma a otra.
 
-## **Cambiar fuentes del tema**
+## **Cambiar tipografías del tema**
 
-Un esquema de fuentes del tema contiene un conjunto de fuentes principal para encabezados y un conjunto de fuentes secundario para el cuerpo del texto. Los métodos [FontScheme::getMajor](https://reference.aspose.com/slides/php-java/aspose.slides/fontscheme/) y [FontScheme::getMinor](https://reference.aspose.com/slides/php-java/aspose.slides/fontscheme/) exponen esos conjuntos.
+Un esquema tipográfico del tema contiene un conjunto de tipografías principal para los encabezados y un conjunto menor para el cuerpo del texto. Los métodos [FontScheme::getMajor](https://reference.aspose.com/slides/php-java/aspose.slides/fontscheme/) y [FontScheme::getMinor](https://reference.aspose.com/slides/php-java/aspose.slides/fontscheme/) exponen esos conjuntos.
 
-Los identificadores de fuentes de tema compatibles con PowerPoint pueden usarse en el formato de texto:
+Los identificadores de tipografía compatibles con PowerPoint pueden usarse en el formato de texto:
 
 * `+mn-lt` - Fuente del cuerpo Latin (Fuente Latin menor)
-* `+mj-lt` - Fuente del encabezado Latin (Fuente Latin mayor)
-* `+mn-ea` - Fuente del cuerpo East Asian (Fuente East Asian menor)
-* `+mj-ea` - Fuente del encabezado East Asian (Fuente East Asian mayor)
-* `+mn-cs` - Fuente del cuerpo Complex Script (Fuente Complex Script menor)
-* `+mj-cs` - Fuente del encabezado Complex Script (Fuente Complex Script mayor)
+* `+mj-lt` - Fuente de título Latin (Fuente Latin mayor)
+* `+mn-ea` - Fuente del cuerpo Este Asiático (Fuente Este Asiático menor)
+* `+mj-ea` - Fuente de título Este Asiático (Fuente Este Asiático mayor)
+* `+mn-cs` - Fuente del cuerpo Script complejo (Fuente Script complejo menor)
+* `+mj-cs` - Fuente de título Script complejo (Fuente Script complejo mayor)
 
-El siguiente ejemplo crea un encabezado que usa la fuente Latin mayor del tema y una línea de cuerpo que usa la fuente Latin menor del tema. Luego cambia las fuentes del tema y guarda el resultado:
+El siguiente ejemplo crea un encabezado que usa la tipografía Latin mayor del tema y una línea de cuerpo que usa la tipografía Latin menor del tema. Luego cambia las tipografías del tema y guarda el resultado:
 
 ```php
 use aspose\slides\FontData;
@@ -222,21 +287,21 @@ try {
 }
 ```
 
-El encabezado sigue la fuente mayor y el texto del cuerpo sigue la fuente menor. Un texto que tenga un nombre de fuente explícito en lugar de un identificador de tema no cambiará automáticamente cuando el esquema de fuentes del tema cambie.
+El encabezado sigue la tipografía mayor y el texto del cuerpo sigue la tipografía menor. Un texto que tenga un nombre de tipografía explícito en lugar de un identificador del tema no cambiará automáticamente cuando el esquema tipográfico del tema cambie.
 
-Las colecciones de fuentes mayores y menores también pueden contener asignaciones de fuentes para sistemas de escritura individuales, como cirílico, árabe, japonés, georgiano y thaana. Para inspeccionar, añadir, sustituir o eliminar estas asignaciones, consulte [Fuentes de tema específicas de script](/slides/es/php-java/script-specific-font-mappings/).
+Las colecciones mayor y menor también pueden contener asignaciones de tipografías para sistemas de escritura individuales, como cirílico, árabe, japonés, georgiano y thaana. Para inspeccionar, añadir, reemplazar o eliminar esas asignaciones, vea [Fuentes temáticas específicas de script](/slides/es/php-java/script-specific-font-mappings/).
 
 {{% alert color="info" title="Tip" %}}
-Para más información sobre fuentes de presentación, consulte [Fuentes de PowerPoint](/slides/es/php-java/powerpoint-fonts/).
+Para más información sobre las fuentes de presentaciones, vea [PowerPoint Fonts](/slides/es/php-java/powerpoint-fonts/).
 {{% /alert %}}
 
 ### **Resolver referencias de fuentes del tema**
 
-Al inspeccionar texto, [FontData::getFontName](https://reference.aspose.com/slides/php-java/aspose.slides/fontdata/) puede devolver una referencia de tema como `+mn-lt` en lugar de un nombre de familia tipográfica. Llame a [FontData::getFontName](https://reference.aspose.com/slides/php-java/aspose.slides/fontdata/) con los datos efectivos del tema apropiados para resolver esa referencia. Los prefijos `+mj` y `+mn` seleccionan los conjuntos de fuentes mayor y menor; los sufijos `-lt`, `-ea` y `-cs` seleccionan sus fuentes Latin, East Asian y Complex Script, respectivamente.
+Al inspeccionar texto, [FontData::getFontName](https://reference.aspose.com/slides/php-java/aspose.slides/fontdata/) puede devolver una referencia al tema como `+mn-lt` en lugar de un nombre de familia de fuente. Llame a [FontData::getFontName](https://reference.aspose.com/slides/php-java/aspose.slides/fontdata/) con los datos del tema eficaz apropiados para resolver esa referencia. Los prefijos `+mj` y `+mn` seleccionan los conjuntos mayor y menor; los sufijos `-lt`, `-ea` y `-cs` eligen sus fuentes Latin, East Asian y Complex Script, respectivamente.
 
-Obtenga el tema efectivo mediante [Slide::createThemeEffective](https://reference.aspose.com/slides/php-java/aspose.slides/slide/) sobre el objeto cuyo tema se aplica al texto inspeccionado. Para texto ordinario en una diapositiva, llame a este método sobre la diapositiva para que el contexto incluya el tema heredado de esa diapositiva y sus anulaciones locales. Al inspeccionar un diseño o un master, utilice su propio tema efectivo. No asuma que el tema del primer master se aplica a todas las diapositivas.
+Obtenga el tema eficaz mediante [Slide::createThemeEffective](https://reference.aspose.com/slides/php-java/aspose.slides/slide/) en el objeto cuyo tema se aplica al texto inspeccionado. Para texto ordinario en una diapositiva, llame a este método en la diapositiva para que el contexto incluya el tema heredado de esa diapositiva y sus sobrescrituras locales. Cuando inspeccione un diseño o un maestro, use su propio tema eficaz. No asuma que el tema del primer maestro se aplique a todas las diapositivas.
 
-El siguiente ejemplo crea una porción de texto que hace referencia explícita a la fuente Latin menor. Inicializa un esquema de fuentes de diapositiva mediante [OverrideTheme::initFontSchemeFromInherited](https://reference.aspose.com/slides/php-java/aspose.slides/overridetheme/) y establece las familias Latin mayor y menor en `Arial` y `Calibri`, lo que hace que el resultado sea reproducible sin un archivo de entrada.
+El siguiente ejemplo crea una porción de texto que referencia explícitamente la tipografía Latin menor. Inicializa un esquema tipográfico de diapositiva mediante [OverrideTheme::initFontSchemeFromInherited](https://reference.aspose.com/slides/php-java/aspose.slides/overridetheme/) y establece las familias Latin mayor y menor en `Arial` y `Calibri`, haciendo que el resultado sea reproducible sin un archivo de entrada.
 
 ```php
 use aspose\slides\FontData;
@@ -269,26 +334,26 @@ try {
 }
 ```
 
-La salida es `+mn-lt -> Calibri` seguida de `Verdana -> Verdana`. La referencia almacenada permanece sin cambios, mientras que un nombre de familia explícito se devuelve tal cual. Si la porción usara `+mj-lt`, se resolvería a `Arial` en este tema.
+El resultado es `+mn-lt -> Calibri` seguido de `Verdana -> Verdana`. La referencia almacenada permanece sin cambios, mientras que un nombre de familia explícito se devuelve tal cual. Si la porción usara `+mj-lt`, se resolvería a `Arial` en este tema.
 
-Resolver una referencia de tema identifica la familia tipográfica especificada por el tema. No verifica la disponibilidad de la fuente ni determina el archivo de fuente que finalmente se usa tras la sustitución o la sustitución de glifos durante la renderización. Consulte [Secuencia de selección de fuentes](/slides/es/php-java/font-selection-sequence/) y [Sustitución de fuentes](/slides/es/php-java/font-substitution/) para esos pasos independientes.
+Resolver una referencia de tema identifica la familia tipográfica especificada por el tema. No comprueba la disponibilidad de la fuente ni determina el archivo de fuente que finalmente se usará después de la sustitución o el fallback de glifos durante la renderización. Consulte [Font Selection Sequence](/slides/es/php-java/font-selection-sequence/) y [Font Substitution](/slides/es/php-java/font-substitution/) para esos pasos independientes.
 
 ## **Copiar o aplicar un tema**
 
-Los flujos de trabajo siguientes resuelven diferentes problemas relacionados con los temas.
+Los flujos de trabajo siguientes resuelven distintos problemas relacionados con los temas.
 
-### **Aplicar un tema externo a las diapositivas dependientes de un master**
+### **Aplicar un tema externo a las diapositivas dependientes de un maestro**
 
-Utilice [MasterSlide::applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/php-java/aspose.slides/masterslide/) cuando tenga un archivo de tema de PowerPoint (`.thmx`) y desee rediseñar cada diapositiva que dependa de un master concreto. Seleccione el master de la colección [Presentation::getMasters](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/), representada por [MasterSlideCollection](https://reference.aspose.com/slides/php-java/aspose.slides/masterslidecollection/), y pase la ruta del archivo de tema al método.
+Use [MasterSlide::applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/php-java/aspose.slides/masterslide/) cuando tenga un archivo de tema de PowerPoint (`.thmx`) y desee volver a dar estilo a todas las diapositivas que dependen de un maestro concreto. Seleccione el maestro de la colección [Presentation::getMasters](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/) representada por [MasterSlideCollection](https://reference.aspose.com/slides/php-java/aspose.slides/masterslidecollection/) y pase la ruta del archivo de tema al método.
 
 El método realiza las siguientes operaciones:
 
-1. Crea una nueva diapositiva maestra basada en el master seleccionado.
-1. Aplica el tema externo a la nueva maestra.
-1. Asigna la nueva maestra a todas las diapositivas que previamente dependían del master seleccionado.
-1. Devuelve la [MasterSlide](https://reference.aspose.com/slides/php-java/aspose.slides/masterslide/) recién creada.
+1. Crea una nueva diapositiva maestra basada en el maestro seleccionado.  
+2. Aplica el tema externo a la nueva maestra.  
+3. Asigna la nueva maestra a todas las diapositivas que previamente dependían del maestro seleccionado.  
+4. Devuelve el [MasterSlide](https://reference.aspose.com/slides/php-java/aspose.slides/masterslide/) recién creado.
 
-El siguiente ejemplo aplica un tema externo a las diapositivas que dependen del primer master y guarda la presentación:
+El siguiente ejemplo aplica un tema externo a las diapositivas que dependen del primer maestro y guarda la presentación:
 
 ```php
 use aspose\slides\Presentation;
@@ -307,19 +372,19 @@ try {
 }
 ```
 
-Un tema inválido, corrupto o no compatible puede provocar una [PptxReadException](https://reference.aspose.com/slides/php-java/aspose.slides/pptxreadexception/). Valide las rutas proporcionadas por los usuarios, gestione los fallos de acceso al sistema de archivos y guarde la presentación solo después de que el tema se haya aplicado correctamente.
+Un tema inválido, corrupto o no compatible puede provocar [PptxReadException](https://reference.aspose.com/slides/php-java/aspose.slides/pptxreadexception/). Valide las rutas suministradas por los usuarios, gestione los fallos de acceso al sistema de archivos y guarde la presentación sólo después de que el tema se haya aplicado con éxito.
 
-Solo se reasignan las diapositivas que dependían del master seleccionado. Las diapositivas asociadas a otros masters conservan sus masters y temas existentes. Los colores, fuentes, rellenos, líneas, fondos y efectos conscientes del tema se resuelven con el tema externo. Los colores, fuentes, rellenos y demás formato asignado directamente pueden permanecer sin cambios. Las anulaciones a nivel de diseño y de diapositiva también pueden tener prioridad sobre los valores heredados del nuevo master.
+Sólo se reasignan las diapositivas que dependían del maestro seleccionado. Las diapositivas asociadas a otros maestros conservan sus maestros y temas existentes. Los colores, tipografías, rellenos, líneas, fondos y efectos sensibles al tema se resuelven contra el tema externo. Los colores, tipografías, rellenos y demás formato asignado directamente pueden permanecer sin cambios. Las sobrescrituras a nivel de diseño y de diapositiva también pueden prevalecer sobre los valores heredados del nuevo maestro.
 
-El tema puede referenciar fuentes que no estén disponibles en el entorno de ejecución. Para una renderización y exportación coherentes, instale las fuentes necesarias, proporciónelas mediante [fuentes personalizadas](/slides/es/php-java/custom-font/), o configure la [sustitución de fuentes](/slides/es/php-java/font-substitution/).
+El tema puede referenciar fuentes que no estén disponibles en el entorno de ejecución. Para una renderización y exportación coherentes, instale las fuentes requeridas, proporciónelas mediante [fuentes personalizadas](/slides/es/php-java/custom-font/) o configure la [sustitución de fuentes](/slides/es/php-java/font-substitution/).
 
-Este es un flujo de trabajo directo a nivel de master: el método acepta una ruta de archivo a un `.thmx` y no requiere crear manualmente anulaciones de tema a nivel de diapositiva o de diseño.
+Este es un flujo de trabajo directo a nivel de maestro: el método acepta una ruta de archivo a un `.thmx` y no requiere crear manualmente sobrescrituras de tema a nivel de diapositiva o de diseño.
 
-### **Aplicar diferentes temas externos en una presentación con varios masters**
+### **Aplicar diferentes temas externos en una presentación con varios maestros**
 
-Cuando el master relevante no se conoce de antemano, obténgalo a partir de una diapositiva representativa mediante [Slide::getLayoutSlide](https://reference.aspose.com/slides/php-java/aspose.slides/slide/) y [LayoutSlide::getMasterSlide](https://reference.aspose.com/slides/php-java/aspose.slides/layoutslide/). Guarde las referencias originales de los masters antes de aplicar cualquier tema porque cada llamada crea otro master en la presentación.
+Cuando no se conoce de antemano el maestro pertinente, obténgalo a partir de una diapositiva representativa mediante [Slide::getLayoutSlide](https://reference.aspose.com/slides/php-java/aspose.slides/slide/) y [LayoutSlide::getMasterSlide](https://reference.aspose.com/slides/php-java/aspose.slides/layoutslide/). Guarde las referencias originales del maestro antes de aplicar cualquier tema, ya que cada llamada crea otro maestro en la presentación.
 
-El siguiente ejemplo usa diapositivas de dos secciones para localizar sus masters y aplica un tema externo diferente a cada grupo:
+El siguiente ejemplo usa diapositivas de dos secciones para localizar sus maestros y aplica un tema externo diferente a cada grupo:
 
 ```php
 use aspose\slides\Presentation;
@@ -350,11 +415,11 @@ try {
 }
 ```
 
-La primera llamada afecta solo a las diapositivas que dependían de `$firstGroupMaster`, y la segunda llamada afecta solo a las diapositivas que dependían de `$secondGroupMaster`. Las diapositivas pertenecientes a cualquier otro master no se vuelven a diseñar.
+La primera llamada afecta solo a las diapositivas que dependían de `$firstGroupMaster`, y la segunda llamada afecta solo a las que dependían de `$secondGroupMaster`. Las diapositivas pertenecientes a cualquier otro maestro no se vuelven a diseñar.
 
-### **Preservar un tema de origen al mover diapositivas**
+### **Conservar un tema de origen al mover diapositivas**
 
-Si desea mover una diapositiva a otra presentación y conservar su diseño original, clone el master de origen en la presentación de destino con [MasterSlideCollection::addClone](https://reference.aspose.com/slides/php-java/aspose.slides/masterslidecollection/), luego clone la diapositiva con [SlideCollection::addClone](https://reference.aspose.com/slides/php-java/aspose.slides/slidecollection/) y el master clonado. Esto lleva consigo el master, sus diseños y el tema asociado.
+Si desea mover una diapositiva a otra presentación y conservar su diseño original, clone el maestro de origen en la presentación de destino con [MasterSlideCollection::addClone](https://reference.aspose.com/slides/php-java/aspose.slides/masterslidecollection/), luego clone la diapositiva con [SlideCollection::addClone](https://reference.aspose.com/slides/php-java/aspose.slides/slidecollection/) y el maestro clonado. Esto lleva el maestro, sus diseños y el tema asociado juntos.
 
 ```php
 use aspose\slides\Presentation;
@@ -380,11 +445,11 @@ try {
 }
 ```
 
-Este es el flujo de trabajo preferido cuando la diapositiva de origen debe verse igual en el destino. Simplemente clonar el contenido sobre un master de destino no relacionado puede cambiar los colores, fuentes, fondos y efectos impulsados por el tema.
+Este es el flujo de trabajo preferido cuando la diapositiva de origen debe verse idéntica en el destino. Clonar simplemente el contenido sobre un maestro de destino no relacionado puede cambiar los colores, tipografías, fondos y efectos impulsados por el tema.
 
-### **Aplicar valores de tema a una diapositiva existente**
+### **Aplicar valores del tema a una diapositiva existente**
 
-Si la diapositiva de destino debe permanecer en su master y diseño actuales, inicialice una anulación a nivel de diapositiva a partir del tema de origen. Los métodos [OverrideTheme::initColorSchemeFrom](https://reference.aspose.com/slides/php-java/aspose.slides/overridetheme/), [OverrideTheme::initFontSchemeFrom](https://reference.aspose.com/slides/php-java/aspose.slides/overridetheme/) y [OverrideTheme::initFormatSchemeFrom](https://reference.aspose.com/slides/php-java/aspose.slides/overridetheme/) copian los tres componentes principales del tema en la anulación.
+Si la diapositiva de destino debe permanecer en su maestro y diseño actuales, inicialice una sobrescritura a nivel de diapositiva a partir del tema de origen. Los métodos [OverrideTheme::initColorSchemeFrom](https://reference.aspose.com/slides/php-java/aspose.slides/overridetheme/), [OverrideTheme::initFontSchemeFrom](https://reference.aspose.com/slides/php-java/aspose.slides/overridetheme/) y [OverrideTheme::initFormatSchemeFrom](https://reference.aspose.com/slides/php-java/aspose.slides/overridetheme/) copian los tres componentes principales del tema en la sobrescritura.
 
 ```php
 use aspose\slides\Presentation;
@@ -410,11 +475,11 @@ try {
 }
 ```
 
-Esto cambia el tema utilizado por esa diapositiva sin modificar el tema heredado por otras diapositivas. Para eliminar la anulación local y volver a los valores heredados, llame a [OverrideTheme::clear](https://reference.aspose.com/slides/php-java/aspose.slides/overridetheme/).
+Esto cambia el tema usado por esa diapositiva sin modificar el tema heredado por otras diapositivas. Para eliminar la sobrescritura local y volver a los valores heredados, llame a [OverrideTheme::clear](https://reference.aspose.com/slides/php-java/aspose.slides/overridetheme/).
 
-### **Aplicar una anulación de tema a un diseño**
+### **Aplicar una sobrescritura de tema a un diseño**
 
-Una anulación a nivel de diseño se aplica a las diapositivas que usan ese diseño, a menos que una diapositiva concreta tenga su propia anulación. Los mismos métodos de inicialización pueden usarse a través del [LayoutSlideThemeManager](https://reference.aspose.com/slides/php-java/aspose.slides/layoutslidethememanager/):
+Una sobrescritura a nivel de diseño se aplica a las diapositivas que usan ese diseño, a menos que una diapositiva concreta tenga su propia sobrescritura. Los mismos métodos de inicialización pueden usarse a través del [LayoutSlideThemeManager](https://reference.aspose.com/slides/php-java/aspose.slides/layoutslidethememanager/):
 
 ```php
 use aspose\slides\Presentation;
@@ -440,17 +505,17 @@ try {
 }
 ```
 
-Utilice un tema a nivel de master o de presentación cuando muchos diseños y diapositivas deban compartir el mismo diseño base, una anulación de diseño cuando una familia de diseños necesite un estilo diferente, y una anulación de diapositiva solo para excepciones reales. Las anulaciones excesivas a nivel de diapositiva dificultan la predicción de cambios globales de tema posteriores.
+Use un tema a nivel de maestro o de presentación cuando muchos diseños y diapositivas deben compartir el mismo diseño base, una sobrescritura de diseño cuando una familia de diseños necesita un estilo diferente, y una sobrescritura de diapositiva solo para excepciones reales. Un exceso de sobrescrituras a nivel de diapositiva dificulta predecir los cambios globales de tema posteriores.
 
 ## **Actualizar estilos de fondo del tema**
 
-Los rellenos de fondo del tema se almacenan en [FormatScheme::getBackgroundFillStyles](https://reference.aspose.com/slides/php-java/aspose.slides/formatscheme/). PowerPoint puede presentar más opciones de fondo en su interfaz que el número de definiciones de relleno almacenadas físicamente en esta colección, porque la UI puede combinar rellenos de tema con colores de tema y otras referencias de estilo.
+Los rellenos de fondo del tema se almacenan en [FormatScheme::getBackgroundFillStyles](https://reference.aspose.com/slides/php-java/aspose.slides/formatscheme/). PowerPoint puede presentar más opciones de fondo en su interfaz que el número de definiciones de relleno almacenadas físicamente en esta colección porque la UI puede combinar rellenos del tema con colores del tema y otras referencias de estilo.
 
 ![Galería de estilos de fondo de PowerPoint para un tema de presentación](presentation-design_8.png)
 
-Antes de usar un estilo de fondo, inspeccione la colección almacenada y el índice actual de estilo mediante [Background::getStyleIndex](https://reference.aspose.com/slides/php-java/aspose.slides/background/). Un índice de estilo `0` indica que no hay relleno temático; los valores positivos son referencias de estilo de fondo temático. Esto difiere del indexado directo de la colección PHP, donde `get_Item(0)` corresponde al primer elemento almacenado. No asuma que cada presentación contiene el mismo número de estilos de relleno de fondo.
+Antes de usar un estilo de fondo, inspeccione la colección almacenada y el [Background::getStyleIndex](https://reference.aspose.com/slides/php-java/aspose.slides/background/) actual. Un índice de estilo `0` significa que no hay relleno temático; los valores positivos son referencias a estilos de fondo del tema. Esto difiere de indexar directamente la colección PHP, donde `get_Item(0)` indica el primer elemento almacenado. No asuma que cada presentación contiene el mismo número de estilos de relleno de fondo.
 
-El siguiente ejemplo informa el recuento de rellenos de fondo disponibles, asigna una referencia de fondo temático al primer master y guarda la presentación:
+El siguiente ejemplo informa el recuento disponible de rellenos de fondo, asigna una referencia de fondo temático al primer maestro y guarda la presentación:
 
 ```php
 use aspose\slides\BackgroundType;
@@ -475,25 +540,25 @@ try {
 }
 ```
 
-El resultado visible depende de la entrada del tema referenciada por el master y de cualquier anulación de fondo a nivel de diseño o diapositiva. Si una diapositiva usa su propio fondo, cambiar solo el fondo del master puede no afectar a esa diapositiva. Utilice [Background::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/background/) cuando necesite conocer el fondo final después de aplicar la herencia.
+El resultado visible depende de la entrada del tema referenciada por el maestro y de cualquier sobrescritura de fondo a nivel de diseño o de diapositiva. Si una diapositiva usa su propio fondo, cambiar sólo el fondo del maestro puede no afectar a esa diapositiva. Use [Background::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/background/) cuando necesite conocer el fondo final tras aplicar la herencia.
 
 {{% alert color="warning" title="Warning" %}}
-No trate el índice de estilo como un índice de colección basado en cero. Además, evite codificar un número de estilo de un archivo y suponer que tiene la misma apariencia en otro archivo; las definiciones de estilo del tema son específicas de cada presentación.
+No trate el índice de estilo como un índice de colección basado en cero. Evite también codificar un número de estilo de un archivo y asumir que tiene la misma apariencia en otro archivo; las definiciones de estilo del tema son específicas de cada presentación.
 {{% /alert %}}
 
 {{% alert color="info" title="Tip" %}}
-Para formateo directo de fondo y herencia de fondo, consulte [Fondo de presentación](/slides/es/php-java/presentation-background/).
+Para el formato directo del fondo y la herencia del fondo, consulte [Presentation Background](/slides/es/php-java/presentation-background/).
 {{% /alert %}}
 
 ## **Actualizar efectos del tema**
 
-Un esquema de formato del tema contiene colecciones separadas de estilos de relleno, línea y efecto expuestas mediante [FormatScheme::getFillStyles](https://reference.aspose.com/slides/php-java/aspose.slides/formatscheme/), [FormatScheme::getLineStyles](https://reference.aspose.com/slides/php-java/aspose.slides/formatscheme/), y [FormatScheme::getEffectStyles](https://reference.aspose.com/slides/php-java/aspose.slides/formatscheme/). Los temas típicos de Office a menudo contienen tres entradas principales que corresponden visualmente a formato sutil, moderado e intenso, pero el código debe inspeccionar cada colección en lugar de asumir un recuento fijo.
+Un esquema de formato del tema contiene colecciones separadas de estilos de relleno, línea y efecto expuestas mediante [FormatScheme::getFillStyles](https://reference.aspose.com/slides/php-java/aspose.slides/formatscheme/), [FormatScheme::getLineStyles](https://reference.aspose.com/slides/php-java/aspose.slides/formatscheme/), y [FormatScheme::getEffectStyles](https://reference.aspose.com/slides/php-java/aspose.slides/formatscheme/). Los temas típicos de Office suelen contener tres entradas principales que corresponden visualmente a formatos sutil, moderado e intenso, pero el código debe inspeccionar cada colección en lugar de asumir un recuento fijo.
 
-![Efectos de tema sutiles, moderados e intensos aplicados a la misma forma](presentation-design_10.png)
+![Efectos temáticos sutiles, moderados e intensos aplicados a la misma forma](presentation-design_10.png)
 
-Al acceder a estas colecciones en PHP, el índice de la colección comienza en cero: `get_Item(0)` es el primer estilo almacenado y `get_Item(2)` es el tercero. Los índices de referencia de estilo de una forma son un concepto separado, expuesto mediante [ShapeStyle](https://reference.aspose.com/slides/php-java/aspose.slides/shapestyle/). Modificar un estilo del tema afecta a las formas que hacen referencia a ese estilo; las formas con formato directo pueden permanecer sin cambios.
+Al acceder a estas colecciones en PHP, el índice de la colección es basado en cero: `get_Item(0)` es el primer estilo almacenado y `get_Item(2)` el tercero. Los índices de referencia de estilo de una forma son un concepto separado, expuesto mediante [ShapeStyle](https://reference.aspose.com/slides/php-java/aspose.slides/shapestyle/). Modificar un estilo del tema afecta a las formas que referencian ese estilo; las formas con formato directo pueden permanecer sin cambios.
 
-El siguiente ejemplo verifica que existan las entradas de estilo requeridas, cambia el primer estilo de línea, cambia el tercer estilo de relleno, habilita una sombra externa en el tercer estilo de efecto y guarda el resultado:
+El siguiente ejemplo verifica que existan las entradas de estilo requeridas, cambia el primer estilo de línea, cambia el tercer estilo de relleno, habilita una sombra exterior en el tercer estilo de efecto y guarda el resultado:
 
 ```php
 use aspose\slides\FillType;
@@ -521,15 +586,15 @@ try {
 }
 ```
 
-Para las formas que referencian estas ranuras, el primer estilo de línea del tema se vuelve rojo, el tercer estilo de relleno del tema se vuelve verde bosque sólido, y el tercer estilo de efecto adquiere una sombra externa con una distancia de 10 puntos. El resultado visual exacto sigue dependiendo de qué ranuras de estilo referencia cada forma y si el formato directo sobrescribe al tema.
+Para las formas que referencian estas ranuras, el primer estilo de línea del tema se vuelve rojo, el tercer estilo de relleno del tema se vuelve verde bosque sólido y el tercer estilo de efecto obtiene una sombra exterior con una distancia de 10 puntos. El resultado visual exacto sigue dependiendo de qué ranuras de estilo referencia cada forma y si el formato directo sobrescribe el tema.
 
-![Estilos de efecto de tema después de cambiar la línea, el relleno y la sombra](presentation-design_11.png)
+![Estilos de efecto del tema después de cambiar los ajustes de línea, relleno y sombra](presentation-design_11.png)
 
-## **Seleccionar estilos de relleno y línea de tema para una forma**
+## **Seleccionar estilos de relleno y línea del tema para una forma**
 
-Una forma puede seleccionar su relleno y contorno de forma independiente mediante [ShapeStyle::setFillStyleIndex](https://reference.aspose.com/slides/php-java/aspose.slides/shapestyle/#setFillStyleIndex) y [ShapeStyle::setLineStyleIndex](https://reference.aspose.com/slides/php-java/aspose.slides/shapestyle/#setLineStyleIndex). Para cualquiera de los métodos, el índice `1` selecciona la primera entrada de la colección temática correspondiente (`get_Item(0)`), y el índice `2` selecciona la segunda (`get_Item(1)`).
+Una forma puede seleccionar su relleno y contorno de forma independiente mediante [ShapeStyle::setFillStyleIndex](https://reference.aspose.com/slides/php-java/aspose.slides/shapestyle/#setFillStyleIndex) y [ShapeStyle::setLineStyleIndex](https://reference.aspose.com/slides/php-java/aspose.slides/shapestyle/#setLineStyleIndex). Para ambos métodos, el índice `1` selecciona la primera entrada en la colección temática correspondiente (`get_Item(0)`), y el índice `2` selecciona la segunda (`get_Item(1)`).
 
-El siguiente ejemplo configura dos estilos de relleno (oro y azul cielo) y dos estilos de línea (azul oscuro a 6 pt y rojo oscuro a 12 pt) en el tema predeterminado de una nueva presentación. Guarda la diapositiva en tres etapas para que pueda comparar los resultados en PowerPoint.
+El siguiente ejemplo configura dos estilos de relleno (oro y azul cielo) y dos estilos de línea (azul oscuro a 6 pt y rojo oscuro a 12 pt) en el tema predeterminado de una presentación nueva. Guarda la diapositiva en tres etapas para que pueda comparar los resultados en PowerPoint.
 
 ```php
 use aspose\slides\FillType;
@@ -578,21 +643,21 @@ try {
 
 | Estilos iniciales | Cambiar el contorno derecho | Editar el primer relleno del tema |
 |:---:|:---:|:---:|
-| ![Rectángulos dorados y azul cielo con contornos delgados azul oscuro a juego](theme-style-initial.png) | ![El rectángulo azul cielo ahora tiene un contorno grueso rojo oscuro](theme-style-line-changed.png) | ![El rectángulo izquierdo ahora es verde y ambos contornos están sin cambios](theme-style-fill-changed.png) |
+| ![Rectángulos dorados y azul cielo con contornos finos azul oscuro a juego](theme-style-initial.png) | ![El rectángulo azul cielo ahora tiene un contorno rojo oscuro grueso](theme-style-line-changed.png) | ![El rectángulo izquierdo ahora es verde y ambos contornos permanecen sin cambios](theme-style-fill-changed.png) |
 
-Seleccionar un estilo de línea diferente solo cambia el contorno del rectángulo derecho. Editar el primer relleno del tema actualiza cada forma que lo usa. En este caso, solo el rectángulo izquierdo se vuelve verde.
+Seleccionar un estilo de línea diferente solo cambia el contorno del rectángulo derecho. Editar el primer relleno del tema actualiza todas las formas que lo usan. Aquí, solo el rectángulo izquierdo se vuelve verde.
 
-En una forma existente, un color de relleno local, un color de línea o un ancho de línea pueden anular esa parte del estilo del tema. Si cambiar un índice de estilo no produce efecto visible, compruebe el [formato directo](/slides/es/php-java/shape-formatting/) de la forma.
+En una forma existente, un color de relleno local, un color de línea o un grosor de línea pueden sobrescribir esa parte del estilo del tema. Si cambiar un índice de estilo no produce efecto visible, compruebe el [formato directo](/slides/es/php-java/shape-formatting/) de la forma.
 
-## **Determinar si un relleno sólido efectivo usa un color de tema**
+## **Determinar si un relleno sólido eficaz usa un color del tema**
 
-Un relleno puede almacenarse directamente en un objeto o heredarse de un párrafo, diseño, master, estilo de tema u otro nivel de formato. Llame a [FillFormat::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/fillformat/) para resolver esa jerarquía en datos de relleno efectivo inmutables. Primero verifique el resultado de `getFillType`. Solo cuando sea `FillType::Solid` debería leer las propiedades del relleno sólido.
+Un relleno puede almacenarse directamente en un objeto o heredarse de un párrafo, diseño, maestro, estilo de tema u otro nivel de formato. Llame a [FillFormat::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/fillformat/) para resolver esa jerarquía en datos de relleno eficaces e inmutables. Primero verifique el resultado de `getFillType`. Solo cuando sea `FillType::Solid` debe leer las propiedades del relleno sólido.
 
-Para un relleno sólido, `getSolidFillColor` devuelve el valor RGB final renderizado después de aplicar la herencia, la búsqueda en el tema y las transformaciones de color. El método `getSolidFillSchemeColor` devuelve la ranura lógica de [SchemeColor](https://reference.aspose.com/slides/php-java/aspose.slides/schemecolor/) correspondiente, como `Text1` o `Accent6`. Un valor de `SchemeColor::NotDefined` indica que el relleno sólido efectivo no se basa en un color de esquema. En un flujo de trabajo donde los rellenos son colores de tema o colores RGB directos, este valor identifica un relleno RGB directo.
+Para un relleno sólido, `getSolidFillColor` devuelve el valor RGB final después de aplicar herencia, búsqueda en el tema y transformaciones de color. El método `getSolidFillSchemeColor` devuelve la ranura lógica correspondiente de [SchemeColor](https://reference.aspose.com/slides/php-java/aspose.slides/schemecolor/), como `Text1` o `Accent6`. Un valor `SchemeColor::NotDefined` indica que el relleno sólido eficaz no se basa en un color de esquema. En un flujo de trabajo donde los rellenos son colores de tema o colores RGB directos, este valor identifica un relleno RGB directo.
 
-No utilice solo el valor local de [ColorFormat::getSchemeColor](https://reference.aspose.com/slides/php-java/aspose.slides/colorformat/) para clasificar un relleno. Por ejemplo, una porción de texto puede no tener un color de esquema definido localmente, por lo que su valor local es `NotDefined`, mientras que su relleno efectivo hereda un color de tema y se resuelve a `Text1` o `Accent6`. Por el contrario, `getSolidFillSchemeColor` indica qué ranura lógica del tema produjo el color efectivo, pero no indica si esa ranura proviene del objeto, párrafo, diseño, master u otro nivel de la jerarquía de formato.
+No utilice solo el valor local de [ColorFormat::getSchemeColor](https://reference.aspose.com/slides/php-java/aspose.slides/colorformat/) para clasificar un relleno. Por ejemplo, una porción de texto puede no tener un color de esquema definido localmente (`NotDefined`), mientras que su relleno eficaz hereda un color de tema y se resuelve a `Text1` o `Accent6`. Por otro lado, `getSolidFillSchemeColor` indica qué ranura lógica del tema produjo el color eficaz, pero no dice si esa ranura proviene del objeto, párrafo, diseño, maestro u otro nivel de la jerarquía.
 
-El siguiente ejemplo carga una presentación, audita los rellenos de forma y los rellenos de porción de texto, imprime cada valor RGB final y el color de esquema asociado, y marca los rellenos sólidos que no seguirán los cambios de color del tema:
+El siguiente ejemplo carga una presentación, audita tanto los rellenos de forma como los de porciones de texto, imprime cada valor RGB final y el color de esquema asociado, y marca los rellenos sólidos que no seguirán los cambios en las ranuras de color del tema:
 
 ```php
 use aspose\slides\FillType;
@@ -654,15 +719,15 @@ try {
 }
 ```
 
-La rama `NotDefined` proporciona una lista de auditoría de rellenos sólidos que no responderán a los cambios en las ranuras de color del tema. Revise esos objetos cuando una presentación deba seguir una nueva paleta de marca. El valor RGB informado muestra aún la apariencia actual, mientras que el valor del esquema explica si esa apariencia está conectada al tema.
+La rama `NotDefined` proporciona una lista de auditoría de rellenos sólidos que no responderán a cambios en las ranuras de color del tema. Revise esos objetos cuando una presentación deba seguir una nueva paleta de marca. El valor RGB informado sigue mostrando la apariencia actual, mientras que el valor de esquema explica si esa apariencia está conectada al tema.
 
-Los objetos de formato efectivo son instantáneas. Después de cambiar el tema de la presentación, una anulación de tema o cualquier formato heredado, llame a `getEffective` nuevamente y lea los nuevos datos de relleno efectivos antes de comparar o informar colores.
+Los objetos de formato eficaz son instantáneas. Después de cambiar el tema de la presentación, una sobrescritura de tema o cualquier formato heredado, llame a `getEffective` nuevamente y lea los nuevos datos de relleno eficaces antes de comparar o informar colores.
 
-## **Leer valores de tema efectivos**
+## **Leer valores eficaces del tema**
 
-Los objetos de tema sin procesar indican qué está definido en un nivel determinado. Los valores efectivos indican qué usa realmente una diapositiva o forma después de que se resuelven la herencia y las anulaciones locales. Para una diapositiva, llame a [BaseOverrideThemeManager::createThemeEffective](https://reference.aspose.com/slides/php-java/aspose.slides/baseoverridethememanager/). Para un fondo, use [Background::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/background/), y para un relleno, use [FillFormat::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/fillformat/).
+Los objetos de tema sin procesar le indican lo que está definido en un nivel concreto. Los valores eficaces le indican lo que una diapositiva o forma utiliza realmente después de que se resuelvan la herencia y las sobrescrituras locales. Para una diapositiva, llame a [BaseOverrideThemeManager::createThemeEffective](https://reference.aspose.com/slides/php-java/aspose.slides/baseoverridethememanager/). Para un fondo, use [Background::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/background/), y para un relleno, use [FillFormat::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/fillformat/).
 
-El siguiente ejemplo lee el tema efectivo, el fondo y el primer relleno de forma de una diapositiva:
+El siguiente ejemplo lee el tema eficaz, el fondo y el primer relleno de forma de una diapositiva:
 
 ```php
 use aspose\slides\FillType;
@@ -692,22 +757,22 @@ try {
 }
 ```
 
-Utilice los datos efectivos para diagnósticos de renderizado, validación y comparaciones. Si solo inspecciona [Presentation::getMasterTheme](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/), puede pasar por alto una anulación de master, diseño, diapositiva o forma que cambie la apariencia final.
+Utilice los datos eficaces para diagnósticos de renderizado, validación y comparaciones. Si solo inspecciona [Presentation::getMasterTheme](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/), puede pasar por alto una sobrescritura de maestro, diseño, diapositiva o forma que cambie la apariencia final.
 
 ## **Preguntas frecuentes**
 
 **¿Aplicar un tema externo afecta a todas las diapositivas de la presentación?**
 
-No. [MasterSlide::applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/php-java/aspose.slides/masterslide/) reasigna solo las diapositivas que dependen del master seleccionado. Las diapositivas que usan otros masters conservan sus temas existentes.
+No. [MasterSlide::applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/php-java/aspose.slides/masterslide/) reasigna solo las diapositivas que dependen del maestro seleccionado. Las diapositivas que usan otros maestros conservan sus temas existentes.
 
-**¿Puedo aplicar un tema a una sola diapositiva sin cambiar el master?**
+**¿Puedo aplicar un tema a una sola diapositiva sin cambiar el maestro?**
 
-Sí. Utilice el [SlideThemeManager](https://reference.aspose.com/slides/php-java/aspose.slides/slidethememanager/) de la diapositiva e inicialice su tema de anulación. El cambio permanece local a esa diapositiva; las demás diapositivas continúan heredando sus temas actuales.
+Sí. Use el [SlideThemeManager](https://reference.aspose.com/slides/php-java/aspose.slides/slidethememanager/) de la diapositiva e inicialice su tema sobrescrito. El cambio permanece local a esa diapositiva; las demás siguen heredando sus temas actuales.
 
 **¿Cuál es la forma más segura de trasladar un tema de una presentación a otra?**
 
-Al mover una diapositiva y preservar su apariencia original, clone el master de origen en el destino y clone la diapositiva con ese master mediante [MasterSlideCollection::addClone](https://reference.aspose.com/slides/php-java/aspose.slides/masterslidecollection/) y [SlideCollection::addClone](https://reference.aspose.com/slides/php-java/aspose.slides/slidecollection/). Esto mantiene juntos el master, los diseños y el tema.
+Al mover una diapositiva y conservar su apariencia de origen, clone el maestro de origen en el destino y clone la diapositiva con ese maestro mediante [MasterSlideCollection::addClone](https://reference.aspose.com/slides/php-java/aspose.slides/masterslidecollection/) y [SlideCollection::addClone](https://reference.aspose.com/slides/php-java/aspose.slides/slidecollection/). Esto mantiene el maestro, los diseños y el tema juntos.
 
-**¿Cómo puedo ver los valores efectivos después de la herencia y las anulaciones?**
+**¿Cómo puedo ver los valores eficaces después de la herencia y las sobrescrituras?**
 
-Utilice [BaseOverrideThemeManager::createThemeEffective](https://reference.aspose.com/slides/php-java/aspose.slides/baseoverridethememanager/) para una diapositiva o tema de diseño y los métodos de datos efectivos correspondientes para objetos de formato, como [Background::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/background/) y [FillFormat::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/fillformat/). Estas API devuelven los valores resueltos tras aplicar la herencia y las anulaciones.
+Utilice [BaseOverrideThemeManager::createThemeEffective](https://reference.aspose.com/slides/php-java/aspose.slides/baseoverridethememanager/) para una diapositiva o tema de diseño y los métodos de datos eficaces correspondientes para objetos de formato como [Background::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/background/) y [FillFormat::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/fillformat/). Estas API devuelven los valores resueltos tras aplicar la herencia y las sobrescrituras.

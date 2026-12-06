@@ -24,23 +24,23 @@ keywords:
 - Android
 - Java
 - Aspose.Slides
-description: "Beheer presentatiethema's in Aspose.Slides voor Android via Java om PowerPoint-bestanden te maken, aanpassen en converteren met consistente huisstijl."
+description: "Beheer presentatiethema's in Aspose.Slides voor Android via Java om PowerPoint-bestanden te maken, aan te passen en te converteren met consistente huisstijl."
 ---
 ## **Inleiding**
 
-Een presentatiethema definieert een gecoördineerde verzameling van kleuren, lettertypen, achtergrondstijlen, vullingen, lijnen en effecten. Thema‑bewuste objecten verwijzen naar deze gedeelde definities in plaats van elke visuele eigenschap als een vaste waarde op te slaan, zodat een themawijziging veel objecten tegelijk kan bijwerken.
+Een presentatiethema definieert een op elkaar afgestemde set kleuren, lettertypen, achtergrondstijlen, vullingen, lijnen en effecten. Thema‑bewuste objecten verwijzen naar deze gedeelde definities in plaats van elke visuele eigenschap als een vaste waarde op te slaan, zodat een thema‑wijziging veel objecten in één keer kan bijwerken.
 
-In Aspose.Slides is het themaniveau van de presentatie beschikbaar via [Presentation.getMasterTheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presentation/). Een presentatie kan ook themaunderschrijvingen op lagere niveaus bevatten. Een master kan het presentatiethema overschrijven via [MasterThemeManager.getOverrideTheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/masterthememanager/), terwijl een lay‑out of een individuele dia zijn geërfde thema kan overschrijven via [BaseOverrideThemeManager.getOverrideTheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/baseoverridethememanager/). In de praktijk wordt het effectieve thema voor een dia opgelost via deze overervingsketen: presentatiethema, master‑overschrijving, lay‑out‑overschrijving en dia‑overschrijving.
+In Aspose.Slides is het thema op presentatieniveau beschikbaar via [Presentation.getMasterTheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presentation/). Een presentatie kan ook thema‑overschrijvingen op lagere niveaus bevatten. Een master kan het presentatiethema overschrijven via [MasterThemeManager.getOverrideTheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/masterthememanager/), terwijl een layout of een individuele dia haar geërfde thema kan overschrijven via [BaseOverrideThemeManager.getOverrideTheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/baseoverridethememanager/). In de praktijk wordt het effectieve thema voor een dia opgelost via deze overervingsketen: presentatiethema, master‑overschrijving, layout‑overschrijving en dia‑overschrijving.
 
-![Thema‑onderdelen: kleuren, lettertypen, achtergrondstijlen en effecten](theme-constituents.png)
+![Theme components: colors, fonts, background styles, and effects](theme-constituents.png)
 
-De onderstaande secties tonen de meest voorkomende themastromen: een thema inspecteren, kleuren en lettertypen wijzigen, een thema kopiëren of toepassen, achtergrond‑ en effectstijlen bijwerken, en effectieve waarden lezen nadat overerving en overschrijvingen zijn opgelost.
+De onderstaande secties laten de meest voorkomende thema‑werkstromen zien: een thema inspecteren, kleuren en lettertypen wijzigen, een thema kopiëren of toepassen, achtergrond‑ en effectstijlen bijwerken, en effectieve waarden lezen nadat overerving en overschrijvingen zijn opgelost.
 
-## **Inspecteer een thema**
+## **Een thema inspecteren**
 
-Het [MasterTheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mastertheme/)‑object exposeert het kleurschema, lettertypeschema en formatschema van het thema via [MasterTheme.getColorScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mastertheme/), [MasterTheme.getFontScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mastertheme/), en [MasterTheme.getFormatScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mastertheme/). Het inspecteren van deze collecties voordat ze gewijzigd worden is bijzonder nuttig wanneer een presentatie van een externe bron komt, omdat het aantal en de inhoud van stijlitems kan variëren.
+Het [MasterTheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mastertheme/)‑object biedt toegang tot het kleurenschema, lettertype‑schema en opmaak‑schema van het thema via [MasterTheme.getColorScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mastertheme/), [MasterTheme.getFontScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mastertheme/) en [MasterTheme.getFormatScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mastertheme/). Het inspecteren van deze collecties voordat ze worden gewijzigd is vooral nuttig wanneer een presentatie van een externe bron afkomstig is, omdat het aantal en de inhoud van stijl‑items kunnen variëren.
 
-Het volgende voorbeeld leest de belangrijkste themaeigenschappen en rapporteert hoeveel achtergrond‑, vul‑, lijn‑ en effectstijlen er in het thema zijn opgeslagen:
+Het volgende voorbeeld leest de hoofdthema‑eigenschappen en meldt hoeveel achtergrond‑, vullings‑, lijn‑ en effectstijlen er in het thema zijn opgeslagen:
 
 ```java
 import com.aspose.slides.*;
@@ -64,13 +64,69 @@ try {
 }
 ```
 
-Als een bestand meerdere masters gebruikt, ga er dan niet van uit dat elke dia hetzelfde effectieve thema heeft. Inspecteer de master die aan de dia gekoppeld is, en gebruik de effectieve‑thema‑workflow die later in dit artikel wordt getoond wanneer lay‑out‑ of dia‑overschrijvingen aanwezig kunnen zijn.
+Als een bestand meerdere masters gebruikt, ga er niet van uit dat elke dia hetzelfde effectieve thema heeft. Inspecteer de master die bij de dia hoort, en gebruik de effectieve‑thema‑werkstroom die later in dit artikel wordt getoond wanneer layout‑ of dia‑overschrijvingen aanwezig kunnen zijn.
+
+### **Effectieve vullings‑ en lijnstijlen ophalen voor een specifieke kleur**
+
+Om themastijlen te vergelijken zonder ze op vormen toe te passen, roep je [createThemeEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/baseoverridethememanager/#createThemeEffective--) aan op de themamanager van de dia. Gebruik vervolgens de verkregen thema‑[getFormatScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ithemeeffectivedata/#getFormatScheme--) om [getFillStyles](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iformatschemeeffectivedata/#getFillStyles-java.lang.Integer-) en [getLineStyles](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iformatschemeeffectivedata/#getLineStyles-java.lang.Integer-) aan te roepen.
+
+Beide methoden gebruiken `styleColor` om kleuren op te lossen die afhankelijk zijn van de opgegeven waarde. Het thema kan transformaties toepassen om lichtere of donkerdere tinten te produceren. Vaste kleuren blijven ongewijzigd.
+
+Het volgende voorbeeld vergelijkt de vullings‑ en lijnstijlen van het standaardthema van een nieuwe presentatie met rood en blauw.
+
+```java
+import com.aspose.slides.*;
+import android.graphics.Color;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    IThemeEffectiveData theme = slide.getThemeManager().createThemeEffective();
+    IFormatSchemeEffectiveData scheme = theme.getFormatScheme();
+
+    for (int styleColor : new int[] { Color.RED, Color.BLUE }) {
+        System.out.println("Style color: " + styleColor);
+
+        for (IFillFormatEffectiveData fill : scheme.getFillStyles(styleColor)) {
+            System.out.println("Fill type: " + fill.getFillType());
+
+            if (fill.getFillType() == FillType.Solid) {
+                System.out.println("  Color: " + fill.getSolidFillColor());
+            } else if (fill.getFillType() == FillType.Gradient) {
+                for (IGradientStopEffectiveData stop : fill.getGradientFormat().getGradientStops()) {
+                    System.out.println("  Gradient stop color: " + stop.getColor());
+                }
+            }
+        }
+
+        for (ILineFormatEffectiveData line : scheme.getLineStyles(styleColor)) {
+            ILineFillFormatEffectiveData fill = line.getFillFormat();
+            System.out.println("Line width: " + line.getWidth() + " pt, fill type: " + fill.getFillType());
+
+            if (fill.getFillType() == FillType.Solid) {
+                System.out.println("  Color: " + fill.getSolidFillColor());
+            } else if (fill.getFillType() == FillType.Gradient) {
+                for (IGradientStopEffectiveData stop : fill.getGradientFormat().getGradientStops()) {
+                    System.out.println("  Gradient stop color: " + stop.getColor());
+                }
+            }
+        }
+    }
+} finally {
+    presentation.dispose();
+}
+```
+
+In het standaardthema verandert het wisselen van rood naar blauw de effen vullingskleuren, de kleurschakeringen van verlopen en de lijnkleuren. De lijndiktes blijven gelijk (0,75, 2 en 3 punten). Andere thema’s kunnen andere resultaten opleveren.
+
+Deze methoden inspiceren effectieve themastijlen zonder het thema te wijzigen of stijlen aan vormen toe te wijzen. Lokale opmaak kan die stijlen overschrijven. Om het uiteindelijke uiterlijk van een vorm te inspecteren, zie [Shape Effective Properties](/slides/nl/androidjava/shape-effective-properties/).
 
 ## **Themakleuren wijzigen**
 
-Thema‑bewuste vullingen, lijnen en tekst kunnen verwijzen naar een logische kleur uit de [SchemeColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/schemecolor/)‑enumeratie. Wanneer je de overeenkomstige invoer in de [IColorScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icolorscheme/) wijzigt, worden alle objecten die nog naar die themakleur verwijzen, afgehandeld met de nieuwe waarde. Objecten die een directe RGB‑kleur gebruiken, worden niet gewijzigd door een themakleur‑update.
+Thema‑bewuste vullingen, lijnen en tekst kunnen verwijzen naar een logische kleur uit de [SchemeColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/schemecolor/)‑enumeratie. Wanneer je de overeenkomstige entry wijzigt in de [IColorScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icolorscheme/), worden alle objecten die nog naar die themakleur verwijzen, afgeleid van de nieuwe waarde. Objecten die een directe RGB‑kleur gebruiken, worden niet beïnvloed door een thema‑kleurupdate.
 
-Het volgende end‑to‑end voorbeeld maakt een vorm die `Accent4` gebruikt, wijzigt de thema‑`Accent4`‑kleur naar rood, slaat de presentatie op, opent deze opnieuw, en print de effectieve vulkleur:
+Het volgende end‑to‑end‑voorbeeld maakt een vorm die `Accent4` gebruikt, wijzigt de `Accent4`‑kleur van het thema naar rood, slaat de presentatie op, opent deze opnieuw en geeft de effectieve vullingskleur weer:
 
 ```java
 import com.aspose.slides.*;
@@ -104,16 +160,17 @@ try {
 }
 ```
 
-Omdat het rechthoek nog steeds gekoppeld is aan `Accent4`, wordt de zichtbare kleur rood nadat het thema is gewijzigd. Als je de schemakleur vervangt door een directe kleur op de vorm, zullen latere wijzigingen aan `Accent4` die vulling niet meer beïnvloeden.
+Omdat het rechthoekje gekoppeld blijft aan `Accent4`, wordt de zichtbare kleur rood nadat het thema is gewijzigd. Als je de schema‑kleur vervangt door een directe kleur op de vorm, zullen latere wijzigingen aan `Accent4` die vulling niet meer beïnvloeden.
 
 ### **Kleuren uit het aanvullende palet gebruiken**
 
-PowerPoint haalt lichtere en donkere varianten af van een themakleur door kleurtransformaties toe te passen. Aspose.Slides maakt deze transformaties beschikbaar via de [ColorTransformOperation](https://reference.aspose.com/slides/androidjava/com.aspose.slides/colortransformoperation/)‑enumeratie.
+PowerPoint genereert lichtere en donkerdere varianten van een themakleur door kleurtransformaties toe te passen. Aspose.Slides stelt deze transformaties beschikbaar via de [ColorTransformOperation](https://reference.aspose.com/slides/androidjava/com.aspose.slides/colortransformoperation/)‑enumeratie.
 
-![Hoofdkleuren van het thema en lichtere en donkere kleuren die gegenereerd zijn vanuit het aanvullende palet](additional-palette-colors.png)
+![Main theme colors and lighter and darker colors generated from the additional palette](additional-palette-colors.png)
 
-**1** – Hoofdkleuren van het thema.  
-**2** – Lichtere en donkere varianten gegenereerd vanuit de hoofdkleuren van het thema.
+**1** – Hoofdkleuren van het thema.
+
+**2** – Lichtere en donkerdere varianten die uit de hoofdkleuren van het thema zijn gegenereerd.
 
 Het volgende voorbeeld maakt zes rechthoeken gebaseerd op `Accent4`, past luminantie‑transformaties toe op vijf ervan, en slaat het resultaat op:
 
@@ -162,33 +219,33 @@ try {
 }
 ```
 
-Deze varianten blijven gebaseerd op de themakleur. Als `Accent4` later verandert, worden de getransformeerde kleuren opnieuw berekend op basis van de nieuwe `Accent4`‑waarde.
+Deze varianten blijven gebaseerd op de themakleur. Als `Accent4` later verandert, worden de getransformeerde kleuren opnieuw berekend vanuit de nieuwe `Accent4`‑waarde.
 
-### **`SchemeColor`‑waarden naar `IColorScheme`‑slots toewijzen**
+### **`SchemeColor`‑waarden naar `IColorScheme`‑posities mappen**
 
-De [SchemeColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/schemecolor/)‑enumeratie gebruikt `Text1`, `Background1`, `Text2` en `Background2`, terwijl de [IColorScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icolorscheme/) dezelfde themaslots exposeert als `Dark1`, `Light1`, `Dark2` en `Light2`. De toewijzing is vast:
+De [SchemeColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/schemecolor/)‑enumeratie gebruikt `Text1`, `Background1`, `Text2` en `Background2`, terwijl de [IColorScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icolorscheme/) dezelfde themaposities exposeert als `Dark1`, `Light1`, `Dark2` en `Light2`. De mapping is vast:
 
 * `Text1` = `Dark1`
 * `Background1` = `Light1`
 * `Text2` = `Dark2`
 * `Background2` = `Light2`
 
-Deze zijn alternatieve namen voor dezelfde themaslots; ze zijn geen waarden die dynamisch worden geconverteerd van de ene vorm naar de andere.
+Dit zijn alternatieve namen voor dezelfde themaposities; het zijn geen waarden die dynamisch van de ene vorm naar de andere worden geconverteerd.
 
-## **Thema‑lettertypen wijzigen**
+## **Themalettertypen wijzigen**
 
-Een thema‑lettertype‑schema bevat een hoofdlettertype‑set voor koppen en een secundaire lettertype‑set voor bodytekst. De methoden [IFontScheme.getMajor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifontscheme/) en [IFontScheme.getMinor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifontscheme/) geven die sets weer.
+Een themaletterschema bevat een hoofdlettertype‑set voor koppen en een secundaire set voor body‑tekst. De methoden [IFontScheme.getMajor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifontscheme/) en [IFontScheme.getMinor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifontscheme/) geven die sets bloot.
 
-PowerPoint‑compatibele thema‑lettertype‑identifiers kunnen worden gebruikt in tekstformattering:
+PowerPoint‑compatibele thema‑lettertype‑identifiers kunnen in tekstopmaak worden gebruikt:
 
-* `+mn-lt` – bodylettertype Latin (Minor Latin Font)
-* `+mj-lt` – koplettertype Latin (Major Latin Font)
-* `+mn-ea` – bodylettertype East Asian (Minor East Asian Font)
-* `+mj-ea` – koplettertype East Asian (Major East Asian Font)
-* `+mn-cs` – bodylettertype Complex Script (Minor Complex Script Font)
-* `+mj-cs` – koplettertype Complex Script (Major Complex Script Font)
+* `+mn‑lt` – Body Font Latin (Minor Latin Font)
+* `+mj‑lt` – Heading Font Latin (Major Latin Font)
+* `+mn‑ea` – Body Font East Asian (Minor East Asian Font)
+* `+mj‑ea` – Heading Font East Asian (Major East Asian Font)
+* `+mn‑cs` – Body Font Complex Script (Minor Complex Script Font)
+* `+mj‑cs` – Heading Font Complex Script (Major Complex Script Font)
 
-Het volgende voorbeeld maakt één kop die het hoofd‑Latijnse themalettertype gebruikt en één body‑regel die het secundaire Latijnse themalettertype gebruikt. Vervolgens wijzigt het de thema‑lettertypen en slaat het resultaat op:
+Het volgende voorbeeld maakt één kop die het hoofd‑Latin‑themalettertype gebruikt en één body‑regel die het secundaire Latin‑themalettertype gebruikt. Vervolgens worden de themaletters gewijzigd en het resultaat opgeslagen:
 
 ```java
 import com.aspose.slides.*;
@@ -214,21 +271,21 @@ try {
 }
 ```
 
-De kop volgt het hoofdlettertype en de body‑tekst volgt het secundaire lettertype. Tekst die een expliciete lettertype‑naam heeft in plaats van een thema‑identifier, zal niet automatisch wisselen wanneer het thema‑lettertype‑schema verandert.
+De kop volgt het hoofdlettertype en de body‑tekst volgt het secundaire lettertype. Tekst met een expliciete lettertype‑naam in plaats van een thema‑identifier zal niet automatisch schakelen wanneer het themaletterschema verandert.
 
-De hoofd‑ en secundaire lettertypecollecties kunnen ook lettertype‑toewijzingen bevatten voor individuele schrijfsystemen, zoals Cyrillisch, Arabisch, Japans, Georgisch en Thaana. Om deze toewijzingen te inspecteren, toe te voegen, te vervangen of te verwijderen, zie [Script‑Specific Theme Fonts](/slides/nl/androidjava/script-specific-font-mappings/).
+De hoofd‑ en secundaire lettertype‑collecties kunnen ook lettertype‑mappings bevatten voor individuele schrijfsystemen, zoals Cyrillisch, Arabisch, Japans, Georgisch en Thaana. Voor inspectie, toevoegen, vervangen of verwijderen van deze mappings, zie [Script‑Specific Theme Fonts](/slides/nl/androidjava/script-specific-font-mappings/).
 
 {{% alert color="info" title="Tip" %}}
-Voor meer informatie over presentatie‑lettertypen, zie [PowerPoint Fonts](/slides/nl/androidjava/powerpoint-fonts/).
+Voor meer informatie over presentatietekst, zie [PowerPoint Fonts](/slides/nl/androidjava/powerpoint-fonts/).
 {{% /alert %}}
 
-### **Themareferenties voor lettertypen oplossen**
+### **Themalettertype‑referenties oplossen**
 
-Bij het inspecteren van tekst kan [IFontData.getFontName](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifontdata/#getFontName--) een themareferentie zoals `+mn-lt` teruggeven in plaats van een lettertype‑familienaam. Roep [IFontData.getFontName](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifontdata/#getFontName-com.aspose.slides.IThemeEffectiveData-) aan met de juiste [IThemeEffectiveData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ithemeeffectivedata/) om die referentie op te lossen. De `+mj`‑ en `+mn`‑prefixen selecteren respectievelijk de hoofd‑ en secundaire lettertype‑sets; de `-lt`, `-ea` en `-cs`‑suffixen selecteren hun Latin, East Asian en Complex Script lettertypen.
+Bij het inspecteren van tekst kan [IFontData.getFontName](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifontdata/#getFontName--) een thema‑referentie teruggeven zoals `+mn‑lt` in plaats van een lettertype‑familienaam. Roep [IFontData.getFontName](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifontdata/#getFontName-com.aspose.slides.IThemeEffectiveData-) aan met de juiste [IThemeEffectiveData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ithemeeffectivedata/) om die referentie op te lossen. De prefixen `+mj` en `+mn` selecteren respectievelijk de hoofd‑ en secundaire lettertype‑sets; de suffixen `-lt`, `-ea` en `-cs` kiezen hun Latin, East Asian en Complex Script‑lettertypen.
 
-Verkrijg het effectieve thema via [IThemeable.createThemeEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ithemeable/#createThemeEffective--) op het object waarvan het thema van toepassing is op de geïnspecteerde tekst. Voor gewone tekst op een dia, roep deze methode aan op de dia zodat de context het geërfde thema van die dia en lokale overschrijvingen omvat. Bij het inspecteren van een lay‑out of master zelf, gebruik zijn eigen effectieve thema. Ga er niet van uit dat het thema van de eerste master op elke dia geldt.
+Verkrijg het effectieve thema via [IThemeable.createThemeEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ithemeable/#createThemeEffective--) op het object waarvan het thema van toepassing is op de geïnspecteerde tekst. Voor gewone tekst op een dia, roep deze methode aan op de dia zodat de context het geërfde thema en lokale overschrijvingen omvat. Bij het inspecteren van een layout of master zelf, gebruik je diens eigen effectieve thema. Ga niet ervan uit dat het thema van de eerste master op elke dia van toepassing is.
 
-Het volgende voorbeeld maakt een tekstdeel dat expliciet verwijst naar het secundaire Latin‑lettertype. Het initialiseert een dia‑lettertype‑schema via [IOverrideTheme.initFontSchemeFromInherited](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioverridetheme/#initFontSchemeFromInherited--) en stelt de hoofd‑ en secundaire Latin‑families in op `Arial` en `Calibri`, waardoor het resultaat reproduceerbaar is zonder een invoerbestand.
+Het volgende voorbeeld maakt een tekstdelen dat expliciet verwijst naar het secundaire Latin‑lettertype. Het initialiseert een dia‑lettertypeschema via [IOverrideTheme.initFontSchemeFromInherited](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioverridetheme/#initFontSchemeFromInherited--) en stelt de hoofd‑ en secundaire Latin‑families in op `Arial` en `Calibri`, zodat het resultaat herhaalbaar is zonder invoerbestand.
 
 ```java
 import com.aspose.slides.*;
@@ -259,26 +316,26 @@ try {
 }
 ```
 
-De uitvoer is `+mn-lt -> Calibri` gevolgd door `Verdana -> Verdana`. De opgeslagen referentie blijft ongewijzigd, terwijl een expliciete familienaam ongewijzigd wordt teruggegeven. Als het deel `+mj-lt` zou gebruiken, zou dat in dit thema naar `Arial` worden opgelost.
+De uitvoer is `+mn‑lt -> Calibri` gevolgd door `Verdana -> Verdana`. De opgeslagen referentie blijft ongewijzigd, terwijl een expliciete familienaam ongewijzigd wordt geretourneerd. Als het deel `+mj‑lt` zou gebruiken, zou het in dit thema naar `Arial` resolven.
 
-Het oplossen van een themareferentie identificeert de lettertype‑familie die door het thema is gespecificeerd. Het controleert niet de beschikbaarheid van het lettertype of bepaalt het uiteindelijke lettertype‑bestand dat na substitutie of glyph‑fallback tijdens het renderen wordt gebruikt. Zie [Font Selection Sequence](/slides/nl/androidjava/font-selection-sequence/) en [Font Substitution](/slides/nl/androidjava/font-substitution/) voor die afzonderlijke stappen.
+Het oplossen van een thema‑referentie identificeert het lettertype‑familie dat door het thema wordt gespecificeerd. Het controleert niet de beschikbaarheid van het lettertype of bepaalt welk lettertype‑bestand uiteindelijk wordt gebruikt na substitutie of glyph‑fallback tijdens het renderen. Zie [Font Selection Sequence](/slides/nl/androidjava/font-selection-sequence/) en [Font Substitution](/slides/nl/androidjava/font-substitution/) voor die afzonderlijke stappen.
 
 ## **Een thema kopiëren of toepassen**
 
 De onderstaande werkstromen lossen verschillende thema‑gerelateerde problemen op.
 
-### **Een extern thema toepassen op dia's die afhankelijk zijn van een master**
+### **Een extern thema toepassen op dia’s die van een master afhankelijk zijn**
 
-Gebruik [IMasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslide/) wanneer je een PowerPoint‑themabestand (`.thmx`) hebt en elke dia die van een bepaalde master afhankelijk is, wilt herontwerpen. Selecteer de master uit de [Presentation.getMasters](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presentation/)‑collectie, die [IMasterSlideCollection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslidecollection/) implementeert, en geef het pad naar het themabestand door aan de methode.
+Gebruik [IMasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslide/) wanneer je een PowerPoint‑themabestand (`.thmx`) hebt en elke dia wilt restylen die afhankelijk is van een specifieke master. Selecteer de master uit de [Presentation.getMasters](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presentation/)‑collectie, die een [IMasterSlideCollection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslidecollection/) implementeert, en geef het pad naar het themabestand door aan de methode.
 
-De methode voert de volgende handelingen uit:
+De methode voert de volgende stappen uit:
 
-1. Maakt een nieuwe master‑dia op basis van de geselecteerde master.  
-2. Past het externe thema toe op de nieuwe master.  
-3. Wijs de nieuwe master toe aan alle dia's die eerder van de geselecteerde master afhankelijk waren.  
-4. Retourneert de nieuw aangemaakte [IMasterSlide](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslide/).
+1. Maakt een nieuwe master‑dia gebaseerd op de geselecteerde master.
+1. Past het externe thema toe op de nieuwe master.
+1. Koppelt de nieuwe master aan alle dia’s die eerder afhankelijk waren van de geselecteerde master.
+1. Retourneert de nieuw gemaakte [IMasterSlide](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslide/).
 
-Het volgende voorbeeld past een extern thema toe op de dia's die van de eerste master afhankelijk zijn en slaat de presentatie op:
+Het volgende voorbeeld past een extern thema toe op de dia’s die afhankelijk zijn van de eerste master en slaat de presentatie op:
 
 ```java
 import com.aspose.slides.*;
@@ -296,19 +353,19 @@ try {
 }
 ```
 
-Een ongeldig, beschadigd of niet‑ondersteund thema kan een [PptxReadException](https://reference.aspose.com/slides/androidjava/com.aspose.slides/pptxreadexception/) veroorzaken. Valideer door gebruikers opgegeven paden, behandel fouten bij bestands‑systeemtoegang, en sla de presentatie alleen op nadat het thema succesvol is toegepast.
+Een ongeldig, corrupt of niet‑ondersteund thema kan een [PptxReadException](https://reference.aspose.com/slides/androidjava/com.aspose.slides/pptxreadexception/) veroorzaken. Valideer paden die door gebruikers worden opgegeven, behandel bestands‑systeem‑fouten, en sla de presentatie pas op nadat het thema succesvol is toegepast.
 
-Alleen de dia's die van de geselecteerde master afhankelijk waren, worden opnieuw toegewezen. Dia's die aan andere masters gekoppeld zijn, behouden hun bestaande masters en thema's. Thema‑bewuste kleuren, lettertypen, vullingen, lijnen, achtergronden en effecten worden afgehandeld ten opzichte van het externe thema. Direct toegekende kleuren, lettertypen, vullingen en andere expliciete opmaak kunnen ongewijzigd blijven. Lay‑out‑niveau en dia‑niveau overschrijvingen kunnen ook voorrang krijgen boven waarden die van de nieuwe master zijn geërfd.
+Alleen de dia’s die afhankelijk waren van de geselecteerde master worden opnieuw toegewezen. Dia’s die aan andere masters zijn gekoppeld, behouden hun bestaande masters en thema’s. Thema‑bewuste kleuren, lettertypen, vullingen, lijnen, achtergronden en effecten worden opgelost tegen het externe thema. Direct toegewezen kleuren, lettertypen, vullingen en andere expliciete opmaak kunnen ongewijzigd blijven. Layout‑ en dia‑overschrijvingen kunnen ook voorrang hebben boven waarden die zijn geërfd van de nieuwe master.
 
-Het thema kan naar lettertypen verwijzen die niet beschikbaar zijn in de runtime‑omgeving. Voor consistente weergave en export, installeer de vereiste lettertypen, lever ze via [custom font sources](/slides/nl/androidjava/custom-font/), of configureer [font substitution](/slides/nl/androidjava/font-substitution/).
+Het thema kan verwijzen naar lettertypen die niet beschikbaar zijn in de runtime‑omgeving. Voor consistente weergave en export, installeer de benodigde lettertypen, lever ze via [custom font sources](/slides/nl/androidjava/custom-font/), of configureer [font substitution](/slides/nl/androidjava/font-substitution/).
 
-Dit is een directe master‑niveau workflow: de methode accepteert een bestandspad naar een `.thmx`-bestand en vereist geen handmatige creatie van dia‑niveau of lay‑out‑niveau themaoverschrijvingen.
+Dit is een directe master‑niveau‑werkstroom: de methode accepteert een bestandspad naar een `.thmx`‑bestand en vereist geen handmatige creatie van dia‑ of layout‑thema‑overschrijvingen.
 
-### **Verschillende externe thema's toepassen in een presentatie met meerdere masters**
+### **Verschillende externe themas toepassen in een multi‑master‑presentatie**
 
-Wanneer de relevante master niet van tevoren bekend is, haal deze dan op van een representatieve dia via [ISlide.getLayoutSlide](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islide/) en [ILayoutSlide.getMasterSlide](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilayoutslide/). Sla de oorspronkelijke master‑referenties op vóór het toepassen van thema's, omdat elke oproep een extra master in de presentatie creëert.
+Wanneer de relevante master vooraf niet bekend is, haal deze dan op via een representatieve dia met [ISlide.getLayoutSlide](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islide/) en [ILayoutSlide.getMasterSlide](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilayoutslide/). Bewaar de oorspronkelijke master‑referenties voordat je thema’s toepast, want elke aanroep creëert een extra master in de presentatie.
 
-Het volgende voorbeeld gebruikt dia's uit twee secties om hun masters te lokaliseren en past een verschillend extern thema toe op elke groep:
+Het volgende voorbeeld gebruikt dia’s uit twee secties om hun masters te vinden en past een ander extern thema toe op elke groep:
 
 ```java
 import com.aspose.slides.*;
@@ -338,11 +395,11 @@ try {
 }
 ```
 
-De eerste oproep heeft alleen invloed op dia's die van `firstGroupMaster` afhankelijk waren, en de tweede oproep heeft alleen invloed op dia's die van `secondGroupMaster` afhankelijk waren. Dia's die tot een andere master behoren, worden niet opnieuw gestyled.
+De eerste aanroep heeft alleen invloed op dia’s die afhankelijk waren van `firstGroupMaster`, en de tweede aanroep alleen op dia’s die afhankelijk waren van `secondGroupMaster`. Dia’s die tot een andere master behoren, worden niet restyled.
 
-### **Een bronthema behouden bij het verplaatsen van dia's**
+### **Een bron‑thema behouden bij het verplaatsen van dia’s**
 
-Als je een dia naar een andere presentatie wilt verplaatsen en het oorspronkelijke ontwerp wilt behouden, kloon dan de bron‑master in de doelpresentatie met [IMasterSlideCollection.addClone](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslidecollection/), en kloon vervolgens de dia met [ISlideCollection.addClone](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islidecollection/) en de gekloonde master. Dit brengt de master, zijn lay‑outs en het bijbehorende thema samen.
+Wil je een dia naar een andere presentatie verplaatsen en het originele ontwerp behouden, kloon dan de bron‑master naar de doelpresentatie met [IMasterSlideCollection.addClone](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslidecollection/), en kloon vervolgens de dia met [ISlideCollection.addClone](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islidecollection/) én de gekloonde master. Hierdoor worden de master, de layouts en het bijbehorende thema samen meegenomen.
 
 ```java
 import com.aspose.slides.*;
@@ -367,11 +424,11 @@ try {
 }
 ```
 
-Dit is de voorkeurs‑workflow wanneer de bron‑dia er identiek uit moet zien in de bestemming. Het simpelweg klonen van inhoud op een ongekoppelde bestemmings‑master kan themagerelateerde kleuren, lettertypen, achtergronden en effecten wijzigen.
+Dit is de aanbevolen werkstroom wanneer de bron‑dia er identiek uit moet zien in de bestemming. Het simpelweg klonen van inhoud naar een ongekoppelde doeldia‑master kan kleuren, lettertypen, achtergronden en effecten die door het thema worden aangestuurd, wijzigen.
 
 ### **Thema‑waarden toepassen op een bestaande dia**
 
-Als de doeldia op zijn huidige master en lay‑out moet blijven, initialiseert dan een dia‑niveau overschrijving vanuit het bron‑thema. De methoden [OverrideTheme.initColorSchemeFrom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/overridetheme/), [OverrideTheme.initFontSchemeFrom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/overridetheme/) en [OverrideTheme.initFormatSchemeFrom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/overridetheme/) kopiëren de drie hoofd‑thema‑componenten naar de overschrijving.
+Als de doeldia op zijn huidige master en layout moet blijven, initialiseert je een dia‑niveau‑overschrijving vanuit het bron‑thema. De methoden [OverrideTheme.initColorSchemeFrom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/overridetheme/), [OverrideTheme.initFontSchemeFrom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/overridetheme/) en [OverrideTheme.initFormatSchemeFrom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/overridetheme/) kopiëren de drie hoofdthema‑componenten naar de overschrijving.
 
 ```java
 import com.aspose.slides.*;
@@ -396,11 +453,11 @@ try {
 }
 ```
 
-Dit wijzigt het thema dat door die dia wordt gebruikt zonder het door andere dia's geërfde thema te wijzigen. Om de lokale overschrijving te verwijderen en terug te keren naar geërfde waarden, roep [OverrideTheme.clear](https://reference.aspose.com/slides/androidjava/com.aspose.slides/overridetheme/) aan.
+Dit wijzigt het thema dat door die dia wordt gebruikt zonder het thema dat door andere dia’s wordt geërfd te veranderen. Om de lokale overschrijving te verwijderen en terug te keren naar geërfde waarden, roep je [OverrideTheme.clear](https://reference.aspose.com/slides/androidjava/com.aspose.slides/overridetheme/) aan.
 
-### **Een themaoverschrijving toepassen op een lay‑out**
+### **Een thema‑overschrijving toepassen op een layout**
 
-Een lay‑out‑niveau overschrijving is van toepassing op dia's die die lay‑out gebruiken, tenzij een specifieke dia zijn eigen overschrijving heeft. Dezelfde initialisatiemethoden kunnen worden gebruikt via de [LayoutSlideThemeManager](https://reference.aspose.com/slides/androidjava/com.aspose.slides/layoutslidethememanager/):
+Een layout‑niveau‑overschrijving geldt voor dia’s die die layout gebruiken, tenzij een specifieke dia een eigen overschrijving heeft. Dezelfde initialisatiemethoden kunnen worden gebruikt via de [LayoutSlideThemeManager](https://reference.aspose.com/slides/androidjava/com.aspose.slides/layoutslidethememanager/):
 
 ```java
 import com.aspose.slides.*;
@@ -426,23 +483,24 @@ try {
 }
 ```
 
-Gebruik een master‑ of presentatie‑niveau thema wanneer veel lay‑outs en dia's hetzelfde basisonwerp moeten delen, een lay‑out‑overschrijving wanneer één lay‑out‑familie een andere styling nodig heeft, en een dia‑overschrijving alleen voor echte uitzonderingen. Overmatige dia‑niveau overschrijvingen maken latere globale themawijzigingen moeilijker te voorspellen.
+Gebruik een master‑ of presentatie‑niveau‑thema wanneer veel layouts en dia’s hetzelfde basissontwerp moeten delen, een layout‑overschrijving wanneer één layout‑familie een andere styling vereist, en een dia‑overschrijving alleen voor echte uitzonderingen. Overmatige dia‑overschrijvingen maken latere globale thema‑wijzigingen moeilijker te voorspellen.
+
 
 <!-- visual-explanation:presentation-theme:start -->
-[![Een mastermenu levert twee lay‑outs; een lay‑out‑overschrijving beïnvloedt zijn dia's, behalve een dia met een meer lokale overschrijving.](visual-presentation-theme-20ad12f2193b.svg)](visual-presentation-theme-20ad12f2193b.svg)
+[![A master theme feeds two layouts; a layout override affects its slides except a slide with a more local override.](visual-presentation-theme-20ad12f2193b.svg)](visual-presentation-theme-20ad12f2193b.svg)
 
-*Een lay‑out‑overschrijving is van toepassing op dia's die die lay‑out gebruiken, tenzij een dia zijn eigen overschrijving heeft. Thema‑gebaseerde waarden volgen hun opgeloste schema; expliciet opgemaakte objecten kunnen hun lokale uiterlijk behouden. Houd overschrijvingen net zo beperkt als de beoogde ontwerp‑uitzondering.*
+*Een layout‑overschrijving geldt voor dia’s die die layout gebruiken tenzij een dia zijn eigen overschrijving heeft. Thema‑gebaseerde waarden volgen hun opgeloste schema; expliciet opgemaakte objecten kunnen hun lokale uiterlijk behouden. Houd overschrijvingen zo smal mogelijk tot de beoogde ontwerpuitzondering.*
 <!-- visual-explanation:presentation-theme:end -->
 
-## **Themabackground‑stijlen bijwerken**
+## **Achtergrondstijlen van het thema bijwerken**
 
-De achtergrondvullingen van het thema worden opgeslagen in [IFormatScheme.getBackgroundFillStyles](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iformatscheme/). PowerPoint kan meer achtergrondkeuzes weergeven in de UI dan het aantal feitelijk opgeslagen vuldefinities in deze collectie, omdat de UI themavullingen kan combineren met themakleuren en andere stijl‑referenties.
+De achtergrond‑vullingen van het thema worden opgeslagen in [IFormatScheme.getBackgroundFillStyles](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iformatscheme/). PowerPoint kan in de gebruikersinterface meer achtergrondkeuzes tonen dan het aantal feitelijk opgeslagen vullingsdefinities in deze collectie, omdat de UI thema‑vullingen kan combineren met themakleuren en andere stijl‑referenties.
 
-![PowerPoint achtergrondstijlgalerie voor een presentatiethema](presentation-design_8.png)
+![PowerPoint background style gallery for a presentation theme](presentation-design_8.png)
 
-Voordat je een achtergrondstijl gebruikt, inspecteer de opgeslagen collectie en de huidige [Background.getStyleIndex](https://reference.aspose.com/slides/androidjava/com.aspose.slides/background/). Een stijl‑index van `0` betekent geen themavulling; positieve waarden zijn referenties naar themabackground‑stijlen. Dit verschilt van het direct indexeren van de Java‑collectie, waarbij `get_Item(0)` het eerste opgeslagen item betekent. Ga er niet van uit dat elke presentatie hetzelfde aantal achtergrondvullingen bevat.
+Voordat je een achtergrondstijl gebruikt, inspecteer je de opgeslagen collectie en de huidige [Background.getStyleIndex](https://reference.aspose.com/slides/androidjava/com.aspose.slides/background/). Een stijl‑index van `0` betekent geen themavulling; positieve waarden zijn referenties naar themabackground‑stijlen. Dit verschilt van het indexeren van de Java‑collectie rechtstreeks, waar `get_Item(0)` het eerste opgeslagen item betekent. Ga er niet van uit dat elke presentatie evenveel achtergrond‑vullingsstijlen bevat.
 
-Het volgende voorbeeld rapporteert het beschikbare aantal achtergrondvullingen, wijst een thematische achtergrondreferentie toe aan de eerste master, en slaat de presentatie op:
+Het volgende voorbeeld meldt het aantal beschikbare achtergrondvullingen, koppelt een thematische achtergrond‑referentie aan de eerste master, en slaat de presentatie op:
 
 ```java
 import com.aspose.slides.*;
@@ -465,25 +523,25 @@ try {
 }
 ```
 
-Het zichtbare resultaat hangt af van de temareferentie die door de master wordt gebruikt en van eventuele achtergrondoverschrijvingen op lay‑out‑ of dia‑niveau. Als een dia zijn eigen achtergrond gebruikt, verandert alleen de master‑achtergrond die dia mogelijk niet. Gebruik [Background.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/background/) wanneer je de uiteindelijke achtergrond wilt weten nadat overerving is toegepast.
+Het zichtbare resultaat hangt af van de themapunten waarnaar de master verwijst en van eventuele achtergrond‑overschrijvingen op layout‑ of dia‑niveau. Als een dia een eigen achtergrond gebruikt, kan het wijzigen van alleen de master‑achtergrond die dia onaangetast laten. Gebruik [Background.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/background/) wanneer je de definitieve achtergrond na overerving wilt kennen.
 
 {{% alert color="warning" title="Warning" %}}
-Behandel de stijl‑index niet als een nul‑gebaseerde collectie‑index. Vermijd ook het hard‑coderen van een stijl‑nummer uit één bestand en aannemen dat het dezelfde weergave heeft in een ander bestand; themastijldefinities zijn presentatiespecifiek.
+Beschouw de stijl‑index niet als een nul‑gebaseerde collectie‑index. Vermijd ook het hard‑coderen van een stijlnummer uit één bestand en aannemen dat het dezelfde weergave heeft in een ander bestand; thema‑stijldefinities zijn presentatiespecifiek.
 {{% /alert %}}
 
 {{% alert color="info" title="Tip" %}}
-Voor directe achtergrondformattering en achtergrond‑erfenis, zie [Presentation Background](/slides/nl/androidjava/presentation-background/).
+Voor directe achtergrondopmaak en achtergrond‑overerving, zie [Presentation Background](/slides/nl/androidjava/presentation-background/).
 {{% /alert %}}
 
-## **Thematische effecten bijwerken**
+## **Thema‑effecten bijwerken**
 
-Een thema‑formatschema bevat afzonderlijke collectie‑verzamelingen voor vullingen, lijnen en effectstijlen, toegankelijk via [IFormatScheme.getFillStyles](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iformatscheme/), [IFormatScheme.getLineStyles](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iformatscheme/), en [IFormatScheme.getEffectStyles](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iformatscheme/). Typische Office‑thema's bevatten vaak drie belangrijke stijlitems die visueel overeenkomen met subtiele, gematigde en intensieve opmaak, maar code moet elke collectie inspecteren in plaats van een vaste telling aan te nemen.
+Een thema‑opmaakschema bevat afzonderlijke collecties voor vullings‑, lijn‑ en effectstijlen, toegankelijk via [IFormatScheme.getFillStyles](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iformatscheme/), [IFormatScheme.getLineStyles](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iformatscheme/) en [IFormatScheme.getEffectStyles](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iformatscheme/). Typische Office‑thema’s bevatten vaak drie hoofd‑style‑items die visueel overeenkomen met subtiele, gematigde en intense opmaak, maar code moet elke collectie inspecteren in plaats van een vast aantal aan te nemen.
 
-![Subtiele, gematigde en intense themaeffecten toegepast op dezelfde vorm](presentation-design_10.png)
+![Subtle, moderate, and intense theme effects applied to the same shape](presentation-design_10.png)
 
-Wanneer je deze collecties in Java benadert, is de collectie‑index nul‑gebaseerd: `get_Item(0)` is de eerste opgeslagen stijl en `get_Item(2)` is de derde. De stijl‑referentie‑indexen van een vorm vormen een apart concept, toegankelijk via [IShapeStyle](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapestyle/). Het wijzigen van een themastijl beïnvloedt vormen die die themastijl refereren; vormen met directe opmaak kunnen ongewijzigd blijven.
+Wanneer je deze collecties in Java benadert, is de collectie‑index nul‑gebaseerd: `get_Item(0)` is de eerste opgeslagen stijl en `get_Item(2)` de derde. Een stijl‑referentie‑index van een vorm is een apart concept, blootgelegd via [IShapeStyle](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapestyle/). Het wijzigen van een themastijl beïnvloedt vormen die naar die themastijl verwijzen; vormen met directe opmaak kunnen ongewijzigd blijven.
 
-Het volgende voorbeeld controleert of de vereiste stijlitems bestaan, wijzigt de eerste lijnstijl, wijzigt de derde vulstijl, schakelt een buitenste slagschaduw in de derde effectstijl in, en slaat het resultaat op:
+Het volgende voorbeeld controleert of de vereiste stijl‑items bestaan, wijzigt de eerste lijnstijl, wijzigt de derde vullingsstijl, schakelt een buitenste schaduw in op de derde effectstijl, en slaat het resultaat op:
 
 ```java
 import com.aspose.slides.*;
@@ -509,15 +567,15 @@ try {
 }
 ```
 
-Voor vormen die deze slots refereren, wordt de eerste themalijnstijl rood, de derde themavulstijl wordt een effen bosgroen, en de derde effectstijl krijgt een buitenste slagschaduw met een afstand van 10 punten. Het exacte visuele resultaat blijft afhankelijk van welke stijl‑slots elke vorm referereert en of directe opmaak de thema‑instelling overschrijft.
+Voor vormen die naar deze slots verwijzen, wordt de eerste themalijnstijl rood, de derde themavullingsstijl een effen bosgroen, en de derde effectstijl krijgt een buitenste schaduw met een afstand van 10 punten. Het exacte visuele resultaat blijft afhankelijk van welke stijl‑slots elke vorm referentieert en of directe opmaak de themastijl overschrijft.
 
-![Thematische effectstijlen na het wijzigen van lijn-, vul- en slagschaduwinstellingen](presentation-design_11.png)
+![Theme effect styles after changing line, fill, and shadow settings](presentation-design_11.png)
 
-## **Themavullings‑ en lijntijlen kiezen voor een vorm**
+## **Vullings‑ en lijnstijlen voor een vorm kiezen**
 
-Een vorm kan zijn vulling en omtrek onafhankelijk kiezen via [IShapeStyle.setFillStyleIndex](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapestyle/#setFillStyleIndex-short-) en [IShapeStyle.setLineStyleIndex](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapestyle/#setLineStyleIndex-int-). Voor beide methoden selecteert index `1` het eerste item in de overeenkomstige themacollectie (`get_Item(0)`), en selecteert index `2` het tweede (`get_Item(1)`).
+Een vorm kan zijn vulling en omlijning onafhankelijk kiezen via [IShapeStyle.setFillStyleIndex](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapestyle/#setFillStyleIndex-short-) en [IShapeStyle.setLineStyleIndex](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapestyle/#setLineStyleIndex-int-). Voor beide methoden selecteert index `1` het eerste item in de corresponderende themacollectie (`get_Item(0)`), en index `2` het tweede (`get_Item(1)`).
 
-Het volgende voorbeeld stelt twee vullingsstijlen (goud en hemelsblauw) en twee lijntijlen (donkerblauw op 6 pt en donkerrood op 12 pt) in het standaardthema van een nieuwe presentatie in. Het slaat de dia op drie momenten op zodat je de resultaten in PowerPoint kunt vergelijken.
+Het volgende voorbeeld stelt twee vullingsstijlen (goud en luchtblauw) en twee lijnstijlen (donkerblauw op 6 pt en donkerrood op 12 pt) in het standaardthema van een nieuwe presentatie in. Het slaat de dia op drie momenten op zodat je de resultaten in PowerPoint kunt vergelijken.
 
 ```java
 import com.aspose.slides.*;
@@ -562,23 +620,23 @@ try {
 }
 ```
 
-| Beginstijlen | Rechteromtrek wijzigen | Eerste themavulling bewerken |
+| Initiële stijlen | Rechtslijn veranderen | Eerste themavulling bewerken |
 |:---:|:---:|:---:|
-| ![Gouden en hemelsblauwe rechthoeken met overeenkomende dunne donkerblauwe omtrekken](theme-style-initial.png) | ![De hemelsblauwe rechthoek heeft nu een dikke donkerrrode omtrek](theme-style-line-changed.png) | ![De linkse rechthoek is nu groen en beide omtrekken blijven ongewijzigd](theme-style-fill-changed.png) |
+| ![Gold and sky-blue rectangles with matching thin dark blue outlines](theme-style-initial.png) | ![The sky-blue rectangle now has a thick dark red outline](theme-style-line-changed.png) | ![The left rectangle is now green and both outlines are unchanged](theme-style-fill-changed.png) |
 
-Het selecteren van een andere lijntstijl wijzigt alleen de omtrek van de rechterrechthoek. Het bewerken van de eerste themavulling werkt elke vorm bij die deze gebruikt. Hier wordt alleen de linkse rechthoek groen.
+Het kiezen van een andere lijnstijl verandert alleen de omlijning van de rechthoek aan de rechterkant. Het bewerken van de eerste themavulling wijzigt elke vorm die die vulling gebruikt. Hier wordt alleen de linkse rechthoek groen.
 
-Bij een bestaande vorm kan een lokale vulkleur, lijnkleur of lijndikte dat deel van de themastijl overschrijven. Als het wijzigen van een stijl‑index geen zichtbaar effect heeft, controleer dan de [directe opmaak](/slides/nl/androidjava/shape-formatting/) van de vorm.
+Op een bestaande vorm kan een lokale vulkleur, lijnkleur of lijndikte die deel van de themastijl overschrijft, die eigenschap overschrijven. Als het wijzigen van een stijl‑index geen zichtbaar effect heeft, controleer dan de [directe opmaak](/slides/nl/androidjava/shape-formatting/) van de vorm.
 
 ## **Bepalen of een effectieve effen vulling een themakleur gebruikt**
 
-Een vulling kan direct op een object worden opgeslagen of geërfd zijn van een alinea, lay‑out, master, themastijl of een ander opmaakniveau. Roep [IFillFormat.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifillformat/) aan om die hiërarchie om te zetten naar een onveranderlijke [IFillFormatEffectiveData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifillformateffectivedata/). Controleer eerst [IFillFormatEffectiveData.getFillType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifillformateffectivedata/). Alleen wanneer deze `FillType.Solid` is, mag je de eigenschappen van de effen vulling lezen.
+Een vulling kan direct op een object worden opgeslagen of geërfd worden van een alinea, layout, master, themastijl of een andere opmaaklaag. Roep [IFillFormat.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifillformat/) aan om die hiërarchie op te lossen tot een onveranderlijk [IFillFormatEffectiveData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifillformateffectivedata/). Controleer eerst [IFillFormatEffectiveData.getFillType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifillformateffectivedata/) . Alleen wanneer deze `FillType.Solid` is, moet je de eigenschappen van de effen vulling lezen.
 
-Voor een effen vulling geeft [IFillFormatEffectiveData.getSolidFillColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifillformateffectivedata/) de uiteindelijke gerenderde RGB‑waarde terug na overerving, themazoeken en kleurtransformaties. [IFillFormatEffectiveData.getSolidFillSchemeColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifillformateffectivedata/) retourneert de overeenkomstige logische [SchemeColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/schemecolor/)‑slot, zoals `Text1` of `Accent6`. Een waarde van `SchemeColor.NotDefined` betekent dat de effectieve effen vulling niet gebaseerd is op een schemakleur. In een workflow waarin vullingen ofwel themakleuren ofwel directe RGB‑kleuren zijn, identificeert deze waarde een directe RGB‑vulling.
+Voor een effen vulling geeft [IFillFormatEffectiveData.getSolidFillColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifillformateffectivedata/) de definitieve gerenderde RGB‑waarde terug na overerving, themalookup en kleurtransformaties. [IFillFormatEffectiveData.getSolidFillSchemeColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifillformateffectivedata/) geeft de bijbehorende logische [SchemeColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/schemecolor/)‑slot terug, zoals `Text1` of `Accent6`. Een waarde van `SchemeColor.NotDefined` betekent dat de effectieve effen vulling niet gebaseerd is op een schemacolor. In een werkstroom waarbij vullingen ofwel themakleuren of directe RGB‑kleuren zijn, identificeert deze waarde een directe RGB‑vulling.
 
-Gebruik de lokale [IColorFormat.getSchemeColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icolorformat/)‑waarde niet alleen om een vulling te classificeren. Bijvoorbeeld, een tekstdeel kan geen lokaal gedefinieerde schemakleur hebben, waardoor de lokale waarde `NotDefined` is, terwijl zijn effectieve vulling een themakleur erft en oplost naar `Text1` of `Accent6`. Omgekeerd vertelt `getSolidFillSchemeColor` je welke logische themaslot de effectieve kleur heeft geproduceerd, maar het zegt niet of die slot afkomstig is van het object, de alinea, lay‑out, master, of een ander niveau van de opmaakhiërarchie.
+Gebruik de lokale [IColorFormat.getSchemeColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icolorformat/) niet alleen om een vulling te classificeren. Bijvoorbeeld, een tekstdelen kan geen lokaal gedefinieerde schemacolor hebben, waardoor de lokale waarde `NotDefined` is, terwijl de effectieve vulling een themakleur erft en resolveert naar `Text1` of `Accent6`. Omgekeerd geeft `getSolidFillSchemeColor` aan welke logische themaslot de effectieve kleur heeft geproduceerd, maar niet van welk niveau (object, alinea, layout, master, enz.) die slot afkomstig is.
 
-Het volgende voorbeeld laadt een presentatie, controleert zowel vormvullingen als tekstdeelvullingen, drukt elke uiteindelijke RGB‑waarde en bijbehorende schemakleur af, en markeert effen vullingen die geen themakleur‑wijzigingen volgen:
+Het volgende voorbeeld laadt een presentatie, controleert zowel vorm‑vullingen als tekstdelen‑vullingen, drukt elke definitieve RGB‑waarde en bijbehorende schemacolor af, en markeert effen vullingen die geen thema‑kleurwijzigingen volgen:
 
 ```java
 import com.aspose.slides.*;
@@ -640,15 +698,15 @@ try {
 }
 ```
 
-De `NotDefined`‑tak biedt een audit‑lijst van effen vullingen die niet reageren op veranderingen in themakleur‑slots. Beoordeel die objecten wanneer een presentatie een nieuw merk‑palet moet volgen. De gerapporteerde RGB‑waarde toont nog steeds het huidige uiterlijk, terwijl de scheme‑waarde aangeeft of dat uiterlijk aan het thema gekoppeld is.
+De `NotDefined`‑tak biedt een audit‑lijst van effen vullingen die niet reageren op wijzigingen in themakleurslots. Controleer die objecten wanneer een presentatie een nieuw merkpalet moet volgen. De gerapporteerde RGB‑waarde toont nog steeds het huidige uiterlijk, terwijl de schemacolor uitlegt of dat uiterlijk met het thema verbonden is.
 
-Effectieve‑formatobjecten zijn momentopnames. Na het wijzigen van het presentatiethema, een themaoverschrijving, of enige geërfde opmaak, roep `getEffective` opnieuw aan en lees een nieuw `IFillFormatEffectiveData`‑object voordat je kleuren vergelijkt of rapporteert.
+Effectieve‑formatobjecten zijn momentopnames. Na wijziging van het presentatiethema, een thema‑overschrijving, of enige geërfde opmaak, roep je opnieuw `getEffective` aan en lees je een nieuw `IFillFormatEffectiveData`‑object voordat je kleuren vergelijkt of rapporteert.
 
 ## **Effectieve themawaarden lezen**
 
-Ruwe themobjecten vertellen je wat er op een bepaald niveau is gedefinieerd. Effectieve waarden vertellen je wat een dia of vorm daadwerkelijk gebruikt nadat overerving en lokale overschrijvingen zijn opgelost. Voor een dia roep je [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/baseoverridethememanager/) aan. Voor een achtergrond gebruik je [Background.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/background/), en voor een vulling gebruik je [FillFormat.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/fillformat/).
+Ruwe thema‑objecten vertellen je wat er op een bepaald niveau is gedefinieerd. Effectieve waarden vertellen je wat een dia of vorm daadwerkelijk gebruikt na overerving en lokale overschrijvingen. Voor een dia, roep je [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/baseoverridethememanager/) aan. Voor een achtergrond gebruik je [Background.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/background/), en voor een vulling [FillFormat.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/fillformat/).
 
-Het volgende voorbeeld leest het effectieve thema, de achtergrond en de eerste vormvulling van een dia:
+Het volgende voorbeeld leest het effectieve thema, de achtergrond en de eerste vorm‑vulling van een dia:
 
 ```java
 import com.aspose.slides.*;
@@ -678,22 +736,22 @@ try {
 }
 ```
 
-Gebruik effectieve data voor renderingsdiagnostiek, validatie en vergelijkingen. Als je alleen [Presentation.getMasterTheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presentation/) inspecteert, kun je een master‑, lay‑out‑, dia‑ of vorm‑overschrijving missen die het uiteindelijke uiterlijk verandert.
+Gebruik effectieve gegevens voor renderdiagnostiek, validatie en vergelijkingen. Als je alleen [Presentation.getMasterTheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presentation/) inspecteert, kun je een master‑, layout‑, dia‑ of vorm‑overschrijving missen die het uiteindelijke uiterlijk verandert.
 
 ## **FAQ**
 
 **Heeft het toepassen van een extern thema invloed op elke dia in de presentatie?**
 
-Nee. [IMasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslide/) wijst alleen de dia's opnieuw toe die van de geselecteerde master afhankelijk zijn. Dia's die andere masters gebruiken behouden hun bestaande thema's.
+Nee. [IMasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslide/) wijst alleen de dia’s opnieuw toe die afhankelijk zijn van de geselecteerde master. Dia’s die andere masters gebruiken behouden hun bestaande thema’s.
 
-**Kan ik een thema toepassen op één dia zonder de master te wijzigen?**
+**Kan ik een thema op één enkele dia toepassen zonder de master te wijzigen?**
 
-Ja. Gebruik de [SlideThemeManager](https://reference.aspose.com/slides/androidjava/com.aspose.slides/slidethememanager/) van de dia en initialiseert zijn overschrijving‑thema. De wijziging blijft lokaal voor die dia; andere dia's blijven hun bestaande thema's erven.
+Ja. Gebruik de [SlideThemeManager](https://reference.aspose.com/slides/androidjava/com.aspose.slides/slidethememanager/) van de dia en initialiseert de overschrijvings‑thema. De wijziging blijft lokaal voor die dia; andere dia’s blijven hun bestaande thema’s overerven.
 
-**Wat is de veiligste manier om een thema van de ene presentatie naar de andere over te brengen?**
+**Wat is de veiligste manier om een thema van de ene presentatie naar de andere over te dragen?**
 
-Wanneer je een dia verplaatst en de oorspronkelijke weergave wilt behouden, kloon je de bron‑master naar de bestemming en kloon je de dia met die master via [IMasterSlideCollection.addClone](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslidecollection/) en [ISlideCollection.addClone](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islidecollection/). Dit houdt de master, lay‑outs en het thema samen.
+Wanneer je een dia verplaatst en de bron‑uiterlijk wilt behouden, kloon je de bron‑master naar de bestemming en kloon je de dia met die master met behulp van [IMasterSlideCollection.addClone](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslidecollection/) en [ISlideCollection.addClone](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islidecollection/). Hiermee blijven de master, layouts en thema samen.
 
 **Hoe kan ik de effectieve waarden zien na overerving en overschrijvingen?**
 
-Gebruik [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/baseoverridethememanager/) voor een dia‑ of lay‑out‑thema en de bijbehorende effectieve‑datamethoden voor formatobjecten zoals [Background.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/background/) en [FillFormat.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/fillformat/). Deze API's geven de opgeloste waarden terug nadat overerving en overschrijvingen zijn toegepast.
+Gebruik [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/baseoverridethememanager/) voor een dia‑ of layout‑thema en de overeenkomstige effectieve‑datamethoden voor formatobjecten zoals [Background.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/background/) en [FillFormat.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/fillformat/). Deze API’s retourneren de opgeloste waarden na overerving en overschrijvingen.

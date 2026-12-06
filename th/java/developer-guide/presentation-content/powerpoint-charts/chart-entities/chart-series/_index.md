@@ -1,48 +1,48 @@
 ---
-title: จัดการชุดข้อมูลแผนภูมิในงานนำเสนอด้วย Java
-linktitle: ชุดข้อมูล
+title: "จัดการชุดข้อมูลแผนภูมิในพรีเซนเทชันด้วย Java"
+linktitle: "ชุดข้อมูล"
 type: docs
 url: /th/java/chart-series/
 keywords:
 - ชุดข้อมูลแผนภูมิ
-- การทับของชุด
+- การทับซ้อนของชุด
 - สีของชุด
 - ชื่อชุด
 - จุดข้อมูล
-- เซลล์เวิร์กบุ๊ก
+- เซลล์เวิร์กบุค
 - ช่องว่างของชุด
 - ค่าติดลบ
 - PowerPoint
-- งานนำเสนอ
+- พรีเซนเทชัน
 - Java
 - Aspose.Slides
-description: "เรียนรู้วิธีจัดการชุดข้อมูลแผนภูมิ, จุดข้อมูล, เซลล์เวิร์กบุ๊ก, การจัดรูปแบบ, การทับ, ความกว้างช่องว่าง, และค่าติดลบในงานนำเสนอด้วย Java."
+description: "เรียนรู้วิธีจัดการชุดข้อมูลแผนภูมิ, จุดข้อมูล, เซลล์เวิร์กบุค, การจัดรูปแบบ, การทับซ้อน, ความกว้างช่องว่าง, และค่าติดลบในพรีเซนเทชันด้วย Java."
 ---
 ## **ภาพรวม**
 
-แผนภูมิสามารถเก็บค่าที่พล็อตไว้ในเซลล์ของเวิร์กบุ๊กหรือเป็นค่าตัวเลขโดยตรงได้ [IChartSeries](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/) แทนชุดค่าที่สัมพันธ์กันหนึ่งชุด และแต่ละ [IChartDataPoint](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/) แทนจุดหนึ่งในชุดนั้น [IChartCategory](https://reference.aspose.com/slides/java/com.aspose.slides/ichartcategory/) ให้ป้ายกำกับหรือค่ากลุ่มที่ใช้ร่วมกันโดยชุดค่าในแผนภูมิ สำหรับแผนภูมิที่สร้างด้วยข้อมูลเริ่มต้น ชื่อชุด, หมวดหมู่, และค่าจุดใช้วัตถุ [IChartDataCell](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatacell/) จากเวิร์กบุ๊กของแผนภูมิ
+แผนภูมิสามารถจัดเก็บค่าที่พล็อตไว้ในเซลล์ของหนังสืองานหรือโดยตรงเป็นค่าตัวเลขลิตรัลได้ [IChartSeries](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/) แสดงถึงชุดค่าที่เกี่ยวข้องหนึ่งชุด และแต่ละ [IChartDataPoint](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/) แสดงถึงจุดหนึ่งในชุดนั้น [IChartCategory](https://reference.aspose.com/slides/java/com.aspose.slides/ichartcategory/) ให้ป้ายชื่อหรือค่ากลุ่มที่ใช้ร่วมกันโดยชุดข้อมูล. ในแผนภูมิที่สร้างด้วยข้อมูลเริ่มต้น ชื่อชุด, หมวด, และค่าจุดจะใช้วัตถุ [IChartDataCell](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatacell/) จากหนังสืองานของแผนภูมิ
 
-สำหรับแผนภูมิประเภทหมวดหมู่ทั่วไป เวิร์กบุ๊กเริ่มต้นจะใช้แถว 0 สำหรับชื่อชุด, คอลัมน์ 0 สำหรับชื่อหมวดหมู่, และเซลล์ที่เหลือสำหรับค่าชุด ดัชนีของแผ่นงาน, แถว, และคอลัมน์ที่ส่งผ่านไปยัง [IChartDataWorkbook.getCell](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdataworkbook/#getCell-int-int-int-) เป็นดัชนีฐานศูนย์ รูปแบบนี้เป็นประโยชน์เมื่อคุณสร้างแผนภูมิด้วยข้อมูลเริ่มต้น แต่ไม่ควรสมมติว่าแผนภูมืที่มีอยู่ทั้งหมดใช้รูปแบบนี้ สำหรับการนำเสนอที่โหลดแล้ว ให้ตรวจสอบเซลล์ที่อ้างอิงโดยชุด, หมวดหมู่, และจุดข้อมูลก่อนที่จะเปลี่ยนค่าในเวิร์กบุ๊ก
+สำหรับแผนภูมิมาตรฐานประเภทหมวด, หนังสือทำงานเริ่มต้นจะใช้แถว 0 สำหรับชื่อชุด, คอลัมน์ 0 สำหรับชื่อหมวด, และเซลล์ที่เหลือสำหรับค่าชุด. ดัชนีของ worksheet, แถว, และคอลัมน์ที่ส่งให้ [IChartDataWorkbook.getCell](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdataworkbook/#getCell-int-int-int-) เป็นค่าตั้งต้นจากศูนย์. การจัดวางนี้เป็นประโยชน์เมื่อคุณสร้างแผนภูมิด้วยข้อมูลเริ่มต้น, แต่ไม่ได้หมายความว่าแผนภูมิทุกอันที่มีอยู่ใช้การจัดวางนี้. สำหรับพรีเซนเทชันที่โหลดแล้ว, ให้ตรวจสอบเซลล์ที่อ้างอิงโดยชุด, หมวด, และจุดข้อมูลก่อนที่จะเปลี่ยนค่าหนังสือทำงาน
 
-การตั้งค่าแผนภูมิมี 3 ระดับขอบเขตที่แตกต่างกัน:
+การตั้งค่าแผนภูมิมีสามระดับ:
 
-- การตั้งค่าระดับชุด เช่น [IChartSeries.getFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getFormat--) ให้การปรากฏเริ่มต้นสำหรับจุดทั้งหมดในชุดเดียว
-- การตั้งค่าระดับจุดข้อมูล เช่น [IChartDataPoint.getFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/#getFormat--) จะทับการแสดงผลของชุดสำหรับจุดเดียวนั้น
-- การตั้งค่ากลุ่มจะใช้กับชุดที่เข้ากันได้ซึ่งอยู่ใน [IChartSeriesGroup](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseriesgroup/) เดียวกัน เข้าถึงกลุ่มผ่าน [IChartSeries.getParentSeriesGroup](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getParentSeriesGroup--) เมื่อคุณต้องการตั้งค่าตัวเลือกเช่น การทับหรือความกว้างช่องว่าง
+- การตั้งค่าระดับชุด, เช่น [IChartSeries.getFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getFormat--) ให้ลักษณะเริ่มต้นสำหรับทุกจุดในชุดเดียว.
+- การตั้งค่าระดับจุดข้อมูล, เช่น [IChartDataPoint.getFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/#getFormat--) จะครอบคลุมลักษณะของชุดสำหรับจุดนั้น.
+- การตั้งค่ากลุ่มจะใช้กับชุดที่เข้ากันได้ซึ่งอยู่ใน [IChartSeriesGroup](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseriesgroup/) เดียวกัน. เข้าถึงกลุ่มผ่าน [IChartSeries.getParentSeriesGroup](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getParentSeriesGroup--) เมื่อคุณต้องการตั้งค่าตัวเลือกเช่น overlap หรือ gap width.
 
-เมื่อไม่มีการตั้งค่าสีเติมจุดหรือชุดอย่างชัดเจน, สไตล์และธีมของแผนภูมิจะกำหนดการแสดงผลอัตโนมัติ เมื่อมีการตั้งค่าสีเติมทั้งของชุดและของจุด, การตั้งค่าสีเติมของจุดจะมีลำดับความสำคัญสำหรับจุดนั้น
+เมื่อไม่มีการกำหนด fill ของจุดหรือชุดโดยชัดเจน, สไตล์และธีมของแผนภูมิจะกำหนดลักษณะอัตโนมัติ. เมื่อมีทั้งการจัดรูปแบบของชุดและจุด, การจัดรูปแบบของจุดจะมีลำดับความสำคัญสำหรับจุดนั้น
 
 ![chart-series-powerpoint](chart-series-powerpoint.png)
 
-สำหรับแผนภูมิทรงกระบอกแบบจัดกลุ่ม ให้ดูว่า **[การเปลี่ยนประเภทชุด 3D หรือรูปแบบแท่ง](/slides/th/java/3d-chart/#change-the-3d-series-type-and-bar-shape)** มีผลต่อชุดแรกอย่างไร
+สำหรับแผนภูมิน้ำกระบอกแบบคลัสเตอร์, ดูว่า [changing the 3D series type or bar shape](/slides/th/java/3d-chart/#change-the-3d-series-type-and-bar-shape) ส่งผลต่อชุดแรกอย่างไร
 
-## **ตั้งค่าค่าชุดโดยใช้ค่าตัวเลขโดยตรง**
+## **กำหนดค่าชุดโดยใช้ค่าตัวเลขลิตรัล**
 
-ใช้ค่าตัวเลขโดยตรงเมื่อค่าชุดมาจากข้อมูลหรือการคำนวณของแอปพลิเคชันและไม่ต้องอ้างอิงเซลล์ในแผ่นงาน เรียก [setDataSourceTypeForValues](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapointcollection/#setDataSourceTypeForValues-int-) พร้อมกับ [DataSourceType.DoubleLiterals](https://reference.aspose.com/slides/java/com.aspose.slides/datasourcetype/#DoubleLiterals) ก่อนกำหนดผลลัพธ์ของ [getValue](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/#getValue--) ของแต่ละจุดโดยใช้ [setAsLiteralDouble](https://reference.aspose.com/slides/java/com.aspose.slides/idoublechartvalue/#setAsLiteralDouble-double-)
+ใช้ค่าตัวเลขลิตรัลเมื่อค่าชุดมาจากข้อมูลหรือการคำนวนของแอปพลิเคชันและไม่ต้องการอ้างอิงเซลล์ใน worksheet. เรียก [setDataSourceTypeForValues](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapointcollection/#setDataSourceTypeForValues-int-) พร้อม [DataSourceType.DoubleLiterals](https://reference.aspose.com/slides/java/com.aspose.slides/datasourcetype/#DoubleLiterals) ก่อนกำหนดผลลัพธ์ของ [getValue](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/#getValue--) ของแต่ละจุดผ่าน [setAsLiteralDouble](https://reference.aspose.com/slides/java/com.aspose.slides/idoublechartvalue/#setAsLiteralDouble-double-)
 
-การตั้งค่าที่คอลเลกชันจะควบคุมประเภทแหล่งข้อมูลของค่าทั้งหมดในชุดนั้น เมธอด [getDataSourceType](https://reference.aspose.com/slides/java/com.aspose.slides/ibasechartvalue/#getDataSourceType--) ของค่าจุดแต่ละค่าแจ้งประเภทที่เลือก; เปลี่ยนได้ผ่านการตั้งค่าคอลเลกชัน เมื่อใช้ `Worksheet` ให้เรียก [getAsCell](https://reference.aspose.com/slides/java/com.aspose.slides/isinglecellchartvalue/#getAsCell--) เพื่อเข้าถึงเซลล์ที่อ้างอิง เมื่อใช้ `DoubleLiterals` ให้เรียก [getAsLiteralDouble](https://reference.aspose.com/slides/java/com.aspose.slides/idoublechartvalue/#getAsLiteralDouble--) หรือ `setAsLiteralDouble` เพื่ออ่านหรือเขียนค่าตัวเลขโดยตรง
+การตั้งค่าคอลเลกชันจะควบคุมประเภทแหล่งที่มาของค่าทุกจุดในชุดนั้น. วิธี [getDataSourceType](https://reference.aspose.com/slides/java/com.aspose.slides/ibasechartvalue/#getDataSourceType--) ของค่าจุดแต่ละค่าแสดงประเภทที่เลือก; เปลี่ยนประเภทโดยใช้การตั้งค่าคอลเลกชัน. หากใช้ Worksheet, ใช้ [getAsCell](https://reference.aspose.com/slides/java/com.aspose.slides/isinglecellchartvalue/#getAsCell--) เพื่อเข้าถึงเซลล์ที่อ้างอิง. หากใช้ DoubleLiterals, ใช้ [getAsLiteralDouble](https://reference.aspose.com/slides/java/com.aspose.slides/idoublechartvalue/#getAsLiteralDouble--) หรือ setAsLiteralDouble เพื่ออ่านหรือเขียนตัวเลขโดยตรง
 
-ตัวอย่างต่อไปนี้สร้างแผนภูมิคอลัมน์ด้วยชุดและหมวดหมู่เริ่มต้น, แล้วกำหนดค่าที่คำนวณได้ 10, 20, ฯลฯ ให้กับจุดที่มีอยู่ของชุดแรก บันทึกการนำเสนอ, เปิดใหม่อีกครั้ง, และพิมพ์ค่าที่เก็บไว้
+ตัวอย่างต่อไปนี้สร้างแผนภูมิคอลัมน์ด้วยชุดและหมวดเริ่มต้น, แล้วกำหนดค่าคำนวน 10, 20, … ให้กับจุดที่มีอยู่ของชุดแรก. จากนั้นบันทึกพรีเซนเทชัน, เปิดใหม่, และพิมพ์ค่าที่เก็บไว้
 
 ```java
 import com.aspose.slides.*;
@@ -77,15 +77,15 @@ try {
 }
 ```
 
-ประเภทแหล่งข้อมูลของค่าจุดแยกจาก [IChartData.getDataSourceType](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdata/#getDataSourceType--) ซึ่งบ่งบอกการกำหนดค่าเวิร์กบุ๊กภายในหรือภายนอกของแผนภูมิ การใช้ค่าตัวเลขโดยตรงไม่ได้ลบเวิร์กบุ๊กที่ฝังอยู่โดยอัตโนมัติ ในตัวอย่างนี้ เวิร์กบุ๊กยังคงใช้สำหรับป้ายกำกับหมวดหมู่, ชื่อชุด, และชุดอื่น ๆ ดู [Chart Workbook](/slides/th/java/chart-workbook/) สำหรับการจัดการเวิร์กบุ๊ก
+ประเภทแหล่งที่มาของค่าจุดแยกต่างหากจาก [IChartData.getDataSourceType](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdata/#getDataSourceType--) ซึ่งระบุการกำหนดค่าหนังสือทำงานภายในหรือภายนอกของแผนภูมิ. การใช้ค่าตัวเลขลิตรัลไม่ได้ลบหนังสือทำงานฝังไว้โดยตรง. ในตัวอย่างนี้, หนังสือทำงานยังคงใช้สำหรับป้ายชื่อหมวด, ชื่อชุด, และชุดอื่น ๆ. ดู [Chart Workbook](/slides/th/java/chart-workbook/) สำหรับการจัดการหนังสือทำงาน
 
-สำหรับแผนภูมิกระจายและฟองน้ำ ให้ใช้ [setDataSourceTypeForXValues](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapointcollection/#setDataSourceTypeForXValues-int-) และ [setDataSourceTypeForYValues](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapointcollection/#setDataSourceTypeForYValues-int-) เพื่อเลือกแหล่งสำหรับ [getXValue](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/#getXValue--) และ [getYValue](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/#getYValue--) แผนภูมิกระจายแบบฟองน้ำยังใช้ [setDataSourceTypeForBubbleSizes](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapointcollection/#setDataSourceTypeForBubbleSizes-int-) สำหรับ [getBubbleSize](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/#getBubbleSize--) ตั้งแหล่งที่เกี่ยวข้องทุกอันเป็น `DoubleLiterals` ก่อนกำหนดตัวเลขผ่านเมธอด `setAsLiteralDouble` ของค่านั้น
+สำหรับแผนภูมิ scatter และ bubble, ใช้ [setDataSourceTypeForXValues](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapointcollection/#setDataSourceTypeForXValues-int-) และ [setDataSourceTypeForYValues](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapointcollection/#setDataSourceTypeForYValues-int-) เพื่อเลือกแหล่งที่มาสำหรับ [getXValue](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/#getXValue--) และ [getYValue](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/#getYValue--). แผนภูมิ bubble ยังใช้ [setDataSourceTypeForBubbleSizes](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapointcollection/#setDataSourceTypeForBubbleSizes-int-) สำหรับ [getBubbleSize](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/#getBubbleSize--). ตั้งค่าแหล่งที่มาที่เกี่ยวข้องเป็น DoubleLiterals ก่อนกำหนดตัวเลขผ่านเมธอด setAsLiteralDouble ของค่าดังกล่าว
 
-## **ตั้งค่าการทับของชุดแผนภูมิ**
+## **กำหนดค่า Overlap ของชุดแผนภูมิ**
 
-[IChartSeries.getOverlap](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getOverlap--) รายงานว่าคอลัมน์หรือแท่งทับกันเท่าใดในแผนภูมิ 2 มิติ, จาก ‑100 ถึง 100 เปอร์เซ็นต์ เป็นการฉายภาพแบบอ่านอย่างเดียวของการตั้งค่าในกลุ่มชุดแม่ ใช้ [IChartSeriesGroup.setOverlap](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseriesgroup/#setOverlap-byte-) เพื่ออัปเดตทุกชุดที่เข้ากันได้ในกลุ่มนั้น ตัวเลือกนี้ใช้กับประเภทแผนภูมิที่แสดงแท่งหรือคอลัมน์เป็นกลุ่ม; ไม่กระทบกับกลุ่มชุดที่ไม่เกี่ยวข้องในแผนภูมิเข้าร่วม
+[IChartSeries.getOverlap](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getOverlap--) รายงานว่าบาร์หรือคอลัมน์ทับกันเท่าใดในแผนภูมิ 2D, ตั้งแต่ -100 ถึง 100 เปอร์เซ็นต์. นี้เป็นการฉายผลอ่านอย่างเดียวของการตั้งค่าบนกลุ่มชุดแม่. ใช้ [IChartSeriesGroup.setOverlap](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseriesgroup/#setOverlap-byte-) เพื่ออัปเดตทุกชุดที่เข้ากันได้ในกลุ่มนั้น. ตัวเลือกนี้ใช้กับประเภทแผนภูมิที่แสดงบาร์หรือคอลัมน์เป็นกลุ่ม; ไม่ส่งผลต่อกลุ่มชุดที่ไม่เกี่ยวข้องในแผนภูมิแบบผสม
 
-ตัวอย่างต่อไปนี้ตั้งค่าการทับสำหรับกลุ่มที่มีชุดแรกอยู่ในนั้น
+ตัวอย่างต่อไปนี้ตั้งค่า overlap สำหรับกลุ่มที่มีชุดแรกอยู่ในนั้น
 
 ```java
 import com.aspose.slides.*;
@@ -98,7 +98,7 @@ Presentation presentation = new Presentation();
 try {
     ISlide slide = presentation.getSlides().get_Item(firstSlideIndex);
 
-    // แผนภูมิใหม่มีชุดตัวอย่าง, หมวดหมู่, และค่า.
+    // แผนภูมิใหม่มีชุดตัวอย่าง, หมวดหมู่ และค่า.
     IChart chart = slide.getShapes().addChart(ChartType.ClusteredColumn, 20, 20, 500, 200);
 
     IChartSeries series = chart.getChartData().getSeries().get_Item(firstSeriesIndex);
@@ -114,11 +114,11 @@ try {
 
 ![The series overlap](series_overlap.png)
 
-## **เปลี่ยนสีเติมของชุด**
+## **เปลี่ยนสี Fill ของชุด**
 
-ใช้ [IChartSeries.getFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getFormat--) เพื่อตั้งค่าสีเติมเริ่มต้นสำหรับชุดทั้งหมด ถ้าจุดมีการกำหนดสีเติมโดยชัดเจนแล้ว, การตั้งค่า [IChartDataPoint.getFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/#getFormat--) จะทับสีเติมของชุดสำหรับจุดนั้น
+ใช้ [IChartSeries.getFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getFormat--) เพื่อกำหนด fill เริ่มต้นสำหรับชุดทั้งหมด. หากจุดมี fill ที่กำหนดไว้ชัดเจน, การตั้งค่า [IChartDataPoint.getFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/#getFormat--) ของจุดนั้นจะครอบคลุม fill ของชุดสำหรับจุดนั้น
 
-ตัวอย่างต่อไปนี้ใช้สีเติมสีน้ำเงินทึบกับชุดแรก
+ตัวอย่างต่อไปนี้ใช้ fill สีน้ำเงินทึบกับชุดแรก
 
 ```java
 import com.aspose.slides.*;
@@ -149,7 +149,7 @@ try {
 
 ## **เปลี่ยนชื่อชุด**
 
-ชื่อชุดจัดเก็บในเวิร์กบุ๊กของแผนภูมิและโดยปกติจะแสดงในคำอธิบาย ในเวิร์กบุ๊กเริ่มต้นสำหรับแผนภูมิคอลัมน์จัดกลุ่ม, เซลล์ B1 อยู่ที่แถว 0, คอลัมน์ 1 และบรรจุชื่อของชุดแรก ค่าคงที่ที่ตั้งชื่อในตัวอย่างต่อไปนี้ทำให้โครงสร้างนี้ชัดเจน
+ชื่อชุดถูกเก็บใน chart data workbook และโดยปกติจะแสดงใน legend. ใน workbook เริ่มต้นที่สร้างสำหรับแผนภูมิคอลัมน์แบบคลัสเตอร์, เซลล์ B1 อยู่ที่แถว 0, คอลัมน์ 1 และบรรจุชื่อของชุดแรก. ค่าคงที่ที่ตั้งชื่อในตัวอย่างต่อไปนี้ทำให้โครงสร้างนี้เห็นได้ชัด
 
 ```java
 import com.aspose.slides.*;
@@ -175,7 +175,7 @@ try {
 }
 ```
 
-คุณยังสามารถอัปเดตเซลล์ที่อ้างอิงโดย [IChartSeries.getName](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getName--) ได้ วิธีนี้หลีกเลี่ยงการสมมติแถวและคอลัมน์เฉพาะในแผนภูมิที่มีอยู่
+คุณยังสามารถอัปเดตเซลล์ที่ [IChartSeries.getName](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getName--) อ้างถึงได้. วิธีนี้หลีกเลี่ยงการสมมติแถวและคอลัมน์เฉพาะในแผนภูมิที่มีอยู่
 
 ```java
 import com.aspose.slides.*;
@@ -206,11 +206,11 @@ try {
 
 ### **สร้างชุดด้วยชื่อจากหลายเซลล์**
 
-ชื่อชุดแบบประกอบมีประโยชน์เมื่อชื่อผลิตภัณฑ์และช่วงเวลารายงานเก็บแยกกันในเซลล์ของเวิร์กบุ๊ก เช่น คุณสามารถรวม `Product A` ใน B1 และ `2026` ใน C1 ให้เป็นชื่อชุดเดียวโดยยังคงเชื่อมโยงทั้งสองส่วนกับเซลล์ต้นทาง
+ชื่อชุดแบบคอมโพสท์มีประโยชน์เมื่อชื่อผลิตภัณฑ์และช่วงเวลารายงานถูกเก็บในเซลล์ workbook แยกกัน. ตัวอย่างเช่น, คุณสามารถรวม `Product A` ใน B1 และ `2026` ใน C1 เป็นชื่อชุดเดียวในขณะที่สองส่วนยังคงเชื่อมโยงกับเซลล์แหล่งที่มาของพวกมัน
 
-ใช้ [IChartDataWorkbook.getCellCollection](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdataworkbook/#getCellCollection-java.lang.String-boolean-) เพื่อดึงช่วงชื่อ, แล้วส่งคอลเลกชันนั้นไปยัง [IChartSeriesCollection.add](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseriescollection/#add-com.aspose.slides.IChartCellCollection-int-) อาร์กิวเมนต์ `skipHiddenCells` ควบคุมว่าจะรวมเซลล์ที่ซ่อนหรือไม่: `true` จะละเว้น, `false` จะรวม ตัวอย่างนี้ใช้ `false` เพื่อรวมทุกเซลล์ในช่วงชื่อ
+ใช้ [IChartDataWorkbook.getCellCollection](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdataworkbook/#getCellCollection-java.lang.String-boolean-) เพื่อดึงช่วงชื่อ, แล้วส่งคอลเลกชันนั้นให้ [IChartSeriesCollection.add](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseriescollection/#add-com.aspose.slides.IChartCellCollection-int-). พารามิเตอร์ skipHiddenCells ควบคุมว่าจะรวมเซลล์ที่ซ่อนไว้หรือไม่: true ยกเว้น, false รวม. ตัวอย่างนี้ใช้ false เพื่อรวมทุกเซลล์ในช่วงชื่อ
 
-ตัวอย่างต่อไปนี้สร้างการนำเสนอที่มีชุดหนึ่งและจุดข้อมูลสองจุด เซลล์ B1:C1 มีเพียงชื่อชุด, A2:A3 มีป้ายกำกับหมวดหมู่, และ B2:B3 มีค่าตัวเลข
+ตัวอย่างต่อไปนี้สร้างพรีเซนเทชันที่มีชุดหนึ่งและจุดข้อมูลสองจุด. เซลล์ B1:C1 ใช้เพียงชื่อชุด; A2:A3 ใช้เป็นป้ายชื่อหมวด, และ B2:B3 ใช้เป็นค่าตัวเลข
 
 ```java
 import com.aspose.slides.*;
@@ -228,13 +228,13 @@ try {
     IChartDataWorkbook workbook = chart.getChartData().getChartDataWorkbook();
     workbook.clear(0);
 
-    // เซลล์สองนี้ใช้เป็นชื่อชุด.
+    // เซลล์สองเซลล์นี้ให้ชื่อชุดข้อมูล.
     workbook.getCell(0, 0, 1, "Product A");
     workbook.getCell(0, 0, 2, "2026");
     IChartCellCollection nameCells = workbook.getCellCollection("Sheet1!$B$1:$C$1", false);
     IChartSeries series = chart.getChartData().getSeries().add(nameCells, ChartType.ClusteredColumn);
 
-    // เซลล์แยกกันใช้เป็นหมวดหมู่และจุดข้อมูลตัวเลข.
+    // เซลล์แยกต่างหากให้ข้อมูลหมวดและค่าตัวเลขของจุดข้อมูล.
     IChartDataCell northCategory = workbook.getCell(0, 1, 0, "North");
     IChartDataCell southCategory = workbook.getCell(0, 2, 0, "South");
     chart.getChartData().getCategories().add(northCategory);
@@ -250,13 +250,43 @@ try {
 }
 ```
 
-ชื่อชุดที่ได้คือ `Product A 2026`, มีช่องว่างคั่นระหว่างค่าจากสองเซลล์ คำอธิบายจะแสดงเป็นรายการเดียวสำหรับสองคอลัมน์ รูปภาพด้านล่างแสดงผลลัพธ์
+ผลลัพธ์ชื่อชุดคือ `Product A 2026`, มีช่องว่างระหว่างค่าจากสองเซลล์. legend แสดงเป็นรายการเดียวสำหรับสองคอลัมน์. รูปด้านล่างแสดงผลลัพธ์
 
 ![Column chart with North and South values and the composite series name Product A 2026 in the legend](composite_series_name.png)
 
-## **รับสีเติมอัตโนมัติของชุด**
+### **ดึงเซลล์แหล่งที่มาของชื่อชุด**
 
-[IChartSeries.getAutomaticSeriesColor](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getAutomaticSeriesColor--) คืนค่าสีที่คำนวณจากดัชนีชุดและสไตล์ของแผนภูมิ นี่คือสีที่ใช้เมื่อสีเติมของชุดไม่ได้กำหนดอย่างชัดเจน การเรียกเมธอดนี้อ่านค่าสีที่คำนวณแล้ว; ไม่ได้กำหนดสีเติมใหม่
+เพื่อค้นหาว่าชื่อชุดมาจากที่ใด, อ่าน [IChartSeries.getName](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getName--) และตรวจสอบ [getDataSourceType](https://reference.aspose.com/slides/java/com.aspose.slides/ibasechartvalue/#getDataSourceType--). หากเป็น Worksheet, [getCellsAddressInWorkbook](https://reference.aspose.com/slides/java/com.aspose.slides/istringchartvalue/#getCellsAddressInWorkbook--) จะคืนที่อยู่ของเซลล์ที่ให้ชื่อ. ที่อยู่นี้ไม่รวมค่าตัวเลขของชุดและไม่แทนช่วงข้อมูลทั้งหมดของแผนภูมิ
+
+สำหรับประเภทแหล่งที่มาชนิดอื่น, เมธอดจะคืนสตริงว่าง. ชุดยังสามารถมีชื่อได้, เช่น สตริงลิตรัล, แม้ไม่มีที่อยู่ worksheet อยู่
+
+ตัวอย่างต่อไปนี้ถือว่ารูปร่างแรกบนสไลด์แรกของ `sample.pptx` เป็นแผนภูมิ. ชื่อชุดบางส่วนมาจากเซลล์ worksheet, และหนึ่งเป็นสตริงลิตรัล. ตัวอย่างพิมพ์แต่ละชื่อ, ประเภทแหล่งที่มาของมัน, และที่อยู่ worksheet เมื่อมี
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation("sample.pptx");
+try {
+    IChart chart = (IChart) presentation.getSlides().get_Item(0).getShapes().get_Item(0);
+
+    for (IChartSeries series : chart.getChartData().getSeries()) {
+        IStringChartValue name = series.getName();
+        String address = name.getCellsAddressInWorkbook();
+        int sourceType = name.getDataSourceType();
+        String source = sourceType == DataSourceType.Worksheet ? "Worksheet" : "StringLiterals";
+
+        System.out.println("Series name: " + name);
+        System.out.println("Data source: " + source);
+        System.out.println(address == null || address.isEmpty() ? "No worksheet address is available for this source type." : "Worksheet address: " + address);
+    }
+} finally {
+    presentation.dispose();
+}
+```
+
+## **ดึงสี Fill อัตโนมัติของชุด**
+
+[IChartSeries.getAutomaticSeriesColor](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getAutomaticSeriesColor--) คืนสีที่คำนวนจากดัชนีชุดและสไตล์แผนภูมิ. นี่คือสีที่ใช้เมื่อ fill ของชุดไม่ได้กำหนดชัดเจน. การเรียกเมธอดนี้อ่านสีที่คำนวนแล้ว; ไม่ได้กำหนด fill ใหม่
 
 ตัวอย่างต่อไปนี้พิมพ์สีอัตโนมัติของแต่ละชุดเริ่มต้น
 
@@ -283,7 +313,7 @@ try {
 }
 ```
 
-ผลลัพธ์ตัวอย่างสำหรับสไตล์แผนภูมิดีฟอลต์
+ผลลัพธ์ตัวอย่างสำหรับสไตล์แผนภูมิเริ่มต้น
 
 ```text
 Series 0: java.awt.Color[r=79,g=129,b=189]
@@ -291,13 +321,13 @@ Series 1: java.awt.Color[r=192,g=80,b=77]
 Series 2: java.awt.Color[r=155,g=187,b=89]
 ```
 
-สีที่ได้อาจแตกต่างกันตามสไตล์และธีมของแผนภูมิ
+สีที่ได้จริงขึ้นอยู่กับสไตล์และธีมของแผนภูมิ
 
-## **ตั้งค่าสีเติมแบบกลับด้านสำหรับชุดแผนภูมิ**
+## **ตั้งค่าสี Invert Fill สำหรับชุดแผนภูมิ**
 
-สำหรับชุดประเภทแท่ง, คอลัมน์, และฟองน้ำ, [IChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#setInvertIfNegative-boolean-) สามารถแสดงค่าติดลบด้วยสีเติมที่ต่างออกไป ตั้งค่าสีเติมของชุดเป็นสีทึบ, เปิดการกลับด้าน, แล้วกำหนดสีของค่าติดลบผ่าน [IChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getInvertedSolidFillColor--) ตัวเลขติดลบจะคงอยู่ในเวิร์กบุ๊ก; เพียงเปลี่ยนสีการแสดงผลเท่านั้น
+สำหรับชุด bar, column และ bubble, [IChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#setInvertIfNegative-boolean-) สามารถแสดงค่าติดลบด้วย fill ที่แตกต่าง. ตั้งค่า fill ชุดปกติให้เป็นสีทึบ, เปิดใช้งานการย้อนกลับ, แล้วกำหนดสีค่าติดลบผ่าน [IChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getInvertedSolidFillColor--). ตัวเลขลบจะไม่เปลี่ยนใน workbook; เพียงแค่สีการแสดงผลที่เปลี่ยน
 
-ตัวอย่างต่อไปนี้แทนที่ข้อมูลแผนภูมิเริ่มต้นด้วยชุดเดียว แถว 0 ของแผ่นงานบรรจุชื่อชุด, คอลัมน์ 0 บรรจุชื่อหมวดหมู่, และคอลัมน์ 1 บรรจุค่าต่าง ๆ
+ตัวอย่างต่อไปนี้แทนที่ข้อมูลแผนภูมิเริ่มต้นด้วยชุดหนึ่ง. แถว 0 ของ worksheet มีชื่อชุด, คอลัมน์ 0 มีชื่อหมวด, และคอลัมน์ 1 มีค่าต่าง ๆ
 
 ```java
 import com.aspose.slides.*;
@@ -356,7 +386,7 @@ try {
 
 ![The inverted solid fill color](inverted_solid_fill_color.png)
 
-คุณสามารถเปิดการกลับด้านสำหรับจุดเดียวโดยใช้ [IChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/#setInvertIfNegative-boolean-) ในตัวอย่างต่อไปนี้การกลับด้านถูกปิดสำหรับชุดและเปิดเฉพาะสำหรับจุดที่เลือก จุดนั้นยังถูกกำหนดค่าเป็นค่าติดลบเพื่อให้เห็นผล
+คุณสามารถเปิดใช้งานการย้อนกลับสำหรับจุดเดียวผ่าน [IChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/#setInvertIfNegative-boolean-). ในตัวอย่างต่อไปนี้, การย้อนกลับถูกปิดสำหรับชุดและเปิดเฉพาะสำหรับจุดที่เลือก. จุดนั้นยังถูกกำหนดค่าติดลบเพื่อให้เห็นผล
 
 ```java
 import com.aspose.slides.*;
@@ -390,11 +420,11 @@ try {
 }
 ```
 
-## **ลบค่าจุดข้อมูลเฉพาะ**
+## **ลบค่า Data Point เฉพาะ**
 
-เพื่อทำให้จุดหนึ่งว่างเปล่าโดยไม่ลบจุดอื่น, ตั้งค่าเซลล์เวิร์กบุ๊กของจุดนั้นเป็น `null` สำหรับแผนภูมิคอลัมน์, ค่าที่พล็อตได้สามารถเข้าถึงได้ผ่าน [IChartDataPoint.getValue](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/#getValue--) จุดข้อมูลยังคงอยู่ที่ตำแหน่งหมวดหมู่เดียวกัน, แต่แผนภูมิจัดการค่าเป็นค่าว่างตามการตั้งค่าค่าว่างของแผนภูมิ
+เพื่อลบจุดหนึ่งให้เป็นค่าว่างโดยไม่ลบจุดอื่น, ตั้งเซลล์ workbook ของมันเป็น null. สำหรับแผนภูมิคอลัมน์, ค่าที่พล็อตได้สามารถเข้าถึงได้ผ่าน [IChartDataPoint.getValue](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/#getValue--). จุดข้อมูลจะคงตำแหน่งหมวดเดิม, แต่แผนภูมิจะแสดงค่าของมันเป็นค่าว่างตามการตั้งค่าค่าว่างของแผนภูมิ
 
-ตัวอย่างต่อไปนี้ลบค่าเพียงจุดที่สองในชุดแรก
+ตัวอย่างต่อไปนี้ลบเฉพาะจุดที่สองในชุดแรก
 
 ```java
 import com.aspose.slides.*;
@@ -419,17 +449,17 @@ try {
 }
 ```
 
-แผนภูมิกระจายใช้เซลล์ X และ Y แยกกัน, และแผนภูมิกระจายฟองน้ำยังใช้เซลล์ขนาดฟองน้ำ ลบเฉพาะเซลล์ที่แทนค่าที่ต้องการลบเท่านั้น ห้ามเรียก [IChartDataPointCollection.clear](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapointcollection/#clear--) หากต้องการเก็บจุดอื่นไว้, เพราะเมธอดนี้จะลบจุดข้อมูลทั้งหมดจากคอลเลกชัน
+แผนภูมิ scatter ใช้เซลล์ X และ Y แยกกัน, และแผนภูมิ bubble ยังใช้เซลล์ขนาด. ให้ลบเฉพาะเซลล์ที่เป็นค่าที่คุณต้องการลบ. อย่าเรียก [IChartDataPointCollection.clear](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapointcollection/#clear--) เมื่อคุณต้องการเก็บจุดอื่นไว้, เพราะเมธอดนั้นจะลบทุกจุดออกจากคอลเลกชัน
 
 ## **ควบคุมการแสดงผลของเซลล์ว่าง**
 
-เซลล์ที่ซ่อนอยู่แต่มีค่าเป็นกรณีแยกจากเซลล์ว่าง เพื่อรวมหรือแยกข้อมูลจากแถวและคอลัมน์ที่ซ่อนอยู่ในแผ่นงาน, ดู [Include Data from Hidden Rows and Columns](/slides/th/java/chart-workbook/#include-data-from-hidden-rows-and-columns)
+เซลล์ที่ซ่อนอยู่และมีค่าเป็นกรณีแยกจากเซลล์ว่าง. เพื่อรวมหรือแยกข้อมูลจากแถวและคอลัมน์ worksheet ที่ซ่อนอยู่, ดู [Include Data from Hidden Rows and Columns](/slides/th/java/chart-workbook/#include-data-from-hidden-rows-and-columns)
 
-เซลล์เวิร์กบุ๊กที่ว่างเปล่าแสดงถึงข้อมูลที่หายไป; เซลล์ที่มีค่า `0` แสดงถึงค่าตัวเลขที่ทราบ เรียก [IChartDataCell.setValue](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatacell/#setValue-java.lang.Object-) โดยให้ค่า `null` เพื่อทำให้เซลล์ว่าง ค่าตัวเลขศูนย์จะคงเป็นศูนย์ไม่ว่าจะตั้งค่าเซลล์ว่างอย่างไร
+เซลล์ workbook ว่างแสดงถึงข้อมูลที่หายไป; เซลล์ที่มีค่า 0 แสดงถึงค่าตัวเลขที่ทราบ. เรียก [IChartDataCell.setValue](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatacell/#setValue-java.lang.Object-) พร้อม null เพื่อทำให้เซลล์เป็นค่าว่าง. ศูนย์ตัวเลขยังคงเป็นศูนย์แม้ตั้งค่าค่าว่างของเซลล์
 
-ใช้ [IChart.setDisplayBlanksAs](https://reference.aspose.com/slides/java/com.aspose.slides/ichart/#setDisplayBlanksAs-int-) เพื่อเลือกวิธีที่แผนภูมิจัดการเซลล์ว่าง การตั้งค่านี้ใช้กับแผนภูมิทั้งหมดและเปลี่ยนวิธีการพล็อตช่องว่างโดยไม่ต้องเติมค่าเซลล์ว่างด้วยศูนย์หรือค่าประมาณ
+ใช้ [IChart.setDisplayBlanksAs](https://reference.aspose.com/slides/java/com.aspose.slides/ichart/#setDisplayBlanksAs-int-) เพื่อเลือกวิธีที่แผนภูมิแสดงเซลล์ว่าง. การตั้งค่านี้ใช้กับแผนภูมิทั้งหมด. มันเปลี่ยนวิธีที่ช่องว่างถูกพล็อต, โดยไม่ต้องเติมเซลล์ workbook ว่างด้วยศูนย์หรือค่าประมาณ
 
-ตัวอย่างต่อไปนี้เป็นโค้ดตัวอย่างแบบสแตนด์อโลนที่สร้างแผนภูมิเส้นหนึ่งชุด, ลบค่าในวันที่ 3, แล้วบันทึกแผนภูมิเดียวกันสามโหมด ไม่มีไฟล์อินพุตจำเป็น [IChartDataWorkbook](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdataworkbook/) ใช้แผ่นงาน 0, คอลัมน์ 0 สำหรับป้ายกำกับหมวดหมู่, คอลัมน์ 1 สำหรับค่า; แถว 0 เก็บชื่อชุด ข้อมูลสุดท้ายคือ `10, 20, empty, 30, 40`
+ตัวอย่างต่อไปนี้เป็นตัวอย่างอิสระที่สร้างแผนภูมิเส้นหนึ่งชุด, ลบค่าของ Day 3, และบันทึกแผนภูมิเดียวกันในแต่ละโหมด. ไม่ต้องมีไฟล์อินพุต. [IChartDataWorkbook](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdataworkbook/) ใช้ worksheet 0, คอลัมน์ 0 สำหรับป้ายชื่อหมวด, และคอลัมน์ 1 สำหรับค่า; แถว 0 เก็บชื่อชุด. ข้อมูลสุดท้ายคือ `10, 20, empty, 30, 40`
 
 ```java
 import com.aspose.slides.*;
@@ -456,7 +486,7 @@ try {
         series.getDataPoints().addDataPointForLineSeries(valueCell);
     }
 
-    // ปล่อยให้วัน 3 ว่างเปล่าจริง ๆ ในขณะยังคงรักษาหมวดหมู่และจุดข้อมูลของมันไว้.
+    // ปล่อยให้ Day 3 เป็นค่าว่างจริง ๆ ในขณะที่ยังคงหมวดและจุดข้อมูลไว้
     workbook.getCell(0, 3, 1).setValue(null);
 
     int[] modes = { DisplayBlanksAsType.Gap, DisplayBlanksAsType.Zero, DisplayBlanksAsType.Span };
@@ -470,19 +500,19 @@ try {
 }
 ```
 
-แต่ละไฟล์ผลลัพธ์บันทึกโหมดที่กำหนดก่อนบันทึก: `empty_cells_Gap.pptx`, `empty_cells_Zero.pptx`, และ `empty_cells_Span.pptx` หากต้องการบันทึกเพียงเวอร์ชันเดียว, กำหนดโหมดที่ต้องการแล้วบันทึกการนำเสนอครั้งเดียวแทนการวนลูปหลายโหมด
+แต่ละไฟล์ผลลัพธ์เก็บโหมดที่กำหนดก่อนบันทึก: `empty_cells_Gap.pptx`, `empty_cells_Zero.pptx`, และ `empty_cells_Span.pptx`. หากต้องการบันทึกเพียงเวอร์ชันเดียว, กำหนดโหมดที่ต้องการและบันทึกพรีเซนเทชันครั้งเดียวแทนการวนลูปโหมด
 
-การเปรียบเทียบด้านล่างแสดงข้อมูลเดียวกันในทั้งสามไฟล์ วันที่ 3 จะว่างเปล่าในเวิร์กบุ๊กในทุกกรณี
+การเปรียบเทียบด้านล่างแสดงข้อมูลเดียวกันในทั้งสามไฟล์. Day 3 เป็นค่าว่างใน workbook ในทุกกรณี
 
 ![Line charts with identical data: Gap breaks the line at Day 3, Zero drops the line to zero, and Span connects Day 2 to Day 4.](display_blanks_as.png)
 
-ผลกระทบที่มองเห็นได้ขึ้นกับประเภทแผนภูมิ แผนภูมิเส้นทำให้สามโหมดเปรียบเทียบได้ง่าย แผนภูมิแท่งและคอลัมน์ไม่มีเส้นเชื่อมต่อเมื่อมีหมวดหมู่หายไป, ดังนั้น `Span` ไม่สามารถสร้างส่วนเชื่อมต่อได้; คอลัมน์หายและคอลัมน์ศูนย์อาจดูคล้ายกัน เช่นเดียวกัน, แผนภูมิกระจายที่มีเพียงมาร์คเกอร์ก็ไม่มีเส้นเชื่อมต่อ อย่าคาดหวังผลลัพธ์ที่แตกต่างกันสามแบบสำหรับทุกประเภทแผนภูมิ; ตรวจสอบผลลัพธ์สำหรับประเภทที่คุณใช้
+ผลลัพธ์ที่มองเห็นขึ้นอยู่กับประเภทแผนภูมิ. แผนภูมิเส้นทำให้เปรียบเทียบสามโหมดได้ง่าย. แผนภูมิ bar และ column ไม่มีเส้นเชื่อมต่อระหว่างคอลัมน์ที่หายไป, ดังนั้น Span จึงไม่สามารถสร้างส่วนเชื่อมต่อที่แสดงด้านบน; คอลัมน์ที่หายไปและคอลัมน์ที่สูงศูนย์อาจดูคล้ายกัน. เช่นเดียวกับแผนภูมิ scatter ที่มีเพียงมาร์กเกอร์ก็ไม่มีเส้นเชื่อมต่อ. อย่าคาดหวังผลลัพธ์ที่แตกต่างสามแบบสำหรับทุกประเภทแผนภูมิ; ตรวจสอบผลลัพธ์สำหรับประเภทที่คุณใช้
 
-## **ตั้งค่าความกว้างช่องว่างของชุด**
+## **ตั้งค่าความกว้าง Gap ของชุด**
 
-ความกว้างช่องว่างคือระยะห่างระหว่างกลุ่มแท่งหรือคอลัมน์ใกล้เคียง, expressed as a percentage of the bar or column width. เช่นเดียวกับการทับ, มันเป็นคุณสมบัติของกลุ่มชุดแม่ ไม่ใช่ของชุดเดียว เรียก [IChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseriesgroup/#setGapWidth-int-) หนึ่งครั้งต่อกลุ่ม ค่ามากจะสร้างช่องว่างมากขึ้นระหว่างกลุ่ม, ค่าน้อยจะทำให้กลุ่มใกล้เคียงกันมากขึ้น
+ความกว้าง Gap คือช่องว่างระหว่างคลัสเตอร์บาร์หรือคอลัมน์ที่อยู่ติดกัน, แสดงเป็นเปอร์เซ็นต์ของความกว้างบาร์หรือคอลัมน์. เช่น overlap, นี่เป็นคุณสมบัติของกลุ่มชุดแม่ แทนที่จะเป็นของชุดเดี่ยว. เรียก [IChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseriesgroup/#setGapWidth-int-) หนึ่งครั้งสำหรับกลุ่ม. ค่าใหญ่ขึ้นจะสร้างช่องว่างระหว่างคลัสเตอร์มากขึ้น, ค่าเล็กลงจะทำให้คลัสเตอร์หนาแน่นขึ้น
 
-ตัวอย่างต่อไปนี้เปลี่ยนความกว้างช่องว่างและบันทึกการนำเสนอสุดท้ายเท่านั้น
+ตัวอย่างต่อไปนี้เปลี่ยนความกว้าง Gap และบันทึกพรีเซนเทชันสุดท้ายเท่านั้น
 
 ```java
 import com.aspose.slides.*;
@@ -510,13 +540,13 @@ try {
 
 ![The gap width](gap_width.png)
 
-## **แสดงหรือซ่อนเส้นเชื่อมชุด**
+## **แสดงหรือซ่อน Series Lines**
 
-เส้นเชื่อมชุดทำหน้าที่เชื่อมส่วนที่เกี่ยวข้องของแผนภูมิ ใช้ [IChartSeriesGroup.setSeriesLines](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseriesgroup/#setSeriesLines-boolean-) เพื่อแสดงหรือซ่อนเส้นเหล่านี้ในแผนภูมิ stacked bar และ OfPie ที่รองรับ ในแผนภูมิ stacked bar และ column สองมิติ, เส้นเหล่านี้เชื่อมขอบของสแตกที่สอดคล้องกันข้ามหมวดหมู่ ในแผนภูมิ Pie of Pie และ Bar of Pie, เส้นเชื่อมส่วนหลักกับส่วนรอง การตั้งค่านี้ไม่ได้ทำหน้าที่เป็นตัวเชื่อมทั่วไปสำหรับประเภทแผนภูมิอื่น ๆ
+ Series lines เชื่อมต่อส่วนที่เกี่ยวข้องของแผนภูมิโดยภาพ. ใช้ [IChartSeriesGroup.setSeriesLines](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseriesgroup/#setSeriesLines-boolean-) เพื่อแสดงหรือซ่อนในแผนภูมิ stacked bar และ OfPie ที่รองรับ. ในแผนภูมิ stacked bar และ stacked column สองมิติ, lines เชื่อมขอบสแตกที่สอดคล้องกันระหว่างหมวด. ใน Pie of Pie และ Bar of Pie lines เชื่อมแผนภูมิหลักกับแผนภูมิรอง. การตั้งค่านี้ไม่ใช่ตัวเชื่อมต่อทั่วไปสำหรับประเภทแผนภูมิอื่น
 
-เข้าถึงกลุ่มผ่าน [IChartSeries.getParentSeriesGroup](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getParentSeriesGroup--) การตั้งค่านี้ใช้กับทุกชุดในกลุ่มนั้น [IChartSeries.hasSeriesLines](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#hasSeriesLines--) เป็นแบบอ่านอย่างเดียวและสะท้อนการตั้งค่าของกลุ่มแม่; เรียก setter ของกลุ่มเพื่ออัปเดต
+เข้าถึงกลุ่มผ่าน [IChartSeries.getParentSeriesGroup](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getParentSeriesGroup--). การตั้งค่านี้ใช้กับทุกชุดในกลุ่มนั้น. [IChartSeries.hasSeriesLines](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#hasSeriesLines--) เป็นอ่านอย่างเดียวและสะท้อนการตั้งค่ากลุ่มแม่; เรียก setter ของกลุ่มเพื่ออัปเดต
 
-ตัวอย่างต่อไปนี้สร้างแผนภูมิ [PieOfPie](https://reference.aspose.com/slides/java/com.aspose.slides/charttype/#PieOfPie) หนึ่งชุดด้วยข้อมูลเริ่มต้น บันทึกแผนภูมิเดียวกันสองครั้ง, ครั้งแรกเปิดใช้งานเส้นเชื่อมชุด, ครั้งที่สองปิดใช้งาน, เพื่อเปรียบเทียบผลลัพธ์
+ตัวอย่างต่อไปนี้สร้างแผนภูมิ [PieOfPie](https://reference.aspose.com/slides/java/com.aspose.slides/charttype/#PieOfPie) หนึ่งอันด้วยข้อมูลเริ่มต้น. จากนั้นบันทึกแผนภูมิเดียวกันโดยเปิด Series lines และปิด Series lines เพื่อเปรียบเทียบสองพรีเซนเทชัน
 
 ```java
 import com.aspose.slides.*;
@@ -539,51 +569,51 @@ try {
 }
 ```
 
-| เส้นเชื่อมชุดเปิด | เส้นเชื่อมชุดปิด |
+| Series lines enabled | Series lines disabled |
 | --- | --- |
 | ![Pie of Pie chart with series lines enabled](series_lines_enabled.png) | ![Pie of Pie chart with series lines disabled](series_lines_disabled.png) |
-| เส้นสองเส้นเชื่อมพายหลักกับพายรอง | พายทั้งสองยังคงมองเห็นได้, แต่เส้นเชื่อมถูกซ่อน |
+| The two lines connect the main pie to the secondary pie. | Both pies remain visible, but the connecting lines are hidden. |
 
-เส้นเชื่อมชุดต่างจากเส้นนำของป้ายข้อมูล (เชื่อมป้ายกับจุดข้อมูล), เส้นกริด (ทำเครื่องหมายช่วงบนแกน), และเส้นในแผนภูมิเส้น (แสดงค่าข้อมูล) การตั้งค่านี้ไม่ได้ควบคุมองค์ประกอบเหล่านั้น
+Lines ของ Series ต่างจาก leader lines ของ data label ที่เชื่อมป้ายกับจุดข้อมูล; gridlines ที่ทำเครื่องหมายช่วงบนแกน; และ lines ในแผนภูมิ line ที่แสดงค่าข้อมูล. การตั้งค่านี้ไม่ได้ควบคุมองค์ประกอบเหล่านั้น
 
 ## **FAQ**
 
-**แผนภูมิประเภทใดบ้างที่สนับสนุนชุดข้อมูล?**
+**Which chart types support data series?**
 
-ทุกประเภทแผนภูมิที่อยู่ใน enumeration [ChartType](https://reference.aspose.com/slides/java/com.aspose.slides/charttype/) ใช้ข้อมูลแผนภูมิ, แต่อาจมีโครงสร้างค่าหรือการตั้งค่าชุดที่ต่างกัน เช่น แผนภูมิดึงหมวดใช้หมวดและค่า, แผนภูมิกระจายใช้ค่า X และ Y, แผนภูมิกระจายฟองน้ำเพิ่มขนาดฟอง ให้ใช้เมธอดสร้างจุดข้อมูลที่ตรงกับประเภทชุด ตัวเลือกเช่น การทับและความกว้างช่องว่างใช้เฉพาะกับกลุ่มแท่งหรือคอลัมน์ที่เข้ากันได้
+All chart types represented by the [ChartType](https://reference.aspose.com/slides/java/com.aspose.slides/charttype/) enumeration use chart data, but their series do not all have the same value structure or settings. For example, category charts use categories and values, scatter charts use X and Y values, and bubble charts add bubble sizes. Use the data-point creation method that matches the series type. Options such as overlap and gap width apply only to compatible bar or column groups.
 
-**กลุ่มชุดแผนภูมิคืออะไร?**
+**What is a chart series group?**
 
-[IChartSeriesGroup](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseriesgroup/) จะบรรจุชุดที่เข้ากันได้ซึ่งแชร์การตั้งค่าการพล็อตระดับกลุ่ม แผนภูมิรวมอาจมีหลายกลุ่ม, ดังนั้นการเปลี่ยนกลุ่มผ่านชุดหนึ่งอาจไม่ส่งผลต่อทุกชุดในแผนภูมิ
+An [IChartSeriesGroup](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseriesgroup/) contains compatible series that share group-level plotting settings. A combination chart can contain more than one group, so changing the group reached through one series does not necessarily change every series in the chart.
 
-**แผนภูมิที่สร้างใหม่มีข้อมูลเริ่มต้นหรือไม่?**
+**Does a newly created chart contain default data?**
 
-ใช่ โดยค่าเริ่มต้น, [IShapeCollection.addChart](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addChart-int-float-float-float-float-) สร้างชุดตัวอย่าง, หมวดหมู่, และค่า คุณสามารถแก้ไขเซลล์เหล่านั้นหรือเคลียร์ทั้งชุดและคอลเลกชันหมวดหมู่ก่อนเพิ่มชุดข้อมูลที่กำหนดเองทั้งหมด มีโอเวอร์โหลดที่สามารถสร้างแผนภูมิโดยไม่มีข้อมูลเริ่มต้นได้เช่นกัน
+Yes. By default, [IShapeCollection.addChart](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addChart-int-float-float-float-float-) creates sample series, categories, and values. You can edit those cells or clear both the series and category collections before adding a completely custom data set. An overload can also create a chart without default data.
 
-**วัตถุแผนภูมิเชื่อมต่อกับเซลล์เวิร์กบุ๊กอย่างไร?**
+**How are chart objects connected to workbook cells?**
 
-ชื่อชุด, ป้ายกำกับหมวดหมู่, และค่าจุดข้อมูลอ้างอิงเซลล์ใน [IChartDataWorkbook](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdataworkbook/) การเปลี่ยนเซลล์ที่อ้างอิงจะอัปเดตส่วนที่สอดคล้องของแผนภูมิ เมื่อคุณสร้างข้อมูลกำหนดเอง, ให้รักษาแถวหมวดหมู่และแถวค่าชุดให้สอดคล้องกันเพื่อให้จุดแต่ละจุดพล็อตภายใต้หมวดหมู่ที่ต้องการ
+Series names, category labels, and data-point values reference cells in an [IChartDataWorkbook](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdataworkbook/). Changing a referenced cell updates the corresponding chart element. When you build custom data, keep category rows and series-value rows aligned so that each point is plotted under the intended category.
 
-**จะลบจุดเดียวโดยไม่ลบทั้งชุดได้อย่างไร?**
+**How do I clear one point instead of the whole series?**
 
-ตั้งค่าเซลล์ค่าที่เกี่ยวข้องเป็น `null` เพื่อเก็บตำแหน่งหมวดหมู่ของจุดนั้นเป็นจุดว่าง ใช้ [IChartDataPointCollection.clear](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapointcollection/#clear--) เฉพาะเมื่อคุณต้องการลบจุดทั้งหมดจากชุดนั้น หากคุณลบหมวดหมู่ด้วย, ให้อัปเดตทุกชุดเพื่อให้ค่าของพวกเขายังคงสอดคล้องกับคอลเลกชันหมวดหมู่
+Set the relevant value cell to null to retain the point's category position as an empty point. Use [IChartDataPointCollection.clear](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapointcollection/#clear--) only when you intend to remove all points from that series. If you also remove categories, update every series so their values remain aligned with the category collection.
 
-**จุดที่ว่างเปล่าจะแสดงอย่างไร?**
+**How are empty points displayed?**
 
-ผลลัพธ์ขึ้นอยู่กับประเภทแผนภูมิและค่าที่กำหนดผ่าน [IChart.setDisplayBlanksAs](https://reference.aspose.com/slides/java/com.aspose.slides/ichart/#setDisplayBlanksAs-int-) แผนภูมิที่รองรับสามารถแสดงช่องว่างเป็นช่องว่าง, เป็นศูนย์, หรือเชื่อมจุดใกล้เคียง เลือกการตั้งค่าที่สอดคล้องกับความหมายของข้อมูลที่หายไปในงานนำเสนอของคุณ ดู [Control the Display of Empty Cells](#control-the-display-of-empty-cells) สำหรับตัวอย่างเต็มและการเปรียบเทียบภาพ
+The result depends on the chart type and the value configured through [IChart.setDisplayBlanksAs](https://reference.aspose.com/slides/java/com.aspose.slides/ichart/#setDisplayBlanksAs-int-). Supported charts can display blanks as gaps, as zero values, or by connecting neighboring points. Choose the setting that matches the meaning of missing data in your presentation. See [Control the Display of Empty Cells](#control-the-display-of-empty-cells) for a complete example and visual comparison.
 
-**ค่าติดลบจะแสดงผลอย่างไร?**
+**How are negative values formatted?**
 
-สำหรับชุดแท่ง, คอลัมน์, และฟองน้ำที่รองรับ, ให้เรียก [IChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#setInvertIfNegative-boolean-) และตั้งค่าสีที่คืนโดย [IChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getInvertedSolidFillColor--) คุณสามารถเปลี่ยนพฤติกรรมสำหรับจุดเดี่ยวด้วย [IChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/#setInvertIfNegative-boolean-) วิธีเหล่านี้ส่งผลต่อการจัดรูปแบบ, ไม่ใช่ค่าตัวเลขที่เก็บ
+For supported bar, column, and bubble series, call [IChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#setInvertIfNegative-boolean-) and set the color returned by [IChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getInvertedSolidFillColor--). You can override the behavior for an individual point with [IChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/#setInvertIfNegative-boolean-). These methods affect formatting, not the stored numeric values.
 
-**เมื่อตั้งค่าทั้งชุดและจุด, การจัดรูปแบบใดชนะ?**
+**Which formatting wins when both a series and a point are formatted?**
 
-การจัดรูปแบบจุดโดยชัดเจนจะมีลำดับความสำคัญสำหรับจุดนั้น จุดอื่น ๆ จะใช้การจัดรูปแบบชุดที่กำหนดหรือ, หากชุดไม่มีการจัดรูปแบบ, จะใช้สไตล์และธีมของแผนภูมิโดยอัตโนมัติ การตั้งค่ากลุ่มเช่น การทับและความกว้างช่องว่างควบคุมการจัดวางและไม่ได้เป็นการทับระดับจุด
+Explicit data-point formatting takes precedence for that point. Other points continue to use the explicit series format or, when the series format is not defined, the automatic chart style and theme. Group settings such as overlap and gap width control layout and are not point-level formatting overrides.
 
-**มีขีดจำกัดจำนวนชุดในแผนภูมิหรือไม่?**
+**Is there a limit to how many series a chart can contain?**
 
-Aspose.Slides ไม่ได้กำหนดขีดจำกัดจำนวนชุดแยกต่างหาก ในทางปฏิบัติ ข้อจำกัดมาจากข้อจำกัดของไฟล์งานนำเสนอ, หน่วยความจำที่ใช้ได้, เวลาเรนเดอร์, และความอ่านง่ายของแผนภูมิ
+Aspose.Slides does not impose a separate fixed series-count limit. In practice, presentation file constraints, available memory, rendering time, and chart readability determine a useful limit.
 
-**ควรปรับอะไรเมื่อตัวคอลัมน์หรือแท่งใกล้กันเกินไปหรือห่างเกินไป?**
+**What should I change when columns are too close together or too far apart?**
 
-เรียก [IChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseriesgroup/#setGapWidth-int-) บนกลุ่มชุดแม่ที่เหมาะสม เพิ่มค่าจะเพิ่มช่องว่างระหว่างกลุ่ม, ลดค่าจะทำให้กลุ่มใกล้กันมากขึ้น
+Call [IChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseriesgroup/#setGapWidth-int-) on the appropriate parent series group. Increase the value to widen the space between clusters, or decrease it to bring the clusters closer together.

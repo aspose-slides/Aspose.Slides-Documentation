@@ -1,5 +1,5 @@
 ---
-title: जावा में प्रस्तुतियों में चार्ट डेटा श्रृंखलाओं का प्रबंधन
+title: Java में प्रस्तुतियों में चार्ट डेटा श्रृंखला प्रबंधित करें
 linktitle: डेटा श्रृंखला
 type: docs
 url: /hi/java/chart-series/
@@ -8,41 +8,41 @@ keywords:
 - श्रृंखला ओवरलैप
 - श्रृंखला रंग
 - श्रृंखला नाम
-- डेटा बिंदु
-- वर्कबुक कोशिका
+- डेटा पॉइंट
+- वर्कबुक सेल
 - श्रृंखला गैप
 - नकारात्मक मान
 - PowerPoint
 - प्रस्तुति
 - Java
 - Aspose.Slides
-description: "जावा के साथ प्रस्तुतियों में चार्ट श्रृंखलाओं, डेटा बिंदुओं, वर्कबुक कोशिकाओं, फ़ॉर्मेटिंग, ओवरलैप, गैप चौड़ाई और नकारात्मक मानों को प्रबंधित करने के तरीके सीखें।"
+description: "Java के साथ प्रस्तुतियों में चार्ट श्रृंखलाओं, डेटा पॉइंट्स, कार्यपत्र सेल्स, स्वरूपण, ओवरलैप, गैप चौड़ाई, और नकारात्मक मानों को प्रबंधित करना सीखें।"
 ---
-## **अवलोकन**
+## **सारांश**
 
-एक चार्ट अपने प्लॉट किए गए मानों को वर्कबुक कोशिकाओं में या सीधे संख्यात्मक लिटरल के रूप में संग्रहीत कर सकता है। एक [IChartSeries](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/) एक संबंधित मानों के सेट का प्रतिनिधित्व करता है, और प्रत्येक [IChartDataPoint](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/) उस श्रृंखला में एक बिंदु का प्रतिनिधित्व करता है। [IChartCategory](https://reference.aspose.com/slides/java/com.aspose.slides/ichartcategory/) ऑब्जेक्ट्स लेबल या समूह मान प्रदान करते हैं जो श्रृंखलाओं के बीच साझा होते हैं। डिफ़ॉल्ट डेटा के साथ बनाए गए चार्ट में, श्रृंखला नाम, श्रेणियाँ और बिंदु मान [IChartDataCell](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatacell/) ऑब्जेक्ट्स का उपयोग करते हैं जो चार्ट वर्कबुक से आते हैं।
+एक चार्ट अपने प्लॉट किए गए मानों को वर्कबुक सेल्स में या सीधे संख्यात्मक लिटरल के रूप में संग्रहीत कर सकता है। एक [IChartSeries](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/) एक संबंधित मानों के सेट का प्रतिनिधित्व करता है, और प्रत्येक [IChartDataPoint](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/) उस श्रृंखला में एक बिंदु का प्रतिनिधित्व करता है। [IChartCategory](https://reference.aspose.com/slides/java/com.aspose.slides/ichartcategory/) ऑब्जेक्ट्स लेबल या समूह मान प्रदान करते हैं जो श्रृंखलाओं द्वारा साझा किए जाते हैं। डिफ़ॉल्ट डेटा के साथ बनाए गए चार्ट में, श्रृंखला नाम, श्रेणियाँ और बिंदु मान चार्ट वर्कबुक से [IChartDataCell](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatacell/) ऑब्जेक्ट्स का उपयोग करते हैं।
 
-सामान्य श्रेणी चार्ट के लिए, डिफ़ॉल्ट वर्कबुक श्रृंखला नामों के लिए पंक्ति 0, श्रेणी नामों के लिए स्तम्भ 0, और शेष कोशिकाओं का उपयोग श्रृंखला मानों के लिए करती है। वर्कशीट, पंक्ति और स्तम्भ सूचकांक जो [IChartDataWorkbook.getCell](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdataworkbook/#getCell-int-int-int-) को पास किए जाते हैं, शून्य‑आधारित होते हैं। यह लेआउट तब उपयोगी है जब आप डिफ़ॉल्ट डेटा के साथ चार्ट बनाते हैं, लेकिन यह मानना उचित नहीं है कि हर मौजूदा चार्ट इसका उपयोग करता है। लोडेड प्रस्तुति के लिए, श्रृंखला, श्रेणियों और डेटा बिंदुओं द्वारा संदर्भित कोशिकाओं को वर्कबुक मान बदलने से पहले जाँचें।
+एक सामान्य वर्गीकरण चार्ट के लिए, डिफ़ॉल्ट वर्कबुक श्रृंखला नामों के लिए पंक्ति 0, श्रेणी नामों के लिए स्तम्भ 0, और शेष सेल्स को श्रृंखला मानों के लिए उपयोग करती है। [IChartDataWorkbook.getCell](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdataworkbook/#getCell-int-int-int-) को पास किए जाने वाले कार्यपत्र, पंक्ति और स्तम्भ सूचकांक शून्य‑आधारित होते हैं। यह लेआउट डिफ़ॉल्ट डेटा वाले चार्ट बनाने पर उपयोगी है, लेकिन यह मानना सुरक्षित नहीं है कि हर मौजूदा चार्ट इसे उपयोग करता है। लोड की गई प्रस्तुति के लिए, वर्कबुक मान बदलने से पहले श्रृंखला, श्रेणियाँ और डेटा पॉइंट्स द्वारा संदर्भित सेल्स की जांच करें।
 
-चार्ट सेटिंग्स के तीन अलग-अलग दायरे होते हैं:
+चार्ट सेटिंग्स तीन अलग-अलग क्षेत्रियों में विभाजित हैं:
 
-- श्रृंखला‑स्तर की सेटिंग्स, जैसे [IChartSeries.getFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getFormat--) एक श्रृंखला के सभी बिंदुओं के लिए डिफ़ॉल्ट रूप प्रदान करती हैं।
-- डेटा‑बिंदु सेटिंग्स, जैसे [IChartDataPoint.getFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/#getFormat--) एक बिंदु के लिए श्रृंखला रूप को ओवरराइड करती हैं।
-- समूह सेटिंग्स संगत श्रृंखलाओं पर लागू होती हैं जो एक ही [IChartSeriesGroup](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseriesgroup/) से संबंधित होती हैं। जब आपको ओवरलैप या गैप चौड़ाई जैसी विकल्प सेट करने की आवश्यकता हो तो [IChartSeries.getParentSeriesGroup](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getParentSeriesGroup--) के माध्यम से समूह तक पहुँचें।
+- श्रृंखला‑स्तर सेटिंग्स, जैसे [IChartSeries.getFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getFormat--) सभी बिंदुओं के लिए डिफ़ॉल्ट उपस्थिति प्रदान करती हैं।
+- डेटा‑पॉइंट सेटिंग्स, जैसे [IChartDataPoint.getFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/#getFormat--) एक बिंदु के लिए श्रृंखला उपस्थिति को ओवरराइड करती हैं।
+- समूह सेटिंग्स वही होते हैं जो समान [IChartSeriesGroup](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseriesgroup/) के अंतर्गत आती संगत श्रृंखलाओं पर लागू होते हैं। जब आपको ओवरलैप या गैप चौड़ाई जैसी विकल्प सेट करने की आवश्यकता हो तो [IChartSeries.getParentSeriesGroup](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getParentSeriesGroup--) के माध्यम से समूह तक पहुंचें।
 
-जब कोई स्पष्ट बिंदु या श्रृंखला भराव सेट नहीं किया जाता है, तो चार्ट शैली और थीम स्वचालित रूप से प्रस्तुति निर्धारित करती हैं। जब दोनों श्रृंखला और बिंदु फॉर्मेट मौजूद होते हैं, तो बिंदु फॉर्मेट उस बिंदु के लिए प्राथमिकता रखता है।
+जब कोई स्पष्ट बिंदु या श्रृंखला भराव नहीं दी गई हो, तो चार्ट शैली और थीम स्वचालित उपस्थिति निर्धारित करती है। जब दोनों श्रृंखला और बिंदु स्वरूपण मौजूद हों, तो बिंदु स्वरूपण उस बिंदु के लिए प्राथमिकता लेता है।
 
 ![chart-series-powerpoint](chart-series-powerpoint.png)
 
-क्लस्टर सिलेंडर चार्ट के लिए देखें कि [3D श्रृंखला प्रकार या बार आकार को बदलने](/slides/hi/java/3d-chart/#change-the-3d-series-type-and-bar-shape) से पहली श्रृंखला पर क्या प्रभाव पड़ता है।
+क्लस्टर्ड सिलिंडर चार्ट के लिए, देखें कि [changing the 3D series type or bar shape](/slides/hi/java/3d-chart/#change-the-3d-series-type-and-bar-shape) पहली श्रृंखला को कैसे प्रभावित करता है।
 
 ## **संख्यात्मक लिटरल का उपयोग करके श्रृंखला मान सेट करें**
 
-जब श्रृंखला मान एप्लिकेशन डेटा या गणनाओं से आते हों और वर्कशीट कोशिका संदर्भों की आवश्यकता न हो, तो संख्यात्मक लिटरल का उपयोग करें। प्रत्येक बिंदु के [getValue](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/#getValue--) परिणाम को [setAsLiteralDouble](https://reference.aspose.com/slides/java/com.aspose.slides/idoublechartvalue/#setAsLiteralDouble-double-) के माध्यम से असाइन करने से पहले [setDataSourceTypeForValues](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapointcollection/#setDataSourceTypeForValues-int-) को [DataSourceType.DoubleLiterals](https://reference.aspose.com/slides/java/com.aspose.slides/datasourcetype/#DoubleLiterals) के साथ कॉल करें।
+जब श्रृंखला मान एप्लिकेशन डेटा या गणनाओं से आते हों और उन्हें कार्यपत्र सेल रेफ़रेंस की आवश्यकता न हो, तो संख्यात्मक लिटरल का उपयोग करें। प्रत्येक बिंदु के [getValue](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/#getValue--) परिणाम को [setAsLiteralDouble](https://reference.aspose.com/slides/java/com.aspose.slides/idoublechartvalue/#setAsLiteralDouble-double-) के माध्यम से असाइन करने से पहले [setDataSourceTypeForValues](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapointcollection/#setDataSourceTypeForValues-int-) को [DataSourceType.DoubleLiterals](https://reference.aspose.com/slides/java/com.aspose.slides/datasourcetype/#DoubleLiterals) के साथ कॉल करें।
 
-कलेक्शन सेटिंग उस श्रृंखला में सभी बिंदु मानों के स्रोत प्रकार को नियंत्रित करती है। प्रत्येक बिंदु मान का [getDataSourceType](https://reference.aspose.com/slides/java/com.aspose.slides/ibasechartvalue/#getDataSourceType--) मेथड चयनित प्रकार को दर्शाता है; कलेक्शन सेटिंग के माध्यम से इसे बदलें। `Worksheet` के साथ, संदर्भित कोशिका तक पहुँचने के लिए [getAsCell](https://reference.aspose.com/slides/java/com.aspose.slides/isinglecellchartvalue/#getAsCell--) का उपयोग करें। `DoubleLiterals` के साथ, संख्या को सीधे पढ़ने या लिखने के लिए [getAsLiteralDouble](https://reference.aspose.com/slides/java/com.aspose.slides/idoublechartvalue/#getAsLiteralDouble--) या `setAsLiteralDouble` का उपयोग करें।
+संकलक सेटिंग उस श्रृंखला में सभी बिंदु मानों के स्रोत प्रकार को नियंत्रित करती है। प्रत्येक बिंदु मान का [getDataSourceType](https://reference.aspose.com/slides/java/com.aspose.slides/ibasechartvalue/#getDataSourceType--) मेथड चयनित प्रकार को रिपोर्ट करता है; इसे संकलक सेटिंग के माध्यम से बदला जा सकता है। `Worksheet` के साथ, रेफ़रेंसेड सेल तक पहुंचने के लिए [getAsCell](https://reference.aspose.com/slides/java/com.aspose.slides/isinglecellchartvalue/#getAsCell--) का उपयोग करें। `DoubleLiterals` के साथ, संख्या को सीधे पढ़ने या लिखने के लिए [getAsLiteralDouble](https://reference.aspose.com/slides/java/com.aspose.slides/idoublechartvalue/#getAsLiteralDouble--) या `setAsLiteralDouble` का उपयोग करें।
 
-निम्न उदाहरण डिफ़ॉल्ट श्रृंखला और श्रेणियों के साथ एक कॉलम चार्ट बनाता है, फिर पहले श्रृंखला के मौजूदा बिंदुओं को 10, 20 आदि की गणना किए गए मान असाइन करता है। यह प्रस्तुति को सहेजता है, फिर से खोलता है, और संग्रहीत मान प्रिंट करता है।
+निम्नलिखित उदाहरण डिफ़ॉल्ट श्रृंखला और श्रेणियों के साथ एक कॉलम चार्ट बनाता है, फिर पहले श्रृंखला के मौजूदा बिंदुओं को 10, 20 इत्यादि गणना किए गए मान असाइन करता है। यह प्रस्तुति को सहेजता है, उसे पुनः खोलता है, और संग्रहीत मानों को प्रिंट करता है।
 
 ```java
 import com.aspose.slides.*;
@@ -77,15 +77,15 @@ try {
 }
 ```
 
-बिंदु मान स्रोत प्रकार [IChartData.getDataSourceType](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdata/#getDataSourceType--) से अलग होता है, जो चार्ट के आंतरिक या बाहरी वर्कबुक कॉन्फ़िगरेशन की पहचान करता है। संख्यात्मक लिटरल का उपयोग करने से स्वाभाविक रूप से एंबेडेड वर्कबुक नहीं हटता। इस उदाहरण में, श्रेणी लेबल, श्रृंखला नाम और अन्य श्रृंखलाओं के लिए वर्कबुक उपलब्ध रहता है। वर्कबुक प्रबंधन के लिए देखें [Chart Workbook](/slides/hi/java/chart-workbook/)।
+बिंदु मान स्रोत प्रकार [IChartData.getDataSourceType](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdata/#getDataSourceType--) से अलग है, जो चार्ट की आंतरिक या बाहरी वर्कबुक कॉन्फ़िगरेशन को पहचानता है। संख्यात्मक लिटरल का उपयोग करने से वह एम्बेडेड वर्कबुक स्वतः नहीं हटाया जाता। इस उदाहरण में, वर्कबुक श्रेणी लेबल, श्रृंखला नाम और अन्य श्रृंखलाओं के लिए उपलब्ध रहती है। वर्कबुक प्रबंधन के लिए [Chart Workbook](/slides/hi/java/chart-workbook/) देखें।
 
-स्कैटर और बबल चार्ट के लिए, [setDataSourceTypeForXValues](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapointcollection/#setDataSourceTypeForXValues-int-) और [setDataSourceTypeForYValues](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapointcollection/#setDataSourceTypeForYValues-int-) का उपयोग करके क्रमशः [getXValue](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/#getXValue--) और [getYValue](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/#getYValue--) के स्रोत चुनें। बबल चार्ट के लिए भी [setDataSourceTypeForBubbleSizes](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapointcollection/#setDataSourceTypeForBubbleSizes-int-) का उपयोग करके [getBubbleSize](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/#getBubbleSize--) के स्रोत सेट करें। प्रत्येक लागू स्रोत को `DoubleLiterals` पर सेट करें फिर `setAsLiteralDouble` मेथड के माध्यम से संख्याएँ असाइन करें।
+स्कैटर और बबल चार्ट के लिए, क्रमशः [setDataSourceTypeForXValues](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapointcollection/#setDataSourceTypeForXValues-int-) और [setDataSourceTypeForYValues](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapointcollection/#setDataSourceTypeForYValues-int-) का उपयोग करके [getXValue](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/#getXValue--) और [getYValue](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/#getYValue--) के स्रोत चुनें। बबल चार्ट [setDataSourceTypeForBubbleSizes](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapointcollection/#setDataSourceTypeForBubbleSizes-int-) के द्वारा [getBubbleSize](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/#getBubbleSize--) के स्रोत को भी निर्धारित करता है। प्रत्येक लागू स्रोत को `DoubleLiterals` पर सेट करें, फिर उस मान के `setAsLiteralDouble` मेथड के माध्यम से संख्या असाइन करें।
 
 ## **चार्ट श्रृंखला ओवरलैप सेट करें**
 
-[IChartSeries.getOverlap](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getOverlap--) 2D चार्ट में बार या कॉलम के ओवरलैप प्रतिशत को -100 से 100 तक रिपोर्ट करता है। यह पैरेंट श्रृंखला समूह पर सेटिंग का केवल‑पढ़ने‑योग्य प्रोजेक्शन है। सभी संगत श्रृंखलाओं को अपडेट करने के लिए [IChartSeriesGroup.setOverlap](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseriesgroup/#setOverlap-byte-) का उपयोग करें। यह विकल्प केवल उन चार्ट प्रकारों पर लागू होता है जो समूहित बार या कॉलम दिखाते हैं; यह संयोजन चार्ट में असंबंधित श्रृंखला समूहों को प्रभावित नहीं करता।
+[IChartSeries.getOverlap](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getOverlap--) 2D चार्ट में बार या कॉलम के ओवरलैप प्रतिशत को ‑100 से 100 पर्यंत लौटाता है। यह पैरेंट श्रृंखला समूह पर सेटिंग का केवल‑पढ़ने‑योग्य प्रक्षेपण है। उस समूह में सभी संगत श्रृंखलाओं को अपडेट करने के लिए [IChartSeriesGroup.setOverlap](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseriesgroup/#setOverlap-byte-) का प्रयोग करें। यह विकल्प उन चार्ट प्रकारों पर लागू होता है जो समूहित बार या कॉलम प्रदर्शित करते हैं; यह मिश्रित चार्ट में असंबंधित श्रृंखला समूहों को नहीं बदलता।
 
-निम्न उदाहरण उस समूह के लिए ओवरलैप सेट करता है जिसमें पहली श्रृंखला शामिल है:
+निम्न उदाहरण पहली श्रृंखला को सम्मिलित करने वाले समूह के लिए ओवरलैप सेट करता है:
 
 ```java
 import com.aspose.slides.*;
@@ -98,7 +98,7 @@ Presentation presentation = new Presentation();
 try {
     ISlide slide = presentation.getSlides().get_Item(firstSlideIndex);
 
-    // नया चार्ट नमूना श्रृंखलाएँ, श्रेणियाँ और मान शामिल करता है।
+    // नई चार्ट में नमूना श्रृंखलाएँ, श्रेणियाँ और मान होते हैं.
     IChart chart = slide.getShapes().addChart(ChartType.ClusteredColumn, 20, 20, 500, 200);
 
     IChartSeries series = chart.getChartData().getSeries().get_Item(firstSeriesIndex);
@@ -112,13 +112,13 @@ try {
 
 परिणाम:
 
-![श्रृंखला ओवरलैप](series_overlap.png)
+![The series overlap](series_overlap.png)
 
 ## **श्रृंखला भराव रंग बदलें**
 
-पूरा श्रृंखला का डिफ़ॉल्ट भराव सेट करने के लिए [IChartSeries.getFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getFormat--) का उपयोग करें। यदि किसी बिंदु के पास पहले से स्पष्ट भराव है, तो उसका [IChartDataPoint.getFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/#getFormat--) सेटिंग उस बिंदु के लिए श्रृंखला भराव को ओवरराइड करती है।
+पूरी श्रृंखला के लिए डिफ़ॉल्ट भराव सेट करने हेतु [IChartSeries.getFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getFormat--) का उपयोग करें। यदि कोई बिंदु पहले से स्पष्ट भराव रखता है, तो उसका [IChartDataPoint.getFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/#getFormat--) सेटिंग उस बिंदु के लिए श्रृंखला भराव को ओवरराइड कर देती है।
 
-निम्न उदाहरण पहली श्रृंखला पर ठोस नीला भराव लागू करता है:
+निम्न उदाहरण पहली श्रृंखला पर ठोस नीले रंग का भराव लागू करता है:
 
 ```java
 import com.aspose.slides.*;
@@ -145,11 +145,11 @@ try {
 
 परिणाम:
 
-![श्रृंखला का रंग](series_color.png)
+![The color of the series](series_color.png)
 
 ## **श्रृंखला नाम बदलें**
 
-श्रृंखला नाम चार्ट डेटा वर्कबुक में संग्रहित होता है और सामान्यतः लेजेंड में प्रदर्शित होता है। क्लस्टर्ड कॉलम चार्ट के लिए निर्मित डिफ़ॉल्ट वर्कबुक में, कोशिका B1 पंक्ति 0, स्तम्भ 1 पर पहली श्रृंखला का नाम रखती है। नीचे दिए गए उदाहरण में नामांकित स्थिरांक इस संरचना को स्पष्ट करते हैं:
+श्रृंखला नाम चार्ट डेटा वर्कबुक में संग्रहीत होता है और सामान्यतः लेजेंड में प्रदर्शित होता है। क्लस्टर्ड कॉलम चार्ट के डिफ़ॉल्ट वर्कबुक में, सेल B1 पंक्ति 0, स्तम्भ 1 पर स्थित है और पहली श्रृंखला का नाम रखता है। नीचे दिए गए उदाहरण में नामांकित स्थिरांक इस संरचना को स्पष्ट करते हैं:
 
 ```java
 import com.aspose.slides.*;
@@ -175,7 +175,7 @@ try {
 }
 ```
 
-आप [IChartSeries.getName](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getName--) द्वारा पहले से संदर्भित कोशिका को भी अपडेट कर सकते हैं। यह दृष्टिकोण मौजूदा चार्ट में किसी विशेष पंक्ति और स्तम्भ का अनुमान लगाने से बचाता है:
+आप [IChartSeries.getName](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getName--) द्वारा पहले से रेफ़रेंसेड सेल को भी अपडेट कर सकते हैं। यह तरीका मौजूदा चार्ट में किसी विशिष्ट पंक्ति और स्तम्भ को मानने से बचता है:
 
 ```java
 import com.aspose.slides.*;
@@ -202,15 +202,15 @@ try {
 
 परिणाम:
 
-![श्रृंखला नाम](series_name.png)
+![The series name](series_name.png)
 
-### **कई कोशिकाओं से नाम के साथ श्रृंखला बनाएं**
+### **कई सेल्स से नाम के साथ एक श्रृंखला बनाएं**
 
-जब उत्पाद नाम और रिपोर्टिंग अवधि अलग-अलग वर्कबुक कोशिकाओं में संग्रहीत हों, तो संयुक्त श्रृंखला नाम उपयोगी होता है। उदाहरण के लिए, आप `Product A` को B1 में और `2026` को C1 में रख कर दोनों को एक ही श्रृंखला नाम में संयोजित कर सकते हैं, जबकि दोनों भाग अपने स्रोत कोशिकाओं से जुड़े रहें।
+जब उत्पाद नाम और रिपोर्टिंग अवधि अलग-अलग वर्कबुक सेल्स में संग्रहीत हों, तो संयुक्त श्रृंखला नाम उपयोगी होता है। उदाहरण के लिए, `Product A` को B1 में और `2026` को C1 में रखकर आप दोनों को एकल श्रृंखला नाम में संलग्न कर सकते हैं, जबकि दोनों भाग अपने स्रोत सेल्स से जुड़े रहें।
 
-नाम रेंज प्राप्त करने के लिए [IChartDataWorkbook.getCellCollection](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdataworkbook/#getCellCollection-java.lang.String-boolean-) का उपयोग करें, फिर उस संग्रह को [IChartSeriesCollection.add](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseriescollection/#add-com.aspose.slides.IChartCellCollection-int-) को पास करें। `skipHiddenCells` तर्क यह नियंत्रित करता है कि छिपी कोशिकाएँ शामिल हों या नहीं: `true` उन्हें बाहर रखता है, जबकि `false` शामिल करता है। यह उदाहरण `false` का उपयोग करके नाम रेंज की हर कोशिका को शामिल करता है।
+[IChartDataWorkbook.getCellCollection](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdataworkbook/#getCellCollection-java.lang.String-boolean-) का उपयोग करके नाम रेंज प्राप्त करें, फिर उस संग्रह को [IChartSeriesCollection.add](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseriescollection/#add-com.aspose.slides.IChartCellCollection-int-) में पास करें। `skipHiddenCells` तर्क यह निर्धारित करता है कि छिपे हुए सेल्स शामिल हों या नहीं: `true` उन्हें बाहर रखता है, `false` उन्हें शामिल करता है। इस उदाहरण में सभी सेल्स को शामिल करने के लिये `false` उपयोग किया गया है।
 
-निम्न उदाहरण एक प्रस्तुति बनाता है जिसमें एक श्रृंखला और दो डेटा बिंदु हैं। कोशिकाएँ B1:C1 केवल श्रृंखला नाम प्रदान करती हैं; A2:A3 श्रेणी लेबल देती हैं, और B2:B3 संख्यात्मक मान देती हैं।
+निम्न उदाहरण एक प्रस्तुति बनाता है जिसमें एक श्रृंखला और दो डेटा पॉइंट्स हैं। सेल B1:C1 केवल श्रृंखला नाम प्रदान करती हैं; A2:A3 श्रेणी लेबल देती हैं, और B2:B3 संख्यात्मक मान देती हैं।
 
 ```java
 import com.aspose.slides.*;
@@ -228,13 +228,13 @@ try {
     IChartDataWorkbook workbook = chart.getChartData().getChartDataWorkbook();
     workbook.clear(0);
 
-    // ये दो कोशिकाएँ श्रृंखला नाम प्रदान करती हैं।
+    // ये दो सेल्स श्रृंखला नाम प्रदान करती हैं.
     workbook.getCell(0, 0, 1, "Product A");
     workbook.getCell(0, 0, 2, "2026");
     IChartCellCollection nameCells = workbook.getCellCollection("Sheet1!$B$1:$C$1", false);
     IChartSeries series = chart.getChartData().getSeries().add(nameCells, ChartType.ClusteredColumn);
 
-    // अलग-अलग कोशिकाएँ श्रेणियाँ और संख्यात्मक डेटा बिंदु प्रदान करती हैं।
+    // अलग-अलग सेल्स श्रेणियों और संख्यात्मक डेटा पॉइंट्स प्रदान करती हैं.
     IChartDataCell northCategory = workbook.getCell(0, 1, 0, "North");
     IChartDataCell southCategory = workbook.getCell(0, 2, 0, "South");
     chart.getChartData().getCategories().add(northCategory);
@@ -250,15 +250,45 @@ try {
 }
 ```
 
-परिणामी श्रृक्षा नाम `Product A 2026` है, दो कोशिका मानों के बीच एक स्पेस के साथ। लेजेंड इसे दोनों स्तम्भों के लिए एक प्रविष्टि के रूप में दर्शाता है। नीचे चित्र परिणाम दिखाता है:
+परिणामी श्रृंखला नाम `Product A 2026` है, दो सेल मानों के बीच एक स्पेस के साथ। लेजेंड इसे दोनों कॉलम के लिये एक ही एंट्री के रूप में दिखाता है। नीचे परिणाम दर्शाया गया है:
 
-![उत्तरी और दक्षिणी मानों के साथ कॉलम चार्ट और लेजेंड में संयुक्त श्रृंखला नाम Product A 2026](composite_series_name.png)
+![Column chart with North and South values and the composite series name Product A 2026 in the legend](composite_series_name.png)
 
-## **ऑटोमैटिक श्रृंखला भराव रंग प्राप्त करें**
+### **श्रृंखला नामों के स्रोत सेल्स प्राप्त करें**
 
-[IChartSeries.getAutomaticSeriesColor](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getAutomaticSeriesColor--) श्रृंखला अनुक्रमणिका और चार्ट शैली से गणना किया गया रंग लौटाता है। यह वह रंग है जिसका उपयोग तब किया जाता है जब श्रृंखला भराव स्पष्ट रूप से परिभाषित नहीं होता। मेथड को कॉल करने से गणना किया गया रंग पढ़ा जाता है; यह नया भराव नहीं असाइन करता।
+किसी श्रृंखला नाम के स्रोत को जानने हेतु, [IChartSeries.getName](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getName--) पढ़ें और उसके [getDataSourceType](https://reference.aspose.com/slides/java/com.aspose.slides/ibasechartvalue/#getDataSourceType--) की जाँच करें। `Worksheet` के लिए, [getCellsAddressInWorkbook](https://reference.aspose.com/slides/java/com.aspose.slides/istringchartvalue/#getCellsAddressInWorkbook--) उन सेल्स के पते को लौटाता है जो नाम प्रदान करते हैं। यह पता श्रृंखला के संख्यात्मक मानों को बाहर रखता है और चार्ट की पूरी डेटा रेंज का प्रतिनिधित्व नहीं करता।
 
-निम्न उदाहरण प्रत्येक डिफ़ॉल्ट श्रृंखला का ऑटोमैटिक रंग प्रिंट करता है:
+अन्य स्रोत प्रकारों के लिये यह मेथड खाली स्ट्रिंग लौटाता है। यदि कोई कार्यपत्र पता उपलब्ध नहीं है, तब भी श्रृंखला के पास एक नाम (जैसे स्ट्रिंग लिटरल) हो सकता है।
+
+निम्न उदाहरण मानता है कि `sample.pptx` के पहले स्लाइड पर पहली आकृति एक चार्ट है। कुछ श्रृंखला नाम कार्यपत्र सेल्स से आते हैं, और एक स्ट्रिंग लिटरल है। यह प्रत्येक नाम, उसके स्रोत प्रकार, और उपलब्ध होने पर कार्यपत्र पता को प्रिंट करता है।
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation("sample.pptx");
+try {
+    IChart chart = (IChart) presentation.getSlides().get_Item(0).getShapes().get_Item(0);
+
+    for (IChartSeries series : chart.getChartData().getSeries()) {
+        IStringChartValue name = series.getName();
+        String address = name.getCellsAddressInWorkbook();
+        int sourceType = name.getDataSourceType();
+        String source = sourceType == DataSourceType.Worksheet ? "Worksheet" : "StringLiterals";
+
+        System.out.println("Series name: " + name);
+        System.out.println("Data source: " + source);
+        System.out.println(address == null || address.isEmpty() ? "No worksheet address is available for this source type." : "Worksheet address: " + address);
+    }
+} finally {
+    presentation.dispose();
+}
+```
+
+## **स्वतः बनने वाला श्रृंखला भराव रंग प्राप्त करें**
+
+[IChartSeries.getAutomaticSeriesColor](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getAutomaticSeriesColor--) श्रृंखला अनुक्रमांक और चार्ट शैली से गणना किया गया रंग लौटाता है। यह वह रंग है जो तब उपयोग किया जाता है जब श्रृंखला भराव स्पष्ट रूप से परिभाषित नहीं होता। मेथड को कॉल करने से गणना किया गया रंग पढ़ा जाता है; यह नया भराव असाइन नहीं करता।
+
+निम्न उदाहरण प्रत्येक डिफ़ॉल्ट श्रृंखला का स्वतः निर्मित रंग प्रिंट करता है:
 
 ```java
 import com.aspose.slides.*;
@@ -283,7 +313,7 @@ try {
 }
 ```
 
-डिफ़ॉल्ट चार्ट शैली का उदाहरण आउटपुट:
+डिफ़ॉल्ट चार्ट शैली के लिए उदाहरण आउटपुट:
 
 ```text
 Series 0: java.awt.Color[r=79,g=129,b=189]
@@ -291,13 +321,13 @@ Series 1: java.awt.Color[r=192,g=80,b=77]
 Series 2: java.awt.Color[r=155,g=187,b=89]
 ```
 
-सटीक रंग चार्ट शैली और थीम पर निर्भर करता है।
+सटीक रंग चार्ट शैली और थीम पर निर्भर करते हैं।
 
-## **चार्ट श्रृंखला के लिए उलटा भराव रंग सेट करें**
+## **एक चार्ट श्रृंखला के लिए उलटा भराव रंग सेट करें**
 
-बार, कॉलम और बबल श्रृंखलाओं के लिए, [IChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#setInvertIfNegative-boolean-) नकारात्मक मानों को अलग भराव के साथ दिखा सकता है। नियमित श्रृंखला भराव को ठोस सेट करें, उलटाव सक्षम करें, और नकारात्मक‑मान रंग को [IChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getInvertedSolidFillColor--) के माध्यम से असाइन करें। नकारात्मक संख्याएँ वर्कबुक में अपरिवर्तित रहती हैं; केवल उनका प्रदर्शन रंग बदलता है।
+बार, कॉलम और बबल श्रृंखलाओं के लिये, [IChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#setInvertIfNegative-boolean-) नकारात्मक मानों को अलग भराव के साथ प्रदर्शित कर सकता है। नियमित श्रृंखला भराव को ठोस सेट करें, उलटाव सक्षम करें, और नकारात्म‍क‑मान रंग को [IChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getInvertedSolidFillColor--) के माध्यम से असाइन करें। नकारात्मक संख्याएँ वर्कबुक में अपरिवर्तित रहती हैं; केवल उनका प्रदर्शन रंग बदलता है।
 
-निम्न उदाहरण डिफ़ॉल्ट चार्ट डेटा को एक श्रृंखला से बदलता है। वर्कशीट की पंक्ति 0 में श्रृंखला नाम, स्तम्भ 0 में श्रेणी नाम, और स्तम्भ 1 में मान होते हैं:
+निम्न उदाहरण डिफ़ॉल्ट चार्ट डेटा को एक श्रृंखला से बदलता है। कार्यपत्र पंक्ति 0 में श्रृंखला नाम, स्तम्भ 0 में श्रेणी नाम, और स्तम्भ 1 में मान होते हैं:
 
 ```java
 import com.aspose.slides.*;
@@ -354,9 +384,9 @@ try {
 
 परिणाम:
 
-![उलटा ठोस भराव रंग](inverted_solid_fill_color.png)
+![The inverted solid fill color](inverted_solid_fill_color.png)
 
-आप एक बिंदु के लिए उलटाव को [IChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/#setInvertIfNegative-boolean-) के माध्यम से सक्षम कर सकते हैं। नीचे के उदाहरण में श्रृंखला के लिए उलटाव निष्क्रिय है और केवल चयनित बिंदु के लिए सक्षम किया गया है। बिंदु को नकारात्मक मान भी असाइन किया गया है ताकि प्रभाव दिखाई दे:
+आप एक बिंदु के लिये उलटाव को [IChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/#setInvertIfNegative-boolean-) द्वारा सक्षम कर सकते हैं। नीचे दिया गया उदाहरण श्रृंखला के लिये उलटाव निष्क्रिय करता है और केवल चयनित बिंदु के लिये सक्रिय करता है। प्रभाव दिखाने हेतु बिंदु को नकारात्मक मान भी असाइन किया गया है:
 
 ```java
 import com.aspose.slides.*;
@@ -390,11 +420,11 @@ try {
 }
 ```
 
-## **एक विशिष्ट डेटा बिंदु मान साफ़ करें**
+## **किसी विशिष्ट डेटा पॉइंट मान को साफ़ करें**
 
-एक बिंदु को खाली रखने के लिए, लेकिन अन्य बिंदुओं को नहीं हटाने के लिए, उसके बैकिंग वर्कबुक कोशिका को `null` सेट करें। कॉलम चार्ट के लिए, प्लॉट किया गया मान [IChartDataPoint.getValue](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/#getValue--) के माध्यम से उपलब्ध होता है। डेटा बिंदु वही श्रेणी स्थिति में रहता है, लेकिन चार्ट उसकी मान को खाली मान सेटिंग्स के अनुसार शून्य नहीं मानता।
+एक बिंदु को अन्य बिंदुओं को हटाए बिना खाली करने के लिये, उसकी बैकिंग वर्कबुक सेल को `null` सेट करें। कॉलम चार्ट के लिये, प्लॉटेड मान [IChartDataPoint.getValue](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/#getValue--) के माध्यम से उपलब्ध है। डेटा पॉइंट उसी श्रेणी स्थिति पर बना रहता है, पर चार्ट उसके मान को खाली मान के रूप में मानता है, जैसा कि चार्ट की खाली‑मान सेटिंग्स निर्धारित करती हैं।
 
-निम्न उदाहरण पहली श्रृंखला के दूसरे बिंदु को साफ़ करता है:
+निम्न उदाहरण पहली श्रृंखला के केवल दूसरे बिंदु को साफ़ करता है:
 
 ```java
 import com.aspose.slides.*;
@@ -419,17 +449,17 @@ try {
 }
 ```
 
-स्कैटर चार्ट अलग‑अलग X और Y कोशिकाओं का उपयोग करता है, और बबल चार्ट में एक आकार कोशिका भी होती है। केवल उस कोशिका को साफ़ करें जो हटाए जाने वाले मान का प्रतिनिधित्व करता है। जब आप अन्य बिंदुओं को बनाए रखना चाहते हैं, तो [IChartDataPointCollection.clear](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapointcollection/#clear--) को कॉल न करें, क्योंकि यह मेथड श्रृंखला के सभी बिंदुओं को हटाता है।
+स्कैटर चार्ट अलग‑अलग X और Y सेल्स का उपयोग करते हैं, और बबल चार्ट में आकार सेल भी उपयोग होता है। केवल उस सेल को साफ़ करें जो हटाए जाने वाले मान का प्रतिनिधित्व करता हो। जब आप अन्य बिंदुओं को बरकरार रखना चाहते हैं तो [IChartDataPointCollection.clear](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapointcollection/#clear--) न कॉल करें, क्योंकि यह मेथड पूरी श्रृंखला के सभी बिंदुओं को हटा देता है।
 
-## **खाली कोशिकाओं के प्रदर्शन को नियंत्रित करें**
+## **खाली सेल्स के प्रदर्शन को नियंत्रित करें**
 
-छिपी कोशिकाएँ जिनमें मान हैं, वे खाली कोशिकाओं से अलग केस हैं। छिपी पंक्तियों और कॉलमों से डेटा को शामिल या बाहर करने के लिए देखें [छुपी पंक्तियों और कॉलमों से डेटा शामिल करें](/slides/hi/java/chart-workbook/#include-data-from-hidden-rows-and-columns)।
+छिपे हुए सेल्स जिनमें मान हैं, वे खाली सेल्स से अलग मामले होते हैं। छिपी हुई कार्यपत्र पंक्तियों और स्तम्भों से डेटा को शामिल या बाहर करने के लिये देखें: [Include Data from Hidden Rows and Columns](/slides/hi/java/chart-workbook/#include-data-from-hidden-rows-and-columns)।
 
-एक खाली वर्कबुक कोशिका अनुपलब्ध डेटा का प्रतिनिधित्व करती है; `0` वाली कोशिका ज्ञात संख्यात्मक मान का प्रतिनिधित्व करती है। एक कोशिका को खाली बनाने के लिए [IChartDataCell.setValue](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatacell/#setValue-java.lang.Object-) को `null` के साथ कॉल करें। संख्यात्मक शून्य खाली‑कोशिका सेटिंग के बावजूद शून्य ही रहता है।
+एक खाली वर्कबुक सेल अनुपस्थित डेटा दर्शाता है; `0` वाला सेल ज्ञात संख्यात्मक मान दर्शाता है। कोई सेल खाली करने के लिये [IChartDataCell.setValue](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatacell/#setValue-java.lang.Object-) को `null` के साथ कॉल करें। संख्यात्मक शून्य खाली‑सेल सेटिंग से स्वतंत्र रूप से शून्य ही रहता है।
 
-चार्ट को खाली कोशिकाओं को कैसे प्रदर्शित करना है, इसका चयन करने के लिए [IChart.setDisplayBlanksAs](https://reference.aspose.com/slides/java/com.aspose.slides/ichart/#setDisplayBlanksAs-int-) का उपयोग करें। यह सेटिंग पूरे चार्ट पर लागू होती है। यह खाली मानों को प्लॉट करने के तरीके को बदलती है, बिना खाली वर्कबुक कोशिका को शून्य या इंटरपोलेटेड मान से भरते हुए।
+खाली सेल्स के प्रदर्शन को चुनने के लिये [IChart.setDisplayBlanksAs](https://reference.aspose.com/slides/java/com.aspose.slides/ichart/#setDisplayBlanksAs-int-) का उपयोग करें। यह सेटिंग पूरे चार्ट पर लागू होती है। यह खाली मानों को कैसे प्लॉट किया जाता है, इसे बदलती है, बिना खाली वर्कबुक सेल को शून्य या किसी इंटरपोलिटेड मान से भरते हुए।
 
-निम्न स्वनिहित उदाहरण एक लाइन चार्ट बनाता है जिसमें एक श्रृंखला है, दिन 3 के लिए मान साफ़ करता है, और प्रत्येक मोड के साथ वही चार्ट सहेजता है। कोई इनपुट फ़ाइल आवश्यक नहीं है। [IChartDataWorkbook](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdataworkbook/) कार्यपत्रक 0, स्तम्भ 0 को श्रेणी लेबल के लिए, और स्तम्भ 1 को मानों के लिए उपयोग करता है; पंक्ति 0 में श्रृंखला नाम रखा जाता है। अंतिम डेटा `10, 20, empty, 30, 40` है।
+निम्न स्व-निर्मित उदाहरण एक लाइन चार्ट बनाता है जिसमें एक श्रृंखला है, दिन 3 का मान साफ़ करता है, और प्रत्येक मोड के साथ वही चार्ट सहेजता है। कोई इनपुट फ़ाइल आवश्यक नहीं है। [IChartDataWorkbook](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdataworkbook/) कार्यपत्र 0, स्तम्भ 0 को श्रेणी लेबल और स्तम्भ 1 को मान के लिये उपयोग करता है; पंक्ति 0 में श्रृंखला नाम रहता है। अंतिम डेटा `10, 20, empty, 30, 40` है।
 
 ```java
 import com.aspose.slides.*;
@@ -456,7 +486,7 @@ try {
         series.getDataPoints().addDataPointForLineSeries(valueCell);
     }
 
-    // Day 3 को वास्तविक रूप से खाली रखें, जबकि उसकी श्रेणी और डेटा बिंदु को बनाए रखें।
+    // Day 3 को वास्तव में खाली छोड़ें, जबकि उसकी श्रेणी और डेटा पॉइंट बरकरार रखें.
     workbook.getCell(0, 3, 1).setValue(null);
 
     int[] modes = { DisplayBlanksAsType.Gap, DisplayBlanksAsType.Zero, DisplayBlanksAsType.Span };
@@ -470,17 +500,17 @@ try {
 }
 ```
 
-प्रत्येक आउटपुट फ़ाइल में सहेजा गया मोड फ़ाइल नाम में निहित होता है: `empty_cells_Gap.pptx`, `empty_cells_Zero.pptx`, और `empty_cells_Span.pptx`। केवल एक संस्करण सहेजने के लिए वांछित मोड असाइन करें और प्रस्तुति को एक बार सहेजें, सभी मोड पर इटरट करने के बजाय।
+प्रत्येक आउटपुट फ़ाइल उस मोड को सहेजती है जो सहेजने से पहले निर्धारित किया गया था: `empty_cells_Gap.pptx`, `empty_cells_Zero.pptx`, और `empty_cells_Span.pptx`। यदि आप केवल एक संस्करण सहेजना चाहते हैं, तो वांछित मोड असाइन करें और प्रस्तुति को केवल एक बार सहेजें, सभी मोडों पर इटरिटेट करने के बजाय।
 
-नीचे तुलना में सभी तीन फ़ाइलों में समान डेटा दिखाया गया है। दिन 3 हर केस में वर्कबुक में खाली है:
+नीचे तुलना में सभी तीन फ़ाइलों में समान डेटा दिखाया गया है। दिन 3 प्रत्येक केस में वर्कबुक में खाली है:
 
-![समान डेटा वाले लाइन चार्ट: गैप Day 3 पर लाइन को तोड़ता है, ज़ीरो लाइन को शून्य तक गिराता है, और स्पैन Day 2 को Day 4 से जोड़ता है।](display_blanks_as.png)
+![Line charts with identical data: Gap breaks the line at Day 3, Zero drops the line to zero, and Span connects Day 2 to Day 4.](display_blanks_as.png)
 
-दिखाए गए प्रभाव चार्ट प्रकार पर निर्भर करते हैं। लाइन चार्ट सभी तीन मोड को आसानी से तुलना करने देता है। बार और कॉलम चार्ट में कोई लाइन नहीं होती जो गायब श्रेणी के ऊपर जुड़ सके, इसलिए `Span` उपर्युक्त कनेक्टिंग सेगमेंट नहीं बना सकता; एक गायब कॉलम और शून्य‑ऊँचाई वाला कॉलम भी समान दिख सकता है। इसी प्रकार, केवल मार्कर वाले स्कैटर चार्ट में कोई कनेक्टिंग लाइन नहीं होती। प्रत्येक चार्ट प्रकार के लिए आउटपुट जाँचें; सभी के लिए तीन अलग‑अलग परिणाम की अपेक्षा न रखें।
+दिखाई देने वाला प्रभाव चार्ट प्रकार पर निर्भर करता है। लाइन चार्ट सभी तीन मोड को आसानी से तुलना करने देता है। बार और कॉलम चार्ट में कोई लाइन नहीं होती जिससे गायब श्रेणी को जोड़ सकें, इसलिए `Span` उपरोक्त जैसा कनेक्शन नहीं बना पाता; एक गायब कॉलम और शून्य‑ऊँचाई वाला कॉलम भी समान दिख सकता है। इसी प्रकार, केवल मार्कर वाले स्कैटर चार्ट में भी कोई कनेक्टिंग लाइन नहीं होती। सभी चार्ट प्रकारों में तीन स्पष्ट परिणाम अपेक्षित न रखें; जिस प्रकार का आप उपयोग कर रहे हैं, उसके लिये आउटपुट की जाँच करें।
 
 ## **श्रृंखला गैप चौड़ाई सेट करें**
 
-गैप चौड़ाई समानांतर बार या कॉलम क्लस्टरों के बीच की दूरी है, जिसे बार या कॉलम की चौड़ाई के प्रतिशत के रूप में व्यक्त किया जाता है। ओवरलैप की तरह, यह पैरेंट श्रृंखला समूह से संबंधित है, न कि किसी एक श्रृंखला से। समूह के लिए एक बार [IChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseriesgroup/#setGapWidth-int-) को कॉल करें। बड़ा मान क्लस्टरों के बीच अधिक जगह बनाता है; छोटा मान उन्हें अधिक घना बनाता है।
+गैप चौड़ाई आसन्न बार या कॉलम क्लस्टर के बीच की दूरी है, जो बार या कॉलम की चौड़ाई के प्रतिशत के रूप में व्यक्त होती है। ओवरलैप की तरह, यह पैरेंट श्रृंखला समूह से संबंधित है, न कि व्यक्तिगत श्रृंखला से। समूह के लिये एक बार [IChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseriesgroup/#setGapWidth-int-) कॉल करें। बड़ी मूल्य क्लस्टर्स के बीच अधिक स्थान बनाती है; छोटी मूल्य उन्हें अधिक घना बनाती है।
 
 निम्न उदाहरण गैप चौड़ाई बदलता है और केवल अंतिम प्रस्तुति को सहेजता है:
 
@@ -508,15 +538,15 @@ try {
 
 परिणाम:
 
-![गैप चौड़ाई](gap_width.png)
+![The gap width](gap_width.png)
 
-## **श्रृंखला लाइनें दिखाएँ या छुपाएँ**
+## **श्रृंखला लाइन्स दिखाएँ या छुपाएँ**
 
-श्रृंखला लाइनें चार्ट के संबंधित भागों को दृश्य रूप से जोड़ती हैं। समर्थित स्टैक्ड बार और OfPie चार्ट में उन्हें दिखाने या छिपाने के लिए [IChartSeriesGroup.setSeriesLines](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseriesgroup/#setSeriesLines-boolean-) का उपयोग करें। दो‑आयामी स्टैक्ड बार और कॉलम चार्ट में, वे श्रेणियों के पार संबंधित स्टैक सीमाओं को जोड़ते हैं। Pie of Pie और Bar of Pie चार्ट में, वे मुख्य प्लॉट को द्वितीयक प्लॉट से जोड़ते हैं। यह सेटिंग अन्य चार्ट प्रकारों के लिए सामान्य कनेक्टर नहीं है।
+श्रृंखला लाइन्स चार्ट के संबंधित भागों को दृश्य रूप से जोड़ती हैं। समर्थित स्टैक्ड बार और OfPie चार्ट में इन्हें दिखाने या छुपाने के लिये [IChartSeriesGroup.setSeriesLines](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseriesgroup/#setSeriesLines-boolean-) का उपयोग करें। द्वि‑आयामी स्टैक्ड बार और कॉलम चार्ट में, ये श्रेणियों के पार समान स्टैक सीमा को जोड़ती हैं। Pie of Pie तथा Bar of Pie चार्ट में, ये मुख्य प्लॉट को द्वितीयक प्लॉट से जोड़ती हैं। यह सेटिंग अन्य चार्ट प्रकारों के लिये सामान्य कनेक्टर नहीं है।
 
-ग्रुप तक पहुँचने के लिए [IChartSeries.getParentSeriesGroup](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getParentSeriesGroup--) का उपयोग करें। यह सेटिंग उस समूह की हर श्रृंखला पर लागू होती है। [IChartSeries.hasSeriesLines](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#hasSeriesLines--) केवल‑पढ़ने‑योग्य है और पैरेंट समूह की सेटिंग को दर्शाता है; इसे अपडेट करने के लिए समूह के सेट्टर को कॉल करें।
+समूह तक पहुंचने के लिये [IChartSeries.getParentSeriesGroup](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getParentSeriesGroup--) का उपयोग करें। यह सेटिंग उस समूह की प्रत्येक श्रृंखला पर लागू होती है। [IChartSeries.hasSeriesLines](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#hasSeriesLines--) केवल‑पढ़ने‑योग्य है और पैरेंट समूह की सेटिंग को दर्शाता है; इसे बदलने के लिये समूह के सेट्टर को कॉल करें।
 
-निम्न उदाहरण डिफ़ॉल्ट डेटा के साथ एक [PieOfPie](https://reference.aspose.com/slides/java/com.aspose.slides/charttype/#PieOfPie) चार्ट बनाता है। यह समान चार्ट को श्रृंखला लाइनों के सक्षम और अक्षम दोनों रूप में सहेजता है, जिससे तुलना के लिए दो प्रस्तुति बनती हैं।
+निम्न उदाहरण एक [PieOfPie](https://reference.aspose.com/slides/java/com.aspose.slides/charttype/#PieOfPie) चार्ट बनाता है जिसमें डिफ़ॉल्ट डेटा है। यह श्रृंखला लाइन्स को सक्षम और फिर अक्षम करके दो प्रस्तुति बनाता है, जिससे तुलना संभव होती है।
 
 ```java
 import com.aspose.slides.*;
@@ -539,51 +569,51 @@ try {
 }
 ```
 
-| श्रृंखला लाइनों को सक्षम | श्रृंखला लाइनों को अक्षम |
+| Series lines enabled | Series lines disabled |
 | --- | --- |
-| ![सीरीज़ लाइनों को सक्षम वाले Pie of Pie चार्ट](series_lines_enabled.png) | ![सीरीज़ लाइनों को अक्षम वाले Pie of Pie चार्ट](series_lines_disabled.png) |
-| दो लाइनों से मुख्य पाई को द्वितीयक पाई से जोड़ा जाता है। | दोनों पाई दिखाई देती हैं, लेकिन कनेक्टिंग लाइनों को छुपाया गया है। |
+| ![Pie of Pie chart with series lines enabled](series_lines_enabled.png) | ![Pie of Pie chart with series lines disabled](series_lines_disabled.png) |
+| मुख्य पाई को द्वितीयक पाई से जोड़ने वाली दो लाइन्स। | दोनों पाई दृश्यमान रहती हैं, पर कनेक्टिंग लाइन्स छिपी रहती हैं। |
 
-श्रृंखला लाइनों का डेटा लेबल लीडर लाइनों, ग्रिडलाइन, या लाइन चार्ट की लाइनों से अलग अर्थ है। यह सेटिंग उन तत्वों को नियंत्रित नहीं करती।
+श्रृंखला लाइन्स डेटा लेबल लीडर लाइन्स से अलग होती हैं, जो लेबल को उनके डेटा बिंदु से जोड़ती हैं; ग्रिडलाइनें, जो चार्ट अक्षों के साथ अंतराल को चिन्हित करती हैं; और लाइन चार्ट की लाइन्स, जो डेटा मानों को दर्शाती हैं। यह सेटिंग इन तत्वों को नियंत्रित नहीं करती।
 
 ## **अक्सर पूछे जाने वाले प्रश्न**
 
-**कौन से चार्ट प्रकार डेटा श्रृंखला का समर्थन करते हैं?**
+**कौन‑से चार्ट प्रकार डेटा श्रृंखला का समर्थन करते हैं?**
 
-[ChartType](https://reference.aspose.com/slides/java/com.aspose.slides/charttype/) एनीमरेशन द्वारा प्रतिनिधित्व किए गए सभी चार्ट प्रकार डेटा का उपयोग करते हैं, लेकिन उनकी श्रृंखलाओं की संरचना या सेटिंग समान नहीं होती। उदाहरण के लिए, श्रेणी चार्ट श्रेणियों और मानों का उपयोग करते हैं, स्कैटर चार्ट X और Y मानों का, तथा बबल चार्ट बबल आकार जोड़ते हैं। श्रृंखला प्रकार से मेल खाने वाली डेटा‑बिंदु निर्माण विधि का उपयोग करें। ओवरलैप और गैप चौड़ाई जैसे विकल्प केवल संगत बार या कॉलम समूहों पर लागू होते हैं।
+[ChartType](https://reference.aspose.com/slides/java/com.aspose.slides/charttype/) ए़न्यूमरेशन द्वारा प्रतिनिधित्व किए सभी चार्ट प्रकार डेटा उपयोग करते हैं, पर उनकी श्रृंखलाओं की संरचना या सेटिंग्स समान नहीं होती। उदाहरण के लिये, वर्गीकरण चार्ट श्रेणियाँ और मान उपयोग करते हैं, स्कैटर चार्ट X और Y मान, और बबल चार्ट बबल आकार जोड़ता है। डेटा‑पॉइंट निर्माण विधि को श्रृंखला प्रकार के अनुसार चुनें। ओवरलैप और गैप चौड़ाई जैसी विकल्प केवल संगत बार या कॉलम समूहों पर लागू होते हैं।
 
-**चार्ट श्रृंखला समूह क्या है?**
+**एक चार्ट श्रृंखला समूह क्या है?**
 
-[IChartSeriesGroup](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseriesgroup/) ऐसे संगत श्रृंखलाओं को रखता है जो समूह‑स्तर की प्लॉटिंग सेटिंग्स साझा करती हैं। एक संयोजन चार्ट में एक से अधिक समूह हो सकते हैं, इसलिए एक श्रृंखला के माध्यम से पहुँचाए गए समूह में परिवर्तन अवश्य सभी श्रृंखलाओं पर नहीं लागू होते।
+[IChartSeriesGroup](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseriesgroup/) वह समूह है जिसमें समान सेटिंग्स साझा करने वाली संगत श्रृंखलाएँ होती हैं। मिश्रित चार्ट में एक से अधिक समूह हो सकते हैं, इसलिए एक श्रृंखला द्वारा पहुँचा गया समूह सभी श्रृंखलाओं को बदल नहीं सकता।
 
 **क्या नया बनाया गया चार्ट डिफ़ॉल्ट डेटा रखता है?**
 
-हां। डिफ़ॉल्ट रूप से, [IShapeCollection.addChart](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addChart-int-float-float-float-float-) नमूना श्रृंखलाएँ, श्रेणियाँ और मान बनाता है। आप उन कोशिकाओं को संपादित कर सकते हैं या पूरी तरह से कस्टम डेटा सेट जोड़ने से पहले श्रृंखला और श्रेणी संग्रह को साफ़ कर सकते हैं। किसी ओवरलोड का उपयोग करके डिफ़ॉल्ट डेटा के बिना भी चार्ट बनाया जा सकता है।
+हां। डिफ़ॉल्ट रूप से, [IShapeCollection.addChart](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addChart-int-float-float-float-float-) नमूना श्रृंखलाएँ, श्रेणियाँ और मान बनाता है। आप उन सेल्स को संपादित कर सकते हैं या पूरी कस्टम डेटा सेट जोड़ने से पहले श्रृंखला और श्रेणी संग्रहों को साफ़ कर सकते हैं। एक ओवरलोड भी डिफ़ॉल्ट डेटा के बिना चार्ट बना सकता है।
 
-**चार्ट ऑब्जेक्ट्स वर्कबुक कोशिकाओं से कैसे जुड़े होते हैं?**
+**चार्ट ऑब्जेक्ट्स वर्कबुक सेल्स से कैसे जुड़े हैं?**
 
-श्रृंखला नाम, श्रेणी लेबल और डेटा‑बिंदु मान [IChartDataWorkbook](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdataworkbook/) की कोशिकाओं को संदर्भित करते हैं। किसी संदर्भित कोशिका को बदलने से संबंधित चार्ट तत्व अपडेट होता है। कस्टम डेटा बनाते समय, श्रेणी पंक्तियों और श्रृंखला‑मान पंक्तियों को इस तरह संरेखित रखें कि प्रत्येक बिंदु इच्छित श्रेणी के नीचे प्लॉट हो।
+श्रृंखला नाम, श्रेणी लेबल और डेटा‑पॉइंट मान [IChartDataWorkbook](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdataworkbook/) की सेल्स को संदर्भित करते हैं। किसी संदर्भित सेल को बदलने से संबंधित चार्ट तत्व अपडेट होता है। कस्टम डेटा बनाते समय, श्रेणी पंक्तियों और श्रृंखला‑मान पंक्तियों को इस प्रकार संरेखित रखें कि प्रत्येक बिंदु इच्छित श्रेणी के अंतर्गत प्लॉट हो।
 
-**मैं पूरे श्रृंखला के बजाय एक बिंदु को कैसे साफ़ करूं?**
+**मैं पूरी श्रृंखला नहीं, बल्कि केवल एक बिंदु कैसे साफ़ करूँ?**
 
-संबंधित मान कोशिका को `null` सेट करें ताकि बिंदु की श्रेणी स्थिति खाली बिंदु के रूप में बनी रहे। केवल उस बिंदु को हटाने के लिए [IChartDataPointCollection.clear](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapointcollection/#clear--) का उपयोग न करें, क्योंकि वह मेथड श्रृंखला के सभी बिंदुओं को हटा देता है।
+संबंधित मान सेल को `null` सेट करें ताकि बिंदु की श्रेणी स्थिति खाली बिंदु के रूप में बनी रहे। [IChartDataPointCollection.clear](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapointcollection/#clear--) केवल तभी उपयोग करें जब आप पूरी श्रृंखला के सभी बिंदु हटाना चाहते हों, क्योंकि यह मेथड संग्रह से सभी डेटा पॉइंट हटा देता है।
 
-**खाली बिंदु कैसे दिखाए जाते हैं?**
+**खाली बिंदु कैसे दिखते हैं?**
 
-परिणाम चार्ट प्रकार और [IChart.setDisplayBlanksAs](https://reference.aspose.com/slides/java/com.aspose.slides/ichart/#setDisplayBlanksAs-int-) में कॉन्फ़िगर किए गए मान पर निर्भर करता है। समर्थित चार्ट खाली मानों को गैप, शून्य मान, या पड़ोसी बिंदुओं को जोड़कर दिखा सकते हैं। अपनी प्रस्तुति में अनुपलब्ध डेटा के अर्थ से मेल खाने वाला सेटिंग चुनें। पूर्ण उदाहरण और दृश्य तुलना के लिए देखें [खाली कोशिकाओं के प्रदर्शन को नियंत्रित करें](#control-the-display-of-empty-cells)।
+परिणाम चार्ट प्रकार और [IChart.setDisplayBlanksAs](https://reference.aspose.com/slides/java/com.aspose.slides/ichart/#setDisplayBlanksAs-int-) में कॉन्फ़िगर किए गए मान पर निर्भर करता है। समर्थित चार्ट खाली को गैप, शून्य मान, या पड़ोसी बिंदुओं को जोड़कर प्रदर्शित कर सकते हैं। अपनी प्रस्तुति में गुम डेटा के अर्थ के अनुसार सेटिंग चुनें। पूर्ण उदाहरण और दृश्य तुलना के लिये देखें: [Control the Display of Empty Cells](#control-the-display-of-empty-cells)।
 
-**नकारात्मक मानों का फ़ॉर्मेट कैसे होता है?**
+**नकारात्मक मानों का स्वरूपण कैसे होता है?**
 
-समर्थित बार, कॉलम और बबल श्रृंखलाओं के लिए, [IChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#setInvertIfNegative-boolean-) कॉल करें और [IChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getInvertedSolidFillColor--) से प्राप्त रंग सेट करें। आप किसी व्यक्तिगत बिंदु के लिए उलटाव को [IChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/#setInvertIfNegative-boolean-) से ओवरराइड कर सकते हैं। ये मेथड फ़ॉर्मेटिंग को प्रभावित करते हैं, न कि संग्रहीत संख्यात्मक मानों को।
+समर्थित बार, कॉलम और बबल श्रृंखला के लिये, [IChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#setInvertIfNegative-boolean-) कॉल करें और [IChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getInvertedSolidFillColor--) द्वारा लौटाए गए रंग को सेट करें। आप किसी व्यक्तिगत बिंदु के लिये उलटाव को [IChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/#setInvertIfNegative-boolean-) से ओवरराइड कर सकते हैं। ये मेथड स्वरूपण को बदलते हैं, न कि संग्रहित संख्यात्मक मानों को।
 
-**जब श्रृंखला और बिंदु दोनों फ़ॉर्मेटेड हों तो कौन जीतेगा?**
+**जब श्रृंखला और बिंदु दोनों स्वरूपित हों तो कौन‑सा नियम लागू होता है?**
 
-स्पष्ट डेटा‑बिंदु फ़ॉर्मेटिंग उस बिंदु के लिए प्राथमिकता रखती है। अन्य बिंदु स्पष्ट श्रृंखला फ़ॉर्मेट या, यदि श्रृंखला फ़ॉर्मेट परिभाषित नहीं है, तो स्वचालित चार्ट शैली और थीम को उपयोग करते हैं। समूह सेटिंग्स जैसे ओवरलैप और गैप चौड़ाई लेआउट को नियंत्रित करती हैं और बिंदु‑स्तर फ़ॉर्मेट ओवरराइड नहीं हैं।
+स्पष्ट बिंदु‑स्तर स्वरूपण उस बिंदु के लिये प्राथमिकता लेता है। अन्य बिंदु स्पष्ट श्रृंखला स्वरूप या, यदि श्रृंखला स्वरूप परिभाषित नहीं है, तो स्वचालित चार्ट शैली और थीम का उपयोग जारी रखते हैं। समूह सेटिंग्स जैसे ओवरलैप और गैप चौड़ाई लेआउट को नियंत्रित करती हैं और बिंदु‑स्तर स्वरूपण को ओवरराइड नहीं करतीं।
 
-**क्या चार्ट में शामिल की जा सकने वाली श्रृंखलाओं की संख्या पर कोई सीमा है?**
+**एक चार्ट में अधिकतम कितनी श्रृंखला हो सकती हैं?**
 
-Aspose.Slides कोई अलग स्थिर श्रृंखला‑संख्या सीमा नहीं लगाता। व्यवहार में, प्रस्तुति फ़ाइल सीमाएँ, उपलब्ध मेमोरी, रेंडरिंग समय और चार्ट पठनीयता उपयोगी सीमा निर्धारित करती हैं।
+Aspose.Slides कोई अलग‑से स्थिर श्रृंखला‑गणना सीमा नहीं लगाता। व्यवहार में, प्रस्तुति फ़ाइल की सीमाएँ, उपलब्ध मेमोरी, रेंडरिंग समय और चार्ट की पठनीयता उपयोगी सीमा तय करती हैं।
 
-**जब कॉलम बहुत करीब या बहुत दूर हों तो क्या बदलना चाहिए?**
+**जब कॉलम बहुत पास‑पास या बहुत दूर हों तो मैं क्या बदलूँ?**
 
-उपयुक्त पैरेंट श्रृंखला समूह पर [IChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseriesgroup/#setGapWidth-int-) कॉल करें। मान बढ़ाने से क्लस्टरों के बीच स्थान व्यापक होगा, घटाने से वे निकट आएँगे।
+उपयुक्त पैरेंट श्रृंखला समूह पर [IChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseriesgroup/#setGapWidth-int-) कॉल करें। मान बढ़ाएँ ताकि क्लस्टर के बीच की दूरी बढ़े, या घटाएँ ताकि क्लस्टर निकट आएँ।

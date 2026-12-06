@@ -7,41 +7,41 @@ keywords:
 - ชุดข้อมูลแผนภูมิ
 - การทับซ้อนของชุด
 - สีของชุด
-- สีประเภท
+- สีของหมวด
 - ชื่อชุด
 - จุดข้อมูล
 - ช่องว่างของชุด
 - PowerPoint
-- งานนำเสนอ
+- การนำเสนอ
 - Python
 - Aspose.Slides
-description: "เรียนรู้วิธีจัดการชุดข้อมูลแผนภูมิ, จุดข้อมูล, เซลล์ workbook, การจัดรูปแบบ, การทับซ้อน, ความกว้างของช่องว่าง, และค่าติดลบในงานนำเสนอด้วย Python."
+description: "เรียนรู้วิธีจัดการชุดข้อมูลแผนภูมิ, จุดข้อมูล, เซลล์สมุดงาน, การจัดรูปแบบ, การทับซ้อน, ความกว้างช่องว่าง, และค่าลบในงานนำเสนอด้วย Python."
 ---
 ## **ภาพรวม**
 
-แผนภูมิสามารถเก็บค่าที่ plotted ในเซลล์ของ workbook หรือโดยตรงเป็น literal ตัวเลขได้ [ChartSeries](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/) แสดงชุดค่าที่เกี่ยวข้องหนึ่งชุด และแต่ละ [ChartDataPoint](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/) แสดงจุดในชุดนั้น [ChartCategory](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartcategory/) ให้ป้ายกำกับหรือค่ากลุ่มที่ใช้ร่วมกันโดยชุดข้อมูล ในแผนภูมิที่สร้างด้วยข้อมูลเริ่มต้น ชื่อชุด, ประเภท, และค่าจุดจะใช้วัตถุ [ChartDataCell](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatacell/) จาก workbook ของแผนภูมิ
+แผนภูมิสามารถเก็บค่าที่พล็อตไว้ในเซลล์ของสมุดงานหรือโดยตรงเป็นค่าตัวเลขตามตัวอักษร [ChartSeries](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/) แสดงชุดข้อมูลที่เกี่ยวข้องหนึ่งชุด และแต่ละ [ChartDataPoint](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/) แสดงจุดในชุดนั้น [ChartCategory](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartcategory/) ให้ป้ายกำกับหรือค่ากลุ่มที่ใช้ร่วมกันโดยชุดข้อมูล ในแผนภูมิที่สร้างด้วยข้อมูลเริ่มต้น ชื่อชุด, หมวด, และค่าจุดใช้วัตถุ [ChartDataCell](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatacell/) จากสมุดงานของแผนภูมิ
 
-สำหรับแผนภูมิประเภทเชิงหมวดโดยทั่วไป workbook เริ่มต้นจะใช้แถว 0 สำหรับชื่อชุด, คอลัมน์ 0 สำหรับชื่อประเภท, และเซลล์ที่เหลือสำหรับค่าชุด Worksheet, row, และ column indexes ที่ส่งไปยัง [ChartDataWorkbook.get_cell](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/get_cell/) จะเป็นศูนย์‑based Layout นี้เป็นประโยชน์เมื่อคุณสร้างแผนภูมิด้วยข้อมูลเริ่มต้น แต่ไม่ควรสมมติว่าแผนภูมิที่มีอยู่ทั้งหมดใช้วิธีนี้ สำหรับการนำเสนอที่โหลดแล้ว ตรวจสอบเซลล์ที่อ้างอิงโดยชุด, ประเภท, และจุดข้อมูลก่อนที่จะเปลี่ยนค่าใน workbook
+สำหรับแผนภูมิประเภทหมวดทั่วไป สมุดงานเริ่มต้นใช้แถว 0 สำหรับชื่อชุด, คอลัมน์ 0 สำหรับชื่อหมวด, และเซลล์ที่เหลือสำหรับค่าชุด ข้อมูลดัชนีแถวและคอลัมน์ที่ส่งให้ [ChartDataWorkbook.get_cell](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/get_cell/) มีค่าเริ่มต้นจาก 0 การจัดเรียงนี้เป็นประโยชน์เมื่อคุณสร้างแผนภูมิด้วยข้อมูลเริ่มต้น แต่ไม่ควรสันนิษฐานว่าแผนภูมิที่มีอยู่ทั้งหมดใช้รูปแบบนี้ สำหรับการนำเสนอที่โหลดแล้ว ให้ตรวจสอบเซลล์ที่อ้างอิงโดยชุด, หมวด, และจุดข้อมูลก่อนเปลี่ยนค่าของสมุดงาน
 
-การตั้งค่าแผนภูมิมีสามขอบเขตที่แตกต่างกัน:
+การตั้งค่าแผนภูมิมีสามระดับ:
 
-- การตั้งค่าระดับชุด, เช่น [ChartSeries.format](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/format/), ให้ลักษณะการแสดงผลเริ่มต้นสำหรับทุกจุดในชุดเดียว
-- การตั้งค่าจุดข้อมูล, เช่น [ChartDataPoint.format](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/format/), ครอบคลุมลักษณะชุดสำหรับจุดเดียว
-- การตั้งค่ากลุ่มจะใช้กับชุดที่เข้ากันได้ซึ่งอยู่ใน [ChartSeriesGroup](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/) เดียวกัน เข้าถึงกลุ่มผ่าน [ChartSeries.parent_series_group](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/parent_series_group/) เมื่อคุณต้องการตั้งค่าตัวเลือกเช่น overlap หรือ gap width
+- การตั้งค่าระดับชุด, เช่น [ChartSeries.format](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/format/), ให้ลักษณะโดยปริยายสำหรับทุกจุดในชุดเดียว
+- การตั้งค่าระดับจุด, เช่น [ChartDataPoint.format](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/format/), เขียนทับลักษณะชุดสำหรับจุดเดียว
+- การตั้งค่าระดับกลุ่มใช้กับชุดที่เข้ากันได้ซึ่งอยู่ใน [ChartSeriesGroup](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/) เดียวกัน เข้าถึงกลุ่มผ่าน [ChartSeries.parent_series_group](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/parent_series_group/) เมื่อคุณต้องการตั้งค่าตัวเลือกเช่นการทับกันหรือความกว้างช่องว่าง
 
-เมื่อไม่มีการกำหนดการเติมจุดหรือชุดอย่างชัดเจน สไตล์และธีมของแผนภูมิกำหนดลักษณะอัตโนมัติ เมื่อมีการจัดรูปแบบทั้งชุดและจุดพร้อมกัน การจัดรูปแบบจุดจะมีความสำคัญต่อจุดนั้น
+เมื่อไม่มีการกำหนดการเติมจุดหรือชุดอย่างชัดเจน สไตล์และธีมของแผนภูมิจะกำหนดลักษณะอัตโนมัติ เมื่อทั้งการจัดรูปแบบชุดและจุดมีอยู่ การจัดรูปแบบจุดจะมีความเหนือกว่าในจุดนั้น
 
-![แผนภูมิ series PowerPoint](chart-series-powerpoint.png)
+![chart-series-powerpoint](chart-series-powerpoint.png)
 
-สำหรับแผนภูมิลูกกระบอกแบบจัดกลุ่ม ดูว่า [การเปลี่ยนประเภทชุด 3D หรือรูปร่างแถบ](/slides/th/python-net/3d-chart/#change-the-3d-series-type-and-bar-shape) มีผลต่อชุดแรกอย่างไร
+สำหรับแผนภูมิทรงกระบอกแบบกลุ่ม ให้ดูว่าการ [changing the 3D series type or bar shape](/slides/th/python-net/3d-chart/#change-the-3d-series-type-and-bar-shape) มีผลต่อชุดแรกอย่างไร
 
-## **กำหนดค่าชุดข้อมูลโดยใช้ Literal ตัวเลข**
+## **กำหนดค่าชุดโดยใช้ค่าตัวเลขตามตัวอักษร**
 
-ใช้ literal ตัวเลขเมื่อค่าชุดมาจากข้อมูลหรือการคำนวณของแอปพลิเคชันและไม่ต้องการอ้างอิงเซลล์ worksheet ตั้งค่า [data_source_type_for_values](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/data_source_type_for_values/) เป็น [DataSourceType.DOUBLE_LITERALS](https://reference.aspose.com/slides/python-net/aspose.slides.charts/datasourcetype/) ก่อนกำหนดค่า [value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/value/) ของแต่ละจุดผ่าน [as_literal_double](https://reference.aspose.com/slides/python-net/aspose.slides.charts/doublechartvalue/as_literal_double/)
+ใช้ค่าตัวเลขตามตัวอักษรเมื่อค่าชุดมาจากข้อมูลหรือการคำนวณของแอปพลิเคชันและไม่ต้องการอ้างอิงเซลล์ของสมุดงาน ตั้งค่า [data_source_type_for_values](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/data_source_type_for_values/) เป็น [DataSourceType.DOUBLE_LITERALS](https://reference.aspose.com/slides/python-net/aspose.slides.charts/datasourcetype/) ก่อนกำหนด [value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/value/) ของแต่ละจุดผ่าน [as_literal_double](https://reference.aspose.com/slides/python-net/aspose.slides.charts/doublechartvalue/as_literal_double/)
 
-การตั้งค่าคอลเลกชันควบคุมประเภทแหล่งที่มาของค่าทุกจุดในชุดนั้น แต่ละจุดมี [value.data_source_type](https://reference.aspose.com/slides/python-net/aspose.slides.charts/basechartvalue/data_source_type/) รายงานประเภทที่เลือก; เปลี่ยนโดยใช้การตั้งค่าคอลเลกชัน หากใช้ `WORKSHEET` ให้ใช้ [as_cell](https://reference.aspose.com/slides/python-net/aspose.slides.charts/doublechartvalue/as_cell/) เพื่อเข้าถึงเซลล์ที่อ้างถึง หากใช้ `DOUBLE_LITERALS` ให้ใช้ `as_literal_double` เพื่ออ่านหรือเขียนตัวเลขโดยตรง
+การตั้งค่าคอลเลกชันควบคุมประเภทแหล่งข้อมูลของค่าจุดทั้งหมดในชุดนั้น แต่ละจุดจะรายงานชนิดที่เลือกผ่าน [value.data_source_type](https://reference.aspose.com/slides/python-net/aspose.slides.charts/basechartvalue/data_source_type/); เปลี่ยนได้โดยการตั้งค่าคอลเลกชัน ด้วย `WORKSHEET` ใช้ [as_cell](https://reference.aspose.com/slides/python-net/aspose.slides.charts/doublechartvalue/as_cell/) เพื่อเข้าถึงเซลล์ที่อ้างอิง ด้วย `DOUBLE_LITERALS` ใช้ `as_literal_double` เพื่ออ่านหรือเขียนตัวเลขโดยตรง
 
-ตัวอย่างต่อไปนี้สร้างแผนภูมิคอลัมน์ด้วยชุดและประเภทเริ่มต้น แล้วกำหนดค่าที่คำนวณได้ 10, 20, … ให้กับจุดที่มีอยู่ของชุดแรก มันบันทึกการนำเสนอ, เปิดใหม่, และพิมพ์ค่าที่เก็บไว้
+ตัวอย่างต่อไปนี้สร้างแผนภูมิคอลัมน์ด้วยชุดและหมวดเริ่มต้น แล้วกำหนดค่าที่คำนวณได้ 10, 20, ฯลฯ ให้กับจุดที่มีอยู่ของชุดแรก บันทึกการนำเสนอ, เปิดใหม่อีกครั้ง, และพิมพ์ค่าที่เก็บไว้
 
 ```py
 import aspose.slides as slides
@@ -67,15 +67,15 @@ with slides.Presentation("numeric_literals.pptx") as reopened_presentation:
         print(point.value.as_literal_double)
 ```
 
-ประเภทแหล่งที่มาของค่าจุดแยกจาก [ChartData.data_source_type](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdata/data_source_type/) ซึ่งระบุการกำหนดค่าภายในหรือภายนอกของ workbook การใช้ literal ตัวเลขโดยลำพังไม่ได้ลบ workbook ที่ฝังอยู่ ในตัวอย่างนี้ workbook ยังคงใช้สำหรับป้ายประเภท, ชื่อชุด, และชุดอื่น ๆ ดู [Chart Workbook](/slides/th/python-net/chart-workbook/) สำหรับการจัดการ workbook
+ประเภทแหล่งค่าจุดแยกจาก [ChartData.data_source_type](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdata/data_source_type/) ซึ่งบ่งบอกการกำหนดค่าสมุดงานภายในหรือภายนอกของแผนภูมิ การใช้ค่าตัวเลขตามตัวอักษรไม่ได้เป็นการลบสมุดงานที่ฝังอยู่ในตัวเอง ในตัวอย่างนี้ สมุดงานยังคงอยู่เพื่อใช้กับป้ายหมวด, ชื่อชุด, และชุดอื่น ๆ ดู [Chart Workbook](/slides/th/python-net/chart-workbook/) สำหรับการจัดการสมุดงาน
 
-สำหรับแผนภูมิ scatter และ bubble, ตั้งค่า [data_source_type_for_x_values](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/data_source_type_for_x_values/) และ [data_source_type_for_y_values](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/data_source_type_for_y_values/) เพื่อเลือกแหล่งที่มาสำหรับ [x_value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/x_value/) และ [y_value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/y_value/) แผนภูมิ bubble ยังใช้ [data_source_type_for_bubble_sizes](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/data_source_type_for_bubble_sizes/) สำหรับ [bubble_size](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/bubble_size/) ตั้งค่าแหล่งที่มาที่ใช้ได้เป็น `DOUBLE_LITERALS` ก่อนกำหนดตัวเลขผ่านคุณสมบัติ `as_literal_double` ของค่านั้น
+สำหรับแผนภูมิกระจายและฟองอากาศ ตั้งค่า [data_source_type_for_x_values](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/data_source_type_for_x_values/) และ [data_source_type_for_y_values](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/data_source_type_for_y_values/) เพื่อเลือกแหล่งสำหรับ [x_value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/x_value/) และ [y_value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/y_value/) แผนภูมิฟองอากาศยังใช้ [data_source_type_for_bubble_sizes](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/data_source_type_for_bubble_sizes/) สำหรับ [bubble_size](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/bubble_size/) ตั้งค่าแต่ละแหล่งที่ใช้ได้เป็น `DOUBLE_LITERALS` ก่อนกำหนดตัวเลขผ่านคุณสมบัติ `as_literal_double` ของค่าดังกล่าว
 
-## **กำหนดค่า Overlap ของชุดแผนภูมิ**
+## **ตั้งค่าการทับซ้อนของชุดแผนภูมิ**
 
-[ChartSeries.overlap](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/overlap/) รายงานว่าบาร์หรือคอลัมน์ทับกันเท่าใดในแผนภูมิ 2D, ระหว่าง -100 ถึง 100 เปอร์เซ็นต์ เป็นการฉายภาพแบบอ่าน‑only ของการตั้งค่าในกลุ่มชุดแม่ตั้งค่า [ChartSeriesGroup.overlap](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/overlap/) เพื่ออัปเดตทุกชุดที่เข้ากันได้ในกลุ่มนั้น ตัวเลือกนี้ใช้กับประเภทแผนภูมิที่แสดงบาร์หรือคอลัมน์เป็นกลุ่ม; ไม่ส่งผลต่อกลุ่มชุดที่ไม่เกี่ยวข้องในแผนภูมิแบบผสม
+[ChartSeries.overlap](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/overlap/) รายงานระดับการทับซ้อนของแถบหรือคอลัมน์ในแผนภูมิ 2 มิติจาก -100 ถึง 100 เปอร์เซ็นต์ เป็นการฉายภาพแบบอ่านอย่างเดียวของการตั้งค่าที่กลุ่มชุดพาเรนต์ ตั้งค่า [ChartSeriesGroup.overlap](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/overlap/) เพื่ออัปเดตทุกชุดที่เข้ากันได้ในกลุ่มนั้น ตัวเลือกนี้ใช้กับประเภทแผนภูมิที่แสดงแถบหรือคอลัมน์เป็นกลุ่ม; จะไม่ส่งผลต่อกลุ่มชุดที่ไม่เกี่ยวข้องในแผนภูมิผสม
 
-ตัวอย่างต่อไปนี้ตั้งค่า overlap สำหรับกลุ่มที่มีชุดแรกอยู่
+ตัวอย่างต่อไปนี้ตั้งค่าการทับซ้อนสำหรับกลุ่มที่มีชุดแรกอยู่
 
 ```py
 import aspose.slides as slides
@@ -88,7 +88,7 @@ overlap_percent = 30
 with slides.Presentation() as presentation:
     slide = presentation.slides[first_slide_index]
 
-    # แผนภูมิใหม่ประกอบด้วยชุดข้อมูลตัวอย่าง, ประเภท, และค่าต่างๆ.
+    # แผนภูมิใหม่ประกอบด้วยชุดตัวอย่าง, หมวด, และค่า.
     chart = slide.shapes.add_chart(charts.ChartType.CLUSTERED_COLUMN, 20, 20, 500, 200)
 
     series = chart.chart_data.series[first_series_index]
@@ -99,13 +99,13 @@ with slides.Presentation() as presentation:
 
 ผลลัพธ์:
 
-![การทับซ้อนของชุด](series_overlap.png)
+![The series overlap](series_overlap.png)
 
-## **เปลี่ยนสีการเติมชุด**
+## **เปลี่ยนสีการเติมของชุด**
 
-ใช้ [ChartSeries.format](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/format/) เพื่อตั้งค่าการเติมเริ่มต้นสำหรับทั้งชุด หากจุดมีการเติมที่กำหนดไว้แล้ว การตั้งค่า [ChartDataPoint.format](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/format/) จะครอบคลุมการเติมของชุดสำหรับจุดนั้น
+ใช้ [ChartSeries.format](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/format/) เพื่อกำหนดการเติมเริ่มต้นสำหรับชุดทั้งหมด หากจุดมีการเติมที่ระบุไว้แล้ว การตั้งค่า [ChartDataPoint.format](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/format/) จะเขียนทับการเติมของชุดสำหรับจุดนั้น
 
-ตัวอย่างต่อไปนี้ทำการเติมสีฟ้าแบบทึบให้กับชุดแรก
+ตัวอย่างต่อไปนี้ใช้การเติมสีฟ้าตรงสำหรับชุดแรก
 
 ```py
 import aspose.pydrawing as drawing
@@ -129,11 +129,11 @@ with slides.Presentation() as presentation:
 
 ผลลัพธ์:
 
-![สีของชุด](series_color.png)
+![The color of the series](series_color.png)
 
 ## **เปลี่ยนชื่อชุด**
 
-ชื่อชุดถูกเก็บใน workbook ของแผนภูมิและโดยปกติจะแสดงใน legend ใน workbook เริ่มต้นที่สร้างสำหรับแผนภูมิคอลัมน์จัดกลุ่ม เซลล์ B1 อยู่ที่แถว 0, คอลัมน์ 1 และมีชื่อของชุดแรก ค่าคงที่ที่ตั้งชื่อในตัวอย่างต่อไปนี้ทำให้โครงสร้างนั้นชัดเจน
+ชื่อชุดถูกเก็บในสมุดงานข้อมูลแผนภูมิและมักจะแสดงในคำอธิบายสี ในสมุดงานเริ่มต้นที่สร้างสำหรับแผนภูมิคอลัมน์แบบกลุ่ม เซลล์ B1 อยู่ที่แถว 0, คอลัมน์ 1 และมีชื่อของชุดแรก ค่าคงที่ที่ตั้งชื่อในตัวอย่างต่อไปนี้ทำให้โครงสร้างนี้ชัดเจน
 
 ```py
 import aspose.slides as slides
@@ -156,7 +156,7 @@ with slides.Presentation() as presentation:
     presentation.save("series_name.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-คุณยังสามารถอัปเดตเซลล์ที่อ้างอิงโดย [ChartSeries.name](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/name/) วิธีนี้หลีกเลี่ยงการสมมติแถวหรือคอลัมน์เฉพาะในแผนภูมิที่มีอยู่
+คุณยังสามารถอัปเดตเซลล์ที่อ้างอิงโดย [ChartSeries.name](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/name/) วิธีนี้หลีกเลี่ยงการสันนิษฐานแถวและคอลัมน์เฉพาะในแผนภูมิที่มีอยู่
 
 ```py
 import aspose.slides as slides
@@ -180,15 +180,15 @@ with slides.Presentation() as presentation:
 
 ผลลัพธ์:
 
-![ชื่อชุด](series_name.png)
+![The series name](series_name.png)
 
-### **สร้างชุดด้วยชื่อจากหลายเซลล์**
+### **สร้างชุดที่มีชื่อจากหลายเซลล์**
 
-ชื่อชุดแบบประกอบมีประโยชน์เมื่อชื่อผลิตภัณฑ์และช่วงเวลารายงานถูกเก็บในเซลล์ workbook แยกกัน ตัวอย่างเช่น คุณสามารถรวม `Product A` ใน B1 และ `2026` ใน C1 เป็นชื่อชุดเดียวขณะยังคงเชื่อมโยงทั้งสองส่วนไปยังเซลล์ต้นทาง
+ชื่อชุดแบบผสมเป็นประโยชน์เมื่อชื่อผลิตภัณฑ์และช่วงเวลารายงานถูกเก็บในเซลล์สมุดงานแยกกัน ตัวอย่างเช่น สามารถรวม `Product A` ใน B1 และ `2026` ใน C1 ให้เป็นชื่อชุดเดียวโดยยังคงเชื่อมโยงทั้งสองส่วนกับเซลล์ต้นทาง
 
-ใช้ [ChartDataWorkbook.get_cell_collection](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/get_cell_collection/) เพื่อดึงช่วงชื่อ แล้วส่งคอลเลกชันนั้นไปยัง [ChartSeriesCollection.add](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriescollection/add/) อาร์กิวเมนต์ `skip_hidden_cells` ควบคุมว่าจะรวมเซลล์ที่ซ่อนอยู่หรือไม่: `True` จะตัดออก, `False` จะรวม ตัวอย่างนี้ใช้ `False` เพื่อรวมทุกเซลล์ในช่วงชื่อ
+ใช้ [ChartDataWorkbook.get_cell_collection](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/get_cell_collection/) เพื่อดึงช่วงชื่อ แล้วส่งคอลเลกชันนั้นให้กับ [ChartSeriesCollection.add](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriescollection/add/) พารามิเตอร์ `skip_hidden_cells` ควบคุมว่าควรรวมเซลล์ที่ซ่อนอยู่หรือไม่: `True` จะตัดออก, `False` จะรวม ตัวอย่างนี้ใช้ `False` เพื่อรวมทุกเซลล์ในช่วงชื่อ
 
-ตัวอย่างต่อไปนี้สร้างการนำเสนอที่มีชุดเดียวและสองจุดข้อมูล เซลล์ B1:C1 ให้เฉพาะชื่อชุด; A2:A3 ให้ป้ายประเภท, B2:B3 ให้ค่าตัวเลข
+ตัวอย่างต่อไปนี้สร้างการนำเสนอที่มีชุดเดียวและจุดข้อมูลสองจุด เซลล์ B1:C1 มีแต่ชื่อชุด; A2:A3 มีป้ายหมวด, และ B2:B3 มีค่าตัวเลข
 
 ```py
 import aspose.slides as slides
@@ -212,7 +212,7 @@ with slides.Presentation() as presentation:
     name_cells = workbook.get_cell_collection("Sheet1!$B$1:$C$1", False)
     series = chart.chart_data.series.add(name_cells, charts.ChartType.CLUSTERED_COLUMN)
 
-    # เซลล์แยกต่างหากให้ประเภทและจุดข้อมูลเชิงตัวเลข.
+    # เซลล์แยกกันให้หมวดและจุดข้อมูลแบบตัวเลข.
     north_category = workbook.get_cell(0, 1, 0, "North")
     south_category = workbook.get_cell(0, 2, 0, "South")
     chart.chart_data.categories.add(north_category)
@@ -225,13 +225,36 @@ with slides.Presentation() as presentation:
     presentation.save("composite_series_name.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-ชื่อชุดที่ได้คือ `Product A 2026` โดยมีช่องว่างระหว่างค่าจากสองเซลล์ legend แสดงเป็นรายการเดียวสำหรับทั้งสองคอลัมน์ ภาพด้านล่างเรนเดอร์จากการบันทึกการนำเสนอ:
+ชื่อชุดที่ได้คือ `Product A 2026` โดยมีช่องว่างระหว่างสองค่าเซลล์ คำอธิบายแสดงเป็นรายการเดียวสำหรับทั้งสองคอลัมน์ ภาพด้านล่างสร้างจากการบันทึกการนำเสนอ:
 
-![แผนภูมิคอลัมน์พร้อมค่าภาคเหนือและภาคใต้และชื่อชุดประกอบ Product A 2026 ใน legend](composite_series_name.png)
+![Column chart with North and South values and the composite series name Product A 2026 in the legend](composite_series_name.png)
+
+### **รับเซลล์ต้นทางของชื่อชุด**
+
+เพื่อค้นหาว่าชื่อชุดมาจากที่ใด อ่าน [ChartSeries.name](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/name/) แล้วตรวจสอบ [data_source_type](https://reference.aspose.com/slides/python-net/aspose.slides.charts/basechartvalue/data_source_type/) ของมัน สำหรับ `WORKSHEET` วิธี [get_cells_address_in_workbook](https://reference.aspose.com/slides/python-net/aspose.slides.charts/stringchartvalue/get_cells_address_in_workbook/) จะคืนที่อยู่ของเซลล์ที่ให้ชื่อ ซึ่งไม่รวมค่าตัวเลขของชุดและไม่แสดงช่วงข้อมูลเต็มของแผนภูมิ
+
+สำหรับประเภทแหล่งอื่น ๆ วิธีจะคืนสตริงว่าง ชุดยังคงมีชื่อได้ เช่น ลิตะข้อความ แม้ไม่มีที่อยู่ของสมุดงาน
+
+ตัวอย่างต่อไปนี้สันนิษฐานว่ารูปแบบแรกบนสไลด์แรกของ `sample.pptx` เป็นแผนภูมิ ชื่อชุดบางส่วนมาจากเซลล์สมุดงานและหนึ่งเป็นลิตะข้อความ ตัวอย่างพิมพ์ชื่อแต่ละชื่อ, ประเภทแหล่ง, และที่อยู่สมุดงานเมื่อมี
+
+```py
+import aspose.slides as slides
+
+with slides.Presentation("sample.pptx") as presentation:
+    chart = presentation.slides[0].shapes[0]
+
+    for series in chart.chart_data.series:
+        name = series.name
+        address = name.get_cells_address_in_workbook()
+
+        print(f"Series name: {name}")
+        print(f"Data source: {name.data_source_type.name}")
+        print(f"Worksheet address: {address}" if address else "No worksheet address is available for this source type.")
+```
 
 ## **รับสีการเติมอัตโนมัติของชุด**
 
-[ChartSeries.get_automatic_series_color](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/get_automatic_series_color/) คืนสีที่คำนวณจากดัชนีชุดและสไตล์ของแผนภูมิ นี่คือสีที่ใช้เมื่อตัวเติมของชุดไม่ได้กำหนดอย่างชัดเจน การเรียกเมธอดนี้อ่านสีที่คำนวณ; ไม่ได้กำหนดการเติมใหม่
+[ChartSeries.get_automatic_series_color](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/get_automatic_series_color/) คืนสีที่คำนวณจากดัชนีชุดและสไตล์แผนภูมิ นี่คือสีที่ใช้เมื่อการเติมชุดไม่ได้กำหนดอย่างชัดเจน การเรียกเมธอดนี้อ่านสีที่คำนวณแล้ว; ไม่ได้กำหนดการเติมใหม่
 
 ตัวอย่างต่อไปนี้พิมพ์สีอัตโนมัติของแต่ละชุดเริ่มต้น
 
@@ -253,7 +276,7 @@ with slides.Presentation() as presentation:
         print(f"Series {series_index}: {automatic_color.name}")
 ```
 
-ตัวอย่างผลลัพธ์สำหรับสไตล์แผนภูมิเริ่มต้น:
+ผลลัพธ์ตัวอย่างสำหรับสไตล์แผนภูมิเริ่มต้น
 
 ```text
 Series 0: ff4f81bd
@@ -261,13 +284,13 @@ Series 1: ffc0504d
 Series 2: ff9bbb59
 ```
 
-สีที่แน่นอนขึ้นอยู่กับสไตล์และธีมของแผนภูมิ
+สีที่ได้ขึ้นอยู่กับสไตล์และธีมของแผนภูมิ
 
-## **ตั้งค่าสีเติมสลับสำหรับชุดแผนภูมิ**
+## **ตั้งค่าสีการเติมกลับด้านสำหรับชุด**
 
-สำหรับชุดบาร์, คอลัมน์, และ bubble, [ChartSeries.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/invert_if_negative/) สามารถแสดงค่าติดลบด้วยสีเติมที่ต่างออกไป ตั้งค่าการเติมปกติเป็นสีทึบ, เปิดการสลับ, และกำหนดสีค่าติดลบผ่าน [ChartSeries.inverted_solid_fill_color](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/inverted_solid_fill_color/) ตัวเลขติดลบจะคงอยู่ใน workbook; เพียงสีการแสดงผลเปลี่ยน
+สำหรับชุดแถบ, คอลัมน์, และฟองอากาศ [ChartSeries.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/invert_if_negative/) สามารถแสดงค่าลบด้วยสีเติมที่ต่างออกไป ตั้งค่าการเติมของชุดเป็นสีทึบ, เปิดการกลับด้าน, และกำหนดสีค่าลบผ่าน [ChartSeries.inverted_solid_fill_color](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/inverted_solid_fill_color/) ตัวเลขลบจะคงอยู่ในสมุดงาน; เพียงสีการแสดงผลที่เปลี่ยน
 
-ตัวอย่างต่อไปนี้แทนที่ข้อมูลแผนภูมิมาตรฐานด้วยชุดเดียว Worksheet แถว 0 มีชื่อชุด, คอลัมน์ 0 มีชื่อประเภท, และคอลัมน์ 1 มีค่าต่าง ๆ
+ตัวอย่างต่อไปนี้แทนที่ข้อมูลแผนภูมิตัวอย่างด้วยชุดเดียว แถว 0 ของสมุดงานมีชื่อชุด, คอลัมน์ 0 มีชื่อหมวด, และคอลัมน์ 1 มีค่าต่าง ๆ
 
 ```py
 import aspose.pydrawing as drawing
@@ -320,9 +343,9 @@ with slides.Presentation() as presentation:
 
 ผลลัพธ์:
 
-![สีเติมทึบสลับ](inverted_solid_fill_color.png)
+![The inverted solid fill color](inverted_solid_fill_color.png)
 
-คุณสามารถเปิดการสลับสำหรับจุดเดียวผ่าน [ChartDataPoint.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/invert_if_negative/) ในตัวอย่างต่อไปนี้ การสลับถูกปิดสำหรับชุดและเปิดเฉพาะจุดที่เลือก จุดนั้นยังถูกกำหนดค่าเป็นค่าติดลบเพื่อให้เห็นผล
+คุณสามารถเปิดการกลับด้านสำหรับจุดเดียวผ่าน [ChartDataPoint.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/invert_if_negative/) ตัวอย่างต่อไปนี้ปิดการกลับด้านสำหรับชุดและเปิดเฉพาะสำหรับจุดที่เลือก พร้อมกำหนดค่าลบเพื่อให้เห็นผล
 
 ```py
 import aspose.pydrawing as drawing
@@ -353,9 +376,9 @@ with slides.Presentation() as presentation:
     presentation.save("data_point_invert_color_if_negative.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **ลบค่าของจุดข้อมูลเฉพาะ**
+## **ลบค่าจุดข้อมูลเฉพาะ**
 
-เพื่อทำให้จุดหนึ่งว่างโดยไม่ลบจุดอื่น ๆ ให้ตั้งค่าเซลล์ workbook ที่รองรับเป็น `None` สำหรับแผนภูมิคอลัมน์ ค่า plotted สามารถเข้าถึงได้ผ่าน [ChartDataPoint.value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/value/) จุดข้อมูลยังคงอยู่ที่ตำแหน่งประเภทเดิม แต่แผนภูมิจะถือค่าว่างตามการตั้งค่าค่า‑blank ของแผนภูมิ
+เพื่อทำให้จุดหนึ่งว่างโดยไม่ลบจุดอื่น ตั้งค่าเซลล์สมุดงานที่รองรับเป็น `None` สำหรับแผนภูมิคอลัมน์ ค่าที่พล็อตสามารถเข้าถึงได้ผ่าน [ChartDataPoint.value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/value/) จุดข้อมูลจะยังคงอยู่ที่ตำแหน่งหมวดเดียวกัน แต่แผนภูมิจะถือค่าของมันเป็นค่าว่างตามการตั้งค่าค่าว่างของแผนภูมิ
 
 ตัวอย่างต่อไปนี้ลบเฉพาะจุดที่สองในชุดแรก
 
@@ -379,17 +402,17 @@ with slides.Presentation() as presentation:
     presentation.save("clear_data_point_value.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-แผนภูมิ scatter ใช้เซลล์ X และ Y แยกกัน, แผนภูมิ bubble ยังใช้เซลล์ขนาดด้วย ลบเฉพาะเซลล์ที่เป็นค่าที่คุณต้องการลบ อย่าเรียก [ChartDataPointCollection.clear](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/clear/) เมื่อคุณต้องการเก็บจุดอื่น ๆ เพราะเมธอดนั้นจะลบจุดข้อมูลทั้งหมดจากคอลเลกชัน
+แผนภูมิกระจายใช้เซลล์ X และ Y แยกกัน, และแผนภูมิกระจายฟองอากาศยังใช้เซลล์ขนาด ให้ลบเฉพาะเซลล์ที่เป็นค่าที่คุณต้องการลบ อย่าเรียก [ChartDataPointCollection.clear](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/clear/) หากต้องการคงจุดอื่นไว้ เพราะเมธอดนั้นจะลบทุกจุดจากคอลเลกชัน
 
 ## **ควบคุมการแสดงผลของเซลล์ว่าง**
 
-เซลล์ที่ซ่อนอยู่ซึ่งมีค่าเป็นกรณีแยกจากเซลล์ว่าง เพื่อรวมหรือแยกข้อมูลจากแถวและคอลัมน์ worksheet ที่ซ่อนอยู่ ดู [Include Data from Hidden Rows and Columns](/slides/th/python-net/chart-workbook/#include-data-from-hidden-rows-and-columns)
+เซลล์ที่ซ่อนอยู่แต่มีค่าเป็นกรณีต่างจากเซลล์ว่าง เพื่อรวมหรือแยกข้อมูลจากแถวและคอลัมน์ที่ซ่อนอยู่ ดู [Include Data from Hidden Rows and Columns](/slides/th/python-net/chart-workbook/#include-data-from-hidden-rows-and-columns)
 
-เซลล์ workbook ที่ว่างแสดงข้อมูลที่หายไป; เซลล์ที่มีค่า `0` แสดงค่าตัวเลขที่ทราบ ตั้งค่า [ChartDataCell.value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatacell/value/) เป็น `None` เพื่อทำให้เซลล์ว่าง ศูนย์ตัวเลขยังคงเป็นศูนย์ไม่ว่าการตั้งค่าเซลล์ว่างจะเป็นอย่างไร
+เซลล์สมุดงานที่ว่างแสดงถึงข้อมูลที่หายไป; เซลล์ที่มีค่า `0` แสดงถึงค่าตัวเลขที่ทราบแล้ว ตั้งค่า [ChartDataCell.value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatacell/value/) เป็น `None` เพื่อทำให้เซลล์ว่าง ศูนย์ตัวเลขยังคงเป็นศูนย์ไม่ว่าเซลล์ว่างจะตั้งค่าอย่างไร
 
-ใช้ [Chart.display_blanks_as](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chart/display_blanks_as/) เพื่อเลือกวิธีที่แผนภูมิแสดงเซลล์ว่าง การตั้งค่านี้ใช้กับแผนภูมิเ�ทั้งหมด มันเปลี่ยนวิธีที่ช่องว่างถูก plot โดยไม่เติมเซลล์ workbook ว่างด้วยศูนย์หรือค่าประมาณ
+ใช้ [Chart.display_blanks_as](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chart/display_blanks_as/) เพื่อเลือกวิธีที่แผนภูมิแสดงเซลล์ว่าง การตั้งค่านี้ใช้กับแผนภูมิทั้งหมด และเปลี่ยนวิธีที่ช่องว่างถูกพล็อต โดยไม่เติมเซลล์ว่างด้วยศูนย์หรือค่าประมาณ
 
-ตัวอย่างต่อไปนี้สร้างแผนภูมิเส้นที่มีชุดเดียว, ลบค่าใน Day 3, และบันทึกแผนภูมิเดียวกันด้วยแต่ละโหมด ไม่ต้องมีไฟล์อินพุต [ChartDataWorkbook](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/) ใช้งาน worksheet 0, คอลัมน์ 0 สำหรับป้ายประเภท, และคอลัมน์ 1 สำหรับค่า; แถว 0 เก็บชื่อชุด ข้อมูลสุดท้ายคือ `10, 20, empty, 30, 40`
+ตัวอย่างต่อไปนี้สร้างแผนภูมิเส้นด้วยชุดเดียว, ลบค่าของ Day 3, และบันทึกแผนภูมิเดียวกันในแต่ละโหมด ไม่ต้องใช้ไฟล์อินพุต [ChartDataWorkbook](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/) ใช้ worksheet 0, คอลัมน์ 0 สำหรับป้ายหมวด, คอลัมน์ 1 สำหรับค่า; แถว 0 เก็บชื่อชุด ค่าสุดท้ายคือ `10, 20, empty, 30, 40`
 
 ```py
 import aspose.slides as slides
@@ -415,7 +438,7 @@ with slides.Presentation() as presentation:
         value_cell = workbook.get_cell(0, i + 1, 1, value)
         series.data_points.add_data_point_for_line_series(value_cell)
 
-    # ทำให้ Day 3 เป็นค่าว่างจริงๆ ในขณะที่ยังคงประเภทและจุดข้อมูลของมันไว้
+    # ปล่อยให้วันที่ 3 เป็นค่าว่างจริง ๆ ขณะที่คงหมวดและจุดข้อมูลไว้
     workbook.get_cell(0, 3, 1).value = None
 
     modes = [("Gap", charts.DisplayBlanksAsType.GAP), ("Zero", charts.DisplayBlanksAsType.ZERO), ("Span", charts.DisplayBlanksAsType.SPAN)]
@@ -424,19 +447,19 @@ with slides.Presentation() as presentation:
         presentation.save(f"empty_cells_{mode_name}.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-แต่ละไฟล์ผลลัพธ์บันทึกโหมดที่กำหนดก่อนบันทึก: `empty_cells_Gap.pptx`, `empty_cells_Zero.pptx`, `empty_cells_Span.pptx` เพื่อบันทึกเพียงเวอร์ชันเดียว ให้กำหนดโหมดที่ต้องการและบันทึกการนำเสนอครั้งเดียวแทนการวนรอบทุกโหมด
+แต่ละไฟล์ผลลัพธ์บันทึกโหมดที่กำหนดก่อนบันทึก: `empty_cells_Gap.pptx`, `empty_cells_Zero.pptx`, และ `empty_cells_Span.pptx` หากต้องการบันทึกเพียงเวอร์ชันเดียว ให้กำหนดโหมดที่ต้องการและบันทึกการนำเสนอครั้งเดียวแทนการวนลูปโหมด
 
-การเปรียบเทียบด้านล่างแสดงข้อมูลเดียวกันในสามไฟล์ Day 3 เป็นค่าว่างใน workbook ทุกกรณี:
+การเปรียบเทียบด้านล่างแสดงข้อมูลเดียวกันในทั้งสามไฟล์ Day 3 ว่างในสมุดงานทุกกรณี:
 
-![แผนภูมิเส้นที่มีข้อมูลเดียวกัน: Gap ทำให้เส้นขาดที่ Day 3, Zero ทำให้เส้นลงไปศูนย์, และ Span เชื่อม Day 2 ไป Day 4.](display_blanks_as.png)
+![Line charts with identical data: Gap breaks the line at Day 3, Zero drops the line to zero, and Span connects Day 2 to Day 4.](display_blanks_as.png)
 
-ผลลัพธ์ที่มองเห็นขึ้นอยู่กับประเภทแผนภูมิ แผนภูมิเส้นทำให้สามโหมดเปรียบเทียบได้ง่าย แผนภูมิบาร์และคอลัมน์ไม่มีเส้นเชื่อมข้ามประเภทที่หายไป ดังนั้น `SPAN` ไม่สามารถสร้างส่วนเชื่อมที่แสดงด้านบนได้; คอลัมน์ที่หายไปและคอลัมน์สูงศูนย์อาจดูคล้ายกันเช่นกัน เช่นเดียวกับแผนภูมิ scatter ที่มีเฉพาะมาร์คเกอร์เท่านั้นไม่มีเส้นเชื่อม อย่าคาดหวังผลลัพธ์ที่แตกต่างสามแบบสำหรับทุกประเภทแผนภูมิ; ตรวจสอบผลลัพธ์สำหรับประเภทที่คุณใช้
+ผลลัพธ์ที่มองเห็นขึ้นอยู่กับประเภทแผนภูมิ แผนภูมิเส้นทำให้การเปรียบเทียบสามโหมดง่ายขึ้น แผนภูมิแท่งและคอลัมน์ไม่มีเส้นเพื่อเชื่อมต่อข้ามหมวดที่หายไป ดังนั้น `SPAN` ไม่สามารถสร้างส่วนเชื่อมต่อได้; คอลัมน์ที่หายไปและคอลัมน์ศูนย์อาจดูคล้ายกัน เช่นกัน แผนภูมิกระจายที่มีเพียงมาร์คเกอร์ก็ไม่มีเส้นเชื่อมต่อ อย่าคาดหวังผลลัพธ์ที่แตกต่างสามแบบสำหรับทุกประเภทแผนภูมิ; ตรวจสอบผลลัพธ์สำหรับประเภทที่คุณใช้
 
-## **ตั้งค่าความกว้างของช่องว่างระหว่างชุด**
+## **ตั้งค่าความกว้างช่องว่างของชุด**
 
-ความกว้างของช่องว่างคือช่องว่างระหว่างกลุ่มบาร์หรือคอลัมน์ที่อยู่ติดกัน, แสดงเป็นเปอร์เซ็นต์ของความกว้างบาร์หรือคอลัมน์ เช่น overlap, มันเป็นของกลุ่มชุดแม่แทนที่จะเป็นของชุดเดียว ตั้งค่า [ChartSeriesGroup.gap_width](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/gap_width/) ครั้งเดียวสำหรับกลุ่ม ค่าที่ใหญ่กว่าจะสร้างช่องว่างระหว่างกลุ่มมากขึ้น, ค่าที่เล็กกว่าจะทำให้กลุ่มใกล้กันมากขึ้น
+ความกว้างช่องว่างคือพื้นที่ระหว่างกลุ่มแถบหรือคอลัมน์ที่อยู่ติดกัน, แสดงเป็นเปอร์เซ็นต์ของความกว้างแถบหรือคอลัมน์ เช่นเดียวกับการทับซ้อน มันเป็นของกลุ่มชุดพาเรนต์ ไม่ใช่ของชุดเดียว ตั้งค่า [ChartSeriesGroup.gap_width](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/gap_width/) ครั้งเดียวสำหรับกลุ่ม ค่าใหญ่สร้างช่องว่างมากขึ้นระหว่างกลุ่ม; ค่าเล็กทำให้กลุ่มแน่นขึ้น
 
-ตัวอย่างต่อไปนี้เปลี่ยนความกว้างของช่องว่างและบันทึกการนำเสนอสุดท้ายเท่านั้น
+ตัวอย่างต่อไปนี้เปลี่ยนความกว้างช่องว่างและบันทึกการนำเสนอขั้นสุดท้ายเท่านั้น
 
 ```py
 import aspose.slides as slides
@@ -459,15 +482,15 @@ with slides.Presentation() as presentation:
 
 ผลลัพธ์:
 
-![ความกว้างของช่องว่าง](gap_width.png)
+![The gap width](gap_width.png)
 
 ## **แสดงหรือซ่อนเส้นชุด**
 
-เส้นชุดเชื่อมต่อส่วนที่เกี่ยวข้องของแผนภูมิ ใช้ [ChartSeriesGroup.has_series_lines](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/has_series_lines/) เพื่อแสดงหรือซ่อนในแผนภูมิ stacked bar และ OfPie ที่รองรับ ในแผนภูมิ stacked bar และคอลัมน์ 2‑มิติ, เส้นเหล่านี้เชื่อมขอบสแตกที่สอดคล้องกันข้ามประเภท ในแผนภูมิ Pie of Pie และ Bar of Pie, เส้นเชื่อมพล็อตหลักกับพล็อตรอง การตั้งค่านี้ไม่ใช่ตัวเชื่อมทั่วไปสำหรับประเภทแผนภูมิอื่น
+เส้นชุดทำให้ส่วนที่เกี่ยวข้องของแผนภูมิเชื่อมต่อกัน ใช้ [ChartSeriesGroup.has_series_lines](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/has_series_lines/) เพื่อแสดงหรือซ่อนในแผนภูมิ stacked bar และ OfPie ที่รองรับ ในแผนภูมิ stacked bar และคอลัมน์สองมิติ เส้นเหล่านี้เชื่อมขอบสแตกที่สอดคล้องกันข้ามหมวด ในแผนภูมิ Pie of Pie และ Bar of Pie เส้นเชื่อมพล็อตหลักกับพล็อตรอง การตั้งค่านี้ไม่ใช่ตัวเชื่อมทั่วไปสำหรับประเภทแผนภูมิอื่น
 
-เข้าถึงกลุ่มผ่าน [ChartSeries.parent_series_group](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/parent_series_group/) การตั้งค่านี้ใช้กับทุกชุดในกลุ่มนั้น [ChartSeries.has_series_lines](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/has_series_lines/) เป็นแบบอ่าน‑only และสะท้อนการตั้งค่ากลุ่มแม่; เปลี่ยนคุณสมบัติกลุ่มเพื่ออัปเดต
+เข้าถึงกลุ่มผ่าน [ChartSeries.parent_series_group](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/parent_series_group/) การตั้งค่านี้ใช้กับทุกชุดในกลุ่ม [ChartSeries.has_series_lines](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/has_series_lines/) เป็นแบบอ่านอย่างเดียวและสะท้อนการตั้งค่าของกลุ่มพาเรนต์; เปลี่ยนคุณสมบัติของกลุ่มเพื่ออัปเดต
 
-ตัวอย่างต่อไปนี้สร้างแผนภูมิ [ChartType.PIE_OF_PIE](https://reference.aspose.com/slides/python-net/aspose.slides.charts/charttype/) หนึ่งรายการด้วยข้อมูลเริ่มต้น มันบันทึกแผนภูมิเดียวกันโดยเปิดใช้เส้นชุดแล้วปิดใช้งาน, ผลลัพธ์เป็นสองการนำเสนอเพื่อเปรียบเทียบ
+ตัวอย่างต่อไปนี้สร้างแผนภูมิ [ChartType.PIE_OF_PIE](https://reference.aspose.com/slides/python-net/aspose.slides.charts/charttype/) หนึ่งแบบด้วยข้อมูลเริ่มต้น บันทึกแผนภูมิเดียวกันโดยเปิดและปิดเส้นชุด ผลลัพธ์เป็นการนำเสนอสองไฟล์เพื่อเปรียบเทียบ
 
 ```py
 import aspose.slides as slides
@@ -487,51 +510,51 @@ with slides.Presentation() as presentation:
     presentation.save("series_lines_disabled.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-| เปิดใช้งานเส้นชุด | ปิดใช้งานเส้นชุด |
+| เปิดเส้นชุด | ปิดเส้นชุด |
 | --- | --- |
-| ![แผนภูมิ Pie of Pie พร้อมเส้นชุดเปิดใช้งาน](series_lines_enabled.png) | ![แผนภูมิ Pie of Pie พร้อมเส้นชุดปิดใช้งาน](series_lines_disabled.png) |
-| เส้นสองเส้นเชื่อมพายหลักกับพายรอง | พายทั้งสองยังมองเห็นได้, แต่เส้นเชื่อมถูกซ่อน |
+| ![Pie of Pie chart with series lines enabled](series_lines_enabled.png) | ![Pie of Pie chart with series lines disabled](series_lines_disabled.png) |
+| เส้นสองเส้นเชื่อมพายหลักกับพายรอง | ทั้งสองพายยังคงมองเห็นได้ แต่เส้นเชื่อมถูกซ่อนไว้ |
 
-เส้นชุดแตกต่างจากเส้นนำของป้ายข้อมูลที่เชื่อมป้ายกับจุดข้อมูล; เส้นตารางที่ทำเครื่องหมายช่วงบนแกนแผนภูมิ; และเส้นในแผนภูมิเส้นที่แสดงค่าข้อมูล การตั้งค่านี้ไม่ได้ควบคุมองค์ประกอบเหล่านั้น
+เส้นชุดต่างจากเส้นนำของป้ายข้อมูลที่เชื่อมป้ายกับจุดข้อมูล; เส้นกริดที่บ่งบอกช่วงบนแกนแผนภูมิ; และเส้นในแผนภูมิเส้นที่แทนค่าข้อมูล การตั้งค่านี้ไม่ควบคุมองค์ประกอบเหล่านั้น
 
-## **FAQ**
+## **คำถามที่พบบ่อย**
 
-**ประเภทแผนภูมิใดสนับสนุนชุดข้อมูล?**
+**แผนภูมิประเภทใดสนับสนุนชุดข้อมูล?**
 
-ทุกประเภทแผนภูมิที่แสดงโดย enumeration [ChartType](https://reference.aspose.com/slides/python-net/aspose.slides.charts/charttype/) ใช้ข้อมูลแผนภูมิ, แต่ชุดของพวกมันไม่ทั้งหมดมีโครงสร้างค่า或การตั้งค่าเดียวกัน ตัวอย่างเช่น แผนภูมิเพิ่มประเภทใช้ประเภทและค่า, แผนภูมิ scatter ใช้ค่า X และ Y, แผนภูมิ bubble เพิ่มขนาด bubble ใช้ วิธีสร้างจุดข้อมูลที่สอดคล้องกับประเภทชุด ตัวเลือกเช่น overlap และ gap width ใช้ได้เฉพาะกับกลุ่มบาร์หรือคอลัมน์ที่เข้ากัน
+ทุกประเภทแผนภูมิที่แสดงโดย enumeration [ChartType](https://reference.aspose.com/slides/python-net/aspose.slides.charts/charttype/) ใช้ข้อมูลแผนภูมิ, แต่ชุดของแต่ละประเภทอาจมีโครงสร้างค่าและการตั้งค่าที่ต่างกัน ตัวอย่างเช่น แผนภูมิประเภทหมวดใช้หมวดและค่า, แผนภูมิกระจายใช้ค่า X และ Y, แผนภูมิกระจายฟองอากาศเพิ่มขนาดฟอง ใช้วิธีการสร้างจุดข้อมูลที่ตรงกับประเภทชุด การตั้งค่าเช่นการทับซ้อนและความกว้างช่องว่างใช้ได้เฉพาะกับกลุ่มแถบหรือคอลัมน์ที่เข้ากันได้
 
-**ชุดกลุ่มแผนภูมิคืออะไร?**
+**กลุ่มชุดแผนภูมิคืออะไร?**
 
-[ChartSeriesGroup](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/) มีชุดที่เข้ากันได้ซึ่งแชร์การตั้งค่าการ plot ระดับกลุ่ม แผนภูมิผสมอาจมีมากกว่าหนึ่งกลุ่ม, ดังนั้นการเปลี่ยนกลุ่มที่เข้าถึงผ่านชุดหนึ่งไม่ได้จำเป็นต้องเปลี่ยนทุกชุดในแผนภูมิ
+[ChartSeriesGroup](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/) มีชุดที่เข้ากันได้ซึ่งแชร์การตั้งค่าการพล็อตระดับกลุ่ม แผนภูมิต้นแบบอาจมีหลายกลุ่ม ดังนั้นการเปลี่ยนกลุ่มผ่านชุดหนึ่งไม่จำเป็นต้องเปลี่ยนทุกชุดในแผนภูมิ
 
-**แผนภูมิใหม่ที่สร้างขึ้นมีข้อมูลเริ่มต้นหรือไม่?**
+**แผนภูมิที่สร้างใหม่มีข้อมูลเริ่มต้นหรือไม่?**
 
-ใช่. โดยค่าเริ่มต้น, [ShapeCollection.add_chart](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_chart/) สร้างชุดตัวอย่าง, ประเภท, และค่า คุณสามารถแก้ไขเซลล์เหล่านั้นหรือเคลียร์ทั้งชุดและคอลเลกชันประเภทก่อนเพิ่มชุดข้อมูลที่กำหนดเองอย่างสมบูรณ์ การโอเวอร์โหลดบางอย่างยังสามารถสร้างแผนภูมิโดยไม่มีข้อมูลเริ่มต้นได้
+มี. โดยค่าปริยาย [ShapeCollection.add_chart](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_chart/) จะสร้างชุดตัวอย่าง, หมวด, และค่า คุณสามารถแก้ไขเซลล์เหล่านั้นหรือเคลียร์ทั้งชุดและหมวดก่อนเพิ่มชุดข้อมูลที่กำหนดเองทั้งหมด overload สามารถสร้างแผนภูมิไม่มีข้อมูลเริ่มต้นได้เช่นกัน
 
-**วัตถุแผนภูมิเชื่อมกับเซลล์ workbook อย่างไร?**
+**แผนภูมิเชื่อมต่อกับเซลล์สมุดงานอย่างไร?**
 
-ชื่อชุด, ป้ายประเภท, และค่าจุดข้อมูลอ้างอิงเซลล์ใน [ChartDataWorkbook](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/) การเปลี่ยนแปลงเซลล์ที่อ้างอิงจะอัปเดตองค์ประกอบแผนภูมิตามที่สอดคล้อง เมื่อคุณสร้างข้อมูลแบบกำหนดเอง, รักษาแถวประเภทและแถวค่าชุดให้สอดคล้องกันเพื่อให้แต่ละจุดถูก plot ใต้ประเภทที่ตั้งใจ
+ชื่อชุด, ป้ายหมวด, และค่าจุดข้อมูลอ้างอิงเซลล์ใน [ChartDataWorkbook](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/) การเปลี่ยนเซลล์ที่อ้างอิงจะอัปเดตองค์ประกอบแผนภูมิตรงที่สอดคล้อง เมื่อคุณสร้างข้อมูลแบบกำหนดเอง ให้รักษาแถวหมวดและแถวค่าชุดให้สอดคล้องกันเพื่อให้แต่ละจุดพล็อตอยู่ภายใต้หมวดที่ต้องการ
 
-**จะลบจุดเดียวแทนการลบทั้งชุดอย่างไร?**
+**ทำอย่างไรจึงลบจุดเดียวโดยไม่ลบชุดทั้งหมด?**
 
-ตั้งค่าเซลล์ค่าที่เกี่ยวข้องเป็น `None` เพื่อรักษาตำแหน่งประเภทของจุดเป็นจุดว่าง ใช้ [ChartDataPointCollection.clear](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/clear/) เฉพาะเมื่อคุณต้องการลบจุดทั้งหมดจากชุดนั้น หากคุณลบประเภทด้วย, ให้อัปเดตทุกชุดเพื่อให้ค่าของพวกมันยังคงสอดคล้องกับคอลเลกชันประเภท
+ตั้งค่าเซลล์ค่าที่เกี่ยวข้องเป็น `None` เพื่อคงตำแหน่งหมวดของจุดเป็นจุดว่าง ใช้ [ChartDataPointCollection.clear](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/clear/) เฉพาะเมื่อต้องการลบทุกจุดจากชุดนั้น หากคุณลบหมวดด้วย, ควรอัปเดตทุกชุดเพื่อให้ค่าตรงกับคอลเลกชันหมวด
 
-**จุดว่างแสดงอย่างไร?**
+**จุดว่างแสดงผลอย่างไร?**
 
-ผลลัพธ์ขึ้นอยู่กับประเภทแผนภูมิและ [Chart.display_blanks_as](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chart/display_blanks_as/) แผนภูมิที่รองรับสามารถแสดงช่องว่างเป็นช่องว่าง, เป็นค่า zero, หรือโดยการเชื่อมจุดที่อยู่ใกล้เคียง เลือกการตั้งค่าที่ตรงกับความหมายของข้อมูลที่หายไปในงานนำเสนอของคุณ ดู [Control the Display of Empty Cells](#control-the-display-of-empty-cells) เพื่อดูตัวอย่างเต็มและการเปรียบเทียบภาพ
+ผลลัพธ์ขึ้นอยู่กับประเภทแผนภูมิและ [Chart.display_blanks_as](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chart/display_blanks_as/) แผนภูมิที่รองรับสามารถแสดงช่องว่างเป็นช่องว่าง, เป็นค่า 0, หรือโดยการเชื่อมจุดใกล้เคียง เลือกการตั้งค่าที่สอดคล้องกับความหมายของข้อมูลที่หายไปในงานนำเสนอของคุณ ดู [Control the Display of Empty Cells](#control-the-display-of-empty-cells) สำหรับตัวอย่างเต็มและเปรียบเทียบภาพ
 
-**ค่าติดลบถูกจัดรูปแบบอย่างไร?**
+**ค่าลบถูกจัดรูปแบบอย่างไร?**
 
-สำหรับชุดบาร์, คอลัมน์, และ bubble ที่รองรับ, เปิด [ChartSeries.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/invert_if_negative/) และตั้งค่า [ChartSeries.inverted_solid_fill_color](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/inverted_solid_fill_color/) คุณสามารถครอบคลุมพฤติกรรมสำหรับจุดเดี่ยวด้วย [ChartDataPoint.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/invert_if_negative/) คุณสมบัติเหล่านี้ส่งผลต่อการจัดรูปแบบ, ไม่ใช่ค่าตัวเลขที่เก็บไว้
+สำหรับชุดแถบ, คอลัมน์, และฟองอากาศที่รองรับ ให้เปิด [ChartSeries.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/invert_if_negative/) และตั้งค่า [ChartSeries.inverted_solid_fill_color](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/inverted_solid_fill_color/) คุณสามารถเขียนทับพฤติกรรมสำหรับจุดเดี่ยวด้วย [ChartDataPoint.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/invert_if_negative/) คุณสมบัติเหล่านี้ส่งผลต่อการจัดรูปแบบ ไม่ใช่ค่าตัวเลขที่จัดเก็บ
 
-**การจัดรูปแบบใดชนะเมื่อทั้งชุดและจุดถูกจัดรูปแบบ?**
+**เมื่อทั้งชุดและจุดมีการจัดรูปแบบ, การจัดรูปแบบใดชนะ?**
 
-การจัดรูปแบบจุดข้อมูลโดยชัดเจนได้เปรียบสำหรับจุดนั้น จุดอื่น ๆ จะยังคงใช้การจัดรูปแบบชุดที่ชัดเจนหรือ, หากชุดไม่มีการจัดรูปแบบ, สไตล์และธีมอัตโนมัติของแผนภูมิ คุณสมบัติกลุ่มเช่น overlap และ gap width ควบคุมการจัดวางและไม่ใช่การทับซ้อนการจัดรูปแบบระดับจุด
+การจัดรูปแบบจุดโดยชัดเจนมีความเหนือกว่าในจุดนั้น จุดอื่น ๆ จะใช้การจัดรูปแบบชุดที่ชัดเจนหรือหากชุดไม่มีการกำหนด, สไตล์และธีมของแผนภูมิอัตโนมัติ คุณสมบัติกลุ่มเช่นการทับซ้อนและความกว้างช่องว่างควบคุมการจัดวางและไม่ใช่การเขียนทับระดับจุด
 
 **มีขีดจำกัดจำนวนชุดในแผนภูมิหรือไม่?**
 
-Aspose.Slides ไม่ได้กำหนดขีดจำกัดจำนวนชุดแยกต่างหาก โดยทั่วไปข้อจำกัดมาจากขนาดไฟล์การนำเสนอ, หน่วยความจำที่มี, เวลาเรนเดอร์, และความอ่านง่ายของแผนภูมิ
+Aspose.Slides ไม่กำหนดขีดจำกัดจำนวนชุดแบบแยก อย่างไรก็ตาม ข้อจำกัดของไฟล์นำเสนอ, หน่วยความจำที่ใช้, เวลาเรนเดอร์, และความอ่านง่ายของแผนภูมิเป็นปัจจัยที่กำหนดขีดจำกัดที่ใช้ได้จริง
 
 **ควรเปลี่ยนอะไรเมื่อคอลัมน์ใกล้กันเกินไปหรือห่างเกินไป?**
 
-ตั้งค่า [ChartSeriesGroup.gap_width](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/gap_width/) บนกลุ่มชุดแม่ที่เหมาะสม เพิ่มค่เพื่อขยายช่องว่างระหว่างกลุ่ม, หรือ ลดค่าเพื่อนำกลุ่มมาใกล้กันขึ้น​
+ตั้งค่า [ChartSeriesGroup.gap_width](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/gap_width/) บนกลุ่มพาเรนต์ที่เหมาะสม เพิ่มค่าจะทำให้ช่องว่างระหว่างกลุ่มกว้างขึ้น, ลดค่าจะทำให้กลุ่มใกล้กันมากขึ้น

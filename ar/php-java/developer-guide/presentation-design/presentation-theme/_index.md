@@ -1,5 +1,5 @@
 ---
-title: إدارة سمات العروض في PHP
+title: إدارة سمات العرض في PHP
 linktitle: سمة العرض
 type: docs
 weight: 10
@@ -23,23 +23,23 @@ keywords:
 - عرض
 - PHP
 - Aspose.Slides
-description: "إدارة سمات العروض في Aspose.Slides للـ PHP عبر Java لإنشاء وتخصيص وتحويل ملفات PowerPoint بعلامة تجارية متسقة."
+description: "إدارة سمات العروض الرئيسية في Aspose.Slides للـ PHP عبر Java لإنشاء وتخصيص وتحويل ملفات PowerPoint مع الحفاظ على الهوية البصرية المتناسقة."
 ---
-## **مقدمة**
+## **المقدمة**
 
-يحدد سمة العرض مجموعة منسقة من الألوان، الخطوط، أنماط الخلفية، التعبئات، الخطوط، والتأثيرات. تُشير الكائنات المدركة للسمات إلى هذه التعريفات المشتركة بدلاً من تخزين كل خاصية بصرية كقيمة ثابتة، وبالتالي يمكن لتغيّر السمة أن يُحدّث العديد من الكائنات مرة واحدة.
+تعرف سمة العرض مجموعة منسقة من الألوان، الخطوط، أنماط الخلفية، التعبئات، الخطوط، والتأثيرات. تشير الكائنات المدركة للسمة إلى هذه التعريفات المشتركة بدلاً من تخزين كل خاصية بصرية كقيمة ثابتة، وبالتالي يمكن لتغيير السمة تحديث العديد من الكائنات مرة واحدة.
 
-في Aspose.Slides، تتوفر سمة مستوى العرض عبر [Presentation::getMasterTheme](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/). يمكن للعرض أيضًا أن يحتوي على تجاوزات للسمات في مستويات أدنى. يمكن للماستر أن يتجاوز سمة العرض عبر [MasterThemeManager::getOverrideTheme](https://reference.aspose.com/slides/php-java/aspose.slides/masterthememanager/)، بينما يمكن للتخطيط أو الشريحة الفردية أن يتجاوز سمة الموروثة عبر [BaseOverrideThemeManager::getOverrideTheme](https://reference.aspose.com/slides/php-java/aspose.slides/baseoverridethememanager/). عمليًا، يتم حل السمة الفعّالة لشريحة من خلال سلسلة الوراثة التالية: سمة العرض، تجاوز الماستر، تجاوز التخطيط، وتجاوز الشريحة.
+في Aspose.Slides، تتوفر سمة مستوى العرض عبر [Presentation::getMasterTheme](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/). يمكن أن يحتوي العرض أيضًا على استبدالات سمة في مستويات أدنى. يمكن للرأس (master) استبدال سمة العرض عبر [MasterThemeManager::getOverrideTheme](https://reference.aspose.com/slides/php-java/aspose.slides/masterthememanager/)، بينما يمكن للتخطيط أو الشريحة الفردية استبدال سمتها الموروثة عبر [BaseOverrideThemeManager::getOverrideTheme](https://reference.aspose.com/slides/php-java/aspose.slides/baseoverridethememanager/). عمليًا، يتم حل السمة الفعّالة لشريحة ما عبر سلسلة الوراثة هذه: سمة العرض، استبدال الرأس، استبدال التخطيط، واستبدال الشريحة.
 
 ![مكوّنات السمة: الألوان، الخطوط، أنماط الخلفية، والتأثيرات](theme-constituents.png)
 
-تُظهر الأقسام أدناه أكثر سير عمل شائع للسمات: فحص سمة، تغيير الألوان والخطوط، نسخ أو تطبيق سمة، تحديث أنماط الخلفية والتأثيرات، وقراءة القيم الفعّالة بعد حل الوراثة والتجاوزات.
+تظهر الأقسام أدناه أكثر سير عمل السمة شيوعًا: فحص سمة، تغيير الألوان والخطوط، نسخ أو تطبيق سمة، تحديث أنماط الخلفية والتأثيرات، وقراءة القيم الفعّالة بعد حل الوراثة والاستبدالات.
 
-## **فحص سمة**
+## **فحص السمة**
 
-يُظهر كائن [MasterTheme](https://reference.aspose.com/slides/php-java/aspose.slides/mastertheme/) مخطط ألوان السمة، مخطط الخطوط، ومخطط التنسيق من خلال [MasterTheme::getColorScheme](https://reference.aspose.com/slides/php-java/aspose.slides/mastertheme/)، [MasterTheme::getFontScheme](https://reference.aspose.com/slides/php-java/aspose.slides/mastertheme/)، و[MasterTheme::getFormatScheme](https://reference.aspose.com/slides/php-java/aspose.slides/mastertheme/). فحص هذه المجموعات قبل تعديلها مفيد بشكل خاص عندما يأتي العرض من مصدر خارجي لأن عدد ومحتوى مدخلات الأنماط قد يختلف.
+كائن [MasterTheme](https://reference.aspose.com/slides/php-java/aspose.slides/mastertheme/) يُظهر مخطط ألوان السمة، مخطط الخطوط، ومخطط الصيغ عبر [MasterTheme::getColorScheme](https://reference.aspose.com/slides/php-java/aspose.slides/mastertheme/)، [MasterTheme::getFontScheme](https://reference.aspose.com/slides/php-java/aspose.slides/mastertheme/)، و[MasterTheme::getFormatScheme](https://reference.aspose.com/slides/php-java/aspose.slides/mastertheme/). فحص هذه المجموعات قبل تعديلها مفيد بشكل خاص عندما يأتي العرض من مصدر خارجي لأن عدد ومحتوى عناصر الأنماط يمكن أن يختلف.
 
-المثال التالي يقرأ خصائص السمة الرئيسية ويُبلغ عن عدد أنماط الخلفية، التعبئة، الخط، والتأثير المخزنة في السمة:
+المثال التالي يقرأ خصائص السمة الرئيسية ويبلغ عن عدد أنماط الخلفية، التعبئة، الخط، والتأثير المخزنة في السمة:
 
 ```php
 use aspose\slides\Presentation;
@@ -61,13 +61,79 @@ try {
 }
 ```
 
-إذا كان الملف يستخدم عدة ماستر، لا تفترض أن كل شريحة لها نفس السمة الفعّالة. افحص الماستر المرتبط بالشريحة، واستخدم سير عمل السمة الفعّالة الموضح لاحقًا في هذه المقالة عندما قد تكون هناك تجاوزات للتخطيط أو الشريحة.
+إذا كان الملف يستخدم عدة رؤاسات، لا تفترض أن كل شريحة لها نفس السمة الفعّالة. افحص الرؤاسة المرتبطة بالشريحة، واستخدم سير عمل السمة الفعّالة الموضح لاحقًا في هذه المقالة عندما قد تكون هناك استبدالات في التخطيط أو الشريحة.
+
+### **الحصول على أنماط التعبئة والخط الفعّالة للون محدد**
+
+لمقارنة أنماط السمة دون تطبيقها على الأشكال، استدعِ [createThemeEffective](https://reference.aspose.com/slides/php-java/aspose.slides/baseoverridethememanager/#createThemeEffective) على مدير سمة الشريحة. استخدم مخطط الصيغ الناتج (`getFormatScheme`) لاستدعاء `getFillStyles` و`getLineStyles`.
+
+كلتا الطريقتين تستخدمان `styleColor` لحل الألوان التي تعتمد على القيمة المقدَّمة. يمكن للسمة تطبيق تحويلات لإنتاج درجات أفتح أو أغمق. يمكن أن تبقى الألوان الثابتة دون تغيير.
+
+المثال التالي يقارن أنماط التعبئة والخط لسمة العرض الافتراضية الجديدة باستخدام اللونين الأحمر والأزرق.
+
+```php
+use aspose\slides\FillType;
+use aspose\slides\Presentation;
+
+$presentation = new Presentation();
+try {
+    $slide = $presentation->getSlides()->get_Item(0);
+
+    $theme = $slide->getThemeManager()->createThemeEffective();
+    $scheme = $theme->getFormatScheme();
+
+    foreach ([java("java.awt.Color")->RED, java("java.awt.Color")->BLUE] as $styleColor) {
+        echo "Style color: " . $styleColor . PHP_EOL;
+
+        $fillIterator = $scheme->getFillStyles($styleColor)->iterator();
+        while (java_values($fillIterator->hasNext())) {
+            $fill = $fillIterator->next();
+            $fillType = java_values($fill->getFillType());
+            echo "Fill type: " . $fillType . PHP_EOL;
+
+            if ($fillType == FillType::Solid) {
+                echo "  Color: " . $fill->getSolidFillColor() . PHP_EOL;
+            } elseif ($fillType == FillType::Gradient) {
+                $stopIterator = $fill->getGradientFormat()->getGradientStops()->iterator();
+                while (java_values($stopIterator->hasNext())) {
+                    $stop = $stopIterator->next();
+                    echo "  Gradient stop color: " . $stop->getColor() . PHP_EOL;
+                }
+            }
+        }
+
+        $lineIterator = $scheme->getLineStyles($styleColor)->iterator();
+        while (java_values($lineIterator->hasNext())) {
+            $line = $lineIterator->next();
+            $fill = $line->getFillFormat();
+            $fillType = java_values($fill->getFillType());
+            echo "Line width: " . java_values($line->getWidth()) . " pt, fill type: " . $fillType . PHP_EOL;
+
+            if ($fillType == FillType::Solid) {
+                echo "  Color: " . $fill->getSolidFillColor() . PHP_EOL;
+            } elseif ($fillType == FillType::Gradient) {
+                $stopIterator = $fill->getGradientFormat()->getGradientStops()->iterator();
+                while (java_values($stopIterator->hasNext())) {
+                    $stop = $stopIterator->next();
+                    echo "  Gradient stop color: " . $stop->getColor() . PHP_EOL;
+                }
+            }
+        }
+    }
+} finally {
+    $presentation->dispose();
+}
+```
+
+في السمة الافتراضية، يؤدي التحول من الأحمر إلى الأزرق إلى تغيير ألوان التعبئة الصلبة، وألوان نقاط التدرج، وألوان الخط. تبقى سماكة الخط ثابتة عند 0.75 و2 و3 نقاط. قد تنتج سمات أخرى نتائج مختلفة.
+
+هذه الطرق تفحص أنماط السمة الفعّالة دون تغيير السمة أو تعيين أنماط للأشكال. يمكن للتنسيق المحلي تجاوز تلك الأنماط. لتفحص المظهر النهائي لشكل، راجع [Shape Effective Properties](/slides/ar/php-java/shape-effective-properties/).
 
 ## **تغيير ألوان السمة**
 
-يمكن للتعبئات، الخطوط، والنصوص المدركة للسمات أن تشير إلى لون منطقي من تعداد [SchemeColor](https://reference.aspose.com/slides/php-java/aspose.slides/schemecolor/). عندما تغير المدخل المقابل في [ColorScheme](https://reference.aspose.com/slides/php-java/aspose.slides/colorscheme/)، تُحل جميع الكائنات التي لا تزال تشير إلى ذلك اللون السُمِيّ ضد القيمة الجديدة. الكائنات التي تستخدم لون RGB مباشر لا تتغيّر نتيجة تحديث لون السمة.
+التعبئات، الخطوط، والنصوص المدركة للسمة يمكن أن تشير إلى لون منطقي من تعداد [SchemeColor](https://reference.aspose.com/slides/php-java/aspose.slides/schemecolor/). عندما تغير الإدخال المقابل في [ColorScheme](https://reference.aspose.com/slides/php-java/aspose.slides/colorscheme/)، يتم حل جميع الكائنات التي لا تزال تشير إلى ذلك اللون السمة مقابل القيمة الجديدة. الكائنات التي تستخدم لون RGB مباشر لا تتغير بتحديث لون السمة.
 
-المثال الشامل التالي ينشئ شكلًا يستخدم `Accent4`، يغيّر لون `Accent4` في السمة إلى الأحمر، يحفظ العرض، يعيده للفتح، ويطبع لون التعبئة الفعّال:
+المثال الشامل التالي ينشئ شكلاً يستخدم `Accent4`، يغيّر لون السمة `Accent4` إلى الأحمر، يحفظ العرض، يعيد فتحه، ويطبع لون التعبئة الفعّال:
 
 ```php
 use aspose\slides\FillType;
@@ -103,19 +169,18 @@ try {
 }
 ```
 
-نظرًا لأن المستطيل لا يزال مرتبطًا بـ `Accent4`، يصبح لونه المرئي أحمر بعد تغيير السمة. إذا استبدلت لون المخطط بلون مباشر على الشكل، فإن التغييرات اللاحقة على `Accent4` لن تؤثر بعد ذلك على تلك التعبئة.
+نظرًا لأن المستطيل يظل مرتبطًا بـ`Accent4`، يصبح لونه الظاهر أحمر بعد تغيير السمة. إذا استبدلت لون المخطط بلون مباشر على الشكل، فإن التغييرات اللاحقة على `Accent4` لن تؤثر على تلك التعبئة.
 
 ### **استخدام الألوان من اللوحة الإضافية**
 
-تستخرج PowerPoint متغيرات أفتح وأغمق من لون السمة عبر تطبيق تحولات اللون. تعرض Aspose.Slides هذه التحولات من خلال تعداد [ColorTransformOperation](https://reference.aspose.com/slides/php-java/aspose.slides/colortransformoperation/).
+يستخلص PowerPoint ألوانًا أفتح وأغمق من لون السمة عبر تطبيق تحويلات لونية. تعرض Aspose.Slides هذه التحويلات من خلال تعداد [ColorTransformOperation](https://reference.aspose.com/slides/php-java/aspose.slides/colortransformoperation/).
 
-![الألوان الرئيسية للثيم والألوان الأفتح والأغمق المولدة من اللوحة الإضافية](additional-palette-colors.png)
+![الألوان الرئيسية للسمة والألوان الأفتح والأغمق المولدة من اللوحة الإضافية](additional-palette-colors.png)
 
-**1** - الألوان الرئيسية للثيم.
+**1** - الألوان الرئيسية للسمة.  
+**2** - المتغيّرات الأفتح والأغمق المُنتجة من الألوان الرئيسية للسمة.
 
-**2** - المتغيرات الأفتح والأغمق المنتجة من الألوان الرئيسية للثيم.
-
-المثال التالي ينشئ ستة مستطيلات بناءً على `Accent4`، يطبق تحولات الإضاءة على خمسة منها، ويحفظ النتيجة:
+المثال التالي ينشئ ستة مستطيلات بناءً على `Accent4`، يطبق تحويلات سطوع على خمس منها، ويحفظ النتيجة:
 
 ```php
 use aspose\slides\ColorTransformOperation;
@@ -167,33 +232,33 @@ try {
 }
 ```
 
-هذه المتغيرات تظل مبنية على لون السمة. إذا تغيّر `Accent4` لاحقًا، تُعاد حساب الألوان المتحوّلة من القيمة الجديدة لـ `Accent4`.
+تظل هذه المتغيّرات مستندة إلى لون السمة. إذا تغير `Accent4` لاحقًا، تُعاد حساب الألوان المحوّلة من قيمة `Accent4` الجديدة.
 
 ### **ربط قيم `SchemeColor` بفتحات `ColorScheme`**
 
-يستخدم تعداد [SchemeColor](https://reference.aspose.com/slides/php-java/aspose.slides/schemecolor/) القيم `Text1`، `Background1`، `Text2`، و`Background2`، بينما يُظهر تعداد [ColorScheme](https://reference.aspose.com/slides/php-java/aspose.slides/colorscheme/) نفس فتحات السمة كـ `Dark1`، `Light1`، `Dark2`، و`Light2`. الترابط ثابت:
+تعدد [SchemeColor](https://reference.aspose.com/slides/php-java/aspose.slides/schemecolor/) يستخدم `Text1`، `Background1`، `Text2`، و`Background2`، بينما يفضح [ColorScheme](https://reference.aspose.com/slides/php-java/aspose.slides/colorscheme/) نفس فتحات السمة كـ`Dark1`، `Light1`، `Dark2`، و`Light2`. الترابط ثابت:
 
 * `Text1` = `Dark1`
 * `Background1` = `Light1`
 * `Text2` = `Dark2`
 * `Background2` = `Light2`
 
-هذه أسماء بديلة لنفس فتحات السمة؛ ليست قيمًا تُحوّل ديناميكيًا من شكل إلى آخر.
+هذه أسماء بديلة لنفس فتحات السمة؛ ليست قيمًا تُحوَّل ديناميكيًا من شكل إلى آخر.
 
 ## **تغيير خطوط السمة**
 
-تحتوي مخطط خطوط السمة على مجموعة خطوط رئيسية للعناوين ومجموعة خطوط ثانوية للنص الأساسي. تُظهر طريقتا [FontScheme::getMajor](https://reference.aspose.com/slides/php-java/aspose.slides/fontscheme/) و[FontScheme::getMinor](https://reference.aspose.com/slides/php-java/aspose.slides/fontscheme/) تلك المجموعات.
+يحتوي مخطط الخط السمة على مجموعة خطوط رئيسية للعناوين ومجموعة خطوط فرعية للنص الأساسي. تُظهر طريقتا [FontScheme::getMajor](https://reference.aspose.com/slides/php-java/aspose.slides/fontscheme/) و[FontScheme::getMinor](https://reference.aspose.com/slides/php-java/aspose.slides/fontscheme/) تلك المجموعات.
 
 يمكن استخدام معرفات خطوط السمة المتوافقة مع PowerPoint في تنسيق النص:
 
-* `+mn-lt` - خط النص الأساسي اللاتيني (Minor Latin Font)
-* `+mj-lt` - خط العنوان اللاتيني (Major Latin Font)
-* `+mn-ea` - خط النص الأساسي الآسيوي الشرقي (Minor East Asian Font)
-* `+mj-ea` - خط العنوان الآسيوي الشرقي (Major East Asian Font)
-* `+mn-cs` - خط النص الأساسي للنص المعقّد (Minor Complex Script Font)
-* `+mj-cs` - خط العنوان للنص المعقّد (Major Complex Script Font)
+* `+mn-lt` - خط النص الأساسي اللاتيني (خط لاتيني صغیر)
+* `+mj-lt` - خط العنوان اللاتيني (خط لاتيني كبیر)
+* `+mn-ea` - خط النص الأساسي الآسيوي الشرقي (خط آسيوي شرقي صغیر)
+* `+mj-ea` - خط العنوان الآسيوي الشرقي (خط آسيوي شرقي كبیر)
+* `+mn-cs` - خط النص الأساسي للخط المعقد (خط معقد صغیر)
+* `+mj-cs` - خط العنوان للخط المعقد (خط معقد كبیر)
 
-المثال التالي ينشئ عنوانًا واحدًا يستخدم خط السمة اللاتيني الرئيسي وخطًا أساسيًا واحدًا يستخدم خط السمة اللاتيني الثانوي. ثم يغيّر خطوط السمة ويحفظ النتيجة:
+المثال التالي ينشئ عنوانًا يستخدم الخط اللاتيني الرئيسي وخط نص أساسي لاتيني، ثم يغيّر خطوط السمة ويحفظ النتيجة:
 
 ```php
 use aspose\slides\FontData;
@@ -222,23 +287,21 @@ try {
 }
 ```
 
-العنوان يتبع الخط الرئيسي والنص الأساسي يتبع الخط الثانوي. النص الذي يحتوي على اسم خط صريح بدلاً من معرف السمة لن يتحول تلقائيًا عندما يتغيّر مخطط خطوط السمة.
+يتبع العنوان الخط الرئيسي والنص الأساسي يتبع الخط الفرعي. النص الذي يحتوي على اسم خط صريح بدلاً من معرف سمة لن يتحول تلقائيًا عند تغيير مخطط خطوط السمة.
 
-يمكن أن تحتوي مجموعات الخطوط الرئيسية والثانوية أيضًا على تعيينات خطوط لأنظمة كتابة فردية، مثل السيريالية، العربية، اليابانية، الجورجية، والثآنا. لفحص، إضافة، استبدال، أو إزالة هذه التعيينات، راجع [Script-Specific Theme Fonts](/slides/ar/php-java/script-specific-font-mappings/).
+يمكن أن تحتوي مجموعات الخطوط الرئيسية والفرعية أيضًا على تعيينات خطوط لأنظمة كتابة فردية، مثل السيريلية، العربية، اليابانية، الجورجية، والثعانية. للتفحص، الإضافة، الاستبدال أو الإزالة، راجع [خطوط السمة الخاصة بالنصوص](/slides/ar/php-java/script-specific-font-mappings/).
 
 {{% alert color="info" title="Tip" %}}
-
 لمزيد من المعلومات حول خطوط العرض، راجع [PowerPoint Fonts](/slides/ar/php-java/powerpoint-fonts/).
-
 {{% /alert %}}
 
 ### **حل مراجع خطوط السمة**
 
-عند فحص النص، يمكن أن تُعيد [FontData::getFontName](https://reference.aspose.com/slides/php-java/aspose.slides/fontdata/) مرجعًا للسمة مثل `+mn-lt` بدلاً من اسم عائلة الخط. استدعِ [FontData::getFontName](https://reference.aspose.com/slides/php-java/aspose.slides/fontdata/) ببيانات السمة الفعّالة المناسبة لحل ذلك المرجع. تُحدِّد البادئان `+mj` و`+mn` مجموعات الخطوط الرئيسية والثانوية؛ تُحدِّد اللاحقان `-lt`، `-ea`، و`-cs` خطوطهم اللاتينية، الآسيوية الشرقية، والنص المعقّد على التوالي.
+عند فحص النص، قد تُعيد [FontData::getFontName](https://reference.aspose.com/slides/php-java/aspose.slides/fontdata/) مرجع سمة مثل `+mn-lt` بدلًا من اسم عائلة الخط. استدعِ [FontData::getFontName](https://reference.aspose.com/slides/php-java/aspose.slides/fontdata/) مع بيانات السمة الفعّالة المناسبة لحل ذلك المرجع. تُحدِّد السافات `+mj` و`+mn` مجموعات الخطوط الرئيسية والفرعية؛ وتُحدِّد اللاحقات `-lt`، `-ea`، و`-cs` الخطوط اللاتينية، الآسيوية الشرقية، والخط المعقد على التوالي.
 
-احصل على السمة الفعّالة عبر [Slide::createThemeEffective](https://reference.aspose.com/slides/php-java/aspose.slides/slide/) على الكائن الذي تُطبق سمةه على النص المفحوص. بالنسبة للنص العادي على شريحة، استدعِ هذه الطريقة على الشريحة بحيث يشمل السياق السمة الموروثة لتلك الشريحة وتجاوزاتها المحلية. عند فحص تخطيط أو ماستر نفسه، استخدم سمةه الفعّالة. لا تفترض أن سمة الماستر الأول تنطبق على كل شريحة.
+احصل على السمة الفعّالة عبر [Slide::createThemeEffective](https://reference.aspose.com/slides/php-java/aspose.slides/slide/) على الكائن الذي تنطبق سمةه على النص المفحوص. للنص العادي على شريحة، استدعِ هذه الطريقة على الشريحة لتشمل السمة الموروثة للشفرة والبدائل المحلية. عند فحص تخطيط أو رأس بحد ذاته، استخدم سمةه الفعّالة. لا تفترض أن سمة الرأس الأول تنطبق على كل شريحة.
 
-المثال التالي ينشئ جزء نصي يُشير صراحةً إلى الخط اللاتيني الثانوي. يهيء مخطط خط شريحة عبر [OverrideTheme::initFontSchemeFromInherited](https://reference.aspose.com/slides/php-java/aspose.slides/overridetheme/) ويعيّن عائلتي الخطوط اللاتينية الرئيسيتين والثانويتين إلى `Arial` و`Calibri`، مما يجعل النتيجة قابلة لإعادة الإنتاج بدون ملف إدخال.
+المثال التالي ينشئ جزء نص يُشير صراحةً إلى الخط اللاتيني الفرعي. يتهيئ مخطط خطوط الشريحة عبر [OverrideTheme::initFontSchemeFromInherited](https://reference.aspose.com/slides/php-java/aspose.slides/overridetheme/) ويحدد عائلات الخطوط اللاتينية الرئيسية والفرعية إلى `Arial` و`Calibri`، مما يجعل النتيجة قابلة للتكرار دون ملف إدخال.
 
 ```php
 use aspose\slides\FontData;
@@ -271,26 +334,26 @@ try {
 }
 ```
 
-الإخراج هو `+mn-lt -> Calibri` يليه `Verdana -> Verdana`. يبقى المرجع المخزن دون تغيير، بينما يُعاد إرجاع اسم العائلة الصريح كما هو. إذا استخدم الجزء `+mj-lt`، لكان سيُحل إلى `Arial` في هذه السمة.
+الناتج هو `+mn-lt -> Calibri` متبوعًا بـ `Verdana -> Verdana`. يبقى المرجع المخزن دون تغيير، بينما يُرجَع اسم العائلة الصريح كما هو. إذا استخدم الجزء `+mj-lt`، سيُحل إلى `Arial` في هذه السمة.
 
-حل مرجع السمة يحدد عائلة الخط المحددة بواسطة السمة. لا يتحقق من توفر الخط أو يحدد ملف الخط المستخدم نهائيًا بعد الاستبدال أو fallback للglyph أثناء التصيير. راجع [Font Selection Sequence](/slides/ar/php-java/font-selection-sequence/) و[Font Substitution](/slides/ar/php-java/font-substitution/) لتلك الخطوات المنفصلة.
+يحدد حل مرجع السمة عائلة الخط المحددة بواسطة السمة. لا يتحقق من توفر الخط أو يحدد ملف الخط المستخدم نهائيًا بعد الاستبدال أو fallback أثناء التجسيد. راجع [Font Selection Sequence](/slides/ar/php-java/font-selection-sequence/) و[Font Substitution](/slides/ar/php-java/font-substitution/) لهذه الخطوات المنفصلة.
 
 ## **نسخ أو تطبيق سمة**
 
-تحلّ سير العمل أدناه مشاكل مختلفة متعلقة بالسمات.
+تحل سير العمل أدناه مشكلات مختلفة متعلقة بالسمة.
 
-### **تطبيق سمة خارجية على شرائح تعتمد على ماستر**
+### **تطبيق سمة خارجية على الشرائح التابعة للرأس (Master)**
 
-استخدم [MasterSlide::applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/php-java/aspose.slides/masterslide/) عندما يكون لديك ملف سمة PowerPoint (`.thmx`) وتريد إعادة تنسيق كل شريحة تعتمد على ماستر معين. اختر الماستر من مجموعة [Presentation::getMasters](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/)، التي يُمثلها [MasterSlideCollection](https://reference.aspose.com/slides/php-java/aspose.slides/masterslidecollection/)، ومرّر مسار ملف السمة إلى الطريقة.
+استخدم [MasterSlide::applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/php-java/aspose.slides/masterslide/) عندما يكون لديك ملف سمة PowerPoint (`.thmx`) وتريد إعادة تنسيق كل الشريحة التي تعتمد على رأس معين. اختر الرأس من مجموعة [Presentation::getMasters](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/)، والتي تمثلها [MasterSlideCollection](https://reference.aspose.com/slides/php-java/aspose.slides/masterslidecollection/)، ومرّر مسار ملف السمة إلى الطريقة.
 
 تنفّذ الطريقة العمليات التالية:
 
-1. تنشئ ماستر شريحة جديد بناءً على الماستر المحدد.
-1. تطبق السمة الخارجية على الماستر الجديد.
-1. تُعيّن الماستر الجديد لجميع الشرائح التي كانت تعتمد سابقًا على الماستر المحدد.
-1. تُعيد كائن [MasterSlide](https://reference.aspose.com/slides/php-java/aspose.slides/masterslide/) المُنشأ حديثًا.
+1. ينشئ شريحة رئيسية جديدة استنادًا إلى الرأس المحدد.  
+2. يطبق السمة الخارجية على الرأس الجديد.  
+3. يعيّن الرأس الجديد لجميع الشرائح التي كانت تعتمد على الرأس المحدد مسبقًا.  
+4. يُعيد الرأس الجديد [MasterSlide](https://reference.aspose.com/slides/php-java/aspose.slides/masterslide/).
 
-المثال التالي يطبق سمة خارجية على الشرائح التي تعتمد على الماستر الأول ويحفظ العرض:
+المثال التالي يطبق سمة خارجية على الشرائح التي تعتمد على الرأس الأول ويحفظ العرض:
 
 ```php
 use aspose\slides\Presentation;
@@ -309,19 +372,19 @@ try {
 }
 ```
 
-قد يتسبب سمة غير صالحة، معطوبة، أو غير مدعومة في حدوث [PptxReadException](https://reference.aspose.com/slides/php-java/aspose.slides/pptxreadexception/). تحقق من صحة المسارات التي يُزودها المستخدمون، وتعامل مع فشل الوصول إلى نظام الملفات، واحفظ العرض فقط بعد تطبيق السمة بنجاح.
+قد يتسبب سمة غير صالحة، تالفة، أو غير مدعومة في حدوث [PptxReadException](https://reference.aspose.com/slides/php-java/aspose.slides/pptxreadexception/). تحقق من صحة المسارات التي يزودها المستخدمون، وتعامل مع فشل الوصول إلى نظام الملفات، واحفظ العرض فقط بعد تطبيق السمة بنجاح.
 
-يُعاد تعيين الشرائح التي كانت تعتمد على الماستر المحدد فقط. الشرائح المرتبطة بماستر آخر تحتفظ بماستراتها الحالية وسيماتها. تُحلّ الألوان، الخطوط، التعبئات، الخطوط، الخلفيات، والتأثيرات المدرة للسمات ضد السمة الخارجية. قد تظل الألوان، الخطوط، التعبئات، والتنسيقات الصريحة التي تم تعيينها مباشرةً دون تغيير. يمكن لتجاوزات المستوى التخطيطي ومستوى الشريحة أيضًا أن تتفوّق على القيم الموروثة من الماستر الجديد.
+يُعاد تعيين الشرائح التي كانت تعتمد على الرأس المحدد فقط. الشرائح المرتبطة برؤاسات أخرى تحتفظ بالرؤاسات والسماة الحالية. تُحل الألوان، الخطوط، التعبئات، الخطوط، الخلفيات، والتأثيرات المدركة للسمة مقابل السمة الخارجية. قد تظل الألوان، الخطوط، التعبئات، والتنسيق الصريح الآخر دون تغيير. يمكن أن تتغلب استبدالات على مستوى التخطيط أو الشريحة على القيم الموروثة من الرأس الجديد.
 
-قد تُشير السمة إلى خطوط غير متوفرة في بيئة وقت التشغيل. للحصول على تصيير وتصدير متسق، ثبّت الخطوط المطلوبة، وفرّها عبر [مصادر الخطوط المخصّصة](/slides/ar/php-java/custom-font/)، أو اضبط [استبدال الخطوط](/slides/ar/php-java/font-substitution/).
+قد تشير السمة إلى خطوط غير متوفرة في بيئة التنفيذ. للحصول على تجسيد وتصدير متسقين، ثبّت الخطوط المطلوبة، أو وفّرها عبر [مصادر الخطوط المخصَّصة](/slides/ar/php-java/custom-font/)، أو اضبط [استبدال الخط](/slides/ar/php-java/font-substitution/).
 
-هذا سير عمل مباشر على مستوى الماستر: تقبل الطريقة مسار ملف `.thmx` ولا تتطلب إنشاء تجاوزات سمة يدوية على مستوى الشريحة أو التخطيط.
+هذا سير عمل مباشر على مستوى الرأس: تقبل الطريقة مسار ملف `.thmx` ولا تتطلب إنشاء استبدالات سمة على مستوى الشريحة أو التخطيط يدويًا.
 
-### **تطبيق سمات خارجية مختلفة في عرض متعدد الماسترات**
+### **تطبيق سمات خارجية مختلفة في عرض متعدد الرؤاسات**
 
-عندما لا يُعرف الماستر المناسب مسبقًا، احصل عليه من شريحة تمثيلية عبر [Slide::getLayoutSlide](https://reference.aspose.com/slides/php-java/aspose.slides/slide/) و[LayoutSlide::getMasterSlide](https://reference.aspose.com/slides/php-java/aspose.slides/layoutslide/). احفظ مراجع الماسترات الأصلية قبل تطبيق أي سمات لأن كل استدعاء يُنشئ ماسترًا آخر في العرض.
+عندما لا يُعرف الرأس المناسب مسبقًا، احصله من شريحة تمثيلية عبر [Slide::getLayoutSlide](https://reference.aspose.com/slides/php-java/aspose.slides/slide/) و[LayoutSlide::getMasterSlide](https://reference.aspose.com/slides/php-java/aspose.slides/layoutslide/). احفظ مراجع الرؤاسات الأصلية قبل تطبيق أي سمات لأن كل استدعاء ينشئ رأسًا آخر في العرض.
 
-المثال التالي يستخدم شرائح من قسمين لتحديد ماستراتها ويطبق سمة خارجية مختلفة على كل مجموعة:
+المثال التالي يستخدم شرائح من قسمين لتحديد رؤاساتهما ويطبق سمة خارجية مختلفة على كل مجموعة:
 
 ```php
 use aspose\slides\Presentation;
@@ -352,11 +415,11 @@ try {
 }
 ```
 
-النداء الأول يؤثّر فقط على الشرائح التي كانت تعتمد على `$firstGroupMaster`، والنداء الثاني يؤثّر فقط على الشرائح التي كانت تعتمد على `$secondGroupMaster`. الشرائح التابعة لأي ماستر آخر لا تُعاد تنسيقها.
+التنفيذ الأول يؤثر فقط على الشرائح التي كانت تعتمد على `$firstGroupMaster`، والثاني يؤثر فقط على الشرائح التي كانت تعتمد على `$secondGroupMaster`. الشرائح المرتبطة بأي رأس آخر لا تُعاد تنسيقها.
 
-### **حفظ سمة المصدر عند نقل الشرائح**
+### **الحفاظ على سمة المصدر عند نقل الشرائح**
 
-إذا رغبت في نقل شريحة إلى عرض آخر مع الحفاظ على تصميمها الأصلي، استنسخ الماستر الأصلي إلى العرض الهدف باستخدام [MasterSlideCollection::addClone](https://reference.aspose.com/slides/php-java/aspose.slides/masterslidecollection/)، ثم استنسخ الشريحة باستخدام [SlideCollection::addClone](https://reference.aspose.com/slides/php-java/aspose.slides/slidecollection/) والماستر المستنسخ. هذا يحمل الماستر وتخطيطاتها والسمة المرتبطة معًا.
+إذا أردت نقل شريحة إلى عرض آخر مع الحفاظ على تصميمها الأصلي، استنسخ الرأس المصدر إلى العرض الهدف عبر [MasterSlideCollection::addClone](https://reference.aspose.com/slides/php-java/aspose.slides/masterslidecollection/)، ثم استنسخ الشريحة عبر [SlideCollection::addClone](https://reference.aspose.com/slides/php-java/aspose.slides/slidecollection/) مع الرأس المستنسخ. ينقل هذا الرأس وتخطيطاته والسمة المرتبطة معه معًا.
 
 ```php
 use aspose\slides\Presentation;
@@ -382,11 +445,11 @@ try {
 }
 ```
 
-هذا هو سير العمل المفضَّل عندما يجب أن تبدو الشريحة المصدرية نفسها في الوجهة. النسخ البسيط للمحتوى على ماستر هدف غير مرتبط قد يغيّر الألوان، الخطوط، الخلفيات، والتأثيرات المدفوعة بالسمّة.
+هذا هو سير العمل المفضَّل عندما يجب أن تبدو الشريحة المصدرية نفسها في الوجهة. مجرد استنساخ المحتوى على رأس وجهة غير مرتبط قد يغيّر الألوان، الخطوط، الخلفيات، والتأثيرات المدفوعة بالسمة.
 
 ### **تطبيق قيم السمة على شريحة موجودة**
 
-إذا كان يجب أن تبقى الشريحة الهدف على ماسترها وتخطيطها الحالي، ابدئ تجاوزًا على مستوى الشريحة من سمة المصدر. تقوم طرق [OverrideTheme::initColorSchemeFrom](https://reference.aspose.com/slides/php-java/aspose.slides/overridetheme/)، [OverrideTheme::initFontSchemeFrom](https://reference.aspose.com/slides/php-java/aspose.slides/overridetheme/)، و[OverrideTheme::initFormatSchemeFrom](https://reference.aspose.com/slides/php-java/aspose.slides/overridetheme/) بنسخ المكوّنات الثلاثة الرئيسية للثيم إلى التجاوز.
+إذا كان على الشريحة الهدف البقاء على رأسها وتخطيطها الحالي، ابدأ استبدالًا على مستوى الشريحة من السمة المصدر. تنسخ طرق [OverrideTheme::initColorSchemeFrom](https://reference.aspose.com/slides/php-java/aspose.slides/overridetheme/)، [OverrideTheme::initFontSchemeFrom](https://reference.aspose.com/slides/php-java/aspose.slides/overridetheme/)، و[OverrideTheme::initFormatSchemeFrom](https://reference.aspose.com/slides/php-java/aspose.slides/overridetheme/) المكوّنات الثلاثة الرئيسية للسمة إلى الاستبدال.
 
 ```php
 use aspose\slides\Presentation;
@@ -412,11 +475,11 @@ try {
 }
 ```
 
-هذا يغيّر السمة المستخدمة لتلك الشريحة دون تغيير السمة الموروثة للشرائح الأخرى. لإزالة التجاوز المحلي والعودة إلى القيم الموروثة، استدعِ [OverrideTheme::clear](https://reference.aspose.com/slides/php-java/aspose.slides/overridetheme/).
+يغيّر هذا السمة المستخدمة لتلك الشريحة دون تغيير السمة الموروثة للشرائح الأخرى. لإزالة الاستبدال المحلي والعودة إلى القيم الموروثة، استدعِ [OverrideTheme::clear](https://reference.aspose.com/slides/php-java/aspose.slides/overridetheme/).
 
-### **تطبيق تجاوز السمة على تخطيط**
+### **تطبيق استبدال سمة على تخطيط**
 
-تطبق التجاوزات على مستوى التخطيط على الشرائح التي تستخدم ذلك التخطيط، إلا إذا كان لشريحة معينة تجاوزها الخاص. يمكن استخدام نفس طرق التهيئة عبر [LayoutSlideThemeManager](https://reference.aspose.com/slides/php-java/aspose.slides/layoutslidethememanager/):
+استبدال على مستوى التخطيط يطبق على الشرائح التي تستخدم ذلك التخطيط، ما لم يكن لدى شريحة معينة استبدالها الخاص. يمكن استخدام نفس طرق التهيئة عبر [LayoutSlideThemeManager](https://reference.aspose.com/slides/php-java/aspose.slides/layoutslidethememanager/):
 
 ```php
 use aspose\slides\Presentation;
@@ -442,17 +505,17 @@ try {
 }
 ```
 
-استخدم سمة ماستر أو سمة على مستوى العرض عندما يجب أن تشترك العديد من التخطيطات والشرائح في نفس التصميم الأساسي، واستخدم تجاوز التخطيط عندما تحتاج عائلة تخطيط واحدة إلى تنسيق مختلف، واستخدم تجاوز الشريحة فقط للاستثناءات الحقيقية. تجعل التجاوزات المفرطة على مستوى الشريحة من الصعب توقع تغييرات السمة العالمية لاحقًا.
+استخدم سمة على مستوى الرأس أو العرض عندما يجب أن تتشارك العديد من التخطيطات والشرائح نفس التصميم الأساسي، واستخدم استبدال التخطيط عندما تحتاج عائلة تخطيط واحدة إلى تنسيق مختلف، واستخدم استبدال الشريحة فقط للاستثناءات الحقيقية. تجعل الاستبدالات المفرطة على مستوى الشريحة تغييرات السمة العامة لاحقًا أصعب في التنبؤ.
 
 ## **تحديث أنماط خلفية السمة**
 
-تُخزَّن تعبئات خلفية السمة في [FormatScheme::getBackgroundFillStyles](https://reference.aspose.com/slides/php-java/aspose.slides/formatscheme/). يمكن لـ PowerPoint عرض خيارات خلفية أكثر في واجهتها من عدد تعريفات التعبئة المخزَّنة فعليًا في هذه المجموعة لأن الواجهة يمكنها دمج تعبئات السمة مع ألوان السمة ومراجع الأنماط الأخرى.
+تُخزَّن تعبئات خلفية السمة في [FormatScheme::getBackgroundFillStyles](https://reference.aspose.com/slides/php-java/aspose.slides/formatscheme/). قد يقدم PowerPoint خيارات خلفية أكثر في واجهته مقارنةً بعدد تعريفات التعبئة الفعلية المخزنة في هذه المجموعة لأن الواجهة يمكنها دمج تعبئات السمة مع ألوان السمة ومراجع أنماط أخرى.
 
 ![معرض أنماط خلفية PowerPoint لسمة عرض](presentation-design_8.png)
 
-قبل استخدام نمط خلفية، افحص المجموعة المخزَّنة و[Background::getStyleIndex](https://reference.aspose.com/slides/php-java/aspose.slides/background/) الحالي. مؤشر النمط `0` يعني عدم وجود تعبئة م thème؛ القيم الموجبة تشير إلى مراجع أنماط خلفية السمة. هذا مختلف عن فهرسة مجموعة PHP مباشرةً، حيث يعني `get_Item(0)` العنصر الأول المخزَّن. لا تفترض أن كل عرض يحتوي على نفس عدد أنماط تعبئة الخلفية.
+قبل استخدام نمط الخلفية، افحص المجموعة المخزَّنة و[Background::getStyleIndex](https://reference.aspose.com/slides/php-java/aspose.slides/background/). مؤشر النمط `0` يعني عدم وجود تعبئة مَسْتَندة إلى سمة؛ القيم الإيجابية هي مراجع أنماط خلفية سمة. هذا يختلف عن فهرسة مجموعة PHP مباشرةً، حيث يعني `get_Item(0)` العنصر الأول المخزَّن. لا تفترض أن كل عرض يحتوي على نفس عدد أنماط تعبئة الخلفية.
 
-المثال التالي يُبلغ عن عدد تعبئات الخلفية المتاحة، يُعيّن مرجع خلفية م thème للماستر الأول، ويحفظ العرض:
+المثال التالي يبلغ عن عدد تعبئات الخلفية المتاحة، يعيّن مرجع خلفية سمة إلى الرأس الأول، ويحفظ العرض:
 
 ```php
 use aspose\slides\BackgroundType;
@@ -477,29 +540,25 @@ try {
 }
 ```
 
-النتيجة المرئية تعتمد على مدخل السمة الذي يُشير إليه الماستر وأي تجاوزات خلفية على مستوى التخطيط أو الشريحة. إذا استخدمت شريحة خلفيتها الخاصة، قد لا يُغيّر تغيير خلفية الماستر فقط تلك الشريحة. استخدم [Background::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/background/) عندما تحتاج إلى معرفة الخلفية النهائية بعد تطبيق الوراثة.
+تعتمد النتيجة الظاهرة على مدخل السمة الذي يشير إليه الرأس وأي استبدالات خلفية على مستوى التخطيط أو الشريحة. إذا استخدمت شريحة خلفيتها الخاصة، قد لا يغيّر تغيير خلفية الرأس تلك الشريحة. استخدم [Background::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/background/) عندما تحتاج إلى معرفة الخلفية النهائية بعد تطبيق الوراثة.
 
 {{% alert color="warning" title="Warning" %}}
-
-لا تعامل مؤشر النمط كفهرس مجموعة يبدأ من الصفر. كذلك تجنّب ترميز رقم نمط من ملف واحد وافتراض أنه سيظهر بنفس الشكل في ملف آخر؛ تعريفات نمط السمة خاصة بالعرض.
-
+لا تتعامل مع مؤشر النمط كأنه فهرس مجموعة يبدأ من الصفر. كذلك تجنّب ترميز رقم نمط من ملف واحد وفرض أنه سيظهر بنفس الشكل في ملف آخر؛ تعريفات أنماط السمة خاصة بالعرض.
 {{% /alert %}}
 
 {{% alert color="info" title="Tip" %}}
-
-للتنسيق المباشر للخلفية والوراثة، راجع [Presentation Background](/slides/ar/php-java/presentation-background/).
-
+للتنسيق الخلفي المباشر ووراثة الخلفية، راجع [Presentation Background](/slides/ar/php-java/presentation-background/).
 {{% /alert %}}
 
 ## **تحديث تأثيرات السمة**
 
-يحتوي مخطط تنسيق السمة على مجموعات منفصلة لتعبئات، خطوط، وتأثيرات أنماط يُعرض من خلال [FormatScheme::getFillStyles](https://reference.aspose.com/slides/php-java/aspose.slides/formatscheme/)، [FormatScheme::getLineStyles](https://reference.aspose.com/slides/php-java/aspose.slides/formatscheme/)، و[FormatScheme::getEffectStyles](https://reference.aspose.com/slides/php-java/aspose.slides/formatscheme/). غالبًا ما تحتوي سمات Office على ثلاثة مدخلات أساسية تتCorrespond بصريًا إلى تنسيقات خفيفة، متوسطة، ومكثفة، لكن يجب على الشيفرة فحص كل مجموعة بدلاً من افتراض عدد ثابت.
+يحتوي مخطط صيغ السمة على مجموعات منفصلة من أنماط التعبئة، الخط، والتأثير تُعرَض عبر [FormatScheme::getFillStyles](https://reference.aspose.com/slides/php-java/aspose.slides/formatscheme/)، [FormatScheme::getLineStyles](https://reference.aspose.com/slides/php-java/aspose.slides/formatscheme/)، و[FormatScheme::getEffectStyles](https://reference.aspose.com/slides/php-java/aspose.slides/formatscheme/). غالبًا ما تحتوي سمات Office على ثلاث إدخالات أساسية تتوافق بصريًا مع تنسيقات خفيفة، معتدلة، وشديدة، لكن يجب فحص كل مجموعة بدلاً من افتراض عدد ثابت.
 
-![تأثيرات السمة الخفيفة، المتوسطة، والمكثفة مطبقة على نفس الشكل](presentation-design_10.png)
+![تأثيرات سمة خفيفة، معتدلة، وشديدة مطبقة على الشكل نفسه](presentation-design_10.png)
 
-عند الوصول إلى هذه المجموعات في PHP، يكون فهرس المجموعة يبدأ من الصفر: `get_Item(0)` هو أول نمط مخزَّن و`get_Item(2)` هو الثالث. مؤشرات مرجع نمط الشكل هي مفهوم منفصل، يُعرض عبر [ShapeStyle](https://reference.aspose.com/slides/php-java/aspose.slides/shapestyle/). تعديل نمط سمة يؤثر على الأشكال التي تُشير إلى ذلك النمط؛ قد تظل الأشكال ذات التنسيق المباشر دون تغيير.
+عند الوصول إلى هذه المجموعات في PHP، يكون فهرس المجموعة يبدأ من الصفر: `get_Item(0)` هو أول نمط مخزَّن و`get_Item(2)` هو الثالث. مؤشرات مرجع نمط الشكل مفهوم منفصل، تُعرَض عبر [ShapeStyle](https://reference.aspose.com/slides/php-java/aspose.slides/shapestyle/). تعديل نمط سمة يؤثر على الأشكال التي تُشير إلى ذلك النمط؛ قد تظل الأشكال ذات التنسيق المباشر دون تغيير.
 
-المثال التالي يتحقق من وجود مدخلات النمط المطلوبة، يغيّر نمط الخط الأول، يغيّر نمط التعبئة الثالث، يُفعّل ظلًا خارجيًا في النمط التأثير الثالث، ويحفظ النتيجة:
+المثال التالي يتأكد من وجود الإدخالات المطلوبة، يغيّر أول نمط خط، يغيّر ثالث نمط تعبئة، يفعّل ظلًا خارجيًا في ثالث نمط تأثير، ويحفظ النتيجة:
 
 ```php
 use aspose\slides\FillType;
@@ -527,15 +586,15 @@ try {
 }
 ```
 
-للأشكال التي تُشير إلى هذه الفتحات، يصبح أول نمط خط سمة أحمر، ويصبح نمط التعبئة الثالث سمة خضراء صلبة، ويكتسب النمط التأثير الثالث ظلًا خارجيًا بمسافة 10 نقاط. لا يزال النتيجة البصرية الدقيقة تعتمد على أي فترات نمط كل شكل يُشير إليها وما إذا كان التنسيق المباشر يتجاوز السمة.
+بالنسبة للأشكال التي تُشير إلى هذه الفتحات، يصبح أول خط سمة أحمر، والثالث تعبئة سمة صلبة خضراء غابية، والثالث تأثير سمة يضيف ظلًا خارجيًا بمسافة 10 نقاط. لا يزال المظهر النهائي يعتمد على أي فتحات نمط كل شكل يُشير إليها وما إذا كان التنسيق المباشر يتجاوز السمة.
 
-![أنماط تأثير السمة بعد تغيير الخط، التعبئة، وإعدادات الظل](presentation-design_11.png)
+![أنماط تأثير السمة بعد تعديل الخط، التعبئة، وإعدادات الظل](presentation-design_11.png)
 
-## **تحديد أنماط تعبئة وخط السمة لشكل**
+## **اختيار أنماط تعبئة وخط السمة لشكل**
 
-يمكن للشكل اختيار تعبئته ومخططه المستقل عبر [ShapeStyle::setFillStyleIndex](https://reference.aspose.com/slides/php-java/aspose.slides/shapestyle/#setFillStyleIndex) و[ShapeStyle::setLineStyleIndex](https://reference.aspose.com/slides/php-java/aspose.slides/shapestyle/#setLineStyleIndex). لكل طريقة، المؤشر `1` يختار المدخل الأول في مجموعة السمة المقابلة (`get_Item(0)`)، والمؤشر `2` يختار الثاني (`get_Item(1)`).
+يمكن للشكل اختيار تعبئته وحدوده بشكل مستقل عبر [ShapeStyle::setFillStyleIndex](https://reference.aspose.com/slides/php-java/aspose.slides/shapestyle/#setFillStyleIndex) و[ShapeStyle::setLineStyleIndex](https://reference.aspose.com/slides/php-java/aspose.slides/shapestyle/#setLineStyleIndex). لكل طريقة، يختار الفهرس `1` الإدخال الأول في مجموعة السمة المقابلة (`get_Item(0)`)، ويختار الفهرس `2` الإدخال الثاني (`get_Item(1)`).
 
-المثال التالي يهيئ نمطين تعبئة (ذهب وسماء زرقاء) ونمطين خط (أزرق غامق 6 pt وأحمر غامق 12 pt) في السمة الافتراضية لعرض جديد. يحفظ الشريحة في ثلاث مراحل لتتمكّن من مقارنة النتائج في PowerPoint.
+المثال التالي يُعدّ نمطين تعبئة (ذهبي وأزرق سماوي) ونمطين خط (أزرق غامق بسمك 6 نقطة وأحمر غامق بسمك 12 نقطة) في السمة الافتراضية لعروض جديدة. يحفظ الشريحة في ثلاث مراحل لتتمكن من مقارنة النتائج في PowerPoint.
 
 ```php
 use aspose\slides\FillType;
@@ -582,23 +641,23 @@ try {
 }
 ```
 
-| الأنماط الأولية | تغيير المخطط الأيمن | تعديل أول تعبئة سمة |
+| الأنماط الأولية | تغيير الحدود اليمنى | تعديل أول تعبئة سمة |
 |:---:|:---:|:---:|
-| ![مستطيلات ذهبية وزرقاء سماوية مع مخططات زرقاء غامقة رقيقة متطابقة](theme-style-initial.png) | ![المستطيل الزرقاء السماوية الآن لديه مخطط أحمر غامق سميك](theme-style-line-changed.png) | ![المستطيل الأيسر الآن أخضر وكلا المخططات دون تغيير](theme-style-fill-changed.png) |
+| ![مستطيلات ذهبية وزرقاء سماوية مع حدود رقيقة زرقاء غامقة متطابقة](theme-style-initial.png) | ![المستطيل الأزرق السماوي الآن له حد سميك أحمر غامق](theme-style-line-changed.png) | ![المستطيل الأيسر الآن أخضر وكلا الحدود غير متغيّرة](theme-style-fill-changed.png) |
 
-اختيار نمط خط مختلف يغيّر فقط مخطط المستطيل الأيمن. تعديل أول تعبئة سمة يُحدّث كل شكل يستخدمها. هنا، يصبح المستطيل الأيسر أخضر فقط.
+تغيّر نمط خط مختلف يغيّر حدود المستطيل الأيمن فقط. تعديل أول تعبئة سمة يحدّث كل الأشكال التي تستخدمه. هنا، يتحول المستطيل الأيسر إلى اللون الأخضر فقط.
 
-على شكل موجود، يمكن للون تعبئة محلي، لون خط، أو سماكة خط أن يتجاوز ذلك الجزء من نمط السمة. إذا لم يُظهر تغيير مؤشر النمط تأثيرًا مرئيًا، تحقق من [التنسيق المباشر](/slides/ar/php-java/shape-formatting/) للشكل.
+على شكل موجود، يمكن للون تعبئة محلي، لون خط، أو سمك خط أن يتجاوز ذلك الجزء من نمط السمة. إذا لم يحدث أي تأثير مرئي عند تغيير فهرس النمط، تحقق من [التنسيق المباشر](/slides/ar/php-java/shape-formatting/).
 
-## **تحديد ما إذا كانت التعبئة الصلبة الفعّالة تستخدم لون سمة**
+## **تحديد ما إذا كان التعبئة الصلبة الفعّالة يستخدم لون سمة**
 
-يمكن أن تُخزن التعبئة مباشرةً على كائن أو تُورَث من فقرة، تخطيط، ماستر، نمط سمة، أو مستوى تنسيق آخر. استدعِ [FillFormat::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/fillformat/) لحل تلك التسلسل الهرمي إلى بيانات تعبئة صلبة غير قابلة للتغيير. أولًا تحقق من نتيجة `getFillType`. فقط عندما تكون `FillType::Solid` يجب قراءة خصائص التعبئة الصلبة.
+يمكن أن تُخزَّن التعبئة مباشرةً على كائن أو تُورَث من فقرة، تخطيط، رأس، نمط سمة، أو مستوى تنسيق آخر. استدعِ [FillFormat::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/fillformat/) لحل تلك السلسلة إلى بيانات تعبئة ثابتة غير قابلة للتغيير. أولًا افحص نتيجة `getFillType`. فقط عندما تكون `FillType::Solid` يجب قراءة خصائص التعبئة الصلبة.
 
-بالنسبة لتعبئة صلبة، تُعيد `getSolidFillColor` القيمة النهائية RGB بعد الوراثة، البحث في السمة، وتطبيق تحولات اللون. تُعيد طريقة `getSolidFillSchemeColor` الفتحة المنطقية المتCorrespond من [SchemeColor](https://reference.aspose.com/slides/php-java/aspose.slides/schemecolor/) مثل `Text1` أو `Accent6`. قيمة `SchemeColor::NotDefined` تعني أن التعبئة الصلبة الفعّالة ليست مبنية على لون مخطط. في سير عمل حيث تكون التعبئات إما ألوان سمة أو ألوان RGB مباشرة، تحدد هذه القيمة تعبئة RGB مباشرة.
+للتعبئة الصلبة، تُرجِع `getSolidFillColor` القيمة النهائية RGB بعد الوراثة، البحث في السمة، وتطبيق تحويلات الألوان. تُرجِع طريقة `getSolidFillSchemeColor` الفتحة المنطقية ذات الصلة من [SchemeColor](https://reference.aspose.com/slides/php-java/aspose.slides/schemecolor/) مثل `Text1` أو `Accent6`. قيمة `SchemeColor::NotDefined` تعني أن التعبئة الصلبة الفعّالة ليست مستندة إلى لون مخطط. في سير عمل حيث تكون التعبئات إما ألوان سمة أو ألوان RGB مباشرة، تحدد هذه القيمة تعبئة RGB مباشرة.
 
-لا تستخدم قيمة [ColorFormat::getSchemeColor](https://reference.aspose.com/slides/php-java/aspose.slides/colorformat/) المحلية وحدها لتصنيف تعبئة. على سبيل المثال، قد لا تحتوي قطعة نص على لون مخطط معرف محليًا، لذا تكون قيمتها المحلية `NotDefined`، بينما تُورّث تعبئتها الفعّالة لون سمة وتُحل إلى `Text1` أو `Accent6`. وعلى العكس، تُظهر `getSolidFillSchemeColor` الفتحة المنطقية التي أنتجت اللون الفعّال، لكنها لا تخبرك ما إذا كانت تلك الفتحة جاءت من الكائن، الفقرة، التخطيط، الماستر، أو مستوى آخر.
+لا تستخدم قيمة [ColorFormat::getSchemeColor](https://reference.aspose.com/slides/php-java/aspose.slides/colorformat/) المحلية وحدها لتصنيف تعبئة. على سبيل المثال، قد لا يحتوي جزء نص على لون مخطط معرف محليًا، وبالتالي تكون قيمته المحلية `NotDefined`، بينما تُورّث تعبئته لون سمة وتُحل إلى `Text1` أو `Accent6`. بالعكس، تُخبرك `getSolidFillSchemeColor` أي فئة من السمة أنتجت اللون الفعلي، لكنها لا تخبرك ما إذا كانت تلك الفتحة جاءت من الكائن، الفقرة، التخطيط، الرأس، أو مستوى آخر في هيكل التنسيق.
 
-المثال التالي يحمل عرضًا، يدقق كل تعبئات الأشكال وتعبئات قطع النص، يطبع كل قيمة RGB نهائية والقيمة المخططة المرتبطة، ويُعلِّم التعبئات الصلبة التي لن تتعقّب تغيّر ألوان السمة:
+المثال التالي يحمل عرضًا، يراجع تعبئات الأشكال وتعبئات أجزاء النص، يطبع كل قيمة RGB نهائية واللون المخطط المرتبط، ويشير إلى التعبئات الصلبة التي لن تتتبع تغييرات ألوان السمة:
 
 ```php
 use aspose\slides\FillType;
@@ -660,13 +719,13 @@ try {
 }
 ```
 
-الفرع `NotDefined` يوفر قائمة تدقيق لتعبئات صلبة لن تستجيب لتغيّرات فتحة لون السمة. راجع تلك الكائنات عندما يجب أن يتبع العرض لوحة ألوان علامة تجارية جديدة. لا يزال قيمة RGB المبلغ عنها تُظهر المظهر الحالي، بينما تُوضح القيمة المخططة ما إذا كان هذا المظهر مرتبطًا بالسمة.
+توفِّر الفرع `NotDefined` قائمة تدقيق للتعبئات الصلبة التي لن تستجيب لتغييرات فتحات ألوان السمة. راجع تلك الكائنات عندما يجب أن يتبع عرضك لوحة ألوان علامة تجارية جديدة. لا يزال قيمة RGB المعروضة تُظهر المظهر الحالي، بينما توضح قيمة المخطط ما إذا كان هذا المظهر متصلًا بالسمة.
 
-كائنات الصيغة الفعّالة هي لقطة. بعد تغيير سمة العرض، أو تجاوز سمة، أو أي تنسيق موروث، استدعِ `getEffective` مرة أخرى واقرأ بيانات التعبئة الفعّالة الجديدة قبل المقارنة أو الإبلاغ عن الألوان.
+كائنات الصيغة الفعّالة هي لقطات. بعد تغيير سمة العرض، أو استبدال سمة، أو أي تنسيق مُورَّث، استدعِ `getEffective` مرة أخرى واقرأ بيانات التعبئة الفعّالة الجديدة قبل المقارنة أو الإبلاغ عن الألوان.
 
 ## **قراءة قيم السمة الفعّالة**
 
-تخبرك كائنات السمة الخام بما تم تعريفه على مستوى معين. تُخبِرك القيم الفعّالة بما يستخدمه الشريحة أو الشكل فعليًا بعد حل الوراثة والتجاوزات المحلية. لشريحة، استدعِ [BaseOverrideThemeManager::createThemeEffective](https://reference.aspose.com/slides/php-java/aspose.slides/baseoverridethememanager/). للخلفية، استخدم [Background::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/background/)، وللتعبئة استخدم [FillFormat::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/fillformat/).
+تُظهر كائنات السمة الخام ما تم تعريفه عند مستوى معين. تُظهر القيم الفعّالة ما يستخدمه الشريحة أو الشكل فعليًا بعد حل الوراثة والاستبدالات المحلية. لشريحة، استدعِ [BaseOverrideThemeManager::createThemeEffective](https://reference.aspose.com/slides/php-java/aspose.slides/baseoverridethememanager/). للخلفية، استخدم [Background::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/background/)، وللتعبئة، استخدم [FillFormat::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/fillformat/).
 
 المثال التالي يقرأ السمة الفعّالة، الخلفية، وتعبئة الشكل الأول من شريحة:
 
@@ -698,22 +757,22 @@ try {
 }
 ```
 
-استخدم البيانات الفعّالة للتشخيصات، التحقق من الصحة، والمقارنات. إذا فحصت فقط [Presentation::getMasterTheme](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/)، قد تفوتك تجاوزات ماستر، تخطيط، شريحة، أو شكل تُغيّر المظهر النهائي.
+استخدم البيانات الفعّالة لتشخيص التجسيد، التحقق، والمقارنات. إذا فحصت فقط [Presentation::getMasterTheme](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/)، قد تغفل استبدالًا في رأس، تخطيط، شريحة، أو شكل يُغيّر المظهر النهائي.
 
 ## **الأسئلة المتكررة**
 
-**هل تطبيق سمة خارجية يؤثر على كل شريحة في العرض؟**
+**هل يؤثر تطبيق سمة خارجية على كل شريحة في العرض؟**
 
-لا. [MasterSlide::applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/php-java/aspose.slides/masterslide/) يُعيد تعيين الشرائح التي تعتمد على الماستر المحدد فقط. الشرائح التي تستخدم ماسترات أخرى تحتفظ بسمااتها الحالية.
+لا. [MasterSlide::applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/php-java/aspose.slides/masterslide/) يعيد تعيين الشرائح التي تعتمد فقط على الرأس المحدد. الشرائح التي تستخدم رؤاسات أخرى تحتفظ بالسماات الحالية.
 
-**هل يمكنني تطبيق سمة على شريحة واحدة دون تغيير الماستر؟**
+**هل يمكنني تطبيق سمة على شريحة واحدة دون تغيير الرأس؟**
 
-نعم. استخدم [SlideThemeManager](https://reference.aspose.com/slides/php-java/aspose.slides/slidethememanager/) الخاص بالشريحة وابدأ سمة التجاوز الخاصة بها. يبقى التغيير محليًا لتلك الشريحة؛ تستمر الشرائح الأخرى في وراثة سماتها الحالية.
+نعم. استخدم [SlideThemeManager](https://reference.aspose.com/slides/php-java/aspose.slides/slidethememanager/) الخاص بالشريحة وتهيئ استبدال السمة الخاص به. يبقى التغيير محليًا لتلك الشريحة؛ تستمر الشرائح الأخرى في وراثة السمات الحالية.
 
 **ما هي الطريقة الأكثر أمانًا لنقل سمة من عرض إلى آخر؟**
 
-عند نقل شريحة والحفاظ على مظهر المصدر، استنسخ الماستر المصدر إلى الوجهة واستنسخ الشريحة مع ذلك الماستر باستخدام [MasterSlideCollection::addClone](https://reference.aspose.com/slides/php-java/aspose.slides/masterslidecollection/) و[SlideCollection::addClone](https://reference.aspose.com/slides/php-java/aspose.slides/slidecollection/). هذا يحافظ على الماستر، التخطيطات، والسمة معًا.
+عند نقل شريحة والحفاظ على مظهرها الأصلي، استنسخ الرأس المصدر إلى الوجهة واستنسخ الشريحة باستخدام [MasterSlideCollection::addClone](https://reference.aspose.com/slides/php-java/aspose.slides/masterslidecollection/) و[SlideCollection::addClone](https://reference.aspose.com/slides/php-java/aspose.slides/slidecollection/). يحتفظ ذلك بالرأس، التخطيطات، والسمة معًا.
 
-**كيف يمكنني رؤية القيم الفعّالة بعد الوراثة والتجاوزات؟**
+**كيف يمكنني رؤية القيم الفعّالة بعد الوراثة والاستبدالات؟**
 
-استخدم [BaseOverrideThemeManager::createThemeEffective](https://reference.aspose.com/slides/php-java/aspose.slides/baseoverridethememanager/) لسمة شريحة أو تخطيط، والطُرُق الفعّالة المقابلة لكائنات التنسيق مثل [Background::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/background/) و[FillFormat::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/fillformat/). تُعيد هذه الواجهات القيم المحلولة بعد تطبيق الوراثة والتجاوزات.
+استخدم [BaseOverrideThemeManager::createThemeEffective](https://reference.aspose.com/slides/php-java/aspose.slides/baseoverridethememanager/) لشريحة أو سمة تخطيط، واستخدم طرق البيانات الفعّالة المقابلة لكائنات الصيغة مثل [Background::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/background/) و[FillFormat::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/fillformat/). تُعيد هذه الواجهات القيم المحلولة بعد تطبيق الوراثة والاستبدالات.

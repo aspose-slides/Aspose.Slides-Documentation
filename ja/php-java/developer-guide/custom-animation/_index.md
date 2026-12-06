@@ -1,5 +1,5 @@
 ---
-title: PHPでカスタム アニメーション 動作を作成および変更する
+title: PHPでカスタム アニメーション 動作を作成および変更
 linktitle: カスタム アニメーション
 type: docs
 weight: 151
@@ -12,34 +12,34 @@ keywords:
 - プレゼンテーション
 - PHP
 - Aspose.Slides
-description: "Java 経由で PHP 用 Aspose.Slides を使用して、PowerPoint プレゼンテーション内のカスタム アニメーション 動作および編集可能なモーション パスを作成、検査、変更します。"
+description: "Aspose.Slides for PHP via Java を使用して、PowerPoint プレゼンテーション内のカスタム アニメーション 動作と編集可能なモーション パスを作成、検査、変更します。"
 ---
 ## **概要**
 
-カスタム アニメーション 動作を使用すると、色の変更、形状の回転、編集可能なモーション パスに従うなど、アニメーション効果内の個々の操作を制御できます。このガイドでは、動作の作成と組み合わせ、タイミングの設定、既存のアニメーションの検査と変更、そしてプロパティがプレゼンテーションの保存と再読み込み後も保持されることを確認する方法を示します。
+カスタム アニメーション 動作を使用すると、色の変更、図形の回転、編集可能なモーション パスの追従など、アニメーション効果内の個々の操作を制御できます。このガイドでは、動作の作成と組み合わせ、タイミングの構成、既存のアニメーションの検査と変更、そしてプロパティがプレゼンテーションの保存と再オープン後も保持されることを確認する方法を示します。
 
-事前定義された効果やクリック トリガーについては、[シェイプ アニメーション](/slides/ja/php-java/shape-animation/) を参照してください。
+事前定義された効果やクリック トリガーについては、[Shape Animation](/slides/ja/php-java/shape-animation/) を参照してください。
 
 ## **アニメーション モデルの理解**
 
 アニメーションは **Timeline → Sequence → Effect → Behaviors** の階層で構成されます。
 
 - 各スライドには、メイン シーケンスとインタラクティブ シーケンスを含むタイムラインがあります。
-- [Sequence](https://reference.aspose.com/slides/ja/php-java/aspose.slides/sequence/) は、異なる形状を対象にできる効果を保持します。
-- [Effect](https://reference.aspose.com/slides/ja/php-java/aspose.slides/effect/) は、対象形状、プリセット、サブタイプ、効果のタイミングを識別します。
-- [Effect::getBehaviors](https://reference.aspose.com/slides/ja/php-java/aspose.slides/effect/getbehaviors/) が返すコレクションには、色の変更、移動、回転、プロパティ設定など、効果を実装する操作が含まれます。
+- [Sequence](https://reference.aspose.com/slides/php-java/aspose.slides/sequence/) には、異なる図形を対象にできる効果が含まれます。
+- [Effect](https://reference.aspose.com/slides/php-java/aspose.slides/effect/) は対象図形、プリセット、サブタイプ、効果のタイミングを識別します。
+- [Effect::getBehaviors](https://reference.aspose.com/slides/php-java/aspose.slides/effect/#getBehaviors) が返すコレクションには、色の変更、移動、回転、プロパティ設定など、効果を実装する操作が含まれます。
 
 ## **個別の動作の作成**
 
-[Sequence::addEffect](https://reference.aspose.com/slides/ja/php-java/aspose.slides/sequence/addeffect/) を呼び出して効果を作成し、[getBehaviors](https://reference.aspose.com/slides/ja/php-java/aspose.slides/effect/getbehaviors/) コレクションにアクセスします。プリセットを使用するとこのコレクションが自動的に構成されます。プリセットを拡張する場合はその操作を保持し、意図的に置き換える場合は [clear](https://reference.aspose.com/slides/ja/php-java/aspose.slides/behaviorcollection/clear/) を使用します。
+[Sequence::addEffect](https://reference.aspose.com/slides/php-java/aspose.slides/sequence/#addEffect) を呼び出して効果を作成し、[getBehaviors](https://reference.aspose.com/slides/php-java/aspose.slides/effect/#getBehaviors) コレクションにアクセスします。プリセットはこのコレクションを自動的に埋めることができます。プリセットを拡張する場合はその操作を保持し、意図的に置き換える場合は [clear](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorcollection/#clear) を使用します。
 
-[BehaviorFactory](https://reference.aspose.com/slides/ja/php-java/aspose.slides/behaviorfactory/) は、以下に示す 8 種類の動作を作成します。モーションに関しては [Build a Motion Path](#build-a-motion-path) を参照してください。各スニペットにはインポート文が含まれ、PHP/Java Bridge と Aspose.Slides PHP ライブラリがロードされていることを前提としています。後続の編集例では使用する出力ファイルを明記します。
+[BehaviorFactory](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/) は以下に示す 8 種類の動作を作成します。モーションは [Build a Motion Path](#build-a-motion-path) で取り上げます。各スニペットにはインポート文が含まれ、PHP/Java Bridge と Aspose.Slides PHP ライブラリがロードされていることを前提としています。後の編集例では使用する出力ファイルを明示しています。
 
 ### **回転**
 
-[createRotationEffect](https://reference.aspose.com/slides/ja/php-java/aspose.slides/behaviorfactory/createrotationeffect/) で回転効果を作成します。[getBy](https://reference.aspose.com/slides/ja/php-java/aspose.slides/rotationeffect/getby/) で相対角度（度）を指定し、[getFrom](https://reference.aspose.com/slides/ja/php-java/aspose.slides/rotationeffect/getfrom/) と [getTo](https://reference.aspose.com/slides/ja/php-java/aspose.slides/rotationeffect/getto/) で開始点と終了点を指定します。
+[createRotationEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createRotationEffect) を使用して回転を作成します。[getBy](https://reference.aspose.com/slides/php-java/aspose.slides/rotationeffect/#getBy) で相対角度（度）を指定し、[getFrom](https://reference.aspose.com/slides/php-java/aspose.slides/rotationeffect/#getFrom) と [getTo](https://reference.aspose.com/slides/php-java/aspose.slides/rotationeffect/#getTo) で端点を指定します。
 
-この例は Spin 効果で開始し、プリセットの操作を 1 つの回転動作に置き換え、2 秒間の期間を設定します。90 度の相対角度は、形状の開始向きからの 1/4 回転を表すため、明示的な開始角度は不要です。
+例では Spin 効果を開始点とし、プリセットの操作を 1 つの回転動作に置き換え、継続時間を 2 秒に設定しています。90 度の相対角度は図形の開始向きから 1/4 回転を表すため、開始角度を明示的に指定する必要はありません。
 
 ```php
 use aspose\slides\BehaviorFactory;
@@ -74,13 +74,13 @@ try {
 }
 ```
 
-`rotation.pptx` には 1 つの形状と 1 つの回転動作が含まれます。以下のコレクション、タイミング、回転編集例はこのファイルを使用します。
+`rotation.pptx` には 1 つの図形と 1 つの回転動作が含まれます。以下のコレクション、タイミング、回転編集例はこのファイルを使用します。
 
 ### **拡大縮小**
 
-[createScaleEffect](https://reference.aspose.com/slides/ja/php-java/aspose.slides/behaviorfactory/createscaleeffect/) を X/Y のパーセンテージで使用します。[getFrom](https://reference.aspose.com/slides/ja/php-java/aspose.slides/scaleeffect/getfrom/) と [getTo](https://reference.aspose.com/slides/ja/php-java/aspose.slides/scaleeffect/getto/) が開始サイズと終了サイズを示し、[getBy](https://reference.aspose.com/slides/ja/php-java/aspose.slides/scaleeffect/getby/) が相対変化を示します。ここで 100 は元のサイズを意味します。
+[createScaleEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createScaleEffect) を X/Y パーセンテージで使用します。[getFrom](https://reference.aspose.com/slides/php-java/aspose.slides/scaleeffect/#getFrom) と [getTo](https://reference.aspose.com/slides/php-java/aspose.slides/scaleeffect/#getTo) が開始サイズと終了サイズを示し、[getBy](https://reference.aspose.com/slides/php-java/aspose.slides/scaleeffect/#getBy) が相対変化を示します。ここで 100 は元のサイズを表します。
 
-例では、2 秒間で両方の次元を 100% から 125% に拡大します。水平・垂直のパーセンテージを同じにすると形状の比率が保たれ、異なるパーセンテージにすると一方が伸びます。
+例では両方の次元を 100% から 125% に 2 秒かけて拡大します。水平・垂直のパーセンテージを同等にすると図形の比率が保たれ、異なるパーセンテージにすると一方の次元がより伸びます。
 
 ```php
 use aspose\slides\BehaviorFactory;
@@ -121,13 +121,15 @@ try {
 
 ### **色**
 
-[createColorEffect](https://reference.aspose.com/slides/ja/php-java/aspose.slides/behaviorfactory/createcoloreffect/) で塗りの色を青からオレンジに変更します。[getFrom](https://reference.aspose.com/slides/ja/php-java/aspose.slides/coloreffect/getfrom/) と [getTo](https://reference.aspose.com/slides/ja/php-java/aspose.slides/coloreffect/getto/) が色、[getBy](https://reference.aspose.com/slides/ja/php-java/aspose.slides/coloreffect/getby/) が色オフセットです。動作の [BehaviorPropertyCollection](https://reference.aspose.com/slides/ja/php-java/aspose.slides/behaviorpropertycollection/) がアニメーション対象の属性を識別します。
+[ColorEffect::setColorSpace](https://reference.aspose.com/slides/php-java/aspose.slides/coloreffect/#setColorSpace) で [getFrom](https://reference.aspose.com/slides/php-java/aspose.slides/coloreffect/#getFrom) と [getTo](https://reference.aspose.com/slides/php-java/aspose.slides/coloreffect/#getTo) の塗りつぶしカラー間の補間方法を選択します。[ColorSpace::RGB](https://reference.aspose.com/slides/php-java/aspose.slides/colorspace/) は赤・緑・青チャンネルを補間します。HSL は色相・彩度・明度を使用します。HSL の場合、[ColorEffect::setDirection](https://reference.aspose.com/slides/php-java/aspose.slides/coloreffect/#setDirection) で色相環上の [clockwise or counterclockwise](https://reference.aspose.com/slides/php-java/aspose.slides/colordirection/) の経路を選択します。どちらの方向も、図形は位置を保ったまま開始色から終了色へ変化します。
 
-形状の単色塗りは青で初期化され、アニメーションの開始色と一致します。塗り色属性を選択することで、動作が変更すべき形状の部分が決まります。保存された効果は 2 秒間でオレンジへ遷移することを示しています。
+例では [createColorEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createColorEffect) を使って 3 つの矩形の塗りを赤から青へアニメーションさせます。すべて同時に開始し、6 秒間再生します。
 
 ```php
 use aspose\slides\BehaviorFactory;
 use aspose\slides\BehaviorProperty;
+use aspose\slides\ColorDirection;
+use aspose\slides\ColorSpace;
 use aspose\slides\EffectSubtype;
 use aspose\slides\EffectTriggerType;
 use aspose\slides\EffectType;
@@ -138,40 +140,56 @@ use aspose\slides\ShapeType;
 
 $baseDirectory = getcwd();
 
+$red = new Java("java.awt.Color", 255, 0, 0);
 $blue = new Java("java.awt.Color", 0, 0, 255);
 
 $presentation = new Presentation();
 try {
     $slide = $presentation->getSlides()->get_Item(0);
 
-    $shape = $slide->getShapes()->addAutoShape(ShapeType::Rectangle, 100, 100, 160, 80);
-    $shape->getFillFormat()->setFillType(FillType::Solid);
-    $shape->getFillFormat()->getSolidFillColor()->setColor($blue);
-
-    $effect = $slide->getTimeline()->getMainSequence()->addEffect($shape, EffectType::ChangeFillColor, EffectSubtype::None, EffectTriggerType::OnClick);
-    $effect->getBehaviors()->clear();
-
     $factory = new BehaviorFactory();
-    $color = $factory->createColorEffect();
-    $color->getProperties()->add(BehaviorProperty::getFillColor()->getValue());
-    $color->getFrom()->setColor($blue);
-    $orange = new Java("java.awt.Color", 255, 165, 0);
-    $color->getTo()->setColor($orange);
-    $color->getTiming()->setDuration(2);
 
-    $effect->getBehaviors()->add($color);
+    $labels = ["RGB", "HSL clockwise", "HSL counterclockwise"];
+    $spaces = [ColorSpace::RGB, ColorSpace::HSL, ColorSpace::HSL];
+    $directions = [ColorDirection::Clockwise, ColorDirection::Clockwise, ColorDirection::CounterClockwise];
 
-    $presentation->save($baseDirectory . DIRECTORY_SEPARATOR . "color.pptx", SaveFormat::Pptx);
+    $x = 30;
+    foreach ($labels as $i => $label) {
+        $shape = $slide->getShapes()->addAutoShape(ShapeType::Rectangle, $x, 190, 210, 120);
+        $shape->addTextFrame($label);
+        $shape->getFillFormat()->setFillType(FillType::Solid);
+        $shape->getFillFormat()->getSolidFillColor()->setColor($red);
+
+        $effect = $slide->getTimeline()->getMainSequence()->addEffect($shape, EffectType::ChangeFillColor, EffectSubtype::None, EffectTriggerType::WithPrevious);
+        $effect->getBehaviors()->clear();
+
+        $color = $factory->createColorEffect();
+        $color->getProperties()->add(BehaviorProperty::getFillColor()->getValue());
+        $color->getFrom()->setColor($red);
+        $color->getTo()->setColor($blue);
+        $color->setColorSpace($spaces[$i]);
+        $color->setDirection($directions[$i]);
+        $color->getTiming()->setDuration(6);
+        $effect->getBehaviors()->add($color);
+
+        $x += 225;
+    }
+
+    $presentation->save($baseDirectory . DIRECTORY_SEPARATOR . "color-spaces.pptx", SaveFormat::Pptx);
 } finally {
     $presentation->dispose();
 }
 ```
 
+`color-spaces.pptx` を PowerPoint で開き **F5** キーでスライドショーを開始します。遷移の途中で塗りの変化を確認してください。RGB 矩形は濃い紫を通過し、時計回り HSL 矩形は緑を、反時計回り HSL 矩形は明るいマゼンタを通過します。
+
+![3 つの矩形が PowerPoint でそれぞれ濃い紫、緑、マゼンタを経由して赤から青へ変化する様子](color-spaces.gif)
+
 ### **フィルター**
 
-[createFilterEffect](https://reference.aspose.com/slides/ja/php-java/aspose.slides/behaviorfactory/createfiltereffect/) でワイプを選択します。[getType](https://reference.aspose.com/slides/ja/php-java/aspose.slides/filtereffect/gettype/)、[getSubtype](https://reference.aspose.com/slides/ja/php-java/aspose.slides/filtereffect/getsubtype/)、[getReveal](https://reference.aspose.com/slides/ja/php-java/aspose.slides/filtereffect/getreveal/) がフィルター、方向、表示/非表示を指定します。
+[createFilterEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createFilterEffect) を使用してワイプを選択します。[getType](https://reference.aspose.com/slides/php-java/aspose.slides/filtereffect/#getType)、[getSubtype](https://reference.aspose.com/slides/php-java/aspose.slides/filtereffect/#getSubtype)、[getReveal](https://reference.aspose.com/slides/php-java/aspose.slides/filtereffect/#getReveal) がフィルター、方向、表示または非表示を指定します。
 
-この例は、右方向サブタイプで形状を表示する 2 秒間のワイプを構成します。フィルター設定は効果内部の動作に属するため、プリセットの元の操作を削除した後に設定します。
+この例では右方向サブタイプの 2 秒ワイプで図形を表示するよう構成します。フィルター設定は効果内部の動作に属するため、プリセットの元の操作を削除した後に設定します。
 
 ```php
 use aspose\slides\BehaviorFactory;
@@ -213,9 +231,9 @@ try {
 
 ### **プロパティ**
 
-[createPropertyEffect](https://reference.aspose.com/slides/ja/php-java/aspose.slides/behaviorfactory/createpropertyeffect/) で不透明度をアニメーション化します。[getFrom](https://reference.aspose.com/slides/ja/php-java/aspose.slides/propertyeffect/getfrom/)、[getTo](https://reference.aspose.com/slides/ja/php-java/aspose.slides/propertyeffect/getto/)、[getBy](https://reference.aspose.com/slides/ja/php-java/aspose.slides/propertyeffect/getby/) は文字列で、[getValueType](https://reference.aspose.com/slides/ja/php-java/aspose.slides/propertyeffect/getvaluetype/) と [getCalcMode](https://reference.aspose.com/slides/ja/php-java/aspose.slides/propertyeffect/getcalcmode/) によって解釈されます。3 つすべてを無差別に設定するのではなく、エンドポイントまたは相対オフセットを選択してください。
+[createPropertyEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createPropertyEffect) を使用して不透明度をアニメーション化します。[getFrom](https://reference.aspose.com/slides/php-java/aspose.slides/propertyeffect/#getFrom)、[getTo](https://reference.aspose.com/slides/php-java/aspose.slides/propertyeffect/#getTo)、[getBy](https://reference.aspose.com/slides/php-java/aspose.slides/propertyeffect/#getBy) は文字列で、[getValueType](https://reference.aspose.com/slides/php-java/aspose.slides/propertyeffect/#getValueType) および [getCalcMode](https://reference.aspose.com/slides/php-java/aspose.slides/propertyeffect/#getCalcMode) によって解釈されます。3 つすべてを同時に設定するのではなく、開始点・終了点または相対オフセットのいずれかを選択してください。
 
-ここでは属性として不透明度を選び、数値文字列は 25% の不透明度からフル不透明度への変化を表します。線形補間により徐々に変化します。他の属性に適用する場合は、属性に適した値タイプとエンドポイント値を選びます。
+ここでは属性として不透明度を選び、数値文字列で 25% の不透明度から完全な不透明度への変化を表しています。線形補間によりこれらの値の間を徐々に変化します。他の属性に合わせて使用する場合は、適切な値タイプとエンドポイント値を選択してください。
 
 ```php
 use aspose\slides\BehaviorFactory;
@@ -257,11 +275,11 @@ try {
 }
 ```
 
-### **設定**
+### **設定 (Set)**
 
-[createSetEffect](https://reference.aspose.com/slides/ja/php-java/aspose.slides/behaviorfactory/createseteffect/) を使用して、[getTo](https://reference.aspose.com/slides/ja/php-java/aspose.slides/seteffect/getto/) により可視性を割り当てます。設定動作はエンドポイント間を補間しません。
+[createSetEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createSetEffect) を使用して [getTo](https://reference.aspose.com/slides/php-java/aspose.slides/seteffect/#getTo) で可視性を割り当てます。Set 動作はエンドポイント間を補間しません。
 
-この例では可視性属性を選択し、動作実行時に文字列 `visible` を割り当てます。最小プレゼンテーションでは矩形は既に表示されているため、単体では目に見える変化は生じないことがあります。これは、形状の表示/非表示を制御する他の動作と組み合わせる際に有用です。
+例では可視性属性を選び、動作実行時に文字列 `visible` を割り当てます。この最小プレゼンテーションでは矩形はすでに可視なので、単独では目立った視覚変化はありません。この操作は、図形の表示/非表示を制御する他の効果と組み合わせて使用するのに有用です。
 
 ```php
 use aspose\slides\BehaviorFactory;
@@ -299,9 +317,9 @@ try {
 
 ### **コマンド**
 
-[createCommandEffect](https://reference.aspose.com/slides/ja/php-java/aspose.slides/behaviorfactory/createcommandeffect/) を使用し、[getType](https://reference.aspose.com/slides/ja/php-java/aspose.slides/commandeffect/gettype/)、[getCommandString](https://reference.aspose.com/slides/ja/php-java/aspose.slides/commandeffect/getcommandstring/)、[getShapeTarget](https://reference.aspose.com/slides/ja/php-java/aspose.slides/commandeffect/getshapetarget/) を構成します。作業ディレクトリに `sample.wav` という WAV 録音ファイルを配置してください。この例では [addAudioFrameEmbedded](https://reference.aspose.com/slides/ja/php-java/aspose.slides/shapecollection/addaudioframeembedded/) で埋め込み、再生コマンドを音声フレームに付加します。
+[createCommandEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createCommandEffect) を使用し、[getType](https://reference.aspose.com/slides/php-java/aspose.slides/commandeffect/#getType)、[getCommandString](https://reference.aspose.com/slides/php-java/aspose.slides/commandeffect/#getCommandString)、[getShapeTarget](https://reference.aspose.com/slides/php-java/aspose.slides/commandeffect/#getShapeTarget) を構成します。作業ディレクトリに `sample.wav` という名前の WAV 録音ファイルを配置してください。この例では [addAudioFrameEmbedded](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addAudioFrameEmbedded) で埋め込み、再生コマンドをオーディオ フレームに付加します。
 
-音声フレームは効果の対象でもあり、コマンドの対象でもあります。これにより埋め込み録音への再生要求が結び付けられ、コマンド文字列単体ではどのメディアオブジェクトを制御するかは特定できません。効果はスライドショー中のクリックで開始するよう設定されています。
+オーディオ フレームは効果のターゲットでもあり、コマンドのターゲットでもあります。これにより再生要求が埋め込み録音に結び付けられ、コマンド文字列だけではどのメディアオブジェクトを制御するか特定できません。効果はスライドショー中のクリックで開始するよう構成されています。
 
 ```php
 use aspose\slides\BehaviorFactory;
@@ -343,13 +361,13 @@ try {
 }
 ```
 
-保存後は `command.pptx` にコマンドが格納されますが、録音は再生されません。再生には、コマンドとそのメディア対象をサポートするスライドショー プレイヤーが必要です。
+保存すると `command.pptx` にコマンドが格納されますが、録音は再生されません。再生にはコマンドとメディア ターゲットをサポートするスライドショー プレーヤーが必要です。
 
 ## **動作コレクションの管理**
 
-[BehaviorCollection](https://reference.aspose.com/slides/ja/php-java/aspose.slides/behaviorcollection/) は [add](https://reference.aspose.com/slides/ja/php-java/aspose.slides/behaviorcollection/add/)、[insert](https://reference.aspose.com/slides/ja/php-java/aspose.slides/behaviorcollection/insert/)、[remove](https://reference.aspose.com/slides/ja/php-java/aspose.slides/behaviorcollection/remove/)、[removeAt](https://reference.aspose.com/slides/ja/php-java/aspose.slides/behaviorcollection/removeat/) をサポートします。この例では `rotation.pptx` を開き、拡大縮小を追加し、回転の前に挿入し、回転を削除します。同一オブジェクトの削除と再挿入はコピーを作成せずに位置を変更します。
+[BehaviorCollection](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorcollection/) は [add](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorcollection/#add)、[insert](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorcollection/#insert)、[remove](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorcollection/#remove)、[removeAt](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorcollection/#removeAt) をサポートします。この例では `rotation.pptx` を開き、スケーリングを追加し、回転の前に移動し、回転を削除します。同一オブジェクトを削除して再挿入するとコピーが作成されず位置だけが変更されます。
 
-編集シーケンスによりコレクションは「回転‑拡大縮小」→「拡大縮小‑回転」→「拡大縮小」の順に変化します。インデックスは現在のコレクションを基準とするため、再配置後の回転の新しいインデックスで削除が行われます。最終的な列挙で保存される動作が確認できます。
+編集の順序はコレクションを回転‑スケール → スケール‑回転 → スケール のみへと変化させます。インデックスは現在のコレクションを基準にするため、削除は再配置後の回転の新しいインデックスを使用します。最終的な列挙で保存される動作が確認できます。
 
 ```php
 use aspose\slides\BehaviorFactory;
@@ -388,17 +406,17 @@ try {
 }
 ```
 
-出力は `ScaleEffect` だけで、拡大縮小のみが残ります。コレクションの順序だけで動作が順に実行されるわけではありません。すべての操作を置き換える場合にのみコレクションをクリアしてください。
+出力は `ScaleEffect` だけです。コレクションの順序自体は動作を順次実行させるスケジュールにはなりません。すべての操作を置き換える場合にのみコレクションをクリアしてください。
 
-## **動作タイミングの設定**
+## **動作タイミングの構成**
 
-動作には [Timing](https://reference.aspose.com/slides/ja/php-java/aspose.slides/timing/) があり、[Effect::getTiming](https://reference.aspose.com/slides/ja/php-java/aspose.slides/effect/gettiming/) が返すタイミングとは独立しています。Effect のタイミングは効果全体をスケジュールし、動作のタイミングはその内部の操作を記述します。
+動作は [Timing](https://reference.aspose.com/slides/php-java/aspose.slides/timing/) を持ち、[Effect::getTiming](https://reference.aspose.com/slides/php-java/aspose.slides/effect/#getTiming) が返すタイミングとは独立しています。Effect のタイミングは外側の効果全体をスケジュールし、動作のタイミングはその内部の操作を記述します。
 
 ### **期間、遅延、繰り返し、加速の設定**
 
-`rotation.pptx` を開き、[getDuration](https://reference.aspose.com/slides/ja/php-java/aspose.slides/timing/getduration/) で期間、[getTriggerDelayTime](https://reference.aspose.com/slides/ja/php-java/aspose.slides/timing/gettriggerdelaytime/) でトリガー遅延（秒）を設定し、[setRepeatCount](https://reference.aspose.com/slides/ja/php-java/aspose.slides/timing/setrepeatcount/) で繰り返し回数を構成します。[getAccelerate](https://reference.aspose.com/slides/ja/php-java/aspose.slides/timing/getaccelerate/) と [getDecelerate](https://reference.aspose.com/slides/ja/php-java/aspose.slides/timing/getdecelerate/) は期間の分数で、合計が 1 を超えないようにします。
+`rotation.pptx` を開き、秒単位で期間 ([getDuration](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getDuration)) とトリガー遅延 ([getTriggerDelayTime](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getTriggerDelayTime)) を設定し、[setRepeatCount](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#setRepeatCount) で繰り返し回数を構成します。[getAccelerate](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getAccelerate) と [getDecelerate](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getDecelerate) は期間の分数で、合計は最大で 1 にしてください。
 
-入力ファイルは回転例で作成したものです。最初の動作が回転であることが分かっている前提で、ここではその動作のタイミングのみを変更し、90 度の角度はそのまま残します。角度とタイミングを分離して保持することで、アニメーションを再構築せずに速度調整が容易になります。
+入力ファイルは回転例で作成したものです。最初の動作が回転であることが分かっています。この例ではその動作のタイミングだけを変更し、90 度の角度はそのまま保持します。角度とタイミングを分離しておくと、アニメーションを再構築せずにペース調整が容易になります。
 
 ```php
 use aspose\slides\Presentation;
@@ -423,33 +441,33 @@ try {
 }
 ```
 
-この動作は 2 秒間の期間、0.5 秒の遅延、繰り返し回数 3 を使用し、期間の最初と最後の 20% が加速と減速に充てられます。
+この動作は 2 秒の期間、0.5 秒の遅延、繰り返し回数 3 を使用します。期間の最初と最後の 20% が加速と減速に割り当てられます。
 
-他の繰り返しポリシーとしては [getRepeatDuration](https://reference.aspose.com/slides/ja/php-java/aspose.slides/timing/getrepeatduration/)、[getRepeatUntilEndSlide](https://reference.aspose.com/slides/ja/php-java/aspose.slides/timing/getrepeatuntilendslide/)、[getRepeatUntilNextClick](https://reference.aspose.com/slides/ja/php-java/aspose.slides/timing/getrepeatuntilnextclick/) があります。すべてを同時に有効にせず、目的に応じて選択してください。[getAutoReverse](https://reference.aspose.com/slides/ja/php-java/aspose.slides/timing/getautoreverse/) は前方向の再生後に逆再生します。加速・減速は連続的な変化に適用され、離散的な代入やコマンドには適用されません。
+他の繰り返しポリシーとしては [getRepeatDuration](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getRepeatDuration)、[getRepeatUntilEndSlide](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getRepeatUntilEndSlide)、[getRepeatUntilNextClick](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getRepeatUntilNextClick) があり、すべてを同時に有効にするのではなくポリシーを選択してください。[getAutoReverse](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getAutoReverse) は前進パスの後に逆再生します。加速と減速は連続的な変化に適用され、離散的な代入やコマンドには適用されません。
 
-## **モーション パスの作成**
+## **モーション パスの構築**
 
-[createMotionEffect](https://reference.aspose.com/slides/ja/php-java/aspose.slides/behaviorfactory/createmotioneffect/) でモーションを作成します。[getFrom](https://reference.aspose.com/slides/ja/php-java/aspose.slides/motioneffect/getfrom/)、[getTo](https://reference.aspose.com/slides/ja/php-java/aspose.slides/motioneffect/getto/)、[getBy](https://reference.aspose.com/slides/ja/php-java/aspose.slides/motioneffect/getby/) はパーセンテージベースの座標またはオフセットを示します。編集可能なルートを作成するには [MotionPath](https://reference.aspose.com/slides/ja/php-java/aspose.slides/motionpath/) を作成し、[MotionEffect::setPath](https://reference.aspose.com/slides/ja/php-java/aspose.slides/motioneffect/setpath/) で割り当てます。[MotionPath](https://reference.aspose.com/slides/ja/php-java/aspose.slides/motionpath/) はパスコマンドを格納します。
+[createMotionEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createMotionEffect) を使用してモーションを作成します。[getFrom](https://reference.aspose.com/slides/php-java/aspose.slides/motioneffect/#getFrom)、[getTo](https://reference.aspose.com/slides/php-java/aspose.slides/motioneffect/#getTo)、[getBy](https://reference.aspose.com/slides/php-java/aspose.slides/motioneffect/#getBy) はパーセンテージベースの座標またはオフセットを示します。編集可能なルートを作成するには [MotionPath](https://reference.aspose.com/slides/php-java/aspose.slides/motionpath/) を生成し、[MotionEffect::setPath](https://reference.aspose.com/slides/php-java/aspose.slides/motioneffect/#setPath) で割り当てます。[MotionPath](https://reference.aspose.com/slides/php-java/aspose.slides/motionpath/) はパス コマンドを保持します。
 
-[MotionCommandPathType](https://reference.aspose.com/slides/ja/php-java/aspose.slides/motioncommandpathtype/) で操作を選択します。
+[MotionCommandPathType](https://reference.aspose.com/slides/php-java/aspose.slides/motioncommandpathtype/) が操作を選択します。
 
-| コマンド | ポイント数 | 意味 |
+| Command | Points | Meaning |
 | --- | --- | --- |
-| MoveTo | 1 | 開始位置を設定します。 |
-| LineTo | 1 | 直線セグメントの終点まで移動します。 |
-| CurveTo | 3 | 2 つの制御点と終点で定義される三次ベジェ曲線に従います。 |
-| CloseLoop | 0 | 開始位置に戻ります。 |
-| End | 0 | パスを終了します。 |
+| MoveTo | One | 開始位置を設定します。 |
+| LineTo | One | 直線セグメントの終点まで移動します。 |
+| CurveTo | Three | 2 つの制御点と終点で定義される三次ベジェ曲線に従います。 |
+| CloseLoop | None | 開始位置に戻ります。 |
+| End | None | パスを終了します。 |
 
-[MotionPathPointsType](https://reference.aspose.com/slides/ja/php-java/aspose.slides/motionpathpointstype/) はコーナー点やスムーズ点など、点の編集特性を示します。コマンドタイプの代替にはなりません。下の曲線例では曲線点タイプ、直線セグメントではコーナー点タイプを使用してください。
+[MotionPathPointsType](https://reference.aspose.com/slides/php-java/aspose.slides/motionpathpointstype/) はコーナー点やスムーズ点など、点編集の特性を示します。コマンドタイプの代替にはなりません。下の曲線例では曲線点タイプを、直線セグメントではコーナー点タイプを使用してください。
 
-パス座標はスライドのサイズに正規化されます。X の 0.25 はスライド幅の 1/4 を表し、0.25 ポイントではありません。Y は下方向が正です。絶対コマンドはパス座標系で位置を指定し、相対コマンドは現在位置からのオフセットを指定します。これは [getOrigin](https://reference.aspose.com/slides/ja/php-java/aspose.slides/motioneffect/getorigin/)（パスの参照フレーム）や [getPathEditMode](https://reference.aspose.com/slides/ja/php-java/aspose.slides/motioneffect/getpatheditmode/)（形状移動時のパスの動き）とは別です。
+パス座標はスライド寸法に正規化されます。X の変位 0.25 はスライド幅の 1/4 を表し、0.25 ポイントではありません。正の Y は下方向です。絶対コマンドはパス座標系で位置を指定し、相対コマンドは現在位置からのオフセットを指定します。これは [getOrigin](https://reference.aspose.com/slides/php-java/aspose.slides/motioneffect/#getOrigin) がパスの基準フレームを選択し、[getPathEditMode](https://reference.aspose.com/slides/php-java/aspose.slides/motioneffect/#getPathEditMode) が図形移動時のパスの動作を制御することとは別です。
 
 ### **直線パスの作成**
 
-開始点、1 本の直線セグメント、終了コマンドからなるモーション動作を作成します。[MotionPath::add](https://reference.aspose.com/slides/ja/php-java/aspose.slides/motionpath/add/) はコマンドタイプ、点の配列、点タイプ、相対座標フラグを受け取ります。
+開始点、1 本の直線セグメント、終了コマンドを持つモーション 動作を作成します。[MotionPath::add](https://reference.aspose.com/slides/php-java/aspose.slides/motionpath/#add) はコマンドタイプ、点配列、点タイプ、相対座標フラグを受け取ります。
 
-開始コマンドで (0, 0) を設定し、直線は (0.25, 0) で終了します。これによりスライド幅の 1/4 の水平変位が得られます。終了コマンドには座標点はありません。パスを割り当てたら、モーション動作を効果に追加して矩形に結び付けます。
+開始コマンドで (0, 0) を設定し、直線は (0.25, 0) で終了します。これによりパスはスライド幅の 1/4 の水平変位を持ちます。終了コマンドには座標点がありません。パスを割り当てたら、モーション 動作を効果に追加して矩形に結び付けます。
 
 ```php
 use aspose\slides\BehaviorFactory;
@@ -497,13 +515,13 @@ try {
 }
 ```
 
-`motion.pptx` には 3 つのパスコマンドを持つ 1 つのモーション動作が含まれます。以下のファイル編集例はこの構造を前提とします。
+`motion.pptx` には 3 つのパス コマンドを持つ 1 つのモーション 動作が含まれます。以下のファイル編集例はこの既知の構造を使用します。
 
 ### **絶対座標と相対座標の比較**
 
-この 2 つのパスオブジェクトは同じルートを表します。絶対コマンドは (0.3, 0.1) で終了し、相対コマンドは現在位置に (0.1, 0.1) を加算して (0.2, 0) にします。
+この 2 つのパス オブジェクトは同じルートを表します。絶対コマンドは (0.3, 0.1) で終了し、相対コマンドは現在位置に (0.1, 0.1) を加算して (0.2, 0) から (0.3, 0.1) にします。
 
-両パスは同じ開始位置です。相対直線の場合は X と Y のオフセットを現在位置に加えて終点を求め、絶対直線の場合は終点を直接読み取ります。フラグだけを切り替えて座標変換を行わないと、異なるルートになります。
+両方のパスは同じ開始位置から始まります。相対直線の場合は X と Y のオフセットを現在位置に加えて終点を求め、絶対直線の場合は終点を直接読み取ります。フラグだけを切り替えて座標を変換しないと、異なるルートになります。
 
 ```php
 use aspose\slides\MotionCommandPathType;
@@ -524,13 +542,19 @@ $relativeOffset = [new Point2DFloat(0.1, 0.1)];
 $relativePath->add(MotionCommandPathType::LineTo, $relativeOffset, MotionPathPointsType::Corner, true);
 ```
 
-いずれかのパスをモーション動作に割り当ててプレゼンテーションで使用できます。最後のブール引数はそのコマンドが相対座標かどうかを選択します。
+どちらかのパスをモーション 動作に割り当ててプレゼンテーションで使用してください。最後の Boolean 引数はそのコマンドに対して相対座標を使用するかどうかを選択します。
 
-### **直線を曲線に置き換える**
+<!-- visual-explanation:custom-animation:start -->
+[![等価ルートは .2,0 から開始し .3,.1 で終了します。絶対エンドポイントまたは相対 .1,.1 オフセットのいずれかを使用します。](visual-custom-animation-2b5c03cbaedf.svg)](visual-custom-animation-2b5c03cbaedf.svg)
 
-`motion.pptx` を開き、直線コマンドを三次ベジェ曲線に置き換えます。最初に 2 つの制御点、その後に終点を指定します。
+*両方のパス コマンドは (0.3, 0.1) で終了します。絶対コマンドはその終点を直接指定し、相対コマンドは現在位置 (0.2, 0) に (0.1, 0.1) を加算します。図はパス座標の算術を示しており、スライド上のピクセル測定ではありません。*
+<!-- visual-explanation:custom-animation:end -->
 
-開始位置は前のコマンドで供給されます。最初の 2 点が曲線を形作り、3 番目が終点です。コマンドタイプ、点編集タイプ、点配列を同時に更新することで、セグメントが新しいジオメトリに一致します。
+### **直線を曲線に置換**
+
+`motion.pptx` を開き、直線コマンドを三次ベジェ曲線に置換します。最初に 2 つの制御点、その後に終点を指定します。
+
+開始位置は前のコマンドで提供されます。最初の 2 点が曲線の形状を決め、3 番目が目的地です。コマンドタイプ、点編集タイプ、点配列を同時に更新すると、セグメントが新しいジオメトリと一致します。
 
 ```php
 use aspose\slides\MotionCommandPathType;
@@ -558,17 +582,17 @@ try {
 }
 ```
 
-`curve.pptx` のパスは依然として 3 つのコマンドを持ちますが、中央のコマンドが曲線になっています。
+`curve.pptx` のパスは依然として 3 つのコマンドを持ち、中央のコマンドが曲線に変更されています。
 
 ## **保存されたパスの検査と編集**
 
-各 [MotionCmdPath](https://reference.aspose.com/slides/ja/php-java/aspose.slides/motioncmdpath/) は [getPoints](https://reference.aspose.com/slides/ja/php-java/aspose.slides/motioncmdpath/getpoints/)、[getCommandType](https://reference.aspose.com/slides/ja/php-java/aspose.slides/motioncmdpath/getcommandtype/)、[getPointsType](https://reference.aspose.com/slides/ja/php-java/aspose.slides/motioncmdpath/getpointstype/)、[isRelative](https://reference.aspose.com/slides/ja/php-java/aspose.slides/motioncmdpath/isrelative/) を公開します。以下の例は `motion.pptx` の既知の 3 コマンドパスを使用します。任意の入力の場合は、対象効果を特定し、インデックスで編集する前にコマンドタイプと点数を確認してください。
+各 [MotionCmdPath](https://reference.aspose.com/slides/php-java/aspose.slides/motioncmdpath/) は [getPoints](https://reference.aspose.com/slides/php-java/aspose.slides/motioncmdpath/#getPoints)、[getCommandType](https://reference.aspose.com/slides/php-java/aspose.slides/motioncmdpath/#getCommandType)、[getPointsType](https://reference.aspose.com/slides/php-java/aspose.slides/motioncmdpath/#getPointsType)、[isRelative](https://reference.aspose.com/slides/php-java/aspose.slides/motioncmdpath/#isRelative) を公開します。以下の例は `motion.pptx` にある既知の 3 コマンド パスを使用します。任意の入力の場合は、編集前に対象の効果を特定し、コマンドタイプと点数をインデックスで確認してください。
 
 ### **コマンドと座標の読み取り**
 
-パスを変更せずに読み取ります。終了および閉ループコマンドには点が不要なため、null の点配列を許容します。
+パスを変更せずに読み取ります。終了コマンドとクローズループコマンドは点が不要なため、null の点配列に対応できるようにします。
 
-出力は各数値コマンドタイプと相対座標フラグをペアで示し、その後に点を列挙します。これにより、パスを変更する前にエンドポイントとオフセットを区別できます。曲線は 3 点を列挙し、このファイルの直線は 1 点だけです。
+出力は各数値コマンドタイプと相対座標フラグのペアを示し、その後に点を列挙します。これにより、パスを変更する前にエンドポイントとオフセットを区別できます。曲線は 3 点をリストし、このファイルの直線は 1 点だけです。
 
 ```php
 use aspose\slides\Presentation;
@@ -599,13 +623,13 @@ try {
 }
 ```
 
-一覧には開始点、(0.25, 0) で終了する絶対直線、そして終了コマンドが含まれます。
+リストには開始点、(0.25, 0) で終了する絶対直線、終了コマンドが含まれます。
 
 ### **エンドポイントの変更**
 
-`motion.pptx` を開き、直線の点配列を置き換えてエンドポイントを移動します。
+`motion.pptx` を開き、直線の点配列を置換してエンドポイントを移動します。
 
-入力ファイルではインデックス 0 が開始コマンド、インデックス 1 が直線です。直線の単一点を置き換えることで、コマンドタイプ、タイミング、コレクション内の位置は変わらずに目的地だけが変更されます。コマンドが絶対座標を使用しているため、新しいペアはオフセットではなく位置を指定します。
+入力ファイルではインデックス 0 が開始コマンド、インデックス 1 が直線です。直線の単一点を置換すると、コマンドタイプ、タイミング、コレクション内の位置は変更せずに目的地が変わります。コマンドが絶対座標を使用しているため、新しいペアはオフセットではなく位置を指定します。
 
 ```php
 use aspose\slides\Point2DFloat;
@@ -628,13 +652,13 @@ try {
 }
 ```
 
-`motion-endpoint.pptx` の直線は (0.4, 0.1) で終了し、元のファイルは変更されません。
+`motion-endpoint.pptx` の直線は (0.4, 0.1) で終了し、元のファイルは変更されていません。
 
-### **セグメントの置き換え**
+### **セグメントの置換**
 
-[insert](https://reference.aspose.com/slides/ja/php-java/aspose.slides/motionpath/insert/) と [removeAt](https://reference.aspose.com/slides/ja/php-java/aspose.slides/motionpath/removeat/) を使用して `motion.pptx` の直線を置き換えます。挿入により古い直線はインデックス 2 にシフトします。
+[insert](https://reference.aspose.com/slides/php-java/aspose.slides/motionpath/#insert) と [removeAt](https://reference.aspose.com/slides/php-java/aspose.slides/motionpath/#removeAt) を使用して `motion.pptx` の直線を置換します。挿入により古い直線はインデックス 2 にシフトします。
 
-これは既存座標を編集するのではなく、コマンドオブジェクト自体を置き換える例です。挿入後、コレクションは一時的に開始コマンド、新しい直線、古い直線、終了コマンドの順になります。インデックス 2 を削除すると古い直線が除去され、新しいルートが残ります。
+この手法は既存の座標を編集せずにコマンド オブジェクトを置換することを示します。挿入後、コレクションは開始コマンド、新しい直線、古い直線、終了コマンドの順に一時的に含まれます。インデックス 2 を削除すると古い直線が除去され、新しいルートが残ります。
 
 ```php
 use aspose\slides\MotionCommandPathType;
@@ -661,13 +685,13 @@ try {
 }
 ```
 
-保存されたパスは依然として 3 つのコマンドを持ち、新しい直線は (0.2, 0.1) で終了し、最後に終了コマンドがあります。
+保存されたパスは依然として 3 つのコマンドを持ち、新しい直線は (0.2, 0.1) で終了し、終了コマンドが最後にあります。
 
-## **既存動作の変更と検証**
+## **既存の動作の変更と検証**
 
-動作のインデックスが不明な場合はタイプで選択します。この例は `rotation.pptx` を開き、[RotationEffect](https://reference.aspose.com/slides/ja/php-java/aspose.slides/rotationeffect/) を見つけて角度を変更し、再度開いたときに保存された値をチェックします。
+動作のインデックスが不明な場合はタイプで選択します。この例では `rotation.pptx` を開き、[RotationEffect](https://reference.aspose.com/slides/php-java/aspose.slides/rotationeffect/) を見つけて角度を変更し、再オープン後に保存された値をチェックします。
 
-タイプチェックにより、回転でない動作はループでスキップされます。2 回目のロードでは保存されたファイルを別のプレゼンテーションオブジェクトに読み込み、メモリ上の値ではなく永続化されたデータを比較します。この例は効果がメインシーケンスの最初にあることを前提としています。任意のプレゼンテーションで正しく動作させるには、タイプで動作を選択するパターンを他の動作にも適用してください。完全な保存チェックには、対象形状、効果、動作タイプと順序、タイミング、パスコマンドを比較します。浮動小数点値には数値許容誤差を使用してください。アニメーション構成が不明なプレゼンテーションについては、[シェイプ アニメーションの読み取り](/slides/ja/php-java/shape-animation/#read-shape-animations) を参照してメインおよびインタラクティブ シーケンスを走査してください。
+タイプチェックにより、回転でない動作はループでスキップされます。2 回目のロードでは保存されたファイルを別のプレゼンテーション オブジェクトに読み込み、比較はメモリ上の値ではなく永続化されたデータを確認します。この例は効果がメイン シーケンスの最初にあることを前提としています。任意のプレゼンテーションで正しい効果を特定するには、タイプによる選択だけでは不十分です。
 
 ```php
 use aspose\slides\Presentation;
@@ -715,41 +739,41 @@ try {
 }
 ```
 
-出力は `Rotation preserved: true` です。同様のタイプチェックパターンを他の動作にも適用してください。
+出力は `Rotation preserved: true` です。同様のタイプチェック パターンを他の動作にも適用してください。完全な保持チェックには、対象図形、効果、動作タイプと順序、タイミング、パス コマンドを比較します。浮動小数点値には数値許容誤差を使用してください。アニメーション構成が不明なプレゼンテーションについては、[Read Shape Animations](/slides/ja/php-java/shape-animation/#read-shape-animations) を参照し、メインおよびインタラクティブ シーケンスの走査方法を確認してください。
 
 ## **動作の順序、プリセット、再生**
 
-[BehaviorCollection](https://reference.aspose.com/slides/ja/php-java/aspose.slides/behaviorcollection/) の順序は効果の操作が保存される順序です。これは自動的に前の動作を待つプレイリストではありません。タイミングと囲む効果がスケジューリングを決定します。動作は重複可能で、同一プロパティへの操作は [additive](https://reference.aspose.com/slides/ja/php-java/aspose.slides/behavioradditivetype/) や [accumulation](https://reference.aspose.com/slides/ja/php-java/aspose.slides/behavioraccumulatetype/) 設定によって相互作用します。コレクションの並び替えだけで「移動 → 回転」をスケジュールしようとしないでください。明示的なタイミングまたは別々の効果を使用してください（[シェイプ アニメーション](/slides/ja/php-java/shape-animation/) 参照）。
+[BehaviorCollection](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorcollection/) の順序は効果の操作の保存順です。これは各動作が自動的に前の動作を待つプレイリストではありません。タイミングと外側の効果がスケジューリングを決定します。動作は重複でき、同じプロパティに対する操作は [additive](https://reference.aspose.com/slides/php-java/aspose.slides/behavioradditivetype/) と [accumulation](https://reference.aspose.com/slides/php-java/aspose.slides/behavioraccumulatetype/) 設定で相互作用する可能性があります。コレクションの並び替えだけで「移動→回転」をスケジュールしようとしないでください。明示的なタイミングまたは別々の効果を使用してください（[Shape Animation](/slides/ja/php-java/shape-animation/) を参照）。
 
-効果の [getType](https://reference.aspose.com/slides/ja/php-java/aspose.slides/effect/gettype/) と [getSubtype](https://reference.aspose.com/slides/ja/php-java/aspose.slides/effect/getsubtype/) はプリセットを示しますが、編集された動作ツリー全体を表すわけではありません。動作をカスタマイズする前にプリセットとサブタイプを選択してください。プリセットを変更するとコレクションが再構築され、カスタム操作が失われる可能性があります。たとえば、カスタマイズした Spin 効果を Fade に変更すると、回転動作が設定やフィルター動作に置き換えられます。プリセットやサブタイプを変更した後は必ずコレクションを再確認してください。プリセットの動作をクリアすると、プリセットが必要とする可視化や初期化操作も削除されることがあります。例では意図的に可視形状を使用し、動作を置き換えているため、すべてのプリセット実装を再構築してはいません。
+効果の [getType](https://reference.aspose.com/slides/php-java/aspose.slides/effect/#getType) と [getSubtype](https://reference.aspose.com/slides/php-java/aspose.slides/effect/#getSubtype) はプリセットを記述しますが、編集された動作ツリーの完全な説明ではありません。動作をカスタマイズする前にプリセットとサブタイプを選択してください。プリセットを変更するとコレクションが再構築され、カスタム操作が失われる可能性があります。たとえば、カスタム Spin 効果を Fade に変更すると、回転動作が set と filter の動作に置き換わります。プリセットやサブタイプを変更した後はコレクションを再度確認してください。プリセットの動作をクリアすると、プリセットが必要とする可視性や初期化操作も削除されることがあります。例は意図的に可視図形を使用し、動作を置き換えているため、プリセットの実装全体を再構築していません。
 
-## **形式互換性**
+## **フォーマット互換性**
 
-保存された動作ツリーがすべてのビューアやエクスポートレンダラで同一の再生を保証するわけではありません。保存データとレンダリング結果を別々に確認してください。
+保持された動作ツリーはすべてのビューアやエクスポート レンダラで同一の再生を保証しません。保存されたデータとレンダリング結果を個別に確認してください。
 
-| 形式または出力 | 確認項目 |
+| フォーマットまたは出力 | 確認項目 |
 | --- | --- |
-| PPTX | これらの例の主な形式として使用します。再読み込みして編集可能な動作ツリーを確認し、対象の PowerPoint バージョンで再生をチェックしてください。 |
-| PPT | レガシー バイナリ形式は PPTX と異なる場合があります。別途保存‑再読み込みサイクルと再生をテストし、PPTX の成功だけですべてのカスタム組み合わせがサポートされていると判断しないでください。 |
-| PDF、PNG、JPEG などの静的スライド画像 | 静的なスライド表現であり、再生可能な動作タイムラインや最終フレームの保証はありません。 |
-| [HTML5](/slides/ja/php-java/export-to-html5/) | エクスポートオプションでシェイプ アニメーションを有効にすれば、サポートされたアニメーションを再生できます。ブラウザでカスタム組み合わせをテストしてください。 |
-| [Animated GIF](/slides/ja/php-java/convert-powerpoint-to-animated-gif/) | レンダリングされたフレームを保存しますが、編集可能な動作やクリック トリガーは含まれません。実際の動きを確認してください。 |
-| [Video](/slides/ja/php-java/convert-powerpoint-to-video/) | アニメーションフレームをレンダリングし、ビデオとしてエンコードします。サポートはレンダラの [supported animations and effects](/slides/ja/php-java/convert-powerpoint-to-video/#supported-animations-and-effects) に限定され、コマンドやインタラクティブ イベントは編集可能なタイムラインにはなりません。 |
+| PPTX | これらの例の主フォーマットとして使用します。再オープンして編集可能な動作ツリーを確認し、対象の PowerPoint バージョンで再生をチェックしてください。 |
+| PPT | レガシー バイナリ表現は PPTX と異なる場合があります。別個の保存‑再オープンサイクルと再生をテストし、PPTX の成功出力からすべてのカスタム組み合わせがサポートされていると推測しないでください。 |
+| PDF、PNG、JPEG などの静的スライド画像 | 静的なスライド表現であり、再生可能な動作タイムラインや保証された最終アニメーションフレームは含まれません。 |
+| [HTML5](/slides/ja/php-java/export-to-html5/) | エクスポート オプションでシェイプ アニメーションを有効にすれば、サポートされたアニメーションが再生できます。ブラウザでカスタム組み合わせをテストしてください。 |
+| [Animated GIF](/slides/ja/php-java/convert-powerpoint-to-animated-gif/) | レンダリングされたフレームを保存しますが、編集可能な動作やクリック トリガーは含まれません。実際のレンダリングされたモーションを確認してください。 |
+| [Video](/slides/ja/php-java/convert-powerpoint-to-video/) | アニメーション フレームをレンダリングし、ビデオとしてエンコードします。サポートはレンダラの [supported animations and effects](/slides/ja/php-java/convert-powerpoint-to-video/#supported-animations-and-effects) に限定され、コマンドやインタラクティブ イベントは編集可能なタイムラインにはなりません。 |
 
 ## **FAQ**
 
-**なぜ効果に動作が何も追加していないのに含まれているのですか？**
+**なぜ効果に動作が追加されているのですか？**
 
-事前定義された効果を作成すると、基礎となる操作が自動的に生成されることがあります。拡張するか置き換えるかを判断する前に、これらを検査してください。
+事前定義された効果を作成すると、基になる操作が自動的に生成されることがあります。プリセットを拡張するか、動作を置き換えるかを決める前にそれらを検査してください。
 
 **動作を先頭に移動すれば最初に再生されますか？**
 
-必ずしもそうとは限りません。コレクションの順序はタイミングの代替になりません。遅延、期間、同一プロパティへの操作間の相互作用を確認してください。
+必ずしもそうではありません。コレクションの順序はタイミングの代替にはなりません。遅延、期間、同じプロパティへの操作間の相互作用を確認してください。
 
 **終了コマンドに点がないのはなぜですか？**
 
-終了コマンドはパスの終端を示すだけで座標は不要です。ファイルからパスを読み取る際は、点配列が null であることを確認してください。
+パスの終了を示すだけで座標は不要です。ファイルから読み取ったパスを検査するときは、null の点配列があるかどうかを確認してください。
 
 **ラウンドトリップが成功すれば再生も保証されますか？**
 
-いいえ。再読み込みはプロパティの保存確認に過ぎません。スライドショー プレイヤーやアニメーション エクスポートで実際の再生を別途テストしてください。
+いいえ。再オープンはチェックしたプロパティの保持を確認するだけです。スライドショー プレーヤーやアニメーション エクスポートで別途視覚的な動作をテストしてください。

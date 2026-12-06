@@ -1,17 +1,17 @@
 ---
-title: Quản lý Chủ đề Trình chiếu trong C++
-linktitle: Chủ đề Trình chiếu
+title: Quản lý Chủ đề Bản trình chiếu trong C++
+linktitle: Chủ đề Bản trình chiếu
 type: docs
 weight: 10
 url: /vi/cpp/presentation-theme/
 keywords:
 - chủ đề PowerPoint
-- chủ đề trình chiếu
+- chủ đề bản trình chiếu
 - chủ đề slide
 - đặt chủ đề
 - thay đổi chủ đề
 - quản lý chủ đề
-- chủ đề ngoại bộ
+- chủ đề ngoại vi
 - THMX
 - màu chủ đề
 - bảng màu bổ sung
@@ -20,26 +20,26 @@ keywords:
 - hiệu ứng chủ đề
 - PowerPoint
 - OpenDocument
-- trình chiếu
+- bản trình chiếu
 - C++
 - Aspose.Slides
-description: "Quản trị các chủ đề trình chiếu trong Aspose.Slides cho C++ để tạo, tùy chỉnh và chuyển đổi các tệp PowerPoint với thương hiệu nhất quán."
+description: "Quản lý các chủ đề bản trình chiếu trong Aspose.Slides cho C++ để tạo, tùy chỉnh và chuyển đổi các tệp PowerPoint với thương hiệu nhất quán."
 ---
 ## **Giới thiệu**
 
-Một chủ đề trình chiếu định nghĩa một tập hợp phối hợp các màu sắc, phông chữ, kiểu nền, tô màu, đường kẻ và hiệu ứng. Các đối tượng nhận thức chủ đề tham chiếu tới các định nghĩa chia sẻ này thay vì lưu trữ từng thuộc tính trực quan dưới dạng giá trị cố định, vì vậy việc thay đổi chủ đề có thể cập nhật nhiều đối tượng cùng một lúc.
+Một chủ đề bản trình chiếu xác định một tập hợp phối hợp các màu, phông chữ, kiểu nền, tô đầy, đường viền và hiệu ứng. Các đối tượng nhận thức chủ đề sẽ tham chiếu các định nghĩa chung này thay vì lưu trữ mỗi thuộc tính trực quan dưới dạng giá trị cố định, vì vậy việc thay đổi chủ đề có thể cập nhật nhiều đối tượng cùng một lúc.
 
-Trong Aspose.Slides, chủ đề cấp trình chiếu có sẵn thông qua [Presentation::get_MasterTheme](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_mastertheme/). Một trình chiếu cũng có thể chứa các ghi đè chủ đề ở các cấp thấp hơn. Một master có thể ghi đè chủ đề trình chiếu thông qua [MasterThemeManager::get_OverrideTheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/masterthememanager/get_overridetheme/), trong khi một layout hoặc một slide riêng lẻ có thể sử dụng [IOverrideThemeManager::get_OverrideTheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ioverridethememanager/get_overridetheme/). Trên thực tế, chủ đề hiệu lực cho một slide được quyết định thông qua chuỗi kế thừa này: chủ đề trình chiếu, ghi đè master, ghi đè layout và ghi đè slide.
+Trong Aspose.Slides, chủ đề ở mức bản trình chiếu có sẵn qua [Presentation::get_MasterTheme](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_mastertheme/). Một bản trình chiếu cũng có thể chứa các ghi đè chủ đề ở các cấp thấp hơn. Một master có thể ghi đè chủ đề bản trình chiếu thông qua [MasterThemeManager::get_OverrideTheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/masterthememanager/get_overridetheme/), trong khi một layout hoặc một slide riêng lẻ có thể sử dụng [IOverrideThemeManager::get_OverrideTheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ioverridethememanager/get_overridetheme/). Thực tế, chủ đề thực tế cho một slide được xác định qua chuỗi kế thừa này: chủ đề bản trình chiếu, ghi đè master, ghi đè layout và ghi đè slide.
 
-![Theme components: colors, fonts, background styles, and effects](theme-constituents.png)
+![Các thành phần của chủ đề: màu sắc, phông chữ, kiểu nền và hiệu ứng](theme-constituents.png)
 
-Các phần dưới đây trình bày các luồng công việc chủ đề phổ biến nhất: kiểm tra một chủ đề, thay đổi màu sắc và phông chữ, sao chép hoặc áp dụng một chủ đề, cập nhật kiểu nền và hiệu ứng, và đọc các giá trị hiệu lực sau khi kế thừa và ghi đè đã được giải quyết.
+Các phần bên dưới trình bày các quy trình làm việc với chủ đề phổ biến nhất: kiểm tra một chủ đề, thay đổi màu và phông chữ, sao chép hoặc áp dụng một chủ đề, cập nhật kiểu nền và hiệu ứng, và đọc các giá trị thực tế sau khi kế thừa và ghi đè đã được giải quyết.
 
 ## **Kiểm tra một Chủ đề**
 
-Đối tượng [MasterTheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/mastertheme/) cung cấp các phương thức [get_ColorScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/mastertheme/get_colorscheme/), [get_FontScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/mastertheme/get_fontscheme/), và [get_FormatScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/mastertheme/get_formatscheme/). Kiểm tra các bộ sưu tập này trước khi thay đổi chúng đặc biệt hữu ích khi một trình chiếu đến từ nguồn bên ngoài vì số lượng và nội dung của các mục kiểu có thể khác nhau.
+Đối tượng [MasterTheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/mastertheme/) cung cấp các phương thức [get_ColorScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/mastertheme/get_colorscheme/), [get_FontScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/mastertheme/get_fontscheme/) và [get_FormatScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/mastertheme/get_formatscheme/). Kiểm tra các bộ sưu tập này trước khi thay đổi chúng đặc biệt hữu ích khi bản trình chiếu đến từ nguồn bên ngoài vì số lượng và nội dung của các mục kiểu có thể khác nhau.
 
-Ví dụ sau đọc các thuộc tính chủ đề chính và báo cáo số lượng kiểu nền, tô, đường kẻ và hiệu ứng được lưu trong chủ đề:
+Ví dụ sau đọc các thuộc tính chủ đề chính và báo cáo có bao nhiêu kiểu nền, tô đầy, đường viền và hiệu ứng được lưu trong chủ đề:
 
 ```cpp
 #include <DOM/IColorFormat.h>
@@ -72,13 +72,86 @@ Console::WriteLine(u"Line styles: {0}", formatScheme->get_LineStyles()->get_Coun
 Console::WriteLine(u"Effect styles: {0}", formatScheme->get_EffectStyles()->get_Count());
 ```
 
-Nếu một tệp sử dụng nhiều master, đừng giả định rằng mọi slide đều có cùng một chủ đề hiệu lực. Kiểm tra master liên quan đến slide, và sử dụng luồng công việc chủ đề‑hiệu lực được mô tả sau trong bài viết khi có thể có ghi đè layout hoặc slide.
+Nếu một tệp sử dụng nhiều master, đừng giả định rằng mọi slide đều có cùng một chủ đề thực tế. Kiểm tra master liên kết với slide, và sử dụng quy trình làm việc “effective-theme” được trình bày sau trong bài khi có thể tồn tại ghi đè layout hoặc slide.
 
-## **Thay đổi Màu sắc Chủ đề**
+### **Lấy Kiểu Tô Đầy và Đường Viền Thực tế cho một Màu Cụ Thể**
 
-Các tô màu, đường kẻ và văn bản nhận thức chủ đề có thể tham chiếu tới một màu hợp logic từ liệt kê [SchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/schemecolor/). Khi bạn thay đổi mục tương ứng trong [IColorScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/icolorscheme/) của chủ đề, mọi đối tượng vẫn tham chiếu tới màu chủ đề đó sẽ được giải quyết dựa trên giá trị mới. Các đối tượng sử dụng màu RGB trực tiếp sẽ không bị thay đổi bởi cập nhật màu chủ đề.
+Để so sánh các kiểu chủ đề mà không áp dụng chúng cho hình dạng, gọi [CreateThemeEffective](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithememanager/createthemeeffective/) trên trình quản lý chủ đề của slide. Sử dụng [get_FormatScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithemeeffectivedata/get_formatscheme/) của chủ đề đã tạo để gọi [GetFillStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/iformatschemeeffectivedata/getfillstyles/) và [GetLineStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/iformatschemeeffectivedata/getlinestyles/).
 
-Ví dụ toàn diện dưới đây tạo một hình có sử dụng `Accent4`, thay đổi màu `Accent4` của chủ đề thành đỏ, lưu trình chiếu, mở lại và in ra màu tô hiệu lực:
+Cả hai phương thức đều dùng `styleColor` để giải quyết các màu phụ thuộc vào giá trị đã cung cấp. Chủ đề có thể áp dụng các phép biến đổi để tạo ra các tông sáng hơn hoặc tối hơn. Các màu cố định có thể giữ nguyên.
+
+Ví dụ sau so sánh các kiểu tô đầy và đường viền của chủ đề mặc định trong một bản trình chiếu mới bằng màu đỏ và xanh lam.
+
+```cpp
+#include <DOM/FillType.h>
+#include <DOM/IFillFormatEffectiveData.h>
+#include <DOM/IGradientFormatEffectiveData.h>
+#include <DOM/IGradientStopCollectionEffectiveData.h>
+#include <DOM/IGradientStopEffectiveData.h>
+#include <DOM/ILineFillFormatEffectiveData.h>
+#include <DOM/ILineFormatEffectiveData.h>
+#include <DOM/ISlide.h>
+#include <DOM/Presentation.h>
+#include <DOM/Theme/IFillFormatCollectionEffectiveData.h>
+#include <DOM/Theme/IFormatSchemeEffectiveData.h>
+#include <DOM/Theme/ILineFormatCollectionEffectiveData.h>
+#include <DOM/Theme/IOverrideThemeManager.h>
+#include <DOM/Theme/IThemeEffectiveData.h>
+#include <drawing/color.h>
+#include <system/console.h>
+
+using namespace Aspose::Slides;
+using namespace System;
+using namespace System::Drawing;
+
+auto presentation = MakeObject<Presentation>();
+auto slide = presentation->get_Slide(0);
+
+auto theme = slide->get_ThemeManager()->CreateThemeEffective();
+auto scheme = theme->get_FormatScheme();
+
+for (auto styleColor : { Color::get_Red(), Color::get_Blue() })
+{
+    Console::WriteLine(u"Style color: {0}", styleColor.get_Name());
+
+    for (auto fill : scheme->GetFillStyles(styleColor))
+    {
+        Console::WriteLine(u"Fill type: {0}", fill->get_FillType());
+
+        if (fill->get_FillType() == FillType::Solid)
+            Console::WriteLine(u"  Color: {0}", fill->get_SolidFillColor());
+        else if (fill->get_FillType() == FillType::Gradient)
+        {
+            for (auto stop : fill->get_GradientFormat()->get_GradientStops())
+                Console::WriteLine(u"  Gradient stop color: {0}", stop->get_Color());
+        }
+    }
+
+    for (auto line : scheme->GetLineStyles(styleColor))
+    {
+        auto fill = line->get_FillFormat();
+        Console::WriteLine(u"Line width: {0} pt, fill type: {1}", line->get_Width(), fill->get_FillType());
+
+        if (fill->get_FillType() == FillType::Solid)
+            Console::WriteLine(u"  Color: {0}", fill->get_SolidFillColor());
+        else if (fill->get_FillType() == FillType::Gradient)
+        {
+            for (auto stop : fill->get_GradientFormat()->get_GradientStops())
+                Console::WriteLine(u"  Gradient stop color: {0}", stop->get_Color());
+        }
+    }
+}
+```
+
+Trong chủ đề mặc định, việc chuyển từ đỏ sang xanh lam làm thay đổi màu tô đầy đặc chế, màu dừng gradient và màu đường viền. Độ dày đường viền vẫn giữ nguyên là 0.75, 2 và 3 điểm. Các chủ đề khác có thể cho ra kết quả khác.
+
+Các phương thức này kiểm tra các kiểu chủ đề thực tế mà không thay đổi chủ đề hoặc gán kiểu cho hình dạng. Định dạng cục bộ có thể ghi đè những kiểu này. Để kiểm tra diện mạo cuối cùng của một hình dạng, xem [Shape Effective Properties](/slides/vi/cpp/shape-effective-properties/).
+
+## **Thay Đổi Màu Chủ Đề**
+
+Các tô đầy, đường viền và văn bản nhận thức chủ đề có thể tham chiếu đến một màu logic từ liệt kê [SchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/schemecolor/). Khi bạn thay đổi mục tương ứng trong [IColorScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/icolorscheme/), tất cả các đối tượng vẫn tham chiếu màu chủ đề đó sẽ được giải quyết dựa trên giá trị mới. Các đối tượng dùng màu RGB trực tiếp sẽ không bị thay đổi bởi cập nhật màu chủ đề.
+
+Ví dụ toàn diện sau tạo một hình dạng sử dụng `Accent4`, thay đổi màu `Accent4` của chủ đề thành màu đỏ, lưu bản trình chiếu, mở lại và in màu tô đầy thực tế:
 
 ```cpp
 #include <DOM/FillType.h>
@@ -119,19 +192,19 @@ auto effectiveFill = savedShape->get_FillFormat()->GetEffective();
 Console::WriteLine(u"Effective fill color: {0}", effectiveFill->get_SolidFillColor());
 ```
 
-Vì hình chữ nhật vẫn liên kết với `Accent4`, màu nhìn thấy của nó sẽ trở thành đỏ sau khi chủ đề được thay đổi. Nếu bạn thay thế màu hợp bằng một màu trực tiếp trên hình, các thay đổi sau này đối với `Accent4` sẽ không còn ảnh hưởng tới tô màu đó.
+Vì hình chữ nhật vẫn liên kết với `Accent4`, màu hiển thị của nó trở thành đỏ sau khi chủ đề được thay đổi. Nếu bạn thay thế màu sơ đồ bằng một màu trực tiếp trên hình dạng, các thay đổi sau này đối với `Accent4` sẽ không còn ảnh hưởng đến tô đầy đó.
 
-### **Sử dụng Màu từ Bảng màu Bổ sung**
+### **Sử Dụng Màu Từ Bảng Màu Bổ Sung**
 
-PowerPoint tạo các biến thể sáng hơn và tối hơn từ một màu chủ đề bằng cách áp dụng các biến đổi màu. Aspose.Slides cung cấp các biến đổi này qua [ColorTransformOperation](https://reference.aspose.com/slides/cpp/aspose.slides/colortransformoperation/).
+PowerPoint tạo các biến thể sáng hơn và tối hơn từ một màu chủ đề bằng cách áp dụng các phép biến đổi màu. Aspose.Slides cung cấp các phép biến đổi này thông qua [ColorTransformOperation](https://reference.aspose.com/slides/cpp/aspose.slides/colortransformoperation/).
 
-![Main theme colors and lighter and darker colors generated from the additional palette](additional-palette-colors.png)
+![Các màu chủ đề chính và các màu sáng hơn, tối hơn được tạo từ bảng màu bổ sung](additional-palette-colors.png)
 
-**1** – Các màu chủ đề chính.
+**1** - Các màu chủ đề chính.
 
-**2** – Các biến thể sáng hơn và tối hơn được tạo ra từ các màu chủ đề chính.
+**2** - Các biến thể sáng hơn và tối hơn được tạo từ các màu chủ đề chính.
 
-Ví dụ sau tạo sáu hình chữ nhật dựa trên `Accent4`, áp dụng các biến đổi độ sáng cho năm trong số chúng, và lưu kết quả:
+Ví dụ sau tạo sáu hình chữ nhật dựa trên `Accent4`, áp dụng các phép biến đổi độ sáng cho năm trong số chúng, và lưu kết quả:
 
 ```cpp
 #include <DOM/ColorTransformOperation.h>
@@ -202,29 +275,29 @@ presentation->Save(u"theme-color-palette.pptx", SaveFormat::Pptx);
 
 Các biến thể này vẫn dựa trên màu chủ đề. Nếu `Accent4` thay đổi sau này, các màu đã biến đổi sẽ được tính lại từ giá trị `Accent4` mới.
 
-### **Ánh xạ Giá trị `SchemeColor` tới Các vị trí `IColorScheme`**
+### **Ánh Xạ Các Giá Trị `SchemeColor` Thành Các Vị Trí `IColorScheme`**
 
-Liệt kê [SchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/schemecolor/) sử dụng `Text1`, `Background1`, `Text2` và `Background2`, trong khi [IColorScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/icolorscheme/) cung cấp cùng các vị trí chủ đề dưới dạng `Dark1`, `Light1`, `Dark2` và `Light2`. Bảng ánh xạ cố định:
+Liệt kê [SchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/schemecolor/) sử dụng `Text1`, `Background1`, `Text2` và `Background2`, trong khi [IColorScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/icolorscheme/) khai báo các vị trí chủ đề tương đương là `Dark1`, `Light1`, `Dark2` và `Light2`. Bảng ánh xạ cố định như sau:
 
 * `Text1` = `Dark1`
 * `Background1` = `Light1`
 * `Text2` = `Dark2`
 * `Background2` = `Light2`
 
-Đây là các tên thay thế cho cùng các vị trí chủ đề; chúng không phải là giá trị được chuyển đổi động từ dạng này sang dạng khác.
+Đây là các tên thay thế cho cùng một vị trí chủ đề; chúng không phải là các giá trị được chuyển đổi động từ dạng này sang dạng kia.
 
-## **Thay đổi Phông chữ Chủ đề**
+## **Thay Đổi Phông Chữ Chủ Đề**
 
-Một sơ đồ phông chữ chủ đề chứa một bộ phông chữ chính cho tiêu đề và một bộ phông chữ phụ cho nội dung. Các phương thức [FontScheme::get_Major](https://reference.aspose.com/slides/cpp/aspose.slides.theme/fontscheme/get_major/) và [FontScheme::get_Minor](https://reference.aspose.com/slides/cpp/aspose.slides.theme/fontscheme/get_minor/) cung cấp các bộ này.
+Một bộ phông chữ chủ đề bao gồm một bộ phông chữ chính cho tiêu đề và một bộ phụ cho nội dung. Các phương thức [FontScheme::get_Major](https://reference.aspose.com/slides/cpp/aspose.slides.theme/fontscheme/get_major/) và [FontScheme::get_Minor](https://reference.aspose.com/slides/cpp/aspose.slides.theme/fontscheme/get_minor/) khai báo các bộ này.
 
-Các định danh phông chữ chủ đề tương thích PowerPoint có thể được dùng trong định dạng văn bản:
+Các định danh phông chữ chủ đề tương thích với PowerPoint có thể được dùng trong định dạng văn bản:
 
-* `+mn‑lt` – Phông chữ nội dung Latin (Minor Latin Font)
-* `+mj‑lt` – Phông chữ tiêu đề Latin (Major Latin Font)
-* `+mn‑ea` – Phông chữ nội dung Đông Á (Minor East Asian Font)
-* `+mj‑ea` – Phông chữ tiêu đề Đông Á (Major East Asian Font)
-* `+mn‑cs` – Phông chữ nội dung Kịch bản phức hợp (Minor Complex Script Font)
-* `+mj‑cs` – Phông chữ tiêu đề Kịch bản phức hợp (Major Complex Script Font)
+* `+mn-lt` - Phông chữ Latin cho nội dung (Minor Latin Font)
+* `+mj-lt` - Phông chữ Latin cho tiêu đề (Major Latin Font)
+* `+mn-ea` - Phông chữ Đông Á cho nội dung (Minor East Asian Font)
+* `+mj-ea` - Phông chữ Đông Á cho tiêu đề (Major East Asian Font)
+* `+mn-cs` - Phông chữ Script Phức Hợp cho nội dung (Minor Complex Script Font)
+* `+mj-cs` - Phông chữ Script Phức Hợp cho tiêu đề (Major Complex Script Font)
 
 Ví dụ sau tạo một tiêu đề sử dụng phông chữ Latin chính và một dòng nội dung sử dụng phông chữ Latin phụ. Sau đó thay đổi các phông chữ chủ đề và lưu kết quả:
 
@@ -266,21 +339,21 @@ presentation->get_MasterTheme()->get_FontScheme()->get_Minor()->set_LatinFont(Ma
 presentation->Save(u"theme-fonts.pptx", SaveFormat::Pptx);
 ```
 
-Tiêu đề theo phông chữ chính và nội dung theo phông chữ phụ. Văn bản có tên phông chữ cụ thể thay vì định danh chủ đề sẽ không tự động chuyển khi sơ đồ phông chữ chủ đề thay đổi.
+Tiêu đề tuân theo phông chữ chính và nội dung tuân theo phông chữ phụ. Văn bản có tên phông chữ cụ thể thay vì định danh chủ đề sẽ không tự động chuyển khi bộ phông chữ chủ đề thay đổi.
 
-Các bộ phông chữ chính và phụ cũng có thể chứa các ánh xạ phông chữ cho các hệ thống viết riêng lẻ, chẳng hạn như Cyrillic, Arabic, Japanese, Georgian và Thaana. Để kiểm tra, thêm, thay thế hoặc xóa các ánh xạ này, xem [Script‑Specific Theme Fonts](/slides/vi/cpp/script-specific-font-mappings/).
+Các bộ phông chữ chính và phụ cũng có thể chứa các ánh xạ phông cho các hệ viết riêng lẻ, chẳng hạn như Cyrillic, Arabic, Japanese, Georgian và Thaana. Để kiểm tra, thêm, thay thế hoặc xóa các ánh xạ này, xem [Script-Specific Theme Fonts](/slides/vi/cpp/script-specific-font-mappings/).
 
 {{% alert color="info" title="Tip" %}}
-Để biết thêm thông tin về phông chữ trong trình chiếu, xem [PowerPoint Fonts](/slides/vi/cpp/powerpoint-fonts/).
+Để biết thêm thông tin về phông chữ trong bản trình chiếu, xem [PowerPoint Fonts](/slides/vi/cpp/powerpoint-fonts/).
 {{% /alert %}}
 
-### **Giải quyết Tham chiếu Phông chữ Chủ đề**
+### **Giải Quyết Tham Chiếu Phông Chữ Chủ Đề**
 
-Khi kiểm tra văn bản, [IFontData::get_FontName](https://reference.aspose.com/slides/cpp/aspose.slides/ifontdata/get_fontname/) có thể chứa một tham chiếu chủ đề như `+mn‑lt` thay vì tên họ phông. Gọi [IFontData::GetFontName](https://reference.aspose.com/slides/cpp/aspose.slides/ifontdata/getfontname/) với [IThemeEffectiveData](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithemeeffectivedata/) thích hợp để giải quyết tham chiếu đó. Tiền tố `+mj` và `+mn` chọn bộ phông chữ chính và phụ; hậu tố `-lt`, `-ea` và `-cs` chọn phông Latin, Đông Á và Kịch bản phức hợp tương ứng.
+Khi kiểm tra văn bản, [IFontData::get_FontName](https://reference.aspose.com/slides/cpp/aspose.slides/ifontdata/get_fontname/) có thể chứa một tham chiếu chủ đề như `+mn-lt` thay vì tên họ phông. Gọi [IFontData::GetFontName](https://reference.aspose.com/slides/cpp/aspose.slides/ifontdata/getfontname/) với [IThemeEffectiveData](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithemeeffectivedata/) thích hợp để giải quyết tham chiếu đó. Các tiền tố `+mj` và `+mn` chọn bộ phông chính và phụ; các hậu tố `-lt`, `-ea` và `-cs` lần lượt chọn phông Latin, Đông Á và Script Phức Hợp.
 
-Lấy chủ đề hiệu lực thông qua [IThemeable::CreateThemeEffective](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithemeable/createthemeeffective/) trên đối tượng mà chủ đề áp dụng cho văn bản được kiểm tra. Đối với văn bản thường trên một slide, dùng `slide->CreateThemeEffective()` để ngữ cảnh bao gồm chủ đề kế thừa của slide và các ghi đè cục bộ. Khi kiểm tra một layout hoặc master, dùng chủ đề hiệu lực của chúng. Đừng giả định rằng chủ đề của master đầu tiên áp dụng cho mọi slide.
+Lấy chủ đề thực tế qua [IThemeable::CreateThemeEffective](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithemeable/createthemeeffective/) trên đối tượng mà chủ đề áp dụng cho văn bản đang kiểm tra. Đối với văn bản thông thường trên một slide, dùng `slide->CreateThemeEffective()` để ngữ cảnh bao gồm chủ đề kế thừa của slide và các ghi đè cục bộ. Khi kiểm tra một layout hoặc master, dùng chủ đề thực tế riêng của chúng. Đừng giả định rằng chủ đề của master đầu tiên áp dụng cho mọi slide.
 
-Ví dụ sau tạo một đoạn văn bản tham chiếu rõ ràng tới phông chữ Latin phụ. Nó khởi tạo sơ đồ phông chữ slide qua [IOverrideTheme::InitFontSchemeFromInherited](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ioverridetheme/initfontschemefrominherited/) và đặt họ phông Latin chính và phụ thành `Arial` và `Calibri`, làm cho kết quả có thể tái tạo mà không cần tệp đầu vào.
+Ví dụ sau tạo một đoạn văn bản tham chiếu rõ ràng đến phông Latin phụ. Nó khởi tạo bộ phông slide thông qua [IOverrideTheme::InitFontSchemeFromInherited](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ioverridetheme/initfontschemefrominherited/) và đặt họ phông Latin chính và phụ thành `Arial` và `Calibri`, để kết quả tái tạo được mà không cần tệp đầu vào.
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -327,26 +400,26 @@ auto explicitFontName = explicitFont->GetFontName(effectiveTheme);
 Console::WriteLine(u"{0} -> {1}", explicitFont->get_FontName(), explicitFontName);
 ```
 
-Kết quả là `+mn‑lt -> Calibri` tiếp theo là `Verdana -> Verdana`. Tham chiếu được lưu vẫn không đổi, trong khi một họ phông cụ thể được trả về nguyên vẹn. Nếu đoạn văn sử dụng `+mj‑lt`, nó sẽ giải quyết thành `Arial` trong chủ đề này.
+Kết quả là `+mn-lt -> Calibri` tiếp theo là `Verdana -> Verdana`. Tham chiếu lưu giữ không thay đổi, trong khi một tên họ cụ thể được trả về nguyên dạng. Nếu đoạn văn bản dùng `+mj-lt`, nó sẽ giải quyết thành `Arial` trong chủ đề này.
 
-Giải quyết một tham chiếu chủ đề xác định họ phông chữ mà chủ đề chỉ định. Nó không kiểm tra tính khả dụng của phông hoặc xác định tệp phông cuối cùng được dùng sau khi thay thế hoặc fallback glyph trong quá trình render. Xem [Font Selection Sequence](/slides/vi/cpp/font-selection-sequence/) và [Font Substitution](/slides/vi/cpp/font-substitution/) cho các bước riêng biệt đó.
+Giải quyết một tham chiếu chủ đề xác định họ phông được chỉ định bởi chủ đề. Nó không kiểm tra tính khả dụng của phông hoặc xác định tệp phông thực tế được dùng sau khi thay thế hoặc fallback glyph trong quá trình render. Xem [Font Selection Sequence](/slides/vi/cpp/font-selection-sequence/) và [Font Substitution](/slides/vi/cpp/font-substitution/) để biết các bước riêng biệt này.
 
-## **Sao chép hoặc Áp dụng một Chủ đề**
+## **Sao Chép hoặc Áp Dụng Một Chủ Đề**
 
-Các luồng công việc dưới đây giải quyết các vấn đề khác nhau liên quan đến chủ đề.
+Các quy trình dưới đây giải quyết các vấn đề liên quan đến chủ đề khác nhau.
 
-### **Áp dụng Chủ đề Ngoại bộ cho Các Slide Phụ Thuộc vào Master**
+### **Áp Dụng Chủ Đề Ngoại Vi tại Các Slide Phụ Thuộc Vào Master**
 
-Sử dụng [IMasterSlide::ApplyExternalThemeToDependingSlides](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslide/applyexternalthemetodependingslides/) khi bạn có một tệp chủ đề PowerPoint (`.thmx`) và muốn thay đổi kiểu dáng mọi slide phụ thuộc vào một master cụ thể. Chọn master từ bộ sưu tập [Presentation::get_Masters](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_masters/) thực thi [IMasterSlideCollection](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslidecollection/), và truyền đường dẫn tệp chủ đề vào phương thức.
+Sử dụng [IMasterSlide::ApplyExternalThemeToDependingSlides](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslide/applyexternalthemetodependingslides/) khi bạn có một tệp chủ đề PowerPoint (`.thmx`) và muốn thay đổi kiểu dáng của mọi slide phụ thuộc vào một master cụ thể. Chọn master từ bộ sưu tập [Presentation::get_Masters](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_masters/) triển khai [IMasterSlideCollection](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslidecollection/), và truyền đường dẫn tệp chủ đề cho phương thức.
 
 Phương thức thực hiện các thao tác sau:
 
 1. Tạo một master slide mới dựa trên master đã chọn.
-1. Áp dụng chủ đề ngoại bộ vào master mới.
-1. Gán master mới cho tất cả các slide trước đây phụ thuộc vào master đã chọn.
-1. Trả về [IMasterSlide](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslide/) mới được tạo.
+1. Áp dụng chủ đề ngoại vi cho master mới.
+1. Gán master mới cho mọi slide trước đây phụ thuộc vào master đã chọn.
+1. Trả về đối tượng [IMasterSlide](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslide/) vừa tạo.
 
-Ví dụ sau áp dụng một chủ đề ngoại bộ vào các slide phụ thuộc vào master đầu tiên và lưu trình chiếu:
+Ví dụ sau áp dụng một chủ đề ngoại vi cho các slide phụ thuộc vào master thứ nhất và lưu bản trình chiếu:
 
 ```cpp
 #include <DOM/IMasterSlide.h>
@@ -367,19 +440,19 @@ Console::WriteLine(u"Created master: {0}", themedMaster->get_Name());
 presentation->Save(u"presentation-with-external-theme.pptx", SaveFormat::Pptx);
 ```
 
-Một chủ đề không hợp lệ, bị hỏng hoặc không được hỗ trợ có thể gây ra [PptxException](https://reference.aspose.com/slides/cpp/aspose.slides/pptxexception/) hoặc một trong các lớp con liên quan tới định dạng. Xác thực đường dẫn do người dùng cung cấp, xử lý các lỗi truy cập hệ thống tệp, và chỉ lưu trình chiếu sau khi chủ đề đã được áp dụng thành công.
+Một chủ đề không hợp lệ, bị hỏng hoặc không được hỗ trợ có thể gây ra [PptxException](https://reference.aspose.com/slides/cpp/aspose.slides/pptxexception/) hoặc một trong các lớp con liên quan đến định dạng. Hãy xác thực các đường dẫn do người dùng cung cấp, xử lý các lỗi truy cập hệ thống tệp, và lưu bản trình chiếu chỉ sau khi chủ đề đã được áp dụng thành công.
 
-Chỉ những slide phụ thuộc vào master đã chọn mới được gán lại. Các slide liên kết với các master khác vẫn giữ master và chủ đề hiện tại. Các màu, phông chữ, tô, đường kẻ, nền và hiệu ứng nhận thức chủ đề được giải quyết dựa trên chủ đề ngoại bộ. Các màu, phông chữ, tô và định dạng rõ ràng được gán trực tiếp có thể không thay đổi. Các ghi đè ở cấp layout và slide cũng có thể ưu tiên hơn các giá trị kế thừa từ master mới.
+Chỉ các slide phụ thuộc vào master đã chọn được gán lại. Các slide liên kết với các master khác giữ nguyên master và chủ đề hiện tại. Các màu, phông chữ, tô đầy, đường viền, nền và hiệu ứng nhận thức chủ đề sẽ được giải quyết dựa trên chủ đề ngoại vi. Các màu, phông chữ, tô đầy và các định dạng rõ ràng được gán trực tiếp có thể không thay đổi. Các ghi đè ở mức layout và slide cũng có thể ưu tiên hơn các giá trị kế thừa từ master mới.
 
-Chủ đề có thể tham chiếu tới các phông chữ không có trong môi trường runtime. Để đảm bảo việc render và xuất khẩu nhất quán, hãy cài đặt các phông chữ cần thiết, cung cấp chúng qua [nguồn phông chữ tùy chỉnh](/slides/vi/cpp/custom-font/), hoặc cấu hình [thay thế phông chữ](/slides/vi/cpp/font-substitution/).
+Chủ đề có thể tham chiếu đến các phông không có sẵn trong môi trường runtime. Để đảm bảo render và xuất đồng nhất, hãy cài đặt các phông cần thiết, cung cấp chúng qua [custom font sources](/slides/vi/cpp/custom-font/), hoặc cấu hình [font substitution](/slides/vi/cpp/font-substitution/).
 
-Đây là một luồng công việc cấp master trực tiếp: phương thức nhận một đường dẫn tới tệp `.thmx` và không yêu cầu tạo thủ công các ghi đè chủ đề ở cấp slide hoặc layout.
+Đây là quy trình làm việc trực tiếp ở mức master: phương thức nhận đường dẫn tới tệp `.thmx` và không yêu cầu tạo các ghi đè chủ đề ở mức slide hay layout một cách thủ công.
 
-### **Áp dụng Các Chủ đề Ngoại bộ Khác nhau trong Một Trình chiếu Đa‑Master**
+### **Áp Dụng Các Chủ Đề Ngoại Vi Khác Nhau trong Một Bản Trình Chiếu Đa Master**
 
-Khi master liên quan không được biết trước, lấy nó từ một slide đại diện thông qua [ISlide::get_LayoutSlide](https://reference.aspose.com/slides/cpp/aspose.slides/islide/get_layoutslide/) và [ILayoutSlide::get_MasterSlide](https://reference.aspose.com/slides/cpp/aspose.slides/ilayoutslide/get_masterslide/). Lưu các tham chiếu master gốc trước khi áp dụng bất kỳ chủ đề nào vì mỗi lần gọi sẽ tạo một master mới trong trình chiếu.
+Khi master liên quan không được biết trước, lấy nó từ một slide tiêu biểu thông qua [ISlide::get_LayoutSlide](https://reference.aspose.com/slides/cpp/aspose.slides/islide/get_layoutslide/) và [ILayoutSlide::get_MasterSlide](https://reference.aspose.com/slides/cpp/aspose.slides/ilayoutslide/get_masterslide/). Lưu các tham chiếu master gốc trước khi áp dụng bất kỳ chủ đề nào vì mỗi lần gọi sẽ tạo một master mới trong bản trình chiếu.
 
-Ví dụ sau sử dụng các slide từ hai phần để xác định master của chúng và áp dụng một chủ đề ngoại bộ khác nhau cho mỗi nhóm:
+Ví dụ sau dùng các slide từ hai phần để xác định master của chúng và áp dụng một chủ đề ngoại vi khác nhau cho mỗi nhóm:
 
 ```cpp
 #include <DOM/ILayoutSlide.h>
@@ -420,11 +493,11 @@ else
 }
 ```
 
-Lệnh gọi đầu tiên chỉ ảnh hưởng tới các slide phụ thuộc vào `firstGroupMaster`, và lệnh gọi thứ hai chỉ ảnh hưởng tới các slide phụ thuộc vào `secondGroupMaster`. Các slide thuộc bất kỳ master nào khác sẽ không bị thay đổi kiểu.
+Lệnh đầu tiên chỉ ảnh hưởng đến các slide phụ thuộc vào `firstGroupMaster`, lệnh thứ hai chỉ ảnh hưởng đến các slide phụ thuộc vào `secondGroupMaster`. Các slide thuộc bất kỳ master nào khác sẽ không được thay đổi kiểu.
 
-### **Bảo tồn Chủ đề Nguồn Khi Di chuyển Slides**
+### **Giữ Nguyên Chủ Đề Nguồn Khi Di Chuyển Slides**
 
-Nếu bạn muốn di chuyển một slide sang một trình chiếu khác và bảo tồn thiết kế gốc, sao chép master nguồn vào trình chiếu đích bằng [IMasterSlideCollection::AddClone](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslidecollection/addclone/), sau đó sao chép slide với [ISlideCollection::AddClone](https://reference.aspose.com/slides/cpp/aspose.slides/islidecollection/addclone/) và master đã sao chép. Điều này mang theo master, các layout và chủ đề liên quan cùng nhau.
+Nếu bạn muốn di chuyển một slide sang bản trình chiếu khác và giữ nguyên thiết kế gốc, hãy sao chép master nguồn vào bản trình chiếu đích bằng [IMasterSlideCollection::AddClone](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslidecollection/addclone/), sau đó sao chép slide bằng [ISlideCollection::AddClone](https://reference.aspose.com/slides/cpp/aspose.slides/islidecollection/addclone/) và master đã sao chép. Điều này đưa master, các layout và chủ đề liên quan cùng nhau.
 
 ```cpp
 #include <DOM/ILayoutSlide.h>
@@ -451,11 +524,11 @@ target->get_Slides()->AddClone(sourceSlide, clonedMaster, true);
 target->Save(u"theme-preserved.pptx", SaveFormat::Pptx);
 ```
 
-Đây là luồng công việc ưu tiên khi slide nguồn phải trông giống hệt trong điểm đến. Chỉ sao chép nội dung vào một master đích không liên quan có thể làm thay đổi các màu, phông chữ, nền và hiệu ứng dựa trên chủ đề.
+Đây là quy trình ưu tiên khi slide nguồn phải trông giống hệt ở đích. Chỉ sao chép nội dung lên một master đích không liên quan có thể làm thay đổi các màu, phông chữ, nền và hiệu ứng dựa trên chủ đề.
 
-### **Áp dụng Giá trị Chủ đề cho Một Slide hiện có**
+### **Áp Dụng Các Giá Trị Chủ Đề cho Một Slide Đã Tồn Tại**
 
-Nếu slide đích phải ở trên master và layout hiện tại, khởi tạo một ghi đè cấp slide từ chủ đề nguồn. Các phương thức [OverrideTheme::InitColorSchemeFrom](https://reference.aspose.com/slides/cpp/aspose.slides.theme/overridetheme/initcolorschemefrom/), [OverrideTheme::InitFontSchemeFrom](https://reference.aspose.com/slides/cpp/aspose.slides.theme/overridetheme/initfontschemefrom/), và [OverrideTheme::InitFormatSchemeFrom](https://reference.aspose.com/slides/cpp/aspose.slides.theme/overridetheme/initformatschemefrom/) sao chép ba thành phần chính của chủ đề vào ghi đè.
+Nếu slide mục tiêu phải ở lại master và layout hiện tại, khởi tạo một ghi đè cấp slide từ chủ đề nguồn. Các phương thức [OverrideTheme::InitColorSchemeFrom](https://reference.aspose.com/slides/cpp/aspose.slides.theme/overridetheme/initcolorschemefrom/), [OverrideTheme::InitFontSchemeFrom](https://reference.aspose.com/slides/cpp/aspose.slides.theme/overridetheme/initfontschemefrom/) và [OverrideTheme::InitFormatSchemeFrom](https://reference.aspose.com/slides/cpp/aspose.slides.theme/overridetheme/initformatschemefrom/) sao chép ba thành phần chủ đề chính vào ghi đè.
 
 ```cpp
 #include <DOM/ISlide.h>
@@ -481,11 +554,11 @@ overrideTheme->InitFormatSchemeFrom(source->get_MasterTheme()->get_FormatScheme(
 target->Save(u"theme-applied-to-slide.pptx", SaveFormat::Pptx);
 ```
 
-Điều này thay đổi chủ đề được slide sử dụng mà không thay đổi chủ đề kế thừa bởi các slide khác. Để xóa ghi đè cục bộ và quay lại các giá trị kế thừa, gọi [OverrideTheme::Clear](https://reference.aspose.com/slides/cpp/aspose.slides.theme/overridetheme/clear/).
+Điều này thay đổi chủ đề được slide dùng mà không thay đổi chủ đề kế thừa của các slide khác. Để xóa ghi đè cục bộ và quay lại giá trị kế thừa, gọi [OverrideTheme::Clear](https://reference.aspose.com/slides/cpp/aspose.slides.theme/overridetheme/clear/).
 
-### **Áp dụng Ghi đè Chủ đề cho Một Layout**
+### **Áp Dụng Ghi Đè Chủ Đề cho Một Layout**
 
-Một ghi đè cấp layout áp dụng cho các slide sử dụng layout đó, trừ khi một slide cụ thể có ghi đè riêng. Các phương thức khởi tạo tương tự có thể được dùng qua [IOverrideThemeManager](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ioverridethememanager/) của layout:
+Ghi đè cấp layout áp dụng cho các slide sử dụng layout đó, trừ khi một slide cụ thể có ghi đè riêng. Các phương thức khởi tạo tương tự có thể được dùng thông qua [IOverrideThemeManager](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ioverridethememanager/) của layout:
 
 ```cpp
 #include <DOM/ILayoutSlide.h>
@@ -513,17 +586,17 @@ overrideTheme->InitFormatSchemeFrom(source->get_MasterTheme()->get_FormatScheme(
 target->Save(u"theme-applied-to-layout.pptx", SaveFormat::Pptx);
 ```
 
-Sử dụng một chủ đề cấp master hoặc trình chiếu khi nhiều layout và slide nên chia sẻ cùng một thiết kế cơ bản, một ghi đè layout khi một nhóm layout cần kiểu dáng khác, và một ghi đè slide chỉ cho các ngoại lệ thực sự. Quá nhiều ghi đè cấp slide sẽ làm cho các thay đổi chủ đề toàn cục sau này trở nên khó dự đoán.
+Sử dụng một chủ đề cấp master hoặc bản trình chiếu khi nhiều layout và slide nên chia sẻ cùng thiết kế cơ bản, sử dụng ghi đè layout khi một họ layout cần kiểu dáng khác, và chỉ dùng ghi đè slide cho các ngoại lệ thực sự. Quá nhiều ghi đè cấp slide sẽ làm cho các thay đổi chủ đề toàn cục sau này khó dự đoán.
 
-## **Cập nhật Kiểu nền Chủ đề**
+## **Cập Nhật Kiểu Nền Chủ Đề**
 
-Các tô nền của chủ đề được lưu trong [FormatScheme::get_BackgroundFillStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/formatscheme/get_backgroundfillstyles/). PowerPoint có thể hiển thị nhiều tùy chọn nền hơn trong giao diện người dùng so với số lượng định nghĩa tô màu thực tế trong bộ sưu tập này vì UI có thể kết hợp các tô chủ đề với màu chủ đề và các tham chiếu kiểu khác.
+Các tô đầy nền của chủ đề được lưu trong [FormatScheme::get_BackgroundFillStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/formatscheme/get_backgroundfillstyles/). PowerPoint có thể hiển thị nhiều lựa chọn nền hơn trong giao diện so với số định nghĩa tô đầy thực tế trong bộ sưu tập này vì UI có thể kết hợp các tô đầy chủ đề với màu chủ đề và các tham chiếu kiểu khác.
 
-![PowerPoint background style gallery for a presentation theme](presentation-design_8.png)
+![Bộ sưu tập các kiểu nền PowerPoint cho một chủ đề bản trình chiếu](presentation-design_8.png)
 
-Trước khi sử dụng một kiểu nền, kiểm tra bộ sưu tập đã lưu và [Background::get_StyleIndex](https://reference.aspose.com/slides/cpp/aspose.slides/background/get_styleindex/). `StyleIndex` dùng `0` cho không có tô nền chủ đề; các giá trị dương là các tham chiếu kiểu nền chủ đề. Điều này khác với việc đánh chỉ mục trực tiếp một bộ sưu tập C++ bằng `idx_get(0)`, trong đó `0` nghĩa là mục đầu tiên được lưu. Đừng giả định mọi trình chiếu đều chứa cùng số lượng kiểu tô nền.
+Trước khi sử dụng một kiểu nền, kiểm tra bộ sưu tập đã lưu và [Background::get_StyleIndex](https://reference.aspose.com/slides/cpp/aspose.slides/background/get_styleindex/). `StyleIndex` dùng `0` cho không có tô đầy chủ đề; các giá trị dương là các tham chiếu kiểu nền chủ đề. Điều này khác với việc chỉ số một bộ sưu tập C++ trực tiếp bằng `idx_get(0)`, trong đó `0` nghĩa là mục đầu tiên được lưu. Đừng giả định rằng mọi bản trình chiếu đều có cùng số lượng kiểu tô đầy nền.
 
-Ví dụ sau báo cáo số lượng tô nền khả dụng, gán một tham chiếu nền chủ đề cho master đầu tiên, và lưu trình chiếu:
+Ví dụ sau báo cáo số lượng kiểu tô đầy nền có sẵn, gán một tham chiếu nền chủ đề cho master đầu tiên, và lưu bản trình chiếu:
 
 ```cpp
 #include <DOM/BackgroundType.h>
@@ -555,25 +628,25 @@ if (backgroundStyles->get_Count() > 0)
 }
 ```
 
-Kết quả hiển thị phụ thuộc vào mục nhập chủ đề mà master tham chiếu và bất kỳ ghi đè nền nào ở cấp layout hoặc slide. Nếu một slide sử dụng nền riêng, việc chỉ thay đổi nền master có thể không thay đổi slide đó. Sử dụng [Background::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/background/geteffective/) khi bạn cần biết nền cuối cùng sau khi kế thừa đã được áp dụng.
+Kết quả hiển thị phụ thuộc vào mục nhập chủ đề mà master tham chiếu và bất kỳ ghi đè nền nào ở cấp layout hoặc slide. Nếu một slide dùng nền riêng, việc chỉ thay đổi nền master có thể không ảnh hưởng đến slide đó. Hãy dùng [Background::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/background/geteffective/) khi bạn cần biết nền cuối cùng sau khi kế thừa đã được áp dụng.
 
 {{% alert color="warning" title="Warning" %}}
-Đừng coi `StyleIndex` là chỉ mục bộ sưu tập dựa trên chỉ số 0. Cũng tránh việc cứng mã một số kiểu từ một tệp và giả định nó sẽ có cùng giao diện trong tệp khác; các định nghĩa kiểu chủ đề là riêng cho mỗi trình chiếu.
+Đừng xử lý `StyleIndex` như một chỉ mục bộ sưu tập bắt đầu từ 0. Cũng tránh mã cứng một số kiểu từ một tệp và cho rằng nó sẽ có cùng giao diện trong tệp khác; các định nghĩa kiểu chủ đề là riêng cho từng bản trình chiếu.
 {{% /alert %}}
 
 {{% alert color="info" title="Tip" %}}
 Đối với định dạng nền trực tiếp và kế thừa nền, xem [Presentation Background](/slides/vi/cpp/presentation-background/).
 {{% /alert %}}
 
-## **Cập nhật Hiệu ứng Chủ đề**
+## **Cập Nhật Hiệu Ứng Chủ Đề**
 
-Một sơ đồ định dạng chủ đề chứa các bộ sưu tập riêng biệt [FormatScheme::get_FillStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/formatscheme/get_fillstyles/), [FormatScheme::get_LineStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/formatscheme/get_linestyles/), và [FormatScheme::get_EffectStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/formatscheme/get_effectstyles/). Các chủ đề Office điển hình thường chứa ba mục kiểu chính tương ứng với định dạng tinh tế, trung bình và mạnh, nhưng mã nên kiểm tra từng bộ sưu tập thay vì giả định số lượng cố định.
+Bộ định dạng chủ đề chứa các bộ sưu tập riêng biệt [FormatScheme::get_FillStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/formatscheme/get_fillstyles/), [FormatScheme::get_LineStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/formatscheme/get_linestyles/) và [FormatScheme::get_EffectStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/formatscheme/get_effectstyles/). Các chủ đề Office thường có ba mục kiểu chính tương ứng với định dạng nhẹ, trung bình và mạnh, nhưng mã nên kiểm tra từng bộ sưu tập thay vì giả định số lượng cố định.
 
-![Subtle, moderate, and intense theme effects applied to the same shape](presentation-design_10.png)
+![Hiệu ứng chủ đề nhẹ, trung bình và mạnh được áp dụng cho cùng một hình dạng](presentation-design_10.png)
 
-Khi truy cập các bộ sưu tập này trong C++, chỉ mục bộ sưu tập bắt đầu từ 0: `idx_get(0)` là kiểu đầu tiên được lưu và `idx_get(2)` là kiểu thứ ba. Các chỉ số tham chiếu kiểu của hình là một khái niệm riêng, được cung cấp qua [IShapeStyle](https://reference.aspose.com/slides/cpp/aspose.slides/ishapestyle/). Thay đổi một kiểu chủ đề ảnh hưởng tới các hình tham chiếu kiểu đó; các hình có định dạng trực tiếp có thể không thay đổi.
+Khi truy cập các bộ sưu tập này trong C++, chỉ số bộ sưu tập bắt đầu từ 0: `idx_get(0)` là kiểu đầu tiên được lưu và `idx_get(2)` là kiểu thứ ba. Các chỉ số tham chiếu kiểu của hình dạng là một khái niệm riêng, được mở ra qua [IShapeStyle](https://reference.aspose.com/slides/cpp/aspose.slides/ishapestyle/). Thay đổi một kiểu chủ đề ảnh hưởng đến các hình dạng tham chiếu kiểu đó; các hình dạng có định dạng trực tiếp có thể không thay đổi.
 
-Ví dụ sau kiểm tra sự tồn tại của các mục kiểu yêu cầu, thay đổi kiểu đường kẻ đầu tiên, thay đổi kiểu tô thứ ba, bật bóng đổ ngoài trong kiểu hiệu ứng thứ ba, và lưu kết quả:
+Ví dụ sau kiểm tra tồn tại các mục kiểu cần thiết, thay đổi kiểu đường viền đầu tiên, thay đổi kiểu tô đầy thứ ba, bật bóng đổ bên ngoài trong kiểu hiệu ứng thứ ba, và lưu kết quả:
 
 ```cpp
 #include <DOM/Effects/IOuterShadow.h>
@@ -626,15 +699,15 @@ else
 }
 ```
 
-Đối với các hình tham chiếu các vị trí này, kiểu đường kẻ chủ đề đầu tiên trở thành đỏ, kiểu tô chủ đề thứ ba trở thành xanh rừng đặc, và kiểu hiệu ứng thứ ba nhận bóng đổ ngoài với khoảng cách 10 điểm. Kết quả hình ảnh cuối cùng vẫn phụ thuộc vào việc mỗi hình tham chiếu vị trí nào và liệu định dạng trực tiếp có ghi đè chủ đề hay không.
+Đối với các hình dạng tham chiếu các vị trí này, kiểu đường viền chủ đề đầu tiên trở thành đỏ, kiểu tô đầy thứ ba trở thành màu xanh rừng đặc chế, và kiểu hiệu ứng thứ ba nhận bóng đổ bên ngoài với khoảng cách 10 điểm. Kết quả hình ảnh cuối cùng vẫn phụ thuộc vào mỗi hình dạng tham chiếu vị trí nào và liệu định dạng trực tiếp có ghi đè chủ đề hay không.
 
-![Theme effect styles after changing line, fill, and shadow settings](presentation-design_11.png)
+![Các kiểu hiệu ứng chủ đề sau khi thay đổi đường viền, tô đầy và cài đặt bóng đổ](presentation-design_11.png)
 
-## **Chọn Kiểu Tô và Đường kẻ Chủ đề cho Một Hình**
+## **Chọn Kiểu Tô Đầy và Đường Viền Chủ Đề cho Một Hình Dạng**
 
-Một hình có thể chọn tô và viền một cách độc lập qua [IShapeStyle::set_FillStyleIndex](https://reference.aspose.com/slides/cpp/aspose.slides/ishapestyle/set_fillstyleindex/) và [IShapeStyle::set_LineStyleIndex](https://reference.aspose.com/slides/cpp/aspose.slides/ishapestyle/set_linestyleindex/). Đối với cả hai setter, chỉ mục `1` chọn mục đầu tiên trong bộ sưu tập chủ đề tương ứng (`idx_get(0)`), và chỉ mục `2` chọn mục thứ hai.
+Một hình dạng có thể chọn độc lập tô đầy và đường viền qua [IShapeStyle::set_FillStyleIndex](https://reference.aspose.com/slides/cpp/aspose.slides/ishapestyle/set_fillstyleindex/) và [IShapeStyle::set_LineStyleIndex](https://reference.aspose.com/slides/cpp/aspose.slides/ishapestyle/set_linestyleindex/). Đối với cả hai setter, chỉ số `1` chọn mục đầu tiên trong bộ sưu tập chủ đề tương ứng (`idx_get(0)`), và chỉ số `2` chọn mục thứ hai.
 
-Ví dụ sau thiết lập hai kiểu tô (vàng và xanh trời) và hai kiểu đường kẻ (xanh đậm 6 pt và đỏ đậm 12 pt) trong chủ đề mặc định của một trình chiếu mới. Nó lưu slide ở ba giai đoạn để bạn có thể so sánh kết quả trong PowerPoint.
+Ví dụ sau thiết lập hai kiểu tô đầy (vàng và xanh trời) và hai kiểu đường viền (xanh đậm 6 pt và đỏ đậm 12 pt) trong chủ đề mặc định của một bản trình chiếu mới. Nó lưu slide ở ba giai đoạn để bạn có thể so sánh kết quả trong PowerPoint.
 
 ```cpp
 #include <DOM/FillType.h>
@@ -696,23 +769,23 @@ goldFill->get_SolidFillColor()->set_Color(Color::get_SeaGreen());
 presentation->Save(u"03-theme-changed.pptx", SaveFormat::Pptx);
 ```
 
-| Kiểu ban đầu | Thay đổi viền bên phải | Chỉnh sửa tô chủ đề đầu tiên |
+| Kiểu ban đầu | Thay đổi đường viền bên phải | Chỉnh sửa tô đầy chủ đề đầu tiên |
 |:---:|:---:|:---:|
-| ![Gold and sky-blue rectangles with matching thin dark blue outlines](theme-style-initial.png) | ![The sky-blue rectangle now has a thick dark red outline](theme-style-line-changed.png) | ![The left rectangle is now green and both outlines are unchanged](theme-style-fill-changed.png) |
+| ![Các hình chữ nhật vàng và xanh trời với viền mỏng xanh đậm tương ứng](theme-style-initial.png) | ![Hình chữ nhật xanh trời giờ có viền đỏ dày](theme-style-line-changed.png) | ![Hình chữ nhật bên trái bây giờ màu xanh lá và cả hai viền không thay đổi](theme-style-fill-changed.png) |
 
-Chọn một kiểu đường kẻ khác chỉ thay đổi viền của hình chữ nhật bên phải. Chỉnh sửa tô chủ đề đầu tiên cập nhật mọi hình sử dụng nó. Ở đây, chỉ hình chữ nhật bên trái trở thành xanh lá.
+Chọn một kiểu đường viền khác chỉ thay đổi viền của hình chữ nhật bên phải. Chỉnh sửa tô đầy chủ đề đầu tiên cập nhật mọi hình dạng sử dụng nó. Ở đây, chỉ hình chữ nhật bên trái chuyển sang màu xanh lá.
 
-Trên một hình đã tồn tại, một màu tô cục bộ, màu đường kẻ hoặc độ rộng đường kẻ có thể ghi đè phần đó của kiểu chủ đề. Nếu việc thay đổi chỉ mục kiểu không có hiệu ứng hiển thị, hãy kiểm tra [định dạng trực tiếp](/slides/vi/cpp/shape-formatting/) của hình.
+Trên một hình dạng đã tồn tại, màu tô đầy cục bộ, màu đường viền hoặc độ dày đường viền có thể ghi đè phần đó của kiểu chủ đề. Nếu thay đổi chỉ số kiểu không có hiệu ứng nhìn thấy, kiểm tra [định dạng trực tiếp](/slides/vi/cpp/shape-formatting/) của hình dạng.
 
-## **Xác định Liệu một Tô Đặc sắc Hiệu lực có Sử dụng Màu Chủ đề hay Không**
+## **Xác Định Khi Nào Một Tô Đầy Đặc Chất Sử Dụng Màu Chủ Đề**
 
-Một tô có thể được lưu trực tiếp trên đối tượng hoặc kế thừa từ đoạn văn, layout, master, kiểu chủ đề, hoặc một mức định dạng khác. Gọi [IFillFormat::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformat/geteffective/) để giải quyết thứ tự phân cấp thành một [IFillFormatEffectiveData](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformateffectivedata/) bất biến. Đầu tiên kiểm tra [IFillFormatEffectiveData::get_FillType](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformateffectivedata/get_filltype/). Chỉ khi nó là `FillType::Solid` bạn mới nên đọc các thuộc tính tô đặc.
+Một tô đầy có thể được lưu trực tiếp trên một đối tượng hoặc kế thừa từ đoạn, layout, master, kiểu chủ đề hoặc một mức định dạng khác. Gọi [IFillFormat::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformat/geteffective/) để giải quyết cấp độ này thành một đối tượng [IFillFormatEffectiveData](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformateffectivedata/) bất biến. Đầu tiên kiểm tra [IFillFormatEffectiveData::get_FillType](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformateffectivedata/get_filltype/). Chỉ khi nó là `FillType::Solid` mới đọc các thuộc tính tô đầy đặc chất.
 
-Đối với tô đặc, [IFillFormatEffectiveData::get_SolidFillColor](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformateffectivedata/get_solidfillcolor/) trả về giá trị RGB cuối cùng sau khi kế thừa, tra cứu chủ đề và áp dụng biến đổi màu. [IFillFormatEffectiveData::get_SolidFillSchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformateffectivedata/get_solidfillschemecolor/) trả về vị trí logic [SchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/schemecolor/) tương ứng, chẳng hạn `Text1` hoặc `Accent6`. Giá trị `SchemeColor::NotDefined` nghĩa là tô đặc hiệu lực không dựa trên màu hợp.
+Đối với tô đầy đặc chất, [IFillFormatEffectiveData::get_SolidFillColor](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformateffectivedata/get_solidfillcolor/) trả về giá trị RGB cuối cùng sau khi kế thừa, tra cứu chủ đề và các phép biến đổi màu đã được áp dụng. [IFillFormatEffectiveData::get_SolidFillSchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformateffectivedata/get_solidfillschemecolor/) trả về vị trí [SchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/schemecolor/) logic tương ứng, chẳng hạn `Text1` hoặc `Accent6`. Giá trị `SchemeColor::NotDefined` nghĩa là tô đầy đặc chất không dựa trên màu sơ đồ. Trong quy trình mà tô đầy chỉ là màu chủ đề hoặc màu RGB trực tiếp, giá trị này xác định một tô đầy RGB trực tiếp.
 
-Đừng chỉ dùng giá trị [IColorFormat::get_SchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/icolorformat/get_schemecolor/) cục bộ để phân loại một tô. Ví dụ, một đoạn văn có thể không có màu hợp được định nghĩa cục bộ, vì vậy giá trị cục bộ là `NotDefined`, trong khi tô hiệu lực kế thừa một màu chủ đề và giải quyết thành `Text1` hoặc `Accent6`. Ngược lại, `get_SolidFillSchemeColor` cho bạn biết vị trí hợp nào tạo ra màu hiệu lực, nhưng không cho biết vị trí đó đến từ đối tượng, đoạn văn, layout, master hay cấp độ định dạng nào khác.
+Đừng chỉ dùng giá trị [IColorFormat::get_SchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/icolorformat/get_schemecolor/) cục bộ để phân loại một tô đầy. Ví dụ, một đoạn văn bản có thể không có màu sơ đồ được định nghĩa cục bộ, vì vậy giá trị cục bộ là `NotDefined`, trong khi tô đầy thực tế kế thừa màu chủ đề và giải quyết thành `Text1` hoặc `Accent6`. Ngược lại, `get_SolidFillSchemeColor` cho bạn biết vị trí logic nào tạo ra màu thực tế, nhưng không cho biết vị trí đó đến từ đối tượng, đoạn, layout, master hay mức khác.
 
-Ví dụ sau tải một trình chiếu, kiểm tra cả tô hình và tô đoạn văn bản, in mỗi giá trị RGB cuối cùng và màu hợp tương ứng, và đánh dấu các tô đặc sẽ không theo dõi thay đổi màu chủ đề:
+Ví dụ sau tải một bản trình chiếu, kiểm tra cả tô đầy hình dạng và tô đầy đoạn văn bản, in mỗi giá trị RGB cuối cùng và màu sơ đồ liên quan, và đánh dấu các tô đầy đặc chất sẽ không theo dõi thay đổi màu chủ đề:
 
 ```cpp
 #include <DOM/FillType.h>
@@ -798,15 +871,15 @@ for (int32_t slideIndex = 0; slideIndex < slideCount; slideIndex++)
 }
 ```
 
-Nhánh `NotDefined` cung cấp danh sách kiểm tra các tô đặc sẽ không phản hồi với các thay đổi trong các vị trí màu chủ đề. Xem lại các đối tượng này khi một trình chiếu phải tuân theo bảng màu thương hiệu mới. Giá trị RGB được báo vẫn hiển thị giao diện hiện tại, trong khi giá trị hợp giải thích liệu giao diện đó có liên kết với chủ đề hay không.
+Nhánh `NotDefined` cung cấp danh sách kiểm tra các tô đầy đặc chất sẽ không phản hồi khi thay đổi các vị trí màu chủ đề. Xem lại các đối tượng này khi một bản trình chiếu phải tuân theo bảng màu thương hiệu mới. Giá trị RGB được báo vẫn hiển thị ngoại hình hiện tại, trong khi giá trị sơ đồ giải thích liệu ngoại hình đó có liên kết với chủ đề hay không.
 
-Các đối tượng định dạng‑hiệu lực là ảnh chụp. Sau khi thay đổi chủ đề trình chiếu, một ghi đè chủ đề, hoặc bất kỳ định dạng kế thừa nào, gọi lại `GetEffective` và đọc một `IFillFormatEffectiveData` mới trước khi so sánh hoặc báo cáo màu.
+Các đối tượng định dạng thực tế là ảnh chụp nhanh. Sau khi thay đổi chủ đề bản trình chiếu, một ghi đè chủ đề hoặc bất kỳ định dạng kế thừa nào, hãy gọi `GetEffective` lại và đọc một đối tượng `IFillFormatEffectiveData` mới trước khi so sánh hoặc báo cáo màu.
 
-## **Đọc Các Giá trị Chủ đề Hiệu lực**
+## **Đọc Các Giá Trị Chủ Đề Thực Tế**
 
-Các đối tượng chủ đề thô cho bạn biết những gì được định nghĩa ở một cấp độ cụ thể. Các giá trị hiệu lực cho bạn biết slide hoặc hình thực sự sử dụng gì sau khi kế thừa và ghi đè cục bộ đã được giải quyết. Đối với một slide, gọi [IThemeable::CreateThemeEffective](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithemeable/createthemeeffective/). Đối với nền, dùng [Background::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/background/geteffective/), và đối với tô, dùng [FillFormat::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/fillformat/geteffective/).
+Các đối tượng chủ đề thô cho bạn biết những gì được định nghĩa ở một mức cụ thể. Các giá trị thực tế cho bạn biết slide hoặc hình dạng thực sự dùng gì sau khi kế thừa và ghi đè cục bộ được giải quyết. Đối với một slide, gọi [IThemeable::CreateThemeEffective](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithemeable/createthemeeffective/). Đối với nền, dùng [Background::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/background/geteffective/), và đối với tô đầy, dùng [FillFormat::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/fillformat/geteffective/).
 
-Ví dụ sau đọc chủ đề hiệu lực, nền và tô của hình đầu tiên từ một slide:
+Ví dụ sau đọc chủ đề thực tế, nền và tô đầy hình dạng đầu tiên từ một slide:
 
 ```cpp
 #include <DOM/FillType.h>
@@ -847,22 +920,22 @@ if (slide->get_Shapes()->get_Count() > 0)
 }
 ```
 
-Sử dụng dữ liệu hiệu lực cho việc chẩn đoán render, xác thực và so sánh. Nếu bạn chỉ kiểm tra [Presentation::get_MasterTheme](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_mastertheme/), bạn có thể bỏ lỡ một master, layout, slide, hoặc ghi đè hình thay đổi giao diện cuối cùng.
+Sử dụng dữ liệu thực tế để chẩn đoán render, xác thực và so sánh. Nếu bạn chỉ kiểm tra [Presentation::get_MasterTheme](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_mastertheme/), bạn có thể bỏ lỡ một master, layout, slide hoặc ghi đè hình dạng thay đổi diện mạo cuối cùng.
 
-## **Câu hỏi thường gặp**
+## **Câu Hỏi Thường Gặp**
 
-**Áp dụng một chủ đề ngoại bộ có ảnh hưởng tới mọi slide trong trình chiếu không?**
+**Áp dụng một chủ đề ngoại vi có ảnh hưởng đến mọi slide trong bản trình chiếu không?**
 
-Không. [IMasterSlide::ApplyExternalThemeToDependingSlides](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslide/applyexternalthemetodependingslides/) chỉ gán lại các slide phụ thuộc vào master đã chọn. Các slide dùng các master khác vẫn giữ chủ đề hiện tại.
+Không. [IMasterSlide::ApplyExternalThemeToDependingSlides](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslide/applyexternalthemetodependingslides/) chỉ gán lại các slide phụ thuộc vào master đã chọn. Các slide dùng các master khác giữ nguyên chủ đề hiện tại.
 
 **Tôi có thể áp dụng một chủ đề cho một slide duy nhất mà không thay đổi master không?**
 
-Có. Sử dụng [IOverrideThemeManager](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ioverridethememanager/) của slide và khởi tạo ghi đè chủ đề của nó. Thay đổi sẽ chỉ áp dụng cục bộ cho slide đó; các slide khác vẫn kế thừa chủ đề hiện tại.
+Có. Dùng [IOverrideThemeManager](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ioverridethememanager/) của slide và khởi tạo ghi đè chủ đề của nó. Thay đổi sẽ chỉ áp dụng cục bộ cho slide đó; các slide khác vẫn kế thừa chủ đề hiện có.
 
-**Cách an toàn nhất để mang một chủ đề từ trình chiếu này sang trình chiếu khác là gì?**
+**Cách an toàn nhất để mang một chủ đề từ bản trình chiếu này sang bản trình chiếu khác là gì?**
 
-Khi di chuyển một slide và bảo tồn giao diện nguồn, sao chép master nguồn vào đích và sao chép slide với master đó bằng [IMasterSlideCollection::AddClone](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslidecollection/addclone/) và [ISlideCollection::AddClone](https://reference.aspose.com/slides/cpp/aspose.slides/islidecollection/addclone/). Điều này giữ lại master, các layout và chủ đề cùng nhau.
+Khi di chuyển một slide và giữ nguyên giao diện nguồn, sao chép master nguồn vào bản đích và sao chép slide cùng master đó bằng [IMasterSlideCollection::AddClone](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslidecollection/addclone/) và [ISlideCollection::AddClone](https://reference.aspose.com/slides/cpp/aspose.slides/islidecollection/addclone/). Điều này giữ nguyên master, layout và chủ đề cùng nhau.
 
-**Làm sao để xem các giá trị hiệu lực sau khi kế thừa và ghi đè?**
+**Làm sao tôi có thể xem các giá trị thực tế sau khi kế thừa và ghi đè?**
 
-Sử dụng [IThemeable::CreateThemeEffective](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithemeable/createthemeeffective/) cho một slide hoặc layout và các phương thức dữ liệu‑hiệu lực tương ứng cho các đối tượng định dạng như [Background::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/background/geteffective/) và [FillFormat::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/fillformat/geteffective/). Các API này trả về các giá trị đã được giải quyết sau khi áp dụng kế thừa và ghi đè.
+Sử dụng [IThemeable::CreateThemeEffective](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithemeable/createthemeeffective/) cho một slide hoặc chủ đề layout và các phương thức dữ liệu‑hiệu‑quả tương ứng cho các đối tượng định dạng như [Background::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/background/geteffective/) và [FillFormat::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/fillformat/geteffective/). Các API này trả về các giá trị đã được giải quyết sau khi kế thừa và ghi đè được áp dụng.

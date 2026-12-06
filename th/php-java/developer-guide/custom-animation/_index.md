@@ -1,45 +1,45 @@
 ---
-title: สร้างและแก้ไขพฤติกรรมแอนิเมชันแบบกำหนดเองใน PHP
-linktitle: แอนิเมชันแบบกำหนดเอง
+title: สร้างและแก้ไขพฤติกรรมการเคลื่อนไหวแบบกำหนดเองใน PHP
+linktitle: การเคลื่อนไหวแบบกำหนดเอง
 type: docs
 weight: 151
 url: /th/php-java/custom-animation/
 keywords:
-- แอนิเมชันแบบกำหนดเอง
-- พฤติกรรมแอนิเมชัน
+- การเคลื่อนไหวแบบกำหนดเอง
+- พฤติกรรมการเคลื่อนไหว
 - เส้นทางการเคลื่อนที่
 - PowerPoint
-- การนำเสนอ
+- งานนำเสนอ
 - PHP
 - Aspose.Slides
-description: "สร้าง, ตรวจสอบ, และแก้ไขพฤติกรรมแอนิเมชันแบบกำหนดเองและเส้นทางการเคลื่อนที่ที่แก้ไขได้ในงานนำเสนอ PowerPoint ด้วย Aspose.Slides สำหรับ PHP ผ่าน Java."
+description: "สร้าง ตรวจสอบ และแก้ไขพฤติกรรมการเคลื่อนไหวแบบกำหนดเองและเส้นทางการเคลื่อนที่ที่แก้ไขได้ในงานนำเสนอ PowerPoint ด้วย Aspose.Slides สำหรับ PHP ผ่าน Java."
 ---
 ## **ภาพรวม**
 
-พฤติกรรมแอนิเมชันที่กำหนดเองช่วยให้คุณควบคุมการทำงานแต่ละอย่างภายในเอฟเฟกต์แอนิเมชัน เช่น การเปลี่ยนสี การหมุนรูปทรง หรือการตามเส้นทางการเคลื่อนที่ที่สามารถแก้ไขได้ คำแนะนำนี้แสดงวิธีสร้างและรวมพฤติกรรม ตั้งค่าการกำหนดเวลา ตรวจสอบและแก้ไขแอนิเมชันที่มีอยู่ และตรวจสอบว่าคุณสมบัติเหล่านั้นคงอยู่หลังจากบันทึกและเปิดงานนำเสนอใหม่
+พฤติกรรมการเคลื่อนไหวแบบกำหนดเองช่วยให้คุณควบคุมการดำเนินการแต่ละอย่างภายในเอฟเฟ็กต์การเคลื่อนไหว เช่น การเปลี่ยนสี การหมุนรูปทรง หรือการตามเส้นทางการเคลื่อนที่ที่แก้ไขได้ คู่มือนี้แสดงวิธีการสร้างและรวมพฤติกรรม ตั้งค่าการกำหนดเวลา ตรวจสอบและแก้ไขการเคลื่อนไหวที่มีอยู่ และยืนยันว่าคุณสมบัติต่าง ๆ ของมันยังคงอยู่หลังจากบันทึกและเปิดนำเสนอใหม่
 
-สำหรับเอฟเฟกต์ที่กำหนดล่วงหน้าและทริกเกอร์คลิก ดูที่ [Shape Animation](/slides/th/php-java/shape-animation/)
+สำหรับเอฟเฟ็กต์ที่กำหนดล่วงหน้าและการกระตุ้นด้วยการคลิก ดูที่ [การเคลื่อนไหวรูปร่าง](/slides/th/php-java/shape-animation/)
 
-## **ทำความเข้าใจโมเดลแอนิเมชัน**
+## **ทำความเข้าใจโมเดลการเคลื่อนไหว**
 
-แอนิเมชันจัดเป็น **Timeline → Sequence → Effect → Behaviors**:
+การเคลื่อนไหวถูกจัดโครงสร้างเป็น **Timeline → Sequence → Effect → Behaviors**:
 
-- แต่ละสไลด์มีไทม์ไลน์ที่บรรจุซีเควนซ์หลักและซีเควนซ์เชิงโต้ตอบ
-- A [Sequence](https://reference.aspose.com/slides/th/php-java/aspose.slides/sequence/) มีเอฟเฟกต์ ซึ่งอาจกำหนดเป้าหมายไปยังรูปร่างต่าง ๆ
-- A [Effect](https://reference.aspose.com/slides/th/php-java/aspose.slides/effect/) ระบุรูปร่างเป้าหมาย พรีเซ็ต ชนิดย่อย และการกำหนดเวลาของเอฟเฟกต์
-- คอลเลกชันที่คืนค่าจาก [Effect::getBehaviors](https://reference.aspose.com/slides/th/php-java/aspose.slides/effect/getbehaviors/) ประกอบด้วยการทำงานที่ทำให้เอฟเฟกต์เกิดขึ้น เช่น การเปลี่ยนสี การย้าย การหมุน การตั้งค่าคุณสมบัติ ฯลฯ
+- แต่ละสไลด์มีไทม์ไลน์ที่บรรจุลำดับหลักและลำดับเชิงโต้ตอบ
+- A [Sequence](https://reference.aspose.com/slides/php-java/aspose.slides/sequence/) contains effects, potentially targeting different shapes.
+- An [Effect](https://reference.aspose.com/slides/php-java/aspose.slides/effect/) identifies a target shape, preset, subtype, and effect timing.
+- The collection returned by [Effect::getBehaviors](https://reference.aspose.com/slides/php-java/aspose.slides/effect/#getBehaviors) contains the operations that implement the effect: changing color, moving, rotating, setting a property, and so on.
 
 ## **สร้างพฤติกรรมแต่ละรายการ**
 
-เรียก [Sequence::addEffect](https://reference.aspose.com/slides/th/php-java/aspose.slides/sequence/addeffect/) เพื่อสร้างเอฟเฟกต์และเข้าถึงคอลเลกชัน [getBehaviors](https://reference.aspose.com/slides/th/php-java/aspose.slides/effect/getbehaviors/) พรีเซ็ตสามารถเติมคอลเลกชันนี้โดยอัตโนมัติ ให้คงการทำงานของพรีเซ็ตไว้เมื่อต่อเติม หรือใช้ [clear](https://reference.aspose.com/slides/th/php-java/aspose.slides/behaviorcollection/clear/) เมื่อจงใจแทนที่ทั้งหมด
+Call [Sequence::addEffect](https://reference.aspose.com/slides/php-java/aspose.slides/sequence/#addEffect) to create an effect and access the [getBehaviors](https://reference.aspose.com/slides/php-java/aspose.slides/effect/#getBehaviors) collection. A preset can populate this collection automatically. Keep its operations when extending the preset, or use [clear](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorcollection/#clear) when deliberately replacing them.
 
-[BehaviorFactory](https://reference.aspose.com/slides/th/php-java/aspose.slides/behaviorfactory/) สร้างพฤติกรรมแปดประเภทตามตัวอย่างด้านล่าง การเคลื่อนที่อธิบายไว้ใน [Build a Motion Path](#build-a-motion-path) ตัวอย่างโค้ดแต่ละส่วนรวมการนำเข้าและสมมติว่า PHP/Java Bridge และไลบรารี Aspose.Slides PHP ได้ถูกโหลดแล้ว ตัวอย่างการแก้ไขต่อมาจะระบุไฟล์ผลลัพธ์ที่ใช้
+[BehaviorFactory](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/) creates the eight behavior types illustrated below. Motion is covered in [Build a Motion Path](#build-a-motion-path). Each snippet includes its imports and assumes that the PHP/Java Bridge and the Aspose.Slides PHP library have been loaded. Later editing examples state which output file they use.
 
 ### **การหมุน**
 
-ใช้ [createRotationEffect](https://reference.aspose.com/slides/th/php-java/aspose.slides/behaviorfactory/createrotationeffect/) เพื่อสร้างการหมุน [getBy](https://reference.aspose.com/slides/th/php-java/aspose.slides/rotationeffect/getby/) ระบุมุมสัมพัทธ์เป็นองศา; [getFrom](https://reference.aspose.com/slides/th/php-java/aspose.slides/rotationeffect/getfrom/) และ [getTo](https://reference.aspose.com/slides/th/php-java/aspose.slides/rotationeffect/getto/) ระบุจุดสิ้นสุด
+Use [createRotationEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createRotationEffect) to create a rotation. [getBy](https://reference.aspose.com/slides/php-java/aspose.slides/rotationeffect/#getBy) specifies a relative angle in degrees; [getFrom](https://reference.aspose.com/slides/php-java/aspose.slides/rotationeffect/#getFrom) and [getTo](https://reference.aspose.com/slides/php-java/aspose.slides/rotationeffect/#getTo) specify endpoints.
 
-ตัวอย่างเริ่มด้วยเอฟเฟกต์ Spin แทนที่การทำงานของพรีเซ็ตด้วยพฤติกรรมการหมุนหนึ่งรายการและกำหนดระยะเวลาเป็นสองวินาที มุมสัมพัทธ์ 90 องศาแสดงการหมุนหนึ่งไตรมาสจากทิศทางเริ่มต้นของรูปทรง ดังนั้นไม่จำเป็นต้องระบุมุมเริ่มต้นอย่างชัดเจน
+The example starts with a Spin effect, replaces its preset operations with one rotation behavior, and gives that operation a two-second duration. A relative angle of 90 degrees expresses a quarter-turn from the shape's starting orientation, so no explicit starting angle is needed.
 
 ```php
 use aspose\slides\BehaviorFactory;
@@ -74,13 +74,13 @@ try {
 }
 ```
 
-`rotation.pptx` มีรูปทรงหนึ่งรูปและพฤติกรรมการหมุนหนึ่งรายการ คอลเลกชัน เวลา และตัวอย่างการแก้ไขการหมุนด้านล่างใช้ไฟล์นี้
+`rotation.pptx` contains one shape and one rotation behavior. The collection, timing, and rotation-editing examples below use this file.
 
 ### **การปรับขนาด**
 
-ใช้ [createScaleEffect](https://reference.aspose.com/slides/th/php-java/aspose.slides/behaviorfactory/createscaleeffect/) พร้อมเปอร์เซ็นต์ X/Y: [getFrom](https://reference.aspose.com/slides/th/php-java/aspose.slides/scaleeffect/getfrom/) และ [getTo](https://reference.aspose.com/slides/th/php-java/aspose.slides/scaleeffect/getto/) บรรยายขนาดเริ่มต้นและขนาดสุดท้าย ส่วน [getBy](https://reference.aspose.com/slides/th/php-java/aspose.slides/scaleeffect/getby/) บรรยายการเปลี่ยนแปลงสัมพัทธ์ ที่นี่ 100 หมายถึงขนาดต้นฉบับ
+Use [createScaleEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createScaleEffect) with X/Y percentages: [getFrom](https://reference.aspose.com/slides/php-java/aspose.slides/scaleeffect/#getFrom) and [getTo](https://reference.aspose.com/slides/php-java/aspose.slides/scaleeffect/#getTo) describe the starting and ending size, while [getBy](https://reference.aspose.com/slides/php-java/aspose.slides/scaleeffect/#getBy) describes a relative change. Here, 100 means the original size.
 
-ตัวอย่างเพิ่มขนาดทั้งสองมิติจาก 100 % ไปเป็น 125 % ภายในสองวินาที การใช้เปอร์เซ็นต์แนวนอนและแนวตั้งเท่ากันจะคงอัตราส่วนของรูปทรงไว้; เปอร์เซ็นต์ที่ต่างกันจะยืดมิติก่อหนึ่งมากกว่าก่ออื่น
+The example grows both dimensions from 100% to 125% over two seconds. Using equal horizontal and vertical percentages keeps the shape's proportions; different percentages would stretch one dimension more than the other.
 
 ```php
 use aspose\slides\BehaviorFactory;
@@ -121,13 +121,15 @@ try {
 
 ### **สี**
 
-ใช้ [createColorEffect](https://reference.aspose.com/slides/th/php-java/aspose.slides/behaviorfactory/createcoloreffect/) เพื่อเปลี่ยนสีเติมจากสีน้ำเงินเป็นสีส้ม [getFrom](https://reference.aspose.com/slides/th/php-java/aspose.slides/coloreffect/getfrom/) และ [getTo](https://reference.aspose.com/slides/th/php-java/aspose.slides/coloreffect/getto/) เป็นสี; [getBy](https://reference.aspose.com/slides/th/php-java/aspose.slides/coloreffect/getby/) เป็นออฟเซ็ตสี คอลเลกชัน [BehaviorPropertyCollection](https://reference.aspose.com/slides/th/php-java/aspose.slides/behaviorpropertycollection/) ของพฤติกรรมบ่งบอกแอตทริบิวต์ที่กำลังทำแอนิเมชัน
+Choose how PowerPoint interpolates between the [getFrom](https://reference.aspose.com/slides/php-java/aspose.slides/coloreffect/#getFrom) and [getTo](https://reference.aspose.com/slides/php-java/aspose.slides/coloreffect/#getTo) fill colors with [ColorEffect::setColorSpace](https://reference.aspose.com/slides/php-java/aspose.slides/coloreffect/#setColorSpace). [ColorSpace::RGB](https://reference.aspose.com/slides/php-java/aspose.slides/colorspace/) interpolates the red, green, and blue channels. HSL uses hue, saturation, and lightness. For HSL, [ColorEffect::setDirection](https://reference.aspose.com/slides/php-java/aspose.slides/coloreffect/#setDirection) selects the [clockwise or counterclockwise](https://reference.aspose.com/slides/php-java/aspose.slides/colordirection/) path around the hue wheel. Both directions play from the starting color to the ending color while the shape stays in place.
 
-การเติมเต็มแบบสีทึบของรูปทรงเริ่มต้นเป็นสีน้ำเงิน ซึ่งตรงกับสีเริ่มต้นของแอนิเมชัน การเลือกแอตทริบิวต์สีเติมทำให้พฤติกรรมรู้ว่าต้องเปลี่ยนส่วนใดของรูป; จุดสิ้นสุดของสีเพียงอย่างเดียวไม่บ่งบอกแอตทริบิวต์นั้น เอฟเฟกต์ที่บันทึกบรรยายการเปลี่ยนเป็นสีส้มในสองวินาที
+The example uses [createColorEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createColorEffect) to animate the fill of three rectangles from red to blue. All three start together and run for six seconds.
 
 ```php
 use aspose\slides\BehaviorFactory;
 use aspose\slides\BehaviorProperty;
+use aspose\slides\ColorDirection;
+use aspose\slides\ColorSpace;
 use aspose\slides\EffectSubtype;
 use aspose\slides\EffectTriggerType;
 use aspose\slides\EffectType;
@@ -138,40 +140,56 @@ use aspose\slides\ShapeType;
 
 $baseDirectory = getcwd();
 
+$red = new Java("java.awt.Color", 255, 0, 0);
 $blue = new Java("java.awt.Color", 0, 0, 255);
 
 $presentation = new Presentation();
 try {
     $slide = $presentation->getSlides()->get_Item(0);
 
-    $shape = $slide->getShapes()->addAutoShape(ShapeType::Rectangle, 100, 100, 160, 80);
-    $shape->getFillFormat()->setFillType(FillType::Solid);
-    $shape->getFillFormat()->getSolidFillColor()->setColor($blue);
-
-    $effect = $slide->getTimeline()->getMainSequence()->addEffect($shape, EffectType::ChangeFillColor, EffectSubtype::None, EffectTriggerType::OnClick);
-    $effect->getBehaviors()->clear();
-
     $factory = new BehaviorFactory();
-    $color = $factory->createColorEffect();
-    $color->getProperties()->add(BehaviorProperty::getFillColor()->getValue());
-    $color->getFrom()->setColor($blue);
-    $orange = new Java("java.awt.Color", 255, 165, 0);
-    $color->getTo()->setColor($orange);
-    $color->getTiming()->setDuration(2);
 
-    $effect->getBehaviors()->add($color);
+    $labels = ["RGB", "HSL clockwise", "HSL counterclockwise"];
+    $spaces = [ColorSpace::RGB, ColorSpace::HSL, ColorSpace::HSL];
+    $directions = [ColorDirection::Clockwise, ColorDirection::Clockwise, ColorDirection::CounterClockwise];
 
-    $presentation->save($baseDirectory . DIRECTORY_SEPARATOR . "color.pptx", SaveFormat::Pptx);
+    $x = 30;
+    foreach ($labels as $i => $label) {
+        $shape = $slide->getShapes()->addAutoShape(ShapeType::Rectangle, $x, 190, 210, 120);
+        $shape->addTextFrame($label);
+        $shape->getFillFormat()->setFillType(FillType::Solid);
+        $shape->getFillFormat()->getSolidFillColor()->setColor($red);
+
+        $effect = $slide->getTimeline()->getMainSequence()->addEffect($shape, EffectType::ChangeFillColor, EffectSubtype::None, EffectTriggerType::WithPrevious);
+        $effect->getBehaviors()->clear();
+
+        $color = $factory->createColorEffect();
+        $color->getProperties()->add(BehaviorProperty::getFillColor()->getValue());
+        $color->getFrom()->setColor($red);
+        $color->getTo()->setColor($blue);
+        $color->setColorSpace($spaces[$i]);
+        $color->setDirection($directions[$i]);
+        $color->getTiming()->setDuration(6);
+        $effect->getBehaviors()->add($color);
+
+        $x += 225;
+    }
+
+    $presentation->save($baseDirectory . DIRECTORY_SEPARATOR . "color-spaces.pptx", SaveFormat::Pptx);
 } finally {
     $presentation->dispose();
 }
 ```
 
-### **ฟิลเตอร์**
+Open `color-spaces.pptx` in PowerPoint and press **F5** to start the slide show. Watch the fills halfway through the transition. The RGB rectangle passes through dark purple, the clockwise HSL rectangle through green, and the counterclockwise HSL rectangle through bright magenta.
 
-ใช้ [createFilterEffect](https://reference.aspose.com/slides/th/php-java/aspose.slides/behaviorfactory/createfiltereffect/) เพื่อเลือกการลบล้าง [getType](https://reference.aspose.com/slides/th/php-java/aspose.slides/filtereffect/gettype/), [getSubtype](https://reference.aspose.com/slides/th/php-java/aspose.slides/filtereffect/getsubtype/), และ [getReveal](https://reference.aspose.com/slides/th/php-java/aspose.slides/filtereffect/getreveal/) ระบุฟิลเตอร์, ทิศทาง, และว่าจะเปิดเผยหรือซ่อนรูป
+![สามสี่เหลี่ยมที่เปลี่ยนจากสีแดงเป็นสีน้ำเงินใน PowerPoint ผ่านสีม่วงเข้ม สีเขียวและสีแมจนตา ตามลำดับ](color-spaces.gif)
 
-ตัวอย่างนี้ตั้งค่าการลบล้างสองวินาทีที่เปิดเผยรูปโดยใช้ชนิดย่อยที่มาทางขวา การตั้งค่าฟิลเตอร์เป็นของพฤติกรรมภายในเอฟเฟกต์ ดังนั้นจึงทำหลังจากลบการทำงานดั้งเดิมของพรีเซ็ตออกแล้ว
+### **ตัวกรอง**
+
+Use [createFilterEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createFilterEffect) to select a wipe. [getType](https://reference.aspose.com/slides/php-java/aspose.slides/filtereffect/#getType), [getSubtype](https://reference.aspose.com/slides/php-java/aspose.slides/filtereffect/#getSubtype), and [getReveal](https://reference.aspose.com/slides/php-java/aspose.slides/filtereffect/#getReveal) specify the filter, direction, and whether to reveal or hide the shape.
+
+This example configures a two-second wipe that reveals the shape using the right-direction subtype. The filter settings belong to the behavior inside the effect, so they are configured after the preset's original operations have been removed.
 
 ```php
 use aspose\slides\BehaviorFactory;
@@ -213,9 +231,9 @@ try {
 
 ### **คุณสมบัติ**
 
-ใช้ [createPropertyEffect](https://reference.aspose.com/slides/th/php-java/aspose.slides/behaviorfactory/createpropertyeffect/) เพื่อทำแอนิเมชันความทึบ [getFrom](https://reference.aspose.com/slides/th/php-java/aspose.slides/propertyeffect/getfrom/), [getTo](https://reference.aspose.com/slides/th/php-java/aspose.slides/propertyeffect/getto/), และ [getBy](https://reference.aspose.com/slides/th/php-java/aspose.slides/propertyeffect/getby/) เป็นสตริงที่ตีความด้วย [getValueType](https://reference.aspose.com/slides/th/php-java/aspose.slides/propertyeffect/getvaluetype/) และ [getCalcMode](https://reference.aspose.com/slides/th/php-java/aspose.slides/propertyeffect/getcalcmode/) เลือกจุดสิ้นสุดหรือออฟเซ็ตสัมพัทธ์แทนการตั้งค่าทั้งสามพร้อมกัน
+Use [createPropertyEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createPropertyEffect) to animate opacity. [getFrom](https://reference.aspose.com/slides/php-java/aspose.slides/propertyeffect/#getFrom), [getTo](https://reference.aspose.com/slides/php-java/aspose.slides/propertyeffect/#getTo), and [getBy](https://reference.aspose.com/slides/php-java/aspose.slides/propertyeffect/#getBy) are strings interpreted using [getValueType](https://reference.aspose.com/slides/php-java/aspose.slides/propertyeffect/#getValueType) and [getCalcMode](https://reference.aspose.com/slides/php-java/aspose.slides/propertyeffect/#getCalcMode). Choose endpoints or a relative offset rather than setting all three indiscriminately.
 
-ที่นี่แอตทริบิวต์ที่เลือกคือ opacity และสตริงตัวเลขแสดงการเปลี่ยนจากความทึบ 25 % ไปเป็นความทึบเต็มค่า การประมาณเชิงเส้นอธิบายการเปลี่ยนแปลงอย่างค่อยเป็นค่อยไประหว่างค่าทั้งสอง เมื่อปรับตัวอย่างนี้ไปใช้แอตทริบิวต์อื่น ให้เลือกประเภทค่าและค่าจุดสิ้นสุดที่เหมาะสมกับแอตทริบิวต์นั้น
+Here, the selected attribute is opacity, and the numeric strings represent a change from 25% opacity to full opacity. Linear interpolation describes a gradual change between those values. When adapting this example to another attribute, choose a value type and endpoint values appropriate to that attribute.
 
 ```php
 use aspose\slides\BehaviorFactory;
@@ -259,9 +277,9 @@ try {
 
 ### **ตั้งค่า**
 
-ใช้ [createSetEffect](https://reference.aspose.com/slides/th/php-java/aspose.slides/behaviorfactory/createseteffect/) เพื่อกำหนดความมองเห็นผ่าน [getTo](https://reference.aspose.com/slides/th/php-java/aspose.slides/seteffect/getto/) พฤติกรรม set ไม่ทำการอินเทอร์โพเลตระหว่างจุดสิ้นสุด
+Use [createSetEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createSetEffect) to assign visibility through [getTo](https://reference.aspose.com/slides/php-java/aspose.slides/seteffect/#getTo). A set behavior does not interpolate between endpoints.
 
-ตัวอย่างเลือกแอตทริบิวต์ความมองเห็นและกำหนดสตริง `visible` เมื่อพฤติกรรมทำงาน สี่เหลี่ยมผืนผ้าถูกตั้งให้มองเห็นอยู่แล้วในงานนำเสนอขั้นต่ำนี้ ดังนั้นการกำหนดอาจไม่แสดงการเปลี่ยนแปลงที่ชัดเจน การทำเช่นนี้เป็นประโยชน์เมื่อเป็นส่วนหนึ่งของเอฟเฟกต์ที่ใหญ่กว่า ซึ่งควบคุมว่ารูปร่างจะซ่อนหรือแสดงเมื่อใด
+The example selects the visibility attribute and assigns the string `visible` when the behavior runs. The rectangle is already visible in this minimal presentation, so the assignment may not produce an obvious visual change on its own. Such an operation is useful as part of a larger effect that also controls when the shape becomes hidden or visible.
 
 ```php
 use aspose\slides\BehaviorFactory;
@@ -299,9 +317,9 @@ try {
 
 ### **คำสั่ง**
 
-ใช้ [createCommandEffect](https://reference.aspose.com/slides/th/php-java/aspose.slides/behaviorfactory/createcommandeffect/) และตั้งค่า [getType](https://reference.aspose.com/slides/th/php-java/aspose.slides/commandeffect/gettype/), [getCommandString](https://reference.aspose.com/slides/th/php-java/aspose.slides/commandeffect/getcommandstring/), และ [getShapeTarget](https://reference.aspose.com/slides/th/php-java/aspose.slides/commandeffect/getshapetarget/) ใส่ไฟล์บันทึกเสียง WAV ชื่อ `sample.wav` ลงในไดเรกทอรีทำงาน ตัวอย่างนี้ฝังไฟล์ด้วย [addAudioFrameEmbedded](https://reference.aspose.com/slides/th/php-java/aspose.slides/shapecollection/addaudioframeembedded/) และแนบคำสั่งเล่นไปกับเฟรมเสียง
+Use [createCommandEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createCommandEffect) and configure [getType](https://reference.aspose.com/slides/php-java/aspose.slides/commandeffect/#getType), [getCommandString](https://reference.aspose.com/slides/php-java/aspose.slides/commandeffect/#getCommandString), and [getShapeTarget](https://reference.aspose.com/slides/php-java/aspose.slides/commandeffect/#getShapeTarget). Place a WAV recording named `sample.wav` in the working directory. This example embeds it with [addAudioFrameEmbedded](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addAudioFrameEmbedded) and attaches a play command to the audio frame.
 
-เฟรมเสียงเป็นทั้งเป้าหมายของเอฟเฟกต์และของคำสั่ง การเชื่อมนี้ทำให้คำสั่งเล่นอ้างอิงไปยังไฟล์บันทึกที่ฝังไว้; สตริงคำสั่งโดยลำพังไม่บ่งบอกวัตถุสื่อใดที่จะควบคุม เอฟเฟกต์ตั้งค่าให้เริ่มเมื่อคลิกระหว่างการแสดงสไลด์
+The audio frame is both the effect's target and the command's target. This connects the play request to the embedded recording; a command string by itself does not identify which media object to control. The effect is configured to start on a click during the slideshow.
 
 ```php
 use aspose\slides\BehaviorFactory;
@@ -347,9 +365,9 @@ Saving stores the command in `command.pptx`; it does not play the recording. Pla
 
 ## **จัดการคอลเลกชันพฤติกรรม**
 
-[BehaviorCollection](https://reference.aspose.com/slides/th/php-java/aspose.slides/behaviorcollection/) รองรับ [add](https://reference.aspose.com/slides/th/php-java/aspose.slides/behaviorcollection/add/), [insert](https://reference.aspose.com/slides/th/php-java/aspose.slides/behaviorcollection/insert/), [remove](https://reference.aspose.com/slides/th/php-java/aspose.slides/behaviorcollection/remove/), และ [removeAt](https://reference.aspose.com/slides/th/php-java/aspose.slides/behaviorcollection/removeat/). ตัวอย่างนี้เปิด `rotation.pptx` เพิ่มการปรับขนาด ย้ายมันก่อนการหมุน และลบการหมุนออก การลบและแทรกซ้ำวัตถุเดียวกันทำให้ตำแหน่งที่เก็บเปลี่ยนโดยไม่ต้องสร้างสำเนาใหม่
+[BehaviorCollection](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorcollection/) supports [add](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorcollection/#add), [insert](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorcollection/#insert), [remove](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorcollection/#remove), and [removeAt](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorcollection/#removeAt). This example opens `rotation.pptx`, adds scaling, moves it before rotation, and removes the rotation. Removing and reinserting the same object changes its stored position without making a copy.
 
-การแก้ไขลำดับทำให้คอลเลกชันเปลี่ยนจาก rotation–scale เป็น scale–rotation แล้วเป็น scale เท่านั้น ดัชนีอ้างอิงคอลเลกชันปัจจุบัน ดังนั้นการลบใช้ดัชนีใหม่ของการหมุนหลังจากจัดเรียงใหม่ การนับครั้งสุดท้ายยืนยันว่าพฤติกรรมใดจะถูกบันทึก
+The sequence of edits changes the collection from rotation–scale to scale–rotation, then to scale only. Indices refer to the current collection, so the removal uses the rotation's new index after reordering. The final enumeration confirms which behavior will be saved.
 
 ```php
 use aspose\slides\BehaviorFactory;
@@ -388,17 +406,17 @@ try {
 }
 ```
 
-ผลลัพธ์คือ `ScaleEffect`: เหลือการปรับขนาดอย่างเดียว คำสั่งเรียงลำดับของคอลเลกชันไม่ได้โดยอัตโนมัติจัดเวลาให้ทำงานต่อเนื่อง ให้ใช้ [clear](https://reference.aspose.com/slides/th/php-java/aspose.slides/behaviorcollection/clear/) เฉพาะเมื่อแทนที่การทำงานทั้งหมด
+The output is `ScaleEffect`: only scaling remains. Collection order does not, by itself, schedule behaviors one after another. Clear the collection only when replacing all its operations.
 
 ## **ตั้งค่าการกำหนดเวลาพฤติกรรม**
 
-พฤติกรรมมี [Timing](https://reference.aspose.com/slides/th/php-java/aspose.slides/timing/) ของตัวเอง แยกจากการกำหนดเวลาที่ได้รับจาก [Effect::getTiming](https://reference.aspose.com/slides/th/php-java/aspose.slides/effect/gettiming/) การกำหนดเวลาเอฟเฟกต์จัดตารางให้เอฟเฟกต์โดยรวม; การกำหนดเวลาพฤติกรรมอธิบายการทำงานภายในเอฟเฟกต์นั้น
+A behavior has its own [Timing](https://reference.aspose.com/slides/php-java/aspose.slides/timing/), independent of the timing returned by [Effect::getTiming](https://reference.aspose.com/slides/php-java/aspose.slides/effect/#getTiming). Effect timing schedules the enclosing effect; behavior timing describes an operation inside it.
 
-### **กำหนดระยะเวลา, การหน่วง, การทำซ้ำ, และการเร่ง**
+### **ตั้งค่า Duration, Delay, Repetition, และ Acceleration**
 
-เปิด `rotation.pptx` และตั้งระยะเวลา ([getDuration](https://reference.aspose.com/slides/th/php-java/aspose.slides/timing/getduration/)) และการหน่วงทริกเกอร์ ([getTriggerDelayTime](https://reference.aspose.com/slides/th/php-java/aspose.slides/timing/gettriggerdelaytime/)) เป็นวินาที แล้วกำหนดจำนวนครั้งทำซ้ำด้วย [setRepeatCount](https://reference.aspose.com/slides/th/php-java/aspose.slides/timing/setrepeatcount/) [getAccelerate](https://reference.aspose.com/slides/th/php-java/aspose.slides/timing/getaccelerate/) และ [getDecelerate](https://reference.aspose.com/slides/th/php-java/aspose.slides/timing/getdecelerate/) เป็นส่วนของระยะเวลา; ให้ผลรวมไม่เกิน 1
+Open `rotation.pptx` and set the duration ([getDuration](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getDuration)) and trigger delay ([getTriggerDelayTime](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getTriggerDelayTime)) in seconds, then configure the repeat count through [setRepeatCount](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#setRepeatCount). [getAccelerate](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getAccelerate) and [getDecelerate](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getDecelerate) are fractions of the duration; keep their sum at most 1.
 
-ไฟล์อินพุตคือไฟล์ที่สร้างในตัวอย่างการหมุน ซึ่งพฤติกรรมแรกเป็นการหมุน ตัวอย่างนี้เปลี่ยนแค่การกำหนดเวลาของพฤติกรรมนั้น; มุม 90 ° ยังคงเดิม การแยกมุมและเวลาช่วยให้ปรับความเร็วได้โดยไม่ต้องสร้างเอฟเฟกต์ใหม่
+The input file is the one created in the rotation example, where the first behavior is known to be a rotation. This example changes only that behavior's timing; its 90-degree angle remains intact. Keeping the angle and timing separate makes it easier to adjust the pace without rebuilding the animation.
 
 ```php
 use aspose\slides\Presentation;
@@ -423,33 +441,33 @@ try {
 }
 ```
 
-พฤติกรรมใช้ระยะเวลา 2 วินาที หน่วง 0.5 วินาที และทำซ้ำ 3 ครั้ง 20 % แรกและสุดของระยะเวลาถูกใช้สำหรับการเร่งและการชะลอ
+The behavior uses a two-second duration, a half-second delay, and a repeat count of 3. The first and last 20% of its duration are used for acceleration and deceleration.
 
-นโยบายทำซ้ำอื่น ๆ ได้แก่ [getRepeatDuration](https://reference.aspose.com/slides/th/php-java/aspose.slides/timing/getrepeatduration/), [getRepeatUntilEndSlide](https://reference.aspose.com/slides/th/php-java/aspose.slides/timing/getrepeatuntilendslide/), และ [getRepeatUntilNextClick](https://reference.aspose.com/slides/th/php-java/aspose.slides/timing/getrepeatuntilnextclick/) ให้เลือกนโยบายหนึ่งแทนการเปิดใช้งานทั้งหมดพร้อมกัน [getAutoReverse](https://reference.aspose.com/slides/th/php-java/aspose.slides/timing/getautoreverse/) เล่นแอนิเมชันย้อนกลับหลังการทำงานไปข้างหน้า การเร่งและการชะลอใช้กับการเปลี่ยนแปลงต่อเนื่อง ไม่ใช่การกำหนดค่าแบบกระโดดหรือคำสั่ง
+Other repeat policies include [getRepeatDuration](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getRepeatDuration), [getRepeatUntilEndSlide](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getRepeatUntilEndSlide), and [getRepeatUntilNextClick](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getRepeatUntilNextClick); choose a policy rather than enabling them all together. [getAutoReverse](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getAutoReverse) plays the animation backwards after the forward pass. Acceleration and deceleration apply to continuous changes, not discrete assignments or commands.
 
 ## **สร้างเส้นทางการเคลื่อนที่**
 
-ใช้ [createMotionEffect](https://reference.aspose.com/slides/th/php-java/aspose.slides/behaviorfactory/createmotioneffect/) เพื่อสร้างการเคลื่อนที่ ส่วน [getFrom](https://reference.aspose.com/slides/th/php-java/aspose.slides/motioneffect/getfrom/), [getTo](https://reference.aspose.com/slides/th/php-java/aspose.slides/motioneffect/getto/), และ [getBy](https://reference.aspose.com/slides/th/php-java/aspose.slides/motioneffect/getby/) บรรยายพิกัดหรือออฟเซ็ตตามเปอร์เซ็นต์ สำหรับเส้นทางที่แก้ไขได้ ให้สร้าง [MotionPath](https://reference.aspose.com/slides/th/php-java/aspose.slides/motionpath/) แล้วกำหนดด้วย [MotionEffect::setPath](https://reference.aspose.com/slides/th/php-java/aspose.slides/motioneffect/setpath/) [MotionPath](https://reference.aspose.com/slides/th/php-java/aspose.slides/motionpath/) จะเก็บคำสั่งเส้นทาง
+Use [createMotionEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createMotionEffect) to create motion. Its [getFrom](https://reference.aspose.com/slides/php-java/aspose.slides/motioneffect/#getFrom), [getTo](https://reference.aspose.com/slides/php-java/aspose.slides/motioneffect/#getTo), and [getBy](https://reference.aspose.com/slides/php-java/aspose.slides/motioneffect/#getBy) describe percentage-based coordinates or offsets. For an editable route, create a [MotionPath](https://reference.aspose.com/slides/php-java/aspose.slides/motionpath/) and assign it with [MotionEffect::setPath](https://reference.aspose.com/slides/php-java/aspose.slides/motioneffect/#setPath). [MotionPath](https://reference.aspose.com/slides/php-java/aspose.slides/motionpath/) stores the path commands.
 
-[MotionCommandPathType](https://reference.aspose.com/slides/th/php-java/aspose.slides/motioncommandpathtype/) เลือกการดำเนินการ:
+[MotionCommandPathType](https://reference.aspose.com/slides/php-java/aspose.slides/motioncommandpathtype/) selects the operation:
 
 | คำสั่ง | จุด | ความหมาย |
 | --- | --- | --- |
-| MoveTo | One | Set the starting position. |
-| LineTo | One | Move along a straight segment to its endpoint. |
-| CurveTo | Three | Follow a cubic curve defined by two control points and an endpoint. |
-| CloseLoop | None | Return to the starting position. |
-| End | None | Finish the path. |
+| MoveTo | One | กำหนดตำแหน่งเริ่มต้น |
+| LineTo | One | เคลื่อนย้ายตามเส้นตรงไปยังจุดสิ้นสุด |
+| CurveTo | Three | ตามโค้งแบบคิวบิกที่กำหนดโดยจุดควบคุมสองจุดและจุดสิ้นสุด |
+| CloseLoop | None | กลับสู่ตำแหน่งเริ่มต้น |
+| End | None | สิ้นสุดเส้นทาง |
 
-[MotionPathPointsType](https://reference.aspose.com/slides/th/php-java/aspose.slides/motionpathpointstype/) บรรยายคุณลักษณะการแก้ไขจุด เช่น จุดมุมหรือจุดเรียบ ไม่ได้แทนที่ประเภทคำสั่ง ใช้ประเภทจุดแบบ curve สำหรับตัวอย่างเส้นโค้งด้านล่าง และประเภทจุดแบบ corner สำหรับส่วนตรง
+[MotionPathPointsType](https://reference.aspose.com/slides/php-java/aspose.slides/motionpathpointstype/) describes point-editing characteristics, such as corner or smooth points. It does not replace the command type. Use a curve point type for the curve example below, and a corner point type for the straight segments.
 
-พิกัดของเส้นทางปกติกับขนาดสไลด์: การเคลื่อนที่ X 0.25 หมายถึงหนึ่งในสี่ของความกว้างสไลด์ ไม่ใช่ 0.25 พิกเซล Y บวกหมายถึงลงล่าง คำสั่ง absolute ระบุตำแหน่งในระบบพิกัดของเส้นทาง; คำสั่ง relative ระบุออฟเซ็ตจากตำแหน่งปัจจุบัน สิ่งนี้แยกจาก [getOrigin](https://reference.aspose.com/slides/th/php-java/aspose.slides/motioneffect/getorigin/) ที่เลือกกรอบอ้างอิงของเส้นทาง และ [getPathEditMode](https://reference.aspose.com/slides/th/php-java/aspose.slides/motioneffect/getpatheditmode/) ที่ควบคุมการเคลื่อนที่ของเส้นทางเมื่อย้ายรูป
+Path coordinates are normalized to slide dimensions: an X displacement of 0.25 represents one quarter of the slide width, not 0.25 points. Positive Y runs downward. Absolute commands specify positions in the path coordinate system; relative commands specify offsets from the current position. This is separate from [getOrigin](https://reference.aspose.com/slides/php-java/aspose.slides/motioneffect/#getOrigin), which selects the path's reference frame, and [getPathEditMode](https://reference.aspose.com/slides/php-java/aspose.slides/motioneffect/#getPathEditMode), which controls how the path moves when the shape is moved.
 
 ### **สร้างเส้นทางตรง**
 
-สร้างพฤติกรรมการเคลื่อนที่ด้วยจุดเริ่มต้น ส่วนตรงหนึ่งส่วน และคำสั่งจบ [MotionPath::add](https://reference.aspose.com/slides/th/php-java/aspose.slides/motionpath/add/) รับประเภทคำสั่ง, จุด, ประเภทจุด, และแฟล็กพิกัดสัมพัทธ์
+Create a motion behavior with a starting point, one straight segment, and an end command. [MotionPath::add](https://reference.aspose.com/slides/php-java/aspose.slides/motionpath/#add) takes the command type, its points, the point type, and a relative-coordinate flag.
 
-คำสั่งเริ่มต้นกำหนด (0, 0) และเส้นตรงจบที่ (0.25, 0) ทำให้เส้นทางเคลื่อนที่แนวนอนหนึ่งในสี่ของความกว้างสไลท์ คำสั่งจบไม่มีจุดพิกัด เมื่อเส้นทางถูกกำหนด การเพิ่มพฤติกรรมการเคลื่อนที่เข้าไปในเอฟเฟกต์จะเชื่อมเส้นทางนั้นกับสี่เหลี่ยมผืนผ้า
+The starting command establishes (0, 0), and the line ends at (0.25, 0), giving the route a horizontal displacement of one quarter of the slide width. The ending command has no coordinate points. Once the path is assigned, adding the motion behavior to the effect connects that route to the rectangle.
 
 ```php
 use aspose\slides\BehaviorFactory;
@@ -497,13 +515,13 @@ try {
 }
 ```
 
-`motion.pptx` มีพฤติกรรมการเคลื่อนที่หนึ่งรายการพร้อมสามคำสั่งเส้นทาง ตัวอย่างการแก้ไขไฟล์ต่อไปนี้ใช้โครงสร้างที่รู้จักนี้
+`motion.pptx` contains one motion behavior with three path commands. The following file-editing examples use this known structure.
 
-### **เปรียบเทียบพิกัด Absolute กับ Relative**
+### **เปรียบเทียบพิกัดแบบ Absolute และ Relative**
 
-วัตถุสองอันนี้อธิบายเส้นทางเดียวกัน คำสั่ง absolute จบที่ (0.3, 0.1) คำสั่ง relative เพิ่ม (0.1, 0.1) ไปยังตำแหน่งปัจจุบัน (0.2, 0)
+These two path objects describe the same route. The absolute command ends at (0.3, 0.1); the relative command adds (0.1, 0.1) to the current position, (0.2, 0).
 
-ทั้งสองเส้นทางเริ่มจากตำแหน่งเดียวกัน สำหรับเส้น relative ให้นำออฟเซ็ต X และ Y ไปบวกกับตำแหน่งปัจจุบันเพื่อได้จุดสิ้นสุด; ส่วนเส้น absolute อ่านจุดสิ้นสุดโดยตรง การสลับแฟล็กโดยไม่แปลงพิกัดจะทำให้เส้นทางแตกต่างกัน
+Both paths start at the same position. For the relative line, add its X and Y offsets to the current position to obtain the endpoint; for the absolute line, read the endpoint directly. Switching the flag without converting the coordinates would describe a different route.
 
 ```php
 use aspose\slides\MotionCommandPathType;
@@ -524,13 +542,20 @@ $relativeOffset = [new Point2DFloat(0.1, 0.1)];
 $relativePath->add(MotionCommandPathType::LineTo, $relativeOffset, MotionPathPointsType::Corner, true);
 ```
 
-กำหนดเส้นทางใดเส้นทางหนึ่งให้กับพฤติกรรมการเคลื่อนที่เพื่อใช้ในงานนำเสนอ ค่าบูลีนสุดท้ายเลือกพิกัด relative สำหรับคำสั่งนั้น
+Assign either path to a motion behavior to use it in a presentation. The final Boolean argument selects relative coordinates for that command.
+
+
+<!-- visual-explanation:custom-animation:start -->
+[![เส้นทางที่เท่ากันเริ่มที่ .2,0 และสิ้นสุดที่ .3,.1 โดยใช้จุดสิ้นสุดแบบ absolute หรือ offset .1,.1 แบบ relative](visual-custom-animation-2b5c03cbaedf.svg)](visual-custom-animation-2b5c03cbaedf.svg)
+
+*Both path commands end at (0.3, 0.1). The absolute command specifies that endpoint; the relative command adds (0.1, 0.1) to the current position (0.2, 0). The diagrams show path-coordinate arithmetic, not measured slide pixels.*
+<!-- visual-explanation:custom-animation:end -->
 
 ### **แทนที่เส้นตรงด้วยโค้ง**
 
-เปิด `motion.pptx` และแทนที่คำสั่งเส้นตรงด้วยโค้งแบบคิวบิก ให้ใส่จุดควบคุมสองจุดก่อน แล้วตามด้วยจุดสิ้นสุด
+Open `motion.pptx` and replace its line command with a cubic curve. Supply the two control points first, followed by the endpoint.
 
-ตำแหน่งเริ่มต้นมาจากคำสั่งก่อนหน้า จุดสองจุดแรกกำหนดรูปโค้ง ส่วนจุดที่สามคือปลายทาง; ไม่ใช่สามจุดต่อเนื่อง การอัปเดตประเภทคำสั่ง ประเภทการแก้ไขจุด และอาเรย์จุดพร้อมกันทำให้ส่วนเส้นตรงสอดคล้องกับเรขาคณิตใหม่
+The starting position is supplied by the preceding command. The first two points shape the curve, while the third is its destination; they are not three successive destinations. Updating the command type, point-editing type, and point array together keeps the segment consistent with its new geometry.
 
 ```php
 use aspose\slides\MotionCommandPathType;
@@ -558,17 +583,17 @@ try {
 }
 ```
 
-เส้นทางใน `curve.pptx` ยังมีสามคำสั่ง; คำสั่งกลางตอนนี้เป็นโค้ง
+The path in `curve.pptx` still has three commands; its middle command now defines a curve.
 
 ## **ตรวจสอบและแก้ไขเส้นทางที่บันทึกไว้**
 
-แต่ละ [MotionCmdPath](https://reference.aspose.com/slides/th/php-java/aspose.slides/motioncmdpath/) เปิดเผย [getPoints](https://reference.aspose.com/slides/th/php-java/aspose.slides/motioncmdpath/getpoints/), [getCommandType](https://reference.aspose.com/slides/th/php-java/aspose.slides/motioncmdpath/getcommandtype/), [getPointsType](https://reference.aspose.com/slides/th/php-java/aspose.slides/motioncmdpath/getpointstype/), และ [isRelative](https://reference.aspose.com/slides/th/php-java/aspose.slides/motioncmdpath/isrelative/). ตัวอย่างต่อไปนี้ใช้เส้นทางสามคำสั่งที่รู้จักใน `motion.pptx`. สำหรับอินพุตที่ไม่กำหนดไว้ล่วงหน้า ให้ค้นหาเอฟเฟกต์ที่ต้องการและตรวจสอบประเภทคำสั่งและจำนวนจุดก่อนแก้ไขตามดัชนี
+Each [MotionCmdPath](https://reference.aspose.com/slides/php-java/aspose.slides/motioncmdpath/) exposes [getPoints](https://reference.aspose.com/slides/php-java/aspose.slides/motioncmdpath/#getPoints), [getCommandType](https://reference.aspose.com/slides/php-java/aspose.slides/motioncmdpath/#getCommandType), [getPointsType](https://reference.aspose.com/slides/php-java/aspose.slides/motioncmdpath/#getPointsType), and [isRelative](https://reference.aspose.com/slides/php-java/aspose.slides/motioncmdpath/#isRelative). The following examples use the known three-command path in `motion.pptx`. For arbitrary input, locate the intended effect and check command types and point counts before editing by index.
 
 ### **อ่านคำสั่งและพิกัด**
 
-อ่านเส้นทางโดยไม่เปลี่ยนแปลง คำสั่ง end และ close-loop ไม่ต้องการจุด จึงต้องรองรับอาเรย์จุดเป็น null
+Read the path without changing it. End and close-loop commands need no points, so allow for a null point array.
 
-ผลลัพธ์จะแสดงคู่ประเภทคำสั่งตัวเลขกับแฟล็กพิกัด relative ก่อนรายการจุด ช่วยให้คุณแยกจุดสิ้นสุดจากออฟเซ็ตก่อนแก้ไขเส้นทาง โค้งจะแสดงสามจุด ส่วนเส้นตรงในไฟล์นี้จะแสดงเพียงหนึ่งจุด
+The output pairs each numeric command type with its relative-coordinate flag before listing its points. This lets you distinguish an endpoint from an offset before modifying the path. A curve would list three points, whereas the straight line in this file lists only one.
 
 ```php
 use aspose\slides\Presentation;
@@ -599,13 +624,13 @@ try {
 }
 ```
 
-รายการประกอบด้วยจุดเริ่มต้น เส้น absolute สิ้นสุดที่ (0.25, 0) และคำสั่ง end
+The listing contains a starting point, an absolute line ending at (0.25, 0), and an end command.
 
 ### **เปลี่ยนจุดสิ้นสุด**
 
-เปิด `motion.pptx` แล้วแทนที่อาเรย์จุดของเส้นเพื่อย้ายจุดสิ้นสุด
+Open `motion.pptx` and replace the line's point array to move its endpoint.
 
-ในไฟล์อินพุต ดัชนี 0 คือคำสั่งเริ่มต้น ดัชนี 1 คือเส้น การแทนที่จุดเดียวของเส้นทำให้ปลายทางเปลี่ยนโดยไม่กระทบประเภทคำสั่ง เวลา หรือตำแหน่งในคอลเลกชัน เนื่องจากคำสั่งใช้พิกัด absolute คู่ใหม่ระบุตำแหน่งแทนออฟเซ็ตที่เพิ่ม
+In the input file, index 0 is the starting command and index 1 is the line. Replacing the line's single point changes its destination without changing its command type, timing, or position in the collection. Because the command uses absolute coordinates, the new pair specifies a position rather than an added offset.
 
 ```php
 use aspose\slides\Point2DFloat;
@@ -628,13 +653,13 @@ try {
 }
 ```
 
-เส้นใน `motion-endpoint.pptx` สิ้นสุดที่ (0.4, 0.1); ไฟล์ต้นฉบับไม่เปลี่ยนแปลง
+The line in `motion-endpoint.pptx` ends at (0.4, 0.1); the original file is unchanged.
 
-### **แทนที่ส่วนเส้น**
+### **แทนที่ส่วนของเส้น**
 
-ใช้ [insert](https://reference.aspose.com/slides/th/php-java/aspose.slides/motionpath/insert/) และ [removeAt](https://reference.aspose.com/slides/th/php-java/aspose.slides/motionpath/removeat/) เพื่อแทนที่เส้นใน `motion.pptx`. การแทรกทำให้เส้นเก่าลำดับที่ 2
+Use [insert](https://reference.aspose.com/slides/php-java/aspose.slides/motionpath/#insert) and [removeAt](https://reference.aspose.com/slides/php-java/aspose.slides/motionpath/#removeAt) to replace the line in `motion.pptx`. Inserting shifts the old line to index 2.
 
-ตัวอย่างนี้แสดงการแทนที่วัตถุคำสั่งแทนการแก้ไขพิกัดเดิม หลังการแทรก คอลเลกชันชั่วคราวมีคำสั่งเริ่มต้น, เส้นใหม่, เส้นเก่า, คำสั่ง end การลบดัชนี 2 จะทิ้งเส้นเก่าและเหลือเส้นใหม่ในที่เดิม
+This demonstrates replacing a command object rather than editing its existing coordinates. After insertion, the collection temporarily contains the starting command, the new line, the old line, and the end command. Removing index 2 discards the old line and leaves the new route in place.
 
 ```php
 use aspose\slides\MotionCommandPathType;
@@ -661,13 +686,13 @@ try {
 }
 ```
 
-เส้นทางที่บันทึกยังคงมีสามคำสั่ง โดยเส้นใหม่สิ้นสุดที่ (0.2, 0.1) และคำสั่ง end อยู่ตำแหน่งสุดท้าย
+The saved path still has three commands, with the new line ending at (0.2, 0.1) and the end command last.
 
 ## **แก้ไขและตรวจสอบพฤติกรรมที่มีอยู่**
 
-เมื่อไม่ทราบดัชนีพฤติกรรม ให้เลือกตามประเภท ตัวอย่างนี้เปิด `rotation.pptx`, ค้นหา [RotationEffect](https://reference.aspose.com/slides/th/php-java/aspose.slides/rotationeffect/), เปลี่ยนมุม, และตรวจสอบค่าที่บันทึกหลังจากเปิดใหม่
+When the behavior's index is unknown, select it by type. This example opens `rotation.pptx`, finds its [RotationEffect](https://reference.aspose.com/slides/php-java/aspose.slides/rotationeffect/), changes the angle, and checks the saved value after reopening.
 
-การตรวจสอบประเภททำให้ลูปข้ามพฤติกรรมที่ไม่ใช่การหมุน การโหลดครั้งที่สองอ่านไฟล์ที่บันทึกลงในออบเจ็กต์การนำเสนอแยกต่างหาก ดังนั้นการเปรียบเทียบตรวจสอบข้อมูลที่คงอยู่จริง ไม่ใช่ค่าที่ยังอยู่ในหน่วยความจำ ตัวอย่างนี้สมมติว่าเอฟเฟกต์ที่รู้จักเป็นรายการแรกในซีเควนซ์หลัก; การเลือกพฤติกรรมตามประเภทไม่ได้ค้นหาเอฟเฟ็กต์ที่ถูกต้องในงานนำเสนอใด ๆ
+The type check allows the loop to skip behaviors that are not rotations. The second load reads the saved file into a separate presentation object, so the comparison checks persisted data rather than the value still held in memory. This example still assumes the known effect is first in the main sequence; selecting a behavior by type does not locate the correct effect in an arbitrary presentation.
 
 ```php
 use aspose\slides\Presentation;
@@ -715,37 +740,41 @@ try {
 }
 ```
 
-ผลลัพธ์คือ `Rotation preserved: true`. ใช้รูปแบบการตรวจสอบประเภทเดียวกันกับพฤติกรรมอื่น ๆ เพื่อทำการตรวจสอบการคงอยู่อย่างสมบูรณ์ เปรียบเทียบรูปร่างเป้าหมาย, เอฟเฟกต์, ประเภทและลำดับพฤติกรรม, การกำหนดเวลา, และคำสั่งเส้นทาง ใช้ความคลาดเคลื่อนเชิงตัวเลขสำหรับค่าทศนิยม สำหรับงานนำเสนอที่ไม่ทราบโครงสร้างแอนิเมชัน ดูที่ [Read Shape Animations](/slides/th/php-java/shape-animation/#read-shape-animations) เพื่อท่องซีเควนซ์หลักและเชิงโต้ตอบ
+The output is `Rotation preserved: true`. Apply the same type-checking pattern to other behaviors. For a complete preservation check, compare the target shape, effect, behavior types and order, timing, and path commands. Use a numeric tolerance for floating-point values. For a presentation with an unknown animation layout, see [Read Shape Animations](/slides/th/php-java/shape-animation/#read-shape-animations) for traversal of main and interactive sequences.
 
-## **ลำดับพฤติกรรม, พรีเซ็ต, และการเล่น**
+## **ลำดับพฤติกรรม, Presets, และการเล่น**
 
-ลำดับใน [BehaviorCollection](https://reference.aspose.com/slides/th/php-java/aspose.slides/behaviorcollection/) คือลำดับที่บันทึกของการทำงานของเอฟเฟกต์ ไม่ใช่เพลย์ลิสต์ที่พฤติกรรมทุกตัวจะรอคำสั่งจากตัวก่อนหน้าโดยอัตโนมัติ การกำหนดเวลาและเอฟเฟกต์ที่บรรจุกำหนดการจัดตาราง พฤติกรรมสามารถทับซ้อนกันได้ และการทำงานบนแอตทริบิวต์เดียวกันอาจโต้ตอบผ่านการตั้งค่า [additive](https://reference.aspose.com/slides/th/php-java/aspose.slides/behavioradditivetype/) และ [accumulation](https://reference.aspose.com/slides/th/php-java/aspose.slides/behavioraccumulatetype/) อย่าใช้การจัดลำดับคอลเลกชันอย่างเดียวเพื่อกำหนด “ย้ายแล้วหมุน” ให้ใช้การกำหนดเวลาที่ชัดเจนหรือเอฟเฟกต์แยกตามที่อธิบายใน [Shape Animation](/slides/th/php-java/shape-animation/)
+The order in [BehaviorCollection](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorcollection/) is the stored order of an effect's operations. It is not a playlist in which every behavior automatically waits for the preceding one. Timing and the enclosing effect determine scheduling. Behaviors can overlap, and operations on the same property may interact through [additive](https://reference.aspose.com/slides/php-java/aspose.slides/behavioradditivetype/) and [accumulation](https://reference.aspose.com/slides/php-java/aspose.slides/behavioraccumulatetype/) settings. Do not use collection reordering alone to schedule “move, then rotate”; use explicit timing or separate effects as described in [Shape Animation](/slides/th/php-java/shape-animation/).
 
-[type] และ [subtype] ของเอฟเฟกต์อธิบายพรีเซ็ต แต่ไม่ได้อธิบายต้นไม้พฤติกรรมที่แก้ไขแล้วทั้งหมด เลือกพรีเซ็ตและ subtype ก่อนปรับพฤติกรรม: การเปลี่ยนพรีเซ็ตอาจสร้างคอลเลกชันใหม่และลบการทำงานที่คุณเพิ่มเอง ตัวอย่างเช่น การเปลี่ยนเอฟเฟกต์ Spin ที่ปรับแต่งเป็น Fade สามารถแทนที่พฤติกรรมการหมุนด้วยพฤติกรรม set และ filter ตรวจสอบคอลเลกชันใหม่หลังจากเปลี่ยนพรีเซ็ตหรือ subtype การล้างพรีเซ็ตอาจลบการทำงานที่พรีเซ็ตจำเป็นต้องมี ตัวอย่างใช้รูปทรงที่มองเห็นได้และแทนที่พฤติกรรม; ไม่ได้สร้างโครงสร้างพรีเซ็ตใหม่ทั้งหมด
+The effect's [getType](https://reference.aspose.com/slides/php-java/aspose.slides/effect/#getType) and [getSubtype](https://reference.aspose.com/slides/php-java/aspose.slides/effect/#getSubtype) describe its preset. They are not a complete description of an edited behavior tree. Choose the preset and subtype before customizing behaviors: changing the preset can rebuild the collection and discard your custom operations. For example, changing a customized Spin effect to Fade can replace its rotation behavior with set and filter behaviors. Inspect the collection again after changing a preset or subtype. Clearing preset behaviors can also remove visibility or initialization operations that the preset needs. The examples deliberately use visible shapes and replace the behaviors; they do not reconstruct every preset's implementation.
 
-## **ความเข้ากันได้ของรูปแบบ**
+## **ความเข้ากันได้ของฟอร์แมต**
 
-ต้นไม้พฤติกรรมที่คงอยู่ไม่ได้รับประกันการเล่นที่เหมือนกันในทุกโปรแกรมแสดงหรือเครื่องมือแปลง ให้ตรวจสอบข้อมูลที่บันทึกและผลลัพธ์ที่เรนเดอร์แยกกัน
+A preserved behavior tree does not guarantee identical playback in every viewer or export renderer. Check the saved data and the rendered output separately.
 
-| รูปแบบหรือผลลัพธ์ | สิ่งที่ต้องตรวจสอบ |
+| ฟอร์แมตหรือผลลัพธ์ | สิ่งที่ต้องตรวจสอบ |
 | --- | --- |
-| PPTX | ใช้เป็นรูปแบบหลักสำหรับตัวอย่างนี้ เปิดใหม่เพื่อยืนยันต้นไม้พฤติกรรมที่แก้ไขได้ จากนั้นตรวจสอบการเล่นในเวอร์ชัน PowerPoint ที่ต้องการ |
-| PPT | ตัวแทนไบนารีแบบเก่าสามารถแตกต่างจาก PPTX ทดสอบการบันทึก‑เปิด‑เล่นแยกกัน; อย่าสรุปการสนับสนุนทุกการผสมผสานจากผลลัพธ์ PPTX ที่สำเร็จ |
-| PDF, PNG, JPEG, and other static slide images | มีเพียงภาพสไลด์คงที่ ไม่ได้เป็นไทม์ไลน์แอนิเมชันหรือเฟรมแอนิเมชันสุดท้ายที่รับประกัน |
-| [HTML5](/slides/th/php-java/export-to-html5/) | สามารถเล่นแอนิเมชันที่สนับสนุนได้เมื่อเปิดใช้การแอนิเมชันของรูปทรงในตัวเลือกการส่งออก ทดสอบการผสมผสานแบบกำหนดเองในเบราว์เซอร์ |
-| [Animated GIF](/slides/th/php-java/convert-powerpoint-to-animated-gif/) | เก็บเฟรมที่เรนเดอร์ ไม่ใช่พฤติกรรมแก้ไขได้หรือการโต้ตอบบนคลิก ตรวจสอบการเคลื่อนที่ที่เรนเดอร์จริง |
-| [Video](/slides/th/php-java/convert-powerpoint-to-video/) | เรนเดอร์เฟรมแอนิเมชันและเข้ารหัสเป็นวิดีโอ การสนับสนุนจำกัดอยู่ที่ [animations and effects ที่รองรับ](/slides/th/php-java/convert-powerpoint-to-video/#supported-animations-and-effects); คำสั่งและเหตุการณ์เชิงโต้ตอบจะไม่กลายเป็นไทม์ไลน์ที่แก้ไขได้ |
+| PPTX | Use as the primary format for these examples. Reopen it to verify the editable behavior tree, then check playback in the intended PowerPoint version. |
+| PPT | Legacy binary representation can differ from PPTX. Test a separate save-and-reopen cycle and playback; do not infer support for every custom combination from successful PPTX output. |
+| PDF, PNG, JPEG, and other static slide images | Contain a static slide representation, not a playable behavior timeline or a guaranteed final animation frame. |
+| [HTML5](/slides/th/php-java/export-to-html5/) | Can play supported animations when shape animation is enabled in the export options. Test custom combinations in the browser. |
+| [Animated GIF](/slides/th/php-java/convert-powerpoint-to-animated-gif/) | Stores rendered frames, not editable behaviors or click-triggered interaction. Check the actual rendered motion. |
+| [Video](/slides/th/php-java/convert-powerpoint-to-video/) | Render animation frames and encode them as video. Support is limited to the renderer's [supported animations and effects](/slides/th/php-java/convert-powerpoint-to-video/#supported-animations-and-effects); commands and interactive events do not become an editable timeline. |
 
 ## **FAQ**
 
-**ทำไมเอฟเฟกต์ของฉันถึงมีพฤติกรรมอยู่แล้วก่อนที่ฉันจะเพิ่มอะไรเลย?**  
-การสร้างเอฟเฟกต์ที่กำหนดล่วงหน้าสามารถสร้างการทำงานพื้นฐานของมันได้ ตรวจสอบก่อนตัดสินใจต่อเติมพรีเซ็ตหรือแทนที่พฤติกรรม
+**ทำไมเอฟเฟ็กต์ของฉันถึงมีพฤติกรรมอยู่ก่อนที่ฉันจะเพิ่มอะไรเลย?**
 
-**การย้ายพฤติกรรมไปยังตำแหน่งแรกทำให้มันเล่นก่อนหรือไม่?**  
-ไม่จำเป็น ลำดับคอลเลกชันไม่ใช่ตัวแทนของการกำหนดเวลา ตรวจสอบการหน่วง, ระยะเวลา, และปฏิสัมพันธ์ระหว่างการทำงานบนแอตทริบิวต์เดียวกัน
+Creating a predefined effect can create its underlying operations. Inspect them before deciding whether to extend the preset or replace its behaviors.
 
-**ทำไมคำสั่ง end ไม่มีจุด?**  
-เป็นเครื่องหมายจบเส้นทาง ไม่ต้องการพิกัด ตรวจสอบอาเรย์จุดเป็น null เมื่ออ่านเส้นทางจากไฟล์
+**การย้ายพฤติกรรมไปยังตำแหน่งแรกทำให้มันเล่นก่อนหรือไม่?**
 
-**การทำรอบไป‑กลับสำเร็จถือว่ายืนยันการเล่นหรือไม่?**  
-ไม่ การเปิดใหม่ยืนยันว่าคุณสมบัติที่ตรวจสอบยังคงอยู่ ต้องทดสอบโปรแกรมสไลด์โชว์หรือการส่งออกแบบแอนิเมชันแยกต่างหากเพื่อยืนยันพฤติกรรมภาพที่เห็น)
+Not necessarily. Collection order is not a substitute for timing. Check delays, durations, and interactions between operations on the same property.
+
+**ทำไมคำสั่ง End ถึงไม่มีจุด?**
+
+It marks the end of the path and needs no coordinates. Check for a null point array when inspecting a path read from a file.
+
+**การวนรอบสำเร็จถือว่าเพียงพอที่จะยืนยันการเล่นหรือไม่?**
+
+No. Reopening confirms preservation of the properties you checked. Test the slideshow player or animated export separately to confirm its visual behavior.

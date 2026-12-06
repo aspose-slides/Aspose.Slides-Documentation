@@ -1,45 +1,45 @@
 ---
-title: إنشاء وتعديل سلوكيات الرسوم المتحركة المخصصة في PHP
-linktitle: الرسوم المتحركة المخصصة
+title: إنشاء وتعديل سلوكيات التحريك المخصصة في PHP
+linktitle: تحريك مخصص
 type: docs
 weight: 151
 url: /ar/php-java/custom-animation/
 keywords:
-- رسوم متحركة مخصصة
-- سلوك الرسوم المتحركة
-- مسار حركة
+- تحريك مخصص
+- سلوك التحريك
+- مسار الحركة
 - PowerPoint
 - عرض تقديمي
 - PHP
 - Aspose.Slides
-description: "إنشاء وفحص وتعديل سلوكيات الرسوم المتحركة المخصصة ومسارات الحركة القابلة للتحرير في عروض PowerPoint التقديمية باستخدام Aspose.Slides للـ PHP عبر Java."
+description: "إنشاء وفحص وتعديل سلوكيات التحريك المخصصة ومسارات الحركة القابلة للتحرير في عروض PowerPoint باستخدام Aspose.Slides للـ PHP عبر Java."
 ---
 ## **نظرة عامة**
 
-تتيح لك سلوكيات الرسوم المتحركة المخصصة التحكم في عمليات فردية داخل تأثير الرسوم المتحركة، مثل تغيير اللون، تدوير الشكل، أو اتباع مسار حركة قابل للتحرير. يوضح هذا الدليل كيفية إنشاء السلوكيات ودمجها، ضبط توقيتها، فحص وتعديل الرسوم المتحركة الموجودة، والتحقق من بقاء خصائصها محفوظةً بعد حفظ وإعادة فتح العرض التقديمي.
+تتيح لك سلوكيات التحريك المخصصة التحكم في العمليات الفردية داخل تأثير التحريك، مثل تغيير اللون، تدوير الشكل، أو اتباع مسار حركة قابل للتحرير. يوضح هذا الدليل كيفية إنشاء الجمع بين السلوكيات، تكوين توقيتها، فحص وتعديل الرسوم المتحركة الموجودة، والتحقق من بقاء خصائصها محفوظة عند حفظ وإعادة فتح العرض التقديمي.
 
-للتعرف على التأثيرات المحددة مسبقًا ومشغلات النقر، راجع [رسوم متحركة الشكل](/slides/ar/php-java/shape-animation/).
+للتأثيرات المحددة مسبقًا ومُشغّلات النقر، راجع [رسوم تحريك الشكل](/slides/ar/php-java/shape-animation/).
 
-## **فهم نموذج الرسوم المتحركة**
+## **فهم نموذج التحريك**
 
-تُنظم الرسوم المتحركة على النحو التالي **Timeline → Sequence → Effect → Behaviors**:
+يتم تنظيم التحريك كـ **الجدول الزمني → التسلسل → التأثير → السلوكيات**:
 
-- كل شريحة تحتوي على جدول زمني يضم السلسلة الرئيسة والسلاسل التفاعلية.
-- تحتوي [Sequence](https://reference.aspose.com/slides/ar/php-java/aspose.slides/sequence/) على تأثيرات، قد تستهدف أشكالًا مختلفة.
-- يحدد [Effect](https://reference.aspose.com/slides/ar/php-java/aspose.slides/effect/) الشكل الهدف، النموذج المسبق، النوع الفرعي، وتوقيت التأثير.
-- المجموعة التي تُرجعها [Effect::getBehaviors](https://reference.aspose.com/slides/ar/php-java/aspose.slides/effect/getbehaviors/) تحتوي على العمليات التي تُنفّذ التأثير: تغيير اللون، النقل، الدوران، ضبط خاصية، وما إلى ذلك.
+- يحتوي كل شريحة على جدول زمني يضم التسلسل الرئيسي والتسلسلات التفاعلية.
+- يحتوي [Sequence](https://reference.aspose.com/slides/php-java/aspose.slides/sequence/) على تأثيرات قد تستهدف أشكالًا مختلفة.
+- يحدد [Effect](https://reference.aspose.com/slides/php-java/aspose.slides/effect/) شكل الهدف، الإعداد المسبق، النوع الفرعي، وتوقيت التأثير.
+- المجموعة التي تُرجعها [Effect::getBehaviors](https://reference.aspose.com/slides/php-java/aspose.slides/effect/#getBehaviors) تحتوي على العمليات التي تنفّذ التأثير: تغيير اللون، التحريك، الدوران، تعيين خاصية، وما إلى ذلك.
 
-## **إنشاء السلوكيات الفردية**
+## **إنشاء سلوكيات فردية**
 
-استدعِ [Sequence::addEffect](https://reference.aspose.com/slides/ar/php-java/aspose.slides/sequence/addeffect/) لإنشاء تأثير والوصول إلى مجموعة [getBehaviors](https://reference.aspose.com/slides/ar/php-java/aspose.slides/effect/getbehaviors/). يمكن أن يملأ نموذج مسبق هذه المجموعة تلقائيًا. احتفظ بعملياته عند توسيع النموذج المسبق، أو استخدم [clear](https://reference.aspose.com/slides/ar/php-java/aspose.slides/behaviorcollection/clear/) عند استبدالها عمدًا.
+استدعِ [Sequence::addEffect](https://reference.aspose.com/slides/php-java/aspose.slides/sequence/#addEffect) لإنشاء تأثير والوصول إلى مجموعة [getBehaviors](https://reference.aspose.com/slides/php-java/aspose.slides/effect/#getBehaviors). يمكن أن يملأ إعداد مسبق هذه المجموعة تلقائيًا. احتفظ بعملياته عند تمديد الإعداد المسبق، أو استخدم [clear](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorcollection/#clear) عند استبدالها عمدًا.
 
-[BehaviorFactory](https://reference.aspose.com/slides/ar/php-java/aspose.slides/behaviorfactory/) تُنشئ الأنواع الثمانية للسلوكيات الموضحة أدناه. يُغطى الحركة في [إنشاء مسار حركة](#build-a-motion-path). كل مقطع يتضمن استيراداته ويفترض أنه تم تحميل جسر PHP/Java ومكتبة Aspose.Slides PHP. تُوضح أمثُل التحرير اللاحقة ملف الإخراج الذي تُستخدمه.
+[BehaviorFactory](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/) يخلق الأنواع الثمانية للسلوكيات الموضحة أدناه. يتم تغطية الحركة في [إنشاء مسار حركة](#build-a-motion-path). كل مقطع يشتمل على الاستيرادات ويُفترض أن جسر PHP/Java ومكتبة Aspose.Slides PHP قد تم تحميلهما. تذكر أمثلة التحرير اللاحقة أي ملف إخراج تُستخدم.
 
-### **دوران**
+### **تدوير**
 
-استخدم [createRotationEffect](https://reference.aspose.com/slides/ar/php-java/aspose.slides/behaviorfactory/createrotationeffect/) لإنشاء دوران. تحدد [getBy](https://reference.aspose.com/slides/ar/php-java/aspose.slides/rotationeffect/getby/) زاوية نسبية بالدرجات؛ تحدد [getFrom](https://reference.aspose.com/slides/ar/php-java/aspose.slides/rotationeffect/getfrom/) و[getTo](https://reference.aspose.com/slides/ar/php-java/aspose.slides/rotationeffect/getto/) نقاط النهاية.
+استخدم [createRotationEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createRotationEffect) لإنشاء تدوير. يحدد [getBy](https://reference.aspose.com/slides/php-java/aspose.slides/rotationeffect/#getBy) زاوية نسبية بالدرجات؛ يحدد [getFrom](https://reference.aspose.com/slides/php-java/aspose.slides/rotationeffect/#getFrom) و[getTo](https://reference.aspose.com/slides/php-java/aspose.slides/rotationeffect/#getTo) نقاط النهاية.
 
-يبدأ المثال بتأثير Spin، يستبدل عمليات النموذج المسبق بسلوك دوران واحد، ويعطي تلك العملية مدة ثانيتين. زاوية نسبية قدرها 90 درجة تمثّل ربع دورة من توجيه الشكل الابتدائي، لذا لا تحتاج إلى زاوية ابتدائية صريحة.
+يبدأ المثال بتأثير Spin، يستبدل عمليات الإعداد المسبق بسلوك تدوير واحد، ويعطي تلك العملية مدة ثانيتين. تعبر زاوية نسبية قدرها 90 درجة عن دور ربع دورة من توجيه الشكل الابتدائي، لذا لا يلزم تحديد زاوية بدء صريحة.
 
 ```php
 use aspose\slides\BehaviorFactory;
@@ -74,13 +74,13 @@ try {
 }
 ```
 
-`rotation.pptx` يحتوي على شكل واحد وسلوك دوران واحد. تُستخدم المجموعة، التوقيت، وأمثلة تعديل الدوران أدناه هذا الملف.
+`rotation.pptx` يحتوي على شكل واحد وسلوك تدوير واحد. تُستخدم المجموعة، التوقيت، وأمثلة تعديل التدوير أدناه هذا الملف.
 
-### **تحجيم**
+### **تغيير الحجم**
 
-استخدم [createScaleEffect](https://reference.aspose.com/slides/ar/php-java/aspose.slides/behaviorfactory/createscaleeffect/) مع نسب X/Y: تصف [getFrom](https://reference.aspose.com/slides/ar/php-java/aspose.slides/scaleeffect/getfrom/) و[getTo](https://reference.aspose.com/slides/ar/php-java/aspose.slides/scaleeffect/getto/) الحجم الابتدائي والنهائي، بينما تصف [getBy](https://reference.aspose.com/slides/ar/php-java/aspose.slides/scaleeffect/getby/) تغييرًا نسبيًا. هنا، 100 يعني الحجم الأصلي.
+استخدم [createScaleEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createScaleEffect) بنسب X/Y: يصف [getFrom](https://reference.aspose.com/slides/php-java/aspose.slides/scaleeffect/#getFrom) و[getTo](https://reference.aspose.com/slides/php-java/aspose.slides/scaleeffect/#getTo) الحجم البداية والنهاية، بينما يصف [getBy](https://reference.aspose.com/slides/php-java/aspose.slides/scaleeffect/#getBy) تغييرًا نسبيًا. هنا، 100 يعني الحجم الأصلي.
 
-ينمو المثال البعدين من 100 % إلى 125 % على مدى ثانيتين. الحفاظ على نسب أفقية ورأسية متساوية يحافظ على نسب الشكل؛ نسب مختلفة ستمدد أحد البعدين أكثر من الآخر.
+ينمو المثال البُعدين من 100% إلى 125% خلال ثانيتين. يؤدي استخدام نسب أفقية وعمودية متساوية إلى الحفاظ على نسب الشكل؛ النسب المختلفة ستمدد بُعدًا أكثر من الآخر.
 
 ```php
 use aspose\slides\BehaviorFactory;
@@ -121,13 +121,15 @@ try {
 
 ### **لون**
 
-استخدم [createColorEffect](https://reference.aspose.com/slides/ar/php-java/aspose.slides/behaviorfactory/createcoloreffect/) لتغيير التعبئة من الأزرق إلى البرتقالي. [getFrom](https://reference.aspose.com/slides/ar/php-java/aspose.slides/coloreffect/getfrom/) و[getTo](https://reference.aspose.com/slides/ar/php-java/aspose.slides/coloreffect/getto/) هما ألوان؛ [getBy](https://reference.aspose.com/slides/ar/php-java/aspose.slides/coloreffect/getby/) هو إزاحة لون. تحدد [BehaviorPropertyCollection](https://reference.aspose.com/slides/ar/php-java/aspose.slides/behaviorpropertycollection/) الخاصية التي يتم تحريكها.
+اختر كيفية تقاطع PowerPoint بين ألوان التعبئة [getFrom](https://reference.aspose.com/slides/php-java/aspose.slides/coloreffect/#getFrom) و[getTo](https://reference.aspose.com/slides/php-java/aspose.slides/coloreffect/#getTo) باستخدام [ColorEffect::setColorSpace](https://reference.aspose.com/slides/php-java/aspose.slides/coloreffect/#setColorSpace). يَتقاطع [ColorSpace::RGB](https://reference.aspose.com/slides/php-java/aspose.slides/colorspace/) القنوات الحمراء والخضراء والزرقاء. يستخدم HSL الصبغة والتشبع والسطوع. بالنسبة إلى HSL، يختار [ColorEffect::setDirection](https://reference.aspose.com/slides/php-java/aspose.slides/coloreffect/#setDirection) المسار [clockwise or counterclockwise](https://reference.aspose.com/slides/php-java/aspose.slides/colordirection/) حول عجلة الصبغة. كلا الاتجاهين يعرضان اللون ابتداءً من اللون الأول إلى اللون الأخير بينما يبقى الشكل في موقعه.
 
-تُهيّأ تعبئة الشكل الصلبة إلى اللون الأزرق لتتطابق مع اللون الابتدائي للرسوم المتحركة. اختيار خاصية تعبئة اللون يخبر السلوك أي جزء من الشكل يُغيّر؛ نقاط النهاية اللونية وحدها لا تحدد تلك الخاصية. يصف التأثير المحفوظ انتقالًا لمدة ثانيتين إلى البرتقالي.
+يستخدم المثال [createColorEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createColorEffect) لتحريك تعبئة ثلاثة مستطيلات من الأحمر إلى الأزرق. يبدأ الثلاثة معًا وتستمر لمدة ست ثوانٍ.
 
 ```php
 use aspose\slides\BehaviorFactory;
 use aspose\slides\BehaviorProperty;
+use aspose\slides\ColorDirection;
+use aspose\slides\ColorSpace;
 use aspose\slides\EffectSubtype;
 use aspose\slides\EffectTriggerType;
 use aspose\slides\EffectType;
@@ -138,40 +140,56 @@ use aspose\slides\ShapeType;
 
 $baseDirectory = getcwd();
 
+$red = new Java("java.awt.Color", 255, 0, 0);
 $blue = new Java("java.awt.Color", 0, 0, 255);
 
 $presentation = new Presentation();
 try {
     $slide = $presentation->getSlides()->get_Item(0);
 
-    $shape = $slide->getShapes()->addAutoShape(ShapeType::Rectangle, 100, 100, 160, 80);
-    $shape->getFillFormat()->setFillType(FillType::Solid);
-    $shape->getFillFormat()->getSolidFillColor()->setColor($blue);
-
-    $effect = $slide->getTimeline()->getMainSequence()->addEffect($shape, EffectType::ChangeFillColor, EffectSubtype::None, EffectTriggerType::OnClick);
-    $effect->getBehaviors()->clear();
-
     $factory = new BehaviorFactory();
-    $color = $factory->createColorEffect();
-    $color->getProperties()->add(BehaviorProperty::getFillColor()->getValue());
-    $color->getFrom()->setColor($blue);
-    $orange = new Java("java.awt.Color", 255, 165, 0);
-    $color->getTo()->setColor($orange);
-    $color->getTiming()->setDuration(2);
 
-    $effect->getBehaviors()->add($color);
+    $labels = ["RGB", "HSL clockwise", "HSL counterclockwise"];
+    $spaces = [ColorSpace::RGB, ColorSpace::HSL, ColorSpace::HSL];
+    $directions = [ColorDirection::Clockwise, ColorDirection::Clockwise, ColorDirection::CounterClockwise];
 
-    $presentation->save($baseDirectory . DIRECTORY_SEPARATOR . "color.pptx", SaveFormat::Pptx);
+    $x = 30;
+    foreach ($labels as $i => $label) {
+        $shape = $slide->getShapes()->addAutoShape(ShapeType::Rectangle, $x, 190, 210, 120);
+        $shape->addTextFrame($label);
+        $shape->getFillFormat()->setFillType(FillType::Solid);
+        $shape->getFillFormat()->getSolidFillColor()->setColor($red);
+
+        $effect = $slide->getTimeline()->getMainSequence()->addEffect($shape, EffectType::ChangeFillColor, EffectSubtype::None, EffectTriggerType::WithPrevious);
+        $effect->getBehaviors()->clear();
+
+        $color = $factory->createColorEffect();
+        $color->getProperties()->add(BehaviorProperty::getFillColor()->getValue());
+        $color->getFrom()->setColor($red);
+        $color->getTo()->setColor($blue);
+        $color->setColorSpace($spaces[$i]);
+        $color->setDirection($directions[$i]);
+        $color->getTiming()->setDuration(6);
+        $effect->getBehaviors()->add($color);
+
+        $x += 225;
+    }
+
+    $presentation->save($baseDirectory . DIRECTORY_SEPARATOR . "color-spaces.pptx", SaveFormat::Pptx);
 } finally {
     $presentation->dispose();
 }
 ```
 
-### **فلتر**
+افتح `color-spaces.pptx` في PowerPoint واضغط **F5** لبدء عرض الشرائح. راقب التعبئات في منتصف الانتقال. يمر المستطيل RGB عبر أرجواني داكن، ومستطيل HSL باتجاه عقارب الساعة عبر أخضر، ومستطيل HSL عكس اتجاه عقارب الساعة عبر أرجواني ساطع.
 
-استخدم [createFilterEffect](https://reference.aspose.com/slides/ar/php-java/aspose.slides/behaviorfactory/createfiltereffect/) لتحديد مسح. تحدد [getType](https://reference.aspose.com/slides/ar/php-java/aspose.slides/filtereffect/gettype/)، [getSubtype](https://reference.aspose.com/slides/ar/php-java/aspose.slides/filtereffect/getsubtype/)، و[getReveal](https://reference.aspose.com/slides/ar/php-java/aspose.slides/filtereffect/getreveal/) الفلتر، الاتجاه، وما إذا كان يُظهر أو يُخفي الشكل.
+![ثلاثة مستطيلات تتغير من الأحمر إلى الأزرق في PowerPoint عبر أرجواني داكن، أخضر، وأرجواني ساطع على التوالي.](color-spaces.gif)
 
-يضبط هذا المثال مسحًا لمدة ثانيتين يُظهر الشكل باستخدام نوع الاتجاه من اليمين. إعدادات الفلتر تتبع السلوك داخل التأثير، لذلك تُضبط بعد إزالة عمليات النموذج المسبق الأصلية.
+### **تصفية**
+
+استخدم [createFilterEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createFilterEffect) لاختيار مسح. يحدد [getType](https://reference.aspose.com/slides/php-java/aspose.slides/filtereffect/#getType)، [getSubtype](https://reference.aspose.com/slides/php-java/aspose.slides/filtereffect/#getSubtype)، و[getReveal](https://reference.aspose.com/slides/php-java/aspose.slides/filtereffect/#getReveal) الفلتر، الاتجاه، وما إذا كان يتم إظهار الشكل أو إخفاؤه.
+
+يضبط هذا المثال مسحًا لمدة ثانيتين يُظهر الشكل باستخدام النوع الفرعي باتجاه اليمين. تنتمي إعدادات الفلتر إلى السلوك داخل التأثير، لذا يتم تكوينها بعد إزالة عمليات الإعداد المسبق الأصلية.
 
 ```php
 use aspose\slides\BehaviorFactory;
@@ -213,9 +231,9 @@ try {
 
 ### **خاصية**
 
-استخدم [createPropertyEffect](https://reference.aspose.com/slides/ar/php-java/aspose.slides/behaviorfactory/createpropertyeffect/) لتحريك الشفافية. [getFrom](https://reference.aspose.com/slides/ar/php-java/aspose.slides/propertyeffect/getfrom/)، [getTo](https://reference.aspose.com/slides/ar/php-java/aspose.slides/propertyeffect/getto/)، و[getBy](https://reference.aspose.com/slides/ar/php-java/aspose.slides/propertyeffect/getby/) هي سلاسل تُفسَّر باستخدام [getValueType](https://reference.aspose.com/slides/ar/php-java/aspose.slides/propertyeffect/getvaluetype/) و[getCalcMode](https://reference.aspose.com/slides/ar/php-java/aspose.slides/propertyeffect/getcalcmode/). اختر نقاط النهاية أو إزاحة نسبية بدلاً من ضبط الثلاثة معًا بلا تمييز.
+استخدم [createPropertyEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createPropertyEffect) لتحريك التعتيم. تُفسَّر السلاسل في [getFrom](https://reference.aspose.com/slides/php-java/aspose.slides/propertyeffect/#getFrom)، [getTo](https://reference.aspose.com/slides/php-java/aspose.slides/propertyeffect/#getTo)، و[getBy](https://reference.aspose.com/slides/php-java/aspose.slides/propertyeffect/#getBy) باستخدام [getValueType](https://reference.aspose.com/slides/php-java/aspose.slides/propertyeffect/#getValueType) و[getCalcMode](https://reference.aspose.com/slides/php-java/aspose.slides/propertyeffect/#getCalcMode). اختر نقاط النهاية أو إزاحة نسبية بدلاً من ضبط الثلاثة معًا بلا تمييز.
 
-في هذا المثال، الخاصية المختارة هي الشفافية، وتمثل السلاسل الرقمية تغييرًا من شفافية 25 % إلى شفافية كاملة. يصف الاستيفاء الخطي تغييرًا تدريجيًا بين تلك القيم. عند تعديل هذا المثال لخاصية أخرى، اختر نوع قيمة وقيم نهائية مناسبة لتلك الخاصية.
+هنا، الخاصية المختارة هي التعتيم، والسلاسل الرقمية تمثل تغييرًا من تعتيم 25% إلى تعتيم كامل. يصف التقاطع الخطي تغييرًا تدريجيًا بين تلك القيم. عند تعديل هذا المثال لخاصية أخرى، اختر نوع قيمة وقيم نهائية مناسبة لتلك الخاصية.
 
 ```php
 use aspose\slides\BehaviorFactory;
@@ -259,9 +277,9 @@ try {
 
 ### **تعيين**
 
-استخدم [createSetEffect](https://reference.aspose.com/slides/ar/php-java/aspose.slides/behaviorfactory/createseteffect/) لتعيين الظهور عبر [getTo](https://reference.aspose.com/slides/ar/php-java/aspose.slides/seteffect/getto/). لا يُجري سلوك التعيين استيفاءً بين نقطتي النهاية.
+استخدم [createSetEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createSetEffect) لتعيين الظهور عبر [getTo](https://reference.aspose.com/slides/php-java/aspose.slides/seteffect/#getTo). لا يتقاطع سلوك التعيين بين نقاط النهاية.
 
-يختار المثال خاصية الظهور ويُعيّن السلسلة `visible` عند تشغيل السلوك. المستطيل مرئي بالفعل في هذا العرض التقديمي الحد الأدنى، لذا قد لا ينتج عن التعيين تغيير بصري واضح بمفرده. تكون مثل هذه العملية مفيدة كجزء من تأثير أكبر يتحكم أيضًا بوقت إخفاء أو إظهار الشكل.
+يختار المثال خاصية الظهور ويعيّن السلسلة `visible` عندما يُنفّذ السلوك. المستطيل ظاهر بالفعل في هذا العرض التقديمي البسيط، لذا قد لا يُظهر التعيين تغييرًا بصريًا واضحًا بمفرده. تُعد مثل هذه العملية مفيدة كجزء من تأثير أكبر يتحكم أيضًا في متى يصبح الشكل مخفيًا أو ظاهرًا.
 
 ```php
 use aspose\slides\BehaviorFactory;
@@ -299,9 +317,9 @@ try {
 
 ### **أمر**
 
-استخدم [createCommandEffect](https://reference.aspose.com/slides/ar/php-java/aspose.slides/behaviorfactory/createcommandeffect/) واضبط [getType](https://reference.aspose.com/slides/ar/php-java/aspose.slides/commandeffect/gettype/)، [getCommandString](https://reference.aspose.com/slides/ar/php-java/aspose.slides/commandeffect/getcommandstring/)، و[getShapeTarget](https://reference.aspose.com/slides/ar/php-java/aspose.slides/commandeffect/getshapetarget/). ضع تسجيل WAV باسم `sample.wav` في دليل العمل. يدمج هذا المثال التسجيل باستخدام [addAudioFrameEmbedded](https://reference.aspose.com/slides/ar/php-java/aspose.slides/shapecollection/addaudioframeembedded/) ويُرفق أمر تشغيل لإطار الصوت.
+استخدم [createCommandEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createCommandEffect) وكمِّن [getType](https://reference.aspose.com/slides/php-java/aspose.slides/commandeffect/#getType)، [getCommandString](https://reference.aspose.com/slides/php-java/aspose.slides/commandeffect/#getCommandString)، و[getShapeTarget](https://reference.aspose.com/slides/php-java/aspose.slides/commandeffect/#getShapeTarget). ضع ملف تسجيل WAV باسم `sample.wav` في دليل العمل. يدمج هذا المثال الملف باستخدام [addAudioFrameEmbedded](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addAudioFrameEmbedded) ويربط أمر تشغيل بإطار الصوت.
 
-إطار الصوت هو هدف التأثير والهدف من الأمر معًا. يربط ذلك طلب التشغيل بالتسجيل المدمج؛ لا يحدد سلسلة الأمر نفسها أي كائن وسائط يجب التحكم فيه. يُضبط التأثير للبدء بنقر أثناء العرض التقديمي.
+إطار الصوت هو كل من هدف التأثير وهدف الأمر. يربط ذلك طلب التشغيل بالتسجيل المدمج؛ سلسلة الأوامر وحدها لا تحدد أي كائن وسائط يتم التحكم فيه. يُضبط التأثير ليبدأ عند النقر أثناء العرض الشرائحي.
 
 ```php
 use aspose\slides\BehaviorFactory;
@@ -343,13 +361,13 @@ try {
 }
 ```
 
-يُحفظ الأمر في `command.pptx`؛ ولا يُشغل التسجيل. يتطلب تشغيله مشغل عرض شرائح يدعم الأمر وهدف الوسائط الخاص به.
+يحفظ الملف الأمر في `command.pptx`؛ ولا يتم تشغيل التسجيل. يتطلب التشغيل مشغل عرض شرائح يدعم الأمر وهدف وسائطه.
 
 ## **إدارة مجموعة السلوكيات**
 
-[BehaviorCollection](https://reference.aspose.com/slides/ar/php-java/aspose.slides/behaviorcollection/) تدعم [add](https://reference.aspose.com/slides/ar/php-java/aspose.slides/behaviorcollection/add/)، [insert](https://reference.aspose.com/slides/ar/php-java/aspose.slides/behaviorcollection/insert/)، [remove](https://reference.aspose.com/slides/ar/php-java/aspose.slides/behaviorcollection/remove/)، و[removeAt](https://reference.aspose.com/slides/ar/php-java/aspose.slides/behaviorcollection/removeat/). يفتح هذا المثال `rotation.pptx`، يضيف تحجيمًا، يضعه قبل الدوران، ويزيل الدوران. إزالة وإعادة إدراج نفس الكائن يغيّر موقعه المخزن دون إنشاء نسخة.
+يدعم [BehaviorCollection](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorcollection/) [add](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorcollection/#add)، [insert](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorcollection/#insert)، [remove](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorcollection/#remove)، و[removeAt](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorcollection/#removeAt). يفتح هذا المثال `rotation.pptx`، يضيف تحجيمًا، ينقله قبل التدوير، ويزيل التدوير. يغيّر الإزالة وإعادة الإدراج لنفس الكائن موضعه المخزن دون إنشاء نسخة.
 
-تغيّر سلسلة التعديلات المجموعة من دوران–تحجيم إلى تحجيم–دوران، ثم إلى تحجيم فقط. تُشير الفهارس إلى المجموعة الحالية، لذا يستخدم الإزالة الفهرس الجديد للدوران بعد إعادة الترتيب. يُؤكّد التعداد النهائي أي سلوك سيُحفظ.
+تغيّر سلسلة التعديلات المجموعة من تدوير–تحجيم إلى تحجيم–تدوير، ثم إلى تحجيم فقط. تشير الفهارس إلى المجموعة الحالية، لذا يستخدم الإزالة فهرس التدوير الجديد بعد إعادة الترتيب. يؤكد التعداد النهائي أي سلوك سيُحفظ.
 
 ```php
 use aspose\slides\BehaviorFactory;
@@ -388,17 +406,17 @@ try {
 }
 ```
 
-الإخراج هو `ScaleEffect`: يبقى التحجيم فقط. ترتيب المجموعة بحد ذاته لا يحدد جدولة السلوكيات واحدةً تلو الأخرى. امسح المجموعة فقط عندما تستبدل جميع عملياتها.
+الناتج هو `ScaleEffect`: يبقى التحجيم فقط. لا يحدد ترتيب المجموعة بحد ذاته جدولة السلوكيات واحدةً تلو الأخرى. أفرغ المجموعة فقط عند استبدال جميع عملياتها.
 
-## **ضبط توقيت السلوك**
+## **تكوين توقيت السلوك**
 
-للسلوك توقيته الخاص عبر [Timing](https://reference.aspose.com/slides/ar/php-java/aspose.slides/timing/)، مستقل عن التوقيت الذي تُرجعه [Effect::getTiming](https://reference.aspose.com/slides/ar/php-java/aspose.slides/effect/gettiming/). يحدد توقيت التأثير الجدولة العامة للتأثير؛ يصف توقيت السلوك عملية داخلية.
+للسلوك توقيته الخاص في [Timing](https://reference.aspose.com/slides/php-java/aspose.slides/timing/)، مستقل عن التوقيت الذي تُرجعه [Effect::getTiming](https://reference.aspose.com/slides/php-java/aspose.slides/effect/#getTiming). يحدد توقيت التأثير جدولة التأثير المُحاط؛ يصف توقيت السلوك عمليةً داخله.
 
-### **تعيين المدة، التأخير، التكرار، والتسارع**
+### **تحديد المدة، التأخير، التكرار، والتسارع**
 
-افتح `rotation.pptx` واضبط المدة عبر [getDuration](https://reference.aspose.com/slides/ar/php-java/aspose.slides/timing/getduration/) وتأخير المشغّل عبر [getTriggerDelayTime](https://reference.aspose.com/slides/ar/php-java/aspose.slides/timing/gettriggerdelaytime/) بالثواني، ثم اضبط عدد التكرارات عبر [setRepeatCount](https://reference.aspose.com/slides/ar/php-java/aspose.slides/timing/setrepeatcount/). [getAccelerate](https://reference.aspose.com/slides/ar/php-java/aspose.slides/timing/getaccelerate/) و[getDecelerate](https://reference.aspose.com/slides/ar/php-java/aspose.slides/timing/getdecelerate/) هما كسور من المدة؛ حافظ على مجموعهما لا يتجاوز 1.
+افتح `rotation.pptx` واضبط المدة عبر [getDuration](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getDuration) وتأخير المشغل عبر [getTriggerDelayTime](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getTriggerDelayTime) بالثواني، ثم اضبط عدد التكرارات عبر [setRepeatCount](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#setRepeatCount). [getAccelerate](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getAccelerate) و[getDecelerate](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getDecelerate) هي كسر من المدة؛ حافظ على مجموعهما لا يتجاوز 1.
 
-ملف الإدخال هو ذلك الذي تم إنشاؤه في مثال الدوران، حيث يُعرف أن السلوك الأول هو دوران. يغيّر هذا المثال توقيت ذلك السلوك فقط؛ يبقى زاوية الـ 90 درجة دون تغيير. إبقاء الزاوية والتوقيت منفصلين يجعل تعديل السرعة أسهل دون الحاجة لإعادة بناء الرسوم المتحركة.
+الملف المُدخل هو الملف الذي تم إنشاؤه في مثال التدوير، حيث يُعرف أن السلوك الأول هو تدوير. يغيّر هذا المثال توقيت ذلك السلوك فقط؛ يبقى زاوية 90 درجة دون تغيير. فصل الزاوية عن التوقيت يجعل من السهل تعديل السرعة دون إعادة بناء التحريك.
 
 ```php
 use aspose\slides\Presentation;
@@ -423,33 +441,33 @@ try {
 }
 ```
 
-يستخدم السلوك مدة ثانيتين، تأخير نصف ثانية، وعدد تكرار 3. تُستخدم أول وآخر 20 % من مدته للتسارع والتباطؤ.
+يستخدم السلوك مدة ثانيتين، وتأخير نصف ثانية، وعدد تكرار 3. تُستَخدم الـ20 % الأولى والأخيرة من مدته للتسارع والتباطؤ.
 
-تشمل سياسات التكرار الأخرى [getRepeatDuration](https://reference.aspose.com/slides/ar/php-java/aspose.slides/timing/getrepeatduration/)، [getRepeatUntilEndSlide](https://reference.aspose.com/slides/ar/php-java/aspose.slides/timing/getrepeatuntilendslide/)، و[getRepeatUntilNextClick](https://reference.aspose.com/slides/ar/php-java/aspose.slides/timing/getrepeatuntilnextclick/); اختر سياسةً بدلاً من تمكينها جميعًا معًا. [getAutoReverse](https://reference.aspose.com/slides/ar/php-java/aspose.slides/timing/getautoreverse/) يُعيد تشغيل الرسوم المتحركة بالعكس بعد المرور الأمامي. ينطبق التسارع والتباطؤ على التغييرات المستمرة، وليس على التعيينات المتقطعة أو الأوامر.
+تشمل سياسات التكرار الأخرى [getRepeatDuration](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getRepeatDuration)، [getRepeatUntilEndSlide](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getRepeatUntilEndSlide)، و[getRepeatUntilNextClick](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getRepeatUntilNextClick)؛ اختر سياسةً واحدةً بدلاً من تمكين جميعها معًا. تُعيد [getAutoReverse](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getAutoReverse) تشغيل الرسوم المتحركة بالعكس بعد المرور الأمامي. يُطبق التسارع والتباطؤ على التغييرات المستمرة، وليس على التعيينات أو الأوامر المتقطعة.
 
 ## **إنشاء مسار حركة**
 
-استخدم [createMotionEffect](https://reference.aspose.com/slides/ar/php-java/aspose.slides/behaviorfactory/createmotioneffect/) لإنشاء حركة. تصف [getFrom](https://reference.aspose.com/slides/ar/php-java/aspose.slides/motioneffect/getfrom/)، [getTo](https://reference.aspose.com/slides/ar/php-java/aspose.slides/motioneffect/getto/)، و[getBy](https://reference.aspose.com/slides/ar/php-java/aspose.slides/motioneffect/getby/) إحداثيات أو إزاحات بنسب مئوية. لإنشاء مسار قابل للتحرير، أنشئ [MotionPath](https://reference.aspose.com/slides/ar/php-java/aspose.slides/motionpath/) وعيّنها عبر [MotionEffect::setPath](https://reference.aspose.com/slides/ar/php-java/aspose.slides/motioneffect/setpath/). تُخزّن [MotionPath](https://reference.aspose.com/slides/ar/php-java/aspose.slides/motionpath/) أوامر المسار.
+استخدم [createMotionEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createMotionEffect) لإنشاء حركة. تصف [getFrom](https://reference.aspose.com/slides/php-java/aspose.slides/motioneffect/#getFrom)، [getTo](https://reference.aspose.com/slides/php-java/aspose.slides/motioneffect/#getTo)، و[getBy](https://reference.aspose.com/slides/php-java/aspose.slides/motioneffect/#getBy) إحداثيات أو إزاحات نسبة مئوية. لإنشاء مسار قابل للتحرير، أنشئ [MotionPath](https://reference.aspose.com/slides/php-java/aspose.slides/motionpath/) وعيّنه عبر [MotionEffect::setPath](https://reference.aspose.com/slides/php-java/aspose.slides/motioneffect/#setPath). يخزن [MotionPath](https://reference.aspose.com/slides/php-java/aspose.slides/motionpath/) أوامر المسار.
 
-[MotionCommandPathType](https://reference.aspose.com/slides/ar/php-java/aspose.slides/motioncommandpathtype/) يحدد العملية:
+يختار [MotionCommandPathType](https://reference.aspose.com/slides/php-java/aspose.slides/motioncommandpathtype/) العملية:
 
-| الأمر | النقاط | المعنى |
+| Command | Points | Meaning |
 | --- | --- | --- |
-| MoveTo | واحدة | ضبط موضع البداية. |
-| LineTo | واحدة | التحرك على مقطع مستقيم إلى نقطة النهاية. |
-| CurveTo | ثلاث | اتباع منحنى مكعب يُحدِّده نقطتا تحكم ونقطة النهاية. |
-| CloseLoop | لا شيء | العودة إلى موضع البداية. |
-| End | لا شيء | إنهاء المسار. |
+| MoveTo | One | تحديد موضع البداية. |
+| LineTo | One | التحريك على مقطع مستقيم إلى نقطة النهاية. |
+| CurveTo | Three | اتباع منحنى مكعّب يحدده نقطتا تحكم ونقطة النهاية. |
+| CloseLoop | None | العودة إلى موضع البداية. |
+| End | None | إنهاء المسار. |
 
-[MotionPathPointsType](https://reference.aspose.com/slides/ar/php-java/aspose.slides/motionpathpointstype/) يصف خصائص تحرير النقاط، مثل النقاط الزاوية أو السلسة. لا يستبدل نوع الأمر. استخدم نوع نقطة المنحنى لمثال المنحنى أدناه، ونوع نقطة الزاوية للمقاطع المستقيمة.
+يصف [MotionPathPointsType](https://reference.aspose.com/slides/php-java/aspose.slides/motionpathpointstype/) خصائص تحرير النقاط، مثل الزوايا أو النقاط السلسة. لا يستبدل نوع الأمر. استخدم نوع نقطة المنحنى لمثال المنحنى أدناه، ونوع نقطة الزاوية للمقاطع المستقيمة.
 
-إحداثيات المسار تُطبع إلى أبعاد الشريحة: إزاحة X بقيمة 0.25 تمثل ربع عرض الشريحة، وليس 0.25 نقطة. Y الموجبة تتجه إلى الأسفل. الأوامر المطلقة تُحدِّد المواقع في نظام إحداثيات المسار؛ الأوامر النسبية تُحدِّد إزاحات من الموضع الحالي. هذا منفصل عن [getOrigin](https://reference.aspose.com/slides/ar/php-java/aspose.slides/motioneffect/getorigin/)، الذي يختار إطار مرجعي للمسار، و[getPathEditMode](https://reference.aspose.com/slides/ar/php-java/aspose.slides/motioneffect/getpatheditmode/)، الذي يتحكم في طريقة تحرك المسار عند نقل الشكل.
+إحداثيات المسار مُعَّدلة إلى أبعاد الشريحة: إزاحة X بقيمة 0.25 تمثل ربع عرض الشريحة، لا 0.25 نقطة. Y الموجبة تتجه للأسفل. الأوامر المطلقة تحدد مواضعًا في نظام إحداثيات المسار؛ الأوامر النسبية تحدد إزاحات من الموضع الحالي. هذا منفصل عن [getOrigin](https://reference.aspose.com/slides/php-java/aspose.slides/motioneffect/#getOrigin) الذي يحدد إطار مرجع المسار، و[getPathEditMode](https://reference.aspose.com/slides/php-java/aspose.slides/motioneffect/#getPathEditMode) الذي يتحكم في كيفية تحرك المسار عندما يتحرك الشكل.
 
 ### **إنشاء مسار مستقيم**
 
-أنشئ سلوك حركة بنقطة بداية، مقطع مستقيم واحد، وأمر إنتهاء. يأخذ [MotionPath::add](https://reference.aspose.com/slides/ar/php-java/aspose.slides/motionpath/add/) نوع الأمر، نقاطه، نوع النقطة، وعلم إحداثيات نسبية.
+أنشئ سلوك حركة بنقطة بداية، مقطع مستقيم واحد، وأمر إنهاء. يأخذ [MotionPath::add](https://reference.aspose.com/slides/php-java/aspose.slides/motionpath/#add) نوع الأمر، نقاطه، نوع النقطة، وعلامة الإحداثيات النسبية.
 
-يُنشئ أمر البداية (0, 0)، وينتهي الخط عند (0.25, 0)، مما يوفّر إزاحة أفقية بنسبة ربع عرض الشريحة. لا يحتوي أمر النهاية على نقاط إحداثية. بمجرد تعيين المسار، يربط إضافة سلوك الحركة إلى التأثير ذلك المسار بالمستطيل.
+تحدد أمر البداية (0, 0)، وينتهي الخط عند (0.25, 0) مُعطيًا المسار إزاحة أفقية ربع عرض الشريحة. لا يحتوي أمر النهاية على نقاط إحداثية. بمجرد تعيين المسار، يضيف سلوك الحركة إلى التأثير لتوصيل ذلك المسار بالمستطيل.
 
 ```php
 use aspose\slides\BehaviorFactory;
@@ -497,13 +515,13 @@ try {
 }
 ```
 
-`motion.pptx` يحتوي على سلوك حركة واحد بثلاثة أوامر مسار. تُستخدم أمثُل تحرير الملفات التالية هذا الهيكل المعروف.
+`motion.pptx` يحتوي على سلوك حركة واحد مع ثلاثة أوامر مسار. تُستخدم أمثلة تحرير الملف أدناه هذا الهيكل المعروف.
 
 ### **مقارنة الإحداثيات المطلقة والنسبية**
 
-هاتان كائنتا المسار تصفان نفس المسار. الأمر المطلق ينتهي عند (0.3, 0.1)؛ الأمر النسبي يضيف (0.1, 0.1) إلى الموضع الحالي، (0.2, 0).
+هاتان الكائنتان للمسار تصفان نفس المسار. ينتهي الأمر المطلق عند (0.3, 0.1)؛ يضيف الأمر النسبي (0.1, 0.1) إلى الموضع الحالي، (0.2, 0).
 
-كلا المسارين يبدأان من نفس الموضع. بالنسبة للخط النسبي، أضف إزاحتي X وY إلى الموضع الحالي للحصول على نقطة النهاية؛ بالنسبة للخط المطلق، اقرأ نقطة النهاية مباشرة. تغيير العلم دون تحويل الإحداثيات سيُنتج مسارًا مختلفًا.
+كلا المسارين يبدأان من نفس الموضع. بالنسبة للخط النسبي، أضف إزاحات X وY إلى الموضع الحالي للحصول على نقطة النهاية؛ بالنسبة للخط المطلق، اقرأ نقطة النهاية مباشرة. سيؤدي تبديل العلامة دون تحويل الإحداثيات إلى وصف مسار مختلف.
 
 ```php
 use aspose\slides\MotionCommandPathType;
@@ -524,13 +542,20 @@ $relativeOffset = [new Point2DFloat(0.1, 0.1)];
 $relativePath->add(MotionCommandPathType::LineTo, $relativeOffset, MotionPathPointsType::Corner, true);
 ```
 
-عيّن أيٍ من المسارين إلى سلوك حركة لاستخدامه في عرض تقديمي. تُحدد الوسيطة البوليانية الأخيرة الإحداثيات النسبية لذلك الأمر.
+عيّن أي من المسارين لسلوك حركة لاستخدامه في عرض تقديمي. يحدد المعامل البولياني الأخير إحداثيات نسبية لذلك الأمر.
+
+
+<!-- visual-explanation:custom-animation:start -->
+[![المسارات المكافئة تبدأ عند .2,0 وتنتهي عند .3,.1، باستخدام إما نقطة نهاية مطلقة أو إزاحة نسبية .1,.1.](visual-custom-animation-2b5c03cbaedf.svg)](visual-custom-animation-2b5c03cbaedf.svg)
+
+*كلا أمرَي المسار ينتهيان عند (0.3, 0.1). يحدد الأمر المطلق تلك النقطة النهاية؛ يضيف الأمر النسبي (0.1, 0.1) إلى الموضع الحالي (0.2, 0). تُظهر الرسوم توضيحات حسابية لإحداثيات المسار، لا بكسلات الشريحة المقاسة.*
+<!-- visual-explanation:custom-animation:end -->
 
 ### **استبدال خط بمنحنى**
 
-افتح `motion.pptx` واستبدل أمر الخط بمنحنى مكعب. قدّم نقطتي التحكم أولًا، ثم نقطة النهاية.
+افتح `motion.pptx` واستبدل أمر الخط بمنحنى مكعّب. قدِّم نقطتي التحكم أولًا، ثم نقطة النهاية.
 
-الموضع الابتدائي يُوفره الأمر السابق. تشكّل النقطتان الأوليان المنحنى، بينما تكون الثالثة هي وجهته؛ ليست ثلاث نقاط وجهة متتابعة. تحديث نوع الأمر، نوع تحرير النقاط، ومصفوفة النقاط معًا يحافظ على التناسق بين القطعة والهندسة الجديدة.
+يتم توفير الموضع البداية بالأمر السابق. تشكّل النقطتين الأوليين المنحنى، بينما تمثّل الثالثة وجهته؛ ليست ثلاث وجهات متتابعة. يبقي تحديث نوع الأمر، نوع تحرير النقاط، ومصفوفة النقاط معًا الجزء متسقًا مع الهندسة الجديدة.
 
 ```php
 use aspose\slides\MotionCommandPathType;
@@ -558,17 +583,17 @@ try {
 }
 ```
 
-المسار في `curve.pptx` لا يزال يحتوي على ثلاث أوامر؛ أمره الأوسط يُعرّف الآن منحنى.
+المسار في `curve.pptx` لا يزال يحتوي على ثلاثة أوامر؛ الآن يُعرّف الأمر الأوسط منحنى.
 
 ## **فحص وتحرير مسار محفوظ**
 
-كل [MotionCmdPath](https://reference.aspose.com/slides/ar/php-java/aspose.slides/motioncmdpath/) يُظهر [getPoints](https://reference.aspose.com/slides/ar/php-java/aspose.slides/motioncmdpath/getpoints/)، [getCommandType](https://reference.aspose.com/slides/ar/php-java/aspose.slides/motioncmdpath/getcommandtype/)، [getPointsType](https://reference.aspose.com/slides/ar/php-java/aspose.slides/motioncmdpath/getpointstype/)، و[isRelative](https://reference.aspose.com/slides/ar/php-java/aspose.slides/motioncmdpath/isrelative/). تستخدم الأمثلة التالية المسار المكوَّن من ثلاثة أوامر في `motion.pptx`. بالنسبة للمدخلات العشوائية، حدد التأثير المقصود وتحقق من أنواع الأوامر وعدد النقاط قبل التحرير وفق الفهرس.
+كل [MotionCmdPath](https://reference.aspose.com/slides/php-java/aspose.slides/motioncmdpath/) يكشف عن [getPoints](https://reference.aspose.com/slides/php-java/aspose.slides/motioncmdpath/#getPoints)، [getCommandType](https://reference.aspose.com/slides/php-java/aspose.slides/motioncmdpath/#getCommandType)، [getPointsType](https://reference.aspose.com/slides/php-java/aspose.slides/motioncmdpath/#getPointsType)، و[isRelative](https://reference.aspose.com/slides/php-java/aspose.slides/motioncmdpath/#isRelative). تستخدم الأمثلة التالية المسار المعروف المكوّن من ثلاثة أوامر في `motion.pptx`. بالنسبة للمدخلات العشوائية، حدّد التأثير المقصود وتفقد أنواع الأوامر وعدد النقاط قبل التحرير حسب الفهرس.
 
 ### **قراءة الأوامر والإحداثيات**
 
-قِرَأ المسار دون تغييره. أوامر النهاية وإغلاق الحلقة لا تحتاج إلى نقاط، لذا يُسمح بمصفوفة نقاط فارغة.
+اقرأ المسار دون تغييره. لا تحتاج أوامر النهاية وإغلاق الحلقة إلى نقاط، لذا أتح صِفَة مصفوفة نقاط فارغة.
 
-تُظهر المخرجات كل نوع أمر رقمي مع علم الإحداثيات النسبية قبل سرد نقاطه. يتيح لك ذلك التمييز بين نقطة النهاية والإزاحة قبل تعديل المسار. سيُسرد المنحنى ثلاث نقاط، بينما يُظهر الخط المستقيم في هذا الملف نقطة واحدة فقط.
+تُظهر النتيجة كل نوع أمر رقمي مع علامة الإحداثيات النسبية قبل سرد نقاطه. يتيح لك ذلك التمييز بين نقطة النهاية وإزاحة قبل تعديل المسار. سيُظهر منحنى ثلاث نقاط، بينما يُظهر الخط المستقيم في هذا الملف نقطة واحدة فقط.
 
 ```php
 use aspose\slides\Presentation;
@@ -599,13 +624,13 @@ try {
 }
 ```
 
-القائمة تحتوي على نقطة بداية، خط مطلق ينتهي عند (0.25, 0)، وأمر إنتهاء.
+تحتوي القائمة على نقطة بداية، وخط مطلق ينتهي عند (0.25, 0)، وأمر إنهاء.
 
 ### **تغيير نقطة النهاية**
 
 افتح `motion.pptx` واستبدل مصفوفة نقاط الخط لتحريك نقطة النهاية.
 
-في ملف الإدخال، الفهرس 0 هو أمر البداية والفهرس 1 هو الخط. استبدال النقطة الوحيدة للخط يغيّر وجهته دون تغيير نوع الأمر أو توقيته أو موضعه في المجموعة. لأن الأمر يستخدم إحداثيات مطلقة، يُحدِّد الزوج الجديد موقعًا وليس إزاحة مضافة.
+في الملف المُدخل، الفهرس 0 هو أمر البداية والفهرس 1 هو الخط. يغيّر استبدال نقطة الخط الوحيدة وجهتها دون تغيير نوع الأمر أو توقيته أو موقعه في المجموعة. لأن الأمر يستخدم إحداثيات مطلقة، يحدد الزوج الجديد موضعًا rather than an added offset.
 
 ```php
 use aspose\slides\Point2DFloat;
@@ -628,13 +653,13 @@ try {
 }
 ```
 
-ينتهي الخط في `motion-endpoint.pptx` عند (0.4, 0.1)؛ الملف الأصلي يبقى دون تغيير.
+يُنهي الخط في `motion-endpoint.pptx` عند (0.4, 0.1)؛ الملف الأصلي يبقى دون تغيير.
 
 ### **استبدال مقطع**
 
-استخدم [insert](https://reference.aspose.com/slides/ar/php-java/aspose.slides/motionpath/insert/) و[removeAt](https://reference.aspose.com/slides/ar/php-java/aspose.slides/motionpath/removeat/) لاستبدال الخط في `motion.pptx`. يؤدي الإدراج إلى إزاحة الخط القديم إلى الفهرس 2.
+استخدم [insert](https://reference.aspose.com/slides/php-java/aspose.slides/motionpath/#insert) و[removeAt](https://reference.aspose.com/slides/php-java/aspose.slides/motionpath/#removeAt) لاستبدال الخط في `motion.pptx`. يدفع الإدراج الخط القديم إلى الفهرس 2.
 
-يوضح هذا استبدال كائن أمر بدلاً من تحرير إحداثياته الحالية. بعد الإدراج، تحتوي المجموعة مؤقتًا على أمر البداية، الخط الجديد، الخط القديم، وأمر النهاية. إزالة الفهرس 2 تُزيل الخط القديم وتبقي على المسار الجديد في مكانه.
+يوضح هذا استبدال كائن أمر بدلاً من تحرير إحداثياته الحالية. بعد الإدخال، تحتوي المجموعة مؤقتًا على أمر البداية، الخط الجديد، الخط القديم، وأمر النهاية. يزيل إزالة الفهرس 2 الخط القديم ويترك المسار الجديد في موضعه.
 
 ```php
 use aspose\slides\MotionCommandPathType;
@@ -661,13 +686,13 @@ try {
 }
 ```
 
-المسار المحفوظ لا يزال يحتوي على ثلاثة أوامر، مع خط جديد ينتهي عند (0.2, 0.1) وأمر النهاية أخيره.
+لا يزال المسار المحفوظ يحتوي على ثلاثة أوامر، مع الخط الجديد ينتهي عند (0.2, 0.1) وأمر النهاية في الأخير.
 
 ## **تعديل والتحقق من سلوك موجود**
 
-عند عدم معرفة فهرس السلوك، حدده بالنوع. يفتح هذا المثال `rotation.pptx`، يجد [RotationEffect](https://reference.aspose.com/slides/ar/php-java/aspose.slides/rotationeffect/)، يغيّر الزاوية، ويتحقق من القيمة المحفوظة بعد إعادة الفتح.
+عندما يكون فهرس السلوك غير معروف، حدده حسب النوع. يفتح هذا المثال `rotation.pptx`، يجد [RotationEffect](https://reference.aspose.com/slides/php-java/aspose.slides/rotationeffect/)، يغيّر الزاوية، ويتحقق من القيمة المحفوظة بعد إعادة الفتح.
 
-تسمح فحوصات النوع بتجاوز السلوكيات التي ليست دوارات. القراءة الثانية تُحمِّل الملف المحفوظ في كائن عرض تقديمي منفصل، لذا تتحقق المقارنة من البيانات المستمرة وليس من القيمة التي لا تزال في الذاكرة. لا يزال هذا المثال يفترض أن التأثير المعروف هو الأول في السلسلة الرئيسة؛ اختيار سلوك بالنوع لا يضمن العثور على التأثير الصحيح في عرض تقديمي عشوائي.
+يسمح الفحص بالنوع للّوب بتخطي السلوكيات غير الدوارة. يقرأ التحميل الثاني الملف المحفوظ إلى كائن عرض تقديمي منفصل، لذا تتحقق المقارنة من البيانات المستمرة بدلاً من القيمة الموجودة في الذاكرة. لا يزال هذا المثال يفترض أن التأثير المعروف هو الأول في التسلسل الرئيسي؛ لا يضمن اختيار سلوك حسب النوع تحديد التأثير الصحيح في عرض تقديمي عشوائي.
 
 ```php
 use aspose\slides\Presentation;
@@ -715,41 +740,41 @@ try {
 }
 ```
 
-الإخراج هو `Rotation preserved: true`. استخدم نمط فحص النوع نفسه مع سلوكيات أخرى. للتحقق الشامل من الحفظ، قارن الشكل الهدف، التأثير، أنواع السلوك وترتيبه، التوقيت، وأوامر المسار. استخدم tolerance عددية للقيم العشرية. لعرض تقديمي بترتيب رسوم متحركة غير معروف، طالع [قراءة رسوم متحركة الشكل](/slides/ar/php-java/shape-animation/#read-shape-animations) لتجوال السلاسل الرئيسة والتفاعلية.
+الناتج هو `Rotation preserved: true`. طبّق نمط الفحص حسب النوع على سلوكيات أخرى. للتحقق الشامل من الحفظ، قارن شكل الهدف، التأثير، أنواع السلوكيات وترتيبها، التوقيت، وأوامر المسار. استخدم تسامحًا عدديًا للقيم العائمة. لعرض تقديمي فيه تخطيط تحريك غير معروف، راجع [Read Shape Animations](/slides/ar/php-java/shape-animation/#read-shape-animations) لاستعراض التسلسلات الرئيسية والتفاعلية.
 
-## **ترتيب السلوكيات، النماذج المسبقة، والتشغيل**
+## **ترتيب السلوكيات، الإعدادات المسبقة، والتشغيل**
 
-ترتيب [BehaviorCollection](https://reference.aspose.com/slides/ar/php-java/aspose.slides/behaviorcollection/) هو الترتيب المخزن لعمليات التأثير. ليس قائمة تشغيل ينتظر فيها كل سلوك تلقائيًا السلوك السابق. يحدِّد التوقيت والتأثير المحيط الجدولة. يمكن أن تتداخل السلوكيات، وقد تتفاعل العمليات على نفس الخاصية عبر إعدادات [additive](https://reference.aspose.com/slides/ar/php-java/aspose.slides/behavioradditivetype/) و[accumulation](https://reference.aspose.com/slides/ar/php-java/aspose.slides/behavioraccumulatetype/). لا تستخدم إعادة ترتيب المجموعة وحدها لجدولة "نقل ثم دوران"؛ استخدم توقيتًا صريحًا أو تأثيرات منفصلة كما هو موضح في [رسوم متحركة الشكل](/slides/ar/php-java/shape-animation/).
+ترتيب [BehaviorCollection](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorcollection/) هو الترتيب المخزن لعمليات التأثير. ليس قائمة تشغيل تجعل كل سلوك ينتظر تلقائيًا السلوك السابق. يحدد التوقيت والتأثير المُحِيط الجدولة. يمكن أن تتداخل السلوكيات، وقد تتفاعل العمليات على الخاصية نفسها عبر إعدادات [additive](https://reference.aspose.com/slides/php-java/aspose.slides/behavioradditivetype/) و[accumulation](https://reference.aspose.com/slides/php-java/aspose.slides/behavioraccumulatetype/). لا تستخدم إعادة ترتيب المجموعة وحدها لجدولة “تحريك، ثم تدوير”؛ استخدم توقيتًا صريحًا أو تأثيرات منفصلة كما هو موضح في [رسوم تحريك الشكل](/slides/ar/php-java/shape-animation/).
 
-يصف [getType](https://reference.aspose.com/slides/ar/php-java/aspose.slides/effect/gettype/) و[getSubtype](https://reference.aspose.com/slides/ar/php-java/aspose.slides/effect/getsubtype/) للتأثير نمطه المسبق. لا يشكلان وصفًا كاملاً لشجرة سلوكيات مُعدَّلة. اختر النموذج المسبق والنوع الفرعي قبل تخصيص السلوكيات: قد يؤدي تغيير النموذج المسبق إلى إعادة بناء المجموعة وإزالة عملياتك المخصَّصة. على سبيل المثال، قد يستبدل تعديل تأثير Spin المخصَّص إلى Fade سلوك الدوران بسلوكيات تعيين وفلتر. افحص المجموعة مرة أخرى بعد تغيير نموذج مسبق أو نوع فرعي. مسح سلوكيات النموذج المسبق قد يزيل أيضًا عمليات الرؤية أو التهيئة التي يحتاجها النموذج. تستخدم الأمثلة بشكل متعمد أشكالًا مرئية وتستبدل السلوكيات؛ لا تعيد بناء تنفيذ كل نموذج مسبق.
+يصف [getType](https://reference.aspose.com/slides/php-java/aspose.slides/effect/#getType) و[getSubtype](https://reference.aspose.com/slides/php-java/aspose.slides/effect/#getSubtype) للتأثير إعداده المسبق. لا يشكلان وصفًا كاملًا لشجرة سلوك معدلة. اختر الإعداد المسبق والنوع الفرعي قبل تخصيص السلوكيات: قد يُعيد تغيير الإعداد المسبق بناء المجموعة ويزيل عملياتك المخصَّصة. على سبيل المثال، قد يُستبدل سلوك تدوير مخصَّص في تأثير Spin بـ set وfilter عند تغيير الإعداد إلى Fade. أعد فحص المجموعة بعد تغيير إعداد مسبق أو نوع فرعي. قد يؤدي مسح سلوكيات الإعداد المسبق أيضًا إلى حذف عمليات الرؤية أو التهيئة التي يحتاجها الإعداد. تستخدم الأمثلة صراحةً أشكالًا مرئية وتستبدل السلوكيات؛ لا تُعيد بناء كل تنفيذ لإعداد مسبق.
 
 ## **توافق الصيغ**
 
-شجرة سلوكيات محفوظة لا تضمن تشغيلًا متطابقًا في كل عارض أو مُحوِّل تصدير. اختبر البيانات المحفوظة والناتج المرسوم بشكل منفصل.
+شجرة سلوك محفوظة لا تضمن تشغيلًا متطابقًا في كل عارض أو مُصدّر. تحقق من البيانات المحفوظة والإخراج المُرَسَم بشكل منفصل.
 
-| الصيغة أو الإخراج | ما يجب التحقق منه |
+| Format or output | What to verify |
 | --- | --- |
-| PPTX | استخدمها كالصيغة الأساسية لهذه الأمثلة. أعد فتحها للتحقق من شجرة السلوكيات القابلة للتحرير، ثم اختبر التشغيل في نسخة PowerPoint المقصودة. |
-| PPT | قد تختلف التمثيل الثنائي القديم عن PPTX. اختبر دورة حفظ‑إعادة فتح منفصلة والتشغيل؛ لا تستنتج دعم كل تركيبة مخصَّصة من نجاح إخراج PPTX. |
-| PDF, PNG, JPEG، وغيرها من صور الشرائح الثابتة | تحتوي على تمثيل شريحة ثابتة، لا جدول زمني قابل للتشغيل أو إطار نهائي مضمون للرسوم المتحركة. |
-| [HTML5](/slides/ar/php-java/export-to-html5/) | يمكنه تشغيل الرسوم المتحركة المدعومة عندما يُفعل رسوم متحركة الشكل في خيارات التصدير. اختبر التركيبات المخصَّصة في المتصفح. |
-| [GIF متحرك](/slides/ar/php-java/convert-powerpoint-to-animated-gif/) | يخزن إطارات مُرَسَّمة، لا سلوكيات قابلة للتحرير أو تفاعلات نقر. راقب الحركة المُرَسَّمة فعليًا. |
-| [فيديو](/slides/ar/php-java/convert-powerpoint-to-video/) | يرسم إطارات الرسوم المتحركة ويحوِّلها إلى فيديو. الدعم محدود إلى [الرسوم المتحركة والتأثيرات المدعومة](/slides/ar/php-java/convert-powerpoint-to-video/#supported-animations-and-effects)؛ لا تتحول الأوامر والأحداث التفاعلية إلى جدول زمني قابل للتحرير. |
+| PPTX | استخدمه كالصيغة الأساسية لهذه الأمثلة. أعد فتحه للتحقق من شجرة السلوك القابلة للتحرير، ثم افحص التشغيل في نسخة PowerPoint المستهدفة. |
+| PPT | قد يختلف تمثيل الثنائي القديم عن PPTX. اختبر دورة حفظ‑إعادة فتح منفصلة وتشغيل؛ لا تستنتج دعمًا لكل تركيبة مخصَّصة من نجاح إخراج PPTX. |
+| PDF, PNG, JPEG, and other static slide images | تحتوي على تمثيل شريحة ثابت، وليس جدول سلوك تشغيل أو إطار رسوم متحرك نهائي مضمّن. |
+| [HTML5](/slides/ar/php-java/export-to-html5/) | يمكنه تشغيل الرسوم المتحركة المدعومة عندما يتم تمكين تحريك الشكل في خيارات التصدير. اختبر تركيبات مخصَّصة في المتصفح. |
+| [Animated GIF](/slides/ar/php-java/convert-powerpoint-to-animated-gif/) | يخزن إطارات مُرَسَمة، وليس سلوكيات قابلة للتحرير أو تفاعلات نقر. تحقق من الحركة المُرَسَمة فعليًا. |
+| [Video](/slides/ar/php-java/convert-powerpoint-to-video/) | يرسم إطارات التحريك ويُشفّرها كفيديو. الدعم محدود إلى [الرسوم المتحركة والتأثيرات المدعومة](/slides/ar/php-java/convert-powerpoint-to-video/#supported-animations-and-effects)؛ لا تتحول الأوامر والأحداث التفاعلية إلى جدول زمني قابل للتحرير. |
 
 ## **الأسئلة المتكررة**
 
 **لماذا يحتوي تأثيري على سلوكيات قبل أن أضيف أي شيء؟**
 
-إنشاء تأثير مسبق قد يُنشئ عملياته الأساسية. افحصها قبل تقرير ما إذا كنت ستُوسِّع النموذج المسبق أو تستبدل سلوكياته.
+إن إنشاء تأثير مسبق قد يُنشئ عملياته الأساسية. افحصها قبل اتخاذ قرار بامتداد الإعداد المسبق أو استبدال سلوكياته.
 
 **هل يجعل نقل سلوك إلى البداية تشغيله أولًا؟**
 
-ليس بالضرورة. ترتيب المجموعة لا يُعدّ بديلاً للتوقيت. تحقق من التأخيرات، المدد، والتفاعلات بين العمليات على نفس الخاصية.
+ليس بالضرورة. ترتيب المجموعة ليس بديلاً عن التوقيت. افحص التأخيرات، المدد، والتفاعلات بين العمليات على الخاصية نفسها.
 
 **لماذا لا يحتوي أمر النهاية على نقاط؟**
 
-إنه يحدد نهاية المسار ولا يتطلب إحداثيات. تحقق من مصفوفة نقاط فارغة عند فحص مسار مقروء من ملف.
+هو علامة على نهاية المسار ولا يحتاج إلى إحداثيات. تحقق من مصفوفة نقاط فارغة عند فحص مسار يُقرأ من ملف.
 
-**هل يكفي جولة حفظ‑إعادة فتح ناجحة لتأكيد التشغيل؟**
+**هل يكفي إكمال دورة حفظ‑إعادة فتح لتأكيد التشغيل؟**
 
-لا. إعادة الفتح تؤكد حفظ الخصائص التي فحصتها. اختبر مشغل عرض الشرائح أو التصدير المتحرك منفصلًا لتأكيد سلوكه البصري.
+لا. تؤكد إعادة الفتح حفظ الخصائص التي فحصتها. اختبر مشغل عرض الشرائح أو التصدير المتحرك بشكل منفصل لتأكيد سلوكه البصري.

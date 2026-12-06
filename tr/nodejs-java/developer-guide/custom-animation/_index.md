@@ -1,46 +1,46 @@
 ---
-title: JavaScript'te Özel Animasyon Davranışları Oluşturma ve Değiştirme
-linktitle: Özel Animasyon
+title: "JavaScript'te Özel Animasyon Davranışları Oluşturma ve Değiştirme"
+linktitle: "Özel Animasyon"
 type: docs
 weight: 151
 url: /tr/nodejs-java/custom-animation/
 keywords:
-- özel animasyon
-- animasyon davranışı
-- hareket yolu
-- PowerPoint
-- sunum
-- Node.js
-- JavaScript
-- Aspose.Slides
-description: "Aspose.Slides for Node.js via Java kullanarak PowerPoint sunumlarında özel animasyon davranışları ve düzenlenebilir hareket yolları oluşturun, inceleyin ve değiştirin."
+- "özel animasyon"
+- "animasyon davranışı"
+- "hareket yolu"
+- "PowerPoint"
+- "sunum"
+- "Node.js"
+- "JavaScript"
+- "Aspose.Slides"
+description: "Aspose.Slides for Node.js via Java kullanarak PowerPoint sunumlarında özel animasyon davranışlarını ve düzenlenebilir hareket yollarını oluşturun, inceleyin ve değiştirin."
 ---
 ## **Genel Bakış**
 
-Özel animasyon davranışları, bir renk değiştirme, bir şekli döndürme veya düzenlenebilir bir hareket yolu izleme gibi bir animasyon etkisi içindeki bireysel işlemleri kontrol etmenizi sağlar. Bu kılavuz, davranışların nasıl oluşturulup birleştirileceğini, zamanlamalarının nasıl yapılandırılacağını, mevcut animasyonların nasıl inceleneceğini ve değiştirileceğini ve özelliklerin bir sunumu kaydedip yeniden açtıktan sonra korunup korunmadığını nasıl doğrulayacağınızı gösterir.
+Özel animasyon davranışları, bir animasyon etkisi içinde bir renk değiştirme, bir şekli döndürme veya düzenlenebilir bir hareket yolu izleme gibi bireysel işlemleri kontrol etmenizi sağlar. Bu kılavuz, davranışların nasıl oluşturulup birleştirileceğini, zamanlamalarının nasıl yapılandırılacağını, mevcut animasyonların nasıl inceleneceğini ve değiştirileceğini ve özelliklerinin bir sunumu kaydedip yeniden açtıktan sonra korunup korunmadığını doğrulamayı gösterir.
 
-Önceden tanımlı efektler ve tıklama tetikleyicileri için, [Şekil Animasyonu](/slides/tr/nodejs-java/shape-animation/) sayfasına bakın.
+Önceden tanımlanmış efektler ve tıklama tetikleyicileri için, [Şekil Animasyonu](/slides/tr/nodejs-java/shape-animation/) adresine bakın.
 
-## **Animasyon Modelini Anlamak**
+## **Animasyon Modelini Anlama**
 
-Bir animasyon **Zaman Çizelgesi → Sıra → Efekt → Davranışlar** şeklinde düzenlenir:
+Bir animasyon, **Zaman Çizelgesi → Sıra → Etki → Davranışlar** şeklinde düzenlenir:
 
-- [getTimeline](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/baseslide/#getTimeline) yöntemi, ana sırasını ve etkileşimli sıraları içeren slayt zaman çizelgesini döndürür.
-- [Sequence](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/sequence/) etkileri içerir ve potansiyel olarak farklı şekilleri hedefleyebilir.
-- [Effect](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/effect/) hedef şekli, ön ayarı, alt türü ve efekt zamanlamasını tanımlar.
-- [Effect.getBehaviors](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/effect/#getBehaviors) tarafından döndürülen koleksiyon, efekti uygulayan işlemleri içerir: renk değiştirme, taşıma, döndürme, bir özelliği ayarlama vb.
+- The [getTimeline](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseslide/#getTimeline) yöntemi, ana sırasını ve etkileşimli sıraları içeren slayt zaman çizelgesini döndürür.
+- Bir [Sequence](https://reference.aspose.com/slides/nodejs-java/aspose.slides/sequence/) farklı şekillere yönelik olabilen efektler içerir.
+- Bir [Effect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effect/) hedef şekli, ön ayarı, alt türü ve etki zamanlamasını tanımlar.
+- [Effect.getBehaviors](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effect/#getBehaviors) tarafından döndürülen koleksiyon, rengi değiştirme, taşıma, döndürme, bir özelliği ayarlama vb. gibi efekti uygulayan işlemleri içerir.
 
 ## **Bireysel Davranışlar Oluşturma**
 
-Bir efekt oluşturmak ve [getBehaviors](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/effect/#getBehaviors) koleksiyonuna erişmek için [Sequence.addEffect](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/sequence/#addEffect) çağrın. Bir ön ayar bu koleksiyonu otomatik olarak doldurabilir. Ön ayarı genişletirken işlemlerini koruyun veya bilerek değiştirmek istediğinizde [clear](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/behaviorcollection/#clear) kullanın.
+Bir efekt oluşturmak ve [getBehaviors](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effect/#getBehaviors) koleksiyonuna erişmek için [Sequence.addEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/sequence/#addEffect) yöntemini çağırın. Bir ön ayar bu koleksiyonu otomatik olarak doldurabilir. Ön ayarı genişletirken işlemlerini koruyun veya kasıtlı olarak değiştirmek istediğinizde [clear](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/#clear) kullanın.
 
-[BehaviorFactory](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/behaviorfactory/) aşağıda gösterilen sekiz davranış türünü oluşturur. Hareket, [Bir Hareket Yolu Oluşturma](#build-a-motion-path) bölümünde ele alınmıştır. Her snippet, modül içe aktarmalarını içerir ve `aspose.slides.via.java` ve `java` paketleri kurulu olduğunda bir Node.js betiği olarak çalıştırılabilir. Çıktı dosyalarını okuyan örneklerden önce dosya‑oluşturma örneklerini çalıştırın. Daha sonraki düzenleme örnekleri hangi çıktı dosyasını kullandıklarını belirtir.
+[BehaviorFactory](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/) sekiz davranış türü oluşturur, aşağıda gösterildiği gibi. Hareket, [Build a Motion Path](#build-a-motion-path) bölümünde ele alınır. Her snippet modül içe aktarımlarını içerir ve `aspose.slides.via.java` ve `java` paketleri kurulu olduğunda bir Node.js betiği olarak çalıştırılabilir. Dosya‑oluşturma örneklerini, çıktılarını okuyan örneklerden önce çalıştırın. Sonraki düzenleme örnekleri hangi çıktı dosyasını kullandıklarını belirtir.
 
-### **Dönme**
+### **Döndürme**
 
-[createRotationEffect](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/behaviorfactory/#createRotationEffect) kullanarak bir dönme oluşturun. [getBy](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/rotationeffect/#getBy) derece cinsinden relatif bir açı belirler; [getFrom](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/rotationeffect/#getFrom) ve [getTo](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/rotationeffect/#getTo) ise uç noktaları belirtir.
+Döndürme oluşturmak için [createRotationEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createRotationEffect) kullanın. [getBy](https://reference.aspose.com/slides/nodejs-java/aspose.slides/rotationeffect/#getBy) derece cinsinden göreli bir açı belirtir; [getFrom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/rotationeffect/#getFrom) ve [getTo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/rotationeffect/#getTo) uç noktaları belirtir.
 
-Örnek bir Spin efektiyle başlar, ön ayar işlemlerini tek bir döndürme davranışıyla değiştirir ve bu işleme iki saniyelik bir süre verir. 90 derece lik bir relatif açı, şeklin başlangıç yönünden çeyrek dönüş anlamına gelir, bu yüzden açık bir başlangıç açısına gerek yoktur.
+Örnek, bir Spin etkisiyle başlar, ön ayar işlemlerini bir döndürme davranışıyla değiştirir ve bu işleme iki saniyelik bir süre verir. 90 derece göreli açı, şeklin başlangıç yönünden bir çeyrek dönüş anlamına gelir; bu yüzden açık bir başlangıç açısına ihtiyaç yoktur.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -68,13 +68,13 @@ try {
 }
 ```
 
-`rotation.pptx` bir şekil ve bir döndürme davranışı içerir. Aşağıdaki koleksiyon, zamanlama ve döndürme‑düzenleme örnekleri bu dosyayı kullanır.
+`rotation.pptx` bir şekil ve bir döndürme davranışı içerir. Aşağıdaki koleksiyon, zamanlama ve döndürme‑düzenleme örnekleri bu dosuyu kullanır.
 
 ### **Ölçekleme**
 
-[createScaleEffect](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/behaviorfactory/#createScaleEffect) X/Y yüzde değerleriyle kullanın: [getFrom](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/scaleeffect/#getFrom) ve [getTo](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/scaleeffect/#getTo) başlangıç ve bitiş boyutlarını tanımlar, [getBy](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/scaleeffect/#getBy) ise relatif bir değişikliği açıklar. Burada 100, özgün boyutu ifade eder.
+[X/Y yüzde] değerleriyle [createScaleEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createScaleEffect) kullanın: [getFrom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/scaleeffect/#getFrom) ve [getTo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/scaleeffect/#getTo) başlangıç ve bitiş boyutunu, [getBy](https://reference.aspose.com/slides/nodejs-java/aspose.slides/scaleeffect/#getBy) ise göreli bir değişikliği tanımlar. Burada 100, özgün boyutu ifade eder.
 
-Örnek, iki saniye içinde her iki boyutu da %100'den %125'e yükseltir. Yatay ve dikey yüzde değerlerinin eşit olması şeklin oranlarını korur; farklı yüzde değerleri bir boyutu diğerine göre daha fazla uzatır.
+Örnek, iki saniye içinde her iki boyutu %100’den %125’e yükseltir. Yatay ve dikey yüzde değerlerinin eşit olması şeklin oranını korur; farklı yüzde değerleri bir boyutu diğerinden daha çok uzatır.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -105,9 +105,9 @@ try {
 
 ### **Renk**
 
-[createColorEffect](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/behaviorfactory/#createColorEffect) kullanarak dolguyu maviden turuncuya değiştirin. [getFrom](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/coloreffect/#getFrom) ve [getTo](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/coloreffect/#getTo) renklerdir; [getBy](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/coloreffect/#getBy) bir renk kaymasıdır. [Behavior.getProperties](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/behavior/#getProperties) animasyonu yapılan özelliği belirler.
+[ColorEffect.setColorSpace](https://reference.aspose.com/slides/nodejs-java/aspose.slides/coloreffect/#setColorSpace) ile [getFrom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/coloreffect/#getFrom) ve [getTo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/coloreffect/#getTo) doldurma renkleri arasındaki geçişin nasıl interpolasyon yapılacağını seçin. [ColorSpace.RGB](https://reference.aspose.com/slides/nodejs-java/aspose.slides/colorspace/#RGB) kırmızı, yeşil ve mavi kanalları üzerinden geçiş yapar. HSL, ton, doygunluk ve parlaklık (lightness) kullanır. HSL için [ColorEffect.setDirection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/coloreffect/#setDirection), ton çarkı etrafında [clockwise or counterclockwise](https://reference.aspose.com/slides/nodejs-java/aspose.slides/colordirection/) yolu seçer. Her iki yön de şekil yerinde sabit kalırken başlangıç renginden bitiş rengine doğru oynar.
 
-Şeklin katı dolgusu, animasyonun başlangıç rengine uygun olarak mavi olarak başlatılır. Doldurma‑renk özelliğini seçmek, davranışa şeklin hangi kısmının değişeceğini söyler; yalnızca renk uç noktaları bu özelliği tanımlamaz. Kaydedilen efekt, iki saniyelik bir turuncuya geçişi tanımlar.
+Örnek, [createColorEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createColorEffect) kullanarak üç dikdörtgenin doldurulmasını kırmızıdan maviye animasyonla değiştirir. Üçü aynı anda başlar ve altı saniye sürer.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -117,34 +117,51 @@ const presentation = new aspose.slides.Presentation();
 try {
     const slide = presentation.getSlides().get_Item(0);
 
-    const shape = slide.getShapes().addAutoShape(aspose.slides.ShapeType.Rectangle, 100, 100, 160, 80);
-    shape.getFillFormat().setFillType(java.newByte(aspose.slides.FillType.Solid));
-    shape.getFillFormat().getSolidFillColor().setColor(java.getStaticFieldValue("java.awt.Color", "BLUE"));
-
-    const effect = slide.getTimeline().getMainSequence().addEffect(shape, aspose.slides.EffectType.ChangeFillColor, aspose.slides.EffectSubtype.None, aspose.slides.EffectTriggerType.OnClick);
-    effect.getBehaviors().clear();
-
     const factory = new aspose.slides.BehaviorFactory();
-    const color = factory.createColorEffect();
-    color.getProperties().add(aspose.slides.BehaviorProperty.getFillColor().getValue());
-    color.getFrom().setColor(java.getStaticFieldValue("java.awt.Color", "BLUE"));
-    const orange = java.newInstanceSync("java.awt.Color", 255, 165, 0);
-    color.getTo().setColor(orange);
-    color.getTiming().setDuration(2);
 
-    effect.getBehaviors().add(color);
+    const red = java.getStaticFieldValue("java.awt.Color", "RED");
+    const blue = java.getStaticFieldValue("java.awt.Color", "BLUE");
+    const labels = ["RGB", "HSL clockwise", "HSL counterclockwise"];
+    const spaces = [aspose.slides.ColorSpace.RGB, aspose.slides.ColorSpace.HSL, aspose.slides.ColorSpace.HSL];
+    const directions = [aspose.slides.ColorDirection.Clockwise, aspose.slides.ColorDirection.Clockwise, aspose.slides.ColorDirection.CounterClockwise];
 
-    presentation.save("color.pptx", aspose.slides.SaveFormat.Pptx);
+    let x = 30;
+    for (let i = 0; i < labels.length; i++) {
+        const shape = slide.getShapes().addAutoShape(aspose.slides.ShapeType.Rectangle, x, 190, 210, 120);
+        shape.addTextFrame(labels[i]);
+        shape.getFillFormat().setFillType(java.newByte(aspose.slides.FillType.Solid));
+        shape.getFillFormat().getSolidFillColor().setColor(red);
+
+        const effect = slide.getTimeline().getMainSequence().addEffect(shape, aspose.slides.EffectType.ChangeFillColor, aspose.slides.EffectSubtype.None, aspose.slides.EffectTriggerType.WithPrevious);
+        effect.getBehaviors().clear();
+
+        const color = factory.createColorEffect();
+        color.getProperties().add(aspose.slides.BehaviorProperty.getFillColor().getValue());
+        color.getFrom().setColor(red);
+        color.getTo().setColor(blue);
+        color.setColorSpace(spaces[i]);
+        color.setDirection(directions[i]);
+        color.getTiming().setDuration(6);
+        effect.getBehaviors().add(color);
+
+        x += 225;
+    }
+
+    presentation.save("color-spaces.pptx", aspose.slides.SaveFormat.Pptx);
 } finally {
     presentation.dispose();
 }
 ```
 
+`color-spaces.pptx` dosyasını PowerPoint’te açın ve slayt gösterisini başlatmak için **F5** tuşuna basın. Geçişin ortasında doldurmaları izleyin. RGB dikdörtgeni koyu mor üzerinden, saat yönünde HSL dikdörtgeni yeşil üzerinden, saat yönünün tersine HSL dikdörtgeni parlak magenta üzerinden geçer.
+
+![Üç dikdörtgenin PowerPoint’te kırmızıdan maviye, sırasıyla koyu mor, yeşil ve parlak magenta üzerinden değişmesi.](color-spaces.gif)
+
 ### **Filtre**
 
-[createFilterEffect](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/behaviorfactory/#createFilterEffect) kullanarak bir silme (wipe) seçin. [getType](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/filtereffect/#getType), [getSubtype](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/filtereffect/#getSubtype) ve [getReveal](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/filtereffect/#getReveal) filtreyi, yönü ve şekli gösterme ya da gizleme durumunu belirler.
+[createFilterEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createFilterEffect) kullanarak bir silme (wipe) seçin. [getType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/filtereffect/#getType), [getSubtype](https://reference.aspose.com/slides/nodejs-java/aspose.slides/filtereffect/#getSubtype) ve [getReveal](https://reference.aspose.com/slides/nodejs-java/aspose.slides/filtereffect/#getReveal) sırasıyla filtreyi, yönü ve şekli ortaya çıkarma ya da gizleme durumunu belirler.
 
-Bu örnek, sağ yön alt türünü kullanarak şekli gösteren iki saniyelik bir silme ayarlar. Filtre ayarları, efekt içindeki davranışa aittir, bu yüzden ön ayarın orijinal işlemleri kaldırıldıktan sonra yapılandırılır.
+Bu örnek, sağ yön alt türüyle şekli iki saniyede ortaya çıkaran bir silme efekti yapılandırır. Filtre ayarları, efekt içindeki davranışa aittir; bu yüzden ön ayarın orijinal işlemleri kaldırıldıktan sonra yapılandırılır.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -176,9 +193,9 @@ try {
 
 ### **Özellik**
 
-[createPropertyEffect](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/behaviorfactory/#createPropertyEffect) kullanarak saydamlığı (opacity) canlandırın. [getFrom](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/propertyeffect/#getFrom), [getTo](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/propertyeffect/#getTo) ve [getBy](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/propertyeffect/#getBy) [getValueType](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/propertyeffect/#getValueType) ve [getCalcMode](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/propertyeffect/#getCalcMode) kullanılarak yorumlanan dizeslerdir. Üçünü de rastgele ayarlamak yerine uç noktaları ya da bir relatif kaymayı seçin.
+[createPropertyEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createPropertyEffect) kullanarak şeffaflığı (opacity) animasyonlayın. [getFrom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/propertyeffect/#getFrom), [getTo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/propertyeffect/#getTo) ve [getBy](https://reference.aspose.com/slides/nodejs-java/aspose.slides/propertyeffect/#getBy) string’ler, [getValueType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/propertyeffect/#getValueType) ve [getCalcMode](https://reference.aspose.com/slides/nodejs-java/aspose.slides/propertyeffect/#getCalcMode) kullanılarak yorumlanır. Üç parametreyi rastgele ayarlamak yerine uç noktaları ya da göreli bir ofseti seçin.
 
-Burada seçilen özellik saydamlıktır ve sayısal dizeler %25 saydamlıktan tam saydamlığa bir değişikliği temsil eder. Lineer enterpolasyon, bu değerler arasında kademeli bir geçişi tanımlar. Bu örneği başka bir özelliğe uyarlarken, o özellik için uygun bir değer türü ve uç değerler seçin.
+Burada seçilen özellik şeffaflık ve sayısal string’ler %25 şeffaflıktan tam şeffaflığa bir değişimi temsil eder. Doğrusal interpolasyon bu değerler arasında kademeli bir değişim tanımlar. Başka bir özelliğe uyarlarken, o özelliğe uygun bir değer türü ve uç nokta değerleri seçin.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -212,9 +229,9 @@ try {
 
 ### **Ayarla**
 
-[createSetEffect](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/behaviorfactory/#createSetEffect) kullanarak [getTo](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/seteffect/#getTo) aracılığıyla görünürlüğü atayın. Bir ayar (set) davranışı uç noktalar arasında enterpolasyon yapmaz.
+[createSetEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createSetEffect) kullanarak [getTo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/seteffect/#getTo) aracılığıyla görünürlük atayın. Bir ayar davranışı uç noktalar arasında interpolasyon yapmaz.
 
-Örnek, görünürlük özelliğini seçer ve davranış çalıştığında `visible` dizesini atar. Bu minimal sunumda dikdörtgen zaten görünür olduğundan, atama tek başına belirgin bir görsel değişiklik yaratmayabilir. Bu tür bir işlem, şeklin ne zaman gizleneceğini veya görünür hale geleceğini kontrol eden daha büyük bir efektin parçası olarak faydalıdır.
+Örnek, görünürlük özelliğini seçer ve davranış çalıştığında `visible` string’ini atar. Bu dikdörtgen zaten minimal sunumda görünür olduğundan, atama tek başına belirgin bir görsel değişim üretmeyebilir. Bu tür bir işlem, şeklin ne zaman gizleneceğini ya da görüneceğini de kontrol eden daha büyük bir etkinin parçası olduğunda yararlıdır.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -244,9 +261,9 @@ try {
 
 ### **Komut**
 
-[createCommandEffect](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/behaviorfactory/#createCommandEffect) kullanın ve [getType](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/commandeffect/#getType), [getCommandString](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/commandeffect/#getCommandString) ve [getShapeTarget](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/commandeffect/#getShapeTarget) yapılandırın. Çalışma dizinine `sample.wav` adlı bir WAV kaydı koyun. Bu örnek, kaydı [addAudioFrameEmbedded](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/shapecollection/#addAudioFrameEmbedded) ile gömer ve ses çerçevesine bir oynatma komutu ekler.
+[createCommandEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createCommandEffect) kullanın ve [getType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/commandeffect/#getType), [getCommandString](https://reference.aspose.com/slides/nodejs-java/aspose.slides/commandeffect/#getCommandString) ve [getShapeTarget](https://reference.aspose.com/slides/nodejs-java/aspose.slides/commandeffect/#getShapeTarget) yapılandırın. Çalışma dizinine `sample.wav` adlı bir WAV kaydı koyun. Bu örnek, [addAudioFrameEmbedded](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addAudioFrameEmbedded) ile kaydı yerleştirir ve ses çerçevesine bir oynatma komutu ekler.
 
-Ses çerçevesi, hem efektin hem de komutun hedefidir. Bu, oynatma isteğini gömülü kayda bağlar; yalnızca komut dizesi hangi medya nesnesinin kontrol edileceğini belirtmez. Efekt, slayt gösterisi sırasında bir tıklamayla başlaması için yapılandırılmıştır.
+Ses çerçevesi hem etkinin hedefi hem de komutun hedefidir. Bu, oynatma isteğini gömülü kayda bağlar; tek başına bir komut string’i hangi medya nesnesinin kontrol edileceğini belirlemez. Etki, slayt gösterisi sırasında bir tıklama ile başlaması için yapılandırılır.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -280,13 +297,13 @@ try {
 }
 ```
 
-Kaydetme, komutu `command.pptx` içinde saklar; kaydı oynatmaz. Oynatma, komutu ve onun medya hedefini destekleyen bir slayt gösterisi oynatıcı gerektirir.
+Kaydetmek, komutu `command.pptx` içinde saklar; kaydı çalmaz. Oynatma, komutu ve medya hedefini destekleyen bir slayt gösterisi oynatıcı gerektirir.
 
 ## **Davranış Koleksiyonunu Yönetme**
 
-[BehaviorCollection](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/behaviorcollection/) [add](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/behaviorcollection/#add), [insert](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/behaviorcollection/#insert), [remove](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/behaviorcollection/#remove) ve [removeAt](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/behaviorcollection/#removeAt) yöntemlerini destekler. Bu örnek `rotation.pptx` dosyasını açar, ölçeklemeyi ekler, döndürmeden önce hareket ettirir ve döndürmeyi kaldırır. Aynı nesneyi kaldırıp yeniden eklemek, bir kopya oluşturmadan depolanan konumunu değiştirir.
+[BehaviorCollection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/) [add](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/#add), [insert](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/#insert), [remove](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/#remove) ve [removeAt](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/#removeAt) destekler. Bu örnek `rotation.pptx` dosyasını açar, ölçeklendirme ekler, bunu döndürmeden önce yerleştirir ve döndürmeyi kaldırır. Aynı nesneyi kaldırıp yeniden eklemek, bir kopya oluşturmadan konumunu değiştirir.
 
-Edit sırası koleksiyonu dönüş‑ölçekten ölçek‑dönüşe, ardından yalnızca ölçeğe değiştirir. Dizinler mevcut koleksiyona referans eder, bu yüzden kaldırma, yeniden düzenlemeden sonra dönüşün yeni indeksini kullanır. Son sayım, hangi davranışın kaydedileceğini doğrular.
+Düzenleme sırası koleksiyonu döndürme‑ölçeklemeden ölçek‑döndürmeye, ardından sadece ölçeğe değiştirir. İndeksler mevcut koleksiyona göre değerlendirilir; kaldırma işlemi yeniden sıralamadan sonra döndürmenin yeni indeksini kullanır. Son enumarasyon, kaydedilecek davranışı doğrular.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -319,17 +336,17 @@ try {
 }
 ```
 
-Çıktı `ScaleEffect`'tir: yalnızca ölçekleme kalır. Koleksiyon sırası, tek başına davranışları birbiri ardına zamanlamaz. Tüm işlemlerini değiştirdiğinizde koleksiyonu temizleyin.
+Çıktı `ScaleEffect` olur: sadece ölçekleme kalır. Koleksiyon sırası tek başına davranışları ardışık çalıştırmaz. Tüm işlemleri değiştirdiğinizde koleksiyonu temizleyin.
 
 ## **Davranış Zamanlamasını Yapılandırma**
 
-[Behavior.getTiming](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/behavior/#getTiming), [Effect.getTiming](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/effect/#getTiming) bağımsız olarak [Timing](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/timing/) nesnesini ortaya çıkarır. Efekt zamanlaması, kapsayan efekti zamanlar; davranış zamanlaması ise içindeki bir işlemi tanımlar.
+[Behavior.getTiming](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behavior/#getTiming), [Effect.getTiming](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effect/#getTiming) bağımsız olarak [Timing](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/) nesnesini açığa çıkar. Etki zamanlaması kapsayan etkiyi planlarken, davranış zamanlaması içindeki bir işlemi tanımlar.
 
-### **Süre, Gecikme, Tekrarlama ve Hızlanmayı Ayarlama**
+### **Süre, Gecikme, Tekrar ve Hızlandırma Ayarlama**
 
-`rotation.pptx` dosyasını açın ve süresini ([getDuration](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/timing/#getDuration)) ve tetikleme gecikmesini ([getTriggerDelayTime](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/timing/#getTriggerDelayTime)) saniye cinsinden ayarlayın, ardından tekrarlama sayısını [setRepeatCount](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/timing/#setRepeatCount) ile yapılandırın. [getAccelerate](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/timing/#getAccelerate) ve [getDecelerate](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/timing/#getDecelerate), sürenin kesirleridir; toplamlarının en fazla 1 olmasına dikkat edin.
+`rotation.pptx` dosyasını açın ve saniye cinsinden süreyi ([getDuration](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getDuration)) ve tetikleme gecikmesini ([getTriggerDelayTime](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getTriggerDelayTime)) ayarlayın, ardından [setRepeatCount](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#setRepeatCount) ile tekrar sayısını yapılandırın. [getAccelerate](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getAccelerate) ve [getDecelerate](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getDecelerate) sürenin kesirleridir; toplamlarının en fazla 1 olmasını sağlayın.
 
-Girdi dosyası, ilk davranışın bir döndürme olduğu bilinen döndürme örneğinde oluşturulan dosyadır. Bu örnek yalnızca o davranışın zamanlamasını değiştirir; 90 derecelik açısı aynı kalır. Açıyı ve zamanlamayı ayrı tutmak, animasyonu yeniden inşa etmeden hızı ayarlamayı kolaylaştırır.
+Girdi dosyası, döndürme örneğinde oluşturulan dosyadır; burada ilk davranışın bir döndürme olduğu bilinmektedir. Bu örnek yalnızca o davranışın zamanlamasını değiştirir; 90 derecelik açı korunur. Açıyı ve zamanlamayı ayrı tutmak, animasyonu yeniden inşa etmeden hızı ayarlamayı kolaylaştırır.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -352,31 +369,33 @@ try {
 }
 ```
 
-Davranış iki saniyelik bir süre, yarım saniyelik bir gecikme ve 3 tekrarlama sayısı kullanır. Süresinin ilk ve son %20'si hızlanma ve yavaşlama için ayrılmıştır.
+Davranış iki saniyelik bir süre, yarım saniyelik bir gecikme ve 3 tekrar sayısı kullanır. Süresinin ilk ve son %20’si hızlandırma ve yavaşlatma için ayrılmıştır.
 
-Diğer tekrarlama politikaları arasında [getRepeatDuration](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/timing/#getRepeatDuration), [getRepeatUntilEndSlide](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/timing/#getRepeatUntilEndSlide) ve [getRepeatUntilNextClick](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/timing/#getRepeatUntilNextClick) bulunur; hepsini aynı anda etkinleştirmek yerine bir politikayı seçin. [getAutoReverse](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/timing/#getAutoReverse), ileri geçişten sonra animasyonu tersine oynatır. Hızlanma ve yavaşlama, kesintisiz değişikliklere, ayrık atamalara veya komutlara uygulanmaz.
+Diğer tekrar politikaları arasında [getRepeatDuration](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getRepeatDuration), [getRepeatUntilEndSlide](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getRepeatUntilEndSlide) ve [getRepeatUntilNextClick](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getRepeatUntilNextClick) bulunur; hepsini aynı anda etkinleştirmek yerine birini seçin. [getAutoReverse](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getAutoReverse) ileri geçişten sonra animasyonu geriye oynatır. Hızlandırma ve yavaşlatma, kesintisiz değişikliklere uygulanır; kesikli atamalara veya komutlara uygulanmaz.
 
 ## **Bir Hareket Yolu Oluşturma**
 
-[createMotionEffect](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/behaviorfactory/#createMotionEffect) kullanarak hareket oluşturun. [getFrom](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/motioneffect/#getFrom), [getTo](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/motioneffect/#getTo) ve [getBy](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/motioneffect/#getBy) yüzde‑tabanlı koordinatları veya offsetleri tanımlar. Düzenlenebilir bir rota için bir [MotionPath](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/motionpath/) oluşturun ve [MotionEffect.setPath](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/motioneffect/#setPath) ile atayın. [MotionPath](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/motionpath/) yol komutlarını saklar.
+[createMotionEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createMotionEffect) kullanarak hareket oluşturun. [getFrom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioneffect/#getFrom), [getTo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioneffect/#getTo) ve [getBy](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioneffect/#getBy) yüzde tabanlı koordinatları veya ofsetleri tanımlar. Düzenlenebilir bir rota için bir [MotionPath](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motionpath/) oluşturun ve [MotionEffect.setPath](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioneffect/#setPath) ile atayın. [MotionPath](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motionpath/) yol komutlarını saklar.
+
+[MotionCommandPathType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioncommandpathtype/) işlemi seçer:
 
 | Komut | Nokta Sayısı | Anlam |
 | --- | --- | --- |
 | MoveTo | Bir | Başlangıç konumunu ayarlar. |
-| LineTo | Bir | Düz bir segment boyunca ucuna hareket eder. |
-| CurveTo | Üç | İki kontrol noktası ve bir uç nokta ile tanımlanan kübik bir eğriyi takip eder. |
-| CloseLoop | Yok | Başlangıç konumuna geri döner. |
-| End | Yok | Yolu sonlandırır. |
+| LineTo | Bir | Düz bir segment boyunca son noktasına hareket eder. |
+| CurveTo | Üç | İki kontrol noktası ve bir son nokta ile tanımlanan kübik bir eğriyi izler. |
+| CloseLoop | Yok | Başlangıç konumuna döner. |
+| End | Yok | Yolu sonlandır. |
 
-[MotionPathPointsType](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/motionpathpointstype/) köşe veya yumuşak noktalar gibi nokta‑düzenleme özelliklerini tanımlar. Bu, komut tipinin yerini almaz. Aşağıdaki eğri örneği için bir eğri nokta tipi, düz segmentler için ise bir köşe nokta tipi kullanın.
+[MotionPathPointsType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motionpathpointstype/) köşe veya pürüzsüz noktalar gibi nokta‑düzenleme özelliklerini tanımlar. Komut türünü değiştirmez. Aşağıdaki eğri örneği için bir eğri nokta türü, düz segmentler için bir köşe nokta türü kullanın.
 
-Yol koordinatları slayt boyutlarına göre normalize edilir: 0.25 X kayması, slayt genişliğinin çeyreğini temsil eder, 0.25 puan değildir. Pozitif Y aşağı doğru ilerler. Mutlak komutlar, yol koordinat sistemindeki konumları belirtirken; relatif komutlar mevcut konumdan offsetleri belirler. Bu, yolu referans çerçevesi seçen [getOrigin](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/motioneffect/#getOrigin) ve şekil hareket ettirildiğinde yolun nasıl hareket edeceğini kontrol eden [getPathEditMode](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/motioneffect/#getPathEditMode) işlevlerinden ayrı bir durumdur.
+Yol koordinatları slayt boyutlarına göre normalize edilir: X 0.25 birim, slayt genişliğinin çeyreğini temsil eder, 0.25 puan değil. Pozitif Y aşağı doğru ilerler. Mutlak komutlar yol koordinat sisteminde konumları belirtirken, göreli komutlar mevcut konumdan ofset belirtir. Bu, [getOrigin](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioneffect/#getOrigin) ile yolun referans çerçevesini, [getPathEditMode](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioneffect/#getPathEditMode) ile şekil hareket ettirildiğinde yolun nasıl taşınacağını kontrol eder.
 
 ### **Düz Bir Yol Oluşturma**
 
-Başlangıç noktası, bir düz segment ve bir bitiş komutu içeren bir hareket davranışı oluşturun. [MotionPath.add](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/motionpath/#add) komut tipini, noktalarını, nokta tipini ve relatif‑koordinat bayrağını alır.
+Başlangıç noktası, bir düz segment ve bir son komut içeren bir hareket davranışı oluşturun. [MotionPath.add](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motionpath/#add) komut türünü, noktalarını, nokta türünü ve göreli‑koordinat bayrağını alır.
 
-Başlangıç komutu (0, 0) konumunu belirler ve çizgi (0.25, 0) noktasında sona erer; bu, rotaya slayt genişliğinin çeyreği kadar yatay bir kayma verir. Bitiş komutunun koordinat noktası yoktur. Yol atandıktan sonra, hareket davranışını efekte eklemek bu rotayı dikdörtgene bağlar.
+Başlangıç komutu (0, 0) oluşturur ve çizgi (0.25, 0)’da sona erer; böylece rota slayt genişliğinin çeyreği kadar yatay bir deplasman alır. Son komutun koordinat noktası yoktur. Yol atandıktan sonra, hareket davranışı efektiyle ilişkilendirilerek bu rota dikdörtgene bağlanır.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -410,13 +429,13 @@ try {
 }
 ```
 
-`motion.pptx` üç yol komutlu bir hareket davranışı içerir. Aşağıdaki dosya‑düzenleme örnekleri bu bilinen yapıyı kullanır.
+`motion.pptx` bir hareket davranışı ve üç yol komutu içerir. Aşağıdaki dosya‑düzenleme örnekleri bu yapıyı kullanır.
 
-### **Mutlak ve Relatif Koordinatları Karşılaştırma**
+### **Mutlak ve Göreli Koordinatları Karşılaştırma**
 
-Bu iki yol nesnesi aynı rotayı tanımlar. Mutlak komut (0.3, 0.1) noktasında sona ererken; relatif komut mevcut konuma (0.1, 0.1) ekleyerek (0.2, 0) noktasına ulaşır.
+Bu iki yol nesnesi aynı rotayı tanımlar. Mutlak komut (0.3, 0.1)’de biter; göreli komut mevcut konuma (0.1, 0.1) ekleyerek (0.2, 0)’a ulaşır.
 
-Her iki yol da aynı konumda başlar. Relatif çizgi için, uç noktayı elde etmek amacıyla X ve Y offsetlerini mevcut konuma ekleyin; mutlak çizgi için ise uç noktayı doğrudan okuyun. Koordinatları dönüştürmeden bayrağı değiştirmek farklı bir rota tanımlamaz.
+Her iki yol da aynı konumda başlar. Göreli çizgi için X ve Y ofsetlerini mevcut konuma ekleyerek son noktayı elde edin; mutlak çizgi için doğrudan son noktayı okuyun. Bayrağı dönüştürmeden değiştirmek farklı bir rota tanımlar.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -431,13 +450,13 @@ relativePath.add(aspose.slides.MotionCommandPathType.MoveTo, java.newArray("java
 relativePath.add(aspose.slides.MotionCommandPathType.LineTo, java.newArray("java.awt.geom.Point2D$Float", [java.newInstanceSync("java.awt.geom.Point2D$Float", java.newFloat(0.1), java.newFloat(0.1))]), aspose.slides.MotionPathPointsType.Corner, true);
 ```
 
-Her iki yolu da bir hareket davranışına atayarak sunumda kullanabilirsiniz. Son Boolean argüman, o komut için relatif koordinatları seçer.
+Her iki yolu da bir hareket davranışına atayarak sunumda kullanın. Son Boolean argüman, o komut için göreli koordinatları seçer.
 
 ### **Bir Çizgiyi Eğriyle Değiştirme**
 
-`motion.pptx` dosyasını açın ve çizgi komutunu bir kübik eğriyle değiştirin. Önce iki kontrol noktasını, ardından uç noktayı sağlayın.
+`motion.pptx` dosyasını açın ve çizgi komutunu kübik bir eğriyle değiştirin. İlk olarak iki kontrol noktasını, ardından son noktayı sağlayın.
 
-Başlangıç konumu, önceki komut tarafından sağlanır. İlk iki nokta eğriyi şekillendirirken üçüncüsü hedefidir; bunlar üç ardışık hedef değildir. Komut tipini, nokta‑düzenleme tipini ve nokta dizisini birlikte güncellemek, segmenti yeni geometrisiyle tutarlı tutar.
+Başlangıç konumu önceki komut tarafından sağlanır. İlk iki nokta eğriyi şekillendirir, üçüncü ise hedefidir; üç ardışık hedef değildir. Komut türünü, nokta‑düzenleme türünü ve nokta dizisini birlikte güncellemek, segmentin yeni geometrisiyle tutarlı kalmasını sağlar.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -461,15 +480,22 @@ try {
 
 `curve.pptx` içindeki yol hâlâ üç komuta sahiptir; orta komut artık bir eğri tanımlar.
 
+
+<!-- visual-explanation:custom-animation:start -->
+[![Turuncu düz segment .25,0 noktasında biter; mavi kübik değişimi iki etiketli kontrol noktası kullanır ve .3,.1 noktasında biter.](visual-custom-animation-b1f00ab59d82.svg)](visual-custom-animation-b1f00ab59d82.svg)
+
+*Orijinal çizgi (0.25, 0) noktasında biter. Kübik değişimi, kontrol noktaları (0.1, 0) ve (0.2, 0.1) kullanır, ardından (0.3, 0.1) noktasında biter. Önceki komut başlangıcı sağlar; kontrol noktaları ardışık hedefler değildir.*
+<!-- visual-explanation:custom-animation:end -->
+
 ## **Kaydedilmiş Bir Yolu İnceleme ve Düzenleme**
 
-Her bir [MotionCmdPath](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/motioncmdpath/) [getPoints](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/motioncmdpath/#getPoints), [getCommandType](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/motioncmdpath/#getCommandType), [getPointsType](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/motioncmdpath/#getPointsType) ve [isRelative](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/motioncmdpath/#isRelative) metodlarını sunar. Aşağıdaki örnekler `motion.pptx` içindeki bilinen üç‑komutlu yolu kullanır. Rastgele bir girdi için, düzenlemeden önce hedef efekti bulun ve komut tiplerini ve nokta sayılarını indeksle kontrol edin.
+[MotionCmdPath](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioncmdpath/) her biri [getPoints](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioncmdpath/#getPoints), [getCommandType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioncmdpath/#getCommandType), [getPointsType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioncmdpath/#getPointsType) ve [isRelative](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioncmdpath/#isRelative) yöntemlerini sunar. Aşağıdaki örnekler `motion.pptx` içindeki üç‑komutluk yolu kullanır. Rastgele bir girdi için, düzenlemeden önce hedef efekti bulun, komut türlerini ve nokta sayılarını indeksle kontrol edin.
 
 ### **Komutları ve Koordinatları Okuma**
 
-Yolu değiştirmeden okuyun. End ve close‑loop komutları nokta gerektirmez, bu yüzden null bir nokta dizisine izin verin.
+Yolu değiştirmeden okuyun. End ve close‑loop komutlarının noktaya ihtiyacı yoktur; bu yüzden null nokta dizisine izin verin.
 
-Çıktı, her sayısal komut tipini nokta listelenmeden önce relatif‑koordinat bayrağıyla eşleştirir. Bu, yolu değiştirmeden önce bir uç noktayı bir offsetten ayırmanıza olanak tanır. Eğri üç nokta listelerken, bu dosyadaki düz çizgi yalnızca bir nokta listeler.
+Çıktı, her sayısal komut türünü göreli‑koordinat bayrağıyla eşleştirir, ardından noktalarını listeler. Bu, yolu değiştirmeden önce bir noktanın bir ofset mi yoksa bir konum mu olduğunu ayırt etmenizi sağlar. Eğri üç nokta listeler, bu dosyadaki düz çizgi ise yalnızca bir nokta listeler.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -496,13 +522,13 @@ try {
 }
 ```
 
-Listeleme bir başlangıç noktası, (0.25, 0) konumunda sona eren mutlak bir çizgi ve bir end komutu içerir.
+Liste bir başlangıç noktası, (0.25, 0)’da sona eren mutlak bir çizgi ve bir end komutu içerir.
 
-### **Uç Noktayı Değiştirme**
+### **Bir Uç Noktayı Değiştirme**
 
-`motion.pptx` dosyasını açın ve çizginin nokta dizisini değiştirerek uç noktasını taşıyın.
+`motion.pptx` dosyasını açın ve çizginin nokta dizisini değiştirerek uç noktasını hareket ettirin.
 
-Girdi dosyasında, indeks 0 başlangıç komutu, indeks 1 ise çizgidir. Çizginin tek noktasını değiştirmek, destinasyonunu komut tipini, zamanlamasını veya koleksiyondaki konumunu değiştirmeden değiştirir. Komut mutlak koordinatlar kullandığı için, yeni çift bir konum belirtir, ek bir offset değil.
+Girdi dosyasında indeks 0 başlangıç komutu, indeks 1 ise çizgidir. Çizginin tek noktasını değiştirerek hedefini komut türünü, zamanlamasını veya koleksiyon içindeki konumunu etkilemeden değiştirirsiniz. Komut mutlak koordinat kullandığı için yeni çift bir konumu temsil eder, ek bir ofset değil.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -521,13 +547,13 @@ try {
 }
 ```
 
-`motion-endpoint.pptx` içindeki çizgi (0.4, 0.1) noktasında sona erer; özgün dosya değişmemiştir.
+`motion-endpoint.pptx` içindeki çizgi (0.4, 0.1)’de biter; orijinal dosya değişmemiştir.
 
 ### **Bir Segmenti Değiştirme**
 
-`motion.pptx` içindeki çizgiyi değiştirmek için [insert](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/motionpath/#insert) ve [removeAt](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/motionpath/#removeAt) kullanın. Ekleme, eski çizgiyi indeks 2'ye kaydırır.
+[insert](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motionpath/#insert) ve [removeAt](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motionpath/#removeAt) kullanarak `motion.pptx` içindeki çizgiyi değiştirin. Ekleme eski çizgiyi indeks 2’ye kaydırır.
 
-Bu, mevcut koordinatları düzenlemek yerine bir komut nesnesini değiştirmeyi gösterir. Eklemeden sonra koleksiyon, geçici olarak başlangıç komutu, yeni çizgi, eski çizgi ve end komutunu içerir. İndeks 2'yi kaldırmak eski çizgiyi atar ve yeni rotayı yerinde bırakır.
+Bu, mevcut koordinatları düzenlemek yerine bir komut nesnesini değiştirmeyi gösterir. Eklemeden sonra koleksiyon geçici olarak başlangıç komutu, yeni çizgi, eski çizgi ve end komutu içerir. İndeks 2’yi kaldırmak eski çizgiyi atar ve yeni rotayı bırakır.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -548,13 +574,13 @@ try {
 }
 ```
 
-Kaydedilen yol hâlâ üç komuta sahiptir; yeni çizgi (0.2, 0.1) noktasında sona erer ve end komutu en sonda bulunur.
+Kaydedilen yol hâlâ üç komuta sahiptir; yeni çizgi (0.2, 0.1)’de biter ve end komutu en sonda yer alır.
 
 ## **Mevcut Bir Davranışı Değiştirme ve Doğrulama**
 
-Davranışın indeksi bilinmiyorsa, tipine göre seçin. Bu örnek `rotation.pptx` dosyasını açar, [RotationEffect](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/rotationeffect/) bulur, açıyı değiştirir ve yeniden açtıktan sonra kaydedilen değeri kontrol eder.
+Davranışın indeksi bilinmiyorsa, türüne göre seçin. Bu örnek `rotation.pptx` dosyasını açar, [RotationEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/rotationeffect/) bulur, açıyı değiştirir ve yeniden açtıktan sonra kaydedilen değeri kontrol eder.
 
-Tip kontrolü, döndürme olmayan davranışları döngünün atlamasını sağlar. İkinci yükleme, kaydedilen dosyayı ayrı bir sunum nesnesine okur, böylece karşılaştırma bellekte hâlâ tutulan değeri değil, kalıcı veriyi kontrol eder. Bu örnek, bilinen etkinin ana sırada ilk olduğunu varsayar; tipine göre davranış seçmek, rastgele bir sunumda doğru efekti bulmayabilir.
+Tür kontrolü, döndürme olmayan davranışların atlanmasını sağlar. İkinci yükleme dosyayı ayrı bir sunum nesnesine okur; böylece karşılaştırma bellekte hâlâ tutulan değer yerine kalıcı veriyi test eder. Bu örnek hâlâ bilinen etkinin ana sırada ilk olduğu varsayımını yapar; türüne göre davranış seçmek, rastgele bir sunumda doğru efekti bulmayabilir.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -593,41 +619,41 @@ try {
 }
 ```
 
-Çıktı `Rotation preserved: true` dir. Aynı tip‑kontrol desenini diğer davranışlara da uygulayın. Tam bir koruma kontrolü için hedef şekli, efekti, davranış tiplerini ve sırasını, zamanlamayı ve yol komutlarını karşılaştırın. Ondalıklı sayılar için sayısal bir tolerans kullanın. Bilinmeyen bir animasyon düzenine sahip bir sunum için, ana ve etkileşimli sıraların dolaşımı hakkında [Şekil Animasyonlarını Okuma](/slides/tr/nodejs-java/shape-animation/#read-shape-animations) sayfasına bakın.
+Çıktı `Rotation preserved: true` olur. Aynı tür‑kontrol modelini diğer davranışlara da uygulayın. Tam bir koruma kontrolü için hedef şekli, etki, davranış türleri ve sırası, zamanlama ve yol komutlarını karşılaştırın. Ondalıklı değerler için sayısal bir tolerans kullanın. Animasyon düzeni bilinmeyen bir sunum için, ana ve etkileşimli sıraların taranması hakkında daha fazla bilgi için [Read Shape Animations](/slides/tr/nodejs-java/shape-animation/#read-shape-animations) sayfasına bakın.
 
 ## **Davranış Sırası, Ön Ayarlar ve Oynatma**
 
-[BehaviorCollection](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/behaviorcollection/) içindeki sıra, bir efektin işlemlerinin depolanmış sırasıdır. Her davranışın kendiliğinden önceki davranışı beklediği bir çalma listesi değildir. Zamanlama ve kapsayan efekt, zamanlamayı belirler. Davranışlar örtüşebilir ve aynı özelliğe yönelik işlemler [getAdditive](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/behavior/#getAdditive) ve [getAccumulate](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/behavior/#getAccumulate) aracılığıyla etkileşebilir. “Taşı, ardından döndür” zamanlamasını yalnızca koleksiyon yeniden sıralamasıyla sağlamaya çalışmayın; bunun yerine açık zamanlama veya ayrı efektler kullanın; bunlar [Şekil Animasyonu](/slides/tr/nodejs-java/shape-animation/) içinde açıklanmıştır.
+[BehaviorCollection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/) içindeki sıra, bir etkinin işlemlerinin saklanan düzenidir. Bu, her davranışın otomatik olarak öncekini bekleyeceği bir çalma listesi değildir. Zamanlama ve kapsayan etki planlamayı belirler. Davranışlar çakışabilir ve aynı özelliğe yönelik işlemler [getAdditive](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behavior/#getAdditive) ve [getAccumulate](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behavior/#getAccumulate) aracılığıyla etkileşime girebilir. “Taşı, ardından döndür” gibi bir planlama için yalnızca koleksiyon yeniden sıralaması kullanılmamalı; bunun yerine açık zamanlamalar ya da [Shape Animation](/slides/tr/nodejs-java/shape-animation/) bölümünde açıklanan ayrı efektler kullanılmalıdır.
 
-Efektin [getType](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/effect/#getType) ve [getSubtype](https://reference.aspose.com/slides/tr/nodejs-java/aspose.slides/effect/#getSubtype) ön ayarını tanımlar. Bunlar, düzenlenmiş bir davranış ağacının tam bir açıklaması değildir. Davranışları özelleştirmeden önce ön ayarı ve alt türünü seçin; ön ayarı değiştirmek koleksiyonu yeniden oluşturabilir ve özel işlemlerinizi ortadan kaldırabilir. Örneğin, özelleştirilmiş bir Spin efektini Fade’e değiştirmek, döndürme davranışını set ve filter davranışlarıyla değiştirebilir. Ön ayarı veya alt türü değiştirdikten sonra koleksiyonu yeniden inceleyin. Ön ayar davranışlarını temizlemek, ön ayarın ihtiyaç duyduğu görünürlük veya başlatma işlemlerini de kaldırabilir. Örnekler bilerek görünür şekiller kullanır ve davranışları değiştirir; her ön ayarın uygulamasını yeniden inşa etmezler.
+Etkinin [getType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effect/#getType) ve [getSubtype](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effect/#getSubtype) ön ayarını tanımlar. Bunlar, düzenlenmiş bir davranış ağacının tam bir açıklaması değildir. Davranışları özelleştirmeden önce ön ayarı ve alt türü seçin: ön ayarı değiştirmek koleksiyonu yeniden oluşturur ve özel işlemlerinizi silebilir. Örneğin, özelleştirilmiş bir Spin etkisini Fade’a değiştirirseniz, döndürme davranışı set ve filter davranışlarıyla değiştirilebilir. Ön ayar veya alt tür değiştirildikten sonra koleksiyonu tekrar inceleyin. Ön ayar davranışlarını temizlemek, ön ayarın gerektirdiği görünürlük veya başlatma işlemlerini de kaldırabilir. Örnekler, görünür şekiller kullanır ve davranışları değiştirir; her ön ayarın tüm uygulamasını yeniden inşa etmezler.
 
 ## **Biçim Uyumluluğu**
 
-Korumalı bir davranış ağacı, her görüntüleyici veya dışa aktarma motorunda aynı oynatımı garantilemez. Kaydedilen veriyi ve oluşturulan çıktıyı ayrı ayrı kontrol edin.
+Bir korunmuş davranış ağacı, her görüntüleyicide veya dışa aktarım render’ında aynı oynatmayı garantilemez. Kaydedilen veriyi ve render edilmiş çıktıyı ayrı ayrı kontrol edin.
 
-| Biçim veya çıktı | Kontrol Edilecek |
+| Biçim veya çıktı | Ne kontrol edilmelidir |
 | --- | --- |
-| PPTX | Bu örnekler için birincil format olarak kullanın. Düzenlenebilir davranış ağacını doğrulamak için dosyayı yeniden açın, ardından hedef PowerPoint sürümünde oynatımı kontrol edin. |
-| PPT | Eski ikili temsili PPTX'ten farklı olabilir. Ayrı bir kaydet‑ve‑yeniden‑aç döngüsü ve oynatma test edin; başarılı PPTX çıktısından her özel kombinasyonun desteklendiğini varsaymayın. |
-| PDF, PNG, JPEG ve diğer statik slayt görüntüleri | Oynatılabilir bir davranış zaman çizelgesi veya garantili bir son animasyon çerçevesi içermez, sadece statik bir slayt temsili sunar. |
-| [HTML5](/slides/tr/nodejs-java/export-to-html5/) | Dışa aktarım seçeneklerinde şekil animasyonu etkinleştirildiğinde desteklenen animasyonları oynatabilir. Tarayıcıda özel kombinasyonları test edin. |
-| [Animated GIF](/slides/tr/nodejs-java/convert-powerpoint-to-animated-gif/) | Render edilmiş kareleri depolar, düzenlenebilir davranışları veya tıklama‑tetiklenmiş etkileşimi içermez. Gerçek render edilmiş hareketi kontrol edin. |
-| [Video](/slides/tr/nodejs-java/convert-powerpoint-to-video/) | Animasyon karelerini render eder ve video olarak kodlar. Destek, renderlayıcının [desteklenen animasyon ve efektleri](/slides/tr/nodejs-java/convert-powerpoint-to-video/#supported-animations-and-effects) ile sınırlıdır; komutlar ve etkileşimli olaylar düzenlenebilir bir zaman çizelgesine dönüşmez. |
+| PPTX | Bu örneklerde birincil format olarak kullanın. Düzenlenebilir davranış ağacını doğrulamak için yeniden açın, ardından hedef PowerPoint sürümünde oynatmayı kontrol edin. |
+| PPT | Eski ikili temsil PPTX’ten farklı olabilir. Ayrı bir kaydet‑yeniden‑aç döngüsü ve oynatma testi yapın; PPTX çıktısının başarılı olması, her özel kombinasyonun desteklendiği anlamına gelmez. |
+| PDF, PNG, JPEG ve diğer statik slayt görüntüleri | Statik slayt temsili sağlar, oynanabilir bir davranış zaman çizelgesi veya garantili son animasyon karesi içermez. |
+| [HTML5](/slides/tr/nodejs-java/export-to-html5/) | Dışa aktarma seçeneklerinde şekil animasyonu etkinleştirildiğinde desteklenen animasyonları oynatabilir. Tarayıcıda özel kombinasyonları test edin. |
+| [Animated GIF](/slides/tr/nodejs-java/convert-powerpoint-to-animated-gif/) | Render edilmiş kareleri depolar, düzenlenebilir davranışları veya tıklama‑tetiklenmiş etkileşimi içermez. Gerçek render edilen hareketi kontrol edin. |
+| [Video](/slides/tr/nodejs-java/convert-powerpoint-to-video/) | Animasyon karelerini render eder ve videoya kodlar. Destek, renderlayıcının [supported animations and effects](/slides/tr/nodejs-java/convert-powerpoint-to-video/#supported-animations-and-effects) ile sınırlıdır; komutlar ve etkileşimli olaylar düzenlenebilir bir zaman çizelgesi haline gelmez. |
 
 ## **SSS**
 
-**Neden etkimin içinde, herhangi bir şey eklemeden önce davranışlar var?**
+**Neden bir efekt, herhangi bir davranış eklemediğim halde davranışlar içeriyor?**
 
-Önceden tanımlı bir efekt oluşturmak, altında yatan işlemleri de oluşturabilir. Ön ayarı genişletmeyi mi yoksa davranışlarını değiştirmeyi mi karar vermeden önce bunları inceleyin.
+Önceden tanımlanmış bir efekt oluşturmak, temel işlemlerini de oluşturabilir. Davranışları genişletmek mi yoksa değiştirmek mi istediğinize karar vermeden önce bunları inceleyin.
 
-**Bir davranışı başa taşımak, önce oynatılmasını sağlar mı?**
+**Bir davranışı başa taşıdığımda önce mi oynatılır?**
 
-Zorunlu değildir. Koleksiyon sırası zamanlamanın yerini tutmaz. Gecikmeleri, süreleri ve aynı özellik üzerindeki işlemlerin etkileşimlerini kontrol edin.
+Mutlaka değil. Koleksiyon sırası zamanlama yerine geçmez. Gecikmeleri, süreleri ve aynı özelliğe yönelik işlemler arasındaki etkileşimleri kontrol edin.
 
 **Neden bir end komutunun noktası yok?**
 
-Yolun sonunu işaret eder ve koordinata ihtiyaç duymaz. Bir dosyadan okunan yolu incelerken null bir nokta dizisi olup olmadığını kontrol edin.
+Yolun sonunu işaret eder ve koordinat gerektirmez. Dosyadan okunan bir yolu incelerken null nokta dizisine bakın.
 
-**Başarılı bir çift yönlü (round‑trip) oynatımı doğrulamak için yeterli mi?**
+**Başarılı bir tur dönüş (round‑trip) oynatmayı onaylamak için yeterli mi?**
 
-Hayır. Yeniden açmak, kontrol ettiğiniz özelliklerin korunmasını doğrular. Görsel davranışı onaylamak için slayt gösterisi oynatıcıyı veya animasyonlu dışa aktarmayı ayrı ayrı test edin.
+Hayır. Yeniden açmak, kontrol ettiğiniz özelliklerin korunup korunmadığını doğrular. Görsel davranışı onaylamak için slayt gösterisi oynatıcıyı veya animasyon dışa aktarımını ayrı ayrı test edin.

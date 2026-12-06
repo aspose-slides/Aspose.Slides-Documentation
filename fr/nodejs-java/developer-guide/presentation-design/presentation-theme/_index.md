@@ -8,7 +8,7 @@ keywords:
 - Thème PowerPoint
 - Thème de présentation
 - Thème de diapositive
-- Définir le thème
+- Définir un thème
 - Modifier le thème
 - Gérer le thème
 - Thème externe
@@ -28,17 +28,17 @@ description: "Maîtrisez les thèmes de présentation en JavaScript avec Aspose.
 ---
 ## **Introduction**
 
-Un thème de présentation définit un ensemble coordonné de couleurs, de polices, de styles d’arrière-plan, de remplissages, de lignes et d’effets. Les objets compatibles avec les thèmes se réfèrent à ces définitions partagées au lieu de stocker chaque propriété visuelle comme une valeur fixe, de sorte qu’un changement de thème peut mettre à jour de nombreux objets en même temps.
+Un thème de présentation définit un ensemble coordonné de couleurs, de polices, de styles d'arrière-plan, de remplissages, de lignes et d'effets. Les objets sensibles au thème font référence à ces définitions partagées au lieu de stocker chaque propriété visuelle comme une valeur fixe, ainsi un changement de thème peut mettre à jour de nombreux objets à la fois.
 
-Dans Aspose.Slides, le thème au niveau de la présentation est accessible via [Presentation.getMasterTheme](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presentation/getmastertheme/). Une présentation peut également contenir des remplacements de thème à des niveaux inférieurs. Un master peut remplacer le thème de la présentation via [MasterThemeManager.getOverrideTheme](https://reference.aspose.com/slides/nodejs-java/aspose.slides/masterthememanager/), tandis qu’une disposition ou une diapositive individuelle peut remplacer son thème hérité via [BaseOverrideThemeManager.getOverrideTheme](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseoverridethememanager/). En pratique, le thème effectif d’une diapositive est résolu grâce à cette chaîne d’héritage : thème de la présentation, remplacement du master, remplacement de la disposition et remplacement de la diapositive.
+Dans Aspose.Slides, le thème au niveau de la présentation est disponible via [Presentation.getMasterTheme](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presentation/#getMasterTheme). Une présentation peut également contenir des substitutions de thème à des niveaux inférieurs. Un master peut remplacer le thème de la présentation via [MasterThemeManager.getOverrideTheme](https://reference.aspose.com/slides/nodejs-java/aspose.slides/masterthememanager/), tandis qu’une disposition ou une diapositive individuelle peut remplacer son thème hérité via [BaseOverrideThemeManager.getOverrideTheme](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseoverridethememanager/). En pratique, le thème effectif d’une diapositive est résolu grâce à cette chaîne d’héritage : thème de la présentation, substitution du master, substitution de la disposition et substitution de la diapositive.
 
-![Composants du thème : couleurs, polices, styles d’arrière-plan et effets](theme-constituents.png)
+![Composants du thème : couleurs, polices, styles d'arrière-plan et effets](theme-constituents.png)
 
-Les sections ci‑dessous présentent les flux de travail les plus courants relatifs aux thèmes : inspecter un thème, modifier les couleurs et les polices, copier ou appliquer un thème, mettre à jour les styles d’arrière‑plan et d’effets, et lire les valeurs effectives après résolution des héritages et des remplacements.
+Les sections ci‑dessous présentent les flux de travail les plus courants : inspecter un thème, modifier les couleurs et les polices, copier ou appliquer un thème, mettre à jour les styles d’arrière‑plan et d’effets, et lire les valeurs effectives après résolution des héritages et des substitutions.
 
-## **Inspecter un thème**
+## **Inspect a Theme**
 
-L’objet [MasterTheme](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mastertheme/) expose le schéma de couleurs, le schéma de polices et le schéma de format du thème via [MasterTheme.getColorScheme](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mastertheme/), [MasterTheme.getFontScheme](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mastertheme/) et [MasterTheme.getFormatScheme](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mastertheme/). Inspecter ces collections avant de les modifier est particulièrement utile lorsqu’une présentation provient d’une source externe, car le nombre et le contenu des entrées de style peuvent varier.
+L’objet [MasterTheme](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mastertheme/) expose le jeu de couleurs du thème, le jeu de polices et le jeu de formats via [MasterTheme.getColorScheme](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mastertheme/), [MasterTheme.getFontScheme](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mastertheme/) et [MasterTheme.getFormatScheme](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mastertheme/). Inspecter ces collections avant de les modifier est particulièrement utile lorsqu’une présentation provient d’une source externe, car le nombre et le contenu des entrées de style peuvent varier.
 
 L’exemple suivant lit les propriétés principales du thème et indique combien de styles d’arrière‑plan, de remplissage, de ligne et d’effet sont stockés dans le thème :
 
@@ -63,13 +63,80 @@ try {
 }
 ```
 
-Si un fichier utilise plusieurs masters, ne supposez pas que chaque diapositive possède le même thème effectif. Inspectez le master associé à la diapositive et utilisez le flux de travail « thème effectif » présenté plus loin dans cet article lorsqu’un remplacement de disposition ou de diapositive peut être présent.
+Si un fichier utilise plusieurs masters, ne supposez pas que chaque diapositive a le même thème effectif. Inspectez le master associé à la diapositive, et utilisez le flux de travail du thème effectif présenté plus loin dans cet article lorsqu’une substitution de disposition ou de diapositive peut être présente.
 
-## **Modifier les couleurs du thème**
+### **Get Effective Fill and Line Styles for a Specific Color**
 
-Les remplissages, lignes et textes compatibles avec le thème peuvent se référer à une couleur logique provenant de l’énumération [SchemeColor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/schemecolor/). Lorsque vous modifiez l’entrée correspondante dans le [ColorScheme](https://reference.aspose.com/slides/nodejs-java/aspose.slides/colorscheme/), tous les objets qui référencent encore cette couleur de thème sont résolus avec la nouvelle valeur. Les objets qui utilisent une couleur RVB directe ne sont pas modifiés par une mise à jour de couleur de thème.
+Pour comparer les styles du thème sans les appliquer aux formes, appelez [createThemeEffective](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseoverridethememanager/#createThemeEffective) sur le gestionnaire de thème de la diapositive. Utilisez le [getFormatScheme](https://reference.aspose.com/slides/java/com.aspose.slides/ithemeeffectivedata/#getFormatScheme--) du thème résultant pour appeler [getFillStyles](https://reference.aspose.com/slides/java/com.aspose.slides/iformatschemeeffectivedata/#getFillStyles-java.awt.Color-) et [getLineStyles](https://reference.aspose.com/slides/java/com.aspose.slides/iformatschemeeffectivedata/#getLineStyles-java.awt.Color-).
 
-L’exemple complet suivant crée une forme qui utilise `Accent4`, modifie la couleur `Accent4` du thème en rouge, enregistre la présentation, la rouvre et affiche la couleur de remplissage effective :
+Les deux méthodes utilisent `styleColor` pour résoudre les couleurs qui dépendent de la valeur fournie. Le thème peut appliquer des transformations pour produire des teintes plus claires ou plus sombres. Les couleurs fixes peuvent rester inchangées.
+
+L’exemple suivant compare les styles de remplissage et de ligne du thème par défaut d’une nouvelle présentation en utilisant le rouge et le bleu.
+
+```javascript
+const aspose = {};
+aspose.slides = require("aspose.slides.via.java");
+const java = require("java");
+
+const presentation = new aspose.slides.Presentation();
+try {
+    const slide = presentation.getSlides().get_Item(0);
+
+    const theme = slide.getThemeManager().createThemeEffective();
+    const scheme = theme.getFormatScheme();
+
+    const red = java.getStaticFieldValue("java.awt.Color", "RED");
+    const blue = java.getStaticFieldValue("java.awt.Color", "BLUE");
+    for (const styleColor of [red, blue]) {
+        console.log("Style color: " + styleColor);
+
+        const fills = scheme.getFillStyles(styleColor);
+        for (let i = 0; i < fills.size(); i++) {
+            const fill = fills.get_Item(i);
+            console.log("Fill type: " + fill.getFillType());
+
+            if (fill.getFillType() === aspose.slides.FillType.Solid) {
+                console.log("  Color: " + fill.getSolidFillColor());
+            } else if (fill.getFillType() === aspose.slides.FillType.Gradient) {
+                const stops = fill.getGradientFormat().getGradientStops();
+                for (let i = 0; i < stops.size(); i++) {
+                    const stop = stops.get_Item(i);
+                    console.log("  Gradient stop color: " + stop.getColor());
+                }
+            }
+        }
+
+        const lines = scheme.getLineStyles(styleColor);
+        for (let i = 0; i < lines.size(); i++) {
+            const line = lines.get_Item(i);
+            const fill = line.getFillFormat();
+            console.log("Line width: " + line.getWidth() + " pt, fill type: " + fill.getFillType());
+
+            if (fill.getFillType() === aspose.slides.FillType.Solid) {
+                console.log("  Color: " + fill.getSolidFillColor());
+            } else if (fill.getFillType() === aspose.slides.FillType.Gradient) {
+                const stops = fill.getGradientFormat().getGradientStops();
+                for (let i = 0; i < stops.size(); i++) {
+                    const stop = stops.get_Item(i);
+                    console.log("  Gradient stop color: " + stop.getColor());
+                }
+            }
+        }
+    }
+} finally {
+    presentation.dispose();
+}
+```
+
+Dans le thème par défaut, passer du rouge au bleu change les couleurs de remplissage plein, les couleurs d’arrêt du dégradé et les couleurs de ligne. Les épaisseurs de ligne restent identiques à 0,75, 2 et 3 points. D’autres thèmes peuvent produire des résultats différents.
+
+Ces méthodes inspectent les styles de thème effectifs sans modifier le thème ni affecter les formes. Le formatage local peut remplacer ces styles. Pour inspecter l’apparence finale d’une forme, voir [Shape Effective Properties](/slides/fr/nodejs-java/shape-effective-properties/).
+
+## **Change Theme Colors**
+
+Les remplissages, lignes et textes sensibles au thème peuvent faire référence à une couleur logique provenant de l’énumération [SchemeColor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/schemecolor/). Lorsque vous modifiez l’entrée correspondante dans le [ColorScheme](https://reference.aspose.com/slides/nodejs-java/aspose.slides/colorscheme/), tous les objets qui référencent encore cette couleur de thème sont résolus avec la nouvelle valeur. Les objets qui utilisent une couleur RVB directe ne sont pas modifiés par une mise à jour de couleur de thème.
+
+L’exemple de bout en bout suivant crée une forme qui utilise `Accent4`, change la couleur du thème `Accent4` en rouge, enregistre la présentation, la rouvre, puis affiche la couleur de remplissage effective :
 
 ```javascript
 const aspose = {};
@@ -103,18 +170,18 @@ try {
 }
 ```
 
-Comme le rectangle reste lié à `Accent4`, sa couleur visible devient rouge après le changement de thème. Si vous remplacez la couleur du schéma par une couleur directe sur la forme, les modifications ultérieures de `Accent4` n’affecteront plus ce remplissage.
+Comme le rectangle reste lié à `Accent4`, sa couleur visible devient rouge après le changement de thème. Si vous remplacez la couleur du jeu par une couleur directe sur la forme, les modifications ultérieures de `Accent4` n’affecteront plus ce remplissage.
 
-### **Utiliser les couleurs de la palette supplémentaire**
+### **Use Colors from the Additional Palette**
 
-PowerPoint dérive des variantes plus claires et plus foncées d’une couleur de thème en appliquant des transformations de couleur. Aspose.Slides expose ces transformations via l’énumération [ColorTransformOperation](https://reference.aspose.com/slides/nodejs-java/aspose.slides/colortransformoperation/).
+PowerPoint génère des variantes plus claires et plus sombres à partir d’une couleur de thème en appliquant des transformations de couleur. Aspose.Slides expose ces transformations via l’énumération [ColorTransformOperation](https://reference.aspose.com/slides/nodejs-java/aspose.slides/colortransformoperation/).
 
-![Couleurs principales du thème et couleurs plus claires et plus foncées générées à partir de la palette supplémentaire](additional-palette-colors.png)
+![Couleurs principales du thème et couleurs plus claires et plus sombres générées à partir de la palette supplémentaire](additional-palette-colors.png)
 
 **1** - Couleurs principales du thème.  
-**2** - Variantes plus claires et plus foncées produites à partir des couleurs principales du thème.
+**2** - Variantes plus claires et plus sombres produites à partir des couleurs principales du thème.
 
-L’exemple suivant crée six rectangles basés sur `Accent4`, applique des transformations de luminance à cinq d’entre eux, puis enregistre le résultat :
+L’exemple suivant crée six rectangles basés sur `Accent4`, applique des transformations de luminance à cinq d’entre eux, et enregistre le résultat :
 
 ```javascript
 const aspose = {};
@@ -165,9 +232,9 @@ try {
 
 Ces variantes restent basées sur la couleur du thème. Si `Accent4` change plus tard, les couleurs transformées sont recalculées à partir de la nouvelle valeur `Accent4`.
 
-### **Faire correspondre les valeurs `SchemeColor` aux emplacements `ColorScheme`**
+### **Map `SchemeColor` Values to `ColorScheme` Slots**
 
-L’énumération [SchemeColor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/schemecolor/) utilise `Text1`, `Background1`, `Text2` et `Background2`, tandis que le [ColorScheme](https://reference.aspose.com/slides/nodejs-java/aspose.slides/colorscheme/) expose les mêmes emplacements de thème sous les noms `Dark1`, `Light1`, `Dark2` et `Light2`. Le mapping est fixe :
+L’énumération [SchemeColor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/schemecolor/) utilise `Text1`, `Background1`, `Text2` et `Background2`, tandis que le [ColorScheme](https://reference.aspose.com/slides/nodejs-java/aspose.slides/colorscheme/) expose les mêmes emplacements de thème sous les noms `Dark1`, `Light1`, `Dark2` et `Light2`. Le mappage est fixe :
 
 * `Text1` = `Dark1`
 * `Background1` = `Light1`
@@ -176,20 +243,20 @@ L’énumération [SchemeColor](https://reference.aspose.com/slides/nodejs-java/
 
 Ce sont des noms alternatifs pour les mêmes emplacements de thème ; ils ne sont pas des valeurs converties dynamiquement d’une forme à l’autre.
 
-## **Modifier les polices du thème**
+## **Change Theme Fonts**
 
-Un schéma de polices de thème contient un jeu de polices principal pour les titres et un jeu de polices secondaire pour le corps du texte. Les méthodes [FontScheme.getMajor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/fontscheme/) et [FontScheme.getMinor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/fontscheme/) exposent ces jeux.
+Un jeu de polices de thème contient un jeu de polices principal pour les titres et un jeu de polices secondaire pour le corps du texte. Les méthodes [FontScheme.getMajor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/fontscheme/) et [FontScheme.getMinor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/fontscheme/) exposent ces jeux.
 
-Les identifiants de polices compatibles PowerPoint peuvent être utilisés dans le formatage du texte :
+Les identifiants de police de thème compatibles PowerPoint peuvent être utilisés dans le formatage du texte :
 
-* `+mn-lt` - Police du corps latin (Minor Latin Font)
-* `+mj-lt` - Police du titre latin (Major Latin Font)
-* `+mn-ea` - Police du corps asiatique orientale (Minor East Asian Font)
-* `+mj-ea` - Police du titre asiatique orientale (Major East Asian Font)
-* `+mn-cs` - Police du corps script complexe (Minor Complex Script Font)
-* `+mj-cs` - Police du titre script complexe (Major Complex Script Font)
+* `+mn-lt` - Police du corps Latin (Minor Latin Font)
+* `+mj-lt` - Police du titre Latin (Major Latin Font)
+* `+mn-ea` - Police du corps Asie de l’Est (Minor East Asian Font)
+* `+mj-ea` - Police du titre Asie de l’Est (Major East Asian Font)
+* `+mn-cs` - Police du corps Script complexe (Minor Complex Script Font)
+* `+mj-cs` - Police du titre Script complexe (Major Complex Script Font)
 
-L’exemple suivant crée un titre qui utilise la police latin principale du thème et une ligne de corps qui utilise la police latin secondaire du thème. Il modifie ensuite les polices du thème et enregistre le résultat :
+L’exemple suivant crée un titre qui utilise la police principale Latin du thème et une ligne de corps qui utilise la police secondaire Latin du thème. Il modifie ensuite les polices du thème et enregistre le résultat :
 
 ```javascript
 const aspose = {};
@@ -216,21 +283,23 @@ try {
 }
 ```
 
-Le titre suit la police principale et le texte du corps suit la police secondaire. Un texte qui possède un nom de police explicite au lieu d’un identifiant de thème ne changera pas automatiquement lorsque le schéma de polices du thème est modifié.
+Le titre suit la police principale et le texte du corps suit la police secondaire. Un texte qui possède un nom de police explicite au lieu d’un identifiant de thème ne changera pas automatiquement lorsque le jeu de polices du thème change.
 
-Les collections de polices principales et secondaires peuvent également contenir des mappages de polices pour des systèmes d’écriture individuels, tels que le cyrillique, l’arabe, le japonais, le géorgien et le thaana. Pour inspecter, ajouter, remplacer ou supprimer ces mappages, consultez [Script-Specific Theme Fonts](/slides/fr/nodejs-java/script-specific-font-mappings/).
+Les collections de polices principales et secondaires peuvent également contenir des correspondances de police pour des systèmes d’écriture individuels, tels que le cyrillique, l’arabe, le japonais, le géorgien et le thaana. Pour inspecter, ajouter, remplacer ou supprimer ces correspondances, voir [Script-Specific Theme Fonts](/slides/fr/nodejs-java/script-specific-font-mappings/).
 
-{{% alert color="info" title="Tip" %}}
-Pour plus d’informations sur les polices de présentation, consultez [Polices PowerPoint](/slides/fr/nodejs-java/powerpoint-fonts/).
+{{% alert color="info" title="Astuce" %}}
+
+Pour plus d’informations sur les polices de présentation, voir [PowerPoint Fonts](/slides/fr/nodejs-java/powerpoint-fonts/).
+
 {{% /alert %}}
 
-### **Résoudre les références de police du thème**
+### **Resolve Theme Font References**
 
-Lors de l’inspection du texte, [FontData.getFontName](https://reference.aspose.com/slides/nodejs-java/aspose.slides/fontdata/) peut renvoyer une référence de thème telle que `+mn-lt` au lieu du nom de la famille de police. Appelez [FontData.getFontName](https://reference.aspose.com/slides/nodejs-java/aspose.slides/fontdata/) avec le thème effectif approprié pour résoudre cette référence. Les préfixes `+mj` et `+mn` sélectionnent les jeux de polices principales et secondaires ; les suffixes `-lt`, `-ea` et `-cs` sélectionnent respectivement leurs polices Latin, East Asian et Complex Script.
+Lors de l’inspection du texte, [FontData.getFontName](https://reference.aspose.com/slides/nodejs-java/aspose.slides/fontdata/) peut renvoyer une référence de thème telle que `+mn-lt` au lieu d’un nom de famille de police. Appelez [FontData.getFontName](https://reference.aspose.com/slides/nodejs-java/aspose.slides/fontdata/) avec le thème effectif approprié pour résoudre cette référence. Les préfixes `+mj` et `+mn` sélectionnent les jeux de polices majeures et mineures ; les suffixes `-lt`, `-ea` et `-cs` sélectionnent respectivement les polices Latin, Asie de l’Est et Script complexe.
 
-Obtenez le thème effectif via [Slide.createThemeEffective](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slide/) sur l’objet dont le thème s’applique au texte inspecté. Pour du texte ordinaire sur une diapositive, appelez cette méthode sur la diapositive afin que le contexte inclue le thème hérité de cette diapositive ainsi que les remplacements locaux. Lors de l’inspection d’une disposition ou d’un master, utilisez son propre thème effectif. Ne supposez pas que le thème du premier master s’applique à chaque diapositive.
+Obtenez le thème effectif via [Slide.createThemeEffective](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slide/) sur l’objet dont le thème s’applique au texte inspecté. Pour du texte ordinaire sur une diapositive, appelez cette méthode sur la diapositive afin que le contexte inclue le thème hérité de la diapositive et les substitutions locales. Lors de l’inspection d’une disposition ou d’un master, utilisez son propre thème effectif. Ne supposez pas que le thème du premier master s’applique à chaque diapositive.
 
-L’exemple suivant crée une portion de texte qui référence explicitement la police Latin secondaire. Il initialise un schéma de polices de diapositive via [OverrideTheme.initFontSchemeFromInherited](https://reference.aspose.com/slides/nodejs-java/aspose.slides/overridetheme/) et définit les familles Latin principales et secondaires sur `Arial` et `Calibri`, rendant le résultat reproductible sans fichier d’entrée.
+L’exemple suivant crée une portion de texte qui référence explicitement la police Latin secondaire. Il initialise le jeu de polices d’une diapositive via [OverrideTheme.initFontSchemeFromInherited](https://reference.aspose.com/slides/nodejs-java/aspose.slides/overridetheme/) et définit les familles Latin majeures et mineures sur `Arial` et `Calibri`, rendant le résultat reproductible sans fichier d’entrée.
 
 ```javascript
 const aspose = {};
@@ -262,26 +331,26 @@ try {
 }
 ```
 
-Le résultat affiché est `+mn-lt -> Calibri` suivi de `Verdana -> Verdana`. La référence stockée reste inchangée, tandis qu’un nom de famille explicite est renvoyé tel quel. Si la portion avait utilisé `+mj-lt`, elle aurait été résolue en `Arial` dans ce thème.
+La sortie est `+mn-lt -> Calibri` suivi de `Verdana -> Verdana`. La référence stockée reste inchangée, tandis qu’un nom de famille explicite est renvoyé tel quel. Si la portion utilisait `+mj-lt`, elle serait résolue en `Arial` dans ce thème.
 
-Résoudre une référence de thème identifie la famille de police spécifiée par le thème. Cela ne vérifie pas la disponibilité de la police ni ne détermine le fichier de police réellement utilisé après substitution ou recours à une police de secours lors du rendu. Voir [Font Selection Sequence](/slides/fr/nodejs-java/font-selection-sequence/) et [Font Substitution](/slides/fr/nodejs-java/font-substitution/) pour ces étapes distinctes.
+Résoudre une référence de thème identifie la famille de police spécifiée par le thème. Cela ne vérifie pas la disponibilité de la police ni ne détermine le fichier de police réellement utilisé après substitution ou repli de glyphes lors du rendu. Voir [Font Selection Sequence](/slides/fr/nodejs-java/font-selection-sequence/) et [Font Substitution](/slides/fr/nodejs-java/font-substitution/) pour ces étapes séparées.
 
-## **Copier ou appliquer un thème**
+## **Copy or Apply a Theme**
 
 Les flux de travail ci‑dessous résolvent différents problèmes liés aux thèmes.
 
-### **Appliquer un thème externe aux diapositives dépendantes d’un master**
+### **Apply an External Theme to a Master's Dependent Slides**
 
-Utilisez [MasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/nodejs-java/aspose.slides/masterslide/) lorsque vous disposez d’un fichier de thème PowerPoint (`.thmx`) et que vous souhaitez re‑styliser chaque diapositive dépendante d’un master particulier. Sélectionnez le master dans la collection [Presentation.getMasters](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presentation/) représentée par [MasterSlideCollection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/masterslidecollection/), puis transmettez le chemin du fichier thème à la méthode.
+Utilisez [MasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/nodejs-java/aspose.slides/masterslide/) lorsque vous avez un fichier de thème PowerPoint (`.thmx`) et que vous souhaitez redessiner chaque diapositive dépendant d’un master particulier. Sélectionnez le master dans la collection [Presentation.getMasters](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presentation/) représentée par [MasterSlideCollection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/masterslidecollection/), puis passez le chemin du fichier thème à la méthode.
 
 La méthode exécute les opérations suivantes :
 
 1. Crée un nouveau master slide basé sur le master sélectionné.  
 1. Applique le thème externe au nouveau master.  
-1. Associe le nouveau master à toutes les diapositives qui dépendaient auparavant du master sélectionné.  
+1. Assigne le nouveau master à toutes les diapositives qui dépendaient auparavant du master sélectionné.  
 1. Retourne le [MasterSlide](https://reference.aspose.com/slides/nodejs-java/aspose.slides/masterslide/) nouvellement créé.
 
-L’exemple suivant applique un thème externe aux diapositives dépendantes du premier master et enregistre la présentation :
+L’exemple suivant applique un thème externe aux diapositives qui dépendent du premier master et enregistre la présentation :
 
 ```javascript
 const aspose = {};
@@ -300,17 +369,17 @@ try {
 }
 ```
 
-Un thème invalide, corrompu ou non pris en charge peut entraîner une [PptxReadException](https://reference.aspose.com/slides/nodejs-java/aspose.slides/pptxreadexception/). Validez les chemins fournis par les utilisateurs, gérez les échecs d’accès au système de fichiers et n’enregistrez la présentation qu’après l’application réussie du thème.
+Un thème invalide, corrompu ou non pris en charge peut provoquer une [PptxReadException](https://reference.aspose.com/slides/nodejs-java/aspose.slides/pptxreadexception/). Validez les chemins fournis par les utilisateurs, gérez les échecs d’accès au système de fichiers, et n’enregistrez la présentation qu’après que le thème a été appliqué avec succès.
 
-Seules les diapositives dépendant du master sélectionné sont réaffectées. Les diapositives associées à d’autres masters conservent leurs masters et thèmes existants. Les couleurs, polices, remplissages, lignes, arrière‑plans et effets compatibles avec le thème sont résolus par rapport au thème externe. Les couleurs, polices, remplissages et autres formatages explicitement attribués peuvent rester inchangés. Les remplacements au niveau de la disposition et de la diapositive peuvent également prévaloir sur les valeurs héritées du nouveau master.
+Seules les diapositives dépendant du master sélectionné sont réaffectées. Les diapositives associées à d’autres masters conservent leurs masters et thèmes existants. Les couleurs, polices, remplissages, lignes, arrière‑plans et effets sensibles au thème sont résolus par rapport au thème externe. Les couleurs, polices, remplissages et autres formats explicitement assignés peuvent rester inchangés. Les substitutions au niveau de la disposition ou de la diapositive peuvent également prendre le pas sur les valeurs héritées du nouveau master.
 
-Le thème peut référencer des polices qui ne sont pas disponibles dans l’environnement d’exécution. Pour un rendu et une exportation cohérents, installez les polices requises, fournissez‑les via [custom font sources](/slides/fr/nodejs-java/custom-font/), ou configurez la [font substitution](/slides/fr/nodejs-java/font-substitution/).
+Le thème peut référencer des polices non disponibles dans l’environnement d’exécution. Pour un rendu et une exportation cohérents, installez les polices requises, fournissez‑les via [custom font sources](/slides/fr/nodejs-java/custom-font/), ou configurez la [font substitution](/slides/fr/nodejs-java/font-substitution/).
 
-Il s’agit d’un flux de travail direct au niveau du master : la méthode accepte un chemin de fichier `.thmx` et ne nécessite pas de créer manuellement des remplacements de thème au niveau de la diapositive ou de la disposition.
+Il s’agit d’un flux de travail direct au niveau du master : la méthode accepte un chemin de fichier `.thmx` et ne nécessite pas de créer manuellement des substitutions de thème au niveau de la diapositive ou de la disposition.
 
-### **Appliquer différents thèmes externes dans une présentation à maîtres multiples**
+### **Apply Different External Themes in a Multi-Master Presentation**
 
-Lorsque le master pertinent n’est pas connu à l’avance, obtenez‑le à partir d’une diapositive représentative via [Slide.getLayoutSlide](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slide/) et [LayoutSlide.getMasterSlide](https://reference.aspose.com/slides/nodejs-java/aspose.slides/layoutslide/). Conservez les références des masters originaux avant d’appliquer des thèmes, car chaque appel crée un nouveau master dans la présentation.
+Lorsque le master concerné n’est pas connu à l’avance, obtenez‑le à partir d’une diapositive représentative via [Slide.getLayoutSlide](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slide/) et [LayoutSlide.getMasterSlide](https://reference.aspose.com/slides/nodejs-java/aspose.slides/layoutslide/). Conservez les références des masters d’origine avant d’appliquer les thèmes, car chaque appel crée un autre master dans la présentation.
 
 L’exemple suivant utilise des diapositives de deux sections pour localiser leurs masters et applique un thème externe différent à chaque groupe :
 
@@ -343,11 +412,11 @@ try {
 }
 ```
 
-Le premier appel affecte uniquement les diapositives dépendantes de `firstGroupMaster`, et le deuxième appel affecte uniquement les diapositives dépendantes de `secondGroupMaster`. Les diapositives appartenant à tout autre master ne sont pas restylisées.
+Le premier appel n’affecte que les diapositives dépendant de `firstGroupMaster`, et le second appel n’affecte que celles dépendant de `secondGroupMaster`. Les diapositives appartenant à tout autre master ne sont pas redessinées.
 
-### **Conserver le thème source lors du déplacement de diapositives**
+### **Preserve a Source Theme When Moving Slides**
 
-Si vous devez déplacer une diapositive vers une autre présentation tout en conservant son design d’origine, clonez le master source dans la présentation cible avec [MasterSlideCollection.addClone](https://reference.aspose.com/slides/nodejs-java/aspose.slides/masterslidecollection/), puis clonez la diapositive avec [SlideCollection.addClone](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slidecollection/) et le master cloné. Cela transporte le master, ses dispositions et le thème associé ensemble.
+Si vous devez déplacer une diapositive vers une autre présentation tout en conservant son design original, clonez le master source dans la présentation cible avec [MasterSlideCollection.addClone](https://reference.aspose.com/slides/nodejs-java/aspose.slides/masterslidecollection/), puis clonez la diapositive avec [SlideCollection.addClone](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slidecollection/) et le master cloné. Cela transporte le master, ses dispositions et le thème associé ensemble.
 
 ```javascript
 const aspose = {};
@@ -372,11 +441,11 @@ try {
 }
 ```
 
-C’est le flux de travail recommandé lorsque la diapositive source doit conserver le même aspect dans la destination. Simplement cloner le contenu sur un master de destination sans lien peut modifier les couleurs, polices, arrière‑plans et effets dictés par le thème.
+C’est le flux de travail recommandé lorsque la diapositive source doit conserver le même aspect dans la destination. Cloner simplement le contenu sur un master de destination non lié peut modifier les couleurs, polices, arrière‑plans et effets dictés par le thème.
 
-### **Appliquer les valeurs du thème à une diapositive existante**
+### **Apply Theme Values to an Existing Slide**
 
-Si la diapositive cible doit rester sur son master et sa disposition actuels, initialisez un remplacement au niveau de la diapositive à partir du thème source. Les méthodes [OverrideTheme.initColorSchemeFrom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/overridetheme/), [OverrideTheme.initFontSchemeFrom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/overridetheme/) et [OverrideTheme.initFormatSchemeFrom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/overridetheme/) copient les trois principaux composants du thème dans le remplacement.
+Si la diapositive cible doit rester sur son master et sa disposition actuels, initialisez une substitution au niveau de la diapositive à partir du thème source. Les méthodes [OverrideTheme.initColorSchemeFrom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/overridetheme/), [OverrideTheme.initFontSchemeFrom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/overridetheme/) et [OverrideTheme.initFormatSchemeFrom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/overridetheme/) copient les trois principaux composants du thème dans la substitution.
 
 ```javascript
 const aspose = {};
@@ -403,11 +472,11 @@ try {
 }
 ```
 
-Cela modifie le thème utilisé par cette diapositive sans toucher au thème hérité par les autres diapositives. Pour supprimer le remplacement local et revenir aux valeurs héritées, appelez [OverrideTheme.clear](https://reference.aspose.com/slides/nodejs-java/aspose.slides/overridetheme/).
+Cela modifie le thème utilisé par cette diapositive sans changer le thème hérité par les autres diapositives. Pour supprimer la substitution locale et revenir aux valeurs héritées, appelez [OverrideTheme.clear](https://reference.aspose.com/slides/nodejs-java/aspose.slides/overridetheme/).
 
-### **Appliquer un remplacement de thème à une disposition**
+### **Apply a Theme Override to a Layout**
 
-Un remplacement au niveau de la disposition s’applique aux diapositives qui utilisent cette disposition, sauf si une diapositive possède son propre remplacement. Les mêmes méthodes d’initialisation peuvent être utilisées via le [LayoutSlideThemeManager](https://reference.aspose.com/slides/nodejs-java/aspose.slides/layoutslidethememanager/) :
+Une substitution au niveau de la disposition s’applique aux diapositives qui utilisent cette disposition, sauf si une diapositive particulière possède sa propre substitution. Les mêmes méthodes d’initialisation peuvent être utilisées via le [LayoutSlideThemeManager](https://reference.aspose.com/slides/nodejs-java/aspose.slides/layoutslidethememanager/) :
 
 ```javascript
 const aspose = {};
@@ -434,24 +503,24 @@ try {
 }
 ```
 
-Utilisez un thème au niveau du master ou de la présentation lorsque de nombreuses dispositions et diapositives doivent partager la même conception de base, un remplacement de disposition lorsqu’une famille de dispositions nécessite un style différent, et un remplacement de diapositive uniquement pour de véritables exceptions. Un nombre excessif de remplacements au niveau de la diapositive rend les changements globaux ultérieurs du thème plus difficiles à prévoir.
+Utilisez un thème au niveau du master ou de la présentation lorsque de nombreuses dispositions et diapositives doivent partager le même design de base, une substitution de disposition lorsqu’une famille de dispositions nécessite un style différent, et une substitution de diapositive uniquement pour de vraies exceptions. Un excès de substitutions au niveau de la diapositive rend les changements globaux du thème plus difficiles à prévoir.
 
 
 <!-- visual-explanation:presentation-theme:start -->
-[![Un thème master alimente deux dispositions ; un remplacement de disposition affecte ses diapositives sauf une diapositive avec un remplacement plus local.](visual-presentation-theme-20ad12f2193b.svg)](visual-presentation-theme-20ad12f2193b.svg)
+[![Un thème master alimente deux dispositions ; une substitution de disposition affecte ses diapositives sauf une diapositive avec une substitution plus locale.](visual-presentation-theme-20ad12f2193b.svg)](visual-presentation-theme-20ad12f2193b.svg)
 
-*Un remplacement de disposition s’applique aux diapositives utilisant cette disposition sauf si une diapositive fournit son propre remplacement. Les valeurs basées sur le thème suivent leur schéma résolu ; les objets formatés explicitement peuvent conserver leur apparence locale. Gardez les remplacements aussi ciblés que l’exception de conception prévue.*
+*Une substitution de disposition s’applique aux diapositives utilisant cette disposition à moins qu’une diapositive fournisse sa propre substitution. Les valeurs basées sur le thème suivent leur schéma résolu ; les objets explicitement formatés peuvent conserver leur apparence locale. Gardez les substitutions aussi limitées que l’exception de design prévue.*
 <!-- visual-explanation:presentation-theme:end -->
 
-## **Mettre à jour les styles d’arrière‑plan du thème**
+## **Update Theme Background Styles**
 
-Les remplissages d’arrière‑plan du thème sont stockés dans [FormatScheme.getBackgroundFillStyles](https://reference.aspose.com/slides/nodejs-java/aspose.slides/formatscheme/). PowerPoint peut présenter davantage d’options d’arrière‑plan dans son interface que le nombre de définitions de remplissage réellement stockées dans cette collection, car l’interface peut combiner les remplissages du thème avec les couleurs du thème et d’autres références de style.
+Les remplissages d’arrière‑plan du thème sont stockés dans [FormatScheme.getBackgroundFillStyles](https://reference.aspose.com/slides/nodejs-java/aspose.slides/formatscheme/). PowerPoint peut présenter plus d’options d’arrière‑plan dans son interface utilisateur que le nombre de définitions de remplissage réellement stockées dans cette collection, car l’UI peut combiner les remplissages du thème avec les couleurs du thème et d’autres références de style.
 
 ![Galerie de styles d’arrière‑plan PowerPoint pour un thème de présentation](presentation-design_8.png)
 
-Avant d’utiliser un style d’arrière‑plan, inspectez la collection stockée et la valeur actuelle de [Background.getStyleIndex](https://reference.aspose.com/slides/nodejs-java/aspose.slides/background/). Un indice de style de `0` signifie aucun remplissage thématisé ; les valeurs positives sont des références de style d’arrière‑plan du thème. Cela diffère de l’indexation directe de la collection JavaScript, où `0` désigne le premier élément stocké. Ne supposez pas que chaque présentation contient le même nombre de styles de remplissage d’arrière‑plan.
+Avant d’utiliser un style d’arrière‑plan, inspectez la collection stockée et le [Background.getStyleIndex](https://reference.aspose.com/slides/nodejs-java/aspose.slides/background/) actuel. Un indice de style de `0` signifie aucun remplissage thématisé ; les valeurs positives sont des références de style d’arrière‑plan du thème. Cela diffère de l’indexation directe de la collection JavaScript, où l’indice `0` correspond au premier élément stocké. Ne supposez pas que chaque présentation contient le même nombre de styles de remplissage d’arrière‑plan.
 
-L’exemple suivant indique le nombre de remplissages d’arrière‑plan disponibles, attribue une référence d’arrière‑plan thématisé au premier master et enregistre la présentation :
+L’exemple suivant indique le nombre de remplissages d’arrière‑plan disponibles, affecte une référence d’arrière‑plan thématisé au premier master, puis enregistre la présentation :
 
 ```javascript
 const aspose = {};
@@ -476,25 +545,29 @@ try {
 }
 ```
 
-Le résultat visible dépend de l’entrée du thème référencée par le master et de tout remplacement d’arrière‑plan au niveau de la disposition ou de la diapositive. Si une diapositive utilise son propre arrière‑plan, modifier uniquement l’arrière‑plan du master peut ne pas affecter cette diapositive. Utilisez [Background.getEffective](https://reference.aspose.com/slides/nodejs-java/aspose.slides/background/) lorsque vous devez connaître l’arrière‑plan final après application de l’héritage.
+Le résultat visible dépend de l’entrée de thème référencée par le master et des éventuelles substitutions d’arrière‑plan au niveau de la disposition ou de la diapositive. Si une diapositive utilise son propre arrière‑plan, modifier uniquement l’arrière‑plan du master peut ne pas affecter cette diapositive. Utilisez [Background.getEffective](https://reference.aspose.com/slides/nodejs-java/aspose.slides/background/) lorsque vous avez besoin de connaître l’arrière‑plan final après application de l’héritage.
 
-{{% alert color="warning" title="Warning" %}}
-Ne traitez pas l’indice de style comme un indice de collection zéro‑based. Évitez également de coder en dur un numéro de style provenant d’un fichier et de supposer qu’il a la même apparence dans un autre fichier ; les définitions de style du thème sont spécifiques à chaque présentation.
+{{% alert color="warning" title="Avertissement" %}}
+
+Ne traitez pas l’indice de style comme un indice de collection basé sur zéro. Évitez également de coder en dur un numéro de style d’un fichier et de supposer qu’il a la même apparence dans un autre fichier ; les définitions de styles de thème sont spécifiques à chaque présentation.
+
 {{% /alert %}}
 
-{{% alert color="info" title="Tip" %}}
-Pour le formatage direct de l’arrière‑plan et l’héritage de l’arrière‑plan, consultez [Presentation Background](/slides/fr/nodejs-java/presentation-background/).
+{{% alert color="info" title="Astuce" %}}
+
+Pour le formatage direct de l’arrière‑plan et l’héritage d’arrière‑plan, voir [Presentation Background](/slides/fr/nodejs-java/presentation-background/).
+
 {{% /alert %}}
 
-## **Mettre à jour les effets du thème**
+## **Update Theme Effects**
 
-Un schéma de format du thème contient des collections distinctes de remplissages, de lignes et d’effets exposées via [FormatScheme.getFillStyles](https://reference.aspose.com/slides/nodejs-java/aspose.slides/formatscheme/), [FormatScheme.getLineStyles](https://reference.aspose.com/slides/nodejs-java/aspose.slides/formatscheme/) et [FormatScheme.getEffectStyles](https://reference.aspose.com/slides/nodejs-java/aspose.slides/formatscheme/). Les thèmes Office typiques contiennent souvent trois entrées de style principales correspondant visuellement à des formats subtils, modérés et intenses, mais le code doit inspecter chaque collection au lieu de supposer un nombre fixe.
+Un jeu de formats de thème contient des collections séparées de styles de remplissage, de ligne et d’effet exposées via [FormatScheme.getFillStyles](https://reference.aspose.com/slides/nodejs-java/aspose.slides/formatscheme/), [FormatScheme.getLineStyles](https://reference.aspose.com/slides/nodejs-java/aspose.slides/formatscheme/) et [FormatScheme.getEffectStyles](https://reference.aspose.com/slides/nodejs-java/aspose.slides/formatscheme/). Les thèmes Office typiques contiennent souvent trois entrées principales qui correspondent visuellement à des formats subtils, modérés et intenses, mais le code doit inspecter chaque collection au lieu de supposer un nombre fixe.
 
 ![Effets de thème subtils, modérés et intenses appliqués à la même forme](presentation-design_10.png)
 
-Lorsque vous accédez à ces collections en JavaScript, l’indice de la collection est zéro‑based : l’indice `0` correspond au premier style stocké et l’indice `2` au troisième. Les indices de référence de style d’une forme constituent un concept séparé, exposé via [ShapeStyle](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapestyle/). Modifier un style de thème affecte les formes qui le référencent ; les formes avec un formatage direct peuvent rester inchangées.
+Lorsque vous accédez à ces collections en JavaScript, l’indice de la collection est basé sur zéro : l’indice `0` correspond au premier style stocké et l’indice `2` au troisième. Les indices de référence de style d’une forme constituent un concept séparé, exposé via [ShapeStyle](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapestyle/). Modifier un style de thème affecte les formes qui référencent ce style ; les formes avec un formatage direct peuvent rester inchangées.
 
-L’exemple suivant vérifie que les entrées de style requises existent, modifie le premier style de ligne, modifie le troisième style de remplissage, active une ombre extérieure dans le troisième style d’effet, puis enregistre le résultat :
+L’exemple suivant vérifie que les entrées de style requises existent, change le premier style de ligne, change le troisième style de remplissage, active une ombre extérieure dans le troisième style d’effet, et enregistre le résultat :
 
 ```javascript
 const aspose = {};
@@ -521,15 +594,15 @@ try {
 }
 ```
 
-Pour les formes qui référencent ces emplacements, le premier style de ligne du thème devient rouge, le troisième style de remplissage du thème devient vert forêt plein, et le troisième style d’effet gagne une ombre extérieure avec une distance de 10 points. Le résultat visuel exact dépend toujours des emplacements de style référencés par chaque forme et si un formatage direct remplace le thème.
+Pour les formes qui référencent ces emplacements, le premier style de ligne du thème devient rouge, le troisième style de remplissage du thème devient vert forêt plein, et le troisième style d’effet gagne une ombre extérieure avec une distance de 10 points. Le résultat visuel exact dépend toujours des emplacements de style référencés par chaque forme et du fait que le formatage direct puisse remplacer le thème.
 
-![Styles d’effet du thème après modification des paramètres de ligne, de remplissage et d’ombre](presentation-design_11.png)
+![Styles d’effet du thème après modification des réglages de ligne, de remplissage et d’ombre](presentation-design_11.png)
 
-## **Sélectionner les styles de remplissage et de ligne du thème pour une forme**
+## **Select Theme Fill and Line Styles for a Shape**
 
-Une forme peut sélectionner indépendamment son remplissage et son contour via [ShapeStyle.setFillStyleIndex](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapestyle/setfillstyleindex/) et [ShapeStyle.setLineStyleIndex](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapestyle/setlinestyleindex/). Pour chaque méthode, l’indice `1` sélectionne la première entrée de la collection de thème correspondante (`get_Item(0)`), et l’indice `2` sélectionne la deuxième (`get_Item(1)`).
+Une forme peut sélectionner indépendamment son remplissage et son contour via [ShapeStyle.setFillStyleIndex](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapestyle/#setFillStyleIndex) et [ShapeStyle.setLineStyleIndex](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapestyle/#setLineStyleIndex). Pour chaque méthode, l’indice `1` sélectionne la première entrée de la collection de thème correspondante (`get_Item(0)`), et l’indice `2` sélectionne la deuxième (`get_Item(1)`).
 
-L’exemple suivant crée deux styles de remplissage (or et bleu ciel) et deux styles de ligne (bleu foncé à 6 pt et rouge foncé à 12 pt) dans le thème par défaut d’une nouvelle présentation. Il enregistre la diapositive à trois étapes afin que vous puissiez comparer les résultats dans PowerPoint.
+L’exemple suivant configure deux styles de remplissage (or et bleu ciel) et deux styles de ligne (bleu foncé à 6 pt et rouge foncé à 12 pt) dans le thème par défaut d’une nouvelle présentation. Il enregistre la diapositive à trois étapes afin que vous puissiez comparer les résultats dans PowerPoint.
 
 ```javascript
 const aspose = {};
@@ -577,21 +650,21 @@ try {
 
 | Styles initiaux | Modifier le contour droit | Modifier le premier remplissage du thème |
 |:---:|:---:|:---:|
-| ![Rectangles or et bleu ciel avec des contours fins bleu foncé correspondants](theme-style-initial.png) | ![Le rectangle bleu ciel possède maintenant un contour épais rouge foncé](theme-style-line-changed.png) | ![Le rectangle gauche devient vert et les deux contours restent inchangés](theme-style-fill-changed.png) |
+| ![Rectangles or et bleu‑ciel avec contours fins bleu foncé correspondants](theme-style-initial.png) | ![Le rectangle bleu‑ciel possède maintenant un contour épais rouge foncé](theme-style-line-changed.png) | ![Le rectangle gauche devient vert et les deux contours restent inchangés](theme-style-fill-changed.png) |
 
 Sélectionner un style de ligne différent ne change que le contour du rectangle droit. Modifier le premier remplissage du thème met à jour chaque forme qui l’utilise. Ici, seul le rectangle gauche devient vert.
 
-Sur une forme existante, une couleur de remplissage locale, une couleur de ligne ou une épaisseur de ligne peut remplacer cette partie du style du thème. Si la modification d’un indice de style n’a aucun effet visible, vérifiez le [formatage direct](/slides/fr/nodejs-java/shape-formatting/) de la forme.
+Sur une forme existante, une couleur de remplissage locale, une couleur de ligne ou une épaisseur de ligne peut remplacer cette partie du style de thème. Si la modification d’un indice de style n’a aucun effet visible, vérifiez le [formatage direct](/slides/fr/nodejs-java/shape-formatting/) de la forme.
 
-## **Déterminer si un remplissage plein effectif utilise une couleur de thème**
+## **Determine Whether an Effective Solid Fill Uses a Theme Color**
 
-Un remplissage peut être stocké directement sur un objet ou hériter d’un paragraphe, d’une disposition, d’un master, d’un style de thème ou d’un autre niveau de formatage. Appelez [FillFormat.getEffective](https://reference.aspose.com/slides/nodejs-java/aspose.slides/fillformat/) pour résoudre cette hiérarchie en un instantané de remplissage effectif immuable. Vérifiez d’abord la valeur de `getFillType`. Ce n’est que lorsque celle‑ci est `FillType.Solid` que vous devez lire les propriétés du remplissage plein.
+Un remplissage peut être stocké directement sur un objet ou hérité d’un paragraphe, d’une disposition, d’un master, d’un style de thème ou d’un autre niveau de formatage. Appelez [FillFormat.getEffective](https://reference.aspose.com/slides/nodejs-java/aspose.slides/fillformat/) pour résoudre cette hiérarchie en un instantané immuable de remplissage effectif. Vérifiez d’abord la valeur retournée par `getFillType`. Ce n’est que lorsqu’elle vaut `FillType.Solid` que vous devez lire les propriétés du remplissage plein.
 
-Pour un remplissage plein, `getSolidFillColor` renvoie la valeur RVB finale rendue après héritage, recherche dans le thème et application des transformations de couleur. La méthode `getSolidFillSchemeColor` renvoie le slot logique [SchemeColor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/schemecolor/) correspondant, tel que `Text1` ou `Accent6`. Une valeur de `SchemeColor.NotDefined` signifie que le remplissage plein effectif n’est pas basé sur une couleur de schéma. Dans un flux où les remplissages sont soit des couleurs de thème soit des couleurs RVB directes, cette valeur identifie un remplissage RVB direct.
+Pour un remplissage plein, `getSolidFillColor` renvoie la valeur RVB finale rendue après héritage, recherche dans le thème et application des transformations de couleur. La méthode `getSolidFillSchemeColor` renvoie l’emplacement logique correspondant du [SchemeColor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/schemecolor/), tel que `Text1` ou `Accent6`. Une valeur `SchemeColor.NotDefined` signifie que le remplissage plein effectif ne repose pas sur une couleur de jeu. Dans un flux où les remplissages sont soit des couleurs de thème, soit des couleurs RVB directes, cette valeur identifie un remplissage RVB direct.
 
-N’utilisez pas uniquement la valeur locale de [ColorFormat.getSchemeColor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/colorformat/) pour classifier un remplissage. Par exemple, une portion de texte peut ne pas avoir de couleur de schéma définie localement, son valeur locale étant `NotDefined`, tandis que son remplissage effectif hérite d’une couleur de thème et se résout en `Text1` ou `Accent6`. Inversement, `getSolidFillSchemeColor` indique quel slot logique du thème a produit la couleur effective, mais ne précise pas si ce slot provient de l’objet, du paragraphe, de la disposition, du master ou d’un autre niveau de la hiérarchie de formatage.
+N’utilisez pas la valeur locale de [ColorFormat.getSchemeColor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/colorformat/) seule pour classer un remplissage. Par exemple, une portion de texte peut ne pas définir localement de couleur de jeu, donc sa valeur locale est `NotDefined`, alors que son remplissage effectif hérite d’une couleur de thème et se résout en `Text1` ou `Accent6`. En revanche, `getSolidFillSchemeColor` indique quel emplacement logique du thème a produit la couleur effective, mais ne précise pas si cet emplacement provient de l’objet, du paragraphe, de la disposition, du master ou d’un autre niveau de la hiérarchie.
 
-L’exemple suivant charge une présentation, examine les remplissages des formes et des portions de texte, imprime chaque valeur RVB finale et la couleur de schéma associée, et signale les remplissages pleins qui ne suivront pas les changements de couleur du thème :
+L’exemple suivant charge une présentation, analyse les remplissages des formes et des portions de texte, imprime chaque valeur RVB finale et la couleur de jeu associée, et signale les remplissages pleins qui ne suivront pas les changements de couleur du thème :
 
 ```javascript
 const aspose = {};
@@ -659,13 +732,13 @@ try {
 }
 ```
 
-La branche `NotDefined` fournit une liste d’audit des remplissages pleins qui ne répondront pas aux modifications des slots de couleur du thème. Examinez ces objets lorsqu’une présentation doit suivre une nouvelle palette de marque. La valeur RVB rapportée affiche toujours l’apparence actuelle, tandis que la valeur de schéma explique si cette apparence est liée au thème.
+La branche `NotDefined` fournit une liste d’audit des remplissages pleins qui ne réagiront pas aux changements des emplacements de couleur du thème. Révisez ces objets lorsqu’une présentation doit suivre une nouvelle palette de marque. La valeur RVB rapportée montre toujours l’apparence actuelle, tandis que la valeur de jeu explique si cette apparence est liée au thème.
 
-Les objets de format effectif sont des instantanés. Après modification du thème de la présentation, d’un remplacement de thème ou de tout formatage hérité, appelez de nouveau `getEffective` et lisez un nouvel objet de remplissage effectif avant de comparer ou de rapporter les couleurs.
+Les objets de formatage effectif sont des instantanés. Après avoir modifié le thème de la présentation, une substitution de thème ou tout formatage hérité, appelez à nouveau `getEffective` et lisez un nouvel objet de remplissage effectif avant de comparer ou d’afficher les couleurs.
 
-## **Lire les valeurs effectives du thème**
+## **Read Effective Theme Values**
 
-Les objets de thème bruts indiquent ce qui est défini à un niveau donné. Les valeurs effectives indiquent ce qu’une diapositive ou une forme utilise réellement après résolution des héritages et des remplacements locaux. Pour une diapositive, appelez [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseoverridethememanager/). Pour un arrière‑plan, utilisez [Background.getEffective](https://reference.aspose.com/slides/nodejs-java/aspose.slides/background/), et pour un remplissage, utilisez [FillFormat.getEffective](https://reference.aspose.com/slides/nodejs-java/aspose.slides/fillformat/).
+Les objets de thème bruts indiquent ce qui est défini à un niveau donné. Les valeurs effectives indiquent ce qu’une diapositive ou une forme utilise réellement après résolution des héritages et des substitutions locales. Pour une diapositive, appelez [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseoverridethememanager/). Pour un arrière‑plan, utilisez [Background.getEffective](https://reference.aspose.com/slides/nodejs-java/aspose.slides/background/), et pour un remplissage, utilisez [FillFormat.getEffective](https://reference.aspose.com/slides/nodejs-java/aspose.slides/fillformat/).
 
 L’exemple suivant lit le thème effectif, l’arrière‑plan et le premier remplissage de forme d’une diapositive :
 
@@ -696,22 +769,22 @@ try {
 }
 ```
 
-Utilisez les données effectives pour le diagnostic de rendu, la validation et les comparaisons. Si vous inspectez uniquement [Presentation.getMasterTheme](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presentation/getmastertheme/), vous pouvez passer à côté d’un remplacement de master, de disposition, de diapositive ou de forme qui modifie l’apparence finale.
+Utilisez les données effectives pour le diagnostic du rendu, la validation et les comparaisons. Si vous inspectez uniquement [Presentation.getMasterTheme](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presentation/#getMasterTheme), vous pouvez manquer une substitution de master, de disposition, de diapositive ou de forme qui modifie l’apparence finale.
 
 ## **FAQ**
 
-**L’application d’un thème externe affecte‑t‑elle chaque diapositive de la présentation ?**
+**Appliquer un thème externe affecte‑t‑il chaque diapositive de la présentation ?**
 
-Non. [MasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/nodejs-java/aspose.slides/masterslide/) ne réaffecte que les diapositives dépendantes du master sélectionné. Les diapositives utilisant d’autres masters conservent leurs thèmes existants.
+Non. [MasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/nodejs-java/aspose.slides/masterslide/) ne réaffecte que les diapositives qui dépendent du master sélectionné. Les diapositives utilisant d’autres masters conservent leurs thèmes existants.
 
-**Puis‑je appliquer un thème à une seule diapositive sans modifier le master ?**
+**Puis‑je appliquer un thème à une seule diapositive sans changer le master ?**
 
-Oui. Utilisez le [SlideThemeManager](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slidethememanager/) de la diapositive et initialisez son thème de remplacement. Le changement reste local à cette diapositive ; les autres diapositives continuent d’hériter de leurs thèmes existants.
+Oui. Utilisez le [SlideThemeManager](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slidethememanager/) de la diapositive et initialisez sa substitution de thème. Le changement reste local à cette diapositive ; les autres diapositives continuent d’hériter de leurs thèmes actuels.
 
-**Quelle est la méthode la plus sûre pour transférer un thème d’une présentation à une autre ?**
+**Quelle est la manière la plus sûre de transférer un thème d’une présentation à une autre ?**
 
-Lorsque vous déplacez une diapositive tout en conservant son apparence source, clonez le master source dans la destination et clonez la diapositive avec ce master en utilisant [MasterSlideCollection.addClone](https://reference.aspose.com/slides/nodejs-java/aspose.slides/masterslidecollection/) et [SlideCollection.addClone](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slidecollection/). Cela conserve le master, les dispositions et le thème ensemble.
+Lors du déplacement d’une diapositive tout en conservant son apparence source, clonez le master source dans la destination et clonez la diapositive avec ce master en utilisant [MasterSlideCollection.addClone](https://reference.aspose.com/slides/nodejs-java/aspose.slides/masterslidecollection/) et [SlideCollection.addClone](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slidecollection/). Ceci garde le master, les dispositions et le thème ensemble.
 
-**Comment voir les valeurs effectives après héritage et remplacements ?**
+**Comment puis‑je voir les valeurs effectives après héritage et substitutions ?**
 
-Utilisez [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseoverridethememanager/) pour un thème de diapositive ou de disposition et les méthodes de données effectives correspondantes pour les objets de format tels que [Background.getEffective](https://reference.aspose.com/slides/nodejs-java/aspose.slides/background/) et [FillFormat.getEffective](https://reference.aspose.com/slides/nodejs-java/aspose.slides/fillformat/). Ces API renvoient les valeurs résolues après l’application de l’héritage et des remplacements.
+Utilisez [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseoverridethememanager/) pour une diapositive ou un thème de disposition, ainsi que les méthodes de données effectives correspondantes pour les objets de format comme [Background.getEffective](https://reference.aspose.com/slides/nodejs-java/aspose.slides/background/) et [FillFormat.getEffective](https://reference.aspose.com/slides/nodejs-java/aspose.slides/fillformat/). Ces API renvoient les valeurs résolues après application des héritages et des substitutions.

@@ -1,47 +1,47 @@
 ---
-title: Diagram adat-sorozatok kezelése prezentációkban C++-ban
-linktitle: Adat-sorozatok
+title: Diagram adat sorozatok kezelése prezentációkban C++-ban
+linktitle: Adatsorozatok
 type: docs
 url: /hu/cpp/chart-series/
 keywords:
-- diagram sorozatok
+- diagram sorozat
 - sorozat átfedés
 - sorozat szín
 - kategória szín
 - sorozat név
-- adat pont
-- sorozat hézag
+- adatpont
+- sorozat rés
 - PowerPoint
 - prezentáció
 - C++
 - Aspose.Slides
-description: "Tudja meg, hogyan kezelheti a diagram sorozatokat, adatpontokat, munkafüzetcellákat, formázást, átfedést, hézag szélességet és a negatív értékeket prezentációkban C++-ban."
+description: "Ismerje meg, hogyan kezelje a diagram sorozatokat, adatpontokat, munkafüzet cellákat, formázást, átfedést, rés szélességet és negatív értékeket prezentációkban C++-ban."
 ---
 ## **Áttekintés**
 
-A diagram tárolhatja az ábrázolt értékeket a munkafüzet celláiban vagy közvetlenül numerikus literálokként. Egy [IChartSeries](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/) egy összefüggő értékcsoportot képvisel, és minden [IChartDataPoint](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapoint/) egy pontot jelent ebben a sorozatban. Az [IChartCategory](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartcategory/) objektumok a sorozatok által megosztott címkéket vagy csoportosítási értékeket biztosítják. Az alapértelmezett adatokkal létrehozott diagramokban a sorozatneveket, kategóriákat és pontértékeket a diagram munkafüzetének [IChartDataCell](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatacell/) objektumai használják.
+Egy diagram tárolhatja ábrázolt értékeit munkafüzet cellákban vagy közvetlenül numerikus literálokként. Az [IChartSeries](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/) egy kapcsolódó értékek halmazát képviseli, és minden [IChartDataPoint](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapoint/) egy pontot jelöl ebben a sorozatban. Az [IChartCategory](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartcategory/) objektumok a sorozatok által közösen használt címkéket vagy csoportosítási értékeket biztosítják. Az alapértelmezett adatokkal létrehozott diagramokban a sorozatnevek, kategóriák és pontértékek az [IChartDataCell](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatacell/) objektumokat használják a diagram munkafüzetéből.
 
-Egy tipikus kategóriadiagram esetén az alapértelmezett munkafüzet a 0‑s sort használja a sorozatnevekhez, a 0‑s oszlopot a kategórianévhez, a maradék cellákat pedig a sorozatértékeknek. A [IChartDataWorkbook::GetCell](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdataworkbook/getcell/) számára megadott munkalap‑, sor‑ és oszlopindexek nullától indulnak. Ez a felépítés hasznos, ha alapértelmezett adatokkal hoz létre diagramot, de ne feltételezze, hogy minden meglévő diagram ezt használja. Betöltött prezentáció esetén ellenőrizze a sorozatok, kategóriák és adatpontok által hivatkozott cellákat, mielőtt a munkafüzet értékeit megváltoztatná.
+Tipikus kategória diagram esetén az alapértelmezett munkafüzet az 0‑s sort használja a sorozatnevekhez, a 0‑s oszlopot a kategórianévhez, a többi cellát a sorozatértékekhez. A [IChartDataWorkbook::GetCell](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdataworkbook/getcell/) metódusnak átadott munkalap, sor és oszlop indexek nullához képest kezdődnek. Ez a felállás hasznos, ha alapértelmezett adatokkal hozol létre diagramot, de ne feltételezd, hogy minden meglévő diagram ezt használja. Egy betöltött prezentáció esetén ellenőrizd a sorozatok, kategóriák és adatpontok által hivatkozott cellákat, mielőtt megváltoztatnád a munkafüzet értékeit.
 
-A diagram beállítások három különböző hatókörrel rendelkeznek:
+Diagram beállítások három különböző hatókörben vannak:
 
-- Sorozatszintű beállítások, például az [IChartSeries::get_Format](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/get_format/), alapértelmezett megjelenést biztosítanak egy sorozat összes pontjának.
-- Adatpont beállítások, például az [IChartDataPoint::get_Format](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapoint/get_format/), felülírják a sorozat megjelenését egy pont esetén.
-- Csoport beállítások kompatibilis sorozatokra vonatkoznak, amelyek ugyanahhoz az [IChartSeriesGroup](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseriesgroup/) tartoznak. A csoportot a [IChartSeries::get_ParentSeriesGroup](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/get_parentseriesgroup/) segítségével érheti el, amikor például átfedés vagy hézag szélesség beállítására van szükség.
+- Sorozatszintű beállítások, például [IChartSeries::get_Format](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/get_format/), adja meg az alapértelmezett megjelenést egy sorozat összes pontjának.
+- Adatpont szintű beállítások, például [IChartDataPoint::get_Format](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapoint/get_format/), felülírja a sorozat megjelenését egy pont esetén.
+- Csoport beállítások alkalmazhatóak kompatibilis sorozatokra, amelyek ugyanahhoz az [IChartSeriesGroup](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseriesgroup/) tartoznak. A csoportot a [IChartSeries::get_ParentSeriesGroup](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/get_parentseriesgroup/) segítségével érheted el, ha például az átfedést vagy a részesedés szélességét kell beállítanod.
 
-Ha nincs kifejezetten beállítva pont‑ vagy sorozatkitöltés, a diagram stílusa és témája határozza meg az automatikus megjelenést. Ha mind a sorozat, mind a pont formázása jelen van, a pont formázása élvez előnyt az adott pontnál.
+Ha nincs explicit pont vagy sorozat kitöltés beállítva, a diagram stílus és téma határozza meg az automatikus megjelenést. Ha mind a sorozat, mind a pont formázása jelen van, a pont formázása felülírja azt a pontot.
 
-![chart-series-powerpoint](chart-series-powerpoint.png)
+![diagram-sor-ppt](chart-series-powerpoint.png)
 
-Csoportos hengerdiagram esetén tekintse meg, hogy a [a 3D sorozattípus vagy oszlop alakjának módosítása](/slides/hu/cpp/3d-chart/#change-the-3d-series-type-and-bar-shape) melyik hatással van az első sorozatra.
+Csoportos henger diagramnál lásd, hogyan [a 3D sorozattípus vagy oszlopsz shape módosítása](/slides/hu/cpp/3d-chart/#change-the-3d-series-type-and-bar-shape) befolyásolja az első sorozatot.
 
 ## **Sorozatértékek beállítása numerikus literálokkal**
 
-Használjon numerikus literálokat, ha a sorozatértékek alkalmazásadatokból vagy számításokból származnak, és nem igényelnek munkalap‑cellahivatkozást. Hívja meg a [set_DataSourceTypeForValues](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapointcollection/set_datasourcetypeforvalues/) metódust a [DataSourceType::DoubleLiterals](https://reference.aspose.com/slides/cpp/aspose.slides.charts/datasourcetype/) értékkel, mielőtt a pontok [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapoint/get_value/) által visszaadott értéket a [set_AsLiteralDouble](https://reference.aspose.com/slides/cpp/aspose.slides.charts/idoublechartvalue/set_asliteraldouble/) segítségével rendeli volna hozzá.
+Használj numerikus literálokat, amikor a sorozat értékei alkalmazásadatokból vagy számításokból származnak, és nem igényelnek munkalap cellahivatkozásokat. Hívd meg a [set_DataSourceTypeForValues](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapointcollection/set_datasourcetypeforvalues/) metódust a [DataSourceType::DoubleLiterals](https://reference.aspose.com/slides/cpp/aspose.slides.charts/datasourcetype/) értékkel, mielőtt a pontok [get_Value](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapoint/get_value/) által visszaadott értéket a [set_AsLiteralDouble](https://reference.aspose.com/slides/cpp/aspose.slides.charts/idoublechartvalue/set_asliteraldouble/) metódussal rendelnéd.
 
-A gyűjtemény beállítása szabályozza az összes pont értékforrás típusát az adott sorozatban. Minden pont [IBaseChartValue::get_DataSourceType](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ibasechartvalue/get_datasourcetype/) jelzi a kiválasztott típust; ezt a gyűjteménybeállítással változtathatja meg. `Worksheet` esetén a [get_AsCell](https://reference.aspose.com/slides/cpp/aspose.slides.charts/isinglecellchartvalue/get_ascell/) segítségével érheti el a hivatkozott cellát. `DoubleLiterals` esetén a [get_AsLiteralDouble](https://reference.aspose.com/slides/cpp/aspose.slides.charts/idoublechartvalue/get_asliteraldouble/) vagy a `set_AsLiteralDouble` használatával olvashatja vagy írhatja a számot közvetlenül.
+A gyűjtemény beállítása szabályozza az összes pont értékének forrástípust ebben a sorozatban. Minden pont [IBaseChartValue::get_DataSourceType](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ibasechartvalue/get_datasourcetype/) jelzi a kiválasztott típust; változtasd meg a gyűjtemény beállításával. `Worksheet` esetén a [get_AsCell](https://reference.aspose.com/slides/cpp/aspose.slides.charts/isinglecellchartvalue/get_ascell/) használható a hivatkozott cella elérésére. `DoubleLiterals` esetén a [get_AsLiteralDouble](https://reference.aspose.com/slides/cpp/aspose.slides.charts/idoublechartvalue/get_asliteraldouble/) vagy a `set_AsLiteralDouble` közvetlen számolvasást vagy -írást tesz lehetővé.
 
-Az alábbi példa oszlopdiagramot hoz létre alapértelmezett sorozattal és kategóriákkal, majd a számított 10, 20, … értékeket rendeli az első sorozat meglévő pontjaihoz. A prezentációt elmenti, újra megnyitja, és kiírja a tárolt értékeket.
+Az alábbi példa egy oszlopdiagramot hoz létre alapértelmezett sorozatokkal és kategóriákkal, majd a már meglévő első sorozat pontjainak értékeit 10, 20, stb. számokra állítja. Elmenti a prezentációt, újra megnyitja, és kiírja a tárolt értékeket.
 
 ```cpp
 #include <DOM/Chart/ChartType.h>
@@ -93,15 +93,15 @@ for (auto i = 0; i < reopenedSeries->get_DataPoints()->get_Count(); i++)
 reopenedPresentation->Dispose();
 ```
 
-A pontérték forrás típusa elkülönül a [IChartData::get_DataSourceType](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdata/get_datasourcetype/) beállítástól, amely a diagram belső vagy külső munkafüzet‑konfigurációját jelöli. A numerikus literálok használata önmagában nem távolítja el a beágyazott munkafüzetet. Ebben a példában a munkafüzet továbbra is elérhető a kategória címkék, sorozatnevek és a többi sorozat számára. Lásd a [Chart Workbook](/slides/hu/cpp/chart-workbook/) útmutatót a munkafüzet kezeléséhez.
+A pontérték forrástípusa különálló a [IChartData::get_DataSourceType](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdata/get_datasourcetype/)‑tól, amely a diagram belső vagy külső munkafüzet konfigurációját azonosítja. A numerikus literálok használata önmagában nem távolítja el a beágyazott munkafüzetet. Ebben a példában a munkafüzet továbbra is elérhető a kategória címkékhez, sorozatnevekhez és a többi sorozathoz. Lásd a [Diagram munkafüzet](/slides/hu/cpp/chart-workbook/) témát a munkafüzet kezeléséről.
 
-Szórt és buborék diagramok esetén hívja meg a [set_DataSourceTypeForXValues](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapointcollection/set_datasourcetypeforxvalues/) és a [set_DataSourceTypeForYValues](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapointcollection/set_datasourcetypeforyvalues/) metódusokat a [get_XValue](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapoint/get_xvalue/) és a [get_YValue](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapoint/get_yvalue/) forrásainak kiválasztásához. A buborék diagramok továbbá a [set_DataSourceTypeForBubbleSizes](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapointcollection/set_datasourcetypeforbubblesizes/) metódust használják a [get_BubbleSize](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapoint/get_bubblesize/) forrásához. Állítsa minden érintett forrást `DoubleLiterals` értékre, mielőtt a `set_AsLiteralDouble` metódussal számokat rendelnél hozzá.
+Szórt és buborék diagramoknál hívd meg a [set_DataSourceTypeForXValues](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapointcollection/set_datasourcetypeforxvalues/) és a [set_DataSourceTypeForYValues](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapointcollection/set_datasourcetypeforyvalues/) metódusokat a [get_XValue](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapoint/get_xvalue/) és a [get_YValue](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapoint/get_yvalue/) forrásainak kiválasztásához. A buborék diagramok a [set_DataSourceTypeForBubbleSizes](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapointcollection/set_datasourcetypeforbubblesizes/)‑t használják a [get_BubbleSize](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapoint/get_bubblesize/) esetén. Állítsd minden alkalmazandó forrást `DoubleLiterals`‑ra, mielőtt a számokat a `set_AsLiteralDouble`‑al rendelnéd.
 
-## **Diagram sorozat átfedésének beállítása**
+## **A diagram sorozat átfedésének beállítása**
 
-[IChartSeries::get_Overlap](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/get_overlap/) jelzi, hogy a 2D diagramokban a sávok vagy oszlopok milyen mértékben fednek át egymást, -100‑tól 100‑ig terjedő százalékban. Ez egy csak‑olvasható leképezése a szülő sorozatcsoport beállításának. Hívja meg az [IChartSeriesGroup::set_Overlap](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseriesgroup/set_overlap/) metódust, hogy frissítse a csoport minden kompatibilis sorozatát. Ez a lehetőség a csoportos sávokat vagy oszlopokat megjelenítő diagramtípusokra vonatkozik; kombinált diagramokban a nem kapcsolódó sorozatcsoportokat nem érinti.
+Az [IChartSeries::get_Overlap](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/get_overlap/) megadja, hogy a 2D diagramban a sávok vagy oszlopok mekkora mértékben átfedik egymást, -100‑tól 100‑ig százalékban. Ez a beállítás csak olvasható projekciója a szülő sorozatcsoport beállításának. Hívd meg az [IChartSeriesGroup::set_Overlap](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseriesgroup/set_overlap/) metódust a csoport minden kompatibilis sorozatának frissítéséhez. Ez a lehetőség a csoportos sávokat vagy oszlopokat megjelenítő diagramtípusokra vonatkozik; a kombinált diagramok nem kapcsolódó sorozatcsoportjait nem befolyásolja.
 
-Az alábbi példa beállítja az átfedést arra a csoportra, amely az első sorozatot tartalmazza:
+Az alábbi példa beállítja az átfedést annak a csoportnak, amelyik az első sorozatot tartalmazza:
 
 ```cpp
 #include <cstdint>
@@ -141,11 +141,11 @@ presentation->Dispose();
 
 Az eredmény:
 
-![The series overlap](series_overlap.png)
+![Sorozat átfedés](series_overlap.png)
 
 ## **A sorozat kitöltőszínének módosítása**
 
-Használja az [IChartSeries::get_Format](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/get_format/) metódust, hogy alapértelmezett kitöltést állítson be egy egész sorozatra. Ha egy pont már rendelkezik kifejezett kitöltéssel, annak a [IChartDataPoint::get_Format](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapoint/get_format/) beállítása felülírja a sorozat kitöltését az adott pontnál.
+Használd az [IChartSeries::get_Format](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/get_format/) metódust a teljes sorozat alapértelmezett kitöltésének megadásához. Ha egy pont már rendelkezik explicit kitöltéssel, annak az [IChartDataPoint::get_Format](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapoint/get_format/) beállítása felülírja a sorozat kitöltését a ponton.
 
 Az alábbi példa szilárd kék kitöltést alkalmaz az első sorozatra:
 
@@ -192,11 +192,11 @@ presentation->Dispose();
 
 Az eredmény:
 
-![The color of the series](series_color.png)
+![Sorozat szín](series_color.png)
 
 ## **A sorozat nevének módosítása**
 
-A sorozat neve a diagram adatmunkafüzetében van tárolva, és általában a legendában jelenik meg. Egy csoportos oszlopdiagram alapértelmezett munkafüzetében a B1 cella (0‑s sor, 1‑s oszlop) tartalmazza az első sorozat nevét. Az alábbi példában a névkonstansok egyértelművé teszik ezt a szerkezetet:
+A sorozat neve a diagram adatmunkafüzetben van tárolva, és általában a jelmagyarázatban jelenik meg. Az alapértelmezett munkafüzet, amely egy csoportos oszlopdiagramhoz jön létre, a B1 cella (0‑s sor, 1‑s oszlop) tartalmazza az első sorozat nevét. Az alábbi példában a névkonstansok egyértelművé teszik ezt a felépítést:
 
 ```cpp
 #include <DOM/Chart/ChartType.h>
@@ -237,7 +237,7 @@ presentation->Save(u"series_name.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-A nevet frissítheti közvetlenül is a [IChartSeries::get_Name](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/get_name/) által már hivatkozott cellán. Ez a megközelítés elkerüli, hogy egy adott sorban és oszlopban lévő cellát feltételezzünk egy meglévő diagramnál:
+A [IChartSeries::get_Name](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/get_name/) által már hivatkozott cellát is módosíthatod. Ez a megközelítés elkerüli, hogy egy meglévő diagram bizonyos sor és oszlop értékére építsünk:
 
 ```cpp
 #include <DOM/Chart/ChartType.h>
@@ -284,15 +284,15 @@ presentation->Dispose();
 
 Az eredmény:
 
-![The series name](series_name.png)
+![Sorozat név](series_name.png)
 
 ### **Sorozat létrehozása több cellából származó névvel**
 
-Összetett sorozatnév akkor hasznos, ha a terméknév és a jelentési időszak külön munkafüzetcellákban van tárolva. Például a `Product A` B1‑ben és a `2026` C1‑ben kombinálható egyetlen sorozatnévvé, miközben mindkét rész továbbra is a forráscellához van kötve.
+Összetett sorozatnév hasznos, ha például a termék neve és a jelentési időszak külön munkafüzet cellákban van. Például a `Product A` a B1‑ben és a `2026` a C1‑ben kombinálható egyetlen sorozatnévvé, miközben mindkét rész hivatkozva marad a forráscellákra.
 
-Használja az [IChartDataWorkbook::GetCellCollection](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdataworkbook/getcellcollection/) metódust a névtartomány lekéréséhez, majd adja át ezt a gyűjteményt az [IChartSeriesCollection::Add](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseriescollection/add/) metódusnak. A `skipHiddenCells` argumentum határozza meg, hogy a rejtett cellák szerepeljenek‑e: a `true` érték kizárja őket, a `false` pedig felveszi. Ebben a példában `false`‑t használunk, hogy a névtartomány minden celláját felvegyük.
+Használd az [IChartDataWorkbook::GetCellCollection](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdataworkbook/getcellcollection/) metódust a névtartomány lekéréséhez, majd add át ezt a gyűjteményt az [IChartSeriesCollection::Add](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseriescollection/add/)‑nak. A `skipHiddenCells` argumentum határozza meg, hogy a rejtett cellák bele legyenek-e foglalva: `true` kizárja őket, `false` belefoglalja. Ez a példa `false`‑t használ a névtartomány minden cellájának bevonásához.
 
-Az alábbi példa egy prezentációt hoz létre egy sorozattal és két adatponttal. A B1:C1 cellák csak a sorozatnevet adják meg; az A2:A3 cellák a kategória címkéket, a B2:B3 cellák pedig a numerikus értékeket szolgáltatják.
+Az alábbi példa egy prezentációt hoz létre egy sorozattal és két adatponttal. A B1:C1 cellák csak a sorozatnevet szolgáltatják; az A2:A3 a kategóriacímkéket, a B2:B3 a numerikus értékeket.
 
 ```cpp
 #include <DOM/Chart/ChartType.h>
@@ -340,7 +340,7 @@ workbook->GetCell(0, 0, 2, reportingPeriod);
 auto nameCells = workbook->GetCellCollection(u"Sheet1!$B$1:$C$1", false);
 auto series = chartData->get_Series()->Add(nameCells, ChartType::ClusteredColumn);
 
-// Különálló cellák biztosítják a kategóriákat és a numerikus adatpontokat.
+// Külön cellák biztosítják a kategóriákat és a numerikus adatpontokat.
 auto northLabel = ObjectExt::Box<String>(u"North");
 auto southLabel = ObjectExt::Box<String>(u"South");
 auto northCategory = workbook->GetCell(0, 1, 0, northLabel);
@@ -358,13 +358,54 @@ presentation->Save(u"composite_series_name.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-Az eredményül kapott sorozatnév `Product A 2026`, a két cellaérték között szóközzel. A legenda ezt egy bejegyzésként jeleníti meg mindkét oszlop esetén. Az alábbi kép mutatja a végeredményt:
+Az eredményül kapott sorozatnév `Product A 2026`, a két cellaérték között szóközzel. A jelmagyarázat egyetlen bejegyzésként jeleníti meg mindkét oszlopot. Az alábbi kép mutatja az eredményt:
 
-![Column chart with North and South values and the composite series name Product A 2026 in the legend](composite_series_name.png)
+![Oszlopdiagram Észak és Dél értékekkel és összetett sorozatnévvel: Product A 2026 a jelmagyarázatban](composite_series_name.png)
 
-## **Az automatikus sorozatszín lekérése**
+### **A sorozatnevek forráscelláinak lekérdezése**
 
-[IChartSeries::GetAutomaticSeriesColor](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/getautomaticseriescolor/) visszaadja a sorozatindex és a diagram stílusa alapján kiszámított színt. Ez a szín akkor kerül felhasználásra, amikor a sorozat kitöltése nincs kifejezetten meghatározva. A metódus meghívása csak a kiszámított színt olvassa, nem állít be új kitöltést.
+A sorozatnév forrásának megállapításához olvasd a [IChartSeries::get_Name](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/get_name/) értékét, és ellenőrizd a [get_DataSourceType](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ibasechartvalue/get_datasourcetype/) visszatérési értékét. `Worksheet` esetén a [GetCellsAddressInWorkbook](https://reference.aspose.com/slides/cpp/aspose.slides.charts/istringchartvalue/getcellsaddressinworkbook/) visszaadja a névhez tartozó cellák címét. Ez a cím kizárja a sorozat numerikus értékeit, és nem jelenti a diagram teljes adatintervallumát.
+
+Más forrástípusok esetén a metódus üres karakterláncot ad vissza. Egy sorozat akkor is rendelkezhet névvel, például egy string literállal, ha nincs munkalapcím elérhető.
+
+Az alábbi példa azt feltételezi, hogy a `sample.pptx` első diájának első alakja egy diagram. Néhány sorozatnév munkalapcellákból származik, egy pedig string literál. A példa kiírja minden nevet, annak forrástípusát és a munkalapcímét, ha elérhető.
+
+```cpp
+#include <DOM/Chart/DataSourceType.h>
+#include <DOM/Chart/IChartData.h>
+#include <DOM/Chart/IChartSeries.h>
+#include <DOM/Chart/IChartSeriesCollection.h>
+#include <DOM/Chart/IStringChartValue.h>
+#include <DOM/IChart.h>
+#include <DOM/ISlide.h>
+#include <DOM/Presentation.h>
+#include <system/console.h>
+#include <system/enum.h>
+#include <system/shared_ptr.h>
+#include <system/string.h>
+
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Charts;
+using namespace System;
+
+auto presentation = MakeObject<Presentation>(u"sample.pptx");
+auto chart = AsCast<IChart>(presentation->get_Slide(0)->get_Shape(0));
+
+auto series = chart->get_ChartData()->get_Series();
+for (auto i = 0; i < series->get_Count(); ++i)
+{
+    auto name = series->idx_get(i)->get_Name();
+    auto address = name->GetCellsAddressInWorkbook();
+
+    Console::WriteLine(u"Series name: " + name->ToString());
+    Console::WriteLine(u"Data source: " + Enum<DataSourceType>::GetName(name->get_DataSourceType()));
+    Console::WriteLine(String::IsNullOrEmpty(address) ? u"No worksheet address is available for this source type." : u"Worksheet address: " + address);
+}
+```
+
+## **Az automatikus sorozatkitöltő szín lekérdezése**
+
+Az [IChartSeries::GetAutomaticSeriesColor](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/getautomaticseriescolor/) visszaadja a sorozatindex és a diagram stílus alapján kiszámított színt. Ez a szín akkor használatos, amikor a sorozat kitöltése nincs explicit módon meghatározva. A metódus meghívása csak az automatikusan kiszámított színt olvassa; új kitöltést nem állít be.
 
 Az alábbi példa kiírja minden alapértelmezett sorozat automatikus színét:
 
@@ -408,7 +449,7 @@ for (int seriesIndex = 0; seriesIndex < seriesCount; seriesIndex++)
 presentation->Dispose();
 ```
 
-Példa kimenet az alapértelmezett diagram stílushoz:
+Alapértelmezett diagramstílus kimenete:
 
 ```text
 Series 0: ff4f81bd
@@ -416,13 +457,13 @@ Series 1: ffc0504d
 Series 2: ff9bbb59
 ```
 
-A pontos színek a diagram stílusától és témájától függnek.
+A pontos színek a diagram stílusától és témájától függenek.
 
-## **Invert kitöltőszín beállítása egy diagram sorozathoz**
+## **Negatív értékek kitöltőszínének invertálása egy diagram sorozatnál**
 
-Oszlop, sáv és buborék sorozatok esetén az [IChartSeries::set_InvertIfNegative](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/set_invertifnegative/) segítségével megjeleníthet negatív értékeket másik kitöltéssel. Állítsa be a szabályos sorozatkitöltést szilárdra, engedélyezze az invertálást, és a negatív érték színét a [IChartSeries::get_InvertedSolidFillColor](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/get_invertedsolidfillcolor/) segítségével adja meg. A negatív számok a munkafüzetben változatlanok maradnak; csak a megjelenésük színe változik.
+Sáv, oszlop és buborék sorozatoknál az [IChartSeries::set_InvertIfNegative](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/set_invertifnegative/) lehetővé teszi, hogy a negatív értékek másik kitöltéssel jelenjenek meg. Állítsd be a normál sorozatkitöltést szilárd színre, engedélyezd az invertálást, és a negatív érték színét a [IChartSeries::get_InvertedSolidFillColor](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/get_invertedsolidfillcolor/) segítségével add meg. A negatív számok a munkafüzetben változatlanok maradnak; csak a megjelenítési színük változik.
 
-Az alábbi példa az alapértelmezett diagramadatokat egy sorozatra cseréli. A munkalap 0‑s sora tartalmazza a sorozat nevét, a 0‑s oszlop a kategória neveket, az 1‑s oszlop pedig az értékeket:
+Az alábbi példa egy sorozattal helyettesíti az alapértelmezett diagramadatot. A munkalap 0‑s sora tartalmazza a sorozat nevét, a 0‑s oszlop a kategória neveket, az 1‑s oszlop pedig az értékeket:
 
 ```cpp
 #include <DOM/Chart/ChartType.h>
@@ -510,9 +551,9 @@ presentation->Dispose();
 
 Az eredmény:
 
-![The inverted solid fill color](inverted_solid_fill_color.png)
+![Invertált szilárd kitöltőszín](inverted_solid_fill_color.png)
 
-Az invertálást egy pont esetén a [IChartDataPoint::set_InvertIfNegative](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapoint/set_invertifnegative/) segítségével is aktiválhatja. Az alábbi példában a sorozatra vonatkozó invertálás ki van kapcsolva, és csak a kiválasztott pontnál van bekapcsolva. A pontnak negatív értéket is adunk, hogy a hatás látható legyen:
+Egyetlen pont invertálását a [IChartDataPoint::set_InvertIfNegative](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapoint/set_invertifnegative/) segítségével engedélyezheted. Az alábbi példában a sorozatra tiltott, a kiválasztott ponton pedig engedélyezett az invertálás. A pont negatív értéket is kap, hogy a hatás látható legyen:
 
 ```cpp
 #include <DOM/Chart/ChartType.h>
@@ -572,7 +613,7 @@ presentation->Dispose();
 
 ## **Egy adott adatpont értékének törlése**
 
-Egy pont kiürítéséhez, anélkül, hogy a többi pontot eltávolítaná, állítsa a mögöttes munkafüzet‑cellát `nullptr`‑ra. Oszlopdiagram esetén a felrajzolt érték a [IChartDataPoint::get_YValue](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapoint/get_yvalue/) segítségével érhető el. Az adatpont a kategória pozíciójában marad, de a diagram a értékét üresként kezeli a diagram üres‑érték beállítása szerint.
+Egy pont üresre állításához a többi pont megtartásával állítsd be a hátsó munkafüzet celláját `nullptr`‑ra. Oszlopdiagram esetén a felrajzolt érték a [IChartDataPoint::get_YValue](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapoint/get_yvalue/) segítségével érhető el. Az adatpont ugyanazon kategóriapozícióban marad, de a diagram a beállított üresérték szabályok szerint üresnek tekinti az értéket.
 
 Az alábbi példa csak a második pontot törli az első sorozatban:
 
@@ -613,17 +654,17 @@ presentation->Save(u"clear_data_point_value.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-A szórt diagramok külön X és Y cellákat használnak, a buborék diagramok pedig méretcellát is. Csak azt a cellát törölje, amely a törölni kívánt értéket reprezentálja. Ne hívja meg az [IChartDataPointCollection::Clear](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapointcollection/clear/) metódust, ha a többi pontot meg szeretné tartani, mert ez a metódus az összes adatpontot eltávolítja a gyűjteményből.
+A szórt diagramok külön X és Y cellákat használnak, a buborék diagramok továbbá egy méretcellát. Csak azt a cellát töröld, amelyik az eltávolítandó értéket tartalmazza. Ne hívd a [IChartDataPointCollection::Clear](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapointcollection/clear/)‑t, ha a többi pontot meg akarod tartani, mert ez a metódus az összes adatpontot eltávolítja a gyűjteményből.
 
-## **Üres cellák megjelenésének szabályozása**
+## **Az üres cellák megjelenítésének szabályozása**
 
-A rejtett cellák, amelyek értéket tartalmaznak, külön helyzetet jelentenek az üres celláktól. A rejtett munkalap‑sorok és -oszlopok adatainak fel‑ vagy letiltásához lásd a [Include Data from Hidden Rows and Columns](/slides/hu/cpp/chart-workbook/#include-data-from-hidden-rows-and-columns) szakaszt.
+A rejtett, de értéket tartalmazó cellák külön esetet jelentenek az üres celláktól. A rejtett munkalap sorok és oszlopok adatainak bele- vagy kizárásához lásd a [Include Data from Hidden Rows and Columns](/slides/hu/cpp/chart-workbook/#include-data-from-hidden-rows-and-columns) oldalt.
 
-Egy üres munkafüzet‑cellát a `0`‑tól különböző hiányzó adatként kell kezelni; egy `0` érték egy ismert numerikus érték. A [IChartDataCell::set_Value](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatacell/set_value/) metódussal `nullptr`‑t adva a cellát üresnek jelöli. Egy numerikus nulla továbbra is nulla marad, függetlenül az üres‑cellás beállítástól.
+Egy üres munkafüzet cella hiányzó adatot jelöl; egy `0` értéket tartalmazó cella ismert numerikus értéket jelent. A [IChartDataCell::set_Value](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatacell/set_value/)‑t `nullptr`‑val hívva egy cellát üressé tehetsz. Egy numerikus nulla továbbra is nulla marad a üres‑cellás beállítástól függetlenül.
 
-Használja az [IChart::set_DisplayBlanksAs](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichart/set_displayblanksas/) metódust, hogy kiválassza, a diagram hogyan jelenítse meg az üres cellákat. Ez a beállítás a teljes diagramra vonatkozik. Megváltoztatja, hogyan vannak a hiányzó értékek lerajzolva, anélkül, hogy az üres munkafüzet‑cellát nullával vagy interpolált értékkel töltené fel.
+Használd a [IChart::set_DisplayBlanksAs](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichart/set_displayblanksas/) metódust, hogy kiválaszd, miként jelenítse meg a diagram az üres cellákat. Ez a beállítás a teljes diagramra vonatkozik. Megváltoztatja, hogyan vannak ábrázolva a hiányzó pontok, anélkül, hogy az üres munkafüzet cellát nullával vagy interpolált értékkel töltené fel.
 
-Az alábbi önálló példa egy vonaldiagramot hoz létre egy sorozattal, a 3‑as nap értékét kiüríti, majd minden módot külön fájlba ment. Bemeneti fájl nem szükséges. A [IChartDataWorkbook](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdataworkbook/) a 0‑s munkalapot, a 0‑s oszlopot használja a kategória címkékhez és az 1‑s oszlopot az értékekhez; a 0‑s sor a sorozat nevét tartalmazza. A végső adatok: `10, 20, empty, 30, 40`.
+Az alábbi önálló példa egy vonaldiagramot hoz létre egy sorozattal, törli a 3‑as nap értékét, és minden módot külön fájlba ment. Bemeneti fájlra nincs szükség. A [IChartDataWorkbook](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdataworkbook/) a 0‑s munkalapot, a 0‑s oszlopot használja a kategória címkékhez, az 1‑s oszlopot az értékekhez; a 0‑s sor a sorozat nevet tartalmazza. A végső adat `10, 20, empty, 30, 40`.
 
 ```cpp
 #include <array>
@@ -677,7 +718,7 @@ for (auto i = 0; i < values.size(); i++)
     series->get_DataPoints()->AddDataPointForLineSeries(valueCell);
 }
 
-// Hagyja a 3. napot valóban üresen, miközben megtartja a kategóriát és az adatpontot.
+// Leave Day 3 genuinely empty, while retaining its category and data point.
 workbook->GetCell(0, 3, 1)->set_Value(nullptr);
 
 auto modes = std::array<DisplayBlanksAsType, 3>{DisplayBlanksAsType::Gap, DisplayBlanksAsType::Zero, DisplayBlanksAsType::Span};
@@ -691,19 +732,19 @@ for (auto mode : modes)
 presentation->Dispose();
 ```
 
-Minden kimeneti fájl a mentés előtt beállított módot tárolja: `empty_cells_Gap.pptx`, `empty_cells_Zero.pptx` és `empty_cells_Span.pptx`. Ha csak egy verziót szeretne menteni, állítsa be a kívánt módot, és egyszer mentse a prezentációt a módok iterálása helyett.
+Minden kimeneti fájl a mentés előtt beállított módot tárolja: `empty_cells_Gap.pptx`, `empty_cells_Zero.pptx` és `empty_cells_Span.pptx`. Ha csak egy verziót szeretnél menteni, állítsd be a kívánt módot, és egyszer mentd a prezentációt a módok iterálása helyett.
 
-Az alábbi összehasonlítás ugyanazt az adatot mutatja mindhárom fájlban. A 3‑as nap minden esetben üres a munkafüzetben:
+Az alábbi összehasonlítás ugyanazt az adatot mutatja mindhárom fájlban. A 3‑as nap a munkafüzetben minden esetben üres:
 
-![Line charts with identical data: Gap breaks the line at Day 3, Zero drops the line to zero, and Span connects Day 2 to Day 4.](display_blanks_as.png)
+![Ures cellák megjelenítése: a Gap szaggatja a vonalat a 3‑as napon, a Zero a vonalat nullához viszi, a Span összeköti a 2‑es és 4‑es napot.](display_blanks_as.png)
 
-A látható hatás a diagram típusától függ. A vonaldiagram mindhárom módot könnyen összehasonlíthatóvá teszi. Oszlop és sáv diagramok esetén nincs vonal, amely összekötné a hiányzó kategóriát, ezért a `Span` nem hoz létre összekötő szegmenst; egy hiányzó oszlop és egy nulla‑magasságú oszlop is hasonlóan nézhet ki. Hasonlóképpen, egy csak marker‑ekkel rendelkező szórt diagramnak nincs összekötő vonala. Ne várjon három különböző eredményt minden diagramtípusnál; ellenőrizze a kimenetet a saját használati esetéhez.
+A látható hatás a diagramtípustól függ. A vonaldiagram könnyen összehasonlítható mindhárom móddal. A sáv és oszlop diagramoknak nincs vonala, ami összekötné a hiányzó kategóriát, ezért a `Span` nem tudja létrehozni a fenti összekötő szegmenst; egy hiányzó oszlop és egy nulla‑magasságú oszlop hasonlóan nézhet ki. Hasonlóan, a csak jelölőkkel rendelkező szórt diagram sem rendelkezik összekötő vonallal. Ne várj három különböző eredményt minden diagramtípusnál; ellenőrizd a kimenetet a saját típusodnál.
 
-## **Sorozat hézagszélességének beállítása**
+## **A sorozat részesedés szélességének beállítása**
 
-A hézagszélesség a szomszédos sáv‑ vagy oszlopcsoportok közötti távolságot jelenti, a sáv vagy oszlop szélességének százalékában kifejezve. Az átfedéshez hasonlóan ez a szülő sorozatcsoporthoz tartozik, nem egyetlen sorozathoz. Hívja meg a [IChartSeriesGroup::set_GapWidth](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseriesgroup/set_gapwidth/) metódust egyszer a csoporton. Nagyobb érték több helyet hoz létre a csoportok között, kisebb érték sűrűbbé teszi őket.
+A részesedés szélessége a szomszédos sáv- vagy oszlopcsoportok közti távolság, a sáv vagy oszlop szélességének százalékában kifejezve. Az átfedéshez hasonlóan ez a beállítás a szülő sorozatcsoporthoz tartozik, nem egyetlen sorozathoz. Hívd meg egyszer a [IChartSeriesGroup::set_GapWidth](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseriesgroup/set_gapwidth/) metódust a csoporthoz. Nagyobb érték nagyobb távolságot eredményez a csoportok között; kisebb érték sűrűbb elrendezést okoz.
 
-Az alábbi példa módosítja a hézagszélességet, és csak a végleges prezentációt menti el:
+Az alábbi példa módosítja a részesedés szélességét, és csak a végleges prezentációt menti:
 
 ```cpp
 #include <cstdint>
@@ -742,15 +783,15 @@ presentation->Dispose();
 
 Az eredmény:
 
-![The gap width](gap_width.png)
+![Részesedés szélesség](gap_width.png)
 
 ## **Sorozatvonalak megjelenítése vagy elrejtése**
 
-A sorozatvonalak vizuálisan összekötik a diagram kapcsolódó részeit. Használja a [IChartSeriesGroup::set_HasSeriesLines](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseriesgroup/set_hasserieslines/) metódust, hogy megjelenítse vagy elrejtse őket a támogatott halmozott sáv‑ és OfPie diagramokban. Kétdimenziós halmozott sáv‑ és oszlopdiagramokban a vonalak a megfelelő stack‑határokat kötik össze a kategóriák között. Pie of Pie és Bar of Pie diagramokban a fő diagramot kötik a másodlagos diagramhoz. Ez a beállítás nem egy általános célú összekötő elem más diagramtípusokhoz.
+A sorozatvonalak vizuálisan összekapcsolják egy diagram kapcsolódó részeit. Használd a [IChartSeriesGroup::set_HasSeriesLines](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseriesgroup/set_hasserieslines/) metódust a támogatott halmozott sáv és OfPie diagramokban való megjelenítésük vagy elrejtésük beállításához. Két dimenziós halmozott sáv és oszlop diagramokban a vonalak a megfelelő réteghatárokat kötik össze a kategóriák között. Pie of Pie és Bar of Pie diagramokban a vonalak a fő ábrát kapcsolják a másodlagos ábrához. Ez a beállítás nem általános összekötő elem más diagramtípusokhoz.
 
-A csoportot a [IChartSeries::get_ParentSeriesGroup](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/get_parentseriesgroup/) segítségével érheti el. A beállítás minden sorozatra vonatkozik a csoportban. Az [IChartSeries::get_HasSeriesLines](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/get_hasserieslines/) csak olvassa az értéket, és tükrözi a szülő csoport beállítását; a csoport setterét kell meghívni a frissítéshez.
+A csoportot a [IChartSeries::get_ParentSeriesGroup](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/get_parentseriesgroup/) segítségével érheted el. A beállítás a csoport minden sorozatára vonatkozik. Az [IChartSeries::get_HasSeriesLines](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/get_hasserieslines/) csak olvassa az értéket, és a szülőcsoport beállítását tükrözi; a csoport beállítót hívd meg a frissítéshez.
 
-Az alábbi példa egy [ChartType::PieOfPie](https://reference.aspose.com/slides/cpp/aspose.slides.charts/charttype/) diagramot hoz létre alapértelmezett adatokkal. Elmenti ugyanazt a diagramot sorozatvonalakkal engedélyezve, majd letiltva, két prezentációt hozva létre összehasonlítás céljából.
+Az alábbi példa egy [ChartType::PieOfPie](https://reference.aspose.com/slides/cpp/aspose.slides.charts/charttype/) diagramot hoz létre alapértelmezett adatokkal. Elmenti ugyanazt a diagramot sorozatvonalakkal engedélyezve, majd letiltva, így két prezentáció keletkezik összehasonlításra.
 
 ```cpp
 #include <DOM/Chart/ChartType.h>
@@ -786,49 +827,49 @@ presentation->Dispose();
 
 | Sorozatvonalak engedélyezve | Sorozatvonalak letiltva |
 | --- | --- |
-| ![Pie of Pie chart with series lines enabled](series_lines_enabled.png) | ![Pie of Pie chart with series lines disabled](series_lines_disabled.png) |
-| A két vonal összeköti a fő pitét a másodlagos pitével. | Mindkét pite látható, de a kapcsoló vonalak rejtve vannak. |
+| ![Pie of Pie diagram sorozatvonalakkal](series_lines_enabled.png) | ![Pie of Pie diagram sorozatvonalak nélkül](series_lines_disabled.png) |
+| A két vonal összeköti a fő tortát a másodlagos tortával. | Mindkét torta látható marad, de a kapcsolódó vonalak rejtve vannak. |
 
-A sorozatvonalak eltérnek az adatcímke‑vezetővonalaktól, amelyek a címkéket kapcsolják az adatpontokhoz; a rácsvonalaktól, amelyek a diagram tengelye mentén jelölik az intervallumokat; és a vonaldiagram vonalaitól, amelyek az adatértékeket reprezentálják. Ez a beállítás nem szabályozza ezeket az elemeket.
+A sorozatvonalak különböznek az adatcímke vezetővonalaitól, amelyek a címkéket kötik az adatpontokhoz; a rácsvonalaktól, amelyek a diagram tengelyeinek intervallumait jelölik; és a vonaldiagram vonalaitól, amelyek az adatértékeket ábrázolják. Ez a beállítás nem befolyásolja ezeket az elemeket.
 
 ## **GYIK**
 
-**Mely diagramtípusok támogatják az adat-sorozatokat?**
+**Mely diagramtípusok támogatják az adat sorozatokat?**
 
-Az összes, a [ChartType](https://reference.aspose.com/slides/cpp/aspose.slides.charts/charttype/) felsorolásban szereplő diagramtípus használ diagramadatokat, de sorozataik nem minden esetben ugyanazt az értékstruktúrát vagy beállítást tartalmazzák. Például a kategóriadiagramok kategóriákat és értékeket használnak, a szórt diagramok X és Y értékeket, a buborék diagramok pedig buborékméreteket. A sorozattípussal megegyező adatpont‑létrehozási módszert kell alkalmazni. Az átfedés és hézagszélesség csak kompatibilis sáv‑ vagy oszlopcsoportokra vonatkozik.
+Az összes, a [ChartType](https://reference.aspose.com/slides/cpp/aspose.slides.charts/charttype/) felsorolásban szereplő diagramtípus használ diagramadatokat, de a sorozataik nem mindegyikük rendelkezik ugyanazzal az értékstruktúrával vagy beállításokkal. Például a kategória diagramok kategóriákat és értékeket használnak, a szórt diagramok X és Y értékeket, a buborék diagramok pedig buborékméreteket adnak hozzá. Használd a sorozattípusnak megfelelő adatpont létrehozó módszert. Az átfedés és a részesedés szélesség csak a kompatibilis sáv vagy oszlop csoportokra vonatkozik.
 
-**Mi az a diagram‑sorozatcsoport?**
+**Mi az a diagram sorozatcsoport?**
 
-Az [IChartSeriesGroup](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseriesgroup/) olyan kompatibilis sorozatokat tartalmaz, amelyek csoportszintű megjelenítési beállításokat osztanak meg. Egy kombinált diagram több mint egy csoportot is tartalmazhat, így egy sorozaton keresztül elért csoport módosítása nem feltétlenül változtatja meg a diagram összes sorozatát.
+Egy [IChartSeriesGroup](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseriesgroup/) kompatibilis sorozatokat tartalmaz, amelyek csoportszintű ábrázolási beállításokat osztanak meg. Egy kombinált diagram több csoportot is tartalmazhat, ezért egy sorozaton keresztül elért csoport módosítása nem feltétlenül változtatja meg a diagram minden sorozatát.
 
 **Tartalmaz-e egy újonnan létrehozott diagram alapértelmezett adatot?**
 
-Igen. Alapértelmezés szerint a [IShapeCollection::AddChart](https://reference.aspose.com/slides/cpp/aspose.slides/ishapecollection/addchart/) mintasorozatokat, kategóriákat és értékeket hoz létre. Ezeket a cellákat szerkesztheti, vagy a sorozat‑ és kategória‑gyűjteményeket is kiürítheti, mielőtt teljesen egyedi adatot adna hozzá. Egy overload segítségével alapértelmezett adatok nélkül is létrehozható diagram.
+Igen. Alapértelmezés szerint az [IShapeCollection::AddChart](https://reference.aspose.com/slides/cpp/aspose.slides/ishapecollection/addchart/) egy mintasorozatot, kategóriát és értékeket hoz létre. Ezeket a cellákat szerkesztheted, vagy a sorozat és kategória gyűjteményeket törölheted, mielőtt teljesen egyedi adatkészletet adnál hozzá. Egy overload segítségével létrehozható diagram alapértelmezett adat nélkül is.
 
-**Hogyan kapcsolódnak a diagramobjektumok a munkafüzet‑cellákhoz?**
+**Hogyan kapcsolódnak a diagramobjektumok a munkafüzet celláihoz?**
 
-A sorozatnevek, kategória címkék és adatpont‑értékek egy [IChartDataWorkbook](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdataworkbook/) celláira hivatkoznak. Egy hivatkozott cella módosítása frissíti a megfelelő diagramelemet. Egyedi adat építésekor tartsa összehangban a kategóriasorokat és a sorozat‑érték sorokat, hogy minden pont a megfelelő kategória alatt jelenjen meg.
+A sorozatnevek, kategória címkék és adatpont értékek az [IChartDataWorkbook](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdataworkbook/) celláira hivatkoznak. Egy hivatkozott cella módosítása frissíti a megfelelő diagramelemet. Egyedi adat építésekor ügyelj arra, hogy a kategória sorok és a sorozat‑érték sorok megfelelően legyenek igazítva, hogy minden pont a kívánt kategória alatt jelenjen meg.
 
-**Hogyan törlök egy pontot anélkül, hogy az egész sorozatot törölném?**
+**Hogyan tudok egy pontot törölni a teljes sorozat helyett?**
 
-Állítsa a megfelelő értékcellát `nullptr`‑ra, így a pont kategória‑pozíciója üres pontként marad. A [IChartDataPointCollection::Clear](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapointcollection/clear/) metódust csak akkor hívja, ha az egész sorozatot el szeretné távolítani, mivel ez a metódus az összes adatpontot eltávolítja a gyűjteményből. Ha csak egy pontot kíván kiüríteni, használja a `nullptr`‑t.
+Állítsd a megfelelő értékcellát `nullptr`‑ra, hogy a pont kategóriapozíciója üres pontként maradjon. Hívd a [IChartDataPointCollection::Clear](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapointcollection/clear/)‑t csak akkor, ha az összes pontot el szeretnéd távolítani a sorozatból. Ha a kategóriákat is törlöd, frissíts minden sorozatot, hogy értékeik a kategória gyűjteménnyel összhangban maradjanak.
 
 **Hogyan jelennek meg az üres pontok?**
 
-Az eredmény a diagram típusától és az [IChart::get_DisplayBlanksAs](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichart/get_displayblanksas/) beállítástól függ. A támogatott diagramok megjeleníthetik a hiányzó pontokat hézagként, nullaként vagy a szomszédos pontok összekapcsolásával. Válassza ki a hiányzó adatok jelentésének megfelelő beállítást. Tekintse meg a [Control the Display of Empty Cells](#control-the-display-of-empty-cells) szakaszt egy teljes példa és vizuális összehasonlítás miatt.
+Az eredmény a diagramtípustól és az [IChart::get_DisplayBlanksAs](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichart/get_displayblanksas/) beállítástól függ. A támogatott diagramok megjeleníthetik a hiányzókat részként, nullaként vagy a szomszédos pontok összekötésével. Válaszd ki a hiányzó adatok jelentéséhez leginkább megfelelő beállítást. Lásd a [Control the Display of Empty Cells](#control-the-display-of-empty-cells) részt egy komplett példáért és vizuális összehasonlításért.
 
 **Hogyan formázzák a negatív értékeket?**
 
-A támogatott sáv‑, oszlop‑ és buborék sorozatok esetén hívja meg az [IChartSeries::set_InvertIfNegative](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/set_invertifnegative/) metódust, és állítsa be a színt a [IChartSeries::get_InvertedSolidFillColor](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/get_invertedsolidfillcolor/) segítségével. Egy adott pont esetén felülírhatja ezt a viselkedést az [IChartDataPoint::set_InvertIfNegative](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapoint/set_invertifnegative/) metódussal. Ezek a metódusok a formázást befolyásolják, nem a tárolt numerikus értékeket.
+A támogatott sáv, oszlop és buborék sorozatoknál hívd meg az [IChartSeries::set_InvertIfNegative](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/set_invertifnegative/) metódust, és állítsd be a színt az [IChartSeries::get_InvertedSolidFillColor](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseries/get_invertedsolidfillcolor/) segítségével. Egy egyedi pontnál a [IChartDataPoint::set_InvertIfNegative](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartdatapoint/set_invertifnegative/) felülbírálhatja a viselkedést. Ezek a metódusok a formázást befolyásolják, nem a tárolt numerikus értékeket.
 
-**Melyik formázás nyer, ha a sorozat és egy pont is formázott?**
+**Melyik formázás nyer, ha egy sorozat és egy pont is formázva van?**
 
-A kifejezett adatpont‑formázás élvez előnyt az adott pontnál. A többi pont továbbra is a kifejezett sorozatformázást vagy, ha a sorozatformázás nincs meghatározva, az automatikus diagramstílus és téma szerinti formázást használja. A csoport‑beállítások, mint az átfedés és a hézagszélesség, a diagram elrendezését szabályozzák, nem pont‑szintű formázási felülírások.
+Az explicit adatpont formázás felülírja a sorozat formázását az adott ponton. A többi pont a sorozatra vonatkozó explicit formátot vagy, ha ez nincs definiálva, a automatikus diagramstílust és témát használja. A csoportbeállítások, például átfedés és részesedés szélesség, az elrendezésre vonatkoznak, és nem pontszintű formázási felülírások.
 
-**Van korlát a diagramban szereplő sorozatok számát illetően?**
+**Van korlátozás a diagramban megjeleníthető sorozatok számára?**
 
-Az Aspose.Slides nem határoz meg különálló, rögzített sorozatszám‑korlátot. Gyakorlatban a prezentációs fájl korlátai, a rendelkezésre álló memória, a renderelési idő és a diagram olvashatósága határozza meg a hasznos limitet.
+Az Aspose.Slides nem ír elő különálló, fix sorozatszám határt. Gyakorlatban a prezentációfájl korlátai, a rendelkezésre álló memória, a renderelési idő és a diagram olvashatósága határozza meg a hasznos felső határt.
 
-**Mit kell változtatni, ha az oszlopok túl közel vagy túl messze vannak egymástól?**
+**Mit változtassak, ha a oszlopok túl közel vagy túl messze vannak egymástól?**
 
-Hívja meg az [IChartSeriesGroup::set_GapWidth](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseriesgroup/set_gapwidth/) metódust a megfelelő szülő sorozatcsoporton. Növelje az értéket a csoportok közötti távolság bővítéséhez, vagy csökkentse a csoportok közelebb hozatalához.
+Hívd meg az [IChartSeriesGroup::set_GapWidth](https://reference.aspose.com/slides/cpp/aspose.slides.charts/ichartseriesgroup/set_gapwidth/) metódust a megfelelő szülő sorozatcsoporton. Növeld az értéket a csoportok közti távolság növeléséhez, vagy csökkentsd, hogy a csoportok közelebb kerüljenek egymáshoz.

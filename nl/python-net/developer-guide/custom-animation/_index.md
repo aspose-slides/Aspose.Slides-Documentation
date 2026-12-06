@@ -1,6 +1,6 @@
 ---
-title: "Aanmaken en wijzigen van aangepaste animatiegedragingen in Python"
-linktitle: "Aangepaste animatie"
+title: Aanmaken en wijzigen van aangepaste animatiegedragingen in Python
+linktitle: Aangepaste animatie
 type: docs
 weight: 151
 url: /nl/python-net/custom-animation/
@@ -12,34 +12,34 @@ keywords:
 - presentatie
 - Python
 - Aspose.Slides
-description: "Aanmaken, inspecteren en wijzigen van aangepaste animatiegedragingen en bewerkbare bewegingspaden in PowerPoint-presentaties met Aspose.Slides voor Python via .NET."
+description: "Aanmaken, inspecteren en wijzigen van aangepaste animatiegedragingen en bewerkbare bewegingspaden in PowerPoint‑presentaties met Aspose.Slides voor Python via .NET."
 ---
 ## **Overzicht**
 
-Aangepaste animatiegedragingen stellen je in staat individuele bewerkingen binnen een animatie‑effect te regelen, zoals een kleur wijzigen, een vorm roteren of een bewerkbaar bewegingspad volgen. Deze gids laat zien hoe je gedragingen maakt en combineert, hun timing configureert, bestaande animaties inspecteert en wijzigt, en controleert dat hun eigenschappen behouden blijven bij het opslaan en opnieuw openen van een presentatie.
+Aangepaste animatiegedragingen (behaviors) geven u controle over individuele bewerkingen binnen een animatie-effect, zoals het wijzigen van een kleur, het roteren van een vorm of het volgen van een bewerkbaar bewegingspad. Deze gids laat zien hoe u gedragingen maakt en combineert, hun timing configureert, bestaande animaties inspecteert en wijzigt, en verifieert dat hun eigenschappen behouden blijven bij het opslaan en opnieuw openen van een presentatie.
 
-Voor vooraf gedefinieerde effecten en klik‑triggers, zie [Shape Animation](/slides/nl/python-net/shape-animation/).
+Voor vooraf gedefinieerde effecten en klik‑triggers, zie [Vormanimatie](/slides/nl/python-net/shape-animation/).
 
-## **Begrijp het animatiemodel**
+## **Begrijp het Animatiemodel**
 
-Een animatie is georganiseerd als **Timeline → Sequence → Effect → Behaviors**:
+Een animatie is gestructureerd als **Timeline → Sequence → Effect → Behaviors**:
 
-- De dia's [timeline](https://reference.aspose.com/slides/nl/python-net/aspose.slides/baseslide/timeline/) bevat haar hoofdreeks en interactieve reeksen.
-- Een [Sequence](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/sequence/) bevat effecten, die mogelijk verschillende vormen targeten.
-- Een [Effect](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/effect/) identificeert een doelvorm, preset, subtype en de timing van het effect.
-- [Effect.behaviors](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/effect/behaviors/) bevat de bewerkingen die het effect uitvoeren: kleur wijzigen, verplaatsen, roteren, een eigenschap instellen, enzovoort.
+- De [timeline](https://reference.aspose.com/slides/python-net/aspose.slides/baseslide/timeline/) van de dia bevat de hoofd‑sequence en interactieve sequences.
+- Een [Sequence](https://reference.aspose.com/slides/python-net/aspose.slides.animation/sequence/) bevat effecten, mogelijk gericht op verschillende vormen.
+- Een [Effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/effect/) identificeert een doelvorm, preset, subtype en effect‑timing.
+- [Effect.behaviors](https://reference.aspose.com/slides/python-net/aspose.slides.animation/effect/behaviors/) bevat de bewerkingen die het effect implementeren: kleur wijzigen, verplaatsen, roteren, een eigenschap instellen, enz.
 
-## **Maak individuele gedragingen**
+## **Maak Individuele Gedragingen**
 
-Roep [Sequence.add_effect](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/sequence/add_effect/) aan om een effect te maken en toegang te krijgen tot de [behaviors](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/effect/behaviors/) collectie. Een preset kan deze collectie automatisch vullen. Houd de bewerkingen wanneer je het preset uitbreidt, of gebruik [clear](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/behaviorcollection/clear/) wanneer je ze doelbewust vervangt.
+Roep [Sequence.add_effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/sequence/add_effect/) aan om een effect te maken en toegang te krijgen tot de [behaviors](https://reference.aspose.com/slides/python-net/aspose.slides.animation/effect/behaviors/)‑collectie. Een preset kan deze collectie automatisch vullen. Houd de bewerkingen wanneer u de preset uitbreidt, of gebruik [clear](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorcollection/clear/) wanneer u ze bewust vervangt.
 
-BehaviorFactory maakt de acht gedragstypen die hieronder geïllustreerd worden. Beweging wordt behandeld in [Build a Motion Path](#build-a-motion-path). Elk voorbeeld van creatie is een compleet programma; latere bewerkingsvoorbeelden vermelden welk uitvoerbestand ze gebruiken.
+[BehaviorFactory](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorfactory/) maakt de acht gedragingstypen die hieronder geïllustreerd worden. Bewegingspaden worden behandeld in [Maak een Bewegingspad](#build-a-motion-path). Elk creatie‑voorbeeld is een compleet programma; latere bewerkingsvoorbeelden vermelden welk uitvoerbestand ze gebruiken.
 
 ### **Rotatie**
 
-Gebruik [create_rotation_effect](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/behaviorfactory/create_rotation_effect/) om een rotatie te maken. [by](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/rotationeffect/by/) specificeert een relatieve hoek in graden; [from_address](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/rotationeffect/from_address/) en [to](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/rotationeffect/to/) geven de eindpunten aan.
+Gebruik [create_rotation_effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorfactory/create_rotation_effect/) om een rotatie te maken. [by](https://reference.aspose.com/slides/python-net/aspose.slides.animation/rotationeffect/by/) specificeert een relatieve hoek in graden; [from_](https://reference.aspose.com/slides/python-net/aspose.slides.animation/rotationeffect/from_/) en [to](https://reference.aspose.com/slides/python-net/aspose.slides.animation/rotationeffect/to/) geven de eindpunten aan.
 
-Het voorbeeld begint met een Spin‑effect, vervangt de preset‑bewerkingen door één rotatiegedrag, en geeft die bewerking een duur van twee seconden. Een relatieve hoek van 90 graden vertegenwoordigt een kwartrotatie vanaf de beginnende oriëntatie van de vorm, dus een expliciete starthoek is niet nodig.
+Het voorbeeld start met een Spin‑effect, vervangt de preset‑bewerkingen door één rotatie‑behavior, en geeft die bewerking een duur van twee seconden. Een relatieve hoek van 90 graden vertegenwoordigt een kwartdraai vanaf de beginnende oriëntatie van de vorm, dus een expliciete starthoek is niet nodig.
 
 ```python
 import aspose.slides as slides
@@ -62,16 +62,15 @@ with slides.Presentation() as presentation:
     presentation.save("rotation.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-`rotation.pptx` bevat één vorm en één rotatiegedrag. De collectie-, timing- en rotatie‑bewerkingsvoorbeelden hieronder gebruiken dit bestand.
+`rotation.pptx` bevat één vorm en één rotatie‑behavior. De collectie, timing en rotatie‑bewerkingsvoorbeelden hieronder gebruiken dit bestand.
 
-### **Schalen**
+### **Schaal**
 
-Gebruik [create_scale_effect](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/behaviorfactory/create_scale_effect/) met X/Y‑percentages: [from_address](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/scaleeffect/from_address/) en [to](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/scaleeffect/to/) beschrijven de start‑ en eindgrootte, terwijl [by](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/scaleeffect/by/) een relatieve wijziging beschrijft. Hier betekent 100 de oorspronkelijke grootte.
+Gebruik [create_scale_effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorfactory/create_scale_effect/) met X/Y‑percentages: [from_](https://reference.aspose.com/slides/python-net/aspose.slides.animation/scaleeffect/from_/) en [to](https://reference.aspose.com/slides/python-net/aspose.slides.animation/scaleeffect/to/) beschrijven de beginnende en eindgrootte, terwijl [by](https://reference.aspose.com/slides/python-net/aspose.slides.animation/scaleeffect/by/) een relatieve wijziging aangeeft. Hier betekent 100 de oorspronkelijke grootte.
 
-Het voorbeeld vergroot beide dimensies van 100 % naar 125 % over twee seconden. Het gebruik van gelijke horizontale en verticale percentages behoudt de verhoudingen van de vorm; verschillende percentages zouden één dimensie meer uitrekken dan de andere.
+Het voorbeeld vergroot beide dimensies van 100 % naar 125 % over twee seconden. Gelijke horizontale en verticale percentages behouden de verhoudingen van de vorm; verschillende percentages zouden één dimensie meer rekken dan de andere.
 
 ```python
-import aspose.pydrawing as draw
 import aspose.slides as slides
 
 with slides.Presentation() as presentation:
@@ -84,8 +83,8 @@ with slides.Presentation() as presentation:
 
     factory = slides.animation.BehaviorFactory()
     scale = factory.create_scale_effect()
-    scale.from_address = draw.PointF(100, 100)
-    scale.to = draw.PointF(125, 125)
+    scale.from_ = slides.PointF(100, 100)
+    scale.to = slides.PointF(125, 125)
     scale.timing.duration = 2
 
     effect.behaviors.add(scale)
@@ -95,41 +94,57 @@ with slides.Presentation() as presentation:
 
 ### **Kleur**
 
-Gebruik [create_color_effect](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/behaviorfactory/create_color_effect/) om de vulling van blauw naar oranje te wijzigen. [from_address](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/coloreffect/from_address/) en [to](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/coloreffect/to/) zijn kleuren; [by](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/coloreffect/by/) is een kleuroffset. [Behavior.properties](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/behavior/properties/) identificeert het attribuut dat geanimeerd wordt.
+Kies hoe PowerPoint interpolatie uitvoert tussen de [from_](https://reference.aspose.com/slides/python-net/aspose.slides.animation/coloreffect/from_/) en [to](https://reference.aspose.com/slides/python-net/aspose.slides.animation/coloreffect/to/) vullingkleuren met [ColorEffect.color_space](https://reference.aspose.com/slides/python-net/aspose.slides.animation/coloreffect/color_space/). [ColorSpace.RGB](https://reference.aspose.com/slides/python-net/aspose.slides.animation/colorspace/) interpoleert de rode, groene en blauwe kanalen. HSL gebruikt tint, verzadiging en helderheid. Voor HSL selecteert [ColorEffect.direction](https://reference.aspose.com/slides/python-net/aspose.slides.animation/coloreffect/direction/) de [clockwise or counterclockwise](https://reference.aspose.com/slides/python-net/aspose.slides.animation/colordirection/) route rond het tintwiel. Beide richtingen verlopen van de startkleur naar de eindkleur terwijl de vorm op dezelfde plaats blijft.
 
-De solide vulling van de vorm is initieel blauw, overeenkomend met de startkleur van de animatie. Het selecteren van het vulkleur‑attribuut vertelt het gedrag welk deel van de vorm moet worden gewijzigd; de kleur‑eindpunten alleen identificeren dat attribuut niet. Het opgeslagen effect beschrijft een overgang van twee seconden naar oranje.
+Het voorbeeld gebruikt [create_color_effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorfactory/create_color_effect/) om de vulling van drie rechthoeken van rood naar blauw te animeren. Alle drie starten ze tegelijk en lopen zes seconden.
 
 ```python
-import aspose.pydrawing as draw
 import aspose.slides as slides
 
 with slides.Presentation() as presentation:
     slide = presentation.slides[0]
 
-    shape = slide.shapes.add_auto_shape(slides.ShapeType.RECTANGLE, 100, 100, 160, 80)
-    shape.fill_format.fill_type = slides.FillType.SOLID
-    shape.fill_format.solid_fill_color.color = draw.Color.blue
-
-    effect = slide.timeline.main_sequence.add_effect(shape, slides.animation.EffectType.CHANGE_FILL_COLOR, slides.animation.EffectSubtype.NONE, slides.animation.EffectTriggerType.ON_CLICK)
-    effect.behaviors.clear()
-
     factory = slides.animation.BehaviorFactory()
-    color = factory.create_color_effect()
-    color.properties.add(slides.animation.BehaviorProperty.fill_color.value)
-    color.from_address.color = draw.Color.blue
-    color.to.color = draw.Color.orange
-    color.timing.duration = 2
 
-    effect.behaviors.add(color)
+    settings = [
+        ("RGB", slides.animation.ColorSpace.RGB, slides.animation.ColorDirection.CLOCKWISE),
+        ("HSL clockwise", slides.animation.ColorSpace.HSL, slides.animation.ColorDirection.CLOCKWISE),
+        ("HSL counterclockwise", slides.animation.ColorSpace.HSL, slides.animation.ColorDirection.COUNTER_CLOCKWISE),
+    ]
 
-    presentation.save("color.pptx", slides.export.SaveFormat.PPTX)
+    x = 30
+    for label, space, direction in settings:
+        shape = slide.shapes.add_auto_shape(slides.ShapeType.RECTANGLE, x, 190, 210, 120)
+        shape.add_text_frame(label)
+        shape.fill_format.fill_type = slides.FillType.SOLID
+        shape.fill_format.solid_fill_color.color = slides.Color.red
+
+        effect = slide.timeline.main_sequence.add_effect(shape, slides.animation.EffectType.CHANGE_FILL_COLOR, slides.animation.EffectSubtype.NONE, slides.animation.EffectTriggerType.WITH_PREVIOUS)
+        effect.behaviors.clear()
+
+        color = factory.create_color_effect()
+        color.properties.add(slides.animation.BehaviorProperty.fill_color.value)
+        color.from_.color = slides.Color.red
+        color.to.color = slides.Color.blue
+        color.color_space = space
+        color.direction = direction
+        color.timing.duration = 6
+        effect.behaviors.add(color)
+
+        x += 225
+
+    presentation.save("color-spaces.pptx", slides.export.SaveFormat.PPTX)
 ```
+
+Open `color-spaces.pptx` in PowerPoint en druk op **F5** om de diavoorstelling te starten. Observeer de vullingen halverwege de overgang. De RGB‑rechthoek gaat door donker paars, de klokwijze HSL‑rechthoek door groen, en de tegen‑klokwijze HSL‑rechthoek door fel magenta.
+
+![Drie rechthoeken die van rood naar blauw veranderen in PowerPoint via respectievelijk donker paars, groen en magenta.](color-spaces.gif)
 
 ### **Filter**
 
-Gebruik [create_filter_effect](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/behaviorfactory/create_filter_effect/) om een veeg‑effect te selecteren. [type](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/filtereffect/type/), [subtype](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/filtereffect/subtype/) en [reveal](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/filtereffect/reveal/) geven respectievelijk het filter, de richting en of de vorm wordt onthuld of verborgen aan.
+Gebruik [create_filter_effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorfactory/create_filter_effect/) om een veeg (wipe) te selecteren. [type](https://reference.aspose.com/slides/python-net/aspose.slides.animation/filtereffect/type/), [subtype](https://reference.aspose.com/slides/python-net/aspose.slides.animation/filtereffect/subtype/), en [reveal](https://reference.aspose.com/slides/python-net/aspose.slides.animation/filtereffect/reveal/) geven het filter, de richting en of de vorm zichtbaar wordt of verdwijnt.
 
-Dit voorbeeld configureert een twee‑seconden veeg die de vorm onthult met het subtype rechtsrichting. De filterinstellingen behoren tot het gedrag binnen het effect, zodat ze worden ingesteld nadat de oorspronkelijke bewerkingen van het preset verwijderd zijn.
+Dit voorbeeld configureert een twee‑seconden‑veeg die de vorm zichtbaar maakt met de subtype‑richting “right”. De filter‑instellingen horen bij de behavior binnen het effect, dus ze worden geconfigureerd nadat de oorspronkelijke bewerkingen van de preset zijn verwijderd.
 
 ```python
 import aspose.slides as slides
@@ -156,9 +171,9 @@ with slides.Presentation() as presentation:
 
 ### **Eigenschap**
 
-Gebruik [create_property_effect](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/behaviorfactory/create_property_effect/) om de doorzichtigheid te animeren. [from_address](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/propertyeffect/from_address/), [to](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/propertyeffect/to/), en [by](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/propertyeffect/by/) zijn strings die worden geïnterpreteerd met behulp van [value_type](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/propertyeffect/value_type/) en [calc_mode](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/propertyeffect/calc_mode/). Kies eindpunten of een relatieve offset in plaats van alle drie ondoordacht in te stellen.
+Gebruik [create_property_effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorfactory/create_property_effect/) om de doorzichtigheid (opacity) te animeren. [from_](https://reference.aspose.com/slides/python-net/aspose.slides.animation/propertyeffect/from_/), [to](https://reference.aspose.com/slides/python-net/aspose.slides.animation/propertyeffect/to/), en [by](https://reference.aspose.com/slides/python-net/aspose.slides.animation/propertyeffect/by/) zijn strings die geïnterpreteerd worden via [value_type](https://reference.aspose.com/slides/python-net/aspose.slides.animation/propertyeffect/value_type/) en [calc_mode](https://reference.aspose.com/slides/python-net/aspose.slides.animation/propertyeffect/calc_mode/). Kies eindpunten of een relatieve verschuiving in plaats van alle drie ondoordacht in te stellen.
 
-Hier is het geselecteerde attribuut doorzichtigheid, en de numerieke strings vertegenwoordigen een wijziging van 25 % doorzichtigheid naar volledige doorzichtigheid. Lineaire interpolatie beschrijft een geleidelijke wijziging tussen die waarden. Bij het aanpassen van dit voorbeeld aan een ander attribuut, kies een waarde‑type en eindwaarden die passen bij dat attribuut.
+Hier is het geselecteerde attribuut “opacity”, en de numerieke strings vertegenwoordigen een wijziging van 25 % doorzichtigheid naar volledige doorzichtigheid. Lineaire interpolatie beschrijft een geleidelijke verandering tussen die waarden. Wanneer u dit voorbeeld aanpast voor een ander attribuut, kies dan een waardetype en eindwaarden die bij dat attribuut passen.
 
 ```python
 import aspose.slides as slides
@@ -176,7 +191,7 @@ with slides.Presentation() as presentation:
     property_behavior.properties.add(slides.animation.BehaviorProperty.style_opacity.value)
     property_behavior.value_type = slides.animation.PropertyValueType.NUMBER
     property_behavior.calc_mode = slides.animation.PropertyCalcModeType.LINEAR
-    property_behavior.from_address = "0.25"
+    property_behavior.from_ = "0.25"
     property_behavior.to = "1"
     property_behavior.timing.duration = 2
 
@@ -187,9 +202,9 @@ with slides.Presentation() as presentation:
 
 ### **Instellen**
 
-Gebruik [create_set_effect](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/behaviorfactory/create_set_effect/) om zichtbaarheid toe te wijzen via [to](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/seteffect/to/). Een set‑gedrag interpoleert niet tussen eindpunten.
+Gebruik [create_set_effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorfactory/create_set_effect/) om zichtbaarheid toe te wijzen via [to](https://reference.aspose.com/slides/python-net/aspose.slides.animation/seteffect/to/). Een set‑behavior interpoleert niet tussen eindpunten.
 
-Het voorbeeld selecteert het zichtbaarheid‑attribuut en kent de string `visible` toe wanneer het gedrag wordt uitgevoerd. Het vierkant is al zichtbaar in deze minimale presentatie, dus de toewijzing levert mogelijk geen duidelijke visuele verandering op. Zo’n bewerking is nuttig als onderdeel van een groter effect dat ook bepaalt wanneer de vorm verborgen of zichtbaar wordt.
+Het voorbeeld selecteert het zichtbaarheid‑attribuut en kent de string `visible` toe wanneer de behavior wordt uitgevoerd. De rechthoek is al zichtbaar in deze minimale presentatie, dus de toewijzing veroorzaakt mogelijk geen duidelijke visuele wijziging op zichzelf. Zo’n bewerking is nuttig als onderdeel van een groter effect dat tevens bepaalt wanneer de vorm verborgen of zichtbaar wordt.
 
 ```python
 import aspose.slides as slides
@@ -214,9 +229,9 @@ with slides.Presentation() as presentation:
 
 ### **Opdracht**
 
-Gebruik [create_command_effect](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/behaviorfactory/create_command_effect/) en configureer [type](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/commandeffect/type/), [command_string](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/commandeffect/command_string/), en [shape_target](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/commandeffect/shape_target/). Plaats een WAV‑opname met de naam `sample.wav` in de werkmap. Dit voorbeeld embeddert deze met [add_audio_frame_embedded](https://reference.aspose.com/slides/nl/python-net/aspose.slides/shapecollection/add_audio_frame_embedded/) en koppelt een afspeel‑opdracht aan het audio‑frame.
+Gebruik [create_command_effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorfactory/create_command_effect/) en configureer [type](https://reference.aspose.com/slides/python-net/aspose.slides.animation/commandeffect/type/), [command_string](https://reference.aspose.com/slides/python-net/aspose.slides.animation/commandeffect/command_string/), en [shape_target](https://reference.aspose.com/slides/python-net/aspose.slides.animation/commandeffect/shape_target/). Plaats een WAV‑opname met de naam `sample.wav` in de werkmap. Dit voorbeeld embedt die opname met [add_audio_frame_embedded](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_audio_frame_embedded/) en koppelt een afspeel‑opdracht aan het audiokader.
 
-Het audio‑frame is zowel het doel van het effect als het doel van de opdracht. Dit verbindt het afspeel‑verzoek met de ingesloten opname; een opdracht‑string alleen identificeert niet welk mediobject moet worden aangestuurd. Het effect is geconfigureerd om te starten bij een klik tijdens de diavoorstelling.
+Het audiokader is zowel het doel van het effect als van de opdracht. Hierdoor wordt het afspeel‑verzoek gekoppeld aan de ingebedde opname; een opdracht‑string alleen geeft niet aan welk media‑object moet worden aangestuurd. Het effect wordt geconfigureerd om te starten bij een klik tijdens de diavoorstelling.
 
 ```python
 import aspose.slides as slides
@@ -241,13 +256,13 @@ with slides.Presentation() as presentation:
     presentation.save("command.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Opslaan slaat de opdracht op in `command.pptx`; het speelt de opname niet af. Afspelen vereist een diavoorstelling‑speler die de opdracht en het bijbehorende mediadoel ondersteunt.
+Opslaan legt de opdracht vast in `command.pptx`; het wordt niet automatisch afgespeeld. Afspelen vereist een diavoorstellingsspeler die de opdracht én het media‑doel ondersteunt.
 
-## **Beheer de gedragcollectie**
+## **Beheer de Gedragingen‑Collectie**
 
-[BehaviorCollection](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/behaviorcollection/) ondersteunt [add](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/behaviorcollection/add/), [insert](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/behaviorcollection/insert/), [remove](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/behaviorcollection/remove/), en [remove_at](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/behaviorcollection/remove_at/). Dit voorbeeld opent `rotation.pptx`, voegt een schaaltoevoeging toe, verplaatst deze vóór de rotatie, en verwijdert de rotatie. Het verwijderen en opnieuw invoegen van hetzelfde object wijzigt de opgeslagen positie zonder een kopie te maken.
+[BehaviorCollection](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorcollection/) ondersteunt [add](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorcollection/add/), [insert](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorcollection/insert/), [remove](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorcollection/remove/), en [remove_at](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorcollection/remove_at/). Dit voorbeeld opent `rotation.pptx`, voegt een schaal‑behavior toe, verplaatst deze vóór de rotatie, en verwijdert de rotatie. Verwijderen en opnieuw invoegen van hetzelfde object wijzigt de opgeslagen positie zonder een kopie te maken.
 
-De reeks bewerkingen verandert de collectie van rotatie‑schaling naar schaal‑rotatie, daarna naar alleen schaal. Indexen verwijzen naar de huidige collectie, dus de verwijdering gebruikt de nieuwe index van de rotatie na het herschikken. De uiteindelijke opsomming bevestigt welk gedrag wordt opgeslagen.
+De reeks bewerkingen verandert de collectie van rotatie‑schaal naar schaal‑rotatie, daarna naar alleen schaal. Indexen verwijzen naar de huidige collectie, dus de verwijdering gebruikt de nieuwe index van de rotatie na het herschikken. De laatste enumeratie bevestigt welke behavior wordt opgeslagen.
 
 ```python
 import aspose.pydrawing as draw
@@ -273,17 +288,17 @@ with slides.Presentation("rotation.pptx") as presentation:
     presentation.save("collection-edited.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-De uitvoer is `ScaleEffect`: alleen schalen blijft over. De volgorde van de collectie plant op zichzelf geen gedragingen na elkaar in. Maak de collectie alleen leeg wanneer je alle bewerkingen vervangt.
+De uitvoer is `ScaleEffect`: alleen de schaal‑behavior blijft over. De volgorde van de collectie plant op zich geen gedrag een na het andere in. Maak de collectie alleen leeg wanneer u alle bewerkingen vervangt.
 
-## **Configureer gedragstiming**
+## **Configureer Gedragingen‑Timing**
 
-[Behavior.timing](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/behavior/timing/) toont [Timing](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/timing/), onafhankelijk van [Effect.timing](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/effect/timing/). Effect‑timing plant het omvattende effect; gedragstiming beschrijft een bewerking binnen dat effect.
+[Behavior.timing](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behavior/timing/) exposeert [Timing](https://reference.aspose.com/slides/python-net/aspose.slides.animation/timing/), onafhankelijk van [Effect.timing](https://reference.aspose.com/slides/python-net/aspose.slides.animation/effect/timing/). Effect‑timing plant het omvattende effect; behavior‑timing beschrijft een bewerking binnen dat effect.
 
-### **Stel duur, vertraging, herhaling en versnelling in**
+### **Duur, Vertraging, Herhaling en Versnelling Instellen**
 
-Open `rotation.pptx` en stel [duration](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/timing/duration/) en [trigger_delay_time](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/timing/trigger_delay_time/) in seconden in, waarna je [repeat_count](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/timing/repeat_count/) configureert. [accelerate](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/timing/accelerate/) en [decelerate](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/timing/decelerate/) zijn breuken van de duur; hou hun som maximaal 1.
+Open `rotation.pptx` en stel [duration](https://reference.aspose.com/slides/python-net/aspose.slides.animation/timing/duration/) en [trigger_delay_time](https://reference.aspose.com/slides/python-net/aspose.slides.animation/timing/trigger_delay_time/) in seconden in, waarna u [repeat_count](https://reference.aspose.com/slides/python-net/aspose.slides.animation/timing/repeat_count/) configureert. [accelerate](https://reference.aspose.com/slides/python-net/aspose.slides.animation/timing/accelerate/) en [decelerate](https://reference.aspose.com/slides/python-net/aspose.slides.animation/timing/decelerate/) zijn fracties van de duur; houd hun som ≤ 1.
 
-Het invoerbestand is het bestand dat in het rotatie‑voorbeeld is aangemaakt, waarbij het eerste gedrag bekend is als een rotatie. Dit voorbeeld wijzigt alleen de timing van dat gedrag; de hoek van 90 graden blijft ongewijzigd. Het gescheiden houden van hoek en timing maakt het makkelijker om het tempo aan te passen zonder de animatie opnieuw op te bouwen.
+Het invoerbestand is het bestand dat in het rotatie‑voorbeeld werd gemaakt, waarbij de eerste behavior een rotatie is. Dit voorbeeld wijzigt alleen de timing van die behavior; de hoek van 90 graden blijft behouden. Het scheiden van hoek en timing maakt het makkelijker het tempo aan te passen zonder de animatie opnieuw te bouwen.
 
 ```python
 import aspose.slides as slides
@@ -301,31 +316,33 @@ with slides.Presentation("rotation.pptx") as presentation:
     presentation.save("timing.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Het gedrag gebruikt een duur van twee seconden, een vertraging van een halve seconde en een herhalingsaantal van 3. De eerste en laatste 20 % van de duur worden gebruikt voor versnelling en vertraging.
+De behavior gebruikt een duur van twee seconden, een vertraging van een halve seconde, en een herhaal‑aantal van 3. De eerste en laatste 20 % van de duur worden gebruikt voor versnelling en vertraging.
 
-Andere herhaal‑policies omvatten [repeat_duration](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/timing/repeat_duration/), [repeat_until_end_slide](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/timing/repeat_until_end_slide/), en [repeat_until_next_click](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/timing/repeat_until_next_click/); kies één policy in plaats van ze allemaal tegelijk in te schakelen. [auto_reverse](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/timing/auto_reverse/) speelt de animatie achterwaarts af na de voorwaartse doorgang. Versnelling en vertraging gelden voor continue wijzigingen, niet voor discrete toewijzingen of opdrachten.
+Andere herhaal‑opties omvatten [repeat_duration](https://reference.aspose.com/slides/python-net/aspose.slides.animation/timing/repeat_duration/), [repeat_until_end_slide](https://reference.aspose.com/slides/python-net/aspose.slides.animation/timing/repeat_until_end_slide/), en [repeat_until_next_click](https://reference.aspose.com/slides/python-net/aspose.slides.animation/timing/repeat_until_next_click/); kies één beleid in plaats van ze allemaal tegelijk in te schakelen. [auto_reverse](https://reference.aspose.com/slides/python-net/aspose.slides.animation/timing/auto_reverse/) speelt de animatie achterwaarts af na de voorwaartse doorloop. Versnelling en vertraging gelden voor continue veranderingen, niet voor discrete toewijzingen of opdrachten.
 
-## **Bouw een bewegingspad**
+## **Maak een Bewegingspad**
 
-Gebruik [create_motion_effect](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/behaviorfactory/create_motion_effect/) om beweging te maken. De [from_address](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/motioneffect/from_address/), [to](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/motioneffect/to/), en [by](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/motioneffect/by/) beschrijven op percentages gebaseerde coördinaten of offsets. Voor een bewerkbare route, maak een [MotionPath](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/motionpath/) aan en wijs deze toe aan [MotionEffect.path](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/motioneffect/path/). [MotionPath](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/motionpath/) slaat de pad‑opdrachten op.
+Gebruik [create_motion_effect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorfactory/create_motion_effect/) om beweging te creëren. De [from_](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioneffect/from_/), [to](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioneffect/to/), en [by](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioneffect/by/) beschrijven coördinaten of offsets gebaseerd op percentages. Voor een bewerkbare route maakt u een [MotionPath](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motionpath/) aan en wijst deze toe aan [MotionEffect.path](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioneffect/path/). [MotionPath](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motionpath/) slaat de pad‑opdrachten op.
 
-| Opdracht | Punten | Betekenis |
+[MotionCommandPathType](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioncommandpathtype/) selecteert de operatie:
+
+| Command | Points | Betekenis |
 | --- | --- | --- |
 | MOVE_TO | One | Stel de startpositie in. |
-| LINE_TO | One | Verplaats langs een rechte segment naar het eindpunt. |
-| CURVE_TO | Three | Volg een kubieke curve gedefinieerd door twee controlepunten en een eindpunt. |
+| LINE_TO | One | Beweeg langs een rechte segment naar het eindpunt. |
+| CURVE_TO | Three | Volg een kubieke curve gedefinieerd door twee controle‑punten en een eindpunt. |
 | CLOSE_LOOP | None | Keer terug naar de startpositie. |
 | END | None | Beëindig het pad. |
 
-[MotionPathPointsType](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/motionpathpointstype/) beschrijft kenmerken van puntbewerking, zoals hoek‑ of vloeiende punten. Het vervangt niet het type opdracht. Gebruik een curve‑punt‑type voor het curve‑voorbeeld hieronder, en een hoek‑punt‑type voor de rechte segmenten.
+[MotionPathPointsType](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motionpathpointstype/) beschrijft de eigenschappen van punt‑bewerking, zoals hoek‑ of vloeiende punten. Het vervangt niet het commandotype. Gebruik een curve‑punttype voor het curve‑voorbeeld hieronder, en een hoek‑punttype voor de rechte segmenten.
 
-Paddcoördinaten zijn genormaliseerd ten opzichte van de afmetingen van de dia: een X‑verplaatsing van 0,25 staat voor een kwart van de dia‑breedte, niet voor 0,25 punten. Positieve Y loopt naar beneden. Absolute opdrachten specificeren posities in het pad‑coördinatensysteem; relatieve opdrachten specificeren offsets ten opzichte van de huidige positie. Dit staat los van [origin](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/motioneffect/origin/), die het referentiekader van het pad selecteert, en [path_edit_mode](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/motioneffect/path_edit_mode/), die bepaalt hoe het pad beweegt wanneer de vorm wordt verplaatst.
+Padcoördinaten zijn genormaliseerd naar de dia‑afmetingen: een X‑verplaatsing van 0.25 staat voor een kwart van de dia‑breedte, niet 0.25 punten. Positieve Y loopt naar beneden. Absolute opdrachten geven posities in het pad‑coördinatensysteem; relatieve opdrachten geven offsets ten opzichte van de huidige positie. Dit staat los van [origin](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioneffect/origin/), dat het referentiekader van het pad selecteert, en [path_edit_mode](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioneffect/path_edit_mode/), dat bepaalt hoe het pad beweegt wanneer de vorm wordt verplaatst.
 
-### **Maak een recht pad**
+### **Maak een Recht Pad**
 
-Maak een bewegingsgedrag met een startpunt, één recht segment en een eind‑opdracht. [MotionPath.add](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/motionpath/add/) neemt het opdrachttype, de bijbehorende punten, het punt‑type en een vlag voor relatieve coördinaten.
+Maak een bewegings‑behavior met een startpunt, één rechte segment en een eind‑command. [MotionPath.add](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motionpath/add/) neemt het commandotype, de punten, het punt‑type en een relatieve‑coördinaat‑vlag.
 
-De start‑opdracht stelt (0, 0) in, en de lijn eindigt op (0,25, 0), waardoor het parcours een horizontale verplaatsing van een kwart van de dia‑breedte krijgt. De eind‑opdracht heeft geen coördinaten. Zodra het pad is toegewezen, verbindt het toevoegen van het bewegingsgedrag aan het effect dit traject met het rechthoekige object.
+Het start‑command stelt (0, 0) in, en de lijn eindigt op (0.25, 0), waardoor het pad een horizontale verplaatsing van een kwart van de dia‑breedte krijgt. Het eind‑command heeft geen coördinaten. Zodra het pad is toegewezen, koppelt het toevoegen van de bewegings‑behavior aan het effect dat pad aan de rechthoek.
 
 ```python
 import aspose.pydrawing as draw
@@ -355,13 +372,13 @@ with slides.Presentation() as presentation:
     presentation.save("motion.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-`motion.pptx` bevat één bewegingsgedrag met drie pad‑opdrachten. De volgende bewerking‑voorbeelden gebruiken deze bekende structuur.
+`motion.pptx` bevat één bewegings‑behavior met drie pad‑commands. De volgende bewerkingsvoorbeelden gebruiken deze bekende structuur.
 
-### **Vergelijk absolute en relatieve coördinaten**
+### **Vergelijk Absolute en Relatieve Coördinaten**
 
-Deze twee padobjecten beschrijven dezelfde route. De absolute opdracht eindigt op (0,3, 0,1); de relatieve opdracht voegt (0,1, 0,1) toe aan de huidige positie, (0,2, 0).
+Deze twee pad‑objecten beschrijven dezelfde route. Het absolute command eindigt op (0.3, 0.1); het relatieve command voegt (0.1, 0.1) toe aan de huidige positie, (0.2, 0).
 
-Beide paden beginnen op dezelfde positie. Voor de relatieve lijn, tel de X‑ en Y‑offsets op bij de huidige positie om het eindpunt te krijgen; voor de absolute lijn, lees het eindpunt direct. Het omwisselen van de vlag zonder de coördinaten om te zetten resulteert in een andere route.
+Beide paden starten op dezelfde positie. Voor de relatieve lijn telt u de X‑ en Y‑offsets op bij de huidige positie om het eindpunt te bepalen; voor de absolute lijn leest u het eindpunt direct. Het omwisselen van de vlag zonder de coördinaten te converteren zou een andere route opleveren.
 
 ```python
 import aspose.pydrawing as draw
@@ -376,13 +393,19 @@ relative_path.add(slides.animation.MotionCommandPathType.MOVE_TO, [draw.PointF(0
 relative_path.add(slides.animation.MotionCommandPathType.LINE_TO, [draw.PointF(0.1, 0.1)], slides.animation.MotionPathPointsType.CORNER, True)
 ```
 
-Wijs een van beide paden toe aan een bewegingsgedrag om het in een presentatie te gebruiken. Het laatste Booleaanse argument selecteert relatieve coördinaten voor die opdracht.
+Wijs een van de paden toe aan een bewegings‑behavior om deze in een presentatie te gebruiken. Het laatste Booleaanse argument selecteert relatieve coördinaten voor dat command.
 
-### **Vervang een lijn door een curve**
+<!-- visual-explanation:custom-animation:start -->
+[![Equivalent routes start at .2,0 and end at .3,.1, using either an absolute endpoint or a relative .1,.1 offset.](visual-custom-animation-2b5c03cbaedf.svg)](visual-custom-animation-2b5c03cbaedf.svg)
 
-Open `motion.pptx` en vervang de lijn‑opdracht door een kubieke curve. Geef eerst de twee controlepunten op, gevolgd door het eindpunt.
+*Beide pad‑commands eindigen op (0.3, 0.1). Het absolute command specificeert dat eindpunt; het relatieve command voegt (0.1, 0.1) toe aan de huidige positie (0.2, 0). De diagrammen tonen pad‑coördinaataritmetiek, niet gemeten dia‑pixels.*
+<!-- visual-explanation:custom-animation:end -->
 
-De startpositie wordt geleverd door de voorgaande opdracht. De eerste twee punten vormen de curve, terwijl het derde punt de bestemming is; het zijn geen drie opeenvolgende bestemmingen. Het tegelijk bijwerken van het opdrachttype, het punt‑bewerkingstype en de puntarray houdt het segment in overeenstemming met de nieuwe geometrie.
+### **Vervang een Lijn door een Curve**
+
+Open `motion.pptx` en vervang het lijn‑command door een kubieke curve. Voorzie eerst de twee controle‑punten, gevolgd door het eindpunt.
+
+De startpositie wordt geleverd door het voorgaande command. De eerste twee punten vormen de curve, terwijl het derde het eindpunt is; het zijn geen drie opeenvolgende bestemmingen. Het tegelijk bijwerken van commandotype, punt‑bewerkingstype en punt‑array houdt het segment consistent met de nieuwe geometrie.
 
 ```python
 import aspose.pydrawing as draw
@@ -400,17 +423,17 @@ with slides.Presentation("motion.pptx") as presentation:
     presentation.save("curve.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Het pad in `curve.pptx` heeft nog steeds drie opdrachten; de middelste opdracht definieert nu een curve.
+Het pad in `curve.pptx` heeft nog steeds drie commands; het middelste command definieert nu een curve.
 
-## **Inspecteer en bewerk een opgeslagen pad**
+## **Inspecteer en Bewerk een Opgeslagen Pad**
 
-Elke [MotionCmdPath](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/motioncmdpath/) toont [points](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/motioncmdpath/points/), [command_type](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/motioncmdpath/command_type/), [points_type](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/motioncmdpath/points_type/), en [is_relative](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/motioncmdpath/is_relative/). De volgende voorbeelden gebruiken het bekende pad met drie opdrachten in `motion.pptx`. Voor willekeurige invoer, zoek het beoogde effect en controleer opdrachttypes en het aantal punten voordat je op index bewerkt.
+Elke [MotionCmdPath](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioncmdpath/) exposeert [points](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioncmdpath/points/), [command_type](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioncmdpath/command_type/), [points_type](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioncmdpath/points_type/), en [is_relative](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motioncmdpath/is_relative/). De volgende voorbeelden gebruiken het bekende drie‑command‑pad in `motion.pptx`. Voor willekeurige invoer, lokaliseer het beoogde effect en controleer commandtypes en punt‑aantallen vóór bewerking op index.
 
-### **Lees opdrachten en coördinaten**
+### **Lees Commands en Coördinaten**
 
-Lees het pad zonder het te wijzigen. Eind‑ en close‑loop‑opdrachten hebben geen punten nodig, dus houd rekening met een `None` puntarray.
+Lees het pad zonder het te wijzigen. Eind‑ en close‑loop‑commands hebben geen punten, dus sta een `None` punt‑array toe.
 
-De uitvoer koppelt elke opdracht aan de relatieve‑coördinaat‑vlag voordat de punten worden opgesomd. Dit maakt het mogelijk om een eindpunt van een offset te onderscheiden vóór het pad te wijzigen. Een curve zou drie punten opsommen, terwijl de rechte lijn in dit bestand er slechts één opsomt.
+De uitvoer koppelt elk command aan de relatieve‑coördinaat‑vlag voordat de punten worden opgelijst. Zo kunt u een eindpunt van een offset onderscheiden vóór het pad te wijzigen. Een curve zou drie punten tonen, terwijl de rechte lijn in dit bestand er slechts één toont.
 
 ```python
 import aspose.slides as slides
@@ -426,13 +449,13 @@ with slides.Presentation("motion.pptx") as presentation:
                 print(f"X={point.x}, Y={point.y}")
 ```
 
-De lijst bevat een startpunt, een absolute lijn die eindigt op (0,25, 0), en een eind‑opdracht.
+De lijst bevat een startpunt, een absolute lijn die eindigt op (0.25, 0), en een eind‑command.
 
-### **Wijzig een eindpunt**
+### **Wijzig een Eindpunt**
 
-Open `motion.pptx` en vervang de puntarray van de lijn om het eindpunt te verplaatsen.
+Open `motion.pptx` en vervang de punt‑array van de lijn om het eindpunt te verplaatsen.
 
-In het invoerbestand is index 0 de start‑opdracht en index 1 de lijn. Het vervangen van het enkele punt van de lijn wijzigt de bestemming zonder het opdrachttype, de timing of de positie in de collectie te wijzigen. Omdat de opdracht absolute coördinaten gebruikt, specificeert het nieuwe paar een positie in plaats van een toegevoegde offset.
+In het invoerbestand is index 0 het start‑command en index 1 de lijn. Het vervangen van de enkele punt van de lijn wijzigt de bestemming zonder het commandtype, de timing of de positie in de collectie te veranderen. Omdat het command absolute coördinaten gebruikt, specificeert het nieuwe paar een positie in plaats van een toegevoegde offset.
 
 ```python
 import aspose.pydrawing as draw
@@ -447,13 +470,13 @@ with slides.Presentation("motion.pptx") as presentation:
     presentation.save("motion-endpoint.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-De lijn in `motion-endpoint.pptx` eindigt op (0,4, 0,1); het originele bestand blijft ongewijzigd.
+De lijn in `motion-endpoint.pptx` eindigt op (0.4, 0.1); het oorspronkelijke bestand blijft ongewijzigd.
 
-### **Vervang een segment**
+### **Vervang een Segment**
 
-Gebruik [insert](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/motionpath/insert/) en [remove_at](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/motionpath/remove_at/) om de lijn in `motion.pptx` te vervangen. Invoegen verschuift de oude lijn naar index 2.
+Gebruik [insert](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motionpath/insert/) en [remove_at](https://reference.aspose.com/slides/python-net/aspose.slides.animation/motionpath/remove_at/) om de lijn in `motion.pptx` te vervangen. Inserting verschuift de oude lijn naar index 2.
 
-Dit toont het vervangen van een opdrachtobject in plaats van het bewerken van de bestaande coördinaten. Na invoegen bevat de collectie tijdelijk de start‑opdracht, de nieuwe lijn, de oude lijn en de eind‑opdracht. Het verwijderen van index 2 verwijdert de oude lijn en laat de nieuwe route over.
+Dit toont het vervangen van een command‑object in plaats van het bewerken van de bestaande coördinaten. Na invoegen bevat de collectie tijdelijk het start‑command, de nieuwe lijn, de oude lijn, en het eind‑command. Het verwijderen van index 2 verwijdert de oude lijn en laat de nieuwe route staan.
 
 ```python
 import aspose.pydrawing as draw
@@ -470,13 +493,13 @@ with slides.Presentation("motion.pptx") as presentation:
     presentation.save("motion-edited.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Het opgeslagen pad heeft nog steeds drie opdrachten, waarbij de nieuwe lijn eindigt op (0,2, 0,1) en de eind‑opdracht als laatste staat.
+Het opgeslagen pad heeft nog steeds drie commands, met de nieuwe lijn die eindigt op (0.2, 0.1) en het eind‑command als laatste.
 
-## **Wijzig en verifieer een bestaand gedrag**
+## **Wijzig en Verifieer een Bestaande Behavior**
 
-Wanneer de index van het gedrag onbekend is, selecteer het op type. Dit voorbeeld opent `rotation.pptx`, vindt het [RotationEffect](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/rotationeffect/), wijzigt de hoek, en controleert de opgeslagen waarde na het opnieuw openen.
+Wanneer de index van de behavior onbekend is, selecteer deze op type. Dit voorbeeld opent `rotation.pptx`, vindt de [RotationEffect](https://reference.aspose.com/slides/python-net/aspose.slides.animation/rotationeffect/), wijzigt de hoek, en controleert de opgeslagen waarde na het opnieuw openen.
 
-De type‑controle zorgt ervoor dat de lus gedragingen die geen rotaties zijn overslaat. De tweede laadoperatie leest het opgeslagen bestand in een apart presentatie‑object, zodat de vergelijking de persistente data controleert in plaats van de nog in het geheugen aanwezige waarde. Dit voorbeeld gaat er nog steeds van uit dat het bekende effect als eerste in de hoofd‑reeks staat; selecteren op type vindt niet per se het juiste effect in een willekeurige presentatie.
+De type‑controle laat de lus gedragsspecificaties die geen rotaties zijn overslaan. De tweede load leest het opgeslagen bestand in een afzonderlijk presentatie‑object, zodat de vergelijking de persistente data controleert in plaats van de nog in het geheugen aanwezige waarde. Dit voorbeeld gaat nog steeds uit van het bekende effect als eerste in de hoofd‑sequence; selecteren op type vindt niet per se het juiste effect in een willekeurige presentatie.
 
 ```python
 import aspose.slides as slides
@@ -498,41 +521,41 @@ with slides.Presentation("rotation-edited.pptx") as reopened:
             print(f"Rotation preserved: {abs(behavior.by - 180) < 0.001}")
 ```
 
-De uitvoer is `Rotation preserved: True`. Pas hetzelfde type‑controlepatroon toe op andere gedragingen. Voor een volledige behoud‑controle, vergelijk de doelvorm, het effect, de gedragstypen en -volgorde, de timing en de pad‑opdrachten. Gebruik een numerieke tolerantie voor float‑waarden. Voor een presentatie met een onbekende animatie‑indeling, zie [Read Shape Animations](/slides/nl/python-net/shape-animation/#read-shape-animations) voor het doorlopen van hoofd‑ en interactieve reeksen.
+De uitvoer is `Rotation preserved: True`. Pas hetzelfde type‑checkpatroon toe op andere behaviors. Voor een volledige behoud‑check, vergelijk de doelvorm, het effect, de behavior‑types en volgorde, timing, en pad‑commands. Gebruik een numerieke tolerantie voor floating‑point‑waarden. Voor een presentatie met een onbekende animatiestructuur, zie [Read Shape Animations](/slides/nl/python-net/shape-animation/#read-shape-animations) voor traversie van hoofd‑ en interactieve sequences.
 
-## **Gedragvolgorde, presets en afspelen**
+## **Behavior‑Volgorde, Presets en Afspelen**
 
-De volgorde in [BehaviorCollection](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/behaviorcollection/) is de opgeslagen volgorde van de bewerkingen van een effect. Het is geen afspeellijst waarin elk gedrag automatisch wacht op het voorgaande. Timing en het omvattende effect bepalen de planning. Gedragingen kunnen overlappen, en bewerkingen op dezelfde eigenschap kunnen via [additive](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/behavior/additive/) en [accumulate](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/behavior/accumulate/) met elkaar interageren. Gebruik het herschikken van de collectie niet alleen om “verplaatsen, dan roteren” in te plannen; gebruik expliciete timing of afzonderlijke effecten zoals beschreven in [Shape Animation](/slides/nl/python-net/shape-animation/).
+De volgorde in [BehaviorCollection](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behaviorcollection/) is de opgeslagen volgorde van de bewerkingen van een effect. Het is geen afspeellijst waarin elk gedrag automatisch wacht op het voorgaande. Timing en het omvattende effect bepalen de planning. Behaviors kunnen overlappen, en bewerkingen op dezelfde eigenschap kunnen interageren via [additive](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behavior/additive/) en [accumulate](https://reference.aspose.com/slides/python-net/aspose.slides.animation/behavior/accumulate/). Gebruik geen herschikking van de collectie alleen om “verplaatsen, dan roteren” te plannen; gebruik expliciete timing of gescheiden effecten zoals beschreven in [Vormanimatie](/slides/nl/python-net/shape-animation/).
 
-Het [type](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/effect/type/) en [subtype](https://reference.aspose.com/slides/nl/python-net/aspose.slides.animation/effect/subtype/) van het effect beschrijven het preset. Ze geven geen volledige beschrijving van een bewerkte gedragboom. Kies het preset en subtype voordat je gedragingen aanpast: het wijzigen van het preset kan de collectie opnieuw opbouwen en je aangepaste bewerkingen verwijderen. Bijvoorbeeld, het wijzigen van een aangepast Spin‑effect naar Fade kan het rotatiegedrag vervangen door set‑ en filter‑gedragingen. Inspecteer de collectie opnieuw na het wijzigen van een preset of subtype. Het wissen van preset‑gedragingen kan ook zichtbaarheid‑ of initialisatie‑bewerkingen verwijderen die het preset nodig heeft. De voorbeelden gebruiken bewust zichtbare vormen en vervangen de gedragingen; ze reconstrueren niet elke implementatie van het preset.
+Het [type](https://reference.aspose.com/slides/python-net/aspose.slides.animation/effect/type/) en [subtype](https://reference.aspose.com/slides/python-net/aspose.slides.animation/effect/subtype/) van het effect beschrijven de preset. Ze vormen geen volledige beschrijving van een bewerkte behavior‑boom. Kies de preset en het subtype vóór het aanpassen van behaviors: het wijzigen van de preset kan de collectie opnieuw opbouwen en uw aangepaste bewerkingen verwijderen. Bijvoorbeeld, het wijzigen van een aangepaste Spin‑effect naar Fade kan de rotatie‑behavior vervangen door set‑ en filter‑behaviors. Inspecteer de collectie opnieuw na het wijzigen van een preset of subtype. Het leegmaken van preset‑behaviors kan ook zichtbaarheid‑ of initialisatie‑bewerkingen verwijderen die de preset nodig heeft. De voorbeelden gebruiken bewust zichtbare vormen en vervangen de behaviors; ze reconstrueren niet elke preset‑implementatie.
 
-## **Formaatcompatibiliteit**
+## **Formaat‑Compatibiliteit**
 
-Een bewaarde gedragboom garandeert niet identieke weergave in elke viewer of export‑renderer. Controleer de opgeslagen data en de gerenderde output afzonderlijk.
+Een bewaarde behavior‑boom garandeert geen identieke weergave in iedere viewer of export‑renderer. Controleer de opgeslagen data en de gerenderde output afzonderlijk.
 
 | Formaat of output | Wat te verifiëren |
 | --- | --- |
-| PPTX | Gebruik als het primaire formaat voor deze voorbeelden. Open opnieuw om de bewerkbare gedragboom te verifiëren, controleer vervolgens de weergave in de beoogde PowerPoint‑versie. |
-| PPT | De verouderde binaire weergave kan verschillen van PPTX. Test een afzonderlijke opslaan‑open‑cyclus en weergave; trek geen conclusie over ondersteuning voor elke aangepaste combinatie op basis van een succesvolle PPTX‑output. |
-| PDF, PNG, JPEG en andere statische dia‑afbeeldingen | Bevat een statische weergave van de dia, geen afspeelbare gedragstijdlijn of gegarandeerd eindframe van de animatie. |
+| PPTX | Gebruik als primair formaat voor deze voorbeelden. Open opnieuw om de bewerkbare behavior‑boom te verifiëren, en controleer daarna de weergave in de beoogde PowerPoint‑versie. |
+| PPT | De legacy‑binaire representatie kan afwijken van PPTX. Test een aparte opslaan‑en‑heropen‑cyclus en afspelen; trek geen conclusie over ondersteuning van elke aangepaste combinatie op basis van een succesvolle PPTX‑output. |
+| PDF, PNG, JPEG en andere statische dia‑afbeeldingen | Bevatten een statische weergave van de dia, geen afspeelbare behavior‑tijdlijn of gegarandeerd eind‑animatie‑frame. |
 | [HTML5](/slides/nl/python-net/export-to-html5/) | Kan ondersteunde animaties afspelen wanneer vormanimatie is ingeschakeld in de exportopties. Test aangepaste combinaties in de browser. |
-| [Animated GIF](/slides/nl/python-net/convert-powerpoint-to-animated-gif/) | Slaat gerenderde frames op, niet bewerkbare gedragingen of klik‑geïnitieerde interactie. Controleer de daadwerkelijk gerenderde beweging. |
-| [Video](/slides/nl/python-net/convert-powerpoint-to-video/) | Render animatie‑frames en codeer ze als video. Ondersteuning is beperkt tot de [supported animations and effects] van de renderer; opdrachten en interactieve gebeurtenissen worden geen bewerkbare tijdlijn. |
+| [Animated GIF](/slides/nl/python-net/convert-powerpoint-to-animated-gif/) | Slaat gerenderde frames op, geen bewerkbare behaviors of klik‑geactiveerde interactie. Controleer de daadwerkelijk gerenderde beweging. |
+| [Video](/slides/nl/python-net/convert-powerpoint-to-video/) | Render animatief‑frames en codeer ze als video. Ondersteuning is beperkt tot de renderer’s [supported animations and effects](/slides/nl/python-net/convert-powerpoint-to-video/#supported-animations-and-effects); opdrachten en interactieve gebeurtenissen worden geen bewerkbare tijdlijn. |
 
-## **Veelgestelde vragen**
+## **FAQ**
 
-**Waarom bevat mijn effect gedragingen voordat ik er een toevoeg?**
+**Waarom bevat mijn effect al behaviors voordat ik er een toevoeg?**
 
-Het maken van een vooraf gedefinieerd effect kan de onderliggende bewerkingen aanmaken. Inspecteer ze voordat je beslist of je het preset wilt uitbreiden of de gedragingen wilt vervangen.
+Het aanmaken van een vooraf gedefinieerd effect kan de onderliggende bewerkingen genereren. Inspecteer ze voordat u beslist of u de preset uitbreidt of de behaviors vervangt.
 
-**Maakt het verplaatsen van een gedrag naar het begin dat het als eerste wordt afgespeeld?**
+**Zorgt het verplaatsen van een behavior naar het begin ervoor dat deze eerst wordt afgespeeld?**
 
-Niet per se. De volgorde van de collectie is geen vervanging voor timing. Controleer vertragingen, duur en interacties tussen bewerkingen op dezelfde eigenschap.
+Niet per se. De volgorde in de collectie is geen vervanging voor timing. Controleer vertragingen, duur, en interacties tussen bewerkingen op dezelfde eigenschap.
 
-**Waarom heeft een eind‑opdracht geen punten?**
+**Waarom heeft een eind‑command geen punten?**
 
-Het markeert het einde van het pad en heeft geen coördinaten nodig. Controleer op een `None` puntarray bij het inspecteren van een pad dat uit een bestand is gelezen.
+Het markeert het einde van het pad en heeft geen coördinaten nodig. Let op een `None` punt‑array bij het inspecteren van een pad dat uit een bestand is gelezen.
 
-**Is een geslaagde round‑trip voldoende om de weergave te bevestigen?**
+**Is een geslaagde round‑trip voldoende om afspelen te bevestigen?**
 
-Nee. Het opnieuw openen bevestigt alleen de behoud van de eigenschappen die je hebt gecontroleerd. Test de diavoorbeeldspeler of de geanimeerde export afzonderlijk om het visuele gedrag te bevestigen.
+Nee. Het heropenen bevestigt alleen het behoud van de gecontroleerde eigenschappen. Test de diavoorstellingsspeler of geanimeerde export apart om het visuele gedrag te bevestigen.

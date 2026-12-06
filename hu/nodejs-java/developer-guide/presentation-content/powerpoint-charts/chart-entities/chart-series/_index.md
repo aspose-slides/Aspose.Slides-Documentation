@@ -1,6 +1,6 @@
 ---
-title: Diagram adat sorozatok kezelése prezentációkban JavaScript segítségével
-linktitle: Adatsorozat
+title: Ábrák adat-sorozatainak kezelése prezentációkban JavaScript használatával
+linktitle: Adatsorozatok
 type: docs
 url: /hu/nodejs-java/chart-series/
 keywords:
@@ -17,33 +17,33 @@ keywords:
 - Node.js
 - JavaScript
 - Aspose.Slides
-description: "Ismerje meg, hogyan kezelhet diagram sorozatokat, adatpontokat, munkafüzet cellákat, formázást, átfedést, hézag szélességet és negatív értékeket a prezentációkban JavaScript segítségével."
+description: "Ismerje meg, hogyan kezelheti a diagram sorozatokat, adatpontokat, munkafüzet cellákat, formázást, átfedést, hézag szélességet és negatív értékeket a prezentációkban JavaScript használatával."
 ---
 ## **Áttekintés**
 
-A diagram tárolhatja a megjelenített értékeket munkafüzet cellákban vagy közvetlenül numerikus literálokként. A [ChartSeries](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/) egy kapcsolódó értékhalmazt képvisel, és minden [ChartDataPoint](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/) egy pontot a sorozatban. A [ChartCategory](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartcategory/) objektumok a sorozatok által közös címkéket vagy csoportosítási értékeket biztosítják. Az alapértelmezett adatokkal létrehozott diagramokban a sorozatnevek, kategóriák és pontértékek a diagram munkafüzetéből származó [ChartDataCell](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatacell/) objektumokat használják.
+A diagram tárolhatja a megjelenített értékeit a munkafüzet celláiban vagy közvetlenül numerikus literálokként. A [ChartSeries](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/) egy kapcsolódó értékek halmazát képviseli, és minden [ChartDataPoint](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/) egy pontot jelöl ebben a sorozatban. A [ChartCategory](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartcategory/) objektumok biztosítják a sorozatok által megosztott címkéket vagy csoportosítási értékeket. Az alapértelmezett adatokkal létrehozott diagramokban a sorozatnevek, kategóriák és pontértékek a diagram munkafüzetéből származó [ChartDataCell](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatacell/) objektumokat használják.
 
-Tipikus kategória diagram esetén az alapértelmezett munkafüzet az 0. sort a sorozatnevekhez, az 0. oszlopot a kategória nevekhez, a maradék cellákat pedig a sorozat értékekhez használja. A [ChartDataWorkbook.getCell](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdataworkbook/getcell/)‑nek átadott munkalap-, sor‑ és oszlop‑indexek nulláról indulnak. Ez a felépítés hasznos, ha egy diagramot alapértelmezett adatokkal hoz létre, de nem szabad azt feltételezni, hogy minden meglévő diagram ezt használja. Betöltött prezentáció esetén ellenőrizze a sorozatok, kategóriák és adatpontok által hivatkozott cellákat, mielőtt a munkafüzet értékeit módosítaná.
+Egy tipikus kategóriadiagram esetén az alapértelmezett munkafüzet a 0. sorban tárolja a sorozatneveket, a 0. oszlopban a kategórianéveket, a maradék cellákban pedig a sorozatértékeket. A [ChartDataWorkbook.getCell](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdataworkbook/#getCell) számára átadott munkalap-, sor- és oszlopindexek nulla alapúak. Ez a felépítés hasznos, ha alapértelmezett adatokkal hoz létre diagramot, de ne tételezze fel, hogy minden létező diagram ezt használja. Betöltött prezentáció esetén vizsgálja meg a sorozatok, kategóriák és adatpontok által hivatkozott cellákat, mielőtt a munkafüzet értékeit módosítaná.
 
-A diagrambeállítások három különböző hatókörrel rendelkeznek:
+A diagram beállításainak három különböző hatóköre van:
 
-- Sorozatszintű beállítások, mint a [ChartSeries.getFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/getformat/), amely egy sorozat összes pontjának alapértelmezett megjelenését adja meg.
-- Adatpont‑szintű beállítások, mint a [ChartDataPoint.getFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/getformat/), amelyek egy pont esetén felülírják a sorozat megjelenését.
-- Csoportbeállítások, amelyek kompatibilis sorozatokra vonatkoznak, amelyek ugyanahhoz a [ChartSeriesGroup](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseriesgroup/) tartoznak. A csoporthoz a [ChartSeries.getParentSeriesGroup](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/getparentseriesgroup/)‑on keresztül férhet hozzá, ha például átfedés vagy hézag szélesség beállítására van szükség.
+- Sorozatszintű beállítások, például a [ChartSeries.getFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/#getFormat) a sorozat összes pontjának alapértelmezett megjelenését adja meg.
+- Adatpont szintű beállítások, például a [ChartDataPoint.getFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/#getFormat) felülbírálja a sorozat megjelenését egy adott pont esetén.
+- Csoport beállítások kompatibilis sorozatokra, amelyek ugyanahhoz a [ChartSeriesGroup](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseriesgroup/) tartoznak. A csoportot a [ChartSeries.getParentSeriesGroup](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/#getParentSeriesGroup) segítségével érheti el, ha például átfedés vagy hézag szélesség beállítására van szükség.
 
-Ha nincs kifejezett pont‑ vagy sorozat‑kitöltés megadva, a diagram stílusa és témája határozza meg a automatikus megjelenést. Ha mind a sorozat, mind a pont formázása jelen van, a pont formázása felülírja a sorozat beállításait az adott pont esetén.
+Ha nincs kifejezetten beállítva pont- vagy sorozattöltés, a diagram stílusa és témája határozza meg az automatikus megjelenést. Ha mind a sorozat, mind a pont formázása meg van adva, a pont formázása előnyt élvez az adott pontnál.
 
-![chart-series-powerpoint](chart-series-powerpoint.png)
+![diagram-sorozat-powerpoint](chart-series-powerpoint.png)
 
-Csoportos henger diagram esetén lásd, hogy a [changing the 3D series type or bar shape](/slides/hu/nodejs-java/3d-chart/#change-the-3d-series-type-and-bar-shape) hogyan befolyásolja az első sorozatot.
+Klaszteres hengerdigramnál tekintse meg, hogyan befolyásolja a [changing the 3D series type or bar shape](/slides/hu/nodejs-java/3d-chart/#change-the-3d-series-type-and-bar-shape) az első sorozatot.
 
 ## **Sorozatértékek beállítása numerikus literálokkal**
 
-Használjon numerikus literálokat, ha a sorozatértékek alkalmazásadatokból vagy számításokból származnak, és nem szükséges munkalap‑cellahivatkozás. Hívja meg a [setDataSourceTypeForValues](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapointcollection/setdatasourcetypeforvalues/)‑t a [DataSourceType.DoubleLiterals](https://reference.aspose.com/slides/nodejs-java/aspose.slides/datasourcetype/)‑vel, mielőtt minden pont [getValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/getvalue/) eredményét a [setAsLiteralDouble](https://reference.aspose.com/slides/nodejs-java/aspose.slides/doublechartvalue/setasliteraldouble/)‑vel állítaná be.
+Használjon numerikus literálokat, amikor a sorozatértékek alkalmazásból vagy számításokból származnak, és nem szükséges munkalap cellahivatkozás. Hívja a [setDataSourceTypeForValues](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForValues) metódust a [DataSourceType.DoubleLiterals](https://reference.aspose.com/slides/nodejs-java/aspose.slides/datasourcetype/) értékkel, mielőtt minden pont [getValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/#getValue) eredményét a [setAsLiteralDouble](https://reference.aspose.com/slides/nodejs-java/aspose.slides/doublechartvalue/#setAsLiteralDouble) segítségével rendeli hozzá.
 
-A gyűjtemény beállítása szabályozza az adott sorozat összes pontértékének forrástípusa. Minden pontérték [getDataSourceType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/basechartvalue/) metódusa jelzi a kiválasztott típust; ezt a gyűjtemény beállításával módosíthatja. `Worksheet` esetén a [getAsCell](https://reference.aspose.com/slides/nodejs-java/aspose.slides/doublechartvalue/getascell/)‑t használva érheti el a hivatkozott cellát. `DoubleLiterals` esetén a [getAsLiteralDouble](https://reference.aspose.com/slides/nodejs-java/aspose.slides/doublechartvalue/getasliteraldouble/) vagy a `setAsLiteralDouble` segítségével olvashat vagy írhat közvetlenül számot.
+A gyűjtemény beállítása szabályozza az összes pont értékének forrástípusát az adott sorozatban. Az egyes pontértékek [getDataSourceType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/basechartvalue/#getDataSourceType) metódusa jelzi a kiválasztott típust; módosítsa a gyűjtemény beállításával. `Worksheet` esetén a [getAsCell](https://reference.aspose.com/slides/nodejs-java/aspose.slides/doublechartvalue/#getAsCell) használható a hivatkozott cella eléréséhez. `DoubleLiterals` esetén a [getAsLiteralDouble](https://reference.aspose.com/slides/nodejs-java/aspose.slides/doublechartvalue/#getAsLiteralDouble) vagy a `setAsLiteralDouble` használható a szám közvetlen olvasásához vagy írásához.
 
-Az alábbi példa egy oszlopdiagramot hoz létre alapértelmezett sorozattal és kategóriákkal, majd a meglévő első sorozat pontjainak kiszámított 10, 20 stb. értékeket rendeli hozzá. A prezentációt elmenti, újra megnyitja, és kiírja a tárolt értékeket.
+Az alábbi példa oszlopdiagramot hoz létre alapértelmezett sorozattal és kategóriákkal, majd a már létező első sorozat pontjainak kiszámolt 10, 20, … értékeket rendeli hozzá. Elmenti a prezentációt, újra megnyitja, és kiírja a tárolt értékeket.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -79,15 +79,15 @@ try {
 }
 ```
 
-A pontérték forrástípusa különbözik a [ChartData.getDataSourceType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdata/getdatasourcetype/)‑tól, amely a diagram belső vagy külső munkafüzet‑konfigurációját azonosítja. A numerikus literálok használata önmagában nem távolítja el a beágyazott munkafüzetet. Ebben a példában a munkafüzet továbbra is elérhető a kategória címkék, sorozatnevek és a többi sorozat számára. A munkafüzet‑kezelésről lásd a [Chart Workbook](/slides/hu/nodejs-java/chart-workbook/) oldalt.
+A pontérték forrástípusa különbözik a [ChartData.getDataSourceType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdata/#getDataSourceType) beállítástól, amely a diagram belső vagy külső munkafüzet konfigurációját azonosítja. A numerikus literálok használata önmagában nem távolítja el a beágyazott munkafüzetet. Ebben a példában a munkafüzet továbbra is a kategóriacímkék, sorozatnevek és a többi sorozat számára elérhető marad. A munkafüzet kezelésével kapcsolatban lásd a [Chart Workbook](/slides/hu/nodejs-java/chart-workbook/) oldalt.
 
-Szórt és buborék diagramok esetén használja a [setDataSourceTypeForXValues](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapointcollection/setdatasourcetypeforxvalues/) és a [setDataSourceTypeForYValues](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapointcollection/setdatasourcetypeforyvalues/) metódusokat, hogy az [getXValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/getxvalue/) és az [getYValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/getyvalue/) forrásait válassza ki. A buborék diagramok továbbá a [setDataSourceTypeForBubbleSizes](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapointcollection/setdatasourcetypeforbubblesizes/)‑t használják a [getBubbleSize](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/getbubblesize/) esetén. Minden alkalmazható forrást állítson `DoubleLiterals`‑re, mielőtt a `setAsLiteralDouble` metódussal számot rendelne hozzá.
+Szórt és buborékdiagramok esetén használja a [setDataSourceTypeForXValues](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForXValues) és a [setDataSourceTypeForYValues](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForYValues) metódusokat a [getXValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/#getXValue) és [getYValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/#getYValue) forrásainak kiválasztásához. Buborékdiagramoknál a [setDataSourceTypeForBubbleSizes](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForBubbleSizes) is használható a [getBubbleSize](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/#getBubbleSize) esetén. Minden alkalmazandó forrást állítson `DoubleLiterals` értékre, mielőtt a `setAsLiteralDouble` metódussal számot rendelnél hozzá.
 
-## **A diagram sorozat‑átfedésének beállítása**
+## **Diagram-sorozat átfedésének beállítása**
 
-A [ChartSeries.getOverlap](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/getoverlap/) jelentése, hogy egy 2D diagram oszlopai vagy sávjai mekkora mértékben fednek át egymást, -100 és 100 százalék között. Ez a beállítás csak a szülő sorozatcsoportot érinti olvasás‑csakként. A [ChartSeriesGroup.setOverlap](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseriesgroup/setoverlap/)‑al frissítheti a csoport minden kompatibilis sorozatát. Ez a lehetőség azoknál a diagramtípusoknál használható, amelyek csoportos oszlopokat vagy sávokat jelenítenek meg; kombinált diagramokban a nem kapcsolódó sorozatcsoportokra nincs hatással.
+A [ChartSeries.getOverlap](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/#getOverlap) azt adja meg, hogy a sávok vagy oszlopok mennyire fedik át egymást egy 2D diagramon, -100 és 100 százalék között. Ez csak olvasható képe a szülő sorozatcsoport beállításának. A [ChartSeriesGroup.setOverlap](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseriesgroup/#setOverlap) segítségével frissítheti az összes kompatibilis sorozatot abban a csoportban. Ez a lehetőség azoknál a diagramtípusoknál érvényes, amelyek csoportos sávokat vagy oszlopokat jelenítenek meg; nem érinti a kombinált diagramok nem kapcsolódó sorozatcsoportjait.
 
-Az alábbi példa beállítja az átfedést azon csoportnál, amelyik az első sorozatot tartalmazza:
+Az alábbi példa beállítja az átfedést arra a csoportra, amely az első sorozatot tartalmazza:
 
 ```javascript
 const aspose = {};
@@ -116,13 +116,13 @@ try {
 
 Az eredmény:
 
-![The series overlap](series_overlap.png)
+![A sorozatok átfedése](series_overlap.png)
 
 ## **A sorozat kitöltőszínének módosítása**
 
-A [ChartSeries.getFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/getformat/)‑ot használva állítható be egy teljes sorozat alapértelmezett kitöltése. Ha egy pont már rendelkezik kifejezett kitöltéssel, annak a [ChartDataPoint.getFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/getformat/) beállítása felülírja a sorozat kitöltését az adott pontnál.
+Használja a [ChartSeries.getFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/#getFormat) metódust egy teljes sorozat alapértelmezett kitöltésének beállításához. Ha egy pont már rendelkezik explicit kitöltéssel, a [ChartDataPoint.getFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/#getFormat) beállítása felülbírálja a sorozat kitöltését az adott pontnál.
 
-Az alábbi példa egy szilárd kék kitöltést alkalmaz az első sorozatra:
+Az alábbi példa szilárd kék kitöltést alkalmaz az első sorozatra:
 
 ```javascript
 const aspose = {};
@@ -152,11 +152,11 @@ try {
 
 Az eredmény:
 
-![The color of the series](series_color.png)
+![A sorozat színe](series_color.png)
 
 ## **A sorozat nevének módosítása**
 
-A sorozat neve a diagram adat‑munkafüzetben van tárolva, és általában a jelmagyarázatban jelenik meg. Alapértelmezett munkafüzet egy csoportos oszlopdiagram esetén a B1 cella (0. sor, 1. oszlop) tartalmazza az első sorozat nevét. Az alábbi példában a megnevezett állandók ezt a struktúrát teszik egyértelművé:
+A sorozat neve a diagram adatmunkafüzetben tárolódik, és általában a jelmagyarázatban jelenik meg. Egy klaszteres oszlopdiagram alapértelmezett munkafüzetében az B1 cella (0. sor, 1. oszlop) tartalmazza az első sorozat nevét. A következő példa állandókon keresztül teszi egyértelművé ezt a szerkezetet:
 
 ```javascript
 const aspose = {};
@@ -183,7 +183,7 @@ try {
 }
 ```
 
-Frissítheti azt a cellát is, amelyet a [ChartSeries.getName](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/getname/) már hivatkozik. Ez a megközelítés elkerüli egy adott sor és oszlop feltételezését egy meglévő diagramban:
+A [ChartSeries.getName](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/#getName) által már hivatkozott cellát is frissítheti. Ez a megközelítés elkerüli, hogy egy adott sor vagy oszlop feltételezésére támaszkodjon egy meglévő diagram esetén:
 
 ```javascript
 const aspose = {};
@@ -211,15 +211,15 @@ try {
 
 Az eredmény:
 
-![The series name](series_name.png)
+![A sorozat neve](series_name.png)
 
 ### **Sorozat létrehozása több cellából származó névvel**
 
-Összetett sorozatnév akkor hasznos, ha a termék neve és a jelentési időszak külön munkafüzet‑cellákban van tárolva. Például a `Product A` B1‑ben és a `2026` C1‑ben egyetlen sorozatnevévé kombinálható, miközben mindkét rész hivatkozott marad a forráscellákra.
+Összetett sorozatnév hasznos, ha a termék neve és a jelentési időszak külön munkafüzetcellákban van tárolva. Például a `Product A` B1‑ben és a `2026` C1‑ben kombinálható egyetlen sorozatnévként, miközben mindkét rész továbbra is a forráscellához kapcsolódik.
 
-A [ChartDataWorkbook.getCellCollection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdataworkbook/getcellcollection/)‑t használja a névtartomány lekéréséhez, majd adja át a gyűjteményt a [ChartSeriesCollection.add](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseriescollection/add/)‑nak. A `skipHiddenCells` argumentum határozza meg, hogy a rejtett cellák szerepeljenek‑e: `true` kizárja őket, míg `false` felveszi. Ez a példa `false`‑t használ, hogy minden cellát belevegye a névtartományba.
+A [ChartDataWorkbook.getCellCollection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdataworkbook/#getCellCollection) segítségével lekérheti a névtartományt, majd ezt a gyűjteményt adja át a [ChartSeriesCollection.add](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseriescollection/#add) metódusnak. A `skipHiddenCells` argumentum határozza meg, hogy a rejtett cellák is szerepeljenek‑ `true` kizárja őket, `false` pedig beleveszi. A példában `false` értékkel minden cellát a névtartományban felvesz.
 
-Az alábbi példa egy prezentációt hoz létre egy sorozattal és két adatponttal. A B1:C1 cellák csak a sorozat nevét adják, az A2:A3 a kategória címkéket, a B2:B3 pedig a numerikus értékeket.
+Az alábbi példa egy prezentációt hoz létre egy sorozattal és két adatponttal. A B1:C1 tartomány csak a sorozatnevét adja, az A2:A3 a kategóriacímkéket, a B2:B3 a numerikus értékeket.
 
 ```javascript
 const aspose = {};
@@ -238,7 +238,7 @@ try {
     const workbook = chart.getChartData().getChartDataWorkbook();
     workbook.clear(0);
 
-    // Ez a két cella biztosítja a sorozat nevét.
+    // Ez a két cella adja a sorozat nevét.
     workbook.getCell(0, 0, 1, "Product A");
     workbook.getCell(0, 0, 2, "2026");
     const nameCells = workbook.getCellCollection("Sheet1!$B$1:$C$1", false);
@@ -260,15 +260,48 @@ try {
 }
 ```
 
-Az eredményül kapott sorozatnév `Product A 2026`, a két cellaérték között szóközzel. A jelmagyarázat ezt egy bejegyzésként jeleníti meg mindkét oszlophoz. Az alábbi kép szemlélteti az eredményt:
+Az eredményül kapott sorozatnév `Product A 2026`, egy szóközzel a két cellaérték között. A jelmagyarázat egy bejegyzésként jeleníti meg mindkét oszlopot. Az alábbi kép mutatja az eredményt:
 
-![Column chart with North and South values and the composite series name Product A 2026 in the legend](composite_series_name.png)
+![Oszlopdiagram Északi és Délértékekkel, valamint a `Product A 2026` összetett sorozatnévvel a jelmagyarázatban](composite_series_name.png)
 
-## **Az automatikus sorozat‑kitöltőszín lekérése**
+### **Sorozatnevek forráscelláinak lekérdezése**
 
-A [ChartSeries.getAutomaticSeriesColor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/getautomaticseriescolor/) visszaadja a sorozat indexéből és a diagram stílusából kalkulált színt. Ez a szín használatos, ha a sorozat kitöltése nincs kifejezetten meghatározva. A metódus a számított színt olvassa, nem rendel új kitöltést.
+A sorozat név forrásának megismeréséhez olvassa a [ChartSeries.getName](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/#getName) értékét, és ellenőrizze annak [getDataSourceType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/basechartvalue/#getDataSourceType) eredményét. `Worksheet` esetén a [getCellsAddressInWorkbook](https://reference.aspose.com/slides/nodejs-java/aspose.slides/stringchartvalue/#getCellsAddressInWorkbook) visszaadja azoknak a celláknak a címét, amelyek a nevet biztosítják. Ez a cím nem tartalmazza a sorozat numerikus értékeit, és nem jelenti a diagram teljes adatcsoportját.
 
-Az alábbi példa kiírja az egyes alapértelmezett sorozatok automatikus színét:
+Más forrástípusok esetén a metódus üres karakterláncot ad vissza. Sorozat rendelkezhet névvel, például egy karakterlánc literállal, akkor is, ha nincs elérhető munkalapcím.
+
+Az alábbi példa azt feltételezi, hogy a `sample.pptx` első diájának első alakja egy diagram. Néhány sorozatnév munkalapcellákból származik, egy pedig karakterlánc literál. A példa kiírja minden nevet, annak forrástípusát, és – ha elérhető – a munkalapcímét.
+
+```javascript
+const aspose = {};
+aspose.slides = require("aspose.slides.via.java");
+
+const presentation = new aspose.slides.Presentation("sample.pptx");
+try {
+    const chart = presentation.getSlides().get_Item(0).getShapes().get_Item(0);
+    const seriesCollection = chart.getChartData().getSeries();
+
+    for (let i = 0; i < seriesCollection.size(); i++) {
+        const series = seriesCollection.get_Item(i);
+        const name = series.getName();
+        const address = name.getCellsAddressInWorkbook();
+        const sourceType = name.getDataSourceType();
+        const source = sourceType === aspose.slides.DataSourceType.Worksheet ? "Worksheet" : "StringLiterals";
+
+        console.log("Series name: " + name.toString());
+        console.log("Data source: " + source);
+        console.log(!address ? "No worksheet address is available for this source type." : "Worksheet address: " + address);
+    }
+} finally {
+    presentation.dispose();
+}
+```
+
+## **Automatikus sorozatkitöltő szín lekérdezése**
+
+A [ChartSeries.getAutomaticSeriesColor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/#getAutomaticSeriesColor) visszaadja a sorozat indexéből és a diagram stílusából kiszámított színt. Ez a szín akkor használatos, ha a sorozat kitöltése nincs explicit módon definiálva. A metódus meghívása csak kiolvassa a kiszámított színt; nem állít be új kitöltést.
+
+Az alábbi példa kiírja minden alapértelmezett sorozat automatikus színét:
 
 ```javascript
 const aspose = {};
@@ -302,13 +335,13 @@ Series 1: java.awt.Color[r=192,g=80,b=77]
 Series 2: java.awt.Color[r=155,g=187,b=89]
 ```
 
-A pontos színek a diagramstílustól és témától függenek.
+A pontos színek a diagram stílusától és témájától függenek.
 
-## **Inverz kitöltőszín beállítása diagram sorozathoz**
+## **Inverz kitöltőszín beállítása egy diagram-sorozathoz**
 
-Oszlop, sáv és buborék sorozatok esetén a [ChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/setinvertifnegative/) negatív értékek megjelenítésére használható más színnel. Állítsa be a szabályos sorozatkitöltést szilárdra, engedélyezze a invertálást, és adja meg a negatív érték színét a [ChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/getinvertedsolidfillcolor/)‑nel. A negatív számok a munkafüzetben változatlanok maradnak; csak a megjelenítési színük változik.
+Sáv-, oszlop- és buborék-sorozatok esetén a [ChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/#setInvertIfNegative) használható negatív értékek külön kitöltésével. Állítsa be a normál sorozatkitöltést szilárdra, engedélyezze az inverziót, és adja meg a negatív érték színét a [ChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/#getInvertedSolidFillColor) segítségével. A negatív számok a munkafüzetben változatlanok maradnak; csak a megjelenésük színe változik.
 
-Az alábbi példa egy sorozattal helyettesíti az alapértelmezett diagram adatot. A munkalap 0‑s sora a sorozatnevet, a 0‑s oszlop a kategória neveket, az 1‑s oszlop pedig az értékeket tartalmazza:
+Az alábbi példa egy sorozattal helyettesíti az alapértelmezett diagramadatot. A munkalap 0. sora a sorozatnevet, a 0. oszlop a kategória neveket, az 1. oszlop pedig az értékeket tartalmazza:
 
 ```javascript
 const aspose = {};
@@ -368,9 +401,9 @@ try {
 
 Az eredmény:
 
-![The inverted solid fill color](inverted_solid_fill_color.png)
+![Az inverz szilárd kitöltőszín](inverted_solid_fill_color.png)
 
-Egy pont invertálását a [ChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/setinvertifnegative/)‑val is engedélyezheti. Az alábbi példában a sorozatra le van tiltva az invertálás, csak a kiválasztott pontnál van engedélyezve, amelyhez negatív értéket is rendel, hogy a hatás látható legyen:
+Az inverzió egyetlen pontnál a [ChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/#setInvertIfNegative) segítségével is engedélyezhető. A következő példában a sorozatra vonatkozó inverzió le van tiltva, csak a kiválasztott ponton van engedélyezve, amelyhez egy negatív érték is van rendelve, hogy a hatás látható legyen:
 
 ```javascript
 const aspose = {};
@@ -409,9 +442,9 @@ try {
 
 ## **Egy adott adatpont értékének törlése**
 
-Egy pont üresre állításához anélkül, hogy a többi pontot eltávolítaná, állítsa a háttércellát `null`‑ra. Oszlopdiagram esetén a megjelenített érték a [ChartDataPoint.getValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/getvalue/)‑on keresztül érhető el. Az adatpont ugyanazon kategória pozícióban marad, de a diagram a beállításoknak megfelelően üresnek tekinti az értéket.
+Egy pont „üres” állapotba hozása a többi pont eltávolítása nélkül a háttérmunkafüzet cellájának `null` értékre állításával érhető el. Oszlopdiagram esetén a megjelenített érték a [ChartDataPoint.getValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/#getValue) metódussal érhető el. Az adatpont a kategóriahelyén marad, a diagram viszont a beállításoknak megfelelően üresként kezeli az értéket.
 
-Az alábbi példa csak a második pontot törli az első sorozatban:
+Az alábbi példa csak a második pontot törli az első sorozatból:
 
 ```javascript
 const aspose = {};
@@ -437,17 +470,17 @@ try {
 }
 ```
 
-Szórt diagramok X és Y cellákat külön használnak, a buborék diagramok méretcellát is. Csak a törlendő értéket tartalmazó cellát törölje. Ne hívja a [ChartDataPointCollection.clear](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapointcollection/clear/)‑t, ha a többi pontot megtartani kívánja, mivel ez a metódus az összes adatpontot eltávolítja a gyűjteményből.
+Szórt diagramok X és Y cellákat külön használnak, a buborékdiagramok pedig egy méretcellát is. Csak azt a cellát törölje, amely a eltávolítandó értéket képviseli. Ne hívja a [ChartDataPointCollection.clear](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapointcollection/#clear) metódust, ha a többi pontot meg akarja tartani, mivel ez a metódus az összes adatpontot eltávolítja a sorozatból.
 
-## **Üres cellák megjelenítésének vezérlése**
+## **Üres cellák megjelenítésének szabályozása**
 
-A rejtett, értéket tartalmazó cellák külön esetet jelentenek az üres celláktól. A rejtett munkalap‑sorok és -oszlopok adatainak fel‑ vagy le‑vonásához lásd a [Include Data from Hidden Rows and Columns](/slides/hu/nodejs-java/chart-workbook/#include-data-from-hidden-rows-and-columns) oldalt.
+A rejtett cellák, amelyek értékeket tartalmaznak, külön kezelendők az üres celláktól. A rejtett munkalap sorok és oszlopok adatainak felvételéhez vagy kizárásához lásd az [Include Data from Hidden Rows and Columns](/slides/hu/nodejs-java/chart-workbook/#include-data-from-hidden-rows-and-columns) oldalt.
 
-Egy üres munkafüzet‑cellát a [ChartDataCell.setValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatacell/setvalue/)‑val `null`‑ra állítva jelölhetünk üresnek. A numerikus nulla továbbra is nulla marad, függetlenül az üres‑cellá beállítástól.
+Egy üres munkafüzetcellát hiányzó adatként kezelünk; a `0` értéket tartalmazó cella ismert numerikus értékként. A [ChartDataCell.setValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatacell/#setValue) hívása `null`‑ra teszi a cellát üressé. A numerikus nulla minden esetben megmarad, függetlenül az üres cella beállítástól.
 
-A [Chart.setDisplayBlanksAs](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chart/setdisplayblanksas/)‑t használva választhatja ki, hogyan jelenítse meg a diagram az üres cellákat. Ez a beállítás az egész diagramra vonatkozik. Megváltoztatja az üres értékek ábrázolását, anélkül, hogy a munkafüzet‑cellát nullával vagy interpolált értékkel töltené fel.
+A [Chart.setDisplayBlanksAs](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chart/#setDisplayBlanksAs) segítségével választhatja ki, hogyan jelenjenek meg az üres cellák. Ez a beállítás a teljes diagramra vonatkozik, és a hiányzó értékek ábrázolásának módját módosítja, anélkül, hogy a munkafüzet celláját nullával vagy interpolált értékkel töltené ki.
 
-Az alábbi önálló példa egy vonaldiagramot hoz létre egy sorozattal, törli a 3. nap értékét, és minden mód esetén elmenti ugyanazt a diagramot. Bemeneti fájlra nincs szükség. A [ChartDataWorkbook](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdataworkbook/) a 0‑s munkalapot, 0‑s oszlopot használja a kategória címkékhez, az 1‑s oszlopot az értékekhez; a 0‑s sor a sorozat nevét tartalmazza. A végső adatsor: `10, 20, empty, 30, 40`.
+Az alábbi önálló példa egy vonaldiagramot hoz létre egy sorozattal, a 3. nap értékét törli, és minden módot külön fájlba menti. Bemeneti fájlra nincs szükség. A [ChartDataWorkbook](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdataworkbook/) a 0‑s munkalapot, a 0‑s oszlopot a kategóriacímkékhez, az 1‑es oszlopot az értékekhez használja; a 0‑s sor a sorozat nevét tartalmazza. A végső adatsor `10, 20, empty, 30, 40`.
 
 ```javascript
 const aspose = {};
@@ -475,7 +508,7 @@ try {
         series.getDataPoints().addDataPointForLineSeries(valueCell);
     }
 
-    // A 3. napot valóban üresen hagyja, miközben megtartja a kategóriáját és adatpontját.
+    // Hagyja a 3. napot valóban üresen, miközben megtartja a kategóriáját és az adatpontot.
     workbook.getCell(0, 3, 1).setValue(null);
 
     const modes = [aspose.slides.DisplayBlanksAsType.Gap, aspose.slides.DisplayBlanksAsType.Zero, aspose.slides.DisplayBlanksAsType.Span];
@@ -489,19 +522,19 @@ try {
 }
 ```
 
-Minden kimeneti fájl a mentés előtt beállított módot tárolja: `empty_cells_Gap.pptx`, `empty_cells_Zero.pptx` és `empty_cells_Span.pptx`. Ha csak egy verziót szeretne menteni, állítsa be a kívánt módot, és egyszer mentse a prezentációt a módok iterálása helyett.
+Minden kimeneti fájl a mentés előtt beállított módot tárolja: `empty_cells_Gap.pptx`, `empty_cells_Zero.pptx` és `empty_cells_Span.pptx`. Ha csak egy verziót szeretne menteni, állítsa be a kívánt módot, és egyszer mentse a prezentációt a ciklus helyett.
 
-Az összehasonlítás alább ugyanazt az adatot mutatja mindhárom fájlban. A 3. nap minden esetben üres a munkafüzetben:
+Az alábbi összehasonlítás ugyanazt az adatot mutatja mindhárom fájlban. A 3. nap minden esetben üres a munkafüzetben:
 
-![Line charts with identical data: Gap breaks the line at Day 3, Zero drops the line to zero, and Span connects Day 2 to Day 4.](display_blanks_as.png)
+![Vonaldiagramok azonos adatokkal: a Gap szaggatja a vonalat a 3. napnál, a Zero a vonalat nullára húzza, a Span összeköti a 2. és 4. napot.](display_blanks_as.png)
 
-A látható hatás a diagram típustól függ. A vonaldiagram minden három módot könnyen összehasonlíthatóvá teszi. Oszlop‑ és sávdiagramoknak nincs vonala, amely összekötné a hiányzó kategóriát, ezért a `Span` nem hozhat létre csatlakozó szegmenst; egy hiányzó oszlop és egy nulla‑magasságú oszlop is hasonlóan nézhet ki. Hasonlóképpen, a csupán jelölőkkel rendelkező szórt diagramnak nincs összekötő vonala. Ne várjon három különböző eredményt minden diagramtípusnál; ellenőrizze a kimenetet a használt típusnál.
+A látható hatás diagramtípustól függ. A vonaldiagram esetén a három mód könnyen összehasonlítható. Sáv‑ és oszlopdiagramok esetén nincs vonal, amely összekötné a hiányzó kategóriát, így a `Span` nem hozhat létre kapcsolódó szegmenst; egy hiányzó oszlop és egy nulla magasságú oszlop is hasonlóan nézhet ki. Hasonlóképpen a csak jelölőkkel rendelkező szórt diagramnak nincs összekötő vonala. Ne várjon három különböző eredményt minden diagramtípus esetén; ellenőrizze a kimenetet a saját típusán.
 
-## **A sorozat hézag‑szélességének beállítása**
+## **Sorozati hézag szélességének beállítása**
 
-A hézag‑szélesség a szomszédos oszlop‑ vagy sáv‑klaszterek közti távolság, a sáv vagy oszlop szélességének százalékában kifejezve. Az átfedéshez hasonlóan ez a szülő sorozatcsoporthoz tartozik, nem egyetlen sorozathoz. Hívja meg egyszer a [ChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseriesgroup/setgapwidth/)‑t a csoporton. Egy nagyobb érték több helyet hoz létre a klaszterek között; egy kisebb érték sűrűbbé teszi őket.
+A hézag szélessége a szomszédos sáv‑ vagy oszlopcsoportok közti távolság, amely a sáv vagy oszlop szélességének százalékában van kifejezve. Az átfedéshez hasonlóan ez a szülő sorozatcsoporthoz tartozik, nem egyetlen sorozathoz. Hívja a [ChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseriesgroup/#setGapWidth) metódust egyszer a csoportra. Nagyobb érték több helyet hoz létre a csoportok között; kisebb érték sűrűbbé teszi őket.
 
-Az alábbi példa módosítja a hézag‑szélességet, és csak a végleges prezentációt menti:
+Az alábbi példa módosítja a hézag szélességét, és csak a végleges prezentációt menti:
 
 ```javascript
 const aspose = {};
@@ -528,15 +561,15 @@ try {
 
 Az eredmény:
 
-![The gap width](gap_width.png)
+![A hézag szélessége](gap_width.png)
 
 ## **Sorozatvonalak megjelenítése vagy elrejtése**
 
-A sorozatvonalak vizuálisan összekötik a diagram kapcsolódó részeit. A [ChartSeriesGroup.setSeriesLines](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseriesgroup/setserieslines/)‑t használja a támogatott halmozott sáv‑ és OfPie diagramoknál, hogy megjelenítse vagy elrejtse őket. Két dimenziós halmozott sáv‑ és oszlopdiagramokban a sorozatvonalak a megfelelő réteg‑határokat kötik össze a kategóriák között. Pie of Pie és Bar of Pie diagramok esetén a fő ábrát kötik a másodlagos ábrához. Ez a beállítás nem általános csatlakozó más diagramtípusokhoz.
+A sorozatvonalak vizuálisan összekapcsolják a diagram kapcsolódó részeit. A [ChartSeriesGroup.setSeriesLines](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseriesgroup/#setSeriesLines) segítségével jelenítheti meg vagy rejtheti el azokat a támogatott halmozott sáv‑ és OfPie diagramokban. Kétdimenziós halmozott sáv‑ és oszlopdiagramokban a vonalak a megfelelő halmozott határokat kötik össze a kategóriák között. Pie of Pie és Bar of Pie diagramokban a fő ábrát a másodlagos ábrához kötik. Ez a beállítás nem általános csatlakozó más diagramtípusokhoz.
 
-A csoporthoz a [ChartSeries.getParentSeriesGroup](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/getparentseriesgroup/)‑on keresztül férhet hozzá. A beállítás minden sorozatra vonatkozik a csoportban. A [ChartSeries.hasSeriesLines](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/hasserieslines/) csak‑olvasás, és a szülő csoport beállítását tükrözi; a csoport setter‑ével frissítheti.
+A csoportot a [ChartSeries.getParentSeriesGroup](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/#getParentSeriesGroup) segítségével érheti el. A beállítás a csoport összes sorozatára érvényes. A [ChartSeries.hasSeriesLines](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/#hasSeriesLines) csak olvasható, és a szülő csoport beállítását tükrözi; a csoport setterével frissítheti.
 
-Az alábbi példa egy [PieOfPie](https://reference.aspose.com/slides/nodejs-java/aspose.slides/charttype/) diagramot hoz létre alapértelmezett adatokkal. A diagramot egyszer sorozatvonalakkal menti, majd egyszer nélkül, két prezentációt hozva létre összehasonlításra.
+Az alábbi példa egy [PieOfPie](https://reference.aspose.com/slides/nodejs-java/aspose.slides/charttype/) diagramot hoz létre alapértelmezett adatokkal. Elmenti ugyanazt a diagramot a sorozatvonalak engedélyezésével, majd letiltásával, így két prezentációt kap összehasonlításra.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -561,49 +594,49 @@ try {
 
 | Sorozatvonalak engedélyezve | Sorozatvonalak letiltva |
 | --- | --- |
-| ![Pie of Pie chart with series lines enabled](series_lines_enabled.png) | ![Pie of Pie chart with series lines disabled](series_lines_disabled.png) |
-| A két vonal összeköti a fő tortát a másodlagos tortával. | Mindkét torta látható marad, de a kapcsoló vonalak rejtve vannak. |
+| ![Pie of Pie diagram sorozatvonalakkal](series_lines_enabled.png) | ![Pie of Pie diagram sorozatvonalak nélkül](series_lines_disabled.png) |
+| A két vonal összeköti a fő tortát a másodlagos tortával. | Mindkét torta látható, de a kapcsolódó vonalak rejtve vannak. |
 
-A sorozatvonalak különböznek az adatcímke‑vezetővonalaktól, amelyek a címkéket a pontokhoz kötik; a demenciatól, amelyek a diagram tengelyeit jelölik; és a vonaldiagram vonalai, amelyek az adatértékeket ábrázolják. Ez a beállítás nem szabályozza ezeket az elemeket.
+A sorozatvonalak különböznek az adatcímke vezetővonalaitól, a rácsvonalaktól és a vonaldiagram vonalaihoz, amelyek az adatértékeket ábrázolják. Ez a beállítás nem befolyásolja ezeket a elemeket.
 
 ## **GYIK**
 
-**Mely diagramtípusok támogatják az adat‑sorozatot?**
+**Mely diagramtípusok támogatják az adat-sorozatokat?**
 
-Az összes, a [ChartType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/charttype/) felsorolásban szereplő diagramtípus használ diagram adatot, de sorozataik nem mindegyikében ugyanaz a érték‑szerkezet vagy beállítások. Például a kategória‑diagramok kategóriákat és értékeket használnak, a szórt diagramok X és Y értékeket, a buborék diagramok pedig buborékméreteket adnak hozzá. Az adott sorozattípusnak megfelelő adat‑pont létrehozó metódust használja. Az olyan beállítások, mint az átfedés és a hézag‑szélesség, csak kompatibilis sáv‑ vagy oszlopcsoportokra vonatkoznak.
+Az összes, a [ChartType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/charttype/) felsorolásban szereplő diagramtípus adatokat használ, de sorozataik nem mindegyiknek ugyanaz a értékstruktúrája vagy beállítása. Például a kategóriadiagramok kategóriákat és értékeket használnak, a szórt diagramok X és Y értékeket, a buborékdiagramok pedig buborékméreteket. Válassza a sorozattípussal megegyező adatpont‑létrehozó metódust. Az átfedés és hézag szélesség csak kompatibilis sáv‑ vagy oszlopcsoportokra vonatkozik.
 
-**Mi az a diagram‑sorozat‑csoport?**
+**Mi a diagram‑sorozatcsoport?**
 
-A [ChartSeriesGroup](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseriesgroup/) kompatibilis sorozatokat tartalmaz, amelyek csoport‑szintű ábrázolási beállításokat osztanak meg. Egy kombinált diagram több csoportot is tartalmazhat, így egy sorozaton keresztül elért csoport módosítása nem feltétlenül változtatja meg a diagram minden sorozatát.
+A [ChartSeriesGroup](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseriesgroup/) kompatibilis sorozatokat tartalmaz, amelyek közös csoport‑szintű ábrázolási beállításokat osztanak meg. Kombinált diagram több csoportot is tartalmazhat, így egy sorozaton keresztül elért csoport módosítása nem feltétlenül változtatja meg a diagram minden sorozatát.
 
-**Tartalmazza egy újonnan létrehozott diagram az alapértelmezett adatot?**
+**Egy újonnan létrehozott diagram tartalmaz-e alapértelmezett adatot?**
 
-Igen. Alapértelmezés szerint a [ShapeCollection.addChart](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/addchart/) mintasorozatot, kategóriát és értékeket hoz létre. Ezeket a cellákat szerkesztheti, vagy a sorozat‑ és kategóriagyűjteményeket kiürítheti, mielőtt teljesen egyedi adatkészletet adna hozzá. Egy túlterhelés segítségével diagramot hozhat létre alapértelmezett adat nélkül is.
+Igen. Alapértelmezés szerint a [ShapeCollection.addChart](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addChart) mintasorozatokat, kategóriákat és értékeket hoz létre. Ezeket a cellákat szerkesztheti, vagy törölheti a sorozat‑ és kategória‑gyűjteményeket, mielőtt teljesen saját adatkészletet adna hozzá. Egy overload akár alapértelmezett adat nélkül is létrehozhat diagramot.
 
-**Hogyan kapcsolódnak a diagram‑objektumok a munkafüzet‑cellákhoz?**
+**Hogyan kapcsolódnak a diagramobjektumok a munkafüzetcellákhoz?**
 
-A sorozatnevek, kategóriacímkék és adat‑pont értékek a [ChartDataWorkbook](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdataworkbook/) celláira hivatkoznak. Egy hivatkozott cella módosítása frissíti a megfelelő diagramelemet. Egyedi adat felépítésekor ügyeljen arra, hogy a kategória‑sorok és a sorozat‑érték‑sorok össze legyenek hangolva, így minden pont a megfelelő kategóriához kerül.
+A sorozatnevek, kategóriacímkék és adatpont‑értékek a [ChartDataWorkbook](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdataworkbook/) celláira hivatkoznak. Egy hivatkozott cella módosítása frissíti a megfelelő diagramelemet. Egyéni adat építésekor tartsa összehangoltan a kategória‑sorokat és a sorozat‑érték‑sorokat, hogy minden pont a megfelelő kategória alatt jelenjen meg.
 
-**Hogyan tudok egy pontot törölni a teljes sorozat helyett?**
+**Hogyan töröljek egy pontot a teljes sorozat helyett?**
 
-Állítsa a vonatkozó értékcellát `null`‑ra, hogy a pont kategória‑pozíciója üres pontként maradjon. A [ChartDataPointCollection.clear](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapointcollection/clear/)‑t csak akkor használja, ha minden pontot el kíván távolítani a sorozatból, mert ez a metódus az összes adatpontot eltávolítja a gyűjteményből.
+Állítsa a megfelelő értékcellát `null`‑ra, hogy a pont kategóriahelye megmaradjon üres pontként. A [ChartDataPointCollection.clear](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapointcollection/#clear) metódust csak akkor használja, ha az összes pontot el akarja távolítani, mert ez a metódus a sorozat minden adatpontját törli.
 
 **Hogyan jelennek meg az üres pontok?**
 
-Az eredmény a diagramtípustól és a [Chart.setDisplayBlanksAs](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chart/setdisplayblanksas/)‑nál beállított értéktől függ. A támogatott diagramok megjeleníthetik az üresek közti hézagot, nulla értékeket vagy a szomszédos pontok összekapcsolását. Válassza ki a hiányzó adatok jelentésének megfelelő beállítást a prezentációban. A teljes példa és vizuális összehasonlítás a [Control the Display of Empty Cells](#control-the-display-of-empty-cells) részben található.
+Az eredmény a diagramtípustól és a [Chart.setDisplayBlanksAs](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chart/#setDisplayBlanksAs) beállítástól függ. A támogatott diagramok a hiányzó adatokat szaggatottként, nullaként vagy a szomszédos pontok összekötésével jeleníthetik meg. Válassza ki a prezentációja adatjelentésének megfelelő beállítást. Tekintse meg a [Control the Display of Empty Cells](#control-the-display-of-empty-cells) részt egy teljes példáért és vizuális összehasonlításért.
 
 **Hogyan formázzák a negatív értékeket?**
 
-A támogatott sáv‑, oszlop‑ és buborék‑sorozatok esetén hívja a [ChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/setinvertifnegative/)‑t, és állítsa be a [ChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/getinvertedsolidfillcolor/) által visszaadott színt. Egy egyedi pont esetén a [ChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/setinvertifnegative/)‑val felülbírálhatja a viselkedést. Ezek a metódusok a formázást, nem a tárolt numerikus értékeket érintik.
+A támogatott sáv‑, oszlop- és buborék‑sorozatok esetén hívja a [ChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/#setInvertIfNegative) metódust, és állítsa be a [ChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/#getInvertedSolidFillColor) által visszaadott színt. Egy egyedi pont inverzióját a [ChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/#setInvertIfNegative) metódussal felülbírálhatja. Ezek a módszerek a formázást érintik, nem a tárolt numerikus értékeket.
 
-**Melyik formázás nyer, ha egy sorozat és egy pont is formázva van?**
+**Melyik formázás nyer, ha egy sorozat és egy pont is formázott?**
 
-A kifejezett adat‑pont formázás felülírja a sorozat formázását az adott pontnál. A többi pont továbbra is a sorozat explicite definiált formázását vagy, ha az nincs definiálva, a automatikus diagram‑stílust és témát használja. A csoport‑beállítások, mint az átfedés és a hézag‑szélesség, a layout‑ot szabályozzák, és nem pont‑szintű formázás felülírásai.
+Az explicit adatpont‑formázás előnyben részesül az adott pontnál. A többi pont továbbra is a sorozat explicite megadott formázását vagy, ha az nincs definiálva, az automatikus diagramstílust és témát használja. A csoport‑beállítások, mint az átfedés és a hézag szélesség, a elrendezést szabályozzák, és nem pont‑szintű formázás‑felülbírálásként működnek.
 
-**Van korlátozás a diagramban lévő sorozatok számára?**
+**Van korlátozás a diagramban szereplő sorozatok számát illetően?**
 
-Az Aspose.Slides nem határoz meg különálló, fix sorozatszám‑korlátot. Gyakorlatban a prezentációfájl korlátai, a rendelkezésre álló memória, a renderelési idő és a diagram olvashatósága határozza meg a hasznos határt.
+Az Aspose.Slides nem alkalmaz különálló fix sorozatszám‑korlátot. Gyakorlatban a prezentációs fájlméret, a rendelkezésre álló memória, a renderelési idő és a diagram olvashatósága határozza meg a hasznos korlátot.
 
-**Mit kell változtatni, ha az oszlopok túl közel vagy túl messze vannak egymástól?**
+**Mit módosítsak, ha az oszlopok túl közel vagy túl távol vannak egymástól?**
 
-Hívja meg a [ChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseriesgroup/setgapwidth/)‑t a megfelelő szülő sorozatcsoporton. Növelje az értéket a klaszterek közti távolság szélesítéséhez, vagy csökkentse, hogy a klaszterek közelebb kerüljenek egymáshoz.
+Hívja a [ChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseriesgroup/#setGapWidth) metódust a megfelelő szülő sorozatcsoporton. Növelje az értéket a csoportok közti távolság növeléséhez, vagy csökkentse a csoportok közelebb hozatalához.

@@ -1,5 +1,5 @@
 ---
-title: Gestire i temi delle presentazioni su Android
+title: Gestire i temi della presentazione su Android
 linktitle: Tema della presentazione
 type: docs
 weight: 10
@@ -24,23 +24,23 @@ keywords:
 - Android
 - Java
 - Aspose.Slides
-description: "Gestisci i temi master delle presentazioni in Aspose.Slides per Android tramite Java per creare, personalizzare e convertire file PowerPoint con branding coerente."
+description: "Temi principali della presentazione in Aspose.Slides per Android tramite Java per creare, personalizzare e convertire file PowerPoint con branding coerente."
 ---
 ## **Introduzione**
 
-Un tema di presentazione definisce un insieme coordinato di colori, caratteri, stili di sfondo, riempimenti, linee ed effetti. Gli oggetti sensibili al tema fanno riferimento a queste definizioni condivise invece di memorizzare ogni proprietà visiva come valore fisso, così un cambiamento di tema può aggiornare molti oggetti contemporaneamente.
+Un tema di presentazione definisce un insieme coordinato di colori, caratteri, stili di sfondo, riempimenti, linee ed effetti. Gli oggetti sensibili al tema fanno riferimento a queste definizioni condivise anziché memorizzare ogni proprietà visiva come valore fisso, così una modifica del tema può aggiornare molti oggetti contemporaneamente.
 
-In Aspose.Slides, il tema a livello di presentazione è disponibile tramite [Presentation.getMasterTheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presentation/). Una presentazione può anche contenere sovrascritture del tema a livelli inferiori. Un master può sovrascrivere il tema della presentazione tramite [MasterThemeManager.getOverrideTheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/masterthememanager/), mentre un layout o una diapositiva individuale può sovrascrivere il tema ereditato tramite [BaseOverrideThemeManager.getOverrideTheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/baseoverridethememanager/). In pratica, il tema efficace per una diapositiva viene risolto attraverso questa catena di ereditarietà: tema della presentazione, sovrascrittura del master, sovrascrittura del layout e sovrascrittura della diapositiva.
+In Aspose.Slides, il tema a livello di presentazione è disponibile tramite [Presentation.getMasterTheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presentation/). Una presentazione può anche contenere sovrascritture di tema a livelli inferiori. Un master può sovrascrivere il tema della presentazione tramite [MasterThemeManager.getOverrideTheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/masterthememanager/), mentre un layout o una singola diapositiva può sovrascrivere il tema ereditato tramite [BaseOverrideThemeManager.getOverrideTheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/baseoverridethememanager/). In pratica, il tema efficace per una diapositiva è risolto attraverso questa catena di ereditarietà: tema della presentazione, sovrascrittura del master, sovrascrittura del layout e sovrascrittura della diapositiva.
 
 ![Componenti del tema: colori, caratteri, stili di sfondo e effetti](theme-constituents.png)
 
-Le sezioni seguenti mostrano i flussi di lavoro più comuni sui temi: ispezionare un tema, modificare colori e caratteri, copiare o applicare un tema, aggiornare gli stili di sfondo ed effetto, e leggere i valori efficaci dopo che ereditarietà e sovrascritture sono state risolte.
+Le sezioni seguenti mostrano i flussi di lavoro più comuni sul tema: ispezionare un tema, modificare colori e caratteri, copiare o applicare un tema, aggiornare stili di sfondo e effetti, e leggere i valori efficaci dopo che ereditarietà e sovrascritture sono state risolte.
 
-## **Ispeziona un tema**
+## **Ispezionare un Tema**
 
-L'oggetto [MasterTheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mastertheme/) espone lo schema dei colori, lo schema dei caratteri e lo schema di formato del tema tramite [MasterTheme.getColorScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mastertheme/), [MasterTheme.getFontScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mastertheme/) e [MasterTheme.getFormatScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mastertheme/). Ispezionare queste collezioni prima di modificarle è particolarmente utile quando una presentazione proviene da una fonte esterna perché il numero e il contenuto delle voci di stile possono variare.
+L'oggetto [MasterTheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mastertheme/) espone lo schema di colori, lo schema di caratteri e lo schema di formati del tema tramite [MasterTheme.getColorScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mastertheme/), [MasterTheme.getFontScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mastertheme/) e [MasterTheme.getFormatScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/mastertheme/). Ispezionare queste collezioni prima di modificarle è particolarmente utile quando una presentazione proviene da una fonte esterna perché il numero e il contenuto delle voci di stile possono variare.
 
-L'esempio seguente legge le proprietà principali del tema e riporta quante voci di stile di sfondo, riempimento, linea ed effetto sono memorizzate nel tema:
+L'esempio seguente legge le proprietà principali del tema e riporta quante impostazioni di sfondo, riempimento, linea ed effetto sono memorizzate nel tema:
 
 ```java
 import com.aspose.slides.*;
@@ -64,11 +64,67 @@ try {
 }
 ```
 
-Se un file utilizza più master, non presumere che ogni diapositiva abbia lo stesso tema efficace. Ispeziona il master associato alla diapositiva e utilizza il flusso di lavoro del tema efficace mostrato più avanti in questo articolo quando possono essere presenti sovrascritture di layout o diapositiva.
+Se un file utilizza più master, non presumere che ogni diapositiva abbia lo stesso tema efficace. Ispeziona il master associato alla diapositiva e utilizza il flusso di lavoro efficace mostrato più avanti in questo articolo quando potrebbero essere presenti sovrascritture di layout o diapositiva.
 
-## **Modifica i colori del tema**
+### **Ottenere Stili di Riempimento e Linea Efficaci per un Colore Specifico**
 
-I riempimenti, le linee e il testo sensibili al tema possono fare riferimento a un colore logico proveniente dall'enumerazione [SchemeColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/schemecolor/). Quando cambi la voce corrispondente in [IColorScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icolorscheme/), tutti gli oggetti che ancora fanno riferimento a quel colore del tema vengono risolti contro il nuovo valore. Gli oggetti che usano un colore RGB diretto non vengono modificati da un aggiornamento del colore del tema.
+Per confrontare gli stili del tema senza applicarli alle forme, chiama [createThemeEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/baseoverridethememanager/#createThemeEffective--) sul gestore del tema della diapositiva. Usa lo [getFormatScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ithemeeffectivedata/#getFormatScheme--) del tema risultante per chiamare [getFillStyles](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iformatschemeeffectivedata/#getFillStyles-java.lang.Integer-) e [getLineStyles](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iformatschemeeffectivedata/#getLineStyles-java.lang.Integer-).
+
+Entrambi i metodi usano `styleColor` per risolvere i colori che dipendono dal valore fornito. Il tema può applicare trasformazioni per produrre tonalità più chiare o più scure. I colori fissi possono rimanere invariati.
+
+L'esempio seguente confronta gli stili di riempimento e linea del tema predefinito di una nuova presentazione usando rosso e blu.
+
+```java
+import com.aspose.slides.*;
+import android.graphics.Color;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    IThemeEffectiveData theme = slide.getThemeManager().createThemeEffective();
+    IFormatSchemeEffectiveData scheme = theme.getFormatScheme();
+
+    for (int styleColor : new int[] { Color.RED, Color.BLUE }) {
+        System.out.println("Style color: " + styleColor);
+
+        for (IFillFormatEffectiveData fill : scheme.getFillStyles(styleColor)) {
+            System.out.println("Fill type: " + fill.getFillType());
+
+            if (fill.getFillType() == FillType.Solid) {
+                System.out.println("  Color: " + fill.getSolidFillColor());
+            } else if (fill.getFillType() == FillType.Gradient) {
+                for (IGradientStopEffectiveData stop : fill.getGradientFormat().getGradientStops()) {
+                    System.out.println("  Gradient stop color: " + stop.getColor());
+                }
+            }
+        }
+
+        for (ILineFormatEffectiveData line : scheme.getLineStyles(styleColor)) {
+            ILineFillFormatEffectiveData fill = line.getFillFormat();
+            System.out.println("Line width: " + line.getWidth() + " pt, fill type: " + fill.getFillType());
+
+            if (fill.getFillType() == FillType.Solid) {
+                System.out.println("  Color: " + fill.getSolidFillColor());
+            } else if (fill.getFillType() == FillType.Gradient) {
+                for (IGradientStopEffectiveData stop : fill.getGradientFormat().getGradientStops()) {
+                    System.out.println("  Gradient stop color: " + stop.getColor());
+                }
+            }
+        }
+    }
+} finally {
+    presentation.dispose();
+}
+```
+
+Nel tema predefinito, passare dal rosso al blu modifica i colori di riempimento solido, i colori delle fermate del gradiente e i colori delle linee. Le larghezze delle linee rimangono le stesse (0,75, 2 e 3 punti). Altri temi possono produrre risultati diversi.
+
+Questi metodi ispezionano gli stili del tema efficace senza modificare il tema o assegnare stili alle forme. La formattazione locale può sovrascrivere tali stili. Per ispezionare l'aspetto finale di una forma, consulta [Shape Effective Properties](/slides/it/androidjava/shape-effective-properties/).
+
+## **Modificare i Colori del Tema**
+
+I riempimenti, le linee e il testo sensibili al tema possono fare riferimento a un colore logico dell'enumerazione [SchemeColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/schemecolor/). Quando cambi la voce corrispondente in [IColorScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icolorscheme/), tutti gli oggetti che ancora fanno riferimento a quel colore del tema vengono risolti rispetto al nuovo valore. Gli oggetti che usano un colore RGB diretto non vengono modificati da un aggiornamento del colore del tema.
 
 L'esempio end‑to‑end seguente crea una forma che utilizza `Accent4`, cambia il colore `Accent4` del tema in rosso, salva la presentazione, la riapre e stampa il colore di riempimento efficace:
 
@@ -104,17 +160,16 @@ try {
 }
 ```
 
-Poiché il rettangolo rimane collegato a `Accent4`, il suo colore visibile diventa rosso dopo il cambiamento del tema. Se sostituisci il colore di schema con un colore diretto sulla forma, le modifiche successive a `Accent4` non influenzeranno più quel riempimento.
+Poiché il rettangolo rimane collegato a `Accent4`, il suo colore visibile diventa rosso dopo la modifica del tema. Se sostituisci il colore di schema con un colore diretto sulla forma, le modifiche successive a `Accent4` non influenzeranno più quel riempimento.
 
-### **Usa i colori dalla tavolozza aggiuntiva**
+### **Utilizzare i Colori della Tavolozza Aggiuntiva**
 
 PowerPoint deriva varianti più chiare e più scure da un colore del tema applicando trasformazioni di colore. Aspose.Slides espone queste trasformazioni tramite l'enumerazione [ColorTransformOperation](https://reference.aspose.com/slides/androidjava/com.aspose.slides/colortransformoperation/).
 
 ![Colori principali del tema e colori più chiari e più scuri generati dalla tavolozza aggiuntiva](additional-palette-colors.png)
 
-**1** - Colori principali del tema.
-
-**2** - Varianti più chiare e più scure prodotte dai colori principali del tema.
+**1** – Colori principali del tema.  
+**2** – Varianti più chiare e più scure prodotte dai colori principali del tema.
 
 L'esempio seguente crea sei rettangoli basati su `Accent4`, applica trasformazioni di luminanza a cinque di essi e salva il risultato:
 
@@ -165,9 +220,9 @@ try {
 
 Queste varianti rimangono basate sul colore del tema. Se `Accent4` cambia in seguito, i colori trasformati vengono ricalcolati dal nuovo valore di `Accent4`.
 
-### **Mappa i valori `SchemeColor` negli slot `IColorScheme`**
+### **Mappare i Valori di `SchemeColor` negli Slot di `IColorScheme`**
 
-L'enumerazione [SchemeColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/schemecolor/) usa `Text1`, `Background1`, `Text2` e `Background2`, mentre [IColorScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icolorscheme/) espone gli stessi slot del tema come `Dark1`, `Light1`, `Dark2` e `Light2`. La mappatura è fissa:
+L'enumerazione [SchemeColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/schemecolor/) utilizza `Text1`, `Background1`, `Text2` e `Background2`, mentre [IColorScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icolorscheme/) espone gli stessi slot del tema come `Dark1`, `Light1`, `Dark2` e `Light2`. La mappatura è fissa:
 
 * `Text1` = `Dark1`
 * `Background1` = `Light1`
@@ -176,20 +231,20 @@ L'enumerazione [SchemeColor](https://reference.aspose.com/slides/androidjava/com
 
 Questi sono nomi alternativi per gli stessi slot del tema; non sono valori convertiti dinamicamente da una forma all'altra.
 
-## **Modifica i caratteri del tema**
+## **Modificare i Caratteri del Tema**
 
-Uno schema di caratteri del tema contiene un set di caratteri principale per le intestazioni e un set secondario per il corpo del testo. I metodi [IFontScheme.getMajor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifontscheme/) e [IFontScheme.getMinor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifontscheme/) espongono quei set.
+Uno schema di caratteri del tema contiene un insieme di caratteri principale per i titoli e un insieme secondario per il corpo del testo. I metodi [IFontScheme.getMajor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifontscheme/) e [IFontScheme.getMinor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifontscheme/) espongono tali insiemi.
 
-Gli identificatori di carattere del tema compatibili con PowerPoint possono essere usati nella formattazione del testo:
+Gli identificatori di caratteri del tema compatibili con PowerPoint possono essere usati nella formattazione del testo:
 
-* `+mn-lt` - Carattere del corpo Latin (Minor Latin Font)
-* `+mj-lt` - Carattere dell'intestazione Latin (Major Latin Font)
-* `+mn-ea` - Carattere del corpo East Asian (Minor East Asian Font)
-* `+mj-ea` - Carattere dell'intestazione East Asian (Major East Asian Font)
-* `+mn-cs` - Carattere del corpo Complex Script (Minor Complex Script Font)
-* `+mj-cs` - Carattere dell'intestazione Complex Script (Major Complex Script Font)
+* `+mn-lt` – Carattere del Corpo Latin (Minor Latin Font)
+* `+mj-lt` – Carattere del Titolo Latin (Major Latin Font)
+* `+mn-ea` – Carattere del Corpo East Asian (Minor East Asian Font)
+* `+mj-ea` – Carattere del Titolo East Asian (Major East Asian Font)
+* `+mn-cs` – Carattere del Corpo Complex Script (Minor Complex Script Font)
+* `+mj-cs` – Carattere del Titolo Complex Script (Major Complex Script Font)
 
-L'esempio seguente crea un'intestazione che utilizza il carattere Latin principale del tema e una riga di corpo che utilizza il carattere Latin secondario del tema. Quindi cambia i caratteri del tema e salva il risultato:
+L'esempio seguente crea un titolo che utilizza il carattere Latin principale del tema e una riga di corpo che utilizza il carattere Latin secondario. Quindi modifica i caratteri del tema e salva il risultato:
 
 ```java
 import com.aspose.slides.*;
@@ -215,19 +270,19 @@ try {
 }
 ```
 
-L'intestazione segue il carattere principale e il testo del corpo segue il carattere secondario. Un testo che ha un nome di carattere esplicito invece di un identificatore del tema non cambierà automaticamente quando lo schema di caratteri del tema varia.
+Il titolo segue il carattere principale e il corpo segue quello secondario. Un testo che ha un nome di carattere esplicito anziché un identificatore di tema non cambierà automaticamente quando lo schema di caratteri del tema cambia.
 
-Le collezioni di caratteri principali e secondari possono anche contenere mappature di caratteri per sistemi di scrittura individuali, come cirillico, arabo, giapponese, georgiano e thaana. Per ispezionare, aggiungere, sostituire o rimuovere queste mappature, vedi [Script-Specific Theme Fonts](/slides/it/androidjava/script-specific-font-mappings/).
+Le raccolte di caratteri principale e secondario possono contenere anche mappature di caratteri per sistemi di scrittura individuali, come cirillico, arabo, giapponese, georgiano e thaana. Per ispezionare, aggiungere, sostituire o rimuovere queste mappature, consulta [Script-Specific Theme Fonts](/slides/it/androidjava/script-specific-font-mappings/).
 
 {{% alert color="info" title="Tip" %}}
-Per ulteriori informazioni sui caratteri della presentazione, vedi [PowerPoint Fonts](/slides/it/androidjava/powerpoint-fonts/).
+Per ulteriori informazioni sui caratteri delle presentazioni, vedi [PowerPoint Fonts](/slides/it/androidjava/powerpoint-fonts/).
 {{% /alert %}}
 
-### **Risolvi i riferimenti ai caratteri del tema**
+### **Risolvere i Riferimenti ai Caratteri del Tema**
 
-Durante l'ispezione del testo, [IFontData.getFontName](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifontdata/#getFontName--) può restituire un riferimento al tema come `+mn-lt` invece del nome della famiglia di caratteri. Chiama [IFontData.getFontName](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifontdata/#getFontName-com.aspose.slides.IThemeEffectiveData-) con il relativo [IThemeEffectiveData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ithemeeffectivedata/) per risolvere quel riferimento. I prefissi `+mj` e `+mn` selezionano i set di caratteri principale e secondario; i suffissi `-lt`, `-ea` e `-cs` selezionano i loro caratteri Latin, East Asian e Complex Script, rispettivamente.
+Quando si ispeziona il testo, [IFontData.getFontName](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifontdata/#getFontName--) può restituire un riferimento al tema come `+mn-lt` anziché il nome della famiglia di caratteri. Chiama [IFontData.getFontName](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifontdata/#getFontName-com.aspose.slides.IThemeEffectiveData-) con il relativo [IThemeEffectiveData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ithemeeffectivedata/) per risolvere quel riferimento. I prefissi `+mj` e `+mn` selezionano gli insiemi di caratteri principali e secondari; i suffissi `-lt`, `-ea` e `-cs` selezionano rispettivamente i caratteri Latin, East Asian e Complex Script.
 
-Ottieni il tema efficace tramite [IThemeable.createThemeEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ithemeable/#createThemeEffective--) sull'oggetto a cui si applica il tema per il testo ispezionato. Per testo ordinario su una diapositiva, chiama questo metodo sulla diapositiva in modo che il contesto includa il tema ereditato da quella diapositiva e le sovrascritture locali. Quando ispezioni un layout o un master, usa il proprio tema efficace. Non presumere che il tema del primo master si applichi a tutte le diapositive.
+Ottieni il tema efficace tramite [IThemeable.createThemeEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ithemeable/#createThemeEffective--) sull'oggetto il cui tema si applica al testo ispezionato. Per il testo ordinario su una diapositiva, chiama questo metodo sulla diapositiva in modo che il contesto includa il tema ereditato da quella diapositiva e le sovrascritture locali. Quando si ispeziona un layout o un master, usa il proprio tema efficace. Non presumere che il tema del primo master si applichi a tutte le diapositive.
 
 L'esempio seguente crea una porzione di testo che fa esplicitamente riferimento al carattere Latin secondario. Inizializza lo schema di caratteri della diapositiva tramite [IOverrideTheme.initFontSchemeFromInherited](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioverridetheme/#initFontSchemeFromInherited--) e imposta le famiglie Latin principale e secondaria su `Arial` e `Calibri`, rendendo il risultato riproducibile senza un file di input.
 
@@ -260,23 +315,23 @@ try {
 }
 ```
 
-L'output è `+mn-lt -> Calibri` seguito da `Verdana -> Verdana`. Il riferimento memorizzato rimane invariato, mentre un nome di famiglia esplicito viene restituito così com'è. Se la porzione usasse `+mj-lt`, verrebbe risolta in `Arial` in questo tema.
+L'output è `+mn-lt -> Calibri` seguito da `Verdana -> Verdana`. Il riferimento memorizzato rimane invariato, mentre un nome di famiglia esplicito viene restituito così com’è. Se la porzione usasse `+mj-lt`, si risolverebbe in `Arial` in questo tema.
 
-Risolvere un riferimento al tema individua la famiglia di caratteri specificata dal tema. Non verifica la disponibilità del carattere né determina il file del carattere effettivamente usato dopo la sostituzione o il fallback dei glifi durante il rendering. Vedi [Font Selection Sequence](/slides/it/androidjava/font-selection-sequence/) e [Font Substitution](/slides/it/androidjava/font-substitution/) per quei passaggi separati.
+Risolvare un riferimento al tema identifica la famiglia di caratteri specificata dal tema. Non verifica la disponibilità del carattere né determina il file di carattere realmente usato dopo la sostituzione o il fallback dei glifi durante il rendering. Vedi [Font Selection Sequence](/slides/it/androidjava/font-selection-sequence/) e [Font Substitution](/slides/it/androidjava/font-substitution/) per quei passaggi separati.
 
-## **Copia o applica un tema**
+## **Copiare o Applicare un Tema**
 
-I flussi di lavoro seguenti risolvono diversi problemi relativi ai temi.
+I flussi di lavoro seguenti risolvono diversi problemi legati al tema.
 
-### **Applica un tema esterno alle diapositive dipendenti da un master**
+### **Applicare un Tema Esterno alle Diapositive Dipendenti da un Master**
 
-Usa [IMasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslide/) quando hai un file di tema PowerPoint (`.thmx`) e vuoi ridisegnare ogni diapositiva che dipende da un master specifico. Seleziona il master dalla collezione [Presentation.getMasters](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presentation/), che implementa [IMasterSlideCollection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslidecollection/), e passa il percorso del file tema al metodo.
+Usa [IMasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslide/) quando hai un file di tema PowerPoint (`.thmx`) e vuoi ridisegnare ogni diapositiva che dipende da un determinato master. Seleziona il master dalla collezione [Presentation.getMasters](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presentation/), che implementa [IMasterSlideCollection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslidecollection/), e passa il percorso del file tema al metodo.
 
 Il metodo esegue le seguenti operazioni:
 
-1. Crea un nuovo master slide basato sul master selezionato.
-1. Applica il tema esterno al nuovo master.
-1. Assegna il nuovo master a tutte le diapositive che in precedenza dipendevano dal master selezionato.
+1. Crea un nuovo master slide basato sul master selezionato.  
+1. Applica il tema esterno al nuovo master.  
+1. Assegna il nuovo master a tutte le diapositive che precedentemente dipendevano dal master selezionato.  
 1. Restituisce il nuovo [IMasterSlide](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslide/).
 
 L'esempio seguente applica un tema esterno alle diapositive che dipendono dal primo master e salva la presentazione:
@@ -297,19 +352,19 @@ try {
 }
 ```
 
-Un tema non valido, danneggiato o non supportato può causare [PptxReadException](https://reference.aspose.com/slides/androidjava/com.aspose.slides/pptxreadexception/). Valida i percorsi forniti dagli utenti, gestisci i fallimenti di accesso al file system e salva la presentazione solo dopo che il tema è stato applicato correttamente.
+Un tema non valido, corrotto o non supportato può generare [PptxReadException](https://reference.aspose.com/slides/androidjava/com.aspose.slides/pptxreadexception/). Convalida i percorsi forniti dagli utenti, gestisci gli errori di accesso al file system e salva la presentazione solo dopo che il tema è stato applicato correttamente.
 
-Solo le diapositive che dipendevano dal master selezionato vengono riassegnate. Le diapositive associate ad altri master mantengono i loro master e temi esistenti. I colori, i caratteri, i riempimenti, le linee, gli sfondi e gli effetti sensibili al tema vengono risolti rispetto al tema esterno. I colori, i caratteri, i riempimenti e altre formattazioni esplicite assegnate direttamente possono rimanere invariati. Le sovrascritture a livello di layout e di diapositiva possono anche avere la precedenza sui valori ereditati dal nuovo master.
+Solo le diapositive che dipendevano dal master selezionato vengono riassegnate. Le diapositive associate ad altri master mantengono i loro master e temi esistenti. I colori, i caratteri, i riempimenti, le linee, gli sfondi e gli effetti sensibili al tema vengono risolti rispetto al tema esterno. I colori, i caratteri, i riempimenti e altre formattazioni assegnate direttamente possono rimanere invariati. Le sovrascritture a livello di layout e diapositiva possono anche avere la precedenza sui valori ereditati dal nuovo master.
 
-Il tema può fare riferimento a caratteri non disponibili nell'ambiente di runtime. Per una resa e un'esportazione coerenti, installa i caratteri richiesti, forniscili tramite [custom font sources](/slides/it/androidjava/custom-font/), o configura la [font substitution](/slides/it/androidjava/font-substitution/).
+Il tema può fare riferimento a caratteri non disponibili nell'ambiente di runtime. Per una resa coerente e per l'esportazione, installa i caratteri richiesti, fornisci font tramite [custom font sources](/slides/it/androidjava/custom-font/), o configura la [font substitution](/slides/it/androidjava/font-substitution/).
 
-Questo è un flusso di lavoro a livello di master diretto: il metodo accetta un percorso di file `.thmx` e non richiede la creazione manuale di sovrascritture di tema a livello di slide o layout.
+Questo è un flusso di lavoro diretto a livello di master: il metodo accetta il percorso di un file `.thmx` e non richiede la creazione manuale di sovrascritture a livello di diapositiva o layout.
 
-### **Applica temi esterni diversi in una presentazione multi‑master**
+### **Applicare Temi Esterni Differenti in una Presentazione Multi‑Master**
 
-Quando il master rilevante non è noto in anticipo, ottienilo da una diapositiva rappresentativa tramite [ISlide.getLayoutSlide](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islide/) e [ILayoutSlide.getMasterSlide](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilayoutslide/). Salva i riferimenti ai master originali prima di applicare qualsiasi tema perché ogni chiamata crea un altro master nella presentazione.
+Quando non si conosce in anticipo il master rilevante, ottienilo da una diapositiva rappresentativa tramite [ISlide.getLayoutSlide](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islide/) e [ILayoutSlide.getMasterSlide](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilayoutslide/). Memorizza i riferimenti originali dei master prima di applicare i temi perché ogni chiamata crea un ulteriore master nella presentazione.
 
-L'esempio seguente utilizza diapositive di due sezioni per localizzare i loro master e applica un tema esterno diverso a ciascun gruppo:
+L'esempio seguente usa diapositive di due sezioni per individuare i loro master e applica un tema esterno diverso a ciascun gruppo:
 
 ```java
 import com.aspose.slides.*;
@@ -339,11 +394,11 @@ try {
 }
 ```
 
-La prima chiamata influisce solo sulle diapositive che dipendevano da `firstGroupMaster`, e la seconda chiamata influisce solo su quelle che dipendevano da `secondGroupMaster`. Le diapositive appartenenti a qualsiasi altro master non vengono ridisegnate.
+La prima chiamata influisce solo sulle diapositive che dipendevano da `firstGroupMaster`, e la seconda solo su quelle che dipendevano da `secondGroupMaster`. Le diapositive appartenenti a qualsiasi altro master non vengono ridisegnate.
 
-### **Conserva un tema sorgente spostando le diapositive**
+### **Conservare un Tema Sorgente quando si Spostano le Diapositive**
 
-Se desideri spostare una diapositiva in un'altra presentazione mantenendo il suo design originale, clona il master sorgente nella presentazione di destinazione con [IMasterSlideCollection.addClone](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslidecollection/), quindi clona la diapositiva con [ISlideCollection.addClone](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islidecollection/) e il master clonato. Questo porta il master, i suoi layout e il tema associato insieme.
+Se desideri spostare una diapositiva in un'altra presentazione conservandone il design originale, clona il master sorgente nella presentazione di destinazione con [IMasterSlideCollection.addClone](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslidecollection/), quindi clona la diapositiva con [ISlideCollection.addClone](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islidecollection/) e il master clonato. Questo trasporta il master, i suoi layout e il tema associato insieme.
 
 ```java
 import com.aspose.slides.*;
@@ -368,11 +423,11 @@ try {
 }
 ```
 
-Questo è il flusso di lavoro preferito quando la diapositiva sorgente deve apparire identica nella destinazione. Clonare semplicemente il contenuto su un master di destinazione non correlato può modificare i colori, i caratteri, gli sfondi e gli effetti guidati dal tema.
+Questo è il flusso di lavoro consigliato quando la diapositiva sorgente deve apparire identica nella destinazione. Clonare semplicemente il contenuto su un master di destinazione non correlato può modificare i colori, i caratteri, gli sfondi e gli effetti guidati dal tema.
 
-### **Applica valori di tema a una diapositiva esistente**
+### **Applicare Valori del Tema a una Diapositiva Esistente**
 
-Se la diapositiva di destinazione deve rimanere sul suo master e layout attuali, inizializza una sovrascrittura a livello di diapositiva dal tema sorgente. I metodi [OverrideTheme.initColorSchemeFrom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/overridetheme/), [OverrideTheme.initFontSchemeFrom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/overridetheme/) e [OverrideTheme.initFormatSchemeFrom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/overridetheme/) copiano i tre componenti principali del tema nella sovrascrittura.
+Se la diapositiva target deve rimanere sul suo master e layout attuali, inizializza una sovrascrittura a livello di diapositiva dal tema sorgente. I metodi [OverrideTheme.initColorSchemeFrom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/overridetheme/), [OverrideTheme.initFontSchemeFrom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/overridetheme/) e [OverrideTheme.initFormatSchemeFrom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/overridetheme/) copiano i tre componenti principali del tema nella sovrascrittura.
 
 ```java
 import com.aspose.slides.*;
@@ -397,11 +452,11 @@ try {
 }
 ```
 
-Questo cambia il tema usato da quella diapositiva senza modificare il tema ereditato dalle altre diapositive. Per rimuovere la sovrascrittura locale e tornare ai valori ereditati, chiama [OverrideTheme.clear](https://reference.aspose.com/slides/androidjava/com.aspose.slides/overridetheme/).
+Questo modifica il tema usato da quella diapositiva senza alterare il tema ereditato dalle altre diapositive. Per rimuovere la sovrascrittura locale e tornare ai valori ereditati, chiama [OverrideTheme.clear](https://reference.aspose.com/slides/androidjava/com.aspose.slides/overridetheme/).
 
-### **Applica una sovrascrittura di tema a un layout**
+### **Applicare una Sovrascrittura del Tema a un Layout**
 
-Una sovrascrittura a livello di layout si applica alle diapositive che usano quel layout, a meno che una diapositiva specifica non abbia una sua sovrascrittura. Gli stessi metodi di inizializzazione possono essere usati tramite il [LayoutSlideThemeManager](https://reference.aspose.com/slides/androidjava/com.aspose.slides/layoutslidethememanager/):
+Una sovrascrittura a livello di layout si applica alle diapositive che usano quel layout, a meno che una diapositiva specifica non abbia una propria sovrascrittura. Gli stessi metodi di inizializzazione possono essere usati tramite il [LayoutSlideThemeManager](https://reference.aspose.com/slides/androidjava/com.aspose.slides/layoutslidethememanager/):
 
 ```java
 import com.aspose.slides.*;
@@ -427,23 +482,22 @@ try {
 }
 ```
 
-Usa un tema a livello di master o di presentazione quando molti layout e diapositive devono condividere lo stesso design di base, una sovrascrittura di layout quando una famiglia di layout necessita di uno stile diverso, e una sovrascrittura di diapositiva solo per eccezioni reali. Sovrascritture eccessive a livello di diapositiva rendono più difficili da prevedere i cambiamenti globali del tema.
-
+Usa un tema a livello di master o presentazione quando molti layout e diapositive devono condividere lo stesso design di base, usa una sovrascrittura di layout quando una famiglia di layout necessita di uno stile diverso, e usa una sovrascrittura di diapositiva solo per eccezioni reali. Le sovrascritture eccessive a livello di diapositiva rendono più difficile prevedere i cambiamenti di tema globali successivi.
 
 
 <!-- visual-explanation:presentation-theme:start -->
-[![Un tema master alimenta due layout; una sovrascrittura di layout influisce sulle sue diapositive tranne su una diapositiva con una sovrascrittura più locale.](visual-presentation-theme-20ad12f2193b.svg)](visual-presentation-theme-20ad12f2193b.svg)
+[![Un tema master alimenta due layout; una sovrascrittura di layout influisce sulle sue diapositive tranne una diapositiva con una sovrascrittura più locale.](visual-presentation-theme-20ad12f2193b.svg)](visual-presentation-theme-20ad12f2193b.svg)
 
-*Una sovrascrittura di layout si applica alle diapositive che usano quel layout a meno che una diapositiva fornisca una propria sovrascrittura. I valori basati sul tema seguono lo schema risolto; gli oggetti formattati esplicitamente possono mantenere il loro aspetto locale. Mantieni le sovrascritture quanto più ristrette possibile rispetto all'eccezione di design prevista.*
+*Una sovrascrittura di layout si applica alle diapositive che usano quel layout a meno che una diapositiva non fornisca una propria sovrascrittura. I valori basati sul tema seguono lo schema risolto; gli oggetti formattati esplicitamente possono mantenere il loro aspetto locale. Mantieni le sovrascritture il più ristrette possibile rispetto all'eccezione di design prevista.*
 <!-- visual-explanation:presentation-theme:end -->
 
-## **Aggiorna gli stili di sfondo del tema**
+## **Aggiornare gli Stili di Sfondo del Tema**
 
-Gli riempimenti di sfondo del tema sono memorizzati in [IFormatScheme.getBackgroundFillStyles](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iformatscheme/). PowerPoint può presentare più scelte di sfondo nella sua interfaccia rispetto al numero di definizioni di riempimento fisicamente memorizzate in questa collezione perché l'interfaccia può combinare i riempimenti del tema con i colori del tema e altri riferimenti di stile.
+Gli riempimenti di sfondo del tema sono memorizzati in [IFormatScheme.getBackgroundFillStyles](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iformatscheme/). PowerPoint può presentare più scelte di sfondo nella sua UI rispetto al numero di definizioni di riempimento effettivamente memorizzate in questa collezione perché l'interfaccia può combinare riempimenti di tema con colori di tema e altri riferimenti di stile.
 
-![Galleria di stili di sfondo PowerPoint per un tema di presentazione](presentation-design_8.png)
+![Galleria di stili di sfondo di PowerPoint per un tema di presentazione](presentation-design_8.png)
 
-Prima di usare uno stile di sfondo, ispeziona la collezione memorizzata e lo [Background.getStyleIndex](https://reference.aspose.com/slides/androidjava/com.aspose.slides/background/) corrente. Un indice di stile `0` significa nessun riempimento tematico; i valori positivi sono riferimenti a stili di sfondo tematici. Questo è diverso dall'indicizzazione diretta della collezione Java, dove `get_Item(0)` indica il primo elemento memorizzato. Non presumere che ogni presentazione contenga lo stesso numero di stili di riempimento di sfondo.
+Prima di usare uno stile di sfondo, ispeziona la collezione memorizzata e il valore corrente di [Background.getStyleIndex](https://reference.aspose.com/slides/androidjava/com.aspose.slides/background/). Un indice di stile `0` indica nessun riempimento tematico; i valori positivi sono riferimenti a stili di sfondo tematici. Questo è diverso dall'indicizzazione della collezione Java, dove `get_Item(0)` indica il primo elemento memorizzato. Non presumere che ogni presentazione contenga lo stesso numero di stili di riempimento di sfondo.
 
 L'esempio seguente riporta il conteggio degli stili di riempimento di sfondo disponibili, assegna un riferimento di sfondo tematico al primo master e salva la presentazione:
 
@@ -468,25 +522,25 @@ try {
 }
 ```
 
-Il risultato visibile dipende dalla voce del tema a cui fa riferimento il master e da eventuali sovrascritture di sfondo a livello di layout o diapositiva. Se una diapositiva utilizza il proprio sfondo, modificare solo lo sfondo del master potrebbe non influenzare quella diapositiva. Usa [Background.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/background/) quando hai bisogno di conoscere lo sfondo finale dopo l'applicazione dell'ereditarietà.
+Il risultato visibile dipende dalla voce di tema a cui fa riferimento il master e da eventuali sovrascritture di sfondo a livello di layout o diapositiva. Se una diapositiva usa il proprio sfondo, modificare solo lo sfondo del master potrebbe non influenzare quella diapositiva. Usa [Background.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/background/) quando hai bisogno di conoscere lo sfondo finale dopo l'applicazione dell'ereditarietà.
 
 {{% alert color="warning" title="Warning" %}}
-Non trattare l'indice di stile come un indice di collezione a base zero. Evita anche di codificare un numero di stile da un file e presumere che abbia lo stesso aspetto in un altro file; le definizioni di stile del tema sono specifiche della presentazione.
+Non trattare l'indice di stile come un indice di collezione a base zero. Evita inoltre di codificare un numero di stile da un file e presumere che abbia lo stesso aspetto in un altro file; le definizioni di stile del tema sono specifiche alla presentazione.
 {{% /alert %}}
 
 {{% alert color="info" title="Tip" %}}
 Per la formattazione diretta dello sfondo e l'ereditarietà dello sfondo, vedi [Presentation Background](/slides/it/androidjava/presentation-background/).
 {{% /alert %}}
 
-## **Aggiorna gli effetti del tema**
+## **Aggiornare gli Effetti del Tema**
 
-Uno schema di formato del tema contiene collezioni separate di riempimento, linea ed effetto esposte tramite [IFormatScheme.getFillStyles](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iformatscheme/), [IFormatScheme.getLineStyles](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iformatscheme/) e [IFormatScheme.getEffectStyles](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iformatscheme/). I temi tipici di Office contengono spesso tre voci di stile principali che corrispondono visivamente a formattazioni sottili, moderate e intense, ma il codice dovrebbe ispezionare ogni collezione invece di presumere un conteggio fisso.
+Uno schema di formati del tema contiene collezioni separate di riempimento, linea ed effetto esposte tramite [IFormatScheme.getFillStyles](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iformatscheme/), [IFormatScheme.getLineStyles](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iformatscheme/) e [IFormatScheme.getEffectStyles](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iformatscheme/). I temi tipici di Office spesso contengono tre voci di stile principali che corrispondono visivamente a formattazioni sottili, moderate e intense, ma il codice dovrebbe ispezionare ogni collezione anziché presumere un conteggio fisso.
 
-![Effetti sottili, moderati e intensi del tema applicati alla stessa forma](presentation-design_10.png)
+![Effetti di tema sottili, moderati e intensi applicati alla stessa forma](presentation-design_10.png)
 
-Quando accedi a queste collezioni in Java, l'indice della collezione è a base zero: `get_Item(0)` è il primo stile memorizzato e `get_Item(2)` è il terzo. Gli indici di riferimento di stile di una forma sono un concetto separato, esposto tramite [IShapeStyle](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapestyle/). Modificare uno stile del tema influisce sulle forme che fanno riferimento a quello stile; le forme con formattazione diretta possono rimanere invariate.
+Quando accedi a queste collezioni in Java, l'indice della collezione è a base zero: `get_Item(0)` è il primo stile memorizzato e `get_Item(2)` è il terzo. Gli indici di riferimento di stile di una forma sono un concetto separato, esposto tramite [IShapeStyle](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapestyle/). Modificare uno stile del tema influisce sulle forme che lo riferiscono; le forme con formattazione diretta possono rimanere invariate.
 
-L'esempio seguente verifica che le voci di stile richieste esistano, cambia il primo stile di linea, cambia il terzo stile di riempimento, abilita un'ombra esterna nel terzo stile di effetto e salva il risultato:
+L'esempio seguente verifica che le voci di stile richieste esistano, cambia il primo stile di linea, cambia il terzo stile di riempimento, abilita un'ombreggiatura esterna nel terzo stile di effetto e salva il risultato:
 
 ```java
 import com.aspose.slides.*;
@@ -512,15 +566,15 @@ try {
 }
 ```
 
-Per le forme che fanno riferimento a questi slot, il primo stile di linea del tema diventa rosso, il terzo stile di riempimento del tema diventa verde foresta solido, e il terzo stile di effetto guadagna un'ombra esterna con una distanza di 10 punti. Il risultato visivo esatto dipende comunque da quali slot di stile ogni forma fa riferimento e se la formattazione diretta sovrascrive il tema.
+Per le forme che referenziano questi slot, il primo stile di linea del tema diventa rosso, il terzo stile di riempimento del tema diventa verde foresta solido, e il terzo stile di effetto ottiene un'ombra esterna con una distanza di 10 punti. Il risultato visivo esatto dipende dagli slot di stile a cui ogni forma fa riferimento e se la formattazione diretta sovrascrive il tema.
 
-![Stili di effetto del tema dopo la modifica di linea, riempimento e impostazioni dell'ombra](presentation-design_11.png)
+![Stili di effetto del tema dopo la modifica di linea, riempimento e ombra](presentation-design_11.png)
 
-## **Seleziona gli stili di riempimento e linea del tema per una forma**
+## **Selezionare Stili di Riempimento e Linea del Tema per una Forma**
 
-Una forma può selezionare il riempimento e il contorno indipendentemente tramite [IShapeStyle.setFillStyleIndex](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapestyle/#setFillStyleIndex-short-) e [IShapeStyle.setLineStyleIndex](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapestyle/#setLineStyleIndex-int-). Per entrambi i metodi, l'indice `1` seleziona la prima voce nella collezione tematica corrispondente (`get_Item(0)`), e l'indice `2` seleziona la seconda (`get_Item(1)`).
+Una forma può selezionare indipendentemente il riempimento e il contorno tramite [IShapeStyle.setFillStyleIndex](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapestyle/#setFillStyleIndex-short-) e [IShapeStyle.setLineStyleIndex](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapestyle/#setLineStyleIndex-int-). Per entrambi i metodi, l'indice `1` seleziona la prima voce nella collezione tematica corrispondente (`get_Item(0)`), e l'indice `2` seleziona la seconda (`get_Item(1)`).
 
-L'esempio seguente configura due stili di riempimento (oro e azzurro cielo) e due stili di linea (blu scuro a 6 pt e rosso scuro a 12 pt) nel tema predefinito di una nuova presentazione. Salva la diapositiva in tre fasi così da poter confrontare i risultati in PowerPoint.
+L'esempio seguente imposta due stili di riempimento (oro e blu cielo) e due stili di linea (blu scuro a 6 pt e rosso scuro a 12 pt) nel tema predefinito di una nuova presentazione. Salva la diapositiva in tre fasi così da poter confrontare i risultati in PowerPoint.
 
 ```java
 import com.aspose.slides.*;
@@ -567,21 +621,21 @@ try {
 
 | Stili iniziali | Cambia il contorno destro | Modifica il primo riempimento del tema |
 |:---:|:---:|:---:|
-| ![Rettangoli oro e azzurro con contorni sottili blu scuro corrispondenti](theme-style-initial.png) | ![Il rettangolo azzurro ora ha un contorno rosso scuro spesso](theme-style-line-changed.png) | ![Il rettangolo sinistro è ora verde e entrambi i contorni sono invariati](theme-style-fill-changed.png) |
+| ![Rettangoli oro e blu cielo con contorni sottili blu scuro corrispondenti](theme-style-initial.png) | ![Il rettangolo blu cielo ora ha un contorno rosso scuro spesso](theme-style-line-changed.png) | ![Il rettangolo sinistro è ora verde e entrambi i contorni sono rimasti invariati](theme-style-fill-changed.png) |
 
-Selezionare uno stile di linea diverso cambia solo il contorno del rettangolo destro. Modificare il primo riempimento del tema aggiorna ogni forma che lo utilizza. Qui, solo il rettangolo sinistro diventa verde.
+Selezionare uno stile di linea diverso cambia solo il contorno del rettangolo destro. Modificare il primo riempimento del tema aggiorna ogni forma che lo utilizza. In questo caso, solo il rettangolo sinistro diventa verde.
 
-Su una forma esistente, un colore di riempimento locale, un colore di linea o uno spessore di linea possono sovrascrivere quella parte dello stile del tema. Se cambiare un indice di stile non ha alcun effetto visibile, controlla la [formattazione diretta](/slides/it/androidjava/shape-formatting/) della forma.
+Su una forma esistente, un colore di riempimento locale, un colore di linea o una larghezza di linea possono sovrascrivere quella parte dello stile del tema. Se la modifica di un indice di stile non produce alcun effetto visibile, controlla la [formattazione diretta](/slides/it/androidjava/shape-formatting/) della forma.
 
-## **Determina se un riempimento solido efficace usa un colore del tema**
+## **Determinare Se un Riempimento Solido Efficace Usa un Colore del Tema**
 
-Un riempimento può essere memorizzato direttamente su un oggetto o ereditato da un paragrafo, layout, master, stile del tema o un altro livello di formattazione. Chiama [IFillFormat.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifillformat/) per risolvere quella gerarchia in un oggetto immutabile [IFillFormatEffectiveData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifillformateffectivedata/). Controlla prima [IFillFormatEffectiveData.getFillType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifillformateffectivedata/). Solo quando è `FillType.Solid` dovresti leggere le proprietà del riempimento solido.
+Un riempimento può essere memorizzato direttamente su un oggetto o ereditato da un paragrafo, layout, master, stile del tema o un altro livello di formattazione. Chiama [IFillFormat.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifillformat/) per risolvere quella gerarchia in un [IFillFormatEffectiveData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifillformateffectivedata/) immutabile. Prima verifica [IFillFormatEffectiveData.getFillType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifillformateffectivedata/). Solo quando è `FillType.Solid` dovresti leggere le proprietà del riempimento solido.
 
-Per un riempimento solido, [IFillFormatEffectiveData.getSolidFillColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifillformateffectivedata/) restituisce il valore RGB finale renderizzato dopo l'ereditarietà, la ricerca nel tema e l'applicazione delle trasformazioni di colore. [IFillFormatEffectiveData.getSolidFillSchemeColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifillformateffectivedata/) restituisce lo slot logico corrispondente [SchemeColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/schemecolor/), come `Text1` o `Accent6`. Un valore `SchemeColor.NotDefined` indica che il riempimento solido efficace non è basato su un colore di schema. In un flusso di lavoro in cui i riempimenti sono o colori tematici o colori RGB diretti, questo valore identifica un riempimento RGB diretto.
+Per un riempimento solido, [IFillFormatEffectiveData.getSolidFillColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifillformateffectivedata/) restituisce il valore RGB finale renderizzato dopo ereditarietà, ricerca nel tema e applicazione delle trasformazioni di colore. [IFillFormatEffectiveData.getSolidFillSchemeColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifillformateffectivedata/) restituisce lo slot logico corrispondente di [SchemeColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/schemecolor/), ad esempio `Text1` o `Accent6`. Un valore `SchemeColor.NotDefined` indica che il riempimento solido efficace non si basa su un colore di schema. In un flusso di lavoro dove i riempimenti sono o colori del tema o colori RGB diretti, questo valore identifica un riempimento RGB diretto.
 
-Non usare il valore locale [IColorFormat.getSchemeColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icolorformat/) da solo per classificare un riempimento. Ad esempio, una porzione di testo può non avere uno schema di colore definito localmente, quindi il suo valore locale è `NotDefined`, mentre il suo riempimento efficace eredita un colore tematico e si risolve in `Text1` o `Accent6`. Al contrario, `getSolidFillSchemeColor` indica quale slot logico del tema ha prodotto il colore efficace, ma non indica se quello slot provenga dall'oggetto, dal paragrafo, dal layout, dal master o da un altro livello della gerarchia di formattazione.
+Non usare il valore locale di [IColorFormat.getSchemeColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icolorformat/) da solo per classificare un riempimento. Ad esempio, una porzione di testo può non avere un colore di schema definito localmente, quindi il suo valore locale è `NotDefined`, mentre il suo riempimento efficace eredita un colore del tema e si risolve in `Text1` o `Accent6`. Al contrario, `getSolidFillSchemeColor` indica quale slot logico del tema ha prodotto il colore efficace, ma non indica se quello slot proviene dall'oggetto, dal paragrafo, dal layout, dal master o da un altro livello della gerarchia di formattazione.
 
-L'esempio seguente carica una presentazione, verifica i riempimenti di forma e di porzione di testo, stampa ogni valore RGB finale e lo schema di colore associato, e segnala i riempimenti solidi che non seguiranno le modifiche ai colori del tema:
+L'esempio seguente carica una presentazione, controlla sia i riempimenti delle forme che quelli delle porzioni di testo, stampa ogni valore RGB finale e lo schema colore associato, e segnala i riempimenti solidi che non seguiranno le modifiche ai colori del tema:
 
 ```java
 import com.aspose.slides.*;
@@ -643,15 +697,15 @@ try {
 }
 ```
 
-Il ramo `NotDefined` fornisce un elenco di audit dei riempimenti solidi che non risponderanno alle modifiche negli slot di colore del tema. Rivedi quegli oggetti quando una presentazione deve aderire a una nuova tavolozza di marca. Il valore RGB riportato mostra comunque l'aspetto corrente, mentre il valore dello schema spiega se quell'aspetto è collegato al tema.
+Il ramo `NotDefined` fornisce un elenco di audit di riempimenti solidi che non risponderanno alle modifiche nei slot di colore del tema. Revisiona questi oggetti quando una presentazione deve seguire una nuova palette di brand. Il valore RGB segnalato mostra comunque l'aspetto corrente, mentre il valore di schema spiega se quell'aspetto è collegato al tema.
 
-Gli oggetti di formato efficace sono istantanee. Dopo aver cambiato il tema della presentazione, una sovrascrittura del tema o qualsiasi formattazione ereditata, chiama nuovamente `getEffective` e leggi un nuovo oggetto `IFillFormatEffectiveData` prima di confrontare o segnalare i colori.
+Gli oggetti di formato efficace sono istantanee. Dopo aver modificato il tema della presentazione, una sovrascrittura di tema o qualsiasi formattazione ereditata, chiama nuovamente `getEffective` e leggi un nuovo oggetto `IFillFormatEffectiveData` prima di confrontare o segnalare i colori.
 
-## **Leggi i valori effective del tema**
+## **Leggere i Valori Efficaci del Tema**
 
-Gli oggetti tema grezzi indicano cosa è definito a un determinato livello. I valori effective indicano cosa usa realmente una diapositiva o una forma dopo che ereditarietà e sovrascritture locali sono state risolte. Per una diapositiva, chiama [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/baseoverridethememanager/). Per uno sfondo, usa [Background.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/background/), e per un riempimento, usa [FillFormat.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/fillformat/).
+Gli oggetti tema grezzi indicano ciò che è definito a un certo livello. I valori efficaci indicano ciò che una diapositiva o una forma utilizza realmente dopo che ereditarietà e sovrascritture locali sono state risolte. Per una diapositiva, chiama [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/baseoverridethememanager/). Per uno sfondo, usa [Background.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/background/), e per un riempimento, usa [FillFormat.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/fillformat/).
 
-L'esempio seguente legge il tema efficace, lo sfondo e il primo riempimento di forma da una diapositiva:
+L'esempio seguente legge il tema efficace, lo sfondo e il primo riempimento della forma da una diapositiva:
 
 ```java
 import com.aspose.slides.*;
@@ -681,22 +735,22 @@ try {
 }
 ```
 
-Usa i dati effective per il debugging del rendering, la validazione e i confronti. Se ispezioni solo [Presentation.getMasterTheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presentation/), potresti perdere un master, un layout, una sovrascrittura di diapositiva o di forma che modifica l'aspetto finale.
+Usa i dati efficaci per diagnostica del rendering, convalida e confronti. Se ispezioni solo [Presentation.getMasterTheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presentation/), potresti perdere una sovrascrittura di master, layout, diapositiva o forma che cambi l'aspetto finale.
 
 ## **FAQ**
 
-**L'applicazione di un tema esterno influisce su tutte le diapositive della presentazione?**
+**L'applicazione di un tema esterno influisce su ogni diapositiva della presentazione?**
 
 No. [IMasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslide/) riassegna solo le diapositive che dipendono dal master selezionato. Le diapositive che usano altri master mantengono i loro temi esistenti.
 
 **Posso applicare un tema a una singola diapositiva senza cambiare il master?**
 
-Sì. Usa il [SlideThemeManager](https://reference.aspose.com/slides/androidjava/com.aspose.slides/slidethememanager/) della diapositiva e inizializza la sua sovrascrittura di tema. La modifica rimane locale a quella diapositiva; le altre diapositive continuano a ereditare i loro temi esistenti.
+Sì. Usa il [SlideThemeManager](https://reference.aspose.com/slides/androidjava/com.aspose.slides/slidethememanager/) della diapositiva e inizializza la sua sovrascrittura di tema. La modifica rimane locale a quella diapositiva; le altre diapositive continuano a ereditare i loro temi attuali.
 
 **Qual è il modo più sicuro per trasferire un tema da una presentazione all'altra?**
 
-Quando sposti una diapositiva e conservi il suo aspetto sorgente, clona il master sorgente nella destinazione e clona la diapositiva con quel master usando [IMasterSlideCollection.addClone](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslidecollection/) e [ISlideCollection.addClone](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islidecollection/). Questo mantiene insieme master, layout e tema.
+Quando sposti una diapositiva conservandone l'aspetto sorgente, clona il master sorgente nella destinazione e clona la diapositiva con quel master usando [IMasterSlideCollection.addClone](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imasterslidecollection/) e [ISlideCollection.addClone](https://reference.aspose.com/slides/androidjava/com.aspose.slides/islidecollection/). Questo mantiene insieme master, layout e tema.
 
-**Come posso vedere i valori efficaci dopo l'ereditarietà e le sovrascritture?**
+**Come posso vedere i valori efficaci dopo ereditarietà e sovrascritture?**
 
-Usa [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/baseoverridethememanager/) per una diapositiva o un layout e i metodi corrispondenti di dati effective per oggetti di formato come [Background.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/background/) e [FillFormat.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/fillformat/). Queste API restituiscono i valori risolti dopo l'ereditarietà e le sovrascritture.
+Usa [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/baseoverridethememanager/) per una diapositiva o un layout e i metodi di dati efficaci corrispondenti per oggetti di formato come [Background.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/background/) e [FillFormat.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/fillformat/). Queste API restituiscono i valori risolti dopo l'applicazione di ereditarietà e sovrascritture.

@@ -1,45 +1,43 @@
 ---
-title: Manage Presentation Themes in C++
-linktitle: Presentation Theme
+title: Zarządzanie motywami prezentacji w C++
+linktitle: Motyw prezentacji
 type: docs
 weight: 10
 url: /pl/cpp/presentation-theme/
 keywords:
-- Motyw PowerPoint
-- Motyw prezentacji
-- Motyw slajdu
-- Ustaw motyw
-- Zmień motyw
-- Zarządzaj motywem
-- Zewnętrzny motyw
+- motyw PowerPoint
+- motyw prezentacji
+- motyw slajdu
+- ustaw motyw
+- zmień motyw
+- zarządzaj motywem
+- zewnętrzny motyw
 - THMX
-- Kolor motywu
-- Dodatkowa paleta
-- Czcionka motywu
-- Styl motywu
-- Efekt motywu
+- kolor motywu
+- dodatkowa paleta
+- czcionka motywu
+- styl motywu
+- efekt motywu
 - PowerPoint
 - OpenDocument
-- Prezentacja
+- prezentacja
 - C++
 - Aspose.Slides
-description: "Motywy master prezentacji w Aspose.Slides dla C++ do tworzenia, dostosowywania i konwertowania plików PowerPoint z jednolitą identyfikacją marki."
+description: "Główne motywy prezentacji w Aspose.Slides dla C++, umożliwiające tworzenie, dostosowywanie i konwertowanie plików PowerPoint z zachowaniem spójnej identyfikacji wizualnej."
 ---
 ## **Wprowadzenie**
 
-Motyw prezentacji definiuje skoordynowany zestaw kolorów, czcionek, stylów tła, wypełnień, linii i efektów. Obiekty świadome motywu odwołują się do tych współdzielonych definicji zamiast przechowywać każdą właściwość wizualną jako stałą wartość, więc zmiana motywu może jednocześnie zaktualizować wiele obiektów.
+Motyw prezentacji definiuje skoordynowany zestaw kolorów, czcionek, stylów tła, wypełnień, linii i efektów. Obiekty świadome motywu odwołują się do tych współdzielonych definicji zamiast przechowywać każdą właściwość wizualną jako stałą wartość, dzięki czemu zmiana motywu może jednocześnie zaktualizować wiele obiektów.
 
-W Aspose.Slides motyw na poziomie prezentacji jest dostępny za pośrednictwem [Presentation::get_MasterTheme](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_mastertheme/). Prezentacja może także zawierać zastąpienia motywu na niższych poziomach. Master może zastąpić motyw prezentacji przez [MasterThemeManager::get_OverrideTheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/masterthememanager/get_overridetheme/), natomiast układ lub pojedynczy slajd może używać [IOverrideThemeManager::get_OverrideTheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ioverridethememanager/get_overridetheme/). W praktyce skuteczny motyw dla slajdu jest ustalany poprzez łańcuch dziedziczenia: motyw prezentacji, zastąpienie w masterze, zastąpienie w układzie i zastąpienie w slajdzie.
+W Aspose.Slides motyw na poziomie prezentacji jest dostępny za pośrednictwem [Presentation::get_MasterTheme](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_mastertheme/). Prezentacja może także zawierać nadpisania motywu na niższych poziomach. Master może nadpisać motyw prezentacji przy użyciu [MasterThemeManager::get_OverrideTheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/masterthememanager/get_overridetheme/), natomiast układ lub pojedynczy slajd może używać [IOverrideThemeManager::get_OverrideTheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ioverridethememanager/get_overridetheme/). W praktyce skuteczny motyw dla slajdu jest ustalany poprzez ten łańcuch dziedziczenia: motyw prezentacji, nadpisanie mastera, nadpisanie układu i nadpisanie slajdu.
 
-![Komponenty motywu: kolory, czcionki, style tła i efekty](theme-constituents.png)
+![Składniki motywu: kolory, czcionki, style tła i efekty](theme-constituents.png)
 
-Poniższe sekcje przedstawiają najczęstsze scenariusze pracy z motywem: przeglądanie motywu, zmiana kolorów i czcionek, kopiowanie lub zastosowanie motywu, aktualizacja stylów tła i efektów oraz odczytanie skutecznych wartości po rozwiązywaniu dziedziczenia i zastąpień.
+Poniższe sekcje przedstawiają najczęstsze scenariusze pracy z motywem: sprawdzanie motywu, zmiana kolorów i czcionek, kopiowanie lub zastosowanie motywu, aktualizacja stylów tła i efektów oraz odczytanie wartości efektywnych po rozwiązaniu dziedziczenia i nadpisań.
 
-## **Przeglądanie motywu**
+## **Sprawdź motyw**
 
-Obiekt [MasterTheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/mastertheme/) udostępnia metody [get_ColorScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/mastertheme/get_colorscheme/), [get_FontScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/mastertheme/get_fontscheme/) i [get_FormatScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/mastertheme/get_formatscheme/). Przeglądanie tych kolekcji przed ich modyfikacją jest szczególnie przydatne, gdy prezentacja pochodzi z zewnętrznego źródła, ponieważ liczba i zawartość wpisów stylów może się różnić.
-
-Poniższy przykład odczytuje główne własności motywu i podaje, ile stylów tła, wypełnienia, linii i efektów jest przechowywanych w motywie:
+Obiekt [MasterTheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/mastertheme/) udostępnia metody [get_ColorScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/mastertheme/get_colorscheme/), [get_FontScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/mastertheme/get_fontscheme/) oraz [get_FormatScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/mastertheme/get_formatscheme/). Sprawdzanie tych kolekcji przed ich zmianą jest szczególnie przydatne, gdy prezentacja pochodzi z zewnętrznego źródła, ponieważ liczba i zawartość wpisów stylów mogą się różnić.
 
 ```cpp
 #include <DOM/IColorFormat.h>
@@ -72,13 +70,86 @@ Console::WriteLine(u"Line styles: {0}", formatScheme->get_LineStyles()->get_Coun
 Console::WriteLine(u"Effect styles: {0}", formatScheme->get_EffectStyles()->get_Count());
 ```
 
-Jeśli plik używa wielu masterów, nie zakładaj, że każdy slajd ma ten sam skuteczny motyw. Przejrzyj master powiązany ze slajdem i zastosuj scenariusz skutecznego motywu przedstawiony później w tym artykule, gdy mogą występować zastąpienia w układzie lub slajdzie.
+Jeśli plik używa wielu masterów, nie należy zakładać, że każdy slajd ma ten sam efektywny motyw. Sprawdź mastera powiązanego ze slajdem i użyj scenariusza efektywnego motywu przedstawionego później w tym artykule, gdy mogą występować nadpisania układu lub slajdu.
 
-## **Zmiana kolorów motywu**
+### **Pobierz efektywne style wypełnień i linii dla określonego koloru**
 
-Wypełnienia, linie i tekst świadome motywu mogą odwoływać się do logicznego koloru z wyliczenia [SchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/schemecolor/). Gdy zmienisz odpowiedni wpis w [IColorScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/icolorscheme/) motywu, wszystkie obiekty, które nadal odwołują się do tego koloru motywu, zostaną rozwiązane względem nowej wartości. Obiekty używające bezpośredniego koloru RGB nie są zmieniane przez aktualizację koloru motywu.
+Aby porównać style motywu bez aplikowania ich do kształtów, wywołaj [CreateThemeEffective](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithememanager/createthemeeffective/) na menedżerze motywu slajdu. Użyj uzyskanego motywu i jego metody [get_FormatScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithemeeffectivedata/get_formatscheme/) do wywołania [GetFillStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/iformatschemeeffectivedata/getfillstyles/) oraz [GetLineStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/iformatschemeeffectivedata/getlinestyles/).
 
-Poniższy przykład end‑to‑end tworzy kształt używający `Accent4`, zmienia kolor `Accent4` motywu na czerwony, zapisuje prezentację, otwiera ją ponownie i drukuje skuteczny kolor wypełnienia:
+Obie metody wykorzystują `styleColor` do rozwiązania kolorów zależnych od podanej wartości. Motyw może zastosować transformacje w celu uzyskania jaśniejszych lub ciemniejszych odcieni. Stałe kolory mogą pozostać niezmienione.
+
+Poniższy przykład porównuje style wypełnień i linii domyślnego motywu nowej prezentacji, używając czerwieni i niebieskiego.
+
+```cpp
+#include <DOM/FillType.h>
+#include <DOM/IFillFormatEffectiveData.h>
+#include <DOM/IGradientFormatEffectiveData.h>
+#include <DOM/IGradientStopCollectionEffectiveData.h>
+#include <DOM/IGradientStopEffectiveData.h>
+#include <DOM/ILineFillFormatEffectiveData.h>
+#include <DOM/ILineFormatEffectiveData.h>
+#include <DOM/ISlide.h>
+#include <DOM/Presentation.h>
+#include <DOM/Theme/IFillFormatCollectionEffectiveData.h>
+#include <DOM/Theme/IFormatSchemeEffectiveData.h>
+#include <DOM/Theme/ILineFormatCollectionEffectiveData.h>
+#include <DOM/Theme/IOverrideThemeManager.h>
+#include <DOM/Theme/IThemeEffectiveData.h>
+#include <drawing/color.h>
+#include <system/console.h>
+
+using namespace Aspose::Slides;
+using namespace System;
+using namespace System::Drawing;
+
+auto presentation = MakeObject<Presentation>();
+auto slide = presentation->get_Slide(0);
+
+auto theme = slide->get_ThemeManager()->CreateThemeEffective();
+auto scheme = theme->get_FormatScheme();
+
+for (auto styleColor : { Color::get_Red(), Color::get_Blue() })
+{
+    Console::WriteLine(u"Style color: {0}", styleColor.get_Name());
+
+    for (auto fill : scheme->GetFillStyles(styleColor))
+    {
+        Console::WriteLine(u"Fill type: {0}", fill->get_FillType());
+
+        if (fill->get_FillType() == FillType::Solid)
+            Console::WriteLine(u"  Color: {0}", fill->get_SolidFillColor());
+        else if (fill->get_FillType() == FillType::Gradient)
+        {
+            for (auto stop : fill->get_GradientFormat()->get_GradientStops())
+                Console::WriteLine(u"  Gradient stop color: {0}", stop->get_Color());
+        }
+    }
+
+    for (auto line : scheme->GetLineStyles(styleColor))
+    {
+        auto fill = line->get_FillFormat();
+        Console::WriteLine(u"Line width: {0} pt, fill type: {1}", line->get_Width(), fill->get_FillType());
+
+        if (fill->get_FillType() == FillType::Solid)
+            Console::WriteLine(u"  Color: {0}", fill->get_SolidFillColor());
+        else if (fill->get_FillType() == FillType::Gradient)
+        {
+            for (auto stop : fill->get_GradientFormat()->get_GradientStops())
+                Console::WriteLine(u"  Gradient stop color: {0}", stop->get_Color());
+        }
+    }
+}
+```
+
+W domyślnym motywie przełączenie z czerwieni na niebieski zmienia kolory wypełnień jednorodnych, kolory przystanków gradientu oraz kolory linii. Grubości linii pozostają takie same: 0,75, 2 i 3 punkty. Inne motywy mogą dawać inne wyniki.
+
+Te metody sprawdzają efektywne style motywu bez zmiany samego motywu ani przypisywania stylów do kształtów. Lokalne formatowanie może nadpisać te style. Aby sprawdzić ostateczny wygląd kształtu, zobacz [Właściwości efektywne kształtu](/slides/pl/cpp/shape-effective-properties/).
+
+## **Zmienianie kolorów motywu**
+
+Wypełnienia, linie i tekst świadome motywu mogą odwoływać się do logicznego koloru z wyliczenia [SchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/schemecolor/). Gdy zmienisz odpowiedni wpis w [IColorScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/icolorscheme/) motywu, wszystkie obiekty nadal odwołujące się do tego koloru motywu zostaną rozwiązane względem nowej wartości. Obiekty używające bezpośredniego koloru RGB nie zostaną zmienione przez aktualizację koloru motywu.
+
+Poniższy przykład typu end‑to‑end tworzy kształt używający `Accent4`, zmienia kolor `Accent4` motywu na czerwony, zapisuje prezentację, otwiera ją ponownie i wypisuje efektywny kolor wypełnienia:
 
 ```cpp
 #include <DOM/FillType.h>
@@ -119,18 +190,18 @@ auto effectiveFill = savedShape->get_FillFormat()->GetEffective();
 Console::WriteLine(u"Effective fill color: {0}", effectiveFill->get_SolidFillColor());
 ```
 
-Ponieważ prostokąt pozostaje powiązany z `Accent4`, jego widoczny kolor staje się czerwony po zmianie motywu. Jeśli zamienisz kolor schematu na bezpośredni kolor w kształcie, późniejsze zmiany `Accent4` nie będą już wpływać na to wypełnienie.
+Ponieważ prostokąt pozostaje połączony z `Accent4`, jego widoczny kolor staje się czerwony po zmianie motywu. Jeśli zamienisz kolor schematu na bezpośredni kolor w kształcie, późniejsze zmiany `Accent4` nie będą już wpływać na to wypełnienie.
 
-### **Użycie kolorów z dodatkowej palety**
+### **Użyj kolorów z dodatkowej palety**
 
-PowerPoint tworzy jaśniejsze i ciemniejsze warianty koloru motywu, stosując przekształcenia kolorów. Aspose.Slides udostępnia te przekształcenia przez [ColorTransformOperation](https://reference.aspose.com/slides/cpp/aspose.slides/colortransformoperation/).
+PowerPoint generuje jaśniejsze i ciemniejsze warianty koloru motywu, stosując transformacje kolorów. Aspose.Slides udostępnia te transformacje za pośrednictwem [ColorTransformOperation](https://reference.aspose.com/slides/cpp/aspose.slides/colortransformoperation/).
 
 ![Główne kolory motywu oraz jaśniejsze i ciemniejsze kolory wygenerowane z dodatkowej palety](additional-palette-colors.png)
 
 **1** – Główne kolory motywu.  
 **2** – Jaśniejsze i ciemniejsze warianty wyprodukowane z głównych kolorów motywu.
 
-Poniższy przykład tworzy sześć prostokątów opartych na `Accent4`, stosuje przekształcenia luminancji do pięciu z nich i zapisuje wynik:
+Poniższy przykład tworzy sześć prostokątów opartych na `Accent4`, stosuje transformacje luminancji do pięciu z nich i zapisuje wynik:
 
 ```cpp
 #include <DOM/ColorTransformOperation.h>
@@ -199,33 +270,33 @@ solidFillColor6->get_ColorTransform()->Add(ColorTransformOperation::MultiplyLumi
 presentation->Save(u"theme-color-palette.pptx", SaveFormat::Pptx);
 ```
 
-Warianty te pozostają oparte na kolorze motywu. Jeśli później `Accent4` zostanie zmieniony, przekształcone kolory zostaną przeliczone na podstawie nowej wartości `Accent4`.
+Te warianty pozostają oparte na kolorze motywu. Jeśli później `Accent4` ulegnie zmianie, przetransformowane kolory zostaną przeliczone na podstawie nowej wartości `Accent4`.
 
-### **Mapowanie wartości `SchemeColor` na sloty `IColorScheme`**
+### **Mapuj wartości `SchemeColor` na sloty `IColorScheme`**
 
-Wyliczenie [SchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/schemecolor/) używa `Text1`, `Background1`, `Text2` i `Background2`, podczas gdy [IColorScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/icolorscheme/) udostępnia te same sloty motywu jako `Dark1`, `Light1`, `Dark2` i `Light2`. Mapowanie jest stałe:
+Wyliczenie [SchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/schemecolor/) używa `Text1`, `Background1`, `Text2` i `Background2`, natomiast [IColorScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/icolorscheme/) udostępnia te same sloty motywu jako `Dark1`, `Light1`, `Dark2` i `Light2`. Mapowanie jest stałe:
 
-* `Text1` = `Dark1`
-* `Background1` = `Light1`
-* `Text2` = `Dark2`
+* `Text1` = `Dark1`  
+* `Background1` = `Light1`  
+* `Text2` = `Dark2`  
 * `Background2` = `Light2`
 
 Są to alternatywne nazwy tych samych slotów motywu; nie są to wartości dynamicznie konwertowane z jednej formy na drugą.
 
-## **Zmiana czcionek motywu**
+## **Zmienianie czcionek motywu**
 
-Schemat czcionek motywu zawiera zestaw głównych czcionek dla nagłówków oraz zestaw pomocniczych czcionek dla tekstu głównego. Metody [FontScheme::get_Major](https://reference.aspose.com/slides/cpp/aspose.slides.theme/fontscheme/get_major/) i [FontScheme::get_Minor](https://reference.aspose.com/slides/cpp/aspose.slides.theme/fontscheme/get_minor/) udostępniają te zestawy.
+Schemat czcionek motywu zawiera zestaw głównych czcionek dla nagłówków oraz zestaw pomocniczych czcionek dla tekstu podstawowego. Metody [FontScheme::get_Major](https://reference.aspose.com/slides/cpp/aspose.slides.theme/fontscheme/get_major/) i [FontScheme::get_Minor](https://reference.aspose.com/slides/cpp/aspose.slides.theme/fontscheme/get_minor/) udostępniają te zestawy.
 
-Identyfikatory czcionek kompatybilnych z PowerPoint można używać w formatowaniu tekstu:
+Identyfikatory czcionek zgodne z PowerPoint mogą być używane w formatowaniu tekstu:
 
-* `+mn-lt` – Czcionka tekstu głównego (Latin Minor)
-* `+mj-lt` – Czcionka nagłówka (Latin Major)
-* `+mn-ea` – Czcionka tekstu wschodnioazjatyckiego (East Asian Minor)
-* `+mj-ea` – Czcionka nagłówka wschodnioazjatyckiego (East Asian Major)
-* `+mn-cs` – Czcionka tekstu skryptu złożonego (Complex Script Minor)
-* `+mj-cs` – Czcionka nagłówka skryptu złożonego (Complex Script Major)
+* `+mn-lt` – Czcionka ciała (Latin) (Minor Latin Font)  
+* `+mj-lt` – Czcionka nagłówka (Latin) (Major Latin Font)  
+* `+mn-ea` – Czcionka ciała (East Asian) (Minor East Asian Font)  
+* `+mj-ea` – Czcionka nagłówka (East Asian) (Major East Asian Font)  
+* `+mn-cs` – Czcionka ciała (Complex Script) (Minor Complex Script Font)  
+* `+mj-cs` – Czcionka nagłówka (Complex Script) (Major Complex Script Font)
 
-Poniższy przykład tworzy jeden nagłówek używający głównej czcionki łacińskiej motywu oraz jedną linię tekstu używającą pomocniczej czcionki łacińskiej motywu. Następnie zmienia czcionki motywu i zapisuje wynik:
+Poniższy przykład tworzy jeden nagłówek używający głównej czcionki Latin oraz jedną linię tekstu używającą pomocniczej czcionki Latin. Następnie zmienia czcionki motywu i zapisuje wynik:
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -265,23 +336,21 @@ presentation->get_MasterTheme()->get_FontScheme()->get_Minor()->set_LatinFont(Ma
 presentation->Save(u"theme-fonts.pptx", SaveFormat::Pptx);
 ```
 
-Nagłówek podąża za główną czcionką, a tekst główny za czcionką pomocniczą. Tekst, który ma jawnie określoną nazwę czcionki zamiast identyfikatora motywu, nie zostanie automatycznie zmieniony, gdy schemat czcionek motywu ulegnie zmianie.
+Nagłówek stosuje główną czcionkę, a tekst podstawowy – pomocniczą. Tekst, który ma wyraźną nazwę czcionki zamiast identyfikatora motywu, nie przełączy się automatycznie po zmianie schematu czcionek motywu.
 
-Główne i pomocnicze kolekcje czcionek mogą także zawierać mapowania czcionek dla poszczególnych systemów pisma, takich jak cyrylica, arabski, japoński, gruziński i thaana. Aby przeglądać, dodawać, zamieniać lub usuwać te mapowania, zobacz [Script‑Specific Theme Fonts](/slides/pl/cpp/script-specific-font-mappings/).
+Zestawy głównych i pomocniczych czcionek mogą także zawierać mapowania czcionek dla poszczególnych systemów pisma, takich jak cyrylica, arabski, japoński, gruziński i thaana. Aby sprawdzić, dodać, zamienić lub usunąć te mapowania, zobacz [Czcionki motywu specyficzne dla skryptu](/slides/pl/cpp/script-specific-font-mappings/).
 
 {{% alert color="info" title="Tip" %}}
-
-Więcej informacji o czcionkach w prezentacjach znajdziesz w artykule [PowerPoint Fonts](/slides/pl/cpp/powerpoint-fonts/).
-
+Aby uzyskać więcej informacji o czcionkach w prezentacjach, zobacz [Czcionki PowerPoint](/slides/pl/cpp/powerpoint-fonts/).
 {{% /alert %}}
 
 ### **Rozwiązywanie odwołań do czcionek motywu**
 
-Podczas przeglądania tekstu [IFontData::get_FontName](https://reference.aspose.com/slides/cpp/aspose.slides/ifontdata/get_fontname/) może zawierać odwołanie do motywu, takie jak `+mn-lt`, zamiast nazwy rodziny czcionek. Wywołaj [IFontData::GetFontName](https://reference.aspose.com/slides/cpp/aspose.slides/ifontdata/getfontname/) z odpowiednim [IThemeEffectiveData](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithemeeffectivedata/), aby rozwiązać to odwołanie. Prefiksy `+mj` i `+mn` wybierają odpowiednio główne i pomocnicze zestawy czcionek; przyrostki `-lt`, `-ea` i `-cs` wybierają ich wersje Latin, East Asian i Complex Script.
+Podczas analizy tekstu [IFontData::get_FontName](https://reference.aspose.com/slides/cpp/aspose.slides/ifontdata/get_fontname/) może zawierać odwołanie do motywu, takie jak `+mn-lt`, zamiast nazwy rodziny czcionek. Wywołaj [IFontData::GetFontName](https://reference.aspose.com/slides/cpp/aspose.slides/ifontdata/getfontname/) z odpowiednim [IThemeEffectiveData](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithemeeffectivedata/), aby rozwiązać to odwołanie. Prefiksy `+mj` i `+mn` wybierają odpowiednio zestawy czcionek głównych i pomocniczych; przyrostki `-lt`, `-ea` i `-cs` wybierają ich wersje Latin, East Asian i Complex Script.
 
-Uzyskaj skuteczny motyw poprzez [IThemeable::CreateThemeEffective](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithemeable/createthemeeffective/) na obiekcie, którego motyw ma zastosowanie do przeglądanego tekstu. Dla zwykłego tekstu na slajdzie użyj `slide->CreateThemeEffective()`, aby kontekst obejmował dziedziczony motyw slajdu i lokalne zastąpienia. Podczas przeglądania układu lub samego mastera użyj jego własnego skutecznego motywu. Nie zakładaj, że motyw pierwszego mastera ma zastosowanie do każdego slajdu.
+Uzyskaj efektywny motyw za pomocą [IThemeable::CreateThemeEffective](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithemeable/createthemeeffective/) na obiekcie, którego motyw ma zastosowanie do analizowanego tekstu. Dla zwykłego tekstu na slajdzie użyj `slide->CreateThemeEffective()`, aby kontekst obejmował dziedziczony motyw slajdu i lokalne nadpisania. Podczas badania samego układu lub mastera użyj ich własnego efektywnego motywu. Nie zakładaj, że motyw pierwszego mastera ma zastosowanie do każdego slajdu.
 
-Poniższy przykład tworzy fragment tekstu, który jawnie odwołuje się do pomocniczej czcionki łacińskiej. Inicjalizuje schemat czcionek slajdu przy pomocy [IOverrideTheme::InitFontSchemeFromInherited](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ioverridetheme/initfontschemefrominherited/) i ustawia rodziny czcionek łacińskich `Arial` i `Calibri`, co sprawia, że wynik jest odtwarzalny bez pliku wejściowego.
+Poniższy przykład tworzy fragment tekstu, który wyraźnie odwołuje się do pomocniczej czcionki Latin. Inicjalizuje schemat czcionek slajdu przez [IOverrideTheme::InitFontSchemeFromInherited](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ioverridetheme/initfontschemefrominherited/) i ustawia rodziny czcionek Latin na `Arial` i `Calibri`, co czyni wynik powtarzalnym bez pliku wejściowego.
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -328,9 +397,9 @@ auto explicitFontName = explicitFont->GetFontName(effectiveTheme);
 Console::WriteLine(u"{0} -> {1}", explicitFont->get_FontName(), explicitFontName);
 ```
 
-Wynik to `+mn-lt -> Calibri` oraz `Verdana -> Verdana`. Przechowywane odwołanie pozostaje niezmienione, podczas gdy jawna nazwa rodziny jest zwracana w takiej postaci. Gdyby fragment używał `+mj-lt`, zostałby rozwiązany jako `Arial` w tym motywie.
+Wynik to `+mn-lt -> Calibri` a następnie `Verdana -> Verdana`. Przechowywane odwołanie pozostaje niezmienione, podczas gdy wyraźna nazwa rodziny jest zwracana w takiej postaci. Gdyby fragment używał `+mj-lt`, zostałby rozwiązany jako `Arial` w tym motywie.
 
-Rozwiązanie odwołania do motywu określa, jaka rodzina czcionek jest wskazana przez motyw. Nie sprawdza dostępności czcionki ani nie określa, który plik czcionki zostanie ostatecznie użyty po zamianie lub awaryjnym wyborze glifu podczas renderowania. Zobacz [Font Selection Sequence](/slides/pl/cpp/font-selection-sequence/) i [Font Substitution](/slides/pl/cpp/font-substitution/) poświęcone tym osobnym krokom.
+Rozwiązywanie odwołania do motywu identyfikuje rodzinę czcionek określoną przez motyw. Nie sprawdza dostępności czcionki ani nie określa pliku czcionki używanego ostatecznie po podstawieniu lub awaryjnym renderowaniu glifów. Zobacz [Sekwencja wyboru czcionki](/slides/pl/cpp/font-selection-sequence/) i [Podstawianie czcionek](/slides/pl/cpp/font-substitution/) dla tych odrębnych kroków.
 
 ## **Kopiowanie lub zastosowanie motywu**
 
@@ -338,14 +407,14 @@ Poniższe scenariusze rozwiązują różne problemy związane z motywem.
 
 ### **Zastosowanie zewnętrznego motywu do slajdów zależnych od mastera**
 
-Użyj [IMasterSlide::ApplyExternalThemeToDependingSlides](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslide/applyexternalthemetodependingslides/) gdy posiadasz plik motywu PowerPoint (`.thmx`) i chcesz zmienić styl wszystkich slajdów zależnych od konkretnego mastera. Wybierz master z kolekcji [Presentation::get_Masters](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_masters/), która implementuje [IMasterSlideCollection](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslidecollection/), i przekaż ścieżkę do pliku motywu do tej metody.
+Użyj [IMasterSlide::ApplyExternalThemeToDependingSlides](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslide/applyexternalthemetodependingslides/) gdy masz plik motywu PowerPoint (`.thmx`) i chcesz zmienić styl każdego slajdu zależnego od określonego mastera. Wybierz mastera z kolekcji [Presentation::get_Masters](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_masters/), która implementuje [IMasterSlideCollection](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslidecollection/), i przekaż ścieżkę pliku motywu do metody.
 
 Metoda wykonuje następujące operacje:
 
 1. Tworzy nowy slajd master na podstawie wybranego mastera.  
 1. Zastosowuje zewnętrzny motyw do nowego mastera.  
-1. Przypisuje nowy master do wszystkich slajdów, które wcześniej zależały od wybranego mastera.  
-1. Zwraca nowo utworzony [IMasterSlide](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslide/).
+1. Przypisuje nowego mastera wszystkim slajdom, które wcześniej zależały od wybranego mastera.  
+1. Zwraca nowo utworzonego [IMasterSlide](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslide/).
 
 Poniższy przykład stosuje zewnętrzny motyw do slajdów zależnych od pierwszego mastera i zapisuje prezentację:
 
@@ -368,19 +437,19 @@ Console::WriteLine(u"Created master: {0}", themedMaster->get_Name());
 presentation->Save(u"presentation-with-external-theme.pptx", SaveFormat::Pptx);
 ```
 
-Nieprawidłowy, uszkodzony lub nieobsługiwany motyw może spowodować wyjątek [PptxException](https://reference.aspose.com/slides/cpp/aspose.slides/pptxexception/) lub jedną z jego podklas związanych z formatem. Waliduj ścieżki podawane przez użytkowników, obsługuj błędy dostępu do systemu plików i zapisuj prezentację dopiero po pomyślnym zastosowaniu motywu.
+Nieprawidłowy, uszkodzony lub nieobsługiwany motyw może spowodować [PptxException](https://reference.aspose.com/slides/cpp/aspose.slides/pptxexception/) lub jedną z jego podklas związanych z formatem. Waliduj ścieżki podane przez użytkowników, obsługuj błędy dostępu do systemu plików i zapisuj prezentację dopiero po pomyślnym zastosowaniu motywu.
 
-Tylko slajdy zależne od wybranego mastera są ponownie przypisane. Slajdy powiązane z innymi masterami zachowują swoje istniejące mastery i motywy. Kolory, czcionki, wypełnienia, linie, tła i efekty świadome motywu są rozwiązywane względem zewnętrznego motywu. Bezpośrednio przypisane kolory, czcionki, wypełnienia i inne explicite formatowanie mogą pozostać niezmienione. Zastąpienia na poziomie układu i slajdu mogą także mieć pierwszeństwo przed wartościami dziedziczonymi z nowego mastera.
+Tylko slajdy zależne od wybranego mastera są ponownie przypisywane. Slajdy powiązane z innymi masterami zachowują istniejące mastery i motywy. Kolory, czcionki, wypełnienia, linie, tła i efekty świadome motywu są rozwiązywane względem zewnętrznego motywu. Bezpośrednio przypisane kolory, czcionki, wypełnienia i inne formatowanie mogą pozostać niezmienione. Nadpisania na poziomie układu i slajdu mogą również mieć pierwszeństwo przed wartościami dziedziczonymi z nowego mastera.
 
-Motyw może odwoływać się do czcionek, które nie są dostępne w środowisku uruchomieniowym. Dla spójnego renderowania i eksportu zainstaluj wymagane czcionki, udostępnij je za pośrednictwem [custom font sources](/slides/pl/cpp/custom-font/), lub skonfiguruj [font substitution](/slides/pl/cpp/font-substitution/).
+Motyw może odnosić się do czcionek, które nie są dostępne w środowisku uruchomieniowym. Dla spójnego renderowania i eksportu zainstaluj wymagane czcionki, udostępnij je przez [niestandardowe źródła czcionek](/slides/pl/cpp/custom-font/), lub skonfiguruj [podstawianie czcionek](/slides/pl/cpp/font-substitution/).
 
-To jest bezpośredni scenariusz poziomu mastera: metoda przyjmuje ścieżkę do pliku `.thmx` i nie wymaga ręcznego tworzenia zastąpień motywu na poziomie slajdu lub układu.
+To jest bezpośredni scenariusz na poziomie mastera: metoda przyjmuje ścieżkę pliku `.thmx` i nie wymaga ręcznego tworzenia nadpisań motywu na poziomie slajdu lub układu.
 
 ### **Zastosowanie różnych zewnętrznych motywów w prezentacji z wieloma masterami**
 
-Gdy odpowiedni master nie jest znany z góry, pobierz go z reprezentatywnego slajdu przy pomocy [ISlide::get_LayoutSlide](https://reference.aspose.com/slides/cpp/aspose.slides/islide/get_layoutslide/) oraz [ILayoutSlide::get_MasterSlide](https://reference.aspose.com/slides/cpp/aspose.slides/ilayoutslide/get_masterslide/). Zachowaj oryginalne referencje masterów przed zastosowaniem jakichkolwiek motywów, ponieważ każde wywołanie tworzy kolejny master w prezentacji.
+Gdy właściwy master nie jest znany z góry, pobierz go z reprezentatywnego slajdu za pomocą [ISlide::get_LayoutSlide](https://reference.aspose.com/slides/cpp/aspose.slides/islide/get_layoutslide/) i [ILayoutSlide::get_MasterSlide](https://reference.aspose.com/slides/cpp/aspose.slides/ilayoutslide/get_masterslide/). Przechowaj oryginalne referencje masterów przed zastosowaniem jakichkolwiek motywów, ponieważ każde wywołanie tworzy kolejny master w prezentacji.
 
-Poniższy przykład używa slajdów z dwóch sekcji, aby zlokalizować ich mastery i stosuje różne zewnętrzne motywy do każdej grupy:
+Poniższy przykład używa slajdów z dwóch sekcji, aby zlokalizować ich mastery i stosuje różny zewnętrzny motyw do każdej grupy:
 
 ```cpp
 #include <DOM/ILayoutSlide.h>
@@ -421,11 +490,11 @@ else
 }
 ```
 
-Pierwsze wywołanie wpływa tylko na slajdy zależne od `firstGroupMaster`, a drugie wywołanie wpływa tylko na slajdy zależne od `secondGroupMaster`. Slajdy należące do innych masterów nie zostaną przystylizowane.
+Pierwsze wywołanie wpływa tylko na slajdy zależne od `firstGroupMaster`, a drugie wywołanie wpływa tylko na slajdy zależne od `secondGroupMaster`. Slajdy należące do innych masterów nie zostaną przestylizowane.
 
 ### **Zachowanie źródłowego motywu przy przenoszeniu slajdów**
 
-Jeśli chcesz przenieść slajd do innej prezentacji i zachować jego oryginalny wygląd, sklonuj źródłowy master do docelowej prezentacji przy pomocy [IMasterSlideCollection::AddClone](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslidecollection/addclone/), a następnie sklonuj slajd przy pomocy [ISlideCollection::AddClone](https://reference.aspose.com/slides/cpp/aspose.slides/islidecollection/addclone/) i sklonowanego mastera. To przenosi master, jego układy i powiązany motyw razem.
+Jeśli chcesz przenieść slajd do innej prezentacji i zachować jego pierwotny projekt, sklonuj źródłowy master do prezentacji docelowej za pomocą [IMasterSlideCollection::AddClone](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslidecollection/addclone/), a następnie sklonuj slajd z [ISlideCollection::AddClone](https://reference.aspose.com/slides/cpp/aspose.slides/islidecollection/addclone/) i sklonowanym masterem. To przenosi razem master, jego układy i powiązany motyw.
 
 ```cpp
 #include <DOM/ILayoutSlide.h>
@@ -452,11 +521,11 @@ target->get_Slides()->AddClone(sourceSlide, clonedMaster, true);
 target->Save(u"theme-preserved.pptx", SaveFormat::Pptx);
 ```
 
-Jest to preferowany scenariusz, gdy źródłowy slajd musi wyglądać identycznie w miejscu docelowym. Proste klonowanie treści na niepowiązany master docelowy może zmienić kolory, czcionki, tła i efekty sterowane przez motyw.
+Jest to preferowany scenariusz, gdy źródłowy slajd musi wyglądać identycznie w miejscu docelowym. Proste klonowanie zawartości na niepowiązanym masterze docelowym może zmienić kolory, czcionki, tła i efekty sterowane motywem.
 
 ### **Zastosowanie wartości motywu do istniejącego slajdu**
 
-Jeśli docelowy slajd ma pozostać na obecnym masterze i układzie, zainicjuj zastąpienie na poziomie slajdu z motywu źródłowego. Metody [OverrideTheme::InitColorSchemeFrom](https://reference.aspose.com/slides/cpp/aspose.slides.theme/overridetheme/initcolorschemefrom/), [OverrideTheme::InitFontSchemeFrom](https://reference.aspose.com/slides/cpp/aspose.slides.theme/overridetheme/initfontschemefrom/) i [OverrideTheme::InitFormatSchemeFrom](https://reference.aspose.com/slides/cpp/aspose.slides.theme/overridetheme/initformatschemefrom/) kopiują trzy główne komponenty motywu do zastąpienia.
+Jeśli docelowy slajd ma pozostać na swoim bieżącym masterze i układzie, zainicjuj nadpisanie na poziomie slajdu na podstawie źródłowego motywu. Metody [OverrideTheme::InitColorSchemeFrom](https://reference.aspose.com/slides/cpp/aspose.slides.theme/overridetheme/initcolorschemefrom/), [OverrideTheme::InitFontSchemeFrom](https://reference.aspose.com/slides/cpp/aspose.slides.theme/overridetheme/initfontschemefrom/) i [OverrideTheme::InitFormatSchemeFrom](https://reference.aspose.com/slides/cpp/aspose.slides.theme/overridetheme/initformatschemefrom/) kopiują trzy główne komponenty motywu do nadpisania.
 
 ```cpp
 #include <DOM/ISlide.h>
@@ -482,11 +551,11 @@ overrideTheme->InitFormatSchemeFrom(source->get_MasterTheme()->get_FormatScheme(
 target->Save(u"theme-applied-to-slide.pptx", SaveFormat::Pptx);
 ```
 
-To zmienia motyw używany przez ten slajd, nie zmieniając motywu dziedziczonego przez inne slajdy. Aby usunąć lokalne zastąpienie i powrócić do wartości dziedziczonych, wywołaj [OverrideTheme::Clear](https://reference.aspose.com/slides/cpp/aspose.slides.theme/overridetheme/clear/).
+To zmienia motyw używany przez dany slajd bez zmiany motywu dziedziczonego przez inne slajdy. Aby usunąć lokalne nadpisanie i powrócić do wartości dziedziczonych, wywołaj [OverrideTheme::Clear](https://reference.aspose.com/slides/cpp/aspose.slides.theme/overridetheme/clear/).
 
-### **Zastosowanie zastąpienia motywu do układu**
+### **Zastosowanie nadpisania motywu do układu**
 
-Zastąpienie na poziomie układu ma zastosowanie do slajdów wykorzystujących dany układ, chyba że konkretny slajd ma własne zastąpienie. Te same metody inicjalizacji można używać poprzez [IOverrideThemeManager](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ioverridethememanager/) układu:
+Nadpisanie na poziomie układu ma zastosowanie do slajdów używających tego układu, chyba że konkretny slajd posiada własne nadpisanie. Te same metody inicjalizacji można użyć przez [IOverrideThemeManager](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ioverridethememanager/) układu:
 
 ```cpp
 #include <DOM/ILayoutSlide.h>
@@ -514,17 +583,17 @@ overrideTheme->InitFormatSchemeFrom(source->get_MasterTheme()->get_FormatScheme(
 target->Save(u"theme-applied-to-layout.pptx", SaveFormat::Pptx);
 ```
 
-Użyj motywu na poziomie mastera lub prezentacji, gdy wiele układów i slajdów ma współdzielić ten sam bazowy projekt, zastąpienia układu, gdy rodzina układów wymaga innego stylu, oraz zastąpienia slajdu tylko w prawdziwych wyjątkach. Nadmierna liczba zastąpień na poziomie slajdu utrudnia późniejsze globalne zmiany motywu.
+Użyj motywu na poziomie mastera lub prezentacji, gdy wiele układów i slajdów ma współdzielić ten sam podstawowy projekt, nadpisania układu, gdy jedna rodzina układów wymaga innego stylu, oraz nadpisania slajdu wyłącznie w przypadku rzeczywistych wyjątków. Nadmierne nadpisania na poziomie slajdu utrudniają późniejsze globalne zmiany motywu.
 
 ## **Aktualizacja stylów tła motywu**
 
-Wypełnienia tła motywu są przechowywane w [FormatScheme::get_BackgroundFillStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/formatscheme/get_backgroundfillstyles/). PowerPoint może prezentować więcej opcji tła w interfejsie niż liczba definicji wypełnień fizycznie zapisanych w tej kolekcji, ponieważ UI może łączyć wypełnienia motywu z kolorami motywu i innymi odwołaniami stylów.
+Wypełnienia tła motywu są przechowywane w [FormatScheme::get_BackgroundFillStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/formatscheme/get_backgroundfillstyles/). PowerPoint może prezentować w interfejsie więcej opcji tła niż liczba faktycznie zapisanych definicji w tej kolekcji, ponieważ UI może łączyć wypełnienia motywu z kolorami motywu i innymi odwołaniami stylów.
 
-![Galeryja stylów tła PowerPoint dla motywu prezentacji](presentation-design_8.png)
+![Galeria stylów tła PowerPoint dla motywu prezentacji](presentation-design_8.png)
 
-Zanim użyjesz stylu tła, przejrzyj przechowywaną kolekcję i bieżący [Background::get_StyleIndex](https://reference.aspose.com/slides/cpp/aspose.slides/background/get_styleindex/). `StyleIndex` używa `0` dla braku tematycznego wypełnienia; dodatnie wartości są odwołaniami do stylów tła motywu. To różni się od indeksowania kolekcji C++ przy użyciu `idx_get(0)`, gdzie `0` oznacza pierwszy zapisany element. Nie zakładaj, że każda prezentacja zawiera taką samą liczbę stylów wypełnień tła.
+Przed użyciem stylu tła sprawdź przechowywaną kolekcję i bieżącą wartość [Background::get_StyleIndex](https://reference.aspose.com/slides/cpp/aspose.slides/background/get_styleindex/). `StyleIndex` używa `0` dla braku motywowego wypełnienia; dodatnie wartości są odwołaniami do stylu tła motywu. Jest to inna semantyka niż indeksowanie kolekcji C++ przy pomocy `idx_get(0)`, gdzie `0` oznacza pierwszy zapisany element. Nie zakładaj, że każda prezentacja zawiera taką samą liczbę stylów wypełnień tła.
 
-Poniższy przykład podaje liczbę dostępnych wypełnień tła, przypisuje odwołanie do tematycznego tła pierwszemu masterowi i zapisuje prezentację:
+Poniższy przykład podaje liczbę dostępnych stylów wypełnień tła, przypisuje odwołanie do motywowego tła pierwszemu masterowi i zapisuje prezentację:
 
 ```cpp
 #include <DOM/BackgroundType.h>
@@ -556,29 +625,25 @@ if (backgroundStyles->get_Count() > 0)
 }
 ```
 
-Widoczny rezultat zależy od wpisu motywu, do którego odwołuje się master, oraz od ewentualnych zastąpień tła na poziomie układu lub slajdu. Jeśli slajd używa własnego tła, zmiana tylko tła mastera może nie wpłynąć na ten slajd. Użyj [Background::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/background/geteffective/), gdy potrzebujesz znać ostateczne tło po zastosowaniu dziedziczenia.
+Widoczny rezultat zależy od wpisu motywu, do którego odwołuje się master, oraz od ewentualnych nadpisań tła na poziomie układu lub slajdu. Jeśli slajd używa własnego tła, zmiana jedynie tła mastera może nie wpłynąć na ten slajd. Użyj [Background::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/background/geteffective/) gdy potrzebujesz znać ostateczne tło po zastosowaniu dziedziczenia.
 
 {{% alert color="warning" title="Warning" %}}
-
-Nie traktuj `StyleIndex` jako indeks zerowy kolekcji. Unikaj także twardego kodowania numeru stylu z jednego pliku i zakładania, że będzie on wyglądał tak samo w innym pliku; definicje stylów motywu są specyficzne dla prezentacji.
-
+Nie traktuj `StyleIndex` jako indeks kolekcji zerowej. Unikaj także twardego kodowania numeru stylu z jednego pliku i zakładania, że będzie miał ten sam wygląd w innym pliku; definicje stylów motywu są specyficzne dla prezentacji.
 {{% /alert %}}
 
 {{% alert color="info" title="Tip" %}}
-
-W celu bezpośredniego formatowania tła i dziedziczenia tła zobacz [Presentation Background](/slides/pl/cpp/presentation-background/).
-
+Aby sformatować tło bezpośrednio i zarządzać dziedziczeniem tła, zobacz [Tło prezentacji](/slides/pl/cpp/presentation-background/).
 {{% /alert %}}
 
 ## **Aktualizacja efektów motywu**
 
-Schemat formatu motywu zawiera osobne kolekcje [FormatScheme::get_FillStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/formatscheme/get_fillstyles/), [FormatScheme::get_LineStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/formatscheme/get_linestyles/) i [FormatScheme::get_EffectStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/formatscheme/get_effectstyles/). Typowe motywy Office często zawierają trzy główne wpisy stylów, które wizualnie odpowiadają subtelnemu, umiarkowanemu i intensywnemu formatowaniu, ale kod powinien przeglądać każdą kolekcję zamiast zakładać stałą liczbę.
+Schemat formatu motywu zawiera oddzielne kolekcje [FormatScheme::get_FillStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/formatscheme/get_fillstyles/), [FormatScheme::get_LineStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/formatscheme/get_linestyles/) i [FormatScheme::get_EffectStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/formatscheme/get_effectstyles/). Typowe motywy Office często zawierają trzy główne wpisy stylów, które wizualnie odpowiadają subtelnemu, umiarkowanemu i intensywnemu formatowaniu, ale kod powinien sprawdzać każdą kolekcję zamiast zakładać stałą liczbę.
 
 ![Subtelne, umiarkowane i intensywne efekty motywu zastosowane do tego samego kształtu](presentation-design_10.png)
 
-Gdy uzyskujesz dostęp do tych kolekcji w C++, indeks kolekcji jest zerowy: `idx_get(0)` to pierwszy zapisany styl, a `idx_get(2)` to trzeci. Indeksy odniesień stylów kształtu to odrębna koncepcja, udostępniana przez [IShapeStyle](https://reference.aspose.com/slides/cpp/aspose.slides/ishapestyle/). Modyfikacja stylu motywu wpływa na kształty, które odwołują się do tego stylu; kształty z bezpośrednim formatowaniem mogą pozostać niezmienione.
+Podczas dostępu do tych kolekcji w C++ indeksowanie jest zerowe: `idx_get(0)` to pierwszy zapisany styl, a `idx_get(2)` to trzeci. Indeksy referencji stylu kształtu to odrębny koncept, udostępniany przez [IShapeStyle](https://reference.aspose.com/slides/cpp/aspose.slides/ishapestyle/). Modyfikacja stylu motywu wpływa na kształty, które odwołują się do tego stylu; kształty z bezpośrednim formatowaniem mogą pozostać niezmienione.
 
-Poniższy przykład sprawdza, czy wymagane wpisy stylów istnieją, zmienia pierwszy styl linii, trzeci styl wypełnienia, włącza zewnętrzny cień w trzecim stylu efektu i zapisuje wynik:
+Poniższy przykład sprawdza, czy wymagane wpisy stylów istnieją, zmienia pierwszy styl linii, trzeci styl wypełnienia oraz włącza zewnętrzny cień w trzecim stylu efektu, a następnie zapisuje wynik:
 
 ```cpp
 #include <DOM/Effects/IOuterShadow.h>
@@ -631,13 +696,13 @@ else
 }
 ```
 
-Dla kształtów odwołujących się do tych slotów, pierwszy styl linii motywu staje się czerwony, trzeci styl wypełnienia motywu staje się jednolitym zielonym lasem, a trzeci styl efektu uzyskuje zewnętrzny cień z odległością 10 punktów. Dokładny wygląd nadal zależy od tego, które sloty styli odwołuje każdy kształt oraz czy bezpośrednie formatowanie nadpisuje motyw.
+Dla kształtów odwołujących się do tych slotów, pierwszy styl linii motywu staje się czerwony, trzeci styl wypełnienia motywu staje się jednolitym zielonym lasem, a trzeci styl efektu uzyskuje zewnętrzny cień z odległością 10 punktów. Dokładny wygląd wciąż zależy od tego, które sloty stylów każdy kształt referuje i czy bezpośrednie formatowanie nadpisuje motyw.
 
 ![Style efektów motywu po zmianie linii, wypełnienia i ustawień cienia](presentation-design_11.png)
 
 ## **Wybór stylów wypełnień i linii motywu dla kształtu**
 
-Kształt może niezależnie wybierać wypełnienie i obrys poprzez [IShapeStyle::set_FillStyleIndex](https://reference.aspose.com/slides/cpp/aspose.slides/ishapestyle/set_fillstyleindex/) oraz [IShapeStyle::set_LineStyleIndex](https://reference.aspose.com/slides/cpp/aspose.slides/ishapestyle/set_linestyleindex/). Dla obu setterów indeks `1` wybiera pierwszy wpis w odpowiedniej kolekcji motywu (`idx_get(0)`), a indeks `2` wybiera drugi wpis.
+Kształt może niezależnie wybrać wypełnienie i obrys poprzez [IShapeStyle::set_FillStyleIndex](https://reference.aspose.com/slides/cpp/aspose.slides/ishapestyle/set_fillstyleindex/) oraz [IShapeStyle::set_LineStyleIndex](https://reference.aspose.com/slides/cpp/aspose.slides/ishapestyle/set_linestyleindex/). Dla obu setterów indeks `1` wybiera pierwszy wpis w odpowiedniej kolekcji motywu (`idx_get(0)`), a indeks `2` wybiera drugi wpis.
 
 Poniższy przykład konfiguruje dwa style wypełnień (złoty i niebieski niebo) oraz dwa style linii (ciemny niebieski 6 pt i ciemny czerwony 12 pt) w domyślnym motywie nowej prezentacji. Zapisuje slajd w trzech etapach, aby można było porównać wyniki w PowerPoint.
 
@@ -703,21 +768,21 @@ presentation->Save(u"03-theme-changed.pptx", SaveFormat::Pptx);
 
 | Style początkowe | Zmiana prawego obrysu | Edycja pierwszego wypełnienia motywu |
 |:---:|:---:|:---:|
-| ![Złote i niebieskie niebo prostokąty z pasującymi cienkimi ciemnymi niebieskimi obrysami](theme-style-initial.png) | ![Prostokąt niebieski niebo ma teraz grubą ciemnoczerwoną obwódkę](theme-style-line-changed.png) | ![Lewy prostokąt jest teraz zielony, a oba obrysy pozostają niezmienione](theme-style-fill-changed.png) |
+| ![Złote i niebieskie niebo prostokąty z dopasowanymi cienkimi ciemno‑niebieskimi obramowaniami](theme-style-initial.png) | ![Prostokąt niebieski niebo ma teraz grubą, ciemno‑czerwoną obwódkę](theme-style-line-changed.png) | ![Lewy prostokąt jest teraz zielony, a oba obramowania pozostają niezmienione](theme-style-fill-changed.png) |
 
-Wybór innego stylu linii zmienia tylko obrys prawego prostokąta. Edycja pierwszego wypełnienia motywu aktualizuje każdy kształt, który go używa. W tym przykładzie tylko lewy prostokąt staje się zielony.
+Wybranie innego stylu linii zmienia jedynie obrys prawego prostokąta. Edycja pierwszego wypełnienia motywu aktualizuje każdy kształt, który je używa. Tutaj tylko lewy prostokąt zmienia się na zielony.
 
-Na istniejącym kształcie lokalny kolor wypełnienia, kolor linii lub grubość linii mogą nadpisać tę część stylu motywu. Jeśli zmiana indeksu stylu nie daje widocznego efektu, sprawdź [direct formatting](/slides/pl/cpp/shape-formatting/).
+Na istniejącym kształcie lokalny kolor wypełnienia, kolor linii lub grubość linii mogą nadpisać tę część stylu motywu. Jeśli zmiana indeksu stylu nie przynosi widocznego efektu, sprawdź [bezpośrednie formatowanie](/slides/pl/cpp/shape-formatting/).
 
-## **Określenie, czy skuteczne wypełnienie jednolite używa koloru motywu**
+## **Określenie, czy efektywne wypełnienie jednorodne używa koloru motywu**
 
-Wypełnienie może być przechowywane bezpośrednio na obiekcie lub dziedziczone z akapitu, układu, mastera, stylu motywu lub innego poziomu formatowania. Wywołaj [IFillFormat::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformat/geteffective/) aby rozwiązać tę hierarchię w niezmienny [IFillFormatEffectiveData](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformateffectivedata/). Najpierw sprawdź [IFillFormatEffectiveData::get_FillType](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformateffectivedata/get_filltype/). Dopiero gdy jest to `FillType::Solid`, odczytaj właściwości wypełnienia jednolitego.
+Wypełnienie może być przechowywane bezpośrednio na obiekcie lub dziedziczone z akapitu, układu, mastera, stylu motywu lub innego poziomu formatowania. Wywołaj [IFillFormat::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformat/geteffective/) aby rozwiązać tę hierarchię w niezmienny [IFillFormatEffectiveData](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformateffectivedata/). Najpierw sprawdź [IFillFormatEffectiveData::get_FillType](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformateffectivedata/get_filltype/). Tylko gdy jest `FillType::Solid`, odczytaj właściwości wypełnienia jednorodnego.
 
-Dla wypełnienia jednolitego, [IFillFormatEffectiveData::get_SolidFillColor](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformateffectivedata/get_solidfillcolor/) zwraca końcową wartość RGB po dziedziczeniu, wyszukiwaniu w motywie i zastosowaniu przekształceń kolorów. [IFillFormatEffectiveData::get_SolidFillSchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformateffectivedata/get_solidfillschemecolor/) zwraca odpowiadający logiczny slot [SchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/schemecolor/), taki jak `Text1` lub `Accent6`. Wartość `SchemeColor::NotDefined` oznacza, że skuteczne wypełnienie jednolite nie opiera się na kolorze schematu. W scenariuszu, w którym wypełnienia są albo kolorami motywu, albo bezpośrednimi kolorami RGB, ta wartość identyfikuje wypełnienie RGB.
+Dla wypełnienia jednorodnego, [IFillFormatEffectiveData::get_SolidFillColor](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformateffectivedata/get_solidfillcolor/) zwraca ostateczną wartość RGB po dziedziczeniu, wyszukaniu w motywie i zastosowaniu transformacji kolorów. [IFillFormatEffectiveData::get_SolidFillSchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformateffectivedata/get_solidfillschemecolor/) zwraca odpowiadający logiczny slot [SchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/schemecolor/), np. `Text1` lub `Accent6`. Wartość `SchemeColor::NotDefined` oznacza, że efektywne wypełnienie jednorodne nie jest oparte na kolorze schematu. W scenariuszu, w którym wypełnienia są albo kolorami motywu, albo bezpośrednimi kolorami RGB, ta wartość identyfikuje wypełnienie RGB.
 
-Nie używaj wyłącznie lokalnej wartości [IColorFormat::get_SchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/icolorformat/get_schemecolor/) do klasyfikacji wypełnienia. Na przykład fragment tekstu może nie mieć lokalnie określonego koloru schematu, więc jego lokalna wartość to `NotDefined`, podczas gdy jego skuteczne wypełnienie dziedziczy kolor motywu i rozwiązuje się do `Text1` lub `Accent6`. Z drugiej strony, `get_SolidFillSchemeColor` informuje, który logiczny slot motywu wygenerował skuteczny kolor, ale nie mówi, z którego poziomu (obiekt, akapit, układ, master) pochodzi.
+Nie używaj wyłącznie lokalnej wartości [IColorFormat::get_SchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/icolorformat/get_schemecolor/) do klasyfikacji wypełnienia. Na przykład fragment tekstu może nie mieć lokalnie zdefiniowanego koloru schematu, więc jego lokalna wartość to `NotDefined`, podczas gdy efektywne wypełnienie dziedziczy kolor motywu i rozwiązuje się do `Text1` lub `Accent6`. Natomiast `get_SolidFillSchemeColor` informuje, który logiczny slot motywu wygenerował ostateczny kolor, ale nie mówi, z którego poziomu hierarchii pochodzi.
 
-Poniższy przykład ładuje prezentację, audytuje zarówno wypełnienia kształtów, jak i wypełnienia fragmentów tekstu, wypisuje każdą ostateczną wartość RGB oraz powiązany kolor schematu i zaznacza wypełnienia jednolite, które nie będą śledzić zmian koloru motywu:
+Poniższy przykład ładuje prezentację, audytuje wypełnienia kształtów i fragmentów tekstu, wypisuje każdą ostateczną wartość RGB oraz powiązany kolor schematu, oraz zaznacza wypełnienia jednorodne, które nie będą śledzić zmian koloru motywu:
 
 ```cpp
 #include <DOM/FillType.h>
@@ -803,15 +868,15 @@ for (int32_t slideIndex = 0; slideIndex < slideCount; slideIndex++)
 }
 ```
 
-Gałąź `NotDefined` dostarcza listę audytową wypełnień jednolitych, które nie będą reagować na zmiany w slotach kolorów motywu. Przejrzyj te obiekty, gdy prezentacja ma podążać za nową paletą marki. Zgłoszona wartość RGB nadal pokazuje bieżący wygląd, a wartość schematu wyjaśnia, czy ten wygląd jest połączony z motywem.
+Gałąź `NotDefined` dostarcza listę audytu wypełnień jednorodnych, które nie zareagują na zmiany w slotach kolorów motywu. Przejrzyj te obiekty, gdy prezentacja ma podążać za nową paletą marki. Zgłoszona wartość RGB nadal pokazuje bieżący wygląd, a wartość schematu wyjaśnia, czy ten wygląd jest połączony z motywem.
 
-Obiekty formatu skutecznego są migawką. Po zmianie motywu prezentacji, zastąpienia motywu lub dowolnego formatowania dziedziczonego, ponownie wywołaj `GetEffective` i odczytaj nowy obiekt `IFillFormatEffectiveData` przed porównaniem lub raportowaniem kolorów.
+Obiekty formatu efektywnego są migawkami. Po zmianie motywu prezentacji, nadpisania motywu lub dowolnego formatowania dziedziczonego, wywołaj ponownie `GetEffective` i odczytaj nowy obiekt `IFillFormatEffectiveData` przed porównaniem lub raportowaniem kolorów.
 
-## **Odczyt skutecznych wartości motywu**
+## **Odczytanie efektywnych wartości motywu**
 
-Surowe obiekty motywu mówią, co jest zdefiniowane na danym poziomie. Skuteczne wartości mówią, co slajd lub kształt faktycznie używa po rozwiązywaniu dziedziczenia i lokalnych zastąpień. Dla slajdu wywołaj [IThemeable::CreateThemeEffective](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithemeable/createthemeeffective/). Dla tła użyj [Background::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/background/geteffective/), a dla wypełnienia [FillFormat::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/fillformat/geteffective/).
+Surowe obiekty motywu mówią, co jest zdefiniowane na danym poziomie. Efektywne wartości mówią, co slajd lub kształt faktycznie używa po rozwiązaniu dziedziczenia i lokalnych nadpisań. Dla slajdu wywołaj [IThemeable::CreateThemeEffective](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithemeable/createthemeeffective/). Dla tła użyj [Background::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/background/geteffective/), a dla wypełnienia [FillFormat::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/fillformat/geteffective/).
 
-Poniższy przykład odczytuje skuteczny motyw, tło i pierwsze wypełnienie kształtu ze slajdu:
+Poniższy przykład odczytuje efektywny motyw, tło i pierwsze wypełnienie kształtu ze slajdu:
 
 ```cpp
 #include <DOM/FillType.h>
@@ -852,22 +917,22 @@ if (slide->get_Shapes()->get_Count() > 0)
 }
 ```
 
-Używaj danych skutecznych do diagnostyki renderowania, walidacji i porównań. Jeśli przeglądasz tylko [Presentation::get_MasterTheme](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_mastertheme/), możesz pominąć master, układ, slajd lub zastąpienie kształtu, które zmieniają ostateczny wygląd.
+Używaj danych efektywnych do diagnostyki renderowania, walidacji i porównań. Jeśli sprawdzisz tylko [Presentation::get_MasterTheme](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_mastertheme/), możesz pominąć nadpisania mastera, układu, slajdu lub kształtu, które zmieniają ostateczny wygląd.
 
 ## **FAQ**
 
 **Czy zastosowanie zewnętrznego motywu wpływa na każdy slajd w prezentacji?**
 
-Nie. [IMasterSlide::ApplyExternalThemeToDependingSlides](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslide/applyexternalthemetodependingslides/) przypisuje tylko slajdy zależne od wybranego mastera. Slajdy używające innych masterów zachowują swoje istniejące motywy.
+Nie. [IMasterSlide::ApplyExternalThemeToDependingSlides](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslide/applyexternalthemetodependingslides/) przypisuje tylko te slajdy, które zależą od wybranego mastera. Slajdy używające innych masterów zachowują istniejące motywy.
 
 **Czy mogę zastosować motyw do pojedynczego slajdu bez zmiany mastera?**
 
-Tak. Użyj [IOverrideThemeManager](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ioverridethememanager/) slajdu i zainicjuj jego zastąpienie motywem. Zmiana pozostaje lokalna dla tego slajdu; inne slajdy nadal dziedziczą swoje istniejące motywy.
+Tak. Użyj [IOverrideThemeManager](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ioverridethememanager/) slajdu i zainicjuj jego nadpisanie motywu. Zmiana pozostaje lokalna dla tego slajdu; inne slajdy nadal dziedziczą swoje istniejące motywy.
 
 **Jaki jest najbezpieczniejszy sposób przeniesienia motywu z jednej prezentacji do drugiej?**
 
-Podczas przenoszenia slajdu i zachowania jego źródłowego wyglądu, sklonuj źródłowy master do docelowej prezentacji i sklonuj slajd z tym masterem przy użyciu [IMasterSlideCollection::AddClone](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslidecollection/addclone/) oraz [ISlideCollection::AddClone](https://reference.aspose.com/slides/cpp/aspose.slides/islidecollection/addclone/). To utrzymuje master, układy i motyw razem.
+Podczas przenoszenia slajdu i zachowania jego pierwotnego wyglądu, sklonuj źródłowy master do docelowej prezentacji i sklonuj slajd z tym masterem, używając [IMasterSlideCollection::AddClone](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslidecollection/addclone/) oraz [ISlideCollection::AddClone](https://reference.aspose.com/slides/cpp/aspose.slides/islidecollection/addclone/). To zachowuje master, układy i motyw razem.
 
-**Jak mogę zobaczyć skuteczne wartości po dziedziczeniu i zastąpieniach?**
+**Jak mogę zobaczyć efektywne wartości po dziedziczeniu i nadpisaniach?**
 
-Użyj [IThemeable::CreateThemeEffective](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithemeable/createthemeeffective/) dla slajdu lub układu oraz odpowiednich metod danych skutecznych dla obiektów formatu, takich jak [Background::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/background/geteffective/) i [FillFormat::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/fillformat/geteffective/). Te API zwracają rozwiązywane wartości po zastosowaniu dziedziczenia i zastąpień.
+Użyj [IThemeable::CreateThemeEffective](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithemeable/createthemeeffective/) dla slajdu lub układu motywu oraz odpowiadających metod danych efektywnych dla obiektów formatu, takich jak [Background::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/background/geteffective/) i [FillFormat::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/fillformat/geteffective/). Te API zwracają rozwiązywane wartości po zastosowaniu dziedziczenia i nadpisań.

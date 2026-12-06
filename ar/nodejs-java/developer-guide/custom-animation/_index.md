@@ -5,7 +5,7 @@ type: docs
 weight: 151
 url: /ar/nodejs-java/custom-animation/
 keywords:
-- الرسوم المتحركة المخصصة
+- رسوم متحركة مخصصة
 - سلوك الرسوم المتحركة
 - مسار الحركة
 - PowerPoint
@@ -13,34 +13,34 @@ keywords:
 - Node.js
 - JavaScript
 - Aspose.Slides
-description: "إنشاء، فحص، وتعديل سلوكيات الرسوم المتحركة المخصصة ومسارات الحركة القابلة للتحرير في عروض PowerPoint باستخدام Aspose.Slides for Node.js عبر Java."
+description: "إنشاء وفحص وتعديل سلوكيات الرسوم المتحركة المخصصة ومسارات الحركة القابلة للتحرير في عروض PowerPoint باستخدام Aspose.Slides لـ Node.js عبر Java."
 ---
 ## **نظرة عامة**
 
-تتيح لك سلوكيات الرسوم المتحركة المخصصة التحكم في العمليات الفردية داخل تأثير الرسوم المتحركة، مثل تغيير اللون، تدوير الشكل، أو اتباع مسار حركة قابل للتحرير. يوضح هذا الدليل كيفية إنشاء السلوكيات ودمجها، تكوين توقيتها، فحص وتعديل الرسوم المتحركة الحالية، والتحقق من أن خصائصها تُحفظ عند حفظ العرض وإعادة فتحه.
+تسمح لك سلوكيات الرسوم المتحركة المخصصة بالتحكم في العمليات الفردية داخل تأثير الرسوم المتحركة، مثل تغيير اللون، أو تدوير الشكل، أو اتباع مسار حركة قابل للتحرير. يوضح هذا الدليل طريقة إنشاء السلوكيات ودمجها، وتكوين توقيتها، وفحص وتعديل الرسوم المتحركة الموجودة، والتحقق من بقاء خصائصها بعد حفظ وإعادة فتح العرض التقديمي.
 
-للتأثيرات المحددة مسبقًا ومحفزات النقر، راجع [رسوم متحركة الشكل](/slides/ar/nodejs-java/shape-animation/).
+للأffects المسبقة ومشغلات النقر، راجع [رسوم متحركة للأشكال](/slides/ar/nodejs-java/shape-animation/).
 
 ## **فهم نموذج الرسوم المتحركة**
 
-يُنظم تأثير الرسوم المتحركة على شكل **الخط الزمني → التسلسل → التأثير → السلوكيات**:
+يتم تنظيم الرسوم المتحركة كـ **Timeline → Sequence → Effect → Behaviors**:
 
-- تُعيد طريقة [getTimeline](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/baseslide/#getTimeline) الخط الزمني للشرائح، الذي يحتوي على التسلسل الرئيسي والتسلسلات التفاعلية.
-- يحتوي [Sequence](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/sequence/) على التأثيرات، وقد يستهدف أشكالًا مختلفة.
-- يحدد [Effect](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/effect/) الشكل المستهدف، والإعداد المسبق، والنوع الفرعي، وتوقيت التأثير.
-- تحتوي المجموعة التي تُعيدها [Effect.getBehaviors](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/effect/#getBehaviors) على العمليات التي تُنفّذ التأثير: تغيير اللون، التحرك، التدوير، تعيين خاصية، وما إلى ذلك.
+- طريقة [getTimeline](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseslide/#getTimeline) تُرجع المخطط الزمني للشفرة، والذي يحتوي على المتسلسلة الرئيسية والمتسلسلات التفاعلية.
+- الـ [Sequence](https://reference.aspose.com/slides/nodejs-java/aspose.slides/sequence/) يحتوي على التأثيرات، وقد يستهدف أشكالًا مختلفة.
+- الـ [Effect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effect/) يحدد الشكل المستهدف، والإعداد المسبق، والنوع الفرعي، وتوقيت التأثير.
+- المجموعة التي تُرجعها [Effect.getBehaviors](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effect/#getBehaviors) تحتوي على العمليات التي تنفذ التأثير: تغيير اللون، التحريك، الدوران، تعيين خاصية، وما إلى ذلك.
 
 ## **إنشاء سلوكيات فردية**
 
-استدعِ [Sequence.addEffect](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/sequence/#addEffect) لإنشاء تأثير والوصول إلى مجموعة [getBehaviors](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/effect/#getBehaviors). يمكن أن يملأ إعداد مسبق هذه المجموعة تلقائيًا. احتفظ بعملياتها عند توسيع الإعداد المسبق، أو استخدم [clear](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/behaviorcollection/#clear) عند استبدالها عن قصد.
+استدعِ [Sequence.addEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/sequence/#addEffect) لإنشاء تأثير والوصول إلى مجموعة [getBehaviors](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effect/#getBehaviors). يمكن أن يملأ الإعداد المسبق هذه المجموعة تلقائيًا. احتفظ بعملياتها عند توسيع الإعداد المسبق، أو استخدم [clear](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/#clear) عندما تستبدلها عمدًا.
 
-[BehaviorFactory](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/behaviorfactory/) ينشئ الأنواع الثمانية للسلوكيات الموضحة أدناه. يتم تغطية الحركة في [إنشاء مسار حركة](#build-a-motion-path). يحتوي كل مقطع على استيراداته ويمكن تشغيله كسكريبت Node.js مع تثبيت حزم `aspose.slides.via.java` و `java`. شغّل أمثلة إنشاء الملفات قبل أمثلة قراءة الإخراج. توضح أمثلة التحرير اللاحقة أي ملف إخراج تُستخدم.
+[BehaviorFactory](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/) يُنشئ ثمانية أنواع سلوك موضّحة أدناه. يتم تغطية الحركة في [إنشاء مسار حركة](#build-a-motion-path). كل مثال يتضمن استيرادات الوحدة الخاصة به ويمكن تشغيله كسكربت Node.js مع حزم `aspose.slides.via.java` و `java` مُثبتة. شغّل أمثلة إنشاء الملفات قبل الأمثلة التي تقرأ مخرجاتها. توضح أمثلة التحرير اللاحقة أي ملف خروج تستخدمه.
 
-### **التدوير**
+### **دوران**
 
-استخدم [createRotationEffect](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/behaviorfactory/#createRotationEffect) لإنشاء تدوير. تُحدِّد [getBy](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/rotationeffect/#getBy) زاوية نسبية بالدرجات؛ وتُحدِّد [getFrom](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/rotationeffect/#getFrom) و [getTo](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/rotationeffect/#getTo) نقطتي النهاية.
+استخدم [createRotationEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createRotationEffect) لإنشاء دوران. تحدد [getBy](https://reference.aspose.com/slides/nodejs-java/aspose.slides/rotationeffect/#getBy) زاوية نسبية بالدرجات؛ وتحدد [getFrom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/rotationeffect/#getFrom) و [getTo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/rotationeffect/#getTo) نقاط البداية والنهاية.
 
-يبدأ المثال بتأثير Spin، يستبدل عمليات الإعداد المسبق بسلوك تدوير واحد، ويعطي تلك العملية مدة ثانيتين. تعبر الزاوية النسبية 90 درجة عن ربع دورة من توجيه الشكل الأصلي، لذا لا يلزم تحديد زاوية بدء صريحة.
+يبدأ المثال بتأثير Spin، يستبدل عمليات الإعداد المسبق بسلوك دوران واحد، ويعطي هذا السلوك مدة قدرها ثانيتان. تعبر زاوية نسبية قدرها 90 درجة عن ربع دورة من توجيه الشكل الابتدائي، لذلك لا يلزم زاوية بدء صريحة.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -68,13 +68,13 @@ try {
 }
 ```
 
-يحتوي `rotation.pptx` على شكل واحد وسلوك تدوير واحد. تُستخدم المجموعة، التوقيت، وأمثلة تعديل التدوير أدناه هذا الملف.
+`rotation.pptx` يحتوي على شكل واحد وسلوك دوران واحد. تُستخدم المجموعة، والتوقيت، وأمثلة تحرير الدوران أدناه هذا الملف.
 
-### **التحجيم**
+### **تحجيم**
 
-استخدم [createScaleEffect](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/behaviorfactory/#createScaleEffect) بنسب X/Y: تُصفّف [getFrom](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/scaleeffect/#getFrom) و [getTo](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/scaleeffect/#getTo) الحجم الابتدائي والنهايى، بينما يصف [getBy](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/scaleeffect/#getBy) تغييرًا نسبيًا. هنا، 100 تعني الحجم الأصلي.
+استخدم [createScaleEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createScaleEffect) مع نسب X/Y: تصف [getFrom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/scaleeffect/#getFrom) و [getTo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/scaleeffect/#getTo) الحجم الابتدائي والنهائي، بينما تصف [getBy](https://reference.aspose.com/slides/nodejs-java/aspose.slides/scaleeffect/#getBy) تغيّرًا نسبيًا. هنا، 100 تعني الحجم الأصلي.
 
-ينمِّى المثال كلا البعدين من 100٪ إلى 125٪ خلال ثانيتين. استخدام نسب أفقية ورأسية متساوية يحافظ على نسب الشكل؛ نسب مختلفة ستمدد أحد البعدين أكثر من الآخر.
+ينمّي المثال البعدين من 100 % إلى 125 % خلال ثانيتين. الحفاظ على نسب أفقية ورأسية متساوية يحافظ على تناسب الشكل؛ النسب المختلفة ستمدد بُعدًا أكثر من الآخر.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -103,11 +103,11 @@ try {
 }
 ```
 
-### **اللون**
+### **لون**
 
-استخدم [createColorEffect](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/behaviorfactory/#createColorEffect) لتغيير التعبئة من الأزرق إلى البرتقالي. تُعدّ [getFrom](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/coloreffect/#getFrom) و [getTo](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/coloreffect/#getTo) ألوانًا؛ و [getBy](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/coloreffect/#getBy) إزاحة لون. تُحدِّد [Behavior.getProperties](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/behavior/#getProperties) السمة المتحركة.
+اختر طريقة PowerPoint لتقريب بين ألوان التعبئة [getFrom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/coloreffect/#getFrom) و [getTo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/coloreffect/#getTo) باستخدام [ColorEffect.setColorSpace](https://reference.aspose.com/slides/nodejs-java/aspose.slides/coloreffect/#setColorSpace). [ColorSpace.RGB](https://reference.aspose.com/slides/nodejs-java/aspose.slides/colorspace/#RGB) يُقرب القنوات الحمراء والخضراء والزرقاء. يستخدم HSL درجة اللون، التشبع، والسطوع. بالنسبة إلى HSL، يحدد [ColorEffect.setDirection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/coloreffect/#setDirection) المسار [مع عقارب الساعة أو عكسها](https://reference.aspose.com/slides/nodejs-java/aspose.slides/colordirection/) حول عجلة اللون. كلا الاتجاهين ينتقلان من اللون الابتدائي إلى اللون النهائي بينما يبقى الشكل في مكانه.
 
-تُهيَّأ تعبئة الشكل الصلبة إلى اللون الأزرق، لتطابق لون بدء الرسوم المتحركة. يحدد اختيار سمة تعبئة اللون أي جزء من الشكل يتغيّر؛ نقاط اللون النهائية وحدها لا تُحدِّد السمة. يصف التأثير المحفوظ انتقالًا لمدة ثانيتين إلى البرتقالي.
+يستخدم المثال [createColorEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createColorEffect) لتحريك تعبئة ثلاث مستطيلات من الأحمر إلى الأزرق. تبدأ المستطيلات الثلاثة معًا وتستمر لمدة ست ثوانٍ.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -117,34 +117,51 @@ const presentation = new aspose.slides.Presentation();
 try {
     const slide = presentation.getSlides().get_Item(0);
 
-    const shape = slide.getShapes().addAutoShape(aspose.slides.ShapeType.Rectangle, 100, 100, 160, 80);
-    shape.getFillFormat().setFillType(java.newByte(aspose.slides.FillType.Solid));
-    shape.getFillFormat().getSolidFillColor().setColor(java.getStaticFieldValue("java.awt.Color", "BLUE"));
-
-    const effect = slide.getTimeline().getMainSequence().addEffect(shape, aspose.slides.EffectType.ChangeFillColor, aspose.slides.EffectSubtype.None, aspose.slides.EffectTriggerType.OnClick);
-    effect.getBehaviors().clear();
-
     const factory = new aspose.slides.BehaviorFactory();
-    const color = factory.createColorEffect();
-    color.getProperties().add(aspose.slides.BehaviorProperty.getFillColor().getValue());
-    color.getFrom().setColor(java.getStaticFieldValue("java.awt.Color", "BLUE"));
-    const orange = java.newInstanceSync("java.awt.Color", 255, 165, 0);
-    color.getTo().setColor(orange);
-    color.getTiming().setDuration(2);
 
-    effect.getBehaviors().add(color);
+    const red = java.getStaticFieldValue("java.awt.Color", "RED");
+    const blue = java.getStaticFieldValue("java.awt.Color", "BLUE");
+    const labels = ["RGB", "HSL clockwise", "HSL counterclockwise"];
+    const spaces = [aspose.slides.ColorSpace.RGB, aspose.slides.ColorSpace.HSL, aspose.slides.ColorSpace.HSL];
+    const directions = [aspose.slides.ColorDirection.Clockwise, aspose.slides.ColorDirection.Clockwise, aspose.slides.ColorDirection.CounterClockwise];
 
-    presentation.save("color.pptx", aspose.slides.SaveFormat.Pptx);
+    let x = 30;
+    for (let i = 0; i < labels.length; i++) {
+        const shape = slide.getShapes().addAutoShape(aspose.slides.ShapeType.Rectangle, x, 190, 210, 120);
+        shape.addTextFrame(labels[i]);
+        shape.getFillFormat().setFillType(java.newByte(aspose.slides.FillType.Solid));
+        shape.getFillFormat().getSolidFillColor().setColor(red);
+
+        const effect = slide.getTimeline().getMainSequence().addEffect(shape, aspose.slides.EffectType.ChangeFillColor, aspose.slides.EffectSubtype.None, aspose.slides.EffectTriggerType.WithPrevious);
+        effect.getBehaviors().clear();
+
+        const color = factory.createColorEffect();
+        color.getProperties().add(aspose.slides.BehaviorProperty.getFillColor().getValue());
+        color.getFrom().setColor(red);
+        color.getTo().setColor(blue);
+        color.setColorSpace(spaces[i]);
+        color.setDirection(directions[i]);
+        color.getTiming().setDuration(6);
+        effect.getBehaviors().add(color);
+
+        x += 225;
+    }
+
+    presentation.save("color-spaces.pptx", aspose.slides.SaveFormat.Pptx);
 } finally {
     presentation.dispose();
 }
 ```
 
-### **الفلتر**
+افتح `color-spaces.pptx` في PowerPoint واضغط **F5** لبدء العرض. راقب التعبئة في منتصف الانتقال. يمر المستطيل RGB عبر اللون الأرجواني الداكن، والمستطيل HSL مع عقارب الساعة عبر الأخضر، والمستطيل HSL عكس عقارب الساعة عبر الماجنتا الفاتحة.
 
-استخدم [createFilterEffect](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/behaviorfactory/#createFilterEffect) لاختيار مسح. تُحدِّد [getType](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/filtereffect/#getType)، و [getSubtype](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/filtereffect/#getSubtype)، و [getReveal](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/filtereffect/#getReveal) الفلتر، الاتجاه، وما إذا كان يُظهر أو يُخفي الشكل.
+![ثلاثة مستطيلات تتغيّر من الأحمر إلى الأزرق في PowerPoint عبر اللون الأرجواني الداكن، الأخضر، والماجنتا على التوالي.](color-spaces.gif)
 
-يضبط هذا المثال مسحًا لمدة ثانيتين يُظهر الشكل باستخدام النوع الفرعي للاتجاه إلى اليمين. إعدادات الفلتر تنتمي إلى السلوك داخل التأثير، لذا تُضبط بعد إزالة عمليات الإعداد المسبق الأصلية.
+### **تصفية**
+
+استخدم [createFilterEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createFilterEffect) لتحديد مسح. تحدد [getType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/filtereffect/#getType)، و [getSubtype](https://reference.aspose.com/slides/nodejs-java/aspose.slides/filtereffect/#getSubtype)، و [getReveal](https://reference.aspose.com/slides/nodejs-java/aspose.slides/filtereffect/#getReveal) الفلتر، والاتجاه، وما إذا كان سيتم إظهار أو إخفاء الشكل.
+
+يضبط هذا المثال مسحًا لمدة ثانيتين يكشف الشكل باستخدام نوع فرعي للاتجاه إلى اليمين. إعدادات الفلتر تنتمي إلى السلوك داخل التأثير، لذا يتم تكوينها بعد إزالة عمليات الإعداد المسبق الأصلية.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -174,11 +191,11 @@ try {
 }
 ```
 
-### **الخاصية**
+### **خاصية**
 
-استخدم [createPropertyEffect](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/behaviorfactory/#createPropertyEffect) لتحريك الشفافية. تُعدّ [getFrom](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/propertyeffect/#getFrom)، و [getTo](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/propertyeffect/#getTo)، و [getBy](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/propertyeffect/#getBy) سلاسل تُفسَّر باستخدام [getValueType](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/propertyeffect/#getValueType) و [getCalcMode](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/propertyeffect/#getCalcMode). اختر نقاط النهاية أو إزاحة نسبية بدلًا من ضبط الثلاثة جميعًا بلا تمييز.
+استخدم [createPropertyEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createPropertyEffect) لتحريك الشفافية. تُفسَّر السلاسل النصية في [getFrom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/propertyeffect/#getFrom)، [getTo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/propertyeffect/#getTo)، و [getBy](https://reference.aspose.com/slides/nodejs-java/aspose.slides/propertyeffect/#getBy) باستخدام [getValueType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/propertyeffect/#getValueType) و [getCalcMode](https://reference.aspose.com/slides/nodejs-java/aspose.slides/propertyeffect/#getCalcMode). اختر نقاط النهاية أو إزاحة نسبية بدلاً من ضبط الثلاثة جميعًا دون تمييز.
 
-هنا، السمة المختارة هي الشفافية، والسلاسل الرقمية تمثّل تغيرًا من شفافية 25٪ إلى شفافية كاملة. يصف الاستيفاء الخطي تغيرًا تدريجيًا بين تلك القيم. عند تكييف هذا المثال لسمة أخرى، اختر نوع قيمة وقيم نقطة نهائية مناسبة لتلك السمة.
+هنا، الخاصية المختارة هي الشفافية، وتمثل السلاسل الرقمية تغيرًا من شفافية 25 % إلى شفافية كاملة. يصف التقريب الخطي تغيرًا تدريجيًا بين تلك القيم. عند تعديل هذا المثال إلى خاصية أخرى، اختر نوع قيمة وقيم نهائية مناسبة لتلك الخاصية.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -210,11 +227,11 @@ try {
 }
 ```
 
-### **التعيين**
+### **تعيين**
 
-استخدم [createSetEffect](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/behaviorfactory/#createSetEffect) لتعيين الرؤية عبر [getTo](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/seteffect/#getTo). لا يُجري سلوك التعيين استيفاءً بين نقطتي النهاية.
+استخدم [createSetEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createSetEffect) لتعيين الرؤية عبر [getTo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/seteffect/#getTo). سلوك التعيين لا يُقرب بين نقاط النهاية.
 
-يختار المثال سمة الرؤية ويُعيّن السلسلة `visible` عندما يُنفّذ السلوك. المستطيل مرئي بالفعل في هذا العرض القليل، لذا قد لا ينتج عن التعيين تغييرًا بصريًا واضحًا بمفرده. تكون مثل هذه العملية مفيدة كجزء من تأثير أكبر يتحكم أيضًا في توقيت إخفاء أو إظهار الشكل.
+يختار المثال خاصية الرؤية ويعيّن السلسلة النصية `visible` عند تشغيل السلوك. الشكل المستطيل مرئي بالفعل في هذا العرض البسيط، لذا قد لا ينتج عن التعيين تغيرًا مرئيًا واضحًا بمفرده. تكون هذه العملية مفيدة كجزء من تأثير أكبر يتحكم أيضًا في توقيت إخفاء أو إظهار الشكل.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -242,11 +259,11 @@ try {
 }
 ```
 
-### **الأمر**
+### **أمر**
 
-استخدم [createCommandEffect](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/behaviorfactory/#createCommandEffect) واضبط [getType](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/commandeffect/#getType)، و [getCommandString](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/commandeffect/#getCommandString)، و [getShapeTarget](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/commandeffect/#getShapeTarget). ضع ملف تسجيل WAV باسم `sample.wav` في دليل العمل. يدمج هذا المثال الملف باستخدام [addAudioFrameEmbedded](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/shapecollection/#addAudioFrameEmbedded) ويُرفق أمر تشغيل لإطار الصوت.
+استخدم [createCommandEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createCommandEffect) واضبط [getType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/commandeffect/#getType)، و [getCommandString](https://reference.aspose.com/slides/nodejs-java/aspose.slides/commandeffect/#getCommandString)، و [getShapeTarget](https://reference.aspose.com/slides/nodejs-java/aspose.slides/commandeffect/#getShapeTarget). ضع ملف تسجيل WAV باسم `sample.wav` في دليل العمل. يدمج هذا المثال التسجيل باستخدام [addAudioFrameEmbedded](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addAudioFrameEmbedded) ويربط أمر تشغيل بإطار الصوت.
 
-يكون إطار الصوت هو كلّ من هدف التأثير وهدف الأمر. يربط ذلك طلب التشغيل بالتسجيل المدمج؛ سلسلة الأوامر وحدها لا تُحدِّد أي كائن وسائط يتحكم فيه. يُضبط التأثير للبدء عند النقر أثناء عرض الشرائح.
+يُعد إطار الصوت كلًا من هدف التأثير وهدف الأمر. يربط هذا طلب التشغيل بالتسجيل المُدمج؛ السلسلة النصية للأمر وحدها لا تحدد كائن الوسائط الذي يجب التحكم فيه. يُضبط التأثير للبدء عند النقر أثناء عرض الشرائح.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -280,13 +297,13 @@ try {
 }
 ```
 
-يحفظ الأمر في `command.pptx`؛ لا يقوم بتشغيل التسجيل. يتطلّب التشغيل مشغل عروض شرائح يدعم الأمر والوسيط المستهدف.
+يُحفظ الأمر في `command.pptx`؛ ولا يتم تشغيل التسجيل. يتطلب التشغيل مشغٍّ للعرض يدعم الأمر وهدف الوسائط الخاص به.
 
 ## **إدارة مجموعة السلوكيات**
 
-يدعم [BehaviorCollection](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/behaviorcollection/) عمليات [add](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/behaviorcollection/#add)، و [insert](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/behaviorcollection/#insert)، و [remove](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/behaviorcollection/#remove)، و [removeAt](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/behaviorcollection/#removeAt). يفتح هذا المثال `rotation.pptx`، يضيف تحجيمًا، ينقله قبل التدوير، ثم يزيل التدوير. يؤدي الإزالة وإعادة الإدراج لنفس الكائن إلى تغيير موقعه المخزن دون إنشاء نسخة.
+[BehaviorCollection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/) تدعم [add](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/#add)، و [insert](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/#insert)، و [remove](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/#remove)، و [removeAt](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/#removeAt). يفتح هذا المثال `rotation.pptx`، يضيف تحجيمًا، ينقله قبل الدوران، ثم يزيل الدوران. إزالة وإعادة إدراج نفس الكائن يغيّر موقعه المخزن دون إنشاء نسخة.
 
-تغيّر تسلسل التعديلات المجموعة من تدوير‑تحجيم إلى تحجيم‑تدوير، ثم إلى تحجيم فقط. تشير الفهارس إلى المجموعة الحالية، لذا يستخدم الإزالة فهرس التدوير الجديد بعد إعادة الترتيب. تؤكد العدّة النهائية أي سلوك سيُحفظ.
+تغيّر سلسلة التعديلات المجموعة من دوران‑تحجيم إلى تحجيم‑دوران، ثم إلى تحجيم فقط. تشير الفهارس إلى المجموعة الحالية، لذا يستخدم الإزالة الفهرس الجديد للدوران بعد إعادة الترتيب. تؤكد التعداد النهائي أي سلوك سيتم حفظه.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -319,17 +336,17 @@ try {
 }
 ```
 
-الناتج هو `ScaleEffect`: يبقى التحجيم فقط. لا يحدد ترتيب المجموعة، بحد ذاته، جدولة السلوكيات واحدةً تلو الأخرى. امسح المجموعة فقط عند استبدال جميع عملياتها.
+المخرج هو `ScaleEffect`: لا يبقى سوى التحجيم. لا يُحدد ترتيب المجموعة، بحد ذاته، جدولة السلوكيات واحدًا تلو الآخر. امسح المجموعة فقط عند استبدال جميع عملياتها.
 
 ## **تكوين توقيت السلوك**
 
-تُظهر [Behavior.getTiming](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/behavior/#getTiming) كائن [Timing](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/timing/)، مستقلاً عن [Effect.getTiming](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/effect/#getTiming). يحدد توقيت التأثير جدولة التأثير المحيط؛ يصف توقيت السلوك عملية داخل ذلك التأثير.
+[Behavior.getTiming](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behavior/#getTiming) يُظهر [Timing](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/)، مستقلاً عن [Effect.getTiming](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effect/#getTiming). يحدد توقيت التأثير جدولة التأثير المُحاط؛ توقيت السلوك يصف عملية داخل ذلك التأثير.
 
-### **تعيين المدة، التأخير، التكرار، والتسارع**
+### **تحديد المدة، التأخير، التكرار، والتسارع**
 
-افتح `rotation.pptx` واضبط المدة باستخدام [getDuration](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/timing/#getDuration) والتأخير عند المشغّل باستخدام [getTriggerDelayTime](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/timing/#getTriggerDelayTime) بالثواني، ثم اضبط عدد التكرارات عبر [setRepeatCount](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/timing/#setRepeatCount). [getAccelerate](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/timing/#getAccelerate) و [getDecelerate](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/timing/#getDecelerate) هما كسور من المدة؛ حافظ على مجموعهما بحد أقصى 1.
+افتح `rotation.pptx` واضبط المدة ([getDuration](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getDuration)) وتأخير الزناد ([getTriggerDelayTime](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getTriggerDelayTime)) بالثواني، ثم اضبط عدد التكرارات عبر [setRepeatCount](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#setRepeatCount). إن [getAccelerate](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getAccelerate) و [getDecelerate](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getDecelerate) هما كسور من المدة؛ حافظ على مجموعهما لا يتجاوز 1.
 
-ملف الإدخال هو الملف المُنشأ في مثال التدوير، حيث يُعرف أن السلوك الأول هو تدوير. يغيّر هذا المثال توقيت ذلك السلوك فقط؛ تبقى زاوية الـ90 درجة كما هي. يجعل الفصل بين الزاوية والتوقيت تعديل السرعة أسهل دون الحاجة لإعادة بناء الرسوم المتحركة.
+الملف الإدخالي هو ذلك الذي تم إنشاؤه في مثال الدوران، حيث يُعرف أن السلوك الأول هو دوران. يغيّر هذا المثال توقيت ذلك السلوك فقط؛ وتظل زاوية 90 درجة كما هي. إبقاء الزاوية والتوقيت منفصلين يُسهل تعديل السرعة دون إعادة بناء الرسوم المتحركة.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -352,33 +369,33 @@ try {
 }
 ```
 
-يستخدم السلوك مدة ثانيتين، وتأخير نصف ثانية، وعدد تكرار 3. تُستخدم أول وآخر 20٪ من مدتها للتسارع والتباطؤ.
+يستخدم السلوك مدة ثانيتين، تأخير نصف ثانية، وعدد تكرار 3. تُستَخدم أول 20 % وآخر 20 % من مدته للتسارع والتباطؤ.
 
-تشمل سياسات التكرار الأخرى [getRepeatDuration](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/timing/#getRepeatDuration)، و [getRepeatUntilEndSlide](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/timing/#getRepeatUntilEndSlide)، و [getRepeatUntilNextClick](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/timing/#getRepeatUntilNextClick)؛ اختر سياسةً واحدةً بدلًا من تفعيلها جميعًا معًا. تُعيد [getAutoReverse](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/timing/#getAutoReverse) تشغيل الرسوم المتحركة عكسيًا بعد المرور للأمام. يطبق التسارع والتباطؤ على التغييرات المستمرة، وليس على التعيينات المتقطعة أو الأوامر.
+تشمل سياسات التكرار الأخرى [getRepeatDuration](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getRepeatDuration)، و [getRepeatUntilEndSlide](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getRepeatUntilEndSlide)، و [getRepeatUntilNextClick](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getRepeatUntilNextClick)؛ اختر سياسةً واحدةً بدلاً من تفعيلها جميعًا معًا. يُعيد [getAutoReverse](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getAutoReverse) تشغيل الرسوم المتحركة إلى الخلف بعد المرور للأمام. يُطبق التسارع والتباطؤ على التغييرات المستمرة، وليس على التعيينات المتقطعة أو الأوامر.
 
 ## **إنشاء مسار حركة**
 
-استخدم [createMotionEffect](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/behaviorfactory/#createMotionEffect) لإنشاء حركة. تصف [getFrom](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/motioneffect/#getFrom)، و [getTo](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/motioneffect/#getTo)، و [getBy](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/motioneffect/#getBy) إحداثيات أو إزاحات بنسبة مئوية. لإنشاء مسار قابل للتحرير، أنشئ كائن [MotionPath](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/motionpath/) وعيّنه باستخدام [MotionEffect.setPath](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/motioneffect/#setPath). يخزن [MotionPath](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/motionpath/) أوامر المسار.
+استخدم [createMotionEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createMotionEffect) لإنشاء حركة. تصف [getFrom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioneffect/#getFrom)، و [getTo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioneffect/#getTo)، و [getBy](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioneffect/#getBy) إحداثيات أو إزاحات تعتمد على النسب المئوية. لإنشاء مسار قابل للتحرير، أنشئ [MotionPath](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motionpath/) واستخدمه مع [MotionEffect.setPath](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioneffect/#setPath). يخزن [MotionPath](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motionpath/) أوامر المسار.
 
-يختار [MotionCommandPathType](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/motioncommandpathtype/) العملية:
+[MotionCommandPathType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioncommandpathtype/) يختار العملية:
 
 | الأمر | النقاط | المعنى |
 | --- | --- | --- |
-| MoveTo | واحدة | تعيين موضع البداية. |
-| LineTo | واحدة | التحرك على مقطع مستقيم إلى نقطته النهائية. |
-| CurveTo | ثلاث | اتباع منحنى ثلاثي الحدَّد بنقطتي تحكم ونقطة نهائية. |
-| CloseLoop | لا شيء | الرجوع إلى موضع البداية. |
+| MoveTo | واحدة | تعيين الموضع الابتدائي. |
+| LineTo | واحدة | التحرك على قطعة مستقيمة إلى نقطتها النهائية. |
+| CurveTo | ثلاث | اتباع منحنى مكعب يُحدَّد بنقطتي تحكم ونقطة النهاية. |
+| CloseLoop | لا شيء | العودة إلى الموضع الابتدائي. |
 | End | لا شيء | إنهاء المسار. |
 
-يصف [MotionPathPointsType](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/motionpathpointstype/) خصائص تحرير النقاط، مثل نقاط الزاوية أو السلسة. لا يحلّ محل نوع الأمر. استخدم نوع نقطة المنحنى لمثال المنحنى أدناه، ونوع نقطة الزاوية للقطاعات المستقيمة.
+[MotionPathPointsType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motionpathpointstype/) يصف خصائص تحرير النقاط، مثل الزوايا أو النقاط الملساء. لا يحل محل نوع الأمر. استخدم نوع نقطة المنحنى لمثال المنحنى أدناه، ونوع نقطة الزاوية للقطع المستقيمة.
 
-إحداثيات المسار مُطابقة لأبعاد الشريحة: إزاحة X بقيمة 0.25 تمثّل ربع عرض الشريحة، وليس 0.25 نقطة. Y الموجبة تتجه إلى الأسفل. تحدد الأوامر المطلقة المواضع في نظام إحداثيات المسار؛ تحدد الأوامر النسبية الإزاحات من الموضع الحالي. هذا منفصل عن [getOrigin](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/motioneffect/#getOrigin)، الذي يختار إطار مرجعي للمسار، وعن [getPathEditMode](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/motioneffect/#getPathEditMode)، الذي يتحكم في كيفية تحرك المسار عندما يتحرك الشكل.
+إحداثيات المسار مُطبعَة إلى أبعاد الشريحة: إزاحة X بنسبة 0.25 تمثّل ربع عرض الشريحة، لا 0.25 نقطة. Y الموجبة تتجه للأسفل. تحدد الأوامر المطلقة المواضع في نظام إحداثيات المسار؛ الأوامر النسبية تُحدّد إزاحات من الموضع الحالي. هذا منفصل عن [getOrigin](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioneffect/#getOrigin)، الذي يختار إطار مرجعي للمسار، و [getPathEditMode](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioneffect/#getPathEditMode)، الذي يتحكم في كيفية تحرّك المسار عندما يتحرّك الشكل.
 
 ### **إنشاء مسار مستقيم**
 
-أنشئ سلوك حركة بنقطة بدء، قطعة مستقيمة واحدة، وأمر إنهاء. يأخذ [MotionPath.add](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/motionpath/#add) نوع الأمر، نقاطه، نوع النقطة، وعلم الإحداثيات النسبية.
+أنشئ سلوك حركة بنقطة بداية، قطعة مستقيمة واحدة، وأمر انتهاء. يأخذ [MotionPath.add](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motionpath/#add) نوع الأمر، نقاطه، نوع النقطة، وعَلَام إحداثيات نسبية.
 
-يُنشئ الأمر الأول (0, 0)، وتنتهي الخطّة عند (0.25, 0) مِما يمنح المسار إزاحة أفقية ربع عرض الشريحة. لا يحتوي أمر النهاية على إحداثيات. بعد تعيين المسار، يربط إضافة سلوك الحركة إلى التأثير ذلك المسار بالمستطيل.
+يُنشئ الأمر الابتدائي (0, 0)، وتنتهي الخط إلى (0.25, 0)، مما يضيف إزاحة أفقية قدرها ربع عرض الشريحة. لا يحتوي أمر النهاية على نقاط إحداثية. بمجرد تعيين المسار، يربط إضافة سلوك الحركة إلى التأثير ذلك المسار بالمستطيل.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -412,13 +429,13 @@ try {
 }
 ```
 
-يحتوي `motion.pptx` على سلوك حركة واحد مع ثلاثة أوامر مسار. تستخدم أمثلة تعديل الملفات التالية هذا الهيكل المعروف.
+`motion.pptx` يحتوي على سلوك حركة واحد مع ثلاثة أوامر مسار. تستخدم أمثلة تحرير الملفات التالية هذا الهيكل المعروف.
 
 ### **مقارنة الإحداثيات المطلقة والنسبية**
 
 هذان الكائنان للمسار يصفان نفس المسار. ينتهي الأمر المطلق عند (0.3, 0.1)؛ يضيف الأمر النسبي (0.1, 0.1) إلى الموضع الحالي، (0.2, 0).
 
-كلا المسارين يبدآن من نفس الموضع. بالنسبة للخط النسبي، أضف إزاحتي X وY إلى الموضع الحالي للحصول على نقطة النهاية؛ بالنسبة للخط المطلق، اقرأ نقطة النهاية مباشرة. سيؤدي تغيير العلم دون تحويل الإحداثيات إلى مسار مختلف.
+يبدأ كلا المسارين من نفس الموضع. بالنسبة للخط النسبي، أضف إزاحات X و Y إلى الموضع الحالي للحصول على نقطة النهاية؛ بالنسبة للخط المطلق، اقرأ نقطة النهاية مباشرة. تغيير العلامة دون تحويل الإحداثيات سيصف مسارًا مختلفًا.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -433,13 +450,13 @@ relativePath.add(aspose.slides.MotionCommandPathType.MoveTo, java.newArray("java
 relativePath.add(aspose.slides.MotionCommandPathType.LineTo, java.newArray("java.awt.geom.Point2D$Float", [java.newInstanceSync("java.awt.geom.Point2D$Float", java.newFloat(0.1), java.newFloat(0.1))]), aspose.slides.MotionPathPointsType.Corner, true);
 ```
 
-عيّن أحد المسارين إلى سلوك حركة لاستخدامه في عرض تقديمي. يحدد الوسيط البولياني الأخير ما إذا كانت الإحداثيات نسبية لذلك الأمر.
+عيّن أي من المسارين إلى سلوك حركة لاستخدامه في عرض تقديمي. يحدد المعامل البولياني النهائي الإحداثيات النسبية لذلك الأمر.
 
 ### **استبدال خط بمنحنى**
 
-افتح `motion.pptx` واستبدل أمر الخط بمنحنى مكعب. زوّد أولاً نقطتي التحكم، ثم نقطة النهاية.
+افتح `motion.pptx` واستبدل أمر الخط بمنحنى مكعب. قدّم نقطتي التحكم أولاً، ثم نقطة النهاية.
 
-يُزوَّد الموضع الابتدائي بالأمر السابق. تشكِّل النقطتان الأوليتان المنحنى، بينما النقطة الثالثة هي وجهته؛ ليست ثلاث نقاط متتالية لوجهات. يضمن تحديث نوع الأمر، نوع تحرير النقاط، ومصفوفة النقاط معًا بقاء القطعة متسقةً مع هندستها الجديدة.
+توفر الأمر السابق الموضع الابتدائي. تُشكّل النقطتان الأوليان المنحنى، بينما الثالثة هي الوجهة؛ ليست ثلاث وجهات متتابعة. يضمن تعديل نوع الأمر، ونوع تحرير النقاط، ومصفوفة النقاط معًا اتساق القطعة مع الهندسة الجديدة.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -461,17 +478,23 @@ try {
 }
 ```
 
-ما زال المسار في `curve.pptx` يحتوي على ثلاثة أوامر؛ الأمر الأوسط الآن يحدِّد منحنى.
+المسار في `curve.pptx` لا يزال يحتوي على ثلاثة أوامر؛ الآن يُعرّف الأمر الأوسط منحنىً.
 
-## **فحص وتعديل مسار محفوظ**
+<!-- visual-explanation:custom-animation:start -->
+[![المستقيم البرتقالي ينتهي عند .25,0؛ واستبداله المكعب الأزرق يستخدم نقطتي تحكم مُعَلَّمَتين وينتهي عند .3,.1.](visual-custom-animation-b1f00ab59d82.svg)](visual-custom-animation-b1f00ab59d82.svg)
 
-كل [MotionCmdPath](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/motioncmdpath/) يُظهر [getPoints](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/motioncmdpath/#getPoints)، و [getCommandType](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/motioncmdpath/#getCommandType)، و [getPointsType](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/motioncmdpath/#getPointsType)، و [isRelative](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/motioncmdpath/#isRelative). تستخدم الأمثلة التالية المسار الثلاثي الأوامر المعروف في `motion.pptx`. بالنسبة إلى إدخال عشوائي، حدِّد التأثير المستهدف وتحقّق من أنواع الأوامر وعدد النقاط قبل التحرير حسب الفهرس.
+*الخط الأصلي ينتهي عند (0.25, 0). يستبدله المنحنى المكعب باستخدام نقطتي تحكم (0.1, 0) و (0.2, 0.1)، ثم ينتهي عند (0.3, 0.1). الأمر السابق يوفّر نقطة البدء؛ ونقاط التحكم ليست وجهات متتابعة.*
+<!-- visual-explanation:custom-animation:end -->
+
+## **فحص وتحرير مسار محفوظ**
+
+كل [MotionCmdPath](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioncmdpath/) يُظهر [getPoints](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioncmdpath/#getPoints)، و [getCommandType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioncmdpath/#getCommandType)، و [getPointsType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioncmdpath/#getPointsType)، و [isRelative](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioncmdpath/#isRelative). تستخدم الأمثلة التالية المسار المكوّن من ثلاثة أوامر في `motion.pptx`. بالنسبة إلى مدخل عشوائي، حدّد التأثير المقصود وتحقق من أنواع الأوامر وعدد النقاط قبل التحرير حسب الفهرس.
 
 ### **قراءة الأوامر والإحداثيات**
 
-اقرأ المسار دون تغييره. لا تحتاج أوامر End و CloseLoop إلى نقاط، لذا يجب السماح بمصفوفة نقاط فارغة.
+اقرأ المسار دون تغييره. لا تحتاج أوامر النهاية وإغلاق الحلقة إلى نقاط، لذا احرص على السماح بمصفوفة نقاط فارغة.
 
-تُطبع أزواج كل نوع أمر رقمي مع علم الإحداثيات النسبية قبل سرد نقاطه. يتيح لك ذلك التمييز بين نقطة النهاية والإزاحة قبل تعديل المسار. سيُظهر المنحنى ثلاث نقاط، بينما يُظهر الخط المستقيم في هذا الملف نقطة واحدة فقط.
+تُظهر النتيجة كل نوع أمر رقمي مع علم إحداثياته النسبية قبل سرد نقاطه. يُمكِّنك ذلك من تمييز نقطة النهاية عن إزاحة قبل تعديل المسار. سيعرض المنحنى ثلاث نقاط، في حين يعرض الخط المستقيم في هذا الملف نقطة واحدة فقط.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -498,13 +521,13 @@ try {
 }
 ```
 
-يتضمن السرد نقطة بدء، خطًا مطلقًا ينتهي عند (0.25, 0)، وأمر End.
+تحتوي القائمة على نقطة بداية، وخط مطلق ينتهي عند (0.25, 0)، وأمر انتهاء.
 
 ### **تغيير نقطة النهاية**
 
-افتح `motion.pptx` واستبدل مصفوفة نقاط الخط لتحريك نقطة النهاية.
+افتح `motion.pptx` واستبدل مصفوفة نقاط الخط لنقل نقطة نهايته.
 
-في ملف الإدخال، الفهرس 0 هو أمر البدء والفهرس 1 هو الخط. يؤدي استبدال النقطة الوحيدة للخط إلى تغيير وجهته دون تعديل نوع الأمر أو توقيته أو موقعه في المجموعة. لأن الأمر يستخدم إحداثيات مطلقة، فإن الزوج الجديد يحدد موضعًا وليس إزاحةً مضافةً.
+في ملف الإدخال، الفهرس 0 هو الأمر الابتدائي والفهرس 1 هو الخط. استبدال النقطة الوحيدة للخط يغيّر وجهته دون تعديل نوع الأمر أو توقيته أو موقعه في المجموعة. نظرًا لاستخدام الأمر إحداثيات مطلقة، يُحدّد الزوج الجديد موضعًا وليس إزاحةً مضافة.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -523,13 +546,13 @@ try {
 }
 ```
 
-ينتهي الخط في `motion-endpoint.pptx` عند (0.4, 0.1)؛ الملف الأصلي لم يتغيّر.
+الخط في `motion-endpoint.pptx` ينتهي عند (0.4, 0.1)؛ الملف الأصلي غير متغيّر.
 
 ### **استبدال قطعة**
 
-استخدم [insert](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/motionpath/#insert) و [removeAt](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/motionpath/#removeAt) لاستبدال الخط في `motion.pptx`. يدفع الإدراج الخط القديم إلى الفهرس 2.
+استخدم [insert](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motionpath/#insert) و [removeAt](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motionpath/#removeAt) لاستبدال الخط في `motion.pptx`. يُزيح الإدراج الخط القديم إلى الفهرس 2.
 
-يوضح هذا استبدال كائن أمر بدلاً من تحرير إحداثياته الحالية. بعد الإدراج، تحتوي المجموعة مؤقتًا على أمر البدء، الخط الجديد، الخط القديم، وأمر End. يزيل حذف الفهرس 2 الخط القديم ويترك المسار الجديد في مكانه.
+يوضح هذا استبدال كائن الأمر بدلاً من تحرير إحداثياته الحالية. بعد الإدراج، تحتوي المجموعة مؤقتًا على الأمر الابتدائي، الخط الجديد، الخط القديم، وأمر النهاية. يُزيل `removeAt` الفهرس 2 الخط القديم ويترك المسار الجديد في مكانه.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -550,13 +573,13 @@ try {
 }
 ```
 
-ما زال المسار المحفوظ يحتوي على ثلاثة أوامر، حيث ينتهي الخط الجديد عند (0.2, 0.1) وأمر End يكون الأخير.
+المسار المحفوظ ما يزال يحتوي على ثلاثة أوامر، مع انتهاء الخط الجديد عند (0.2, 0.1) وأمر النهاية أخيرًا.
 
 ## **تعديل والتحقق من سلوك موجود**
 
-عند عدم معرفة فهرس السلوك، حدده حسب النوع. يفتح هذا المثال `rotation.pptx`، يجد [RotationEffect](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/rotationeffect/)، يغيّر الزاوية، ويتحقق من القيمة المحفوظة بعد إعادة الفتح.
+عند عدم معرفة فهرس السلوك، حدده حسب النوع. يفتح هذا المثال `rotation.pptx`، يجد [RotationEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/rotationeffect/)، يغيّر الزاوية، ويتحقق من القيمة المحفوظة بعد إعادة الفتح.
 
-تسمح فحص النوع بتخطي السلوكيات التي ليست تدويرات. يقرأ التحميل الثاني الملف المحفوظ في كائن عرض تقديمي منفصل، لذا تتحقق المقارنة من البيانات المستمرة بدلاً من القيمة التي لا تزال في الذاكرة. لا يزال هذا المثال يفترض أن التأثير المعروف هو الأول في التسلسل الرئيسي؛ لا يضمن اختيار سلوك حسب النوع العثور على التأثير الصحيح في عرض تقديمي عشوائي.
+يسمح فحص النوع بتخطي السلوكيات التي ليست دورانًا. يقرأ التحميل الثاني الملف المحفوظ إلى كائن عرض تقديمي منفصل، لذا تتحقق المقارنة من البيانات المستمرة بدلاً من القيمة التي لا تزال في الذاكرة. لا يزال هذا المثال يفترض أن التأثير المعروف هو الأول في المتسلسلة الرئيسية؛ لا يضمن اختيار سلوك حسب النوع تحديد التأثير الصحيح في عرض تقديمي عشوائي.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -595,41 +618,41 @@ try {
 }
 ```
 
-الناتج هو `Rotation preserved: true`. طبّق نمط فحص النوع نفسه على سلوكيات أخرى. للتحقق الكامل من الحفظ، قارن الشكل المستهدف، التأثير، أنواع السلوكيات وترتيبها، التوقيت، وأوامر المسار. استخدم تحمّلاً رقميًا للقيم العائمة. بالنسبة إلى عرض تقديمي ذو تخطيط رسوم متحركة غير معروف، راجع [قراءة رسوم متحركة الشكل](/slides/ar/nodejs-java/shape-animation/#read-shape-animations) لاستعراض التسلسلات الرئيسية والتفاعلية.
+الناتج هو `Rotation preserved: true`. طبق نمط الفحص حسب النوع على سلوكيات أخرى. لإجراء فحص حفظ شامل، قارن الشكل المستهدف، التأثير، أنواع السلوكيات وترتيبها، التوقيت، وأوامر المسار. استخدم هامشًا رقميًا للقيم العائمة. لعروض تقديمية ذات تخطيط رسوم متحركة غير معروف، راجع [قراءة رسوم متحركة للأشكال](/slides/ar/nodejs-java/shape-animation/#read-shape-animations) لتصفح المتسلسلات الرئيسية والتفاعلية.
 
 ## **ترتيب السلوكيات، الإعدادات المسبقة، والتشغيل**
 
-الترتيب في [BehaviorCollection](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/behaviorcollection/) هو ترتيب التخزين لعمليات التأثير. ليس قائمة تشغيل تجعل كل سلوك ينتظر تلقائيًا السابق. يحدّد التوقيت والتأثير المُحيط الجدولة. يمكن أن تتداخل السلوكيات، وتُتفاعل العمليات على نفس الخاصية عبر [getAdditive](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/behavior/#getAdditive) و [getAccumulate](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/behavior/#getAccumulate). لا تستخدم إعادة ترتيب المجموعة وحدها لجدولة “تحريك، ثم تدوير”، بل استخدم توقيتًا صريحًا أو تأثيرات منفصلة كما هو موضح في [رسوم متحركة الشكل](/slides/ar/nodejs-java/shape-animation/).
+الترتيب في [BehaviorCollection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/) هو ترتيب التخزين لعمليات التأثير. لا يُعد ذلك قائمة تشغيل ينتظر كل سلوك تلقائيًا السلوك السابق. يحدد التوقيت والتأثير المُحَطّ جدول التنفيذ. يمكن للسلوكيات التداخل، وقد تتفاعل العمليات على نفس الخاصية عبر [getAdditive](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behavior/#getAdditive) و [getAccumulate](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behavior/#getAccumulate). لا تُعيد فقط إعادة ترتيب المجموعة جدولة “تحريك ثم دوران”؛ استخدم توقيتًا صريحًا أو تأثيرات منفصلة كما هو موضح في [رسوم متحركة للأشكال](/slides/ar/nodejs-java/shape-animation/).
 
-يصف [getType](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/effect/#getType) و [getSubtype](https://reference.aspose.com/slides/ar/nodejs-java/aspose.slides/effect/#getSubtype) للتأثير الإعداد المسبق له. لا يشكلان وصفًا كاملًا لشجرة سلوكيات مُعدلة. اختر الإعداد المسبق والنوع الفرعي قبل تخصيص السلوكيات: قد يؤدي تغيير الإعداد المسبق إلى إعادة بناء المجموعة وإهمال عملياتك المخصصة. على سبيل المثال، قد يستبدل تغيير تأثير Spin المُخصَّص إلى Fade سلوك التدوير بسلوكيات Set و Filter. افحص المجموعة مرة أخرى بعد تغيير إعداد مسبق أو نوع فرعي. قد يؤدي مسح سلوكيات الإعداد المسبق أيضًا إلى إزالة عمليات الرؤية أو التهيئة التي يحتاجها الإعداد المسبق. تستخدم الأمثلة شكلاً مرئيًا وتستبدل السلوكيات دون إعادة بناء تنفيذ كل إعداد مسبق.
+يصف [getType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effect/#getType) و [getSubtype](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effect/#getSubtype) للتأثير الإعداد المسبق. لا يمثلان وصفًا كاملاً لشجرة سلوكيات معدلة. اختر الإعداد المسبق والنوع الفرعي قبل تخصيص السلوكيات: قد يُعيد تغيير الإعداد المسبق بناء المجموعة ويزيل عملياتك المخصصة. على سبيل المثال، قد يُستبدل تأثير Spin المخصص بـ Fade ويستبدل سلوك الدوران بسلوكيات تعيين وتصفية. افحص المجموعة مرة أخرى بعد تغيير إعداد مسبق أو نوع فرعي. قد يُزيل مسح سلوكيات الإعداد المسبق أيضًا عمليات الرؤية أو التهيئة التي يحتاجها الإعداد المسبق. تستخدم الأمثلة صراحةً أشكالًا مرئية وتستبدل السلوكيات؛ لا تُعيد بناء تنفيذ كل إعداد مسبق.
 
 ## **توافق الصيغ**
 
-لا يضمن حفظ شجرة السلوكيات تشغيلاً متطابقًا في كل مشاهد أو مُصدّر. افحص البيانات المحفوظة والناتج المرسوم بشكل منفصل.
+شجرة سلوكيات محفوظة لا تضمن تشغيلًا متطابقًا في كل عارض أو مُصدِّر. تحقق من البيانات المحفوظة والمخرجات المُصدَّرة بشكل منفصل.
 
-| الصيغة أو الإخراج | ما يلزم التحقق منه |
+| الصيغة أو المخرجات | ما يجب التحقق منه |
 | --- | --- |
-| PPTX | استخدمها كالصيغة الأساسية للأمثلة. أعد فتحها للتحقق من شجرة السلوكيات القابلة للتعديل، ثم افحص التشغيل في نسخة PowerPoint المطلوبة. |
-| PPT | قد يختلف تمثيل الثنائي القديم عن PPTX. اختبر دورة حفظ‑إعادة فتح منفصلة وتشغيل؛ لا تستنتج دعم كل تركيبة مخصصة من نجاح إخراج PPTX. |
-| PDF, PNG, JPEG، وغيرها من صور الشرائح الثابتة | تحتوي على تمثيل ثابت للشرائح، وليس جدول سلوكيات قابل للتشغيل أو إطار رسومي نهائي مضمون. |
-| [HTML5](/slides/ar/nodejs-java/export-to-html5/) | يستطيع تشغيل الرسوم المتحركة المدعومة عندما يُفعَّل رسم الشكل المتحرك في خيارات التصدير. جرّب التركيبات المخصصة في المتصفح. |
-| [GIF متحرك](/slides/ar/nodejs-java/convert-powerpoint-to-animated-gif/) | يخزن إطارات مرسومة، وليس سلوكيات قابلة للتعديل أو تفاعلات نقر. تحقّق من الحركة الفعلية المرسومة. |
-| [فيديو](/slides/ar/nodejs-java/convert-powerpoint-to-video/) | يرسم إطارات الرسوم المتحركة ويُرمِّزها كفيديو. الدعم محدود إلى [الرسوم المتحركة والتأثيرات المدعومة](/slides/ar/nodejs-java/convert-powerpoint-to-video/#supported-animations-and-effects) للمُصدِّر؛ لا تصبح الأوامر والأحداث التفاعلية جدولًا قابلًا للتعديل. |
+| PPTX | استخدمه الصيغة الأساسية لهذه الأمثلة. أعد فتحه للتحقق من شجرة السلوكيات القابلة للتحرير، ثم اختبر التشغيل في نسخة PowerPoint المستهدفة. |
+| PPT | قد تختلف تمثيلات الباينري القديمة عن PPTX. جرب دورة حفظ‑إعادة‑فتح منفصلة واختبر التشغيل؛ لا تستنتج دعم كل تركيبة مخصصة من نجاح مخرجات PPTX. |
+| PDF, PNG, JPEG، وغيرها من صور الشرائح الثابتة | تحتوي على تمثيل ثابت للشرائح، لا على مسار سلوكيات قابل للتشغيل أو إطار نهائي للرسوم المتحركة. |
+| [HTML5](/slides/ar/nodejs-java/export-to-html5/) | يمكنه تشغيل الرسوم المتحركة المدعومة عندما يتم تمكين رسوم متحركة الشكل في خيارات التصدير. جرّب تركيبات مخصصة في المتصفح. |
+| [GIF متحرك](/slides/ar/nodejs-java/convert-powerpoint-to-animated-gif/) | يخزن إطارات مُصدَّرة، لا سلوكيات قابلة للتحرير أو تفاعلات نقر. تحقق من الحركة المُصدَّرة فعليًا. |
+| [فيديو](/slides/ar/nodejs-java/convert-powerpoint-to-video/) | يُصدِّر إطارات الرسوم المتحركة ويضغطها كفيديو. الدعم محدود إلى [الرسوم المتحركة والتأثيرات المدعومة](/slides/ar/nodejs-java/convert-powerpoint-to-video/#supported-animations-and-effects)؛ لا تُصبح الأوامر والأحداث التفاعلية جدولًا زمنيًا قابلًا للتحرير. |
 
 ## **الأسئلة الشائعة**
 
-**لماذا يحتوي التأثير على سلوكيات قبل أن أضيف أي شيء؟**
+**لماذا يحتوي التأثير على سلوكيات قبل أن أضيف أي منها؟**
 
-قد يُنشئ تأثير محدد مسبقًا عملياته الأساسية. افحصها قبل اتخاذ قرار إما توسيع الإعداد المسبق أو استبدال سلوكياته.
+إنشاء تأثير مُعد مسبقًا قد يُنشئ عملياته الأساسية. افحصها قبل اتخاذ قرار توسيع الإعداد المسبق أو استبدال سلوكياته.
 
-**هل يؤدي نقل سلوك إلى البداية إلى تشغيله أولًا؟**
+**هل يجعل نقل سلوك إلى البداية تشغيله أولًا؟**
 
-ليس بالضرورة. ترتيب المجموعة ليس بديلاً عن التوقيت. افحص التأخيرات، والمدة، والتفاعلات بين العمليات على نفس الخاصية.
+ليس بالضرورة. ترتيب المجموعة ليس بديلاً عن التوقيت. افحص التأخيرات، والمدة، وتفاعلات العمليات على نفس الخاصية.
 
-**لماذا لا يحتوي أمر End على نقاط؟**
+**لماذا لا يحتوي أمر النهاية على نقاط؟**
 
-يُحدد نهاية المسار ولا يحتاج إلى إحداثيات. تحقق من مصفوفة نقاط فارغة عند فحص مسار مُقرأ من ملف.
+يُشير إلى نهاية المسار ولا يحتاج إلى إحداثيات. تحقّق من مصفوفة نقاط فارغة عند فحص مسار مأخوذ من ملف.
 
-**هل يكفي نجاح جولة كاملة لتأكيد التشغيل؟**
+**هل جولة حفظ‑إعادة‑فتح ناجحة كافية لتأكيد التشغيل؟**
 
-لا. يؤكّد إعادة الفتح حفظ الخصائص التي فحصتها. اختبر مشغّل عروض الشرائح أو التصدير المتحرك بصورة منفصلة لتأكيد سلوكه البصري.
+لا. تؤكد إعادة الفتح حفظ الخصائص التي فحصتها. اختبر مشغٍّ للشرائح أو تصديرًا متحركًا منفصلًا لتأكيد سلوكه البصري.

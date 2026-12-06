@@ -7,44 +7,40 @@ url: /hi/nodejs-java/custom-animation/
 keywords:
 - कस्टम एनीमेशन
 - एनीमेशन व्यवहार
-- मोशन पाथ
-- पावरपॉइंट
-- प्रेजेंटेशन
+- गति पथ
+- PowerPoint
+- प्रस्तुति
 - Node.js
-- जावास्क्रिप्ट
+- JavaScript
 - Aspose.Slides
-description: "Aspose.Slides for Node.js के माध्यम से जावास्क्रिप्ट में पावरपॉइंट प्रेजेंटेशन में कस्टम एनीमेशन व्यवहार और संपादन योग्य मोशन पाथ बनाएं, निरीक्षण करें और संशोधित करें।"
+description: "Aspose.Slides for Node.js के माध्यम से जावास्क्रिप्ट में PowerPoint प्रस्तुतियों में कस्टम एनीमेशन व्यवहार और संपादन योग्य मोशन पाथ बनाएं, निरीक्षण करें और संशोधित करें।"
 ---
 ## **अवलोकन**
 
-कस्टम एनीमेशन व्यवहार आपको एनीमेशन इफ़ेक्ट के भीतर व्यक्तिगत संचालन को नियंत्रित करने देते हैं, जैसे रंग बदलना, आकार को घुमाना, या संपादनीय मोशन पाथ का अनुसरण करना। यह गाइड दिखाता है कि व्यवहारों को कैसे बनाया और संयोजित किया जाए, उनके समय को कैसे कॉन्फ़िगर किया जाए, मौजूदा एनीमेशन को कैसे निरीक्षण और संशोधित किया जाए, और यह सुनिश्चित किया जाए कि उनके गुण प्रस्तुति को सेव और फिर से खोलने पर भी बरकरार रहें।
+कस्टम एनीमेशन व्यवहार आपको एनीमेशन इफ़ेक्ट के भीतर व्यक्तिगत ऑपरेशन्स को नियंत्रित करने देते हैं, जैसे रंग बदलना, आकार घुमाना, या संपादन योग्य मोशन पाथ का अनुसरण करना। यह गाइड बताता है कि व्यवहारों को कैसे बनाएं और मिलाएं, उनका टाइमिंग कैसे कॉन्फ़िगर करें, मौजूदा एनीमेशन को कैसे निरीक्षण और संशोधित करें, और यह सत्यापित करें कि उनके गुण सहेजे जाने और प्रस्तुति को पुनः खोलने पर भी बने रहें।
 
-For predefined effects and click triggers, see [आकार एनीमेशन](/slides/hi/nodejs-java/shape-animation/).
+पूर्वनिर्धारित इफ़ेक्ट और क्लिक ट्रिगर के लिए देखें [शेप एनीमेशन](/slides/hi/nodejs-java/shape-animation/)।
 
 ## **एनीमेशन मॉडल को समझें**
 
 एक एनीमेशन को **Timeline → Sequence → Effect → Behaviors** के रूप में व्यवस्थित किया जाता है:
 
-- The [getTimeline](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/baseslide/#getTimeline) method returns the slide timeline, which contains its main sequence and interactive sequences.  
-  **विधि** स्लाइड टाइमलाइन लौटाता है, जिसमें इसका मुख्य अनुक्रम और इंटरैक्टिव अनुक्रम शामिल हैं।
-- A [Sequence](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/sequence/) contains effects, potentially targeting different shapes.  
-  **एक अनुक्रम** इफ़ेक्ट्स रखता है, जो संभावित रूप से विभिन्न आकारों को लक्ष्य बना सकते हैं।
-- An [Effect](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/effect/) identifies a target shape, preset, subtype, and effect timing.  
-  **एक इफ़ेक्ट** लक्ष्य आकार, प्रीसेट, सबटाइप, और इफ़ेक्ट समय को पहचानता है।
-- The collection returned by [Effect.getBehaviors](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/effect/#getBehaviors) contains the operations that implement the effect: changing color, moving, rotating, setting a property, and so on.  
-  **कलेक्शन** जो [Effect.getBehaviors] द्वारा लौटाया जाता है, उन ऑपरेशनों को शामिल करता है जो इफ़ेक्ट को लागू करते हैं: रंग बदलना, स्थानांतरित होना, घुमाना, प्रॉपर्टी सेट करना, आदि।
+- [getTimeline](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseslide/#getTimeline) मेथड स्लाइड टाइमलाइन लौटाता है, जिसमें उसका मुख्य अनुक्रम और इंटरैक्टिव अनुक्रम होते हैं।
+- एक [Sequence](https://reference.aspose.com/slides/nodejs-java/aspose.slides/sequence/) में इफ़ेक्ट्स होते हैं, जो विभिन्न आकारों को लक्षित कर सकते हैं।
+- एक [Effect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effect/) लक्ष्य आकार, प्रीसेट, उपप्रकार, और इफ़ेक्ट टाइमिंग को पहचानता है।
+- [Effect.getBehaviors](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effect/#getBehaviors) द्वारा लौटाए गए संग्रह में वह ऑपरेशन्स होते हैं जो इफ़ेक्ट को लागू करते हैं: रंग बदलना, स्थानांतरित करना, घुमाना, गुण सेट करना, आदि।
 
 ## **व्यक्तिगत व्यवहार बनाएं**
 
-Call [Sequence.addEffect](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/sequence/#addEffect) to create an effect and access the [getBehaviors](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/effect/#getBehaviors) collection. A preset can populate this collection automatically. Keep its operations when extending the preset, or use [clear](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/behaviorcollection/#clear) when deliberately replacing them.
+एक इफ़ेक्ट बनाने और [getBehaviors](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effect/#getBehaviors) संग्रह तक पहुँचने के लिए [Sequence.addEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/sequence/#addEffect) को कॉल करें। एक प्रीसेट इस संग्रह को स्वतः भर सकता है। प्रीसेट को विस्तारित करते समय उसके ऑपरेशनों को रखें, या जब जानबूझकर बदलना हो तो [clear](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/#clear) का उपयोग करें।
 
-[BehaviorFactory](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/behaviorfactory/) creates the eight behavior types illustrated below. Motion is covered in [Build a Motion Path](#build-a-motion-path). Each snippet includes its module imports and can run as a Node.js script with the `aspose.slides.via.java` and `java` packages installed. Run the file-creation examples before the examples that read their output. Later editing examples state which output file they use.
+[BehaviorFactory](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/) नीचे दिखाए गए आठ व्यवहार प्रकार बनाता है। मोशन को [Build a Motion Path](#build-a-motion-path) में कवर किया गया है। प्रत्येक स्निपेट अपने मॉड्यूल आयात शामिल करता है और `aspose.slides.via.java` और `java` पैकेज स्थापित होने पर Node.js स्क्रिप्ट के रूप में चलाया जा सकता है। फ़ाइल‑सृजन उदाहरणों को उन उदाहरणों से पहले चलाएँ जो उनके आउटपुट को पढ़ते हैं। बाद के संपादन उदाहरण बताते हैं कि कौन‑सी आउटपुट फ़ाइल वे उपयोग करते हैं।
 
-### **घूर्णन**
+### **घुमाव**
 
-Use [createRotationEffect](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/behaviorfactory/#createRotationEffect) to create a rotation. [getBy](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/rotationeffect/#getBy) specifies a relative angle in degrees; [getFrom](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/rotationeffect/#getFrom) and [getTo](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/rotationeffect/#getTo) specify endpoints.
+[createRotationEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createRotationEffect) का उपयोग करके घुमाव बनाएँ। [getBy](https://reference.aspose.com/slides/nodejs-java/aspose.slides/rotationeffect/#getBy) डिग्री में सापेक्ष कोण निर्दिष्ट करता है; [getFrom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/rotationeffect/#getFrom) और [getTo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/rotationeffect/#getTo) अंत बिंदु निर्धारित करते हैं।
 
-The example starts with a Spin effect, replaces its preset operations with one rotation behavior, and gives that operation a two-second duration. A relative angle of 90 degrees expresses a quarter-turn from the shape's starting orientation, so no explicit starting angle is needed.
+यह उदाहरण एक Spin इफ़ेक्ट से शुरू होता है, उसके प्रीसेट ऑपरेशन्स को एक घुमाव व्यवहार से बदलता है, और उस ऑपरेशन की अवधि दो सेकंड रखता है। 90 डिग्री का सापेक्ष कोण आकार की प्रारंभिक अभिविन्यास से एक चौथाई घुमाव दर्शाता है, इसलिए स्पष्ट प्रारंभिक कोण की आवश्यकता नहीं है।
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -72,13 +68,13 @@ try {
 }
 ```
 
-`rotation.pptx` contains one shape and one rotation behavior. The collection, timing, and rotation-editing examples below use this file.
+`rotation.pptx` में एक आकार और एक घुमाव व्यवहार है। नीचे दिए गए संग्रह, टाइमिंग, और घुमाव‑संपादन उदाहरण इस फ़ाइल का उपयोग करेंगे।
 
 ### **स्केल**
 
-Use [createScaleEffect](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/behaviorfactory/#createScaleEffect) with X/Y percentages: [getFrom](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/scaleeffect/#getFrom) and [getTo](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/scaleeffect/#getTo) describe the starting and ending size, while [getBy](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/scaleeffect/#getBy) describes a relative change. Here, 100 means the original size.
+[X/Y प्रतिशत] के साथ [createScaleEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createScaleEffect) का उपयोग करें: [getFrom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/scaleeffect/#getFrom) और [getTo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/scaleeffect/#getTo) प्रारंभिक और अंतिम आकार का वर्णन करते हैं, जबकि [getBy](https://reference.aspose.com/slides/nodejs-java/aspose.slides/scaleeffect/#getBy) सापेक्ष परिवर्तन बताता है। यहाँ, 100 मूल आकार को दर्शाता है।
 
-The example grows both dimensions from 100% to 125% over two seconds. Using equal horizontal and vertical percentages keeps the shape's proportions; different percentages would stretch one dimension more than the other.
+उदाहरण दोनों आयामों को 100 % से 125 % तक दो सेकंड में बढ़ाता है। समान क्षैतिज और लंबवत प्रतिशत रखने से आकार के अनुपात बने रहते हैं; अलग‑अलग प्रतिशत रखने से एक आयाम अधिक फैल जाएगा।
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -109,9 +105,9 @@ try {
 
 ### **रंग**
 
-Use [createColorEffect](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/behaviorfactory/#createColorEffect) to change the fill from blue to orange. [getFrom](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/coloreffect/#getFrom) and [getTo](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/coloreffect/#getTo) are colors; [getBy](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/coloreffect/#getBy) is a color offset. [Behavior.getProperties](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/behavior/#getProperties) identifies the attribute being animated.
+[ColorEffect.setColorSpace](https://reference.aspose.com/slides/nodejs-java/aspose.slides/coloreffect/#setColorSpace) के साथ तय करें कि PowerPoint [getFrom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/coloreffect/#getFrom) और [getTo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/coloreffect/#getTo) भराव रंगों के बीच कैसे इंटरपोलेट करे। [ColorSpace.RGB](https://reference.aspose.com/slides/nodejs-java/aspose.slides/colorspace/#RGB) लाल, हरा, और नीला चैनल इंटरपोलेट करता है। HSL ह्यू, संतृप्ति, और लाइटनेस का उपयोग करता है। HSL के लिए, [ColorEffect.setDirection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/coloreffect/#setDirection) ह्यू व्हील के चारों ओर [घड़ीwise या प्रतिघड़ीwise](https://reference.aspose.com/slides/nodejs-java/aspose.slides/colordirection/) पथ चुनता है। दोनों दिशाएँ प्रारंभिक रंग से अंतिम रंग तक चलती हैं जबकि आकार अपनी जगह बना रहता है।
 
-The shape's solid fill is initialized to blue, matching the animation's starting color. Selecting the fill-color attribute tells the behavior which part of the shape to change; the color endpoints alone do not identify that attribute. The saved effect describes a two-second transition to orange.
+उदाहरण [createColorEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createColorEffect) का उपयोग करके तीन आयतों के भराव को लाल से नीले तक एनीमेट करता है। सभी तीन एक साथ शुरू होते हैं और छह सेकंड चलते हैं।
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -121,34 +117,51 @@ const presentation = new aspose.slides.Presentation();
 try {
     const slide = presentation.getSlides().get_Item(0);
 
-    const shape = slide.getShapes().addAutoShape(aspose.slides.ShapeType.Rectangle, 100, 100, 160, 80);
-    shape.getFillFormat().setFillType(java.newByte(aspose.slides.FillType.Solid));
-    shape.getFillFormat().getSolidFillColor().setColor(java.getStaticFieldValue("java.awt.Color", "BLUE"));
-
-    const effect = slide.getTimeline().getMainSequence().addEffect(shape, aspose.slides.EffectType.ChangeFillColor, aspose.slides.EffectSubtype.None, aspose.slides.EffectTriggerType.OnClick);
-    effect.getBehaviors().clear();
-
     const factory = new aspose.slides.BehaviorFactory();
-    const color = factory.createColorEffect();
-    color.getProperties().add(aspose.slides.BehaviorProperty.getFillColor().getValue());
-    color.getFrom().setColor(java.getStaticFieldValue("java.awt.Color", "BLUE"));
-    const orange = java.newInstanceSync("java.awt.Color", 255, 165, 0);
-    color.getTo().setColor(orange);
-    color.getTiming().setDuration(2);
 
-    effect.getBehaviors().add(color);
+    const red = java.getStaticFieldValue("java.awt.Color", "RED");
+    const blue = java.getStaticFieldValue("java.awt.Color", "BLUE");
+    const labels = ["RGB", "HSL clockwise", "HSL counterclockwise"];
+    const spaces = [aspose.slides.ColorSpace.RGB, aspose.slides.ColorSpace.HSL, aspose.slides.ColorSpace.HSL];
+    const directions = [aspose.slides.ColorDirection.Clockwise, aspose.slides.ColorDirection.Clockwise, aspose.slides.ColorDirection.CounterClockwise];
 
-    presentation.save("color.pptx", aspose.slides.SaveFormat.Pptx);
+    let x = 30;
+    for (let i = 0; i < labels.length; i++) {
+        const shape = slide.getShapes().addAutoShape(aspose.slides.ShapeType.Rectangle, x, 190, 210, 120);
+        shape.addTextFrame(labels[i]);
+        shape.getFillFormat().setFillType(java.newByte(aspose.slides.FillType.Solid));
+        shape.getFillFormat().getSolidFillColor().setColor(red);
+
+        const effect = slide.getTimeline().getMainSequence().addEffect(shape, aspose.slides.EffectType.ChangeFillColor, aspose.slides.EffectSubtype.None, aspose.slides.EffectTriggerType.WithPrevious);
+        effect.getBehaviors().clear();
+
+        const color = factory.createColorEffect();
+        color.getProperties().add(aspose.slides.BehaviorProperty.getFillColor().getValue());
+        color.getFrom().setColor(red);
+        color.getTo().setColor(blue);
+        color.setColorSpace(spaces[i]);
+        color.setDirection(directions[i]);
+        color.getTiming().setDuration(6);
+        effect.getBehaviors().add(color);
+
+        x += 225;
+    }
+
+    presentation.save("color-spaces.pptx", aspose.slides.SaveFormat.Pptx);
 } finally {
     presentation.dispose();
 }
 ```
 
+`color-spaces.pptx` को PowerPoint में खोलें और स्लाइडशो शुरू करने के लिए **F5** दबाएँ। संक्रमण के मध्य में भरावों को देखें। RGB आयत गहरे बैंगनी से गुज़रती है, घड़ीwise HSL आयत हरे से, और प्रतिघड़ीwise HSL आयत चमकीले मैजेंटा से गुजरती है।
+
+![तीन आयतें जो PowerPoint में क्रमशः गहरे बैंगनी, हरे और मैजेंटा के माध्यम से लाल से नीले में बदलती हैं।](color-spaces.gif)
+
 ### **फ़िल्टर**
 
-Use [createFilterEffect](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/behaviorfactory/#createFilterEffect) to select a wipe. [getType](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/filtereffect/#getType), [getSubtype](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/filtereffect/#getSubtype), and [getReveal](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/filtereffect/#getReveal) specify the filter, direction, and whether to reveal or hide the shape.
+[createFilterEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createFilterEffect) का उपयोग करके एक वाइप चुनें। [getType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/filtereffect/#getType), [getSubtype](https://reference.aspose.com/slides/nodejs-java/aspose.slides/filtereffect/#getSubtype), और [getReveal](https://reference.aspose.com/slides/nodejs-java/aspose.slides/filtereffect/#getReveal) क्रमशः फ़िल्टर, दिशा, और आकार को उजागर या छिपाने को निर्दिष्ट करते हैं।
 
-This example configures a two-second wipe that reveals the shape using the right-direction subtype. The filter settings belong to the behavior inside the effect, so they are configured after the preset's original operations have been removed.
+यह उदाहरण दो‑सेकंड का वाइप कॉन्फ़िगर करता है जो दाएँ‑दिशा उपप्रकार के साथ आकार को उजागर करता है। फ़िल्टर सेटिंग्स इफ़ेक्ट के भीतर व्यवहार से जुड़ी होती हैं, इसलिए प्रीसेट के मूल ऑपरेशन्स को हटाने के बाद इन्हें कॉन्फ़िगर किया जाता है।
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -180,9 +193,9 @@ try {
 
 ### **गुण**
 
-Use [createPropertyEffect](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/behaviorfactory/#createPropertyEffect) to animate opacity. [getFrom](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/propertyeffect/#getFrom), [getTo](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/propertyeffect/#getTo), and [getBy](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/propertyeffect/#getBy) are strings interpreted using [getValueType](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/propertyeffect/#getValueType) and [getCalcMode](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/propertyeffect/#getCalcMode). Choose endpoints or a relative offset rather than setting all three indiscriminately.
+[createPropertyEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createPropertyEffect) का उपयोग करके अपार्शरता (opacity) को एनीमेट करें। [getFrom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/propertyeffect/#getFrom), [getTo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/propertyeffect/#getTo), और [getBy](https://reference.aspose.com/slides/nodejs-java/aspose.slides/propertyeffect/#getBy) स्ट्रिंग्स हैं जिन्हें [getValueType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/propertyeffect/#getValueType) और [getCalcMode](https://reference.aspose.com/slides/nodejs-java/aspose.slides/propertyeffect/#getCalcMode) द्वारा व्याख्यायित किया जाता है। सभी तीन को सामुदायिक रूप से सेट करने की बजाय अंत बिंदु या सापेक्ष ऑफ़सेट चुनें।
 
-Here, the selected attribute is opacity, and the numeric strings represent a change from 25% opacity to full opacity. Linear interpolation describes a gradual change between those values. When adapting this example to another attribute, choose a value type and endpoint values appropriate to that attribute.
+यहाँ चयनित गुण अपार्शरता है, और संख्यात्मक स्ट्रिंग्स 25 % अपार्शरता से पूरी अपार्शरता तक परिवर्तन दर्शाती हैं। रैखिक इंटरपोलेशन इन मूल्यों के बीच क्रमिक परिवर्तन को दर्शाता है। जब इस उदाहरण को किसी अन्य गुण के लिए अनुकूलित कर रहे हों, तो उस गुण के अनुसार उपयुक्त मान प्रकार और अंत बिंदु मान चुनें।
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -216,9 +229,9 @@ try {
 
 ### **सेट**
 
-Use [createSetEffect](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/behaviorfactory/#createSetEffect) to assign visibility through [getTo](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/seteffect/#getTo). A set behavior does not interpolate between endpoints.
+[getTo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/seteffect/#getTo) के माध्यम से दृश्यता (visibility) को असाइन करने के लिए [createSetEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createSetEffect) का उपयोग करें। सेट व्यवहार अंत बिंदुओं के बीच इंटरपोलेट नहीं करता।
 
-The example selects the visibility attribute and assigns the string `visible` when the behavior runs. The rectangle is already visible in this minimal presentation, so the assignment may not produce an obvious visual change on its own. Such an operation is useful as part of a larger effect that also controls when the shape becomes hidden or visible.
+उदाहरण दृश्यता गुण चुनता है और व्यवहार चलने पर स्ट्रिंग `visible` असाइन करता है। इस न्यूनतम प्रस्तुति में आयत पहले से ही दृश्यमान है, इसलिए यह असाइनमेंट अकेले कोई स्पष्ट दृश्य परिवर्तन नहीं दिखा सकता। यह ऑपरेशन बड़े इफ़ेक्ट के हिस्से के रूप में उपयोगी है जो यह भी नियंत्रित करता है कि कब आकार छिपे या दिखाई दे।
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -248,9 +261,9 @@ try {
 
 ### **कमांड**
 
-Use [createCommandEffect](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/behaviorfactory/#createCommandEffect) and configure [getType](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/commandeffect/#getType), [getCommandString](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/commandeffect/#getCommandString), and [getShapeTarget](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/commandeffect/#getShapeTarget). Place a WAV recording named `sample.wav` in the working directory. This example embeds it with [addAudioFrameEmbedded](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/shapecollection/#addAudioFrameEmbedded) and attaches a play command to the audio frame.
+[createCommandEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createCommandEffect) का उपयोग करें और [getType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/commandeffect/#getType), [getCommandString](https://reference.aspose.com/slides/nodejs-java/aspose.slides/commandeffect/#getCommandString), और [getShapeTarget](https://reference.aspose.com/slides/nodejs-java/aspose.slides/commandeffect/#getShapeTarget) को कॉन्फ़िगर करें। कार्यात्मक निर्देशिका में `sample.wav` नामक WAV रिकॉर्डिंग रखें। यह उदाहरण इसे [addAudioFrameEmbedded](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addAudioFrameEmbedded) के साथ एंबेड करता है और ऑडियो फ़्रेम पर प्ले कमांड संलग्न करता है।
 
-The audio frame is both the effect's target and the command's target. This connects the play request to the embedded recording; a command string by itself does not identify which media object to control. The effect is configured to start on a click during the slideshow.
+ऑडियो फ़्रेम इफ़ेक्ट का लक्ष्य और कमांड का लक्ष्य दोनों है। यह प्ले अनुरोध को एंबेडेड रिकॉर्डिंग से जोड़ता है; केवल कमांड स्ट्रिंग यह नहीं बताती कि किस मीडिया ऑब्जेक्ट को नियंत्रित करना है। इफ़ेक्ट स्लाइडशो के दौरान क्लिक पर शुरू होने के लिए कॉन्फ़िगर किया गया है।
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -284,13 +297,13 @@ try {
 }
 ```
 
-Saving stores the command in `command.pptx`; it does not play the recording. Playback requires a slideshow player that supports the command and its media target.
+सहेजने से कमांड `command.pptx` में संग्रहित हो जाता है; यह रिकॉर्डिंग नहीं चलाता। प्लेबैक के लिए ऐसा स्लाइडशो प्लेयर चाहिए जो कमांड और उसकी मीडिया लक्ष्य को सपोर्ट करता हो।
 
-## **व्यहार संग्रह को प्रबंधित करें**
+## **व्यवहार संग्रह प्रबंधित करें**
 
-[BehaviorCollection](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/behaviorcollection/) supports [add](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/behaviorcollection/#add), [insert](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/behaviorcollection/#insert), [remove](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/behaviorcollection/#remove), and [removeAt](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/behaviorcollection/#removeAt). This example opens `rotation.pptx`, adds scaling, moves it before rotation, and removes the rotation. Removing and reinserting the same object changes its stored position without making a copy.
+[BehaviorCollection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/) में [add](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/#add), [insert](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/#insert), [remove](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/#remove), और [removeAt](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/#removeAt) समर्थित हैं। यह उदाहरण `rotation.pptx` खोलता है, स्केलिंग जोड़ता है, इसे घुमाव से पहले रखता है, और घुमाव को हटाता है। हटाना और वही वस्तु पुनः सम्मिलित करना उसकी संग्रहीत स्थिति बदल देता है बिना प्रति बनाए।
 
-The sequence of edits changes the collection from rotation–scale to scale–rotation, then to scale only. Indices refer to the current collection, so the removal uses the rotation's new index after reordering. The final enumeration confirms which behavior will be saved.
+संपादन क्रम संग्रह को rotation–scale से scale–rotation में, फिर केवल scale में बदल देता है। इंडेक्स वर्तमान संग्रह को दर्शाते हैं, इसलिए हटाने का उपयोग घुमाव के नए इंडेक्स पर किया जाता है। अंतिम गणना दर्शाती है कि कौन‑सा व्यवहार सहेजा जाएगा।
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -323,17 +336,17 @@ try {
 }
 ```
 
-The output is `ScaleEffect`: only scaling remains. Collection order does not, by itself, schedule behaviors one after another. Clear the collection only when replacing all its operations.
+आउटपुट `ScaleEffect` है: केवल स्केलिंग शेष रहती है। संग्रह क्रम स्वयं व्यवहारों को क्रमवार चलाने का निर्धारण नहीं करता। सभी ऑपरेशन्स को बदलने पर ही संग्रह को साफ़ करें।
 
-## **व्यवहार का समय कॉन्फ़िगर करें**
+## **व्यवहार टाइमिंग कॉन्फ़िगर करें**
 
-[Behavior.getTiming](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/behavior/#getTiming) exposes [Timing](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/timing/), independently of [Effect.getTiming](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/effect/#getTiming). Effect timing schedules the enclosing effect; behavior timing describes an operation inside it.
+[Behavior.getTiming](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behavior/#getTiming) [Timing](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/) को उजागर करता है, जो [Effect.getTiming](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effect/#getTiming) से स्वतंत्र है। इफ़ेक्ट टाइमिंग पूरे इफ़ेक्ट को शेड्यूल करती है; व्यवहार टाइमिंग उसके भीतर की ऑपरेशन को वर्णित करती है।
 
-### **अवधि, विलंब, पुनरावृति, और त्वरण सेट करें**
+### **अवधि, देरी, दोहराव, और त्वरण सेट करें**
 
-Open `rotation.pptx` and set the duration ([getDuration](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/timing/#getDuration)) and trigger delay ([getTriggerDelayTime](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/timing/#getTriggerDelayTime)) in seconds, then configure the repeat count through [setRepeatCount](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/timing/#setRepeatCount). [getAccelerate](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/timing/#getAccelerate) and [getDecelerate](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/timing/#getDecelerate) are fractions of the duration; keep their sum at most 1.
+`rotation.pptx` खोलें और अवधि ([getDuration](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getDuration)) तथा ट्रिगर देरी ([getTriggerDelayTime](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getTriggerDelayTime)) को सेकंड में सेट करें, फिर [setRepeatCount](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#setRepeatCount) द्वारा दोहराव गिनती कॉन्फ़िगर करें। [getAccelerate](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getAccelerate) और [getDecelerate](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getDecelerate) अवधि के अंश होते हैं; उनका योग अधिकतम 1 रखें।
 
-The input file is the one created in the rotation example, where the first behavior is known to be a rotation. This example changes only that behavior's timing; its 90-degree angle remains intact. Keeping the angle and timing separate makes it easier to adjust the pace without rebuilding the animation.
+इनपुट फ़ाइल वह है जो घुमाव उदाहरण में बनाई गई थी, जहाँ पहला व्यवहार एक घुमाव है। यह उदाहरण केवल उस व्यवहार की टाइमिंग बदलता है; उसका 90‑डिग्री कोना अपरिवर्तित रहता है। कोन और टाइमिंग को अलग‑अलग रखना गति को बिना एनीमेशन फिर से बनाये समायोजित करना आसान बनाता है।
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -356,33 +369,33 @@ try {
 }
 ```
 
-The behavior uses a two-second duration, a half-second delay, and a repeat count of 3. The first and last 20% of its duration are used for acceleration and deceleration.
+व्यवहार दो‑सेकंड की अवधि, आधा‑सेकंड की देरी, और 3 की दोहराव गिनती रखता है। उसकी अवधि के पहले और आखिरी 20 % क्रमशः त्वरण और मंदन के लिए उपयोग होते हैं।
 
-Other repeat policies include [getRepeatDuration](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/timing/#getRepeatDuration), [getRepeatUntilEndSlide](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/timing/#getRepeatUntilEndSlide), and [getRepeatUntilNextClick](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/timing/#getRepeatUntilNextClick); choose a policy rather than enabling them all together. [getAutoReverse](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/timing/#getAutoReverse) plays the animation backwards after the forward pass. Acceleration and deceleration apply to continuous changes, not discrete assignments or commands.
+अन्य दोहराव नीतियों में [getRepeatDuration](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getRepeatDuration), [getRepeatUntilEndSlide](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getRepeatUntilEndSlide), और [getRepeatUntilNextClick](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getRepeatUntilNextClick) शामिल हैं; सभी को एक साथ सक्षम करने की बजाय एक नीति चुनें। [getAutoReverse](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getAutoReverse) आगे‑पास के बाद एनीमेशन को उल्टे क्रम में चलाता है। त्वरण और मंदन निरन्तर परिवर्तन पर लागू होते हैं, न कि विविक्त असाइनमेंट या कमांड पर।
 
 ## **मोशन पाथ बनाएं**
 
-Use [createMotionEffect](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/behaviorfactory/#createMotionEffect) to create motion. Its [getFrom](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/motioneffect/#getFrom), [getTo](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/motioneffect/#getTo), and [getBy](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/motioneffect/#getBy) describe percentage-based coordinates or offsets. For an editable route, create a [MotionPath](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/motionpath/) and assign it with [MotionEffect.setPath](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/motioneffect/#setPath). [MotionPath](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/motionpath/) stores the path commands.
+[createMotionEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createMotionEffect) का उपयोग करके मोशन बनाएँ। इसके [getFrom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioneffect/#getFrom), [getTo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioneffect/#getTo), और [getBy](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioneffect/#getBy) प्रतिशत‑आधारित निर्देशांक या ऑफ़सेट को वर्णित करते हैं। संपादन योग्य मार्ग के लिये, एक [MotionPath](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motionpath/) बनाएँ और उसे [MotionEffect.setPath](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioneffect/#setPath) के साथ असाइन करें। [MotionPath](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motionpath/) पाथ कमांड को संग्रहीत करता है।
 
-[MotionCommandPathType](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/motioncommandpathtype/) selects the operation:
+[MotionCommandPathType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioncommandpathtype/) ऑपरेशन चुनता है:
 
-| कमांड | बिंदु | अर्थ |
+| Command | Points | Meaning |
 | --- | --- | --- |
-| MoveTo | One | प्रारंभिक स्थिति सेट करता है। |
-| LineTo | One | सीधा खंड के साथ उसके अंत बिंदु तक जाएँ। |
-| CurveTo | Three | दो नियंत्रण बिंदुओं और एक अंत बिंदु द्वारा परिभाषित घनवक्र का अनुसरण करें। |
-| CloseLoop | None | प्रारम्भिक स्थिति पर लौटें। |
+| MoveTo | One | प्रारंभिक स्थिति सेट करें। |
+| LineTo | One | सीधी रेखा के अंत बिंदु तक ले जाएँ। |
+| CurveTo | Three | दो नियंत्रण बिंदुओं और एक अंत बिंदु द्वारा परिभाषित क्यूबिक कर्व का अनुसरण करें। |
+| CloseLoop | None | प्रारंभिक स्थिति पर वापस लौटें। |
 | End | None | पाथ समाप्त करें। |
 
-[MotionPathPointsType](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/motionpathpointstype/) describes point-editing characteristics, such as corner or smooth points. It does not replace the command type. Use a curve point type for the curve example below, and a corner point type for the straight segments.
+[MotionPathPointsType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motionpathpointstype/) बिंदु‑संपादन विशेषताओं को वर्णित करता है, जैसे कोना या स्मूद बिंदु। यह कमांड प्रकार को प्रतिस्थापित नहीं करता। नीचे के कर्व उदाहरण के लिये कर्व पॉइंट टाइप और सीधी रेखा सेगमेंट के लिये कोना पॉइंट टाइप उपयोग करें।
 
-Path coordinates are normalized to slide dimensions: an X displacement of 0.25 represents one quarter of the slide width, not 0.25 points. Positive Y runs downward. Absolute commands specify positions in the path coordinate system; relative commands specify offsets from the current position. This is separate from [getOrigin](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/motioneffect/#getOrigin), which selects the path's reference frame, and [getPathEditMode](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/motioneffect/#getPathEditMode), which controls how the path moves when the shape is moved.
+पाथ निर्देशांक स्लाइड आयामों के अनुरूप सामान्यीकृत होते हैं: X में 0.25 का विस्थापन स्लाइड चौड़ाई का एक चौथाई दर्शाता है, न कि 0.25 पॉइंट। सकारात्मक Y नीचे की ओर जाता है। एब्सोल्यूट कमांड पाथ कोऑर्डिनेट सिस्टम में स्थितियों को निर्दिष्ट करते हैं; रिलेेटिव कमांड वर्तमान स्थिति के सापेक्ष ऑफ़सेट निर्दिष्ट करते हैं। यह [getOrigin](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioneffect/#getOrigin) से अलग है, जो पाथ के रेफरेंस फ्रेम को चुनता है, और [getPathEditMode](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioneffect/#getPathEditMode), जो आकार के स्थानांतरण पर पाथ के चलने को नियंत्रित करता है।
 
-### **सीधा पाथ बनाएं**
+### **सीधा पथ बनाएं**
 
-Create a motion behavior with a starting point, one straight segment, and an end command. [MotionPath.add](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/motionpath/#add) takes the command type, its points, the point type, and a relative-coordinate flag.
+एक मोशन व्यवहार बनाएँ जिसमें प्रारंभिक बिंदु, एक सीधा सेगमेंट, और एक एंड कमांड हो। [MotionPath.add](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motionpath/#add) कमांड प्रकार, उसके बिंदु, बिंदु प्रकार, और सापेक्ष‑कोऑर्डिनेट फ़्लैग लेता है।
 
-The starting command establishes (0, 0), and the line ends at (0.25, 0), giving the route a horizontal displacement of one quarter of the slide width. The ending command has no coordinate points. Once the path is assigned, adding the motion behavior to the effect connects that route to the rectangle.
+प्रारंभिक कमांड (0, 0) स्थापित करता है, और रेखा (0.25, 0) पर समाप्त होती है, जिससे पाथ स्लाइड चौड़ाई के एक चौथाई क्षैतिज विस्थापन बनाता है। समाप्ति कमांड में कोई बिंदु नहीं होते। पाथ असाइन करने के बाद, मोशन व्यवहार को इफ़ेक्ट में जोड़ने से वह आयत से जुड़ जाता है।
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -416,13 +429,13 @@ try {
 }
 ```
 
-`motion.pptx` contains one motion behavior with three path commands. The following file-editing examples use this known structure.
+`motion.pptx` में तीन पाथ कमांड वाला एक मोशन व्यवहार है। नीचे के फ़ाइल‑संपादन उदाहरण इस ज्ञात संरचना का उपयोग करेंगे।
 
-### **एब्सोल्यूट और रिलेटिव कॉर्डिनेट्स की तुलना करें**
+### **एब्सोल्यूट और रिलेेटिव निर्देशांक की तुलना करें**
 
-These two path objects describe the same route. The absolute command ends at (0.3, 0.1); the relative command adds (0.1, 0.1) to the current position, (0.2, 0).
+ये दो पाथ ऑब्जेक्ट एक ही मार्ग वर्णित करते हैं। एब्सोल्यूट कमांड (0.3, 0.1) पर समाप्त होता है; रिलेेटिव कमांड वर्तमान स्थिति (0.2, 0) में (0.1, 0.1) जोड़ता है।
 
-Both paths start at the same position. For the relative line, add its X and Y offsets to the current position to obtain the endpoint; for the absolute line, read the endpoint directly. Switching the flag without converting the coordinates would describe a different route.
+दोनों पाथ एक ही प्रारंभिक स्थिति से शुरू होते हैं। रिलेेटिव रेखा के लिये, वर्तमान स्थिति में X और Y ऑफ़सेट जोड़ कर अंत बिंदु प्राप्त करें; एब्सोल्यूट रेखा के लिये, सीधे अंत बिंदु पढ़ें। फ़्लैग बदलने से बिना निर्देशांक परिवर्तन के अलग मार्ग वर्णित हो जाएगा।
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -437,13 +450,13 @@ relativePath.add(aspose.slides.MotionCommandPathType.MoveTo, java.newArray("java
 relativePath.add(aspose.slides.MotionCommandPathType.LineTo, java.newArray("java.awt.geom.Point2D$Float", [java.newInstanceSync("java.awt.geom.Point2D$Float", java.newFloat(0.1), java.newFloat(0.1))]), aspose.slides.MotionPathPointsType.Corner, true);
 ```
 
-Assign either path to a motion behavior to use it in a presentation. The final Boolean argument selects relative coordinates for that command.
+किसी भी पाथ को मोशन व्यवहार में असाइन करें और प्रस्तुति में उपयोग करें। अंतिम बूलियन तर्क उस कमांड के लिये रिलेेटिव निर्देशांक चुनता है।
 
-### **लाइन को कर्व से बदलें**
+### **रेखा को कर्व से बदलें**
 
-Open `motion.pptx` and replace its line command with a cubic curve. Supply the two control points first, followed by the endpoint.
+`motion.pptx` खोलें और उसकी रेखा कमांड को क्यूबिक कर्व से बदलें। पहले दो नियंत्रण बिंदु दें, फिर अंत बिंदु।
 
-The starting position is supplied by the preceding command. The first two points shape the curve, while the third is its destination; they are not three successive destinations. Updating the command type, point-editing type, and point array together keeps the segment consistent with its new geometry.
+प्रारंभिक स्थिति पूर्ववर्ती कमांड द्वारा प्रदान की गई है। पहला दो बिंदु कर्व को आकार देते हैं, जबकि तीसरा उसका गंतव्य है; वे क्रमागत गंतव्य नहीं हैं। कमांड प्रकार, बिंदु‑संपादन प्रकार, और बिंदु सरणी को एक साथ अपडेट करने से नया जिओमेट्री सुसंगत रहता है।
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -465,17 +478,23 @@ try {
 }
 ```
 
-The path in `curve.pptx` still has three commands; its middle command now defines a curve.
+`curve.pptx` में पाथ अभी भी तीन कमांड रखता है; उसका मध्य कमांड अब कर्व को परिभाषित करता है।
 
-## **सेव्ड पाथ को निरीक्षण और संपादित करें**
+<!-- visual-explanation:custom-animation:start -->
+[![ऑरेंज सीधी रेखा .25,0 पर समाप्त होती है; उसकी ब्लू क्यूबिक प्रतिस्थापना दो लेबल वाली कंट्रोल पॉइंट्स का उपयोग करती है और .3,.1 पर समाप्त होती है।](visual-custom-animation-b1f00ab59d82.svg)](visual-custom-animation-b1f00ab59d82.svg)
 
-Each [MotionCmdPath](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/motioncmdpath/) exposes [getPoints](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/motioncmdpath/#getPoints), [getCommandType](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/motioncmdpath/#getCommandType), [getPointsType](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/motioncmdpath/#getPointsType), and [isRelative](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/motioncmdpath/#isRelative). The following examples use the known three-command path in `motion.pptx`. For arbitrary input, locate the intended effect and check command types and point counts before editing by index.
+*मूल रेखा (0.25, 0) पर समाप्त होती है। उसकी क्यूबिक प्रतिस्थापना नियंत्रण बिंदु (0.1, 0) और (0.2, 0.1) का उपयोग करती है, फिर (0.3, 0.1) पर समाप्त होती है। पूर्ववर्ती कमांड प्रारंभ प्रदान करता है; नियंत्रण बिंदु क्रमागत गंतव्य नहीं होते।*
+<!-- visual-explanation:custom-animation:end -->
 
-### **कमांड्स और कॉर्डिनेट्स पढ़ें**
+## **संचित पाथ का निरीक्षण और संपादन करें**
 
-Read the path without changing it. End and close-loop commands need no points, so allow for a null point array.
+प्रत्येक [MotionCmdPath](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioncmdpath/) [getPoints](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioncmdpath/#getPoints), [getCommandType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioncmdpath/#getCommandType), [getPointsType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioncmdpath/#getPointsType), और [isRelative](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioncmdpath/#isRelative) को उजागर करता है। नीचे के उदाहरण `motion.pptx` में ज्ञात तीन‑कमांड पाथ का उपयोग करते हैं। 任意 इनपुट के लिये, प्रभाव को ढूँढें और संपादन से पहले कमांड प्रकार और बिंदु गणना की जाँच करें।
 
-The output pairs each numeric command type with its relative-coordinate flag before listing its points. This lets you distinguish an endpoint from an offset before modifying the path. A curve would list three points, whereas the straight line in this file lists only one.
+### **कमांड और निर्देशांक पढ़ें**
+
+पाथ को बिना बदले पढ़ें। एंड और क्लोज‑लूप कमांड को बिंदुओं की आवश्यकता नहीं होती, इसलिए null बिंदु सरणी की अनुमति रखें।
+
+आउटपुट प्रत्येक संख्यात्मक कमांड प्रकार को उसके रिलेेटिव‑कोऑर्डिनेट फ़्लैग के साथ जोड़ता है, फिर उसके बिंदुओं को सूचीबद्ध करता है। यह आपको बिंदु को संशोधित करने से पहले अंत बिंदु और ऑफ़सेट में अंतर करने देता है। कर्व तीन बिंदु सूचीबद्ध करेगा, जबकि इस फ़ाइल की सीधी रेखा केवल एक बिंदु दिखाएगी।
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -502,13 +521,13 @@ try {
 }
 ```
 
-The listing contains a starting point, an absolute line ending at (0.25, 0), and an end command.
+सूची में एक प्रारम्भिक बिंदु, (0.25, 0) पर समाप्त होने वाली एब्सोल्यूट रेखा, और एक एंड कमांड शामिल है।
 
 ### **एक अंत बिंदु बदलें**
 
-Open `motion.pptx` and replace the line's point array to move its endpoint.
+`motion.pptx` खोलें और रेखा के बिंदु सरणी को बदलकर उसके अंत बिंदु को स्थानांतरित करें।
 
-In the input file, index 0 is the starting command and index 1 is the line. Replacing the line's single point changes its destination without changing its command type, timing, or position in the collection. Because the command uses absolute coordinates, the new pair specifies a position rather than an added offset.
+इनपुट फ़ाइल में, इंडेक्स 0 प्रारम्भिक कमांड है और इंडेक्स 1 रेखा है। रेखा के एकल बिंदु को बदलने से उसकी गंतव्य बदलती है जबकि कमांड प्रकार, टाइमिंग, या संग्रह में उसकी स्थिति नहीं बदलती। चूँकि कमांड एब्सोल्यूट निर्देशांक उपयोग करता है, नया युग्म स्थिति को दर्शाता है न कि अतिरिक्त ऑफ़सेट।
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -527,13 +546,13 @@ try {
 }
 ```
 
-The line in `motion-endpoint.pptx` ends at (0.4, 0.1); the original file is unchanged.
+`motion-endpoint.pptx` में रेखा (0.4, 0.1) पर समाप्त होती है; मूल फ़ाइल अपरिवर्तित रहती है।
 
-### **सेगमेंट बदलें**
+### **एक सेगमेंट बदलें**
 
-Use [insert](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/motionpath/#insert) and [removeAt](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/motionpath/#removeAt) to replace the line in `motion.pptx`. Inserting shifts the old line to index 2.
+[insert](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motionpath/#insert) और [removeAt](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motionpath/#removeAt) का उपयोग करके `motion.pptx` में रेखा को बदलें। सम्मिलन पुराने रेखा को इंडेक्स 2 पर शिफ्ट करता है।
 
-This demonstrates replacing a command object rather than editing its existing coordinates. After insertion, the collection temporarily contains the starting command, the new line, the old line, and the end command. Removing index 2 discards the old line and leaves the new route in place.
+यह कमांड ऑब्जेक्ट को बदलने का प्रदर्शन है, न कि मौजूदा निर्देशांक को संपादित करने का। सम्मिलन के बाद, संग्रह अस्थायी रूप से प्रारम्भिक कमांड, नई रेखा, पुरानी रेखा, और एंड कमांड रखता है। इंडेक्स 2 को हटाने से पुरानी रेखा हट जाती है और नई मार्ग स्थान पर रहता है।
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -554,13 +573,13 @@ try {
 }
 ```
 
-The saved path still has three commands, with the new line ending at (0.2, 0.1) and the end command last.
+सहेजा गया पाथ अब भी तीन कमांड रखता है, नई रेखा (0.2, 0.1) पर समाप्त होती है और एंड कमांड अंतिम में रहता है।
 
 ## **मौजूदा व्यवहार को संशोधित और सत्यापित करें**
 
-When the behavior's index is unknown, select it by type. This example opens `rotation.pptx`, finds its [RotationEffect](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/rotationeffect/), changes the angle, and checks the saved value after reopening.
+जब व्यवहार का इंडेक्स अज्ञात हो, तो प्रकार द्वारा चयन करें। यह उदाहरण `rotation.pptx` खोलता है, उसका [RotationEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/rotationeffect/) ढूँढता है, कोण बदलता है, और पुनः खोलने के बाद सहेजे गये मान की जाँच करता है।
 
-The type check allows the loop to skip behaviors that are not rotations. The second load reads the saved file into a separate presentation object, so the comparison checks persisted data rather than the value still held in memory. This example still assumes the known effect is first in the main sequence; selecting a behavior by type does not locate the correct effect in an arbitrary presentation.
+प्रकार जाँच लूप को उन व्यवहारों को छोड़ने देती है जो घुमाव नहीं हैं। दूसरा लोड फ़ाइल को अलग प्रस्तुति ऑब्जेक्ट में पढ़ता है, इसलिए तुलना स्थायी डेटा को जाँचती है न कि मेमोरी में मौजूद मान को। यह उदाहरण अभी भी मानता है कि ज्ञात इफ़ेक्ट मुख्य अनुक्रम में पहला है; प्रकार द्वारा व्यवहार चुनना कोई भी प्रस्तुति में सही प्रभाव नहीं ढूँढता।
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -599,37 +618,41 @@ try {
 }
 ```
 
-The output is `Rotation preserved: true`. Apply the same type-checking pattern to other behaviors. For a complete preservation check, compare the target shape, effect, behavior types and order, timing, and path commands. Use a numeric tolerance for floating-point values. For a presentation with an unknown animation layout, see [Read Shape Animations](/slides/hi/nodejs-java/shape-animation/#read-shape-animations) for traversal of main and interactive sequences.
+आउटपुट `Rotation preserved: true` है। समान प्रकार‑जाँच पैटर्न को अन्य व्यवहारों पर लागू करें। पूर्ण संरक्षण जाँच के लिये लक्ष्य आकार, इफ़ेक्ट, व्यवहार प्रकार और क्रम, टाइमिंग, तथा पाथ कमांड की तुलना करें। फ्लोटिंग‑पॉइंट मानों के लिये संख्यात्मक सहनशीलता का प्रयोग करें। अज्ञात एनीमेशन लेआउट वाली प्रस्तुति के लिये देखें [Read Shape Animations](/slides/hi/nodejs-java/shape-animation/#read-shape-animations) मुख्य और इंटरैक्टिव अनुक्रमों के प्रसरण हेतु।
 
 ## **व्यवहार क्रम, प्रीसेट, और प्लेबैक**
 
-The order in [BehaviorCollection](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/behaviorcollection/) is the stored order of an effect's operations. It is not a playlist in which every behavior automatically waits for the preceding one. Timing and the enclosing effect determine scheduling. Behaviors can overlap, and operations on the same property may interact through [getAdditive](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/behavior/#getAdditive) and [getAccumulate](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/behavior/#getAccumulate). Do not use collection reordering alone to schedule “move, then rotate”; use explicit timing or separate effects as described in [आकार एनीमेशन](/slides/hi/nodejs-java/shape-animation/).
+[BehaviorCollection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/) में क्रम इफ़ेक्ट के ऑपरेशन्स का संग्रहीत क्रम है। यह प्लेलिस्ट नहीं है जिसमें प्रत्येक व्यवहार स्वचालित रूप से पूर्ववर्ती का इंतज़ार करता है। टाइमिंग और एन्क्लोज़िंग इफ़ेक्ट शेड्यूलिंग निर्धारित करते हैं। व्यवहार ओवरलैप हो सकते हैं, और समान गुण पर ऑपरेशन्स [getAdditive](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behavior/#getAdditive) और [getAccumulate](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behavior/#getAccumulate) के माध्यम से परस्पर प्रभाव डाल सकते हैं। केवल संग्रह क्रम बदलने से “move, then rotate” निर्धारित नहीं होता; जैसा कि [Shape Animation](/slides/hi/nodejs-java/shape-animation/) में बताया गया है, स्पष्ट टाइमिंग या अलग‑अलग इफ़ेक्ट का प्रयोग करें।
 
-The effect's [getType](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/effect/#getType) and [getSubtype](https://reference.aspose.com/slides/hi/nodejs-java/aspose.slides/effect/#getSubtype) describe its preset. They are not a complete description of an edited behavior tree. Choose the preset and subtype before customizing behaviors: changing the preset can rebuild the collection and discard your custom operations. For example, changing a customized Spin effect to Fade can replace its rotation behavior with set and filter behaviors. Inspect the collection again after changing a preset or subtype. Clearing preset behaviors can also remove visibility or initialization operations that the preset needs. The examples deliberately use visible shapes and replace the behaviors; they do not reconstruct every preset's implementation.
+इफ़ेक्ट का [getType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effect/#getType) और [getSubtype](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effect/#getSubtype) उसका प्रीसेट वर्णित करता है। ये संपादित व्यवहार‑ट्री का पूर्ण विवरण नहीं हैं। प्रीसेट और उपप्रकार चुनें, फिर व्यवहारों को अनुकूलित करें: प्रीसेट बदलने से संग्रह फिर से बन सकता है और आपके कस्टम ऑपरेशन्स हट सकते हैं। उदाहरण के लिए, कस्टम Spin इफ़ेक्ट को Fade में बदलने से उसका घुमाव व्यवहार सेट और फ़िल्टर व्यवहारों से बदल सकता है। प्रीसेट या उपप्रकार बदलने के बाद संग्रह को फिर से देखें। प्रीसेट व्यवहारों को साफ़ करने से दृश्यता या इनिशियलाइज़ेशन ऑपरेशन्स हट सकते हैं जो प्रीसेट को आवश्यक होते हैं। उदाहरण जानबूझकर दृश्यमान आकारों का उपयोग करते हैं और व्यवहारों को बदलते हैं; वे हर प्रीसेट के कार्यान्वयन को पुनः निर्मित नहीं करते।
 
-## **फ़ॉर्मैट संगतता**
+## **फ़ॉर्मेट संगतता**
 
-A preserved behavior tree does not guarantee identical playback in every viewer or export renderer. Check the saved data and the rendered output separately.
+एक संरक्षित व्यवहार ट्री सभी व्यूअरों या एक्सपोर्ट रेंडरर्स में समान प्लेबैक की गारंटी नहीं देता। सहेजे गए डेटा और रेंडर किया गया आउटपुट अलग‑अलग जाँचें।
 
-| फ़ॉर्मैट या आउटपुट | क्या सत्यापित करें |
+| फ़ॉर्मेट या आउटपुट | सत्यापित करने के लिए |
 | --- | --- |
-| PPTX | इन उदाहरणों के लिए प्राथमिक फ़ॉर्मैट के रूप में उपयोग करें। इसे पुनः खोलें ताकि संपादन योग्य व्यवहार ट्री की पुष्टि हो सके, फिर इच्छित PowerPoint संस्करण में प्लेबैक की जांच करें। |
-| PPT | लेगेसी बाइनरी प्रतिनिधित्व PPTX से अलग हो सकता है। एक अलग सेव‑और‑पुनः‑खोल चक्र और प्लेबैक का परीक्षण करें; सफल PPTX आउटपुट से यह निष्कर्ष न निकालें कि सभी कस्टम संयोजन समर्थित हैं। |
-| PDF, PNG, JPEG, और अन्य स्थिर स्लाइड इमेज | स्थिर स्लाइड प्रतिनिधित्व होते हैं, न कि चलने योग्य व्यवहार टाइमलाइन या गारंटीकृत अंतिम एनीमेशन फ्रेम। |
-| [HTML5](/slides/hi/nodejs-java/export-to-html5/) | निर्यात विकल्पों में आकार एनीमेशन सक्षम होने पर समर्थित एनीमेशन चलाए जा सकते हैं। ब्राउज़र में कस्टम संयोजन का परीक्षण करें। |
-| [Animated GIF](/slides/hi/nodejs-java/convert-powerpoint-to-animated-gif/) | रेंडर किए गए फ्रेम संग्रहीत होते हैं, न कि संपादन योग्य व्यवहार या क्लिक‑ट्रिगर इंटरैक्शन। वास्तविक रेंडर की गई गति की जाँच करें। |
-| [Video](/slides/hi/nodejs-java/convert-powerpoint-to-video/) | एनीमेशन फ्रेम रेंडर करके वीडियो के रूप में एन्कोड करता है। समर्थन सीमित है रेंडरर के [supported animations and effects](/slides/hi/nodejs-java/convert-powerpoint-to-video/#supported-animations-and-effects) तक; कमांड और इंटरऐक्टिव इवेंट्स संपादन योग्य टाइमलाइन नहीं बनते। |
+| PPTX | इन उदाहरणों के लिए प्राथमिक फ़ॉर्मेट के रूप में उपयोग करें। इसे फिर से खोलें ताकि संपादन योग्य व्यवहार ट्री की पुष्टि हो सके, फिर इच्छित PowerPoint संस्करण में प्लेबैक जाँचें। |
+| PPT | लेगेसी बाइनरी प्रतिनिधित्व PPTX से अलग हो सकता है। अलग‑अलग सहेज‑और‑खोल चक्र और प्लेबैक का परीक्षण करें; सफल PPTX आउटपुट से सभी कस्टम संयोजनों के समर्थन का निष्कर्ष न निकालें। |
+| PDF, PNG, JPEG, और अन्य स्थैतिक स्लाइड इमेज | स्थैतिक स्लाइड प्रतिनिधित्व होते हैं, न कि चलने योग्य व्यवहार समयरेखा या अंतिम एनीमेशन फ्रेम। |
+| [HTML5](/slides/hi/nodejs-java/export-to-html5/) | जब निर्यात विकल्पों में शैप एनीमेशन सक्षम हो तो समर्थित एनीमेशन चलाए जा सकते हैं। ब्राउज़र में कस्टम संयोजनों का परीक्षण करें। |
+| [Animated GIF](/slides/hi/nodejs-java/convert-powerpoint-to-animated-gif/) | रेंडर किए गए फ्रेम संग्रहीत करता है, न कि संपादन योग्य व्यवहार या क्लिक‑ट्रिगर इंटरैक्शन। वास्तविक रेंडर किए गए मोशन की जाँच करें। |
+| [Video](/slides/hi/nodejs-java/convert-powerpoint-to-video/) | एनीमेशन फ्रेम रेंडर करता है और उन्हें वीडियो के रूप में एन्कोड करता है। समर्थन सीमित है रेंडरर के [supported animations and effects](/slides/hi/nodejs-java/convert-powerpoint-to-video/#supported-animations-and-effects) तक; कमांड और इंटरैक्टिव इवेंट संपादन योग्य टाइमलाइन नहीं बनते। |
 
-## **अक्सर पूछे जाने वाले प्रश्न**
+## **FAQs**
 
-**मेरे इफ़ेक्ट में व्यवहार क्यों हैं जबकि मैंने कुछ नहीं जोड़ा?**  
-प्रीडिफाइंड इफ़ेक्ट बनाते समय उसके अंतर्निहित ऑपरेशन्स बन सकते हैं। उन्हें विस्तार करने या व्यवहारों को बदलने का निर्णय लेने से पहले निरीक्षण करें।
+**मेरे इफ़ेक्ट में मेरे द्वारा कोई व्यवहार जोड़ने से पहले ही व्यवहार क्यों होते हैं?**
 
-**क्या व्यवहार को शुरुआत में ले जाने से वह पहले चलता है?**  
-ज़रूरी नहीं। कलेक्शन क्रम समय का विकल्प नहीं है। देरी, अवधि, और समान प्रॉपर्टी पर ऑपरेशनों के बीच इंटरैक्शन की जाँच करें।
+प्रीडिफ़ाइन्ड इफ़ेक्ट बनाने से उसके अंतर्निहित ऑपरेशन्स बन सकते हैं। उन्हें विस्तारित करने या उनके व्यवहारों को बदलने से पहले निरीक्षण करें।
 
-**एक End कमांड के पास बिंदु क्यों नहीं होते?**  
-यह पाथ के अंत को दर्शाता है और इसके लिए कोई कॉर्डिनेट की आवश्यकता नहीं होती। फ़ाइल से पाथ पढ़ते समय null पॉइंट एरे की जाँच करें।
+**क्या व्यवहार को शुरू में ले जाने से वह पहले चलेगा?**
 
-**क्या सफल राउंड‑ट्रिप पर्याप्त है प्लेबैक की पुष्टि के लिए?**  
-नहीं। पुनः खोलना केवल आपने जिन प्रॉपर्टीज़ की जाँच की थी, उनकी रक्षा की पुष्टि करता है। दृश्य व्यवहार की पुष्टि के लिए स्लाइडशो प्लेयर या एनीमेटेड निर्यात को अलग से टेस्ट करें।
+ज़रूरी नहीं। संग्रह क्रम टाइमिंग का विकल्प नहीं है। देरी, अवधि, और समान गुण पर ऑपरेशन्स के बीच अंतःक्रिया जाँचें।
+
+**एंड कमांड में बिंदु क्यों नहीं होते?**
+
+यह पाथ के अंत को दर्शाता है और उसे निर्देशांक की आवश्यकता नहीं होती। फ़ाइल से पाथ पढ़ते समय null बिंदु सरणी की जाँच करें।
+
+**क्या सफल राउंड‑ट्रिप प्लेबैक की पुष्टि के लिये पर्याप्त है?**
+
+नहीं। पुनः खोलने से आप जाँचते हैं कि आपने जिन गुणों की जाँच की, वे संरक्षित हैं। दृश्य व्यवहार की पुष्टि के लिये स्लाइडशो प्लेयर या एनीमेटेड एक्सपोर्ट का अलग‑अलग परीक्षण आवश्यक है।

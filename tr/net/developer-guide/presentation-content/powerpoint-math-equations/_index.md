@@ -1,18 +1,18 @@
 ---
-title: PowerPoint Sunumlarında .NET ile Matematik Denklemleri Ekle
+title: PowerPoint Sunumlarına .NET'te Matematik Denklemleri Ekleme
 linktitle: PowerPoint Matematik Denklemleri
 type: docs
 weight: 80
 url: /tr/net/powerpoint-math-equations/
 keywords:
-- matematik denklem
-- matematik sembol
-- matematik formül
-- matematik metin
-- matematik denklem ekle
-- matematik sembol ekle
-- matematik formül ekle
-- matematik metin ekle
+- matematik denklemi
+- matematik sembolü
+- matematik formülü
+- matematik metni
+- matematik denklemi ekle
+- matematik sembolü ekle
+- matematik formülü ekle
+- matematik metni ekle
 - PowerPoint
 - sunum
 - .NET
@@ -22,31 +22,31 @@ description: "Aspose.Slides for .NET ile PowerPoint PPT ve PPTX dosyalarına mat
 ---
 ## **Genel Bakış**
 
-PowerPoint, denklemleri Office Math Markup Language (OMML) olarak depolar. Aspose.Slides for .NET ile aynı türde matematik içeriğini programlı olarak oluşturabilirsiniz: kesirler, kökler, fonksiyonlar, limitler, N-ary operatörler, matrisler, diziler ve biçimlendirilmiş matematik blokları.
+PowerPoint, denklemleri Office Math Markup Language (OMML) olarak depolar. Aspose.Slides for .NET ile aynı türde matematik içeriğini programatik olarak oluşturabilirsiniz: kesirler, kökler, fonksiyonlar, limitler, N‑ary operatörler, matrisler, diziler ve biçimlendirilmiş matematik blokları.
 
-PowerPoint'te kullanıcılar genellikle denklemleri **Insert > Equation** menüsünden ekler:
+PowerPoint'te, kullanıcılar genellikle denklemleri **Insert > Equation** menüsünden ekler:
 
-![PowerPoint Ekle sekmesinde Denklem komutu seçili](powerpoint-math-equations_1.png)
+![PowerPoint Ekle sekmesi, Denklem komutu seçili](powerpoint-math-equations_1.png)
 
-Sonuç, slaytta düzenlenebilir matematik metnidir:
+Sonuç, slaytta düzenlenebilir bir matematik metnidir:
 
 ![Düzenlenebilir bir matematik denklemi içeren bir PowerPoint slaytı](powerpoint-math-equations_2.png)
 
 Aspose.Slides bu matematik metnini üç ana nesne aracılığıyla oluşturur:
 
 - Bir matematik şekli, [AddMathShape](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addmathshape/) ile oluşturulur ve denklemi içerir.
-- [MathPortion](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathportion/) şekil metin çerçevesi içinde matematik içeriğini depolar.
+- [MathPortion](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathportion/) şekil metin çerçevesi içinde matematik içeriğini saklar.
 - [MathParagraph](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathparagraph/) bir veya daha fazla [MathBlock](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathblock/) nesnesi içerir.
 
-Aşağıdaki çoğu örnek, kodu kısa ve okunabilir tutmak için [MathematicalText](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathematicaltext/) ve [IMathElement](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/)’in akıcı metodlarını kullanır.
+Aşağıdaki örneklerin çoğu, kodu kısa ve okunabilir tutmak için [MathematicalText](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathematicaltext/) ve [IMathElement](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/) içindeki akıcı yöntemleri kullanır.
 
-MathML dışa aktarma senaryoları için, [Export Math Equations from Presentations in .NET](/slides/tr/net/exporting-math-equations/) sayfasına bakın.
+MathML dışa aktarım senaryoları için, [Export Math Equations from Presentations in .NET](/slides/tr/net/exporting-math-equations/) bölümüne bakın.
 
 ## **Denklem Oluşturma**
 
-Bu örnek, [AddMathShape](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addmathshape/) kullanarak bir matematik şekli oluşturur ve Pisagor teoremini ekler:
+Bu örnek, bir matematik şekli oluşturmak için [AddMathShape](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addmathshape/) kullanır ve Pisagor teoremini ekler:
 
-![c^2 = a^2 + b^2 denklemi](powerpoint-math-equations_3.png)
+![c² = a² + b² denklemi](powerpoint-math-equations_3.png)
 
 ```csharp
 using Aspose.Slides;
@@ -72,12 +72,12 @@ presentation.Save("pythagorean-theorem.pptx", SaveFormat.Pptx);
 ```
 
 {{% alert color="info" title="Not" %}}
-[AddMathShape](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addmathshape/) zaten bir matematik paragrafı içeren bir şekil oluşturur. İlk [MathPortion](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathportion/)’a erişin, [MathParagraph](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathportion/mathparagraph/)’ını alın ve ona matematik blokları veya matematik öğeleri ekleyin.
+[AddMathShape](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addmathshape/) zaten bir matematik paragrafı içeren bir şekil oluşturur. İlk [MathPortion](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathportion/) öğesine erişin, onun [MathParagraph](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathportion/mathparagraph/) öğesini alın ve ona matematik blokları ya da matematik öğeleri ekleyin.
 {{% /alert %}}
 
 ### **Matematik Bloklarını Birleştirme**
 
-Bir denklemin parçaları bağımsız olarak [IMathBlock](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathblock/) nesneleri olarak oluşturulduğunda, bunları birleştirmek için [JoinBlock](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathblock/joinblock/) kullanın. Örnek, sol blokta `c² =` ve sağ blokta `a² + b²` oluşturur. [SetSuperscript](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/setsuperscript/) üç üssün tamamı için düzenlenebilir matematik üst indisleri oluşturur.
+Bir denklemin bölümleri bağımsız olarak [IMathBlock](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathblock/) nesneleri olarak oluşturuluyorsa, bunları birleştirmek için [JoinBlock](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathblock/joinblock/) kullanın. Örnek, sol blokta `c² =` ve sağ blokta `a² + b²` oluşturur. [SetSuperscript](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/setsuperscript/) üç üssün tümü için düzenlenebilir matematik üst indisleri oluşturur.
 
 ```csharp
 using Aspose.Slides;
@@ -105,15 +105,15 @@ mathParagraph.Add(combinedBlock);
 presentation.Save("equation.pptx", SaveFormat.Pptx);
 ```
 
-[JoinBlock](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathblock/joinblock/) `leftBlock`’ı kendisini döndürür; artık iki parçayı sırayla içerir ve `rightBlock` boş bırakılır. Birleştirilmiş bloğu [IMathParagraph](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathparagraph/)’a yalnızca bir kez ekleyin. `equation.pptx` yeniden açıldığında paragraf, `c² = a² + b²` ifadesini temsil eden tek bir blok içerir ve üç üs matematik üst indisleri olarak korunur.
+[JoinBlock](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathblock/joinblock/) `leftBlock` nesnesini kendisi olarak döndürür; artık iki parçayı sırayla içerir ve `rightBlock` boş kalır. Birleştirilmiş bloğu yalnızca bir kez [IMathParagraph](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathparagraph/) içine ekleyin. `equation.pptx` yeniden açıldığında, paragraf `c² = a² + b²` ifadesini tek bir blok olarak içerir ve üç üs de matematik üst indisleri olarak korunur.
 
-[Add](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelementcollection/add/) metodunu `leftBlock.Add(rightBlock)` olarak çağırmak, bir bloğu doğrudan başka bir bloğun içine eklemeye çalışır ve `InvalidOperationException` fırlatır.
+[Add](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelementcollection/add/) metodunu `leftBlock.Add(rightBlock)` şeklinde çağırmak, bir bloğu doğrudan diğerinin içine yerleştirmeye çalışır ve `InvalidOperationException` hatası atar.
 
 ## **Kesir Ekleme**
 
-Kesir oluşturmak için [Divide](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/divide/) kullanın. Bir kesir stili seçmek için [MathFractionTypes](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathfractiontypes/) kullanabilirsiniz.
+Kesir oluşturmak için [Divide](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/divide/) kullanın. Kesir stilini [MathFractionTypes](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathfractiontypes/) ile seçebilirsiniz.
 
-![x'e bölünen bir kesiri gösteren eğik bir matematik kesiri](powerpoint-math-equations_4.png)
+![x ile bölünmüş bir kesir örneği](powerpoint-math-equations_4.png)
 
 ```csharp
 using Aspose.Slides;
@@ -134,7 +134,7 @@ mathParagraph.Add(new MathBlock(fraction));
 presentation.Save("fraction.pptx", SaveFormat.Pptx);
 ```
 
-Üst üste bir kesir için [MathFractionTypes.Bar](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathfractiontypes/) kullanın:
+Yığılmış bir kesir için [MathFractionTypes.Bar](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathfractiontypes/) kullanın:
 
 ```csharp
 using Aspose.Slides.MathText;
@@ -144,9 +144,9 @@ var stackedFraction = new MathematicalText("x + 1").Divide("y - 1", MathFraction
 
 ## **Kök Ekleme**
 
-Kare kök, küp kök veya başka bir kök oluşturmak için [Radical](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/radical/) kullanın. Geçerli öğe taban olur, argüman derece olur.
+[Kök](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/radical/) yöntemiyle karekök, küpkök ya da başka bir kök oluşturun. Mevcut öğe taban olur, argüman ise derecedir.
 
-![Kök işareti altında x bulunan n'inci kök ifadesi](powerpoint-math-equations_5.png)
+![Kök işareti altında x bulunan n‑inci kök ifadesi](powerpoint-math-equations_5.png)
 
 ```csharp
 using Aspose.Slides;
@@ -167,13 +167,13 @@ mathParagraph.Add(new MathBlock(radical));
 presentation.Save("radical.pptx", SaveFormat.Pptx);
 ```
 
-### **Kare Kökün Derecesini Gösterme veya Gizleme**
+### **Karekök Derecesini Gösterme veya Gizleme**
 
-Kare kök, açıkça 2 gösterebilir veya geleneksel √x gösterimini kullanabilir. [IMathRadical](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathradical/)’in [HideDegree](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathradical/hidedegree/) özelliği hangi biçimin görüneceğini kontrol eder. Her iki biçim de düzenlenebilir denklemde derece 2 ve radikand x’i korur.
+Karekök açıkça 2 gösterebilir veya yaygın √x gösterimini kullanabilir. [IMathRadical](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathradical/) üzerindeki [HideDegree](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathradical/hidedegree/) özelliği hangi formun görüneceğini kontrol eder. Her iki form da derecesi 2 ve radikand x’i düzenlenebilir denklemede tutar.
 
-![Sol tarafta HideDegree false, sağ tarafta true olarak ayarlanmış aynı kare kök](square-root-degree.png)
+![Sol tarafta HideDegree false, sağ tarafta true ayarlı aynı karekök](square-root-degree.png)
 
-Örnek aynı kare kökü iki kez kaydeder. `visible-degree.pptx` içinde 2 görünür. `hidden-degree.pptx` içinde gizlidir.
+Örnek aynı karekökü iki kez kaydeder. `visible-degree.pptx` içinde 2 görünür, `hidden-degree.pptx` içinde gizlidir.
 
 ```csharp
 using Aspose.Slides;
@@ -196,11 +196,11 @@ radical.HideDegree = true;
 presentation.Save("hidden-degree.pptx", SaveFormat.Pptx);
 ```
 
-## **Fonksiyonlar ve Limitler Ekleme**
+## **Fonksiyon ve Limit Ekleme**
 
-`sin(x)`, `log(x)` gibi fonksiyonlar veya özelleştirilmiş fonksiyon adları için [AsArgumentOfFunction](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/asargumentoffunction/) ya da [Function](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/function/) kullanın. Limitler için `lim` ifadesini bir [MathLimit](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathlimit/) içine koyun veya [SetLowerLimit](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/setlowerlimit/) kullanın.
+[AsArgumentOfFunction](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/asargumentoffunction/) veya [Function](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/function/) kullanarak `sin(x)`, `log(x)` gibi fonksiyonları ya da özel fonksiyon adlarını ekleyebilirsiniz. Limitler için `lim` ifadesini bir [MathLimit](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathlimit/) içine koyun veya [SetLowerLimit](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/setlowerlimit/) kullanın.
 
-![x'in sonsuza yaklaştığı limit](powerpoint-math-equations_8.png)
+![x → ∞ limit ifadesi](powerpoint-math-equations_8.png)
 
 ```csharp
 using Aspose.Slides;
@@ -222,7 +222,7 @@ mathParagraph.Add(new MathBlock(limit));
 presentation.Save("functions-and-limits.pptx", SaveFormat.Pptx);
 ```
 
-Özelleştirilmiş bir fonksiyon adı için, fonksiyon adını geçerli öğe yapın ve argümanıyla birlikte [Function](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/function/) çağırın:
+Özel bir fonksiyon adı için, fonksiyon adını mevcut öğe yapın ve argümanıyla birlikte [Function](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/function/) çağırın:
 
 ```csharp
 using Aspose.Slides.MathText;
@@ -230,11 +230,11 @@ using Aspose.Slides.MathText;
 var customFunction = new MathematicalText("f").Function("x + 1");
 ```
 
-## **N-ary Operatörler ve İntegraller Ekleme**
+## **N‑ary Operatörler ve İntegraller Ekleme**
 
-Toplamlar, birleşimler, kesişimler ve diğer büyük operatörler için [Nary](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/nary/) kullanın. İntegraller için [Integral](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/integral/) kullanın. Her iki yöntem de alt ve üst limitleri ayarlamanıza izin verir.
+Toplamalar, birleşimler, kesişimler ve diğer büyük operatörler için [Nary](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/nary/) kullanın. İntegraller için [Integral](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/integral/) kullanın. Her iki yöntem de alt ve üst limitleri ayarlamanıza izin verir.
 
-![Alt ve üst limitli bir toplam](powerpoint-math-equations_7.png)
+![Alt ve üst limitli toplam ifadesi](powerpoint-math-equations_7.png)
 
 ```csharp
 using Aspose.Slides;
@@ -258,9 +258,9 @@ mathParagraph.Add(new MathBlock(summation));
 presentation.Save("nary-operators.pptx", SaveFormat.Pptx);
 ```
 
-N-ary operatörler, isteğe bağlı limitli büyük operatörler içindir. `+`, `-`, `=` gibi basit operatörler genellikle [MathematicalText](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathematicaltext/) ile eklenir ve ifadeye katılır.
+N‑ary operatörler, isteğe bağlı limitleri olan büyük operatörler içindir. `+`, `-`, `=` gibi basit operatörler genellikle [MathematicalText](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathematicaltext/) ile eklenir ve ifadeye birleştirilir.
 
-Bir integral için [Integral](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/integral/) kullanın:
+İntegral için [Integral](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/integral/) kullanın:
 
 ```csharp
 using Aspose.Slides.MathText;
@@ -271,9 +271,9 @@ var integral = integralBase.Integral(MathIntegralTypes.Simple, "0", "1");
 
 ## **Bileşik Operatör Oluşturma**
 
-İki eşittir işaretini tek bir operatör olarak kullanmak için, her iki eşittir işareti içeren [MathematicalText](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathematicaltext/) üzerine [ToBox](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/tobox/) çağırın. Ortaya çıkan [IMathBox](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathbox/) üzerinde [OperatorEmulator](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathbox/operatoremulator/) özelliğini `true` yapın; böylece grup bir matematik operatörü gibi davranır. Varsayılan değer `false`dır.
+`==` operatörünü iki operand arasında tek bir operatör olarak kullanmak için, içinde iki eşittir işareti bulunan [MathematicalText](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathematicaltext/) üzerine [ToBox](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/tobox/) uygulayın. Ortaya çıkan [IMathBox](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathbox/) üzerinde [OperatorEmulator](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathbox/operatoremulator/) özelliğini `true` yapın; böylece grup bir matematik operatörü gibi davranır. Varsayılan değer `false`tır.
 
-[NoBreak](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathbox/nobreak/) kutu içindeki satır sonlarını kontrol eder. Örnek, iki eşittir işaretini birlikte tutmak için varsayılan `true` değerini açıkça ayarlar. Denklemin geri kalan kısmı hâlâ satır başına kayabilir.
+[NoBreak](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathbox/nobreak/) kutu içindeki satır sonlarını kontrol eder. Örnek, iki eşittir işaretini bir arada tutmak için varsayılan `true` değerini açıkça ayarlar. Denklemin geri kalanı hâlâ kaydırılabilir.
 
 ```csharp
 using Aspose.Slides;
@@ -298,9 +298,9 @@ presentation.Save("compound-operator.pptx", SaveFormat.Pptx);
 
 ## **Matris Ekleme**
 
-Satır ve sütunlar için [MathMatrix](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathmatrix/) kullanın. Matrisler varsayılan olarak köşeli parantez içermez; parantez, köşeli parantez veya süslü parantez gerektiğinde matrisi kendiniz sarın.
+[MathMatrix](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathmatrix/) satır ve sütunlar için kullanılır. Matrisler varsayılan olarak parantez içermez; parantez, köşeli ayraç veya süslü ayraç gerektiğinde matrisi kendiniz sarın.
 
-![Bir boş hücreli iki satırlı bir matematik matrisi](powerpoint-math-equations_10.png)
+![Bir boş hücreli iki satırlı matematik matrisi](powerpoint-math-equations_10.png)
 
 ```csharp
 using Aspose.Slides;
@@ -327,9 +327,9 @@ presentation.Save("matrix.pptx", SaveFormat.Pptx);
 
 ### **Boş Matris Hücrelerindeki Yer Tutucuları Gösterme veya Gizleme**
 
-Varsayılan olarak, [IMathMatrix.HidePlaceholders](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/hideplaceholders/) `false`dır. PowerPoint, slaytı düzenlerken her boş hücrede noktalı bir kutu gösterir. Özelliği `true` yaparak bu kutuları gizleyin.
+Varsayılan olarak, [IMathMatrix.HidePlaceholders](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/hideplaceholders/) `false`tır. PowerPoint düzenleme sırasında boş hücrelerde noktalı bir kutu gösterir. Özelliği `true` yaparak bu kutuları gizleyebilirsiniz.
 
-Aşağıdaki örnek iki 2×2 matrisi yan yana koyar. Her biri diyagonalde `a` ve `b` içerir. Diğer iki hücre `null` bırakılır.
+Aşağıdaki örnek iki 2×2 matrisi yan yana yerleştirir. Her ikisinde de diyagonalde `a` ve `b` bulunur. Diğer iki hücre `null` bırakılır.
 
 ```csharp
 using Aspose.Slides;
@@ -354,21 +354,21 @@ foreach (bool hide in new[] { false, true })
 presentation.Save("matrix-placeholders.pptx", SaveFormat.Pptx);
 ```
 
-`matrix-placeholders.pptx` dosyasını PowerPoint Normal görünümünde açın. Herhangi bir denklemin içine tıklayarak düzenleyin, ardından iki matrisi karşılaştırmak için slaytta boş bir alana tıklayın.
+`matrix-placeholders.pptx` dosyasını PowerPoint’in Normal görünümünde açın. Denklemlerden birine tıklayıp düzenleyin, ardından slaytın boş bir alanına tıklayarak iki matrisi karşılaştırın.
 
 | `HidePlaceholders = false` | `HidePlaceholders = true` |
 |:---:|:---:|
-| ![PowerPoint, iki boş hücrede noktalı kutuları gösterir.](matrix-placeholders-visible.png) | ![PowerPoint, sadece diyagonal girdileri a ve b'yi gösterir.](matrix-placeholders-hidden.png) |
+| ![PowerPoint iki boş hücrede noktalı kutular gösterir.](matrix-placeholders-visible.png) | ![PowerPoint sadece diyagonal girişleri, a ve b, gösterir.](matrix-placeholders-hidden.png) |
 
-Yer tutucuları gizlemek her satır ve sütunun bütünlüğünü korur. Her iki matris de 2×2 kalır ve boş hücreler `null` olarak kalır; sıfır değeri almaz. Noktalı kutular PowerPoint’te düzenleme kılavuzudur.
+Yer tutucuları gizlemek, her satır ve sütunun bütünlüğünü korur. Her iki matris de 2×2 olarak kalır ve boş hücreler `null` olarak kalır; sıfır değerine dönüşmez. Noktalı kutular PowerPoint’te düzenleme kılavuzudur.
 
 ### **Mevcut Bir Matrisi Düzenleme**
 
-Diyelim ki lineer cebir dersi, önceki örnek tarafından kaydedilen `matrix.pptx` dosyasındaki katsayı matrisiyle başlıyor. Sonraki alıştırmada, ilk denklemi koruyup ikinciyi iki yeni denklemle değiştirin ve değişken setini güncelleyin. Kalan katsayıları korumak için mevcut matrisi [IMathMatrix](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/) aracılığıyla açın.
+`matrix.pptx` içinde katsayı matrisi bulunan bir lineer cebir dersi olduğunu varsayalım. Sonraki alıştırmada, ilk denklemi tutun, ikinciyi iki yeni denklemle değiştirin ve değişken setini güncelleyin. Kalan katsayıları korumak için mevcut matrisi [IMathMatrix](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/) aracılığıyla açın.
 
-![İlk satırda 1, x ve boş hücre, ikinci satırda x, 2 ve y olan orijinal iki satırlı katsayı matrisi](matrix-before-edit.png)
+![İki satırlı orijinal katsayı matrisi, birinci satırda 1, x ve boş hücre, ikinci satırda x, 2 ve y](matrix-before-edit.png)
 
-Satır ve sütun indeksleri sıfırdan başlar ve her çağrıda mevcut matrise referans verir. İndeks 1’den önce bir satır eklemek, orijinal ikinci satırı indeks 2’ye taşır. İndeks 2’den sonra ekleme ise bir satır ekler. Satır 2’yi silmek, orijinal ikinci denklemi kaldırır ve eklenen satırı bir üst konuma geçirir. Sütunlar da aynı şekilde kayar.
+Satır ve sütun indeksleri sıfırdan başlar ve her çağrıda matrisin o anki haline göre değerlendirilir. İndeks 1’den önce bir satır eklemek, orijinal ikinci satırı indeks 2’ye taşır. İndeks 2’den sonra eklemek bir satır ekler. Satır 2’yi silmek, orijinal ikinci denklemi kaldırır ve eklenen satırı bir konum yukarı kaydırır. Sütunlar da aynı şekilde kayar.
 
 ```csharp
 using Aspose.Slides;
@@ -389,7 +389,7 @@ matrix.InsertColumnBefore(1);
 matrix.InsertColumnAfter(3);
 matrix.DeleteColumn(3);
 
-// New cells are initially null. Set the nonzero coefficients first.
+// Yeni hücreler başlangıçta null. Sıfır olmayan katsayıları önce ayarlayın.
 matrix[1, 0] = new MathematicalText("12");
 matrix[1, 1] = new MathematicalText("1");
 matrix[2, 2] = new MathematicalText("10");
@@ -408,13 +408,13 @@ matrix.SetColumnsAlignment(1, 3, MathHorizontalAlignment.Right);
 presentation.Save("updated-matrix.pptx", SaveFormat.Pptx);
 ```
 
-[SetColumnAlignment](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/setcolumnalignment/) ilk sütunu sola hizalar. [SetColumnsAlignment](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/setcolumnsalignment/) indeks 1’den başlayarak üç ardışık sütunu sağa hizalar. `updated-matrix.pptx` içinde matris üç denklem ve dört değişken içerir. Orijinal ilk satır katsayıları `1` ve `x` artık birinci ve üçüncü sütunlarda görünür.
+[SetColumnAlignment](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/setcolumnalignment/) birinci sütunu sola hizalar. [SetColumnsAlignment](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/setcolumnsalignment/) indeks 1’den başlayarak üç ardışık sütunu sağa hizalar. `updated-matrix.pptx` içinde matris üç denklem ve dört değişken içerir. Orijinal birinci satır katsayıları `1` ve `x` artık birinci ve üçüncü sütunlarda görünür.
 
-![Güncellenmiş üç satırlı matris, satırları 1, 0, x, 0; 12, 1, 0, 0; ve 0, 0, 10, 1 gösteriyor](matrix-after-edit.png)
+![Güncellenmiş üç satırlı matris, satırlar 1, 0, x, 0; 12, 1, 0, 0; ve 0, 0, 10, 1 gösterir](matrix-after-edit.png)
 
 ### **Matris Satır ve Sütun Boşluklarını Ayarlama**
 
-Örnek, minimum sütun genişliği 48 puan, sütun aralığı 12 puan ve satır aralığı 1,5 satır olan 2 × 2 bir kesir matrisi oluşturur.
+Örnek, minimum 48 puan sütun genişliği, 12 puan sütun aralığı ve 1.5 satır satır aralığı olan 2 × 2 bir kesir matrisi oluşturur.
 
 ```csharp
 using Aspose.Slides;
@@ -444,15 +444,15 @@ portion.MathParagraph.Add(new MathBlock(matrix));
 presentation.Save("matrix-spacing.pptx", SaveFormat.Pptx);
 ```
 
-[MinColumnWidth](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/mincolumnwidth/) her sütunun minimum genişliğini twip cinsinden ayarlar (20 twip = 1 puan). [ColumnGap](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/columngap/) bitişik sütunlar arasına boşluk ekler. Her iki ayar da bir sütunun başlangıcı ile bir sonraki sütunun başlangıcı arasındaki mesafeyi belirler.
+[MinColumnWidth](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/mincolumnwidth/) her sütunun minimum genişliğini twip (20 twip = 1 puan) cinsinden ayarlar. [ColumnGap](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/columngap/) bitişik sütunlar arasına boşluk ekler. İkisi de bir sütunun başlangıcından sonraki sütunun başlangıcına kadar olan mesafeye katkıda bulunur.
 
-[ColumnGapRule](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/columngaprule/) ve [RowGapRule](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/rowgaprule/) her yön için [MathSpacingRules](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathspacingrules/) değerini seçer. `Exactly` ile her iki boşluk da twip olarak ölçülür. `Multiple` ile `ColumnGap` birimi 0,5 em, [RowGap](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/rowgap/) birimi ise yarım satır olarak değerlendirilir. Diğer sütun boşluk kuralları `ColumnGap` değerini yoksayar.
+[ColumnGapRule](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/columngaprule/) ve [RowGapRule](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/rowgaprule/) her yön için [MathSpacingRules](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathspacingrules/) değerini seçer. `Exactly` ile iki boşluk değeri twip cinsinden ölçülür. `Multiple` ile her bir `ColumnGap` birim 0.5 em, her bir [RowGap](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/rowgap/) birim ise yarım satırdır. Diğer sütun boşluk kuralları `ColumnGap` değerini yok sayar.
 
-Bu ayarlar sadece matris içinde geçerlidir. Paragraf boşluğu çevreleyen metin düzenini kontrol eder. Denklem dizileri içindeki satırlarla ilgili ayarlar için [Configure Row Spacing](#configure-row-spacing) bölümüne bakın.
+Bu ayarlar matris içinde geçerlidir. Paragraf boşlukları çevre metnin düzenini kontrol eder. Denklem dizileri içindeki satırlar için, [Configure Row Spacing](#configure-row-spacing) bölümüne bakın.
 
 ## **Denklem Dizileri Ekleme**
 
-Hizalanmış denklemler veya dikey bir ifade yığını gerektiğinde [ToMathArray](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/tomatharray/) kullanın.
+Yatay hizalanmış denklemler ya da dikey bir ifade yığını gerektiğinde [ToMathArray](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/tomatharray/) kullanın.
 
 ![x üstünde y bulunan dikey bir matematik dizisi](powerpoint-math-equations_11.png)
 
@@ -476,11 +476,11 @@ mathParagraph.Add(new MathBlock(equationArray));
 presentation.Save("equation-array.pptx", SaveFormat.Pptx);
 ```
 
-### **Diziyi Çevredeki Öğelerle Hizalama**
+### **Bir Diziyle Çevresindeki Öğeleri Hizalama**
 
-[IMathArray.BaseJustification](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imatharray/basejustification/) dizinin, yanındaki matematik öğelerine göre dikey hizalamasını kontrol eder. Aşağıdaki örnek, birinci satır, dizi ortası ve son satır hizalamasını karşılaştırır.
+[IMathArray.BaseJustification](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imatharray/basejustification/) bir dizinin yanındaki matematik öğelerine göre dikey hizalamasını kontrol eder. Aşağıdaki örnek, birinci satır, dizinin ortası ve son satır hizalamasını karşılaştırır.
 
-Aşağıdaki örnek aynı üç satırlı diziyi, komşu öğeler `A=` ve `=B` ile birlikte oluşturur. Tüm metin Cambria Math 24 puan kullanır; sadece dizi hizalaması değişir.
+Aşağıdaki örnek, üç satırı ve yan komşu öğeleri `A=` ve `=B` olan üç aynı diziyi oluşturur. Tüm matematik metni Cambria Math, 24 puan boyutunda. Sadece dizi hizalaması değişir.
 
 ```csharp
 using Aspose.Slides;
@@ -527,17 +527,17 @@ MathematicalText CreateText(string value)
 }
 ```
 
-Aşağıdaki karşılaştırma PowerPoint’te kaydedilmiş sunumu gösterir. Her dizinin yanındaki `A=` ve `=B` konumuna dikkat edin.
+Aşağıdaki karşılaştırma, PowerPoint’te kaydedilen sunumu gösterir. Her dizinin yanındaki `A=` ve `=B` konumuna dikkat edin.
 
-![PowerPoint’te Üst, Orta ve Alt hizalama ve aynı komşu öğelerle denklem dizileri](equation-array-alignment.png)
+![PowerPoint’te Üst, Orta ve Alt hizalama ve aynı yan öğelerle denklem dizileri](equation-array-alignment.png)
 
 ### **Satır Boşluğunu Yapılandırma**
 
-[RowSpacingRule](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imatharray/rowspacingrule/) dizinin içinde satırlar için boşluk kuralını seçer. [RowSpacing](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imatharray/rowspacing/) sayısal bir değer sağlar; bu değer açıkça seçilen boşluk kuralı tarafından kullanılır, ön tanımlı kurallar tarafından yok sayılır.
+[RowSpacingRule](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imatharray/rowspacingrule/) dizi içindeki satırlar için boşluk kuralını seçer. [RowSpacing](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imatharray/rowspacing/) sayısal bir değer sağlar ve belirli bir boşluk kuralı seçildiğinde yok sayılır.
 
-Tam boşluk için değer puan cinsindendir. Orantılı boşluk için değer yarım satır cinsindendir: örnekteki `3` değeri 1,5 satır demektir. Açık bir değer belirtirken her iki özelliği de ayarlayın; sadece sayısal değeri değiştirmek boşluk kuralını seçmez.
+Kesin boşluk için değer puan cinsindendir. Orantısal boşluk için değer yarım satırdır: örnekte `3` değeri 1.5 satıra karşılık gelir. Açık bir değer belirtirken her iki özelliği de ayarlayın; sadece sayısal değeri değiştirmek boşluk kuralını seçmez.
 
-Aşağıdaki örnek aynı denklemler, hizalama ve yazı tipi ayarlarıyla beş sunum kaydeder. İlk üçü ön tanımlı; son ikisi açık değerleri gösterir.
+Aşağıdaki örnek aynı denklemler, hizalama ve yazı tipi ayarlarıyla beş sunum kaydeder. İlk üçü ön ayarları kullanır; son ikisi açık değerleri gösterir.
 
 ```csharp
 using Aspose.Slides;
@@ -587,13 +587,70 @@ MathematicalText CreateText(string value)
 }
 ```
 
-Dizi satır boşluğu paragraf boşluğundan ayrı bir kavramdır. [SpaceBefore](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/spacebefore/) ve [SpaceAfter](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/spaceafter/) içerik paragrafının etrafına boşluk ekler, dizi satırları arasına değil. Benzer şekilde, [IMathParagraph.Justification](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathparagraph/justification/) tüm matematik paragrafını yatay olarak konumlandırır; dizi dikey hizalama ayarını değiştirmez.
+Dizi satır boşluğu paragraf boşluğundan ayrı olarak ele alınır. [SpaceBefore](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/spacebefore/) ve [SpaceAfter](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/spaceafter/) içeren paragrafın etrafına boşluk ekler, dizi satırları arasına değil. Benzer şekilde, [IMathParagraph.Justification](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathparagraph/justification/) tüm matematik paragrafını yatay olarak konumlandırır; dizi dikey hizalama ayarını değiştirmez.
 
-## **Trigonometri Fonksiyonları Ekleme**
+### **Denklem Sütunlarını Yatay Olarak Dağıtma**
 
-Argüman geçerli öğe ve fonksiyon adı biliniyorsa, [AsArgumentOfFunction](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/asargumentoffunction/) kullanın.
+[MaximumDistribution](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imatharray/maximumdistribution/) diziyi, kapsayıcısının (ör. metin çerçevesi) genişliğine yayar. [ObjectDistribution](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imatharray/objectdistribution/) ise denklem sütunlarını dizinin kenarlarına kadar dağıtır. Çevre metne göre dikey hizalama için [BaseJustification](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imatharray/basejustification/) kullanın. Satırlar arası dikey boşluk için [RowSpacingRule](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imatharray/rowspacingrule/) ve [RowSpacing](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imatharray/rowspacing/) kullanın.
 
-![2x üzerine uygulanan cos trigonometri fonksiyonu](powerpoint-math-equations_6.png)
+Örnek aynı üç satırı dört eşit boyutlu çerçeveye yerleştirir. `x&=1&y&=2` içinde ilk ve üçüncü `&` eşittir işaretlerini kendi sütunlarında hizalar. Orta `&` sütunları ayırır ve PowerPoint’in aralarına boşluk ekmesine olanak tanır. Dört dizi aynı yazı tipi boyutu, satır boşluğu ve paragraf biçimlendirmesini kullanır.
+
+```csharp
+using Aspose.Slides;
+using Aspose.Slides.Export;
+using Aspose.Slides.MathText;
+
+using var presentation = new Presentation();
+presentation.SlideSize.SetSize(720, 440, SlideSizeScaleType.DoNotScale);
+var shapes = presentation.Slides[0].Shapes;
+
+var settings = new (string Label, bool Maximum, bool Object)[] {
+    ("Both off", false, false),
+    ("Maximum only", true, false),
+    ("Object only", false, true),
+    ("Both on", true, true)
+};
+
+int y = 5;
+foreach (var setting in settings)
+{
+    var label = shapes.AddAutoShape(ShapeType.Rectangle, 5, y, 145, 104);
+    label.TextFrame.Text = setting.Label;
+    label.TextFrame.Paragraphs[0].Portions[0].PortionFormat.FontHeight = 17;
+
+    var frame = shapes.AddMathShape(155, y, 550, 104);
+    frame.TextFrame.TextFrameFormat.AutofitType = TextAutofitType.None;
+
+    var portion = (IMathPortion)frame.TextFrame.Paragraphs[0].Portions[0];
+    portion.MathParagraph.Justification = MathJustification.LeftJustified;
+
+    var rows = new[] { Row("x&=1&y&=2"), Row("a+b+c&=12&z&=u+v"), Row("k&=0&t&=3") };
+    var array = new MathArray(rows);
+    array.MaximumDistribution = setting.Maximum;
+    array.ObjectDistribution = setting.Object;
+
+    portion.MathParagraph.Add(new MathBlock(array));
+    y += 108;
+}
+presentation.Save("equation-array-distribution.pptx", SaveFormat.Pptx);
+
+MathematicalText Row(string expression)
+{
+    var text = new MathematicalText(expression);
+    text.Format.FontHeight = 20;
+    return text;
+}
+```
+
+PowerPoint’te **Both off** ve **Object only** aynı görünür, çünkü kompakt dizi genişletilecek ekstra alana sahip değildir. **Maximum only** seçildiyse, PowerPoint dizi içeriğinin her iki tarafına ve sütunlar arasına boşluk bırakır. **Both on** seçildiğinde dış sütunlar kullanılabilir genişliğin kenarlarına ulaşır ve ekstra boşluk sütunlar arasında kalır.
+
+![PowerPoint’te dört dağıtım ayarının karşılaştırması, kompakt sütunlar, sütunlar arasındaki ve etrafındaki boşluk, ve sütunların karşı kenarlara yayılması](equation-array-distribution.png)
+
+## **Trigonometrik Fonksiyonlar Ekleme**
+
+Argüman mevcut öğe olduğunda ve fonksiyon adı bilindiğinde [AsArgumentOfFunction](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/asargumentoffunction/) kullanın.
+
+![cos fonksiyonunun 2x’e uygulanması](powerpoint-math-equations_6.png)
 
 ```csharp
 using Aspose.Slides;
@@ -614,11 +671,11 @@ mathParagraph.Add(new MathBlock(cosine));
 presentation.Save("trigonometric-function.pptx", SaveFormat.Pptx);
 ```
 
-## **Alt ve Üst İndisler Ekleme**
+## **Alt ve Üst İndis Ekleme**
 
-İndeks ve üsler için alt ve üst indis yardımcılarını kullanın. İndeksler tabanın sol tarafında görünmeliyse, [SetSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/setsubsuperscriptontheleft/) kullanın.
+İndeks ve üs için alt ve üst indis yardımcılarını kullanın. İndeksler temel öğenin sol tarafında görünmeli ise [SetSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/setsubsuperscriptontheleft/) kullanın.
 
-![Sol tarafta alt indis 1 ve üst indis n olan büyük Y harfi](powerpoint-math-equations_9.png)
+![Sol tarafında alt indis 1 ve üst indis n olan büyük Y harfi](powerpoint-math-equations_9.png)
 
 ```csharp
 using Aspose.Slides;
@@ -641,9 +698,9 @@ presentation.Save("subscript-superscript.pptx", SaveFormat.Pptx);
 
 ### **Sağ Alt ve Üst İndisleri Hizalama**
 
-Her iki indis aynı tabana ait olduğunda [MathRightSubSuperscriptElement](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathrightsubsuperscriptelement/) kullanın. Bu öğenin [AlignScripts](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathrightsubsuperscriptelement/alignscripts/) özelliği yatay konumlarını kontrol eder: `false` (varsayılan) tabanın konturunu izlerken, `true` indisleri yatay olarak birbirine hizalar.
+Aynı temel üzerine iki indis eklendiğinde, [MathRightSubSuperscriptElement](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathrightsubsuperscriptelement/) kullanın. Bu öğenin [AlignScripts](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathrightsubsuperscriptelement/alignscripts/) özelliği, indislerin yatay konumunu kontrol eder: `false` (varsayılan) indislerin temel konturunu takip etmesini, `true` ise indislerin yatay olarak birbirine hizalanmasını sağlar.
 
-Bu örnek aynı düzenlenebilir ifadeyi yan yana iki kopya olarak gösterir. Her iki örnek de matematiksel italik f (U+1D453), alt indis 1, üst indis 2 ve Cambria Math 72 puan kullanır. Eğik taban, farkı PowerPoint’te görünür kılar. Örneği çalıştırmadan önce Cambria Math kurun.
+Örnek, aynı düzenlenebilir ifadeyi yan yana iki kopya olarak yerleştirir. Her ikisi de matematiksel italik f (U+1D453), alt indis 1, üst indis 2 ve Cambria Math, 72 puan kullanır. Eğimli temel, farkı PowerPoint’te görünür kılar. Örneği çalıştırmadan önce Cambria Math yüklü olmalıdır.
 
 ```csharp
 using Aspose.Slides;
@@ -680,15 +737,15 @@ for (var i = 0; i < 2; i++)
 presentation.Save("aligned-scripts.pptx", SaveFormat.Pptx);
 ```
 
-![Sol tarafta AlignScripts false, sağ tarafta true olarak ayarlanmış iki düzenlenebilir ifade](aligned-scripts.png)
+![Sol tarafta AlignScripts false, sağ tarafta true ayarlı iki düzenlenebilir ifade](aligned-scripts.png)
 
-Sol tarafta alt indis, üst indisten daha sola başlar; sağ tarafta iki indis yatay olarak hizalanır.
+Sol tarafta alt indis, üst indisden daha sola başlar ve temel konturunu izler. Sağ tarafta iki indis yatay olarak birbirine hizalanır.
 
-## **Sınırlayıcılar Ekleme**
+## **Ayırıcılar Ekleme**
 
-Bir ifadeyi sınırlayıcıların içine koymak için [Enclose](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/enclose/) kullanın. Birden fazla öğe içeren sınırlayıcı ifadeler için ayırıcı karakter de belirleyebilirsiniz.
+[Enclose](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/enclose/) ile bir ifadeyi ayırıcıların içine koyun. Birden fazla öğe içeren ayırıcı ifadeler için ayırıcı karakteri de belirleyebilirsiniz.
 
-![x, y ve z öğelerini dikey çubuklarla ayıran bir sınırlayıcı ifade](powerpoint-math-equations_13.png)
+![x, y ve z’nin dikey çubuklarla ayrıldığı bir ayırıcı ifadesi](powerpoint-math-equations_13.png)
 
 ```csharp
 using Aspose.Slides;
@@ -712,11 +769,11 @@ mathParagraph.Add(new MathBlock(delimiter));
 presentation.Save("delimiters.pptx", SaveFormat.Pptx);
 ```
 
-### **Sınırlayıcıları Boyutlandırma ve Hizalama**
+### **Ayırıcıları Boyutlandırma ve Hizalama**
 
-Parantezlerin yüksek bir işaretçi etrafında büyümesi için [GrowToMatchOperandHeight](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathdelimiter/growtomatchoperandheight/) özelliğini `true` yapın; normal boyutta kalması için `false`. [DelimiterShape](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathdelimiter/delimitershape/) iki [MathDelimiterShape](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathdelimitershape/) değerinden birini alır. `Centered` parantezleri matematik ekseninde ortalar; `Match` ise içerikle hizalar. Bu ayarlar yalnızca sınırlayıcıları etkiler; içteki ifade aynı kalır.
+[GrowToMatchOperandHeight](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathdelimiter/growtomatchoperandheight/) özelliğini `true` yaparak parantezlerin yüksek bir operand etrafında büyümesini, `false` yaparak normal boyutta kalmasını sağlayabilirsiniz. [DelimiterShape](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathdelimiter/delimitershape/) iki [MathDelimiterShape](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathdelimitershape/) değerinden birini alır. `Centered` parantezleri matematik ekseninde (eşittir işaretinin ortasında) ortalar; `Match` ise içeriğe göre hizalar. Her iki ayar yalnızca ayırıcıları etkiler; iç ifadeyi değiştirmez.
 
-Örnek bir kesiri `x` üst noktasına koyar; böylece ifade tabandan daha çok yukarı çıkar. Dört denklem aynı parantez ve yazı tipi ayarlarını kullanır.
+Örnek, `x` üssüne bir kesir koyar; böylece ifade tabana göre daha yukarı çıkar. Dört denklem aynı parantez ve yazı tipi ayarlarını kullanır.
 
 ```csharp
 using Aspose.Slides;
@@ -749,15 +806,15 @@ AddExpression(350, 140, false, MathDelimiterShape.Match);
 presentation.Save("delimiter-sizing.pptx", SaveFormat.Pptx);
 ```
 
-PowerPoint’te satırları karşılaştırarak büyüme etkisini görün. Üst satırda parantezler üst noktayı kapsayacak şekilde büyür ve iki şekil aynı görünür. Alt satırda büyüme kapalıdır. Sol taraftaki küçük parantez (`Centered`) eşittir işaretine hizalanırken, sağ taraftaki (`Match`) ifadeyi daha yüksek tutar.
+PowerPoint’te satırları karşılaştırarak büyümenin etkisini görebilirsiniz. Üst satırda, parantezler üssü kapsayacak şekilde büyür ve iki şekil de benzer görünür. Alt satırda, büyüme kapalıdır; daha küçük sol parantez (`Centered`) eşittir işaretiyle hizalı, sağ parantez (`Match`) ise ifadeyi daha yukarıda tutar.
 
-![Üstte büyümesi açık, altta kapalı, sol tarafta Centered ve sağ tarafta Match olan dört denklem](delimiter-sizing.png)
+![Üstte büyümeli, altta büyümesiz, solda Centered ve sağda Match ayarlı dört denklem](delimiter-sizing.png)
 
-## **Kenar Kutusu Ekleme**
+## **Kenarlıklı Kutu Ekleme**
 
-Bir kesir üzerine [ToBorderBox](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/toborderbox/) çağırarak tüm ifadeyi çerçeveleyin. Dönen [IMathBorderBox](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathborderbox/) varsayılan olarak dört kenarı gösterir. Tek tek kenarları kaldırmak için [HideTop](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathborderbox/hidetop/), [HideBottom](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathborderbox/hidebottom/), [HideLeft](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathborderbox/hideleft/) ve [HideRight](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathborderbox/hideright/) kullanın.
+Bir kesire [ToBorderBox](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/toborderbox/) uygulayarak bütün ifadeyi çerçeveleyin. Döndürülen [IMathBorderBox](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathborderbox/) varsayılan olarak dört kenarı gösterir. Tek tek kenarları kaldırmak için [HideTop](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathborderbox/hidetop/), [HideBottom](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathborderbox/hidebottom/), [HideLeft](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathborderbox/hideleft/) ve [HideRight](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathborderbox/hideright/) kullanın.
 
-Örnek aynı kesirin altı kopyasını tek bir slayta koyar. İptal göstermesi için tüm kenarlar gizlenir ve [StrikethroughBottomLeftToTopRight](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathborderbox/strikethroughbottomlefttotopright/) ile yukarı doğru diyagonal (↗) ya da [StrikethroughTopLeftToBottomRight](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathborderbox/strikethroughtoplefttobottomright/) ile aşağı doğru diyagonal (↘) çizilir. Ayrıca [StrikethroughHorizontal](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathborderbox/strikethroughhorizontal/) veya [StrikethroughVertical](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathborderbox/strikethroughvertical/) kullanılabilir; görünür kenarlar istediğiniz gibi kombinlenebilir.
+Örnek, aynı kesiri bir slaytta altı kopya olarak yerleştirir. İptal göstermek için tüm dört kenarı gizler ve [StrikethroughBottomLeftToTopRight](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathborderbox/strikethroughbottomlefttotopright/) (↗) ya da [StrikethroughTopLeftToBottomRight](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathborderbox/strikethroughtoplefttobottomright/) (↘) ayarlar. Ayrıca, görünür kenarlarla birlikte herhangi bir kombinasyonda [StrikethroughHorizontal](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathborderbox/strikethroughhorizontal/) veya [StrikethroughVertical](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathborderbox/strikethroughvertical/) kullanılabilir.
 
 ```csharp
 using Aspose.Slides;
@@ -795,24 +852,24 @@ AddFraction(370, 120).StrikethroughVertical = true;
 presentation.Save("border-box.pptx", SaveFormat.Pptx);
 ```
 
-![Üst satırda tam kenar, alt ve sol kenarlar, yükselen diyagonal; alt satırda düşen diyagonal, yatay ve dikey çizgi ile tam kenar gösteren altı düzenlenebilir kesir](border-box-fractions.png)
+![Üst satır: tam kenarlık, alt ve sol kenarlar, yükselen diyagonal. Alt satır: düşen diyagonal, yatay çizgi, dikey çizgi ve tam kenarlık.](border-box-fractions.png)
 
-Bu kesirde yatay çizgi kesir çizgisinin üzerine biner. Dikey çizgi hem payı hem paydayı keserken çevre kenarı görünür kalır. Bu çizgiler tüm ifadeyi süsler. Normal metin üzerindeki üstü çizme karakterlerine farklıdır; alt ve pay, sunumu PowerPoint’te yeniden açtığınızda hâlâ bağımsız olarak düzenlenebilir.
+Bu kesirde, yatay çizgi kesir çubuğunun üzerine gelir. Dikey çizgi hem payı hem de paydayı keserken çevre kenar hâlâ görünür. Bu çizgiler tüm ifadeyi süsler. Normal metin üzerindeki üst çizgi yalnızca karakterleri etkiler. Sunum PowerPoint’te yeniden açıldığında, pay ve payda bağımsız olarak düzenlenebilir durumda kalır.
 
-## **Phantom Öğelerle Görünürlük ve Yerleşimi Kontrol Etme**
+## **Phantom Öğelerle Görünürlük ve Yerleşim Kontrolü**
 
-Bir ifadeyi [MathPhantom](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathphantom/) içinde sararak görünürlüğünü ve denkleme katkı sağladığı alanı bağımsız olarak kontrol edin. [IMathPhantom](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathphantom/) özellikleri şunları yönetir:
+Bir ifadeyi [MathPhantom](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathphantom/) içinde sararak, ifadenin görünürlüğünü ve denkleme katkı sağladığı alanı bağımsız olarak kontrol edebilirsiniz. [IMathPhantom](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathphantom/) özellikleri aşağıdakileri belirler:
 
-| Property | Effect |
+| Özellik | Etki |
 | --- | --- |
-| [Show](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathphantom/show/) | `false` yaparak ifadeyi gizleyin. Genişlikleri hâlâ yerleşmeye katkı sağlar, aşağıdaki özellikler `true` olduğunda farklı davranır. |
-| [ZeroWidth](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathphantom/zerowidth/) | İfadenin yatay genişliğini sıfır olarak ele alır; komşu öğeler daha yakın yerleşir. |
-| [ZeroAsc](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathphantom/zeroasc/) | Üst kısmın (baseline üzerindeki yükseklik) sıfır olarak ele alır; üstteki boşluk azalır. |
-| [ZeroDesc](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathphantom/zerodesc/) | Alt kısmın (baseline altındaki derinlik) sıfır olarak ele alır; kesir çubuğu gibi öğeler altındaki boşluk azalır. |
+| [Show](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathphantom/show/) | `false` yapıldığında ifade gizlenir. Boyutları hâlâ yerleşime katkı sağlar, aşağıdaki özellikler `true` olduğu sürece. |
+| [ZeroWidth](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathphantom/zerowidth/) | İfadenin yatay genişliğini sıfır olarak kabul eder; komşu öğeler daha yakınlaşır. |
+| [ZeroAsc](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathphantom/zeroasc/) | Üst boşluğu (baseline üzerindeki yüksekliği) sıfır kabul eder; üstteki boşluk azalır. |
+| [ZeroDesc](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathphantom/zerodesc/) | Alt boşluğu (baseline altındaki derinliği) sıfır kabul eder; kesir çubuğu veya diğer içerikler alttaki öğelere daha yakın olur. |
 
-Baseline, normal matematik harflerinin oturduğu referans çizgidir. İçeriği gizlemek boyutları kaldırmaz; bir boyutu sıfır yapmak ifadeyi silmez. Altındaki ifade [Base](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathphantom/base/) üzerinden hâlâ erişilebilir. [Show](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathphantom/show/) özelliğini tekrar `true` yaparak ifadeyi yeniden gösterin; boyut ayarları değişmeden kalır.
+Baseline, normal matematik harflerinin oturduğu referans çizgidir. İçeriği gizlemek boyutlarını kaldırmaz; bir boyutu sıfır yapmak ifadeyi silmez. Alt ifadeye [Base](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathphantom/base/) aracılığıyla hâlâ erişilir. [Show](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathphantom/show/) özelliğini `true` yaparak ifadeyi yeniden görüntüleyebilirsiniz; boyut ayarları değişmeden kalır.
 
-Aşağıdaki örnek beş yan yana varyant oluşturur: görünür bir kesir, alan ayıran gizli bir kesir ve bir boyutu sıfır olan üç gizli kesir. Her varyant aynı çevre ifadesi ve Cambria Math 24 puan kullanır. Tüm denklem şekilleri aynı üst konuma sahiptir; gri kılavuz bu konumu gösterir. Phantom’u dış kesirin payına koymak, düşey yerleşim değişikliklerini daha iyi görmenizi sağlar.
+Aşağıdaki örnek, yan yana beş varyant oluşturur: görünür bir kesir, alan ayıran gizli bir kesir ve bir boyutu sıfır olan üç gizli kesir. Her varyant aynı çevre ifadesi ve Cambria Math, 24 puan kullanır. Tüm denklem şekilleri aynı üst konuma sahiptir; gri kılavuz bu konumu gösterir. Phantom’u dış kesirin payına koymak, dikey yerleşim değişikliklerini görmek için kolaylaştırır.
 
 ```csharp
 using Aspose.Slides;
@@ -871,13 +928,13 @@ MathematicalText CreateText(string value)
 }
 ```
 
-![Görünür kesir, alan ayıran gizli kesir ve ZeroWidth, ZeroAsc veya ZeroDesc etkin olan gizli kesirleri karşılaştıran beş denklem](math-phantom.png)
+![Görünür bir kesir, alan bırakan gizli bir kesir ve ZeroWidth, ZeroAsc veya ZeroDesc etkinleştirilmiş gizli kesirlere sahip beş denklem karşılaştırması](math-phantom.png)
 
 ## **Terimleri Gruplama**
 
-[Group](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/group/) kullanarak bir ifade üzerine veya altına bir gruplama karakteri koyun. Grupları etiketlemek için bir limit ekleyin.
+[Group](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/group/) kullanarak bir ifadeyi üzeri ya da altına grup karakteri koyabilirsiniz. Gruplu terimleri etiketlemek için bir limit ekleyin.
 
-![x + y ifadesi, altında herhangi bir metin etiketiyle gruplandırılmış](powerpoint-math-equations_15.png)
+![x + y ifadesi, altında “any text” etiketiyle gruplanmış](powerpoint-math-equations_15.png)
 
 ```csharp
 using Aspose.Slides;
@@ -901,9 +958,9 @@ presentation.Save("grouped-terms.pptx", SaveFormat.Pptx);
 
 ## **Matematik Öğelerini Biçimlendirme**
 
-Yalnızca formülü netleştirdiğinde biçimlendirme yardımcılarını kullanın. Örneğin, [Overbar](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/overbar/) bir matematik öğesinin üstüne bir çubuk ekler.
+Biçimlendirme yardımcılarını yalnızca formülü netleştirdiğinde kullanın. Örneğin, [Overbar](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/overbar/) bir matematik öğesinin üzerine bir çubuk koyar.
 
-![Üstü çizili ABC matematik ifadesi](powerpoint-math-equations_14.png)
+![ABC ifadesi üzeri bir çubukla gösterilmiş](powerpoint-math-equations_14.png)
 
 ```csharp
 using Aspose.Slides;
@@ -923,11 +980,11 @@ mathParagraph.Add(new MathBlock(overbar));
 presentation.Save("overbar.pptx", SaveFormat.Pptx);
 ```
 
-### **Denklemde Sembol Yazı Tipi Kullanma**
+### **Bir Denklemede Sembol Yazı Tipi Kullanma**
 
-İki operand arasında bir Wingdings oku eklemek için ok için ayrı bir [MathematicalText](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathematicaltext/) öğesi oluşturun. Bu öğenin [SymbolFont](https://reference.aspose.com/slides/net/aspose.slides/ibaseportionformat/symbolfont/) özelliğini [MathematicalText.Format](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathematicaltext/format/) aracılığıyla ayarlayın. Böylece sadece ok Wingdings yazı tipini alır ve iki operandın biçimi korunur.
+İki operand arasında bir Wingdings ok eklemek için ok için ayrı bir [MathematicalText](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathematicaltext/) öğesi oluşturun. Bu öğenin [SymbolFont](https://reference.aspose.com/slides/net/aspose.slides/ibaseportionformat/symbolfont/) özelliğini [MathematicalText.Format](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathematicaltext/format/) aracılığıyla ayarlayın. Böylece yalnızca ok Wingdings yazı tipinde olur ve iki operandın biçimlendirmesi korunur.
 
-Karakter kodunu ve sembol yazı tipini birlikte seçin. Wingdings `U+F0E0` kodunu sağ ok olarak gösterir. Başka bir yazı tipi aynı kod noktasında farklı bir glif gösterebilir ya da hiç glif olmayabilir.
+Karakter kodunu ve simge yazı tipini birlikte seçin. Wingdings `U+F0E0` kodunu sağ ok olarak gösterir. Başka bir yazı tipi aynı kod noktasında farklı bir glif gösterir ya da hiç glif sağlamaz.
 
 ```csharp
 using Aspose.Slides;
@@ -954,17 +1011,17 @@ mathPortion.MathParagraph.Add(block);
 presentation.Save("symbol-font-arrow.pptx", SaveFormat.Pptx);
 ```
 
-PowerPoint kaydedilmiş denklemi aşağıdaki gibi gösterir. Üç öğe de hâlâ düzenlenebilir.
+PowerPoint, kaydedilen denklemi aşağıdaki gibi gösterir. Üç öğe de düzenlenebilir kalır.
 
-![A ve B arasına Wingdings sağ ok eklenmiş düzenlenebilir denklem](symbol-font-arrow.png)
+![A ve B arasında Wingdings sağ ok içeren düzenlenebilir denklem](symbol-font-arrow.png)
 
-[LoadOptions.DefaultSymbolFont](https://reference.aspose.com/slides/net/aspose.slides/loadoptions/defaultsymbolfont/) bir sunum yüklenirken varsayılan sembol yazı tipini ayarlar. Tek bir öğeye sembol yazı tipi atamak, yazı tipini sunuma gömmek anlamına gelmez. Wingdings, render ortamında mevcut olmalıdır.
+[LoadOptions.DefaultSymbolFont](https://reference.aspose.com/slides/net/aspose.slides/loadoptions/defaultsymbolfont/) bir sunum yüklenirken varsayılan sembol yazı tipini yapılandırır. Bir öğeye bireysel olarak sembol yazı tipi atamak, yazı tipini sunuma gömme işlemi yapmaz. Wingdings, rendering ortamında bulunmalıdır.
 
-### **Mevcut Bir Dengelemde Metni Biçimlendirme**
+### **Mevcut Bir Denklemde Metin Biçimlendirme**
 
-Mevcut bir denklemde metni biçimlendirmek için her matematik bloğunun öğe ağacını dolaşın. [IMathElement.GetChildren](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/getchildren/) yalnızca doğrudan çocukları döndürür; bu yüzden kesirler, indisler, kökler ve diğer iç içe yapılar içinde metni yakalamak için yinelemeli olarak çağırın. Başlangıç öğesi de dahil olmak üzere, öğenin [MathematicalText](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathematicaltext/) olup olmadığını kontrol edin.
+Mevcut bir denklemin içinde metni biçimlendirmek için her matematik bloğunun öğe ağacını dolaşın. [IMathElement.GetChildren](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/getchildren/) yalnızca doğrudan çocukları döndürür; bu yüzden bölümler, üst/alt indisler, kökler ve diğer iç içe yapıların içindeki metne ulaşmak için yinelemeli olarak çağırın. Başlangıç öğesi de [MathematicalText](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathematicaltext/) olduğunda dahil edin.
 
-Bu örnek, bir sunumun `z = xᵢ / ∛y` gibi bir denklem içerdiğini varsayar; bu denklem bir kesir, payında alt indis ve paydayında kök içerir. Sadece blokların üst düzey öğelerini işlemek, kesir içindeki metni atlayacaktır. Örnek, slayt metin çerçevelerindeki matematik bölümlerini bulur, bloklarına [IMathPortion.MathParagraph](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathportion/mathparagraph/) üzerinden erişir ve her metin öğesinin [Format](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathematicaltext/format/) özelliği aracılığıyla [FontHeight](https://reference.aspose.com/slides/net/aspose.slides/baseportionformat/fontheight/) değerini 28 puana ayarlar.
+Bu örnek, `z = xᵢ / ∛y` gibi bir denklemi içeren bir sunum olduğunu varsayar; payda kesirde bir alt indis, payda ise bir kök barındırır. Yalnızca blokların üst‑seviye öğelerini işlemek, kesir içindeki metni kaçırır. Örnek, slayt metin çerçevelerindeki matematik bölümlerini bulur, onların bloklarını [IMathPortion.MathParagraph](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathportion/mathparagraph/) üzerinden erişir ve her metin öğesinin [Format](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathematicaltext/format/) özelliği üzerinden [FontHeight](https://reference.aspose.com/slides/net/aspose.slides/baseportionformat/fontheight/) değerini 28 puana ayarlar.
 
 ```csharp
 using Aspose.Slides;
@@ -1006,37 +1063,37 @@ void FormatMathText(IMathElement element)
 }
 ```
 
-Kaydedilen sunum, işlenen her denklemin her seviyesinde güncellenmiş metin biçimlendirmesini içerir; metin içeriği ve matematik yapısı korunur.
+Kaydedilen sunum, işlenen her denklemin her seviyesindeki metin biçimlendirmesini günceller; metin içeriği ve matematik yapısı korunur.
 
-## **Hızlı Başvuru**
+## **Hızlı Referans**
 
-| Task | Main API |
+| Görev | Ana API |
 | --- | --- |
-| Create math text | [MathematicalText](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathematicaltext/) |
-| Combine elements | [IMathElement.Join](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/join/) |
-| Create fractions | [IMathElement.Divide](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/divide/) |
-| Add superscript or subscript | [SetSuperscript](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/setsuperscript/), [SetSubscript](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/setsubscript/) |
-| Add functions | [Function](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/function/), [AsArgumentOfFunction](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/asargumentoffunction/) |
-| Add radicals | [IMathElement.Radical](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/radical/) |
-| Add limits | [SetLowerLimit](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/setlowerlimit/), [SetUpperLimit](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/setupperlimit/) |
-| Add left-side scripts | [SetSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/setsubsuperscriptontheleft/) |
-| Add summations and integrals | [Nary](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/nary/), [Integral](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/integral/) |
-| Add matrices | [MathMatrix](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathmatrix/) |
-| Add equation arrays | [ToMathArray](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/tomatharray/) |
-| Add delimiters | [Enclose](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/enclose/) |
-| Add bars and borders | [Overbar](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/overbar/), [ToBorderBox](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/toborderbox/) |
-| Group terms | [Group](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/group/) |
+| Matematik metni oluşturma | [MathematicalText](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathematicaltext/) |
+| Öğeleri birleştirme | [IMathElement.Join](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/join/) |
+| Kesir oluşturma | [IMathElement.Divide](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/divide/) |
+| Üst indis veya alt indis ekleme | [SetSuperscript](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/setsuperscript/), [SetSubscript](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/setsubscript/) |
+| Fonksiyon ekleme | [Function](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/function/), [AsArgumentOfFunction](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/asargumentoffunction/) |
+| Kök ekleme | [IMathElement.Radical](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/radical/) |
+| Limit ekleme | [SetLowerLimit](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/setlowerlimit/), [SetUpperLimit](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/setupperlimit/) |
+| Sol‑taraflı indis ekleme | [SetSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/setsubsuperscriptontheleft/) |
+| Toplam ve integral ekleme | [Nary](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/nary/), [Integral](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/integral/) |
+| Matris ekleme | [MathMatrix](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathmatrix/) |
+| Denklem dizileri ekleme | [ToMathArray](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/tomatharray/) |
+| Ayırıcı ekleme | [Enclose](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/enclose/) |
+| Çubuk ve kenarlık ekleme | [Overbar](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/overbar/), [ToBorderBox](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/toborderbox/) |
+| Terimleri gruplama | [Group](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/group/) |
 
 ## **SSS**
 
-**Can I edit an existing PowerPoint equation?**
+**Mevcut bir PowerPoint denklemini düzenleyebilir miyim?**
 
-Evet. Sunumu açın, bir [MathPortion](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathportion/) içeren şekli bulun, onun [MathParagraph](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathportion/mathparagraph/)’ını alın ve o paragraftaki matematik bloklarını güncelleyin.
+Evet. Sunumu açın, bir [MathPortion](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathportion/) içeren şekli bulun, onun [MathParagraph](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathportion/mathparagraph/) öğesini alın ve o paragraftaki matematik bloklarını güncelleyin.
 
-**Are equations saved as editable PowerPoint math?**
+**Denklikler düzenlenebilir PowerPoint matematiği olarak kaydediliyor mu?**
 
-Evet. PPTX olarak kaydettiğinizde Aspose.Slides denklemi düzenlenebilir Office math içeriği olarak yazar.
+Evet. PPTX olarak kaydettiğinizde, Aspose.Slides denklemi düzenlenebilir Office math içeriği olarak yazar.
 
-**Can I export equations to LaTeX?**
+**Denklikleri LaTeX’e dışa aktarabilir miyim?**
 
-Evet. Denklemin [IMathParagraph](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathparagraph/) öğesini onun [MathPortion](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathportion/)’undan alın ve doğrudan dışa aktarmak için [IMathParagraph.ToLatex](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathparagraph/tolatex/) metodunu çağırın. Tam bir örnek için [Export Math Equations from Presentations in .NET](/slides/tr/net/exporting-math-equations/#export-math-equations-to-latex) bölümüne bakın.
+Evet. Denklemin [IMathParagraph](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathparagraph/) öğesini, onun [MathPortion](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathportion/) üzerinden alın ve doğrudan dışa aktarmak için [IMathParagraph.ToLatex](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathparagraph/tolatex/) metodunu çağırın. Tam bir örnek için, [Export Math Equations from Presentations in .NET](/slides/tr/net/exporting-math-equations/#export-math-equations-to-latex) sayfasına bakın.

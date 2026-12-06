@@ -15,31 +15,31 @@ keywords:
 - presentazione
 - Python
 - Aspose.Slides
-description: "Scopri come gestire le serie dei grafici, i punti dati, le celle della cartella di lavoro, la formattazione, la sovrapposizione, la larghezza dello spazio e i valori negativi nelle presentazioni con Python."
+description: "Scopri come gestire le serie di grafico, i punti dati, le celle della cartella di lavoro, la formattazione, la sovrapposizione, la larghezza dello spazio e i valori negativi nelle presentazioni con Python."
 ---
 ## **Panoramica**
 
-Un grafico può memorizzare i valori tracciati nelle celle della cartella di lavoro o direttamente come letterali numerici. Un [ChartSeries](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/) rappresenta un insieme di valori correlati, e ogni [ChartDataPoint](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/) rappresenta un punto in quella serie. Gli oggetti [ChartCategory](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartcategory/) forniscono le etichette o i valori di raggruppamento condivisi dalla serie. Nei grafici creati con dati predefiniti, i nomi delle serie, le categorie e i valori dei punti utilizzano gli oggetti [ChartDataCell](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatacell/) della cartella di lavoro del grafico.
+Un grafico può memorizzare i valori tracciati nelle celle di una cartella di lavoro o direttamente come letterali numerici. Un [ChartSeries](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/) rappresenta un insieme di valori correlati, e ogni [ChartDataPoint](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/) rappresenta un punto di quella serie. Gli oggetti [ChartCategory](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartcategory/) forniscono le etichette o i valori di raggruppamento condivisi dalle serie. Nei grafici creati con dati predefiniti, i nomi delle serie, le categorie e i valori dei punti utilizzano oggetti [ChartDataCell](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatacell/) della cartella di lavoro del grafico.
 
-Per un grafico a categorie tipico, la cartella di lavoro predefinita utilizza la riga 0 per i nomi delle serie, la colonna 0 per i nomi delle categorie e le celle rimanenti per i valori delle serie. Gli indici di foglio, riga e colonna passati a [ChartDataWorkbook.get_cell](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/get_cell/) sono basati su zero. Questo layout è utile quando si crea un grafico con dati predefiniti, ma non si deve presumere che ogni grafico esistente lo utilizzi. Per una presentazione caricata, ispezionare le celle a cui si riferiscono le serie, le categorie e i punti dati prima di modificare i valori della cartella di lavoro.
+Per un grafico a categorie tipico, la cartella di lavoro predefinita utilizza la riga 0 per i nomi delle serie, la colonna 0 per i nomi delle categorie e le celle rimanenti per i valori delle serie. Gli indici di foglio di lavoro, riga e colonna passati a [ChartDataWorkbook.get_cell](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/get_cell/) sono basati su zero. Questo layout è utile quando si crea un grafico con dati predefiniti, ma non si deve presumere che ogni grafico esistente lo utilizzi. Per una presentazione caricata, ispezionare le celle a cui fanno riferimento le serie, le categorie e i punti dati prima di modificare i valori della cartella di lavoro.
 
 Le impostazioni del grafico hanno tre ambiti diversi:
 
-- Impostazioni a livello di serie, come [ChartSeries.format](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/format/), forniscono l'aspetto predefinito per tutti i punti di una serie.  
-- Impostazioni del punto dati, come [ChartDataPoint.format](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/format/), sovrascrivono l'aspetto della serie per un punto.  
-- Le impostazioni di gruppo si applicano a serie compatibili che appartengono allo stesso [ChartSeriesGroup](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/). Accedi al gruppo tramite [ChartSeries.parent_series_group](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/parent_series_group/) quando è necessario impostare opzioni come la sovrapposizione o la larghezza dello spazio.
+- Impostazioni a livello di serie, come [ChartSeries.format](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/format/), forniscono l'aspetto predefinito per tutti i punti in una serie.
+- Impostazioni del punto dati, come [ChartDataPoint.format](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/format/), sovrascrivono l'aspetto della serie per un punto.
+- Le impostazioni di gruppo si applicano a serie compatibili che appartengono allo stesso [ChartSeriesGroup](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/). Accedi al gruppo tramite [ChartSeries.parent_series_group](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/parent_series_group/) quando è necessario impostare opzioni come overlap o larghezza del gap.
 
-Quando non è impostato un riempimento esplicito per il punto o la serie, lo stile e il tema del grafico determinano l'aspetto automatico. Quando sono presenti sia la formattazione della serie sia quella del punto, la formattazione del punto prevale per quel punto.
+Quando non è impostato alcun riempimento esplicito per punto o serie, lo stile e il tema del grafico determinano l'aspetto automatico. Quando sono presenti sia formattazioni di serie che di punto, la formattazione del punto ha la precedenza per quel punto.
 
-![serie-di-grafico-powerpoint](chart-series-powerpoint.png)
+![chart-series-powerpoint](chart-series-powerpoint.png)
 
-Per un grafico a cilindri raggruppati, vedere come [modificando il tipo di serie 3D o la forma della barra](/slides/it/python-net/3d-chart/#change-the-3d-series-type-and-bar-shape) influisce sulla prima serie.
+Per un grafico a cilindri raggruppati, vedi come [cambiare il tipo di serie 3D o la forma della barra](/slides/it/python-net/3d-chart/#change-the-3d-series-type-and-bar-shape) influisce sulla prima serie.
 
 ## **Impostare i valori della serie usando letterali numerici**
 
-Usa i letterali numerici quando i valori della serie provengono da dati dell'applicazione o da calcoli e non necessitano di riferimenti a celle del foglio. Imposta [data_source_type_for_values](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/data_source_type_for_values/) su [DataSourceType.DOUBLE_LITERALS](https://reference.aspose.com/slides/python-net/aspose.slides.charts/datasourcetype/) prima di assegnare a ciascun [value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/value/) del punto tramite [as_literal_double](https://reference.aspose.com/slides/python-net/aspose.slides.charts/doublechartvalue/as_literal_double/).
+Usa i letterali numerici quando i valori della serie provengono da dati o calcoli dell'applicazione e non necessitano di riferimenti a celle del foglio di lavoro. Imposta [data_source_type_for_values](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/data_source_type_for_values/) su [DataSourceType.DOUBLE_LITERALS](https://reference.aspose.com/slides/python-net/aspose.slides.charts/datasourcetype/) prima di assegnare a ciascun [value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/value/) del punto tramite [as_literal_double](https://reference.aspose.com/slides/python-net/aspose.slides.charts/doublechartvalue/as_literal_double/).
 
-L'impostazione della collezione controlla il tipo di origine di tutti i valori dei punti in quella serie. Il [value.data_source_type](https://reference.aspose.com/slides/python-net/aspose.slides.charts/basechartvalue/data_source_type/) di ciascun punto segnala il tipo selezionato; cambialo tramite l'impostazione della collezione. Con `WORKSHEET`, usa [as_cell](https://reference.aspose.com/slides/python-net/aspose.slides.charts/doublechartvalue/as_cell/) per accedere alla cella di riferimento. Con `DOUBLE_LITERALS`, usa `as_literal_double` per leggere o scrivere direttamente il numero.
+L'impostazione della raccolta controlla il tipo di origine di tutti i valori dei punti in quella serie. Il [value.data_source_type](https://reference.aspose.com/slides/python-net/aspose.slides.charts/basechartvalue/data_source_type/) di ciascun punto indica il tipo selezionato; modificalo tramite l'impostazione della raccolta. Con `WORKSHEET`, usa [as_cell](https://reference.aspose.com/slides/python-net/aspose.slides.charts/doublechartvalue/as_cell/) per accedere alla cella di riferimento. Con `DOUBLE_LITERALS`, usa `as_literal_double` per leggere o scrivere direttamente il numero.
 
 L'esempio seguente crea un grafico a colonne con serie e categorie predefinite, quindi assegna valori calcolati di 10, 20 e così via ai punti esistenti della sua prima serie. Salva la presentazione, la riapre e stampa i valori memorizzati.
 
@@ -67,15 +67,15 @@ with slides.Presentation("numeric_literals.pptx") as reopened_presentation:
         print(point.value.as_literal_double)
 ```
 
-Il tipo di origine del valore del punto è separato da [ChartData.data_source_type](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdata/data_source_type/), che identifica la configurazione della cartella di lavoro interna o esterna del grafico. L'uso di letterali numerici non rimuove, di per sé, la cartella di lavoro incorporata. In questo esempio, la cartella di lavoro rimane disponibile per le etichette delle categorie, i nomi delle serie e le altre serie. Vedi [Chart Workbook](/slides/it/python-net/chart-workbook/) per la gestione della cartella di lavoro.
+Il tipo di origine del valore del punto è separato da [ChartData.data_source_type](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdata/data_source_type/), che identifica la configurazione interna o esterna della cartella di lavoro del grafico. L'uso di letterali numerici non rimuove, di per sé, la cartella di lavoro incorporata. In questo esempio, la cartella di lavoro rimane disponibile per le etichette delle categorie, i nomi delle serie e le altre serie. Vedi [Chart Workbook](/slides/it/python-net/chart-workbook/) per la gestione della cartella di lavoro.
 
-Per i grafici a dispersione e a bolle, imposta [data_source_type_for_x_values](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/data_source_type_for_x_values/) e [data_source_type_for_y_values](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/data_source_type_for_y_values/) per scegliere le origini per [x_value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/x_value/) e [y_value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/y_value/). I grafici a bolle usano anche [data_source_type_for_bubble_sizes](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/data_source_type_for_bubble_sizes/) per [bubble_size](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/bubble_size/). Imposta ciascuna origine applicabile su `DOUBLE_LITERALS` prima di assegnare numeri tramite la proprietà `as_literal_double` di quel valore.
+Per i grafici a dispersione e a bolle, imposta [data_source_type_for_x_values](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/data_source_type_for_x_values/) e [data_source_type_for_y_values](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/data_source_type_for_y_values/) per scegliere le sorgenti per [x_value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/x_value/) e [y_value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/y_value/). I grafici a bolle utilizzano anche [data_source_type_for_bubble_sizes](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/data_source_type_for_bubble_sizes/) per [bubble_size](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/bubble_size/). Imposta ogni sorgente applicabile su `DOUBLE_LITERALS` prima di assegnare numeri tramite la proprietà `as_literal_double` di quel valore.
 
-## **Impostare la sovrapposizione della serie del grafico**
+## **Impostare l'Overlap della Serie del Grafico**
 
-[ChartSeries.overlap](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/overlap/) indica quanto le barre o le colonne si sovrappongono in un grafico 2D, da -100 a 100 percento. È una proiezione di sola lettura dell'impostazione sul gruppo di serie padre. Imposta [ChartSeriesGroup.overlap](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/overlap/) per aggiornare tutte le serie compatibili in quel gruppo. Questa opzione si applica ai tipi di grafico che visualizzano barre o colonne raggruppate; non influisce sui gruppi di serie non correlati in un grafico combinato.
+[ChartSeries.overlap](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/overlap/) indica quanto le barre o le colonne si sovrappongono in un grafico 2D, da -100 a 100 percento. È una proiezione di sola lettura dell'impostazione sul gruppo di serie padre. Imposta [ChartSeriesGroup.overlap](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/overlap/) per aggiornare tutte le serie compatibili in quel gruppo. Questa opzione si applica ai tipi di grafico che mostrano barre o colonne raggruppate; non influisce sui gruppi di serie non correlati in un grafico combinato.
 
-L'esempio seguente imposta la sovrapposizione per il gruppo che contiene la prima serie:
+L'esempio seguente imposta l'overlap per il gruppo che contiene la prima serie:
 
 ```py
 import aspose.slides as slides
@@ -99,9 +99,9 @@ with slides.Presentation() as presentation:
 
 Il risultato:
 
-![The series overlap](series_overlap.png)
+![L'overlap della serie](series_overlap.png)
 
-## **Cambiare il colore di riempimento della serie**
+## **Modificare il colore di riempimento della serie**
 
 Usa [ChartSeries.format](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/format/) per impostare il riempimento predefinito per un'intera serie. Se un punto ha già un riempimento esplicito, la sua impostazione [ChartDataPoint.format](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/format/) sovrascrive il riempimento della serie per quel punto.
 
@@ -129,11 +129,11 @@ with slides.Presentation() as presentation:
 
 Il risultato:
 
-![The color of the series](series_color.png)
+![Il colore della serie](series_color.png)
 
-## **Cambiare il nome della serie**
+## **Modificare il nome della serie**
 
-Il nome della serie è memorizzato nella cartella di lavoro dei dati del grafico ed è normalmente visualizzato nella legenda. Nella cartella di lavoro predefinita creata per un grafico a colonne raggruppate, la cella B1 è alla riga 0, colonna 1 e contiene il nome della prima serie. Le costanti nominate nell'esempio seguente rendono esplicita quella struttura:
+Il nome di una serie è memorizzato nella cartella di lavoro dei dati del grafico e viene normalmente visualizzato nella legenda. Nella cartella di lavoro predefinita creata per un grafico a colonne raggruppate, la cella B1 si trova alla riga 0, colonna 1 e contiene il nome della prima serie. Le costanti denominate nell'esempio seguente rendono esplicita quella struttura:
 
 ```py
 import aspose.slides as slides
@@ -156,7 +156,7 @@ with slides.Presentation() as presentation:
     presentation.save("series_name.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Puoi anche aggiornare la cella già referenziata da [ChartSeries.name](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/name/). Questo approccio evita di presumere una riga e una colonna particolari in un grafico esistente:
+Puoi anche aggiornare la cella già referenziata da [ChartSeries.name](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/name/). Questo approccio evita di presumere una riga e una colonna specifiche in un grafico esistente:
 
 ```py
 import aspose.slides as slides
@@ -180,15 +180,15 @@ with slides.Presentation() as presentation:
 
 Il risultato:
 
-![The series name](series_name.png)
+![Il nome della serie](series_name.png)
 
 ### **Creare una serie con un nome da più celle**
 
-Un nome di serie composito è utile quando il nome del prodotto e il periodo di rendicontazione sono memorizzati in celle separate della cartella di lavoro. Per esempio, puoi combinare `Product A` in B1 e `2026` in C1 in un unico nome di serie mantenendo entrambe le parti collegate alle loro celle di origine.
+Un nome di serie composito è utile quando il nome di un prodotto e il periodo di report sono memorizzati in celle separate della cartella di lavoro. Per esempio, è possibile combinare `Product A` in B1 e `2026` in C1 in un unico nome di serie mantenendo entrambe le parti collegate alle loro celle di origine.
 
-Usa [ChartDataWorkbook.get_cell_collection](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/get_cell_collection/) per recuperare l'intervallo del nome, quindi passa quella collezione a [ChartSeriesCollection.add](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriescollection/add/). L'argomento `skip_hidden_cells` controlla se includere le celle nascoste: `True` le esclude, `False` le include. Questo esempio usa `False` per includere ogni cella nell'intervallo del nome.
+Usa [ChartDataWorkbook.get_cell_collection](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/get_cell_collection/) per recuperare l'intervallo di nome, quindi passa quella raccolta a [ChartSeriesCollection.add](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriescollection/add/). L'argomento `skip_hidden_cells` controlla se includere le celle nascoste: `True` le esclude, mentre `False` le include. Questo esempio usa `False` per includere ogni cella nell'intervallo di nome.
 
-L'esempio seguente crea una presentazione con una serie e due punti dati. Le celle B1:C1 forniscono solo il nome della serie; A2:A3 forniscono le etichette delle categorie, e B2:B3 forniscono i valori numerici.
+L'esempio seguente crea una presentazione con una serie e due punti dati. Le celle B1:C1 forniscono solo il nome della serie; A2:A3 forniscono le etichette delle categorie e B2:B3 forniscono i valori numerici.
 
 ```py
 import aspose.slides as slides
@@ -225,13 +225,36 @@ with slides.Presentation() as presentation:
     presentation.save("composite_series_name.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Il nome della serie risultante è `Product A 2026`, con uno spazio tra i due valori di cella. La legenda lo visualizza come una voce per entrambe le colonne. L'immagine sotto è stata renderizzata dalla presentazione salvata:
+Il nome della serie risultante è `Product A 2026`, con uno spazio tra i due valori delle celle. La legenda lo visualizza come un'unica voce per entrambe le colonne. L'immagine sotto è stata generata dalla presentazione salvata:
 
-![Column chart with North and South values and the composite series name Product A 2026 in the legend](composite_series_name.png)
+![Grafico a colonne con valori Nord e Sud e il nome di serie composito Product A 2026 nella legenda](composite_series_name.png)
+
+### **Ottenere le celle di origine dei nomi delle serie**
+
+Per scoprire da dove proviene un nome di serie, leggi [ChartSeries.name](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/name/) e controlla il suo [data_source_type](https://reference.aspose.com/slides/python-net/aspose.slides.charts/basechartvalue/data_source_type/). Per `WORKSHEET`, [get_cells_address_in_workbook](https://reference.aspose.com/slides/python-net/aspose.slides.charts/stringchartvalue/get_cells_address_in_workbook/) restituisce l'indirizzo delle celle che forniscono il nome. Questo indirizzo esclude i valori numerici della serie e non rappresenta l'intervallo completo dei dati del grafico.
+
+Per altri tipi di origine, il metodo restituisce una stringa vuota. Una serie può comunque avere un nome, ad esempio un letterale stringa, anche quando non è disponibile alcun indirizzo di foglio di lavoro.
+
+L'esempio seguente presume che la prima forma nella prima diapositiva di `sample.pptx` sia un grafico. Alcuni nomi di serie provengono da celle del foglio di lavoro e uno è un literal di stringa. L'esempio stampa ogni nome, il suo tipo di origine e l'indirizzo del foglio di lavoro quando disponibile.
+
+```py
+import aspose.slides as slides
+
+with slides.Presentation("sample.pptx") as presentation:
+    chart = presentation.slides[0].shapes[0]
+
+    for series in chart.chart_data.series:
+        name = series.name
+        address = name.get_cells_address_in_workbook()
+
+        print(f"Series name: {name}")
+        print(f"Data source: {name.data_source_type.name}")
+        print(f"Worksheet address: {address}" if address else "No worksheet address is available for this source type.")
+```
 
 ## **Ottenere il colore di riempimento automatico della serie**
 
-[ChartSeries.get_automatic_series_color](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/get_automatic_series_color/) restituisce il colore calcolato dall'indice della serie e dallo stile del grafico. Questo è il colore usato quando il riempimento della serie non è stato definito esplicitamente. Chiamare il metodo legge il colore calcolato; non assegna un nuovo riempimento.
+[ChartSeries.get_automatic_series_color](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/get_automatic_series_color/) restituisce il colore calcolato in base all'indice della serie e allo stile del grafico. Questo è il colore usato quando il riempimento della serie non è stato definito esplicitamente. Chiamare il metodo legge il colore calcolato; non assegna un nuovo riempimento.
 
 L'esempio seguente stampa il colore automatico di ciascuna serie predefinita:
 
@@ -265,9 +288,9 @@ I colori esatti dipendono dallo stile e dal tema del grafico.
 
 ## **Impostare il colore di riempimento invertito per una serie del grafico**
 
-Per serie a barre, colonne e bolle, [ChartSeries.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/invert_if_negative/) può visualizzare i valori negativi con un riempimento diverso. Imposta il riempimento regolare della serie su solido, abilita l'inversione e assegna il colore per i valori negativi tramite [ChartSeries.inverted_solid_fill_color](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/inverted_solid_fill_color/). I numeri negativi rimangono invariati nella cartella di lavoro; solo il colore di visualizzazione cambia.
+Per le serie a barre, colonne e bolle, [ChartSeries.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/invert_if_negative/) può visualizzare i valori negativi con un riempimento diverso. Imposta il riempimento regolare della serie su solido, abilita l'inversione e assegna il colore per valori negativi tramite [ChartSeries.inverted_solid_fill_color](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/inverted_solid_fill_color/). I numeri negativi rimangono invariati nella cartella di lavoro; ne cambia solo il colore di visualizzazione.
 
-L'esempio seguente sostituisce i dati predefiniti del grafico con una sola serie. La riga 0 del foglio contiene il nome della serie, la colonna 0 contiene i nomi delle categorie e la colonna 1 contiene i valori:
+L'esempio seguente sostituisce i dati del grafico predefiniti con una serie. La riga 0 del foglio contiene il nome della serie, la colonna 0 contiene i nomi delle categorie e la colonna 1 contiene i valori:
 
 ```py
 import aspose.pydrawing as drawing
@@ -320,9 +343,9 @@ with slides.Presentation() as presentation:
 
 Il risultato:
 
-![The inverted solid fill color](inverted_solid_fill_color.png)
+![Il colore di riempimento solido invertito](inverted_solid_fill_color.png)
 
-Puoi abilitare l'inversione per un solo punto tramite [ChartDataPoint.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/invert_if_negative/). Nell'esempio seguente, l'inversione è disabilitata per la serie e abilitata solo per il punto selezionato. Al punto viene anche assegnato un valore negativo in modo che l'effetto sia visibile:
+È possibile abilitare l'inversione per un singolo punto tramite [ChartDataPoint.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/invert_if_negative/). Nell'esempio seguente, l'inversione è disabilitata per la serie e abilitata solo per il punto selezionato. Al punto è anche assegnato un valore negativo in modo che l'effetto sia visibile:
 
 ```py
 import aspose.pydrawing as drawing
@@ -353,11 +376,11 @@ with slides.Presentation() as presentation:
     presentation.save("data_point_invert_color_if_negative.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-## **Cancellare il valore di un singolo punto dati**
+## **Cancellare il valore di un punto dati specifico**
 
-Per rendere vuoto un punto senza rimuovere gli altri, imposta la sua cella di supporto della cartella di lavoro a `None`. Per un grafico a colonne, il valore tracciato è disponibile tramite [ChartDataPoint.value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/value/). Il punto dati rimane nella stessa posizione di categoria, ma il grafico lo tratta come vuoto secondo le impostazioni di valori vuoti del grafico.
+Per rendere vuoto un punto senza rimuovere gli altri, imposta la cella di supporto nella cartella di lavoro su `None`. Per un grafico a colonne, il valore tracciato è disponibile tramite [ChartDataPoint.value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/value/). Il punto dati rimane nella stessa posizione di categoria, ma il grafico lo tratta come vuoto secondo le impostazioni di valore bianco del grafico.
 
-L'esempio seguente cancella solo il secondo punto della prima serie:
+L'esempio seguente cancella solo il secondo punto nella prima serie:
 
 ```py
 import aspose.slides as slides
@@ -379,17 +402,17 @@ with slides.Presentation() as presentation:
     presentation.save("clear_data_point_value.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-I grafici a dispersione usano celle X e Y separate, e i grafici a bolle usano anche una cella di dimensione. Cancella solo la cella che rappresenta il valore che desideri rimuovere. Non chiamare [ChartDataPointCollection.clear](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/clear/) quando vuoi conservare gli altri punti, perché quel metodo rimuove tutti i punti dati dalla collezione.
+I grafici a dispersione usano celle separate per X e Y, e i grafici a bolle usano anche una cella per la dimensione. Cancella solo la cella che rappresenta il valore che intendi rimuovere. Non chiamare [ChartDataPointCollection.clear](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/clear/) quando desideri mantenere gli altri punti, perché quel metodo rimuove tutti i punti dati dalla raccolta.
 
 ## **Controllare la visualizzazione delle celle vuote**
 
-Le celle nascoste che contengono valori sono un caso distinto dalle celle vuote. Per includere o escludere i dati da righe e colonne nascoste del foglio, vedi [Include Data from Hidden Rows and Columns](/slides/it/python-net/chart-workbook/#include-data-from-hidden-rows-and-columns).
+Le celle nascoste che contengono valori sono un caso separato dalle celle vuote. Per includere o escludere dati da righe e colonne nascoste del foglio di lavoro, vedi [Include Data from Hidden Rows and Columns](/slides/it/python-net/chart-workbook/#include-data-from-hidden-rows-and-columns).
 
-Una cella vuota della cartella di lavoro rappresenta dati mancanti; una cella contenente `0` rappresenta un valore numerico noto. Imposta [ChartDataCell.value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatacell/value/) a `None` per rendere una cella vuota. Uno zero numerico rimane zero indipendentemente dall'impostazione delle celle vuote.
+Una cella vuota della cartella di lavoro rappresenta dati mancanti; una cella che contiene `0` rappresenta un valore numerico noto. Imposta [ChartDataCell.value](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatacell/value/) su `None` per rendere una cella vuota. Uno zero numerico rimane zero indipendentemente dall'impostazione della cella vuota.
 
-Usa [Chart.display_blanks_as](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chart/display_blanks_as/) per scegliere come il grafico visualizza le celle vuote. Questa impostazione si applica all'intero grafico. Cambia il modo in cui i vuoti sono tracciati, senza riempire la cella vuota della cartella di lavoro con zero o un valore interpolato.
+Usa [Chart.display_blanks_as](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chart/display_blanks_as/) per scegliere come il grafico visualizza le celle vuote. Questa impostazione si applica a tutto il grafico. Cambia il modo in cui i vuoti vengono tracciati, senza riempire la cella vuota della cartella di lavoro con zero o un valore interpolato.
 
-L'esempio autonomo seguente crea un grafico a linee con una serie, cancella il valore per il Giorno 3 e salva lo stesso grafico in ciascuna modalità. Non è richiesto alcun file di input. Il [ChartDataWorkbook](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/) usa il foglio 0, la colonna 0 per le etichette delle categorie e la colonna 1 per i valori; la riga 0 contiene il nome della serie. I dati finali sono `10, 20, empty, 30, 40`.
+L'esempio autonomo seguente crea un grafico a linee con una serie, cancella il valore per il Giorno 3 e salva lo stesso grafico con ciascuna modalità. Non è necessario un file di input. Il [ChartDataWorkbook](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/) utilizza il foglio 0, la colonna 0 per le etichette delle categorie e la colonna 1 per i valori; la riga 0 contiene il nome della serie. I dati finali sono `10, 20, empty, 30, 40`.
 
 ```py
 import aspose.slides as slides
@@ -424,19 +447,19 @@ with slides.Presentation() as presentation:
         presentation.save(f"empty_cells_{mode_name}.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Ogni file di output memorizza la modalità assegnata prima del salvataggio: `empty_cells_Gap.pptx`, `empty_cells_Zero.pptx` e `empty_cells_Span.pptx`. Per salvare una sola versione, assegna la modalità desiderata e salva la presentazione una sola volta invece di iterare sulle modalità.
+Ogni file di output memorizza la modalità assegnata prima del salvataggio: `empty_cells_Gap.pptx`, `empty_cells_Zero.pptx` e `empty_cells_Span.pptx`. Per salvare una sola versione, assegna la modalità desiderata e salva la presentazione una volta sola invece di iterare sulle modalità.
 
 Il confronto sotto mostra gli stessi dati in tutti e tre i file. Il Giorno 3 è vuoto nella cartella di lavoro in ogni caso:
 
-![Line charts with identical data: Gap breaks the line at Day 3, Zero drops the line to zero, and Span connects Day 2 to Day 4.](display_blanks_as.png)
+![Grafici a linee con dati identici: Gap interrompe la linea al Giorno 3, Zero abbassa la linea a zero e Span collega il Giorno 2 al Giorno 4.](display_blanks_as.png)
 
-L'effetto visibile dipende dal tipo di grafico. Un grafico a linee rende facili a confronto tutti e tre i modi. I grafici a barre e a colonne non hanno una linea da collegare attraverso una categoria mancante, quindi `SPAN` non può produrre il segmento di connessione mostrato sopra; una colonna mancante e una colonna di altezza zero possono anche apparire simili. Analogamente, un grafico a dispersione con sole marcature non ha linea di collegamento. Non aspettarti tre risultati distinti per ogni tipo di grafico; verifica l'output per il tipo che usi.
+L'effetto visibile dipende dal tipo di grafico. Un grafico a linee rende facili da confrontare tutte e tre le modalità. I grafici a barre e a colonne non hanno linee da collegare attraverso una categoria mancante, quindi `SPAN` non può produrre il segmento di collegamento mostrato sopra; una colonna mancante e una colonna di altezza zero possono apparire simili. Analogamente, un grafico a dispersione con solo marcatori non ha linea di collegamento. Non aspettarti tre risultati distinti per ogni tipo di grafico; verifica l'output per il tipo che utilizzi.
 
-## **Impostare la larghezza dello spazio tra le serie**
+## **Impostare la larghezza del gap della serie**
 
-La larghezza dello spazio è lo spazio tra i cluster di barre o colonne adiacenti, espresso in percentuale della larghezza della barra o della colonna. Come la sovrapposizione, appartiene al gruppo di serie padre piuttosto che a una singola serie. Imposta [ChartSeriesGroup.gap_width](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/gap_width/) una volta per il gruppo. Un valore più grande crea più spazio tra i cluster; un valore più piccolo li rende più densi.
+La larghezza del gap è lo spazio tra cluster adiacenti di barre o colonne, espresso come percentuale della larghezza della barra o della colonna. Come l'overlap, appartiene al gruppo di serie padre anziché a una singola serie. Imposta [ChartSeriesGroup.gap_width](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/gap_width/) una volta per il gruppo. Un valore più grande crea più spazio tra i cluster; un valore più piccolo li rende più densi.
 
-L'esempio seguente modifica la larghezza dello spazio e salva solo la presentazione finale:
+L'esempio seguente modifica la larghezza del gap e salva solo la presentazione finale:
 
 ```py
 import aspose.slides as slides
@@ -459,15 +482,15 @@ with slides.Presentation() as presentation:
 
 Il risultato:
 
-![The gap width](gap_width.png)
+![La larghezza del gap](gap_width.png)
 
-## **Mostrare o nascondere le linee di serie**
+## **Mostrare o nascondere le linee della serie**
 
-Le linee di serie collegano visivamente parti correlate di un grafico. Usa [ChartSeriesGroup.has_series_lines](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/has_series_lines/) per mostrarle o nasconderle nei grafici a barre impilate e PieOfPie supportati. Nei grafici a barre impilate e a colonne bidimensionali, collegano i confini delle pile corrispondenti tra le categorie. Nei grafici Pie of Pie e Bar of Pie, collegano il tracciato principale a quello secondario. Questa impostazione non è un connettore generico per altri tipi di grafico.
+Le linee della serie collegano visivamente le parti correlate di un grafico. Usa [ChartSeriesGroup.has_series_lines](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/has_series_lines/) per mostrarle o nasconderle nei grafici a barre impilate e nei grafici Pie of Pie supportati. Nei grafici a barre e colonne impilate bidimensionali, collegano i confini degli stack corrispondenti tra le categorie. Nei grafici Pie of Pie e Bar of Pie, collegano il grafico principale a quello secondario. Questa impostazione non è un connettore generale per altri tipi di grafico.
 
-Accedi al gruppo tramite [ChartSeries.parent_series_group](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/parent_series_group/). L'impostazione si applica a tutte le serie di quel gruppo. [ChartSeries.has_series_lines](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/has_series_lines/) è di sola lettura e riflette l'impostazione del gruppo padre; modifica la proprietà del gruppo per aggiornarla.
+Accedi al gruppo tramite [ChartSeries.parent_series_group](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/parent_series_group/). L'impostazione si applica a tutte le serie del gruppo. [ChartSeries.has_series_lines](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/has_series_lines/) è di sola lettura e riflette l'impostazione del gruppo padre; modifica la proprietà del gruppo per aggiornarla.
 
-L'esempio seguente crea un grafico [ChartType.PIE_OF_PIE](https://reference.aspose.com/slides/python-net/aspose.slides.charts/charttype/) con dati predefiniti. Salva lo stesso grafico con le linee di serie abilitate e poi disabilitate, producendo due presentazioni a confronto.
+L'esempio seguente crea un grafico [ChartType.PIE_OF_PIE](https://reference.aspose.com/slides/python-net/aspose.slides.charts/charttype/) con dati predefiniti. Salva lo stesso grafico con le linee della serie abilitate e poi disabilitate, producendo due presentazioni a confronto.
 
 ```py
 import aspose.slides as slides
@@ -487,51 +510,51 @@ with slides.Presentation() as presentation:
     presentation.save("series_lines_disabled.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-| Linee di serie abilitate | Linee di serie disabilitate |
+| Linee della serie abilitate | Linee della serie disabilitate |
 | --- | --- |
-| ![Pie of Pie chart with series lines enabled](series_lines_enabled.png) | ![Pie of Pie chart with series lines disabled](series_lines_disabled.png) |
-| Le due linee collegano la torta principale a quella secondaria. | Entrambe le torte rimangono visibili, ma le linee di collegamento sono nascoste. |
+| ![Grafico Pie of Pie con linee della serie abilitate](series_lines_enabled.png) | ![Grafico Pie of Pie con linee della serie disabilitate](series_lines_disabled.png) |
+| Le due linee collegano la torta principale alla torta secondaria. | Entrambe le torte rimangono visibili, ma le linee di collegamento sono nascoste. |
 
-Le linee di serie differiscono dalle linee guida delle etichette dati, che collegano le etichette ai loro punti dati; dalle linee della griglia, che segnano gli intervalli lungo gli assi del grafico; e dalle linee in un grafico a linee, che rappresentano i valori dei dati. Questa impostazione non controlla quegli elementi.
+Le linee della serie differiscono dalle linee guida delle etichette dati, che collegano le etichette ai loro punti dati; dalle linee della griglia, che segnano intervalli lungo gli assi; e dalle linee di un grafico a linee, che rappresentano i valori dei dati. Questa impostazione non controlla quegli elementi.
 
 ## **FAQ**
 
 **Quali tipi di grafico supportano le serie di dati?**
 
-Tutti i tipi di grafico rappresentati dall'enumerazione [ChartType](https://reference.aspose.com/slides/python-net/aspose.slides.charts/charttype/) utilizzano dati di grafico, ma le loro serie non hanno tutte la stessa struttura di valori o impostazioni. Per esempio, i grafici a categorie usano categorie e valori, i grafici a dispersione usano valori X e Y, e i grafici a bolle aggiungono le dimensioni delle bolle. Usa il metodo di creazione del punto dati che corrisponde al tipo di serie. Opzioni come sovrapposizione e larghezza dello spazio si applicano solo a gruppi di barre o colonne compatibili.
+Tutti i tipi di grafico rappresentati dall'enumerazione [ChartType](https://reference.aspose.com/slides/python-net/aspose.slides.charts/charttype/) utilizzano dati del grafico, ma le loro serie non hanno tutte la stessa struttura di valori o impostazioni. Per esempio, i grafici a categorie usano categorie e valori, i grafici a dispersione usano valori X e Y, e i grafici a bolle aggiungono le dimensioni delle bolle. Usa il metodo di creazione del punto dati che corrisponde al tipo di serie. Opzioni come overlap e larghezza del gap si applicano solo a gruppi di barre o colonne compatibili.
 
-**Che cos'è un gruppo di serie di grafico?**
+**Che cos'è un gruppo di serie del grafico?**
 
-Un [ChartSeriesGroup](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/) contiene serie compatibili che condividono impostazioni di tracciamento a livello di gruppo. Un grafico combinato può contenere più di un gruppo, quindi cambiare il gruppo raggiunto attraverso una serie non modifica necessariamente tutte le serie del grafico.
+Un [ChartSeriesGroup](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/) contiene serie compatibili che condividono impostazioni di visualizzazione a livello di gruppo. Un grafico combinato può contenere più di un gruppo, quindi modificare il gruppo raggiunto tramite una serie non cambia necessariamente tutte le serie del grafico.
 
 **Un grafico appena creato contiene dati predefiniti?**
 
-Sì. Per impostazione predefinita, [ShapeCollection.add_chart](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_chart/) crea serie, categorie e valori di esempio. Puoi modificare quelle celle o cancellare sia le serie che le collezioni di categorie prima di aggiungere un set di dati completamente personalizzato. Un overload può anche creare un grafico senza dati predefiniti.
+Sì. Per impostazione predefinita, [ShapeCollection.add_chart](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_chart/) crea serie, categorie e valori di esempio. Puoi modificare quelle celle o cancellare sia le collezioni di serie sia quelle di categorie prima di aggiungere un set di dati completamente personalizzato. Un overload può anche creare un grafico senza dati predefiniti.
 
 **Come sono collegati gli oggetti del grafico alle celle della cartella di lavoro?**
 
-I nomi delle serie, le etichette delle categorie e i valori dei punti dati fanno riferimento a celle di un [ChartDataWorkbook](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/). Modificare una cella di riferimento aggiorna l'elemento corrispondente del grafico. Quando costruisci dati personalizzati, mantieni le righe delle categorie e le righe dei valori delle serie allineate in modo che ogni punto sia tracciato sotto la categoria prevista.
+I nomi delle serie, le etichette delle categorie e i valori dei punti dati fanno riferimento a celle in un [ChartDataWorkbook](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdataworkbook/). Modificando una cella di riferimento si aggiorna l'elemento corrispondente del grafico. Quando costruisci dati personalizzati, tieni allineate le righe delle categorie e le righe dei valori delle serie in modo che ogni punto sia tracciato nella categoria prevista.
 
-**Come cancello un solo punto invece di tutta la serie?**
+**Come posso cancellare un punto invece di tutta la serie?**
 
-Imposta la cella del valore pertinente a `None` per mantenere la posizione di categoria del punto come punto vuoto. Usa [ChartDataPointCollection.clear](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/clear/) solo quando vuoi rimuovere tutti i punti da quella serie. Se rimuovi anche le categorie, aggiorna ogni serie affinché i loro valori rimangano allineati con la collezione delle categorie.
+Imposta la cella di valore corrispondente su `None` per mantenere la posizione di categoria del punto come punto vuoto. Usa [ChartDataPointCollection.clear](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapointcollection/clear/) solo quando desideri rimuovere tutti i punti di quella serie. Se rimuovi anche le categorie, aggiorna ogni serie affinché i valori rimangano allineati con la collezione delle categorie.
 
 **Come vengono visualizzati i punti vuoti?**
 
-Il risultato dipende dal tipo di grafico e da [Chart.display_blanks_as](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chart/display_blanks_as/). I grafici supportati possono visualizzare i vuoti come spazi, come valori zero o collegando i punti vicini. Scegli l'impostazione che meglio corrisponde al significato dei dati mancanti nella tua presentazione. Vedi [Control the Display of Empty Cells](#control-the-display-of-empty-cells) per un esempio completo e un confronto visivo.
+Il risultato dipende dal tipo di grafico e da [Chart.display_blanks_as](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chart/display_blanks_as/). I grafici supportati possono visualizzare i vuoti come spazi, come valori zero o collegando i punti vicini. Scegli l'impostazione che corrisponde al significato dei dati mancanti nella tua presentazione. Vedi [Controllare la visualizzazione delle celle vuote](#controllare-la-visualizzazione-delle-celle-vuote) per un esempio completo e un confronto visivo.
 
 **Come vengono formattati i valori negativi?**
 
-Per le serie a barre, colonne e bolle supportate, abilita [ChartSeries.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/invert_if_negative/) e imposta [ChartSeries.inverted_solid_fill_color](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/inverted_solid_fill_color/). Puoi sovrascrivere il comportamento per un punto individuale con [ChartDataPoint.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/invert_if_negative/). Queste proprietà influenzano la formattazione, non i valori numerici memorizzati.
+Per le serie a barre, colonne e bolle supportate, abilita [ChartSeries.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/invert_if_negative/) e imposta [ChartSeries.inverted_solid_fill_color](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseries/inverted_solid_fill_color/). Puoi sovrascrivere il comportamento per un singolo punto con [ChartDataPoint.invert_if_negative](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartdatapoint/invert_if_negative/). Queste proprietà influiscono sulla formattazione, non sui valori numerici memorizzati.
 
-**Quale formattazione ha la precedenza quando sia una serie che un punto sono formattati?**
+**Quale formattazione prevale quando sia una serie sia un punto sono formattati?**
 
-La formattazione esplicita del punto dati ha la precedenza per quel punto. Gli altri punti continuano a utilizzare la formattazione esplicita della serie o, quando la formattazione della serie non è definita, lo stile e il tema automatici del grafico. Le proprietà di gruppo come sovrapposizione e larghezza dello spazio controllano il layout e non sono sovrascritture di formattazione a livello di punto.
+La formattazione esplicita del punto dati ha la precedenza per quel punto. Gli altri punti continuano a utilizzare la formattazione esplicita della serie o, quando la formattazione della serie non è definita, lo stile e il tema automatici del grafico. Le proprietà di gruppo come overlap e larghezza del gap controllano il layout e non sono sovrascritture di formattazione a livello di punto.
 
 **Esiste un limite al numero di serie che un grafico può contenere?**
 
-Aspose.Slides non impone un limite fisso separato al conteggio delle serie. In pratica, i vincoli del file di presentazione, la memoria disponibile, il tempo di rendering e la leggibilità del grafico determinano un limite utile.
+Aspose.Slides non impone un limite fisso separato al conteggio delle serie. In pratica, i vincoli del file di presentazione, la memoria disponibile, i tempi di rendering e la leggibilità del grafico determinano un limite pratico.
 
 **Cosa devo modificare quando le colonne sono troppo vicine o troppo distanti?**
 
-Imposta [ChartSeriesGroup.gap_width](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/gap_width/) sul gruppo di serie padre appropriato. Aumenta il valore per ampliare lo spazio tra i cluster, oppure riducilo per avvicinare i cluster.
+Imposta [ChartSeriesGroup.gap_width](https://reference.aspose.com/slides/python-net/aspose.slides.charts/chartseriesgroup/gap_width/) sul gruppo di serie padre appropriato. Aumenta il valore per allargare lo spazio tra i cluster o diminuiscilo per avvicinarli.

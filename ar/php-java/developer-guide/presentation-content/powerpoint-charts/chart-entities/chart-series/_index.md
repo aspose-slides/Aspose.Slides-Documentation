@@ -1,14 +1,14 @@
 ---
-title: إدارة بيانات سلاسل المخططات في العروض التقديمية باستخدام PHP
+title: إدارة سلاسل بيانات المخطط في العروض التقديمية باستخدام PHP
 linktitle: سلاسل البيانات
 type: docs
 url: /ar/php-java/chart-series/
 keywords:
 - سلسلة المخطط
-- تداخل السلسلة
+- تراكب السلسلة
 - لون السلسلة
 - اسم السلسلة
-- نقطة البيانات
+- نقطة بيانات
 - خلية دفتر العمل
 - فجوة السلسلة
 - قيمة سلبية
@@ -16,32 +16,33 @@ keywords:
 - عرض تقديمي
 - PHP
 - Aspose.Slides
-description: "تعلم كيفية إدارة سلاسل المخططات، نقاط البيانات، خلايا دفتر العمل، التنسيق، التداخل، عرض الفجوة، والقيم السلبية في العروض التقديمية باستخدام PHP."
+description: "تعلم كيفية إدارة سلاسل المخطط، نقاط البيانات، خلايا دفتر العمل، التنسيق، التراكب، عرض الفجوة، والقيم السلبية في العروض التقديمية باستخدام PHP."
 ---
 ## **نظرة عامة**
 
-يمكن للمخطط تخزين القيم المرسومة إما في خلايا دفتر العمل أو مباشرة كقواعد رقمية. تمثل [ChartSeries](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/) مجموعة واحدة من القيم المرتبطة، وكل [ChartDataPoint](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/) يمثل نقطة في تلك السلسلة. توفر كائنات [ChartCategory](https://reference.aspose.com/slides/php-java/aspose.slides/chartcategory/) التسميات أو قيم التجميع المشتركة بين السلاسل. في المخططات التي تم إنشاؤها بالبيانات الافتراضية، تستخدم أسماء السلاسل والفئات وقيم النقاط كائنات [ChartDataCell](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatacell/) من دفتر عمل المخطط.
+يمكن للمخطط تخزين القيم المرسومة إما في خلايا دفتر العمل أو مباشرة كقيم عددية ثابتة. يمثل [ChartSeries](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/) مجموعة واحدة من القيم المرتبطة، وكل [ChartDataPoint](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/) يمثل نقطة في تلك السلسلة. تُوفر كائنات [ChartCategory](https://reference.aspose.com/slides/php-java/aspose.slides/chartcategory/) الملصقات أو قيم التجميع المشتركة بين السلاسل. في المخططات التي تم إنشاؤها ببيانات افتراضية، تستخدم أسماء السلاسل والفئات وقيم النقاط كائنات [ChartDataCell](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatacell/) من دفتر عمل المخطط.
 
-في مخطط الفئة النموذجي، يستخدم دفتر العمل الافتراضي الصف 0 لأسماء السلاسل، والعمود 0 لأسماء الفئات، وبقية الخلايا لقيم السلسلة. مؤشرات الورقة، الصف، والعمود التي تُمرّر إلى [ChartDataWorkbook::getCell](https://reference.aspose.com/slides/php-java/aspose.slides/chartdataworkbook/getcell/) تبدأ من الصفر. هذا التخطيط مفيد عندما تنشئ مخططًا ببيانات افتراضية، ولكن لا تفترض أن كل مخطط موجود يستخدمه. في عرض تم تحميله، افحص الخلايا التي تشير إليها السلاسل والفئات ونقاط البيانات قبل تعديل قيم دفتر العمل.
+بالنسبة إلى مخطط الفئة النموذجي، يستخدم دفتر العمل الافتراضي الصف 0 لأسماء السلاسل، والعمود 0 لأسماء الفئات، وبقية الخلايا لقيم السلاسل. المؤشرات الخاصة بورقة العمل والصف والعمود التي تُمرَّر إلى [ChartDataWorkbook::getCell](https://reference.aspose.com/slides/php-java/aspose.slides/chartdataworkbook/#getCell) هي صفرية. هذا التخطيط مفيد عندما تنشئ مخططًا ببيانات افتراضية، لكن لا تفترض أن كل مخطط موجود يستخدمه. بالنسبة إلى عرض تقديمي محمَّل، افحص الخلايا التي تُشير إليها السلاسل والفئات والنقاط قبل تغيير قيم دفتر العمل.
 
-إعدادات المخطط لها ثلاث نطاقات مختلفة:
-- إعدادات مستوى السلسلة، مثل [ChartSeries::getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/getformat/)، توفر المظهر الافتراضي لجميع النقاط في سلسلة واحدة.
-- إعدادات نقطة البيانات، مثل [ChartDataPoint::getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/getformat/)، تتجاوز مظهر السلسلة لنقطة واحدة.
-- إعدادات المجموعة تنطبق على السلاسل المتوافقة التي تنتمي إلى نفس [ChartSeriesGroup](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/). احصل على المجموعة عبر [ChartSeries::getParentSeriesGroup](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/getparentseriesgroup/) عندما تحتاج إلى ضبط خيارات مثل التداخل أو عرض الفجوة.
+لإعدادات المخطط ثلاث نطاقات مختلفة:
 
-عندما لا يتم تحديد تعبئة صريحة للنقطة أو السلسلة، يحدد نمط المخطط والموضوع المظهر التلقائي. عندما تكون كل من تنسيقات السلسلة والنقطة موجودة، تُعطى تنسيق النقطة الأولوية لتلك النقطة.
+- إعدادات على مستوى السلسلة، مثل [ChartSeries::getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getFormat)، تُوفر المظهر الافتراضي لجميع النقاط في سلسلة واحدة.
+- إعدادات على مستوى النقطة، مثل [ChartDataPoint::getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/#getFormat)، تتجاوز مظهر السلسلة لنقطة واحدة.
+- إعدادات المجموعة تُطبق على السلاسل المتوافقة التي تنتمي إلى نفس [ChartSeriesGroup](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/). ادخل إلى المجموعة عبر [ChartSeries::getParentSeriesGroup](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getParentSeriesGroup) عندما تحتاج إلى تعيين خيارات مثل التراكب أو عرض الفجوة.
 
-![chart-series-powerpoint](chart-series-powerpoint.png)
+عند عدم تعيين تعبئة صريحة للنقطة أو السلسلة، يحدّد نمط المخطط والموضوع المظهر التلقائي. عندما تكون كل من تنسيقات السلسلة والنقطة موجودة، تتفوّق تنسيق النقطة على ذلك.
 
-للمخطط الأسطواني المتجمع، انظر كيف [تغيير نوع السلسلة ثلاثية الأبعاد أو شكل الشريط](/slides/ar/php-java/3d-chart/#change-the-3d-series-type-and-bar-shape) يؤثر على السلسلة الأولى.
+![سلسلة المخطط PowerPoint](chart-series-powerpoint.png)
 
-## **تحديد قيم السلسلة باستخدام القواعد الرقمية**
+في مخطط أسطواني متكتل، راقب كيف يُؤثِّر [changing the 3D series type or bar shape](/slides/ar/php-java/3d-chart/#change-the-3d-series-type-and-bar-shape) على السلسلة الأولى.
 
-استخدم القواعد الرقمية عندما تأتي قيم السلسلة من بيانات التطبيق أو العمليات الحسابية ولا تحتاج إلى مراجع خلايا الورقة. استدعِ [setDataSourceTypeForValues](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/setdatasourcetypeforvalues/) مع [DataSourceType::DoubleLiterals](https://reference.aspose.com/slides/php-java/aspose.slides/datasourcetype/) قبل تعيين نتيجة [getValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/getvalue/) لكل نقطة عبر [setAsLiteralDouble](https://reference.aspose.com/slides/php-java/aspose.slides/doublechartvalue/setasliteraldouble/).
+## **تعيين قيم السلسلة باستخدام القيم العددية الثابتة**
 
-تحكم إعدادات المجموعة في نوع المصدر لجميع قيم النقاط في تلك السلسلة. طريقة [getDataSourceType](https://reference.aspose.com/slides/php-java/aspose.slides/basechartvalue/) لكل قيمة نقطة تُظهر النوع المحدد؛ غيّره عبر إعدادات المجموعة. مع `Worksheet`، استخدم [getAsCell](https://reference.aspose.com/slides/php-java/aspose.slides/doublechartvalue/getascell/) للوصول إلى الخلية المشار إليها. مع `DoubleLiterals`، استخدم [getAsLiteralDouble](https://reference.aspose.com/slides/php-java/aspose.slides/doublechartvalue/getasliteraldouble/) أو `setAsLiteralDouble` لقراءة أو كتابة الرقم مباشرة.
+استخدم القيم العددية الثابتة عندما تكون قيم السلاسل مأخوذة من بيانات التطبيق أو حسابات ولا تحتاج إلى مراجع خلايا ورقة العمل. استدعِ [setDataSourceTypeForValues](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForValues) مع [DataSourceType::DoubleLiterals](https://reference.aspose.com/slides/php-java/aspose.slides/datasourcetype/) قبل تعيين نتيجة [getValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/#getValue) لكل نقطة عبر [setAsLiteralDouble](https://reference.aspose.com/slides/php-java/aspose.slides/doublechartvalue/#setAsLiteralDouble).
 
-المثال التالي ينشئ مخططًا عموديًا بسلاسل وفئات افتراضية، ثم يعيّن القيم المحسوبة 10، 20، وهكذا للنقاط الموجودة في السلسلة الأولى. يحفظ العرض التقديمي، يعيده الفتح، ويطبع القيم المخزنة.
+تتحكم إعدادات التجميع في نوع المصدر لجميع قيم النقاط في تلك السلسلة. تُعيد طريقة [getDataSourceType](https://reference.aspose.com/slides/php-java/aspose.slides/basechartvalue/) لكل قيمة نقطة النوع المختار؛ غيِّره عبر إعداد التجميع. مع `Worksheet`، استخدم [getAsCell](https://reference.aspose.com/slides/php-java/aspose.slides/doublechartvalue/#getAsCell) للوصول إلى الخلية المرجعية. مع `DoubleLiterals`، استخدم [getAsLiteralDouble](https://reference.aspose.com/slides/php-java/aspose.slides/doublechartvalue/#getAsLiteralDouble) أو `setAsLiteralDouble` لقراءة أو كتابة الرقم مباشرة.
+
+المثال التالي ينشئ مخطط أعمدة مع سلاسل وفئات افتراضية، ثم يُعيّن قيمًا محسوبة 10، 20، وهكذا للنقاط الموجودة في السلسلة الأولى. يحفظ العرض التقديمي، يعيده للفتح، ويطبع القيم المخزّنة.
 
 ```php
 use aspose\slides\ChartType;
@@ -82,15 +83,15 @@ try {
 }
 ```
 
-نوع مصدر قيمة النقطة منفصل عن [ChartData::getDataSourceType](https://reference.aspose.com/slides/php-java/aspose.slides/chartdata/getdatasourcetype/)، الذي يحدد تكوين دفتر العمل الداخلي أو الخارجي للمخطط. استخدام القواعد الرقمية لا يزيل، بحد ذاته، دفتر العمل المضمن. في هذا المثال، يظل دفتر العمل متاحًا لتسميات الفئات، أسماء السلاسل، والسلاسل الأخرى. راجع [دفتر عمل المخطط](/slides/ar/php-java/chart-workbook/) لإدارة دفتر العمل.
+نوع مصدر قيمة النقطة منفصل عن [ChartData::getDataSourceType](https://reference.aspose.com/slides/php-java/aspose.slides/chartdata/#getDataSourceType)، الذي يحدد ما إذا كان دفتر عمل المخطط داخليًا أو خارجيًا. لا يؤدي استخدام القيم العددية الثابتة بحد ذاته إلى إزالة دفتر العمل المضمّن. في هذا المثال، يظل دفتر العمل متاحًا لتسميات الفئات، أسماء السلاسل، والسلاسل الأخرى. راجع [Chart Workbook](/slides/ar/php-java/chart-workbook/) لإدارة دفتر العمل.
 
-بالنسبة لمخططات التشتت والفقاعات، استخدم [setDataSourceTypeForXValues](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/setdatasourcetypeforxvalues/) و[setDataSourceTypeForYValues](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/setdatasourcetypeforyvalues/) لاختيار المصادر لـ[getXValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/getxvalue/) و[getYValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/getyvalue/). تستخدم مخططات الفقاعات أيضًا [setDataSourceTypeForBubbleSizes](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/setdatasourcetypeforbubblesizes/) لـ[getBubbleSize](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/getbubblesize/). اضبط كل مصدر مناسب إلى `DoubleLiterals` قبل تعيين الأرقام عبر طريقة `setAsLiteralDouble` لتلك القيمة.
+بالنسبة إلى مخططات التشتت والفقاعات، استخدم [setDataSourceTypeForXValues](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForXValues) و[setDataSourceTypeForYValues](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForYValues) لاختيار المصادر لـ [getXValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/#getXValue) و[getYValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/#getYValue). تستخدم مخططات الفقاعات أيضًا [setDataSourceTypeForBubbleSizes](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForBubbleSizes) لـ [getBubbleSize](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/#getBubbleSize). عيّن كل مصدر مناسب إلى `DoubleLiterals` قبل تعيين الأرقام عبر طريقة `setAsLiteralDouble` الخاصة بهذه القيمة.
 
-## **تعيين تداخل سلسلة المخطط**
+## **تعيين التراكب لسلسلة المخطط**
 
-[ChartSeries::getOverlap](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/getoverlap/) يُبلغ عن مقدار تداخل الأعمدة أو الأشرطة في مخطط ثنائي الأبعاد، من -100 إلى 100 في المئة. إنه عرض للقراءة فقط للإعداد على مجموعة السلسلة الأصلية. استخدم [ChartSeriesGroup::setOverlap](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/setoverlap/) لتحديث كل سلسلة متوافقة في تلك المجموعة. هذا الخيار ينطبق على أنواع المخططات التي تعرض أشرطة أو أعمدة مجمعة؛ ولا يؤثر على مجموعات السلاسل غير المرتبطة في مخطط مركب.
+تقارير [ChartSeries::getOverlap](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getOverlap) مقدار تداخل الأعمدة أو الأشرطة في مخطط ثنائي الأبعاد، من -100 إلى 100 بالمائة. إنها إسقاط للقراءة فقط للإعداد على مجموعة السلاسل الأصلية. استخدم [ChartSeriesGroup::setOverlap](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/#setOverlap) لتحديث كل سلسلة متوافقة في تلك المجموعة. هذا الخيار يُطبق على أنواع المخططات التي تُظهر أشرطة أو أعمدة مُجَمَّعة؛ ولا يؤثر على مجموعات السلاسل غير المرتبطة في مخطط مركب.
 
-المثال التالي يضبط التداخل للمجموعة التي تحتوي على السلسلة الأولى:
+المثال التالي يعيّن التراكب للمجموعة التي تحتوي على السلسلة الأولى:
 
 ```php
 $firstSlideIndex = 0;
@@ -101,7 +102,7 @@ $presentation = new Presentation();
 try {
     $slide = $presentation->getSlides()->get_Item($firstSlideIndex);
 
-    // المخطط الجديد يحتوي على سلاسل وعناصر فئة وقيم تجريبية.
+    // المخطط الجديد يحتوي على سلاسل تجريبية وفئات وقيم.
     $chart = $slide->getShapes()->addChart(ChartType::ClusteredColumn, 20, 20, 500, 200);
 
     $series = $chart->getChartData()->getSeries()->get_Item($firstSeriesIndex);
@@ -115,13 +116,15 @@ try {
 }
 ```
 
-![تداخل السلسلة](series_overlap.png)
+النتيجة:
+
+![تراكب السلسلة](series_overlap.png)
 
 ## **تغيير لون تعبئة السلسلة**
 
-استخدم [ChartSeries::getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/getformat/) لتعيين التعبئة الافتراضية لسلسلة كاملة. إذا كان للنقطة تعبئة صريحة بالفعل، فإن إعداد [ChartDataPoint::getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/getformat/) يتجاوز تعبئة السلسلة لتلك النقطة.
+استخدم [ChartSeries::getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getFormat) لتعيين التعبئة الافتراضية لسلسلة كاملة. إذا كان للنقطة تعبئة صريحة، فإن إعداد [ChartDataPoint::getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/#getFormat) يتجاوز تعبئة السلسلة لتلك النقطة.
 
-المثال التالي يطبق تعبئة صلبة باللون الأزرق على السلسلة الأولى:
+المثال التالي يطبق تعبئة صلبة زرقاء على السلسلة الأولى:
 
 ```php
 $firstSlideIndex = 0;
@@ -146,11 +149,13 @@ try {
 }
 ```
 
+النتيجة:
+
 ![لون السلسلة](series_color.png)
 
 ## **تغيير اسم السلسلة**
 
-يُخزن اسم السلسلة في دفتر عمل بيانات المخطط وعادةً ما يُظهر في وسيلة الإيضاح. في دفتر العمل الافتراضي الذي يُنشأ لمخطط عمودي مجمع، الخلية B1 تقع في الصف 0، العمود 1 وتحتوي على اسم السلسلة الأولى. المتغيّرات المسماة في المثال التالي تجعل هذا الهيكل واضحًا:
+يُحفظ اسم السلسلة في دفتر بيانات المخطط ويُعرض عادةً في المفتاح. في دفتر العمل الافتراضي المُنشأ لمخطط أعمدة متكتل، الخلية B1 هي الصف 0، العمود 1 وتحتوي على اسم السلسلة الأولى. المتغيّرات المسماة في المثال التالي تجعل هذا الهيكل صريحًا:
 
 ```php
 $firstSlideIndex = 0;
@@ -176,7 +181,7 @@ try {
 }
 ```
 
-يمكنك أيضًا تحديث الخلية المشار إليها بالفعل بواسطة [ChartSeries::getName](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/getname/). هذه الطريقة تتجنب الافتراض بوجود صف وعمود معينين في مخطط موجود:
+يمكنك أيضًا تحديث الخلية التي يُشير إليها [ChartSeries::getName](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getName). تساعدك هذه الطريقة على تجنّب الاعتماد على صف وعمود معينين في مخطط موجود:
 
 ```php
 $firstSlideIndex = 0;
@@ -201,15 +206,17 @@ try {
 }
 ```
 
+النتيجة:
+
 ![اسم السلسلة](series_name.png)
 
 ### **إنشاء سلسلة باسم من خلايا متعددة**
 
-اسم سلسلة مركب مفيد عندما يتم تخزين اسم المنتج وفترة التقرير في خلايا دفتر عمل منفصلة. على سبيل المثال، يمكنك دمج `Product A` في B1 و`2026` في C1 في اسم سلسلة واحد مع الحفاظ على ارتباط كل جزء بخلية المصدر الخاصة به.
+يكون اسم السلسلة المركب مفيدًا عندما يُخزن اسم المنتج وفترة التقرير في خلايا دفتر عمل منفصلة. على سبيل المثال، يمكنك دمج `Product A` في B1 و`2026` في C1 في اسم سلسلة واحد مع الحفاظ على ارتباط الجزأين بخلايا المصدر.
 
-استخدم [ChartDataWorkbook::getCellCollection](https://reference.aspose.com/slides/php-java/aspose.slides/chartdataworkbook/getcellcollection/) لاسترجاع نطاق الاسم، ثم مرّر ذلك التجميع إلى [ChartSeriesCollection::add](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriescollection/add/). يتحكم معامل `skipHiddenCells` فيما إذا كانت الخلايا المخفية تُضمّن: `true` تستبعدها، و`false` تُضمّنها. هذا المثال يستخدم `false` لتضمين كل خلية في نطاق الاسم.
+استخدم [ChartDataWorkbook::getCellCollection](https://reference.aspose.com/slides/php-java/aspose.slides/chartdataworkbook/#getCellCollection) لاسترجاع نطاق الاسم، ثم مرّر ذلك التجميع إلى [ChartSeriesCollection::add](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriescollection/#add). يتحكم المتغيّر `skipHiddenCells` فيما إذا كانت الخلايا المخفيّة تُضمّن: `true` يستثنيها، بينما `false` تُضمّنها. يستخدم هذا المثال `false` لتضمين كل خلية في نطاق الاسم.
 
-المثال التالي ينشئ عرضًا تقديميًا بسلسلة واحدة ونقطتي بيانات. الخلايا B1:C1 توفر فقط اسم السلسلة؛ A2:A3 توفر تسميات الفئات، وB2:B3 توفر القيم الرقمية.
+المثال التالي ينشئ عرضًا تقديميًا بسلسلة واحدة ونقطتي بيانات. تُزوّد الخلايا B1:C1 باسم السلسلة فقط؛ A2:A3 تُزوّد بتسميات الفئات، وB2:B3 تُزوّد بالقيم العددية.
 
 ```php
 use aspose\slides\ChartType;
@@ -229,13 +236,13 @@ try {
     $workbook = $chart->getChartData()->getChartDataWorkbook();
     $workbook->clear(0);
 
-    // هاتان الخليتان توفران اسم السلسلة.
+    // هاتان الخليتان توفّران اسم السلسلة.
     $workbook->getCell(0, 0, 1, "Product A");
     $workbook->getCell(0, 0, 2, "2026");
     $nameCells = $workbook->getCellCollection('Sheet1!$B$1:$C$1', false);
     $series = $chart->getChartData()->getSeries()->add($nameCells, ChartType::ClusteredColumn);
 
-    // خلايا منفصلة توفر الفئات ونقاط البيانات الرقمية.
+    // خلايا منفصلة توفّر الفئات ونقاط البيانات العددية.
     $northCategory = $workbook->getCell(0, 1, 0, "North");
     $southCategory = $workbook->getCell(0, 2, 0, "South");
     $chart->getChartData()->getCategories()->add($northCategory);
@@ -251,13 +258,46 @@ try {
 }
 ```
 
-الاسم الناتج للسلسلة هو `Product A 2026`، مع مساحة بين القيمتين من الخليتين. تُظهر وسيلة الإيضاح ذلك كقيد واحد لكلا العمودين. الصورة أدناه توضح النتيجة:
+اسم السلسلة الناتج هو `Product A 2026`، مع مسافة بين القيمتين من الخليتين. يُظهر المفتاح هذا كإدخال واحد للعمودين. يوضح الشكل أدناه النتيجة:
 
-![مخطط عمودي بقيم الشمال والجنوب واسم السلسلة المركبة Product A 2026 في وسيلة الإيضاح](composite_series_name.png)
+![مخطط عمودي مع قيم الشمال والجنوب واسم السلسلة المركب Product A 2026 في المفتاح](composite_series_name.png)
 
-## **الحصول على لون تعبئة السلسلة التلقائي**
+### **الحصول على خلايا المصدر لأسماء السلاسل**
 
-[ChartSeries::getAutomaticSeriesColor](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/getautomaticseriescolor/) تُعيد اللون المحسوب من فهرس السلسلة ونمط المخطط. هذا هو اللون المستخدم عندما لا يتم تعريف تعبئة السلسلة صراحة. استدعاء الطريقة يقرأ اللون المحسوب؛ لا يُعيّن تعبئة جديدة.
+لاكتشاف مصدر اسم السلسلة، اقرأ [ChartSeries::getName](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getName) وتفقد [getDataSourceType](https://reference.aspose.com/slides/php-java/aspose.slides/basechartvalue/#getDataSourceType). بالنسبة إلى `Worksheet`، تُعيد [getCellsAddressInWorkbook](https://reference.aspose.com/slides/php-java/aspose.slides/stringchartvalue/#getCellsAddressInWorkbook) عنوان الخلايا التي تُزوّد الاسم. يستثني هذا العنوان القيم العددية للسلسلة ولا يمثل النطاق الكامل للبيانات في المخطط.
+
+لأنواع المصدر الأخرى، تُعيد الطريقة سلسلة فارغة. لا يزال بإمكان السلسلة أن يكون لها اسم، مثل نص ثابت، حتى عندما لا يتوفر عنوان ورقة عمل.
+
+المثال التالي يفترض أن الشكل الأول في الشريحة الأولى من `sample.pptx` هو مخطط. بعض أسماء السلاسل مأخوذة من خلايا ورقة العمل، وإحدى الأسماء نص ثابت. يطبع المثال كل اسم، نوع مصدره، وعنوان ورقة العمل عندما يكون متاحًا.
+
+```php
+use aspose\slides\DataSourceType;
+use aspose\slides\Presentation;
+
+$presentation = new Presentation("sample.pptx");
+try {
+    $chart = $presentation->getSlides()->get_Item(0)->getShapes()->get_Item(0);
+
+    $seriesCollection = $chart->getChartData()->getSeries();
+    $seriesCount = java_values($seriesCollection->size());
+    for ($i = 0; $i < $seriesCount; $i++) {
+        $name = $seriesCollection->get_Item($i)->getName();
+        $address = java_values($name->getCellsAddressInWorkbook());
+        $sourceType = java_values($name->getDataSourceType());
+        $source = $sourceType == DataSourceType::Worksheet ? "Worksheet" : "StringLiterals";
+
+        echo "Series name: ", $name, PHP_EOL;
+        echo "Data source: ", $source, PHP_EOL;
+        echo ($address === null || $address === "" ? "No worksheet address is available for this source type." : "Worksheet address: " . $address), PHP_EOL;
+    }
+} finally {
+    $presentation->dispose();
+}
+```
+
+## **الحصول على اللون التلقائي لتعبئة السلسلة**
+
+يُعيد [ChartSeries::getAutomaticSeriesColor](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getAutomaticSeriesColor) اللون المحسوب من فهرس السلسلة ونمط المخطط. هذا هو اللون المستخدم عندما لا تُحدد تعبئة السلسلة صراحة. استدعاء الطريقة يقرأ اللون المُحسب؛ لا يعيّن تعبئة جديدة.
 
 المثال التالي يطبع اللون التلقائي لكل سلسلة افتراضية:
 
@@ -286,6 +326,8 @@ try {
 }
 ```
 
+نموذج الإخراج للنمط الافتراضي للمخطط:
+
 ```text
 Series 0: java.awt.Color[r=79,g=129,b=189]
 Series 1: java.awt.Color[r=192,g=80,b=77]
@@ -296,9 +338,9 @@ Series 2: java.awt.Color[r=155,g=187,b=89]
 
 ## **تعيين لون تعبئة عكسي لسلسلة المخطط**
 
-للسلاسل من نوع الشريط أو العمود أو الفقاعات، يمكن لـ[ChartSeries::setInvertIfNegative](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/setinvertifnegative/) عرض القيم السالبة بتعبئة مختلفة. اضبط تعبئة السلسلة العادية إلى صلبة، فعّل العكس، وعيّن لون القيمة السالبة عبر [ChartSeries::getInvertedSolidFillColor](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/getinvertedsolidfillcolor/). تبقى الأعداد السالبة دون تغيير في دفتر العمل؛ فقط يتغير لون عرضها.
+لسلاسل الأشرطة، الأعمدة، والفقاعات، يمكن لـ [ChartSeries::setInvertIfNegative](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#setInvertIfNegative) عرض القيم السالبة بتعبئة مختلفة. عيّن تعبئة السلسلة العادية إلى صلبة، فعّل العكس، وعين لون القيمة السالبة عبر [ChartSeries::getInvertedSolidFillColor](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getInvertedSolidFillColor). تبقى الأرقام السالبة دون تغيير في دفتر العمل؛ يتغيّر لون العرض فقط.
 
-المثال التالي يستبدل بيانات المخطط الافتراضية بسلسلة واحدة. الصف 0 في الورقة يحتوي على اسم السلسلة، العمود 0 يحتوي على أسماء الفئات، والعمود 1 يحتوي على القيم:
+المثال التالي يستبدل بيانات المخطط الافتراضية بسلسلة واحدة. الصف 0 في ورقة العمل يحتوي اسم السلسلة، العمود 0 يحتوي أسماء الفئات، والعمود 1 يحتوي القيم:
 
 ```php
 $firstSlideIndex = 0;
@@ -354,9 +396,11 @@ try {
 }
 ```
 
-![لون التعبئة الصلبة المعكوس](inverted_solid_fill_color.png)
+النتيجة:
 
-يمكنك تفعيل العكس لنقطة واحدة عبر [ChartDataPoint::setInvertIfNegative](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/setinvertifnegative/). في المثال التالي، تم تعطيل العكس للسلسلة وتفعيله فقط للنقطة المحددة. تم أيضًا تعيين قيمة سالبة للنقطة لتكون النتيجة مرئية:
+![لون التعبئة الصلبة العكسي](inverted_solid_fill_color.png)
+
+يمكنك تمكين العكس لنقطة واحدة عبر [ChartDataPoint::setInvertIfNegative](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/#setInvertIfNegative). في المثال التالي، يُعطل العكس للسلسلة ويُفعَّل فقط للنقطة المحددة. تُعيّن النقطة أيضًا قيمة سالبة ليظهر التأثير:
 
 ```php
 $firstSlideIndex = 0;
@@ -392,7 +436,7 @@ try {
 
 ## **مسح قيمة نقطة بيانات محددة**
 
-لجعل نقطة واحدة فارغة دون إزالة باقي النقاط، اضبط خلية دفتر العمل الداعمة لها إلى `null`. بالنسبة لمخطط عمودي، القيمة المرسومة متاحة عبر [ChartDataPoint::getValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/getvalue/). تظل نقطة البيانات في نفس موقع الفئة، لكن المخطط يعامل قيمتها كفارغة وفقًا لإعدادات القيم الفارغة في المخطط.
+لجعل نقطة واحدة فارغة دون حذف النقاط الأخرى، عيّن خلية دفتر العمل الداعمة لها إلى `null`. في مخطط عمودي، القيمة المرسومة متاحة عبر [ChartDataPoint::getValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/#getValue). تبقى نقطة البيانات في موقع الفئة نفسه، لكن المخطط يتعامل مع قيمتها كخالية وفقًا لإعدادات القيم الفارغة في المخطط.
 
 المثال التالي يمسح فقط النقطة الثانية في السلسلة الأولى:
 
@@ -419,17 +463,17 @@ try {
 }
 ```
 
-تستخدم مخططات التشتت خلايا X وY منفصلة، وتستخدم مخططات الفقاعات أيضًا خلية حجم. امسح فقط الخلية التي تمثل القيمة التي تريد إزالتها. لا تستدعِ [ChartDataPointCollection::clear](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/clear/) عندما تريد الحفاظ على النقاط الأخرى، لأن تلك الطريقة تزيل كل نقطة بيانات من التجميع.
+تستخدم مخططات التشتت خلايا X وY منفصلة، وتستخدم مخططات الفقاعات أيضًا خلية الحجم. امسح فقط الخلية التي تمثل القيمة التي تريد إزالتها. لا تستدعِ [ChartDataPointCollection::clear](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/#clear) عندما ترغب في الحفاظ على النقاط الأخرى، لأن هذه الطريقة تحذف كل النقاط من التجميع.
 
 ## **التحكم في عرض الخلايا الفارغة**
 
-الخلايا المخفية التي تحتوي على قيم هي حالة منفصلة عن الخلايا الفارغة. لإدراج البيانات من الصفوف والأعمدة المخفية، انظر إلى [إدراج البيانات من الصفوف والأعمدة المخفية](/slides/ar/php-java/chart-workbook/#include-data-from-hidden-rows-and-columns).
+الخلايا المخفية التي تحتوي على قيم تُعَدّ حالة منفصلة عن الخلايا الفارغة. لتضمين أو استبعاد البيانات من صفوف وأعمدة ورقة العمل المخفية، راجع [Include Data from Hidden Rows and Columns](/slides/ar/php-java/chart-workbook/#include-data-from-hidden-rows-and-columns).
 
-خلية دفتر عمل فارغة تمثل بيانات مفقودة؛ الخلية التي تحتوي على `0` تمثل قيمة رقمية معروفة. استدعِ [ChartDataCell::setValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatacell/setvalue/) مع `null` لجعل الخلية فارغة. الصفر الرقمي يظل صفرًا بغض النظر عن إعداد الخلية الفارغة.
+تمثل الخلية الفارغة في دفتر العمل بيانات مفقودة؛ الخلية التي تحتوي على `0` تمثل قيمة عددية معروفة. استدعِ [ChartDataCell::setValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatacell/#setValue) مع `null` لجعل الخلية فارغة. الصفر الرقمي يبقى صفرًا بغض النظر عن إعداد الخلايا الفارغة.
 
-استخدم [Chart::setDisplayBlanksAs](https://reference.aspose.com/slides/php-java/aspose.slides/chart/setdisplayblanksas/) لاختيار طريقة عرض الخلايا الفارغة في المخطط. هذا الإعداد يُطبق على المخطط بأكمله. يغيّر طريقة رسم الفراغات، دون ملء خلية دفتر العمل الفارغة بالصفر أو قيمة محسوبة.
+استخدم [Chart::setDisplayBlanksAs](https://reference.aspose.com/slides/php-java/aspose.slides/chart/#setDisplayBlanksAs) لاختيار كيفية عرض المخطط للخلايا الفارغة. يُطبق هذا الإعداد على المخطط بأكمله. يغيّر طريقة رسم الفراغات دون ملء الخلية الفارغة بالصفر أو قيمة مُقربة.
 
-المثال المستقل التالي ينشئ مخططًا خطيًا بسلسلة واحدة، يمسح القيمة لليوم 3، ويحفظ المخطط نفسه بكل وضع. لا يلزم ملف إدخال. يستخدم [ChartDataWorkbook](https://reference.aspose.com/slides/php-java/aspose.slides/chartdataworkbook/) الورقة 0، العمود 0 لتسميات الفئات، والعمود 1 للقيم؛ الصف 0 يحمل اسم السلسلة. البيانات النهائية هي `10, 20, empty, 30, 40`.
+المثال المستقل التالي ينشئ مخططًا خطيًا بسلسلة واحدة، يمسح قيمة اليوم الثالث، ويحفظ المخطط نفسه بكل وضع. لا يتطلّب ملف إدخال. يستخدم [ChartDataWorkbook](https://reference.aspose.com/slides/php-java/aspose.slides/chartdataworkbook/) ورقة العمل 0، العمود 0 لتسميات الفئات، والعمود 1 للقيم؛ الصف 0 يحمل اسم السلسلة. البيانات النهائية هي `10, 20, empty, 30, 40`.
 
 ```php
 use aspose\slides\ChartType;
@@ -459,7 +503,7 @@ try {
         $series->getDataPoints()->addDataPointForLineSeries($valueCell);
     }
 
-    // اجعل اليوم 3 فارغًا فعلاً، مع الحفاظ على فئته ونقطة البيانات الخاصة به.
+    // اترك اليوم الثالث فارغًا فعليًا مع الاحتفاظ بفئته ونقطة البيانات الخاصة به.
     $workbook->getCell(0, 3, 1)->setValue(null);
 
     $modes = [DisplayBlanksAsType::Gap, DisplayBlanksAsType::Zero, DisplayBlanksAsType::Span];
@@ -473,17 +517,17 @@ try {
 }
 ```
 
-كل ملف إخراج يخزن الوضع المحدد قبل الحفظ: `empty_cells_Gap.pptx`، `empty_cells_Zero.pptx`، و`empty_cells_Span.pptx`. لحفظ نسخة واحدة فقط، عيّن الوضع المطلوب واحفظ العرض التقديمي مرة واحدة بدلًا من التكرار على الوضعيات.
+كل ملف إخراج يُخزّن الوضع المعين قبل الحفظ: `empty_cells_Gap.pptx`، `empty_cells_Zero.pptx`، و`empty_cells_Span.pptx`. لحفظ نسخة واحدة فقط، عيّن الوضع المطلوب واحفظ العرض التقديمي مرة واحدة بدلاً من التكرار على الأوضاع.
 
-المقارنة أدناه تُظهر نفس البيانات في جميع الملفات الثلاثة. اليوم 3 فارغ في دفتر العمل في كل حالة:
+المقارنة أدناه تُظهر نفس البيانات في جميع الملفات الثلاثة. اليوم الثالث فارغ في دفتر العمل في كل حالة:
 
-![مخططات خطية ببيانات متطابقة: Gap يقطع الخط عند اليوم 3، Zero يخفض الخط إلى الصفر، وSpan يربط اليوم 2 باليوم 4.](display_blanks_as.png)
+![مخططات خطية ببيانات متطابقة: الفجوة تقطع الخط في اليوم الثالث، الصفر يُنزل الخط إلى الصفر، والامتداد يربط اليوم الثاني بالرابع.](display_blanks_as.png)
 
-التأثير المرئي يعتمد على نوع المخطط. يجعل المخطط الخطي جميع الوضعيات الثلاثة سهلة المقارنة. المخططات الشريطية والعمودية لا تحتوي على خط للربط عبر فئة مفقودة، لذا لا يمكن لـ`Span` إنشاء الجزء المتصل المعروض أعلاه؛ قد يبدو العمود المفقود والعمود صفر الارتفاع متشابهين. بالمثل، مخطط التشتت مع العلامات فقط لا يحتوي على خط ربط. لا تتوقع ثلاث نتائج مميزة لكل نوع مخطط؛ تحقق من النتيجة للنوع الذي تستخدمه.
+التأثير المرئي يعتمد على نوع المخطط. يجعل مخطط الخط الثلاثة أوضاع سهلة المقارنة. لا تمتلك المخططات الشريطية والعمودية خطًا للتوصيل عبر فئة مفقودة، لذا لا يمكن لـ `Span` إنتاج الجزء المتصل المذكور أعلاه؛ قد تبدو العمود المفقود وعمود الصفر بنفس الشكل. بالمثل، لا يحتوي مخطط التشتت مع العلامات فقط على خط متصل. لا تتوقع ثلاث نتائج متميزة لكل نوع مخطط؛ تحقق من الإخراج للنوع الذي تستخدمه.
 
-## **تحديد عرض الفجوة بين السلاسل**
+## **تعيين عرض الفجوة بين السلاسل**
 
-عرض الفجوة هو المسافة بين مجموعات الأشرطة أو الأعمدة المتجاورة، يُعبّر عنه كنسبة مئوية من عرض الشريط أو العمود. مثل التداخل، ينتمي إلى مجموعة السلسلة الأصلية وليس إلى سلسلة واحدة. استدعِ [ChartSeriesGroup::setGapWidth](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/setgapwidth/) مرة واحدة للمجموعة. القيمة الأكبر تُنشئ مساحة أكبر بين المجموعات؛ القيمة الأصغر تجعلها أكثر كثافة.
+عرض الفجوة هو المسافة بين مجموعات الأشرطة أو الأعمدة المتجاورة، يُعبّر عنها كنسبة مئوية من عرض العمود أو الشريط. مثل التراكب، ينتمي إلى مجموعة السلسلة الأصلية وليس إلى سلسلة واحدة. استدعِ [ChartSeriesGroup::setGapWidth](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/#setGapWidth) مرة واحدة للمجموعة. قيمة أكبر تُنشئ مساحة أكبر بين المجموعات؛ قيمة أصغر تجعلها أكثر كثافة.
 
 المثال التالي يغيّر عرض الفجوة ويحفظ العرض التقديمي النهائي فقط:
 
@@ -509,15 +553,17 @@ try {
 }
 ```
 
+النتيجة:
+
 ![عرض الفجوة](gap_width.png)
 
 ## **إظهار أو إخفاء خطوط السلسلة**
 
-خطوط السلسلة تُربط بصريًا أجزاء المخطط ذات الصلة. استخدم [ChartSeriesGroup::setSeriesLines](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/setserieslines/) لإظهارها أو إخفائها في المخططات الشريطية المتراكبة المدعومة وOfPie. في المخططات الشريطية والعمودية المتراكبة ذات البعدين، تربط حدود المكدس المقابلة عبر الفئات. في مخططات Pie of Pie وBar of Pie، تربط الرسم الأساسي بالرسم الثانوي. هذا الإعداد ليس موصلاً عامًا للأنواع الأخرى من المخططات.
+خطوط السلسلة تُربط بصريًا أجزاءً ذات صلة من المخطط. استخدم [ChartSeriesGroup::setSeriesLines](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/#setSeriesLines) لإظهارها أو إخفائها في المخططات الداعمة للبار المتراكم وOfPie. في المخططات المتراكمية ذات البعدين للبار والعمود، تُربط حدود الطبقة المقابلة عبر الفئات. في مخططات Pie of Pie وBar of Pie، تُربط الرسم الرئيسي بالرسم الثانوي. هذا الإعداد ليس موصلًا عامًا لأنواع المخططات الأخرى.
 
-احصل على المجموعة عبر [ChartSeries::getParentSeriesGroup](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/getparentseriesgroup/). يطبق الإعداد على كل سلسلة في تلك المجموعة. [ChartSeries::hasSeriesLines](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/hasserieslines/) للقراءة فقط ويعكس إعداد مجموعة الأصل؛ استدعِ مُعدِّل المجموعة لتحديثه.
+ادخل إلى المجموعة عبر [ChartSeries::getParentSeriesGroup](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getParentSeriesGroup). يُطبق الإعداد على كل سلسلة في تلك المجموعة. [ChartSeries::hasSeriesLines](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#hasSeriesLines) للقراءة فقط ويعكس إعداد المجموعة الأصلية؛ استدعِ محدد المجموعة لتحديثه.
 
-المثال التالي يُنشئ مخططًا واحدًا من نوع [ChartType::PieOfPie](https://reference.aspose.com/slides/php-java/aspose.slides/charttype/) ببيانات افتراضية. يحفظ المخطط نفسه مع تمكين خطوط السلسلة ثم تعطيلها، منتجًا عرضين تقديميين للمقارنة.
+المثال التالي ينشئ مخططًا واحدًا من نوع [ChartType::PieOfPie](https://reference.aspose.com/slides/php-java/aspose.slides/charttype/) ببيانات افتراضية. يحفظ المخطط نفسه مع تمكين خطوط السلسلة ثم إيقافها، مُنتجًا عرضين تقديميين للمقارنة.
 
 ```php
 use aspose\slides\ChartType;
@@ -542,51 +588,51 @@ try {
 }
 ```
 
-| خطوط السلسلة مفعلة | خطوط السلسلة مُعطلة |
+| خطوط السلسلة مفعلة | خطوط السلسلة معطلة |
 | --- | --- |
-| ![مخطط Pie of Pie مع تمكين خطوط السلسلة](series_lines_enabled.png) | ![مخطط Pie of Pie مع تعطيل خطوط السلسلة](series_lines_disabled.png) |
-| الخطان يربطان الفطيرة الرئيسية بالفطيرة الثانوية. | تظل الفطيرتان مرئيتين، لكن خطوط الاتصال مخفية. |
+| ![مخطط Pie of Pie مع خطوط السلسلة مفعلة](series_lines_enabled.png) | ![مخطط Pie of Pie مع خطوط السلسلة معطلة](series_lines_disabled.png) |
+| الخطان يربطان الفطيرة الرئيسية بالفطيرة الثانوية. | تظل الفطيرتان مرئيتين، لكن الخطوط المتصلة مخفية. |
 
-خطوط السلسلة تختلف عن خطوط القائد لتسميات البيانات التي تربط التسميات بنقاط البيانات؛ خطوط الشبكة التي تُظهر فواصل على محاور المخطط؛ وخطوط المخطط الخطي التي تمثل قيم البيانات. هذا الإعداد لا يتحكم في تلك العناصر.
+تختلف خطوط السلسلة عن خطوط القادة لتسميات البيانات، التي تُربط التسميات بنقاط البيانات؛ خطوط الشبكة التي تُظهر الفواصل على محاور المخطط؛ وخطوط مخطط الخط التي تمثل قيم البيانات. لا يتحكم هذا الإعداد في تلك العناصر.
 
 ## **الأسئلة المتكررة**
 
-**ما هي أنواع المخططات التي تدعم السلاسل البيانية؟**
+**ما أنواع المخططات التي تدعم سلاسل البيانات؟**
 
-جميع أنواع المخططات الممثلة في تعداد [ChartType](https://reference.aspose.com/slides/php-java/aspose.slides/charttype/) تستخدم بيانات المخطط، لكن سلاسلها لا تشترك جميعًا في نفس بنية القيم أو الإعدادات. على سبيل المثال، تستخدم مخططات الفئة الفئات والقيم، وتستخدم مخططات التشتت القيم X وY، وتضيف مخططات الفقاعات أحجام الفقاعات. استخدم طريقة إنشاء نقطة البيانات التي تتطابق مع نوع السلسلة. خيارات مثل التداخل وعرض الفجوة تنطبق فقط على مجموعات الأشرطة أو الأعمدة المتوافقة.
+جميع أنواع المخططات الممثلة في تعداد [ChartType](https://reference.aspose.com/slides/php-java/aspose.slides/charttype/) تستخدم بيانات المخطط، لكن سلاسلها لا تشترك جميعها في نفس هيكل القيم أو الإعدادات. على سبيل المثال، تستخدم مخططات الفئة الفئات والقيم، ومخططات التشتت قيم X وY، ومخططات الفقاعات تضيف أحجام الفقاعات. استخدم طريقة إنشاء نقطة البيانات التي تتطابق مع نوع السلسلة. تنطبق خيارات مثل التراكب وعرض الفجوة فقط على مجموعات الأشرطة أو الأعمدة المتوافقة.
 
-**ما هي مجموعة سلاسل المخطط؟**
+**ما هي مجموعة سلسلة المخطط؟**
 
-تحتوي [ChartSeriesGroup](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/) على سلاسل متوافقة تشترك في إعدادات الرسم على مستوى المجموعة. يمكن أن يحتوي مخطط مركب على أكثر من مجموعة، لذا تغيير المجموعة التي تُوصل من خلال سلسلة لا يعني بالضرورة تغيير كل السلاسل في المخطط.
+تحتوي [ChartSeriesGroup](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/) على سلاسل متوافقة تتشارك إعدادات التخطيط على مستوى المجموعة. يمكن لمخطط مركب أن يحتوي على أكثر من مجموعة، لذا فإن تغيير المجموعة عبر سلسلة واحدة لا يغيّر بالضرورة كل السلاسل في المخطط.
 
 **هل يحتوي المخطط المُنشأ حديثًا على بيانات افتراضية؟**
 
-نعم. بشكل افتراضي، [ShapeCollection::addChart](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/addchart/) يُنشئ سلاسل وعينات فئات وقيم. يمكنك تعديل تلك الخلايا أو مسح كل من مجموعات السلاسل والفئات قبل إضافة مجموعة بيانات مخصصة بالكامل. يمكن أيضًا للتحميل الزائد إنشاء مخطط بدون بيانات افتراضية.
+نعم. بشكل افتراضي، تُنشئ [ShapeCollection::addChart](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addChart) سلاسل وعناصر وفئات وعينات. يمكنك تعديل تلك الخلايا أو مسح كل من تجميعات السلاسل والفئات قبل إضافة مجموعة بيانات مخصصة بالكامل. يمكن لتحميل زائد أيضًا إنشاء مخطط بدون بيانات افتراضية.
 
-**كيف ترتبط كائنات المخطط بخلايا دفتر العمل؟**
+**كيف يتم ربط كائنات المخطط بخلايا دفتر العمل؟**
 
-أسماء السلاسل، تسميات الفئات، وقيم نقاط البيانات تشير إلى خلايا في [ChartDataWorkbook](https://reference.aspose.com/slides/php-java/aspose.slides/chartdataworkbook/). تغيير خلية مُشار إليها يحدث تحديث للعنصر المقابل في المخطط. عندما تبني بيانات مخصصة، حافظ على تواؤم صفوف الفئات وصفوف قيم السلسلة حتى تُرسم كل نقطة تحت الفئة المقصودة.
+تشير أسماء السلاسل، وتسميات الفئات، وقيم نقاط البيانات إلى خلايا في [ChartDataWorkbook](https://reference.aspose.com/slides/php-java/aspose.slides/chartdataworkbook/). يؤدي تغيير خلية مرجعية إلى تحديث العنصر المقابل في المخطط. عند بناء بيانات مخصصة، احرص على محاذاة صفوف الفئات وصفوف قيم السلسلة بحيث تُرسم كل نقطة تحت الفئة المقصودة.
 
-**كيف أمسح نقطة واحدة بدلاً من السلسلة بأكملها؟**
+**كيف يمكنني مسح نقطة واحدة بدلاً من مسح السلسلة بأكملها؟**
 
-اضبط خلية القيمة المعنية إلى `null` للاحتفاظ بموقع الفئة للنقطة كنقطة فارغة. استخدم [ChartDataPointCollection::clear](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/clear/) فقط عندما تريد إزالة كل النقاط من تلك السلسلة. إذا أزلت الفئات أيضًا، فحدّث كل سلسلة بحيث تبقى قيمها متوافقة مع مجموعة الفئات.
+عيّن خلية القيمة ذات الصلة إلى `null` للاحتفاظ بموقع الفئة للنقطة كنقطة فارغة. استخدم [ChartDataPointCollection::clear](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/#clear) فقط عندما تريد حذف جميع النقاط من تلك السلسلة. إذا أزلت الفئات أيضًا، حدّث كل السلاسل بحيث تظل قيمها مُحاذية مع تجميع الفئات.
 
-**كيف يتم عرض النقاط الفارغة؟**
+**كيف تُعرض النقاط الفارغة؟**
 
-النتيجة تعتمد على نوع المخطط والقيمة المكوّنة عبر [Chart::setDisplayBlanksAs](https://reference.aspose.com/slides/php-java/aspose.slides/chart/setdisplayblanksas/). يمكن للمخططات المدعومة عرض الفراغات كفجوات، كقِيَم صفرية، أو بربط النقاط المتجاورة. اختر الإعداد الذي يتطابق مع معنى البيانات المفقودة في عرضك التقديمي. انظر إلى [التحكم في عرض الخلايا الفارغة](#control-the-display-of-empty-cells) للحصول على مثال كامل ومقارنة بصرية.
+النتيجة تعتمد على نوع المخطط والقيمة التي تم تكوينها عبر [Chart::setDisplayBlanksAs](https://reference.aspose.com/slides/php-java/aspose.slides/chart/#setDisplayBlanksAs). يمكن للمخططات المدعومة عرض الفراغات كفجوات، أو كقِيَم صفرية، أو بربط النقاط المتجاورة. اختر الإعداد الذي يتناسب مع معنى البيانات المفقودة في عرضك. راجع [Control the Display of Empty Cells](#control-the-display-of-empty-cells) للمثال الكامل والمقارنة البصرية.
 
 **كيف يتم تنسيق القيم السالبة؟**
 
-للسلاسل الشريطية والعمودية والفقاعية المدعومة، استدعِ [ChartSeries::setInvertIfNegative](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/setinvertifnegative/) واضبط اللون الذي تُرجعه [ChartSeries::getInvertedSolidFillColor](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/getinvertedsolidfillcolor/). يمكنك تجاوز السلوك لنقطة معينة عبر [ChartDataPoint::setInvertIfNegative](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/setinvertifnegative/). هذه الطرق تؤثر على التنسيق، وليس على القيم الرقمية المخزنة.
+بالنسبة إلى السلاسل المدعومة من الأشرطة والأعمدة والفقاعات، استدعِ [ChartSeries::setInvertIfNegative](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#setInvertIfNegative) وحدد اللون المسترجع من [ChartSeries::getInvertedSolidFillColor](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getInvertedSolidFillColor). يمكنك تجاوز السلوك لنقطة فردية باستخدام [ChartDataPoint::setInvertIfNegative](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/#setInvertIfNegative). تؤثر هذه الطرق على التنسيق فقط، لا على القيم الرقمية المخزنة.
 
-**أي تنسيق ينتصر عندما تكون كل من السلسلة والنقطة مُنسقان؟**
+**أي تنسيق ينتصر عندما يتم تنسيق كل من السلسلة والنقطة؟**
 
-تنسيق نقطة البيانات الصريح يتفوق لتلك النقطة. تستمر النقاط الأخرى في استخدام تنسيق السلسلة الصريح أو، إذا لم يُحدد تنسيق السلسلة، نمط المخطط والموضوع التلقائي. إعدادات المجموعة مثل التداخل وعرض الفجوة تتحكم في التخطيط ولا تُعدّ تجاوزات لتنسيق المستوى النقطة.
+يتفوّق تنسيق النقطة الصريح على ذلك للنقطة نفسها. تستمر النقاط الأخرى في استخدام تنسيق السلسلة الصريح أو، عندما لا يُحدَّد تنسيق السلسلة، نمط المخطط والموضوع التلقائي. تتحكم إعدادات المجموعة مثل التراكب وعرض الفجوة في التخطيط ولا تُعدّ تجاوزًا لتنسيق النقطة.
 
 **هل هناك حد لعدد السلاسل التي يمكن أن يحتويها المخطط؟**
 
-لا يفرض Aspose.Slides حدًا ثابتًا منفصلًا لعدد السلاسل. في الواقع، قيود ملف العرض التقديمي، الذاكرة المتاحة، زمن العرض، وقابلية قراءة المخطط تحدد حدًا عمليًا.
+لا يفرض Aspose.Slides حدًا ثابتًا منفصلًا لعدد السلاسل. في الممارسة العملية، تحدد قيود ملف العرض، الذاكرة المتاحة، زمن العرض، وقابلية قراءة المخطط حدودًا عملية.
 
-**ماذا يجب تغييره عندما تكون الأعمدة قريبة جدًا من بعضها أو متباعدة جدًا؟**
+**ماذا ينبغي تعديل عندما تكون الأعمدة قريبة جدًا أو متباعدة كثيرًا؟**
 
-استدعِ [ChartSeriesGroup::setGapWidth](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/setgapwidth/) على مجموعة السلسلة الأصلية المناسبة. زد القيمة لتوسيع المسافة بين المجموعات، أو قللها لجعل المجموعات أقرب إلى بعضها.
+استدعِ [ChartSeriesGroup::setGapWidth](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/#setGapWidth) على مجموعة السلاسل الأصلية المناسبة. زِد القيمة لتوسيع الفجوة بين المجموعات، أو قلّها لتقريب المجموعات من بعضها.

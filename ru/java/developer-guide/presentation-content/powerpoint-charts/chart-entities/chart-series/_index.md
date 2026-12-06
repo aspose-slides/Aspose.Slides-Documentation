@@ -1,5 +1,5 @@
 ---
-title: Управление сериями данных диаграммы в презентациях на Java
+title: Управление сериями данных диаграмм в презентациях на Java
 linktitle: Серии данных
 type: docs
 url: /ru/java/chart-series/
@@ -20,29 +20,29 @@ description: "Узнайте, как управлять сериями диаг�
 ---
 ## **Обзор**
 
-Диаграмма может хранить построенные значения в ячейках рабочей книги или непосредственно как числовые литералы. [IChartSeries](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/) представляет один набор связанных значений, а каждый [IChartDataPoint](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/) представляет точку в этом наборе. Объекты [IChartCategory](https://reference.aspose.com/slides/java/com.aspose.slides/ichartcategory/) предоставляют подписи или значения группировки, общие для серий. В диаграммах, созданных с данными по умолчанию, имена серий, категории и значения точек используют объекты [IChartDataCell](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatacell/) из рабочей книги диаграммы.
+Диаграмма может хранить построенные значения в ячейках рабочей книги или непосредственно как числовые литералы. [IChartSeries](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/) представляет один набор связанных значений, а каждый [IChartDataPoint](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/) представляет точку в этом наборе. Объекты [IChartCategory](https://reference.aspose.com/slides/java/com.aspose.slides/ichartcategory/) предоставляют метки или группирующие значения, общие для всех наборов. В диаграммах, созданных с данными по умолчанию, имена наборов, категории и значения точек используют объекты [IChartDataCell](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatacell/) из рабочей книги диаграммы.
 
-Для типичной категориальной диаграммы рабочая книга по умолчанию использует строку 0 для имён серий, столбец 0 для имён категорий и остальные ячейки для значений серий. Индексы листа, строки и столбца, передаваемые в [IChartDataWorkbook.getCell](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdataworkbook/#getCell-int-int-int-), нумеруются с нуля. Такой макет полезен, когда вы создаёте диаграмму с данными по умолчанию, но не следует предполагать, что каждая существующая диаграмма использует его. Для загруженной презентации проверьте ячейки, на которые ссылаются серии, категории и точки данных, прежде чем менять значения в рабочей книге.
+Для типичной диаграммы категорий рабочая книга по умолчанию использует строку 0 для имен наборов, столбец 0 для имен категорий и остальные ячейки для значений наборов. Индексы листа, строки и столбца, передаваемые в [IChartDataWorkbook.getCell](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdataworkbook/#getCell-int-int-int-), нумеруются с 0. Такой макет удобен при создании диаграммы с данными по умолчанию, но не следует предполагать, что каждая существующая диаграмма использует его. Для загруженной презентации проверьте ячейки, на которые ссылаются наборы, категории и точки данных, прежде чем изменять значения в рабочей книге.
 
-Настройки диаграммы имеют три разных уровня:
+Параметры диаграммы имеют три разных уровня области действия:
 
-- Настройки уровня серии, такие как [IChartSeries.getFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getFormat--), задают внешний вид по умолчанию для всех точек в одной серии.
-- Настройки отдельной точки данных, такие как [IChartDataPoint.getFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/#getFormat--), переопределяют внешний вид серии для одной точки.
-- Настройки группы применяются к совместимым сериям, принадлежащим одному [IChartSeriesGroup](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseriesgroup/). Доступ к группе осуществляется через [IChartSeries.getParentSeriesGroup](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getParentSeriesGroup--) , когда нужно установить параметры, такие как перекрытие или ширина промежутка.
+- Параметры уровня набора, такие как [IChartSeries.getFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getFormat--), задают внешний вид по умолчанию для всех точек в наборе.
+- Параметры точки данных, такие как [IChartDataPoint.getFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/#getFormat--), переопределяют внешний вид набора для отдельной точки.
+- Параметры группы применяются к совместимым наборам, принадлежащим одному [IChartSeriesGroup](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseriesgroup/). Получить группу можно через [IChartSeries.getParentSeriesGroup](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getParentSeriesGroup--) при необходимости задать такие параметры, как перекрытие или ширина промежутка.
 
-Если явное заполнение точки или серии не задано, стиль и тема диаграммы определяют автоматический внешний вид. Когда присутствуют как форматирование серии, так и точки, форматирование точки имеет приоритет для этой точки.
+Если явное заполнение точки или набора не задано, стиль и тема диаграммы определяют автоматический внешний вид. Когда присутствуют как параметры набора, так и параметры точки, параметры точки имеют приоритет для этой точки.
 
-![серий диаграммы PowerPoint](chart-series-powerpoint.png)
+![chart-series-powerpoint](chart-series-powerpoint.png)
 
-Для кластеризованной цилиндрической диаграммы посмотрите, как [изменение 3D типа серии или формы столбца](/slides/ru/java/3d-chart/#change-the-3d-series-type-and-bar-shape) влияет на первую серию.
+Для гистограммы с цилиндрическими столбцами смотрите, как [changing the 3D series type or bar shape](/slides/ru/java/3d-chart/#change-the-3d-series-type-and-bar-shape) влияет на первый набор.
 
-## **Установить значения серии, используя числовые литералы**
+## **Задать значения набора, используя числовые литералы**
 
-Используйте числовые литералы, когда значения серии поступают из данных приложения или вычислений и не требуют ссылок на ячейки листа. Вызовите [setDataSourceTypeForValues](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapointcollection/#setDataSourceTypeForValues-int-) с [DataSourceType.DoubleLiterals](https://reference.aspose.com/slides/java/com.aspose.slides/datasourcetype/#DoubleLiterals) перед присвоением результата [getValue](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/#getValue--) каждой точки через [setAsLiteralDouble](https://reference.aspose.com/slides/java/com.aspose.slides/idoublechartvalue/#setAsLiteralDouble-double-).
+Используйте числовые литералы, когда значения набора поступают из данных приложения или вычислений и не требуют ссылок на ячейки. Вызовите [setDataSourceTypeForValues](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapointcollection/#setDataSourceTypeForValues-int-) с [DataSourceType.DoubleLiterals](https://reference.aspose.com/slides/java/com.aspose.slides/datasourcetype/#DoubleLiterals) перед присвоением каждой точке результата [getValue](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/#getValue--) через [setAsLiteralDouble](https://reference.aspose.com/slides/java/com.aspose.slides/idoublechartvalue/#setAsLiteralDouble-double-).
 
-Параметр коллекции управляет типом источника всех значений точек в этой серии. Метод [getDataSourceType](https://reference.aspose.com/slides/java/com.aspose.slides/ibasechartvalue/#getDataSourceType--) каждой точки возвращает выбранный тип; измените его через параметр коллекции. При `Worksheet` используйте [getAsCell](https://reference.aspose.com/slides/java/com.aspose.slides/isinglecellchartvalue/#getAsCell--) , чтобы получить доступ к ссылочной ячейке. При `DoubleLiterals` используйте [getAsLiteralDouble](https://reference.aspose.com/slides/java/com.aspose.slides/idoublechartvalue/#getAsLiteralDouble--) или `setAsLiteralDouble` для прямого чтения или записи числа.
+Настройка коллекции управляет типом источника всех значений точек в наборе. Метод [getDataSourceType](https://reference.aspose.com/slides/java/com.aspose.slides/ibasechartvalue/#getDataSourceType--) каждой точки возвращает выбранный тип; измените его через настройку коллекции. Для `Worksheet` используйте [getAsCell](https://reference.aspose.com/slides/java/com.aspose.slides/isinglecellchartvalue/#getAsCell--) для доступа к ссылочной ячейке. Для `DoubleLiterals` используйте [getAsLiteralDouble](https://reference.aspose.com/slides/java/com.aspose.slides/idoublechartvalue/#getAsLiteralDouble--) или `setAsLiteralDouble` для чтения или записи числа напрямую.
 
-В следующем примере создаётся столбчатая диаграмма с сериями и категориями по умолчанию, после чего присваиваются вычисленные значения 10, 20 и т.д. существующим точкам первой серии. Пример сохраняет презентацию, открывает её снова и выводит сохранённые значения.
+В следующем примере создаётся столбчатая диаграмма с наборами и категориями по умолчанию, после чего вычисленные значения 10, 20 и т.д. присваиваются существующим точкам первого набора. Затем презентация сохраняется, открывается заново и выводятся сохранённые значения.
 
 ```java
 import com.aspose.slides.*;
@@ -77,15 +77,15 @@ try {
 }
 ```
 
-Тип источника значения точки отдельный от [IChartData.getDataSourceType](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdata/#getDataSourceType--), который определяет конфигурацию внутренней или внешней рабочей книги диаграммы. Использование числовых литералов само по себе не удаляет встроенную рабочую книгу. В этом примере рабочая книга остаётся доступной для меток категорий, имён серий и остальных серий. Смотрите [Рабочая книга диаграммы](/slides/ru/java/chart-workbook/) для управления рабочей книгой.
+Тип источника значения точки отличается от [IChartData.getDataSourceType](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdata/#getDataSourceType--), который определяет конфигурацию внутренней или внешней рабочей книги диаграммы. Использование числовых литералов само по себе не удаляет встроенную рабочую книгу. В этом примере рабочая книга остаётся доступной для меток категорий, имён наборов и остальных наборов. Смотрите [Chart Workbook](/slides/ru/java/chart-workbook/) для управления рабочими книгами.
 
-Для точечных и пузырьковых диаграмм используйте [setDataSourceTypeForXValues](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapointcollection/#setDataSourceTypeForXValues-int-) и [setDataSourceTypeForYValues](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapointcollection/#setDataSourceTypeForYValues-int-), чтобы выбрать источники для [getXValue](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/#getXValue--) и [getYValue](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/#getYValue--). Пузырьковые диаграммы также используют [setDataSourceTypeForBubbleSizes](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapointcollection/#setDataSourceTypeForBubbleSizes-int-) для [getBubbleSize](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/#getBubbleSize--). Установите каждый соответствующий источник в `DoubleLiterals` перед присвоением чисел через метод `setAsLiteralDouble` данного значения.
+Для точечных и пузырчатых диаграмм используйте [setDataSourceTypeForXValues](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapointcollection/#setDataSourceTypeForXValues-int-) и [setDataSourceTypeForYValues](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapointcollection/#setDataSourceTypeForYValues-int-) чтобы выбрать источники для [getXValue](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/#getXValue--) и [getYValue](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/#getYValue--). Пузырчатые диаграммы также используют [setDataSourceTypeForBubbleSizes](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapointcollection/#setDataSourceTypeForBubbleSizes-int-) для [getBubbleSize](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/#getBubbleSize--). Установите каждый применимый источник в `DoubleLiterals` перед присвоением чисел через метод `setAsLiteralDouble` соответствующего значения.
 
-## **Установить перекрытие серий диаграммы**
+## **Задать перекрытие наборов диаграммы**
 
-[IChartSeries.getOverlap](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getOverlap--) сообщает, насколько столбцы или колонки перекрываются в 2‑D диаграмме, от -100 до 100 процентов. Это только для чтения проекция настройки в родительской группе серий. Используйте [IChartSeriesGroup.setOverlap](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseriesgroup/#setOverlap-byte-) , чтобы обновить все совместимые серии в этой группе. Эта опция применяется к типам диаграмм, отображающих группированные столбцы или колонки; она не влияет на несвязанные группы серий в комбинированной диаграмме.
+[IChartSeries.getOverlap](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getOverlap--) сообщает, насколько столбцы или полосы перекрываются в 2D‑диаграмме, от ‑100 до 100 %. Это только чтение проекции параметра группы родительского набора. Используйте [IChartSeriesGroup.setOverlap](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseriesgroup/#setOverlap-byte-) для обновления всех совместимых наборов в этой группе. Параметр применяется к типам диаграмм, отображающим сгруппированные столбцы или полосы; он не затрагивает другие группы наборов в комбинированной диаграмме.
 
-В следующем примере задаётся перекрытие для группы, содержащей первую серию:
+В следующем примере задаётся перекрытие для группы, содержащей первый набор:
 
 ```java
 import com.aspose.slides.*;
@@ -112,13 +112,13 @@ try {
 
 Результат:
 
-![Перекрытие серий](series_overlap.png)
+![The series overlap](series_overlap.png)
 
-## **Изменить цвет заливки серии**
+## **Изменить цвет заливки набора**
 
-Используйте [IChartSeries.getFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getFormat--) , чтобы задать заливку по умолчанию для всей серии. Если у точки уже задана явная заливка, её настройка [IChartDataPoint.getFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/#getFormat--) переопределяет заливку серии для этой точки.
+Используйте [IChartSeries.getFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getFormat--) чтобы задать заливку по умолчанию для всего набора. Если у точки уже задана явная заливка, её настройка [IChartDataPoint.getFormat](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/#getFormat--) переопределяет заливку набора для этой точки.
 
-В следующем примере применяется сплошная синяя заливка к первой серии:
+В следующем примере применяется сплошная синяя заливка к первому набору:
 
 ```java
 import com.aspose.slides.*;
@@ -145,11 +145,11 @@ try {
 
 Результат:
 
-![Цвет серии](series_color.png)
+![The color of the series](series_color.png)
 
-## **Изменить имя серии**
+## **Изменить имя набора**
 
-Имя серии хранится в рабочей книге данных диаграммы и обычно отображается в легенде. В рабочей книге по умолчанию, созданной для кластеризованной столбчатой диаграммы, ячейка B1 находится в строке 0, столбце 1 и содержит имя первой серии. Именованные константы в следующем примере делают эту структуру явной:
+Имя набора хранится в рабочей книге диаграммы и обычно отображается в легенде. В рабочей книге по умолчанию для гистограммы с группированными столбцами ячейка B1 находится в строке 0, столбце 1 и содержит имя первого набора. Именованные константы в следующем примере делают эту структуру явной:
 
 ```java
 import com.aspose.slides.*;
@@ -175,7 +175,7 @@ try {
 }
 ```
 
-Вы также можете обновить ячейку, уже используемую [IChartSeries.getName](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getName--) . Этот подход позволяет не предполагать конкретную строку и столбец в существующей диаграмме:
+Вы также можете обновить ячейку, уже используемую [IChartSeries.getName](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getName--). Такой подход избавляет от предположений о конкретных строках и столбцах в существующей диаграмме:
 
 ```java
 import com.aspose.slides.*;
@@ -202,15 +202,15 @@ try {
 
 Результат:
 
-![Имя серии](series_name.png)
+![The series name](series_name.png)
 
-### **Создать серию с именем из нескольких ячеек**
+### **Создать набор с именем из нескольких ячеек**
 
-Составное имя серии полезно, когда название продукта и период отчёта хранятся в отдельных ячейках рабочей книги. Например, вы можете объединить `Product A` в B1 и `2026` в C1 в одно имя серии, сохраняя обе части привязанными к их исходным ячейкам.
+Составное имя набора полезно, когда название продукта и отчетный период хранятся в разных ячейках рабочей книги. Например, можно объединить `Product A` в B1 и `2026` в C1 в одно имя набора, оставив обе части связанными с их исходными ячейками.
 
-Используйте [IChartDataWorkbook.getCellCollection](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdataworkbook/#getCellCollection-java.lang.String-boolean-) , чтобы получить диапазон имён, затем передайте эту коллекцию в [IChartSeriesCollection.add](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseriescollection/#add-com.aspose.slides.IChartCellCollection-int-). Параметр `skipHiddenCells` определяет, включать ли скрытые ячейки: `true` исключает их, `false` — включает. В этом примере используется `false`, чтобы включить каждую ячейку в диапазон имён.
+Используйте [IChartDataWorkbook.getCellCollection](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdataworkbook/#getCellCollection-java.lang.String-boolean-) для получения диапазона имён, затем передайте эту коллекцию в [IChartSeriesCollection.add](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseriescollection/#add-com.aspose.slides.IChartCellCollection-int-). Параметр `skipHiddenCells` задаёт, включать ли скрытые ячейки: `true` — исключить, `false` — включить. В этом примере используется `false`, чтобы включить все ячейки диапазона имён.
 
-В следующем примере создаётся презентация с одной серией и двумя точками данных. Ячейки B1:C1 содержат только имя серии; A2:A3 — метки категорий, а B2:B3 — числовые значения.
+В следующем примере создаётся презентация с одним набором и двумя точками данных. Ячейки B1:C1 содержат только имя набора; A2:A3 — метки категорий, B2:B3 — числовые значения.
 
 ```java
 import com.aspose.slides.*;
@@ -250,15 +250,45 @@ try {
 }
 ```
 
-Получившееся имя серии — `Product A 2026`, с пробелом между двумя значениями ячеек. Легенда отображает его как одну запись для обеих колонок. Ниже изображён результат:
+Получившееся имя набора — `Product A 2026`, между двумя значениями ячеек вставлен пробел. Легенда отображает его как одну запись для обеих колонок. На изображении ниже показан результат:
 
-![Столбчатая диаграмма с значениями Север и Юг и составным именем серии Product A 2026 в легенде](composite_series_name.png)
+![Column chart with North and South values and the composite series name Product A 2026 in the legend](composite_series_name.png)
 
-## **Получить автоматический цвет заливки серии**
+### **Получить исходные ячейки имён наборов**
 
-[IChartSeries.getAutomaticSeriesColor](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getAutomaticSeriesColor--) возвращает цвет, вычисленный на основе индекса серии и стиля диаграммы. Это цвет, используемый, когда заливка серии не задана явно. Вызов метода считывает вычисленный цвет; он не назначает новую заливку.
+Чтобы выяснить, откуда берётся имя набора, прочитайте [IChartSeries.getName](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getName--) и проверьте его [getDataSourceType](https://reference.aspose.com/slides/java/com.aspose.slides/ibasechartvalue/#getDataSourceType--). Для `Worksheet` метод [getCellsAddressInWorkbook](https://reference.aspose.com/slides/java/com.aspose.slides/istringchartvalue/#getCellsAddressInWorkbook--) возвращает адрес ячеек, поставляющих имя. Этот адрес не включает числовые значения набора и не представляет полный диапазон данных диаграммы.
 
-В следующем примере выводится автоматический цвет каждой серии по умолчанию:
+Для других типов источников метод возвращает пустую строку. Набор всё равно может иметь имя, например строковый литерал, даже если адрес рабочей книги недоступен.
+
+В следующем примере считается, что первая фигура на первом слайде `sample.pptx` — это диаграмма. Некоторые имена наборов берутся из ячеек, а одно — из строкового литерала. Пример выводит каждое имя, его тип источника и, при наличии, адрес листа.
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation("sample.pptx");
+try {
+    IChart chart = (IChart) presentation.getSlides().get_Item(0).getShapes().get_Item(0);
+
+    for (IChartSeries series : chart.getChartData().getSeries()) {
+        IStringChartValue name = series.getName();
+        String address = name.getCellsAddressInWorkbook();
+        int sourceType = name.getDataSourceType();
+        String source = sourceType == DataSourceType.Worksheet ? "Worksheet" : "StringLiterals";
+
+        System.out.println("Series name: " + name);
+        System.out.println("Data source: " + source);
+        System.out.println(address == null || address.isEmpty() ? "No worksheet address is available for this source type." : "Worksheet address: " + address);
+    }
+} finally {
+    presentation.dispose();
+}
+```
+
+## **Получить автоматический цвет заливки набора**
+
+[IChartSeries.getAutomaticSeriesColor](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getAutomaticSeriesColor--) возвращает цвет, рассчитанный из индекса набора и стиля диаграммы. Это цвет, используемый, когда заливка набора явно не задана. Вызов метода только читает рассчитанный цвет; он не задаёт новую заливку.
+
+В следующем примере выводится автоматический цвет каждого набора по умолчанию:
 
 ```java
 import com.aspose.slides.*;
@@ -291,13 +321,13 @@ Series 1: java.awt.Color[r=192,g=80,b=77]
 Series 2: java.awt.Color[r=155,g=187,b=89]
 ```
 
-Точные цвета зависят от стиля диаграммы и темы.
+Точные цвета зависят от стиля и темы диаграммы.
 
-## **Установить инвертированный цвет заливки для серии диаграммы**
+## **Задать инвертированный цвет заливки для набора диаграммы**
 
-Для серий типа столбец, колонка и пузырь, [IChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#setInvertIfNegative-boolean-) может отображать отрицательные значения другой заливкой. Установите обычную заливку серии как сплошную, включите инверсию и задайте цвет отрицательного значения через [IChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getInvertedSolidFillColor--) . Отрицательные числа в рабочей книге остаются неизменными; меняется только цвет их отображения.
+Для наборов столбцов, полос и пузырей [IChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#setInvertIfNegative-boolean-) может отображать отрицательные значения другой заливкой. Задайте обычную заливку набора сплошной, включите инверсию и задайте цвет отрицательных значений через [IChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getInvertedSolidFillColor--). Отрицательные числа в рабочей книге остаются без изменений; меняется только их цвет отображения.
 
-В следующем примере заменяются данные диаграммы по умолчанию одной серией. В листе строка 0 содержит имя серии, столбец 0 — названия категорий, а столбец 1 — значения:
+В следующем примере заменяются данные диаграммы одним набором. Строка 0 листа содержит имя набора, столбец 0 — названия категорий, столбец 1 — значения:
 
 ```java
 import com.aspose.slides.*;
@@ -354,9 +384,9 @@ try {
 
 Результат:
 
-![Инвертированный сплошной цвет заливки](inverted_solid_fill_color.png)
+![The inverted solid fill color](inverted_solid_fill_color.png)
 
-Можно включить инверсию для одной точки через [IChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/#setInvertIfNegative-boolean-). В следующем примере инверсия отключена для серии и включена только для выбранной точки. Точке также присвоено отрицательное значение, чтобы эффект был виден:
+Инверсию можно включить для отдельной точки через [IChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/#setInvertIfNegative-boolean-). В следующем примере инверсия отключена для набора и включена только для выбранной точки, которой также присвоено отрицательное значение, чтобы эффект был виден:
 
 ```java
 import com.aspose.slides.*;
@@ -390,11 +420,11 @@ try {
 }
 ```
 
-## **Очистить значение конкретной точки данных**
+## **Очистить конкретное значение точки данных**
 
-Чтобы сделать одну точку пустой, не удаляя остальные, установите её ячейку в рабочей книге в `null`. Для столбчатой диаграммы отображаемое значение доступно через [IChartDataPoint.getValue](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/#getValue--) . Точка остаётся на той же позиции категории, но диаграмма рассматривает её значение как пустое согласно настройкам пустых значений диаграммы.
+Чтобы сделать одну точку пустой, не удаляя остальные, задайте её ячейку в рабочей книге `null`. Для столбчатой диаграммы построенное значение доступно через [IChartDataPoint.getValue](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/#getValue--). Точка остаётся на той же позиции категории, но диаграмма воспринимает её значение как пустое согласно настройкам отображения пустых значений.
 
-В следующем примере очищается только вторая точка первой серии:
+В следующем примере очищается только вторая точка первого набора:
 
 ```java
 import com.aspose.slides.*;
@@ -419,17 +449,17 @@ try {
 }
 ```
 
-Точечные диаграммы используют отдельные ячейки X и Y, а пузырьковые диаграммы также используют ячейку размера. Очищайте только ячейку, представляющую значение, которое вы хотите удалить. Не вызывайте [IChartDataPointCollection.clear](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapointcollection/#clear--) , если хотите сохранить остальные точки, поскольку этот метод удаляет все точки данных из коллекции.
+Точечные диаграммы используют отдельные ячейки X и Y, а пузырчатые — ещё и ячейку размера. Очистите только ту ячейку, которая соответствует удаляемому значению. Не вызывайте [IChartDataPointCollection.clear](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapointcollection/#clear--) если хотите оставить остальные точки, поскольку этот метод удаляет все точки из коллекции.
 
 ## **Управление отображением пустых ячеек**
 
-Скрытые ячейки, содержащие значения, являются отдельным случаем от пустых ячеек. Чтобы включать или исключать данные из скрытых строк и столбцов листа, смотрите [Включать данные из скрытых строк и столбцов](/slides/ru/java/chart-workbook/#include-data-from-hidden-rows-and-columns).
+Скрытые ячейки, содержащие значения, — отдельный случай от пустых ячеек. Чтобы включать или исключать данные из скрытых строк и столбцов листа, смотрите [Include Data from Hidden Rows and Columns](/slides/ru/java/chart-workbook/#include-data-from-hidden-rows-and-columns).
 
-Пустая ячейка рабочей книги представляет отсутствующие данные; ячейка, содержащая `0`, представляет известное числовое значение. Вызовите [IChartDataCell.setValue](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatacell/#setValue-java.lang.Object-) с `null`, чтобы сделать ячейку пустой. Числовой ноль остаётся нулём независимо от настройки пустой ячейки.
+Пустая ячейка рабочей книги представляет отсутствие данных; ячейка со значением `0` представляет известное числовое значение. Вызовите [IChartDataCell.setValue](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatacell/#setValue-java.lang.Object-) с `null`, чтобы сделать ячейку пустой. Числовой ноль остаётся нулём независимо от настройки пустой ячейки.
 
-Используйте [IChart.setDisplayBlanksAs](https://reference.aspose.com/slides/java/com.aspose.slides/ichart/#setDisplayBlanksAs-int-) , чтобы выбрать способ отображения пустых ячеек в диаграмме. Эта настройка применяется ко всей диаграмме. Она меняет способ построения пустых мест, не заполняя пустую ячейку рабочей книги нулём или интерполированным значением.
+Используйте [IChart.setDisplayBlanksAs](https://reference.aspose.com/slides/java/com.aspose.slides/ichart/#setDisplayBlanksAs-int-) для выбора способа отображения пустых ячеек диаграммой. Эта настройка применяется ко всей диаграмме. Она изменяет способ построения пустот, не заполняя пустую ячейку нулём или интерполированным значением.
 
-В следующем автономном примере создаётся линейная диаграмма с одной серией, очищается значение для Дня 3 и сохраняется та же диаграмма в каждом режиме. Входной файл не требуется. [IChartDataWorkbook](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdataworkbook/) использует лист 0, столбец 0 для меток категорий и столбец 1 для значений; строка 0 содержит имя серии. Финальные данные: `10, 20, empty, 30, 40`.
+В следующем автономном примере создаётся линейная диаграмма с одним набором, очищается значение для 3‑го дня и сохраняется диаграмма в каждом из трех режимов. Входной файл не требуется. [IChartDataWorkbook](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdataworkbook/) использует лист 0, столбец 0 для меток категорий и столбец 1 для значений; строка 0 хранит имя набора. Финальные данные: `10, 20, empty, 30, 40`.
 
 ```java
 import com.aspose.slides.*;
@@ -456,7 +486,7 @@ try {
         series.getDataPoints().addDataPointForLineSeries(valueCell);
     }
 
-    // Оставить день 3 действительно пустым, сохраняя его категорию и точку данных.
+    // Оставить 3‑й день действительно пустым, сохранив его категорию и точку данных.
     workbook.getCell(0, 3, 1).setValue(null);
 
     int[] modes = { DisplayBlanksAsType.Gap, DisplayBlanksAsType.Zero, DisplayBlanksAsType.Span };
@@ -470,19 +500,19 @@ try {
 }
 ```
 
-Каждый выходной файл сохраняет режим, установленный перед сохранением: `empty_cells_Gap.pptx`, `empty_cells_Zero.pptx` и `empty_cells_Span.pptx`. Чтобы сохранить только одну версию, задайте нужный режим и сохраните презентацию один раз вместо перебора режимов.
+Каждый выходной файл хранит режим, выбранный перед сохранением: `empty_cells_Gap.pptx`, `empty_cells_Zero.pptx` и `empty_cells_Span.pptx`. Чтобы сохранить только одну версию, задайте нужный режим и сохраните презентацию один раз вместо итерации по режимам.
 
 Сравнение ниже показывает одинаковые данные во всех трёх файлах. День 3 пуст в рабочей книге в каждом случае:
 
-![Линейные диаграммы с одинаковыми данными: Gap разрывает линию в Дне 3, Zero опускает линию к нулю, а Span соединяет День 2 с Днём 4.](display_blanks_as.png)
+![Line charts with identical data: Gap breaks the line at Day 3, Zero drops the line to zero, and Span connects Day 2 to Day 4.](display_blanks_as.png)
 
-Видимый эффект зависит от типа диаграммы. Линейная диаграмма позволяет легко сравнивать все три режима. Для столбчатых и колонных диаграмм нет линии для соединения через отсутствующую категорию, поэтому `Span` не может создать соединительный сегмент, показанный выше; отсутствующий столбец и столбец нулевой высоты могут выглядеть одинаково. Аналогично, точечная диаграмма только с маркерами не имеет соединительной линии. Не ожидайте трёх разных результатов для каждого типа диаграммы; проверьте вывод для используемого типа.
+Видимый эффект зависит от типа диаграммы. На линейной диаграмме легко сравнить все три режима. У столбчатых и колонных диаграмм нет линии, соединяющей пропущенную категорию, поэтому `Span` не может создать соединительный сегмент, показанный выше; пропущенный столбец и столбец нулевой высоты могут выглядеть одинаково. Аналогично, точечная диаграмма только с маркерами не имеет соединительной линии. Не ожидайте три различных результата для каждого типа диаграммы; проверьте вывод для используемого типа.
 
-## **Установить ширину промежутка между сериями**
+## **Задать ширину промежутка между наборами**
 
-Ширина промежутка — это пространство между соседними кластерами столбцов или колонок, выраженное в процентах от ширины столбца или колонки. Как и перекрытие, она относится к родительской группе серий, а не к отдельной серии. Вызовите [IChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseriesgroup/#setGapWidth-int-) один раз для группы. Большое значение создаёт больше пространства между кластерами; меньшее — делает их плотнее.
+Ширина промежутка — расстояние между соседними кластерами столбцов или полос, выраженное в процентах от их ширины. Как и перекрытие, она относится к родительской группе наборов, а не к отдельному набору. Вызовите [IChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseriesgroup/#setGapWidth-int-) один раз для группы. Большее значение создаёт больше пространства между кластерами; меньшее — делает их плотнее.
 
-В следующем примере изменяется ширина промежутка и сохраняется только окончательная презентация:
+В следующем примере меняется ширина промежутка и сохраняется только окончательная презентация:
 
 ```java
 import com.aspose.slides.*;
@@ -508,15 +538,15 @@ try {
 
 Результат:
 
-![Ширина промежутка](gap_width.png)
+![The gap width](gap_width.png)
 
-## **Показать или скрыть линии серии**
+## **Показать или скрыть линии наборов**
 
-Линии серии визуально соединяют связанные части диаграммы. Используйте [IChartSeriesGroup.setSeriesLines](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseriesgroup/#setSeriesLines-boolean-) , чтобы показать или скрыть их в поддерживаемых сложенных столбчатых и OfPie диаграммах. В двумерных сложенных столбчатых и колонных диаграммах они соединяют соответствующие границы стеков между категориями. В диаграммах Pie of Pie и Bar of Pie они соединяют основной график со вторичным. Эта настройка не является универсальным соединителем для других типов диаграмм.
+Линии наборов визуально соединяют связанные части диаграммы. Используйте [IChartSeriesGroup.setSeriesLines](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseriesgroup/#setSeriesLines-boolean-) чтобы показать или скрыть их в поддерживаемых stacked bar и OfPie диаграммах. В двумерных stacked bar и column диаграммах они соединяют соответствующие границы стеков по категориям. В Pie of Pie и Bar of Pie они соединяют основную диаграмму с вторичной. Эта настройка не является универсальным соединителем для других типов диаграмм.
 
-Получите доступ к группе через [IChartSeries.getParentSeriesGroup](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getParentSeriesGroup--) . Настройка применяется ко всем сериям в этой группе. [IChartSeries.hasSeriesLines](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#hasSeriesLines--) только для чтения и отражает настройку родительской группы; вызовите сеттер группы, чтобы обновить её.
+Получите доступ к группе через [IChartSeries.getParentSeriesGroup](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getParentSeriesGroup--). Настройка применяется ко всем наборам в этой группе. [IChartSeries.hasSeriesLines](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#hasSeriesLines--) доступен только для чтения и отражает настройку группы; используйте сеттер группы для её изменения.
 
-В следующем примере создаётся одна диаграмма [PieOfPie](https://reference.aspose.com/slides/java/com.aspose.slides/charttype/#PieOfPie) с данными по умолчанию. Она сохраняет одну и ту же диаграмму с включёнными линиями серии, а затем с отключёнными, получая две презентации для сравнения.
+В следующем примере создаётся одна диаграмма [PieOfPie](https://reference.aspose.com/slides/java/com.aspose.slides/charttype/#PieOfPie) с данными по умолчанию. Диаграмма сохраняется дважды: сначала с включёнными линиями наборов, затем без них, получая две презентации для сравнения.
 
 ```java
 import com.aspose.slides.*;
@@ -539,51 +569,51 @@ try {
 }
 ```
 
-| Линии серии включены | Линии серии отключены |
+| Линии наборов включены | Линии наборов отключены |
 | --- | --- |
-| ![Диаграмма Pie of Pie с включёнными линиями серии](series_lines_enabled.png) | ![Диаграмма Pie of Pie с отключёнными линиями серии](series_lines_disabled.png) |
-| Эти две линии соединяют главный пирог со вторичным пирогом. | Оба пирога остаются видимыми, но соединительные линии скрыты. |
+| ![Pie of Pie chart with series lines enabled](series_lines_enabled.png) | ![Pie of Pie chart with series lines disabled](series_lines_disabled.png) |
+| Две линии соединяют основной круг со вторичным. | Оба круга видны, но соединительные линии скрыты. |
 
-Линии серии отличаются от линий-указателей меток данных, которые соединяют подписи с их точками; от сеточных линий, отмечающих интервалы по осям диаграммы; и от линий в линейной диаграмме, представляющих значения данных. Эта настройка не управляет этими элементами.
+Линии наборов отличаются от линий‑соединителей подписей данных, которые соединяют подписи с точками; от сеток, которые отмечают интервалы по осям; и от линий в линейных диаграммах, представляющих значения. Эта настройка не управляет этими элементами.
 
 ## **FAQ**
 
-**Какие типы диаграмм поддерживают серии данных?**
+**Какие типы диаграмм поддерживают наборы данных?**
 
-Все типы диаграмм, представленные перечислением [ChartType](https://reference.aspose.com/slides/java/com.aspose.slides/charttype/) , используют данные диаграммы, но их серии не имеют одинаковой структуры значений или настроек. Например, категориальные диаграммы используют категории и значения, точечные — значения X и Y, а пузырьковые добавляют размеры пузырей. Используйте метод создания точек данных, соответствующий типу серии. Параметры, такие как перекрытие и ширина промежутка, применяются только к совместимым группам столбцов или колонок.
+Все типы диаграмм, перечисленные в перечислении [ChartType](https://reference.aspose.com/slides/java/com.aspose.slides/charttype/), используют данные диаграммы, но их наборы не все имеют одинаковую структуру значений или параметры. Например, диаграммы категорий используют категории и значения, точечные — X и Y, а пузырчатые — ещё и размеры пузырей. Выбирайте метод создания точек, соответствующий типу набора. Параметры, такие как перекрытие и ширина промежутка, применимы только к совместимым группам столбцов или полос.
 
-**Что такое группа серий диаграммы?**
+**Что такое группа наборов диаграммы?**
 
-[IChartSeriesGroup](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseriesgroup/) содержит совместимые серии, которые делят настройки построения на уровне группы. Комбинированная диаграмма может содержать более одной группы, поэтому изменение группы, полученной через одну серию, не обязательно изменит все серии в диаграмме.
+[IChartSeriesGroup](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseriesgroup/) содержит совместимые наборы, которые разделяют параметры построения уровня группы. Комбинированная диаграмма может содержать более одной группы, поэтому изменение группы, полученной через один набор, не обязательно меняет все наборы в диаграмме.
 
-**Содержит ли вновь созданная диаграмма данные по умолчанию?**
+**Создаётся ли в новой диаграмме набор данных по умолчанию?**
 
-Да. По умолчанию [IShapeCollection.addChart](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addChart-int-float-float-float-float-) создаёт примерные серии, категории и значения. Вы можете изменить эти ячейки или очистить как коллекции серий, так и категорий перед добавлением полностью пользовательского набора данных. Перегрузка может также создать диаграмму без данных по умолчанию.
+Да. По умолчанию [IShapeCollection.addChart](https://reference.aspose.com/slides/java/com.aspose.slides/ishapecollection/#addChart-int-float-float-float-float-) создаёт примерные наборы, категории и значения. Вы можете редактировать эти ячейки или очистить коллекции наборов и категорий перед добавлением полностью пользовательского набора данных. Существуют перегрузки, позволяющие создать диаграмму без данных по умолчанию.
 
 **Как объекты диаграммы связаны с ячейками рабочей книги?**
 
-Имена серий, подписи категорий и значения точек данных ссылаются на ячейки в [IChartDataWorkbook](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdataworkbook/). Изменение ссылочной ячейки обновляет соответствующий элемент диаграммы. При построении пользовательских данных сохраняйте выравнивание строк категорий и строк значений серий, чтобы каждая точка была построена под нужной категорией.
+Имена наборов, метки категорий и значения точек данных ссылаются на ячейки в [IChartDataWorkbook](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdataworkbook/). Изменение ссылки ячейки обновляет соответствующий элемент диаграммы. При построении пользовательских данных следите, чтобы строки категорий и строки значений наборов оставались согласованными, чтобы каждая точка отображалась под нужной категорией.
 
-**Как очистить одну точку, а не всю серию?**
+**Как очистить одну точку, а не весь набор?**
 
-Установите соответствующую ячейку значения в `null`, чтобы сохранить позицию категории точки как пустую точку. Используйте [IChartDataPointCollection.clear](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapointcollection/#clear--) только когда хотите удалить все точки из этой серии. Если вы также удаляете категории, обновите каждую серию, чтобы их значения оставались согласованными с коллекцией категорий.
+Задайте соответствующей ячейке значение `null`, чтобы сохранить позицию категории точки как пустую. Используйте [IChartDataPointCollection.clear](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapointcollection/#clear--) только когда нужно удалить все точки из набора, потому что этот метод удаляет каждую точку.
 
 **Как отображаются пустые точки?**
 
-Результат зависит от типа диаграммы и значения, настроенного через [IChart.setDisplayBlanksAs](https://reference.aspose.com/slides/java/com.aspose.slides/ichart/#setDisplayBlanksAs-int-) . Поддерживаемые диаграммы могут отображать пустоты как разрывы, как нулевые значения или соединяя соседние точки. Выберите настройку, соответствующую смыслу отсутствующих данных в вашей презентации. Смотрите [Управление отображением пустых ячеек](#control-the-display-of-empty-cells) для полного примера и визуального сравнения.
+Результат зависит от типа диаграммы и параметра, заданного через [IChart.setDisplayBlanksAs](https://reference.aspose.com/slides/java/com.aspose.slides/ichart/#setDisplayBlanksAs-int-). Поддерживаемые диаграммы могут показывать пустоты как разрывы, как нулевые значения или соединяя соседние точки. Выберите параметр, соответствующий смыслу отсутствующих данных в вашей презентации. Смотрите раздел [Control the Display of Empty Cells](#control-the-display-of-empty-cells) для полного примера и визуального сравнения.
 
 **Как форматируются отрицательные значения?**
 
-Для поддерживаемых столбчатых, колонных и пузырьковых серий вызовите [IChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#setInvertIfNegative-boolean-) и задайте цвет, возвращаемый [IChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getInvertedSolidFillColor--) . Вы можете переопределить поведение для отдельной точки с помощью [IChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/#setInvertIfNegative-boolean-) . Эти методы влияют на форматирование, а не на сохранённые числовые значения.
+Для поддерживаемых наборов столбцов, полос и пузырей вызовите [IChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#setInvertIfNegative-boolean-) и задайте цвет, возвращаемый [IChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseries/#getInvertedSolidFillColor--). Поведение для отдельной точки можно переопределить через [IChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/java/com.aspose.slides/ichartdatapoint/#setInvertIfNegative-boolean-). Эти методы влияют на оформление, а не на сохранённые числовые значения.
 
-**Какое форматирование имеет приоритет, когда одновременно отформатированы серия и точка?**
+**Какой формат выигрывает, когда и набор, и точка отформатированы?**
 
-Явное форматирование отдельной точки имеет приоритет для этой точки. Остальные точки продолжают использовать явный формат серии или, если формат серии не определён, автоматический стиль и тему диаграммы. Настройки группы, такие как перекрытие и ширина промежутка, управляют расположением и не являются переопределениями формата на уровне точек.
+Явное форматирование точки данных имеет приоритет для этой точки. Другие точки продолжают использовать явный формат набора или, если формат набора не задан, автоматический стиль и тему диаграммы. Параметры группы, такие как перекрытие и ширина промежутка, управляют расположением и не являются переопределениями формата точек.
 
-**Есть ли ограничение на количество серий в диаграмме?**
+**Есть ли ограничение на количество наборов в диаграмме?**
 
-Aspose.Slides не накладывает отдельного фиксированного ограничения на количество серий. На практике ограничения файлов презентации, доступная память, время рендеринга и читаемость диаграммы определяют практический предел.
+Aspose.Slides не накладывает отдельного фиксированного ограничения количества наборов. На практике ограничивают размер файла презентации, доступная память, время рендеринга и читаемость диаграммы.
 
-**Что следует изменить, когда столбцы слишком близко друг к другу или слишком далеко?**
+**Что менять, когда столбцы слишком близко или слишком далеко друг от друга?**
 
-Вызовите [IChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseriesgroup/#setGapWidth-int-) для соответствующей родительской группы серий. Увеличьте значение, чтобы расширить пространство между кластерами, или уменьшите его, чтобы собрать кластеры ближе.
+Вызовите [IChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/java/com.aspose.slides/ichartseriesgroup/#setGapWidth-int-) для соответствующей родительской группы наборов. Увеличьте значение, чтобы расширить пространство между кластерами, или уменьшите его, чтобы собрать их ближе.

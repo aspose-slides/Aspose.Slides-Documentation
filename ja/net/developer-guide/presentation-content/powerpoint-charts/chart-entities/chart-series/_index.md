@@ -1,48 +1,48 @@
 ---
-title: .NET のプレゼンテーションでチャート データ シリーズを管理する
-linktitle: データ シリーズ
+title: .NET でプレゼンテーションのチャート データ系列を管理する
+linktitle: データ系列
 type: docs
 url: /ja/net/chart-series/
 keywords:
-- チャート シリーズ
-- シリーズのオーバーラップ
-- シリーズの色
-- カテゴリの色
-- シリーズ名
-- データ ポイント
-- シリーズ間ギャップ
+- チャート系列
+- 系列オーバーラップ
+- 系列色
+- カテゴリ色
+- 系列名
+- データポイント
+- 系列ギャップ
 - PowerPoint
 - プレゼンテーション
 - .NET
 - C#
 - Aspose.Slides
-description: "C# を使用してプレゼンテーション内のチャートシリーズ、データポイント、ワークブックセル、書式設定、オーバーラップ、ギャップ幅、および負の値の管理方法を学びます。"
+description: "C# を使用して、プレゼンテーション内のチャート系列、データポイント、ワークブックセル、書式設定、オーバーラップ、ギャップ幅、負の値の管理方法を学びます。"
 ---
 ## **概要**
 
-チャートは、プロットされた値をワークブックのセルに格納することも、数値リテラルとして直接格納することもできます。[IChartSeries](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/) は関連する値のセットを表し、各[IChartDataPoint](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/) はそのシリーズ内のポイントを表します。[IChartCategory](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartcategory/) オブジェクトは、シリーズ間で共有されるラベルまたはグルーピング値を提供します。デフォルトデータで作成されたチャートでは、シリーズ名、カテゴリ、ポイント値はチャートワークブックの[IChartDataCell](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatacell/) オブジェクトを使用します。
+チャートは、プロットされた値をワークブックのセルに保存することも、数値リテラルとして直接保持することもできます。[IChartSeries](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/) は関連する値のセットを表し、各 [IChartDataPoint](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/) はそのシリーズ内のポイントを表します。[IChartCategory](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartcategory/) オブジェクトは、シリーズが共有するラベルまたはグループ化値を提供します。既定データで作成されたチャートでは、シリーズ名、カテゴリ、ポイント値はチャートワークブックの [IChartDataCell](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatacell/) オブジェクトを使用します。
 
-典型的なカテゴリチャートでは、デフォルトのワークブックは行 0 をシリーズ名に、列 0 をカテゴリ名に、残りのセルをシリーズ値に使用します。[IChartDataWorkbook.GetCell](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdataworkbook/getcell/) に渡されるワークシート、行、列のインデックスはゼロベースです。このレイアウトはデフォルトデータでチャートを作成する際に便利ですが、すべての既存チャートがこのレイアウトを使用しているとは限りません。読み込んだプレゼンテーションの場合、ワークブックの値を変更する前に、シリーズ、カテゴリ、データポイントが参照しているセルを確認してください。
+典型的なカテゴリチャートの場合、既定のワークブックは行 0 をシリーズ名に、列 0 をカテゴリ名に、残りのセルをシリーズ値に使用します。[IChartDataWorkbook.GetCell](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdataworkbook/getcell/) に渡されるワークシート、行、および列のインデックスは 0 基準です。このレイアウトは既定データでチャートを作成する際に便利ですが、すべての既存チャートがそれを使用しているとは限りません。読み込んだプレゼンテーションでは、ワークブックの値を変更する前に、シリーズ、カテゴリ、データポイントが参照しているセルを確認してください。
 
-チャート設定には次の 3 つのスコープがあります。
+Chart settings have three different scopes:
 
-- シリーズレベルの設定は、たとえば[IChartSeries.Format](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/format/) のように、1 つのシリーズ内のすべてのポイントのデフォルト外観を提供します。
-- データポイントの設定は、たとえば[IChartDataPoint.Format](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/format/) のように、1 つのポイントに対してシリーズの外観を上書きします。
-- グループ設定は、同じ[IChartSeriesGroup](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/) に属する互換性のあるシリーズに適用されます。オーバーラップやギャップ幅などのオプションを設定する必要がある場合は、[IChartSeries.ParentSeriesGroup](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/parentseriesgroup/) を介してグループにアクセスしてください。
+- **Series-level settings**, such as [IChartSeries.Format](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/format/), provide the default appearance for all points in one series.
+- **Data-point settings**, such as [IChartDataPoint.Format](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/format/), override the series appearance for one point.
+- **Group settings** apply to compatible series that belong to the same [IChartSeriesGroup](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/). Access the group through [IChartSeries.ParentSeriesGroup](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/parentseriesgroup/) when you need to set options such as overlap or gap width.
 
-明示的なポイントまたはシリーズの塗りつぶしが設定されていない場合、チャートのスタイルとテーマが自動的な外観を決定します。シリーズとポイントの両方に書式設定がある場合、ポイントの書式設定がそのポイントに対して優先されます。
+When no explicit point or series fill is set, the chart style and theme determine the automatic appearance. When both series and point formatting are present, the point formatting takes precedence for that point.
 
-![chart-series-powerpoint](chart-series-powerpoint.png)
+![チャートシリーズ（PowerPoint）](chart-series-powerpoint.png)
 
-クラスター化シリンダチャートの場合、[changing the 3D series type or bar shape](/slides/ja/net/3d-chart/#change-the-3d-series-type-and-bar-shape) が最初のシリーズに与える影響をご確認ください。
+For a clustered cylinder chart, see how [3D シリーズの種類またはバー形状の変更](/slides/ja/net/3d-chart/#change-the-3d-series-type-and-bar-shape) affects the first series.
 
 ## **数値リテラルを使用してシリーズの値を設定する**
 
-シリーズの値がアプリケーションデータや計算結果から来ており、ワークシートセル参照が不要な場合は数値リテラルを使用します。[DataSourceTypeForValues](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/datasourcetypeforvalues/) を [DataSourceType.DoubleLiterals](https://reference.aspose.com/slides/net/aspose.slides.charts/datasourcetype/) に設定し、各ポイントの[Value](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/value/) を [AsLiteralDouble](https://reference.aspose.com/slides/net/aspose.slides.charts/idoublechartvalue/asliteraldouble/) で割り当てます。
+Use numeric literals when series values come from application data or calculations and do not need worksheet cell references. Set [DataSourceTypeForValues](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/datasourcetypeforvalues/) to [DataSourceType.DoubleLiterals](https://reference.aspose.com/slides/net/aspose.slides.charts/datasourcetype/) before assigning each point's [Value](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/value/) through [AsLiteralDouble](https://reference.aspose.com/slides/net/aspose.slides.charts/idoublechartvalue/asliteraldouble/).
 
-このコレクション設定は、シリーズ内のすべてのポイント値のソースタイプを制御します。各ポイントの[Value.DataSourceType](https://reference.aspose.com/slides/net/aspose.slides.charts/ibasechartvalue/datasourcetype/) は選択されたタイプを示し、コレクション設定で変更できます。`Worksheet` を使用する場合は [AsCell](https://reference.aspose.com/slides/net/aspose.slides.charts/isinglecellchartvalue/ascell/) で参照セルにアクセスします。`DoubleLiterals` を使用する場合は `AsLiteralDouble` で数値を直接読み書きします。
+The collection setting controls the source type of all point values in that series. Each point's [Value.DataSourceType](https://reference.aspose.com/slides/net/aspose.slides.charts/ibasechartvalue/datasourcetype/) reports the selected type; change it through the collection setting. With `Worksheet`, use [AsCell](https://reference.aspose.com/slides/net/aspose.slides.charts/isinglecellchartvalue/ascell/) to access the referenced cell. With `DoubleLiterals`, use `AsLiteralDouble` to read or write the number directly.
 
-以下の例は、デフォルトのシリーズとカテゴリを持つ縦棒チャートを作成し、最初のシリーズの既存ポイントに 10、20、… と計算された値を割り当てます。プレゼンテーションを保存し、再度開いて格納された値を出力します。
+The following example creates a column chart with default series and categories, then assigns calculated values of 10, 20, and so on to the existing points of its first series. It saves the presentation, reopens it, and prints the stored values.
 
 ```cs
 using System;
@@ -74,15 +74,15 @@ foreach (var point in reopenedSeries.DataPoints)
 }
 ```
 
-ポイント値のソースタイプは、[IChartData.DataSourceType](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdata/datasourcetype/) とは別で、チャートの内部または外部ワークブック構成を示します。数値リテラルを使用しても、埋め込みワークブック自体が自動的に削除されるわけではありません。この例では、ワークブックはカテゴリラベル、シリーズ名、他のシリーズのために引き続き利用可能です。ワークブックの管理については[Chart Workbook](/slides/ja/net/chart-workbook/) を参照してください。
+The point value source type is separate from [IChartData.DataSourceType](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdata/datasourcetype/), which identifies the chart's internal or external workbook configuration. Using numeric literals does not, by itself, remove the embedded workbook. In this example, the workbook remains available for category labels, series names, and the other series. See [Chart Workbook](/slides/ja/net/chart-workbook/) for workbook management.
 
-散布図およびバブルチャートの場合、[DataSourceTypeForXValues](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/datasourcetypeforxvalues/) と [DataSourceTypeForYValues](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/datasourcetypeforyvalues/) を設定して、[XValue](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/xvalue/) と [YValue](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/yvalue/) のソースを選択します。バブルチャートはさらに[DataSourceTypeForBubbleSizes](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/datasourcetypeforbubblesizes/) を使用して[BubbleSize](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/bubblesize/) を指定します。各該当ソースを `DoubleLiterals` に設定し、その値の `AsLiteralDouble` プロパティを通じて数値を割り当てます。
+For scatter and bubble charts, set [DataSourceTypeForXValues](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/datasourcetypeforxvalues/) and [DataSourceTypeForYValues](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/datasourcetypeforyvalues/) to choose the sources for [XValue](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/xvalue/) and [YValue](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/yvalue/). Bubble charts also use [DataSourceTypeForBubbleSizes](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/datasourcetypeforbubblesizes/) for [BubbleSize](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/bubblesize/). Set each applicable source to `DoubleLiterals` before assigning numbers through that value's `AsLiteralDouble` property.
 
 ## **チャートシリーズのオーバーラップを設定する**
 
-[IChartSeries.Overlap](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/overlap/) は、2D チャートにおける棒や縦棒のオーバーラップ率を -100 から 100 パーセントで示します。これは親シリーズグループの設定の読み取り専用投影です。すべての互換シリーズに対してオーバーラップを更新するには、[IChartSeriesGroup.Overlap](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/overlap/) を設定してください。このオプションは、グループ化された棒や縦棒を表示するチャートタイプに適用され、組み合わせチャートの無関係なシリーズグループには影響しません。
+[IChartSeries.Overlap](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/overlap/) reports how much bars or columns overlap in a 2D chart, from -100 through 100 percent. It is a read-only projection of the setting on the parent series group. Set [IChartSeriesGroup.Overlap](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/overlap/) to update every compatible series in that group. This option applies to chart types that display grouped bars or columns; it does not affect unrelated series groups in a combination chart.
 
-次の例は、最初のシリーズを含むグループのオーバーラップを設定します。
+The following example sets the overlap for the group that contains the first series:
 
 ```cs
 using Aspose.Slides;
@@ -96,7 +96,7 @@ const sbyte overlapPercent = 30;
 using var presentation = new Presentation();
 var slide = presentation.Slides[firstSlideIndex];
 
-// 新しいチャートにはサンプルのシリーズ、カテゴリ、値が含まれています。
+// 新しいチャートにはサンプルの系列、カテゴリ、値が含まれています。
 var chart = slide.Shapes.AddChart(ChartType.ClusteredColumn, 20, 20, 500, 200);
 
 var series = chart.ChartData.Series[firstSeriesIndex];
@@ -105,15 +105,15 @@ series.ParentSeriesGroup.Overlap = overlapPercent;
 presentation.Save("series_overlap.pptx", SaveFormat.Pptx);
 ```
 
-結果:
+The result:
 
-![The series overlap](series_overlap.png)
+![シリーズのオーバーラップ](series_overlap.png)
 
 ## **シリーズの塗りつぶし色を変更する**
 
-[IChartSeries.Format](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/format/) を使用して、シリーズ全体のデフォルト塗りつぶしを設定します。ポイントに明示的な塗りつぶしがすでにある場合、その[IChartDataPoint.Format](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/format/) 設定がそのポイントのシリーズ塗りつぶしを上書きします。
+Use [IChartSeries.Format](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/format/) to set the default fill for an entire series. If a point already has an explicit fill, its [IChartDataPoint.Format](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/format/) setting overrides the series fill for that point.
 
-次の例は、最初のシリーズに単色の青い塗りつぶしを適用します。
+The following example applies a solid blue fill to the first series:
 
 ```cs
 using System.Drawing;
@@ -136,13 +136,13 @@ series.Format.Fill.SolidFillColor.Color = Color.Blue;
 presentation.Save("series_color.pptx", SaveFormat.Pptx);
 ```
 
-結果:
+The result:
 
-![The color of the series](series_color.png)
+![シリーズの色](series_color.png)
 
 ## **シリーズ名を変更する**
 
-シリーズ名はチャートデータワークブックに格納され、通常は凡例に表示されます。クラスター化縦棒チャート用にデフォルトで作成されたワークブックでは、セル B1 は行 0、列 1 に位置し、最初のシリーズ名が格納されています。以下の例の名前付き定数は、その構造を明示的に示しています。
+A series name is stored in the chart data workbook and is normally displayed in the legend. In the default workbook created for a clustered column chart, cell B1 is at row 0, column 1 and contains the name of the first series. The named constants in the following example make that structure explicit:
 
 ```cs
 using Aspose.Slides;
@@ -166,7 +166,7 @@ seriesNameCell.Value = "Revenue";
 presentation.Save("series_name.pptx", SaveFormat.Pptx);
 ```
 
-また、[IChartSeries.Name](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/name/) がすでに参照しているセルを更新することもできます。この方法は、既存のチャートで特定の行や列を前提としないため安全です。
+You can also update the cell already referenced by [IChartSeries.Name](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/name/). This approach avoids assuming a particular row and column in an existing chart:
 
 ```cs
 using Aspose.Slides;
@@ -189,17 +189,17 @@ seriesNameCell.Value = "Revenue";
 presentation.Save("series_name.pptx", SaveFormat.Pptx);
 ```
 
-結果:
+The result:
 
-![The series name](series_name.png)
+![シリーズ名](series_name.png)
 
-### **複数セルから名前を作成する**
+### **複数セルから取得した名前でシリーズを作成する**
 
-製品名と報告期間が別々のワークブックセルに格納されている場合、複合的なシリーズ名が便利です。たとえば、セル B1 の `Product A` とセル C1 の `2026` を結合して、両方のソースセルへのリンクを保ったまま単一のシリーズ名にできます。
+A composite series name is useful when a product name and a reporting period are stored in separate workbook cells. For example, you can combine `Product A` in B1 and `2026` in C1 into a single series name while keeping both parts linked to their source cells.
 
-[IChartDataWorkbook.GetCellCollection](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdataworkbook/getcellcollection/) を使用して名前範囲を取得し、そのコレクションを [IChartSeriesCollection.Add](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriescollection/add/) に渡します。`skipHiddenCells` 引数は非表示セルを含めるかどうかを制御します: `true` は除外し、`false` は含めます。この例では `false` を使用して名前範囲内のすべてのセルを含めています。
+Use [IChartDataWorkbook.GetCellCollection](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdataworkbook/getcellcollection/) to retrieve the name range, then pass that collection to [IChartSeriesCollection.Add](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriescollection/add/). The `skipHiddenCells` argument controls whether hidden cells are included: `true` excludes them, while `false` includes them. This example uses `false` to include every cell in the name range.
 
-次の例は、1 つのシリーズと 2 つのデータポイントを持つプレゼンテーションを作成します。セル B1:C1 がシリーズ名だけを供給し、A2:A3 がカテゴリラベル、B2:B3 が数値を供給します。
+The following example creates a presentation with one series and two data points. Cells B1:C1 supply only the series name; A2:A3 supply the category labels, and B2:B3 supply the numeric values.
 
 ```cs
 using Aspose.Slides;
@@ -218,13 +218,13 @@ chart.HasLegend = true;
 var workbook = chart.ChartData.ChartDataWorkbook;
 workbook.Clear(0);
 
-// これらの 2 つのセルがシリーズ名を提供します。
+// これらの2つのセルがシリーズ名を供給します。
 workbook.GetCell(0, 0, 1, "Product A");
 workbook.GetCell(0, 0, 2, "2026");
 var nameCells = workbook.GetCellCollection("Sheet1!$B$1:$C$1", skipHiddenCells: false);
 var series = chart.ChartData.Series.Add(nameCells, ChartType.ClusteredColumn);
 
-// 個別のセルがカテゴリと数値データポイントを提供します。
+// Separate cells supply the categories and numeric data points.
 var northCategory = workbook.GetCell(0, 1, 0, "North");
 var southCategory = workbook.GetCell(0, 2, 0, "South");
 chart.ChartData.Categories.Add(northCategory);
@@ -237,15 +237,42 @@ series.DataPoints.AddDataPointForBarSeries(southValue);
 presentation.Save("composite_series_name.pptx", SaveFormat.Pptx);
 ```
 
-結果として得られるシリーズ名は `Product A 2026` で、2 つのセル値の間にスペースが入ります。凡例ではこの 2 列が 1 つのエントリとして表示されます。以下の画像は保存されたプレゼンテーションからレンダリングしたものです。
+The resulting series name is `Product A 2026`, with a space between the two cell values. The legend displays this as one entry for both columns. The image below was rendered from the saved presentation:
 
-![Column chart with North and South values and the composite series name Product A 2026 in the legend](composite_series_name.png)
+![North と South の値と合成シリーズ名 Product A 2026 を凡例に持つ縦棒グラフ](composite_series_name.png)
+
+### **シリーズ名のソースセルを取得する**
+
+To find out where a series name comes from, read [IChartSeries.Name](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/name/) and check its [DataSourceType](https://reference.aspose.com/slides/net/aspose.slides.charts/ibasechartvalue/datasourcetype/). For `Worksheet`, [GetCellsAddressInWorkbook](https://reference.aspose.com/slides/net/aspose.slides.charts/istringchartvalue/getcellsaddressinworkbook/) returns the address of the cells that supply the name. This address excludes the series' numeric values and does not represent the chart's full data range.
+
+For other source types, the method returns an empty string. A series can still have a name, such as a string literal, even when no worksheet address is available.
+
+The following example assumes that the first shape on the first slide of `sample.pptx` is a chart. Some series names come from worksheet cells, and one is a string literal. The example prints each name, its source type, and its worksheet address when available.
+
+```cs
+using System;
+using Aspose.Slides;
+using Aspose.Slides.Charts;
+
+using var presentation = new Presentation("sample.pptx");
+var chart = (IChart)presentation.Slides[0].Shapes[0];
+
+foreach (var series in chart.ChartData.Series)
+{
+    var name = series.Name;
+    var address = name.GetCellsAddressInWorkbook();
+
+    Console.WriteLine($"Series name: {name}");
+    Console.WriteLine($"Data source: {name.DataSourceType}");
+    Console.WriteLine(string.IsNullOrEmpty(address) ? "No worksheet address is available for this source type." : $"Worksheet address: {address}");
+}
+```
 
 ## **自動シリーズ塗りつぶし色を取得する**
 
-[IChartSeries.GetAutomaticSeriesColor](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/getautomaticseriescolor/) は、シリーズインデックスとチャートスタイルから計算された色を返します。これは、シリーズの塗りつぶしが明示的に定義されていない場合に使用される色です。メソッドを呼び出すだけで色が取得され、新しい塗りつぶしは割り当てられません。
+[IChartSeries.GetAutomaticSeriesColor](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/getautomaticseriescolor/) returns the color calculated from the series index and the chart style. This is the color used when the series fill has not been explicitly defined. Calling the method reads the calculated color; it does not assign a new fill.
 
-次の例は、デフォルトシリーズそれぞれの自動色を出力します。
+The following example prints the automatic color of each default series:
 
 ```cs
 using System;
@@ -268,7 +295,7 @@ for (var seriesIndex = 0; seriesIndex < seriesCount; seriesIndex++)
 }
 ```
 
-デフォルトチャートスタイルの例出力:
+Example output for the default chart style:
 
 ```text
 Series 0: ff4f81bd
@@ -276,13 +303,13 @@ Series 1: ffc0504d
 Series 2: ff9bbb59
 ```
 
-正確な色はチャートスタイルとテーマに依存します。
+The exact colors depend on the chart style and theme.
 
-## **シリーズの負の値用に塗りつぶし色を反転する**
+## **シリーズの反転塗りつぶし色を設定する**
 
-棒、縦棒、バブルシリーズの場合、[IChartSeries.InvertIfNegative](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/invertifnegative/) を使用して負の値を別の塗りつぶしで表示できます。通常のシリーズ塗りつぶしを単色に設定し、反転を有効にし、負の値の色を [IChartSeries.InvertedSolidFillColor](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/invertedsolidfillcolor/) で割り当てます。負の数値はワークブック内でそのまま残り、表示色だけが変わります。
+For bar, column, and bubble series, [IChartSeries.InvertIfNegative](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/invertifnegative/) can display negative values with a different fill. Set the regular series fill to solid, enable inversion, and assign the negative-value color through [IChartSeries.InvertedSolidFillColor](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/invertedsolidfillcolor/). Negative numbers remain unchanged in the workbook; only their display color changes.
 
-次の例は、デフォルトのチャートデータを 1 つのシリーズに置き換えます。ワークシートの行 0 にシリーズ名、列 0 にカテゴリ名、列 1 に値が格納されています。
+The following example replaces the default chart data with one series. Worksheet row 0 contains the series name, column 0 contains category names, and column 1 contains the values:
 
 ```cs
 using System.Drawing;
@@ -335,11 +362,11 @@ series.InvertedSolidFillColor.Color = Color.Red;
 presentation.Save("inverted_solid_fill_color.pptx", SaveFormat.Pptx);
 ```
 
-結果:
+The result:
 
-![The inverted solid fill color](inverted_solid_fill_color.png)
+![反転したソリッド塗りつぶし色](inverted_solid_fill_color.png)
 
-ポイント単位で反転を有効にするには、[IChartDataPoint.InvertIfNegative](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/invertifnegative/) を使用します。以下の例では、シリーズ全体の反転は無効にし、選択したポイントだけに有効にしています。そのポイントには負の値も割り当て、効果が見えるようにしています。
+You can enable inversion for one point through [IChartDataPoint.InvertIfNegative](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/invertifnegative/). In the following example, inversion is disabled for the series and enabled only for the selected point. The point is also assigned a negative value so that the effect is visible:
 
 ```cs
 using System.Drawing;
@@ -373,9 +400,9 @@ presentation.Save("data_point_invert_color_if_negative.pptx", SaveFormat.Pptx);
 
 ## **特定のデータポイントの値をクリアする**
 
-他のポイントを削除せずに 1 つのポイントだけを空にするには、その基になるワークブックセルを `null` に設定します。縦棒チャートの場合、プロットされた値は[IChartDataPoint.YValue](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/yvalue/) から取得できます。データポイントは同じカテゴリ位置に残りますが、チャートはブランク設定に従ってその値を空として扱います。
+To make one point empty without removing the other points, set its backing workbook cell to `null`. For a column chart, the plotted value is available through [IChartDataPoint.YValue](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/yvalue/). The data point stays at the same category position, but the chart treats its value as blank according to the chart's blank-value settings.
 
-次の例は、最初のシリーズの 2 番目のポイントだけをクリアします。
+The following example clears only the second point in the first series:
 
 ```cs
 using Aspose.Slides;
@@ -398,17 +425,17 @@ dataPoint.YValue.AsCell.Value = null;
 presentation.Save("clear_data_point_value.pptx", SaveFormat.Pptx);
 ```
 
-散布図は X と Y のセルが別々に、バブルチャートはサイズセルも使用します。削除したい値に対応するセルだけをクリアしてください。ポイントコレクション全体を削除したいとき以外は [IChartDataPointCollection.Clear](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/clear/) を呼び出さないでください。これはそのシリーズのすべてのデータポイントを削除します。
+Scatter charts use separate X and Y cells, and bubble charts also use a size cell. Clear only the cell that represents the value you intend to remove. Do not call [IChartDataPointCollection.Clear](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/clear/) when you want to keep the other points, because that method removes every data point from the collection.
 
-## **空セルの表示方法を制御する**
+## **空のセルの表示を制御する**
 
-値を含む非表示セルは、空セルとは別のケースです。非表示のワークシート行や列からデータを含めるか除外する方法については、[Include Data from Hidden Rows and Columns](/slides/ja/net/chart-workbook/#include-data-from-hidden-rows-and-columns) を参照してください。
+Hidden cells that contain values are a separate case from empty cells. To include or exclude data from hidden worksheet rows and columns, see [Include Data from Hidden Rows and Columns](/slides/ja/net/chart-workbook/#include-data-from-hidden-rows-and-columns).
 
-空のワークブックセルはデータが欠落していることを表し、`0` が入っているセルは既知の数値を表します。セルを空にしたい場合は[IChartDataCell.Value](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatacell/value/) を `null` に設定します。数値のゼロはブランク設定に関係なくゼロのままです。
+An empty workbook cell represents missing data; a cell containing `0` represents a known numeric value. Set [IChartDataCell.Value](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatacell/value/) to `null` to make a cell empty. A numeric zero remains a zero regardless of the blank-cell setting.
 
-[IChart.DisplayBlanksAs](https://reference.aspose.com/slides/net/aspose.slides.charts/ichart/displayblanksas/) を使用して、チャートが空セルをどのように表示するかを選択します。この設定はチャート全体に適用され、空白のプロット方法を変更しますが、空のワークブックセルにゼロや補間値を自動で埋め込むことはありません。
+Use [IChart.DisplayBlanksAs](https://reference.aspose.com/slides/net/aspose.slides.charts/ichart/displayblanksas/) to choose how the chart displays empty cells. This setting applies to the whole chart. It changes how blanks are plotted, without filling the empty workbook cell with zero or an interpolated value.
 
-次の自己完結型例は、1 系列の折れ線チャートを作成し、Day 3 の値をクリアし、各モードで同じチャートを保存します。入力ファイルは不要です。[IChartDataWorkbook](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdataworkbook/) はワークシート 0、列 0 をカテゴリラベル、列 1 を値に使用し、行 0 にシリーズ名を格納します。最終データは `10, 20, empty, 30, 40` です。
+The following self-contained example creates a line chart with one series, clears the value for Day 3, and saves the same chart with each mode. No input file is required. The [IChartDataWorkbook](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdataworkbook/) uses worksheet 0, column 0 for category labels, and column 1 for values; row 0 holds the series name. The final data is `10, 20, empty, 30, 40`.
 
 ```cs
 using Aspose.Slides;
@@ -437,7 +464,7 @@ for (var i = 0; i < values.Length; i++)
     series.DataPoints.AddDataPointForLineSeries(valueCell);
 }
 
-// Leave Day 3 genuinely empty, while retaining its category and data point.
+// Day 3 を実際に空にし、カテゴリとデータポイントはそのまま残します。
 workbook.GetCell(0, 3, 1).Value = null;
 
 var modes = new[] { DisplayBlanksAsType.Gap, DisplayBlanksAsType.Zero, DisplayBlanksAsType.Span };
@@ -448,19 +475,19 @@ foreach (var mode in modes)
 }
 ```
 
-各出力ファイルは保存前に設定されたモードを保持します: `empty_cells_Gap.pptx`、`empty_cells_Zero.pptx`、`empty_cells_Span.pptx`。1 つだけ保存したい場合は、目的のモードを設定してプレゼンテーションを 1 回だけ保存すれば済みます。
+Each output file stores the mode assigned before saving: `empty_cells_Gap.pptx`, `empty_cells_Zero.pptx`, and `empty_cells_Span.pptx`. To save only one version, assign the desired mode and save the presentation once instead of iterating over the modes.
 
-以下の比較は、3 つのファイルすべてで同じデータがどのように表示されるかを示しています。Day 3 はすべてのワークブックで空です。
+The comparison below shows the same data in all three files. Day 3 is empty in the workbook in every case:
 
-![Line charts with identical data: Gap breaks the line at Day 3, Zero drops the line to zero, and Span connects Day 2 to Day 4.](display_blanks_as.png)
+![Gap は Day 3 で折れ線を切れ目にし、Zero は 0 に落とし、Span は Day 2 から Day 4 を結びつけた線チャートの比較](display_blanks_as.png)
 
-可視効果はチャートタイプに依存します。折れ線チャートは 3 つのモードを比較しやすいですが、棒や縦棒チャートは欠落したカテゴリをつなぐラインがないため、`Span` が上図のような接続セグメントを生成できません。欠落した列とゼロ高さの列は見た目が似ることがあります。同様に、マーカーのみの散布図も接続ラインがありません。すべてのチャートタイプで 3 つの明確な結果が得られるとは限らないので、使用するタイプで出力を確認してください。
+The visible effect depends on the chart type. A line chart makes all three modes easy to compare. Bar and column charts have no line to connect across a missing category, so `Span` cannot produce the connecting segment shown above; a missing column and a zero-height column can also look alike. Similarly, a scatter chart with markers only has no connecting line. Do not expect three distinct results for every chart type; check the output for the type you use.
 
 ## **シリーズのギャップ幅を設定する**
 
-ギャップ幅は、隣接する棒または縦棒クラスター間のスペースを棒または縦棒幅のパーセンテージで表したものです。オーバーラップと同様に、ギャップ幅は個々のシリーズではなく、親シリーズグループに属します。グループ全体に対して一度だけ[IChartSeriesGroup.GapWidth](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/gapwidth/) を設定してください。値を大きくするとクラスター間のスペースが広がり、値を小さくすると密集します。
+Gap width is the space between adjacent bar or column clusters, expressed as a percentage of the bar or column width. Like overlap, it belongs to the parent series group rather than to one series. Set [IChartSeriesGroup.GapWidth](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/gapwidth/) once for the group. A larger value creates more space between clusters; a smaller value makes them denser.
 
-次の例はギャップ幅を変更し、最終プレゼンテーションだけを保存します。
+The following example changes the gap width and saves only the final presentation:
 
 ```cs
 using Aspose.Slides;
@@ -482,17 +509,17 @@ series.ParentSeriesGroup.GapWidth = gapWidthPercent;
 presentation.Save("gap_width_30.pptx", SaveFormat.Pptx);
 ```
 
-結果:
+The result:
 
-![The gap width](gap_width.png)
+![ギャップ幅](gap_width.png)
 
 ## **シリーズラインの表示/非表示を切り替える**
 
-シリーズラインは、チャートの関連部分を視覚的に接続します。[IChartSeriesGroup.HasSeriesLines](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/hasserieslines/) を使用して、サポートされている積み上げ棒および OfPie チャートで表示または非表示にできます。2 次元の積み上げ棒と縦棒チャートでは、カテゴリ間のスタック境界を接続します。Pie of Pie および Bar of Pie チャートでは、メインプロットとサブプロットを接続します。この設定は他のチャートタイプ向けの汎用コネクタではありません。
+Series lines visually connect related parts of a chart. Use [IChartSeriesGroup.HasSeriesLines](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/hasserieslines/) to show or hide them in supported stacked bar and OfPie charts. In two-dimensional stacked bar and column charts, they connect corresponding stack boundaries across categories. In Pie of Pie and Bar of Pie charts, they connect the main plot to the secondary plot. This setting is not a general-purpose connector for other chart types.
 
-グループは[IChartSeries.ParentSeriesGroup](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/parentseriesgroup/) を介してアクセスします。この設定はグループ内のすべてのシリーズに適用されます。[IChartSeries.HasSeriesLines](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/hasserieslines/) は読み取り専用で、親グループの設定を反映します。グループプロパティを変更して更新してください。
+Access the group through [IChartSeries.ParentSeriesGroup](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/parentseriesgroup/). The setting applies to every series in that group. [IChartSeries.HasSeriesLines](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/hasserieslines/) is read-only and reflects the parent group's setting; change the group property to update it.
 
-次の例は、デフォルトデータの[PieOfPie](https://reference.aspose.com/slides/net/aspose.slides.charts/charttype/) チャートを 1 つ作成し、シリーズラインを有効にした状態と無効にした状態で同じチャートを保存し、比較用に 2 つのプレゼンテーションを生成します。
+The following example creates one [PieOfPie](https://reference.aspose.com/slides/net/aspose.slides.charts/charttype/) chart with default data. It saves the same chart with series lines enabled and then disabled, producing two presentations for comparison.
 
 ```cs
 using Aspose.Slides;
@@ -513,51 +540,51 @@ seriesGroup.HasSeriesLines = false;
 presentation.Save("series_lines_disabled.pptx", SaveFormat.Pptx);
 ```
 
-| **シリーズライン有効** | **シリーズライン無効** |
+| シリーズ線が有効 | シリーズ線が無効 |
 | --- | --- |
-| ![Pie of Pie chart with series lines enabled](series_lines_enabled.png) | ![Pie of Pie chart with series lines disabled](series_lines_disabled.png) |
-| 2 本のラインがメインの円をサブの円に接続します。 | 両方の円は表示されますが、接続ラインは非表示になります。 |
+| ![シリーズ線が有効な Pie of Pie チャート](series_lines_enabled.png) | ![シリーズ線が無効な Pie of Pie チャート](series_lines_disabled.png) |
+| The two lines connect the main pie to the secondary pie. | Both pies remain visible, but the connecting lines are hidden. |
 
-シリーズラインは、データラベルのリーダーライン（ラベルとデータポイントを結ぶ線）や、軸目盛りを示すグリッドライン、データ値を表す折れ線チャートのラインとは異なります。この設定はそれらの要素を制御しません。
+Series lines differ from data label leader lines, which connect labels to their data points; gridlines, which mark intervals along chart axes; and the lines in a line chart, which represent data values. This setting does not control those elements.
 
-## **FAQ**
+## **よくある質問**
 
-**どのチャートタイプがデータシリーズをサポートしていますか？**
+**どのチャートタイプがデータ系列をサポートしていますか？**
 
-[ChartType](https://reference.aspose.com/slides/net/aspose.slides.charts/charttype/) 列挙体で表されるすべてのチャートタイプはチャートデータを使用しますが、シリーズの値構造や設定はタイプごとに異なります。たとえば、カテゴリチャートはカテゴリと値を使用し、散布図は X と Y の値、バブルチャートはバブルサイズを追加します。シリーズタイプに合ったデータポイント作成メソッドを使用してください。オーバーラップやギャップ幅などのオプションは、互換性のある棒または縦棒グループにのみ適用されます。
+All chart types represented by the [ChartType](https://reference.aspose.com/slides/net/aspose.slides.charts/charttype/) enumeration use chart data, but their series do not all have the same value structure or settings. For example, category charts use categories and values, scatter charts use X and Y values, and bubble charts add bubble sizes. Use the data-point creation method that matches the series type. Options such as overlap and gap width apply only to compatible bar or column groups.
 
 **チャートシリーズグループとは何ですか？**
 
-[IChartSeriesGroup](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/) は、グループレベルのプロット設定を共有する互換性のあるシリーズを格納します。組み合わせチャートは複数のグループを含むことができるため、あるシリーズを介してアクセスしたグループを変更しても、チャート内のすべてのシリーズが必ずしも変更されるわけではありません。
+An [IChartSeriesGroup](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/) contains compatible series that share group-level plotting settings. A combination chart can contain more than one group, so changing the group reached through one series does not necessarily change every series in the chart.
 
-**新しく作成したチャートにはデフォルトデータが含まれますか？**
+**新しく作成したチャートには既定データが含まれますか？**
 
-はい。デフォルトでは、[IShapeCollection.AddChart](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addchart/) はサンプルのシリーズ、カテゴリ、および値を作成します。これらのセルを編集するか、完全にカスタムのデータセットを追加する前にシリーズとカテゴリのコレクションをクリアできます。オーバーロードを使用すれば、デフォルトデータなしでチャートを作成することも可能です。
+Yes. By default, [IShapeCollection.AddChart](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addchart/) creates sample series, categories, and values. You can edit those cells or clear both the series and category collections before adding a completely custom data set. An overload can also create a chart without default data.
 
-**チャートオブジェクトはワークブックセルとどのように接続されていますか？**
+**チャートオブジェクトはワークブックセルとどのようにリンクしていますか？**
 
-シリーズ名、カテゴリラベル、データポイントの値はすべて[IChartDataWorkbook](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdataworkbook/) のセルを参照しています。参照セルを変更すると、対応するチャート要素が更新されます。カスタムデータを構築する際は、各ポイントが意図したカテゴリの下にプロットされるよう、カテゴリ行とシリーズ値行を揃えてください。
+Series names, category labels, and data-point values reference cells in an [IChartDataWorkbook](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdataworkbook/). Changing a referenced cell updates the corresponding chart element. When you build custom data, keep category rows and series-value rows aligned so that each point is plotted under the intended category.
 
-**シリーズ全体ではなく 1 つのポイントだけをクリアするにはどうすればよいですか？**
+**シリーズ全体ではなく、1 つのポイントだけをクリアするにはどうすればよいですか？**
 
-ポイントのバックエンドセルを `null` に設定して、ポイントのカテゴリ位置は保持したまま空のポイントにします。すべてのポイントを削除したい場合のみ、[IChartDataPointCollection.Clear](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/clear/) を使用してください。これはそのシリーズのすべてのデータポイントを削除します。
+Set the relevant value cell to `null` to retain the point's category position as an empty point. Use [IChartDataPointCollection.Clear](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/clear/) only when you intend to remove all points from that series. If you also remove categories, update every series so their values remain aligned with the category collection.
 
 **空のポイントはどのように表示されますか？**
 
-結果はチャートタイプと[IChart.DisplayBlanksAs](https://reference.aspose.com/slides/net/aspose.slides.charts/ichart/displayblanksas/) の設定に依存します。サポートされるチャートは、空白をギャップ、ゼロ値、または隣接ポイントの接続として表示できます。プレゼンテーションのデータ欠損の意味に合った設定を選択してください。完全な例と視覚的比較については、[Control the Display of Empty Cells](#control-the-display-of-empty-cells) を参照してください。
+The result depends on the chart type and [IChart.DisplayBlanksAs](https://reference.aspose.com/slides/net/aspose.slides.charts/ichart/displayblanksas/). Supported charts can display blanks as gaps, as zero values, or by connecting neighboring points. Choose the setting that matches the meaning of missing data in your presentation. See [Control the Display of Empty Cells](#control-the-display-of-empty-cells) for a complete example and visual comparison.
 
-**負の値はどのように書式設定されますか？**
+**負の値はどのようにフォーマットされますか？**
 
-サポートされる棒、縦棒、バブルシリーズについては、[IChartSeries.InvertIfNegative](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/invertifnegative/) を有効にし、[IChartSeries.InvertedSolidFillColor](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/invertedsolidfillcolor/) で負の値の色を設定します。個々のポイントについては、[IChartDataPoint.InvertIfNegative](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/invertifnegative/) で動作を上書きできます。これらのプロパティは書式設定に影響し、格納された数値自体は変更しません。
+For supported bar, column, and bubble series, enable [IChartSeries.InvertIfNegative](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/invertifnegative/) and set [IChartSeries.InvertedSolidFillColor](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/invertedsolidfillcolor/). You can override the behavior for an individual point with [IChartDataPoint.InvertIfNegative](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/invertifnegative/). These properties affect formatting, not the stored numeric values.
 
-**シリーズとポイントの両方が書式設定されている場合、どちらが優先されますか？**
+**シリーズとポイントの両方がフォーマットされている場合、どちらが優先されますか？**
 
-明示的なデータポイントの書式設定が、そのポイントに対して優先されます。他のポイントは明示的なシリーズ書式設定、またはシリーズ書式が未定義の場合は自動的なチャートスタイルとテーマが使用されます。オーバーラップやギャップ幅といったグループプロパティはレイアウトを制御し、ポイントレベルの書式上書きにはなりません。
+Explicit data-point formatting takes precedence for that point. Other points continue to use the explicit series format or, when the series format is not defined, the automatic chart style and theme. Group properties such as overlap and gap width control layout and are not point-level formatting overrides.
 
 **チャートに含められるシリーズの数に上限はありますか？**
 
-Aspose.Slides には固定されたシリーズ数の上限はありません。実際には、プレゼンテーションファイルの容量、利用可能なメモリ、描画時間、チャートの可読性などが実用的な上限を決定します。
+Aspose.Slides does not impose a separate fixed series-count limit. In practice, presentation file constraints, available memory, rendering time, and chart readability determine a useful limit.
 
-**列が近すぎる、または離れすぎる場合は何を変更すべきですか？**
+**列が互いに近すぎたり遠すぎたりする場合、何を変更すればよいですか？**
 
-適切な親シリーズグループの[IChartSeriesGroup.GapWidth](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/gapwidth/) を設定してください。値を大きくするとクラスター間のスペースが広がり、小さくするとクラスターが近づきます。
+Set [IChartSeriesGroup.GapWidth](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/gapwidth/) on the appropriate parent series group. Increase the value to widen the space between clusters, or decrease it to bring the clusters closer together.

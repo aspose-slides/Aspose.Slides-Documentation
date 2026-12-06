@@ -1,5 +1,5 @@
 ---
-title: Präsentationsthemen in Python via Java verwalten
+title: Verwalten von Präsentationsthemen in Python über Java
 linktitle: Präsentationsthema
 type: docs
 weight: 10
@@ -8,7 +8,7 @@ keywords:
 - PowerPoint-Thema
 - Präsentationsthema
 - Folienthema
-- Thema festlegen
+- Thema setzen
 - Thema ändern
 - Thema verwalten
 - externes Thema
@@ -24,21 +24,21 @@ keywords:
 - Python
 - Java
 - Aspose.Slides
-description: "Master-Präsentationsthemen in Aspose.Slides für Python via Java zum Erstellen, Anpassen und Konvertieren von PowerPoint-Dateien mit einheitlicher Markenidentität."
+description: "Master-Präsentationsthemen in Aspose.Slides für Python über Java erstellen, anpassen und PowerPoint-Dateien mit konsistenter Markenführung konvertieren."
 ---
 ## **Einleitung**
 
-Ein Präsentationsthema definiert einen abgestimmten Satz von Farben, Schriftarten, Hintergrundstilen, Füllungen, Linien und Effekten. Theme‑bewusste Objekte verweisen auf diese gemeinsamen Definitionen, anstatt jede visuelle Eigenschaft als festen Wert zu speichern, sodass eine Themenänderung viele Objekte gleichzeitig aktualisieren kann.
+Ein Präsentationsthema definiert ein koordiniertes Set aus Farben, Schriftarten, Hintergrundstilen, Füllungen, Linien und Effekten. Themenbewusste Objekte verweisen auf diese gemeinsamen Definitionen, anstatt jede visuelle Eigenschaft als festen Wert zu speichern, sodass eine Themenänderung viele Objekte auf einmal aktualisieren kann.
 
-In Aspose.Slides ist das präsentationsweite Thema über [Presentation.getMasterTheme](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/#getMasterTheme) verfügbar. Eine Präsentation kann zudem Themen‑Überschreibungen auf niedrigeren Ebenen enthalten. Ein Master kann das Präsentationsthema über [MasterThemeManager.getOverrideTheme](https://reference.aspose.com/slides/python-java/aspose.slides/masterthememanager/#getOverrideTheme) überschreiben, während ein Layout oder eine einzelne Folie ihr geerbtes Thema über [BaseOverrideThemeManager.getOverrideTheme](https://reference.aspose.com/slides/python-java/aspose.slides/baseoverridethememanager/#getOverrideTheme) überschreiben kann. In der Praxis wird das effektive Thema einer Folie über diese Vererbungskette ermittelt: Präsentationsthema, Master‑Überschreibung, Layout‑Überschreibung und Folien‑Überschreibung.
+In Aspose.Slides ist das thema‑bezogene Thema auf Präsentationsebene über [Presentation.getMasterTheme](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/#getMasterTheme) verfügbar. Eine Präsentation kann auf niedrigeren Ebenen auch Themen‑Overrides enthalten. Ein Master kann das Präsentationsthema über [MasterThemeManager.getOverrideTheme](https://reference.aspose.com/slides/python-java/aspose.slides/masterthememanager/#getOverrideTheme) überschreiben, während ein Layout oder eine einzelne Folie ihr geerbtes Thema über [BaseOverrideThemeManager.getOverrideTheme](https://reference.aspose.com/slides/python-java/aspose.slides/baseoverridethememanager/#getOverrideTheme) überschreiben kann. In der Praxis wird das effektive Thema einer Folie über diese Vererbungskette aufgelöst: Präsentationsthema, Master‑Override, Layout‑Override und Folien‑Override.
 
 ![Themenkomponenten: Farben, Schriftarten, Hintergrundstile und Effekte](theme-constituents.png)
 
-Die nachfolgenden Abschnitte zeigen die gebräuchlichsten Themen‑Workflows: ein Thema inspizieren, Farben und Schriftarten ändern, ein Thema kopieren oder anwenden, Hintergrund‑ und Effektstile aktualisieren und effektive Werte nach Auflösung von Vererbung und Überschreibungen auslesen.
+Die nachfolgenden Abschnitte zeigen die gängigsten Themen‑Workflows: ein Thema untersuchen, Farben und Schriftarten ändern, ein Thema kopieren oder anwenden, Hintergrund‑ und Effektstile aktualisieren und effektive Werte nach Auflösung von Vererbung und Overrides lesen.
 
-## **Ein Thema inspizieren**
+## **Ein Thema untersuchen**
 
-Das [MasterTheme](https://reference.aspose.com/slides/python-java/aspose.slides/mastertheme/)‑Objekt stellt das Farbschema, das Schriftartenschema und das Formatschema des Themas über [MasterTheme.getColorScheme](https://reference.aspose.com/slides/python-java/aspose.slides/mastertheme/#getColorScheme), [MasterTheme.getFontScheme](https://reference.aspose.com/slides/python-java/aspose.slides/mastertheme/#getFontScheme) und [MasterTheme.getFormatScheme](https://reference.aspose.com/slides/python-java/aspose.slides/mastertheme/#getFormatScheme) bereit. Diese Sammlungen zu inspizieren, bevor man sie ändert, ist besonders nützlich, wenn eine Präsentation aus einer externen Quelle stammt, weil die Anzahl und der Inhalt der Stileinträge variieren können.
+Das [MasterTheme](https://reference.aspose.com/slides/python-java/aspose.slides/mastertheme/)‑Objekt stellt das Farbschema, Schriftartschema und Format‑Schema des Themas über [MasterTheme.getColorScheme](https://reference.aspose.com/slides/python-java/aspose.slides/mastertheme/#getColorScheme), [MasterTheme.getFontScheme](https://reference.aspose.com/slides/python-java/aspose.slides/mastertheme/#getFontScheme) und [MasterTheme.getFormatScheme](https://reference.aspose.com/slides/python-java/aspose.slides/mastertheme/#getFormatScheme) bereit. Das Untersuchen dieser Sammlungen, bevor Änderungen vorgenommen werden, ist besonders nützlich, wenn eine Präsentation aus einer externen Quelle stammt, da die Anzahl und der Inhalt der Stileinträge variieren können.
 
 Das folgende Beispiel liest die Haupteigenschaften des Themas und gibt an, wie viele Hintergrund‑, Füll‑, Linien‑ und Effektstile im Thema gespeichert sind:
 
@@ -67,13 +67,67 @@ finally:
     presentation.dispose()
 ```
 
-Verwendet eine Datei mehrere Master, darf man nicht davon ausgehen, dass jede Folie dasselbe effektive Thema hat. Inspiziere den dem Folienobjekt zugehörigen Master und nutze den später in diesem Artikel gezeigten effektiven‑Thema‑Workflow, wenn Layout‑ oder Folien‑Überschreibungen vorhanden sein können.
+Verwendet eine Datei mehrere Master, darf nicht angenommen werden, dass jede Folie dasselbe effektive Thema hat. Untersuchen Sie den Master, der der Folie zugeordnet ist, und verwenden Sie den später im Artikel gezeigten effektiven‑Thema‑Workflow, wenn Layout‑ oder Folien‑Overrides vorhanden sein können.
+
+### **Effektive Füll‑ und Linienstile für eine bestimmte Farbe ermitteln**
+
+Um Themenstile zu vergleichen, ohne sie auf Formen anzuwenden, rufen Sie [createThemeEffective](https://reference.aspose.com/slides/python-java/aspose.slides/baseoverridethememanager/#createThemeEffective) im Themen‑Manager der Folie auf. Verwenden Sie das resultierende Thema‑Objekt `getFormatScheme`, um `getFillStyles` und `getLineStyles` aufzurufen.
+
+Beide Methoden verwenden `style_color`, um Farben zu lösen, die vom übergebenen Wert abhängen. Das Thema kann Transformationen anwenden, um hellere oder dunklere Farbtöne zu erzeugen. Feste Farben bleiben unverändert.
+
+Das folgende Beispiel vergleicht die Füll‑ und Linienstile des Standardthemas einer neuen Präsentation mithilfe von Rot und Blau:
+
+```python
+import jpype
+import asposeslides
+
+if not jpype.isJVMStarted():
+    jpype.startJVM()
+
+from asposeslides.api import FillType, Presentation
+from java.awt import Color
+
+presentation = Presentation()
+try:
+    slide = presentation.getSlides().get_Item(0)
+
+    theme = slide.getThemeManager().createThemeEffective()
+    scheme = theme.getFormatScheme()
+
+    for style_color in (Color.RED, Color.BLUE):
+        print(f"Style color: {style_color}")
+
+        for fill in scheme.getFillStyles(style_color):
+            print(f"Fill type: {fill.getFillType()}")
+
+            if fill.getFillType() == FillType.Solid:
+                print(f"  Color: {fill.getSolidFillColor()}")
+            elif fill.getFillType() == FillType.Gradient:
+                for stop in fill.getGradientFormat().getGradientStops():
+                    print(f"  Gradient stop color: {stop.getColor()}")
+
+        for line in scheme.getLineStyles(style_color):
+            fill = line.getFillFormat()
+            print(f"Line width: {line.getWidth()} pt, fill type: {fill.getFillType()}")
+
+            if fill.getFillType() == FillType.Solid:
+                print(f"  Color: {fill.getSolidFillColor()}")
+            elif fill.getFillType() == FillType.Gradient:
+                for stop in fill.getGradientFormat().getGradientStops():
+                    print(f"  Gradient stop color: {stop.getColor()}")
+finally:
+    presentation.dispose()
+```
+
+Im Standardthema führt der Wechsel von Rot zu Blau zu Änderungen der Voll‑Füllfarben, der Farbverläufe‑Stop‑Farben und der Linienfarben. Die Linienstärken bleiben bei 0,75, 2 und 3 Punkten gleich. Andere Themen können andere Ergebnisse erzeugen.
+
+Diese Methoden untersuchen effektive Themenstile, ohne das Thema zu verändern oder Stile Formen zuzuweisen. Lokale Formatierungen können diese Stile überschreiben. Um das endgültige Aussehen einer Form zu untersuchen, siehe [Shape Effective Properties](/slides/de/python-java/shape-effective-properties/).
 
 ## **Themenfarben ändern**
 
-Theme‑bewusste Füllungen, Linien und Texte können sich auf eine logische Farbe aus der Aufzählung [SchemeColor](https://reference.aspose.com/slides/python-java/aspose.slides/schemecolor/) beziehen. Wenn man den entsprechenden Eintrag im [ColorScheme](https://reference.aspose.com/slides/python-java/aspose.slides/colorscheme/) ändert, werden alle Objekte, die noch auf diese Themenfarbe verweisen, gegen den neuen Wert aufgelöst. Objekte, die eine direkte RGB‑Farbe verwenden, werden durch ein Update der Themenfarbe nicht geändert.
+Themenbewusste Füllungen, Linien und Texte können sich auf eine logische Farbe aus der Aufzählung [SchemeColor](https://reference.aspose.com/slides/python-java/aspose.slides/schemecolor/) beziehen. Wenn Sie den entsprechenden Eintrag im [ColorScheme](https://reference.aspose.com/slides/python-java/aspose.slides/colorscheme/) ändern, werden alle Objekte, die noch auf diese Themenfarbe verweisen, gegen den neuen Wert aufgelöst. Objekte, die eine direkte RGB‑Farbe verwenden, werden durch ein Themen‑Farben‑Update nicht geändert.
 
-Das folgende End‑to‑End‑Beispiel erstellt eine Form, die `Accent4` verwendet, ändert die `Accent4`‑Farbe des Themas zu Rot, speichert die Präsentation, öffnet sie erneut und gibt die effektive Füllfarbe aus:
+Das folgende End‑to‑End‑Beispiel erstellt eine Form, die `Accent4` verwendet, ändert die Themen‑Farbe `Accent4` zu Rot, speichert die Präsentation, öffnet sie erneut und gibt die effektive Füllfarbe aus:
 
 ```python
 import jpype
@@ -109,19 +163,18 @@ finally:
     saved_presentation.dispose()
 ```
 
-Da das Rechteck weiterhin mit `Accent4` verknüpft ist, wird seine sichtbare Farbe nach der Themenänderung Rot. Ersetzt man die Schema‑Farbe durch eine direkte Farbe auf der Form, wirken spätere Änderungen an `Accent4` nicht mehr auf diese Füllung.
+Da das Rechteck weiterhin mit `Accent4` verknüpft ist, wird seine sichtbare Farbe nach der Themenänderung rot. Wenn Sie die Schema‑Farbe durch eine direkte Farbe auf der Form ersetzen, haben spätere Änderungen an `Accent4` keinen Einfluss mehr auf diese Füllung.
 
 ### **Farben aus der zusätzlichen Palette verwenden**
 
-PowerPoint erzeugt hellere und dunklere Varianten einer Themenfarbe, indem Farbtransformationen angewendet werden. Aspose.Slides stellt diese Transformationen über die Aufzählung [ColorTransformOperation](https://reference.aspose.com/slides/python-java/aspose.slides/colortransformoperation/) bereit.
+PowerPoint leitet hellere und dunklere Varianten von einer Themenfarbe ab, indem Farb‑Transformationen angewendet werden. Aspose.Slides stellt diese Transformationen über die Aufzählung [ColorTransformOperation](https://reference.aspose.com/slides/python-java/aspose.slides/colortransformoperation/) bereit.
 
 ![Hauptthemenfarben und aus der zusätzlichen Palette erzeugte hellere und dunklere Farben](additional-palette-colors.png)
 
-**1** – Hauptthemenfarben.
+**1** – Hauptthemenfarben.  
+**2** – Hellere und dunklere Varianten, die aus den Hauptthemenfarben erzeugt werden.
 
-**2** – Hellere und dunklere Varianten, die aus den Hauptthemenfarben erzeugt wurden.
-
-Das folgende Beispiel erstellt sechs Rechtecke auf Basis von `Accent4`, wendet Luminanz‑Transformationen auf fünf davon an und speichert das Ergebnis:
+Das folgende Beispiel erstellt sechs Rechtecke basierend auf `Accent4`, wendet Luminanz‑Transformationen auf fünf davon an und speichert das Ergebnis:
 
 ```python
 import jpype
@@ -175,9 +228,9 @@ finally:
 
 Diese Varianten bleiben an der Themenfarbe ausgerichtet. Ändert sich später `Accent4`, werden die transformierten Farben aus dem neuen `Accent4`‑Wert neu berechnet.
 
-### **`SchemeColor`‑Werte zu `ColorScheme`‑Slots zuordnen**
+### **`SchemeColor`‑Werte den `ColorScheme`‑Slots zuordnen**
 
-Die Aufzählung [SchemeColor](https://reference.aspose.com/slides/python-java/aspose.slides/schemecolor/) verwendet `Text1`, `Background1`, `Text2` und `Background2`, während das [ColorScheme](https://reference.aspose.com/slides/python-java/aspose.slides/colorscheme/) dieselben Themenslots als `Dark1`, `Light1`, `Dark2` und `Light2` bereitstellt. Die Zuordnung ist fix:
+Die Aufzählung [SchemeColor](https://reference.aspose.com/slides/python-java/aspose.slides/schemecolor/) verwendet `Text1`, `Background1`, `Text2` und `Background2`, während das [ColorScheme](https://reference.aspose.com/slides/python-java/aspose.slides/colorscheme/) dieselben Themenslots als `Dark1`, `Light1`, `Dark2` und `Light2` bereitstellt. Die Zuordnung ist fest:
 
 * `Text1` = `Dark1`
 * `Background1` = `Light1`
@@ -186,20 +239,20 @@ Die Aufzählung [SchemeColor](https://reference.aspose.com/slides/python-java/as
 
 Dies sind alternative Bezeichnungen für dieselben Themenslots; sie sind keine Werte, die dynamisch von einer Form in die andere konvertiert werden.
 
-## **Themen­schriftarten ändern**
+## **Themen‑Schriftarten ändern**
 
-Ein Themen‑Schriftartenschema enthält ein Haupt‑Schriftset für Überschriften und ein Neben‑Schriftset für Fließtext. Die Methoden [FontScheme.getMajor](https://reference.aspose.com/slides/python-java/aspose.slides/fontscheme/#getMajor) und [FontScheme.getMinor](https://reference.aspose.com/slides/python-java/aspose.slides/fontscheme/#getMinor) stellen diese Sets bereit.
+Ein Themen‑Schriftartschema enthält einen Satz von Hauptschriftarten für Überschriften und einen Satz von Neben‑schriftarten für Fließtext. Die Methoden [FontScheme.getMajor](https://reference.aspose.com/slides/python-java/aspose.slides/fontscheme/#getMajor) und [FontScheme.getMinor](https://reference.aspose.com/slides/python-java/aspose.slides/fontscheme/#getMinor) geben diese Sätze zurück.
 
-PowerPoint‑kompatible Themen‑Schriftarten‑Bezeichner können in der Textformatierung verwendet werden:
+PowerPoint‑kompatible Themen‑Schriftart‑Kennungen können in der Textformatierung verwendet werden:
 
-* `+mn‑lt` – Fließtext‑Latein (Minor Latin Font)
-* `+mj‑lt` – Überschrift‑Latein (Major Latin Font)
-* `+mn‑ea` – Fließtext‑Ostasisch (Minor East Asian Font)
-* `+mj‑ea` – Überschrift‑Ostasisch (Major East Asian Font)
-* `+mn‑cs` – Fließtext‑Komplexes‑Skript (Minor Complex Script Font)
-* `+mj‑cs` – Überschrift‑Komplexes‑Skript (Major Complex Script Font)
+* `+mn‑lt` – Body Font Latin (Minor Latin Font)
+* `+mj‑lt` – Heading Font Latin (Major Latin Font)
+* `+mn‑ea` – Body Font East Asian (Minor East Asian Font)
+* `+mj‑ea` – Heading Font East Asian (Major East Asian Font)
+* `+mn‑cs` – Body Font Complex Script (Minor Complex Script Font)
+* `+mj‑cs` – Heading Font Complex Script (Major Complex Script Font)
 
-Das folgende Beispiel erstellt eine Überschrift, die die Haupt‑Latein‑Themenschrift verwendet, und eine Textzeile, die die Neben‑Latein‑Themenschrift verwendet. Anschließend werden die Themen‑Schriftarten geändert und das Ergebnis gespeichert:
+Das folgende Beispiel erstellt eine Überschrift, die die Haupt‑Latein‑Themen‑Schriftart verwendet, sowie eine Fließtext‑Zeile, die die Neben‑Latein‑Themen‑Schriftart nutzt. Anschließend werden die Themen‑Schriftarten geändert und das Ergebnis gespeichert:
 
 ```python
 import jpype
@@ -233,23 +286,23 @@ finally:
     presentation.dispose()
 ```
 
-Die Überschrift folgt der Hauptschrift und der Fließtext der Neben­schrift. Text, dem ein expliziter Schriftname anstelle eines Themen‑Bezeichners zugewiesen ist, wechselt nicht automatisch, wenn das Themen‑Schriftartenschema geändert wird.
+Die Überschrift folgt der Haupt‑Schriftart und der Fließtext folgt der Neben‑Schriftart. Text, dem ein expliziter Schriftname anstelle einer Themen‑Kennung zugewiesen ist, wechselt nicht automatisch, wenn sich das Themen‑Schriftartschema ändert.
 
-Die Haupt‑ und Neben‑Schriftkollektionen können zudem Schriftzuweisungen für einzelne Schriftsysteme wie Kyrillisch, Arabisch, Japanisch, Georgisch und Thaana enthalten. Zum Inspizieren, Hinzufügen, Ersetzen oder Entfernen dieser Zuordnungen siehe [Script‑Specific Theme Fonts](/slides/de/python-java/script-specific-font-mappings/).
+Die Haupt‑ und Neben‑Schriftart‑Sammlungen können zudem Schriftzuordnungen für einzelne Schriftsysteme enthalten, z. B. Kyrillisch, Arabisch, Japanisch, Georgisch und Thaana. Zum Untersuchen, Hinzufügen, Ersetzen oder Entfernen dieser Zuordnungen siehe [Script‑Specific Theme Fonts](/slides/de/python-java/script-specific-font-mappings/).
 
-{{% alert color="success" title="Tipp" %}}
+{{% alert color="success" title="Tip" %}}
 
-Weitere Informationen zu Präsentationsschriftarten finden Sie unter [PowerPoint Fonts](/slides/de/python-java/powerpoint-fonts/).
+Weitere Informationen zu Präsentations‑Schriftarten finden Sie unter [PowerPoint Fonts](/slides/de/python-java/powerpoint-fonts/).
 
 {{% /alert %}}
 
-### **Themen‑Schriftverweise auflösen**
+### **Themen‑Schriftart‑Referenzen auflösen**
 
-Beim Inspizieren von Text kann [FontData.getFontName](https://reference.aspose.com/slides/python-java/aspose.slides/fontdata/#getFontName) einen Themen‑Verweis wie `+mn‑lt` anstelle eines Schriftfamiliennamens zurückgeben. Rufen Sie [FontData.getFontName](https://reference.aspose.com/slides/python-java/aspose.slides/fontdata/#getFontName) mit den entsprechenden effektiven Themendaten auf, um diesen Verweis aufzulösen. Die Präfixe `+mj` und `+mn` wählen das Haupt‑ bzw. Neben‑Schriftset; die Suffixe `-lt`, `-ea` und `-cs` wählen deren Latein‑, Ostasisch‑ bzw. Komplex‑Skript‑Schriften.
+Beim Untersuchen von Text kann [FontData.getFontName](https://reference.aspose.com/slides/python-java/aspose.slides/fontdata/#getFontName) eine Themen‑Referenz wie `+mn‑lt` anstelle eines Schriftfamilien‑Namens zurückgeben. Rufen Sie [FontData.getFontName](https://reference.aspose.com/slides/python-java/aspose.slides/fontdata/#getFontName) mit den entsprechenden effektiven Themen‑Daten auf, um diese Referenz aufzulösen. Die Präfixe `+mj` und `+mn` wählen den Haupt‑ bzw. Neben‑Schriftartensatz; die Suffixe `-lt`, `-ea` und `-cs` wählen deren Latein‑, Ostasiatisch‑ bzw. Komplex‑Skript‑Schriftarten.
 
-Ermitteln Sie das effektive Thema über [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/python-java/aspose.slides/baseoverridethememanager/#createThemeEffective) am Themen‑Manager des Objekts, dessen Thema auf den inspizierten Text angewendet wird. Für gewöhnlichen Text auf einer Folie verwenden Sie den Folien‑Themen‑Manager, sodass der Kontext das vererbte Folien‑Thema und lokale Überschreibungen einschließt. Beim Inspizieren eines Layouts oder Masters verwenden Sie dessen eigenes effektives Thema. Gehen Sie nicht davon aus, dass das Thema des ersten Masters für jede Folie gilt.
+Erhalten Sie das effektive Thema über [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/python-java/aspose.slides/baseoverridethememanager/#createThemeEffective) im Themen‑Manager des Objekts, dessen Thema auf den untersuchten Text angewendet wird. Für gewöhnlichen Text auf einer Folie verwenden Sie den Folien‑Themen‑Manager, damit der Kontext das geerbte Folien‑Thema und lokale Overrides einschließt. Beim Untersuchen eines Layouts oder Masters selbst, verwenden Sie dessen eigenes effektives Thema. Gehen Sie nicht davon aus, dass das Thema des ersten Masters für jede Folie gilt.
 
-Das folgende Beispiel erstellt einen Textabschnitt, der explizit die Neben‑Latein‑Schrift referenziert. Es initialisiert ein Folien‑Schriftartenschema über [OverrideTheme.initFontSchemeFromInherited](https://reference.aspose.com/slides/python-java/aspose.slides/overridetheme/#initFontSchemeFromInherited) und setzt die Haupt‑ und Neben‑Latein‑Familien auf `Arial` bzw. `Calibri`, sodass das Ergebnis ohne Eingabedatei reproduzierbar ist.
+Das folgende Beispiel erzeugt einen Textabschnitt, der explizit die Neben‑Latein‑Schriftart referenziert. Es initialisiert ein Folien‑Schriftartschema über [OverrideTheme.initFontSchemeFromInherited](https://reference.aspose.com/slides/python-java/aspose.slides/overridetheme/#initFontSchemeFromInherited) und setzt die Haupt‑ und Neben‑Latein‑Familien auf `Arial` bzw. `Calibri`, wodurch das Ergebnis ohne Eingabedatei reproduzierbar ist:
 
 ```python
 import jpype
@@ -288,24 +341,24 @@ finally:
     presentation.dispose()
 ```
 
-Die Ausgabe ist `+mn‑lt -> Calibri` gefolgt von `Verdana -> Verdana`. Der gespeicherte Verweis bleibt unverändert, während ein expliziter Familienname unverändert zurückgegeben wird. Wäre der Abschnitt mit `+mj‑lt` versehen, würde er in diesem Thema zu `Arial` aufgelöst.
+Die Ausgabe lautet `+mn‑lt -> Calibri` gefolgt von `Verdana -> Verdana`. Die gespeicherte Referenz bleibt unverändert, während ein expliziter Familienname unverändert zurückgegeben wird. Wäre der Abschnitt `+mj‑lt` verwendet worden, würde er in diesem Thema zu `Arial` aufgelöst werden.
 
-Das Auflösen eines Themen‑Verweises ermittelt die durch das Thema angegebene Schriftfamilie. Es prüft nicht die Verfügbarkeit der Schrift oder die letztlich beim Rendern verwendete Schriftdatei nach Substitution oder Glyph‑Fallback. Siehe [Font Selection Sequence](/slides/de/python-java/font-selection-sequence/) und [Font Substitution](/slides/de/python-java/font-substitution/) für diese separaten Schritte.
+Das Auflösen einer Themen‑Referenz ermittelt die vom Thema angegebene Schriftfamilie. Es wird nicht geprüft, ob die Schriftart tatsächlich verfügbar ist, noch wird ermittelt, welche Schriftdatei letztlich bei Ersetzung oder Glyphen‑Fallback beim Rendern verwendet wird. Siehe [Font Selection Sequence](/slides/de/python-java/font-selection-sequence/) und [Font Substitution](/slides/de/python-java/font-substitution/) für diese separaten Schritte.
 
 ## **Ein Thema kopieren oder anwenden**
 
 Die nachstehenden Workflows lösen unterschiedliche themenbezogene Probleme.
 
-### **Ein externes Thema auf die von einem Master abhängigen Folien anwenden**
+### **Ein externes Thema auf Folien anwenden, die von einem Master abhängen**
 
-Verwenden Sie [MasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/python-java/aspose.slides/masterslide/#applyExternalThemeToDependingSlides), wenn Sie eine PowerPoint‑Themendatei (`.thmx`) besitzen und jede Folie, die von einem bestimmten Master abhängt, neu stylen möchten. Wählen Sie den Master aus der Sammlung [Presentation.getMasters](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/#getMasters), repräsentiert durch [MasterSlideCollection](https://reference.aspose.com/slides/python-java/aspose.slides/masterslidecollection/), und übergeben Sie den Pfad zur Themendatei an die Methode.
+Verwenden Sie [MasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/python-java/aspose.slides/masterslide/#applyExternalThemeToDependingSlides), wenn Sie eine PowerPoint‑Themen‑Datei (`.thmx`) besitzen und jedes Folie neu formatieren möchten, das von einem bestimmten Master abhängt. Wählen Sie den Master aus der [Presentation.getMasters](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/#getMasters)‑Sammlung, vertreten durch [MasterSlideCollection](https://reference.aspose.com/slides/python-java/aspose.slides/masterslidecollection/), und übergeben Sie den Pfad zur Themen‑Datei an die Methode.
 
 Die Methode führt folgende Schritte aus:
 
-1. Erstellt einen neuen Master‑Slide basierend auf dem ausgewählten Master.  
-2. Wendet das externe Thema auf den neuen Master an.  
-3. Ordnet den neuen Master allen Folien zu, die vorher vom ausgewählten Master abhingen.  
-4. Gibt den neu erstellten [MasterSlide](https://reference.aspose.com/slides/python-java/aspose.slides/masterslide/) zurück.
+1. Erstellt eine neue Master‑Folien‑Instanz basierend auf dem ausgewählten Master.  
+1. Wendet das externe Thema auf den neuen Master an.  
+1. Ordnet den neuen Master allen Folien zu, die zuvor vom ausgewählten Master abhingen.  
+1. Gibt das neu erstellte [MasterSlide](https://reference.aspose.com/slides/python-java/aspose.slides/masterslide/) zurück.
 
 Das folgende Beispiel wendet ein externes Thema auf die Folien an, die vom ersten Master abhängen, und speichert die Präsentation:
 
@@ -329,19 +382,19 @@ finally:
     presentation.dispose()
 ```
 
-Ein ungültiges, beschädigtes oder nicht unterstütztes Thema kann eine [PptxReadException](https://reference.aspose.com/slides/python-java/aspose.slides/pptxreadexception/) auslösen. Validieren Sie Pfade, die von Benutzern angegeben werden, behandeln Sie Zugriffs‑Fehler auf das Dateisystem und speichern Sie die Präsentation erst, nachdem das Thema erfolgreich angewendet wurde.
+Ein ungültiges, beschädigtes oder nicht unterstütztes Thema kann eine [PptxReadException](https://reference.aspose.com/slides/python-java/aspose.slides/pptxreadexception/) auslösen. Validieren Sie von Benutzern bereitgestellte Pfade, behandeln Sie Zugriffs‑Fehler auf das Dateisystem und speichern Sie die Präsentation erst, nachdem das Thema erfolgreich angewendet wurde.
 
-Nur die Folien, die vom ausgewählten Master abhingen, werden neu zugewiesen. Folien, die anderen Mastern zugeordnet sind, behalten ihre bestehenden Master und Themen. Theme‑bewusste Farben, Schriftarten, Füllungen, Linien, Hintergründe und Effekte werden gegen das externe Thema aufgelöst. Direkt zugewiesene Farben, Schriftarten, Füllungen und andere explizite Formatierungen können unverändert bleiben. Überschreibungen auf Layout‑ und Folien‑Ebene können ebenfalls Vorrang vor Werten haben, die vom neuen Master geerbt wurden.
+Nur die Folien, die vom ausgewählten Master abhingen, werden neu zugeordnet. Folien, die anderen Mastern zugeordnet sind, behalten deren vorhandene Master und Themen. Themenbewusste Farben, Schriftarten, Füllungen, Linien, Hintergründe und Effekte werden gegen das externe Thema aufgelöst. Direkt zugewiesene Farben, Schriftarten, Füllungen und andere explizite Formatierungen bleiben möglicherweise unverändert. Overrides auf Layout‑ und Folien‑Ebene können ebenfalls Vorrang vor Werten haben, die vom neuen Master geerbt wurden.
 
-Das Thema kann Schriftarten referenzieren, die in der Laufzeitumgebung nicht verfügbar sind. Für konsistentes Rendern und Exportieren installieren Sie die erforderlichen Schriftarten, stellen sie über [custom font sources](/slides/de/python-java/custom-font/) bereit oder konfigurieren Sie [font substitution](/slides/de/python-java/font-substitution/).
+Das Thema kann Schriftarten referenzieren, die zur Laufzeit nicht verfügbar sind. Für konsistentes Rendern und Export installieren Sie die erforderlichen Schriftarten, stellen sie über [custom font sources](/slides/de/python-java/custom-font/) bereit oder konfigurieren Sie [font substitution](/slides/de/python-java/font-substitution/).
 
-Dies ist ein direkter Master‑Level‑Workflow: Die Methode akzeptiert einen Dateipfad zu einer `.thmx`‑Datei und erfordert nicht, dass manuell Folien‑ oder Layout‑Überschreibungen erzeugt werden.
+Dies ist ein direkter Master‑Level‑Workflow: Die Methode akzeptiert einen Dateipfad zu einer `.thmx`‑Datei und erfordert kein manuelles Erstellen von Folien‑ oder Layout‑Overrides.
 
 ### **Verschiedene externe Themen in einer Multi‑Master‑Präsentation anwenden**
 
-Wenn der relevante Master nicht im Voraus bekannt ist, ermitteln Sie ihn über eine repräsentative Folie mittels [Slide.getLayoutSlide](https://reference.aspose.com/slides/python-java/aspose.slides/slide/#getLayoutSlide) und [LayoutSlide.getMasterSlide](https://reference.aspose.com/slides/python-java/aspose.slides/layoutslide/#getMasterSlide). Speichern Sie die ursprünglichen Master‑Referenzen, bevor Sie Themen anwenden, da jeder Aufruf einen weiteren Master in der Präsentation erzeugt.
+Wenn der relevante Master nicht im Voraus bekannt ist, ermitteln Sie ihn über eine repräsentative Folie mit [Slide.getLayoutSlide](https://reference.aspose.com/slides/python-java/aspose.slides/slide/#getLayoutSlide) und [LayoutSlide.getMasterSlide](https://reference.aspose.com/slides/python-java/aspose.slides/layoutslide/#getMasterSlide). Speichern Sie die ursprünglichen Master‑Referenzen, bevor Sie Themen anwenden, da jeder Aufruf einen weiteren Master in der Präsentation erzeugt.
 
-Das folgende Beispiel verwendet Folien aus zwei Abschnitten, ermittelt deren Master und wendet jeweils ein unterschiedliches externes Thema an:
+Das folgende Beispiel verwendet Folien aus zwei Abschnitten, ermittelt deren Master und wendet jedem Abschnitt ein unterschiedliches externes Thema an:
 
 ```python
 import jpype
@@ -374,11 +427,11 @@ finally:
     presentation.dispose()
 ```
 
-Der erste Aufruf betrifft nur Folien, die von `first_group_master` abhingen, der zweite nur Folien, die von `second_group_master` abhingen. Folien, die einem anderen Master zugeordnet sind, werden nicht neu gestylt.
+Der erste Aufruf betrifft nur Folien, die von `first_group_master` abhingen, der zweite Aufruf betrifft nur Folien, die von `second_group_master` abhingen. Folien, die einem anderen Master zugeordnet sind, werden nicht neu formatiert.
 
-### **Ein Quell‑Thema beim Verschieben von Folien erhalten**
+### **Ein Quell‑Thema beim Verschieben von Folien beibehalten**
 
-Möchten Sie eine Folie in eine andere Präsentation verschieben und dabei ihr ursprüngliches Design bewahren, klonen Sie den Quell‑Master in die Zielpräsentation mit [MasterSlideCollection.addClone](https://reference.aspose.com/slides/python-java/aspose.slides/masterslidecollection/#addClone) und klonen Sie anschließend die Folie mit [SlideCollection.addClone](https://reference.aspose.com/slides/python-java/aspose.slides/slidecollection/#addClone) zusammen mit dem geklonten Master. Damit werden Master, Layouts und das zugehörige Thema gemeinsam übertragen.
+Möchten Sie eine Folie in eine andere Präsentation verschieben und ihr ursprüngliches Design bewahren, klonen Sie den Quell‑Master in die Ziel‑Präsentation mit [MasterSlideCollection.addClone](https://reference.aspose.com/slides/python-java/aspose.slides/masterslidecollection/#addClone) und anschließend die Folie mit [SlideCollection.addClone](https://reference.aspose.com/slides/python-java/aspose.slides/slidecollection/#addClone) zusammen mit dem geklonten Master. Damit werden Master, Layouts und das zugehörige Thema gemeinsam übertragen.
 
 ```python
 import jpype
@@ -406,11 +459,11 @@ finally:
     source.dispose()
 ```
 
-Dies ist der bevorzugte Workflow, wenn die Quell‑Folien im Ziel gleich aussehen sollen. Das reine Klonen von Inhalten auf einen fremden Ziel‑Master kann jedoch themenbezogene Farben, Schriftarten, Hintergründe und Effekte verändern.
+Dies ist der empfohlene Workflow, wenn die Quell‑Folien im Ziel dieselbe Darstellung haben soll. Das bloße Klonen von Inhalt auf einen fremden Ziel‑Master kann themen‑abhängige Farben, Schriftarten, Hintergründe und Effekte verändern.
 
-### **Themenwerte auf eine vorhandene Folie anwenden**
+### **Themenwerte auf einer bestehenden Folie anwenden**
 
-Muss die Ziel‑Folien ihren aktuellen Master und Layout beibehalten, initialisieren Sie eine Folien‑Überschreibung aus dem Quell‑Thema. Die Methoden [OverrideTheme.initColorSchemeFrom](https://reference.aspose.com/slides/python-java/aspose.slides/overridetheme/#initColorSchemeFrom), [OverrideTheme.initFontSchemeFrom](https://reference.aspose.com/slides/python-java/aspose.slides/overridetheme/#initFontSchemeFrom) und [OverrideTheme.initFormatSchemeFrom](https://reference.aspose.com/slides/python-java/aspose.slides/overridetheme/#initFormatSchemeFrom) kopieren die drei Haupt‑Themenkomponenten in die Überschreibung.
+Muss die Ziel‑Folien ihren aktuellen Master und ihr Layout beibehalten, initialisieren Sie ein Folien‑Override aus dem Quell‑Thema. Die Methoden [OverrideTheme.initColorSchemeFrom](https://reference.aspose.com/slides/python-java/aspose.slides/overridetheme/#initColorSchemeFrom), [OverrideTheme.initFontSchemeFrom](https://reference.aspose.com/slides/python-java/aspose.slides/overridetheme/#initFontSchemeFrom) und [OverrideTheme.initFormatSchemeFrom](https://reference.aspose.com/slides/python-java/aspose.slides/overridetheme/#initFormatSchemeFrom) kopieren die drei Haupt‑Thema‑Komponenten in das Override.
 
 ```python
 import jpype
@@ -439,11 +492,11 @@ finally:
     source.dispose()
 ```
 
-Damit wird das Thema der betreffenden Folie geändert, ohne das von anderen Folien geerbte Thema zu beeinflussen. Um die lokale Überschreibung zu entfernen und zu den geerbten Werten zurückzukehren, rufen Sie [OverrideTheme.clear](https://reference.aspose.com/slides/python-java/aspose.slides/overridetheme/#clear) auf.
+Damit wird das von dieser Folie genutzte Thema geändert, ohne das von anderen Folien geerbte Thema zu beeinflussen. Um das lokale Override zu entfernen und zu den geerbten Werten zurückzukehren, rufen Sie [OverrideTheme.clear](https://reference.aspose.com/slides/python-java/aspose.slides/overridetheme/#clear) auf.
 
-### **Eine Themen‑Überschreibung auf ein Layout anwenden**
+### **Ein Layout‑Override auf ein Layout anwenden**
 
-Eine Layout‑Überschreibung gilt für Folien, die dieses Layout verwenden, sofern eine bestimmte Folie keine eigene Überschreibung besitzt. Die gleichen Initialisierungsmethoden können über den [LayoutSlideThemeManager](https://reference.aspose.com/slides/python-java/aspose.slides/layoutslidethememanager/) verwendet werden:
+Ein Layout‑Override gilt für Folien, die dieses Layout verwenden, sofern eine bestimmte Folie kein eigenes Override besitzt. Die gleichen Initialisierungsmethoden können über den [LayoutSlideThemeManager](https://reference.aspose.com/slides/python-java/aspose.slides/layoutslidethememanager/) verwendet werden:
 
 ```python
 import jpype
@@ -473,24 +526,23 @@ finally:
     source.dispose()
 ```
 
-Verwenden Sie ein Master‑ oder Präsentations‑Thema, wenn viele Layouts und Folien dasselbe Grunddesign teilen sollen, eine Layout‑Überschreibung, wenn eine Layout‑Familie ein abweichendes Styling benötigt, und eine Folien‑Überschreibung nur für echte Ausnahmen. Übermäßige Folien‑Überschreibungen erschweren die Vorhersagbarkeit späterer globaler Themenänderungen.
-
+Verwenden Sie ein Master‑ oder Präsentations‑Thema, wenn viele Layouts und Folien dasselbe Basis‑Design teilen sollen, ein Layout‑Override, wenn eine Layout‑Familie ein abweichendes Styling benötigt, und ein Folien‑Override nur für echte Ausnahmen. Übermäßige Folien‑Overrides erschweren spätere globale Themen‑Änderungen.
 
 <!-- visual-explanation:presentation-theme:start -->
-[![Ein Master‑Thema speist zwei Layouts; eine Layout‑Überschreibung beeinflusst seine Folien, außer einer Folie mit einer noch lokaleren Überschreibung.](visual-presentation-theme-20ad12f2193b.svg)](visual-presentation-theme-20ad12f2193b.svg)
+[![Ein Master‑Thema versorgt zwei Layouts; ein Layout‑Override beeinflusst seine Folien, außer einer Folie mit einem lokaleren Override.](visual-presentation-theme-20ad12f2193b.svg)](visual-presentation-theme-20ad12f2193b.svg)
 
-*Eine Layout‑Überschreibung gilt für Folien, die dieses Layout verwenden, sofern die Folie nicht selbst eine Überschreibung liefert. Themenbasierte Werte folgen ihrem aufgelösten Schema; explizit formatierte Objekte können ihr lokales Aussehen beibehalten. Halten Sie Überschreibungen so eng wie die beabsichtigte Design‑Ausnahme.*
+*Ein Layout‑Override gilt für Folien, die dieses Layout verwenden, sofern nicht die Folie selbst ein eigenes Override definiert. Themen‑basierte Werte folgen ihrem aufgelösten Schema; explizit formatierte Objekte können ihr lokales Aussehen beibehalten. Halten Sie Overrides so eng wie möglich, wie es die beabsichtigte Design‑Ausnahme erfordert.*
 <!-- visual-explanation:presentation-theme:end -->
 
-## **Hintergrundstile des Themas aktualisieren**
+## **Themen‑Hintergrundstile aktualisieren**
 
-Die Hintergrund‑Füllungen des Themas werden über [FormatScheme.getBackgroundFillStyles](https://reference.aspose.com/slides/python-java/aspose.slides/formatscheme/#getBackgroundFillStyles) gespeichert. PowerPoint kann im UI mehr Hintergrund‑Optionen präsentieren, als in dieser Sammlung physisch definiert sind, weil das UI Themen‑Füllungen mit Themen‑Farben und anderen Stil‑Referenzen kombinieren kann.
+Die Hintergrund‑Füllungen des Themas werden über [FormatScheme.getBackgroundFillStyles](https://reference.aspose.com/slides/python-java/aspose.slides/formatscheme/#getBackgroundFillStyles) gespeichert. PowerPoint kann im UI mehr Hintergrund‑Optionen präsentieren, als in dieser Sammlung physisch gespeichert sind, weil das UI Themen‑Füllungen mit Themen‑Farben und anderen Stil‑Referenzen kombinieren kann.
 
-![PowerPoint‑Hintergrund‑Stilgalerie für ein Präsentationsthema](presentation-design_8.png)
+![PowerPoint‑Hintergrund‑Stil‑Galerie für ein Präsentationsthema](presentation-design_8.png)
 
-Bevor Sie einen Hintergrund‑Stil verwenden, inspizieren Sie die gespeicherte Sammlung und den aktuellen [Background.getStyleIndex](https://reference.aspose.com/slides/python-java/aspose.slides/background/#getStyleIndex). Ein Stil‑Index von `0` bedeutet keine themenbasierte Füllung; positive Werte sind Referenzen zu Themen‑Hintergrund‑Stilen. Das unterscheidet sich von einem direkten Index in der Sammlung, bei dem `get_Item(0)` das erste gespeicherte Element bedeutet. Gehen Sie nicht davon aus, dass jede Präsentation die gleiche Anzahl an Hintergrund‑Füll‑Stilen enthält.
+Bevor Sie einen Hintergrund‑Stil verwenden, untersuchen Sie die gespeicherte Sammlung und den aktuellen [Background.getStyleIndex](https://reference.aspose.com/slides/python-java/aspose.slides/background/#getStyleIndex). Ein Stil‑Index von `0` bedeutet keine themenbasierte Füllung; positive Werte sind Referenzen zu Themen‑Hintergrund‑Stilen. Dies unterscheidet sich von der direkten Indizierung der Sammlung, bei der `get_Item(0)` das erste gespeicherte Element bezeichnet. Gehen Sie nicht davon aus, dass jede Präsentation dieselbe Anzahl von Hintergrund‑Füll‑Stilen enthält.
 
-Das folgende Beispiel gibt die verfügbare Anzahl an Hintergrund‑Füllungen aus, weist dem ersten Master eine themenbasierte Hintergrund‑Referenz zu und speichert die Präsentation:
+Das folgende Beispiel gibt die verfügbare Anzahl von Hintergrund‑Füll‑Stilen aus, weist dem ersten Master eine themenbasierte Hintergrund‑Referenz zu und speichert die Präsentation:
 
 ```python
 import jpype
@@ -517,29 +569,29 @@ finally:
     presentation.dispose()
 ```
 
-Das sichtbare Ergebnis hängt vom vom Master referenzierten Themen‑Eintrag sowie von eventuellen Hintergrund‑Überschreibungen auf Layout‑ oder Folien‑Ebene ab. Verwendet eine Folie einen eigenen Hintergrund, ändert das reine Ändern des Master‑Hintergrunds diese Folie möglicherweise nicht. Nutzen Sie [Background.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/background/#getEffective), wenn Sie den endgültigen Hintergrund nach angewandter Vererbung wissen müssen.
+Das sichtbare Ergebnis hängt vom Themen‑Eintrag ab, auf den der Master verweist, sowie von etwaigen Hintergrund‑Overrides auf Layout‑ oder Folien‑Ebene. Verwendet eine Folie ihren eigenen Hintergrund, ändert das Ändern nur des Master‑Hintergrunds diese Folie möglicherweise nicht. Nutzen Sie [Background.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/background/#getEffective), wenn Sie das endgültige Hintergrund‑Ergebnis nach Anwendung von Vererbung wissen müssen.
 
-{{% alert color="warning" title="Warnung" %}}
+{{% alert color="warning" title="Warning" %}}
 
-Behandeln Sie den Stil‑Index nicht als nullbasierten Sammlungs‑Index. Vermeiden Sie außerdem das Hard‑Coding einer Stil‑Nummer aus einer Datei und die Annahme, dass sie in einer anderen Datei das gleiche Aussehen hat; Themen‑Stil‑Definitionen sind presentationsspezifisch.
+Behandeln Sie den Stil‑Index nicht als nullbasierten Sammlungs‑Index. Vermeiden Sie außerdem das Hard‑Coden einer Stil‑Nummer aus einer Datei und die Annahme, dass sie in einer anderen Datei identisch aussieht; Themen‑Stil‑Definitionen sind presentationsspezifisch.
 
 {{% /alert %}}
 
-{{% alert color="success" title="Tipp" %}}
+{{% alert color="success" title="Tip" %}}
 
-Für direkte Hintergrundformatierung und Hintergrund‑Vererbung siehe [Presentation Background](/slides/de/python-java/presentation-background/).
+Für direkte Hintergrund‑Formatierung und Hintergrund‑Vererbung siehe [Presentation Background](/slides/de/python-java/presentation-background/).
 
 {{% /alert %}}
 
 ## **Themen‑Effekte aktualisieren**
 
-Ein Themen‑Formatschema enthält separate Sammlungen für Füll‑, Linien‑ und Effekt‑Stile, die über [FormatScheme.getFillStyles](https://reference.aspose.com/slides/python-java/aspose.slides/formatscheme/#getFillStyles), [FormatScheme.getLineStyles](https://reference.aspose.com/slides/python-java/aspose.slides/formatscheme/#getLineStyles) und [FormatScheme.getEffectStyles](https://reference.aspose.com/slides/python-java/aspose.slides/formatscheme/#getEffectStyles) verfügbar sind. Typische Office‑Themen enthalten oft drei Haupteinträge, die visuell subtil, moderat und intensiv formatieren, aber der Code sollte jede Sammlung inspizieren, anstatt von einer fixen Anzahl auszugehen.
+Ein Themen‑Format‑Schema enthält separate Sammlungen für Füll‑, Linien‑ und Effekt‑Stile, die über [FormatScheme.getFillStyles](https://reference.aspose.com/slides/python-java/aspose.slides/formatscheme/#getFillStyles), [FormatScheme.getLineStyles](https://reference.aspose.com/slides/python-java/aspose.slides/formatscheme/#getLineStyles) und [FormatScheme.getEffectStyles](https://reference.aspose.com/slides/python-java/aspose.slides/formatscheme/#getEffectStyles) bereitgestellt werden. Typische Office‑Themen enthalten oft drei Haupteinträge, die visuell subtil, moderat und intensiv formatieren, aber Code sollte jede Sammlung prüfen, anstatt eine feste Anzahl anzunehmen.
 
 ![Subtile, moderate und intensive Themen‑Effekte, die auf dieselbe Form angewendet werden](presentation-design_10.png)
 
-Greift man in Python via Java auf diese Sammlungen zu, ist der Sammlungs‑Index nullbasiert: `get_Item(0)` ist der erste gespeicherte Stil und `get_Item(2)` der dritte. Die Stil‑Referenz‑Indizes einer Form sind ein separates Konzept, das über [ShapeStyle](https://reference.aspose.com/slides/python-java/aspose.slides/shapestyle/) bereitgestellt wird. Änderungen an einem Themen‑Stil wirken sich auf Formen aus, die diesen Stil referenzieren; Formen mit direkter Formatierung bleiben unverändert.
+Greifen Sie in Python über Java auf diese Sammlungen zu, ist der Sammlungs‑Index nullbasiert: `get_Item(0)` ist der erste gespeicherte Stil und `get_Item(2)` der dritte. Die Stil‑Referenz‑Indizes einer Form sind ein separates Konzept, das über [ShapeStyle](https://reference.aspose.com/slides/python-java/aspose.slides/shapestyle/) bereitgestellt wird. Das Ändern eines Themen‑Stils wirkt sich auf Formen aus, die diesen Themen‑Stil referenzieren; Formen mit direkter Formatierung bleiben unverändert.
 
-Das folgende Beispiel prüft, ob die erforderlichen Stileinträge existieren, ändert den ersten Linienstil, den dritten Füllstil und aktiviert einen äußeren Schatten im dritten Effekt‑Stil, und speichert das Ergebnis:
+Das folgende Beispiel prüft, ob die erforderlichen Stileinträge vorhanden sind, ändert den ersten Linien‑Stil, den dritten Füll‑Stil, aktiviert einen äußeren Schatten im dritten Effekt‑Stil und speichert das Ergebnis:
 
 ```python
 import jpype
@@ -571,15 +623,15 @@ finally:
     presentation.dispose()
 ```
 
-Für Formen, die diese Slots referenzieren, wird der erste Themen‑Linienstil rot, der dritte Themen‑Füllstil ein sattes Waldgrün und der dritte Effekt‑Stil erhält einen äußeren Schatten mit einem Abstand von 10 pt. Das genaue visuelle Ergebnis hängt weiterhin davon ab, welche Stil‑Slots jede Form referenziert und ob direkte Formatierung den Themen‑Stil überschreibt.
+Für Formen, die diese Slots referenzieren, wird der erste Themen‑Linienstil rot, der dritte Themen‑Füllstil zu einem einfarbigen Waldgrün und der dritte Effekt‑Stil erhält einen äußeren Schatten mit einer Distanz von 10 Punkten. Das exakte visuelle Ergebnis hängt weiterhin davon ab, welche Stil‑Slots jede Form referenziert und ob direkte Formatierung das Thema überschreibt.
 
 ![Themen‑Effekt‑Stile nach Änderung von Linie, Füllung und Schatten‑Einstellungen](presentation-design_11.png)
 
-## **Füll‑ und Linien‑Stile eines Themas für eine Form auswählen**
+## **Themen‑Füll‑ und Linien‑Stile für eine Form auswählen**
 
-Eine Form kann ihre Füllung und Kontur unabhängig über [ShapeStyle.setFillStyleIndex](https://reference.aspose.com/slides/python-java/aspose.slides/shapestyle/#setFillStyleIndex) bzw. [ShapeStyle.setLineStyleIndex](https://reference.aspose.com/slides/python-java/aspose.slides/shapestyle/#setLineStyleIndex) auswählen. Für beide Methoden wählt Index `1` den ersten Eintrag in der entsprechenden Themen‑Sammlung (`get_Item(0)`), Index `2` den zweiten (`get_Item(1)`).
+Eine Form kann ihre Füllung und Kontur unabhängig über [ShapeStyle.setFillStyleIndex](https://reference.aspose.com/slides/python-java/aspose.slides/shapestyle/#setFillStyleIndex) bzw. [ShapeStyle.setLineStyleIndex](https://reference.aspose.com/slides/python-java/aspose.slides/shapestyle/#setLineStyleIndex) wählen. Für jede Methode wählt Index `1` den ersten Eintrag in der jeweiligen Themen‑Sammlung (`get_Item(0)`), Index `2` den zweiten (`get_Item(1)`).
 
-Das folgende Beispiel richtet zwei Füll‑Stile (Gold und Himmelblau) und zwei Linien‑Stile (dunkelblau 6 pt und dunkelrot 12 pt) im Standards‑Thema einer neuen Präsentation ein. Es speichert die Folie in drei Stufen, sodass Sie die Ergebnisse in PowerPoint vergleichen können.
+Das folgende Beispiel richtet im Standard‑Thema einer neuen Präsentation zwei Füll‑Stile (Gold und Himmelblau) sowie zwei Linien‑Stile (dunkelblau 6 pt und dunkelrot 12 pt) ein. Es speichert die Folie in drei Phasen, sodass Sie die Ergebnisse in PowerPoint vergleichen können:
 
 ```python
 import jpype
@@ -629,23 +681,23 @@ finally:
     presentation.dispose()
 ```
 
-| Anfangsstile | Rechte Kontur ändern | Ersten Themen‑Füllstil bearbeiten |
+| Ursprüngliche Stile | Rechte Kontur ändern | Ersten Theme‑Füllstil bearbeiten |
 |:---:|:---:|:---:|
 | ![Goldene und himmelblaue Rechtecke mit passenden dünnen dunkelblauen Konturen](theme-style-initial.png) | ![Das himmelblaue Rechteck hat jetzt eine dicke dunkelrote Kontur](theme-style-line-changed.png) | ![Das linke Rechteck ist jetzt grün und beide Konturen bleiben unverändert](theme-style-fill-changed.png) |
 
-Die Auswahl eines anderen Linien‑Stils ändert nur die Kontur des rechten Rechtecks. Das Bearbeiten des ersten Themen‑Füllstils aktualisiert jede Form, die ihn verwendet. Hier wird nur das linke Rechteck grün.
+Das Auswählen eines anderen Linien‑Stils ändert nur die Kontur des rechten Rechtecks. Das Bearbeiten des ersten Themen‑Füllstils aktualisiert jede Form, die ihn verwendet. Hier wird nur das linke Rechteck grün.
 
-Bei einer bestehenden Form kann eine lokale Füll‑, Linien‑ oder Linienstärken‑Farbe die entsprechende Themen‑Stil‑Komponente überschreiben. Wenn das Ändern eines Stil‑Index keine sichtbare Wirkung zeigt, prüfen Sie die [direct formatting](/slides/de/python-java/shape-formatting/) der Form.
+Bei einer bestehenden Form kann eine lokale Füll‑Farbe, Linien‑Farbe oder Linien‑Breite diesen Teil des Themen‑Stils überschreiben. Wenn das Ändern eines Stil‑Index keine sichtbare Wirkung zeigt, prüfen Sie die [direct formatting](/slides/de/python-java/shape-formatting/) der Form.
 
-## **Ermitteln, ob eine effektive Voll‑Füllung eine Themen‑Farbe verwendet**
+## **Ermitteln, ob eine effektive Voll‑Füllung eine Themenfarbe verwendet**
 
-Eine Füllung kann direkt auf einem Objekt gespeichert sein oder von einem Absatz, Layout, Master, Themen‑Stil oder einer anderen Formatierungsebene geerbt werden. Rufen Sie [FillFormat.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/fillformat/#getEffective) auf, um diese Hierarchie in unveränderliche effektive Füll‑Daten aufzulösen. Prüfen Sie zunächst `getFillType` im effektiven Datenobjekt. Nur wenn es `FillType.Solid` ist, sollten Sie die Eigenschaften einer Voll‑Füllung auslesen.
+Eine Füllung kann direkt auf einem Objekt gespeichert oder von einem Absatz, Layout, Master, Themen‑Stil oder einer anderen Formatierungsebene geerbt werden. Rufen Sie [FillFormat.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/fillformat/#getEffective) auf, um diese Hierarchie in unveränderliche effektive Füll‑Daten aufzulösen. Prüfen Sie zunächst `getFillType` im effektiven Datenobjekt. Nur wenn es `FillType.Solid` ist, sollten Sie die Eigenschaften der Voll‑Füllung auslesen.
 
-Bei einer Voll‑Füllung liefert `getSolidFillColor` den final gerenderten RGB‑Wert nach Vererbung, Themen‑Lookup und angewendeten Farb‑Transformationen. `getSolidFillSchemeColor` gibt das entsprechende logische [SchemeColor](https://reference.aspose.com/slides/python-java/aspose.slides/schemecolor/)‑Slot zurück, z. B. `Text1` oder `Accent6`. Ein Wert von `SchemeColor.NotDefined` bedeutet, dass die effektive Voll‑Füllung nicht auf einer Schema‑Farbe basiert. In einem Workflow, in dem Füllungen entweder Themen‑Farben oder direkte RGB‑Farben sind, kennzeichnet dieser Wert eine direkte RGB‑Füllung.
+Für eine Voll‑Füllung liefert `getSolidFillColor` den final gerenderten RGB‑Wert nach Vererbung, Themen‑Lookup und Farb‑Transformationen. `getSolidFillSchemeColor` liefert den zugehörigen logischen [SchemeColor](https://reference.aspose.com/slides/python-java/aspose.slides/schemecolor/)-Slot, z. B. `Text1` oder `Accent6`. Ein Wert von `SchemeColor.NotDefined` bedeutet, dass die effektive Voll‑Füllung nicht auf einer Schema‑Farbe basiert. In einem Workflow, bei dem Füllungen entweder Themen‑Farben oder direkte RGB‑Farben sind, identifiziert dieser Wert eine direkte RGB‑Füllung.
 
-Verwenden Sie nicht ausschließlich den lokalen Wert von [ColorFormat.getSchemeColor](https://reference.aspose.com/slides/python-java/aspose.slides/colorformat/#getSchemeColor), um eine Füllung zu klassifizieren. Beispielsweise kann ein Textabschnitt kein lokal definiertes Schema‑Farbe‑Tag besitzen, sodass sein lokaler Wert `NotDefined` ist, während seine effektive Füllung eine Themen‑Farbe erbt und zu `Text1` oder `Accent6` aufgelöst wird. Umgekehrt sagt `getSolidFillSchemeColor` nur aus, welches logische Themen‑Slot die effektive Farbe erzeugt hat, nicht jedoch, aus welcher Hierarchie‑Ebene das Slot stammt.
+Verwenden Sie nicht allein den lokalen [ColorFormat.getSchemeColor](https://reference.aspose.com/slides/python-java/aspose.slides/colorformat/#getSchemeColor)-Wert, um eine Füllung zu klassifizieren. Beispielsweise kann ein Textabschnitt keinen lokal definierten Schema‑Farbwert besitzen, sodass sein lokaler Wert `NotDefined` ist, während seine effektive Füllung eine Themen‑Farbe erbt und zu `Text1` oder `Accent6` aufgelöst wird. Umgekehrt gibt `getSolidFillSchemeColor` an, welcher logische Themen‑Slot die effektive Farbe erzeugt hat, jedoch nicht, von welcher Ebene (Objekt, Absatz, Layout, Master usw.) dieser Slot stammt.
 
-Das folgende Beispiel lädt eine Präsentation, prüft sowohl Form‑Füllungen als auch Text‑Abschnitt‑Füllungen, gibt jeden finalen RGB‑Wert und das zugehörige Schema‑Farbe‑Tag aus und markiert Voll‑Füllungen, die Themen‑Farbänderungen nicht folgen:
+Das folgende Beispiel lädt eine Präsentation, prüft sowohl Formen‑Füllungen als auch Text‑Abschnitt‑Füllungen, gibt jeweils den finalen RGB‑Wert und die zugehörige Schema‑Farbe aus und markiert Voll‑Füllungen, die Themen‑Farbänderungen nicht folgen:
 
 ```python
 import jpype
@@ -688,15 +740,15 @@ finally:
     presentation.dispose()
 ```
 
-Der `NotDefined`‑Zweig liefert eine Prüfliste von Voll‑Füllungen, die nicht auf Änderungen von Themen‑Farb‑Slots reagieren. Überprüfen Sie diese Objekte, wenn eine Präsentation einer neuen Marken‑Palette folgen muss. Der gemeldete RGB‑Wert zeigt weiterhin das aktuelle Aussehen, während das Schema‑Tag erklärt, ob dieses Aussehen mit dem Thema verknüpft ist.
+Der `NotDefined`‑Zweig liefert eine Prüfliste von Voll‑Füllungen, die nicht auf Themen‑Farbänderungen reagieren. Überprüfen Sie diese Objekte, wenn eine Präsentation einer neuen Marken‑Palette folgen muss. Der gemeldete RGB‑Wert zeigt weiterhin das aktuelle Aussehen, während der Schema‑Wert erklärt, ob dieses Aussehen mit dem Thema verknüpft ist.
 
-Effektive Format‑Objekte sind Momentaufnahmen. Nach einer Themen‑Änderung, einer Themen‑Überschreibung oder irgendeiner geerbten Formatierung rufen Sie `getEffective` erneut auf und lesen ein neues effektives Füll‑Datenobjekt, bevor Sie Farben vergleichen oder berichten.
+Effektive‑Format‑Objekte sind Momentaufnahmen. Nach einer Themen‑Änderung, einem Themen‑Override oder einer anderen geerbten Formatierung rufen Sie `getEffective` erneut auf und lesen ein neues effektives Füll‑Datenobjekt, bevor Sie Farben vergleichen oder berichten.
 
-## **Effektive Themen‑Werte auslesen**
+## **Effektive Themen‑Werte lesen**
 
-Roh‑Thema‑Objekte zeigen, was auf einer bestimmten Ebene definiert ist. Effektive Werte zeigen, was eine Folie oder Form tatsächlich nach Vererbung und lokalen Überschreibungen verwendet. Für eine Folie rufen Sie [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/python-java/aspose.slides/baseoverridethememanager/#createThemeEffective) auf. Für einen Hintergrund verwenden Sie [Background.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/background/#getEffective), und für eine Füllung [FillFormat.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/fillformat/#getEffective).
+Roh‑Thema‑Objekte zeigen, was auf einer bestimmten Ebene definiert ist. Effektive Werte zeigen, was eine Folie oder Form tatsächlich verwendet, nachdem Vererbung und lokale Overrides aufgelöst wurden. Für eine Folie rufen Sie [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/python-java/aspose.slides/baseoverridethememanager/#createThemeEffective) auf. Für einen Hintergrund verwenden Sie [Background.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/background/#getEffective), und für eine Füllung [FillFormat.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/fillformat/#getEffective).
 
-Das folgende Beispiel liest das effektive Thema, den Hintergrund und die erste Form‑Füllung einer Folie aus:
+Das folgende Beispiel liest das effektive Thema, den Hintergrund und die erste Form‑Füllung einer Folie:
 
 ```python
 import jpype
@@ -726,22 +778,22 @@ finally:
     presentation.dispose()
 ```
 
-Verwenden Sie effektive Daten für Rendering‑Diagnosen, Validierung und Vergleiche. Wenn Sie ausschließlich [Presentation.getMasterTheme](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/#getMasterTheme) inspizieren, können Sie einen Master-, Layout‑, Folien‑ oder Form‑Überschreibung übersehen, die das finale Aussehen verändert.
+Verwenden Sie effektive Daten für Rendering‑Diagnosen, Validierung und Vergleiche. Wenn Sie nur [Presentation.getMasterTheme](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/#getMasterTheme) untersuchen, können Sie ein Master‑, Layout‑, Folien‑ oder Form‑Override übersehen, das das endgültige Aussehen ändert.
 
 ## **FAQ**
 
-**Wird beim Anwenden eines externen Themas jede Folie in der Präsentation beeinflusst?**
+**Beeinflusst das Anwenden eines externen Themas jede Folie in der Präsentation?**
 
-Nein. [MasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/python-java/aspose.slides/masterslide/#applyExternalThemeToDependingSlides) weist nur die Folien neu zu, die vom ausgewählten Master abhängen. Folien, die andere Master nutzen, behalten ihre bestehenden Themen.
+Nein. [MasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/python-java/aspose.slides/masterslide/#applyExternalThemeToDependingSlides) weist nur die Folien neu zu, die vom ausgewählten Master abhängen. Folien, die andere Master verwenden, behalten ihre bestehenden Themen bei.
 
-**Kann ich ein Thema nur auf eine einzelne Folie anwenden, ohne den Master zu ändern?**
+**Kann ich ein Thema auf eine einzelne Folie anwenden, ohne den Master zu ändern?**
 
-Ja. Verwenden Sie den [SlideThemeManager](https://reference.aspose.com/slides/python-java/aspose.slides/slidethememanager/) der Folie und initialisieren Sie dessen Überschreibungsthema. Die Änderung bleibt lokal zu dieser Folie; andere Folien erben weiterhin ihre vorhandenen Themen.
+Ja. Verwenden Sie den [SlideThemeManager](https://reference.aspose.com/slides/python-java/aspose.slides/slidethememanager/) der Folie und initialisieren Sie dessen Override‑Thema. Die Änderung bleibt lokal auf dieser Folie; andere Folien erben weiterhin ihre bestehenden Themen.
 
-**Was ist der sicherste Weg, ein Thema von einer Präsentation in eine andere zu übertragen?**
+**Was ist der sicherste Weg, ein Thema von einer Präsentation in eine andere zu übernehmen?**
 
-Wenn Sie eine Folie verschieben und ihr ursprüngliches Erscheinungsbild bewahren wollen, klonen Sie den Quell‑Master in das Ziel und klonen Sie die Folie mit diesem Master mittels [MasterSlideCollection.addClone](https://reference.aspose.com/slides/python-java/aspose.slides/masterslidecollection/#addClone) und [SlideCollection.addClone](https://reference.aspose.com/slides/python-java/aspose.slides/slidecollection/#addClone). Das hält Master, Layouts und Thema zusammen.
+Wenn Sie eine Folie verschieben und ihr Quell‑Design bewahren wollen, klonen Sie den Quell‑Master in das Ziel und klonen Sie die Folie mit diesem Master via [MasterSlideCollection.addClone](https://reference.aspose.com/slides/python-java/aspose.slides/masterslidecollection/#addClone) und [SlideCollection.addClone](https://reference.aspose.com/slides/python-java/aspose.slides/slidecollection/#addClone). Dadurch bleiben Master, Layouts und Thema zusammen.
 
-**Wie kann ich die effektiven Werte nach Vererbung und Überschreibungen sehen?**
+**Wie kann ich die effektiven Werte nach Vererbung und Overrides sehen?**
 
-Verwenden Sie [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/python-java/aspose.slides/baseoverridethememanager/#createThemeEffective) für das Thema einer Folie oder eines Layouts und die entsprechenden Effektiv‑Daten‑Methoden für Format‑Objekte wie [Background.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/background/#getEffective) und [FillFormat.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/fillformat/#getEffective). Diese APIs geben die aufgelösten Werte nach Anwendung von Vererbung und Überschreibungen zurück.
+Verwenden Sie [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/python-java/aspose.slides/baseoverridethememanager/#createThemeEffective) für ein Folien‑ oder Layout‑Thema und die entsprechenden effektiven‑Daten‑Methoden für Format‑Objekte wie [Background.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/background/#getEffective) und [FillFormat.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/fillformat/#getEffective). Diese APIs geben die aufgelösten Werte nach Vererbung und Overrides zurück.

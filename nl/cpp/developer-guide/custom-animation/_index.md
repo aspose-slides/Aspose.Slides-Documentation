@@ -1,45 +1,45 @@
 ---
-title: "Aanmaken en Wijzigen van Aangepaste Animatiegedragingen in C++"
-linktitle: "Aangepaste Animatie"
+title: Aanmaken en wijzigen van aangepaste animatie‑gedragingen in C++
+linktitle: Aangepaste animatie
 type: docs
 weight: 151
 url: /nl/cpp/custom-animation/
 keywords:
-- "aangepaste animatie"
-- "animatiegedrag"
-- "bewegingspad"
-- "PowerPoint"
-- "presentatie"
-- "C++"
-- "Aspose.Slides"
-description: "Aanmaken, inspecteren en wijzigen van aangepaste animatiegedragingen en bewerkbare bewegingspaden in PowerPoint-presentaties met Aspose.Slides voor C++."
+- aangepaste animatie
+- animatiegedrag
+- bewegingspad
+- PowerPoint
+- presentatie
+- C++
+- Aspose.Slides
+description: "Maak, inspecteer en wijzig aangepaste animatie‑gedragingen en bewerkbare bewegingspaden in PowerPoint‑presentaties met Aspose.Slides voor C++."
 ---
 ## **Overzicht**
 
-Aangepaste animatie‑gedragingen geven je controle over individuele bewerkingen binnen een animatie‑effect, zoals het wijzigen van een kleur, het draaien van een vorm of het volgen van een bewerkbaar bewegingspad. Deze gids toont hoe je gedragingen maakt en combineert, hun timing configureert, bestaande animaties inspecteert en wijzigt, en verifieert dat hun eigenschappen behouden blijven nadat een presentatie is opgeslagen en opnieuw geopend.
+Aangepaste animatie‑gedragingen geven je controle over individuele bewerkingen binnen een animatie‑effect, zoals het wijzigen van een kleur, het roteren van een vorm of het volgen van een bewerkbaar bewegingspad. Deze gids laat zien hoe je gedragingen maakt en combineert, hun timing configureert, bestaande animaties inspecteert en wijzigt, en verifieert dat hun eigenschappen behouden blijven bij het opslaan en opnieuw openen van een presentatie.
 
 Voor vooraf gedefinieerde effecten en klik‑triggers, zie [Vormanimatie](/slides/nl/cpp/shape-animation/).
 
-## **Begrijp het Animatiemodel**
+## **Begrijp het animatiemodel**
 
-Een animatie is gestructureerd als **Timeline → Sequence → Effect → Behaviors**:
+Een animatie is georganiseerd als **Timeline → Sequence → Effect → Behaviors**:
 
-- De slide’s [get_Timeline](https://reference.aspose.com/slides/nl/cpp/aspose.slides/ibaseslide/get_timeline/) bevat de hoofd‑sequentie en interactieve sequenties.
-- Een [ISequence](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/isequence/) bevat effecten, eventueel gericht op verschillende vormen.
-- Een [IEffect](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/ieffect/) identificeert een doelvorm, preset, subtype en effect‑timing.
-- [IEffect::get_Behaviors](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/ieffect/get_behaviors/) bevat de bewerkingen die het effect implementeren: kleur wijzigen, verplaatsen, draaien, een eigenschap instellen, enzovoort.
+- De slide’s [get_Timeline](https://reference.aspose.com/slides/cpp/aspose.slides/ibaseslide/get_timeline/) bevat de hoofd‑sequentie en interactieve sequenties.
+- Een [ISequence](https://reference.aspose.com/slides/cpp/aspose.slides.animation/isequence/) bevat effecten, eventueel gericht op verschillende vormen.
+- Een [IEffect](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ieffect/) identificeert een doelvorm, preset, subtype en effect‑timing.
+- [IEffect::get_Behaviors](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ieffect/get_behaviors/) bevat de bewerkingen die het effect implementeren: kleur wijzigen, verplaatsen, roteren, een eigenschap instellen, enzovoort.
 
-## **Maak Individuele Gedragingen**
+## **Maak individuele gedragingen**
 
-Roep [ISequence::AddEffect](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/isequence/addeffect/) aan om een effect te maken en toegang te krijgen tot de [get_Behaviors](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/ieffect/get_behaviors/)‑collectie. Een preset kan deze collectie automatisch vullen. Behoud de bewerkingen wanneer je het preset uitbreidt, of gebruik [Clear](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/ibehaviorcollection/clear/) wanneer je ze bewust wilt vervangen.
+Roep [ISequence::AddEffect](https://reference.aspose.com/slides/cpp/aspose.slides.animation/isequence/addeffect/) aan om een effect te creëren en toegang te krijgen tot de [get_Behaviors](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ieffect/get_behaviors/)‑collectie. Een preset kan deze collectie automatisch vullen. Houd de bewerkingen bij het uitbreiden van de preset, of gebruik [Clear](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorcollection/clear/) wanneer je ze doelbewust wilt vervangen.
 
-[IBehaviorFactory](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/ibehaviorfactory/) maakt de acht getoonde gedragstypen. Beweging wordt behandeld in [Een Bewegingspad Maken](#build-a-motion-path). Elk creatie‑voorbeeld is zelf‑standende code die binnen een functie kan worden uitgevoerd; latere bewerkingsvoorbeelden geven aan welk uitvoer‑bestand ze gebruiken.
+[IBehaviorFactory](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorfactory/) maakt de acht gedragstypen die hieronder worden geïllustreerd. Beweging wordt behandeld in [Bouw een bewegingspad](#build-a-motion-path). Elk creatie‑voorbeeld is zelfstandige code die binnen een functie kan worden uitgevoerd; latere bewerkingsvoorbeelden vermelden welk uitvoerbestand ze gebruiken.
 
 ### **Rotatie**
 
-Gebruik [CreateRotationEffect](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/ibehaviorfactory/createrotationeffect/) om een rotatie te maken. [get_By](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/irotationeffect/get_by/) geeft een relatieve hoek in graden op; [get_From](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/irotationeffect/get_from/) en [get_To](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/irotationeffect/get_to/) geven de eindpunten.
+Gebruik [CreateRotationEffect](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorfactory/createrotationeffect/) om een rotatie te creëren. [get_By](https://reference.aspose.com/slides/cpp/aspose.slides.animation/irotationeffect/get_by/) specificeert een relatieve hoek in graden; [get_From](https://reference.aspose.com/slides/cpp/aspose.slides.animation/irotationeffect/get_from/) en [get_To](https://reference.aspose.com/slides/cpp/aspose.slides.animation/irotationeffect/get_to/) geven de eindpunten aan.
 
-Het voorbeeld start met een Spin‑effect, vervangt de preset‑bewerkingen door één rotatie‑gedrag, en geeft die bewerking een duur van twee seconden. Een relatieve hoek van 90 graden betekent een kwartslag ten opzichte van de start‑oriëntatie van de vorm, dus er is geen expliciete start‑hoek nodig.
+Het voorbeeld start met een Spin‑effect, vervangt de preset‑bewerkingen door één rotatie‑gedrag, en geeft die bewerking een duur van twee seconden. Een relatieve hoek van 90 graden is een kwartslag vanaf de beginoriëntatie van de vorm, dus een expliciete starthoek is niet nodig.
 
 ```cpp
 #include <DOM/Animation/BehaviorFactory.h>
@@ -84,13 +84,13 @@ presentation->Save(u"rotation.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-`rotation.pptx` bevat één vorm en één rotatie‑gedrag. De collectie, timing‑ en rotatie‑bewerkingsvoorbeelden hieronder gebruiken dit bestand.
+`rotation.pptx` bevat één vorm en één rotatie‑gedrag. De collectie, timing en rotatie‑bewerkingsvoorbeelden hieronder gebruiken dit bestand.
 
-### **Schalen**
+### **Schaal**
 
-Gebruik [CreateScaleEffect](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/ibehaviorfactory/createscaleeffect/) met X/Y‑percentages: [get_From](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/iscaleeffect/get_from/) en [get_To](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/iscaleeffect/get_to/) beschrijven de beginnende en eindgrootte, terwijl [get_By](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/iscaleeffect/get_by/) een relatieve wijziging aangeeft. Hier betekent 100 de oorspronkelijke grootte.
+Gebruik [CreateScaleEffect](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorfactory/createscaleeffect/) met X/Y‑percentages: [get_From](https://reference.aspose.com/slides/cpp/aspose.slides.animation/iscaleeffect/get_from/) en [get_To](https://reference.aspose.com/slides/cpp/aspose.slides.animation/iscaleeffect/get_to/) beschrijven de begin‑ en eindgrootte, terwijl [get_By](https://reference.aspose.com/slides/cpp/aspose.slides.animation/iscaleeffect/get_by/) een relatieve wijziging aangeeft. Hier betekent 100 de originele grootte.
 
-Het voorbeeld vergroot beide dimensies van 100 % naar 125 % in twee seconden. Gelijke horizontale en verticale percentages behouden de verhoudingen van de vorm; verschillende percentages zouden één dimensie meer uitrekken dan de andere.
+Het voorbeeld laat beide afmetingen groeien van 100 % naar 125 % in twee seconden. Gelijke horizontale en verticale percentages behouden de verhoudingen van de vorm; verschillende percentages zouden de ene dimensie meer rekken dan de andere.
 
 ```cpp
 #include <DOM/Animation/BehaviorFactory.h>
@@ -141,13 +141,15 @@ presentation->Dispose();
 
 ### **Kleur**
 
-Gebruik [CreateColorEffect](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/ibehaviorfactory/createcoloreffect/) om de vulling van blauw naar oranje te wijzigen. [get_From](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/icoloreffect/get_from/) en [get_To](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/icoloreffect/get_to/) zijn kleuren; [get_By](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/icoloreffect/get_by/) is een kleur‑offset. [IBehavior::get_Properties](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/ibehavior/get_properties/) identificeert het attribute dat wordt geanimeerd.
+Kies hoe PowerPoint interpoleert tussen de [get_From](https://reference.aspose.com/slides/cpp/aspose.slides.animation/icoloreffect/get_from/) en [get_To](https://reference.aspose.com/slides/cpp/aspose.slides.animation/icoloreffect/get_to/) vulkleuren met [IColorEffect::get_ColorSpace](https://reference.aspose.com/slides/cpp/aspose.slides.animation/icoloreffect/get_colorspace/). [ColorSpace::RGB](https://reference.aspose.com/slides/cpp/aspose.slides.animation/colorspace/) interpoleert de rode, groene en blauwe kanalen. HSL gebruikt tint, verzadiging en heldereid. Voor HSL selecteert [IColorEffect::get_Direction](https://reference.aspose.com/slides/cpp/aspose.slides.animation/icoloreffect/get_direction/) het [klok‑ of tegenklok‑pad](https://reference.aspose.com/slides/cpp/aspose.slides.animation/colordirection/) rond het tintwiel. Beide richtingen verlopen van de start‑kleur naar de eind‑kleur terwijl de vorm op zijn plaats blijft.
 
-De solide vulling van de vorm wordt initieel op blauw gezet, overeenkomstig de startkleur van de animatie. Het selecteren van het vulling‑kleur‑attribute vertelt het gedrag welk deel van de vorm moet worden gewijzigd; de kleur‑eindpunten alleen identificeren dat attribute niet. Het opgeslagen effect beschrijft een twee‑seconden‑overgang naar oranje.
+Het voorbeeld gebruikt [CreateColorEffect](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorfactory/createcoloreffect/) om de vulling van drie rechthoeken van rood naar blauw te animeren. Alle drie starten tegelijk en duren zes seconden.
 
 ```cpp
 #include <DOM/Animation/BehaviorFactory.h>
 #include <DOM/Animation/BehaviorProperty.h>
+#include <DOM/Animation/ColorDirection.h>
+#include <DOM/Animation/ColorSpace.h>
 #include <DOM/Animation/EffectSubtype.h>
 #include <DOM/Animation/EffectTriggerType.h>
 #include <DOM/Animation/EffectType.h>
@@ -178,32 +180,58 @@ using namespace System::Drawing;
 auto presentation = MakeObject<Presentation>();
 auto slide = presentation->get_Slide(0);
 
-auto shape = slide->get_Shapes()->AddAutoShape(ShapeType::Rectangle, 100, 100, 160, 80);
-shape->get_FillFormat()->set_FillType(FillType::Solid);
-shape->get_FillFormat()->get_SolidFillColor()->set_Color(Color::get_Blue());
-
-auto effect = slide->get_Timeline()->get_MainSequence()->AddEffect(shape, EffectType::ChangeFillColor, EffectSubtype::None, EffectTriggerType::OnClick);
-effect->get_Behaviors()->Clear();
-
 auto factory = MakeObject<BehaviorFactory>();
-auto color = factory->CreateColorEffect();
-color->get_Properties()->Add(BehaviorProperty::get_FillColor()->get_Value());
-color->get_From()->set_Color(Color::get_Blue());
-color->get_To()->set_Color(Color::get_Orange());
-color->get_Timing()->set_Duration(2.0f);
 
-effect->get_Behaviors()->Add(color);
+struct ColorSetting
+{
+    String label;
+    ColorSpace space;
+    ColorDirection direction;
+};
+const ColorSetting settings[] =
+{
+    {u"RGB", ColorSpace::RGB, ColorDirection::Clockwise},
+    {u"HSL clockwise", ColorSpace::HSL, ColorDirection::Clockwise},
+    {u"HSL counterclockwise", ColorSpace::HSL, ColorDirection::CounterClockwise}
+};
 
-presentation->Save(u"color.pptx", SaveFormat::Pptx);
+auto x = 30;
+for (const auto& setting : settings)
+{
+    auto shape = slide->get_Shapes()->AddAutoShape(ShapeType::Rectangle, x, 190, 210, 120);
+    shape->AddTextFrame(setting.label);
+    shape->get_FillFormat()->set_FillType(FillType::Solid);
+    shape->get_FillFormat()->get_SolidFillColor()->set_Color(Color::get_Red());
+
+    auto effect = slide->get_Timeline()->get_MainSequence()->AddEffect(shape, EffectType::ChangeFillColor, EffectSubtype::None, EffectTriggerType::WithPrevious);
+    effect->get_Behaviors()->Clear();
+
+    auto color = factory->CreateColorEffect();
+    color->get_Properties()->Add(BehaviorProperty::get_FillColor()->get_Value());
+    color->get_From()->set_Color(Color::get_Red());
+    color->get_To()->set_Color(Color::get_Blue());
+    color->set_ColorSpace(setting.space);
+    color->set_Direction(setting.direction);
+    color->get_Timing()->set_Duration(6.0f);
+    effect->get_Behaviors()->Add(color);
+
+    x += 225;
+}
+
+presentation->Save(u"color-spaces.pptx", SaveFormat::Pptx);
 
 presentation->Dispose();
 ```
 
+Open `color-spaces.pptx` in PowerPoint en druk op **F5** om de diavoorstelling te starten. Bekijk de vullingen halverwege de overgang. De RGB‑rechthoek gaat door donkerpaars, de klok‑HSL‑rechthoek door groen, en de tegenklok‑HSL‑rechthoek door fel magenta.
+
+![Drie rechthoeken die van rood naar blauw veranderen in PowerPoint via respectievelijk donkerpaars, groen en magenta.](color-spaces.gif)
+
 ### **Filter**
 
-Gebruik [CreateFilterEffect](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/ibehaviorfactory/createfiltereffect/) om een veeg‑effect te kiezen. [get_Type](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/ifiltereffect/get_type/), [get_Subtype](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/ifiltereffect/get_subtype/), en [get_Reveal](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/ifiltereffect/get_reveal/) geven het filter, de richting en of de vorm moet worden onthuld of verborgen.
+Gebruik [CreateFilterEffect](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorfactory/createfiltereffect/) om een veeg‑effect te selecteren. [get_Type](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ifiltereffect/get_type/), [get_Subtype](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ifiltereffect/get_subtype/) en [get_Reveal](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ifiltereffect/get_reveal/) geven het filter, de richting en of de vorm wordt getoond of verborgen aan.
 
-Dit voorbeeld configureert een twee‑seconden‑veeg die de vorm onthult met het subtype “right”. De filterinstellingen behoren tot het gedrag binnen het effect, dus ze worden geconfigureerd nadat de oorspronkelijke bewerkingen van het preset zijn verwijderd.
+Dit voorbeeld configureert een veeg van twee seconden die de vorm onthult met het subtype rechts‑richting. De filterinstellingen behoren tot het gedrag binnen het effect, dus ze worden geconfigureerd nadat de oorspronkelijke bewerkingen van de preset zijn verwijderd.
 
 ```cpp
 #include <DOM/Animation/BehaviorFactory.h>
@@ -255,9 +283,9 @@ presentation->Dispose();
 
 ### **Eigenschap**
 
-Gebruik [CreatePropertyEffect](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/ibehaviorfactory/createpropertyeffect/) om de ondoorzichtigheid (opacity) te animeren. [get_From](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/ipropertyeffect/get_from/), [get_To](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/ipropertyeffect/get_to/), en [get_By](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/ipropertyeffect/get_by/) zijn strings die worden geïnterpreteerd met [get_ValueType](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/ipropertyeffect/get_valuetype/) en [get_CalcMode](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/ipropertyeffect/get_calcmode/). Kies eindpunten of een relatieve offset in plaats van alle drie ondoordacht in te stellen.
+Gebruik [CreatePropertyEffect](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorfactory/createpropertyeffect/) om de doorzichtigheid te animeren. [get_From](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ipropertyeffect/get_from/), [get_To](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ipropertyeffect/get_to/) en [get_By](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ipropertyeffect/get_by/) zijn strings die geïnterpreteerd worden via [get_ValueType](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ipropertyeffect/get_valuetype/) en [get_CalcMode](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ipropertyeffect/get_calcmode/). Kies eindpunten of een relatieve offset in plaats van alle drie ondoordacht te zetten.
 
-Hier is het geselecteerde attribute ondoorzichtigheid, en de numerieke strings representeren een wijziging van 25 % ondoorzichtigheid naar volledige ondoorzichtigheid. Lineaire interpolatie beschrijft een geleidelijke wijziging tussen die waarden. Wanneer je dit voorbeeld aanpast naar een ander attribute, kies dan een waardetype en eindwaarden die passen bij dat attribute.
+Hier is het geselecteerde attribuut doorzichtigheid, en de numerieke strings vertegenwoordigen een wijziging van 25 % doorzichtigheid naar volledige doorzichtigheid. Lineaire interpolatie beschrijft een geleidelijke wijziging tussen die waarden. Wanneer je dit voorbeeld aanpast voor een ander attribuut, kies dan een waardetype en eindpuntwaarden die passen bij dat attribuut.
 
 ```cpp
 #include <DOM/Animation/BehaviorFactory.h>
@@ -312,9 +340,9 @@ presentation->Dispose();
 
 ### **Instellen**
 
-Gebruik [CreateSetEffect](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/ibehaviorfactory/createseteffect/) om de zichtbaarheid toe te wijzen via [get_To](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/iseteffect/get_to/). Een set‑gedrag interpoleert niet tussen eindpunten.
+Gebruik [CreateSetEffect](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorfactory/createseteffect/) om zichtbaarheid toe te wijzen via [get_To](https://reference.aspose.com/slides/cpp/aspose.slides.animation/iseteffect/get_to/). Een set‑gedrag interpoleert niet tussen eindpunten.
 
-Het voorbeeld selecteert het zichtbaar‑attribute en kent de string `visible` toe wanneer het gedrag wordt uitgevoerd. In C++ moet je de string als object verpakken voordat je deze aan het set‑gedrag toekent. De rechthoek is al zichtbaar in deze minimale presentatie, dus de toewijzing veroorzaakt mogelijk geen opvallende visuele wijziging op zichzelf. Zo’n bewerking is nuttig als onderdeel van een groter effect dat tevens bepaalt wanneer de vorm verborgen of zichtbaar wordt.
+Het voorbeeld selecteert het zichtbaarheid‑attribuut en kent de string `visible` toe wanneer het gedrag wordt uitgevoerd. In C++ moet de string eerst als object worden ingepakt voordat hij aan het set‑gedrag wordt toegewezen. De rechthoek is al zichtbaar in deze minimale presentatie, dus de toewijzing levert mogelijk geen duidelijke visuele wijziging op op zichzelf. Zo’n bewerking is nuttig als onderdeel van een groter effect dat ook bepaalt wanneer de vorm verborgen of zichtbaar wordt.
 
 ```cpp
 #include <DOM/Animation/BehaviorFactory.h>
@@ -364,9 +392,9 @@ presentation->Dispose();
 
 ### **Opdracht**
 
-Gebruik [CreateCommandEffect](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/ibehaviorfactory/createcommandeffect/) en configureer [get_Type](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/icommandeffect/get_type/), [get_CommandString](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/icommandeffect/get_commandstring/), en [get_ShapeTarget](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/icommandeffect/get_shapetarget/). Plaats een WAV‑opname met de naam `sample.wav` in de werkmap. Dit voorbeeld embed‑t de opname met [AddAudioFrameEmbedded](https://reference.aspose.com/slides/nl/cpp/aspose.slides/ishapecollection/addaudioframeembedded/) en koppelt een afspeel‑opdracht aan het audiokanaal.
+Gebruik [CreateCommandEffect](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorfactory/createcommandeffect/) en configureer [get_Type](https://reference.aspose.com/slides/cpp/aspose.slides.animation/icommandeffect/get_type/), [get_CommandString](https://reference.aspose.com/slides/cpp/aspose.slides.animation/icommandeffect/get_commandstring/), en [get_ShapeTarget](https://reference.aspose.com/slides/cpp/aspose.slides.animation/icommandeffect/get_shapetarget/). Plaats een WAV‑opname met de naam `sample.wav` in de werkmap. Dit voorbeeld embedden het met [AddAudioFrameEmbedded](https://reference.aspose.com/slides/cpp/aspose.slides/ishapecollection/addaudioframeembedded/) en koppelt een afspeelopdracht aan het audio‑frame.
 
-Het audiokanaal is zowel het doel van het effect als van de opdracht. Hierdoor wordt het afspeelverzoek aan de ingebedde opname gekoppeld; een opdracht‑string op zich identificeert niet welk media‑object moet worden aangestuurd. Het effect wordt geconfigureerd om te starten bij een klik tijdens de diavoorstelling.
+Het audio‑frame is zowel het doel van het effect als van de opdracht. Dit verbindt het afspeelverzoek met de ingebedde opname; een opdracht‑string op zich geeft niet aan welk media‑object moet worden bestuurd. Het effect wordt geconfigureerd om te starten bij een klik tijdens de diavoorstelling.
 
 ```cpp
 #include <DOM/Animation/BehaviorFactory.h>
@@ -416,13 +444,13 @@ audioStream->Close();
 presentation->Dispose();
 ```
 
-Opslaan legt de opdracht vast in `command.pptx`; het wordt niet automatisch afgespeeld. Afspelen vereist een diavoorstellings‑speler die de opdracht en het mediatarget ondersteunt.
+Opslaan legt de opdracht vast in `command.pptx`; het afspelen van de opname gebeurt niet automatisch. Voor afspelen is een diavoorstellings‑speler nodig die de opdracht en het bijbehorende mediadoel ondersteunt.
 
-## **Beheer de Gedragingen‑Collectie**
+## **Beheer de gedrags‑collectie**
 
-[IBehaviorCollection](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/ibehaviorcollection/) ondersteunt [Add](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/ibehaviorcollection/add/), [Insert](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/ibehaviorcollection/insert/), [Remove](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/ibehaviorcollection/remove/), en [RemoveAt](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/ibehaviorcollection/removeat/). Dit voorbeeld opent `rotation.pptx`, voegt schalen toe, verplaatst het vóór de rotatie, en verwijdert de rotatie. Het verwijderen en opnieuw invoegen van hetzelfde object verandert de opgeslagen positie zonder een kopie te maken.
+[IBehaviorCollection](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorcollection/) ondersteunt [Add](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorcollection/add/), [Insert](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorcollection/insert/), [Remove](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorcollection/remove/), en [RemoveAt](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorcollection/removeat/). Dit voorbeeld opent `rotation.pptx`, voegt een schaal toe, verplaatst deze vóór de rotatie en verwijdert de rotatie. Het verwijderen en opnieuw invoegen van hetzelfde object wijzigt de opgeslagen positie zonder een kopie te maken.
 
-De reeks bewerkingen verandert de collectie van rotatie‑schalen naar schalen‑rotatie, en tenslotte naar alleen schalen. Indexen verwijzen naar de huidige collectie, dus de verwijdering gebruikt de nieuwe index van de rotatie na het herschikken. De definitieve enumeratie bevestigt welk gedrag zal worden opgeslagen.
+De reeks bewerkingen verandert de collectie van rotatie‑schaal naar schaal‑rotatie, daarna naar alleen schaal. Indexen verwijzen naar de huidige collectie, zodat de verwijdering de nieuwe index van de rotatie gebruikt na het herschikken. De uiteindelijke enumeratie bevestigt welk gedrag wordt opgeslagen.
 
 ```cpp
 #include <DOM/Animation/BehaviorFactory.h>
@@ -468,17 +496,17 @@ presentation->Save(u"collection-edited.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-De output is `ScaleEffect`: alleen schalen blijft over. De volgorde van de collectie plant gedragingen niet automatisch achter elkaar. Maak de collectie leeg alleen wanneer je alle bewerkingen vervangt.
+De output is `ScaleEffect`: alleen schalen blijft over. De volgorde van de collectie plant op zichzelf geen gedragingen één na één in. Maak de collectie alleen leeg wanneer je alle bewerkingen vervangt.
 
-## **Configureer Gedrag‑Timing**
+## **Configureer gedragstiming**
 
-[IBehavior::get_Timing](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/ibehavior/get_timing/) geeft toegang tot [ITiming](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/itiming/), onafhankelijk van [IEffect::get_Timing](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/ieffect/get_timing/). Effect‑timing plant het omvattende effect; gedrag‑timing beschrijft een bewerking binnen dat effect.
+[IBehavior::get_Timing](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehavior/get_timing/) geeft toegang tot [ITiming](https://reference.aspose.com/slides/cpp/aspose.slides.animation/itiming/), onafhankelijk van [IEffect::get_Timing](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ieffect/get_timing/). Effect‑timing plant het omvattende effect; gedragstiming beschrijft een bewerking binnen dat effect.
 
-### **Duur, Vertraging, Herhaling en Versnelling Instellen**
+### **Stel duur, vertraging, herhaling en versnelling in**
 
-Open `rotation.pptx` en stel [get_Duration](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/itiming/get_duration/) en [get_TriggerDelayTime](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/itiming/get_triggerdelaytime/) in seconden in, configureer daarna [get_RepeatCount](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/itiming/get_repeatcount/). [get_Accelerate](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/itiming/get_accelerate/) en [get_Decelerate](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/itiming/get_decelerate/) zijn breuken van de duur; houd hun som ≤ 1.
+Open `rotation.pptx` en stel [get_Duration](https://reference.aspose.com/slides/cpp/aspose.slides.animation/itiming/get_duration/) en [get_TriggerDelayTime](https://reference.aspose.com/slides/cpp/aspose.slides.animation/itiming/get_triggerdelaytime/) in seconden in, configureer vervolgens [get_RepeatCount](https://reference.aspose.com/slides/cpp/aspose.slides.animation/itiming/get_repeatcount/). [get_Accelerate](https://reference.aspose.com/slides/cpp/aspose.slides.animation/itiming/get_accelerate/) en [get_Decelerate](https://reference.aspose.com/slides/cpp/aspose.slides.animation/itiming/get_decelerate/) zijn fracties van de duur; houd hun som ≤ 1.
 
-Het invoerbestand is het bestand dat in het rotatie‑voorbeeld is gemaakt, waarbij de eerste gedraging een rotatie is. Dit voorbeeld wijzigt alleen de timing van dat gedrag; de 90‑graden‑hoek blijft ongewijzigd. Het scheiden van hoek en timing maakt het eenvoudiger het tempo aan te passen zonder de animatie opnieuw te bouwen.
+Het invoerbestand is het bestand dat in het rotatie‑voorbeeld is gemaakt, waarin het eerste gedrag een rotatie is. Dit voorbeeld wijzigt alleen de timing van dat gedrag; de 90‑graden‑hoek blijft ongewijzigd. Het gescheiden houden van hoek en timing maakt het makkelijker om het tempo aan te passen zonder de animatie opnieuw op te bouwen.
 
 ```cpp
 #include <DOM/Animation/IBehaviorCollection.h>
@@ -512,33 +540,33 @@ presentation->Save(u"timing.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-Het gedrag gebruikt een duur van twee seconden, een vertraging van een halve seconde, en een herhalings‑aantal van 3. De eerste en laatste 20 % van de duur worden gebruikt voor versnelling en vertraging.
+Het gedrag gebruikt een duur van twee seconden, een vertraging van een halve seconde, en een herhalingsaantal van 3. De eerste en laatste 20 % van de duur worden gebruikt voor versnelling en vertraging.
 
-Andere herhalings‑opties omvatten [get_RepeatDuration](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/itiming/get_repeatduration/), [get_RepeatUntilEndSlide](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/itiming/get_repeatuntilendslide/), en [get_RepeatUntilNextClick](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/itiming/get_repeatuntilnextclick/); kies één beleid in plaats van ze allemaal tegelijk in te schakelen. [get_AutoReverse](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/itiming/get_autoreverse/) speelt de animatie achterstevoren na de voorwaartse uitvoering. Versnelling en vertraging gelden voor continue wijzigingen, niet voor discrete toewijzingen of opdrachten.
+Andere herhaal‑policies omvatten [get_RepeatDuration](https://reference.aspose.com/slides/cpp/aspose.slides.animation/itiming/get_repeatduration/), [get_RepeatUntilEndSlide](https://reference.aspose.com/slides/cpp/aspose.slides.animation/itiming/get_repeatuntilendslide/), en [get_RepeatUntilNextClick](https://reference.aspose.com/slides/cpp/aspose.slides.animation/itiming/get_repeatuntilnextclick/); kies één policy in plaats van ze allemaal tegelijk in te schakelen. [get_AutoReverse](https://reference.aspose.com/slides/cpp/aspose.slides.animation/itiming/get_autoreverse/) speelt de animatie achterwaarts af na de voorwaartse pass. Versnelling en vertraging gelden voor continue wijzigingen, niet voor discrete toewijzingen of opdrachten.
 
-## **Een Bewegingspad Maken**
+## **Bouw een bewegingspad**
 
-Gebruik [CreateMotionEffect](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/ibehaviorfactory/createmotioneffect/) om beweging te creëren. Zijn [get_From](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/imotioneffect/get_from/), [get_To](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/imotioneffect/get_to/), en [get_By](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/imotioneffect/get_by/) beschrijven coördinaten of offsets op basis van percentages. Voor een bewerkbare route, maak een [MotionPath](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/motionpath/) en wijs deze toe aan [IMotionEffect::get_Path](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/imotioneffect/get_path/). [IMotionPath](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/imotionpath/) slaat de pad‑opdrachten op.
+Gebruik [CreateMotionEffect](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorfactory/createmotioneffect/) om beweging te creëren. Zijn [get_From](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotioneffect/get_from/), [get_To](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotioneffect/get_to/), en [get_By](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotioneffect/get_by/) beschrijven op percentages gebaseerde coördinaten of offsets. Voor een bewerkbare route, maak een [MotionPath](https://reference.aspose.com/slides/cpp/aspose.slides.animation/motionpath/) en wijs deze toe aan [IMotionEffect::get_Path](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotioneffect/get_path/). [IMotionPath](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotionpath/) slaat de pad‑opdrachten op.
 
-[MotionCommandPathType](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/motioncommandpathtype/) selecteert de operatie:
+[MotionCommandPathType](https://reference.aspose.com/slides/cpp/aspose.slides.animation/motioncommandpathtype/) selecteert de bewerking:
 
-| Opdracht | Punten | Betekenis |
+| Command | Points | Betekenis |
 | --- | --- | --- |
-| MoveTo | Eén | Zet de startpositie. |
-| LineTo | Eén | Beweeg langs een rechte segment naar het eindpunt. |
-| CurveTo | Drie | Volg een kubieke curve gedefinieerd door twee controlepunten en een eindpunt. |
-| CloseLoop | Geen | Keer terug naar de startpositie. |
-| End | Geen | Eindig het pad. |
+| MoveTo | One | Stel de startpositie in. |
+| LineTo | One | Beweeg langs een rechte segment naar het eindpunt. |
+| CurveTo | Three | Volg een kubieke curve gedefinieerd door twee controle‑punten en een eindpunt. |
+| CloseLoop | None | Keer terug naar de startpositie. |
+| End | None | Beëindig het pad. |
 
-[MotionPathPointsType](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/motionpathpointstype/) beschrijft de eigenschappen van puntbewerking, zoals hoek‑ of vloeiende punten. Het vervangt niet het opdrachttype. Gebruik een curve‑punttype voor het curve‑voorbeeld hieronder, en een hoek‑punttype voor de rechte segmenten.
+[MotionPathPointsType](https://reference.aspose.com/slides/cpp/aspose.slides.animation/motionpathpointstype/) beschrijft eigenschappen van punt‑bewerking, zoals hoek‑ of gladde punten. Het vervangt niet het commando‑type. Gebruik een curve‑punt‑type voor het curve‑voorbeeld hieronder, en een hoek‑punt‑type voor de rechte segmenten.
 
-Pad‑coördinaten zijn genormaliseerd naar de afmetingen van de slide: een X‑verplaatsing van 0,25 staat voor een kwart van de slide‑breedte, niet 0,25 punten. Positieve Y loopt omlaag. Absolute opdrachten geven posities op in het pad‑coördinatensysteem; relatieve opdrachten geven offsets ten opzichte van de huidige positie. Dit staat los van [get_Origin](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/imotioneffect/get_origin/), dat het referentiekader van het pad kiest, en [get_PathEditMode](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/imotioneffect/get_patheditmode/), dat bepaalt hoe het pad beweegt wanneer de vorm wordt verplaatst.
+Pad‑coördinaten worden genormaliseerd naar de afmetingen van de slide: een X‑verschuiving van 0,25 vertegenwoordigt een kwart van de slide‑breedte, niet 0,25 punten. Positieve Y loopt naar beneden. Absolute commando’s geven posities op in het pad‑coördinatensysteem; relatieve commando’s geven offsets ten opzichte van de huidige positie. Dit staat los van [get_Origin](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotioneffect/get_origin/), dat het referentiekader van het pad selecteert, en [get_PathEditMode](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotioneffect/get_patheditmode/), dat bepaalt hoe het pad beweegt wanneer de vorm wordt verplaatst.
 
-### **Een Rechte Route Maken**
+### **Maak een recht pad**
 
-Creëer een bewegings­gedrag met een startpunt, één recht segment, en een eind‑opdracht. [IMotionPath::Add](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/imotionpath/add/) neemt het opdrachttype, de punten, het punt‑type en een relatieve‑coördinaat‑vlag.
+Maak een bewegingsgedrag met een startpunt, één recht segment en een eind‑commando. [IMotionPath::Add](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotionpath/add/) accepteert het commando‑type, de punten, het punt‑type en een relatieve‑coördinaat‑vlag.
 
-De start‑opdracht zet (0, 0), en de lijn eindigt op (0,25, 0), waardoor de route een horizontale verplaatsing van een kwart van de slide‑breedte krijgt. De eind‑opdracht heeft geen coördinaat‑punten. Zodra het pad is toegewezen, koppelt het toevoegen van het bewegingsgedrag aan het effect die route aan de rechthoek.
+Het start‑commando zet (0, 0), en de lijn eindigt op (0.25, 0), waardoor de route een horizontale verschuiving van een kwart van de slide‑breedte krijgt. Het eind‑commando heeft geen coördinaat‑punten. Zodra het pad is toegewezen, koppelt het toevoegen van het bewegingsgedrag aan het effect die route aan de rechthoek.
 
 ```cpp
 #include <DOM/Animation/BehaviorFactory.h>
@@ -601,13 +629,13 @@ presentation->Save(u"motion.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-`motion.pptx` bevat één bewegingsgedrag met drie pad‑opdrachten. De volgende bewerkings‑voorbeelden gebruiken deze bekende structuur.
+`motion.pptx` bevat één bewegingsgedrag met drie pad‑commando’s. De volgende bestands‑bewerkings‑voorbeelden gebruiken deze bekende structuur.
 
-### **Absolute en Relatieve Coördinaten Vergelijken**
+### **Vergelijk absolute en relatieve coördinaten**
 
-Deze twee pad‑objecten beschrijven dezelfde route. De absolute opdracht eindigt op (0,3, 0,1); de relatieve opdracht voegt (0,1, 0,1) toe aan de huidige positie, (0,2, 0).
+Deze twee pad‑objecten beschrijven dezelfde route. Het absolute commando eindigt op (0.3, 0.1); het relatieve commando voegt (0.1, 0.1) toe aan de huidige positie, (0.2, 0).
 
-Beide paden starten op dezelfde positie. Voor de relatieve lijn tel je de X‑ en Y‑offsets op bij de huidige positie om het eindpunt te verkrijgen; voor de absolute lijn lees je het eindpunt direct. Het wisselen van de vlag zonder de coördinaten te converteren resulteert in een andere route.
+Beide paden starten op dezelfde positie. Voor de relatieve lijn voeg je de X‑ en Y‑offsets toe aan de huidige positie om het eindpunt te verkrijgen; voor de absolute lijn lees je het eindpunt direct. Het wisselen van de vlag zonder de coördinaten te converteren zou een andere route beschrijven.
 
 ```cpp
 #include <DOM/Animation/IMotionCmdPath.h>
@@ -636,13 +664,20 @@ auto relativeOffsets = MakeArray<PointF>({ PointF(0.1f, 0.1f) });
 relativePath->Add(MotionCommandPathType::LineTo, relativeOffsets, MotionPathPointsType::Corner, true);
 ```
 
-Ken een van beide paden toe aan een bewegings‑gedrag om het in een presentatie te gebruiken. Het laatste Booleaanse argument selecteert relatieve coördinaten voor die opdracht.
+Wijs een van beide paden toe aan een bewegingsgedrag om het in een presentatie te gebruiken. Het laatste Booleaanse argument selecteert relatieve coördinaten voor dat commando.
 
-### **Een Lijn Vervangen Door een Curve**
 
-Open `motion.pptx` en vervang de lijn‑opdracht door een kubieke curve. Geef eerst de twee controlepunten op, gevolgd door het eindpunt.
+<!-- visual-explanation:custom-animation:start -->
+[![Equivalente routes beginnen op .2,0 en eindigen op .3,.1, met zowel een absoluut eindpunt als een relatieve .1,.1 offset.](visual-custom-animation-2b5c03cbaedf.svg)](visual-custom-animation-2b5c03cbaedf.svg)
 
-De startpositie wordt geleverd door de voorafgaande opdracht. De eerste twee punten vormen de curve, het derde punt is de bestemming; ze zijn geen drie opeenvolgende eindpunten. Het samen bijwerken van opdrachttype, punt‑bewerkingstype en punt‑array houdt het segment consistent met de nieuwe geometrie.
+*Beide pad‑commando’s eindigen op (0.3, 0.1). Het absolute commando specificeert dat eindpunt; het relatieve commando voegt (0.1, 0.1) toe aan de huidige positie (0.2, 0). De diagrammen tonen pad‑coördinaat‑rekenkunde, geen gemeten slide‑pixels.*
+<!-- visual-explanation:custom-animation:end -->
+
+### **Vervang een lijn door een curve**
+
+Open `motion.pptx` en vervang het lijn‑commando door een kubieke curve. Lever eerst de twee controle‑punten, daarna het eindpunt.
+
+De startpositie wordt geleverd door het voorafgaande commando. De eerste twee punten vormen de curve, terwijl het derde het eindpunt is; ze zijn geen drie opeenvolgende bestemmingen. Het samen bijwerken van het commando‑type, punt‑bewerkingstype en punt‑array houdt het segment consistent met de nieuwe geometrie.
 
 ```cpp
 #include <DOM/Animation/IBehaviorCollection.h>
@@ -682,17 +717,17 @@ presentation->Save(u"curve.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-Het pad in `curve.pptx` heeft nog steeds drie opdrachten; de middelste opdracht definieert nu een curve.
+Het pad in `curve.pptx` heeft nog steeds drie commando’s; het middelste commando definieert nu een curve.
 
-## **Een Opgeslagen Pad Inspecteren en Bewerken**
+## **Inspecteer en bewerk een opgeslagen pad**
 
-Elk [IMotionCmdPath](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/imotioncmdpath/) geeft toegang tot [get_Points](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/imotioncmdpath/get_points/), [get_CommandType](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/imotioncmdpath/get_commandtype/), [get_PointsType](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/imotioncmdpath/get_pointstype/), en [get_IsRelative](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/imotioncmdpath/get_isrelative/). De volgende voorbeelden gebruiken het bekende drie‑opdracht‑pad in `motion.pptx`. Voor willekeurige invoer, zoek eerst het beoogde effect en controleer opdrachttypes en punt‑aantallen vóór bewerking op index.
+Elke [IMotionCmdPath](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotioncmdpath/) geeft toegang tot [get_Points](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotioncmdpath/get_points/), [get_CommandType](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotioncmdpath/get_commandtype/), [get_PointsType](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotioncmdpath/get_pointstype/), en [get_IsRelative](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotioncmdpath/get_isrelative/). De volgende voorbeelden gebruiken het bekende drie‑commando‑pad in `motion.pptx`. Voor willekeurige invoer, localiseer het beoogde effect en controleer commando‑types en punt‑aantallen vóór bewerking per index.
 
-### **Opdrachten en Coördinaten Lezen**
+### **Lees commando’s en coördinaten**
 
-Lees het pad zonder het te wijzigen. Eind‑ en close‑loop‑opdrachten hebben geen punten nodig, dus houd rekening met een nul‑punt‑array.
+Lees het pad zonder het te wijzigen. Eind‑ en close‑loop‑commando’s hebben geen punten nodig, dus houd rekening met een null‑punt‑array.
 
-De output koppelt elke opdracht aan zijn relatieve‑coördinaat‑vlag voordat de punten worden opgesomd. Zo kun je een eindpunt onderscheiden van een offset vóór je het pad bewerkt. Een curve zou drie punten tonen, terwijl de rechte lijn in dit bestand er slechts één heeft.
+De output koppelt elk commando aan zijn relatieve‑coördinaat‑vlag voordat de punten worden opgesomd. Dit stelt je in staat een eindpunt van een offset te onderscheiden vóór het pad te wijzigen. Een curve zou drie punten tonen, terwijl de rechte lijn in dit bestand slechts één punt heeft.
 
 ```cpp
 #include <DOM/Animation/IBehaviorCollection.h>
@@ -730,13 +765,13 @@ for (auto segment : path)
 presentation->Dispose();
 ```
 
-De lijst bevat een startpunt, een absolute lijn die eindigt op (0,25, 0), en een eind‑opdracht.
+De lijst bevat een startpunt, een absolute lijn die eindigt op (0.25, 0), en een eind‑commando.
 
-### **Een Eindpunt Wijzigen**
+### **Wijzig een eindpunt**
 
 Open `motion.pptx` en vervang de punt‑array van de lijn om het eindpunt te verplaatsen.
 
-In het invoerbestand is index 0 de start‑opdracht en index 1 de lijn. Het vervangen van het enkele punt van de lijn wijzigt de bestemming zonder het opdrachttype, de timing of de positie in de collectie te wijzigen. Omdat de opdracht absolute coördinaten gebruikt, specificeert het nieuwe paar een positie in plaats van een extra offset.
+In het invoerbestand is index 0 het start‑commando en index 1 de lijn. Het vervangen van de enkele punt van de lijn wijzigt de bestemming zonder het commando‑type, de timing of de positie in de collectie te wijzigen. Omdat het commando absolute coördinaten gebruikt, specificeert het nieuwe paar een positie in plaats van een toegevoegde offset.
 
 ```cpp
 #include <DOM/Animation/IBehaviorCollection.h>
@@ -771,13 +806,13 @@ presentation->Save(u"motion-endpoint.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-De lijn in `motion-endpoint.pptx` eindigt op (0,4, 0,1); het originele bestand blijft ongewijzigd.
+De lijn in `motion-endpoint.pptx` eindigt op (0.4, 0.1); het originele bestand blijft ongewijzigd.
 
-### **Een Segment Vervangen**
+### **Vervang een segment**
 
-Gebruik [Insert](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/imotionpath/insert/) en [RemoveAt](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/imotionpath/removeat/) om de lijn in `motion.pptx` te vervangen. Invoegen verschuift de oude lijn naar index 2.
+Gebruik [Insert](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotionpath/insert/) en [RemoveAt](https://reference.aspose.com/slides/cpp/aspose.slides.animation/imotionpath/removeat/) om de lijn in `motion.pptx` te vervangen. Invoegen verschuift de oude lijn naar index 2.
 
-Dit toont het vervangen van een opdrachtobject in plaats van het bewerken van bestaande coördinaten. Na invoegen bevat de collectie tijdelijk de start‑opdracht, de nieuwe lijn, de oude lijn, en de eind‑opdracht. Het verwijderen van index 2 verwijdert de oude lijn en laat de nieuwe route staan.
+Dit demonstreert het vervangen van een command‑object in plaats van het bewerken van de bestaande coördinaten. Na invoegen bevat de collectie tijdelijk het start‑commando, de nieuwe lijn, de oude lijn en het eind‑commando. Het verwijderen van index 2 verwijdert de oude lijn en laat de nieuwe route achter.
 
 ```cpp
 #include <DOM/Animation/IBehaviorCollection.h>
@@ -816,13 +851,13 @@ presentation->Save(u"motion-edited.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-Het opgeslagen pad heeft nog steeds drie opdrachten, met de nieuwe lijn die eindigt op (0,2, 0,1) en de eind‑opdracht op de laatste plaats.
+Het opgeslagen pad heeft nog steeds drie commando’s, met de nieuwe lijn die eindigt op (0.2, 0.1) en het eind‑commando als laatste.
 
-## **Bestaand Gedrag Wijzigen en Verifiëren**
+## **Wijzig en verifieer een bestaand gedrag**
 
-Wanneer de index van het gedrag onbekend is, selecteer het op type. Dit voorbeeld opent `rotation.pptx`, vindt de [IRotationEffect](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/irotationeffect/), wijzigt de hoek, en controleert de opgeslagen waarde na het opnieuw openen.
+Wanneer de index van het gedrag onbekend is, selecteer het dan op type. Dit voorbeeld opent `rotation.pptx`, vindt de [IRotationEffect](https://reference.aspose.com/slides/cpp/aspose.slides.animation/irotationeffect/), wijzigt de hoek, en controleert de opgeslagen waarde na opnieuw openen.
 
-De type‑controle laat de lus gedrag dat geen rotaties zijn overslaan. De tweede lading leest het opgeslagen bestand in een apart presentatie‑object, zodat de vergelijking de persistente data controleert i.p.v. de nog in het geheugen aanwezige waarde. Dit voorbeeld gaat nog steeds uit van het bekende effect als eerste in de hoofd‑sequentie; selecteren op type vindt niet per se het juiste effect in een willekeurige presentatie.
+De type‑check laat de lus gedragssamenstellingen die geen rotaties zijn overslaan. De tweede load leest het opgeslagen bestand in een apart presentatie‑object, zodat de vergelijking de persistente gegevens controleert in plaats van de nog in het geheugen aanwezige waarde. Dit voorbeeld gaat nog steeds uit van het bekende effect als eerste in de hoofd‑sequentie; het selecteren van een gedrag op type zoekt niet automatisch het juiste effect in een willekeurige presentatie.
 
 ```cpp
 #include <DOM/Animation/IBehaviorCollection.h>
@@ -868,41 +903,41 @@ presentation->Dispose();
 reopened->Dispose();
 ```
 
-De output is `Rotation preserved: True`. Pas hetzelfde type‑controlpatroon toe op andere gedragingen. Voor een volledige behoud‑controle, vergelijk de doelvorm, effect, gedragstypen en volgorde, timing, en pad‑opdrachten. Gebruik een numerieke tolerantie voor zwevende‑komma waarden. Voor een presentatie met een onbekende animatie‑structuur, zie [Shape‑animaties Lezen](/slides/nl/cpp/shape-animation/#read-shape-animations) voor het doorlopen van hoofd‑ en interactieve sequenties.
+De output is `Rotation preserved: True`. Pas hetzelfde type‑check‑patroon toe op andere gedragingen. Voor een volledige preservatie‑check, vergelijk de doelvorm, effect, gedragstypen en volgorde, timing, en pad‑commando’s. Gebruik een numerieke tolerantie voor floating‑point waarden. Voor een presentatie met een onbekende animatie‑structuur, zie [Lees vormanimaties](/slides/nl/cpp/shape-animation/#read-shape-animations) voor traverseren van hoofd‑ en interactieve sequenties.
 
-## **Gedragvolgorde, Presets en Afspelen**
+## **Gedragsvolgorde, presets en afspelen**
 
-De volgorde in [IBehaviorCollection](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/ibehaviorcollection/) is de opgeslagen volgorde van de bewerkingen van een effect. Het is geen afspeellijst waarbij elk gedrag automatisch wacht op het vorige. Timing en het omvattende effect bepalen de planning. Gedragingen kunnen overlappen, en bewerkingen op hetzelfde attribuut kunnen met [get_Additive](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/ibehavior/get_additive/) en [get_Accumulate](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/ibehavior/get_accumulate/) op elkaar inwerken. Gebruik niet alleen herschikking van de collectie om “verplaatsen, dan roteren” te plannen; gebruik expliciete timing of gescheiden effecten zoals beschreven in [Vormanimatie](/slides/nl/cpp/shape-animation/).
+De volgorde in [IBehaviorCollection](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehaviorcollection/) is de opgeslagen volgorde van de bewerkingen van een effect. Het is geen afspeellijst waarin elk gedrag automatisch wacht op het voorgaande. Timing en het omvattende effect bepalen de planning. Gedragingen kunnen overlappen, en bewerkingen op dezelfde eigenschap kunnen via [get_Additive](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehavior/get_additive/) en [get_Accumulate](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ibehavior/get_accumulate/) met elkaar interacteren. Gebruik niet alleen herschikking van de collectie om “verplaats, dan roteer” te plannen; gebruik expliciete timing of gescheiden effecten zoals beschreven in [Vormanimatie](/slides/nl/cpp/shape-animation/).
 
-Het effect‑[get_Type](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/ieffect/get_type/) en [get_Subtype](https://reference.aspose.com/slides/nl/cpp/aspose.slides.animation/ieffect/get_subtype/) beschrijven het preset. Ze vormen geen volledige beschrijving van een bewerkte gedragboom. Kies het preset en subtype voordat je gedragingen aanpast: het wijzigen van het preset kan de collectie opnieuw bouwen en je aangepaste bewerkingen weggooien. Bijvoorbeeld, een Spin‑effect aanpassen naar Fade kan de rotatie‑gedrag vervangen door set‑ en filter‑gedragingen. Controleer de collectie opnieuw na het wijzigen van een preset of subtype. Het leegmaken van preset‑gedragingen kan ook zichtbaarheid‑ of initialisatie‑bewerkingen verwijderen die het preset nodig heeft. De voorbeelden gebruiken bewust zichtbare vormen en vervangen de gedragingen; ze herbouwen niet de implementatie van elk preset.
+Het [get_Type](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ieffect/get_type/) en [get_Subtype](https://reference.aspose.com/slides/cpp/aspose.slides.animation/ieffect/get_subtype/) van het effect beschrijven de preset. Ze vormen niet een volledige beschrijving van een bewerkt gedrags‑boom. Kies de preset en subtype voordat je gedragingen aanpast: het wijzigen van de preset kan de collectie opnieuw opbouwen en je aangepaste bewerkingen verwijderen. Bijvoorbeeld, een aangepaste Spin‑preset naar Fade wijzigen kan het rotatie‑gedrag vervangen door set‑ en filter‑gedragingen. Inspecteer de collectie opnieuw na het wijzigen van een preset of subtype. Het legen van preset‑gedragingen kan ook zichtbaarheid‑ of initialisatie‑bewerkingen verwijderen die de preset nodig heeft. De voorbeelden gebruiken bewust zichtbare vormen en vervangen de gedragingen; ze herbouwen niet elke preset‑implementatie.
 
-## **Formaat‑Compatibiliteit**
+## **Formaat‑compatibiliteit**
 
-Een bewaarde gedragboom garandeert geen identieke weergave in elke viewer of export‑renderer. Controleer afzonderlijk de opgeslagen data en de gerenderde output.
+Een bewaarde gedrags‑boom garandeert geen identieke weergave in elke viewer of export‑renderer. Controleer de opgeslagen data en de gerenderde output apart.
 
-| Formaat of output | Te verifiëren |
+| Formaat of output | Wat te verifiëren |
 | --- | --- |
-| PPTX | Gebruik als primair formaat voor deze voorbeelden. Open opnieuw om de bewerkbare gedragboom te verifiëren, en controleer daarna de weergave in de beoogde PowerPoint‑versie. |
-| PPT | Het oude binaire formaat kan verschillen van PPTX. Test een afzonderlijke opslaan‑en‑opnieuw‑open‑cyclus en afspelen; leid niet af dat elke aangepaste combinatie werkt vanwege een geslaagde PPTX‑output. |
-| PDF, PNG, JPEG en andere statische dia‑afbeeldingen | Bevatten een statische weergave, geen afspeelbare gedragstijdlijn of gegarandeerd eindframe van de animatie. |
-| [HTML5](/slides/nl/cpp/export-to-html5/) | Kan ondersteunde animaties afspelen wanneer vormanimatie is ingeschakeld in de exportopties. Test aangepaste combinaties in de browser. |
-| [Geanimeerde GIF](/slides/nl/cpp/convert-powerpoint-to-animated-gif/) | Slaat gerenderde frames op, geen bewerkbare gedragingen of klik‑gestuurde interactie. Controleer de werkelijk gerenderde beweging. |
+| PPTX | Gebruik als primair formaat voor deze voorbeelden. Open het opnieuw om de bewerkbare gedrags‑boom te verifiëren, controleer daarna de weergave in de beoogde PowerPoint‑versie. |
+| PPT | De legacy‑binaire weergave kan verschillen van PPTX. Test een aparte opslaan‑en‑heropen‑cyclus en weergave; trek geen conclusies over ondersteuning van elke combinatie op basis van geslaagde PPTX‑output. |
+| PDF, PNG, JPEG, en andere statische slide‑afbeeldingen | Bevatten een statische slide‑representatie, geen afspeelbare gedragstijdlijn of gegarandeerd eind‑animatie‑frame. |
+| [HTML5](/slides/nl/cpp/export-to-html5/) | Kan ondersteunde animaties afspelen wanneer vormanimatie is ingeschakeld in de export‑opties. Test aangepaste combinaties in de browser. |
+| [Animated GIF](/slides/nl/cpp/convert-powerpoint-to-animated-gif/) | Slaat gerenderde frames op, niet bewerkbare gedragingen of klik‑gestuurde interactie. Controleer de daadwerkelijk gerenderde beweging. |
 | [Video](/slides/nl/cpp/convert-powerpoint-to-video/) | Render animatie‑frames en codeert ze als video. Ondersteuning is beperkt tot de renderer‑[ondersteunde animaties en effecten](/slides/nl/cpp/convert-powerpoint-to-video/#supported-animations-and-effects); opdrachten en interactieve gebeurtenissen worden geen bewerkbare tijdlijn. |
 
 ## **FAQ**
 
-**Waarom bevat mijn effect gedragingen voordat ik er één heb toegevoegd?**
+**Waarom bevat mijn effect gedragingen vóórdat ik er een toevoeg?**
 
-Het aanmaken van een vooraf gedefinieerd effect kan de onderliggende bewerkingen genereren. Inspecteer ze voordat je beslist of je het preset wilt uitbreiden of de gedragingen wilt vervangen.
+Het creëren van een vooraf gedefinieerd effect kan de onderliggende bewerkingen genereren. Inspecteer ze voordat je besluit de preset uit te breiden of de gedragingen te vervangen.
 
-**Zorgt verplaatsen van een gedrag naar het begin ervan dat het eerst wordt afgespeeld?**
+**Zorgt het verplaatsen van een gedrag naar het begin ervoor dat het eerst wordt afgespeeld?**
 
-Niet per se. De volgorde in de collectie is geen vervanging voor timing. Controleer vertragingen, duur en interacties tussen bewerkingen op hetzelfde attribuut.
+Niet noodzakelijk. De volgorde van de collectie is geen vervanging voor timing. Controleer vertragingen, duur, en interacties tussen bewerkingen op dezelfde eigenschap.
 
-**Waarom heeft een eind‑opdracht geen punten?**
+**Waarom heeft een eind‑commando geen punten?**
 
-Het markeert het einde van het pad en heeft geen coördinaten nodig. Controleer op een nul‑punt‑array bij het inspecteren van een pad dat uit een bestand is gelezen.
+Het markeert het einde van het pad en heeft geen coördinaten nodig. Controleer op een null‑punt‑array wanneer je een pad inspecteert dat uit een bestand is gelezen.
 
-**Is een geslaagde round‑trip voldoende om afspelen te bevestigen?**
+**Is een succesvolle ronde‑trip voldoende om afspelen te bevestigen?**
 
-Nee. Het opnieuw openen bevestigt alleen de bewaarde eigenschappen die je gecontroleerd hebt. Test de diavoorstellings‑speler of geanimeerde export apart om het visuele gedrag te bevestigen.
+Nee. Heropenen bevestigt alleen de behoud van de gecontroleerde eigenschappen. Test de diavoorstellings‑speler of de geanimeerde export apart om het visuele gedrag te bevestigen.

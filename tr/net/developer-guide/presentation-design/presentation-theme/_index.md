@@ -9,9 +9,9 @@ keywords:
 - sunum teması
 - slayt teması
 - tema ayarla
-- tema değiştir
-- tema yönet
-- harici tema
+- temayı değiştir
+- temayı yönet
+- dış tema
 - THMX
 - tema rengi
 - ek palet
@@ -24,13 +24,13 @@ keywords:
 - .NET
 - C#
 - Aspose.Slides
-description: "Aspose.Slides for .NET'te ana sunum temaları, tutarlı marka kimliğiyle PowerPoint dosyaları oluşturmak, özelleştirmek ve dönüştürmek için."
+description: "Aspose.Slides for .NET ile tutarlı markalama sağlayarak PowerPoint dosyalarını oluşturmak, özelleştirmek ve dönüştürmek için ana sunum temaları."
 ---
 ## **Giriş**
 
-Bir sunum teması, renkler, yazı tipleri, arka plan stilleri, doldurulmalar, çizgiler ve efektlerden oluşan koordineli bir set tanımlar. Tema‑bilinci nesneler, her görsel özelliği sabit bir değer olarak depolamak yerine bu ortak tanımlara başvurur; böylece bir tema değişikliği, birden çok nesneyi aynı anda güncelleyebilir.
+Bir sunum teması, renkler, yazı tipleri, arka plan stilleri, doldurmalar, çizgiler ve efektlerden oluşan koordineli bir küme tanımlar. Tema‑bilgili nesneler, her görsel özelliği sabit bir değer olarak depolamak yerine bu ortak tanımlamalara başvurur, böylece bir tema değişikliği, birçok nesneyi bir anda güncelleyebilir.
 
-Aspose.Slides içinde, sunum‑seviyesindeki tema, [Presentation.MasterTheme](https://reference.aspose.com/slides/net/aspose.slides/presentation/mastertheme/) özelliği aracılığıyla erişilebilir. Bir sunum ayrıca alt seviyelerde tema geçersiz kılmaları da içerebilir. Bir master, [MasterThemeManager.OverrideTheme](https://reference.aspose.com/slides/net/aspose.slides.theme/masterthememanager/overridetheme/) ile sunum temasını geçersiz kılabilir, bir düzen kendi kalıtılan temasını [BaseOverrideThemeManager.OverrideTheme](https://reference.aspose.com/slides/net/aspose.slides.theme/baseoverridethememanager/overridetheme/) ile geçersiz kılabilir ve bireysel bir slayt da aynı işlemi yapabilir. Pratikte, bir slayt için geçerli tema, şu kalıtım zinciri ile çözülür: sunum teması → master geçersiz kılma → düzen geçersiz kılma → slayt geçersiz kılma.
+Aspose.Slides içinde, sunum‑seviyesindeki tema, [Presentation.MasterTheme](https://reference.aspose.com/slides/net/aspose.slides/presentation/mastertheme/) özelliği aracılığıyla kullanılabilir. Bir sunum ayrıca daha alt seviyelerde tema geçersiz kılmalarını da içerebilir. Bir master, [MasterThemeManager.OverrideTheme](https://reference.aspose.com/slides/net/aspose.slides.theme/masterthememanager/overridetheme/) ile sunum temasını geçersiz kılabilir, bir düzen, [BaseOverrideThemeManager.OverrideTheme](https://reference.aspose.com/slides/net/aspose.slides.theme/baseoverridethememanager/overridetheme/) ile kalıtılan temasını geçersiz kılabilir ve bireysel bir slayt da aynı işlemi yapabilir. Pratikte, bir slayt için etkili tema, şu kalıtım zinciri üzerinden çözülür: sunum teması, master geçersiz kılma, düzen geçersiz kılma ve slayt geçersiz kılma.
 
 ![Tema bileşenleri: renkler, yazı tipleri, arka plan stilleri ve efektler](theme-constituents.png)
 
@@ -38,9 +38,9 @@ Aşağıdaki bölümler, en yaygın tema iş akışlarını gösterir: bir temay
 
 ## **Bir Temayı İnceleme**
 
-[MasterTheme](https://reference.aspose.com/slides/net/aspose.slides.theme/mastertheme/) nesnesi, temanın [ColorScheme](https://reference.aspose.com/slides/net/aspose.slides.theme/mastertheme/colorscheme/), [FontScheme](https://reference.aspose.com/slides/net/aspose.slides.theme/mastertheme/fontscheme/) ve [FormatScheme](https://reference.aspose.com/slides/net/aspose.slides.theme/mastertheme/formatscheme/) öğelerini ortaya çıkarır. Bu koleksiyonları değiştirmeden önce incelemek, özellikle bir sunum dış bir kaynaktan geldiyse faydalıdır; çünkü stil girişlerinin sayısı ve içeriği değişkenlik gösterebilir.
+[MasterTheme](https://reference.aspose.com/slides/net/aspose.slides.theme/mastertheme/) nesnesi, temanın [ColorScheme](https://reference.aspose.com/slides/net/aspose.slides.theme/mastertheme/colorscheme/), [FontScheme](https://reference.aspose.com/slides/net/aspose.slides.theme/mastertheme/fontscheme/) ve [FormatScheme](https://reference.aspose.com/slides/net/aspose.slides.theme/mastertheme/formatscheme/) öğelerini açığa çıkar. Bu koleksiyonları değiştirmeden önce incelemek, sunum harici bir kaynaktan geliyorsa özellikle faydalıdır; çünkü stil girişlerinin sayısı ve içeriği değişkenlik gösterebilir.
 
-Aşağıdaki örnek, ana tema özelliklerini okur ve temada kaç adet arka plan, doldurulma, çizgi ve efekt stilinin depolandığını raporlar:
+Aşağıdaki örnek, ana tema özelliklerini okur ve temada depolanan arka plan, doldurma, çizgi ve efekt stillerinin sayısını raporlar:
 
 ```csharp
 using System;
@@ -59,13 +59,69 @@ Console.WriteLine($"Line styles: {theme.FormatScheme.LineStyles.Count}");
 Console.WriteLine($"Effect styles: {theme.FormatScheme.EffectStyles.Count}");
 ```
 
-Bir dosya birden fazla master kullanıyorsa, her slaytın aynı etkili temaya sahip olduğunu varsamamalısınız. Slayt ile ilişkili masterı inceleyin ve düzen ya da slayt geçersiz kılmaları mevcut olduğunda bu makalede daha sonra gösterilen etkili‑tema iş akışını kullanın.
+Bir dosya birden fazla master kullanıyorsa, her slaytın aynı etkili temaya sahip olduğunu varsaymayın. Slaytla ilişkili masterı inceleyin ve düzen veya slayt geçersiz kılmaları mevcut olduğunda bu makalenin ilerleyen kısmında gösterilen etkili‑tema iş akışını kullanın.
+
+### **Belirli Bir Renk İçin Etkili Doldurma ve Çizgi Stillerini Almak**
+
+Tema stillerini şekillere uygulamadan karşılaştırmak için slaydın tema yöneticisinde [CreateThemeEffective](https://reference.aspose.com/slides/net/aspose.slides.theme/baseoverridethememanager/createthemeeffective/) metodunu çağırın. Oluşan temanın [FormatScheme](https://reference.aspose.com/slides/net/aspose.slides.theme/ithemeeffectivedata/formatscheme/) üzerinden [GetFillStyles](https://reference.aspose.com/slides/net/aspose.slides.theme/iformatschemeeffectivedata/getfillstyles/) ve [GetLineStyles](https://reference.aspose.com/slides/net/aspose.slides.theme/iformatschemeeffectivedata/getlinestyles/) metodlarını kullanın.
+
+Her iki yöntem de `styleColor` parametresini, sağlanan değere bağlı renkleri çözmek için kullanır. Tema, daha açık veya daha koyu tonlar üretmek için dönüşümler uygulayabilir. Sabit renkler değişmeden kalabilir.
+
+Aşağıdaki örnek, yeni bir sunumun varsayılan temasının doldurma ve çizgi stillerini kırmızı ve mavi ile karşılaştırır.
+
+```csharp
+using System;
+using System.Drawing;
+using Aspose.Slides;
+
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
+
+var theme = slide.ThemeManager.CreateThemeEffective();
+var scheme = theme.FormatScheme;
+
+foreach (var styleColor in new[] { Color.Red, Color.Blue })
+{
+    Console.WriteLine($"Style color: {styleColor.Name}");
+
+    foreach (var fill in scheme.GetFillStyles(styleColor))
+    {
+        Console.WriteLine($"Fill type: {fill.FillType}");
+
+        if (fill.FillType == FillType.Solid)
+            Console.WriteLine($"  Color: {fill.SolidFillColor}");
+        else if (fill.FillType == FillType.Gradient)
+        {
+            foreach (var stop in fill.GradientFormat.GradientStops)
+                Console.WriteLine($"  Gradient stop color: {stop.Color}");
+        }
+    }
+
+    foreach (var line in scheme.GetLineStyles(styleColor))
+    {
+        var fill = line.FillFormat;
+        Console.WriteLine($"Line width: {line.Width} pt, fill type: {fill.FillType}");
+
+        if (fill.FillType == FillType.Solid)
+            Console.WriteLine($"  Color: {fill.SolidFillColor}");
+        else if (fill.FillType == FillType.Gradient)
+        {
+            foreach (var stop in fill.GradientFormat.GradientStops)
+                Console.WriteLine($"  Gradient stop color: {stop.Color}");
+        }
+    }
+}
+```
+
+Varsayılan temada, kırmızıdan maviye geçiş, katı doldurma renklerini, degrade durdurma renklerini ve çizgi renklerini değiştirir. Çizgi kalınlıkları 0.75, 2 ve 3 puanda aynı kalır. Diğer temalar farklı sonuçlar üretebilir.
+
+Bu yöntemler, temayı değiştirmeden veya şekillere stil atamadan etkili tema stillerini inceler. Yerel biçimlendirme bu stilleri geçersiz kılabilir. Bir şeklin nihai görünümünü incelemek için [Shape Effective Properties](/slides/tr/net/shape-effective-properties/) bölümüne bakın.
 
 ## **Tema Renklerini Değiştirme**
 
-Tema‑bilinci doldurulmalar, çizgiler ve metinler, [SchemeColor](https://reference.aspose.com/slides/net/aspose.slides/schemecolor/) enumʼundan mantıksal bir renge başvurabilir. Temanın [IColorScheme](https://reference.aspose.com/slides/net/aspose.slides.theme/icolorscheme/) içinde ilgili girişi değiştirildiğinde, hâlâ o tema rengini referans gösteren tüm nesneler yeni değere göre çözümlenir. Doğrudan bir RGB rengi kullanan nesneler, tema‑rengi güncellemesinden etkilenmez.
+Tema‑bilgili doldurmalar, çizgiler ve metinler, [SchemeColor](https://reference.aspose.com/slides/net/aspose.slides/schemecolor/) enum'undan mantıksal bir renk referans edebilir. Temanın [IColorScheme](https://reference.aspose.com/slides/net/aspose.slides.theme/icolorscheme/) içindeki ilgili girişi değiştirdiğinizde, hâlâ bu tema rengini referans eden tüm nesneler yeni değerle çözülür. Doğrudan bir RGB rengi kullanan nesneler, bir tema‑rengi güncellemesinden etkilenmez.
 
-Aşağıdaki uçtan‑uca örnek, `Accent4` kullanan bir şekil oluşturur, temanın `Accent4` rengini kırmızıya değiştirir, sunumu kaydeder, yeniden açar ve etkili doldurma rengini yazdırır:
+Aşağıdaki uçtan‑ucu örnek, `Accent4` kullanan bir şekil oluşturur, temadaki `Accent4` rengini kırmızıya değiştirir, sunumu kaydeder, tekrar açar ve etkili doldurma rengini yazdırır:
 
 ```csharp
 using System;
@@ -90,18 +146,19 @@ var effectiveFill = savedShape.FillFormat.GetEffective();
 Console.WriteLine($"Effective fill color: {effectiveFill.SolidFillColor}");
 ```
 
-Dikdörtgen `Accent4` ile bağlantılı kaldığı için tema değiştirildiğinde görünür rengi kırmızı olur. Şekildeki şema rengini doğrudan bir renkle değiştirirseniz, sonraki `Accent4` değişiklikleri o doldurmayı etkilemez.
+Dikdörtgen hâlâ `Accent4` ile bağlantılı olduğu için tema değiştirildiğinde görünür rengi kırmızı olur. Şekilde şema rengi yerine doğrudan bir renk atarsanız, sonraki `Accent4` değişiklikleri bu doldurmayı etkilemez.
 
-### **İlave Paletten Renk Kullanma**
+### **Ek Paletten Renk Kullanma**
 
-PowerPoint, bir tema renginden daha açık ve daha koyu varyantları renk dönüşümleri uygulayarak türetir. Aspose.Slides, bu dönüşümleri [ColorTransformOperation](https://reference.aspose.com/slides/net/aspose.slides/colortransformoperation/) aracılığıyla sunar.
+PowerPoint, tema renginden daha açık ve daha koyu varyantlar elde etmek için renk dönüşümleri uygular. Aspose.Slides bu dönüşümleri [ColorTransformOperation](https://reference.aspose.com/slides/net/aspose.slides/colortransformoperation/) aracılığıyla sunar.
 
-![Ana tema renkleri ve ilave paletten üretilen daha açık ve daha koyu renkler](additional-palette-colors.png)
+![Ana tema renkleri ve ek paletten üretilen daha açık ve daha koyu renkler](additional-palette-colors.png)
 
-**1** – Ana tema renkleri.  
-**2** – Ana tema renklerinden üretilen daha açık ve daha koyu varyantlar.
+**1** - Ana tema renkleri.
 
-Aşağıdaki örnek, `Accent4` temelli altı dikdörtgen oluşturur, beşine parlaklık dönüşümleri uygular ve sonucu kaydeder:
+**2** - Ana tema renklerinden üretilen daha açık ve daha koyu varyantlar.
+
+Aşağıdaki örnek, `Accent4` tabanlı altı dikdörtgen oluşturur, beşine parlaklık dönüşümleri uygular ve sonucu kaydeder:
 
 ```csharp
 using Aspose.Slides;
@@ -149,29 +206,29 @@ Bu varyantlar tema rengine dayalı kalır. `Accent4` daha sonra değişirse, dö
 
 ### **`SchemeColor` Değerlerini `IColorScheme` Yuvalarına Eşleme**
 
-[SchemeColor](https://reference.aspose.com/slides/net/aspose.slides/schemecolor/) enumʼu `Text1`, `Background1`, `Text2` ve `Background2` kullanırken, [IColorScheme](https://reference.aspose.com/slides/net/aspose.slides.theme/icolorscheme/) aynı tema yuvalarını `Dark1`, `Light1`, `Dark2` ve `Light2` olarak ortaya çıkarır. Eşleme sabittir:
+[SchemeColor](https://reference.aspose.com/slides/net/aspose.slides/schemecolor/) enum'ı `Text1`, `Background1`, `Text2` ve `Background2` değerlerini, [IColorScheme](https://reference.aspose.com/slides/net/aspose.slides.theme/icolorscheme/) ise aynı tema yuvalarını `Dark1`, `Light1`, `Dark2` ve `Light2` olarak sunar. Eşleme sabittir:
 
 * `Text1` = `Dark1`
 * `Background1` = `Light1`
 * `Text2` = `Dark2`
 * `Background2` = `Light2`
 
-Bunlar aynı tema yuvalarının farklı adlarıdır; bir formdan diğerine dinamik olarak dönüştürülen değerler değildir.
+Bunlar aynı tema yuvalarının alternatif adlarıdır; dinamik olarak bir formdan diğerine dönüştürülen değerler değildir.
 
 ## **Tema Yazı Tiplerini Değiştirme**
 
-Bir tema yazı tipi şeması, başlıklar için bir ana (major) yazı tipi seti ve gövde metni için bir yan (minor) seti içerir. [FontScheme.Major](https://reference.aspose.com/slides/net/aspose.slides.theme/fontscheme/major/) ve [FontScheme.Minor](https://reference.aspose.com/slides/net/aspose.slides.theme/fontscheme/minor/) özellikleri bu setleri ortaya çıkarır.
+Bir tema yazı tipi şeması, başlıklar için büyük bir yazı tipi kümesi ve gövde metni için küçük bir yazı tipi kümesi içerir. [FontScheme.Major](https://reference.aspose.com/slides/net/aspose.slides.theme/fontscheme/major/) ve [FontScheme.Minor](https://reference.aspose.com/slides/net/aspose.slides.theme/fontscheme/minor/) özellikleri bu kümeleri açığa çıkar.
 
-PowerPoint‑uyumlu tema yazı tipi tanımlayıcıları, metin biçimlendirmesinde kullanılabilir:
+PowerPoint uyumlu tema yazı tipi tanımlayıcıları metin biçimlendirmesinde kullanılabilir:
 
-* `+mn‑lt` – Gövde Yazı Tipi Latin (Minor Latin Font)
-* `+mj‑lt` – Başlık Yazı Tipi Latin (Major Latin Font)
-* `+mn‑ea` – Gövde Yazı Tipi Doğu Asya (Minor East Asian Font)
-* `+mj‑ea` – Başlık Yazı Tipi Doğu Asya (Major East Asian Font)
-* `+mn‑cs` – Gövde Yazı Tipi Karmaşık Betik (Minor Complex Script Font)
-* `+mj‑cs` – Başlık Yazı Tipi Karmaşık Betik (Major Complex Script Font)
+* `+mn-lt` - Gövde Yazı Tipi Latin (Minor Latin Font)
+* `+mj-lt` - Başlık Yazı Tipi Latin (Major Latin Font)
+* `+mn-ea` - Gövde Yazı Tipi Doğu Asya (Minor East Asian Font)
+* `+mj-ea` - Başlık Yazı Tipi Doğu Asya (Major East Asian Font)
+* `+mn-cs` - Gövde Yazı Tipi Karmaşık Betik (Minor Complex Script Font)
+* `+mj-cs` - Başlık Yazı Tipi Karmaşık Betik (Major Complex Script Font)
 
-Aşağıdaki örnek, ana Latin tema yazı tipini kullanan bir başlık ve yan Latin tema yazı tipini kullanan bir gövde satırı oluşturur. Ardından tema yazı tiplerini değiştirir ve sonucu kaydeder:
+Aşağıdaki örnek, büyük Latin tema yazı tipini kullanan bir başlık ve küçük Latin tema yazı tipini kullanan bir gövde satırı oluşturur. Ardından tema yazı tiplerini değiştirir ve sonucu kaydeder:
 
 ```csharp
 using Aspose.Slides;
@@ -194,23 +251,21 @@ presentation.MasterTheme.FontScheme.Minor.LatinFont = new FontData("Arial");
 presentation.Save("theme-fonts.pptx", SaveFormat.Pptx);
 ```
 
-Başlık ana yazı tipini, gövde metni ise yan yazı tipini izler. Tema tanımlayıcısı yerine açıkça bir yazı tipi adı belirtilmişse, tema yazı tipi şeması değiştiğinde otomatik olarak geçiş yapmaz.
+Başlık büyük yazı tipini, gövde metni ise küçük yazı tipini izler. Açıkça bir yazı tipi adı içeren metin, tema yazı tipi şeması değiştiğinde otomatik olarak değişmez.
 
-Ana ve yan yazı tipi koleksiyonları ayrıca Kiril, Arapça, Japonca, Gürcüce ve Thaana gibi bireysel yazı sistemleri için yazı tipi eşlemeleri içerebilir. Bu eşlemeleri incelemek, eklemek, değiştirmek veya kaldırmak için [Script‑Specific Theme Fonts](/slides/tr/net/script-specific-font-mappings/) bölümüne bakın.
+Büyük ve küçük yazı tipi koleksiyonları ayrıca Kiril, Arapça, Japonca, Gürcüce ve Thaana gibi bireysel yazı sistemleri için yazı tipi eşlemeleri içerebilir. Bu eşlemeleri incelemek, eklemek, değiştirmek veya kaldırmak için [Script‑Specific Theme Fonts](/slides/tr/net/script-specific-font-mappings/) bölümüne bakın.
 
 {{% alert color="info" title="İpucu" %}}
-
-Sunum yazı tipleri hakkında daha fazla bilgi için [PowerPoint Fonts](/slides/tr/net/powerpoint-fonts/) sayfasına bakın.
-
+Daha fazla bilgi için sunum yazı tiplerine bakın: [PowerPoint Fonts](/slides/tr/net/powerpoint-fonts/).
 {{% /alert %}}
 
 ### **Tema Yazı Tipi Referanslarını Çözümleme**
 
-Metin incelerken, [IFontData.FontName](https://reference.aspose.com/slides/net/aspose.slides/ifontdata/fontname/) bir tema referansı (`+mn‑lt` gibi) içerebilir. Bu referansı çözümlemek için uygun bir [IThemeEffectiveData](https://reference.aspose.com/slides/net/aspose.slides.theme/ithemeeffectivedata/) ile [IFontData.GetFontName](https://reference.aspose.com/slides/net/aspose.slides/ifontdata/getfontname/) çağırın. `+mj` ve `+mn` önekleri ana ve yan font setlerini seçer; `-lt`, `-ea` ve `-cs` sonekleri ise Latin, Doğu Asya ve Karmaşık Betik fontlarını seçer.
+Metni incelerken, [IFontData.FontName](https://reference.aspose.com/slides/net/aspose.slides/ifontdata/fontname/) bir tema referansı (`+mn-lt` gibi) içerebilir. Bu referansı çözmek için uygun bir [IThemeEffectiveData](https://reference.aspose.com/slides/net/aspose.slides.theme/ithemeeffectivedata/) ile birlikte [IFontData.GetFontName](https://reference.aspose.com/slides/net/aspose.slides/ifontdata/getfontname/) metodunu çağırın. `+mj` ve `+mn` önekleri büyük ve küçük yazı tipi kümelerini seçer; `-lt`, `-ea` ve `-cs` ekleri ise Latin, Doğu Asya ve Karmaşık Betik yazı tiplerini seçer.
 
-Tema geçerli nesne üzerinden [IThemeable.CreateThemeEffective](https://reference.aspose.com/slides/net/aspose.slides.theme/ithemeable/createthemeeffective/) çağrısı ile elde edilir. Bir slayd üzerindeki normal metin için `slide.CreateThemeEffective()` kullanın; böylece bağlam, slaydın kalıtılan temasını ve yerel geçersiz kılmalarını içerir. Bir düzen ya da master incelendiğinde, kendi etkili temasını kullanın. İlk masterın teması tüm slaytlara uygulanıyormuş gibi varsaymayın.
+Etkili temayı, temanın uygulandığı nesnede [IThemeable.CreateThemeEffective](https://reference.aspose.com/slides/net/aspose.slides.theme/ithemeable/createthemeeffective/) metodunu kullanarak alın. Bir slayttaki normal metin için `slide.CreateThemeEffective()` kullanın; böylece bağlam slaydın kalıtılan temasını ve yerel geçersiz kılmalarını içerir. Bir düzen veya master üzerinde çalışırken onun kendi etkili temasını kullanın. İlk masterın teması her slayta uygulanıyormuş gibi varsaymayın.
 
-Aşağıdaki örnek, yan Latin yazı tipine açıkça başvuran bir metin bölümü oluşturur. [IOverrideTheme.InitFontSchemeFromInherited](https://reference.aspose.com/slides/net/aspose.slides.theme/ioverridetheme/initfontschemefrominherited/) ile bir slayt yazı tipi şemasını başlatır ve ana ve yan Latin ailelerini `Arial` ve `Calibri` olarak ayarlar; böylece giriş dosyası olmadan sonuç tekrar üretilebilir.
+Aşağıdaki örnek, küçük Latin yazı tipine açıkça başvuran bir metin bölümü oluşturur. [IOverrideTheme.InitFontSchemeFromInherited](https://reference.aspose.com/slides/net/aspose.slides.theme/ioverridetheme/initfontschemefrominherited/) ile bir slayt yazı tipi şeması başlatır ve büyük ve küçük Latin ailelerini `Arial` ve `Calibri` olarak ayarlar; böylece bir giriş dosyasına ihtiyaç duymadan sonuç tekrarlanabilir.
 
 ```csharp
 using System;
@@ -238,26 +293,26 @@ var explicitFont = new FontData("Verdana");
 Console.WriteLine($"{explicitFont.FontName} -> {explicitFont.GetFontName(effectiveTheme)}");
 ```
 
-Çıktı `+mn‑lt -> Calibri` ardından `Verdana -> Verdana` şeklindedir. Saklanan referans değişmezken, açıkça belirtilen aile adı olduğu gibi döndürülür. Bölüm `+mj‑lt` kullansaydı, bu tema içinde `Arial` olarak çözülürdü.
+Çıktı `+mn-lt -> Calibri` ardından `Verdana -> Verdana` şeklindedir. Saklanan referans değişmez, açık aile adı olduğu gibi döner. Bölüm `+mj-lt` kullansaydı, bu tema içinde `Arial` olarak çözülürdü.
 
-Tema referansını çözümlemek, temanın belirttiği font ailesini verir. Fontun kullanılabilirliğini ya da render sırasında gerçekleşen font ikamesi / glif geri dönüşümünü kontrol etmez. Bu ayrı adımlar için [Font Selection Sequence](/slides/tr/net/font-selection-sequence/) ve [Font Substitution](/slides/tr/net/font-substitution/) bölümlerine bakın.
+Bir tema referansının çözülmesi, tema tarafından belirtilen yazı tipi ailesini verir. Bu yöntem, yazı tipi kullanılabilirliğini kontrol etmez ya da render sırasında ikame ya da glif geri dönüşümünden sonra kullanılan dosyayı belirlemez. Bu ayrı adımlar için [Font Selection Sequence](/slides/tr/net/font-selection-sequence/) ve [Font Substitution](/slides/tr/net/font-substitution/) bölümlerine bakın.
 
 ## **Bir Temayı Kopyalama veya Uygulama**
 
-Aşağıdaki iş akışları, farklı tema‑ile ilgili sorunları çözer.
+Aşağıdaki iş akışları farklı tema‑ilişkili sorunları çözer.
 
-### **Harici Bir Temayı Bir Masterʼa Bağlı Slaytlara Uygulama**
+### **Bir Master’ın Bağlı Slaytlarına Dış Tema Uygulama**
 
-Bir PowerPoint tema dosyası (`.thmx`) elinizde ve belirli bir masterʼa bağlı tüm slaytların stilini değiştirmek istiyorsanız, [IMasterSlide.ApplyExternalThemeToDependingSlides](https://reference.aspose.com/slides/net/aspose.slides/imasterslide/applyexternalthemetodependingslides/) kullanın. [Presentation.Masters](https://reference.aspose.com/slides/net/aspose.slides/presentation/masters/) koleksiyonundan masterı seçin (bu koleksiyon [IMasterSlideCollection](https://reference.aspose.com/slides/net/aspose.slides/imasterslidecollection/) uygular) ve tema dosyasının yolunu metoda geçirin.
+Bir PowerPoint tema dosyanız (`.thmx`) varsa ve belirli bir master’a bağlı tüm slaytların stilini değiştirmek istiyorsanız, [IMasterSlide.ApplyExternalThemeToDependingSlides](https://reference.aspose.com/slides/net/aspose.slides/imasterslide/applyexternalthemetodependingslides/) metodunu kullanın. [Presentation.Masters](https://reference.aspose.com/slides/net/aspose.slides/presentation/masters/) koleksiyonundan masterı seçin (bu koleksiyon [IMasterSlideCollection](https://reference.aspose.com/slides/net/aspose.slides/imasterslidecollection/) uygular) ve tema dosya yolunu metoda aktarın.
 
-Metot aşağıdaki işlemleri yürütür:
+Metod aşağıdaki işlemleri yapar:
 
-1. Seçilen master temelinde yeni bir master slayt oluşturur.  
-1. Harici temayı yeni mastera uygular.  
-1. Önceden seçilen mastera bağlı tüm slaytları yeni mastera atar.  
+1. Seçilen master’dan yeni bir master slayt oluşturur.  
+1. Dış temayı yeni master’a uygular.  
+1. Daha önce seçilen master’a bağlı tüm slaytlara yeni masterı atar.  
 1. Yeni oluşturulan [IMasterSlide](https://reference.aspose.com/slides/net/aspose.slides/imasterslide/) nesnesini döndürür.
 
-Aşağıdaki örnek, ilk mastera bağlı slaytlara harici bir tema uygular, sunumu kaydeder ve sonucu yeniden açar:
+Aşağıdaki örnek, ilk master’a bağlı slaytlara dış temayı uygular, sunumu kaydeder ve sonucu yeniden açar:
 
 ```csharp
 using System;
@@ -273,19 +328,19 @@ Console.WriteLine($"Created master: {themedMaster.Name}");
 presentation.Save("presentation-with-external-theme.pptx", SaveFormat.Pptx);
 ```
 
-Geçersiz, bozuk ya da desteklenmeyen bir tema, [PptxException](https://reference.aspose.com/slides/net/aspose.slides/pptxexception/) veya onun biçim‑ilişkili alt sınıflarından birine neden olabilir. Kullanıcı tarafından sağlanan yolları doğrulayın, dosya sistemi erişim hatalarını yönetin ve temayı başarıyla uyguladıktan sonra sunumu kaydedin.
+Geçersiz, bozuk veya desteklenmeyen bir tema, [PptxException](https://reference.aspose.com/slides/net/aspose.slides/pptxexception/) ya da ilgili format alt sınıflarına neden olabilir. Kullanıcıların sağladığı yolları doğrulayın, dosya sistemi erişim hatalarını yönetin ve temayı başarılı bir şekilde uyguladıktan sonra sunumu kaydedin.
 
-Yalnızca seçilen mastera bağlı slaytlar yeniden atanır. Diğer masterlara bağlı slaytlar mevcut master ve temalarını korur. Tema‑bilinci renkler, yazı tipleri, doldurulmalar, çizgiler, arka planlar ve efektler harici temaya göre çözülür. Doğrudan atanmış renkler, yazı tipleri, doldurulmalar ve diğer açık biçimlendirmeler değişmemiş kalabilir. Düzen‑seviyesi ve slayt‑seviyesi geçersiz kılmalar da yeni masterdan kalıtılan değerlerin üzerine gelebilir.
+Yalnızca seçilen master’a bağlı slaytlar yeniden atanır. Diğer master’lara bağlı slaytlar mevcut master ve temalarını korur. Tema‑bilgili renkler, yazı tipleri, doldurmalar, çizgiler, arka planlar ve efektler dış temaya göre çözülür. Doğrudan atanmış renkler, yazı tipleri, doldurmalar ve diğer açık biçimlendirmeler değişmeden kalabilir. Düzen‑seviyesi ve slayt‑seviyesi geçersiz kılmalar, yeni master’dan kalıtılan değerler üzerinde öncelik kazanabilir.
 
-Tema, çalışma zamanında bulunmayan yazı tiplerine referans verebilir. Tutarlı render ve dışa aktarım için gerekli yazı tiplerini kurun, [özel yazı tipi kaynakları](/slides/tr/net/custom-font/) aracılığıyla sağlayın veya [yazı tipi ikamesi](/slides/tr/net/font-substitution/) yapılandırın.
+Tema, çalışma zamanında bulunmayan yazı tiplerine referans verebilir. Tutarlı render ve dışa aktarma için gerekli yazı tiplerini kurun, [özel yazı tipi kaynakları](/slides/tr/net/custom-font/) aracılığıyla sağlayın ya da [yazı tipi ikamesi](/slides/tr/net/font-substitution/) ayarını yapılandırın.
 
-Bu doğrudan master‑seviyesi bir iş akışıdır: metot, bir `.thmx` dosya yolunu kabul eder ve slayt‑seviyesi ya da düzen‑seviyesi tema geçersiz kılmaları manuel olarak oluşturmayı gerektirmez.
+Bu doğrudan master‑seviyesi bir iş akışıdır: metod bir `.thmx` dosya yolunu alır ve slayt‑seviyesi ya da düzen‑seviyesi tema geçersiz kılmaları oluşturmayı gerektirmez.
 
-### **Çok‑Masterlı Bir Sunumda Farklı Harici Temalar Uygulama**
+### **Çok‑Masterlı Sunumda Farklı Dış Temalar Uygulama**
 
-İlgili master önceden bilinmiyorsa, onu bir temsilci slayttan [ISlide.LayoutSlide](https://reference.aspose.com/slides/net/aspose.slides/islide/layoutslide/) ve [ILayoutSlide.MasterSlide](https://reference.aspose.com/slides/net/aspose.slides/ilayoutslide/masterslide/) aracılığıyla elde edin. Tema uygulamadan önce orijinal master referanslarını saklayın; çünkü her çağrı sunum içine yeni bir master ekler.
+İlgili master önceden bilinmiyorsa, bir temsilci slayttan [ISlide.LayoutSlide](https://reference.aspose.com/slides/net/aspose.slides/islide/layoutslide/) ve [ILayoutSlide.MasterSlide](https://reference.aspose.com/slides/net/aspose.slides/ilayoutslide/masterslide/) aracılığıyla alın. Tema uygulamadan önce orijinal master referanslarını saklayın; çünkü her çağrı sunuma yeni bir master ekler.
 
-Aşağıdaki örnek, iki bölümden slaytları kullanarak masterlarını bulur ve her grup için farklı bir harici tema uygular:
+Aşağıdaki örnek, iki bölümdeki slaytları kullanarak master’larını bulur ve her grup için farklı bir dış tema uygular:
 
 ```csharp
 using System;
@@ -320,11 +375,11 @@ else
 }
 ```
 
-İlk çağrı yalnızca `firstGroupMaster`a bağlı slaytları etkiler, ikinci çağrı yalnızca `secondGroupMaster`a bağlı slaytları etkiler. Diğer mastera bağlı slaytlar yeniden stil verilmez.
+İlk çağrı yalnızca `firstGroupMaster`’a bağlı slaytları etkiler, ikinci çağrı yalnızca `secondGroupMaster`’a bağlı slaytları etkiler. Diğer master’lara bağlı slaytlar yeniden stil almaz.
 
-### **Slayt Taşırken Kaynak Temasını Korumak**
+### **Slayt Taşırken Kaynak Temasını Koruma**
 
-Bir slaytı başka bir sunuma taşımak ve orijinal tasarımını korumak istiyorsanız, kaynak masterı hedef sunuma [IMasterSlideCollection.AddClone](https://reference.aspose.com/slides/net/aspose.slides/imasterslidecollection/addclone/) ile klonlayın, ardından slaytı ve klonlanmış masterı [ISlideCollection.AddClone](https://reference.aspose.com/slides/net/aspose.slides/islidecollection/addclone/) ile klonlayın. Böylece master, düzenleri ve ilişkili tema birlikte taşınır.
+Bir slaytı başka bir sunuma taşımak ve orijinal tasarımını korumak istiyorsanız, kaynak masterı hedef sunuma [IMasterSlideCollection.AddClone](https://reference.aspose.com/slides/net/aspose.slides/imasterslidecollection/addclone/) ile klonlayın, ardından slaytı ve klonlanan masterı [ISlideCollection.AddClone](https://reference.aspose.com/slides/net/aspose.slides/islidecollection/addclone/) ile klonlayın. Bu, master, onun düzenleri ve ilişkili temayı beraber taşır.
 
 ```csharp
 using Aspose.Slides;
@@ -342,11 +397,11 @@ target.Slides.AddClone(sourceSlide, clonedMaster, true);
 target.Save("theme-preserved.pptx", SaveFormat.Pptx);
 ```
 
-Bu, kaynak slaytın hedefte aynı görünüme sahip olması gerektiğinde tercih edilen iş akışıdır. İçeriği bağımsız bir hedef mastera klonlamak, tema‑türevi renkleri, yazı tiplerini, arka planları ve efektleri değiştirebilir.
+Bu, kaynağın slaytı hedefte aynı şekilde görünmesi gerektiğinde tercih edilen iş akışıdır. İçeriği alakasız bir hedef master’a klonlamak, tema‑driven renkleri, yazı tiplerini, arka planları ve efektleri değiştirebilir.
 
-### **Mevcut Bir Slayda Tema Değerleri Uygulama**
+### **Mevcut Bir Slayta Tema Değerleri Uygulama**
 
-Hedef slayt mevcut master ve düzeninde kalmalıysa, kaynak temadan bir slayt‑seviyesi geçersiz kılma başlatın. [OverrideTheme.InitColorSchemeFrom](https://reference.aspose.com/slides/net/aspose.slides.theme/overridetheme/initcolorschemefrom/), [OverrideTheme.InitFontSchemeFrom](https://reference.aspose.com/slides/net/aspose.slides.theme/overridetheme/initfontschemefrom/) ve [OverrideTheme.InitFormatSchemeFrom](https://reference.aspose.com/slides/net/aspose.slides.theme/overridetheme/initformatschemefrom/) yöntemleri, üç ana tema bileşenini geçersiz kılmaya kopyalar.
+Hedef slayt mevcut master ve düzen üzerinde kalmalıysa, kaynak temadan bir slayt‑seviyesi geçersiz kılma başlatın. [OverrideTheme.InitColorSchemeFrom](https://reference.aspose.com/slides/net/aspose.slides.theme/overridetheme/initcolorschemefrom/), [OverrideTheme.InitFontSchemeFrom](https://reference.aspose.com/slides/net/aspose.slides.theme/overridetheme/initfontschemefrom/) ve [OverrideTheme.InitFormatSchemeFrom](https://reference.aspose.com/slides/net/aspose.slides.theme/overridetheme/initformatschemefrom/) metodları üç temel tema bileşenini geçersiz kılmaya kopyalar.
 
 ```csharp
 using Aspose.Slides;
@@ -364,11 +419,11 @@ overrideTheme.InitFormatSchemeFrom(source.MasterTheme.FormatScheme);
 target.Save("theme-applied-to-slide.pptx", SaveFormat.Pptx);
 ```
 
-Bu, diğer slaytların kalıtılan temasını değiştirmeden yalnızca o slaytın temasını değiştirir. Yerel geçersiz kılmayı kaldırıp kalıtılan değerlere dönmek için [OverrideTheme.Clear](https://reference.aspose.com/slides/net/aspose.slides.theme/overridetheme/clear/) çağırın.
+Bu, diğer slaytların kalıtım temasını değiştirmeden o slaytın temasını değiştirir. Yerel geçersiz kılmayı kaldırıp kalıtılan değerlere dönmek için [OverrideTheme.Clear](https://reference.aspose.com/slides/net/aspose.slides.theme/overridetheme/clear/) metodunu çağırın.
 
-### **Bir Düzen’e Tema Geçersiz Kılma Uygulama**
+### **Bir Düzeni Tema Geçersiz Kılmaya Uygulama**
 
-Düzen‑seviyesi geçersiz kılma, o düzeni kullanan slaytlara uygulanır; bir slaytın kendi geçersiz kılması yoksa. Aynı başlatma yöntemleri, düzenin [LayoutSlideThemeManager](https://reference.aspose.com/slides/net/aspose.slides.theme/layoutslidethememanager/) üzerinden kullanılabilir:
+Düzen‑seviyesi geçersiz kılma, o düzeni kullanan slaytlara uygulanır; bir slaytın kendi geçersiz kılması yoksa. Aynı başlatma metodları, düzenin [LayoutSlideThemeManager](https://reference.aspose.com/slides/net/aspose.slides.theme/layoutslidethememanager/) üzerinden kullanılabilir:
 
 ```csharp
 using Aspose.Slides;
@@ -386,17 +441,17 @@ overrideTheme.InitFormatSchemeFrom(source.MasterTheme.FormatScheme);
 target.Save("theme-applied-to-layout.pptx", SaveFormat.Pptx);
 ```
 
-Birden çok düzen ve slayt aynı temel tasarımı paylaşmalıysa master ya da sunum‑seviyesi tema kullanın; bir düzen ailesi farklı bir stil gerektiriyorsa düzen geçersiz kılmasını, yalnızca gerçek istisnalar için slayt geçersiz kılmasını tercih edin. Aşırı slayt‑seviyesi geçersiz kılmalar, sonraki küresel tema değişikliklerini tahmin etmeyi zorlaştırır.
+Birden çok düzen ve slayt aynı temel tasarımı paylaşmalıysa master veya sunum‑seviyesi tema kullanın; bir düzen ailesi farklı bir stile ihtiyaç duyuyorsa düzen geçersiz kılma; yalnızca gerçek istisnalar için slayt geçersiz kılma tercih edin. Aşırı slayt‑seviyesi geçersiz kılmalar, sonraki küresel tema değişikliklerini tahmin etmeyi zorlaştırır.
 
 ## **Tema Arka Plan Stillerini Güncelleme**
 
-Temanın arka plan doldurulmaları, [FormatScheme.BackgroundFillStyles](https://reference.aspose.com/slides/net/aspose.slides.theme/formatscheme/backgroundfillstyles/) içinde depolanır. PowerPoint, UIʼsinde tema doldurulmalarını tema renkleri ve diğer stil referanslarıyla birleştirerek daha fazla arka plan seçeneği sunabilir; bu durum, koleksiyonda fiziksel olarak saklanan doldurma tanımlarının sayısından daha fazladır.
+Temanın arka plan doldurmaları, [FormatScheme.BackgroundFillStyles](https://reference.aspose.com/slides/net/aspose.slides.theme/formatscheme/backgroundfillstyles/) içinde depolanır. PowerPoint, UI‑de daha fazla arka plan seçeneği sunabilir; çünkü UI tema doldurmalarını tema renkleri ve diğer stil referanslarıyla birleştirebilir.
 
-![Sunum temasının PowerPoint arka plan stil galerisii](presentation-design_8.png)
+![PowerPoint sunum teması için arka plan stil galerisi](presentation-design_8.png)
 
-Bir arka plan stilini kullanmadan önce, depolanmış koleksiyonu ve geçerli [Background.StyleIndex](https://reference.aspose.com/slides/net/aspose.slides/background/styleindex/) değerini inceleyin. `StyleIndex` değeri `0` olduğunda temalı doldurma yoktur; pozitif değerler tema arka plan‑stil referanslarıdır. Bu, .NET koleksiyonundaki indeksleme (`[0]` ilk öğeyi gösterir) ile aynı değildir. Her sunumun aynı sayıda arka plan doldurma stiline sahip olduğunu varsaymayın.
+Bir arka plan stili kullanmadan önce, depolanmış koleksiyonu ve mevcut [Background.StyleIndex](https://reference.aspose.com/slides/net/aspose.slides/background/styleindex/) değerini inceleyin. `StyleIndex` temalı bir doldurma olmadığında `0` kullanır; pozitif değerler tema arka plan‑stil referanslarıdır. Bu, .NET koleksiyonundaki indeksleme (`[0]` ilk öğeyi gösterir) ile aynı şey değildir. Her sunumun aynı sayıda arka plan doldurma stiline sahip olduğunu varsaymayın.
 
-Aşağıdaki örnek, kullanılabilir arka plan doldurma sayısını raporlar, ilk mastera temalı bir arka plan referansı atar ve sunumu kaydeder:
+Aşağıdaki örnek, mevcut arka plan doldurma sayısını raporlar, ilk master’a temalı bir arka plan referansı atar ve sunumu kaydeder:
 
 ```csharp
 using System;
@@ -419,29 +474,25 @@ presentation.Masters[0].Background.StyleIndex = 1;
 presentation.Save("theme-background.pptx", SaveFormat.Pptx);
 ```
 
-Görünür sonuç, master tarafından referans verilen tema girişine ve düzen ya da slayt seviyesindeki olası arka plan geçersiz kılmalarına bağlıdır. Bir slayt kendi arka planını kullanıyorsa, yalnızca master arka planını değiştirmek o slaytı etkilemez. Kalıtım uygulandıktan sonra nihai arka planı öğrenmek için [Background.GetEffective](https://reference.aspose.com/slides/net/aspose.slides/background/geteffective/) kullanın.
+Görünür sonuç, master’ın referans verdiği tema girişine ve düzen ya da slayt seviyesindeki herhangi bir arka plan geçersiz kılmasına bağlıdır. Bir slayt kendi arka planını kullanıyorsa, yalnızca master arka planını değiştirmek o slaytı etkilemeyebilir. Kalıtım uygulandıktan sonra nihai arka planı öğrenmeniz gerektiğinde [Background.GetEffective](https://reference.aspose.com/slides/net/aspose.slides/background/geteffective/) kullanın.
 
 {{% alert color="warning" title="Uyarı" %}}
-
-`StyleIndex` değerini sıfır‑tabanlı koleksiyon indeksi gibi işlemeyin. Ayrıca bir dosyadan bir stil numarasını sabit kodlayıp başka bir dosyada aynı görünüme sahip olduğunu varsımayın; tema stil tanımlamaları sunuma özgüdür.
-
+`StyleIndex`i sıfır‑tabanlı bir koleksiyon indeksi olarak ele almayın. Ayrıca bir dosyadan stil numarasını sabit kodlayıp başka bir dosyada aynı görünüm olacağını varsamayın; tema stil tanımları sunuma özgüdür.
 {{% /alert %}}
 
 {{% alert color="info" title="İpucu" %}}
-
-Doğrudan arka plan biçimlendirme ve arka plan kalıtımı için [Presentation Background](/slides/tr/net/presentation-background/) sayfasına bakın.
-
+Doğrudan arka plan biçimlendirme ve arka plan kalıtımı için [Presentation Background](/slides/tr/net/presentation-background/) bölümüne bakın.
 {{% /alert %}}
 
 ## **Tema Efektlerini Güncelleme**
 
-Bir tema format şeması, ayrı ayrı [FillStyles](https://reference.aspose.com/slides/net/aspose.slides.theme/formatscheme/fillstyles/), [LineStyles](https://reference.aspose.com/slides/net/aspose.slides.theme/formatscheme/linestyles/) ve [EffectStyles](https://reference.aspose.com/slides/net/aspose.slides.theme/formatscheme/effectstyles/) koleksiyonları içerir. Tipik Office temalarında görsel olarak hafif, orta ve yoğun biçimlendirmelere karşılık gelen üç temel stil girişi bulunur; ancak kod, sabit bir sayıya varsaymadan her koleksiyonu incelemelidir.
+Bir tema format şeması, ayrı [FillStyles](https://reference.aspose.com/slides/net/aspose.slides.theme/formatscheme/fillstyles/), [LineStyles](https://reference.aspose.com/slides/net/aspose.slides.theme/formatscheme/linestyles/) ve [EffectStyles](https://reference.aspose.com/slides/net/aspose.slides.theme/formatscheme/effectstyles/) koleksiyonları içerir. Tipik Office temaları genellikle görsel olarak hafif, orta ve yoğun biçimlendirmelere karşılık gelen üç ana stil girişine sahiptir, ancak kod sabit bir sayıyı varsaymak yerine her koleksiyonu incelemelidir.
 
-![Aynı şekle uygulanmış hafif, orta ve yoğun tema efektleri](presentation-design_10.png)
+![Aynı şekle uygulanan hafif, orta ve yoğun tema efektleri](presentation-design_10.png)
 
-C#ʼde bu koleksiyonlara eriştiğinizde, koleksiyon indeksi sıfır‑tabanlıdır: `[0]` ilk depolanmış stil, `[2]` üçüncü stildir. Bir şeklin stil‑referans indeksleri ayrı bir kavramdır ve [IShapeStyle](https://reference.aspose.com/slides/net/aspose.slides/ishapestyle/) aracılığıyla ortaya çıkar. Bir tema stilini değiştirmek, o tema stiline başvuran şekilleri etkiler; doğrudan biçimlendirilmiş şekiller değişmeden kalabilir.
+Bu koleksiyonlara C# içinde eriştiğinizde, koleksiyon indeksi sıfır‑tabanlıdır: `[0]` ilk depolanmış stil, `[2]` üçüncüdür. Bir şeklin stil‑referans indeksleri ayrı bir kavramdır ve [IShapeStyle](https://reference.aspose.com/slides/net/aspose.slides/ishapestyle/) üzerinden açığa çıkar. Bir tema stilini değiştirmek, o tema stiline referans veren şekilleri etkiler; doğrudan biçimlendirilmiş şekiller değişmeden kalabilir.
 
-Aşağıdaki örnek, gerekli stil girişlerinin mevcut olduğunu kontrol eder, ilk çizgi stilini değiştirir, üçüncü doldurma stilini değiştirir, üçüncü efekt stilinde dış gölgeyi etkinleştirir ve sonucu kaydeder:
+Aşağıdaki örnek, gerekli stil girişlerinin mevcut olduğunu kontrol eder, ilk çizgi stilini, üçüncü doldurma stilini değiştirir, üçüncü efekt stiline dış gölge ekler ve sonucu kaydeder:
 
 ```csharp
 using System;
@@ -467,15 +518,15 @@ formatScheme.EffectStyles[2].EffectFormat.OuterShadowEffect.Distance = 10f;
 presentation.Save("theme-effects.pptx", SaveFormat.Pptx);
 ```
 
-Bu yuvalara başvuran şekillerde, ilk tema çizgi stili kırmızı, üçüncü tema doldurma stili katı orman yeşili ve üçüncü efekt stili 10 puan uzaklıkta bir dış gölge alır. Tam görsel sonuç, her şeklin hangi stil yuvalarına başvurduğuna ve doğrudan biçimlendirmenin temayı geçersiz kılıp kılmadığına bağlıdır.
+Bu slotlara referans veren şekillerde, ilk tema çizgi stili kırmızı, üçüncü tema doldurma stili katı orman yeşili ve üçüncü efekt stili 10 puan uzaklıkta dış gölge kazanır. Tam görsel sonuç, her şeklin hangi stil slotuna referans verdiğine ve doğrudan biçimlendirmenin temayı geçersiz kılıp kılmadığına bağlıdır.
 
-![Satır, doldurma ve gölge ayarları değiştirildikten sonra tema efekt stilleri](presentation-design_11.png)
+![Çizgi, doldurma ve gölge ayarları değiştirildikten sonra tema efekt stilleri](presentation-design_11.png)
 
-## **Bir Şekil İçin Tema Doldurma ve Çizgi Stilini Seçme**
+## **Bir Şekil İçin Tema Doldurma ve Çizgi Stillerini Seçme**
 
-Bir şekil, doldurmasını ve konturunu bağımsız olarak [FillStyleIndex](https://reference.aspose.com/slides/net/aspose.slides/ishapestyle/fillstyleindex/) ve [LineStyleIndex](https://reference.aspose.com/slides/net/aspose.slides/ishapestyle/linestyleindex/) aracılığıyla seçebilir. Her iki özellik için indeks `1` ilgili tema koleksiyonundaki ilk girişi (`FillStyles[0]` veya `LineStyles[0]`) seçer, indeks `2` ikinci girişi seçer.
+Bir şekil, doldurmasını ve konturunu [FillStyleIndex](https://reference.aspose.com/slides/net/aspose.slides/ishapestyle/fillstyleindex/) ve [LineStyleIndex](https://reference.aspose.com/slides/net/aspose.slides/ishapestyle/linestyleindex/) aracılığıyla bağımsız olarak seçebilir. Her iki özellik için indeks `1`, ilgili tema koleksiyonundaki (`FillStyles[0]` veya `LineStyles[0]`) ilk girişi seçer; indeks `2` ikinci girişi seçer.
 
-Aşağıdaki örnek, yeni bir sunumun varsayılan temasında iki doldurma stili (altın ve gökyüzü mavisi) ve iki çizgi stili (6 pt koyu mavi ve 12 pt koyu kırmızı) oluşturur. Sonucu üç aşamada kaydeder, böylece PowerPoint içinde karşılaştırabilirsiniz.
+Aşağıdaki örnek, yeni bir sunumun varsayılan temasında iki doldurma stili (altın ve gökyüzü mavisi) ve iki çizgi stili (6 pt koyu mavi ve 12 pt koyu kırmızı) oluşturur. Sonucu üç aşamada kaydeder, böylece PowerPoint’te sonuçları karşılaştırabilirsiniz.
 
 ```csharp
 using System.Drawing;
@@ -517,23 +568,23 @@ goldFill.SolidFillColor.Color = Color.SeaGreen;
 presentation.Save("03-theme-changed.pptx", SaveFormat.Pptx);
 ```
 
-| Başlangıç stilleri | Sağ konturu değiştir | İlk tema doldurmasını düzenle |
+| İlk stiller | Sağ kenarlığı değiştir | İlk tema doldurmasını düzenle |
 |:---:|:---:|:---:|
-| ![Altın ve gökyüzü‑mavi dikdörtgenler, eşleşen ince koyu mavi çizgiler](theme-style-initial.png) | ![Gökyüzü‑mavi dikdörtgen artık kalın koyu kırmızı bir kontura sahip](theme-style-line-changed.png) | ![Sol dikdörtgen şimdi yeşil, her iki kontur değişmedi](theme-style-fill-changed.png) |
+| ![Altın ve gökyüzü mavi dikdörtgenler, ince koyu mavi kenarlıklarla eşleşiyor](theme-style-initial.png) | ![Gökyüzü mavi dikdörtgen artık kalın koyu kırmızı kenarlığa sahip](theme-style-line-changed.png) | ![Sol dikdörtgen artık yeşil ve her iki kenarlık da değişmedi](theme-style-fill-changed.png) |
 
-Farklı bir çizgi stili seçmek yalnızca sağ dikdörtgenin konturunu değiştirir. İlk tema doldurmasını düzenlemek, onu kullanan her şekli günceller; bu örnekte sadece sol dikdörtgen yeşile döner.
+Farklı bir çizgi stili seçmek yalnızca sağ dikdörtgenin konturunu değiştirir. İlk tema doldurmasını düzenlemek, onu kullanan her şekli günceller. Burada yalnızca sol dikdörtgen yeşile dönüşür.
 
-Mevcut bir şekilde, yerel doldurma rengi, çizgi rengi veya çizgi kalınlığı tema stilinin o bölümünü geçersiz kılabilir. Stil indeksi değiştirilip bir etki gözükmezse, şeklin [doğrudan biçimlendirmesine](/slides/tr/net/shape-formatting/) bakın.
+Mevcut bir şekil üzerinde, yerel bir doldurma rengi, çizgi rengi veya çizgi kalınlığı, tema stilinin o kısmını geçersiz kılabilir. Bir stil indeksi değiştirmek görünür bir etki yaratmazsa, şeklin [doğrudan biçimlendirmesine](/slides/tr/net/shape-formatting/) bakın.
 
-## **Etkili Katı Doldurmanın Tema Rengi Kullanıp Kullanmadığını Belirleme**
+## **Etkili Katı Doldurmanın Tema Rengini Kullanıp Kullanmadığını Belirleme**
 
-Bir doldurma, doğrudan bir nesneye kaydedilmiş ya da bir paragraftan, düzenten, masterdan, tema stilinden ya da başka bir biçimleme seviyesinden kalıtılmış olabilir. Bu hiyerarşiyi çözmek için [IFillFormat.GetEffective](https://reference.aspose.com/slides/net/aspose.slides/ifillformat/geteffective/) çağırın; bu, değiştirilemez bir [IFillFormatEffectiveData](https://reference.aspose.com/slides/net/aspose.slides/ifillformateffectivedata/) nesnesi döndürür. İlk olarak [IFillFormatEffectiveData.FillType](https://reference.aspose.com/slides/net/aspose.slides/ifillformateffectivedata/filltype/) kontrol edin. Yalnızca `FillType.Solid` olduğunda katı doldurma özelliklerini okuyun.
+Bir doldurma, doğrudan bir nesneye depolanabilir ya da bir paragraftan, düzenden, master’dan, tema stilinden veya başka bir biçimlendirme seviyesinden kalıtılabilir. [IFillFormat.GetEffective](https://reference.aspose.com/slides/net/aspose.slides/ifillformat/geteffective/) metodunu çağırarak bu hiyerarşiyi değişmez bir [IFillFormatEffectiveData](https://reference.aspose.com/slides/net/aspose.slides/ifillformateffectivedata/) nesnesine dönüştürün. Önce [IFillFormatEffectiveData.FillType](https://reference.aspose.com/slides/net/aspose.slides/ifillformateffectivedata/filltype/) kontrol edin. `FillType.Solid` olduğunda katı‑doldurma özelliklerini okuyun.
 
-Katı bir doldurma için, [IFillFormatEffectiveData.SolidFillColor](https://reference.aspose.com/slides/net/aspose.slides/ifillformateffectivedata/solidfillcolor/) kalıtım, tema bakışı ve renk dönüşümleri uygulandıktan sonraki son render edilen RGB değerini döndürür. [IFillFormatEffectiveData.SolidFillSchemeColor](https://reference.aspose.com/slides/net/aspose.slides/ifillformateffectivedata/solidfillschemecolor/) ilgili mantıksal [SchemeColor](https://reference.aspose.com/slides/net/aspose.slides/schemecolor/) slotunu verir; örneğin `Text1` veya `Accent6`. `SchemeColor.NotDefined` değeri, etkili katı doldurmanın bir şema rengine dayanmadığını gösterir. Tema renkleri veya doğrudan RGB renkleri kullanan bir iş akışında bu değer, doğrudan bir RGB doldurmayı gösterir.
+Katı doldurma için, [IFillFormatEffectiveData.SolidFillColor](https://reference.aspose.com/slides/net/aspose.slides/ifillformateffectivedata/solidfillcolor/) kalıtım, tema sorgulaması ve renk dönüşümleri uygulandıktan sonra son işlenmiş RGB değerini döndürür. [IFillFormatEffectiveData.SolidFillSchemeColor](https://reference.aspose.com/slides/net/aspose.slides/ifillformateffectivedata/solidfillschemecolor/) ise ilgili mantıksal [SchemeColor](https://reference.aspose.com/slides/net/aspose.slides/schemecolor/) yuvasını verir; örneğin `Text1` ya da `Accent6`. `SchemeColor.NotDefined` değeri, etkili katı doldurmanın bir şema rengine dayalı olmadığını gösterir. Tema renkleri ya da doğrudan RGB renkleri kullanan bir iş akışında bu değer, doğrudan bir RGB doldurmayı işaret eder.
 
-Yerel [IColorFormat.SchemeColor](https://reference.aspose.com/slides/net/aspose.slides/icolorformat/schemecolor/) değerine yalnızca bakarak bir doldurmayı sınıflandırmayın. Örneğin, bir metin bölümü yerel olarak şema rengi tanımlamamış olabilir ve bu yüzden yerel değeri `NotDefined` olur; ancak etkili doldurması tema rengine kalıtılmış ve `Text1` ya da `Accent6` olarak çözülür. Öte yandan, `SolidFillSchemeColor` hangi mantıksal tema slotunun etkili rengi ürettiğini söyler, ancak bu slotun nesneden, paragraftan, düzenden, masterdan ya da başka bir seviyeden geldiğini söylemez.
+Yerel [IColorFormat.SchemeColor](https://reference.aspose.com/slides/net/aspose.slides/icolorformat/schemecolor/) değerine yalnızca bakarak bir doldurmayı sınıflandırmayın. Örneğin bir metin bölümü yerel şema rengi tanımlamıyorsa, yerel değeri `NotDefined` olur; ancak etkili doldurma bir tema rengine kalıtılır ve `Text1` ya da `Accent6` olarak çözülür. Öte yandan `SolidFillSchemeColor`, etkili rengin hangi mantıksal tema yuvasından üretildiğini söyler, ancak bu yuvanın nesneden, paragraftan, düzenden, master’dan veya başka bir seviyeden geldiğini söylemez.
 
-Aşağıdaki örnek bir sunumu yükler, şekil doldurmalarını ve metin bölümü doldurmalarını denetler, her bir son RGB değerini ve ilişkili şema rengini yazdırır ve tema rengi değişikliklerini takip etmeyecek katı doldurmaları işaretler:
+Aşağıdaki örnek, bir sunum yükler, hem şekil doldurmalarını hem de metin‑parça doldurmalarını denetler, her bir son RGB değerini ve ilişkili şema rengini yazdırır ve tema rengi değişikliklerini takip etmeyecek katı doldurmaları işaretler:
 
 ```csharp
 using System;
@@ -600,13 +651,13 @@ static void AuditFill(string objectName, IFillFormat localFill)
 }
 ```
 
-`NotDefined` dalı, tema rengi slotlarındaki değişikliklere yanıt vermeyecek katı doldurmaların bir denetim listesini sağlar. Böyle nesneleri, bir sunumun yeni bir marka paletine uyması gerektiğinde gözden geçirin. Raporlanan RGB değeri hâlâ mevcut görünümü gösterirken, şema değeri bu görünümün tema ile bağlantılı olup olmadığını açıklar.
+`NotDefined` dalı, tema rengi slotlarındaki değişikliklere yanıt vermeyecek katı doldurmaların bir denetim listesini sağlar. Sunumun yeni bir marka paletine uyması gerektiğinde bu nesneleri gözden geçirin. Raporlanan RGB değeri hâlâ mevcut görünümü gösterir, şema değeri ise bu görünümün tema ile bağlantılı olup olmadığını açıklar.
 
-Etkili‑format nesneleri bir anlık görüntüdür. Sunum temasını, bir tema geçersiz kılmasını veya herhangi bir kalıtılan biçimlemeyi değiştirdikten sonra, renkleri karşılaştırmadan veya raporlamadan önce `GetEffective` tekrar çağrılmalı ve yeni bir `IFillFormatEffectiveData` nesnesi alınmalıdır.
+Etkili‑format nesneleri bir anlık görüntüdür. Sunum temasını, bir tema geçersiz kılmasını veya herhangi bir kalıtılmış biçimlendirmeyi değiştirdikten sonra, tekrar `GetEffective` çağırın ve yeni bir `IFillFormatEffectiveData` nesnesi okuyarak renkleri karşılaştırın ya da raporlayın.
 
 ## **Etkili Tema Değerlerini Okuma**
 
-Ham tema nesneleri, belirli bir seviyede tanımlı olanı gösterir. Etkili değerler ise, kalıtım ve yerel geçersiz kılmalar çözüldükten sonra bir slayt ya da şeklin gerçekte ne kullandığını gösterir. Bir slayt için, [BaseOverrideThemeManager.CreateThemeEffective](https://reference.aspose.com/slides/net/aspose.slides.theme/baseoverridethememanager/createthemeeffective/) çağırın. Bir arka plan için [Background.GetEffective](https://reference.aspose.com/slides/net/aspose.slides/background/geteffective/), bir doldurma için ise [FillFormat.GetEffective](https://reference.aspose.com/slides/net/aspose.slides/fillformat/geteffective/) kullanın.
+Ham tema nesneleri, belirli bir seviyede tanımlananları gösterir. Etkili değerler, kalıtım ve yerel geçersiz kılmalar çözüldükten sonra bir slayt ya da şeklin gerçekte ne kullandığını söyler. Bir slayt için [BaseOverrideThemeManager.CreateThemeEffective](https://reference.aspose.com/slides/net/aspose.slides.theme/baseoverridethememanager/createthemeeffective/) metodunu çağırın. Bir arka plan için [Background.GetEffective](https://reference.aspose.com/slides/net/aspose.slides/background/geteffective/), bir doldurma için ise [FillFormat.GetEffective](https://reference.aspose.com/slides/net/aspose.slides/fillformat/geteffective/) yöntemlerini kullanın.
 
 Aşağıdaki örnek, bir slayttan etkili temayı, arka planı ve ilk şekil doldurmasını okur:
 
@@ -635,22 +686,22 @@ if (slide.Shapes.Count > 0)
 }
 ```
 
-Etkili verileri, render tanılama, doğrulama ve karşılaştırmalar için kullanın. Yalnızca [Presentation.MasterTheme](https://reference.aspose.com/slides/net/aspose.slides/presentation/mastertheme/) incelerseniz, master, düzen, slayt veya şekil geçersiz kılmalarının son görünümü değiştirdiği durumları kaçırabilirsiniz.
+Render teşhisleri, doğrulama ve karşılaştırmalar için etkili verileri kullanın. Yalnızca [Presentation.MasterTheme](https://reference.aspose.com/slides/net/aspose.slides/presentation/mastertheme/) incelerseniz, bir master, düzen, slayt veya şekil geçersiz kılmasının final görünümü değiştirdiğini kaçırabilirsiniz.
 
 ## **SSS**
 
-**Harici bir temayı uygulamak sunumdaki tüm slaytları etkiler mi?**
+**Dış bir tema uygulamak sunumdaki her slaytı etkiler mi?**
 
-Hayır. [IMasterSlide.ApplyExternalThemeToDependingSlides](https://reference.aspose.com/slides/net/aspose.slides/imasterslide/applyexternalthemetodependingslides/) yalnızca seçilen mastera bağlı slaytları yeniden atar. Diğer masterları kullanan slaytlar mevcut temalarını korur.
+Hayır. [IMasterSlide.ApplyExternalThemeToDependingSlides](https://reference.aspose.com/slides/net/aspose.slides/imasterslide/applyexternalthemetodependingslides/) yalnızca seçilen master’a bağlı slaytları yeniden atar. Diğer master’ları kullanan slaytlar mevcut temalarını korur.
 
-**Bir temayı, masterı değiştirmeden tek bir slayta uygulayabilir miyim?**
+**Bir tema, masterı değiştirmeden tek bir slayta uygulanabilir mi?**
 
-Evet. Slaytın [SlideThemeManager](https://reference.aspose.com/slides/net/aspose.slides.theme/slidethememanager/) kullanın ve geçersiz kılma temasını başlatın. Değişiklik yalnızca o slayta yerel kalır; diğer slaytlar mevcut temalarını miras almaya devam eder.
+Evet. Slaydın [SlideThemeManager](https://reference.aspose.com/slides/net/aspose.slides.theme/slidethememanager/) kullanın ve onun geçersiz kılma temasını başlatın. Değişiklik yalnızca o slayta yerel olur; diğer slaytlar mevcut temalarını kalıtım olarak almaya devam eder.
 
 **Bir temayı bir sunumdan diğerine taşımanın en güvenli yolu nedir?**
 
-Bir slaytı taşırken ve kaynak görünümünü korurken, kaynak masterı hedefe klonlayın ve slaytı o master ile birlikte [IMasterSlideCollection.AddClone](https://reference.aspose.com/slides/net/aspose.slides/imasterslidecollection/addclone/) ve [ISlideCollection.AddClone](https://reference.aspose.com/slides/net/aspose.slides/islidecollection/addclone/) kullanarak klonlayın. Bu, masterı, düzenleri ve temayı birlikte tutar.
+Bir slaytı taşırken ve kaynak görünümünü korurken, kaynağın masterını hedefe klonlayın ve ardından slaytı o masterla birlikte [IMasterSlideCollection.AddClone](https://reference.aspose.com/slides/net/aspose.slides/imasterslidecollection/addclone/) ve [ISlideCollection.AddClone](https://reference.aspose.com/slides/net/aspose.slides/islidecollection/addclone/) kullanarak klonlayın. Böylece master, düzenler ve tema birlikte kalır.
 
 **Kalıtım ve geçersiz kılmalardan sonra etkili değerleri nasıl görebilirim?**
 
-Bir slayt ya da düzen teması için [BaseOverrideThemeManager.CreateThemeEffective](https://reference.aspose.com/slides/net/aspose.slides.theme/baseoverridethememanager/createthemeeffective/) ve format nesneleri için ilgili etkili‑veri yöntemlerini (ör. [Background.GetEffective](https://reference.aspose.com/slides/net/aspose.slides/background/geteffective/) ve [FillFormat.GetEffective](https://reference.aspose.com/slides/net/aspose.slides/fillformat/geteffective/)) kullanın. Bu API'lar, kalıtım ve geçersiz kılmalar uygulandıktan sonraki çözülmüş değerleri döndürür.
+Slayt veya düzen teması için [BaseOverrideThemeManager.CreateThemeEffective](https://reference.aspose.com/slides/net/aspose.slides.theme/baseoverridethememanager/createthemeeffective/) metodunu ve format nesneleri için (örneğin [Background.GetEffective](https://reference.aspose.com/slides/net/aspose.slides/background/geteffective/) ve [FillFormat.GetEffective](https://reference.aspose.com/slides/net/aspose.slides/fillformat/geteffective/)) ilgili etkili‑veri metodlarını kullanın. Bu API’ler, kalıtım ve geçersiz kılmalar uygulandıktan sonra çözülmüş değerleri döndürür.

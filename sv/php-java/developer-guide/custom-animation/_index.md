@@ -1,5 +1,5 @@
 ---
-title: Skapa och modifiera anpassade animationsbeteenden i PHP
+title: Skapa och ändra anpassade animationsbeteenden i PHP
 linktitle: Anpassad animation
 type: docs
 weight: 151
@@ -12,34 +12,34 @@ keywords:
 - presentation
 - PHP
 - Aspose.Slides
-description: "Skapa, inspektera och modifiera anpassade animationsbeteenden och redigerbara rörelsebanor i PowerPoint-presentationer med Aspose.Slides för PHP via Java."
+description: "Skapa, granska och ändra anpassade animationsbeteenden och redigerbara rörelsebanor i PowerPoint‑presentationer med Aspose.Slides för PHP via Java."
 ---
 ## **Översikt**
 
-Anpassade animationsbeteenden låter dig kontrollera individuella operationer inom en animationseffekt, såsom att ändra en färg, rotera en form eller följa en redigerbar rörelsestrategi. Denna guide visar hur du skapar och kombinerar beteenden, konfigurerar deras timing, inspekterar och modifierar befintliga animationer, samt verifierar att deras egenskaper överlever att spara och öppna en presentation igen.
+Anpassade animationsbeteenden låter dig styra enskilda operationer inom en animationseffekt, såsom att ändra en färg, rotera en form eller följa en redigerbar rörelsebana. Denna guide visar hur du skapar och kombinerar beteenden, konfigurerar deras timing, granskar och ändrar befintliga animationer samt verifierar att deras egenskaper överlever när en presentation sparas och öppnas igen.
 
-För fördefinierade effekter och klicktriggers, se [Formanimation](/slides/sv/php-java/shape-animation/).
+För fördefinierade effekter och klickutlösare, se [Formanimation](/slides/sv/php-java/shape-animation/).
 
 ## **Förstå animationsmodellen**
 
 En animation är organiserad som **Timeline → Sequence → Effect → Behaviors**:
 
 - Varje bild har en tidslinje som innehåller dess huvudsekvens och interaktiva sekvenser.
-- En [Sequence](https://reference.aspose.com/slides/sv/php-java/aspose.slides/sequence/) innehåller effekter, eventuellt riktade mot olika former.
-- En [Effect](https://reference.aspose.com/slides/sv/php-java/aspose.slides/effect/) identifierar en målform, förinställning, undertyp och effektens timing.
-- Samlingen som returneras av [Effect::getBehaviors](https://reference.aspose.com/slides/sv/php-java/aspose.slides/effect/getbehaviors/) innehåller de operationer som implementerar effekten: ändra färg, flytta, rotera, ställa in en egenskap osv.
+- En [Sequence](https://reference.aspose.com/slides/php-java/aspose.slides/sequence/) innehåller effekter, eventuellt riktade mot olika former.
+- En [Effect](https://reference.aspose.com/slides/php-java/aspose.slides/effect/) identifierar en målform, förinställning, undertyp och effektens timing.
+- Samlingen som returneras av [Effect::getBehaviors](https://reference.aspose.com/slides/php-java/aspose.slides/effect/#getBehaviors) innehåller de operationer som implementerar effekten: färgändring, förflyttning, rotation, egenskapsinställning osv.
 
 ## **Skapa enskilda beteenden**
 
-Anropa [Sequence::addEffect](https://reference.aspose.com/slides/sv/php-java/aspose.slides/sequence/addeffect/) för att skapa en effekt och komma åt samlingen [getBehaviors](https://reference.aspose.com/slides/sv/php-java/aspose.slides/effect/getbehaviors/). En förinställning kan fylla denna samling automatiskt. Behåll dess operationer när du utökar förinställningen, eller använd [clear](https://reference.aspose.com/slides/sv/php-java/aspose.slides/behaviorcollection/clear/) när du avsiktligt ersätter dem.
+Anropa [Sequence::addEffect](https://reference.aspose.com/slides/php-java/aspose.slides/sequence/#addEffect) för att skapa en effekt och få åtkomst till samlingen via [getBehaviors](https://reference.aspose.com/slides/php-java/aspose.slides/effect/#getBehaviors). En förinställning kan befolka denna samling automatiskt. Behåll dess operationer när du utökar förinställningen, eller använd [clear](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorcollection/#clear) när du avsiktligt ersätter dem.
 
-[BehaviorFactory](https://reference.aspose.com/slides/sv/php-java/aspose.slides/behaviorfactory/) skapar de åtta beteendetyperna som illustreras nedan. Rörelse täcks i [Build a Motion Path](#build-a-motion-path). Varje kodsnutt inkluderar sina import‑uttalanden och förutsätter att PHP/Java‑bron och Aspose.Slides‑PHP‑biblioteket har laddats. Senare redigeringsexempel anger vilken utdatafil de använder.
+[BehaviorFactory](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/) skapar de åtta beteendetyper som illustreras nedan. Rörelse behandlas i [Bygg en rörelsebana](#build-a-motion-path). Varje kodsnutt inkluderar sina importeringar och förutsätter att PHP/Java‑bridge och Aspose.Slides‑biblioteket för PHP har laddats. Senare redigeringsexempel anger vilken utdatafil de använder.
 
 ### **Rotation**
 
-Använd [createRotationEffect](https://reference.aspose.com/slides/sv/php-java/aspose.slides/behaviorfactory/createrotationeffect/) för att skapa en rotation. [getBy](https://reference.aspose.com/slides/sv/php-java/aspose.slides/rotationeffect/getby/) anger en relativ vinkel i grader; [getFrom](https://reference.aspose.com/slides/sv/php-java/aspose.slides/rotationeffect/getfrom/) och [getTo](https://reference.aspose.com/slides/sv/php-java/aspose.slides/rotationeffect/getto/) anger ändpunkterna.
+Använd [createRotationEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createRotationEffect) för att skapa en rotation. [getBy](https://reference.aspose.com/slides/php-java/aspose.slides/rotationeffect/#getBy) specificerar en relativ vinkel i grader; [getFrom](https://reference.aspose.com/slides/php-java/aspose.slides/rotationeffect/#getFrom) och [getTo](https://reference.aspose.com/slides/php-java/aspose.slides/rotationeffect/#getTo) specificerar start‑ och slutpunkter.
 
-Exemplet börjar med en Spin‑effekt, ersätter dess förinställda operationer med ett rotationsbeteende, och ger den operationen en tvåsekunders varaktighet. En relativ vinkel på 90 grader motsvarar ett kvart varv från formens startorientering, så ingen explicit startvinkel behövs.
+Exemplet startar med en Spin‑effekt, ersätter dess förinställda operationer med ett rotationsbeteende och ger den operationen en varaktighet på två sekunder. En relativ vinkel på 90 grader uttrycker en fjärdedelsrotation från formens ursprungliga orientering, så ingen explicit startvinkel behövs.
 
 ```php
 use aspose\slides\BehaviorFactory;
@@ -74,13 +74,13 @@ try {
 }
 ```
 
-`rotation.pptx` innehåller en form och ett rotationsbeteende. Samlingen, tidsinställningarna och rotationsredigeringsexemplen nedan använder denna fil.
+`rotation.pptx` innehåller en form och ett rotationsbeteende. Samlingen, timingen och exemplen för rotationsredigering nedan använder den här filen.
 
 ### **Skala**
 
-Använd [createScaleEffect](https://reference.aspose.com/slides/sv/php-java/aspose.slides/behaviorfactory/createscaleeffect/) med X/Y‑procent: [getFrom](https://reference.aspose.com/slides/sv/php-java/aspose.slides/scaleeffect/getfrom/) och [getTo](https://reference.aspose.com/slides/sv/php-java/aspose.slides/scaleeffect/getto/) beskriver start- och slutstorlek, medan [getBy](https://reference.aspose.com/slides/sv/php-java/aspose.slides/scaleeffect/getby/) beskriver en relativ förändring. Här betyder 100 den ursprungliga storleken.
+Använd [createScaleEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createScaleEffect) med X/Y‑procent: [getFrom](https://reference.aspose.com/slides/php-java/aspose.slides/scaleeffect/#getFrom) och [getTo](https://reference.aspose.com/slides/php-java/aspose.slides/scaleeffect/#getTo) beskriver start‑ och slutstorlek, medan [getBy](https://reference.aspose.com/slides/php-java/aspose.slides/scaleeffect/#getBy) beskriver en relativ förändring. Här betyder 100 originalstorleken.
 
-Exemplet ökar båda dimensionerna från 100 % till 125 % över två sekunder. Att använda lika horisontella och vertikala procent bevarar formens proportioner; olika procenttal skulle sträcka en dimension mer än den andra.
+Exemplet ökar båda dimensionerna från 100 % till 125 % under två sekunder. Att använda lika horisontella och vertikala procent håller formens proportioner; olika procent skulle sträcka en dimension mer än den andra.
 
 ```php
 use aspose\slides\BehaviorFactory;
@@ -121,13 +121,15 @@ try {
 
 ### **Färg**
 
-Använd [createColorEffect](https://reference.aspose.com/slides/sv/php-java/aspose.slides/behaviorfactory/createcoloreffect/) för att ändra fyllningen från blå till orange. [getFrom](https://reference.aspose.com/slides/sv/php-java/aspose.slides/coloreffect/getfrom/) och [getTo](https://reference.aspose.com/slides/sv/php-java/aspose.slides/coloreffect/getto/) är färger; [getBy](https://reference.aspose.com/slides/sv/php-java/aspose.slides/coloreffect/getby/) är en färgförskjutning. Beteendets [BehaviorPropertyCollection](https://reference.aspose.com/slides/sv/php-java/aspose.slides/behaviorpropertycollection/) identifierar attributet som animeras.
+Välj hur PowerPoint interpolerar mellan [getFrom](https://reference.aspose.com/slides/php-java/aspose.slides/coloreffect/#getFrom)‑ och [getTo](https://reference.aspose.com/slides/php-java/aspose.slides/coloreffect/#getTo)‑fyllningsfärger med [ColorEffect::setColorSpace](https://reference.aspose.com/slides/php-java/aspose.slides/coloreffect/#setColorSpace). [ColorSpace::RGB](https://reference.aspose.com/slides/php-java/aspose.slides/colorspace/) interpolerar de röda, gröna och blåa kanalerna. HSL använder nyans, mättnad och ljusstyrka. För HSL väljer [ColorEffect::setDirection](https://reference.aspose.com/slides/php-java/aspose.slides/coloreffect/#setDirection) den [medurs eller moturs](https://reference.aspose.com/slides/php-java/aspose.slides/colordirection/)-vägen runt nyanscirkeln. Båda riktningarna spelar från startfärgen till slutfärgen medan formen förblir på plats.
 
-Formens solida fyllning initieras till blå, vilket matchar animationens startfärg. Att välja fyllnings‑färgattributet talar om för beteendet vilken del av formen som ska ändras; färgens ändpunkter ensamma identifierar inte det attributet. Den sparade effekten beskriver en tvåsekunders övergång till orange.
+Exemplet använder [createColorEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createColorEffect) för att animera fyllningen av tre rektanglar från röd till blå. Alla tre startar samtidigt och kör i sex sekunder.
 
 ```php
 use aspose\slides\BehaviorFactory;
 use aspose\slides\BehaviorProperty;
+use aspose\slides\ColorDirection;
+use aspose\slides\ColorSpace;
 use aspose\slides\EffectSubtype;
 use aspose\slides\EffectTriggerType;
 use aspose\slides\EffectType;
@@ -138,40 +140,56 @@ use aspose\slides\ShapeType;
 
 $baseDirectory = getcwd();
 
+$red = new Java("java.awt.Color", 255, 0, 0);
 $blue = new Java("java.awt.Color", 0, 0, 255);
 
 $presentation = new Presentation();
 try {
     $slide = $presentation->getSlides()->get_Item(0);
 
-    $shape = $slide->getShapes()->addAutoShape(ShapeType::Rectangle, 100, 100, 160, 80);
-    $shape->getFillFormat()->setFillType(FillType::Solid);
-    $shape->getFillFormat()->getSolidFillColor()->setColor($blue);
-
-    $effect = $slide->getTimeline()->getMainSequence()->addEffect($shape, EffectType::ChangeFillColor, EffectSubtype::None, EffectTriggerType::OnClick);
-    $effect->getBehaviors()->clear();
-
     $factory = new BehaviorFactory();
-    $color = $factory->createColorEffect();
-    $color->getProperties()->add(BehaviorProperty::getFillColor()->getValue());
-    $color->getFrom()->setColor($blue);
-    $orange = new Java("java.awt.Color", 255, 165, 0);
-    $color->getTo()->setColor($orange);
-    $color->getTiming()->setDuration(2);
 
-    $effect->getBehaviors()->add($color);
+    $labels = ["RGB", "HSL clockwise", "HSL counterclockwise"];
+    $spaces = [ColorSpace::RGB, ColorSpace::HSL, ColorSpace::HSL];
+    $directions = [ColorDirection::Clockwise, ColorDirection::Clockwise, ColorDirection::CounterClockwise];
 
-    $presentation->save($baseDirectory . DIRECTORY_SEPARATOR . "color.pptx", SaveFormat::Pptx);
+    $x = 30;
+    foreach ($labels as $i => $label) {
+        $shape = $slide->getShapes()->addAutoShape(ShapeType::Rectangle, $x, 190, 210, 120);
+        $shape->addTextFrame($label);
+        $shape->getFillFormat()->setFillType(FillType::Solid);
+        $shape->getFillFormat()->getSolidFillColor()->setColor($red);
+
+        $effect = $slide->getTimeline()->getMainSequence()->addEffect($shape, EffectType::ChangeFillColor, EffectSubtype::None, EffectTriggerType::WithPrevious);
+        $effect->getBehaviors()->clear();
+
+        $color = $factory->createColorEffect();
+        $color->getProperties()->add(BehaviorProperty::getFillColor()->getValue());
+        $color->getFrom()->setColor($red);
+        $color->getTo()->setColor($blue);
+        $color->setColorSpace($spaces[$i]);
+        $color->setDirection($directions[$i]);
+        $color->getTiming()->setDuration(6);
+        $effect->getBehaviors()->add($color);
+
+        $x += 225;
+    }
+
+    $presentation->save($baseDirectory . DIRECTORY_SEPARATOR . "color-spaces.pptx", SaveFormat::Pptx);
 } finally {
     $presentation->dispose();
 }
 ```
 
+Öppna `color-spaces.pptx` i PowerPoint och tryck **F5** för att starta bildspelet. Observera fyllningarna halvvägs genom övergången. RGB‑rektangeln passerar genom mörklila, den medurs HSL‑rektangeln genom grönt och den moturs HSL‑rektangeln genom ljust magenta.
+
+![Tre rektanglar som förändras från röd till blå i PowerPoint, genom mörklila, grönt och magenta respektive.](color-spaces.gif)
+
 ### **Filter**
 
-Använd [createFilterEffect](https://reference.aspose.com/slides/sv/php-java/aspose.slides/behaviorfactory/createfiltereffect/) för att välja en svepning. [getType](https://reference.aspose.com/slides/sv/php-java/aspose.slides/filtereffect/gettype/), [getSubtype](https://reference.aspose.com/slides/sv/php-java/aspose.slides/filtereffect/getsubtype/) och [getReveal](https://reference.aspose.com/slides/sv/php-java/aspose.slides/filtereffect/getreveal/) specificerar filtret, riktningen och om formen ska visas eller döljas.
+Använd [createFilterEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createFilterEffect) för att välja en svepning. [getType](https://reference.aspose.com/slides/php-java/aspose.slides/filtereffect/#getType), [getSubtype](https://reference.aspose.com/slides/php-java/aspose.slides/filtereffect/#getSubtype) och [getReveal](https://reference.aspose.com/slides/php-java/aspose.slides/filtereffect/#getReveal) specificerar filtret, riktningen och om formen ska visas eller döljas.
 
-Detta exempel konfigurerar en tvåsekunders svepning som visar formen med undertypen för högerriktning. Filterinställningarna tillhör beteendet inom effekten, så de konfigureras efter att förinställningens ursprungliga operationer har tagits bort.
+Detta exempel konfigurerar en tvåsekunders svepning som visar formen med undertypen för högerriktning. Filterinställningarna tillhör beteendet inom effekten, så de konfigureras efter att de ursprungliga operationerna i förinställningen har tagits bort.
 
 ```php
 use aspose\slides\BehaviorFactory;
@@ -213,9 +231,9 @@ try {
 
 ### **Egenskap**
 
-Använd [createPropertyEffect](https://reference.aspose.com/slides/sv/php-java/aspose.slides/behaviorfactory/createpropertyeffect/) för att animera opacitet. [getFrom](https://reference.aspose.com/slides/sv/php-java/aspose.slides/propertyeffect/getfrom/), [getTo](https://reference.aspose.com/slides/sv/php-java/aspose.slides/propertyeffect/getto/) och [getBy](https://reference.aspose.com/slides/sv/php-java/aspose.slides/propertyeffect/getby/) är strängar som tolkas med [getValueType](https://reference.aspose.com/slides/sv/php-java/aspose.slides/propertyeffect/getvaluetype/) och [getCalcMode](https://reference.aspose.com/slides/sv/php-java/aspose.slides/propertyeffect/getcalcmode/). Välj ändpunkter eller en relativ förskjutning snarare än att sätta alla tre godtyckligt.
+Använd [createPropertyEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createPropertyEffect) för att animera opacitet. [getFrom](https://reference.aspose.com/slides/php-java/aspose.slides/propertyeffect/#getFrom), [getTo](https://reference.aspose.com/slides/php-java/aspose.slides/propertyeffect/#getTo) och [getBy](https://reference.aspose.com/slides/php-java/aspose.slides/propertyeffect/#getBy) är strängar som tolkas med [getValueType](https://reference.aspose.com/slides/php-java/aspose.slides/propertyeffect/#getValueType) och [getCalcMode](https://reference.aspose.com/slides/php-java/aspose.slides/propertyeffect/#getCalcMode). Välj start‑ eller slutpunkter eller ett relativt avstånd snarare än att sätta alla tre utan åtskillnad.
 
-Här är det valda attributet opacitet, och de numeriska strängarna representerar en förändring från 25 % opacitet till full opacitet. Linjär interpolation beskriver en gradvis förändring mellan dessa värden. När du anpassar detta exempel till ett annat attribut, välj en värdetyp och ändpunktsvärden som är lämpliga för det attributet.
+Här är det valda attributet opacitet, och de numeriska strängarna representerar en förändring från 25 % opacitet till full opacitet. Linjär interpolation beskriver en gradvis förändring mellan dessa värden. När du anpassar exemplet till ett annat attribut, välj en värdetyp och slutvärden som passar för det attributet.
 
 ```php
 use aspose\slides\BehaviorFactory;
@@ -259,9 +277,9 @@ try {
 
 ### **Sätt**
 
-Använd [createSetEffect](https://reference.aspose.com/slides/sv/php-java/aspose.slides/behaviorfactory/createseteffect/) för att tilldela synlighet via [getTo](https://reference.aspose.com/slides/sv/php-java/aspose.slides/seteffect/getto/). Ett set‑beteende interpolerar inte mellan ändpunkterna.
+Använd [createSetEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createSetEffect) för att tilldela synlighet via [getTo](https://reference.aspose.com/slides/php-java/aspose.slides/seteffect/#getTo). Ett set‑beteende interpolerar inte mellan slutpunkterna.
 
-Exemplet väljer synlighetsattributet och tilldelar strängen `visible` när beteendet körs. Rektangeln är redan synlig i denna minimala presentation, så tilldelningen kanske inte ger någon uppenbar visuell förändring i sig. En sådan operation är användbar som en del av en större effekt som också styr när formen blir dold eller synlig.
+Exemplet väljer synlighetsattributet och tilldelar strängen `visible` när beteendet körs. Rektangeln är redan synlig i denna minimalpresentation, så tilldelningen ger kanske ingen uppenbar visuell förändring i sig. En sådan operation är användbar som en del av en större effekt som också styr när formen blir dold eller synlig.
 
 ```php
 use aspose\slides\BehaviorFactory;
@@ -299,9 +317,9 @@ try {
 
 ### **Kommando**
 
-Använd [createCommandEffect](https://reference.aspose.com/slides/sv/php-java/aspose.slides/behaviorfactory/createcommandeffect/) och konfigurera [getType](https://reference.aspose.com/slides/sv/php-java/aspose.slides/commandeffect/gettype/), [getCommandString](https://reference.aspose.com/slides/sv/php-java/aspose.slides/commandeffect/getcommandstring/) och [getShapeTarget](https://reference.aspose.com/slides/sv/php-java/aspose.slides/commandeffect/getshapetarget/). Placera en WAV‑inspelning med namnet `sample.wav` i arbetskatalogen. Detta exempel bäddar in den med [addAudioFrameEmbedded](https://reference.aspose.com/slides/sv/php-java/aspose.slides/shapecollection/addaudioframeembedded/) och knyter ett spel‑kommando till ljud‑ramen.
+Använd [createCommandEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createCommandEffect) och konfigurera [getType](https://reference.aspose.com/slides/php-java/aspose.slides/commandeffect/#getType), [getCommandString](https://reference.aspose.com/slides/php-java/aspose.slides/commandeffect/#getCommandString) och [getShapeTarget](https://reference.aspose.com/slides/php-java/aspose.slides/commandeffect/#getShapeTarget). Placera en WAV‑inspelning med namnet `sample.wav` i arbetskatalogen. Detta exempel bäddar in den med [addAudioFrameEmbedded](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addAudioFrameEmbedded) och fäster ett spela‑kommando på ljudramen.
 
-Ljud‑ramen är både effektens mål och kommandots mål. Detta kopplar uppspelningsbegäran till den inbäddade inspelningen; en kommandosträng i sig identifierar inte vilket medieobjekt som ska styras. Effekten är konfigurerad att starta vid ett klick under bildspelet.
+Ljudramen är både effektens mål och kommandots mål. Detta kopplar spelbegäran till den inbäddade inspelningen; en kommandosträng i sig identifierar inte vilket mediaobjekt som ska styras. Effekten är konfigurerad att starta vid ett klick under bildspelet.
 
 ```php
 use aspose\slides\BehaviorFactory;
@@ -343,13 +361,13 @@ try {
 }
 ```
 
-Sparandet lagrar kommandot i `command.pptx`; det spelar inte upp inspelningen. Uppspelning kräver en bildspels‑spelare som stödjer kommandot och dess mediamål.
+Sparning lagrar kommandot i `command.pptx`; det spelar inte upp inspelningen. Uppspelning kräver en bildspelar‑klient som stödjer kommandot och dess mediämål.
 
 ## **Hantera beteendesamlingen**
 
-[BehaviorCollection](https://reference.aspose.com/slides/sv/php-java/aspose.slides/behaviorcollection/) stödjer [add](https://reference.aspose.com/slides/sv/php-java/aspose.slides/behaviorcollection/add/), [insert](https://reference.aspose.com/slides/sv/php-java/aspose.slides/behaviorcollection/insert/), [remove](https://reference.aspose.com/slides/sv/php-java/aspose.slides/behaviorcollection/remove/) och [removeAt](https://reference.aspose.com/slides/sv/php-java/aspose.slides/behaviorcollection/removeat/). Detta exempel öppnar `rotation.pptx`, lägger till en skalning, flyttar den före rotationen och tar bort rotationen. Att ta bort och återinfoga samma objekt förändrar dess lagrade position utan att skapa en kopia.
+[BehaviorCollection](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorcollection/) stödjer [add](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorcollection/#add), [insert](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorcollection/#insert), [remove](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorcollection/#remove) och [removeAt](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorcollection/#removeAt). Detta exempel öppnar `rotation.pptx`, lägger till en skalning, flyttar den före rotationen och tar bort rotationen. Att ta bort och återinfoga samma objekt ändrar dess lagrade position utan att skapa en kopia.
 
-Redigeringssekvensen förändrar samlingen från rotation‑skala till skala‑rotation, och sedan till endast skala. Index refererar till den aktuella samlingen, så borttagningen använder rotationens nya index efter omordning. Den slutliga uppräkningen bekräftar vilket beteende som kommer att sparas.
+Redigeringssekvensen förändrar samlingen från rotation‑skala till skala‑rotation, sedan till enbart skala. Index refererar till den aktuella samlingen, så borttagningen använder rotationens nya index efter omordning. Den slutgiltiga uppräkningen bekräftar vilket beteende som kommer att sparas.
 
 ```php
 use aspose\slides\BehaviorFactory;
@@ -388,17 +406,17 @@ try {
 }
 ```
 
-Resultatet är `ScaleEffect`: endast skalning återstår. Samlingsordningen schemalägger i sig inte beteenden ett efter ett. Rensa samlingen endast när du ersätter alla dess operationer.
+Utdata är `ScaleEffect`: endast skalning återstår. Samlingsordning i sig schemalägger inte beteenden ett efter ett. Rensa samlingen endast när du ersätter alla dess operationer.
 
-## **Konfigurera beteendets timing**
+## **Konfigurera beteendetiming**
 
-Ett beteende har sin egen [Timing](https://reference.aspose.com/slides/sv/php-java/aspose.slides/timing/), oberoende av den timing som returneras av [Effect::getTiming](https://reference.aspose.com/slides/sv/php-java/aspose.slides/effect/gettiming/). Effekt‑timing schemalägger den omslutande effekten; beteende‑timing beskriver en operation inom den.
+Ett beteende har sin egen [Timing](https://reference.aspose.com/slides/php-java/aspose.slides/timing/), oberoende av timingen som returneras av [Effect::getTiming](https://reference.aspose.com/slides/php-java/aspose.slides/effect/#getTiming). Effekt‑timing schemalägger den omslutande effekten; beteendetiming beskriver en operation inuti den.
 
-### **Ställ in varaktighet, fördröjning, upprepning och acceleration**
+### **Ställ in varaktighet, fördröjning, repetition och acceleration**
 
-Öppna `rotation.pptx` och ställ in varaktigheten ([getDuration](https://reference.aspose.com/slides/sv/php-java/aspose.slides/timing/getduration/)) och utlösningsfördröjningen ([getTriggerDelayTime](https://reference.aspose.com/slides/sv/php-java/aspose.slides/timing/gettriggerdelaytime/)) i sekunder, konfigurera sedan upprepningsantalet via [setRepeatCount](https://reference.aspose.com/slides/sv/php-java/aspose.slides/timing/setrepeatcount/). [getAccelerate](https://reference.aspose.com/slides/sv/php-java/aspose.slides/timing/getaccelerate/) och [getDecelerate](https://reference.aspose.com/slides/sv/php-java/aspose.slides/timing/getdecelerate/) är bråkdelar av varaktigheten; håll deras summa högst 1.
+Öppna `rotation.pptx` och sätt varaktigheten ([getDuration](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getDuration)) samt utlösningsfördröjning ([getTriggerDelayTime](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getTriggerDelayTime)) i sekunder, konfigurera sedan repetitionsantalet via [setRepeatCount](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#setRepeatCount). [getAccelerate](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getAccelerate) och [getDecelerate](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getDecelerate) är bråkdelar av varaktigheten; håll deras summa högst 1.
 
-Indatafilen är den som skapades i rotations‑exemplet, där det första beteendet är känt att vara en rotation. Detta exempel förändrar endast detta beteendes timing; dess 90‑graders vinkel förblir oförändrad. Att hålla vinkel och timing separata gör det enklare att justera takten utan att bygga om animationen.
+Ingångsfilen är den som skapades i rotations‑exemplet, där det första beteendet är känt som en rotation. Detta exempel ändrar endast timingen för det beteendet; dess 90‑graders vinkel förblir intakt. Att hålla vinkel och timing åtskilda gör det enklare att justera takten utan att bygga om animationen.
 
 ```php
 use aspose\slides\Presentation;
@@ -423,33 +441,33 @@ try {
 }
 ```
 
-Beteendet använder en tvåsekunders varaktighet, en halvsekunders fördröjning och ett upprepningsantal på 3. De första och sista 20 % av dess varaktighet används för acceleration och deceleration.
+Beteendet använder en varaktighet på två sekunder, en halvsekunders fördröjning och ett repetitionsantal på 3. De första och sista 20 % av varaktigheten används för acceleration och deceleration.
 
-Andra upprepningspolicyer inkluderar [getRepeatDuration](https://reference.aspose.com/slides/sv/php-java/aspose.slides/timing/getrepeatduration/), [getRepeatUntilEndSlide](https://reference.aspose.com/slides/sv/php-java/aspose.slides/timing/getrepeatuntilendslide/) och [getRepeatUntilNextClick](https://reference.aspose.com/slides/sv/php-java/aspose.slides/timing/getrepeatuntilnextclick/); välj en policy i stället för att aktivera dem alla samtidigt. [getAutoReverse](https://reference.aspose.com/slides/sv/php-java/aspose.slides/timing/getautoreverse/) spelar animationen bakåt efter den framåtriktade passagen. Acceleration och deceleration gäller kontinuerliga förändringar, inte diskreta tilldelningar eller kommandon.
+Andra repetitionspolicys inkluderar [getRepeatDuration](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getRepeatDuration), [getRepeatUntilEndSlide](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getRepeatUntilEndSlide) och [getRepeatUntilNextClick](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getRepeatUntilNextClick); välj en policy snarare än att aktivera dem alla samtidigt. [getAutoReverse](https://reference.aspose.com/slides/php-java/aspose.slides/timing/#getAutoReverse) spelar animationen baklänges efter framåtpasset. Acceleration och deceleration gäller kontinuerliga förändringar, inte diskreta tilldelningar eller kommandon.
 
-## **Skapa en rörelsebana**
+## **Bygg en rörelsebana**
 
-Använd [createMotionEffect](https://reference.aspose.com/slides/sv/php-java/aspose.slides/behaviorfactory/createmotioneffect/) för att skapa rörelse. Dess [getFrom](https://reference.aspose.com/slides/sv/php-java/aspose.slides/motioneffect/getfrom/), [getTo](https://reference.aspose.com/slides/sv/php-java/aspose.slides/motioneffect/getto/) och [getBy](https://reference.aspose.com/slides/sv/php-java/aspose.slides/motioneffect/getby/) beskriver procentbaserade koordinater eller förskjutningar. För en redigerbar bana, skapa en [MotionPath](https://reference.aspose.com/slides/sv/php-java/aspose.slides/motionpath/) och tilldela den med [MotionEffect::setPath](https://reference.aspose.com/slides/sv/php-java/aspose.slides/motioneffect/setpath/). [MotionPath](https://reference.aspose.com/slides/sv/php-java/aspose.slides/motionpath/) lagrar bana‑kommandona.
+Använd [createMotionEffect](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorfactory/#createMotionEffect) för att skapa rörelse. Dess [getFrom](https://reference.aspose.com/slides/php-java/aspose.slides/motioneffect/#getFrom), [getTo](https://reference.aspose.com/slides/php-java/aspose.slides/motioneffect/#getTo) och [getBy](https://reference.aspose.com/slides/php-java/aspose.slides/motioneffect/#getBy) beskriver procentbaserade koordinater eller förskjutningar. För en redigerbar bana, skapa en [MotionPath](https://reference.aspose.com/slides/php-java/aspose.slides/motionpath/) och tilldela den med [MotionEffect::setPath](https://reference.aspose.com/slides/php-java/aspose.slides/motioneffect/#setPath). [MotionPath](https://reference.aspose.com/slides/php-java/aspose.slides/motionpath/) lagrar bankommandona.
 
-[MotionCommandPathType](https://reference.aspose.com/slides/sv/php-java/aspose.slides/motioncommandpathtype/) väljer operationen:
+[MotionCommandPathType](https://reference.aspose.com/slides/php-java/aspose.slides/motioncommandpathtype/) väljer operationen:
 
 | Kommando | Punkter | Betydelse |
 | --- | --- | --- |
 | MoveTo | En | Sätt startpositionen. |
-| LineTo | En | Flytta längs ett rakt segment till dess slutpunkt. |
+| LineTo | En | Förflytta längs ett rakt segment till dess slutpunkt. |
 | CurveTo | Tre | Följ en kubisk kurva definierad av två kontrollpunkter och en slutpunkt. |
 | CloseLoop | Ingen | Återgå till startpositionen. |
 | End | Ingen | Avsluta banan. |
 
-[MotionPathPointsType](https://reference.aspose.com/slides/sv/php-java/aspose.slides/motionpathpointstype/) beskriver egenskaper för punktredigering, såsom hörn‑ eller mjuka punkter. Den ersätter inte kommandotypen. Använd en kurvpunktstyp för kurvexemplet nedan, och en hörnpunktstyp för de raka segmenten.
+[MotionPathPointsType](https://reference.aspose.com/slides/php-java/aspose.slides/motionpathpointstype/) beskriver egenskaper för punktredigering, såsom hörn‑ eller släta punkter. Det ersätter inte kommandotypen. Använd en kurvpunkttyp för kursexemplet nedan och en hörnpunkttyp för de raka segmenten.
 
-Banakordinater normaliseras till bildens dimensioner: en X‑förskjutning på 0,25 representerar en fjärdedel av bildens bredd, inte 0,25 punkter. Positiv Y löper nedåt. Absoluta kommandon specificerar positioner i bana‑koordinatsystemet; relativa kommandon specificerar förskjutningar från den aktuella positionen. Detta är separat från [getOrigin](https://reference.aspose.com/slides/sv/php-java/aspose.slides/motioneffect/getorigin/), som väljer banans referensram, och [getPathEditMode](https://reference.aspose.com/slides/sv/php-java/aspose.slides/motioneffect/getpatheditmode/), som styr hur banan rör sig när formen flyttas.
+Bankoordinater normaliseras till bildens dimensioner: en X‑förflyttning på 0,25 motsvarar en fjärdedel av bildbredden, inte 0,25 punkt. Positiv Y går nedåt. Absoluta kommandon anger positioner i banans koordinatsystem; relativa kommandon anger förskjutningar från aktuell position. Detta är skilt från [getOrigin](https://reference.aspose.com/slides/php-java/aspose.slides/motioneffect/#getOrigin), som väljer banans referensram, och [getPathEditMode](https://reference.aspose.com/slides/php-java/aspose.slides/motioneffect/#getPathEditMode), som styr hur banan rör sig när formen flyttas.
 
 ### **Skapa en rak bana**
 
-Skapa ett rörelsbeteende med en startpunkt, ett rakt segment och ett slut‑kommando. [MotionPath::add](https://reference.aspose.com/slides/sv/php-java/aspose.slides/motionpath/add/) tar kommandotypen, dess punkter, punkttypen och en flagga för relativ koordinat.
+Skapa ett rörelsebeteende med en startpunkt, ett rakt segment och ett slutkommando. [MotionPath::add](https://reference.aspose.com/slides/php-java/aspose.slides/motionpath/#add) tar kommandotyp, dess punkter, punkttypen och en flagga för relativ koordinat.
 
-Start‑kommandot etablerar (0, 0) och linjen slutar vid (0,25, 0), vilket ger banan en horisontell förskjutning på en fjärdedel av bildens bredd. Slut‑kommandot har inga koordinatpunkter. När banan har tilldelats, kopplar tillägget av rörelsbeteendet till effekten den rutten till rektangeln.
+Startkommandot fastställer (0, 0) och linjen slutar vid (0,25, 0), vilket ger banan en horisontell förflyttning på en fjärdedel av bildbredden. Slutkommandot har inga koordinatpunkter. När banan tilldelas kopplas rörelsebeteendet till rektangeln.
 
 ```php
 use aspose\slides\BehaviorFactory;
@@ -497,13 +515,13 @@ try {
 }
 ```
 
-`motion.pptx` innehåller ett rörelsbeteende med tre bana‑kommandon. Följande fil‑redigeringsexempel använder denna kända struktur.
+`motion.pptx` innehåller ett rörelsebeteende med tre bankommandon. Följande exempel på filredigering använder denna kända struktur.
 
 ### **Jämför absoluta och relativa koordinater**
 
-Dessa två bana‑objekt beskriver samma rutt. Det absoluta kommandot slutar vid (0,3, 0,1); det relativa kommandot lägger till (0,1, 0,1) till den aktuella positionen, (0,2, 0). 
+Dessa två banobjekt beskriver samma rutt. Det absoluta kommandot slutar vid (0,3, 0,1); det relativa kommandot adderar (0,1, 0,1) till den aktuella positionen (0,2, 0).
 
-Båda banorna börjar på samma position. För den relativa linjen, addera dess X‑ och Y‑förskjutningar till den aktuella positionen för att få slutpunkten; för den absoluta linjen, läs slutpunkten direkt. Att byta flaggan utan att konvertera koordinaterna skulle beskriva en annan rutt.
+Båda banorna startar på samma position. För den relativa linjen adderas X‑ och Y‑förskjutningarna till den aktuella positionen för att erhålla slutpunkten; för den absoluta linjen läses slutpunkten direkt. Att bara byta flaggan utan att konvertera koordinaterna beskriver en annan rutt.
 
 ```php
 use aspose\slides\MotionCommandPathType;
@@ -524,13 +542,20 @@ $relativeOffset = [new Point2DFloat(0.1, 0.1)];
 $relativePath->add(MotionCommandPathType::LineTo, $relativeOffset, MotionPathPointsType::Corner, true);
 ```
 
-Tilldela någon av banorna till ett rörelsbeteende för att använda det i en presentation. Det sista booleska argumentet väljer relativa koordinater för det kommandot.
+Tilldela någon av banorna till ett rörelsebeteende för att använda den i en presentation. Det sista booleska argumentet väljer relativa koordinater för det kommandot.
+
+
+<!-- visual-explanation:custom-animation:start -->
+[![Ekvivalenta rutter startar vid .2,0 och slutar vid .3,.1, med antingen ett absolut slutmål eller en relativ .1,.1‑förskjutning.](visual-custom-animation-2b5c03cbaedf.svg)](visual-custom-animation-2b5c03cbaedf.svg)
+
+*Båda bankommandona slutar vid (0,3, 0,1). Det absoluta kommandot specificerar den slutpunkten; det relativa kommandot adderar (0,1, 0,1) till den nuvarande positionen (0,2, 0). Diagrammen visar ban‑koordinataritmetik, inte faktiska bildpunkter.*
+<!-- visual-explanation:custom-animation:end -->
 
 ### **Ersätt en linje med en kurva**
 
-Öppna `motion.pptx` och ersätt dess linjekommando med en kubisk kurva. Ange först de två kontrollpunkterna, följt av slutpunkten.
+Öppna `motion.pptx` och ersätt dess linjekommandon med en kubisk kurva. Ange först de två kontrollpunkterna, följt av slutpunkten.
 
-Startpositionen levereras av föregående kommando. De första två punkterna formar kurvan, medan den tredje är dess destination; de är inte tre på varandra följande destinationer. Att uppdatera kommandotyp, punkt‑redigeringstyp och punkt‑array samtidigt håller segmentet i överensstämmelse med dess nya geometri.
+Startpositionen tillhandahålls av föregående kommando. De två första punkterna formar kurvan, medan den tredje är dess destination; de är inte tre på varandra följande destinationer. Att uppdatera kommandotyp, punktredigeringstyp och punktarray samtidigt håller segmentet i linje med dess nya geometri.
 
 ```php
 use aspose\slides\MotionCommandPathType;
@@ -560,15 +585,15 @@ try {
 
 Banan i `curve.pptx` har fortfarande tre kommandon; dess mellersta kommando definierar nu en kurva.
 
-## **Inspektera och redigera en sparad bana**
+## **Granska och redigera en sparad bana**
 
-Varje [MotionCmdPath](https://reference.aspose.com/slides/sv/php-java/aspose.slides/motioncmdpath/) exponerar [getPoints](https://reference.aspose.com/slides/sv/php-java/aspose.slides/motioncmdpath/getpoints/), [getCommandType](https://reference.aspose.com/slides/sv/php-java/aspose.slides/motioncmdpath/getcommandtype/), [getPointsType](https://reference.aspose.com/slides/sv/php-java/aspose.slides/motioncmdpath/getpointstype/) och [isRelative](https://reference.aspose.com/slides/sv/php-java/aspose.slides/motioncmdpath/isrelative/). Följande exempel använder den kända tre‑kommandobanan i `motion.pptx`. För godtycklig indata, hitta den avsedda effekten och kontrollera kommandotyper och punktantal innan redigering efter index.
+Varje [MotionCmdPath](https://reference.aspose.com/slides/php-java/aspose.slides/motioncmdpath/) exponerar [getPoints](https://reference.aspose.com/slides/php-java/aspose.slides/motioncmdpath/#getPoints), [getCommandType](https://reference.aspose.com/slides/php-java/aspose.slides/motioncmdpath/#getCommandType), [getPointsType](https://reference.aspose.com/slides/php-java/aspose.slides/motioncmdpath/#getPointsType) och [isRelative](https://reference.aspose.com/slides/php-java/aspose.slides/motioncmdpath/#isRelative). Följande exempel använder den kända tre‑kommandobanan i `motion.pptx`. För godtycklig indata, lokalisera den avsedda effekten och kontrollera kommandotyper och antal punkter innan du redigerar efter index.
 
 ### **Läs kommandon och koordinater**
 
-Läs banan utan att ändra den. Slut‑ och close‑loop‑kommandon kräver inga punkter, så tillåt en null‑punkt‑array.
+Läs banan utan att förändra den. Slut‑ och close‑loop‑kommandon kräver inga punkter, så tillåt en null‑punktarray.
 
-Resultatet parar varje numerisk kommandotyp med dess flagga för relativ koordinat innan punkterna listas. Detta låter dig skilja en slutpunkt från en förskjutning innan du modifierar banan. En kurva skulle lista tre punkter, medan den raka linjen i den här filen listar endast en.
+Utdata parar varje numerisk kommandotyp med dess relativ‑koordinat‑flagga innan punkterna listas. Detta låter dig skilja en slutpunkt från en förskjutning innan du modifierar banan. En kurva skulle lista tre punkter, medan den raka linjen i denna fil bara listar en.
 
 ```php
 use aspose\slides\Presentation;
@@ -599,13 +624,13 @@ try {
 }
 ```
 
-Listan innehåller en startpunkt, en absolut linje som slutar vid (0,25, 0), och ett slut‑kommando.
+Listan innehåller en startpunkt, en absolut linje som slutar vid (0,25, 0) och ett slut‑kommando.
 
 ### **Ändra en slutpunkt**
 
-Öppna `motion.pptx` och ersätt linjens punkt‑array för att flytta dess slutpunkt.
+Öppna `motion.pptx` och ersätt linjens punktarray för att flytta dess slutpunkt.
 
-I indatafilen är index 0 startkommandot och index 1 linjen. Att ersätta linjens enda punkt ändrar dess destination utan att förändra kommandotyp, timing eller position i samlingen. Eftersom kommandot använder absoluta koordinater, specificerar det nya paret en position snarare än en tillagd förskjutning.
+I indatafilen är index 0 startkommandot och index 1 linjen. Att ersätta linjens enda punkt förändrar destinationen utan att ändra kommandotyp, timing eller position i samlingen. Eftersom kommandot använder absoluta koordinater specificerar det nya paret en position snarare än ett tillskjutet offset.
 
 ```php
 use aspose\slides\Point2DFloat;
@@ -632,9 +657,9 @@ Linjen i `motion-endpoint.pptx` slutar vid (0,4, 0,1); originalfilen är oförä
 
 ### **Ersätt ett segment**
 
-Använd [insert](https://reference.aspose.com/slides/sv/php-java/aspose.slides/motionpath/insert/) och [removeAt](https://reference.aspose.com/slides/sv/php-java/aspose.slides/motionpath/removeat/) för att ersätta linjen i `motion.pptx`. Infogning förflyttar den gamla linjen till index 2.
+Använd [insert](https://reference.aspose.com/slides/php-java/aspose.slides/motionpath/#insert) och [removeAt](https://reference.aspose.com/slides/php-java/aspose.slides/motionpath/#removeAt) för att ersätta linjen i `motion.pptx`. Infogning förskjuter den gamla linjen till index 2.
 
-Detta demonstrerar att ersätta ett kommandom objekt snarare än att redigera dess befintliga koordinater. Efter infogning innehåller samlingen tillfälligt startkommandot, den nya linjen, den gamla linjen och slut‑kommandot. Borttagning av index 2 kastar den gamla linjen och lämnar den nya rutten på plats.
+Detta demonstrerar att ersätta ett kommandobjekt snarare än att redigera dess befintliga koordinater. Efter infogning innehåller samlingen tillfälligt startkommandot, den nya linjen, den gamla linjen och slut‑kommandot. Att ta bort index 2 kastar den gamla linjen och lämnar den nya rutten på plats.
 
 ```php
 use aspose\slides\MotionCommandPathType;
@@ -661,13 +686,13 @@ try {
 }
 ```
 
-Den sparade banan har fortfarande tre kommandon, där den nya linjen slutar vid (0,2, 0,1) och slut‑kommandet är sist.
+Den sparade banan har fortfarande tre kommandon, med den nya linjen som slutar vid (0,2, 0,1) och slut‑kommandot sist.
 
 ## **Modifiera och verifiera ett befintligt beteende**
 
-När beteendets index är okänt, välj det efter typ. Detta exempel öppnar `rotation.pptx`, hittar dess [RotationEffect](https://reference.aspose.com/slides/sv/php-java/aspose.slides/rotationeffect/), ändrar vinkeln och kontrollerar det sparade värdet efter att ha öppnat filen igen.
+När beteendets index är okänt, välj det efter typ. Detta exempel öppnar `rotation.pptx`, hittar dess [RotationEffect](https://reference.aspose.com/slides/php-java/aspose.slides/rotationeffect/), ändrar vinkeln och kontrollerar det sparade värdet efter att presentationen har öppnats igen.
 
-Typkontrollen låter loopen hoppa över beteenden som inte är rotationer. Den andra inläsningen läser den sparade filen in i ett separat presentationsobjekt, så jämförelsen kontrollerar bestående data snarare än värdet som fortfarande hålls i minnet. Detta exempel antar fortfarande att den kända effekten är den första i huvudsekvensen; att välja ett beteende efter typ hittar inte den korrekta effekten i en godtycklig presentation.
+Typkontrollen gör att loopen hoppar över beteenden som inte är rotationer. Den andra laddningen läser den sparade filen i ett separat presentationsobjekt, så jämförelsen kontrollerar bestående data snarare än värdet som fortfarande finns i minnet. Detta exempel förutsätter fortfarande att den kända effekten är den första i huvudsekvensen; att välja ett beteende efter typ hittar inte rätt effekt i en godtycklig presentation.
 
 ```php
 use aspose\slides\Presentation;
@@ -715,41 +740,41 @@ try {
 }
 ```
 
-Resultatet är `Rotation preserved: true`. Använd samma typ‑kontrollmönster för andra beteenden. För en fullständig bevarande‑kontroll, jämför målformen, effekten, beteendetyper och ordning, timing samt bana‑kommandon. Använd en numerisk tolerans för flyttalsvärden. För en presentation med okänt animationsupplägg, se [Read Shape Animations](/slides/sv/php-java/shape-animation/#read-shape-animations) för traversering av huvud‑ och interaktiva sekvenser.
+Utdata är `Rotation preserved: true`. Applicera samma typ‑kontrollmönster på andra beteenden. För en komplett bevarandekontroll, jämför målformen, effekt, beteendetyper och ordning, timing samt ban‑kommandon. Använd en numerisk tolerans för flyttal. För en presentation med okänt animationslayout, se [Läs formanimationer](/slides/sv/php-java/shape-animation/#read-shape-animations) för traversering av huvud‑ och interaktiva sekvenser.
 
 ## **Beteendeordning, förinställningar och uppspelning**
 
-Ordningen i [BehaviorCollection](https://reference.aspose.com/slides/sv/php-java/aspose.slides/behaviorcollection/) är den lagrade ordningen för en effektens operationer. Det är inte en spellista där varje beteende automatiskt väntar på föregående. Timing och den omslutande effekten bestämmer schemaläggning. Beteenden kan överlappa, och operationer på samma egenskap kan interagera via [additive](https://reference.aspose.com/slides/sv/php-java/aspose.slides/behavioradditivetype/) och [accumulation](https://reference.aspose.com/slides/sv/php-java/aspose.slides/behavioraccumulatetype/)‑inställningar. Använd inte bara omordning av samlingen för att schemalägga ”flytta, sedan rotera”; använd explicit timing eller separata effekter som beskrivs i [Shape Animation](/slides/sv/php-java/shape-animation/).
+Ordningen i [BehaviorCollection](https://reference.aspose.com/slides/php-java/aspose.slides/behaviorcollection/) är den lagrade ordningen för en effekts operationer. Det är inte en spellista där varje beteende automatiskt väntar på föregående. Timing och den omslutande effekten bestämmer schemaläggning. Beteenden kan överlappa, och operationer på samma egenskap kan interagera via [additive](https://reference.aspose.com/slides/php-java/aspose.slides/behavioradditivetype/) och [accumulation](https://reference.aspose.com/slides/php-java/aspose.slides/behavioraccumulatetype/)‑inställningar. Använd inte enbart omordning av samlingen för att schemalägga “flytta, sedan rotera”; använd explicit timing eller separata effekter enligt [Formanimation](/slides/sv/php-java/shape-animation/).
 
-Effektens [getType](https://reference.aspose.com/slides/sv/php-java/aspose.slides/effect/gettype/) och [getSubtype](https://reference.aspose.com/slides/sv/php-java/aspose.slides/effect/getsubtype/) beskriver dess förinställning. De är inte en fullständig beskrivning av ett redigerat beteendeträd. Välj förinställning och undertyp innan du anpassar beteenden: att ändra förinställningen kan bygga om samlingen och kasta dina anpassade operationer. Till exempel kan en ändring av en anpassad Spin‑effekt till Fade ersätta dess rotationsbeteende med set‑ och filter‑beteenden. Inspektera samlingen igen efter att du har ändrat en förinställning eller undertyp. Rensning av förinställningsbeteenden kan också ta bort synlighets‑ eller initieringsoperationer som förinställningen kräver. Exemplen använder medvetet synliga former och ersätter beteendena; de rekonstruerar inte varje förinställnings implementation.
+Effektens [getType](https://reference.aspose.com/slides/php-java/aspose.slides/effect/#getType) och [getSubtype](https://reference.aspose.com/slides/php-java/aspose.slides/effect/#getSubtype) beskriver dess förinställning. De är inte en fullständig beskrivning av ett redigerat beteendeträd. Välj förinställning och undertyp innan du anpassar beteenden: att ändra förinställning kan bygga om samlingen och förkasta dina anpassade operationer. Till exempel kan en ändring från en anpassad Spin‑effekt till Fade ersätta dess rotationsbeteende med set‑ och filter‑beteenden. Granska samlingen igen efter att du ändrat förinställning eller undertyp. Att rensa förinställningsbeteenden kan även ta bort synlighets‑ eller initieringsoperationer som förinställningen kräver. Exemplen använder avsiktligt synliga former och ersätter beteendena; de rekonstruerar inte varje förinställnings implementation.
 
 ## **Formatkompatibilitet**
 
-Ett bevarat beteendeträd garanterar inte identisk uppspelning i varje visare eller export‑renderare. Kontrollera sparad data och den renderade outputen separat.
+Ett bevarat beteendeträd garanterar inte identisk uppspelning i varje visare eller export‑renderare. Kontrollera sparad data och renderat resultat separat.
 
-| Format eller output | Vad som ska verifieras |
+| Format eller utdata | Vad som skall verifieras |
 | --- | --- |
-| PPTX | Använd som primärt format för dessa exempel. Öppna den igen för att verifiera det redigerbara beteendeträdet, och testa sedan uppspelning i den avsedda PowerPoint‑versionen. |
-| PPT | Äldre binär representation kan skilja sig från PPTX. Testa en separat spara‑och‑öppna‑cykel och uppspelning; anta inte stöd för varje anpassad kombination baserat på lyckad PPTX‑output. |
-| PDF, PNG, JPEG och andra statiska bild‑bilder | Innehåller en statisk bildrepresentation, inte en spelbar beteende‑tidslinje eller en garanterad slut‑animationsram. |
-| [HTML5](/slides/sv/php-java/export-to-html5/) | Kan spela stödjade animationer när formanimation är aktiverad i eksportalternativen. Testa anpassade kombinationer i webbläsaren. |
-| [Animated GIF](/slides/sv/php-java/convert-powerpoint-to-animated-gif/) | Sparar renderade ramar, inte redigerbara beteenden eller klick‑utlösta interaktioner. Kontrollera den faktiska renderade rörelsen. |
-| [Video](/slides/sv/php-java/convert-powerpoint-to-video/) | Renderar animationsramar och kodar dem som video. Stödet är begränsat till renderarens [supported animations and effects](/slides/sv/php-java/convert-powerpoint-to-video/#supported-animations-and-effects); kommandon och interaktiva händelser blir inte en redigerbar tidslinje. |
+| PPTX | Använd som primärt format för dessa exempel. Öppna igen för att verifiera det redigerbara beteendeträdet, och testa sedan uppspelning i avsedd PowerPoint‑version. |
+| PPT | Äldre binär representation kan skilja sig från PPTX. Testa en separat spara‑och‑öppna‑cykel och uppspelning; anta inte stöd för varje anpassad kombination bara för att PPTX‑utdata lyckas. |
+| PDF, PNG, JPEG och andra statiska bildformat | Innehåller en statisk bild av sliden, inte en spelbar beteendetidslinje eller garanterad sista animationsram. |
+| [HTML5](/slides/sv/php-java/export-to-html5/) | Kan spela stödjade animationer när formanimation är aktiverad i exportalternativen. Testa anpassade kombinationer i webbläsaren. |
+| [Animated GIF](/slides/sv/php-java/convert-powerpoint-to-animated-gif/) | Lagrar renderade bildrutor, inte redigerbara beteenden eller klick‑utlösta interaktioner. Kontrollera den faktiska renderade rörelsen. |
+| [Video](/slides/sv/php-java/convert-powerpoint-to-video/) | Renderar animationsramar och kodar dem som video. Stödet är begränsat till renderarens [supported animations and effects](/slides/sv/php-java/convert-powerpoint-to-video/#supported-animations-and-effects); kommandon och interaktiva händelser blir inte ett redigerbart tidsspår. |
 
 ## **FAQ**
 
-**Varför innehåller min effekt beteenden innan jag har lagt till några?**
+**Varför innehåller min effekt beteenden innan jag lagt till några?**
 
-Att skapa en fördefinierad effekt kan skapa dess underliggande operationer. Inspektera dem innan du bestämmer dig för att utöka förinställningen eller ersätta dess beteenden.
+Att skapa en fördefinierad effekt kan skapa dess underliggande operationer. Granska dem innan du bestämmer om du ska utöka förinställningen eller ersätta dess beteenden.
 
 **Gör det att flytta ett beteende till början att det spelas först?**
 
-Inte nödvändigtvis. Samlingsordningen är ingen ersättning för timing. Kontrollera fördröjningar, varaktigheter och interaktioner mellan operationer på samma egenskap.
+Inte nödvändigtvis. Samlingsordning ersätter inte timing. Kontrollera fördröjningar, varaktigheter och interaktioner mellan operationer på samma egenskap.
 
-**Varför har ett slut‑kommando inga punkter?**
+**Varför har ett slut‑kommando ingen punkt?**
 
-Det markerar slutet på banan och kräver inga koordinater. Kontrollera om punkt‑arrayen är null när du inspekterar en bana läst från en fil.
+Det markerar banans slut och kräver inga koordinater. Kontrollera efter en null‑punktarray när du granskar en bana som lästs från en fil.
 
-**Är en lyckad runda tillräcklig för att bekräfta uppspelning?**
+**Är en lyckad rundresa tillräcklig för att bekräfta uppspelning?**
 
-Nej. Att öppna om bekräftar bevarandet av de egenskaper du kontrollerade. Testa bildspels‑spelaren eller den animerade exporten separat för att bekräfta dess visuella beteende.
+Nej. Att öppna igen bekräftar bevarandet av de egenskaper du kontrollerade. Testa bildspelar‑klienten eller den animerade exporten separat för att bekräfta dess visuella beteende.

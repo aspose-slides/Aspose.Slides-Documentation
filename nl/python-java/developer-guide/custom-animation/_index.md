@@ -1,5 +1,5 @@
 ---
-title: Maak en wijzig aangepaste animatie-gedragingen in Python via Java
+title: Aanmaken en wijzigen van aangepaste animatie‑gedragingen in Python via Java
 linktitle: Aangepaste animatie
 type: docs
 weight: 151
@@ -13,34 +13,34 @@ keywords:
 - Python
 - Java
 - Aspose.Slides
-description: "Maak, inspecteer en wijzig aangepaste animatie-gedragingen en bewerkbare bewegingspaden in PowerPoint-presentaties met Aspose.Slides voor Python via Java."
+description: "Aanmaken, inspecteren en wijzigen van aangepaste animatie‑gedragingen en bewerkbare bewegingspaden in PowerPoint‑presentaties met Aspose.Slides voor Python via Java."
 ---
 ## **Overzicht**
 
-Aangepaste animatie‑gedragingen stellen je in staat individuele bewerkingen binnen een animatie‑effect te beheersen, zoals het wijzigen van een kleur, het roteren van een vorm, of het volgen van een bewerkbaar bewegingspad. Deze gids laat zien hoe je gedragingen maakt en combineert, hun timing configureert, bestaande animaties inspecteert en wijzigt, en controleert of hun eigenschappen behouden blijven bij het opslaan en opnieuw openen van een presentatie.
+Aangepaste animatie‑gedragingen geven je controle over individuele bewerkingen binnen een animatie‑effect, zoals het wijzigen van een kleur, het roteren van een vorm of het volgen van een bewerkbaar bewegingspad. Deze handleiding laat zien hoe je gedragingen maakt en combineert, hun timing configureert, bestaande animaties inspecteert en wijzigt, en controleert of hun eigenschappen behouden blijven na het opslaan en opnieuw openen van een presentatie.
 
-Voor vooraf gedefinieerde effecten en klik‑triggers, zie [Vormanimatie](/slides/nl/python-java/shape-animation/).
+Voor vooraf gedefinieerde effecten en klik‑triggers, zie [Shape Animation](/slides/nl/python-java/shape-animation/).
 
 ## **Begrijp het animatiemodel**
 
 Een animatie is georganiseerd als **Timeline → Sequence → Effect → Behaviors**:
 
-- De [getTimeline](https://reference.aspose.com/slides/nl/python-java/aspose.slides/baseslide/#getTimeline)‑methode retourneert de tijdlijn van de dia, die de hoofd‑sequentie en interactieve sequenties bevat.
-- Een [Sequence](https://reference.aspose.com/slides/nl/python-java/aspose.slides/sequence/) bevat effecten, mogelijk gericht op verschillende vormen.
-- Een [Effect](https://reference.aspose.com/slides/nl/python-java/aspose.slides/effect/) identificeert de doelvorm, preset, subtype en de timing van het effect.
-- De collectie die wordt geretourneerd door [Effect.getBehaviors](https://reference.aspose.com/slides/nl/python-java/aspose.slides/effect/#getBehaviors) bevat de bewerkingen die het effect implementeren: kleur wijzigen, verplaatsen, roteren, een eigenschap instellen, enzovoort.
+- De [getTimeline](https://reference.aspose.com/slides/python-java/aspose.slides/baseslide/#getTimeline)‑methode geeft de tijdlijn van de dia terug, die de hoofd‑sequence en interactieve sequences bevat.
+- Een [Sequence](https://reference.aspose.com/slides/python-java/aspose.slides/sequence/) bevat effecten, eventueel gericht op verschillende vormen.
+- Een [Effect](https://reference.aspose.com/slides/python-java/aspose.slides/effect/) identificeert een doelvorm, preset, subtype en effect‑timing.
+- De collectie die wordt geretourneerd door [Effect.getBehaviors](https://reference.aspose.com/slides/python-java/aspose.slides/effect/#getBehaviors) bevat de bewerkingen die het effect implementeren: kleur wijzigen, verplaatsen, roteren, een eigenschap instellen, enzovoort.
 
 ## **Maak individuele gedragingen**
 
-Roep [Sequence.addEffect](https://reference.aspose.com/slides/nl/python-java/aspose.slides/sequence/#addEffect) aan om een effect te maken en toegang te krijgen tot de [getBehaviors](https://reference.aspose.com/slides/nl/python-java/aspose.slides/effect/#getBehaviors)‑collectie. Een preset kan deze collectie automatisch vullen. Houd de bewerkingen bij wanneer je de preset uitbreidt, of gebruik [clear](https://reference.aspose.com/slides/nl/python-java/aspose.slides/behaviorcollection/#clear) wanneer je ze bewust vervangt.
+Roep [Sequence.addEffect](https://reference.aspose.com/slides/python-java/aspose.slides/sequence/#addEffect) aan om een effect te maken en krijg toegang tot de [getBehaviors](https://reference.aspose.com/slides/python-java/aspose.slides/effect/#getBehaviors)‑collectie. Een preset kan deze collectie automatisch vullen. Houd de bewerkingen wanneer je de preset uitbreidt, of gebruik [clear](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorcollection/#clear) wanneer je ze bewust wilt vervangen.
 
-[BehaviorFactory](https://reference.aspose.com/slides/nl/python-java/aspose.slides/behaviorfactory/) maakt de acht gedragstypen die hieronder worden geïllustreerd. Beweging wordt behandeld in [Bouw een bewegingspad](#build-a-motion-path). Elk fragment bevat de benodigde imports en start de JVM indien nodig. Java‑puntobjecten en arrays worden via JPype aangemaakt wanneer de API dit vereist. Latere bewerkingsvoorbeelden geven aan welk uitvoerbestand ze gebruiken.
+[BehaviorFactory](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/) maakt de acht gedragingstypen die hieronder worden geïllustreerd. Beweging wordt behandeld in [Build a Motion Path](#build-a-motion-path). Elk fragment bevat de benodigde imports en start de JVM indien nodig. Java‑puntobjecten en arrays worden via JPype aangemaakt wanneer de API dat vereist. Later bewerken‑voorbeelden geven aan welk uitvoerbestand ze gebruiken.
 
 ### **Rotatie**
 
-Gebruik [createRotationEffect](https://reference.aspose.com/slides/nl/python-java/aspose.slides/behaviorfactory/#createRotationEffect) om een rotatie te maken. [getBy](https://reference.aspose.com/slides/nl/python-java/aspose.slides/rotationeffect/#getBy) geeft een relatieve hoek in graden op; [getFrom](https://reference.aspose.com/slides/nl/python-java/aspose.slides/rotationeffect/#getFrom) en [getTo](https://reference.aspose.com/slides/nl/python-java/aspose.slides/rotationeffect/#getTo) geven de eindpunten op.
+Gebruik [createRotationEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createRotationEffect) om een rotatie te maken. [getBy](https://reference.aspose.com/slides/python-java/aspose.slides/rotationeffect/#getBy) specificeert een relatieve hoek in graden; [getFrom](https://reference.aspose.com/slides/python-java/aspose.slides/rotationeffect/#getFrom) en [getTo](https://reference.aspose.com/slides/python-java/aspose.slides/rotationeffect/#getTo) geven de eindpunten op.
 
-Het voorbeeld start met een Spin‑effect, vervangt de preset‑bewerkingen door één rotatie‑gedrag, en geeft die bewerking een duur van twee seconden. Een relatieve hoek van 90 graden betekent een kwartslag ten opzichte van de startoriëntatie van de vorm, dus een expliciete starthoek is niet nodig.
+Het voorbeeld begint met een Spin‑effect, vervangt de preset‑bewerkingen door één rotatie‑gedrag, en geeft die bewerking een duur van twee seconden. Een relatieve hoek van 90 graden vertegenwoordigt een kwart‑draai ten opzichte van de beginsituatie van de vorm, dus een expliciete start‑hoek is niet nodig.
 
 ```python
 import jpype
@@ -72,13 +72,13 @@ finally:
     presentation.dispose()
 ```
 
-`rotation.pptx` bevat één vorm en één rotatie‑gedrag. De collectie, timing en rotatie‑bewerkingsvoorbeelden hieronder maken gebruik van dit bestand.
+`rotation.pptx` bevat één vorm en één rotatie‑gedrag. De collectie, timing en rotatie‑bewerkingsvoorbeelden hieronder gebruiken dit bestand.
 
 ### **Schalen**
 
-Gebruik [createScaleEffect](https://reference.aspose.com/slides/nl/python-java/aspose.slides/behaviorfactory/#createScaleEffect) met X/Y‑percentages: [getFrom](https://reference.aspose.com/slides/nl/python-java/aspose.slides/scaleeffect/#getFrom) en [getTo](https://reference.aspose.com/slides/nl/python-java/aspose.slides/scaleeffect/#getTo) beschrijven de begin‑ en eindgrootte, terwijl [getBy](https://reference.aspose.com/slides/nl/python-java/aspose.slides/scaleeffect/#getBy) een relatieve verandering beschrijft. Hier betekent 100 de oorspronkelijke grootte.
+Gebruik [createScaleEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createScaleEffect) met X/Y‑percentages: [getFrom](https://reference.aspose.com/slides/python-java/aspose.slides/scaleeffect/#getFrom) en [getTo](https://reference.aspose.com/slides/python-java/aspose.slides/scaleeffect/#getTo) beschrijven de start‑ en eindgrootte, terwijl [getBy](https://reference.aspose.com/slides/python-java/aspose.slides/scaleeffect/#getBy) een relatieve wijziging aangeeft. Hier betekent 100 de oorspronkelijke grootte.
 
-Het voorbeeld laat beide dimensies groeien van 100 % naar 125 % gedurende twee seconden. Gelijke horizontale en verticale percentages behouden de verhoudingen van de vorm; verschillende percentages zouden de ene dimensie meer uitrekken dan de andere.
+Het voorbeeld vergroot beide dimensies van 100 % naar 125 % over twee seconden. Het gebruiken van gelijke horizontale en verticale percentages behoudt de verhoudingen van de vorm; verschillende percentages zouden de ene dimensie meer strekken dan de andere.
 
 ```python
 import jpype
@@ -115,9 +115,9 @@ finally:
 
 ### **Kleur**
 
-Gebruik [createColorEffect](https://reference.aspose.com/slides/nl/python-java/aspose.slides/behaviorfactory/#createColorEffect) om de vulling van blauw naar oranje te wijzigen. [getFrom](https://reference.aspose.com/slides/nl/python-java/aspose.slides/coloreffect/#getFrom) en [getTo](https://reference.aspose.com/slides/nl/python-java/aspose.slides/coloreffect/#getTo) zijn kleuren; [getBy](https://reference.aspose.com/slides/nl/python-java/aspose.slides/coloreffect/#getBy) is een kleurverschuiving. [Behavior.getProperties](https://reference.aspose.com/slides/nl/python-java/aspose.slides/behavior/#getProperties) identificeert het attribuut dat geanimeerd wordt.
+Kies hoe PowerPoint interpoleert tussen de [getFrom](https://reference.aspose.com/slides/python-java/aspose.slides/coloreffect/#getFrom)‑ en [getTo](https://reference.aspose.com/slides/python-java/aspose.slides/coloreffect/#getTo)‑opvulkleuren met [ColorEffect.setColorSpace](https://reference.aspose.com/slides/python-java/aspose.slides/coloreffect/#setColorSpace). [ColorSpace.RGB](https://reference.aspose.com/slides/python-java/aspose.slides/colorspace/#RGB) interpoleert de rode, groene en blauwe kanalen. HSL gebruikt tint, verzadiging en lichtheid. Voor HSL selecteert [ColorEffect.setDirection](https://reference.aspose.com/slides/python-java/aspose.slides/coloreffect/#setDirection) het [clockwise or counterclockwise](https://reference.aspose.com/slides/python-java/aspose.slides/colordirection/) pad rond het tintwiel. Beide richtingen spelen van de start‑kleur naar de eind‑kleur terwijl de vorm op zijn plaats blijft.
 
-De solide vulling van de vorm wordt geïnitialiseerd als blauw, passend bij de startkleur van de animatie. Het selecteren van het vullings‑kleurattribuut vertelt het gedrag welk deel van de vorm moet worden gewijzigd; de kleur‑eindpunten alleen identificeren dat attribuut niet. Het opgeslagen effect beschrijft een overgang van twee seconden naar oranje.
+Het voorbeeld gebruikt [createColorEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createColorEffect) om de opvulling van drie rechthoeken van rood naar blauw te animeren. Alle drie starten tegelijk en duren zes seconden.
 
 ```python
 import jpype
@@ -126,7 +126,7 @@ import asposeslides
 if not jpype.isJVMStarted():
     jpype.startJVM()
 
-from asposeslides.api import BehaviorFactory, BehaviorProperty, EffectSubtype, EffectTriggerType, EffectType, FillType, Presentation, SaveFormat, ShapeType
+from asposeslides.api import BehaviorFactory, BehaviorProperty, ColorDirection, ColorSpace, EffectSubtype, EffectTriggerType, EffectType, FillType, Presentation, SaveFormat, ShapeType
 
 Color = jpype.JClass("java.awt.Color")
 
@@ -134,32 +134,47 @@ presentation = Presentation()
 try:
     slide = presentation.getSlides().get_Item(0)
 
-    shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, 100, 100, 160, 80)
-    shape.getFillFormat().setFillType(FillType.Solid)
-    shape.getFillFormat().getSolidFillColor().setColor(Color.BLUE)
-
-    effect = slide.getTimeline().getMainSequence().addEffect(shape, EffectType.ChangeFillColor, EffectSubtype.None_, EffectTriggerType.OnClick)
-    effect.getBehaviors().clear()
-
     factory = BehaviorFactory()
-    color = factory.createColorEffect()
-    color.getProperties().add(BehaviorProperty.getFillColor().getValue())
-    color.getFrom().setColor(Color.BLUE)
-    color.getTo().setColor(Color(255, 165, 0))
-    color.getTiming().setDuration(2)
 
-    effect.getBehaviors().add(color)
+    labels = ("RGB", "HSL clockwise", "HSL counterclockwise")
+    spaces = (ColorSpace.RGB, ColorSpace.HSL, ColorSpace.HSL)
+    directions = (ColorDirection.Clockwise, ColorDirection.Clockwise, ColorDirection.CounterClockwise)
 
-    presentation.save("color.pptx", SaveFormat.Pptx)
+    x = 30
+    for label, space, direction in zip(labels, spaces, directions):
+        shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, x, 190, 210, 120)
+        shape.addTextFrame(label)
+        shape.getFillFormat().setFillType(FillType.Solid)
+        shape.getFillFormat().getSolidFillColor().setColor(Color.RED)
+
+        effect = slide.getTimeline().getMainSequence().addEffect(shape, EffectType.ChangeFillColor, EffectSubtype.None_, EffectTriggerType.WithPrevious)
+        effect.getBehaviors().clear()
+
+        color = factory.createColorEffect()
+        color.getProperties().add(BehaviorProperty.getFillColor().getValue())
+        color.getFrom().setColor(Color.RED)
+        color.getTo().setColor(Color.BLUE)
+        color.setColorSpace(space)
+        color.setDirection(direction)
+        color.getTiming().setDuration(6)
+        effect.getBehaviors().add(color)
+
+        x += 225
+
+    presentation.save("color-spaces.pptx", SaveFormat.Pptx)
 finally:
     presentation.dispose()
 ```
 
+Open `color-spaces.pptx` in PowerPoint en druk op **F5** om de diavoorstelling te starten. Bekijk de opvullingen halverwege de overgang. Het RGB‑rechthoekje gaat door donkerpaars, het HSL‑rechthoekje met klokrichting door groen, en het HSL‑rechthoekje met tegen‑klokrichting door fel magenta.
+
+![Drie rechthoeken die van rood naar blauw veranderen in PowerPoint via donkerpaars, groen en magenta respectievelijk.](color-spaces.gif)
+
 ### **Filter**
 
-Gebruik [createFilterEffect](https://reference.aspose.com/slides/nl/python-java/aspose.slides/behaviorfactory/#createFilterEffect) om een wipe‑filter te selecteren. [getType](https://reference.aspose.com/slides/nl/python-java/aspose.slides/filtereffect/#getType), [getSubtype](https://reference.aspose.com/slides/nl/python-java/aspose.slides/filtereffect/#getSubtype) en [getReveal](https://reference.aspose.com/slides/nl/python-java/aspose.slides/filtereffect/#getReveal) geven respectievelijk het filter, de richting en of het shape moet worden onthuld of verborgen op.
+Gebruik [createFilterEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createFilterEffect) om een veeg‑filter te selecteren. [getType](https://reference.aspose.com/slides/python-java/aspose.slides/filtereffect/#getType), [getSubtype](https://reference.aspose.com/slides/python-java/aspose.slides/filtereffect/#getSubtype) en [getReveal](https://reference.aspose.com/slides/python-java/aspose.slides/filtereffect/#getReveal) geven respectievelijk het filter, de richting en of de vorm onthuld of verborgen wordt.
 
-Dit voorbeeld configureert een wipe van twee seconden die de vorm onthult met het subtype “right‑direction”. De filterinstellingen behoren tot het gedrag binnen het effect, dus ze worden geconfigureerd nadat de oorspronkelijke bewerkingen van de preset zijn verwijderd.
+Dit voorbeeld configureert een twee‑seconde veeg die de vorm onthult met het subtype rechts‑richting. De filterinstellingen behoren tot het gedrag binnen het effect, dus ze worden geconfigureerd nadat de oorspronkelijke bewerkingen van de preset zijn verwijderd.
 
 ```python
 import jpype
@@ -195,9 +210,9 @@ finally:
 
 ### **Eigenschap**
 
-Gebruik [createPropertyEffect](https://reference.aspose.com/slides/nl/python-java/aspose.slides/behaviorfactory/#createPropertyEffect) om de dekking (opacity) te animeren. [getFrom](https://reference.aspose.com/slides/nl/python-java/aspose.slides/propertyeffect/#getFrom), [getTo](https://reference.aspose.com/slides/nl/python-java/aspose.slides/propertyeffect/#getTo) en [getBy](https://reference.aspose.com/slides/nl/python-java/aspose.slides/propertyeffect/#getBy) zijn strings die geïnterpreteerd worden met behulp van [getValueType](https://reference.aspose.com/slides/nl/python-java/aspose.slides/propertyeffect/#getValueType) en [getCalcMode](https://reference.aspose.com/slides/nl/python-java/aspose.slides/propertyeffect/#getCalcMode). Kies eindpunten of een relatieve verschuiving in plaats van alle drie ondoordacht in te stellen.
+Gebruik [createPropertyEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createPropertyEffect) om de ondoorzichtigheid (opacity) te animeren. [getFrom](https://reference.aspose.com/slides/python-java/aspose.slides/propertyeffect/#getFrom), [getTo](https://reference.aspose.com/slides/python-java/aspose.slides/propertyeffect/#getTo) en [getBy](https://reference.aspose.com/slides/python-java/aspose.slides/propertyeffect/#getBy) zijn strings die worden geïnterpreteerd met [getValueType](https://reference.aspose.com/slides/python-java/aspose.slides/propertyeffect/#getValueType) en [getCalcMode](https://reference.aspose.com/slides/python-java/aspose.slides/propertyeffect/#getCalcMode). Kies eindpunten of een relatieve offset in plaats van alle drie willekeurig in te stellen.
 
-Hier is het geselecteerde attribuut dekking, en de numerieke strings vertegenwoordigen een verandering van 25 % dekking naar volledige dekking. Lineaire interpolatie beschrijft een geleidelijke verandering tussen die waarden. Wanneer je dit voorbeeld aanpast voor een ander attribuut, kies dan een waardetype en eindwaarden die bij dat attribuut passen.
+Hier is het geselecteerde attribuut ondoorzichtigheid, en de numerieke strings geven een wijziging van 25 % ondoorzichtigheid naar volledige ondoorzichtigheid weer. Lineaire interpolatie beschrijft een geleidelijke wijziging tussen die waarden. Wanneer je dit voorbeeld aanpast voor een ander attribuut, kies dan een waardetype en eindwaarden die bij dat attribuut passen.
 
 ```python
 import jpype
@@ -233,11 +248,11 @@ finally:
     presentation.dispose()
 ```
 
-### **Instellen**
+### **Set**
 
-Gebruik [createSetEffect](https://reference.aspose.com/slides/nl/python-java/aspose.slides/behaviorfactory/#createSetEffect) om zichtbaarheid toe te wijzen via [getTo](https://reference.aspose.com/slides/nl/python-java/aspose.slides/seteffect/#getTo). Een set‑gedrag interpoleert niet tussen eindpunten.
+Gebruik [createSetEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createSetEffect) om zichtbaarheid toe te wijzen via [getTo](https://reference.aspose.com/slides/python-java/aspose.slides/seteffect/#getTo). Een set‑gedrag interpoleert niet tussen eindpunten.
 
-Het voorbeeld selecteert het zichtbaarheid‑attribuut en kent de string `visible` toe wanneer het gedrag wordt uitgevoerd. Het rechthoekige object is al zichtbaar in deze minimale presentatie, dus de toewijzing levert mogelijk geen duidelijke visuele wijziging op. Zo’n bewerking is nuttig als onderdeel van een groter effect dat ook regelt wanneer de vorm wordt verborgen of zichtbaar.
+Het voorbeeld selecteert het zichtbaarheid‑attribuut en kent de string `visible` toe wanneer het gedrag wordt uitgevoerd. De rechthoek is al zichtbaar in deze minimale presentatie, dus de toewijzing kan op zichzelf geen duidelijke visuele verandering veroorzaken. Zo’n bewerking is handig als onderdeel van een groter effect dat ook bepaalt wanneer de vorm verborgen of zichtbaar wordt.
 
 ```python
 import jpype
@@ -269,11 +284,11 @@ finally:
     presentation.dispose()
 ```
 
-### **Opdracht**
+### **Command**
 
-Gebruik [createCommandEffect](https://reference.aspose.com/slides/nl/python-java/aspose.slides/behaviorfactory/#createCommandEffect) en configureer [getType](https://reference.aspose.com/slides/nl/python-java/aspose.slides/commandeffect/#getType), [getCommandString](https://reference.aspose.com/slides/nl/python-java/aspose.slides/commandeffect/#getCommandString) en [getShapeTarget](https://reference.aspose.com/slides/nl/python-java/aspose.slides/commandeffect/#getShapeTarget). Plaats een WAV‑opname met de naam `sample.wav` in de werkmap. Dit voorbeeld embedt de opname met [addAudioFrameEmbedded](https://reference.aspose.com/slides/nl/python-java/aspose.slides/shapecollection/#addAudioFrameEmbedded) en koppelt een afspeel‑opdracht aan het audio‑frame.
+Gebruik [createCommandEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createCommandEffect) en configureer [getType](https://reference.aspose.com/slides/python-java/aspose.slides/commandeffect/#getType), [getCommandString](https://reference.aspose.com/slides/python-java/aspose.slides/commandeffect/#getCommandString) en [getShapeTarget](https://reference.aspose.com/slides/python-java/aspose.slides/commandeffect/#getShapeTarget). Plaats een WAV‑opname met de naam `sample.wav` in de werkmap. Dit voorbeeld embedt het met [addAudioFrameEmbedded](https://reference.aspose.com/slides/python-java/aspose.slides/shapecollection/#addAudioFrameEmbedded) en koppelt een afspeel‑command aan het audio‑frame.
 
-Het audio‑frame is zowel het doel van het effect als het doel van de opdracht. Dit verbindt het afspeel‑verzoek met de ingebedde opname; een opdracht‑string op zichzelf identificeert niet welk media‑object moet worden aangestuurd. Het effect is zo ingesteld dat het start bij een klik tijdens de diavoorstelling.
+Het audio‑frame is zowel het doel van het effect als van het command. Dit verbindt het afspeel‑verzoek met de embedded opname; een command‑string op zich geeft niet aan welk medi object bestuurd moet worden. Het effect wordt geconfigureerd om te starten bij een klik tijdens de diavoorstelling.
 
 ```python
 import jpype
@@ -311,13 +326,13 @@ finally:
     presentation.dispose()
 ```
 
-Opslaan legt de opdracht vast in `command.pptx`; het speelt de opname niet af. Afspelen vereist een diavoorstellingsspeler die de opdracht en het mediadoel ondersteunt.
+Opslaan legt het command vast in `command.pptx`; het speelt de opname niet af. Afspelen vereist een diavoorstellingsspeler die het command en het mediadoel ondersteunt.
 
-## **Beheer de gedragcollectie**
+## **Beheer de gedragscollectie**
 
-[BehaviorCollection](https://reference.aspose.com/slides/nl/python-java/aspose.slides/behaviorcollection/) ondersteunt [add](https://reference.aspose.com/slides/nl/python-java/aspose.slides/behaviorcollection/#add), [insert](https://reference.aspose.com/slides/nl/python-java/aspose.slides/behaviorcollection/#insert), [remove](https://reference.aspose.com/slides/nl/python-java/aspose.slides/behaviorcollection/#remove) en [removeAt](https://reference.aspose.com/slides/nl/python-java/aspose.slides/behaviorcollection/#removeAt). Dit voorbeeld opent `rotation.pptx`, voegt schalen toe, verplaatst het vóór de rotatie, en verwijdert de rotatie. Verwijderen en opnieuw invoegen van hetzelfde object verandert de opgeslagen positie zonder een kopie te maken.
+[BehaviorCollection](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorcollection/) ondersteunt [add](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorcollection/#add), [insert](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorcollection/#insert), [remove](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorcollection/#remove) en [removeAt](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorcollection/#removeAt). Dit voorbeeld opent `rotation.pptx`, voegt schaling toe, verplaatst deze vóór de rotatie, en verwijdert de rotatie. Het verwijderen en opnieuw invoegen van hetzelfde object wijzigt de opgeslagen positie zonder een kopie te maken.
 
-De reeks bewerkingen verandert de collectie van rotatie‑schalen naar schaal‑rotatie en vervolgens naar alleen schaal. Indexen verwijzen naar de huidige collectie, dus de verwijdering gebruikt de nieuwe index van de rotatie na herordening. De definitieve enumeratie bevestigt welk gedrag wordt opgeslagen.
+De reeks bewerkingen verandert de collectie van rotatie‑schaling naar schaal‑rotatie, vervolgens naar alleen schaal. Indexen verwijzen naar de huidige collectie, dus bij het verwijderen wordt de nieuwe index van de rotatie gebruikt na het herschikken. De laatste opsomming bevestigt welk gedrag zal worden opgeslagen.
 
 ```python
 import jpype
@@ -354,17 +369,17 @@ finally:
     presentation.dispose()
 ```
 
-De uitvoer is `ScaleEffect`: alleen schalen blijft over. De volgorde van de collectie veroorzaakt op zichzelf geen opeenvolgende uitvoering van gedragingen. Maak de collectie alleen leeg wanneer je al zijn bewerkingen vervangt.
+De output is `ScaleEffect`: alleen schalen blijft over. De volgorde van de collectie plant op zichzelf geen opeenvolgende uitvoering in. Maak de collectie alleen leeg wanneer je alle bewerkingen wilt vervangen.
 
-## **Configureer timing van gedrag**
+## **Configureer gedrag‑timing**
 
-[Behavior.getTiming](https://reference.aspose.com/slides/nl/python-java/aspose.slides/behavior/#getTiming) onthult [Timing](https://reference.aspose.com/slides/nl/python-java/aspose.slides/timing/), onafhankelijk van [Effect.getTiming](https://reference.aspose.com/slides/nl/python-java/aspose.slides/effect/#getTiming). Effect‑timing plant het omvattende effect; gedrag‑timing beschrijft een bewerking binnen dat effect.
+[Behavior.getTiming](https://reference.aspose.com/slides/python-java/aspose.slides/behavior/#getTiming) onthult [Timing](https://reference.aspose.com/slides/python-java/aspose.slides/timing/), onafhankelijk van [Effect.getTiming](https://reference.aspose.com/slides/python-java/aspose.slides/effect/#getTiming). Effect‑timing plant het omvattende effect; gedrag‑timing beschrijft een bewerking erin.
 
-### **Stel duur, vertraging, herhaling en versnelling in**
+### **Duur, vertraging, herhaling en acceleratie instellen**
 
-Open `rotation.pptx` en stel de duur ([getDuration](https://reference.aspose.com/slides/nl/python-java/aspose.slides/timing/#getDuration)) en trigger‑vertraging ([getTriggerDelayTime](https://reference.aspose.com/slides/nl/python-java/aspose.slides/timing/#getTriggerDelayTime)) in seconden in, waarna je het aantal herhalingen configureert via [setRepeatCount](https://reference.aspose.com/slides/nl/python-java/aspose.slides/timing/#setRepeatCount). [getAccelerate](https://reference.aspose.com/slides/nl/python-java/aspose.slides/timing/#getAccelerate) en [getDecelerate](https://reference.aspose.com/slides/nl/python-java/aspose.slides/timing/#getDecelerate) zijn fracties van de duur; houd hun som maximaal 1.
+Open `rotation.pptx` en stel de duur ([getDuration](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getDuration)) en trigger‑vertraging ([getTriggerDelayTime](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getTriggerDelayTime)) in seconden in, waarna je het herhalings‑aantal configureert via [setRepeatCount](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#setRepeatCount). [getAccelerate](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getAccelerate) en [getDecelerate](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getDecelerate) zijn fracties van de duur; houd hun som ≤ 1.
 
-Het invoerbestand is het bestand dat in het rotatie‑voorbeeld is gemaakt, waarbij de eerste gedrag bekend is als een rotatie. Dit voorbeeld wijzigt alleen de timing van dat gedrag; de 90‑graden‑hoek blijft ongewijzigd. Het gescheiden houden van hoek en timing maakt het makkelijker het tempo aan te passen zonder de animatie opnieuw te bouwen.
+Het invoerbestand is het bestand dat in het rotatie‑voorbeeld is aangemaakt, waarin het eerste gedrag een rotatie is. Dit voorbeeld wijzigt alleen de timing van dat gedrag; de hoek van 90 ° blijft behouden. Het gescheiden houden van hoek en timing maakt het makkelijker om het tempo aan te passen zonder de animatie opnieuw op te bouwen.
 
 ```python
 import jpype
@@ -391,33 +406,33 @@ finally:
     presentation.dispose()
 ```
 
-Het gedrag gebruikt een duur van twee seconden, een vertraging van een halve seconde, en een herhalingsaantal van 3. De eerste en laatste 20 % van de duur worden gebruikt voor versnelling en vertraging.
+Het gedrag gebruikt een duur van twee seconden, een vertraging van een halve seconde en een herhalings‑aantal van 3. De eerste en laatste 20 % van de duur worden gebruikt voor acceleratie en deceleratie.
 
-Andere herhalings‑strategieën omvatten [getRepeatDuration](https://reference.aspose.com/slides/nl/python-java/aspose.slides/timing/#getRepeatDuration), [getRepeatUntilEndSlide](https://reference.aspose.com/slides/nl/python-java/aspose.slides/timing/#getRepeatUntilEndSlide) en [getRepeatUntilNextClick](https://reference.aspose.com/slides/nl/python-java/aspose.slides/timing/#getRepeatUntilNextClick); kies één beleid in plaats van ze allemaal tegelijk in te schakelen. [getAutoReverse](https://reference.aspose.com/slides/nl/python-java/aspose.slides/timing/#getAutoReverse) speelt de animatie achterwaarts af na de voorwaartse pass. Versnelling en vertraging gelden voor doorlopende veranderingen, niet voor losse toewijzingen of opdrachten.
+Andere herhalings‑strategieën omvatten [getRepeatDuration](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getRepeatDuration), [getRepeatUntilEndSlide](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getRepeatUntilEndSlide) en [getRepeatUntilNextClick](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getRepeatUntilNextClick); kies één beleidsregel in plaats van ze allemaal tegelijk in te schakelen. [getAutoReverse](https://reference.aspose.com/slides/python-java/aspose.slides/timing/#getAutoReverse) speelt de animatie achterwaarts af na de voorwaartse doorgang. Acceleratie en deceleratie gelden voor continue wijzigingen, niet voor discrete toewijzingen of commands.
 
 ## **Bouw een bewegingspad**
 
-Gebruik [createMotionEffect](https://reference.aspose.com/slides/nl/python-java/aspose.slides/behaviorfactory/#createMotionEffect) om beweging te creëren. Zijn [getFrom](https://reference.aspose.com/slides/nl/python-java/aspose.slides/motioneffect/#getFrom), [getTo](https://reference.aspose.com/slides/nl/python-java/aspose.slides/motioneffect/#getTo) en [getBy](https://reference.aspose.com/slides/nl/python-java/aspose.slides/motioneffect/#getBy) beschrijven op percentages gebaseerde coördinaten of verschuivingen. Voor een bewerkbare route, maak een [MotionPath](https://reference.aspose.com/slides/nl/python-java/aspose.slides/motionpath/) en wijs deze toe met [MotionEffect.setPath](https://reference.aspose.com/slides/nl/python-java/aspose.slides/motioneffect/#setPath). [MotionPath](https://reference.aspose.com/slides/nl/python-java/aspose.slides/motionpath/) slaat de pad‑commando’s op.
+Gebruik [createMotionEffect](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorfactory/#createMotionEffect) om beweging te maken. Zijn [getFrom](https://reference.aspose.com/slides/python-java/aspose.slides/motioneffect/#getFrom), [getTo](https://reference.aspose.com/slides/python-java/aspose.slides/motioneffect/#getTo) en [getBy](https://reference.aspose.com/slides/python-java/aspose.slides/motioneffect/#getBy) beschrijven coördinaten of offsets op basis van percentages. Voor een bewerkbare route, maak een [MotionPath](https://reference.aspose.com/slides/python-java/aspose.slides/motionpath/) en ken deze toe met [MotionEffect.setPath](https://reference.aspose.com/slides/python-java/aspose.slides/motioneffect/#setPath). Een [MotionPath](https://reference.aspose.com/slides/python-java/aspose.slides/motionpath/) slaat de pad‑opdrachten op.
 
-[MotionCommandPathType](https://reference.aspose.com/slides/nl/python-java/aspose.slides/motioncommandpathtype/) selecteert de bewerking:
+[MotionCommandPathType](https://reference.aspose.com/slides/python-java/aspose.slides/motioncommandpathtype/) selecteert de bewerking:
 
-| Command | Points | Meaning |
+| Opdracht | Punten | Betekenis |
 | --- | --- | --- |
-| MoveTo | One | Stel de startpositie in. |
-| LineTo | One | Verplaats zich langs een rechte segment naar het eindpunt. |
-| CurveTo | Three | Volg een kubieke curve gedefinieerd door twee controlepunten en een eindpunt. |
-| CloseLoop | None | Keer terug naar de startpositie. |
-| End | None | Voltooi het pad. |
+| MoveTo | Een | Bepaalt de startpositie. |
+| LineTo | Een | Verplaatst langs een rechte segment tot het eindpunt. |
+| CurveTo | Drie | Volgt een kubieke curve gedefinieerd door twee controlepunten en een eindpunt. |
+| CloseLoop | Geen | Keert terug naar de startpositie. |
+| End | Geen | Beëindigt het pad. |
 
-[MotionPathPointsType](https://reference.aspose.com/slides/nl/python-java/aspose.slides/motionpathpointstype/) beschrijft de eigenschappen van puntbewerking, zoals hoek‑ of vloeiende punten. Het vervangt niet het type commando. Gebruik een curve‑puntype voor het curve‑voorbeeld hieronder, en een hoek‑puntype voor de rechte segmenten.
+[MotionPathPointsType](https://reference.aspose.com/slides/python-java/aspose.slides/motionpathpointstype/) beschrijft kenmerken van puntbewerking, zoals hoek‑ of vloeiende punten. Het vervangt niet het opdrachttype. Gebruik een curve‑punttype voor het curve‑voorbeeld hieronder, en een hoek‑punttype voor de rechte segmenten.
 
-Pad‑coördinaten worden genormaliseerd naar de dia‑afmetingen: een X‑verschuiving van 0,25 staat voor een kwart van de dia‑breedte, niet 0,25 punten. Positieve Y loopt naar beneden. Absolute commando’s geven posities in het pad‑coördinatensysteem; relatieve commando’s geven verschuivingen vanaf de huidige positie. Dit staat los van [getOrigin](https://reference.aspose.com/slides/nl/python-java/aspose.slides/motioneffect/#getOrigin), dat het referentiekader van het pad selecteert, en [getPathEditMode](https://reference.aspose.com/slides/nl/python-java/aspose.slides/motioneffect/#getPathEditMode), dat bepaalt hoe het pad beweegt wanneer de vorm wordt verplaatst.
+Pad‑coördinaten worden genormaliseerd naar de afmetingen van de dia: een X‑verplaatsing van 0,25 staat voor een kwart van de dia‑breedte, niet voor 0,25 punten. Positieve Y loopt omlaag. Absolute opdrachten specificeren posities in het pad‑coördinatensysteem; relatieve opdrachten specificeren offsets ten opzichte van de huidige positie. Dit is los van [getOrigin](https://reference.aspose.com/slides/python-java/aspose.slides/motioneffect/#getOrigin), dat het referentiekader van het pad selecteert, en [getPathEditMode](https://reference.aspose.com/slides/python-java/aspose.slides/motioneffect/#getPathEditMode), dat bepaalt hoe het pad beweegt wanneer de vorm wordt verplaatst.
 
-### **Maak een recht pad**
+### **Maak een rechte pad**
 
-Creëer een bewegings‑gedrag met een startpunt, één recht segment en een eind‑commando. [MotionPath.add](https://reference.aspose.com/slides/nl/python-java/aspose.slides/motionpath/#add) neemt het commando‑type, de punten, het punt‑type en een relatieve‑coördinaat‑vlag.
+Creëer een bewegings‑gedrag met een startpunt, één recht segment, en een eind‑opdracht. [MotionPath.add](https://reference.aspose.com/slides/python-java/aspose.slides/motionpath/#add) neemt het opdrachttype, de punten, het punttype en een relatieve‑coördinaat‑vlag.
 
-Het start‑commando legt (0, 0) vast, en de lijn eindigt op (0.25, 0), waardoor het pad een horizontale verschuiving van een kwart van de dia‑breedte krijgt. Het eind‑commando heeft geen coördinaatpunten. Zodra het pad is toegewezen, verbindt het toevoegen van het bewegings‑gedrag aan het effect dat pad met de rechthoek.
+De start‑opdracht zet (0, 0), en de lijn eindigt op (0,25, 0), waardoor de route een horizontale verplaatsing van een kwart van de dia‑breedte krijgt. De eind‑opdracht heeft geen coördinaatpunten. Zodra het pad is toegewezen, verbindt het toevoegen van het bewegings‑gedrag aan het effect die route met de rechthoek.
 
 ```python
 import jpype
@@ -460,13 +475,13 @@ finally:
     presentation.dispose()
 ```
 
-`motion.pptx` bevat één bewegings‑gedrag met drie pad‑commando’s. De volgende voorbeelden voor bestand‑bewerking gebruiken deze bekende structuur.
+`motion.pptx` bevat één bewegings‑gedrag met drie pad‑opdrachten. De volgende bewerkings‑voorbeelden gebruiken deze bekende structuur.
 
 ### **Vergelijk absolute en relatieve coördinaten**
 
-Deze twee pad‑objecten beschrijven dezelfde route. Het absolute commando eindigt op (0.3, 0.1); het relatieve commando voegt (0.1, 0.1) toe aan de huidige positie, (0.2, 0).
+Deze twee pad‑objecten beschrijven dezelfde route. De absolute opdracht eindigt op (0,3, 0,1); de relatieve opdracht voegt (0,1, 0,1) toe aan de huidige positie, (0,2, 0).
 
-Beide paden starten op dezelfde positie. Voor de relatieve lijn tel je de X‑ en Y‑verschuivingen op bij de huidige positie om het eindpunt te verkrijgen; voor de absolute lijn lees je het eindpunt direct. Het wisselen van de vlag zonder de coördinaten te converteren zou een andere route beschrijven.
+Beide paden starten op dezelfde positie. Voor de relatieve lijn tel je de X‑ en Y‑offsets op bij de huidige positie om het eindpunt te verkrijgen; voor de absolute lijn lees je het eindpunt direct. Het verwisselen van de vlag zonder de coördinaten om te rekenen zou een andere route beschrijven.
 
 ```python
 import jpype
@@ -492,13 +507,13 @@ path_points_4 = jpype.JArray(Point2DFloat)([Point2DFloat(0.1, 0.1)])
 relative_path.add(MotionCommandPathType.LineTo, path_points_4, MotionPathPointsType.Corner, True)
 ```
 
-Wijs een van beide paden toe aan een bewegings‑gedrag om het in een presentatie te gebruiken. Het laatste Booleaanse argument selecteert relatieve coördinaten voor dat commando.
+Ken één van de paden toe aan een bewegings‑gedrag om het in een presentatie te gebruiken. Het laatste Boolean‑argument selecteert relatieve coördinaten voor die opdracht.
 
 ### **Vervang een lijn door een curve**
 
-Open `motion.pptx` en vervang het lijn‑commando door een kubieke curve. Geef eerst de twee controlepunten op, gevolgd door het eindpunt.
+Open `motion.pptx` en vervang de lijn‑opdracht door een kubieke curve. Geef eerst de twee controlepunten op, gevolgd door het eindpunt.
 
-De startpositie wordt geleverd door het voorafgaande commando. De eerste twee punten vormen de curve, terwijl het derde het eindpunt is; het zijn geen drie opeenvolgende eindpunten. Het tegelijk bijwerken van het commando‑type, het punt‑bewerkingstype en de punt‑array houdt het segment consistent met zijn nieuwe geometrie.
+De startpositie wordt geleverd door de voorgaande opdracht. De eerste twee punten vormen de curve, terwijl het derde het eindpunt is; ze zijn niet drie opeenvolgende bestemmingen. Het gelijktijdig bijwerken van het opdrachttype, het punt‑bewerkings‑type en de punt‑array houdt het segment consistent met de nieuwe geometrie.
 
 ```python
 import jpype
@@ -527,17 +542,24 @@ finally:
     presentation.dispose()
 ```
 
-Het pad in `curve.pptx` heeft nog steeds drie commando’s; het middelste commando definieert nu een curve.
+Het pad in `curve.pptx` heeft nog steeds drie opdrachten; de middelste opdracht definieert nu een curve.
+
+
+<!-- visual-explanation:custom-animation:start -->
+[![Oranje rechte segment eindigt op .25,0; de blauwe kubieke vervanging gebruikt twee gelabelde controlepunten en eindigt op .3,.1.](visual-custom-animation-b1f00ab59d82.svg)](visual-custom-animation-b1f00ab59d82.svg)
+
+*De oorspronkelijke lijn eindigt op (0,25, 0). De kubieke vervanging gebruikt controlepunten (0,1, 0) en (0,2, 0,1), en eindigt vervolgens op (0,3, 0,1). De voorgaande opdracht levert het startpunt; controlepunten zijn geen opeenvolgende bestemmingen.*
+<!-- visual-explanation:custom-animation:end -->
 
 ## **Inspecteer en bewerk een opgeslagen pad**
 
-Elke [MotionCmdPath](https://reference.aspose.com/slides/nl/python-java/aspose.slides/motioncmdpath/) onthult [getPoints](https://reference.aspose.com/slides/nl/python-java/aspose.slides/motioncmdpath/#getPoints), [getCommandType](https://reference.aspose.com/slides/nl/python-java/aspose.slides/motioncmdpath/#getCommandType), [getPointsType](https://reference.aspose.com/slides/nl/python-java/aspose.slides/motioncmdpath/#getPointsType) en [isRelative](https://reference.aspose.com/slides/nl/python-java/aspose.slides/motioncmdpath/#isRelative). De volgende voorbeelden gebruiken het bekende drie‑commando‑pad in `motion.pptx`. Voor willekeurige invoer, lokaliseer het beoogde effect en controleer commando‑typen en aantallen punten vóór bewerking op index.
+Elke [MotionCmdPath](https://reference.aspose.com/slides/python-java/aspose.slides/motioncmdpath/) onthult [getPoints](https://reference.aspose.com/slides/python-java/aspose.slides/motioncmdpath/#getPoints), [getCommandType](https://reference.aspose.com/slides/python-java/aspose.slides/motioncmdpath/#getCommandType), [getPointsType](https://reference.aspose.com/slides/python-java/aspose.slides/motioncmdpath/#getPointsType) en [isRelative](https://reference.aspose.com/slides/python-java/aspose.slides/motioncmdpath/#isRelative). De volgende voorbeelden gebruiken het bekende drie‑opdracht‑pad in `motion.pptx`. Voor willekeurige invoer, lokaliseer het beoogde effect en controleer opdracht‑typen en punt‑aantallen voordat je bewerkt op basis van index.
 
-### **Lees commando’s en coördinaten**
+### **Lees opdrachten en coördinaten**
 
-Lees het pad zonder het te wijzigen. Eind‑ en close‑loop‑commando’s hebben geen punten nodig, dus houd rekening met een null‑punt‑array.
+Lees het pad zonder het te wijzigen. Eind‑ en close‑loop‑opdrachten hebben geen punten nodig, dus houd rekening met een null‑punt‑array.
 
-De uitvoer koppelt elk numeriek commando‑type aan zijn relatieve‑coördinaat‑vlag alvorens de punten te vermelden. Dit stelt je in staat een eindpunt van een offset te onderscheiden vóór wijziging van het pad. Een curve zou drie punten opsommen, terwijl de rechte lijn in dit bestand er slechts één vermeldt.
+De output koppelt elk numeriek opdrachttype aan zijn relatieve‑coördinaat‑vlag vóór het weergeven van de punten. Dit stelt je in staat een eindpunt van een offset te onderscheiden voordat je het pad wijzigt. Een curve zou drie punten weergeven, terwijl de rechte lijn in dit bestand er slechts één heeft.
 
 ```python
 import jpype
@@ -563,13 +585,13 @@ finally:
     presentation.dispose()
 ```
 
-De lijst bevat een startpunt, een absolute lijn die eindigt op (0.25, 0), en een eind‑commando.
+De opsomming bevat een startpunt, een absolute lijn die eindigt op (0,25, 0), en een eind‑opdracht.
 
 ### **Wijzig een eindpunt**
 
 Open `motion.pptx` en vervang de punt‑array van de lijn om het eindpunt te verplaatsen.
 
-In het invoerbestand is index 0 het start‑commando en index 1 de lijn. Het vervangen van het enkele punt van de lijn wijzigt de bestemming zonder het commando‑type, de timing of de positie in de collectie te veranderen. Omdat het commando absolute coördinaten gebruikt, specificeert het nieuwe paar een positie in plaats van een toegevoegde offset.
+In het invoerbestand is index 0 de start‑opdracht en index 1 de lijn. Het vervangen van de enkele punt van de lijn verandert de bestemming zonder de opdracht‑type, timing of positie in de collectie te wijzigen. Omdat de opdracht absolute coördinaten gebruikt, geeft het nieuwe paar een positie aan in plaats van een toegevoegde offset.
 
 ```python
 import jpype
@@ -595,13 +617,13 @@ finally:
     presentation.dispose()
 ```
 
-De lijn in `motion-endpoint.pptx` eindigt op (0.4, 0.1); het oorspronkelijke bestand blijft ongewijzigd.
+De lijn in `motion-endpoint.pptx` eindigt op (0,4, 0,1); het oorspronkelijke bestand blijft ongewijzigd.
 
 ### **Vervang een segment**
 
-Gebruik [insert](https://reference.aspose.com/slides/nl/python-java/aspose.slides/motionpath/#insert) en [removeAt](https://reference.aspose.com/slides/nl/python-java/aspose.slides/motionpath/#removeAt) om de lijn in `motion.pptx` te vervangen. Invoegen verschuift de oude lijn naar index 2.
+Gebruik [insert](https://reference.aspose.com/slides/python-java/aspose.slides/motionpath/#insert) en [removeAt](https://reference.aspose.com/slides/python-java/aspose.slides/motionpath/#removeAt) om de lijn in `motion.pptx` te vervangen. Invoegen verschuift de oude lijn naar index 2.
 
-Dit toont het vervangen van een commando‑object in plaats van het bewerken van de bestaande coördinaten. Na invoeging bevat de collectie tijdelijk het start‑commando, de nieuwe lijn, de oude lijn en het eind‑commando. Het verwijderen van index 2 gooit de oude lijn weg en laat de nieuwe route achter.
+Dit demonstreert het vervangen van een opdracht‑object in plaats van het bewerken van bestaande coördinaten. Na invoegen bevat de collectie tijdelijk de start‑opdracht, de nieuwe lijn, de oude lijn en de eind‑opdracht. Het verwijderen van index 2 gooit de oude lijn weg en laat de nieuwe route staan.
 
 ```python
 import jpype
@@ -629,13 +651,13 @@ finally:
     presentation.dispose()
 ```
 
-Het opgeslagen pad heeft nog steeds drie commando’s, waarbij de nieuwe lijn eindigt op (0.2, 0.1) en het eind‑commando laatste staat.
+Het opgeslagen pad heeft nog steeds drie opdrachten, waarbij de nieuwe lijn eindigt op (0,2, 0,1) en de eind‑opdracht laatst staat.
 
 ## **Wijzig en verifieer een bestaand gedrag**
 
-Wanneer de index van het gedrag onbekend is, selecteer het op type. Dit voorbeeld opent `rotation.pptx`, vindt de [RotationEffect](https://reference.aspose.com/slides/nl/python-java/aspose.slides/rotationeffect/), wijzigt de hoek, en controleert de opgeslagen waarde na het opnieuw openen.
+Wanneer de index van het gedrag onbekend is, selecteer het op type. Dit voorbeeld opent `rotation.pptx`, vindt de [RotationEffect](https://reference.aspose.com/slides/python-java/aspose.slides/rotationeffect/), wijzigt de hoek, en controleert de opgeslagen waarde na het opnieuw openen.
 
-De type‑controle laat de lus gedragingen die geen rotaties zijn overslaan. De tweede lading leest het opgeslagen bestand in een apart presentatie‑object, zodat de vergelijking gecontroleerde data verifieert in plaats van de waarde die nog in het geheugen zit. Dit voorbeeld gaat nog steeds uit van het bekende effect als eerste in de hoofd‑sequentie; selecteren op type vindt niet noodzakelijk het juiste effect in een willekeurige presentatie.
+De type‑controle laat de lus over gedragingen die geen rotaties zijn heen springen. De tweede lading leest het opgeslagen bestand in een apart presentatie‑object, zodat de vergelijking de persistente data controleert en niet de waarde die nog in het geheugen zit. Dit voorbeeld gaat nog steeds uit van het bekende effect als eerste in de hoofd‑sequence; selecteren op type vindt niet per se het juiste effect in een willekeurige presentatie.
 
 ```python
 import jpype
@@ -671,41 +693,41 @@ finally:
     presentation.dispose()
 ```
 
-De uitvoer is `Rotation preserved: True`. Pas hetzelfde type‑controlepatroon toe op andere gedragingen. Voor een volledige preservatie‑controle vergelijk je de doelvorm, het effect, gedragstypen en -volgorde, timing en pad‑commando’s. Gebruik een numerieke toleranties voor floating‑point‑waarden. Voor een presentatie met een onbekende animatie‑lay-out, zie [Lees Vormanimaties](/slides/nl/python-java/shape-animation/#read-shape-animations) voor traversering van hoofd‑ en interactieve sequenties.
+De output is `Rotation preserved: True`. Pas hetzelfde type‑checkpatroon toe op andere gedragingen. Voor een volledige preservatie‑check, vergelijk de doelvorm, effect, gedragstypen en -volgorde, timing en pad‑opdrachten. Gebruik een numerieke tolerantie voor floating‑point waarden. Voor een presentatie met een onbekende animatie‑structuur, zie [Read Shape Animations](/slides/nl/python-java/shape-animation/#read-shape-animations) voor het doorlopen van hoofd‑ en interactieve sequences.
 
-## **Gedragsvolgorde, presets en weergave**
+## **Gedragsvolgorde, presets en afspelen**
 
-De volgorde in [BehaviorCollection](https://reference.aspose.com/slides/nl/python-java/aspose.slides/behaviorcollection/) is de opgeslagen volgorde van de bewerkingen van een effect. Het is geen afspeellijst waarbij elk gedrag automatisch wacht op het voorgaande. Timing en het omvattende effect bepalen de planning. Gedragingen kunnen overlappen, en bewerkingen op dezelfde eigenschap kunnen interacteren via [getAdditive](https://reference.aspose.com/slides/nl/python-java/aspose.slides/behavior/#getAdditive) en [getAccumulate](https://reference.aspose.com/slides/nl/python-java/aspose.slides/behavior/#getAccumulate). Gebruik herordening van de collectie niet alleen om “verplaats, dan roteer” te plannen; gebruik expliciete timing of afzonderlijke effecten zoals beschreven in [Vormanimatie](/slides/nl/python-java/shape-animation/).
+De volgorde in [BehaviorCollection](https://reference.aspose.com/slides/python-java/aspose.slides/behaviorcollection/) is de opgeslagen volgorde van de bewerkingen van een effect. Het is geen afspeellijst waarbij elk gedrag automatisch wacht op het voorgaande. Timing en het omvattende effect bepalen de planning. Gedragingen kunnen overlappen, en bewerkingen op dezelfde eigenschap kunnen interageren via [getAdditive](https://reference.aspose.com/slides/python-java/aspose.slides/behavior/#getAdditive) en [getAccumulate](https://reference.aspose.com/slides/python-java/aspose.slides/behavior/#getAccumulate). Gebruik geen collectie‑herordening alleen om “verplaatsen, dan roteren” te plannen; gebruik expliciete timing of losse effecten zoals beschreven in [Shape Animation](/slides/nl/python-java/shape-animation/).
 
-De [getType](https://reference.aspose.com/slides/nl/python-java/aspose.slides/effect/#getType) en [getSubtype](https://reference.aspose.com/slides/nl/python-java/aspose.slides/effect/#getSubtype) van het effect beschrijven de preset. Ze vormen geen volledige beschrijving van een bewerkte gedragstboom. Kies de preset en het subtype voordat je gedragingen aanpast: het wijzigen van de preset kan de collectie opnieuw opbouwen en je aangepaste bewerkingen verwijderen. Bijvoorbeeld, het wijzigen van een aangepaste Spin‑effect naar Fade kan het rotatie‑gedrag vervangen door set‑ en filter‑gedragingen. Inspecteer de collectie opnieuw na het wijzigen van een preset of subtype. Het legen van preset‑gedragingen kan ook zichtbaarheid‑ of initialisatie‑bewerkingen verwijderen die de preset nodig heeft. De voorbeelden gebruiken bewust zichtbare vormen en vervangen de gedragingen; ze reconstrueren niet de implementatie van elke preset.
+De [getType](https://reference.aspose.com/slides/python-java/aspose.slides/effect/#getType) en [getSubtype](https://reference.aspose.com/slides/python-java/aspose.slides/effect/#getSubtype) van het effect beschrijven de preset. Ze vormen geen volledige beschrijving van een bewerkte gedrag‑boom. Kies de preset en subtype vóór het aanpassen van gedragingen: het wijzigen van de preset kan de collectie opnieuw opbouwen en je aangepaste bewerkingen verwijderen. Bijvoorbeeld, het wijzigen van een aangepast Spin‑effect naar Fade kan het rotatie‑gedrag vervangen door set‑ en filter‑gedragingen. Inspecteer de collectie opnieuw na het wijzigen van een preset of subtype. Het leegmaken van preset‑gedragingen kan ook zichtbaarheid‑ of initialisatie‑bewerkingen verwijderen die de preset nodig heeft. De voorbeelden gebruiken bewust zichtbare vormen en vervangen de gedragingen; ze herbouwen niet elke implementatie van een preset.
 
 ## **Formaatcompatibiliteit**
 
-Een bewaarde gedragstboom garandeert geen identieke weergave in elke viewer of export‑renderer. Controleer de opgeslagen data en de gerenderde uitvoer apart.
+Een bewaarde gedrag‑boom garandeert geen identieke weergave in elke viewer of export‑renderer. Controleer de opgeslagen data en de gerenderde output apart.
 
-| Format of output | What to verify |
+| Formaat of output | Wat te verifiëren |
 | --- | --- |
-| PPTX | Gebruik dit als het primaire formaat voor deze voorbeelden. Open het opnieuw om de bewerkbare gedragstboom te verifiëren, en controleer vervolgens de weergave in de beoogde PowerPoint‑versie. |
-| PPT | Het legacy‑binaire formaat kan afwijken van PPTX. Test een aparte opslaan‑en‑opnieuw‑open‑cyclus en weergave; trek geen conclusie over ondersteuning van elke aangepaste combinatie op basis van een succesvolle PPTX‑output. |
-| PDF, PNG, JPEG en andere statische dia‑afbeeldingen | Bevatten een statische weergave van de dia, geen afspeelbare gedragstijdlijn of gegarandeerd eind‑animatie‑frame. |
-| [HTML5](/slides/nl/python-java/export-to-html5/) | Kan ondersteunde animaties afspelen wanneer vormanimatie is ingeschakeld in de exportopties. Test aangepaste combinaties in de browser. |
-| [Animated GIF](/slides/nl/python-java/convert-powerpoint-to-animated-gif/) | Slaat gerenderde frames op, geen bewerkbare gedragingen of klik‑gestuurde interactie. Controleer de daadwerkelijk gerenderde beweging. |
-| [Video](/slides/nl/python-java/convert-powerpoint-to-video/) | Rendert animatief frames en codeert ze als video. Ondersteuning is beperkt tot de renderer’s [ondersteunde animaties en effecten](/slides/nl/python-java/convert-powerpoint-to-video/#supported-animations-and-effects); opdrachten en interactieve gebeurtenissen worden niet een bewerkbare tijdlijn. |
+| PPTX | Gebruik als primair formaat voor deze voorbeelden. Open opnieuw om de bewerkbare gedrag‑boom te verifiëren, en controleer vervolgens de weergave in de beoogde PowerPoint‑versie. |
+| PPT | Het oude binaire formaat kan verschillen van PPTX. Test een aparte opslaan‑en‑opnieuw‑open‑cyclus en afspelen; concludeer niet dat elke aangepaste combinatie werkt op basis van een succesvolle PPTX‑output. |
+| PDF, PNG, JPEG en andere statische dia‑afbeeldingen | Bevatten een statische weergave van de dia, geen afspeelbare gedrag‑tijdlijn of gegarandeerd eind‑animatie‑frame. |
+| [HTML5](/slides/nl/python-java/export-to-html5/) | Kan ondersteunde animaties afspelen wanneer vorm‑animatie is ingeschakeld in de exportopties. Test aangepaste combinaties in de browser. |
+| [Animated GIF](/slides/nl/python-java/convert-powerpoint-to-animated-gif/) | Slaat gerenderde frames op, niet bewerkbare gedragingen of klik‑gestuurde interactie. Controleer de daadwerkelijk gerenderde beweging. |
+| [Video](/slides/nl/python-java/convert-powerpoint-to-video/) | Rendert animatie‑frames en codeert ze als video. De ondersteuning is beperkt tot de renderer’s [supported animations and effects](/slides/nl/python-java/convert-powerpoint-to-video/#supported-animations-and-effects); commands en interactieve events worden geen bewerkbare tijdlijn. |
 
 ## **FAQ**
 
-**Waarom bevat mijn effect gedragingen voordat ik er een toevoeg?**
+**Waarom bevat mijn effect al gedragingen voordat ik er zelf iets toevoeg?**
 
-Het creëren van een vooraf gedefinieerd effect kan de onderliggende bewerkingen aanmaken. Inspecteer ze voordat je besluit de preset uit te breiden of de gedragingen te vervangen.
+Het aanmaken van een vooraf gedefinieerd effect kan de onderliggende bewerkingen genereren. Inspecteer ze voordat je beslist of je de preset wilt uitbreiden of de gedragingen wilt vervangen.
 
-**Zorgt het verplaatsen van een gedrag naar het begin ervoor dat het als eerste wordt afgespeeld?**
+**Zet het verplaatsen van een gedrag naar het begin het eerst uitvoerbaar?**
 
-Niet per se. De volgorde in de collectie is geen vervanging voor timing. Controleer vertragingen, duur en interacties tussen bewerkingen op dezelfde eigenschap.
+Niet per se. De volgorde van de collectie is geen vervanging voor timing. Controleer vertragingen, duur en interacties tussen bewerkingen op dezelfde eigenschap.
 
-**Waarom heeft een eind‑commando geen punten?**
+**Waarom heeft een eind‑opdracht geen punten?**
 
-Het markeert het einde van het pad en heeft geen coördinaten nodig. Houd rekening met een null‑punt‑array bij het inspecteren van een pad dat uit een bestand is gelezen.
+Het geeft het einde van het pad aan en heeft geen coördinaten nodig. Houd rekening met een null‑punt‑array bij het inspecteren van een pad dat uit een bestand is gelezen.
 
-**Is een succesvolle round‑trip voldoende om weergave te bevestigen?**
+**Is een succesvolle round‑trip voldoende om afspelen te bevestigen?**
 
-Nee. Het opnieuw openen bevestigt alleen dat de eigenschappen die je controleerde behouden blijven. Test de diavoorstellingsspeler of geanimeerde export afzonderlijk om het visuele gedrag te bevestigen.
+Nee. Opnieuw openen bevestigt alleen de eigenschappen die je hebt gecontroleerd. Test de diavoorstellingsspeler of de geëxporteerde animatie apart om het visuele gedrag te bevestigen.

@@ -1,46 +1,46 @@
 ---
-title: จัดการธีมการนำเสนอใน JavaScript
-linktitle: ธีมการนำเสนอ
+title: "จัดการธีมการนำเสนอใน JavaScript"
+linktitle: "ธีมการนำเสนอ"
 type: docs
 weight: 10
 url: /th/nodejs-java/presentation-theme/
 keywords:
-- ธีม PowerPoint
-- ธีมการนำเสนอ
-- ธีมสไลด์
-- ตั้งค่าธีม
-- เปลี่ยนธีม
-- จัดการธีม
-- ธีมนอก
-- THMX
-- สีธีม
-- พาเลตเพิ่มเติม
-- ฟอนต์ธีม
-- สไตล์ธีม
-- เอฟเฟกต์ธีม
-- PowerPoint
-- OpenDocument
-- การนำเสนอ
-- Node.js
-- JavaScript
-- Aspose.Slides
-description: "ควบคุมธีมการนำเสนอใน JavaScript ด้วย Aspose.Slides สำหรับ Node.js เพื่อสร้าง ปรับแต่ง และแปลงไฟล์ PowerPoint พร้อมการสร้างแบรนด์ที่สอดคล้องกัน"
+- "ธีม PowerPoint"
+- "ธีมการนำเสนอ"
+- "ธีมสไลด์"
+- "ตั้งค่าธีม"
+- "เปลี่ยนธีม"
+- "จัดการธีม"
+- "ธีมภายนอก"
+- "THMX"
+- "สีธีม"
+- "พาเลตเสริม"
+- "แบบอักษรธีม"
+- "สไตล์ธีม"
+- "เอฟเฟ็กต์ธีม"
+- "PowerPoint"
+- "OpenDocument"
+- "การนำเสนอ"
+- "Node.js"
+- "JavaScript"
+- "Aspose.Slides"
+description: "จัดการธีมการนำเสนอใน JavaScript ด้วย Aspose.Slides สำหรับ Node.js เพื่อสร้าง ปรับแต่ง และแปลงไฟล์ PowerPoint ให้มีการสร้างแบรนด์ที่สอดคล้องกัน"
 ---
 ## **บทนำ**
 
-ธีมของงานนำเสนอกำหนดชุดสี ฟอนต์ รูปแบบพื้นหลัง การเติม สี เส้น และเอฟเฟกต์ที่สอดคล้องกัน วัตถุที่รู้จักธีมจะอ้างอิงคำนิยามที่แชร์เหล่านี้แทนการเก็บคุณสมบัติวิสชวลแต่ละอย่างเป็นค่าคงที่ ดังนั้นการเปลี่ยนธีมจะสามารถอัปเดตวัตถุหลาย ๆ ตัวพร้อมกัน
+ธีมการนำเสนอควบคุมชุดสี แบบอักษร สไตล์พื้นหลัง การเติมสี เส้น และเอฟเฟกต์ที่ประสานกัน วัตถุที่รับรู้ธีมจะอ้างอิงคำนิยามที่ใช้ร่วมกันเหล่านี้แทนการเก็บค่าทางภาพเป็นค่าคงที่ ดังนั้นการเปลี่ยนธีมจึงสามารถอัปเดตวัตถุหลายๆ ตัวพร้อมกันได้
 
-ใน Aspose.Slides ธีมระดับงานนำเสนอสามารถเข้าถึงได้ผ่าน [Presentation.getMasterTheme](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presentation/getmastertheme/). งานนำเสนอยังอาจมีการบันทึกการแทนที่ธีมในระดับที่ต่ำลงได้ มาสเตอร์สามารถบันทึกการแทนที่ธีมของงานนำเสนอผ่าน [MasterThemeManager.getOverrideTheme](https://reference.aspose.com/slides/nodejs-java/aspose.slides/masterthememanager/), ในขณะที่เลเอาท์หรือสไลด์แต่ละอันสามารถบันทึกการแทนที่ธีมที่สืบทอดมาผ่าน [BaseOverrideThemeManager.getOverrideTheme](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseoverridethememanager/). โดยปฏิบัติ การกำหนดธีมที่มีผลสำหรับสไลด์จะถูกแก้ไขผ่านโซ่การสืบทอดนี้: ธีมของงานนำเสนอ, การแทนที่ของมาสเตอร์, การแทนที่ของเลเอาท์, และการแทนที่ของสไลด์
+ใน Aspose.Slides ธีมระดับการนำเสนอสามารถเข้าถึงได้ผ่าน [Presentation.getMasterTheme](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presentation/#getMasterTheme) การนำเสนออาจมีการแทนที่ธีมในระดับล่างได้ ส่วนมาสเตอร์สามารถแทนที่ธีมการนำเสนอผ่าน [MasterThemeManager.getOverrideTheme](https://reference.aspose.com/slides/nodejs-java/aspose.slides/masterthememanager/) ส่วนเลย์เอาต์หรือสไลด์เดี่ยวสามารถแทนที่ธีมที่สืบทอดได้ผ่าน [BaseOverrideThemeManager.getOverrideTheme](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseoverridethememanager/) โดยโดยปฏิบัติ ธีมที่ใช้จริงสำหรับสไลด์หนึ่งจะถูกกำหนดจากลำดับการสืบทอดนี้: ธีมการนำเสนอ → มาสเตอร์แทนที่ → เลย์เอาต์แทนที่ → สไลด์แทนที่
 
-![ส่วนประกอบของธีม: สี, ฟอนต์, รูปแบบพื้นหลัง, และเอฟเฟกท์](theme-constituents.png)
+![Theme components: colors, fonts, background styles, and effects](theme-constituents.png)
 
-ส่วนต่อไปนี้แสดงกระบวนการทำงานที่พบบ่อยที่สุดของธีม: ตรวจสอบธีม, เปลี่ยนสีและฟอนต์, คัดลอกหรือใช้ธีม, ปรับปรุงรูปแบบพื้นหลังและเอฟเฟกต์, และอ่านค่าที่มีผลหลังจากการสืบทอดและการแทนที่ได้ถูกแก้ไข
+ส่วนต่อไปนี้แสดงขั้นตอนการทำงานกับธีมที่พบบ่อยที่สุด: ตรวจสอบธีม, เปลี่ยนสีและแบบอักษร, คัดลอกหรือใช้ธีม, ปรับปรุงสไตล์พื้นหลังและเอฟเฟ็กต์, และอ่านค่าที่มีผลหลังจากสืบทอดและการแทนที่ถูกแก้ไขแล้ว
 
 ## **ตรวจสอบธีม**
 
-อ็อบเจ็กต์ [MasterTheme](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mastertheme/) เปิดเผยโครงร่างสีกของธีม, โครงร่างฟอนต์, และโครงร่างรูปแบบผ่าน [MasterTheme.getColorScheme](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mastertheme/), [MasterTheme.getFontScheme](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mastertheme/), และ [MasterTheme.getFormatScheme](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mastertheme/). การตรวจสอบคอลเลกชันเหล่านี้ก่อนที่จะเปลี่ยนแปลงเป็นประโยชน์อย่างยิ่งเมื่อ งานนำเสนอมาจากแหล่งภายนอก เนื่องจากจำนวนและเนื้อหาของรายการสไตล์อาจแตกต่างกัน
+วัตถุ [MasterTheme](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mastertheme/) จะเปิดเผยชุดสีของธีม, ชุดแบบอักษร, และชุดรูปแบบผ่าน [MasterTheme.getColorScheme](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mastertheme/), [MasterTheme.getFontScheme](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mastertheme/), และ [MasterTheme.getFormatScheme](https://reference.aspose.com/slides/nodejs-java/aspose.slides/mastertheme/) การตรวจสอบคอลเลกชันเหล่านี้ก่อนทำการเปลี่ยนแปลงมีประโยชน์อย่างยิ่งเมื่อการนำเข้ามาจากแหล่งภายนอก เพราะจำนวนและเนื้อหาของรายการสไตล์อาจแตกต่างกัน
 
-ตัวอย่างต่อไปนี้อ่านคุณสมบัติเบื้องต้นของธีมและรายงานจำนวนสไตล์พื้นหลัง, การเติม, เส้น, และเอฟเฟกต์ที่จัดเก็บไว้ในธีม:
+ตัวอย่างต่อไปนี้อ่านคุณสมบัติของธีมหลักและรายงานจำนวนสไตล์พื้นหลัง การเติม เส้น และเอฟเฟ็กต์ที่เก็บไว้ในธีม:
 
 ```javascript
 const aspose = {};
@@ -63,13 +63,80 @@ try {
 }
 ```
 
-หากไฟล์ใช้มาสเตอร์หลายชุด อย่าสันนิษฐานว่าทุกสไลด์มีธีมที่มีผลเดียวกัน ตรวจสอบมาสเตอร์ที่เชื่อมกับสไลด์ และใช้กระบวนการทำงานธีมที่มีผลที่แสดงต่อไปในบทความนี้เมื่ออาจมีการแทนที่เลเอาท์หรือสไลด์
+หากไฟล์ใช้หลายมาสเตอร์ อย่าสมมติว่าทุกสไลด์มีธีมที่มีผลเหมือนกัน ตรวจสอบมาสเตอร์ที่เกี่ยวข้องกับสไลด์และใช้ขั้นตอนการทำงานธีมที่มีผลตามที่อธิบายต่อไปในบทความนี้เมื่ออาจมีการแทนที่ที่ระดับเลย์เอาต์หรือสไลด์
+
+### **รับสไตล์การเติมและเส้นที่มีผลสำหรับสีเฉพาะ**
+
+เพื่อเปรียบเทียบสไตล์ของธีมโดยไม่ต้องนำไปใช้กับรูปทรง ให้เรียก [createThemeEffective](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseoverridethememanager/#createThemeEffective) บนตัวจัดการธีมของสไลด์ จากนั้นใช้ [getFormatScheme](https://reference.aspose.com/slides/java/com.aspose.slides/ithemeeffectivedata/#getFormatScheme--) ของธีมที่ได้เพื่อเรียก [getFillStyles](https://reference.aspose.com/slides/java/com.aspose.slides/iformatschemeeffectivedata/#getFillStyles-java.awt.Color-) และ [getLineStyles](https://reference.aspose.com/slides/java/com.aspose.slides/iformatschemeeffectivedata/#getLineStyles-java.awt.Color-)
+
+ทั้งสองเมธอดใช้ `styleColor` เพื่อแก้ไขสีที่ขึ้นกับค่าที่ส่งเข้า ธีมสามารถทำการแปลงเพื่อสร้างเฉดสีอ่อนหรือเข้มขึ้น สีคงที่สามารถคงค่าเดิมได้
+
+ตัวอย่างต่อไปนี้เปรียบเทียบสไตล์การเติมและเส้นของธีมเริ่มต้นของการนำเสนอใหม่โดยใช้สีแดงและสีน้ำเงิน:
+
+```javascript
+const aspose = {};
+aspose.slides = require("aspose.slides.via.java");
+const java = require("java");
+
+const presentation = new aspose.slides.Presentation();
+try {
+    const slide = presentation.getSlides().get_Item(0);
+
+    const theme = slide.getThemeManager().createThemeEffective();
+    const scheme = theme.getFormatScheme();
+
+    const red = java.getStaticFieldValue("java.awt.Color", "RED");
+    const blue = java.getStaticFieldValue("java.awt.Color", "BLUE");
+    for (const styleColor of [red, blue]) {
+        console.log("Style color: " + styleColor);
+
+        const fills = scheme.getFillStyles(styleColor);
+        for (let i = 0; i < fills.size(); i++) {
+            const fill = fills.get_Item(i);
+            console.log("Fill type: " + fill.getFillType());
+
+            if (fill.getFillType() === aspose.slides.FillType.Solid) {
+                console.log("  Color: " + fill.getSolidFillColor());
+            } else if (fill.getFillType() === aspose.slides.FillType.Gradient) {
+                const stops = fill.getGradientFormat().getGradientStops();
+                for (let i = 0; i < stops.size(); i++) {
+                    const stop = stops.get_Item(i);
+                    console.log("  Gradient stop color: " + stop.getColor());
+                }
+            }
+        }
+
+        const lines = scheme.getLineStyles(styleColor);
+        for (let i = 0; i < lines.size(); i++) {
+            const line = lines.get_Item(i);
+            const fill = line.getFillFormat();
+            console.log("Line width: " + line.getWidth() + " pt, fill type: " + fill.getFillType());
+
+            if (fill.getFillType() === aspose.slides.FillType.Solid) {
+                console.log("  Color: " + fill.getSolidFillColor());
+            } else if (fill.getFillType() === aspose.slides.FillType.Gradient) {
+                const stops = fill.getGradientFormat().getGradientStops();
+                for (let i = 0; i < stops.size(); i++) {
+                    const stop = stops.get_Item(i);
+                    console.log("  Gradient stop color: " + stop.getColor());
+                }
+            }
+        }
+    }
+} finally {
+    presentation.dispose();
+}
+```
+
+ในธีมเริ่มต้น การสลับจากสีแดงเป็นสีน้ำเงินจะเปลี่ยนสีการเติมทึบ, สีจุดหยุดของไล่สี, และสีเส้น ความกว้างของเส้นคงที่ที่ 0.75, 2, และ 3 จุด ธีมอื่นอาจให้ผลลัพธ์ที่แตกต่าง
+
+เมธอดเหล่านี้ตรวจสอบสไตล์ธีมที่มีผลโดยไม่เปลี่ยนธีมหรือกำหนดสไตล์ให้กับรูปทรง การจัดรูปแบบในระดับท้องถิ่นสามารถแทนที่สไตล์เหล่านั้นได้ หากต้องการตรวจสอบการปรากฏสุดท้ายของรูปทรง ดูที่ [Shape Effective Properties](/slides/th/nodejs-java/shape-effective-properties/)
 
 ## **เปลี่ยนสีของธีม**
 
-การเติม, เส้น, และข้อความที่รู้จักธีมสามารถอ้างอิงสีเชิงตรรกะจาก enumeration [SchemeColor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/schemecolor/) เมื่อคุณเปลี่ยนรายการที่สอดคล้องใน [ColorScheme](https://reference.aspose.com/slides/nodejs-java/aspose.slides/colorscheme/), ทุกวัตถุที่ยังอ้างอิงสีธีมนั้นจะได้รับการแก้ไขตามค่าที่ใหม่ วัตถุที่ใช้สี RGB ตรงจะไม่ได้รับผลโดยการอัปเดตสีของธีม
+การเติม, เส้น, และข้อความที่รับรู้ธีมสามารถอ้างอิงสีเชิงตรรกะจาก enumeration [SchemeColor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/schemecolor/) เมื่อคุณเปลี่ยนรายการที่สอดคล้องใน [ColorScheme](https://reference.aspose.com/slides/nodejs-java/aspose.slides/colorscheme/) วัตถุทั้งหมดที่ยังอ้างอิงสีธีมนั้นจะได้รับการแก้ไขตามค่าที่ใหม่ วัตถุที่ใช้สี RGB โดยตรงจะไม่ถูกเปลี่ยนแปลงโดยการอัปเดตสีธีม
 
-ตัวอย่างต่อไปนี้สร้างรูปร่างที่ใช้ `Accent4`, เปลี่ยนสี `Accent4` ของธีมเป็นสีแดง, บันทึกงานนำเสนอ, เปิดใหม่, และพิมพ์สีการเติมที่มีผล:
+ตัวอย่างต่อไปนี้ทำงานตั้งแต่ต้นถึงปลาย โดยสร้างรูปทรงที่ใช้ `Accent4`, เปลี่ยนสีของธีม `Accent4` เป็นสีแดง, บันทึกการนำเสนอ, เปิดใหม่, และพิมพ์สีการเติมที่มีผล:
 
 ```javascript
 const aspose = {};
@@ -103,19 +170,19 @@ try {
 }
 ```
 
-เพราะสี่เหลี่ยมยังคงเชื่อมโยงกับ `Accent4` สีที่มองเห็นได้จะกลายเป็นสีแดงหลังจากธีมถูกเปลี่ยน หากคุณแทนที่สีสคีมด้วยสีโดยตรงบนรูปร่าง การเปลี่ยนแปลงต่อมาใน `Accent4` จะไม่ส่งผลต่อการเติมนั้นอีกต่อไป
+เพราะสี่เหลี่ยมยังคงเชื่อมโยงกับ `Accent4` สีที่มองเห็นจึงกลายเป็นสีแดงหลังจากธีมถูกเปลี่ยน หากคุณแทนที่สีสกีมด้วยสีโดยตรงบนรูปทรง การเปลี่ยนแปลงต่อไปของ `Accent4` จะไม่ส่งผลต่อการเติมนั้นอีกต่อไป
 
-### **ใช้สีจากพาเลตเพิ่มเติม**
+### **ใช้สีจากพาเลทเสริม**
 
-PowerPoint สร้างรูปแบบสีอ่อนและเข้มจากสีธีมโดยใช้การแปลงสี Aspose.Slides เปิดเผยการแปลงเหล่านี้ผ่าน enumeration [ColorTransformOperation](https://reference.aspose.com/slides/nodejs-java/aspose.slides/colortransformoperation/).
+PowerPoint สร้างเวอร์ชันสีอ่อนและเข้มจากสีธีมโดยการทำการแปลงสี Aspose.Slides เปิดเผยการแปลงเหล่านี้ผ่าน enumeration [ColorTransformOperation](https://reference.aspose.com/slides/nodejs-java/aspose.slides/colortransformoperation/)
 
-![สีธีมหลักและสีอ่อน‑เข้มที่สร้างจากพาเลตเพิ่มเติม](additional-palette-colors.png)
+![Main theme colors and lighter and darker colors generated from the additional palette](additional-palette-colors.png)
 
-**1** – สีธีมหลัก
+**1** - สีธีมหลัก
 
-**2** – รูปแบบสีอ่อนและเข้มที่สร้างจากสีธีมหลัก
+**2** - เวอร์ชันสีอ่อนและเข้มที่สร้างจากสีธีมหลัก
 
-ตัวอย่างต่อไปนี้สร้างสี่เหลี่ยมหกอันโดยอิงจาก `Accent4`, ใช้การแปลงความสว่างกับห้าอัน, แล้วบันทึกผลลัพธ์:
+ตัวอย่างต่อไปนี้สร้างสี่เหลี่ยม 6 รูปโดยอิงจาก `Accent4`, ทำการแปลงความสว่างให้กับห้าอัน และบันทึกผลลัพธ์:
 
 ```javascript
 const aspose = {};
@@ -164,33 +231,33 @@ try {
 }
 ```
 
-รูปแบบเหล่านี้ยังคงอิงจากสีธีม หาก `Accent4` เปลี่ยนในภายหลัง สีที่แปลงแล้วจะถูกคำนวณใหม่จากค่า `Accent4` ที่ใหม่
+เวอร์ชันเหล่านี้ยังคงอิงตามสีธีม หาก `Accent4` เปลี่ยนในภายหลัง สีที่ถูกแปลงจะถูกคำนวณใหม่จากค่า `Accent4` ใหม่
 
-### **แมพค่า `SchemeColor` ไปยังช่อง `ColorScheme`**
+### **แผนที่ค่าของ `SchemeColor` ไปยังช่องของ `ColorScheme`**
 
-enumeration [SchemeColor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/schemecolor/) ใช้ `Text1`, `Background1`, `Text2`, และ `Background2`, ขณะที่ [ColorScheme](https://reference.aspose.com/slides/nodejs-java/aspose.slides/colorscheme/) เปิดเผยช่องธีมเดียวกันเป็น `Dark1`, `Light1`, `Dark2`, และ `Light2`. การแมพคงที่ตามนี้:
+enumeration [SchemeColor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/schemecolor/) ใช้ `Text1`, `Background1`, `Text2`, และ `Background2` ส่วน [ColorScheme](https://reference.aspose.com/slides/nodejs-java/aspose.slides/colorscheme/) เปิดเผยช่องธีมเดียวกันเป็น `Dark1`, `Light1`, `Dark2`, และ `Light2` การแมปคงที่ดังนี้:
 
 * `Text1` = `Dark1`
 * `Background1` = `Light1`
 * `Text2` = `Dark2`
 * `Background2` = `Light2`
 
-เหล่านี้เป็นชื่อทางเลือกของช่องธีมเดียวกัน; ไม่ใช่ค่าที่ถูกแปลงแบบไดนามิกจากรูปแบบหนึ่งไปอีกแบบหนึ่ง
+เหล่านี้เป็นชื่ออื่นของช่องธีมเดียวกัน; ไม่ใช่ค่าที่แปลงแบบไดนามิกจากรูปแบบหนึ่งไปยังอีกรูปแบบหนึ่ง
 
-## **เปลี่ยนฟอนต์ของธีม**
+## **เปลี่ยนแบบอักษรของธีม**
 
-โครงร่างฟอนต์ของธีมประกอบด้วยชุดฟอนต์หลักสำหรับหัวเรื่องและชุดฟอนต์รองสำหรับข้อความตัว body. วิธีการ [FontScheme.getMajor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/fontscheme/) และ [FontScheme.getMinor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/fontscheme/) เปิดเผยชุดเหล่านั้น
+ชุดแบบอักษรธีมประกอบด้วยชุดแบบอักษรหลักสำหรับหัวเรื่องและชุดแบบอักษรรองสำหรับเนื้อความ วิธี [FontScheme.getMajor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/fontscheme/) และ [FontScheme.getMinor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/fontscheme/) จะเปิดเผยชุดเหล่านั้น
 
-ตัวระบุฟอนต์ของธีมที่เข้ากันได้กับ PowerPoint สามารถใช้ในการจัดรูปแบบข้อความได้:
+รหัสอ้างอิงแบบอักษรของธีมที่เข้ากันกับ PowerPoint สามารถใช้ในการจัดรูปแบบข้อความได้:
 
-* `+mn‑lt` – ฟอนต์ Body Latin (Minor Latin Font)
-* `+mj‑lt` – ฟอนต์ Heading Latin (Major Latin Font)
-* `+mn‑ea` – ฟอนต์ Body East Asian (Minor East Asian Font)
-* `+mj‑ea` – ฟอนต์ Heading East Asian (Major East Asian Font)
-* `+mn‑cs` – ฟอนต์ Body Complex Script (Minor Complex Script Font)
-* `+mj‑cs` – ฟอนต์ Heading Complex Script (Major Complex Script Font)
+* `+mn‑lt` - แบบอักษรร่างกาย Latin (Minor Latin Font)
+* `+mj‑lt` - แบบอักษรหัวเรื่อง Latin (Major Latin Font)
+* `+mn‑ea` - แบบอักษรร่างกาย East Asian (Minor East Asian Font)
+* `+mj‑ea` - แบบอักษรหัวเรื่อง East Asian (Major East Asian Font)
+* `+mn‑cs` - แบบอักษรร่างกาย Complex Script (Minor Complex Script Font)
+* `+mj‑cs` - แบบอักษรหัวเรื่อง Complex Script (Major Complex Script Font)
 
-ตัวอย่างต่อไปนี้สร้างหัวเรื่องหนึ่งที่ใช้ฟอนต์ Latin หลักของธีมและบรรทัดเนื้อหาหนึ่งที่ใช้ฟอนต์ Latin รองของธีม จากนั้นเปลี่ยนฟอนต์ของธีมและบันทึกผลลัพธ์:
+ตัวอย่างต่อไปนี้สร้างหัวเรื่องหนึ่งที่ใช้แบบอักษร Latin หลักและบรรทัดเนื้อความหนึ่งที่ใช้แบบอักษร Latin รอง จากนั้นเปลี่ยนแบบอักษรธีมและบันทึกผลลัพธ์:
 
 ```javascript
 const aspose = {};
@@ -217,21 +284,21 @@ try {
 }
 ```
 
-หัวเรื่องใช้งานฟอนต์หลักและข้อความตัว body ใช้งานฟอนต์รอง ข้อความที่ระบุชื่อฟอนต์โดยตรงแทนตัวระบุของธีมจะไม่สลับอัตโนมัติเมื่อโครงร่างฟอนต์ของธีมเปลี่ยน
+หัวเรื่องจะใช้แบบอักษรหลักและข้อความใช้แบบอักษรรอง ข้อความที่ระบุชื่อแบบอักษรโดยตรงแทนรหัสธีมจะไม่สลับโดยอัตโนมัติเมื่อชุดแบบอักษรธีมเปลี่ยน
 
-ชุดฟอนต์หลักและรองอาจมีการแมพฟอนต์สำหรับระบบเขียนที่แตกต่างกัน เช่น Cyrillic, Arabic, Japanese, Georgian, และ Thaana. เพื่อดู, เพิ่ม, แทนที่, หรือเอาแมพเหล่านี้ออก ให้ดูที่ [Script-Specific Theme Fonts](/slides/th/nodejs-java/script-specific-font-mappings/).
+ชุดแบบอักษรหลักและรองยังสามารถมีการแมปแบบอักษรสำหรับระบบการเขียนแต่ละระบบ เช่น Cyrillic, Arabic, Japanese, Georgian, และ Thaana เพื่อดู, เพิ่ม, แทนที่ หรือเอาการแมปเหล่านี้ออก ดูที่ [Script-Specific Theme Fonts](/slides/th/nodejs-java/script-specific-font-mappings/)
 
 {{% alert color="info" title="Tip" %}}
-สำหรับข้อมูลเพิ่มเติมเกี่ยวกับฟอนต์ในงานนำเสนอ ดูที่ [PowerPoint Fonts](/slides/th/nodejs-java/powerpoint-fonts/).
+สำหรับข้อมูลเพิ่มเติมเกี่ยวกับแบบอักษรการนำเสนอ ดูที่ [PowerPoint Fonts](/slides/th/nodejs-java/powerpoint-fonts/)
 {{% /alert %}}
 
-### **แก้ไขการอ้างอิงฟอนต์ของธีม**
+### **แก้ไขการอ้างอิงแบบอักษรของธีม**
 
-เมื่อทำการตรวจสอบข้อความ, [FontData.getFontName](https://reference.aspose.com/slides/nodejs-java/aspose.slides/fontdata/) อาจคืนค่าการอ้างอิงธีมเช่น `+mn‑lt` แทนชื่อฟอนต์จริง เรียก [FontData.getFontName](https://reference.aspose.com/slides/nodejs-java/aspose.slides/fontdata/) พร้อมธีมที่มีผลที่เหมาะสมเพื่อแก้ไขการอ้างอิงนั้น คำนำหน้า `+mj` และ `+mn` เลือกชุดฟอนต์หลักและรอง; ส่วนต่อท้าย `-lt`, `-ea`, `-cs` เลือกฟอนต์ Latin, East Asian, และ Complex Script ตามลำดับ
+เมื่อทำการตรวจสอบข้อความ [FontData.getFontName](https://reference.aspose.com/slides/nodejs-java/aspose.slides/fontdata/) อาจคืนค่าการอ้างอิงธีมเช่น `+mn‑lt` แทนชื่อแบบอักษร คำสั่งนี้ให้เรียก [FontData.getFontName](https://reference.aspose.com/slides/nodejs-java/aspose.slides/fontdata/) พร้อมธีมที่มีผลเพื่อแก้ไขการอ้างอิงนั้น คำนำหน้า `+mj` และ `+mn` เลือกชุดแบบอักษรหลักและรอง; ส่วนต่อท้าย `-lt`, `-ea`, และ `-cs` เลือกแบบอักษร Latin, East Asian, และ Complex Script ตามลำดับ
 
-รับธีมที่มีผลผ่าน [Slide.createThemeEffective](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slide/) บนวัตถุที่ธีมของมันใช้กับข้อความที่ตรวจสอบ สำหรับข้อความทั่วไปบนสไลด์ ให้เรียกเมธอดนี้บนสไลด์เพื่อให้คอนเทกซ์รวมธีมที่สืบทอดและการแทนที่ในระดับท้องถิ่น เมื่อตรวจสอบเลเอาท์หรือมาสเตอร์โดยตรง ให้ใช้ธีมที่มีผลของมันเอง อย่าสันนิษฐานว่าธีมของมาสเตอร์แรกใช้กับทุกสไลด์
+รับธีมที่มีผลผ่าน [Slide.createThemeEffective](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slide/) บนวัตถุที่ธีมของมันใช้กับข้อความที่ตรวจสอบ สำหรับข้อความทั่วไปบนสไลด์ ให้เรียกเมธอดนี้บนสไลด์เพื่อให้บริบทรวมถึงธีมที่สืบทอดและการแทนที่ในระดับท้องถิ่น เมื่อกำลังตรวจสอบเลย์เอาต์หรือมาสเตอร์เอง ให้ใช้ธีมที่มีผลของมันเอง อย่าสมมติว่าธีมของมาสเตอร์แรกใช้กับทุกสไลด์
 
-ตัวอย่างต่อไปนี้สร้างส่วนข้อความที่อ้างอิงฟอนต์ Latin รองโดยเจาะจง เริ่มต้นโครงร่างฟอนต์ของสไลด์ผ่าน [OverrideTheme.initFontSchemeFromInherited](https://reference.aspose.com/slides/nodejs-java/aspose.slides/overridetheme/) และตั้งฟอนต์ Latin หลักและรองเป็น `Arial` และ `Calibri` ทำให้ผลลัพธ์สามารถทำซ้ำได้โดยไม่ต้องใช้ไฟล์อินพุต:
+ตัวอย่างต่อไปนี้สร้างส่วนข้อความที่อ้างอิงแบบอักษร Latin รองอย่างชัดเจน แล้วเริ่มต้นสไลด์ฟอนต์สกีมผ่าน [OverrideTheme.initFontSchemeFromInherited](https://reference.aspose.com/slides/nodejs-java/aspose.slides/overridetheme/) และตั้งแบบอักษร Latin หลักและรองเป็น `Arial` และ `Calibri` เพื่อให้ผลลัพธ์สามารถทำซ้ำได้โดยไม่ต้องมีไฟล์อินพุต:
 
 ```javascript
 const aspose = {};
@@ -263,26 +330,26 @@ try {
 }
 ```
 
-ผลลัพธ์คือ `+mn‑lt -> Calibri` ตามด้วย `Verdana -> Verdana` การอ้างอิงที่จัดเก็บยังคงไม่เปลี่ยนแปลง ส่วนชื่อฟอนต์ที่เจาะจงจะถูกส่งคืนตามเดิม หากส่วนข้อความใช้ `+mj‑lt` จะได้รับการแก้เป็น `Arial` ในธีมนี้
+ผลลัพธ์คือ `+mn‑lt -> Calibri` ตามด้วย `Verdana -> Verdana` การอ้างอิงที่เก็บไว้คงเดิม ขณะที่ชื่อแบบอักษรที่ระบุโดยตรงจะถูกคืนค่าอย่างเดิม หากส่วนข้อความใช้ `+mj‑lt` จะถูกแก้เป็น `Arial` ในธีมนี้
 
-การแก้ไขการอ้างอิงธีมจะบ่งบอกฟอนต์ที่ธีมกำหนด ไม่ได้ตรวจสอบความพร้อมใช้งานของฟอนต์หรือไฟล์ฟอนต์ที่ใช้จริงหลังการทดแทนหรือ glyph fallback ระหว่างการเรนเดอร์ ดูที่ [Font Selection Sequence](/slides/th/nodejs-java/font-selection-sequence/) และ [Font Substitution](/slides/th/nodejs-java/font-substitution/) สำหรับขั้นตอนแยกเหล่านั้น
+การแก้ไขการอ้างอิงธีมทำให้ระบุได้ว่าแบบอักษรที่ธีมกำหนดคืออะไร ไม่ได้ตรวจสอบว่ามีแบบอักษรนั้นในระบบหรือไม่ หรือไฟล์ฟอนต์ที่ใช้จริงหลังการแทนที่หรือ fallback ระหว่างการเรนเดอร์ ดูที่ [Font Selection Sequence](/slides/th/nodejs-java/font-selection-sequence/) และ [Font Substitution](/slides/th/nodejs-java/font-substitution/) สำหรับขั้นตอนเหล่านั้นแยกกัน
 
 ## **คัดลอกหรือใช้ธีม**
 
-กระบวนการต่อไปนี้แก้ไขปัญหาที่เกี่ยวข้องกับธีมต่าง ๆ
+ขั้นตอนด้านล่างแก้ไขปัญหาที่เกี่ยวกับธีมต่างๆ
 
-### **ใช้ธีมภายนอกกับสไลด์ที่พึ่งพามาสเตอร์**
+### **ใช้ธีมภายนอกกับสไลด์ที่ขึ้นกับมาสเตอร์**
 
-ใช้ [MasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/nodejs-java/aspose.slides/masterslide/) เมื่อคุณมีไฟล์ธีม PowerPoint (`.thmx`) และต้องการเปลี่ยนสไลด์ทั้งหมดที่พึ่งพามาสเตอร์ที่กำหนด เลือกมาสเตอร์จากคอลเลกชัน [Presentation.getMasters](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presentation/) ซึ่งเป็น [MasterSlideCollection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/masterslidecollection/) และส่งพาธไฟล์ธีมไปยังเมธอด
+ใช้ [MasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/nodejs-java/aspose.slides/masterslide/) เมื่อคุณมีไฟล์ธีม PowerPoint (`.thmx`) และต้องการเปลี่ยนสไตล์ของทุกสไลด์ที่ขึ้นกับมาสเตอร์ใดมาสเตอร์หนึ่ง เลือกมาสเตอร์จากคอลเลกชัน [Presentation.getMasters](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presentation/) ซึ่งเป็น [MasterSlideCollection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/masterslidecollection/) แล้วส่งเส้นทางไฟล์ธีมให้เมธอด
 
-เมธอดทำงานดังต่อไปนี้:
+เมธอดทำขั้นตอนต่อไปนี้:
 
 1. สร้างมาสเตอร์สไลด์ใหม่โดยอิงจากมาสเตอร์ที่เลือก
 1. ใช้ธีมภายนอกกับมาสเตอร์ใหม่
-1. กำหนดมาสเตอร์ใหม่ให้กับสไลด์ทั้งหมดที่เคยพึ่งพามาสเตอร์ที่เลือก
+1. กำหนดมาสเตอร์ใหม่ให้กับสไลด์ทั้งหมดที่เคยขึ้นกับมาสเตอร์ที่เลือก
 1. คืนค่า [MasterSlide](https://reference.aspose.com/slides/nodejs-java/aspose.slides/masterslide/) ที่สร้างใหม่
 
-ตัวอย่างต่อไปนี้ใช้ธีมภายนอกกับสไลด์ที่พึ่งพามาสเตอร์แรกและบันทึกงานนำเสนอ:
+ตัวอย่างต่อไปนี้ใช้ธีมภายนอกกับสไลด์ที่ขึ้นกับมาสเตอร์แรกและบันทึกการนำเสนอ:
 
 ```javascript
 const aspose = {};
@@ -301,17 +368,17 @@ try {
 }
 ```
 
-ธีมที่ไม่ถูกต้อง, เสียหาย, หรือไม่รองรับอาจทำให้เกิด [PptxReadException](https://reference.aspose.com/slides/nodejs-java/aspose.slides/pptxreadexception/). ตรวจสอบพาธที่ผู้ใช้ป้อน, จัดการข้อผิดพลาดการเข้าถึงไฟล์ระบบ, และบันทึกงานนำเสนอหลังจากธีมถูกใช้สำเร็จ
+ธีมที่ไม่ถูกต้อง, เสียหาย, หรือไม่รองรับอาจทำให้เกิด [PptxReadException](https://reference.aspose.com/slides/nodejs-java/aspose.slides/pptxreadexception/) ตรวจสอบเส้นทางที่ผู้ใช้ใส่, จัดการข้อผิดพลาดการเข้าถึงไฟล์ระบบ, และบันทึกการนำเสนอเฉพาะหลังจากธีมถูกใช้สำเร็จ
 
-เฉพาะสไลด์ที่พึ่งพามาสเตอร์ที่เลือกเท่านั้นที่ถูกเปลี่ยน มาสเตอร์อื่น ๆ ยังคงธีมและมาสเตอร์เดิม สี, ฟอนต์, การเติม, เส้น, พื้นหลัง, และเอฟเฟกต์ที่รู้จักธีมจะถูกแก้ไขตามธีมภายนอก สี, ฟอนต์, การเติม, และการจัดรูปแบบอื่น ๆ ที่กำหนดโดยตรงอาจไม่เปลี่ยน การแทนที่ในระดับเลเอาท์หรือสไลด์อาจยังคงมีลำดับสำคัญเหนือค่าที่สืบทอดจากมาสเตอร์ใหม่
+จะมีการเปลี่ยนเพียงสไลด์ที่ขึ้นกับมาสเตอร์ที่เลือกเท่านั้น สไลด์ที่เชื่อมโยงกับมาสเตอร์อื่นจะคงมาสเตอร์และธีมเดิมอยู่ การเติมสี, แบบอักษร, การเติม, เส้น, พื้นหลัง, และเอฟเฟ็กต์ที่รับรู้ธีมจะถูกแก้ไขตามธีมภายนอก ส่วนการเติมสี, แบบอักษร, การเติม, และการจัดรูปแบบที่กำหนดโดยตรงอาจคงเดิมไว้ การแทนที่ในระดับเลย์เอาต์หรือสไลด์ยังอาจมีอำนาจเหนือค่าที่สืบทอดจากมาสเตอร์ใหม่
 
-ธีมอาจอ้างอิงฟอนต์ที่ไม่มีในสภาพแวดล้อมรันไทม์ เพื่อให้การเรนเดอร์และการส่งออกตรงกัน ควรติดตั้งฟอนต์ที่จำเป็น, ให้บริการผ่าน [custom font sources](/slides/th/nodejs-java/custom-font/), หรือกำหนด [font substitution](/slides/th/nodejs-java/font-substitution/)
+ธีมอาจอ้างอิงแบบอักษรที่ไม่มีในสภาพแวดล้อมการทำงาน เพื่อให้การเรนเดอร์และการส่งออกสอดคล้อง ให้ติดตั้งแบบอักษรที่จำเป็น, ให้บริการผ่าน [custom font sources](/slides/th/nodejs-java/custom-font/), หรือกำหนดค่า [font substitution](/slides/th/nodejs-java/font-substitution/)
 
-นี่คือกระบวนการระดับมาสเตอร์โดยตรง: เมธอดรับพาธไฟล์ `.thmx` และไม่ต้องสร้างการแทนที่ธีมระดับสไลด์หรือเลเอาท์ด้วยตนเอง
+นี่คือขั้นตอนระดับมาสเตอร์โดยตรง: เมธอดรับเส้นทางไฟล์ `.thmx` และไม่ต้องสร้างการแทนที่ธีมในระดับสไลด์หรือเลย์เอาต์ด้วยตนเอง
 
 ### **ใช้ธีมภายนอกที่แตกต่างกันในงานนำเสนอหลายมาสเตอร์**
 
-เมื่อมาสเตอร์ที่เกี่ยวข้องไม่ทราบล่วงหน้า ให้ดึงมันจากสไลด์ตัวอย่างผ่าน [Slide.getLayoutSlide](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slide/) และ [LayoutSlide.getMasterSlide](https://reference.aspose.com/slides/nodejs-java/aspose.slides/layoutslide/). เก็บอ้างอิงมาสเตอร์เดิมไว้ก่อนทำการใช้ธีมใด ๆ เนื่องจากแต่ละครั้งจะสร้างมาสเตอร์ใหม่ในงานนำเสนอ
+เมื่อไม่ทราบมาสเตอร์ที่เกี่ยวข้องล่วงหน้า ให้ดึงมาสเตอร์จากสไลด์ตัวอย่างผ่าน [Slide.getLayoutSlide](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slide/) และ [LayoutSlide.getMasterSlide](https://reference.aspose.com/slides/nodejs-java/aspose.slides/layoutslide/) เก็บอ้างอิงมาสเตอร์ต้นฉบับก่อนใช้ธีมใดๆ เพราะการเรียกแต่ละครั้งจะสร้างมาสเตอร์ใหม่ในงานนำเสนอ
 
 ตัวอย่างต่อไปนี้ใช้สไลด์จากสองส่วนเพื่อค้นหามาสเตอร์ของพวกมันและใช้ธีมภายนอกที่แตกต่างกันกับแต่ละกลุ่ม:
 
@@ -344,11 +411,11 @@ try {
 }
 ```
 
-การเรียกครั้งแรกมีผลต่อสไลด์ที่พึ่งพา `firstGroupMaster` เท่านั้น, การเรียกครั้งที่สองมีผลต่อสไลด์ที่พึ่งพา `secondGroupMaster` เท่านั้น สไลด์ที่เป็นของมาสเตอร์อื่น ๆ จะไม่ได้รับการเปลี่ยนสไตล์
+การเรียกครั้งแรกส่งผลต่อสไลด์ที่ขึ้นกับ `firstGroupMaster` เท่านั้น, การเรียกครั้งที่สองส่งผลต่อสไลด์ที่ขึ้นกับ `secondGroupMaster` เท่านั้น สไลด์ที่อยู่ภายใต้มาสเตอร์อื่นจะไม่ถูกเปลี่ยนสไตล์
 
-### **รักษาธีมต้นฉบับเมื่อนำสไลด์ไปยังงานนำเสนออื่น**
+### **รักษาธีมต้นฉบับเมื่อย้ายสไลด์**
 
-หากต้องการย้ายสไลด์ไปยังงานนำเสนออื่นโดยรักษาการออกแบบเดิม ให้คัดลอกมาสเตอร์ต้นฉบับเข้าไปในงานนำหมายโดยใช้ [MasterSlideCollection.addClone](https://reference.aspose.com/slides/nodejs-java/aspose.slides/masterslidecollection/), จากนั้นคัดลอกสไลด์ด้วย [SlideCollection.addClone](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slidecollection/) พร้อมมาสเตอร์ที่คัดลอกไว้ วิธีนี้จะนำมาสเตอร์, เลเอาท์, และธีมที่เกี่ยวข้องไปด้วย
+หากต้องการย้ายสไลด์ไปยังงานนำเสนออื่นและรักษาการออกแบบต้นฉบับ ให้คัดลอกมาสเตอร์ต้นฉบับเข้าไปในงานนำหมายด้วย [MasterSlideCollection.addClone](https://reference.aspose.com/slides/nodejs-java/aspose.slides/masterslidecollection/), แล้วคัดลอกสไลด์ด้วย [SlideCollection.addClone](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slidecollection/) พร้อมมาสเตอร์ที่คัดลอกนั้น ทำให้มาสเตอร์, เลย์เอาต์, และธีมที่เกี่ยวข้องถูกย้ายไปด้วยกัน
 
 ```javascript
 const aspose = {};
@@ -373,11 +440,11 @@ try {
 }
 ```
 
-นี่เป็นวิธีที่แนะนำเมื่อสไลด์ต้นฉบับต้องการลักษณะเดียวกันในปลายทาง การคัดลอกเนื้อหาไปยังมาสเตอร์เป้าหมายที่ไม่เกี่ยวข้องอาจทำให้สี, ฟอนต์, พื้นหลัง, และเอฟเฟกต์ที่ขับเคลื่อนโดยธีมเปลี่ยนไป
+นี่เป็นขั้นตอนที่แนะนำเมื่อสไลด์ต้นฉบับต้องการรูปลักษณ์เดียวกันในปลายทาง การคัดลอกเนื้อหาไปยังมาสเตอร์ปลายทางที่ไม่มีความสัมพันธ์อาจทำให้สี, แบบอักษร, พื้นหลัง, และเอฟเฟ็กต์ที่ขับเคลื่อนด้วยธีมเปลี่ยนแปลง
 
-### **ใช้ค่า ธีม กับสไลด์ที่มีอยู่**
+### **ใช้ค่าธีมกับสไลด์ที่มีอยู่**
 
-หากสไลด์เป้าหมายต้องคงอยู่บนมาสเตอร์และเลเอาท์ปัจจุบัน ให้เริ่มต้นการแทนที่ระดับสไลด์จากธีมต้นฉบับ เมธอด [OverrideTheme.initColorSchemeFrom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/overridetheme/), [OverrideTheme.initFontSchemeFrom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/overridetheme/), และ [OverrideTheme.initFormatSchemeFrom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/overridetheme/) จะคัดลอกสามส่วนหลักของธีมเข้าสู่การแทนที่
+หากสไลด์เป้าหมายต้องคงอยู่บนมาสเตอร์และเลย์เอาต์เดิม ให้เริ่มต้นการแทนที่ระดับสไลด์จากธีมต้นฉบับ เมธอด [OverrideTheme.initColorSchemeFrom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/overridetheme/), [OverrideTheme.initFontSchemeFrom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/overridetheme/), และ [OverrideTheme.initFormatSchemeFrom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/overridetheme/) จะคัดลอกสามส่วนหลักของธีมเข้าสู่การแทนที่
 
 ```javascript
 const aspose = {};
@@ -404,11 +471,11 @@ try {
 }
 ```
 
-การกระทำนี้เปลี่ยนธีมที่สไลด์ใช้โดยไม่กระทบธีมที่สืบทอดโดยสไลด์อื่น ๆ เพื่อลบการแทนที่ระดับท้องถิ่นและกลับสู่ค่าที่สืบทอด ให้เรียก [OverrideTheme.clear](https://reference.aspose.com/slides/nodejs-java/aspose.slides/overridetheme/)
+ขั้นตอนนี้เปลี่ยนธีมที่สไลด์นั้นใช้โดยไม่เปลี่ยนธีมที่สืบทอดจากสไลด์อื่น เพื่อเอาการแทนที่ในระดับท้องถิ่นออกและกลับไปใช้ค่าที่สืบทอด ให้เรียก [OverrideTheme.clear](https://reference.aspose.com/slides/nodejs-java/aspose.slides/overridetheme/)
 
-### **ใช้การแทนที่ธีมกับเลเอาท์**
+### **ใช้การแทนที่ธีมบนเลย์เอาต์**
 
-การแทนที่ระดับเลเอาท์จะส่งผลกับสไลด์ที่ใช้เลเอาท์นั้น ยกเว้นสไลด์ที่มีการแทนที่ของตนเอง วิธีการเริ่มต้นเดียวกันสามารถใช้ผ่าน [LayoutSlideThemeManager](https://reference.aspose.com/slides/nodejs-java/aspose.slides/layoutslidethememanager/):
+การแทนที่ในระดับเลย์เอาต์จะใช้กับสไลด์ที่ใช้เลย์เอาต์นั้น ยกเว้นกรณีที่สไลด์มีการแทนที่ของตนเอง วิธีการเริ่มต้นเดียวกันสามารถใช้ผ่าน [LayoutSlideThemeManager](https://reference.aspose.com/slides/nodejs-java/aspose.slides/layoutslidethememanager/):
 
 ```javascript
 const aspose = {};
@@ -435,23 +502,24 @@ try {
 }
 ```
 
-ใช้ธีมระดับมาสเตอร์หรือระดับงานนำเสนอเมื่อหลายเลเอาท์และสไลด์ต้องการออกแบบฐานเดียวกัน, ใช้การแทนที่ระดับเลเอาท์เมื่อครอบครัวเลเอาท์ต้องการสไตล์ที่แตกต่าง, และใช้การแทนที่ระดับสไลด์เฉพาะกรณียกเว้น การแทนที่ระดับสไลด์มากเกินไปทำให้การเปลี่ยนธีมทั่วโลกในภายหลังคาดเดายาก
+ใช้ธีมระดับมาสเตอร์หรือการนำเสนอเมื่อหลายเลย์เอาต์และสไลด์ต้องการออกแบบพื้นฐานเดียวกัน ใช้การแทนที่เลย์เอาต์เมื่อครอบครัวเลย์เอาต์ต้องการสไตล์ที่ต่างกัน และใช้การแทนที่สไลด์เท่านั้นสำหรับข้อยกเว้นจริง การแทนที่ระดับสไลด์เกินจำนวนทำให้การเปลี่ยนธีมทั่วโลกในภายหลังทำนายได้ยากขึ้น
+
 
 <!-- visual-explanation:presentation-theme:start -->
-[![มาสเตอร์ธีมหนึ่งฟีดสองเลเอาท์; การแทนที่เลเอาท์ส่งผลต่อสไลด์ของมันยกเว้นสไลด์ที่มีการแทนที่ในระดับท้องถิ่นมากขึ้น.](visual-presentation-theme-20ad12f2193b.svg)](visual-presentation-theme-20ad12f2193b.svg)
+[![A master theme feeds two layouts; a layout override affects its slides except a slide with a more local override.](visual-presentation-theme-20ad12f2193b.svg)](visual-presentation-theme-20ad12f2193b.svg)
 
-*การแทนที่เลเอาท์ส่งผลต่อสไลด์ที่ใช้เลเอาท์นั้น เว้นแต่สไลด์จะมีการแทนที่ของตนเอง ค่าที่ได้จากธีมจะตามสคีมที่แก้ไขแล้ว; วัตถุที่จัดรูปแบบโดยตรงอาจคงลักษณะท้องถิ่นไว้. ควรทำการแทนที่ให้แคบตรงตามข้อยกเว้นของการออกแบบที่ต้องการ*
+*การแทนที่เลย์เอาต์จะใช้กับสไลด์ที่ใช้เลย์เอาต์นั้น ยกเว้นสไลด์ที่มีการแทนที่ในระดับที่แคบกว่า ค่าที่อิงธีมจะตามสภาพแผนผังที่แก้ไข; วัตถุที่จัดรูปแบบโดยตรงอาจคงลักษณะท้องถิ่นไว้ เก็บการแทนที่ให้แคบที่สุดเท่าที่ต้องการเพื่อรองรับข้อยกเว้นการออกแบบ*
 <!-- visual-explanation:presentation-theme:end -->
 
-## **อัปเดตรูปแบบพื้นหลังของธีม**
+## **อัปเดตสไตล์พื้นหลังของธีม**
 
-การเติมพื้นหลังของธีมถูกเก็บใน [FormatScheme.getBackgroundFillStyles](https://reference.aspose.com/slides/nodejs-java/aspose.slides/formatscheme/). PowerPoint สามารถแสดงตัวเลือกพื้นหลังมากกว่าที่จริงมีการเก็บในคอลเลกชันนี้ เนื่องจาก UI สามารถผสานการเติมธีมกับสีธีมและการอ้างอิงสไตล์อื่น ๆ
+การเติมพื้นหลังของธีมถูกเก็บไว้ใน [FormatScheme.getBackgroundFillStyles](https://reference.aspose.com/slides/nodejs-java/aspose.slides/formatscheme/) PowerPoint สามารถแสดงตัวเลือกพื้นหลังได้มากกว่าจำนวนการกำหนดการเติมที่เก็บในคอลเลกชันนี้ เพราะ UI สามารถรวมการเติมธีมกับสีธีมและอ้างอิงสไตล์อื่นได้
 
-![แกลเลอรีสไตล์พื้นหลังของ PowerPoint สำหรับธีมงานนำเสนอ](presentation-design_8.png)
+![PowerPoint background style gallery for a presentation theme](presentation-design_8.png)
 
-ก่อนใช้สไตล์พื้นหลัง ควรตรวจสอบคอลเลกชันที่เก็บไว้และค่า [Background.getStyleIndex](https://reference.aspose.com/slides/nodejs-java/aspose.slides/background/) ปัจจุบัน ดัชนีสไตล์ค่า `0` หมายถึงไม่มีการเติมที่มีธีม; ค่าบวกหมายถึงการอ้างอิงสไตล์พื้นหลังของธีม นี่แตกต่างจากการดัชนีคอลเลกชัน JavaScript ตรง ๆ ที่ดัชนี `0` หมายถึงรายการแรกที่เก็บไว้ อย่าสันนิษฐานว่าทุกงานนำเสนอมีจำนวนสไตล์เติมพื้นหลังเท่ากัน
+ก่อนใช้งานสไตล์พื้นหลัง ตรวจสอบคอลเลกชันที่เก็บและค่า [Background.getStyleIndex](https://reference.aspose.com/slides/nodejs-java/aspose.slides/background/) ปัจจุบัน ดัชนีสไตล์ `0` หมายถึงไม่มีการเติมแบบธีม; ค่าบวกเป็นการอ้างอิงสไตล์พื้นหลังของธีม สิ่งนี้แตกต่างจากการอ้างอิงดัชนีของอาเรย์ JavaScript โดยที่ดัชนี `0` หมายถึงรายการแรก อย่าสมมติว่าการนำเสนอทุกไฟล์มีจำนวนสไตล์การเติมพื้นหลังเท่ากัน
 
-ตัวอย่างต่อไปนี้รายงานจำนวนการเติมพื้นหลังที่มี, กำหนดการอ้างอิงพื้นหลังของธีมให้กับมาสเตอร์แรก, แล้วบันทึกงานนำเสนอ:
+ตัวอย่างต่อไปนี้รายงานจำนวนการเติมพื้นหลังที่ใช้ได้, กำหนดการอ้างอิงพื้นหลังธีมให้กับมาสเตอร์แรก, และบันทึกการนำเสนอ:
 
 ```javascript
 const aspose = {};
@@ -476,25 +544,25 @@ try {
 }
 ```
 
-ผลลัพธ์ที่มองเห็นขึ้นอยู่กับรายการธีมที่มาสเตอร์อ้างอิงและการแทนที่พื้นหลังระดับเลเอาท์หรือสไลด์ หากสไลด์ใช้พื้นหลังของตนเอง การเปลี่ยนพื้นหลังของมาสเตอร์อาจไม่เปลี่ยนสไลด์นั้น ใช้ [Background.getEffective](https://reference.aspose.com/slides/nodejs-java/aspose.slides/background/) เมื่อคุณต้องการทราบพื้นหลังสุดท้ายหลังการสืบทอด
+ผลลัพธ์ที่มองเห็นขึ้นอยู่กับรายการธีมที่มาสเตอร์อ้างอิงและการแทนที่พื้นหลังระดับเลย์เอาต์หรือสไลด์ หากสไลด์ใช้พื้นหลังของตนเอง การเปลี่ยนเพียงพื้นหลังมาสเตอร์อาจไม่ส่งผลต่อสไลด์นั้น ใช้ [Background.getEffective](https://reference.aspose.com/slides/nodejs-java/aspose.slides/background/) เมื่อจำเป็นต้องทราบพื้นหลังสุดท้ายหลังจากสืบทอดแล้ว
 
 {{% alert color="warning" title="Warning" %}}
-อย่ามองว่าดัชนีสไตล์เป็นดัชนีคอลเลกชันที่เริ่มจากศูนย์ อีกทั้งหลีกเลี่ยงการใส่ค่าดัชนีสไตล์จากไฟล์หนึ่งและสันนิษฐานว่ามันมีลักษณะเดียวกันในไฟล์อื่น; การกำหนดสไตล์ธีมเป็นเรื่องเฉพาะงานนำเสนอ
+อย่าใช้ดัชนีสไตล์เป็นดัชนีของคอลเลกชันที่เริ่มจากศูนย์ อีกทั้งหลีกเลี่ยงการกำหนดหมายเลขสไตล์จากไฟล์หนึ่งแล้วสมมติว่ามีลักษณะเดียวกันในไฟล์อื่น; คำจำกัดความสไตล์ธีมเป็นลักษณะเฉพาะของการนำเสนอ
 {{% /alert %}}
 
 {{% alert color="info" title="Tip" %}}
 สำหรับการจัดรูปแบบพื้นหลังโดยตรงและการสืบทอดพื้นหลัง ดูที่ [Presentation Background](/slides/th/nodejs-java/presentation-background/)
 {{% /alert %}}
 
-## **อัปเดตเอฟเฟกต์ของธีม**
+## **อัปเดตเอฟเฟ็กต์ของธีม**
 
-โครงร่างรูปแบบของธีมมีคอลเลกชันการเติม, เส้น, และเอฟเฟกต์แยกกัน ซึ่งเปิดเผยผ่าน [FormatScheme.getFillStyles](https://reference.aspose.com/slides/nodejs-java/aspose.slides/formatscheme/), [FormatScheme.getLineStyles](https://reference.aspose.com/slides/nodejs-java/aspose.slides/formatscheme/), และ [FormatScheme.getEffectStyles](https://reference.aspose.com/slides/nodejs-java/aspose.slides/formatscheme/). ธีมของ Office ปกติจะมีรายการสไตล์หลักสามรายการที่สอดคล้องกับการจัดรูปแบบแบบ Subtle, Moderate, และ Intense, แต่ควรตรวจสอบแต่ละคอลเลกชันแทนการสมมติว่ามีจำนวนคงที่
+ชุดรูปแบบธีมประกอบด้วยคอลเลกชันการเติม, เส้น, และเอฟเฟ็กต์แยกกันที่เปิดเผยผ่าน [FormatScheme.getFillStyles](https://reference.aspose.com/slides/nodejs-java/aspose.slides/formatscheme/), [FormatScheme.getLineStyles](https://reference.aspose.com/slides/nodejs-java/aspose.slides/formatscheme/), และ [FormatScheme.getEffectStyles](https://reference.aspose.com/slides/nodejs-java/aspose.slides/formatscheme/) ธีม Office ปกติมักมีรายการสไตล์หลักสามรายการที่สอดคล้องกับการจัดรูปแบบแบบ Subtle, Moderate, และ Intense แต่โค้ดควรตรวจสอบแต่ละคอลเลกชันแทนการสมมติจำนวนคงที่
 
-![เอฟเฟกต์ธีม Subtle, Moderate, และ Intense ที่ใช้กับรูปร่างเดียวกัน](presentation-design_10.png)
+![Subtle, moderate, and intense theme effects applied to the same shape](presentation-design_10.png)
 
-เมื่อเข้าถึงคอลเลกชันเหล่านี้ใน JavaScript ดัชนีคอลเลกชันเริ่มจากศูนย์: ดัชนี `0` คือสไตล์แรกที่เก็บ, ดัชนี `2` คือสไตล์ที่สาม. ดัชนีอ้างอิงสไตล์ของรูปร่างเป็นแนวคิดแยกต่างหาก, เปิดเผยผ่าน [ShapeStyle](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapestyle/). การแก้ไขสไตล์ธีมจะส่งผลต่อรูปร่างที่อ้างอิงสไตล์นั้น; รูปร่างที่มีการจัดรูปแบบโดยตรงอาจไม่เปลี่ยน
+เมื่อเข้าถึงคอลเลกชันเหล่านี้ใน JavaScript ดัชนีคอลเลกชันเริ่มจากศูนย์: ดัชนี `0` คือสไตล์ที่เก็บเป็นแรก และดัชนี `2` คือสไตล์ที่สาม การอ้างอิงสไตล์ของรูปทรงเป็นแนวคิดแยกจากนั้น, เปิดเผยโดย [ShapeStyle](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapestyle/) การแก้ไขสไตล์ธีมจะส่งผลต่อรูปทรงที่อ้างอิงสไตล์นั้น; รูปทรงที่มีการจัดรูปแบบโดยตรงอาจคงเดิม
 
-ตัวอย่างต่อไปนี้ตรวจสอบว่ามีรายการสไตล์ที่จำเป็นหรือไม่, เปลี่ยนสไตล์เส้นแรก, เปลี่ยนสไตล์เติมที่สาม, เปิดใช้งานเงาภายนอกในสไตล์เอฟเฟกต์ที่สาม, แล้วบันทึกผลลัพธ์:
+ตัวอย่างต่อไปนี้ตรวจสอบว่ามีรายการสไตล์ที่จำเป็นอยู่หรือไม่, เปลี่ยนสไตล์เส้นแรก, เปลี่ยนสไตล์เติมที่สาม, เปิดใช้เงานอกในสไตล์เอฟเฟ็กต์ที่สาม, และบันทึกผลลัพธ์:
 
 ```javascript
 const aspose = {};
@@ -521,15 +589,15 @@ try {
 }
 ```
 
-สำหรับรูปร่างที่อ้างอิงช่องเหล่านี้ สไตล์เส้นธีมแรกจะเป็นสีแดง, สไตล์เติมธีมที่สามจะเป็นสีเขียวป่าแบบ solid, และสไตล์เอฟเฟกต์ที่สามจะเพิ่มเงาภายนอกด้วยระยะ 10 จุด ผลลัพธ์ภาพที่แน่นอนยังคงขึ้นกับสไตล์ที่แต่ละรูปร่างอ้างอิงและว่าการจัดรูปแบบโดยตรงทับธีมหรือไม่
+สำหรับรูปทรงที่อ้างอิงช่องเหล่านี้, สไตล์เส้นธีมแรกจะเป็นสีแดง, สไตล์เติมธีมที่สามจะเป็นสีเขียวป่าสด, และสไตล์เอฟเฟ็กต์ที่สามจะเพิ่มเงานอกระยะ 10 จุด ผลลัพธ์ภาพสุดท้ายยังคงขึ้นอยู่กับรูปทรงที่อ้างอิงช่องใดและการจัดรูปแบบโดยตรงที่อาจแทนที่ธีม
 
-![สไตล์เอฟเฟกต์ของธีมหลังการเปลี่ยนเส้น, เติม, และเงา](presentation-design_11.png)
+![Theme effect styles after changing line, fill, and shadow settings](presentation-design_11.png)
 
-## **เลือกสไตล์การเติมและเส้นของธีมสำหรับรูปร่าง**
+## **เลือกสไตล์การเติมและเส้นของธีมสำหรับรูปทรง**
 
-รูปร่างสามารถเลือกการเติมและเส้นขอบอย่างอิสระผ่าน [ShapeStyle.setFillStyleIndex](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapestyle/setfillstyleindex/) และ [ShapeStyle.setLineStyleIndex](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapestyle/setlinestyleindex/). สำหรับแต่ละเมธอด ดัชนี `1` เลือกรายการแรกในคอลเลกชันธีมที่สอดคล้อง (`get_Item(0)`), ดัชนี `2` เลือกรายการที่สอง (`get_Item(1)`)
+รูปทรงสามารถเลือกการเติมและกรอบเส้นแยกกันได้ผ่าน [ShapeStyle.setFillStyleIndex](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapestyle/#setFillStyleIndex) และ [ShapeStyle.setLineStyleIndex](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapestyle/#setLineStyleIndex) สำหรับเมธอดใดก็ได้ ดัชนี `1` เลือกรายการแรกในคอลเลกชันธีมที่สอดคล้อง (`get_Item(0)`), ดัชนี `2` เลือกรายการที่สอง (`get_Item(1)`)
 
-ตัวอย่างต่อไปนี้ตั้งค่าสไตล์การเติมสองแบบ (ทองและสีฟ้าอากาศ) และสไตล์เส้นสองแบบ (สีน้ำเงินเข้มที่ 6 pt และสีแดงเข้มที่ 12 pt) ในธีมเริ่มต้นของงานนำเสนอใหม่; จะบันทึกสไลด์ในสามขั้นตอนเพื่อให้คุณเปรียบเทียบผลลัพธ์ใน PowerPoint
+ตัวอย่างต่อไปนี้ตั้งค่าสไตล์การเติมสองแบบ (สีทองและสีฟ้าท้องฟ้า) และสไตล์เส้นสองแบบ (สีน้ำเงินเข้ม 6 pt และสีแดงเข้ม 12 pt) ในธีมเริ่มต้นของการนำเสนอใหม่ จากนั้นบันทึกสไลด์ในสามช่วงเพื่อเปรียบเทียบผลใน PowerPoint
 
 ```javascript
 const aspose = {};
@@ -575,23 +643,23 @@ try {
 }
 ```
 
-| สไตล์เริ่มต้น | เปลี่ยนเส้นขอบด้านขวา | แก้ไขการเติมธีมแรก |
+| สไตล์เริ่มต้น | เปลี่ยนกรอบขอบขวา | แก้ไขการเติมธีมแรก |
 |:---:|:---:|:---:|
-| ![สี่เหลี่ยมทองและสีฟ้าอากาศที่มีเส้นขอบสีฟ้าเข้มบางตรงกัน](theme-style-initial.png) | ![สี่เหลี่ยมสีฟ้าอากาศตอนนี้มีเส้นขอบสีแดงเข้มหนา](theme-style-line-changed.png) | ![สี่เหลี่ยมซ้ายตอนนี้เป็นสีเขียวและเส้นขอบทั้งสองยังคงเดิม](theme-style-fill-changed.png) |
+| ![Gold and sky-blue rectangles with matching thin dark blue outlines](theme-style-initial.png) | ![The sky-blue rectangle now has a thick dark red outline](theme-style-line-changed.png) | ![The left rectangle is now green and both outlines are unchanged](theme-style-fill-changed.png) |
 
-การเลือกสไตล์เส้นที่ต่างกันจะเปลี่ยนเฉพาะเส้นขอบของสี่เหลี่ยมด้านขวา การแก้ไขการเติมธีมแรกจะอัปเดตทุกรูปร่างที่ใช้มัน ที่นี่สี่เหลี่ยมซ้ายเท่านั้นที่เปลี่ยนเป็นสีเขียว
+การเลือกสไตล์เส้นที่ต่างกันเปลี่ยนเพียงกรอบของสี่เหลี่ยมขวา การแก้ไขการเติมธีมแรกจะอัปเดตทุกรูปทรงที่ใช้มัน ที่นี่ เฉพาะสี่เหลี่ยมซ้ายจะเปลี่ยนเป็นสีเขียว
 
-บนรูปร่างที่มีอยู่ สีเติมท้องถิ่น, สีเส้น, หรือความกว้างเส้นสามารถแทนที่ส่วนของสไตล์ธีมได้ หากการเปลี่ยนดัชนีสไตล์ไม่มีผลที่มองเห็นได้ ให้ตรวจสอบ [direct formatting](/slides/th/nodejs-java/shape-formatting/)
+บนรูปทรงที่มีอยู่ สีเติม, สีเส้น, หรือความกว้างเส้นที่กำหนดในระดับท้องถิ่นอาจแทนที่สไตล์ธีมส่วนนั้น หากการเปลี่ยนดัชนีสไตล์ไม่แสดงผล ให้ตรวจสอบ [direct formatting](/slides/th/nodejs-java/shape-formatting/)
 
-## **ตรวจสอบว่าการเติมแบบโซลิดที่มีผลใช้สีธีมหรือไม่**
+## **กำหนดว่าการเติมทึบที่มีผลใช้สีธีมหรือไม่**
 
-การเติมสามารถเก็บโดยตรงบนวัตถุหรือสืบทอดจากย่อหน้า, เลเอาท์, มาสเตอร์, สไตล์ธีม, หรือระดับการจัดรูปแบบอื่น ๆ เรียก [FillFormat.getEffective](https://reference.aspose.com/slides/nodejs-java/aspose.slides/fillformat/) เพื่อแก้ลำดับชั้นนั้นเป็นสแนปช็อตการเติมที่มีผล ถ้าค่า `getFillType` ไม่ใช่ `FillType.Solid` อย่าอ่านคุณสมบัติเพิ่มเติม
+การเติมอาจถูกเก็บโดยตรงบนวัตถุหรือสืบทอดจากย่อหน้า, เลย์เอาต์, มาสเตอร์, สไตล์ธีม, หรือระดับการจัดรูปแบบอื่นๆ ให้เรียก [FillFormat.getEffective](https://reference.aspose.com/slides/nodejs-java/aspose.slides/fillformat/) เพื่อสรุปลำดับชั้นนั้นเป็นสแนปชอตการเติมที่คงที่ ก่อนอื่นตรวจสอบค่า `getFillType` เท่านั้นเมื่อค่าเป็น `FillType.Solid` จึงอ่านคุณสมบัติการเติมทึบ
 
-สำหรับการเติมแบบโซลิด, `getSolidFillColor` คืนค่าระดับ RGB สุดท้ายหลังจากสืบทอด, การค้นหาธีม, และการแปลงสี `getSolidFillSchemeColor` คืนค่าช่อง [SchemeColor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/schemecolor/) ที่สอดคล้อง เช่น `Text1` หรือ `Accent6`. ค่า `SchemeColor.NotDefined` หมายความว่าการเติมโซลิดที่มีผลไม่ได้อิงจากสีสคีม ในกระบวนการที่เติมเป็นสีธีมหรือสี RGB ตรงค่านี้ระบุว่าการเติมเป็นสี RGB ตรง
+สำหรับการเติมทึบ `getSolidFillColor` จะคืนค่ารหัส RGB ที่เรนเดอร์สุดท้ายหลังจากสืบทอด, การค้นหาธีม, และการแปลงสี `getSolidFillSchemeColor` จะคืนค่าสล็อตเชิงตรรกะของ [SchemeColor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/schemecolor/) เช่น `Text1` หรือ `Accent6` ค่า `SchemeColor.NotDefined` หมายถึงการเติมทึบที่มีผลไม่ได้อิงจากสีสกีม ในขั้นตอนที่เติมเป็นสีธีมหรือสี RGB โดยตรง ค่านี้บ่งชี้ว่าการเติมเป็น RGB โดยตรง
 
-อย่าใช้ค่า [ColorFormat.getSchemeColor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/colorformat/) ของท้องถิ่นเพียงอย่างเดียวเพื่อจำแนกการเติม ตัวอย่างเช่น ส่วนข้อความอาจไม่มีสีสคีมที่กำหนดในระดับท้องถิ่น ดังนั้นค่าท้องถิ่นจะเป็น `NotDefined` ในขณะที่การเติมที่มีผลสืบทอดสีธีมและแก้เป็น `Text1` หรือ `Accent6` การใช้ `getSolidFillSchemeColor` บอกว่าช่องสคีม logical ใดสร้างสีที่มีผล แต่ไม่ได้บอกว่าช่องนั้นมาจากวัตถุ, ย่อหน้า, เลเอาท์, มาสเตอร์ หรือระดับอื่น
+อย่าใช้ค่า [ColorFormat.getSchemeColor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/colorformat/) ในระดับท้องถิ่นเพียงอย่างเดียวเพื่อจัดประเภทการเติม ตัวอย่างเช่น ส่วนข้อความอาจไม่มีการกำหนดสกีมสีในระดับท้องถิ่น จึงค่า `NotDefined` แต่การเติมที่มีผลอาจสืบทอดสีธีมและแก้เป็น `Text1` หรือ `Accent6` ในทางกลับกัน `getSolidFillSchemeColor` บอกคุณว่าสล็อตธีมใดสร้างสีที่มีผล แต่ไม่ได้บอกว่าช่องนั้นมาจากวัตถุ, ย่อหน้า, เลย์เอาต์, มาสเตอร์ หรือระดับอื่น
 
-ตัวอย่างต่อไปนี้โหลดงานนำเสนอ, ตรวจสอบการเติมของทั้งรูปร่างและส่วนข้อความ, พิมพ์ค่า RGB สุดท้ายและสคีมที่สัมพันธ์, แล้วทำเครื่องหมายการเติมโซลิดที่ไม่ติดตามการเปลี่ยนสีธีม:
+ตัวอย่างต่อไปนี้โหลดการนำเสนอ, ตรวจสอบการเติมของรูปทรงและส่วนข้อความ, พิมพ์ค่า RGB สุดท้ายและสกีมสีที่เกี่ยวข้อง, และบันทึกการเติมทึบที่ไม่มีการติดตามการเปลี่ยนสีธีม:
 
 ```javascript
 const aspose = {};
@@ -659,15 +727,15 @@ try {
 }
 ```
 
-สาขา `NotDefined` ให้รายการตรวจสอบของการเติมโซลิดที่ไม่ตอบสนองต่อการเปลี่ยนช่องสีธีม ตรวจสอบวัตถุเหล่านั้นเมื่อ งานนำเสนอจำเป็นต้องสอดคล้องกับพาเลตแบรนด์ใหม่ ค่า RGB ที่รายงานยังแสดงลักษณะปัจจุบัน ในขณะที่ค่าสคีมอธิบายว่าลักษณะนั้นเชื่อมต่อกับธีมหรือไม่
+สาขา `NotDefined` ให้รายการตรวจสอบการเติมทึบที่ไม่ตอบสนองต่อการเปลี่ยนสีสกีมธีม ตรวจสอบวัตถุเหล่านั้นเมื่อการนำเสนอจำเป็นต้องสอดคล้องกับพาเลตต์แบรนด์ใหม่ ค่า RGB ที่รายงานยังคงแสดงลักษณะปัจจุบัน ส่วนค่าสกีมอธิบายว่าการปรากฏนั้นเชื่อมต่อกับธีมหรือไม่
 
-วัตถุที่มีรูปแบบที่มีผลเป็นสแนปช็อต หลังจากเปลี่ยนธีมงานนำเสนอ, การแทนที่ธีม, หรือการจัดรูปแบบที่สืบทอดใด ๆ ให้เรียก `getEffective` อีกครั้งและอ่านวัตถุการเติมที่มีผลใหม่ก่อนเปรียบเทียบหรือรายงานสี
+วัตถุที่มีรูปแบบที่คงที่เป็นสแนปชอต หลังจากเปลี่ยนธีมการนำเสนอ, การแทนที่ธีม, หรือการจัดรูปแบบสืบทอดใดๆ ให้เรียก `getEffective` อีกครั้งและอ่านอ็อบเจ็กต์การเติมที่มีผลใหม่ก่อนทำการเปรียบเทียบหรือรายงานสี
 
 ## **อ่านค่าธีมที่มีผล**
 
-วัตถุธีมดิบบอกว่ามีอะไรกำหนดไว้ที่ระดับใดระดับหนึ่ง ค่าที่มีผลบอกว่ารูปร่างหรือสไลด์ใช้อะไรจริงหลังจากสืบทอดและการแทนที่ในระดับท้องถิ่นถูกแก้ไข สำหรับสไลด์ ให้เรียก [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseoverridethememanager/). สำหรับพื้นหลัง ให้ใช้ [Background.getEffective](https://reference.aspose.com/slides/nodejs-java/aspose.slides/background/), และสำหรับการเติมให้ใช้ [FillFormat.getEffective](https://reference.aspose.com/slides/nodejs-java/aspose.slides/fillformat/)
+วัตถุธีมดิบบอกคุณว่ามีการกำหนดอะไรที่ระดับใดระดับหนึ่ง ค่าที่มีผลบอกคุณว่าสไลด์หรือรูปทรงใช้อะไรจริงหลังจากสืบทอดและการแทนที่ในระดับท้องถิ่น สำหรับสไลด์ ให้เรียก [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseoverridethememanager/) สำหรับพื้นหลังใช้ [Background.getEffective](https://reference.aspose.com/slides/nodejs-java/aspose.slides/background/) และสำหรับการเติมใช้ [FillFormat.getEffective](https://reference.aspose.com/slides/nodejs-java/aspose.slides/fillformat/)
 
-ตัวอย่างต่อไปนี้อ่านธีมที่มีผล, พื้นหลัง, และการเติมของรูปร่างแรกจากสไลด์:
+ตัวอย่างต่อไปนี้อ่านธีมที่มีผล, พื้นหลัง, และการเติมของรูปทรงแรกจากสไลด์:
 
 ```javascript
 const aspose = {};
@@ -696,22 +764,22 @@ try {
 }
 ```
 
-ใช้ข้อมูลที่มีผลสำหรับการวินิจฉัยการเรนเดอร์, การตรวจสอบ, และการเปรียบเทียบ หากคุณตรวจสอบเฉพาะ [Presentation.getMasterTheme](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presentation/getmastertheme/), คุณอาจพลาดมาสเตอร์, เลเอาท์, สไลด์, หรือการแทนที่รูปร่างที่เปลี่ยนลักษณะสุดท้าย
+ใช้ข้อมูลที่มีผลสำหรับการวินิจฉัยการเรนเดอร์, การตรวจสอบ, และการเปรียบเทียบ หากคุณตรวจสอบเฉพาะ [Presentation.getMasterTheme](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presentation/#getMasterTheme) คุณอาจพลาดการแทนที่ของมาสเตอร์, เลย์เอาต์, สไลด์, หรือรูปทรงที่เปลี่ยนลักษณะสุดท้าย
 
-## **FAQ**
+## **คำถามที่พบบ่อย**
 
-**การใช้ธีมภายนอกส่งผลต่อทุกสไลด์ในงานนำเสนอหรือไม่?**
+**การใช้ธีมภายนอกจะส่งผลต่อทุกสไลด์ในงานนำเสนอหรือไม่?**
 
-ไม่. [MasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/nodejs-java/aspose.slides/masterslide/) จะกำหนดให้เฉพาะสไลด์ที่พึ่งพามาสเตอร์ที่เลือกเท่านั้น สไลด์ที่ใช้มาสเตอร์อื่นจะคงธีมเดิม
+ไม่. [MasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/nodejs-java/aspose.slides/masterslide/) จะกำหนดสไลด์ที่ขึ้นกับมาสเตอร์ที่เลือกเท่านั้น สไลด์ที่ใช้มาสเตอร์อื่นจะคงธีมเดิม
 
 **ฉันสามารถใช้ธีมกับสไลด์เดียวโดยไม่เปลี่ยนมาสเตอร์ได้หรือไม่?**
 
-ได้. ใช้ [SlideThemeManager](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slidethememanager/) ของสไลด์และเริ่มต้นธีมแทนที่ การเปลี่ยนแปลงจะอยู่ในระดับสไลด์เท่านั้น; สไลด์อื่น ๆ ยังคงสืบทอดธีมเดิม
+ได้. ใช้ [SlideThemeManager](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slidethememanager/) ของสไลด์และเริ่มต้นธีมแทนที่ การเปลี่ยนแปลงจะอยู่ในระดับสไลด์เท่านั้น; สไลด์อื่นจะคงการสืบทอดธีมเดิม
 
 **วิธีที่ปลอดภัยที่สุดในการนำธีมจากงานนำเสนอหนึ่งไปยังอีกงานนำเสนอหนึ่งคืออะไร?**
 
-เมื่อนำสไลด์และรักษาลักษณะต้นฉบับ ให้คัดลอกมาสเตอร์ต้นฉบับไปยังปลายทางและคัดลอกสไลด์ด้วยมาสเตอร์นั้นโดยใช้ [MasterSlideCollection.addClone](https://reference.aspose.com/slides/nodejs-java/aspose.slides/masterslidecollection/) และ [SlideCollection.addClone](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slidecollection/) วิธีนี้จะเก็บมาสเตอร์, เลเอาท์, และธีมไว้ด้วยกัน
+เมื่อย้ายสไลด์และต้องการรักษาลักษณะต้นฉบับ ให้คัดลอกมาสเตอร์ต้นทางเข้าไปในปลายทางและคัดลอกสไลด์ด้วยมาสเตอร์นั้นโดยใช้ [MasterSlideCollection.addClone](https://reference.aspose.com/slides/nodejs-java/aspose.slides/masterslidecollection/) และ [SlideCollection.addClone](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slidecollection/) วิธีนี้ทำให้มาสเตอร์, เลย์เอาต์, และธีมอยู่ด้วยกัน
 
 **ฉันจะดูค่าที่มีผลหลังจากสืบทอดและการแทนที่ได้อย่างไร?**
 
-ใช้ [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseoverridethememanager/) สำหรับสไลด์หรือธีมเลเอาท์และเมธอดข้อมูลที่มีผลที่สอดคล้องสำหรับวัตถุรูปแบบ เช่น [Background.getEffective](https://reference.aspose.com/slides/nodejs-java/aspose.slides/background/) และ [FillFormat.getEffective](https://reference.aspose.com/slides/nodejs-java/aspose.slides/fillformat/). API เหล่านี้คืนค่าที่แก้ไขแล้วหลังจากสืบทอดและการแทนที่ถูกนำมาใช้.
+ใช้ [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseoverridethememanager/) สำหรับสไลด์หรือธีมเลย์เอาต์และเมธอดข้อมูลที่มีผลที่สอดคล้องสำหรับวัตถุรูปแบบ เช่น [Background.getEffective](https://reference.aspose.com/slides/nodejs-java/aspose.slides/background/) และ [FillFormat.getEffective](https://reference.aspose.com/slides/nodejs-java/aspose.slides/fillformat/) API เหล่านี้จะคืนค่าที่แก้ไขแล้วหลังจากสืบทอดและการแทนที่ถูกนำไปใช้

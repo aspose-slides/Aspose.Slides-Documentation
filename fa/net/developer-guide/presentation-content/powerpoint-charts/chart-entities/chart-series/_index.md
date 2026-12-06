@@ -1,11 +1,11 @@
 ---
-title: مدیریت سری‌های داده نمودار در ارائه‌ها در .NET
-linktitle: سری‌های داده
+title: مدیریت سری‌های داده نمودار در ارائه‌ها با .NET
+linktitle: سری داده‌ها
 type: docs
 url: /fa/net/chart-series/
 keywords:
 - سری نمودار
-- هم‌پوشانی سری
+- همپوشانی سری
 - رنگ سری
 - رنگ دسته
 - نام سری
@@ -16,33 +16,33 @@ keywords:
 - .NET
 - C#
 - Aspose.Slides
-description: "با C# یاد بگیرید چگونه سری‌های نمودار، نقاط داده، سلول‌های کتاب‌کار، قالب‌بندی، هم‌پوشانی، عرض شکاف و مقادیر منفی را در ارائه‌ها مدیریت کنید."
+description: "یاد بگیرید چگونه سری‌های نمودار، نقاط داده، سلول‌های دفتر کار، قالب‌بندی، همپوشانی، عرض فاصله و مقادیر منفی را در ارائه‌ها با C# مدیریت کنید."
 ---
 ## **نمای کلی**
 
-یک نمودار می‌تواند مقادیر رسم‌شده خود را در سلول‌های کتاب‌کار یا به‌صورت مستقیم به‌عنوان مقادیر عددی ثابت ذخیره کند. یک [IChartSeries](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/) نمایانگر یک مجموعه از مقادیر مرتبط است و هر [IChartDataPoint](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/) نمایانگر یک نقطه در آن مجموعه است. اشیاء [IChartCategory](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartcategory/) برچسب‌ها یا مقادیر گروه‌بندی مشترک بین مجموعه‌ها را فراهم می‌کنند. در نمودارهایی که با داده‌های پیش‌فرض ایجاد می‌شوند، نام‌های مجموعه، دسته‌ها و مقادیر نقاط از اشیاء [IChartDataCell](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatacell/) کتاب‌کار نمودار استفاده می‌کنند.
+یک نمودار می‌تواند مقادیر رسم‌شده خود را در سلول‌های دفتر کار یا به صورت مقادیر عددی مستقیم ذخیره کند. یک [IChartSeries](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/) یک مجموعه مقادیر مرتبط را نمایندگی می‌کند و هر [IChartDataPoint](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/) یک نقطه در آن مجموعه را نشان می‌دهد. اشیاء [IChartCategory](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartcategory/) برچسب‌ها یا مقادیر گروه‌بندی مشترک بین مجموعه‌ها را فراهم می‌کنند. در نمودارهای ساخته‌شده با داده‌های پیش‌فرض، نام‌های مجموعه، دسته‌ها و مقادیر نقاط از اشیاء [IChartDataCell](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatacell/) موجود در دفتر کار نمودار استفاده می‌کنند.
 
-برای یک نمودار دسته‌ای معمول، کتاب‌کار پیش‌فرض از ردیف 0 برای نام‌های مجموعه، ستون 0 برای نام‌های دسته و بقیه سلول‌ها برای مقادیر مجموعه استفاده می‌کند. ایندکس‌های برگه کاری، ردیف و ستون که به [IChartDataWorkbook.GetCell](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdataworkbook/getcell/) پاس می‌شوند، صفر‑مبتنی هستند. این چیدمان زمانی مفید است که نموداری با داده‌های پیش‌فرض بسازید، اما فرض نکنید که تمام نمودارهای موجود از آن استفاده می‌کنند. برای یک ارائه بارگذاری‌شده، قبل از تغییر مقادیر کتاب‌کار سلول‌های ارجاع دهده شده توسط مجموعه‌ها، دسته‌ها و نقاط داده را بررسی کنید.
+برای یک نمودار دسته‌ای معمولی، دفتر کار پیش‌فرض ردیف 0 را برای نام‌های مجموعه، ستون 0 را برای نام‌های دسته و بقیه سلول‌ها را برای مقادیر مجموعه اختصاص می‌دهد. ایندکس‌های کاربرگ، ردیف و ستون که به [IChartDataWorkbook.GetCell](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdataworkbook/getcell/) پاس می‌شوند، صفر‑مبنایی هستند. این چیدمان وقتی نموداری با داده‌های پیش‌فرض ایجاد می‌کنید مفید است، اما فرض نکنید که هر نمودار موجود از آن استفاده می‌کند. برای یک ارائهٔ بارگذاری‌شده، قبل از تغییر مقادیر دفتر کار، سلول‌های ارجاع‌داده‌شده توسط مجموعه‌ها، دسته‌ها و نقاط داده را بررسی کنید.
 
-تنظیمات نمودار در سه دامنه متفاوت قرار دارند:
+تنظیمات نمودار دارای سه دامنهٔ متفاوت هستند:
 
-- تنظیمات در سطح مجموعه، مانند [IChartSeries.Format](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/format/)، ظاهر پیش‌فرض همه نقاط یک مجموعه را تعیین می‌کند.
-- تنظیمات نقطه داده، مانند [IChartDataPoint.Format](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/format/)، ظاهر مجموعه را برای یک نقطه بازنویسی می‌کند.
-- تنظیمات گروهی برای مجموعه‌های سازگاری که به همان [IChartSeriesGroup](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/) تعلق دارند، اعمال می‌شود. برای تنظیم گزینه‌هایی مانند هم‌پوشانی یا عرض شکاف، از [IChartSeries.ParentSeriesGroup](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/parentseriesgroup/) استفاده کنید.
+- تنظیمات سطح‑مجموعه، مانند [IChartSeries.Format](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/format/)، ظاهر پیش‌فرض همهٔ نقاط یک مجموعه را فراهم می‌کند.
+- تنظیمات نقطهٔ‑داده، مانند [IChartDataPoint.Format](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/format/)، ظاهر مجموعه را برای یک نقطه خاص بازنویسی می‌کند.
+- تنظیمات گروهی برای مجموعه‌های سازگاری که به همان [IChartSeriesGroup](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/) تعلق دارند، اعمال می‌شود. برای تنظیم گزینه‌هایی مانند هم‌پوشانی یا عرض فاصله، از [IChartSeries.ParentSeriesGroup](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/parentseriesgroup/) استفاده کنید.
 
-زمانی که پر کردن صریحی برای نقطه یا مجموعه تنظیم نشده باشد، سبک و تم نمودار ظاهر خودکار را تعیین می‌کند. وقتی هم تنظیمات مجموعه و هم تنظیمات نقطه وجود داشته باشد، تنظیمات نقطه برای آن نقطه اولویت دارد.
+زمانی که پر کردن صریح برای نقطه یا مجموعه‌ای تنظیم نشده باشد، استایل و تم نمودار ظاهر خودکار را تعیین می‌کند. وقتی هم تنظیمات مجموعه و هم نقطه وجود داشته باشد، تنظیمات نقطه برای آن نقطه اولویت دارد.
 
-![chart-series-powerpoint](chart-series-powerpoint.png)
+![نمودار‑سری‑پاورپوینت](chart-series-powerpoint.png)
 
-برای یک نمودار استوانه‌ای خوشه‌ای، نگاه کنید که چگونه [تغییر نوع سری ۳D یا شکل میله](/slides/fa/net/3d-chart/#change-the-3d-series-type-and-bar-shape) بر اولین سری تأثیر می‌گذارد.
+برای یک نمودار استوانه‌ای خوشه‌ای، ببینید که چگونه [تغییر نوع سری ۳بعدی یا شکل میله](/slides/fa/net/3d-chart/#change-the-3d-series-type-and-bar-shape) بر اولین سری تأثیر می‌گذارد.
 
-## **تنظیم مقادیر سری با مقادیر عددی ثابت**
+## **تنظیم مقادیر مجموعه با استفاده از مقادیر عددی مستقیم**
 
-وقتی مقادیر سری از داده‌های برنامه یا محاسبات می‌آیند و نیازی به ارجاع به سلول‌های برگه کاری ندارند، از مقادیر عددی ثابت استفاده کنید. قبل از اختصاص [Value](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/value/) هر نقطه، [DataSourceTypeForValues](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/datasourcetypeforvalues/) را به [DataSourceType.DoubleLiterals](https://reference.aspose.com/slides/net/aspose.slides.charts/datasourcetype/) تنظیم کنید و از [AsLiteralDouble](https://reference.aspose.com/slides/net/aspose.slides.charts/idoublechartvalue/asliteraldouble/) استفاده کنید.
+وقتی مقادیر مجموعه از داده‌های برنامه یا محاسبات می‌آیند و نیازی به ارجاع به سلول‌های کاربرگ ندارند، از مقادیر عددی مستقیم استفاده کنید. قبل از اختصاص [Value](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/value/) هر نقطه، [DataSourceTypeForValues](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/datasourcetypeforvalues/) را به [DataSourceType.DoubleLiterals](https://reference.aspose.com/slides/net/aspose.slides.charts/datasourcetype/) تنظیم کنید و سپس از [AsLiteralDouble](https://reference.aspose.com/slides/net/aspose.slides.charts/idoublechartvalue/asliteraldouble/) استفاده کنید.
 
-تنظیم مجموعه، نوع منبع تمام مقادیر نقاط در همان سری را کنترل می‌کند. [Value.DataSourceType](https://reference.aspose.com/slides/net/aspose.slides.charts/ibasechartvalue/datasourcetype/) هر نقطه نوع انتخاب‌شده را گزارش می‌دهد؛ آن را از طریق تنظیم مجموعه تغییر دهید. با `Worksheet`، برای دسترسی به سلول ارجاع‌شده از [AsCell](https://reference.aspose.com/slides/net/aspose.slides.charts/isinglecellchartvalue/ascell/) استفاده کنید. با `DoubleLiterals`، از `AsLiteralDouble` برای خواندن یا نوشتن مستقیم عدد استفاده کنید.
+این تنظیم کلی نوع منبع همهٔ مقادیر نقاط در آن مجموعه را کنترل می‌کند. [Value.DataSourceType](https://reference.aspose.com/slides/net/aspose.slides.charts/ibasechartvalue/datasourcetype/) هر نقطه نوع انتخاب‌شده را گزارش می‌کند؛ آن را از طریق تنظیم کلی تغییر دهید. با `Worksheet` می‌توانید برای دسترسی به سلول ارجاع‌شده از [AsCell](https://reference.aspose.com/slides/net/aspose.slides.charts/isinglecellchartvalue/ascell/) استفاده کنید. با `DoubleLiterals` از `AsLiteralDouble` برای خواندن یا نوشتن مستقیم عدد استفاده می‌کنید.
 
-مثال زیر یک نمودار ستونی با مجموعه‌ها و دسته‌های پیش‌فرض ایجاد می‌کند، سپس مقادیر محاسبه‌شده 10، 20 و غیره را به نقاط موجود اولین سری اختصاص می‌دهد. پس از ذخیره ارائه، آن را دوباره باز می‌کند و مقادیر ذخیره‌شده را چاپ می‌کند.
+مثال زیر یک نمودار ستونی با مجموعه‌ها و دسته‌های پیش‌فرض ایجاد می‌کند، سپس مقادیر محاسبه‌شدهٔ ۱۰، ۲۰ و به همین ترتیب را به نقاط موجود مجموعهٔ اول اختصاص می‌دهد. سپس ارائه را ذخیره، دوباره باز و مقادیر ذخیره‌شده را چاپ می‌کند.
 
 ```cs
 using System;
@@ -74,15 +74,15 @@ foreach (var point in reopenedSeries.DataPoints)
 }
 ```
 
-نوع منبع مقدار نقطه جدا از [IChartData.DataSourceType](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdata/datasourcetype/) است که پیکربندی کتاب‌کار داخلی یا خارجی نمودار را شناسایی می‌کند. استفاده از مقادیر عددی ثابت به‌تنهایی کتاب‌کار توکار را حذف نمی‌کند. در این مثال، کتاب‌کار برای برچسب‌های دسته، نام‌های مجموعه و سایر مجموعه‌ها در دسترس می‌ماند. برای مدیریت کتاب‌کار به [Workbook نمودار](/slides/fa/net/chart-workbook/) مراجعه کنید.
+نوع منبع مقدار نقطه جدا از [IChartData.DataSourceType](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdata/datasourcetype/) است که پیکربندی دفتر کار داخلی یا خارجی نمودار را شناسایی می‌کند. استفاده از مقادیر عددی مستقیم به تنهایی دفتر کار توکار را حذف نمی‌کند. در این مثال، دفتر کار برای برچسب‌های دسته، نام‌های مجموعه و سایر مجموعه‌ها در دسترس می‌ماند. برای مدیریت دفتر کار به [Chart Workbook](/slides/fa/net/chart-workbook/) مراجعه کنید.
 
-برای نمودارهای پراکندگی و حباب، [DataSourceTypeForXValues](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/datasourcetypeforxvalues/) و [DataSourceTypeForYValues](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/datasourcetypeforyvalues/) را تنظیم کنید تا منابع برای [XValue](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/xvalue/) و [YValue](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/yvalue/) انتخاب شوند. نمودارهای حباب همچنین از [DataSourceTypeForBubbleSizes](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/datasourcetypeforbubblesizes/) برای [BubbleSize](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/bubblesize/) استفاده می‌کنند. هر منبع مربوطه را قبل از اختصاص اعداد به ویژگی `AsLiteralDouble` مربوطه، به `DoubleLiterals` تنظیم کنید.
+برای نمودارهای پراکنش و حباب، برای انتخاب منبع [XValue](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/xvalue/) و [YValue](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/yvalue/) به ترتیب [DataSourceTypeForXValues](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/datasourcetypeforxvalues/) و [DataSourceTypeForYValues](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/datasourcetypeforyvalues/) را تنظیم کنید. نمودارهای حبابی همچنین از [DataSourceTypeForBubbleSizes](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/datasourcetypeforbubblesizes/) برای [BubbleSize](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/bubblesize/) استفاده می‌کنند. پیش از اختصاص عددها، هر منبع مربوطه را به `DoubleLiterals` تنظیم کرده و سپس از ویژگی `AsLiteralDouble` آن مقدار استفاده کنید.
 
-## **تنظیم هم‌پوشانی سری نمودار**
+## **تنظیم همپوشانی مجموعهٔ نمودار**
 
-[IChartSeries.Overlap](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/overlap/) نشان می‌دهد که میله‌ها یا ستون‌ها در یک نمودار ۲D تا چه اندازه با هم هم‌پوشانی دارند؛ مقدار از ‑۱۰۰ تا ۱۰۰ درصد است. این یک تصویر فقط‑خواندنی از تنظیمات گروه سری والد است. برای به‌روز کردن تمام مجموعه‌های سازگار در همان گروه، [IChartSeriesGroup.Overlap](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/overlap/) را تنظیم کنید. این گزینه فقط برای انواع نموداری که میله‌ها یا ستون‌های گروهی را نمایش می‌دهند، اعمال می‌شود؛ در نمودار ترکیبی بر گروه‌های سری نامرتبط تأثیری ندارد.
+[IChartSeries.Overlap](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/overlap/) نشان می‌دهد که میله‌ها یا ستون‌ها در یک نمودار ۲بعدی تا چه اندازه همپوشانی دارند؛ مقدار از –۱۰۰ تا ۱۰۰ درصد است. این مقدار فقط یک پیش‌بینی فقط‑خواندنی از تنظیمات گروه والد است. برای به‌روزرسانی تمام مجموعه‌های سازگار در آن گروه، [IChartSeriesGroup.Overlap](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/overlap/) را تنظیم کنید. این گزینه فقط برای انواع نموداری که میله‌ها یا ستون‌های گروهی را نمایش می‌دهند اعمال می‌شود؛ در نمودار ترکیبی بر گروه‌های سری نامرتبط تأثیری ندارد.
 
-مثال زیر هم‌پوشانی گروهی که شامل اولین سری است را تنظیم می‌کند:
+مثال زیر همپوشانی گروهی که شامل اولین مجموعه است را تنظیم می‌کند:
 
 ```cs
 using Aspose.Slides;
@@ -96,7 +96,7 @@ const sbyte overlapPercent = 30;
 using var presentation = new Presentation();
 var slide = presentation.Slides[firstSlideIndex];
 
-// نمودار جدید شامل سری‌های نمونه، دسته‌ها و مقادیر است.
+// نمودار جدید شامل مجموعه‌های نمونه، دسته‌ها و مقادیر است.
 var chart = slide.Shapes.AddChart(ChartType.ClusteredColumn, 20, 20, 500, 200);
 
 var series = chart.ChartData.Series[firstSeriesIndex];
@@ -107,13 +107,13 @@ presentation.Save("series_overlap.pptx", SaveFormat.Pptx);
 
 نتیجه:
 
-![The series overlap](series_overlap.png)
+![همپوشانی سری‌ها](series_overlap.png)
 
 ## **تغییر رنگ پر کردن سری**
 
-از [IChartSeries.Format](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/format/) برای تنظیم پر کردن پیش‌فرض تمام سری استفاده کنید. اگر برای یک نقطه پر کردن صریحی تنظیم شده باشد، تنظیمات [IChartDataPoint.Format](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/format/) رنگ پر کردن آن نقطه را بازنویسی می‌کند.
+از [IChartSeries.Format](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/format/) برای تعیین پر رنگ پیش‌فرض یک سری کامل استفاده کنید. اگر برای یک نقطه پر کردن صریحی تنظیم شده باشد، تنظیمات [IChartDataPoint.Format](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/format/) آن نقطه، پر کردن سری را نادیده می‌گیرد.
 
-مثال زیر پر کردن آبی سالی‌دار را به اولین سری اعمال می‌کند:
+مثال زیر پر رنگ ثابت آبی را به اولین سری اعمال می‌کند:
 
 ```cs
 using System.Drawing;
@@ -138,11 +138,11 @@ presentation.Save("series_color.pptx", SaveFormat.Pptx);
 
 نتیجه:
 
-![The color of the series](series_color.png)
+![رنگ سری](series_color.png)
 
 ## **تغییر نام سری**
 
-نام یک سری در کتاب‌کار داده‌های نمودار ذخیره می‌شود و معمولاً در افسانه نمایش داده می‌شود. در کتاب‌کار پیش‌فرض که برای یک نمودار ستونی خوشه‌ای ایجاد می‌شود، سلول B1 در ردیف 0، ستون 1 قرار دارد و نام اولین سری را دارد. ثابت‌های نامگذاری در مثال زیر این ساختار را صریح می‌کند:
+نام یک سری در دفتر کار داده‌های نمودار ذخیره می‌شود و معمولاً در افسانه (legend) نمایش داده می‌شود. در دفتر کار پیش‌فرض ایجاد شده برای یک نمودار ستونی خوشه‌ای، سلول B1 در ردیف 0، ستون 1 قرار دارد و نام اولین سری را شامل می‌شود. ثابت‌های نام‌گذاری در مثال زیر این ساختار را صریحاً نشان می‌دهند:
 
 ```cs
 using Aspose.Slides;
@@ -166,7 +166,7 @@ seriesNameCell.Value = "Revenue";
 presentation.Save("series_name.pptx", SaveFormat.Pptx);
 ```
 
-همچنین می‌توانید سلولی را که توسط [IChartSeries.Name](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/name/) ارجاع شده است، به‌روزرسانی کنید. این رویکرد از فرض ردیف و ستون خاصی در یک نمودار موجود جلوگیری می‌کند:
+همچنین می‌توانید مستقیماً به سلولی که توسط [IChartSeries.Name](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/name/) ارجاع داده شده است، مقداردهی کنید. این روش از فرض یک ردیف و ستون خاص در یک نمودار موجود جلوگیری می‌کند:
 
 ```cs
 using Aspose.Slides;
@@ -191,15 +191,15 @@ presentation.Save("series_name.pptx", SaveFormat.Pptx);
 
 نتیجه:
 
-![The series name](series_name.png)
+![نام سری](series_name.png)
 
-### **ایجاد سری با نامی ترکیبی از چند سلول**
+### **ایجاد یک سری با نام ترکیبی از چند سلول**
 
-یک نام سری ترکیبی وقتی مفید است که نام محصول و دوره گزارش در سلول‌های جداگانه کتاب‌کار ذخیره شوند. به‌عنوان مثال، می‌توانید `Product A` در B1 و `2026` در C1 را در یک نام سری ترکیب کنید در حالی که هر دو بخش به سلول‌های منبع خود پیوند دارند.
+یک نام سری ترکیبی زمانی مفید است که نام محصول و دورهٔ گزارش در سلول‌های جداگانهٔ دفتر کار ذخیره شوند. برای مثال، می‌توانید `Product A` در B1 و `2026` در C1 را ترکیب کنید و در عین حال هر دو بخش به سلول‌های منبع خود متصل بمانند.
 
-از [IChartDataWorkbook.GetCellCollection](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdataworkbook/getcellcollection/) برای دریافت بازه نام استفاده کنید، سپس آن مجموعه را به [IChartSeriesCollection.Add](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriescollection/add/) پاس دهید. پارامتر `skipHiddenCells` تعیین می‌کند آیا سلول‌های مخفی شامل شوند یا نه: `true` آن‌ها را حذف می‌کند، `false` شامل می‌شود. این مثال از `false` برای شامل کردن همه سلول‌های بازه نام استفاده می‌کند.
+از [IChartDataWorkbook.GetCellCollection](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdataworkbook/getcellcollection/) برای دریافت محدودهٔ نام استفاده کنید و سپس آن مجموعه را به [IChartSeriesCollection.Add](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriescollection/add/) پاس دهید. آرگومان `skipHiddenCells` تعیین می‌کند که آیا سلول‌های پنهان نیز شامل شوند یا نه: `true` آنها را حذف می‌کند، در حالی که `false` شامل می‌شود. این مثال از `false` برای شامل کردن تمام سلول‌های محدودهٔ نام استفاده می‌کند.
 
-مثال زیر یک ارائه با یک سری و دو نقطه داده ایجاد می‌کند. سلول‌های B1:C1 فقط نام سری را فراهم می‌کنند؛ A2:A3 برچسب‌های دسته را فراهم می‌کنند و B2:B3 مقادیر عددی را فراهم می‌کنند.
+مثال زیر یک ارائه با یک سری و دو نقطه داده ایجاد می‌کند. سلول‌های B1:C1 فقط نام سری را فراهم می‌کنند؛ A2:A3 برچسب‌های دسته و B2:B3 مقادیر عددی را فراهم می‌کنند.
 
 ```cs
 using Aspose.Slides;
@@ -218,13 +218,13 @@ chart.HasLegend = true;
 var workbook = chart.ChartData.ChartDataWorkbook;
 workbook.Clear(0);
 
-// این دو سلول نام سری را ارائه می‌دهند.
+// این دو سلول نام سری را تامین می‌کنند.
 workbook.GetCell(0, 0, 1, "Product A");
 workbook.GetCell(0, 0, 2, "2026");
 var nameCells = workbook.GetCellCollection("Sheet1!$B$1:$C$1", skipHiddenCells: false);
 var series = chart.ChartData.Series.Add(nameCells, ChartType.ClusteredColumn);
 
-// Separate cells supply the categories and numeric data points.
+// سلول‌های جداگانه دسته‌ها و نقاط داده عددی را تامین می‌کنند.
 var northCategory = workbook.GetCell(0, 1, 0, "North");
 var southCategory = workbook.GetCell(0, 2, 0, "South");
 chart.ChartData.Categories.Add(northCategory);
@@ -237,13 +237,40 @@ series.DataPoints.AddDataPointForBarSeries(southValue);
 presentation.Save("composite_series_name.pptx", SaveFormat.Pptx);
 ```
 
-نام سری حاصل `Product A 2026` است که بین دو مقدار سلولی یک فاصله دارد. افسانه این را به‌عنوان یک ورودی برای هر دو ستون نمایش می‌دهد. تصویر زیر از ارائه ذخیره‌شده رندر شده است:
+نام سری حاصل `Product A 2026` است که بین دو مقدار سلولی یک فاصله دارد. افسانه این نام را به عنوان یک ورودی برای هر دو ستون نمایش می‌دهد. تصویر زیر از ارائه ذخیره‌شده رندر شده است:
 
-![Column chart with North and South values and the composite series name Product A 2026 in the legend](composite_series_name.png)
+![نمودار ستونی با مقادیر شمال و جنوب و نام ترکیبی سری Product A 2026 در افسانه](composite_series_name.png)
 
-## **دریافت رنگ پر کردن خودکار سری**
+### **دریافت سلول‌های منبع نام‌های سری**
 
-[IChartSeries.GetAutomaticSeriesColor](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/getautomaticseriescolor/) رنگی را که بر اساس اندیس سری و سبک نمودار محاسبه می‌شود، برمی‌گرداند. این همان رنگی است که وقتی پر کردن سری به‌طور صریح تعریف نشده باشد، استفاده می‌شود. فراخوانی این متد فقط رنگ محاسبه‌شده را می‌خواند؛ رنگ جدیدی را اعمال نمی‌کند.
+برای فهمیدن منبع یک نام سری، مقدار [IChartSeries.Name](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/name/) را بخوانید و [DataSourceType](https://reference.aspose.com/slides/net/aspose.slides.charts/ibasechartvalue/datasourcetype/) آن را بررسی کنید. برای `Worksheet`، متد [GetCellsAddressInWorkbook](https://reference.aspose.com/slides/net/aspose.slides.charts/istringchartvalue/getcellsaddressinworkbook/) آدرس سلول‌هایی را برمی‌گرداند که نام را تأمین می‌کنند. این آدرس شامل مقادیر عددی سری نیست و محدودهٔ کامل داده‌های نمودار را توصیف نمی‌کند.
+
+برای انواع منبع دیگر، این متد رشتهٔ خالی برمی‌گرداند. یک سری همچنان می‌تواند نامی داشته باشد، مثلاً یک مقدار متنی ثابت، حتی زمانی که آدرس کاربرگ در دسترس نیست.
+
+مثال زیر فرض می‌کند که اولین شکل در اولین اسلاید `sample.pptx` یک نمودار است. برخی نام‌های سری از سلول‌های کاربرگ می‌آیند و یکی از یک مقدار متنی ثابت. مثال هر نام، نوع منبع آن و آدرس کاربرگ (در صورت وجود) را چاپ می‌کند.
+
+```cs
+using System;
+using Aspose.Slides;
+using Aspose.Slides.Charts;
+
+using var presentation = new Presentation("sample.pptx");
+var chart = (IChart)presentation.Slides[0].Shapes[0];
+
+foreach (var series in chart.ChartData.Series)
+{
+    var name = series.Name;
+    var address = name.GetCellsAddressInWorkbook();
+
+    Console.WriteLine($"Series name: {name}");
+    Console.WriteLine($"Data source: {name.DataSourceType}");
+    Console.WriteLine(string.IsNullOrEmpty(address) ? "No worksheet address is available for this source type." : $"Worksheet address: {address}");
+}
+```
+
+## **دریافت رنگ پر خودکار سری**
+
+[IChartSeries.GetAutomaticSeriesColor](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/getautomaticseriescolor/) رنگی را برمی‌گرداند که بر اساس اندیس سری و استایل نمودار محاسبه شده است. این همان رنگی است که وقتی پر کردن سری به‌طور صریح تعریف نشده باشد استفاده می‌شود. فراخوانی این متد فقط رنگ محاسبه‌شده را می‌خواند و پر رنگ جدیدی تخصیص نمی‌دهد.
 
 مثال زیر رنگ خودکار هر سری پیش‌فرض را چاپ می‌کند:
 
@@ -268,7 +295,7 @@ for (var seriesIndex = 0; seriesIndex < seriesCount; seriesIndex++)
 }
 ```
 
-خروجی نمونه برای سبک پیش‌فرض نمودار:
+خروجی نمونه برای استایل پیش‌فرض نمودار:
 
 ```text
 Series 0: ff4f81bd
@@ -276,13 +303,13 @@ Series 1: ffc0504d
 Series 2: ff9bbb59
 ```
 
-رنگ‌های دقیق بسته به سبک و تم نمودار متفاوت هستند.
+رنگ‌های دقیق بسته به استایل و تم نمودار متفاوت هستند.
 
-## **تنظیم رنگ پر کردن معکوس برای یک سری نمودار**
+## **تنظیم رنگ پر معکوس برای یک سری نمودار**
 
-برای سری‌های میله، ستون و حباب، می‌توانید [IChartSeries.InvertIfNegative](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/invertifnegative/) را فعال کنید تا مقادیر منفی با رنگ پر کردن متفاوتی نمایش داده شوند. پر کردن عادی سری را به‌صورت سالی‌دار تنظیم کنید، معکوس‌سازی را فعال کنید و رنگ منفی را از طریق [IChartSeries.InvertedSolidFillColor](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/invertedsolidfillcolor/) اختصاص دهید. اعداد منفی در کتاب‌کار بدون تغییر می‌مانند؛ فقط رنگ نمایش آن‌ها تغییر می‌کند.
+برای سری‌های میله‌ای، ستونی و حبابی، می‌توانید با استفاده از [IChartSeries.InvertIfNegative](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/invertifnegative/) مقادیر منفی را با یک پر رنگ متفاوت نمایش دهید. پر رنگ معمولی سری را به رنگ ثابت تنظیم کنید، معکوس‌سازی را فعال کنید و رنگ مقدار منفی را از طریق [IChartSeries.InvertedSolidFillColor](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/invertedsolidfillcolor/) اختصاص دهید. اعداد منفی در دفتر کار بدون تغییر باقی می‌مانند؛ فقط رنگ نمایش آنها تغییر می‌کند.
 
-مثال زیر داده‌های پیش‌فرض نمودار را با یک سری جایگزین می‌کند. ردیف 0 برگه کاری نام سری را دارد، ستون 0 نام‌های دسته و ستون 1 مقادیر را دارد:
+مثال زیر داده‌های پیش‌فرض نمودار را با یک سری جایگزین می‌کند. ردیف 0 کاربرگ نام سری را دارد، ستون 0 نام دسته‌ها و ستون 1 مقادیر را در بر می‌گیرد:
 
 ```cs
 using System.Drawing;
@@ -337,9 +364,9 @@ presentation.Save("inverted_solid_fill_color.pptx", SaveFormat.Pptx);
 
 نتیجه:
 
-![The inverted solid fill color](inverted_solid_fill_color.png)
+![رنگ پر ثابت معکوس‌شده](inverted_solid_fill_color.png)
 
-می‌توانید معکوس‌سازی را برای یک نقطه از طریق [IChartDataPoint.InvertIfNegative](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/invertifnegative/) فعال کنید. در مثال زیر معکوس‌سازی برای سری غیرفعال و فقط برای نقطه انتخاب‌شده فعال می‌شود. همچنین به نقطه مقدار منفی اختصاص داده می‌شود تا اثر قابل مشاهده باشد:
+می‌توانید معکوس‌سازی را برای یک نقطه خاص از طریق [IChartDataPoint.InvertIfNegative](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/invertifnegative/) فعال کنید. در مثال زیر، معکوس‌سازی برای سری غیرفعال و فقط برای نقطهٔ انتخاب‌شده فعال است. همچنین به این نقطه مقدار منفی اختصاص داده می‌شود تا اثر قابل رؤیت باشد:
 
 ```cs
 using System.Drawing;
@@ -371,11 +398,11 @@ dataPoint.InvertIfNegative = true;
 presentation.Save("data_point_invert_color_if_negative.pptx", SaveFormat.Pptx);
 ```
 
-## **پاک‌سازی مقدار یک نقطه داده خاص**
+## **پاک کردن مقدار یک نقطه داده خاص**
 
-برای خالی کردن یک نقطه بدون حذف نقاط دیگر، سلول کتاب‌کار پشت آن را به `null` تنظیم کنید. برای یک نمودار ستونی، مقدار رسم‌شده از طریق [IChartDataPoint.YValue](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/yvalue/) در دسترس است. نقطه داده در همان موقعیت دسته باقی می‌ماند، اما نمودار مقدار آن را بر اساس تنظیمات مقدار خالی نمودار به‌عنوان خالی در نظر می‌گیرد.
+برای خالی کردن یک نقطه بدون حذف نقاط دیگر، سلول دفتر کار پشت آن را به `null` تنظیم کنید. برای یک نمودار ستونی، مقدار رسم‑شده از طریق [IChartDataPoint.YValue](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/yvalue/) در دسترس است. نقطهٔ داده در همان موقعیت دسته باقی می‌ماند، اما نمودار بر پایه تنظیمات خالی‑مقدار خود، آن را به‌عنوان نقطهٔ خالی در نظر می‌گیرد.
 
-مثال زیر فقط نقطه دوم اولین سری را پاک می‌کند:
+مثال زیر فقط نقطهٔ دوم در اولین سری را پاک می‌کند:
 
 ```cs
 using Aspose.Slides;
@@ -398,17 +425,17 @@ dataPoint.YValue.AsCell.Value = null;
 presentation.Save("clear_data_point_value.pptx", SaveFormat.Pptx);
 ```
 
-نمودارهای پراکندگی از سلول‌های X و Y جداگانه استفاده می‌کنند و نمودارهای حباب نیز از یک سلول اندازه استفاده می‌کنند. فقط سلولی را که نمایانگر مقداری است که می‌خواهید حذف کنید، پاک کنید. وقتی می‌خواهید نقاط دیگر را نگه دارید، از [IChartDataPointCollection.Clear](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/clear/) استفاده نکنید، زیرا این متد تمام نقاط را از مجموعه حذف می‌کند.
+نمودارهای پراکنش از سلول‌های X و Y جداگانه استفاده می‌کنند و نمودارهای حبابی نیز از سلول اندازه استفاده می‌کنند. فقط سلولی را که نمایانگر مقداری است که می‌خواهید حذف کنید، پاک کنید. هنگام نیاز به نگه داشتن نقاط دیگر، از فراخوانی [IChartDataPointCollection.Clear](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/clear/) خودداری کنید؛ زیرا این متد تمام نقاط مجموعه را حذف می‌کند.
 
 ## **کنترل نمایش سلول‌های خالی**
 
-سلول‌های مخفی که مقدار دارند، موردی متفاوت از سلول‌های خالی هستند. برای شامل یا حذف داده‌ها از ردیف‌ها و ستون‌های مخفی برگه کاری، به [شمول داده‌ها از ردیف‌ها و ستون‌های مخفی](/slides/fa/net/chart-workbook/#include-data-from-hidden-rows-and-columns) مراجعه کنید.
+سلول‌های مخفی که مقادیر دارند موردی متفاوت از سلول‌های خالی هستند. برای شامل یا مستثنی کردن داده‌ها از ردیف‌ها و ستون‌های مخفی کاربرگ، به [Include Data from Hidden Rows and Columns](/slides/fa/net/chart-workbook/#include-data-from-hidden-rows-and-columns) مراجعه کنید.
 
-یک سلول خالی کتاب‌کار نمایانگر فقدان داده است؛ سلولی که مقدار `0` دارد، نمایانگر مقدار عددی شناخته‌شده است. برای خالی کردن یک سلول، [IChartDataCell.Value](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatacell/value/) را به `null` تنظیم کنید. صفر عددی همچنان صفر می‌ماند، صرف‌نظر از تنظیم خالی‑سلول.
+یک سلول خالی دفتر کار نشان‌دهنده دادهٔ گمشده است؛ سلولی که مقدار `0` دارد نشان‌دهندهٔ مقدار عددی شناخته‌شده است. برای خالی کردن یک سلول، [IChartDataCell.Value](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatacell/value/) را به `null` تنظیم کنید. مقدار عددی صفر صرف‌نظر از تنظیم خالی‑سلول همچنان صفر می‌ماند.
 
-از [IChart.DisplayBlanksAs](https://reference.aspose.com/slides/net/aspose.slides.charts/ichart/displayblanksas/) برای انتخاب نحوه نمایش سلول‌های خالی استفاده کنید. این تنظیم برای کل نمودار اعمال می‌شود. آن نحوه رسم خالی‌ها را تغییر می‌دهد بدون اینکه سلول خالی کتاب‌کار با صفر یا مقدار میانی پر شود.
+از [IChart.DisplayBlanksAs](https://reference.aspose.com/slides/net/aspose.slides.charts/ichart/displayblanksas/) برای انتخاب نحوهٔ نمایش سلول‌های خالی استفاده کنید. این تنظیم برای کل نمودار اعمال می‌شود و نحوهٔ رسم خالی‌ها را بدون پر کردن سلول خالی با صفر یا مقدار درونی تغییر می‌دهد.
 
-مثال زیر یک نمودار خطی با یک سری ایجاد می‌کند، مقدار Day 3 را خالی می‌کند و همان نمودار را با هر حالت ذخیره می‌کند. هیچ فایل ورودی‌ای لازم نیست. [IChartDataWorkbook](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdataworkbook/) از برگه 0، ستون 0 برای برچسب‌های دسته و ستون 1 برای مقادیر استفاده می‌کند؛ ردیف 0 نام سری را دارد. داده نهایی `10, 20, empty, 30, 40` است.
+مثال زیر یک نمودار خطی با یک سری ایجاد می‌کند، مقدار روز ۳ را خالی می‌کند و همان نمودار را با هر حالت ذخیره می‌کند. نیازی به فایل ورودی ندارید. [IChartDataWorkbook](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdataworkbook/) از کاربرگ 0، ستون 0 برای برچسب‌های دسته و ستون 1 برای مقادیر استفاده می‌کند؛ ردیف 0 نام سری را دارد. دادهٔ نهایی `10, 20, empty, 30, 40` است.
 
 ```cs
 using Aspose.Slides;
@@ -437,7 +464,7 @@ for (var i = 0; i < values.Length; i++)
     series.DataPoints.AddDataPointForLineSeries(valueCell);
 }
 
-// روز سوم را به‌طور واقعی خالی بگذارید، در حالی که دسته‌بندی و نقطه دادهٔ آن را نگه می‌دارید.
+// روز ۳ را به‌طور واقعی خالی بگذارید، در حالی که دسته‌بندی و نقطه داده‌اش حفظ می‌شود.
 workbook.GetCell(0, 3, 1).Value = null;
 
 var modes = new[] { DisplayBlanksAsType.Gap, DisplayBlanksAsType.Zero, DisplayBlanksAsType.Span };
@@ -448,19 +475,19 @@ foreach (var mode in modes)
 }
 ```
 
-هر فایل خروجی حالت انتخاب‌شده قبل از ذخیره را نشان می‌دهد: `empty_cells_Gap.pptx`، `empty_cells_Zero.pptx` و `empty_cells_Span.pptx`. برای ذخیره فقط یک نسخه، حالت موردنظر را تنظیم کنید و یک بار ارائه را ذخیره کنید به‌جای اینکه بر تمام حالت‌ها تکرار کنید.
+هر فایل خروجی حالت انتخاب‑شده قبل از ذخیره را نشان می‌دهد: `empty_cells_Gap.pptx`، `empty_cells_Zero.pptx` و `empty_cells_Span.pptx`. برای ذخیرهٔ فقط یک نسخه، حالت دلخواه را تنظیم کنید و یک‌بار ارائه را ذخیره کنید به جای تکرار بر روی حالت‌ها.
 
-مقایسه زیر همان داده را در هر سه فایل نشان می‌دهد. Day 3 در هر سه مورد در کتاب‌کار خالی است:
+مقایسهٔ زیر همان داده را در هر سه فایل نشان می‌دهد. روز ۳ در هر سه حالت در دفتر کار خالی است:
 
-![Line charts with identical data: Gap breaks the line at Day 3, Zero drops the line to zero, and Span connects Day 2 to Day 4.](display_blanks_as.png)
+![نمودارهای خطی با دادهٔ یکسان: Gap خط را در روز ۳ قطع می‌کند، Zero خط را به صفر می‌کاهد، و Span روز ۲ را به روز ۴ متصل می‌کند.](display_blanks_as.png)
 
-اثر قابل مشاهده بسته به نوع نمودار متفاوت است. یک نمودار خطی همه سه حالت را به‌راحتی مقایسه می‌کند. نمودارهای میله و ستون خطی برای اتصال بین دسته‌های گمشده ندارند، بنابراین `Span` نمی‌تواند بخش اتصال نشان داده‌شده در بالا را تولید کند؛ یک ستون گمشده و یک ستون صفر طول می‌تواند مشابه به هم به‌نظر برسند. به‌طور مشابه، یک نمودار پراکندگی فقط با نشانگرها خط متصل‌کننده‌ای ندارد. انتظار نتایج سه‌گانه متفاوت برای هر نوع نمودار نباشید؛ خروجی را برای نوع نموداری که استفاده می‌کنید بررسی کنید.
+اثر قابل مشاهده بسته به نوع نمودار متفاوت است. یک نمودار خطی سه حالت را به راحتی مقایسه می‌کند. نمودارهای میله‌ای و ستونی خطی برای اتصال بین دستهٔ گمشده ندارند، بنابراین `Span` نمی‌تواند بخش اتصال نشان‑داده‌شده در بالا را ایجاد کند؛ یک ستون گمشده و یک ستون صفر‑ارتفاع نیز می‌توانند مشابه به نظر برسند. به‌سانی، یک نمودار پراکنش تنها با نشانگرها خطی برای اتصال ندارد. انتظار نتایج متمایز برای هر نوع نمودار را نداشته باشید؛ خروجی را برای نوعی که استفاده می‌کنید بررسی کنید.
 
-## **تنظیم عرض شکاف سری**
+## **تنظیم عرض فاصلهٔ سری**
 
-عرض شکاف فضای بین خوشه‌های میله یا ستون مجاور است که به‌صورت درصدی از عرض میله یا ستون بیان می‌شود. مشابه هم‌پوشانی، این تنظیم به گروه سری والد تعلق دارد نه به یک سری. برای کل گروه یک بار [IChartSeriesGroup.GapWidth](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/gapwidth/) را تنظیم کنید. مقدار بزرگتر فضای بین خوشه‌ها را بیشتر می‌کند؛ مقدار کوچک‌تر آنها را متراکم‌تر می‌سازد.
+عرض فاصله فضای بین خوشه‌های میله یا ستون مجاور است و به‌صورت درصدی از عرض میله یا ستون بیان می‌شود. مشابه همپوشانی، این تنظیم به گروه والد سری تعلق دارد نه به یک سری منفرد. برای گروه، یک‌بار [IChartSeriesGroup.GapWidth](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/gapwidth/) را تنظیم کنید. مقدار بزرگتر فضای بین خوشه‌ها را زیاد می‌کند؛ مقدار کوچکتر آن‌ها را فشرده‌تر می‌کند.
 
-مثال زیر عرض شکاف را تغییر می‌دهد و فقط ارائه نهایی را ذخیره می‌کند:
+مثال زیر عرض فاصله را تغییر می‌دهد و فقط ارائهٔ نهایی را ذخیره می‌کند:
 
 ```cs
 using Aspose.Slides;
@@ -484,15 +511,15 @@ presentation.Save("gap_width_30.pptx", SaveFormat.Pptx);
 
 نتیجه:
 
-![The gap width](gap_width.png)
+![عرض فاصله](gap_width.png)
 
-## **نمایش یا پنهان‌سازی خطوط سری**
+## **نمایش یا مخفی‌سازی خطوط سری**
 
-خطوط سری به‌صورت بصری قسمت‌های مرتبط یک نمودار را به هم وصل می‌کنند. از [IChartSeriesGroup.HasSeriesLines](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/hasserieslines/) برای نمایش یا پنهان‌سازی این خطوط در نمودارهای میلهٔ پشته‌ای و OfPie پشتیبانی‌شده استفاده کنید. در نمودارهای میله و ستون پشته‌ای دو‑بعدی، این خطوط مرزهای پشته‌های متناظر را بین دسته‌ها وصل می‌کنند. در نمودارهای Pie of Pie و Bar of Pie، این خطوط نمودار اصلی را به نمودار ثانویه متصل می‌کنند. این تنظیم برای سایر انواع نمودارهای عمومی کاربرد ندارد.
+خطوط سری بخش‌های مرتبط یک نمودار را بصریاً به هم وصل می‌کند. برای نمایش یا مخفی‌سازی آن‌ها در نمودارهای پشته‌ای میله‌ای و OfPie که پشتیبانی می‌شوند، از [IChartSeriesGroup.HasSeriesLines](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/hasserieslines/) استفاده کنید. در نمودارهای پشته‌ای میله‌ای و ستونی دو‑بعدی، این خطوط مرزهای پشتهٔ متناظر را در دسته‌ها به‌هم می‌پیوندد. در نمودارهای Pie of Pie و Bar of Pie، این خطوط نمودار اصلی را به نمودار ثانویه متصل می‌کند. این تنظیم برای سایر انواع نمودار به‌عنوان یک رابط عمومی عمل نمی‌کند.
 
-از گروه از طریق [IChartSeries.ParentSeriesGroup](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/parentseriesgroup/) دسترسی پیدا کنید. این تنظیم برای هر سری در آن گروه اعمال می‌شود. [IChartSeries.HasSeriesLines](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/hasserieslines/) فقط‑خواندنی است و تنظیمات گروه والد را منعکس می‌کند؛ برای به‌روزرسانی آن، ویژگی گروه را تغییر دهید.
+دسترسی به گروه از طریق [IChartSeries.ParentSeriesGroup](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/parentseriesgroup/) انجام می‌شود. این تنظیم برای هر سری در آن گروه اعمال می‌شود. ویژگی [IChartSeries.HasSeriesLines](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/hasserieslines/) فقط‑خواندنی است و تنظیمات گروه را بازتاب می‌دهد؛ برای به‌روزرسانی آن باید ویژگی گروه را تغییر دهید.
 
-مثال زیر یک نمودار [PieOfPie](https://reference.aspose.com/slides/net/aspose.slides.charts/charttype/) با داده‌های پیش‌فرض ایجاد می‌کند. سپس همان نمودار را ابتدا با خطوط سری فعال و سپس غیرفعال ذخیره می‌کند تا دو ارائه برای مقایسه داشته باشید.
+مثال زیر یک نمودار [PieOfPie](https://reference.aspose.com/slides/net/aspose.slides.charts/charttype/) با داده‌های پیش‌فرض ایجاد می‌کند. سپس همان نمودار را یک بار با خطوط سری فعال و یک بار غیرفعال ذخیره می‌کند تا دو ارائه برای مقایسه به دست آید.
 
 ```cs
 using Aspose.Slides;
@@ -515,49 +542,49 @@ presentation.Save("series_lines_disabled.pptx", SaveFormat.Pptx);
 
 | خطوط سری فعال | خطوط سری غیرفعال |
 | --- | --- |
-| ![Pie of Pie chart with series lines enabled](series_lines_enabled.png) | ![Pie of Pie chart with series lines disabled](series_lines_disabled.png) |
-| دو خط، پای اصلی را به پای ثانویه متصل می‌کنند. | هر دو پای قابل رؤیت هستند، اما خطوط اتصال مخفی شده‌اند. |
+| ![نمودار Pie of Pie با خطوط سری فعال](series_lines_enabled.png) | ![نمودار Pie of Pie با خطوط سری غیرفعال](series_lines_disabled.png) |
+| دو خط اصلی را به پای‌چارت ثانویه متصل می‌کند. | هر دو پای‌چارت قابل مشاهده‌اند، اما خطوط متصل‌کننده مخفی هستند. |
 
-خطوط سری با خطوط رهبری برچسب‌ داده، خطوط شبکه، و خطوط در یک نمودار خط که نمایانگر مقادیر داده هستند، متفاوت هستند. این تنظیم این عناصر را کنترل نمی‌کند.
+خطوط سری با خطوط راهنمای برچسب داده، که برچسب‌ها را به نقاط داده وصل می‌کنند؛ خطوط شبکه، که فواصل محورهای نمودار را نشان می‌دهند؛ و خطوط در نمودار خطی، که مقادیر داده را نمایان می‌کنند، متفاوت هستند. این تنظیم این عناصر را کنترل نمی‌کند.
 
-## **سؤالات متداول**
+## **پرسش‌های متداول**
 
 **کدام انواع نمودار از سری داده پشتیبانی می‌کنند؟**
 
-همه انواع نمودارهای معرفی‌شده توسط شمارش [ChartType](https://reference.aspose.com/slides/net/aspose.slides.charts/charttype/) از داده‌های نمودار استفاده می‌کنند، اما ساختار یا تنظیمات مقدار سری برای همه یکسان نیست. به‌عنوان مثال، نمودارهای دسته‌ای از دسته‌ها و مقادیر استفاده می‌کنند، نمودارهای پراکندگی از مقادیر X و Y، و نمودارهای حباب از اندازهٔ حباب‌ها بهره می‌برند. روش ایجاد نقطه داده‌ای را که با نوع سری مطابقت دارد، استفاده کنید. گزینه‌هایی مانند هم‌پوشانی و عرض شکاف فقط برای گروه‌های میله یا ستون سازگار اعمال می‌شوند.
+همهٔ انواع نمودار که توسط شمارش‌گر [ChartType](https://reference.aspose.com/slides/net/aspose.slides.charts/charttype/) تعریف شده‌اند، از داده‌های نمودار استفاده می‌کنند، اما ساختار مقدار یا تنظیمات سری‌ها برای همهٔ آنها یکسان نیست. برای مثال، نمودارهای دسته‌ای از دسته‌ها و مقادیر استفاده می‌کنند، نمودارهای پراکنش از مقادیر X و Y، و نمودارهای حبابی علاوه بر آن اندازه حباب‌ها را نیز دارند. برای هر نوع سری، متد ایجاد نقطه داده مناسب را به کار ببرید. گزینه‌هایی مثل همپوشانی و عرض فاصله فقط برای گروه‌های میله یا ستون سازگار اعمال می‌شوند.
 
 **گروه سری نمودار چیست؟**
 
-یک [IChartSeriesGroup](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/) شامل سری‌های سازگاری است که تنظیمات رسم سطح‑گروه را به‌اشتراک می‌گذارند. یک نمودار ترکیبی می‌تواند بیش از یک گروه داشته باشد، بنابراین تغییر گروه دسترسی‑یافته از طریق یک سری لزوماً همه سری‌های نمودار را تغییر نمی‌دهد.
+یک [IChartSeriesGroup](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/) شامل سری‌های سازگاری است که تنظیمات سطح‑گروه را به‌اشتراک می‌گذارند. یک نمودار ترکیبی می‌تواند بیش از یک گروه داشته باشد، بنابراین تغییر گروهی که از طریق یک سری دسترسی پیدا می‌شود لزوماً تمام سری‌های نمودار را تغییر نمی‌دهد.
 
-**آیا یک نمودار تازه‑ساخته شامل داده‌های پیش‌فرض است؟**
+**آیا یک نمودار تازه‌ساخته شامل داده‌های پیش‌فرض است؟**
 
-بله. به‌صورت پیش‌فرض، [IShapeCollection.AddChart](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addchart/) سری‌ها، دسته‌ها و مقادیر نمونه‌ای ایجاد می‌کند. می‌توانید این سلول‌ها را ویرایش کنید یا قبل از افزودن مجموعه دادهٔ کاملاً سفارشی، هر دو مجموعه سری و دسته را پاک کنید. یک overload نیز می‌تواند نمودار را بدون داده‌های پیش‌فرض ایجاد کند.
+بله. به‌صورت پیش‌فرض، متد [IShapeCollection.AddChart](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addchart/) سری‌ها، دسته‌ها و مقادیر نمونه را ایجاد می‌کند. می‌توانید این سلول‌ها را ویرایش کنید یا قبل از افزودن مجموعه دادهٔ کاملاً سفارشی، هر دو مجموعه سری و دسته را خالی کنید. یک overload نیز می‌تواند نموداری بدون داده‌های پیش‌فرض بسازد.
 
-**چگونه اشیای نمودار به سلول‌های کتاب‌کار متصل می‌شوند؟**
+**شیوهٔ اتصال اشیای نمودار به سلول‌های دفتر کار چگونه است؟**
 
-نام‌های سری، برچسب‌های دسته و مقادیر نقطه داده به سلول‌های یک [IChartDataWorkbook](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdataworkbook/) ارجاع می‌دهند. تغییر یک سلول ارجاع‌شده المان مربوط به نمودار را به‌روزرسانی می‌کند. هنگام ساخت داده‌های سفارشی، ردیف‌های دسته و ردیف‌های مقدار سری را هم‌تراز نگهدارید تا هر نقطه زیر دستهٔ موردنظر رسم شود.
+نام‌های سری، برچسب‌های دسته و مقادیر نقاط داده به سلول‌های یک [IChartDataWorkbook](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdataworkbook/) ارجاع می‌دهند. تغییر یک سلول ارجاع‌شده، عنصر متناظر در نمودار را به‌روز می‌کند. هنگام ساخت داده‌های سفارشی، ردیف‌های دسته و ردیف‌های مقادیر سری را طوری تنظیم کنید که هر نقطه تحت دستهٔ موردنظر رسم شود.
 
 **چگونه یک نقطه را به‌جای تمام سری پاک کنم؟**
 
-سلول مقدار مربوطه را به `null` تنظیم کنید تا موقعیت دستهٔ نقطه به‌عنوان نقطهٔ خالی باقی بماند. فقط وقتی می‌خواهید تمام نقاط یک سری را حذف کنید، از [IChartDataPointCollection.Clear](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/clear/) استفاده کنید؛ این روش تمام نقاط مجموعه را حذف می‌کند.
+سلول مقدار مربوطه را به `null` تنظیم کنید تا موقعیت دستهٔ نقطه به‌عنوان نقطهٔ خالی باقی بماند. فقط هنگام نیاز به حذف تمام نقاط یک سری، از [IChartDataPointCollection.Clear](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/clear/) استفاده کنید؛ زیرا این متد تمام نقاط مجموعه را حذف می‌کند.
 
 **نقاط خالی چگونه نمایش داده می‌شوند؟**
 
-نتیجه بسته به نوع نمودار و [IChart.DisplayBlanksAs](https://reference.aspose.com/slides/net/aspose.slides.charts/ichart/displayblanksas/) متفاوت است. نمودارهای پشتیبانی‌شده می‌توانند خالی‌ها را به‌صورت شکاف، مقدار صفر یا با اتصال نقاط همسایه نمایش دهند. تنظیمی را انتخاب کنید که با معنای داده‌های گمشده در ارائهٔ شما همخوانی داشته باشد. برای مثال کامل و مقایسهٔ بصری، به [کنترل نمایش سلول‌های خالی](#control-the-display-of-empty-cells) مراجعه کنید.
+نتیجه به نوع نمودار و [IChart.DisplayBlanksAs](https://reference.aspose.com/slides/net/aspose.slides.charts/ichart/displayblanksas/) وابسته است. نمودارهای پشتیبانی‌شده می‌توانند خالی‌ها را به‌صورت فاصله، به‌عنوان مقدار صفر یا با اتصال نقاط همسایه نمایش دهند. تنظیمی را انتخاب کنید که معنای دادهٔ گمشده در ارائهٔ شما را منعکس کند. برای مثال کامل و مقایسهٔ بصری به بخش [Control the Display of Empty Cells](#control-the-display-of-empty-cells) مراجعه کنید.
 
 **مقدارهای منفی چگونه قالب‌بندی می‌شوند؟**
 
-برای سری‌های میله، ستون و حباب پشتیبانی‌شده، [IChartSeries.InvertIfNegative](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/invertifnegative/) را فعال کنید و [IChartSeries.InvertedSolidFillColor](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/invertedsolidfillcolor/) را تنظیم کنید. می‌توانید رفتار را برای یک نقطهٔ جداگانه با [IChartDataPoint.InvertIfNegative](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/invertifnegative/) بازنویسی کنید. این ویژگی‌ها فقط قالب‌بندی را تحت‌تأثیر قرار می‌دهند، نه مقادیر عددی ذخیره‌شده.
+برای سری‌های میله‌ای، ستونی و حبابی پشتیبانی‌شده، [IChartSeries.InvertIfNegative](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/invertifnegative/) را فعال کنید و [IChartSeries.InvertedSolidFillColor](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/invertedsolidfillcolor/) را تنظیم کنید. می‌توانید رفتار را برای یک نقطهٔ منفرد با [IChartDataPoint.InvertIfNegative](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/invertifnegative/) بازنویسی کنید. این ویژگی‌ها فقط قالب‌بندی را تحت‌تأثیر قرار می‌دهند، نه مقادیر عددی ذخیره‌شده.
 
-**کدام قالب‌بندی برنده است وقتی هم سری و هم نقطه قالب‌بندی شده باشند؟**
+**وقتی هم سری و هم نقطه قالب‌بندی شوند، کدام یک برتر است؟**
 
-قالب‌بندی صریح نقطه داده برای همان نقطه اولویت دارد. نقاط دیگر همچنان از قالب‌بندی صریح سری یا، وقتی قالب‌بندی سری تعریف نشده باشد، از سبک و تم خودکار نمودار استفاده می‌کنند. ویژگی‌های گروهی مانند هم‌پوشانی و عرض شکاف طرح‌بندی را کنترل می‌کنند و بازنویسی قالب‌بندی در سطح نقطه نیستند.
+قالب‌بندی صریح نقطهٔ داده برای همان نقطه اولویت دارد. سایر نقاط به قالب‌بندی صریح سری یا، وقتی قالب‌بندی سری تعریف نشده باشد، به استایل و تم خودکار نمودار ادامه می‌دهند. ویژگی‌های گروهی مانند همپوشانی و عرض فاصله بر چیدمان تأثیر می‌گذارند و بازنویسی قالب‌بندی سطح نقطه نیستند.
 
-**آیا محدودیتی برای تعداد سری‌های یک نمودار وجود دارد؟**
+**آیا محدودیتی برای تعداد سری‌هایی که یک نمودار می‌تواند داشته باشد وجود دارد؟**
 
-Aspose.Slides محدودیت ثابت جداگانه‌ای برای تعداد سری‌ها اعمال نمی‌کند. در عمل، محدودیت‌های فایل ارائه، حافظهٔ موجود، زمان رندر و خوانایی نمودار تعیین‌کنندهٔ حد معقول هستند.
+Aspose.Slides محدودیت ثابت جداگانه‌ای برای تعداد سری‌ها اعمال نمی‌کند. در عمل، محدودیت‌های فایل ارائه، حافظهٔ موجود، زمان رندر و قابلیت خواندن نمودار، حد مفیدی تعیین می‌کنند.
 
-**چه کاری باید انجام دهم وقتی ستون‌ها بیش از حد نزدیک یا دور از یک‌دیگر هستند؟**
+**چه کاری باید انجام دهم وقتی ستون‌ها بیش از حد نزدیک یا دور از هم هستند؟**
 
-[IChartSeriesGroup.GapWidth](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/gapwidth/) را در گروه والد مناسب تنظیم کنید. برای افزایش فاصله بین خوشه‌ها مقدار را بزرگ کنید و برای نزدیک‌تر کردن خوشه‌ها مقدار را کوچک کنید.
+[IChartSeriesGroup.GapWidth](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/gapwidth/) را در گروه والد مناسب تنظیم کنید. مقدار را افزایش دهید تا فواصل بین خوشه‌ها گسترده‌تر شود یا مقدار را کاهش دهید تا خوشه‌ها به‌یکدیگر نزدیک‌تر شوند.

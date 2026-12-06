@@ -1,49 +1,49 @@
 ---
-title: مدیریت مجموعه داده‌های نمودار در ارائه‌ها با استفاده از JavaScript
-linktitle: مجموعه داده
+title: مدیریت مجموعه داده‌های نمودار در ارائه‌ها با جاوا اسکریپت
+linktitle: سری داده
 type: docs
 url: /fa/nodejs-java/chart-series/
 keywords:
-- مجموعه نمودار
-- همپوشانی مجموعه
-- رنگ مجموعه
-- نام مجموعه
+- سری نمودار
+- همپوشانی سری
+- رنگ سری
+- نام سری
 - نقطه داده
-- سلول کتاب‌کار
-- فاصله مجموعه
+- سلول کاربرگ
+- فاصله سری
 - مقدار منفی
 - PowerPoint
 - ارائه
 - Node.js
-- JavaScript
+- جاوا اسکریپت
 - Aspose.Slides
-description: "بیاموزید چگونه مجموعه‌های نمودار، نقاط داده، سلول‌های کتاب‌کار، قالب‌بندی، همپوشانی، عرض فواصل و مقادیر منفی را در ارائه‌ها با JavaScript مدیریت کنید."
+description: "یاد بگیرید چگونه سری‌های نمودار، نقاط داده، سلول‌های کاربرگ، قالب‌بندی، همپوشانی، عرض فاصله و مقادیر منفی را در ارائه‌ها با جاوا اسکریپت مدیریت کنید."
 ---
-## **نمای کلی**
+## **بررسی کلی**
 
-یک نمودار می‌تواند مقادیر ترسیم‌شده خود را در سلول‌های کتاب‌کار یا به‌صورت عددی مستقیم ذخیره کند. یک [ChartSeries](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/) نمایانگر یک مجموعه از مقادیر مرتبط است و هر [ChartDataPoint](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/) نمایانگر یک نقطه در آن مجموعه است. اشیاء [ChartCategory](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartcategory/) برچسب‌ها یا مقادیر گروهی را که توسط مجموعه‌ها مشترک هستند فراهم می‌کنند. در نمودارهای ایجاد شده با داده‌های پیش‌فرض، نام‌های مجموعه، دسته‌ها و مقادیر نقاط از اشیاء [ChartDataCell](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatacell/) در کتاب‌کار نمودار استفاده می‌شود.
+یک نمودار می‌تواند مقادیر ترسیم‌شده خود را در سلول‌های کاربرگ ذخیره کند یا به‌صورت مستقیم به‌عنوان مقادیر عددی ثابت. یک [ChartSeries](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/) نمایانگر یک مجموعه از مقادیر مرتبط است و هر [ChartDataPoint](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/) نمایانگر یک نقطه در آن مجموعه است. اشیاء [ChartCategory](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartcategory/) برچسب‌ها یا مقادیر گروه‌بندی مشترک بین مجموعه‌ها را فراهم می‌کنند. در نمودارهایی که با داده‌های پیش‌فرض ایجاد می‌شوند، نام‌های مجموعه، دسته‌ها و مقادیر نقاط از اشیاء [ChartDataCell](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatacell/) کاربرگ نمودار استفاده می‌کند.
 
-برای یک نمودار دسته‌ای معمولی، کتاب‌کار پیش‌فرض از ردیف 0 برای نام‌های مجموعه، ستون 0 برای نام‌های دسته و بقیهٔ سلول‌ها برای مقادیر مجموعه استفاده می‌کند. شاخص‌های برگه، ردیف و ستون که به ‎[ChartDataWorkbook.getCell](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdataworkbook/getcell/)‎ ارسال می‌شوند صفر‑مبنا هستند. این چیدمان هنگام ایجاد نمودار با داده‌های پیش‌فرض مفید است، اما فرض نکنید که هر نمودار موجود از آن استفاده می‌کند. برای یک ارائهٔ بارگذاری‌شده، قبل از تغییر مقادیر کتاب‌کار سلول‌های مرجع شده توسط مجموعه‌ها، دسته‌ها و نقاط داده را بررسی کنید.
+برای یک نمودار دسته‌ای معمولی، کاربرگ پیش‌فرض ردیف 0 را برای نام‌های مجموعه، ستون 0 را برای نام‌های دسته و سلول‌های باقی‌مانده را برای مقادیر مجموعه‌ها اختصاص می‌دهد. اندیس‌های کاربرگ، ردیف و ستون که به [ChartDataWorkbook.getCell](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdataworkbook/#getCell) پاس داده می‌شوند، صفر‑پایه هستند. این چیدمان وقتی نموداری را با داده‌های پیش‌فرض ایجاد می‌کنید مفید است، اما فرض نکنید که هر نمودار موجود از آن استفاده می‌کند. برای یک ارائه بارگذاری‌شده، قبل از تغییر مقادیر کاربرگ سلول‌های مرجع شده توسط مجموعه‌ها، دسته‌ها و نقاط داده را بررسی کنید.
 
-تنظیمات نمودار دارای سه محدودهٔ متفاوت هستند:
+تنظیمات نمودار دارای سه حوزه متفاوت هستند:
 
-- تنظیمات در سطح مجموعه، مانند ‎[ChartSeries.getFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/getformat/)‎، ظاهر پیش‌فرض همهٔ نقاط یک مجموعه را فراهم می‌کند.
-- تنظیمات نقطه‑داده، مانند ‎[ChartDataPoint.getFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/getformat/)‎، ظاهر مجموعه را برای یک نقطهٔ خاص بازنویسی می‌کند.
-- تنظیمات گروهی بر روی مجموعه‌های سازگاری که به همان ‎[ChartSeriesGroup](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseriesgroup/)‎ تعلق دارند اعمال می‌شود. برای تنظیم گزینه‌هایی نظیر پوشش‌پذیری یا عرض فاصله، از ‎[ChartSeries.getParentSeriesGroup](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/getparentseriesgroup/)‎ استفاده کنید.
+- تنظیمات سطح‌مجموعه، مانند [ChartSeries.getFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/#getFormat)، ظاهر پیش‌فرض تمام نقاط در یک مجموعه را فراهم می‌کند.
+- تنظیمات نقطه‌داده، مانند [ChartDataPoint.getFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/#getFormat)، ظاهر مجموعه را برای یک نقطه بازنویسی می‌کند.
+- تنظیمات گروه برای مجموعه‌های سازگاری که به یک [ChartSeriesGroup](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseriesgroup/) تعلق دارند اعمال می‌شود. برای تنظیم گزینه‌هایی مانند هم‌پوشانی یا عرض فاصله، از [ChartSeries.getParentSeriesGroup](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/#getParentSeriesGroup) استفاده کنید.
 
-زمانی که پر کردن صریح برای نقطه یا مجموعه‌ای تعیین نشده باشد، سبک و تم نمودار ظاهر خودکار را تعیین می‌کند. وقتی هم تنظیمات مجموعه و هم تنظیمات نقطه موجود باشد، تنظیمات نقطه برای آن نقطه اولویت دارد.
+زمانی که هیچ پر کردن صریحی برای نقطه یا مجموعه تنظیم نشود، سبک و تم نمودار ظاهر خودکار را تعیین می‌کند. وقتی هم تنظیمات مجموعه و هم تنظیمات نقطه وجود داشته باشد، تنظیمات نقطه برای آن نقطه اولویت دارد.
 
-![نمودار‑سری‑پاورپوینت](chart-series-powerpoint.png)
+![سری‌های‌نمودار‑پاورپوینت](chart-series-powerpoint.png)
 
-در یک نمودار استوانه‌ای خوشه‌ای، ببینید چگونه ‎[changing the 3D series type or bar shape](/slides/fa/nodejs-java/3d-chart/#change-the-3d-series-type-and-bar-shape)‎ بر اولین مجموعه تأثیر می‌گذارد.
+برای یک نمودار استوانه‌ای خوشه‌ای، ببینید چگونه [changing the 3D series type or bar shape](/slides/fa/nodejs-java/3d-chart/#change-the-3d-series-type-and-bar-shape) بر اولین مجموعه تاثیر می‌گذارد.
 
-## **تنظیم مقادیر مجموعه با عددهای صریح**
+## **تنظیم مقادیر مجموعه با استفاده از مقادیر عددی ثابت**
 
-از عددهای صریح زمانی استفاده کنید که مقادیر مجموعه از داده‌های برنامه یا محاسبات می‌آیند و نیازی به ارجاع به سلول‌های برگه کار نیست. قبل از اختصاص نتیجهٔ ‎[getValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/getvalue/)‎ هر نقطه، ‎[setDataSourceTypeForValues](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapointcollection/setdatasourcetypeforvalues/)‎ را با ‎[DataSourceType.DoubleLiterals](https://reference.aspose.com/slides/nodejs-java/aspose.slides/datasourcetype/)‎ فراخوانی کنید و سپس ‎[setAsLiteralDouble](https://reference.aspose.com/slides/nodejs-java/aspose.slides/doublechartvalue/setasliteraldouble/)‎ را اعمال کنید.
+از مقادیر عددی ثابت زمانی استفاده کنید که مقادیر مجموعه از داده‌های برنامه یا محاسبات می‌آیند و نیازی به ارجاع به سلول‌های کاربرگ ندارند. قبل از اختصاص نتیجه‌ی [getValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/#getValue) هر نقطه، با [setDataSourceTypeForValues](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForValues) و [DataSourceType.DoubleLiterals](https://reference.aspose.com/slides/nodejs-java/aspose.slides/datasourcetype/) فراخوانی کنید تا از [setAsLiteralDouble](https://reference.aspose.com/slides/nodejs-java/aspose.slides/doublechartvalue/#setAsLiteralDouble) استفاده شود.
 
-تنظیم مجموعهٔ کنترل‌کنندهٔ نوع منبع تمام مقادیر نقطه‌ها در آن مجموعه را تعیین می‌کند. هر مقدار نقطه با ‎[getDataSourceType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/basechartvalue/)‎ نوع انتخاب‌شده را گزارش می‌دهد؛ آن را از طریق تنظیم مجموعه تغییر دهید. با ‎`Worksheet`‎، از ‎[getAsCell](https://reference.aspose.com/slides/nodejs-java/aspose.slides/doublechartvalue/getascell/)‎ برای دسترسی به سلول مرجع استفاده کنید. با ‎`DoubleLiterals`‎، از ‎[getAsLiteralDouble](https://reference.aspose.com/slides/nodejs-java/aspose.slides/doublechartvalue/getasliteraldouble/)‎ یا ‎`setAsLiteralDouble`‎ برای خواندن یا نوشتن مستقیم عدد استفاده کنید.
+تنظیم کلی مجموعه، نوع منبع تمام مقادیر نقطه در آن مجموعه را کنترل می‌کند. روش [getDataSourceType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/basechartvalue/#getDataSourceType) هر مقدار نقطه نوع انتخابی را گزارش می‌دهد؛ آن را از طریق تنظیم کلی مجموعه تغییر دهید. با `Worksheet` از [getAsCell](https://reference.aspose.com/slides/nodejs-java/aspose.slides/doublechartvalue/#getAsCell) برای دسترسی به سلول مرجع استفاده کنید. با `DoubleLiterals` از [getAsLiteralDouble](https://reference.aspose.com/slides/nodejs-java/aspose.slides/doublechartvalue/#getAsLiteralDouble) یا `setAsLiteralDouble` برای خواندن یا نوشتن مستقیم عدد استفاده کنید.
 
-مثال زیر یک نمودار ستونی با مجموعه‌ها و دسته‌های پیش‌فرض ایجاد می‌کند، سپس مقادیر محاسبه‌شدهٔ 10، 20 و … را به نقاط موجود مجموعهٔ اول اختصاص می‌دهد. سپس ارائه را ذخیره، باز می‌کند و مقادیر ذخیره‌شده را چاپ می‌کند.
+مثال زیر یک نمودار ستونی با مجموعه‌ها و دسته‌های پیش‌فرض ایجاد می‌کند، سپس مقادیر محاسبه‌شده 10، 20 و غیره را به نقاط موجود اولین مجموعه اختصاص می‌دهد. سپس ارائه را ذخیره، دوباره باز می‌کند و مقادیر ذخیره‌شده را چاپ می‌کند.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -79,15 +79,15 @@ try {
 }
 ```
 
-نوع منبع مقدار نقطه جدا از ‎[ChartData.getDataSourceType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdata/getdatasourcetype/)‎ است که پیکربندی کتاب‌کار داخلی یا خارجی نمودار را مشخص می‌کند. استفاده از عددهای صریح به تنهایی کتاب‌کار توکار را حذف نمی‌کند. در این مثال، کتاب‌کار برای برچسب‌های دسته، نام‌های مجموعه و سایر مجموعه‌ها در دسترس باقی می‌ماند. برای مدیریت کتاب‌کار، بخش ‎[Chart Workbook](/slides/fa/nodejs-java/chart-workbook/)‎ را ببینید.
+نوع منبع مقدار نقطه جدا از [ChartData.getDataSourceType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdata/#getDataSourceType) است که پیکربندی کاربرگ داخلی یا خارجی نمودار را شناسایی می‌کند. استفاده از مقادیر عددی ثابت به‌تنهایی کاربرگ توکار را حذف نمی‌کند. در این مثال، کاربرگ برای برچسب‌های دسته، نام‌های مجموعه و سایر مجموعه‌ها باقی می‌ماند. برای مدیریت کاربرگ، به [Chart Workbook](/slides/fa/nodejs-java/chart-workbook/) مراجعه کنید.
 
-برای نمودارهای پراکندگی و حبابی، از ‎[setDataSourceTypeForXValues](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapointcollection/setdatasourcetypeforxvalues/)‎ و ‎[setDataSourceTypeForYValues](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapointcollection/setdatasourcetypeforyvalues/)‎ برای انتخاب منابع ‎[getXValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/getxvalue/)‎ و ‎[getYValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/getyvalue/)‎ استفاده کنید. نمودارهای حبابی همچنین از ‎[setDataSourceTypeForBubbleSizes](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapointcollection/setdatasourcetypeforbubblesizes/)‎ برای ‎[getBubbleSize](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/getbubblesize/)‎ بهره می‌‏برند. هر منبع مربوطه را قبل از اختصاص عدد با `DoubleLiterals` تنظیم کنید و سپس از روش ‎`setAsLiteralDouble`‎ استفاده کنید.
+برای نمودارهای پراکندگی و حبابی، برای انتخاب منابع ‎[getXValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/#getXValue) و ‎[getYValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/#getYValue) به ترتیب از [setDataSourceTypeForXValues](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForXValues) و [setDataSourceTypeForYValues](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForYValues) استفاده کنید. نمودارهای حبابی همچنین برای ‎[getBubbleSize](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/#getBubbleSize) از [setDataSourceTypeForBubbleSizes](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForBubbleSizes) بهره می‌گیرند. هر منبع مربوطه را قبل از اختصاص اعداد از طریق روش `setAsLiteralDouble` آن مقدار به `DoubleLiterals` تنظیم کنید.
 
-## **تنظیم تداخل مجموعهٔ نمودار**
+## **تنظیم هم‌پوشانی مجموعهٔ نمودار**
 
-‎[ChartSeries.getOverlap](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/getoverlap/)‎ گزارش می‌دهد که میله‌ها یا ستون‌ها در یک نمودار دو‑بعدی تا چه حد هم‑پوشانی دارند، مقادیر بین ‎-100‎ تا ‎100‎ درصد. این یک تصویر‌نگاری فقط‑خواندنی از تنظیمات گروه مجموعه والد است. برای به‑روزرسانی تمام مجموعه‌های سازگار در آن گروه، از ‎[ChartSeriesGroup.setOverlap](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseriesgroup/setoverlap/)‎ استفاده کنید. این گزینه برای انواع نمودارهایی که میله‌ها یا ستون‌های گروهی نمایش می‌دهند اعمال می‌شود؛ برای گروه‌های مجموعهٔ نامرتبط در یک نمودار ترکیبی اثر ندارد.
+[ChartSeries.getOverlap](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/#getOverlap) گزارش می‌دهد که نوارها یا ستون‌ها در یک نمودار دو‌بعدی تا چه حد هم‌پوشانی دارند؛ مقدار از ‑100 تا 100 درصد است. این یک تصویر فقط‑خواندنی از تنظیمات گروه والد است. برای به‌روزرسانی همه مجموعه‌های سازگار در آن گروه، از [ChartSeriesGroup.setOverlap](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseriesgroup/#setOverlap) استفاده کنید. این گزینه برای انواع نموداری که نوارها یا ستون‌های گروه‌بندی‌شده را نشان می‌دهند اعمال می‌شود؛ بر گروه‌های مجموعهٔ نامرتبط در یک نمودار ترکیبی تأثیری ندارد.
 
-مثال زیر تداخل را برای گروهی که شامل اولین مجموعه است تنظیم می‌کند:
+مثال زیر هم‌پوشانی گروهی که شامل اولین مجموعه است تنظیم می‌کند:
 
 ```javascript
 const aspose = {};
@@ -102,7 +102,7 @@ const presentation = new aspose.slides.Presentation();
 try {
     const slide = presentation.getSlides().get_Item(firstSlideIndex);
 
-    // چارت جدید شامل مجموعه‌های نمونه، دسته‌ها و مقادیر است.
+    // نمودار جدید شامل مجموعه‌های نمونه، دسته‌ها و مقادیر است.
     const chart = slide.getShapes().addChart(aspose.slides.ChartType.ClusteredColumn, 20, 20, 500, 200);
 
     const series = chart.getChartData().getSeries().get_Item(firstSeriesIndex);
@@ -116,13 +116,13 @@ try {
 
 نتیجه:
 
-![تداخل مجموعه‌ها](series_overlap.png)
+![هم‌پوشانی‌مجموعه‌ها](series_overlap.png)
 
-## **تغییر رنگ پر کردن مجموعه**
+## **تغییر رنگ پرکردن مجموعه**
 
-از ‎[ChartSeries.getFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/getformat/)‎ برای تنظیم پر کردن پیش‌فرض تمام مجموعه استفاده کنید. اگر یک نقطه قبلاً پر کردن صریح داشته باشد، تنظیم ‎[ChartDataPoint.getFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/getformat/)‎ آن، پر کردن مجموعه را برای همان نقطه بازنویسی می‌کند.
+از [ChartSeries.getFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/#getFormat) برای تنظیم پرکردن پیش‌فرض کل یک مجموعه استفاده کنید. اگر نقطه‌ای قبلاً پرکردن صریح داشته باشد، تنظیمات ‎[ChartDataPoint.getFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/#getFormat) آن، پرکردن مجموعه را برای همان نقطه بازنویسی می‌کند.
 
-مثال زیر پر کردن آبی ثابت را به اولین مجموعه اعمال می‌کند:
+مثال زیر پرکردن آبی ثابت را بر اولین مجموعه اعمال می‌کند:
 
 ```javascript
 const aspose = {};
@@ -152,11 +152,11 @@ try {
 
 نتیجه:
 
-![رنگ مجموعه](series_color.png)
+![رنگ‌مجموعه](series_color.png)
 
 ## **تغییر نام مجموعه**
 
-نام یک مجموعه در کتاب‌کار داده‌های نمودار ذخیره می‌شود و به‌طور معمول در افسانه (legend) نمایش داده می‌شود. در کتاب‌کار پیش‌فرض ایجاد شده برای یک نمودار ستون خوشه‌ای، سلول ‎B1‎ (ردیف 0، ستون 1) شامل نام اولین مجموعه است. ثابت‌های نام‌گذاری در مثال زیر این ساختار را واضح می‌کند:
+نام یک مجموعه در کاربرگ دادهٔ نمودار ذخیره می‌شود و معمولاً در مسیرنمای (legend) نمایش داده می‌شود. در کاربرگ پیش‌فرض ایجاد شده برای یک نمودار ستونی خوشه‌ای، سلول B1 (ردیف 0، ستون 1) شامل نام اولین مجموعه است. ثابت‌های نام‌دار در مثال زیر این ساختار را به‌وضوح نشان می‌دهند:
 
 ```javascript
 const aspose = {};
@@ -183,7 +183,7 @@ try {
 }
 ```
 
-همچنین می‌توانید سلولی را که توسط ‎[ChartSeries.getName](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/getname/)‎ ارجاع داده می‌شود، به‌روزرسانی کنید. این روش از فرض ردیف و ستون خاصی در یک نمودار موجود جلوگیری می‌کند:
+همچنین می‌توانید سلولی را که توسط ‎[ChartSeries.getName](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/#getName) ارجاع داده شده به‌روز کنید. این رویکرد از فرض ردیف و ستون خاص در یک نمودار موجود جلوگیری می‌کند:
 
 ```javascript
 const aspose = {};
@@ -211,15 +211,15 @@ try {
 
 نتیجه:
 
-![نام مجموعه](series_name.png)
+![نام‌مجموعه](series_name.png)
 
 ### **ایجاد مجموعه‌ای با نام از چند سلول**
 
-یک نام مجموعه ترکیبی زمانی مفید است که نام محصول و بازهٔ گزارش‌گیری در سلول‌های جداگانهٔ کتاب‌کار ذخیره شوند. به‌عنوان مثال، می‌توانید `Product A` در ‎B1‎ و `2026` در ‎C1‎ را به یک نام مجموعه ترکیب کنید در حالی که هر دو بخش به سلول‌های منبع خود متصل می‌مانند.
+نام ترکیبی مجموعه زمانی مفید است که نام محصول و دورهٔ گزارش در سلول‌های جداگانهٔ کاربرگ ذخیره شوند. به‌عنوان مثال می‌توانید `Product A` در B1 و `2026` در C1 را به یک نام مجموعه ترکیب کنید در حالی که هر دو بخش به سلول‌های منبع خود مرتبط بمانند.
 
-از ‎[ChartDataWorkbook.getCellCollection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdataworkbook/getcellcollection/)‎ برای دریافت محدودهٔ نام استفاده کنید، سپس آن مجموعه را به ‎[ChartSeriesCollection.add](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseriescollection/add/)‎ بدهید. آرگومان ‎`skipHiddenCells`‎ تعیین می‌کند که آیا سلول‌های مخفی شامل شوند یا نه: `true` آنها را مستثنی می‌کند، `false` شامل می‌کند. این مثال از `false` برای شامل شدن تمام سلول‌های محدودهٔ نام استفاده می‌کند.
+از [ChartDataWorkbook.getCellCollection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdataworkbook/#getCellCollection) برای دریافت محدودهٔ نام استفاده کنید، سپس آن مجموعه را به ‎[ChartSeriesCollection.add](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseriescollection/#add) پاس دهید. آرگومان `skipHiddenCells` تعیین می‌کند آیا سلول‌های مخفی در نظر گرفته شوند یا نه: `true` آن‌ها را حذف می‌کند، در حالی که `false` آن‌ها را شامل می‌شود. این مثال از `false` برای شامل کردن همهٔ سلول‌های محدودهٔ نام استفاده می‌کند.
 
-مثال زیر یک ارائه با یک مجموعه و دو نقطه داده ایجاد می‌کند. سلول‌های ‎B1:C1‎ فقط نام مجموعه را فراهم می‌کنند؛ ‎A2:A3‎ برچسب‌های دسته و ‎B2:B3‎ مقادیر عددی را فراهم می‌کنند.
+مثال زیر ارائه‌ای با یک مجموعه و دو نقطه داده ایجاد می‌کند. سلول‌های B1:C1 فقط نام مجموعه را تأمین می‌کنند؛ A2:A3 برچسب‌های دسته را فراهم می‌کنند و B2:B3 مقادیر عددی را فراهم می‌کنند.
 
 ```javascript
 const aspose = {};
@@ -238,13 +238,13 @@ try {
     const workbook = chart.getChartData().getChartDataWorkbook();
     workbook.clear(0);
 
-    // این دو سلول نام مجموعه را تامین می‌کنند.
+    // این دو سلول نام مجموعه را فراهم می‌کنند.
     workbook.getCell(0, 0, 1, "Product A");
     workbook.getCell(0, 0, 2, "2026");
     const nameCells = workbook.getCellCollection("Sheet1!$B$1:$C$1", false);
     const series = chart.getChartData().getSeries().add(nameCells, aspose.slides.ChartType.ClusteredColumn);
 
-    // سلول‌های جداگانه، دسته‌ها و نقاط داده عددی را تامین می‌کنند.
+    // سلول‌های جداگانه دسته‌ها و نقاط داده عددی را فراهم می‌کنند.
     const northCategory = workbook.getCell(0, 1, 0, "North");
     const southCategory = workbook.getCell(0, 2, 0, "South");
     chart.getChartData().getCategories().add(northCategory);
@@ -260,15 +260,48 @@ try {
 }
 ```
 
-نام مجموعهٔ حاصل `Product A 2026` است، با یک فاصله بین دو مقدار سلول. افسانه این را به‌عنوان یک ورودی برای هر دو ستون نمایش می‌دهد. تصویر زیر نتیجه را نشان می‌دهد:
+نام مجموعهٔ حاصل `Product A 2026` است که بین دو مقدار سلولی یک فاصله دارد. مسیرنما این را به‌عنوان یک ورودی برای هر دو ستون نمایش می‌دهد. تصویر زیر نتیجه را نشان می‌دهد:
 
-![نمودار ستونی با مقادیر North و South و نام مجموعه ترکیبی Product A 2026 در افسانه](composite_series_name.png)
+![نمودار ستونی با مقادیر North و South و نام ترکیبی مجموعه Product A 2026 در مسیرنما](composite_series_name.png)
 
-## **دریافت رنگ پر کردن خودکار مجموعه**
+### **دریافت سلول‌های منبع نام‌های مجموعه**
 
-‎[ChartSeries.getAutomaticSeriesColor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/getautomaticseriescolor/)‎ رنگی را برمی‌گرداند که از شاخص مجموعه و سبک نمودار محاسبه می‌شود. این رنگ هنگامیکه پر کردن مجموعه صریح تعریف نشده باشد، به‌کار می‌رود. فراخوانی این متد رنگ محاسبه‌شده را می‌خواند؛ پر کردن جدیدی ایجاد نمی‌کند.
+برای فهمیدن منبع یک نام مجموعه، ‎[ChartSeries.getName](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/#getName) را بخوانید و ‎[getDataSourceType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/basechartvalue/#getDataSourceType) آن را بررسی کنید. برای `Worksheet`، ‎[getCellsAddressInWorkbook](https://reference.aspose.com/slides/nodejs-java/aspose.slides/stringchartvalue/#getCellsAddressInWorkbook) آدرس سلول‌هایی را که نام را تامین می‌کنند برمی‌گرداند. این آدرس مقادیر عددی مجموعه را شامل نمی‌شود و دامنهٔ کامل دادهٔ نمودار را نشان نمی‌دهد.
 
-مثال زیر رنگ خودکار هر مجموعه پیش‌فرض را چاپ می‌کند:
+برای انواع منبع دیگر، این متد رشتهٔ خالی برمی‌گرداند. یک مجموعه همچنان می‌تواند نام داشته باشد، مثلاً یک رشتهٔ ثابت، حتی اگر آدرس کاربرگ در دسترس نباشد.
+
+مثال زیر فرض می‌کند که اولین شکل در اولین اسلاید `sample.pptx` یک نمودار است. برخی نام‌های مجموعه از سلول‌های کاربرگ می‌آیند و یکی یک رشتهٔ ثابت است. مثال هر نام، نوع منبع آن و آدرس کاربرگ (در صورت موجود بودن) را چاپ می‌کند.
+
+```javascript
+const aspose = {};
+aspose.slides = require("aspose.slides.via.java");
+
+const presentation = new aspose.slides.Presentation("sample.pptx");
+try {
+    const chart = presentation.getSlides().get_Item(0).getShapes().get_Item(0);
+    const seriesCollection = chart.getChartData().getSeries();
+
+    for (let i = 0; i < seriesCollection.size(); i++) {
+        const series = seriesCollection.get_Item(i);
+        const name = series.getName();
+        const address = name.getCellsAddressInWorkbook();
+        const sourceType = name.getDataSourceType();
+        const source = sourceType === aspose.slides.DataSourceType.Worksheet ? "Worksheet" : "StringLiterals";
+
+        console.log("Series name: " + name.toString());
+        console.log("Data source: " + source);
+        console.log(!address ? "No worksheet address is available for this source type." : "Worksheet address: " + address);
+    }
+} finally {
+    presentation.dispose();
+}
+```
+
+## **دریافت رنگ خودکار پر کردن مجموعه**
+
+[ChartSeries.getAutomaticSeriesColor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/#getAutomaticSeriesColor) رنگی را برمی‌گرداند که بر پایهٔ شاخص مجموعه و سبک نمودار محاسبه می‌شود. این همان رنگی است که وقتی پرکردن مجموعه به‌وضوح تعریف نشده باشد استفاده می‌شود. فراخوانی این متد فقط رنگ محاسبه‌شده را می‌خواند؛ رنگ جدیدی اختصاص نمی‌دهد.
+
+مثال زیر رنگ خودکار هر مجموعهٔ پیش‌فرض را چاپ می‌کند:
 
 ```javascript
 const aspose = {};
@@ -302,13 +335,13 @@ Series 1: java.awt.Color[r=192,g=80,b=77]
 Series 2: java.awt.Color[r=155,g=187,b=89]
 ```
 
-رنگ‌های دقیق بسته به سبک و تم نمودار متفاوت هستند.
+رنگ‌های دقیق بستگی به سبک و تم نمودار دارند.
 
-## **تنظیم رنگ پر کردن وارون برای مجموعهٔ نمودار**
+## **تنظیم رنگ پرکردن معکوس برای مجموعهٔ نمودار**
 
-برای مجموعه‌های میله‌ای، ستونی و حبابی، ‎[ChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/setinvertifnegative/)‎ می‌تواند مقادیر منفی را با پر کردن متفاوتی نمایش دهد. پر کردن معمولی مجموعه را به حالت ثابت تنظیم کنید، وارونگی را فعال کنید و رنگ منفی را از طریق ‎[ChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/getinvertedsolidfillcolor/)‎ اختصاص دهید. اعداد منفی در کتاب‌کار تغییری نمی‌کنند؛ تنها رنگ نمایش آن‌ها تغییر می‌یابد.
+برای مجموعه‌های میله‌ای، ستونی و حبابی، ‎[ChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/#setInvertIfNegative) می‌تواند مقادیر منفی را با پرکردن متفاوتی نشان دهد. پرکردن معمولی مجموعه را به‌صورت ثابت تنظیم کنید، معکوس‌سازی را فعال کنید و رنگ مقدار منفی را از طریق ‎[ChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/#getInvertedSolidFillColor) اختصاص دهید. اعداد منفی در کاربرگ دست نخورده می‌مانند؛ فقط رنگ نمایشی آن‌ها تغییر می‌کند.
 
-مثال زیر داده‌های پیش‌فرض نمودار را با یک مجموعه جایگزین می‌کند. ردیف 0 برگه کار شامل نام مجموعه، ستون 0 شامل نام‌های دسته و ستون 1 شامل مقادیر است:
+مثال زیر داده‌های پیش‌فرض نمودار را با یک مجموعه جایگزین می‌کند. ردیف 0 کاربرگ نام مجموعه را دارد، ستون 0 نام‌های دسته و ستون 1 مقادیر را دارد:
 
 ```javascript
 const aspose = {};
@@ -368,9 +401,9 @@ try {
 
 نتیجه:
 
-![رنگ پر کردن ثابت وارون](inverted_solid_fill_color.png)
+![رنگ پرکردن ثابت معکوس](inverted_solid_fill_color.png)
 
-می‌توانید وارونگی را برای یک نقطه توسط ‎[ChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/setinvertifnegative/)‎ فعال کنید. در مثال زیر وارونگی برای مجموعه غیرفعال و فقط برای نقطهٔ انتخاب‌شده فعال است. این نقطه همچنین مقدار منفی دریافت می‌کند تا اثر قابل‌مشاهده باشد:
+می‌توانید برای یک نقطه خاص از ‎[ChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/#setInvertIfNegative) استفاده کنید. در مثال زیر معکوس‌سازی برای مجموعه غیرفعال و فقط برای نقطهٔ انتخاب‌شده فعال می‌شود. همچنین به نقطه مقدار منفی اختصاص داده می‌شود تا اثر مشاهده شود:
 
 ```javascript
 const aspose = {};
@@ -407,11 +440,11 @@ try {
 }
 ```
 
-## **پاک‌کردن مقدار نقطهٔ دادهٔ خاص**
+## **پاک کردن مقدار نقطهٔ دادهٔ خاص**
 
-برای خالی کردن یک نقطه بدون حذف سایر نقاط، سلول کتاب‌کار آن را به `null` تنظیم کنید. در یک نمودار ستونی، مقدار ترسیم‌شده از طریق ‎[ChartDataPoint.getValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/getvalue/)‎ در دسترس است. نقطه داده در همان موقعیت دسته باقی می‌ماند، اما نمودار مقدار آن را به‌عنوان خالی براساس تنظیمات خالی‌بودن نمودار در نظر می‌گیرد.
+برای خالی کردن یک نقطه بدون حذف سایر نقاط، سلول کاربرگ پشتیبان آن را به `null` تنظیم کنید. برای یک نمودار ستونی، مقدار ترسیم‌شده از طریق ‎[ChartDataPoint.getValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/#getValue) در دسترس است. نقطهٔ داده در همان موقعیت دسته باقی می‌ماند، اما نمودار مقدار آن را به‌عنوان خالی بر اساس تنظیمات خالی‌سازی نمودار در نظر می‌گیرد.
 
-مثال زیر تنها نقطه دوم مجموعهٔ اول را پاک می‌کند:
+مثال زیر فقط نقطه دوم مجموعهٔ اول را پاک می‌کند:
 
 ```javascript
 const aspose = {};
@@ -437,17 +470,17 @@ try {
 }
 ```
 
-نمودارهای پراکندگی از سلول‌های جداگانهٔ X و Y استفاده می‌کنند و نمودارهای حبابی نیز از یک سلول اندازه استفاده می‌کنند. فقط سلولی که نمایانگر مقداری است که می‌خواهید حذف کنید را پاک کنید. هنگام نیاز به حفظ سایر نقاط، ‎[ChartDataPointCollection.clear](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapointcollection/clear/)‎ را صدا نزنید، زیرا این متد تمام نقاط دادهٔ مجموعه را حذف می‌کند.
+نمودارهای پراکندگی از سلول‌های جداگانهٔ X و Y استفاده می‌کنند و نمودارهای حبابی همچنین از یک سلول اندازه استفاده می‌کنند. فقط سلولی را که نمایانگر مقدار مورد نظر برای حذف است پاک کنید. هنگام تمایل به نگه داشتن سایر نقاط، از ‎[ChartDataPointCollection.clear](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapointcollection/#clear) استفاده نکنید، چراکه این متد تمام نقاط مجموعه را حذف می‌کند.
 
 ## **کنترل نمایش سلول‌های خالی**
 
-سلول‌های مخفی که دارای مقادیر هستند موردی متفاوت نسبت به سلول‌های خالی هستند. برای شامل یا مستثنی کردن داده‌ها از ردیف‌ها و ستون‌های مخفی، به ‎[Include Data from Hidden Rows and Columns](/slides/fa/nodejs-java/chart-workbook/#include-data-from-hidden-rows-and-columns)‎ مراجعه کنید.
+سلول‌های مخفی که دارای مقادیر هستند موردی جدا از سلول‌های خالی‌اند. برای شامل یا حذف داده‌ها از ردیف‌ها و ستون‌های مخفی کاربرگ، به [Include Data from Hidden Rows and Columns](/slides/fa/nodejs-java/chart-workbook/#include-data-from-hidden-rows-and-columns) مراجعه کنید.
 
-یک سلول کتاب‌کار خالی نشان‌دهندهٔ دادهٔ گمشده است؛ سلولی که ‎`0`‎ داشته باشد نشان‌دهندهٔ یک مقدار عددی شناخته‌شده است. برای خالی کردن یک سلول، ‎[ChartDataCell.setValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatacell/setvalue/)‎ را با `null` فراخوانی کنید. عدد صفر عددی صفر می‌ماند بدون در نظر گرفتن تنظیم خالی‑سلول.
+یک سلول کاربرگ خالی نمایانگر دادهٔ گمشده است؛ سلولی که `0` دارد نمایانگر مقدار عددی شناخته‌شده است. برای خالی کردن یک سلول، با `null` به ‎[ChartDataCell.setValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatacell/#setValue) فراخوانی کنید. صفر عددی صرفاً صفر باقی می‌ماند، صرف‌نظر از تنظیم خالی‌سازی سلول.
 
-از ‎[Chart.setDisplayBlanksAs](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chart/setdisplayblanksas/)‎ برای انتخاب نحوهٔ نمایش سلول‌های خالی استفاده کنید. این تنظیم برای کل نمودار اعمال می‌شود و نحوهٔ ترسیم خالی‌ها را بدون پر کردن سلول خالی با صفر یا مقدار درونیافته تغییر می‌دهد.
+با ‎[Chart.setDisplayBlanksAs](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chart/#setDisplayBlanksAs) انتخاب کنید که نمودار سلول‌های خالی را چگونه نمایش دهد. این تنظیم برای کل نمودار اعمال می‌شود. این ویژگی نحوهٔ ترسیم خالی‌ها را تغییر می‌دهد بدون اینکه سلول خالی کاربرگ را با صفر یا مقدار برآوردی پر کند.
 
-مثال زیر یک نمودار خطی با یک مجموعه ایجاد می‌کند، مقدار روز 3 را پاک می‌کند و همان نمودار را با هر حالت ذخیره می‌کند. نیازی به پروندهٔ ورودی نیست. ‎[ChartDataWorkbook](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdataworkbook/)‎ از برگه 0، ستون 0 برای برچسب‌های دسته و ستون 1 برای مقادیر استفاده می‌کند؛ ردیف 0 نام مجموعه را نگه می‌دارد. دادهٔ نهایی `10, 20, empty, 30, 40` است.
+مثال زیر خودمختار یک نمودار خطی با یک مجموعه ایجاد می‌کند، مقدار روز ۳ را پاک می‌کند و همان نمودار را با هر حالت ذخیره می‌کند. نیازی به فایل ورودی نیست. ‎[ChartDataWorkbook](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdataworkbook/) از کاربرگ 0، ستون 0 برای برچسب‌های دسته و ستون 1 برای مقادیر استفاده می‌کند؛ ردیف 0 نام مجموعه را دارد. دادهٔ نهایی `10, 20, empty, 30, 40` است.
 
 ```javascript
 const aspose = {};
@@ -475,7 +508,7 @@ try {
         series.getDataPoints().addDataPointForLineSeries(valueCell);
     }
 
-    // روز ۳ را واقعاً خالی بگذارید، در حالی که دسته‌بندی و نقطهٔ دادهٔ آن را حفظ می‌کنید.
+    // روز ۳ را به‌طور واقعی خالی بگذارید و دسته‌بندی و نقطه داده‌اش را نگه دارید.
     workbook.getCell(0, 3, 1).setValue(null);
 
     const modes = [aspose.slides.DisplayBlanksAsType.Gap, aspose.slides.DisplayBlanksAsType.Zero, aspose.slides.DisplayBlanksAsType.Span];
@@ -489,19 +522,19 @@ try {
 }
 ```
 
-هر پروندهٔ خروجی حالت انتخاب‌شده پیش از ذخیره‌سازی را ذخیره می‌کند: `empty_cells_Gap.pptx`، `empty_cells_Zero.pptx` و `empty_cells_Span.pptx`. برای ذخیرهٔ تنها یک نسخه، حالت دلخواه را تنظیم کنید و یک‌بار ارائه را ذخیره کنید.
+هر فایل خروجی حالت اختصاص داده‌شده قبل از ذخیره‌سازی را ذخیره می‌کند: `empty_cells_Gap.pptx`، `empty_cells_Zero.pptx` و `empty_cells_Span.pptx`. برای ذخیرهٔ فقط یک نسخه، حالت دلخواه را تنظیم کنید و یک‌بار ارائه را ذخیره کنید به‌جای تکرار بر روی حالت‌ها.
 
-مقایسهٔ زیر همان داده‌ها را در هر سه پرونده نشان می‌دهد. روز 3 در هر حالت در کتاب‌کار خالی است:
+مقایسهٔ زیر همان داده را در هر سه فایل نشان می‌دهد. روز ۳ در هر حالت در کاربرگ خالی است:
 
-![نمودارهای خطی با داده‌های یکسان: Gap خط را در روز 3 قطع می‌کند، Zero خط را به صفر می‌کشد، و Span روز 2 را به روز 4 وصل می‌کند.](display_blanks_as.png)
+![نمودارهای خطی با دادهٔ یکسان: Gap خط را در روز ۳ می‌شکند، Zero خط را به صفر می‌کشاند و Span روز ۲ را به روز ۴ وصل می‌کند.](display_blanks_as.png)
 
-اثر قابل مشاهده بسته به نوع نمودار متفاوت است. یک نمودار خطی سه حالت را به‌راحتی مقایسه می‌کند. نمودارهای میله‌ای و ستونی خطی برای اتصال بین دسته‌های گمشده ندارند، بنابراین `Span` نمی‌تواند بخشی که در بالا نشان داده شده است ایجاد کند؛ یک ستون گمشده و یک ستون صفر‑ارتفاع می‌توانند مشابه به‌نظر برسند. به‌طور مشابه، یک نمودار پراکندگی فقط با نشانگرها خطی برای اتصال ندارد. انتظار نتایج متمایز برای هر نوع نمودار را نداشته باشید؛ خروجی را برای نوعی که استفاده می‌کنید بررسی کنید.
+اثر قابل‌مشاهده به نوع نمودار بستگی دارد. یک نمودار خطی سه حالت را به‌راحتی مقایسه می‌کند. نمودارهای میله‌ای و ستونی خطی برای اتصال میان دسته‌های گمشده ندارند، بنابراین `Span` نمی‌تواند بخش اتصال نشان‌داده‌شده در بالا را تولید کند؛ یک ستون گمشده و یک ستون صفر‑ارتفاع نیز می‌توانند مشابه به‌نظر برسند. به‌طور مشابه، یک نمودار پراکندگی فقط با نشانگرها خط اتصال ندارد. انتظار نتایج متمایز برای هر نوع نمودار را نداشته باشید؛ خروجی را برای نوع مورد استفاده‌تان بررسی کنید.
 
 ## **تنظیم عرض فاصلهٔ مجموعه**
 
-عرض فاصلهٔ بین خوشه‌های میله‌ای یا ستونی، به‌صورت درصدی از عرض میله یا ستون محاسبه می‌شود. همانند تداخل، این تنظیم به گروه مجموعهٔ والد تعلق دارد نه به یک مجموعهٔ منفرد. یک بار برای گروه ‎[ChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseriesgroup/setgapwidth/)‎ فراخوانی کنید. مقدار بزرگ‌تر فضای بین خوشه‌ها را بیشتر می‌کند؛ مقدار کوچکتر آن‌ها را فشرده‌تر می‌سازد.
+عرض فاصله، فضای بین خوشه‌های میله یا ستون مجاور است که به‌صورت درصدی از عرض میله یا ستون بیان می‌شود. مشابه هم‌پوشانی، این تنظیم به گروه والد مجموعه تعلق دارد نه به یک مجموعهٔ منفرد. یک بار برای گروه فراخوانی کنید: ‎[ChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseriesgroup/#setGapWidth). مقدار بزرگ‌تر فضای بین خوشه‌ها را افزایش می‌دهد؛ مقدار کوچک‌تر آن‌ها را متراکم‌تر می‌کند.
 
-مثال زیر عرض فاصله را تغییر می‌دهد و تنها ارائهٔ نهایی را ذخیره می‌کند:
+مثال زیر عرض فاصله را تغییر می‌دهد و فقط ارائهٔ نهایی را ذخیره می‌کند:
 
 ```javascript
 const aspose = {};
@@ -528,15 +561,15 @@ try {
 
 نتیجه:
 
-![عرض فاصله](gap_width.png)
+![عرض‌فاصله](gap_width.png)
 
-## **نمایش یا مخفی‌کردن خطوط مجموعه**
+## **نمایش یا مخفی‌سازی خطوط مجموعه**
 
-خطوط مجموعه به‌صورت بصری بخش‌های مربوط به یک نمودار را به‌هم می‌پیوندد. برای نمایش یا مخفی‌کردن آن‌ها در نمودارهای میله‌ای پشته‌ای و OfPie پشتیبانی‌شده، از ‎[ChartSeriesGroup.setSeriesLines](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseriesgroup/setserieslines/)‎ استفاده کنید. در نمودارهای میله‌ای و ستونی پشته‌ای دو‑بعدی، این خطوط مرزهای پشتهٔ مربوطه را بین دسته‌ها متصل می‌کند. در نمودارهای Pie of Pie و Bar of Pie، این خطوط نمودار اصلی را به نمودار ثانویه متصل می‌کند. این تنظیم برای دیگر انواع نمودار عمومی نیست.
+خطوط مجموعه به‌صورت بصری قسمت‌های مرتبط یک نمودار را به‌هم می‌پیوندد. برای نمایش یا مخفی‌سازی آن‌ها در نمودارهای میلهٔ پشته‌ای پشتیبان و OfPie، از ‎[ChartSeriesGroup.setSeriesLines](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseriesgroup/#setSeriesLines) استفاده کنید. در نمودارهای میلهٔ پشته‌ای و ستونی دو‑بعدی، این خطوط مرزهای پشته‌های متناظر را بین دسته‌ها وصل می‌کنند. در نمودارهای Pie of Pie و Bar of Pie، این خطوط نمودار اصلی را به نمودار ثانویه وصل می‌کنند. این تنظیم برای دیگر انواع نمودار عمومی نیست.
 
-دست به گروه از طریق ‎[ChartSeries.getParentSeriesGroup](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/getparentseriesgroup/)‎ بگیرید. تنظیم برای تمام مجموعه‌های آن گروه اعمال می‌شود. ‎[ChartSeries.hasSeriesLines](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/hasserieslines/)‎ فقط‑خواندنی است و تنظیم والد را نشان می‌دهد؛ برای به‌روزرسانی، setter گروه را فراخوانی کنید.
+از ‎[ChartSeries.getParentSeriesGroup](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/#getParentSeriesGroup) برای دسترسی به گروه استفاده کنید. تنظیم برای هر مجموعهٔ آن گروه اعمال می‌شود. ‎[ChartSeries.hasSeriesLines](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/#hasSeriesLines) فقط‑خواندنی است و تنظیمات گروه والد را بازتاب می‌دهد؛ برای به‌روزرسانی از روش تنظیم‌گر گروه استفاده کنید.
 
-مثال زیر یک نمودار ‎[PieOfPie](https://reference.aspose.com/slides/nodejs-java/aspose.slides/charttype/)‎ با داده‌های پیش‌فرض ایجاد می‌کند. همان نمودار را ابتدا با خطوط مجموعه فعال و سپس غیرفعال ذخیره می‌کند تا دو ارائه برای مقایسه تولید شود.
+مثال زیر یک نمودار ‎[PieOfPie](https://reference.aspose.com/slides/nodejs-java/aspose.slides/charttype/) با داده‌های پیش‌فرض ایجاد می‌کند. سپس همان نمودار را با خطوط مجموعهٔ فعال و سپس غیرفعال ذخیره می‌کند تا دو ارائه برای مقایسه تولید شود.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -562,48 +595,48 @@ try {
 | خطوط مجموعه فعال | خطوط مجموعه غیرفعال |
 | --- | --- |
 | ![نمودار Pie of Pie با خطوط مجموعه فعال](series_lines_enabled.png) | ![نمودار Pie of Pie با خطوط مجموعه غیرفعال](series_lines_disabled.png) |
-| دو خط اصلی پیک را به پیک ثانویه وصل می‌کنند. | هر دو پیک قابل مشاهده‌اند، اما خطوط اتصال مخفی‌اند. |
+| دو خط اصلی را به پای‌چارت ثانویه وصل می‌کنند. | هر دو پای‌چارت قابل مشاهده هستند، اما خطوط اتصال مخفی‌اند. |
 
-خطوط مجموعه متفاوت از خطوط رهبری برچسب داده هستند که برچسب‌ها را به نقاط داده متصل می‌کنند؛ خطوط شبکه که فواصل را بر روی محورهای نمودار نشان می‌دهند؛ و خطوط در نمودار خطی که مقادیر داده‌ها را نشان می‌دهند. این تنظیم آن‌ها را کنترل نمی‌کند.
+خطوط مجموعه متفاوت از خطوط راهنمای برچسب داده هستند که برچسب‌ها را به نقاط داده وصل می‌کنند؛ خطوط شبکه که فواصل محورهای نمودار را نشان می‌دهند؛ و خطوط در یک نمودار خطی که مقادیر داده را نمایش می‌دهند. این تنظیم این عناصر را کنترل نمی‌کند.
 
-## **سوالات متداول**
+## ** سؤالات متداول**
 
-**کدام انواع نمودار از مجموعه‌های داده پشتیبانی می‌کنند؟**
+**کدام انواع نمودار از مجموعه داده پشتیبانی می‌کنند؟**
 
-تمام انواع نمودارهای نشان‌داده‌شده توسط شمارش ‎[ChartType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/charttype/)‎ از داده‌های نمودار استفاده می‌کنند، اما مجموعه‌های آن‌ها ساختار یا تنظیمات مقدار یکسانی ندارند. برای مثال، نمودارهای دسته‌ای از دسته‌ها و مقادیر استفاده می‌کنند، نمودارهای پراکندگی از مقادیر X و Y، و نمودارهای حبابی به اندازهٔ حباب افزوده می‌شود. از روش ایجاد نقطه‑داده‌ای که با نوع مجموعه سازگار است استفاده کنید. گزینه‌هایی نظیر تداخل و عرض فاصله فقط برای گروه‌های میله‌ای یا ستونی سازگار اعمال می‌شوند.
+تمام انواع نموداری که توسط شمارش ‎[ChartType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/charttype/) تعریف شده‌اند از داده‌های نمودار استفاده می‌کنند، اما ساختار یا تنظیمات ارزش‌های مجموعه برای همهٔ آن‌ها یکسان نیست. به‌عنوان مثال، نمودارهای دسته‌ای از دسته‌ها و مقادیر استفاده می‌کنند، نمودارهای پراکندگی از مقادیر X و Y، و نمودارهای حبابی اندازهٔ حباب را اضافه می‌کنند. از روش ایجاد نقطه داده‌ای که با نوع مجموعه مطابقت دارد استفاده کنید. گزینه‌هایی مانند هم‌پوشانی و عرض فاصله تنها برای گروه‌های میله یا ستون سازگار اعمال می‌شوند.
 
 **یک گروه مجموعهٔ نمودار چیست؟**
 
-یک ‎[ChartSeriesGroup](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseriesgroup/)‎ شامل مجموعه‌های سازگاری است که تنظیمات ترسیم سطح‑گروه را به‌اشتراک می‌گذارند. یک نمودار ترکیبی می‌تواند بیش از یک گروه داشته باشد، بنابراین تغییر گروهی که از طریق یک مجموعه دسترسی پیدا می‌کنید لزوماً همهٔ مجموعه‌های نمودار را تغییر نمی‌دهد.
+یک ‎[ChartSeriesGroup](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseriesgroup/) شامل مجموعه‌های سازگاری است که تنظیمات رسم در سطح گروه را به‌اشتراک می‌گذارند. یک نمودار ترکیبی می‌تواند بیش از یک گروه داشته باشد، بنابراین تغییر گروهی که از طریق یک مجموعه دسترسی پیدا می‌شود لزوماً همهٔ مجموعه‌های نمودار را تغییر نمی‌دهد.
 
-**آیا یک نمودار تازه ایجاد‌شده داده‌های پیش‌فرض دارد؟**
+**آیا یک نمودار تازه‌ساخته شامل داده‌های پیش‌فرض است؟**
 
-بله. به‌طور پیش‌فرض، ‎[ShapeCollection.addChart](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/addchart/)‎ مجموعه‌ها، دسته‌ها و مقادیر نمونه ایجاد می‌کند. می‌توانید آن سلول‌ها را ویرایش کنید یا قبل از افزودن مجموعه دادهٔ کاملاً سفارشی، هر دو مجموعه و دسته‌ها را پاک کنید. یک overload نیز می‌تواند نمودار را بدون داده‌های پیش‌فرض ایجاد کند.
+بله. به‌طور پیش‌فرض، ‎[ShapeCollection.addChart](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addChart) مجموعه‌ها، دسته‌ها و مقادیر نمونه ایجاد می‌کند. می‌توانید این سلول‌ها را ویرایش کنید یا قبل از افزودن مجموعه دادهٔ کاملاً سفارشی، هر دو مجموعه و دسته‌ها را پاک کنید. یک overload نیز می‌تواند نموداری بدون دادهٔ پیش‌فرض ایجاد کند.
 
-**شیوهٔ اتصال اشیای نمودار به سلول‌های کتاب‌کار چگونه است؟**
+**آبجکت‌های نمودار چگونه به سلول‌های کاربرگ مرتبط می‌شوند؟**
 
-نام‌های مجموعه، برچسب‌های دسته و مقادیر نقطه‑داده به سلول‌های یک ‎[ChartDataWorkbook](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdataworkbook/)‎ ارجاع می‌دهند. تغییر یک سلول مرجع‌دار، عنصر مربوط به نمودار را به‌روز می‌کند. هنگام ساخت داده‌های سفارشی، ردیف‌های دسته و ردیف‌های مقادیر مجموعه را هم‌راستا نگه‌دارید تا هر نقطه زیر دستهٔ موردنظر ترسیم شود.
+نام‌های مجموعه، برچسب‌های دسته و مقادیر نقاط داده به سلول‌های یک ‎[ChartDataWorkbook](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdataworkbook/) ارجاع می‌دهند. تغییر یک سلول مرجع، عنصر مربوطهٔ نمودار را به‌روز می‌کند. وقتی دادهٔ سفارشی می‌سازید، ردیف‌های دسته و ردیف‌های مقدار مجموعه را هم‌راستا نگه دارید تا هر نقطه زیر دستهٔ موردنظر رسم شود.
 
-**چگونه یک نقطه را به‌جای کل مجموعه پاک کنم؟**
+**چگونه یک نقطه را به‌جای پاک کردن کل مجموعه حذف کنم؟**
 
-سلول مقدار مربوطه را به `null` تنظیم کنید تا موقعیت دستهٔ نقطه به‌عنوان یک نقطهٔ خالی حفظ شود. ‎[ChartDataPointCollection.clear](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapointcollection/clear/)‎ را فقط زمانی به‌کار ببرید که می‌خواهید تمام نقاط آن مجموعه حذف شوند، زیرا این متد تمام نقاط دادهٔ مجموعه را حذف می‌کند.
+سلول مقدار مربوطه را به `null` تنظیم کنید تا موقعیت دستهٔ نقطه به‌عنوان نقطهٔ خالی حفظ شود. فقط وقتی می‌خواهید تمام نقاط یک مجموعه را حذف کنید، از ‎[ChartDataPointCollection.clear](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapointcollection/#clear) استفاده کنید، زیرا این متد تمام نقاط مجموعه را حذف می‌کند.
 
 **نقاط خالی چگونه نمایش داده می‌شوند؟**
 
-نتیجه بستگی به نوع نمودار و مقداری که از طریق ‎[Chart.setDisplayBlanksAs](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chart/setdisplayblanksas/)‎ پیکربندی شده دارد. نمودارهای پشتیبانی‌شده می‌توانند خالی‌ها را به‌عنوان فاصله، مقدار صفر یا با اتصال نقاط همسایه نمایش دهند. تنظیمی را انتخاب کنید که معنای دادهٔ گمشده در ارائهٔ شما را بازتاب دهد. برای مثال کامل و مقایسهٔ بصری، بخش ‎[Control the Display of Empty Cells](#control-the-display-of-empty-cells)‎ را ببینید.
+نتیجه به نوع نمودار و مقداری که از طریق ‎[Chart.setDisplayBlanksAs](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chart/#setDisplayBlanksAs) پیکربندی شده بستگی دارد. نمودارهای پشتیبانی‌شده می‌توانند خالی‌ها را به صورت فاصله، به‌عنوان مقدار صفر یا با اتصال نقاط همسایه نمایش دهند. تنظیمی را انتخاب کنید که معنای دادهٔ گمشده را در ارائهٔ شما منعکس کند. برای مثال کامل و مقایسهٔ بصری، به [Control the Display of Empty Cells](#control-the-display-of-empty-cells) مراجعه کنید.
 
-**مقادیر منفی چگونه قالب‌بندی می‌شوند؟**
+**مقدارهای منفی چگونه قالب‌بندی می‌شوند؟**
 
-برای مجموعه‌های میله‌ای، ستونی و حبابی پشتیبانی‌شده، ‎[ChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/setinvertifnegative/)‎ را فراخوانی کنید و رنگی که توسط ‎[ChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/getinvertedsolidfillcolor/)‎ برگردانده می‌شود، تنظیم کنید. می‌توانید این رفتار را برای یک نقطهٔ جداگانه با ‎[ChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/setinvertifnegative/)‎ بازنویسی کنید. این متدها تنها قالب‌بندی را تحت‌اثر قرار می‌دهند، نه مقادیر عددی ذخیره‌شده.
+برای مجموعه‌های میله، ستون و حبابی پشتیبان، ‎[ChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/#setInvertIfNegative) را فراخوانی کنید و رنگی که از ‎[ChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseries/#getInvertedSolidFillColor) برمی‌گردد، تنظیم کنید. می‌توانید رفتار را برای یک نقطهٔ منفرد با ‎[ChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatapoint/#setInvertIfNegative) بازنویسی کنید. این متدها قالب‌بندی را تغییر می‌دهند، نه مقادیر عددی ذخیره‌شده.
 
-**در صورتی که هم مجموعه و هم نقطه قالب‌بندی شوند، کدام‌یک برتر است؟**
+**کدام قالب‌بندی برنده می‌شود وقتی هم مجموعه و هم نقطه قالب‌بندی شده باشند؟**
 
-قالب‌بندی صریح نقطه‑داده برای آن نقطه اولویت دارد. سایر نقاط همچنان از قالب‌بندی صریح مجموعه یا، در صورت عدم تعریف قالب‌بندی مجموعه، از سبک و تم خودکار نمودار استفاده می‌کنند. تنظیمات گروهی مانند تداخل و عرض فاصله طرح‌بندی را کنترل می‌کنند و بازنویسی قالب‌بندی سطح نقطه نیستند.
+قالب‌بندی صریح نقطه داده برای همان نقطه اولویت دارد. نقاط دیگر همچنان از قالب‌بندی صریح مجموعه استفاده می‌کنند یا، وقتی قالب‌بندی مجموعه تعریف نشده باشد، از سبک و تم خودکار نمودار. تنظیمات گروه مانند هم‌پوشانی و عرض فاصله برچسب‌های چیدمان هستند و بازنویسی‌های قالب‌بندی در سطح نقطه نیستند.
 
 **آیا محدودیتی برای تعداد مجموعه‌هایی که یک نمودار می‌تواند داشته باشد وجود دارد؟**
 
-Aspose.Slides محدودیتی ثابت برای تعداد مجموعه‌ها تعیین نمی‌کند. در عمل، محدودیت‌های فایل ارائه، حافظهٔ موجود، زمان رندر و قابلیت خواندن نمودار تعیین‌کنندهٔ حد وجنی هستند.
+Aspose.Slides محدودیت ثابت جداگانه‌ای برای تعداد مجموعه‌ها اعمال نمی‌کند. در عمل، محدودیت‌های فایل ارائه، حافظهٔ موجود، زمان رندر و قابلیت‌خواندن نمودار تعیین‌کنندهٔ حد مفید هستند.
 
-**چه کاری باید انجام داد وقتی ستون‌ها بیش از حد نزدیک یا دور از هم هستند؟**
+**چه کاری باید انجام دهم وقتی ستون‌ها بیش از حد به‌هم چسبیده یا خیلی دور هستند؟**
 
-بر روی گروه مجموعهٔ والد مناسب، ‎[ChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseriesgroup/setgapwidth/)‎ را فراخوانی کنید. مقدار را افزایش دهید تا فضای بین خوشه‌ها بیشتر شود یا کاهش دهید تا خوشه‌ها نزدیک‌تر شوند.
+روی گروه مجموعهٔ والد مناسب ‎[ChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartseriesgroup/#setGapWidth) فراخوانی کنید. مقدار را افزایش دهید تا فضای بین خوشه‌ها گسترده‌تر شود یا مقدار را کاهش دهید تا خوشه‌ها نزدیک‌تر به هم بیایند.

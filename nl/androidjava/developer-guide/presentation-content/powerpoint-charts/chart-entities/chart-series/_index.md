@@ -1,49 +1,49 @@
 ---
-title: Grafiekgegevensreeksen beheren in presentaties op Android
-linktitle: Gegevensreeksen
+title: Beheer grafiekseries in presentaties op Android
+linktitle: Gegevensseries
 type: docs
 url: /nl/androidjava/chart-series/
 keywords:
-- grafiekreeksen
-- reeks overlap
-- reeks kleur
-- reeksnaam
-- datapunt
-- werkbladcel
-- reeksafstand
+- grafiekseries
+- serie-overlap
+- serie-kleur
+- serie-naam
+- gegevenspunt
+- werkboekcel
+- serietussenruimte
 - negatieve waarde
 - PowerPoint
 - presentatie
 - Android
 - Java
 - Aspose.Slides
-description: "Leer hoe u grafiekreeksen, datapunten, werkbladcellen, opmaak, overlap, gap-breedte en negatieve waarden kunt beheren in presentaties op Android."
+description: "Leer hoe u grafiekseries, gegevenspunten, werkboekcellen, opmaak, overlap, tussenruimte en negatieve waarden in presentaties op Android kunt beheren."
 ---
 ## **Overzicht**
 
-Een grafiek kan haar afgebeelde waarden opslaan in werkbladcellen of rechtstreeks als numerieke literalen. Een [IChartSeries](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/) vertegenwoordigt één set verwante waarden, en elke [IChartDataPoint](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/) vertegenwoordigt een punt in die reeks. [IChartCategory](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartcategory/)‑objecten leveren de labels of groeperingswaarden die door de reeksen worden gedeeld. In grafieken die met standaardgegevens zijn aangemaakt, gebruiken reeks‑namen, categorieën en puntwaarden [IChartDataCell](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatacell/)‑objecten uit het grafiek‑werkblad.
+Een grafiek kan haar getekende waarden opslaan in werkboekcellen of rechtstreeks als numerieke literalen. Een [IChartSeries](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/) vertegenwoordigt een set gerelateerde waarden, en elke [IChartDataPoint](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/) representeert een punt in die serie. [IChartCategory](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartcategory/)‑objecten bieden de labels of groepeerwaarden die door de series worden gedeeld. In grafieken die met standaarddata zijn aangemaakt, gebruiken serienaam, categorieën en puntwaarden [IChartDataCell](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatacell/)‑objecten uit het grafiekwerkboek.
 
-Voor een typische categorie‑grafiek gebruikt het standaard‑werkblad rij 0 voor reeksnamen, kolom 0 voor categorienamen en de overige cellen voor reekswaarden. Werkblad‑, rij‑ en kolom‑indexen die aan [IChartDataWorkbook.getCell](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdataworkbook/#getCell-int-int-int-) worden doorgegeven, zijn nul‑gebaseerd. Deze indeling is handig wanneer je een grafiek met standaardgegevens maakt, maar ga er niet van uit dat elke bestaande grafiek deze indeling gebruikt. Voor een geladen presentatie, inspecteer de cellen waarnaar de reeksen, categorieën en datapunten verwijzen voordat je werkbladwaarden wijzigt.
+Voor een typische categoriegrafiek gebruikt het standaardwerkboek rij 0 voor serinnamen, kolom 0 voor categorienamen en de resterende cellen voor serie‑waarden. Werkblad‑, rij‑ en kolom‑indexen die aan [IChartDataWorkbook.getCell](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdataworkbook/#getCell-int-int-int-) worden doorgegeven, zijn nul‑gebaseerd. Deze indeling is handig wanneer u een grafiek met standaarddata maakt, maar ga er niet vanuit dat elke bestaande grafiek dit gebruikt. Voor een geladen presentatie, inspecteer de cellen die door de series, categorieën en gegevenspunten worden gerefereerd voordat u werkboekwaarden wijzigt.
 
-Grafiek‑instellingen hebben drie verschillende scopes:
+Instellingen voor grafieken hebben drie verschillende scopes:
 
-- Instellingen op reekseniveau, zoals [IChartSeries.getFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getFormat--), bepalen het standaard‑uiterlijk voor alle punten in één reeks.
-- Instellingen op puntniveau, zoals [IChartDataPoint.getFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/#getFormat--), overschrijven het reeks‑uiterlijk voor één punt.
-- Groepsinstellingen zijn van toepassing op compatibele reeksen die tot dezelfde [IChartSeriesGroup](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseriesgroup/) behoren. Open de groep via [IChartSeries.getParentSeriesGroup](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getParentSeriesGroup--) wanneer je opties wilt instellen, zoals overlap of de breedte van de ruimte tussen staven.
+- Instellingen op serieniveau, zoals [IChartSeries.getFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getFormat--), bieden de standaardweergave voor alle punten in één serie.
+- Instellingen per gegevenspunt, zoals [IChartDataPoint.getFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/#getFormat--), overschrijven de serie‑weergave voor één punt.
+- Groepsinstellingen zijn van toepassing op compatibele series die tot dezelfde [IChartSeriesGroup](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseriesgroup/) behoren. Toegang tot de groep via [IChartSeries.getParentSeriesGroup](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getParentSeriesGroup--) wanneer u opties wilt instellen zoals overlap of tussenruimte.
 
-Wanneer er geen expliciete punt‑ of reeks‑vulling is ingesteld, bepalen de grafiekstijl en het thema het automatische uiterlijk. Wanneer zowel reeks‑ als punt‑opmaak aanwezig zijn, heeft de punt‑opmaak voorrang voor dat punt.
+Wanneer geen expliciete punt‑ of serie‑vulling is ingesteld, bepalen de grafiekstijl en het thema de automatische weergave. Wanneer zowel serie‑ als punt‑opmaak aanwezig zijn, heeft de punt‑opmaak voorrang voor dat punt.
 
-![grafiek-reeks-powerpoint](chart-series-powerpoint.png)
+![chart-series-powerpoint](chart-series-powerpoint.png)
 
-Voor een gegroepeerde cilinder‑grafiek, zie hoe [het wijzigen van het 3D‑reeks‑type of de staafvorm](/slides/nl/androidjava/3d-chart/#change-the-3d-series-type-and-bar-shape) de eerste reeks beïnvloedt.
+Voor een gegroepeerde cilindergrafiek, zie hoe [het wijzigen van het 3D‑serietype of de balkvorm](/slides/nl/androidjava/3d-chart/#change-the-3d-series-type-and-bar-shape) de eerste serie beïnvloedt.
 
-## **Reekswerte instellen met numerieke literalen**
+## **Waarden van series instellen met numerieke literalen**
 
-Gebruik numerieke literalen wanneer reekswerte afkomstig zijn van toepassingsdata of berekeningen en geen verwijzingen naar werkbladcellen nodig hebben. Roep [setDataSourceTypeForValues](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapointcollection/#setDataSourceTypeForValues-int-) aan met [DataSourceType.DoubleLiterals](https://reference.aspose.com/slides/androidjava/com.aspose.slides/datasourcetype/#DoubleLiterals) vóór het toewijzen van elk punt‑[getValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/#getValue--) resultaat via [setAsLiteralDouble](https://reference.aspose.com/slides/androidjava/com.aspose.slides/idoublechartvalue/#setAsLiteralDouble-double-).
+Gebruik numerieke literalen wanneer seriewaarden afkomstig zijn van toepassingsdata of berekeningen en geen verwijzingen naar werkbladcellen nodig hebben. Roep [setDataSourceTypeForValues](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapointcollection/#setDataSourceTypeForValues-int-) aan met [DataSourceType.DoubleLiterals](https://reference.aspose.com/slides/androidjava/com.aspose.slides/datasourcetype/#DoubleLiterals) voordat u elke punt‑[getValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/#getValue--) resultaat toewijst via [setAsLiteralDouble](https://reference.aspose.com/slides/androidjava/com.aspose.slides/idoublechartvalue/#setAsLiteralDouble-double-).
 
-De collectiesetting bepaalt het brontype van alle puntwaarden in die reeks. Elke puntwaarde‑[getDataSourceType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibasechartvalue/#getDataSourceType--)‑methode meldt het geselecteerde type; wijzig het via de collectiesetting. Met `Worksheet` gebruik je [getAsCell](https://reference.aspose.com/slides/androidjava/com.aspose.slides/isinglecellchartvalue/#getAsCell--) om de gerefereerde cel te benaderen. Met `DoubleLiterals` gebruik je [getAsLiteralDouble](https://reference.aspose.com/slides/androidjava/com.aspose.slides/idoublechartvalue/#getAsLiteralDouble--) of `setAsLiteralDouble` om het getal direct te lezen of te schrijven.
+De collectie‑instelling bepaalt het bron‑type van alle puntwaarden in die serie. De [getDataSourceType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibasechartvalue/#getDataSourceType--)‑methode van elke puntwaarde geeft het geselecteerde type weer; wijzig het via de collectie‑instelling. Met `Worksheet` gebruikt u [getAsCell](https://reference.aspose.com/slides/androidjava/com.aspose.slides/isinglecellchartvalue/#getAsCell--) om de gerefereerde cel te benaderen. Met `DoubleLiterals` gebruikt u [getAsLiteralDouble](https://reference.aspose.com/slides/androidjava/com.aspose.slides/idoublechartvalue/#getAsLiteralDouble--) of `setAsLiteralDouble` om het getal direct te lezen of te schrijven.
 
-Het volgende voorbeeld maakt een kolomgrafiek met standaardreeksen en -categorieën, en kent vervolgens berekende waarden van 10, 20, enzovoort toe aan de bestaande punten van de eerste reeks. Het slaat de presentatie op, opent deze opnieuw en drukt de opgeslagen waarden af.
+Het volgende voorbeeld maakt een kolomgrafiek met standaard series en categorieën, en kent vervolgens berekende waarden 10, 20, enz. toe aan de bestaande punten van de eerste serie. Het slaat de presentatie op, opent deze opnieuw en drukt de opgeslagen waarden af.
 
 ```java
 import com.aspose.slides.*;
@@ -78,15 +78,15 @@ try {
 }
 ```
 
-Het puntwaarde‑brontype staat los van [IChartData.getDataSourceType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdata/#getDataSourceType--), dat de interne of externe werkbladconfiguratie van de grafiek identificeert. Het gebruik van numerieke literalen verwijdert op zichzelf de ingebedde werkmap niet. In dit voorbeeld blijft de werkmap beschikbaar voor categorielabels, reeksnamen en de andere reeksen. Zie [Grafiek‑werkmap](/slides/nl/androidjava/chart-workbook/) voor werkboekbeheer.
+Het puntwaarde‑brontype staat los van [IChartData.getDataSourceType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdata/#getDataSourceType--), dat de interne of externe werkboekconfiguratie van de grafiek identificeert. Het gebruik van numerieke literalen verwijdert op zichzelf niet het ingebedde werkboek. In dit voorbeeld blijft het werkboek beschikbaar voor categorielabels, serinnamen en de andere series. Zie [Chart Workbook](/slides/nl/androidjava/chart-workbook/) voor werkboekbeheer.
 
-Voor spreidings‑ en bubbelgrafieken gebruik je [setDataSourceTypeForXValues](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapointcollection/#setDataSourceTypeForXValues-int-) en [setDataSourceTypeForYValues](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapointcollection/#setDataSourceTypeForYValues-int-) om de bron voor [getXValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/#getXValue--) en [getYValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/#getYValue--) te kiezen. Bubbelgrafieken gebruiken tevens [setDataSourceTypeForBubbleSizes](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapointcollection/#setDataSourceTypeForBubbleSizes-int-) voor [getBubbleSize](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/#getBubbleSize--). Stel elke toepasselijke bron in op `DoubleLiterals` vóór het toewijzen van getallen via de `setAsLiteralDouble`‑methode van die waarde.
+Voor spreidings‑ en bubbelgrafieken gebruikt u [setDataSourceTypeForXValues](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapointcollection/#setDataSourceTypeForXValues-int-) en [setDataSourceTypeForYValues](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapointcollection/#setDataSourceTypeForYValues-int-) om de bronnen voor [getXValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/#getXValue--) en [getYValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/#getYValue--) te kiezen. Bubbelgrafieken gebruiken tevens [setDataSourceTypeForBubbleSizes](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapointcollection/#setDataSourceTypeForBubbleSizes-int-) voor [getBubbleSize](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/#getBubbleSize--). Stel elke toepasbare bron in op `DoubleLiterals` voordat u getallen toewijst via de `setAsLiteralDouble`‑methode van die waarde.
 
-## **Overlap van reeksen instellen**
+## **De overlap van de grafiekseries instellen**
 
-[IChartSeries.getOverlap](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getOverlap--) geeft aan hoeveel staven of kolommen elkaar overlappen in een 2D‑grafiek, van -100 tot 100 procent. Het is een alleen‑lezen projectie van de instelling op de bovenliggende reeksgroep. Gebruik [IChartSeriesGroup.setOverlap](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseriesgroup/#setOverlap-byte-) om elke compatibele reeks in die groep bij te werken. Deze optie is van toepassing op grafiektypen die gegroepeerde staven of kolommen tonen; hij heeft geen invloed op niet‑gerelateerde reeksgroepen in een combinatie‑grafiek.
+[IChartSeries.getOverlap](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getOverlap--) rapporteert hoeveel balken of kolommen overlappen in een 2D‑grafiek, van -100 tot 100 %. Het is een alleen‑lezen projectie van de instelling op de bovenliggende series‑groepsobject. Gebruik [IChartSeriesGroup.setOverlap](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseriesgroup/#setOverlap-byte-) om elke compatibele serie in die groep bij te werken. Deze optie geldt voor grafiektypen die gegroepeerde balken of kolommen tonen; hij heeft geen invloed op niet‑gerelateerde series‑groepen in een combinatiegrafiek.
 
-Het volgende voorbeeld stelt de overlap in voor de groep die de eerste reeks bevat:
+Het volgende voorbeeld stelt de overlap in voor de groep die de eerste serie bevat:
 
 ```java
 import com.aspose.slides.*;
@@ -99,7 +99,7 @@ Presentation presentation = new Presentation();
 try {
     ISlide slide = presentation.getSlides().get_Item(firstSlideIndex);
 
-    // De nieuwe grafiek bevat voorbeeldreeksen, categorieën en waarden.
+    // De nieuwe grafiek bevat voorbeeldseries, categorieën en waarden.
     IChart chart = slide.getShapes().addChart(ChartType.ClusteredColumn, 20, 20, 500, 200);
 
     IChartSeries series = chart.getChartData().getSeries().get_Item(firstSeriesIndex);
@@ -113,13 +113,13 @@ try {
 
 Resultaat:
 
-![Overlap van de reeksen](series_overlap.png)
+![The series overlap](series_overlap.png)
 
-## **Kleur van de reeksvulling wijzigen**
+## **De vulkleur van de serie wijzigen**
 
-Gebruik [IChartSeries.getFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getFormat--) om de standaardvulling voor een volledige reeks in te stellen. Als een punt al een expliciete vulling heeft, overschrijft de [IChartDataPoint.getFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/#getFormat--)‑instelling de reeksvulling voor dat punt.
+Gebruik [IChartSeries.getFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getFormat--) om de standaardvulling voor een hele serie in te stellen. Als een punt al een expliciete vulling heeft, overschrijft de [IChartDataPoint.getFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/#getFormat--)‑instelling de serie‑vulling voor dat punt.
 
-Het volgende voorbeeld past een egale blauwe vulling toe op de eerste reeks:
+Het volgende voorbeeld past een effen blauwe vulling toe op de eerste serie:
 
 ```java
 import com.aspose.slides.*;
@@ -146,11 +146,11 @@ try {
 
 Resultaat:
 
-![De kleur van de reeks](series_color.png)
+![The color of the series](series_color.png)
 
-## **Naam van de reeks wijzigen**
+## **De serienaam wijzigen**
 
-Een reeksnamen wordt opgeslagen in het grafiek‑datwerkblad en normaal weergegeven in de legenda. In het standaard‑werkblad dat wordt aangemaakt voor een gegroepeerde kolomgrafiek bevindt cel B1 zich op rij 0, kolom 1 en bevat de naam van de eerste reeks. De benoemde constanten in het volgende voorbeeld maken die structuur expliciet:
+Een serienaam wordt opgeslagen in het grafiek‑datowerkboek en normaal weergegeven in de legenda. In het standaardwerkboek dat wordt aangemaakt voor een gegroepeerde kolomgrafiek bevindt cel B1 zich op rij 0, kolom 1 en bevat de naam van de eerste serie. De benoemde constanten in het volgende voorbeeld maken die structuur expliciet:
 
 ```java
 import com.aspose.slides.*;
@@ -176,7 +176,7 @@ try {
 }
 ```
 
-Je kunt ook de cel bijwerken die al wordt gerefereerd door [IChartSeries.getName](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getName--). Deze benadering voorkomt dat je een specifieke rij en kolom in een bestaande grafiek moet aannemen:
+U kunt ook de cel bijwerken die al door [IChartSeries.getName](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getName--) wordt gerefereerd. Deze aanpak voorkomt dat u een bepaalde rij en kolom in een bestaande grafiek moet aannemen:
 
 ```java
 import com.aspose.slides.*;
@@ -203,15 +203,15 @@ try {
 
 Resultaat:
 
-![De naam van de reeks](series_name.png)
+![The series name](series_name.png)
 
-### **Een reeks maken met een naam uit meerdere cellen**
+### **Een serie maken met een naam uit meerdere cellen**
 
-Een samengestelde reeksennaam is nuttig wanneer een productnaam en een rapportageperiode in aparte werkbladcellen worden bewaard. Bijvoorbeeld, je kunt `Product A` in B1 en `2026` in C1 combineren tot één reeksennaam, terwijl beide delen gelinkt blijven aan hun broncellen.
+Een samengestelde serienaam is nuttig wanneer een productnaam en een rapportageperiode in afzonderlijke werkboekcellen staan. Bijvoorbeeld, u kunt `Product A` in B1 en `2026` in C1 combineren tot één serienaam terwijl beide delen gekoppeld blijven aan hun broncellen.
 
-Gebruik [IChartDataWorkbook.getCellCollection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdataworkbook/#getCellCollection-java.lang.String-boolean-) om het naam‑bereik op te halen, en geef die collectie door aan [IChartSeriesCollection.add](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseriescollection/#add-com.aspose.slides.IChartCellCollection-int-). Het argument `skipHiddenCells` bepaalt of verborgen cellen worden meegenomen: `true` sluit ze uit, `false` neemt ze op. Dit voorbeeld gebruikt `false` om elke cel in het naam‑bereik op te nemen.
+Gebruik [IChartDataWorkbook.getCellCollection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdataworkbook/#getCellCollection-java.lang.String-boolean-) om de naam‑range op te halen, en geef die collectie door aan [IChartSeriesCollection.add](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseriescollection/#add-com.aspose.slides.IChartCellCollection-int-). Het argument `skipHiddenCells` bepaalt of verborgen cellen worden meegenomen: `true` sluit ze uit, `false` neemt ze op. Dit voorbeeld gebruikt `false` om elke cel in de naam‑range op te nemen.
 
-Het volgende voorbeeld maakt een presentatie met één reeks en twee datapunten. Cellen B1:C1 leveren alleen de reeksennaam; A2:A3 leveren de categorielabels, en B2:B3 leveren de numerieke waarden.
+Het volgende voorbeeld maakt een presentatie met één serie en twee gegevenspunten. Cellen B1:C1 leveren alleen de serienaam; A2:A3 leveren de categorielabels, en B2:B3 leveren de numerieke waarden.
 
 ```java
 import com.aspose.slides.*;
@@ -229,13 +229,13 @@ try {
     IChartDataWorkbook workbook = chart.getChartData().getChartDataWorkbook();
     workbook.clear(0);
 
-    // Deze twee cellen leveren de reeksnaam.
+    // Deze twee cellen leveren de serienaam.
     workbook.getCell(0, 0, 1, "Product A");
     workbook.getCell(0, 0, 2, "2026");
     IChartCellCollection nameCells = workbook.getCellCollection("Sheet1!$B$1:$C$1", false);
     IChartSeries series = chart.getChartData().getSeries().add(nameCells, ChartType.ClusteredColumn);
 
-    // Aparte cellen leveren de categorieën en numerieke datapunten.
+    // Aparte cellen leveren de categorieën en numerieke gegevenspunten.
     IChartDataCell northCategory = workbook.getCell(0, 1, 0, "North");
     IChartDataCell southCategory = workbook.getCell(0, 2, 0, "South");
     chart.getChartData().getCategories().add(northCategory);
@@ -251,15 +251,45 @@ try {
 }
 ```
 
-De resulterende reeksennaam is `Product A 2026`, met een spatie tussen de twee celwaarden. De legenda toont dit als één vermelding voor beide kolommen. De afbeelding hieronder illustreert het resultaat:
+De resulterende serienaam is `Product A 2026`, met een spatie tussen de twee celwaarden. De legenda toont dit als één entry voor beide kolommen. De afbeelding hieronder illustreert het resultaat:
 
-![Kolomgrafiek met Noord‑ en Zuid‑waarden en de samengestelde reeksennaam Product A 2026 in de legenda](composite_series_name.png)
+![Column chart with North and South values and the composite series name Product A 2026 in the legend](composite_series_name.png)
 
-## **Automatische vullingskleur van de reeks ophalen**
+### **De broncellen van serennamen ophalen**
 
-[IChartSeries.getAutomaticSeriesColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getAutomaticSeriesColor--) retourneert de kleur die is berekend op basis van de reeksen‑index en de grafiekstijl als een Android ARGB‑kleur‑integer. Dit is de kleur die wordt gebruikt wanneer de reeksvulling niet expliciet is gedefinieerd. Het aanroepen van de methode leest de berekende kleur; hij wijst geen nieuwe vulling toe.
+Om te achterhalen waar een serienaam vandaan komt, lees [IChartSeries.getName](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getName--) en controleer de [getDataSourceType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibasechartvalue/#getDataSourceType--) van die naam. Voor `Worksheet` geeft [getCellsAddressInWorkbook](https://reference.aspose.com/slides/androidjava/com.aspose.slides/istringchartvalue/#getCellsAddressInWorkbook--) het adres terug van de cellen die de naam leveren. Dit adres sluit de numerieke waarden van de serie uit en vertegenwoordigt niet het volledige databereik van de grafiek.
 
-Het volgende voorbeeld drukt de automatische kleur‑integer van elke standaardreeks af:
+Voor andere brontypen wordt een lege tekenreeks geretourneerd. Een serie kan nog steeds een naam hebben, zoals een string‑literal, zelfs wanneer er geen werkbladadres beschikbaar is.
+
+Het volgende voorbeeld gaat ervan uit dat de eerste vorm op de eerste dia van `sample.pptx` een grafiek is. Sommige serennamen komen uit werkbladcellen, en één is een string‑literal. Het voorbeeld drukt elke naam, het brontype en, indien beschikbaar, het werkbladadres af.
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation("sample.pptx");
+try {
+    IChart chart = (IChart) presentation.getSlides().get_Item(0).getShapes().get_Item(0);
+
+    for (IChartSeries series : chart.getChartData().getSeries()) {
+        IStringChartValue name = series.getName();
+        String address = name.getCellsAddressInWorkbook();
+        int sourceType = name.getDataSourceType();
+        String source = sourceType == DataSourceType.Worksheet ? "Worksheet" : "StringLiterals";
+
+        System.out.println("Series name: " + name);
+        System.out.println("Data source: " + source);
+        System.out.println(address == null || address.isEmpty() ? "No worksheet address is available for this source type." : "Worksheet address: " + address);
+    }
+} finally {
+    presentation.dispose();
+}
+```
+
+## **De automatische vulkleur van de serie ophalen**
+
+[IChartSeries.getAutomaticSeriesColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getAutomaticSeriesColor--) retourneert de kleur die is berekend op basis van de serienummer en de grafiekstijl als een Android ARGB‑kleurgetal. Dit is de kleur die wordt gebruikt wanneer de serievulling niet expliciet is gedefinieerd. Het aanroepen van de methode leest de berekende kleur; hij wijst geen nieuwe vulling toe.
+
+Het volgende voorbeeld drukt het automatische kleurgetal van elke standaardserie af:
 
 ```java
 import com.aspose.slides.*;
@@ -283,13 +313,13 @@ try {
 }
 ```
 
-De exacte integer‑waarden hangen af van de grafiekstijl en het thema.
+De exacte gehele getallen hangen af van de grafiekstijl en het thema.
 
-## **Inverted‑vullingskleur voor een reeksgrafiek instellen**
+## **Invert‑vullingkleur voor een grafiekserie instellen**
 
-Voor staaf‑, kolom‑ en bubbelreeksen kan [IChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#setInvertIfNegative-boolean-) negatieve waarden met een andere vulling weergeven. Stel de gewone reeksvulling in op een egale kleur, schakel inversie in, en wijs de negatieve‑waarde‑kleur toe via [IChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getInvertedSolidFillColor--). Negatieve getallen blijven ongewijzigd in het werkblad; alleen hun weergavekleur verandert.
+Voor balk‑, kolom‑ en bubbel‑series kan [IChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#setInvertIfNegative-boolean-) negatieve waarden weergeven met een andere vulling. Stel de reguliere serievulling in op effen, schakel inversie in, en wijs de negatieve‑kleur toe via [IChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getInvertedSolidFillColor--). Negatieve getallen blijven ongewijzigd in het werkboek; alleen hun weergavekleur verandert.
 
-Het volgende voorbeeld vervangt de standaardgrafiek‑data door één reeks. Werkbladrij 0 bevat de reeksnamen, kolom 0 bevat categorienamen, en kolom 1 bevat de waarden:
+Het volgende voorbeeld vervangt de standaardgrafiekdata door één serie. Werkbladrij 0 bevat de serienaam, kolom 0 bevat categorienamen, en kolom 1 bevat de waarden:
 
 ```java
 import com.aspose.slides.*;
@@ -346,9 +376,9 @@ try {
 
 Resultaat:
 
-![De omgekeerde egale vullingskleur](inverted_solid_fill_color.png)
+![The inverted solid fill color](inverted_solid_fill_color.png)
 
-Je kunt inversie voor één punt inschakelen via [IChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/#setInvertIfNegative-boolean-). In het volgende voorbeeld is inversie uitgeschakeld voor de reeks en alleen ingeschakeld voor het geselecteerde punt. Het punt krijgt tevens een negatieve waarde zodat het effect zichtbaar is:
+U kunt inversie voor één punt inschakelen via [IChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/#setInvertIfNegative-boolean-). In het volgende voorbeeld is inversie uitgeschakeld voor de serie en alleen ingeschakeld voor het geselecteerde punt. Het punt krijgt ook een negatieve waarde zodat het effect zichtbaar is:
 
 ```java
 import com.aspose.slides.*;
@@ -382,11 +412,11 @@ try {
 }
 ```
 
-## **Specifieke datapuntenwaarde wissen**
+## **Een specifieke gegevenspuntwaarde wissen**
 
-Om één punt leeg te maken zonder de andere punten te verwijderen, stel je de onderliggende werkbladcel in op `null`. Voor een kolomgrafiek is de afgebeelde waarde beschikbaar via [IChartDataPoint.getValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/#getValue--). Het datapunt blijft op dezelfde categorie‑positie, maar de grafiek behandelt de waarde als leeg volgens de instellingen voor lege waarden van de grafiek.
+Om één punt leeg te maken zonder de andere punten te verwijderen, stelt u de onderliggende werkboekcel in op `null`. Voor een kolomgrafiek is de getekende waarde beschikbaar via [IChartDataPoint.getValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/#getValue--). Het gegevenspunt blijft op dezelfde categorische positie staan, maar de grafiek behandelt de waarde als leeg volgens de instellingen voor lege waarden.
 
-Het volgende voorbeeld wist alleen het tweede punt in de eerste reeks:
+Het volgende voorbeeld wist alleen het tweede punt in de eerste serie:
 
 ```java
 import com.aspose.slides.*;
@@ -411,17 +441,17 @@ try {
 }
 ```
 
-Spreidingsgrafieken gebruiken aparte X‑ en Y‑cellen, en bubbelgrafieken ook een grootte‑cel. Wis alleen de cel die de waarde vertegenwoordigt die je wilt verwijderen. Roep niet [IChartDataPointCollection.clear](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapointcollection/#clear--) aan als je de andere punten wilt behouden, want die methode verwijdert elk datapunt uit de collectie.
+Spreidingsgrafieken gebruiken afzonderlijke X‑ en Y‑cellen, en bubbelgrafieken gebruiken ook een groottecel. Wis alleen de cel die de waarde representeert die u wilt verwijderen. Roep niet [IChartDataPointCollection.clear](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapointcollection/#clear--) aan wanneer u de andere punten wilt behouden, want die methode verwijdert elk gegevenspunt uit de collectie.
 
-## **Weergave van lege cellen regelen**
+## **Weergave van lege cellen beheersen**
 
-Verborgen cellen die waarden bevatten vormen een apart geval ten opzichte van lege cellen. Om gegevens uit verborgen werkbladrijen en -kolommen wel of niet op te nemen, zie [Gegevens opnemen uit verborgen rijen en kolommen](/slides/nl/androidjava/chart-workbook/#include-data-from-hidden-rows-and-columns).
+Verborgen cellen die waarden bevatten vormen een apart geval van lege cellen. Om gegevens uit verborgen werkbladrijen en -kolommen al dan niet op te nemen, zie [Include Data from Hidden Rows and Columns](/slides/nl/androidjava/chart-workbook/#include-data-from-hidden-rows-and-columns).
 
-Een lege werkbladcel vertegenwoordigt missende data; een cel met `0` vertegenwoordigt een bekende numerieke waarde. Roep [IChartDataCell.setValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatacell/#setValue-java.lang.Object-) aan met `null` om een cel leeg te maken. Een numerieke nul blijft een nul, ongeacht de instelling voor lege cellen.
+Een lege werkboekcel vertegenwoordigt ontbrekende data; een cel met `0` vertegenwoordigt een bekende numerieke waarde. Roep [IChartDataCell.setValue](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatacell/#setValue-java.lang.Object-) aan met `null` om een cel leeg te maken. Een numerieke nul blijft een nul, ongeacht de instelling voor lege cellen.
 
-Gebruik [IChart.setDisplayBlanksAs](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichart/#setDisplayBlanksAs-int-) om te kiezen hoe de grafiek lege cellen weergeeft. Deze instelling geldt voor de hele grafiek. Hij verandert hoe lege waarden worden uitgezet, zonder de lege werkbladcel te vullen met nul of een geïnterpoleerde waarde.
+Gebruik [IChart.setDisplayBlanksAs](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichart/#setDisplayBlanksAs-int-) om te kiezen hoe de grafiek lege cellen weergeeft. Deze instelling geldt voor de gehele grafiek. Hij verandert hoe gaten worden geplot, zonder de lege werkboekcel te vullen met nul of een geïnterpoleerde waarde.
 
-Het volgende zelf‑containende voorbeeld maakt een lijngrafiek met één reeks, wist de waarde voor Dag 3, en slaat dezelfde grafiek op met elke modus. Er is geen invoerbestand nodig. De [IChartDataWorkbook](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdataworkbook/) gebruikt werkblad 0, kolom 0 voor categorielabels, en kolom 1 voor waarden; rij 0 bevat de reeksnamen. De uiteindelijke data is `10, 20, leeg, 30, 40`.
+Het volgende zelf‑containende voorbeeld maakt een lijngrafiek met één serie, wist de waarde voor Dag 3, en slaat dezelfde grafiek op met elke modus. Er is geen invoerbestand nodig. De [IChartDataWorkbook](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdataworkbook/) gebruikt werkblad 0, kolom 0 voor categorielabels, en kolom 1 voor waarden; rij 0 bevat de serienaam. De einddata zijn `10, 20, leeg, 30, 40`.
 
 ```java
 import com.aspose.slides.*;
@@ -448,7 +478,7 @@ try {
         series.getDataPoints().addDataPointForLineSeries(valueCell);
     }
 
-    // Laat Dag 3 echt leeg, terwijl de categorie en het datapunt behouden blijven.
+    // Laat dag 3 echt leeg, terwijl de categorie en het gegevenspunt behouden blijven.
     workbook.getCell(0, 3, 1).setValue(null);
 
     int[] modes = { DisplayBlanksAsType.Gap, DisplayBlanksAsType.Zero, DisplayBlanksAsType.Span };
@@ -462,19 +492,19 @@ try {
 }
 ```
 
-Elk uitvoerbestand slaat de modus op die vóór het opslaan is ingesteld: `empty_cells_Gap.pptx`, `empty_cells_Zero.pptx` en `empty_cells_Span.pptx`. Om slechts één versie op te slaan, stel je de gewenste modus in en sla je de presentatie één keer op in plaats van over alle modi te itereren.
+Elk uitvoerbestand slaat de modus op die vóór het opslaan is ingesteld: `empty_cells_Gap.pptx`, `empty_cells_Zero.pptx` en `empty_cells_Span.pptx`. Om slechts één versie op te slaan, stelt u de gewenste modus in en slaat u de presentatie één keer op in plaats van te itereren over de modi.
 
-De onderstaande vergelijking toont dezelfde data in alle drie de bestanden. Dag 3 is in elk geval leeg in het werkblad:
+De vergelijking hieronder toont dezelfde data in alle drie de bestanden. Dag 3 is in elk geval leeg in het werkboek:
 
-![Lijngrafieken met identieke data: Gap verbreekt de lijn op Dag 3, Zero laat de lijn naar nul dalen, en Span verbindt Dag 2 met Dag 4.](display_blanks_as.png)
+![Line charts with identical data: Gap breaks the line at Day 3, Zero drops the line to zero, and Span connects Day 2 to Day 4.](display_blanks_as.png)
 
-Het zichtbare effect hangt af van het grafiektype. Een lijngrafiek maakt alle drie de modi makkelijk vergelijkbaar. Staaf‑ en kolomgrafieken hebben geen lijn die over een ontbrekende categorie kan worden getrokken, zodat `Span` de verbindingssegmenten niet kan produceren; een ontbrekende kolom en een kolom met nulhoogte kunnen er ook gelijk uitzien. Evenzo heeft een spreidingsgrafiek met alleen markers geen verbindingslijn. Verwacht niet dat elke grafiek drie verschillende resultaten oplevert; controleer de uitvoer voor het type dat je gebruikt.
+Het zichtbare effect hangt af van het grafiektype. Een lijngrafiek maakt het eenvoudig om alle drie de modi te vergelijken. Balk‑ en kolomgrafieken hebben geen lijn om over een ontbrekende categorie heen te verbinden, dus `Span` kan het verbindingssegment niet produceren; een ontbrekende kolom en een nul‑hoogte kolom kunnen er ook gelijk uitzien. Evenzo heeft een spreidingsgrafiek met alleen markers geen verbindingslijn. Verwacht niet drie verschillende resultaten voor elk grafiektype; controleer de uitvoer voor het type dat u gebruikt.
 
-## **Breedte van de reeks­-gap instellen**
+## **De breedte van de tussenruimte van series instellen**
 
-De gap‑breedte is de ruimte tussen aangrenzende staaf‑ of kolom‑clusters, uitgedrukt als een percentage van de staaf‑ of kolom‑breedte. Net als overlap behoort hij tot de bovenliggende reeksgroep i.p.v. tot één enkele reeks. Roep [IChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseriesgroup/#setGapWidth-int-) één keer aan voor de groep. Een hogere waarde creëert meer ruimte tussen clusters; een lagere waarde maakt ze dichter op elkaar.
+De tussenruimte is de ruimte tussen aangrenzende balk‑ of kolomclusters, uitgedrukt als een percentage van de balk‑ of kolombreedte. Net als overlap behoort hij tot de bovenliggende series‑groep in plaats van tot één serie. Roep [IChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseriesgroup/#setGapWidth-int-) één keer aan voor de groep. Een hogere waarde creëert meer ruimte tussen clusters; een lagere waarde maakt ze dichter.
 
-Het volgende voorbeeld verandert de gap‑breedte en slaat alleen de uiteindelijke presentatie op:
+Het volgende voorbeeld past de tussenruimte aan en slaat alleen de uiteindelijke presentatie op:
 
 ```java
 import com.aspose.slides.*;
@@ -500,15 +530,15 @@ try {
 
 Resultaat:
 
-![De gap‑breedte](gap_width.png)
+![The gap width](gap_width.png)
 
-## **Reeks‑lijnen weergeven of verbergen**
+## **Series‑lijnen tonen of verbergen**
 
-Reeks‑lijnen verbinden visueel verwante delen van een grafiek. Gebruik [IChartSeriesGroup.setSeriesLines](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseriesgroup/#setSeriesLines-boolean-) om ze weer te geven of te verbergen in ondersteunde gestapelde staaf‑ en OfPie‑grafieken. In tweedimensionale gestapelde staaf‑ en kolomgrafieken verbinden zij de overeenkomstige stapelgrenzen over categorieën heen. In Pie of Pie‑ en Bar of Pie‑grafieken verbinden ze de hoofdplot met de secundaire plot. Deze instelling is geen algemene connector voor andere grafiektypen.
+Series‑lijnen verbinden visueel verwante delen van een grafiek. Gebruik [IChartSeriesGroup.setSeriesLines](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseriesgroup/#setSeriesLines-boolean-) om ze te tonen of te verbergen in ondersteunde gestapelde balk‑ en OfPie‑grafieken. In tweedimensionale gestapelde balk‑ en kolomgrafieken verbinden ze overeenkomende stapelgrenzen over categorieën. In Pie of Pie‑ en Bar of Pie‑grafieken verbinden ze de hoofdplot met de secundaire plot. Deze instelling is geen algemene connector voor andere grafiektypen.
 
-Open de groep via [IChartSeries.getParentSeriesGroup](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getParentSeriesGroup--). De instelling is van toepassing op elke reeks in die groep. [IChartSeries.hasSeriesLines](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#hasSeriesLines--) is alleen‑lezen en geeft de instelling van de bovenliggende groep weer; roep de setter van de groep aan om deze bij te werken.
+Toegang tot de groep via [IChartSeries.getParentSeriesGroup](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getParentSeriesGroup--). De instelling geldt voor elke serie in die groep. [IChartSeries.hasSeriesLines](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#hasSeriesLines--) is alleen‑lezen en weerspiegelt de instelling van de bovenliggende groep; roep de setter van de groep aan om deze bij te werken.
 
-Het volgende voorbeeld maakt één [PieOfPie](https://reference.aspose.com/slides/androidjava/com.aspose.slides/charttype/#PieOfPie)‑grafiek met standaarddata. Het slaat dezelfde grafiek op met reeks‑lijnen ingeschakeld en vervolgens uitgeschakeld, waardoor twee presentaties voor vergelijking ontstaan.
+Het volgende voorbeeld maakt één [PieOfPie](https://reference.aspose.com/slides/androidjava/com.aspose.slides/charttype/#PieOfPie) grafiek met standaarddata. Het slaat dezelfde grafiek op met series‑lijnen ingeschakeld en daarna uitgeschakeld, waardoor twee presentaties voor vergelijking ontstaan.
 
 ```java
 import com.aspose.slides.*;
@@ -531,51 +561,51 @@ try {
 }
 ```
 
-| Reeks‑lijnen ingeschakeld | Reeks‑lijnen uitgeschakeld |
+| Series lines enabled | Series lines disabled |
 | --- | --- |
-| ![Pie‑of‑Pie‑grafiek met ingeschakelde reeks‑lijnen](series_lines_enabled.png) | ![Pie‑of‑Pie‑grafiek met uitgeschakelde reeks‑lijnen](series_lines_disabled.png) |
-| De twee lijnen verbinden de hoofd‑pie met de secundaire pie. | Beide pie’s blijven zichtbaar, maar de verbindingslijnen zijn verborgen. |
+| ![Pie of Pie chart with series lines enabled](series_lines_enabled.png) | ![Pie of Pie chart with series lines disabled](series_lines_disabled.png) |
+| De twee lijnen verbinden de hoofd‑pie met de secundaire pie. | Beide pies blijven zichtbaar, maar de verbindingslijnen zijn verborgen. |
 
-Reeks‑lijnen verschillen van gegevenslabel‑leidingslijnen, die labels verbinden met hun datapunten; van rasterlijnen, die intervallen langs de assen markeren; en van de lijnen in een lijngrafiek, die de gegevenswaarden representeren. Deze instelling regelt die elementen niet.
+Series‑lijnen verschillen van leidingslijnen van datalabels, die labels verbinden met hun gegevenspunten; rasterlijnen, die intervallen langs de assen markeren; en de lijnen in een lijngrafiek, die gegevenswaarden representeren. Deze instelling beheert die elementen niet.
 
 ## **FAQ**
 
-**Welke grafiektypen ondersteunen gegevensreeksen?**
+**Welke grafiektypen ondersteunen dataseries?**
 
-Alle grafiektypen die worden vertegenwoordigd door de [ChartType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/charttype/)‑enumeratie gebruiken grafiekdata, maar hun reeksen hebben niet allemaal dezelfde waardestructuur of instellingen. Bijvoorbeeld, categorie‑grafieken gebruiken categorieën en waarden, spreidingsgrafieken gebruiken X‑ en Y‑waarden, en bubbelgrafieken voegen bubbelgroottes toe. Gebruik de datapunt‑creatiemethode die overeenkomt met het reekstyp. Opties zoals overlap en gap‑width zijn alleen van toepassing op compatibele staaf‑ of kolomgroepen.
+Alle grafiektypen die worden vertegenwoordigd door de [ChartType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/charttype/)‑enumeratie gebruiken grafiekdata, maar hun series hebben niet allemaal dezelfde waardestructuur of instellingen. Bijvoorbeeld, categorie‑grafieken gebruiken categorieën en waarden, spreidings‑grafieken gebruiken X‑ en Y‑waarden, en bubbel‑grafieken voegen bubbelgroottes toe. Gebruik de gegevenspunt‑creatiemethode die overeenkomt met het serietype. Opties zoals overlap en tussenruimte gelden uitsluitend voor compatibele balk‑ of kolomgroepen.
 
-**Wat is een grafiek‑reeks‑groep?**
+**Wat is een grafiekserie‑groep?**
 
-Een [IChartSeriesGroup](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseriesgroup/) bevat compatibele reeksen die groeps‑niveau plot‑instellingen delen. Een combinatie‑grafiek kan meer dan één groep bevatten, dus het wijzigen van de groep die via één reeks wordt bereikt, verandert niet noodzakelijkerwijs elke reeks in de grafiek.
+Een [IChartSeriesGroup](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseriesgroup/) bevat compatibele series die groeps‑niveau plotinstellingen delen. Een combinatiegrafiek kan meer dan één groep bevatten, dus het wijzigen van de groep die via één serie wordt bereikt, verandert niet per‑se elke serie in de grafiek.
 
 **Bevat een nieuw aangemaakte grafiek standaarddata?**
 
-Ja. Standaard maakt [IShapeCollection.addChart](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapecollection/#addChart-int-float-float-float-float-) voorbeeld‑reeksen, -categorieën en -waarden aan. Je kunt die cellen bewerken of zowel de reeksen‑ als de categorie‑collecties wissen voordat je een volledig aangepaste dataset toevoegt. Een overload kan ook een grafiek maken zonder standaarddata.
+Ja. Standaard maakt [IShapeCollection.addChart](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapecollection/#addChart-int-float-float-float-float-) voorbeeld‑series, categorieën en waarden aan. U kunt die cellen bewerken of zowel de series‑ als categorie‑collecties wissen voordat u een volledig aangepaste dataset toevoegt. Een overload kan ook een grafiek zonder standaarddata creëren.
 
-**Hoe zijn grafiekobjecten verbonden met werkbladcellen?**
+**Hoe zijn grafiekobjecten verbonden met werkboekcellen?**
 
-Reeksnamen, categorielabels en datapunten‑waarden verwijzen naar cellen in een [IChartDataWorkbook](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdataworkbook/). Het wijzigen van een gerefereerde cel werkt het corresponderende grafiekelement bij. Wanneer je aangepaste data opbouwt, houd dan de categorierijen en reeksen‑waardrijen op één lijn zodat elk punt onder de juiste categorie wordt uitgezet.
+Serienamen, categorielabels en gegevenspuntwaarden refereren cellen in een [IChartDataWorkbook](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdataworkbook/). Het wijzigen van een gerefereerde cel werkt het corresponderende grafiekelement bij. Wanneer u aangepaste data bouwt, houd dan de categorierijen en serie‑waardenrijen op één lijn zodat elk punt onder de beoogde categorie wordt geplot.
 
-**Hoe wis ik één punt in plaats van de hele reeks?**
+**Hoe wis ik één punt in plaats van de hele serie?**
 
-Stel de betreffende waardecel in op `null` om de positie van het punt in de categorie te behouden als een leeg punt. Gebruik [IChartDataPointCollection.clear](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapointcollection/#clear--) alleen wanneer je alle punten uit die reeks wilt verwijderen, want die methode verwijdert elk datapunt uit de collectie.
+Stel de betreffende waardecel in op `null` om de categorische positie van het punt te behouden als een leeg punt. Gebruik [IChartDataPointCollection.clear](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapointcollection/#clear--) alleen wanneer u alle punten uit die serie wilt verwijderen. Als u bovendien categorieën verwijdert, werk dan elke serie bij zodat hun waarden behouden blijven ten opzichte van de categorieverzameling.
 
 **Hoe worden lege punten weergegeven?**
 
-Het resultaat hangt af van het grafiektype en de waarde die is geconfigureerd via [IChart.setDisplayBlanksAs](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichart/#setDisplayBlanksAs-int-). Ondersteunde grafieken kunnen lege waarden weergeven als gaten, als nul‑waarden, of door naburige punten te verbinden. Kies de instelling die past bij de betekenis van missende data in je presentatie. Zie [Weergave van lege cellen regelen](#control-the-display-of-empty-cells) voor een volledig voorbeeld en visuele vergelijking.
+Het resultaat hangt af van het grafiektype en de waarde die is geconfigureerd via [IChart.setDisplayBlanksAs](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichart/#setDisplayBlanksAs-int-). Ondersteunde grafieken kunnen gaten weergeven, nul‑waarden tonen, of naburige punten verbinden. Kies de instelling die past bij de betekenis van ontbrekende data in uw presentatie. Zie [Control the Display of Empty Cells](#control-the-display-of-empty-cells) voor een volledig voorbeeld en visuele vergelijking.
 
 **Hoe worden negatieve waarden opgemaakt?**
 
-Voor ondersteunde staaf‑, kolom‑ en bubbelreeksen roep je [IChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#setInvertIfNegative-boolean-) aan en stel je de kleur in die wordt geretourneerd door [IChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getInvertedSolidFillColor--). Je kunt het gedrag voor een individueel punt overschrijven met [IChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/#setInvertIfNegative-boolean-). Deze methoden beïnvloeden de opmaak, niet de opgeslagen numerieke waarden.
+Voor ondersteunde balk‑, kolom‑ en bubbel‑series, roep [IChartSeries.setInvertIfNegative](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#setInvertIfNegative-boolean-) aan en stel de kleur in die wordt geretourneerd door [IChartSeries.getInvertedSolidFillColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseries/#getInvertedSolidFillColor--). U kunt het gedrag voor een individueel punt overschrijven met [IChartDataPoint.setInvertIfNegative](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartdatapoint/#setInvertIfNegative-boolean-). Deze methoden beïnvloeden de opmaak, niet de opgeslagen numerieke waarden.
 
-**Welke opmaak wint wanneer zowel een reeks als een punt zijn opgemaakt?**
+**Welke opmaak wint wanneer zowel een serie als een punt zijn opgemaakt?**
 
-Expliciete datapunt‑opmaak heeft voorrang voor dat punt. Andere punten blijven de expliciete reeks‑opmaak of, wanneer de reeks‑opmaak niet is gedefinieerd, de automatische grafiekstijl en het thema gebruiken. Groepsinstellingen zoals overlap en gap‑width regelen de lay‑out en zijn geen punt‑niveau opmaak‑overschrijvingen.
+Expliciete gegevenspunt‑opmaak heeft voorrang voor dat punt. Andere punten blijven de expliciete serie‑opmaak gebruiken of, wanneer de serie‑opmaak niet is gedefinieerd, de automatische grafiekstijl en het thema. Groepsinstellingen zoals overlap en tussenruimte regelen de indeling en zijn geen punt‑niveau opmaak‑overschrijvingen.
 
-**Is er een limiet aan het aantal reeksen dat een grafiek kan bevatten?**
+**Is er een limiet aan het aantal series dat een grafiek kan bevatten?**
 
-Aspose.Slides legt geen aparte vaste limiet op voor het aantal reeksen. In de praktijk bepalen presentatie‑bestandbeperkingen, beschikbaar geheugen, render‑tijd en de leesbaarheid van de grafiek een praktisch limiet.
+Aspose.Slides legt geen afzonderlijke vaste limiet op voor het aantal series. In de praktijk bepalen bestandsbeperkingen, beschikbaar geheugen, render‑tijd en leesbaarheid van de grafiek een praktisch limiet.
 
-**Wat moet ik aanpassen wanneer kolommen te dicht bij elkaar staan of te ver uit elkaar liggen?**
+**Wat moet ik aanpassen wanneer kolommen te dicht bij elkaar staan of te ver uit elkaar?**
 
-Roep [IChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseriesgroup/#setGapWidth-int-) aan op de betreffende bovenliggende reeksgroep. Verhoog de waarde om de ruimte tussen clusters te vergroten, of verlaag deze om de clusters dichter bij elkaar te brengen.
+Roep [IChartSeriesGroup.setGapWidth](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ichartseriesgroup/#setGapWidth-int-) aan op de juiste bovenliggende series‑groep. Verhoog de waarde om de ruimte tussen clusters te vergroten, of verlaag hem om de clusters dichter bij elkaar te brengen.

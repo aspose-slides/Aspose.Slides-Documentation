@@ -1,45 +1,45 @@
 ---
-title: Správa témat prezentace v C++
-linktitle: Téma prezentace
+title: Spravovat motivy prezentace v C++
+linktitle: Motiv prezentace
 type: docs
 weight: 10
 url: /cs/cpp/presentation-theme/
 keywords:
-- téma PowerPoint
-- téma prezentace
-- téma snímku
-- nastavit téma
-- změnit téma
-- spravovat téma
-- externí téma
+- Motiv PowerPoint
+- Motiv prezentace
+- Motiv snímku
+- Nastavit motiv
+- Změnit motiv
+- Spravovat motiv
+- Externí motiv
 - THMX
-- barva tématu
-- dodatečná paleta
-- písmo tématu
-- styl tématu
-- efekt tématu
+- Barva motivu
+- Doplňková paleta
+- Písmo motivu
+- Styl motivu
+- Efekt motivu
 - PowerPoint
 - OpenDocument
 - prezentace
 - C++
 - Aspose.Slides
-description: "Hlavní témata prezentace v Aspose.Slides pro C++ pro vytváření, přizpůsobení a konverzi souborů PowerPoint s jednotnou značkou."
+description: "Hlavní motivy prezentace v Aspose.Slides pro C++ pro vytváření, přizpůsobení a konverzi souborů PowerPoint s konzistentním brandováním."
 ---
 ## **Úvod**
 
-Téma prezentace definuje koordinovaný soubor barev, písem, stylů pozadí, výplní, čar a efektů. Objektům, které jsou sirotky tématu, se odkazuje na tyto sdílené definice místo ukládání každé vizuální vlastnosti jako pevné hodnoty, takže změna tématu může aktualizovat mnoho objektů najednou.
+Prezentace téma definuje koordinovanou sadu barev, písem, stylů pozadí, výplní, čar a efektů. Objektům, které jsou téma‑vědomé, se odkazuje na tyto sdílené definice místo uložení každé vizuální vlastnosti jako pevné hodnoty, takže změna motivu může aktualizovat mnoho objektů najednou.
 
-V Aspose.Slides je téma na úrovni prezentace dostupné přes [Presentation::get_MasterTheme](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_mastertheme/). Prezentace může také obsahovat přepsání tématu na nižších úrovních. Master může přepsat téma prezentace pomocí [MasterThemeManager::get_OverrideTheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/masterthememanager/get_overridetheme/), zatímco rozložení nebo jednotlivý snímek může použít [IOverrideThemeManager::get_OverrideTheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ioverridethememanager/get_overridetheme/). V praxi je efektivní téma pro snímek řešeno touto dědickou řetězci: téma prezentace, přepsání masteru, přepis rozložení a přepis snímku.
+V Aspose.Slides je motiv na úrovni prezentace dostupný prostřednictvím [Presentation::get_MasterTheme](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_mastertheme/). Prezentace může také obsahovat přepsání motivu na nižších úrovních. Master může přepsat motiv prezentace pomocí [MasterThemeManager::get_OverrideTheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/masterthememanager/get_overridetheme/), zatímco rozložení nebo jednotlivý snímek může použít [IOverrideThemeManager::get_OverrideTheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ioverridethememanager/get_overridetheme/). V praxi je účinný motiv pro snímek určen řetězcem dědičnosti: motiv prezentace, přepsání masteru, přepsání rozložení a přepsání snímku.
 
-![Komponenty tématu: barvy, písma, styly pozadí a efekty](theme-constituents.png)
+![Komponenty motivu: barvy, písma, styly pozadí a efekty](theme-constituents.png)
 
-Níže uvedené sekce ukazují nejčastější pracovní postupy s tématy: prohlédnutí tématu, změna barev a písem, kopírování nebo použití tématu, aktualizace stylů pozadí a efektů a čtení efektivních hodnot po vyřešení dědičnosti a přepisů.
+Níže uvedené sekce ukazují nejčastější postupy práce s motivy: prozkoumat motiv, měnit barvy a písma, kopírovat nebo použít motiv, aktualizovat styly pozadí a efektů a číst účinné hodnoty po vyřešení dědičnosti a přepsání.
 
-## **Prohlédnutí tématu**
+## **Prozkoumat motiv**
 
-Objekt [MasterTheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/mastertheme/) vystavuje metody [get_ColorScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/mastertheme/get_colorscheme/), [get_FontScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/mastertheme/get_fontscheme/) a [get_FormatScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/mastertheme/get_formatscheme/). Prohlédnutí těchto kolekcí před jejich změnou je obzvláště užitečné, když prezentace pochází z externího zdroje, protože počet a obsah položek stylu se může lišit.
+Objekt [MasterTheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/mastertheme/) vystavuje metody [get_ColorScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/mastertheme/get_colorscheme/), [get_FontScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/mastertheme/get_fontscheme/) a [get_FormatScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/mastertheme/get_formatscheme/). Prozkoumání těchto kolekcí před jejich změnou je zvláště užitečné, když prezentace pochází z externího zdroje, protože počet a obsah položek stylu se mohou lišit.
 
-Následující příklad načte hlavní vlastnosti tématu a vykáže, kolik stylů pozadí, výplní, čar a efektů je v tématu uloženo:
+Následující příklad načte hlavní vlastnosti motivu a vykáže, kolik stylů pozadí, výplní, čar a efektů je v motivu uloženo:
 
 ```cpp
 #include <DOM/IColorFormat.h>
@@ -72,13 +72,86 @@ Console::WriteLine(u"Line styles: {0}", formatScheme->get_LineStyles()->get_Coun
 Console::WriteLine(u"Effect styles: {0}", formatScheme->get_EffectStyles()->get_Count());
 ```
 
-Pokud soubor používá více masterů, nepředpokládejte, že každý snímek má stejné efektivní téma. Prohlédněte master přiřazený ke snímku a použijte pracovní postup s efektivním tématem uvedený později v tomto článku, když mohou být přítomny přepsání rozložení nebo snímku.
+Pokud soubor používá více masterů, nepředpokládejte, že každý snímek má stejný účinný motiv. Prozkoumejte master přiřazený ke snímku a použijte workflow účinného motivu zobrazený později v tomto článku, když mohou být přítomna přepsání rozložení nebo snímku.
 
-## **Změna barev tématu**
+### **Získat účinné styly výplně a čáry pro konkrétní barvu**
 
-Výplně, čáry a text sirotky tématu mohou odkazovat na logickou barvu z výčtu [SchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/schemecolor/). Když změníte odpovídající položku v [IColorScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/icolorscheme/), všechny objekty, které stále odkazují na tuto barvu tématu, jsou vyřešeny vůči nové hodnotě. Objektům, které používají přímou RGB barvu, se změna barvy tématu neprojeví.
+Pro porovnání motivových stylů bez aplikování na tvary zavolejte [CreateThemeEffective](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithememanager/createthemeeffective/) na správci motivu snímku. Použijte [get_FormatScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithemeeffectivedata/get_formatscheme/) výsledného motivu a zavolejte [GetFillStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/iformatschemeeffectivedata/getfillstyles/) a [GetLineStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/iformatschemeeffectivedata/getlinestyles/).
 
-Následující end‑to‑end příklad vytvoří tvar používající `Accent4`, změní barvu tématu `Accent4` na červenou, uloží prezentaci, znovu ji otevře a vytiskne efektivní barvu výplně:
+Obě metody používají `styleColor` k rozlišení barev, které závisí na dodané hodnotě. Motiv může aplikovat transformace k vytvoření světlejších nebo tmavších odstínů. Pevně dané barvy mohou zůstat nezměněny.
+
+Následující příklad porovnává styly výplně a čáry výchozího motivu nové prezentace pomocí červené a modré.
+
+```cpp
+#include <DOM/FillType.h>
+#include <DOM/IFillFormatEffectiveData.h>
+#include <DOM/IGradientFormatEffectiveData.h>
+#include <DOM/IGradientStopCollectionEffectiveData.h>
+#include <DOM/IGradientStopEffectiveData.h>
+#include <DOM/ILineFillFormatEffectiveData.h>
+#include <DOM/ILineFormatEffectiveData.h>
+#include <DOM/ISlide.h>
+#include <DOM/Presentation.h>
+#include <DOM/Theme/IFillFormatCollectionEffectiveData.h>
+#include <DOM/Theme/IFormatSchemeEffectiveData.h>
+#include <DOM/Theme/ILineFormatCollectionEffectiveData.h>
+#include <DOM/Theme/IOverrideThemeManager.h>
+#include <DOM/Theme/IThemeEffectiveData.h>
+#include <drawing/color.h>
+#include <system/console.h>
+
+using namespace Aspose::Slides;
+using namespace System;
+using namespace System::Drawing;
+
+auto presentation = MakeObject<Presentation>();
+auto slide = presentation->get_Slide(0);
+
+auto theme = slide->get_ThemeManager()->CreateThemeEffective();
+auto scheme = theme->get_FormatScheme();
+
+for (auto styleColor : { Color::get_Red(), Color::get_Blue() })
+{
+    Console::WriteLine(u"Style color: {0}", styleColor.get_Name());
+
+    for (auto fill : scheme->GetFillStyles(styleColor))
+    {
+        Console::WriteLine(u"Fill type: {0}", fill->get_FillType());
+
+        if (fill->get_FillType() == FillType::Solid)
+            Console::WriteLine(u"  Color: {0}", fill->get_SolidFillColor());
+        else if (fill->get_FillType() == FillType::Gradient)
+        {
+            for (auto stop : fill->get_GradientFormat()->get_GradientStops())
+                Console::WriteLine(u"  Gradient stop color: {0}", stop->get_Color());
+        }
+    }
+
+    for (auto line : scheme->GetLineStyles(styleColor))
+    {
+        auto fill = line->get_FillFormat();
+        Console::WriteLine(u"Line width: {0} pt, fill type: {1}", line->get_Width(), fill->get_FillType());
+
+        if (fill->get_FillType() == FillType::Solid)
+            Console::WriteLine(u"  Color: {0}", fill->get_SolidFillColor());
+        else if (fill->get_FillType() == FillType::Gradient)
+        {
+            for (auto stop : fill->get_GradientFormat()->get_GradientStops())
+                Console::WriteLine(u"  Gradient stop color: {0}", stop->get_Color());
+        }
+    }
+}
+```
+
+Ve výchozím motivu změna z červené na modrou mění barvy plné výplně, barvy zastavení gradientu a barvy čar. Šířky čar zůstávají stejné (0,75, 2 a 3 body). Ostatní motivy mohou produkovat jiné výsledky.
+
+Tyto metody prozkoumávají účinné motivové styly bez změny motivu nebo přiřazení stylů tvarům. Lokální formátování může tyto styly přepsat. Pro prozkoumání konečného vzhledu tvaru viz [Shape Effective Properties](/slides/cs/cpp/shape-effective-properties/).
+
+## **Změna barev motivu**
+
+Motiv‑vědomé výplně, čáry a text mohou odkazovat na logickou barvu z výčtu [SchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/schemecolor/). Když změníte odpovídající položku v [IColorScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/icolorscheme/), všechny objekty, které stále odkazují na tuto barvu motivu, jsou rozřešeny vůči nové hodnotě. Objekty, které používají přímou RGB barvu, nejsou změněny aktualizací barvy motivu.
+
+Následující kompletní příklad vytvoří tvar používající `Accent4`, změní barvu motivu `Accent4` na červenou, uloží prezentaci, znovu ji otevře a vytiskne účinnou barvu výplně:
 
 ```cpp
 #include <DOM/FillType.h>
@@ -119,19 +192,19 @@ auto effectiveFill = savedShape->get_FillFormat()->GetEffective();
 Console::WriteLine(u"Effective fill color: {0}", effectiveFill->get_SolidFillColor());
 ```
 
-Protože obdélník zůstává spojený s `Accent4`, jeho viditelná barva se po změně tématu stane červenou. Pokud nahradíte barvu schématu přímou barvou na tvaru, pozdější změny `Accent4` už tento výplň neovlivní.
+Protože obdélník zůstává propojen s `Accent4`, jeho viditelná barva se po změně motivu stane červenou. Pokud nahradíte barvu schématu přímou barvou na tvaru, pozdější změny `Accent4` již tento výplň neovlivní.
 
-### **Použití barev z doplňkové palety**
+### **Použít barvy z doplňkové palety**
 
-PowerPoint odvozuje světlejší a tmavší varianty z barvy tématu aplikací transformací barev. Aspose.Slides tyto transformace vystavuje přes [ColorTransformOperation](https://reference.aspose.com/slides/cpp/aspose.slides/colortransformoperation/).
+PowerPoint odvodí světlejší a tmavší varianty z barvy motivu aplikací transformací barev. Aspose.Slides tyto transformace vystavuje přes [ColorTransformOperation](https://reference.aspose.com/slides/cpp/aspose.slides/colortransformoperation/).
 
-![Hlavní barvy tématu a světlejší a tmavší barvy generované z doplňkové palety](additional-palette-colors.png)
+![Hlavní barvy motivu a světlejší a tmavší barvy generované z doplňkové palety](additional-palette-colors.png)
 
-**1** – Hlavní barvy tématu.
+**1** – Hlavní barvy motivu.
 
-**2** – Světlejší a tmavší varianty vytvořené z hlavních barev tématu.
+**2** – Světlejší a tmavší varianty vytvořené z hlavních barev motivu.
 
-Následující příklad vytvoří šest obdélníků založených na `Accent4`, na pět z nich použije transformace jasu a uloží výsledek:
+Následující příklad vytvoří šest obdélníků založených na `Accent4`, na pět z nich aplikuje transformace jasu a uloží výsledek:
 
 ```cpp
 #include <DOM/ColorTransformOperation.h>
@@ -200,33 +273,33 @@ solidFillColor6->get_ColorTransform()->Add(ColorTransformOperation::MultiplyLumi
 presentation->Save(u"theme-color-palette.pptx", SaveFormat::Pptx);
 ```
 
-Tyto varianty zůstávají založeny na barvě tématu. Pokud se `Accent4` později změní, transformované barvy se přepočítají z nové hodnoty `Accent4`.
+Tyto varianty zůstávají založeny na barvě motivu. Pokud se `Accent4` později změní, transformované barvy se přepočítají z nové hodnoty `Accent4`.
 
-### **Mapování hodnot `SchemeColor` do slotů `IColorScheme`**
+### **Mapovat hodnoty `SchemeColor` na sloty `IColorScheme`**
 
-Výčet [SchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/schemecolor/) používá `Text1`, `Background1`, `Text2` a `Background2`, zatímco [IColorScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/icolorscheme/) vystavuje stejné sloty tématu jako `Dark1`, `Light1`, `Dark2` a `Light2`. Mapování je pevné:
+Výčet [SchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/schemecolor/) používá `Text1`, `Background1`, `Text2` a `Background2`, zatímco [IColorScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/icolorscheme/) vystavuje stejné sloty motivu jako `Dark1`, `Light1`, `Dark2` a `Light2`. Mapování je pevně dané:
 
 * `Text1` = `Dark1`
 * `Background1` = `Light1`
 * `Text2` = `Dark2`
 * `Background2` = `Light2`
 
-Jedná se o alternativní názvy pro stejné sloty tématu; nejsou to hodnoty, které by se dynamicky převáděly z jedné podoby do druhé.
+Jedná se o alternativní názvy pro stejné sloty motivu; nejde o hodnoty, které by se dynamicky převáděly z jedné podoby do druhé.
 
-## **Změna písem tématu**
+## **Změna písem motivu**
 
-Schéma písma tématu obsahuje hlavní sadu písem pro nadpisy a vedlejší sadu pro tělo textu. Metody [FontScheme::get_Major](https://reference.aspose.com/slides/cpp/aspose.slides.theme/fontscheme/get_major/) a [FontScheme::get_Minor](https://reference.aspose.com/slides/cpp/aspose.slides.theme/fontscheme/get_minor/) tyto sady vystavují.
+Motivní schéma písma obsahuje hlavní sadu písem pro nadpisy a vedlejší sadu pro tělo textu. Metody [FontScheme::get_Major](https://reference.aspose.com/slides/cpp/aspose.slides.theme/fontscheme/get_major/) a [FontScheme::get_Minor](https://reference.aspose.com/slides/cpp/aspose.slides.theme/fontscheme/get_minor/) tyto sady vystavují.
 
-Identifikátory písem kompatibilních s PowerPoint lze použít při formátování textu:
+Identifikátory motivových písem kompatibilní s PowerPoint lze použít při formátování textu:
 
-* `+mn‑lt` – Tělo písma Latin (Minor Latin Font)
-* `+mj‑lt` – Nadpis písma Latin (Major Latin Font)
-* `+mn‑ea` – Tělo písma Východní Asie (Minor East Asian Font)
-* `+mj‑ea` – Nadpis písma Východní Asie (Major East Asian Font)
-* `+mn‑cs` – Tělo písma Složitého skriptu (Minor Complex Script Font)
-* `+mj‑cs` – Nadpis písma Složitého skriptu (Major Complex Script Font)
+* `+mn-lt` – tělo písma Latin (Minor Latin Font)
+* `+mj-lt` – nadpis písma Latin (Major Latin Font)
+* `+mn-ea` – tělo písma East Asian (Minor East Asian Font)
+* `+mj-ea` – nadpis písma East Asian (Major East Asian Font)
+* `+mn-cs` – tělo písma Complex Script (Minor Complex Script Font)
+* `+mj-cs` – nadpis písma Complex Script (Major Complex Script Font)
 
-Následující příklad vytvoří jeden nadpis používající hlavní latinské písmo tématu a jeden řádek těla používající vedlejší latinské písmo tématu. Poté změní písma tématu a uloží výsledek:
+Následující příklad vytvoří jeden nadpis používající hlavní latinské písmo motivu a jeden řádek těla používající vedlejší latinské písmo motivu. Poté změní písma motivu a uloží výsledek:
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -266,21 +339,23 @@ presentation->get_MasterTheme()->get_FontScheme()->get_Minor()->set_LatinFont(Ma
 presentation->Save(u"theme-fonts.pptx", SaveFormat::Pptx);
 ```
 
-Nadpis následuje hlavní písmo a tělo textu následuje vedlejší písmo. Text, který má explicitně uvedený název písma místo identifikátoru tématu, se automaticky nepřepne, když se změní schéma písem tématu.
+Nadpis používá hlavní písmo a tělo textu používá vedlejší písmo. Text, který má explicitní název písma místo identifikátoru motivu, se automaticky nepřepne, když se změní schéma motivu.
 
-Hlavní a vedlejší sbírky písem mohou také obsahovat mapování písem pro jednotlivé psací systémy, jako jsou cyrilice, arabština, japonština, gruzínština a thaana. Pro prohlédnutí, přidání, nahrazení nebo odebrání těchto mapování viz [Script‑Specific Theme Fonts](/slides/cs/cpp/script-specific-font-mappings/).
+Hlavní a vedlejší kolekce písem mohou také obsahovat mapování písem pro jednotlivé systémy zápisu, například cyrilicu, arabštinu, japonštinu, gruzínštinu a thaana. Pro prozkoumání, přidání, nahrazení nebo odebrání těchto mapování viz [Script-Specific Theme Fonts](/slides/cs/cpp/script-specific-font-mappings/).
 
 {{% alert color="info" title="Tip" %}}
-Pro více informací o písech prezentace viz [PowerPoint Fonts](/slides/cs/cpp/powerpoint-fonts/).
+
+Pro více informací o písech v prezentaci viz [PowerPoint Fonts](/slides/cs/cpp/powerpoint-fonts/).
+
 {{% /alert %}}
 
-### **Řešení odkazů na písma tématu**
+### **Rozpoznat reference motivových písem**
 
-Při prohlížení textu může [IFontData::get_FontName](https://reference.aspose.com/slides/cpp/aspose.slides/ifontdata/get_fontname/) obsahovat odkaz na téma, např. `+mn‑lt`, místo názvu rodiny písma. Zavolejte [IFontData::GetFontName](https://reference.aspose.com/slides/cpp/aspose.slides/ifontdata/getfontname/) s vhodnými [IThemeEffectiveData](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithemeeffectivedata/) k vyřešení tohoto odkazu. Předpony `+mj` a `+mn` volí hlavní a vedlejší sadu písem; přípony `-lt`, `-ea` a `-cs` volí jejich latinské, východoasijské a složité skripty.
+Při prozkoumání textu může [IFontData::get_FontName](https://reference.aspose.com/slides/cpp/aspose.slides/ifontdata/get_fontname/) obsahovat odkaz na motiv jako `+mn-lt` místo názvu rodiny písma. Zavolejte [IFontData::GetFontName](https://reference.aspose.com/slides/cpp/aspose.slides/ifontdata/getfontname/) s odpovídajícím [IThemeEffectiveData](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithemeeffectivedata/) pro rozpuštění tohoto odkazu. Předpony `+mj` a `+mn` volí hlavní a vedlejší sadu písem; přípony `-lt`, `-ea` a `-cs` volí jejich latinská, východně asijská a komplexní skriptová písma.
 
-Získejte efektivní téma pomocí [IThemeable::CreateThemeEffective](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithemeable/createthemeeffective/) na objektu, jehož téma se vztahuje k prohlíženému textu. Pro běžný text na snímku použijte `slide->CreateThemeEffective()`, aby kontext zahrnoval děděné téma snímku a místní přepsání. Při prohlížení rozložení nebo samotného masteru použijte jeho vlastní efektivní téma. Nepředpokládejte, že téma prvního masteru platí pro každý snímek.
+Získejte účinný motiv pomocí [IThemeable::CreateThemeEffective](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithemeable/createthemeeffective/) na objektu, jehož motiv se vztahuje na prozkoumaný text. Pro běžný text na snímku použijte `slide->CreateThemeEffective()`, aby kontext zahrnoval děděný motiv snímku a lokální přepsání. Při prozkoumání rozložení nebo samotného masteru použijte jeho vlastní účinný motiv. Nepředpokládejte, že motiv prvního masteru platí pro každý snímek.
 
-Následující příklad vytvoří část textu, která explicitně odkazuje na vedlejší latinské písmo. Inicializuje schéma písma snímku pomocí [IOverrideTheme::InitFontSchemeFromInherited](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ioverridetheme/initfontschemefrominherited/) a nastaví hlavní a vedlejší latinské rodiny na `Arial` a `Calibri`, což činí výsledek reprodukovatelný bez vstupního souboru.
+Následující příklad vytvoří část textu, která explicitně odkazuje na vedlejší latinské písmo. Inicializuje schéma písem snímku přes [IOverrideTheme::InitFontSchemeFromInherited](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ioverridetheme/initfontschemefrominherited/) a nastaví hlavní a vedlejší latinské rodiny na `Arial` a `Calibri`, čímž je výsledek reprodukovatelný bez vstupního souboru.
 
 ```cpp
 #include <DOM/Fonts/FontData.h>
@@ -327,26 +402,26 @@ auto explicitFontName = explicitFont->GetFontName(effectiveTheme);
 Console::WriteLine(u"{0} -> {1}", explicitFont->get_FontName(), explicitFontName);
 ```
 
-Výstup je `+mn‑lt -> Calibri` následováno `Verdana -> Verdana`. Uložený odkaz zůstává beze změny, zatímco explicitní název rodiny je vrácen tak, jak je. Kdyby část použila `+mj‑lt`, vyřešilo by se to na `Arial` v tomto tématu.
+Výstup je `+mn-lt -> Calibri` následovaný `Verdana -> Verdana`. Uložený odkaz zůstává nezměněn, zatímco explicitní název rodiny je vrácen tak, jak je. Kdyby část použila `+mj-lt`, rozložila by se na `Arial` v tomto motivu.
 
-Řešení odkazu tématu identifikuje rodinu písma určenou tématem. Nekontroluje dostupnost písma ani neurčuje soubor písma, který je nakonec použit po substituci nebo záložním vykreslování. Viz [Font Selection Sequence](/slides/cs/cpp/font-selection-sequence/) a [Font Substitution](/slides/cs/cpp/font-substitution/) pro tyto samostatné kroky.
+Rozpuštění odkazu na motiv identifikuje rodinu písem určenou motivem. Nekontroluje dostupnost písma ani neurčuje, který soubor písma bude nakonec použit po substituci nebo záložním vykreslování. Viz [Font Selection Sequence](/slides/cs/cpp/font-selection-sequence/) a [Font Substitution](/slides/cs/cpp/font-substitution/) pro tyto samostatné kroky.
 
-## **Kopírování nebo použití tématu**
+## **Kopírovat nebo použít motiv**
 
-Níže uvedené pracovní postupy řeší různé problémy související s tématy.
+Níže uvedené workflow řeší různé problémy související s motivy.
 
-### **Použít externí téma na snímky závislé na masteru**
+### **Použít externí motiv na snímky závislé na masteru**
 
-Použijte [IMasterSlide::ApplyExternalThemeToDependingSlides](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslide/applyexternalthemetodependingslides/) když máte soubor tématu PowerPoint (`.thmx`) a chcete přeformátovat každý snímek, který závisí na konkrétním masteru. Vyberte master ze sbírky [Presentation::get_Masters](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_masters/), která implementuje [IMasterSlideCollection](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslidecollection/), a předávejte cestu k souboru tématu metodě.
+Použijte [IMasterSlide::ApplyExternalThemeToDependingSlides](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslide/applyexternalthemetodependingslides/) když máte soubor motivu PowerPoint (`.thmx`) a chcete přeformátovat každý snímek, který závisí na konkrétním masteru. Vyberte master ze sbírky [Presentation::get_Masters](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_masters/), která implementuje [IMasterSlideCollection](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslidecollection/), a předáte cestu k souboru motivu metodě.
 
 Metoda provádí následující operace:
 
 1. Vytvoří nový master snímku založený na vybraném masteru.
-1. Aplikuje externí téma na nový master.
+1. Aplikuje externí motiv na nový master.
 1. Přiřadí nový master všem snímkům, které předtím závisely na vybraném masteru.
 1. Vrátí nově vytvořený [IMasterSlide](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslide/).
 
-Následující příklad aplikuje externí téma na snímky, které závisí na prvním masteru, a uloží prezentaci:
+Následující příklad aplikuje externí motiv na snímky, které závisí na prvním masteru, a uloží prezentaci:
 
 ```cpp
 #include <DOM/IMasterSlide.h>
@@ -367,19 +442,19 @@ Console::WriteLine(u"Created master: {0}", themedMaster->get_Name());
 presentation->Save(u"presentation-with-external-theme.pptx", SaveFormat::Pptx);
 ```
 
-Neplatné, poškozené nebo nepodporované téma může vyvolat [PptxException](https://reference.aspose.com/slides/cpp/aspose.slides/pptxexception/) nebo některou z jeho podtříd souvisejících s formátem. Ověřte cesty dodané uživateli, ošetřete selhání přístupu k souborovému systému a uložte prezentaci až po úspěšné aplikaci tématu.
+Neplatný, poškozený nebo nepodporovaný motiv může vyvolat [PptxException](https://reference.aspose.com/slides/cpp/aspose.slides/pptxexception/) nebo některou z jeho podtříd souvisejících s formátem. Ověřte cesty zadávané uživateli, ošetřete selhání přístupu k souborovému systému a uložte prezentaci až po úspěšném použití motivu.
 
-Pouze snímky, které závisely na vybraném masteru, jsou přemapovány. Snímky přiřazené k jiným masterům zachovávají své existující mastery a témata. Barvy, písma, výplně, čáry, pozadí a efekty sirotky tématu jsou řešeny vůči externímu tématu. Přímě přiřazené barvy, písma, výplně a další explicitní formátování mohou zůstat nezměněny. Přepsání na úrovni rozložení a snímku může také mít přednost před hodnotami děděnými z nového masteru.
+Pouze snímky, které závisely na vybraném masteru, jsou přeřazeny. Snímky spojené s jinými mastery si ponechají své existující mastery a motivy. Barvy, písma, výplně, čáry, pozadí a efekty motivu‑vědomé jsou rozřešeny vůči externímu motivu. Přímě přiřazené barvy, písma, výplně a další explicitní formátování mohou zůstat nezměněny. Přepsání na úrovni rozložení a snímku může také mít přednost před hodnotami děděnými z nového masteru.
 
-Téma může odkazovat na písma, která nejsou v běhovém prostředí dostupná. Pro konzistentní vykreslování a export nainstalujte požadovaná písma, poskytněte je přes [custom font sources](/slides/cs/cpp/custom-font/), nebo nakonfigurujte [font substitution](/slides/cs/cpp/font-substitution/).
+Motiv může odkazovat na písma, která nejsou dostupná v runtime prostředí. Pro konzistentní vykreslování a export nainstalujte požadovaná písma, poskytujte je přes [vlastní zdroje písem](/slides/cs/cpp/custom-font/), nebo nakonfigurujte [substituci písem](/slides/cs/cpp/font-substitution/).
 
-Jedná se o přímý pracovní postup na úrovni masteru: metoda přijímá cestu k souboru `.thmx` a nevyžaduje ruční vytváření přepisů tématu na úrovni snímku či rozložení.
+Jedná se o přímý workflow na úrovni masteru: metoda přijímá cestu k souboru `.thmx` a nevyžaduje ruční vytváření přepsání motivu na úrovni snímku nebo rozložení.
 
-### **Použít různá externí témata v prezentaci s více mastery**
+### **Použít různé externí motivy v prezentaci s více mastery**
 
-Když není předem známý relevantní master, získejte jej z reprezentativního snímku pomocí [ISlide::get_LayoutSlide](https://reference.aspose.com/slides/cpp/aspose.slides/islide/get_layoutslide/) a [ILayoutSlide::get_MasterSlide](https://reference.aspose.com/slides/cpp/aspose.slides/ilayoutslide/get_masterslide/). Uložte původní odkazy na mastery před aplikací jakýchkoli témat, protože každý volání vytvoří další master v prezentaci.
+Když není znám konkrétní master předem, získejte jej z reprezentativního snímku pomocí [ISlide::get_LayoutSlide](https://reference.aspose.com/slides/cpp/aspose.slides/islide/get_layoutslide/) a [ILayoutSlide::get_MasterSlide](https://reference.aspose.com/slides/cpp/aspose.slides/ilayoutslide/get_masterslide/). Uložte původní odkazy na mastery před aplikací jakýchkoli motivů, protože každé volání vytvoří další master v prezentaci.
 
-Následující příklad použije snímky ze dvou sekcí k určení jejich masterů a aplikuje na každou skupinu jiné externí téma:
+Následující příklad používá snímky ze dvou sekcí k nalezení jejich masterů a aplikuje odlišný externí motiv na každou skupinu:
 
 ```cpp
 #include <DOM/ILayoutSlide.h>
@@ -420,11 +495,11 @@ else
 }
 ```
 
-První volání ovlivní jen snímky, které závisely na `firstGroupMaster`, a druhé volání ovlivní jen snímky, které závisely na `secondGroupMaster`. Snímky patřící k jakémukoliv jinému masteru nebudou přeformátovány.
+První volání ovlivní jen snímky, které závisí na `firstGroupMaster`, a druhé volání ovlivní jen snímky, které závisí na `secondGroupMaster`. Snímky patřící k jakémukoli jinému masteru nebudou přeformátovány.
 
-### **Zachovat zdrojové téma při přesunu snímků**
+### **Zachovat zdrojový motiv při přesunu snímků**
 
-Pokud chcete přesunout snímek do jiné prezentace a zachovat jeho původní design, klonujte zdrojový master do cílové prezentace pomocí [IMasterSlideCollection::AddClone](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslidecollection/addclone/), poté klonujte snímek pomocí [ISlideCollection::AddClone](https://reference.aspose.com/slides/cpp/aspose.slides/islidecollection/addclone/) a klonovaný master. Tím se přenesou master, jeho rozvržení i související téma.
+Pokud chcete přesunout snímek do jiné prezentace a zachovat jeho původní vzhled, klonujte zdrojový master do cílové prezentace pomocí [IMasterSlideCollection::AddClone](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslidecollection/addclone/), poté klonujte snímek pomocí [ISlideCollection::AddClone](https://reference.aspose.com/slides/cpp/aspose.slides/islidecollection/addclone/) a klonovaný master. Tím se přenesou master, jeho rozložení i související motiv.
 
 ```cpp
 #include <DOM/ILayoutSlide.h>
@@ -451,11 +526,11 @@ target->get_Slides()->AddClone(sourceSlide, clonedMaster, true);
 target->Save(u"theme-preserved.pptx", SaveFormat::Pptx);
 ```
 
-Toto je preferovaný postup, když musí zdrojový snímek v cíli vypadat stejně. Pouhé klonování obsahu na nesouvisející cílový master může změnit barvy, písma, pozadí a efekty řízené tématem.
+Jedná se o preferovaný postup, když musí zdrojový snímek v cílové prezentaci vypadat stejně. Pouhé klonování obsahu na nesouvisející cílový master může změnit barvy, písma, pozadí a efekty řízené motivem.
 
-### **Použít hodnoty tématu na existujícím snímku**
+### **Použít hodnoty motivu na existujícím snímku**
 
-Pokud cílový snímek musí zůstat na svém současném masteru a rozložení, inicializujte přepsání na úrovni snímku ze zdrojového tématu. Metody [OverrideTheme::InitColorSchemeFrom](https://reference.aspose.com/slides/cpp/aspose.slides.theme/overridetheme/initcolorschemefrom/), [OverrideTheme::InitFontSchemeFrom](https://reference.aspose.com/slides/cpp/aspose.slides.theme/overridetheme/initfontschemefrom/) a [OverrideTheme::InitFormatSchemeFrom](https://reference.aspose.com/slides/cpp/aspose.slides.theme/overridetheme/initformatschemefrom/) zkopírují tři hlavní komponenty tématu do přepsání.
+Pokud musí cílový snímek zůstat na svém aktuálním masteru a rozložení, inicializujte přepsání na úrovni snímku ze zdrojového motivu. Metody [OverrideTheme::InitColorSchemeFrom](https://reference.aspose.com/slides/cpp/aspose.slides.theme/overridetheme/initcolorschemefrom/), [OverrideTheme::InitFontSchemeFrom](https://reference.aspose.com/slides/cpp/aspose.slides.theme/overridetheme/initfontschemefrom/) a [OverrideTheme::InitFormatSchemeFrom](https://reference.aspose.com/slides/cpp/aspose.slides.theme/overridetheme/initformatschemefrom/) zkopírují tři hlavní komponenty motivu do přepsání.
 
 ```cpp
 #include <DOM/ISlide.h>
@@ -481,11 +556,11 @@ overrideTheme->InitFormatSchemeFrom(source->get_MasterTheme()->get_FormatScheme(
 target->Save(u"theme-applied-to-slide.pptx", SaveFormat::Pptx);
 ```
 
-Tím se změní téma používané tímto snímkem, aniž by se změnilo téma děděné ostatními snímky. Pro odebrání místního přepsání a návrat k děděným hodnotám zavolejte [OverrideTheme::Clear](https://reference.aspose.com/slides/cpp/aspose.slides.theme/overridetheme/clear/).
+Tím se změní motiv použité pro daný snímek, aniž by se změnil motiv děděný ostatními snímky. Pro odebrání lokálního přepsání a návrat k děděným hodnotám zavolejte [OverrideTheme::Clear](https://reference.aspose.com/slides/cpp/aspose.slides.theme/overridetheme/clear/).
 
-### **Použít přepsání tématu na rozložení**
+### **Použít přepsání motivu na rozložení**
 
-Přepsání na úrovni rozložení se vztahuje na snímky, které používají toto rozložení, pokud konkrétní snímek nemá vlastní přepsání. Stejné inicializační metody lze použít přes [IOverrideThemeManager](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ioverridethememanager/) rozložení:
+Přepsání na úrovni rozložení se vztahuje na snímky, které používají toto rozložení, pokud konkrétní snímek nemá vlastní přepsání. Stejné inicializační metody lze použít prostřednictvím [IOverrideThemeManager](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ioverridethememanager/) rozložení:
 
 ```cpp
 #include <DOM/ILayoutSlide.h>
@@ -513,17 +588,17 @@ overrideTheme->InitFormatSchemeFrom(source->get_MasterTheme()->get_FormatScheme(
 target->Save(u"theme-applied-to-layout.pptx", SaveFormat::Pptx);
 ```
 
-Použijte téma na úrovni masteru nebo prezentace, když mají mnoho rozložení a snímků sdílet stejný základní design, přepsání rozložení, když jedna rodina rozložení potřebuje odlišné stylování, a přepsání snímku jen pro skutečné výjimky. Nadměrná přepsání na úrovni snímku ztěžují předvídání pozdějších globálních změn tématu.
+Použijte motiv na úrovni masteru nebo prezentace, když mnoho rozložení a snímků má sdílet stejný základní design, přepsání rozložení, když jedna rodina rozložení potřebuje odlišné stylování, a přepsání snímku jen pro skutečné výjimky. Nadměrná přepsání na úrovni snímku ztěžují předpovídání následných globálních změn motivu.
 
-## **Aktualizace stylů pozadí tématu**
+## **Aktualizovat styly pozadí motivu**
 
-Výplně pozadí tématu jsou uloženy v [FormatScheme::get_BackgroundFillStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/formatscheme/get_backgroundfillstyles/). PowerPoint může v UI nabídnout více možností pozadí, než kolik výplní je fyzicky uloženo v této kolekci, protože UI může kombinovat výplně tématu s barvami tématu a dalšími odkazy na styly.
+Styly výplní pozadí motivu jsou uloženy v [FormatScheme::get_BackgroundFillStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/formatscheme/get_backgroundfillstyles/). PowerPoint může v UI nabídnout více možností pozadí, než kolik výplní je fyzicky uloženo v této kolekci, protože UI může kombinovat výplně motivu s barvami motivu a dalšími referencemi stylů.
 
-![Galerie stylů pozadí PowerPointu pro téma prezentace](presentation-design_8.png)
+![Galerie stylů pozadí PowerPointu pro motiv prezentace](presentation-design_8.png)
 
-Před použitím stylu pozadí prohlédněte uloženou kolekci a aktuální [Background::get_StyleIndex](https://reference.aspose.com/slides/cpp/aspose.slides/background/get_styleindex/). `StyleIndex` používá `0` pro žádnou tématickou výplň; kladné hodnoty jsou odkazy na téma stylu pozadí. To se liší od indexování C++ kolekce přímo pomocí `idx_get(0)`, kde `0` znamená první uloženou položku. Nepředpokládejte, že každá prezentace obsahuje stejný počet stylů výplní pozadí.
+Před použitím stylu pozadí prozkoumejte uloženou kolekci a aktuální [Background::get_StyleIndex](https://reference.aspose.com/slides/cpp/aspose.slides/background/get_styleindex/). `StyleIndex` používá `0` pro žádnou motivovou výplň; kladné hodnoty jsou odkazy na styl pozadí motivu. To se liší od indexování C++ kolekce přímo pomocí `idx_get(0)`, kde `0` znamená první uloženou položku. Nepředpokládejte, že každá prezentace obsahuje stejný počet stylů výplní pozadí.
 
-Následující příklad vykáže dostupný počet výplní pozadí, přiřadí odkaz na tématické pozadí prvnímu masteru a uloží prezentaci:
+Následující příklad vykáže počet dostupných výplní pozadí, přiřadí odkaz na motivované pozadí prvnímu masteru a uloží prezentaci:
 
 ```cpp
 #include <DOM/BackgroundType.h>
@@ -555,25 +630,29 @@ if (backgroundStyles->get_Count() > 0)
 }
 ```
 
-Viditelný výsledek závisí na tématické položce, na kterou odkazuje master, a na jakýchkoli přepsáních pozadí na úrovni rozložení nebo snímku. Pokud snímek používá vlastní pozadí, změna pouze master pozadí nemusí tento snímek změnit. Použijte [Background::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/background/geteffective/) pokud potřebujete znát finální pozadí po aplikaci dědičnosti.
+Viditelný výsledek závisí na položce motivu, na kterou odkazuje master, a na případných přepsáních pozadí na úrovni rozložení nebo snímku. Pokud snímek používá vlastní pozadí, změna pouze pozadí masteru nemusí tento snímek změnit. Použijte [Background::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/background/geteffective/) když potřebujete znát finální pozadí po aplikaci dědičnosti.
 
-{{% alert color="warning" title="Upozornění" %}}
-Nevnímejte `StyleIndex` jako nulově založený index kolekce. Také se vyhněte tvrdému kódování čísla stylu z jednoho souboru a předpokládání, že bude mít stejný vzhled v jiném souboru; definice stylů tématu jsou specifické pro prezentaci.
+{{% alert color="warning" title="Warning" %}}
+
+Nevnímejte `StyleIndex` jako nula‑založený index kolekce. Také se vyhýbejte hard‑kodování čísla stylu z jednoho souboru a předpokládání, že bude mít stejný vzhled v jiném souboru; definice stylů motivu jsou specifické pro konkrétní prezentaci.
+
 {{% /alert %}}
 
 {{% alert color="info" title="Tip" %}}
+
 Pro přímé formátování pozadí a dědičnost pozadí viz [Presentation Background](/slides/cs/cpp/presentation-background/).
+
 {{% /alert %}}
 
-## **Aktualizace efektů tématu**
+## **Aktualizovat efekty motivu**
 
-Schéma formátování tématu obsahuje samostatné kolekce [FormatScheme::get_FillStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/formatscheme/get_fillstyles/), [FormatScheme::get_LineStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/formatscheme/get_linestyles/) a [FormatScheme::get_EffectStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/formatscheme/get_effectstyles/). Typické kancelářské témata často obsahují tři hlavní položky stylu, které vizuálně odpovídají subtilnímu, střednímu a intenzivnímu formátování, ale kód by měl kontrolovat každou kolekci místo předpokladu pevného počtu.
+Schéma formátu motivu obsahuje samostatné kolekce [FormatScheme::get_FillStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/formatscheme/get_fillstyles/), [FormatScheme::get_LineStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/formatscheme/get_linestyles/) a [FormatScheme::get_EffectStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/formatscheme/get_effectstyles/). Typické Office motivy často obsahují tři hlavní položky stylů, které vizuálně odpovídají subtilnímu, střednímu a intenzivnímu formátování, ale kód by měl prozkoumat každou kolekci místo předpokladu pevného počtu.
 
-![Subtilní, střední a intenzivní efekty tématu aplikované na stejný tvar](presentation-design_10.png)
+![Subtilní, střední a intenzivní efekty motivu aplikované na stejný tvar](presentation-design_10.png)
 
-Když v C++ přistupujete k těmto kolekcím, index kolekce je nulově založený: `idx_get(0)` je první uložený styl a `idx_get(2)` je třetí. Indexy odkazů stylu tvaru jsou odlišný koncept, vystavený přes [IShapeStyle](https://reference.aspose.com/slides/cpp/aspose.slides/ishapestyle/). Modifikace stylu tématu ovlivní tvary, které na něj odkazují; tvary s přímým formátováním mohou zůstat nezměněny.
+Když v C++ přistupujete k těmto kolekcím, index kolekce je nula‑založený: `idx_get(0)` je první uložený styl a `idx_get(2)` je třetí. Indexy odkazující na styl tvaru jsou samostatný koncept, vystavený přes [IShapeStyle](https://reference.aspose.com/slides/cpp/aspose.slides/ishapestyle/). Úprava motivového stylu ovlivní tvary, které na tento styl odkazují; tvary s přímým formátováním mohou zůstat nezměněny.
 
-Následující příklad zkontroluje, že požadované položky stylu existují, změní první styl čáry, změní třetí styl výplně, povolí vnější stín ve třetím stylu efektu a uloží výsledek:
+Následující příklad ověří, že požadované položky stylů existují, změní první styl čáry, třetí styl výplně, povolí vnější stín ve třetím stylu efektu a uloží výsledek:
 
 ```cpp
 #include <DOM/Effects/IOuterShadow.h>
@@ -626,15 +705,15 @@ else
 }
 ```
 
-Pro tvary, které odkazují na tyto sloty, se první styl čáry tématu stane červeným, třetí styl výplně tématu se stane plnou lesní zelenou a třetí styl efektu získá vnější stín s vzdáleností 10 bodů. Přesný vizuální výsledek stále závisí na tom, které sloty stylu každý tvar odkazuje a zda přímé formátování nepřepisuje téma.
+Pro tvary, které odkazují na tyto sloty, se první styl čáry motivu změní na červenou, třetí styl výplně motivu se změní na plnou lesní zelenou a třetí styl efektu získá vnější stín s vzdáleností 10 bodů. Přesný vizuální výsledek stále závisí na tom, které sloty stylu každý tvar používá a zda přímé formátování přepisuje motiv.
 
-![Styly efektů tématu po změně nastavení čáry, výplně a stínu](presentation-design_11.png)
+![Styly efektů motivu po změně čáry, výplně a nastavení stínu](presentation-design_11.png)
 
-## **Výběr výplní a stylů čar tématu pro tvar**
+## **Vybrat motivové výplně a čáry pro tvar**
 
-Tvar může nezávisle zvolit výplň a obrys pomocí [IShapeStyle::set_FillStyleIndex](https://reference.aspose.com/slides/cpp/aspose.slides/ishapestyle/set_fillstyleindex/) a [IShapeStyle::set_LineStyleIndex](https://reference.aspose.com/slides/cpp/aspose.slides/ishapestyle/set_linestyleindex/). Pro oba nastavitela index `1` vybírá první položku ve odpovídající kolekci tématu (`idx_get(0)`) a index `2` vybírá druhou položku.
+Tvar může nezávisle vybrat svou výplň a obrys pomocí [IShapeStyle::set_FillStyleIndex](https://reference.aspose.com/slides/cpp/aspose.slides/ishapestyle/set_fillstyleindex/) a [IShapeStyle::set_LineStyleIndex](https://reference.aspose.com/slides/cpp/aspose.slides/ishapestyle/set_linestyleindex/). Pro oba settery index `1` vybírá první položku v odpovídající kolekci motivu (`idx_get(0)`), index `2` vybírá druhou položku.
 
-Následující příklad nastaví dva styly výplně (zlatý a nebesky modrý) a dva styly čar (tmavě modrá 6 pt a tmavě červená 12 pt) ve výchozím tématu nové prezentace. Uloží snímek ve třech fázích, abyste mohli porovnat výsledky v PowerPointu.
+Následující příklad nastaví dva styly výplně (zlato a nebečně modrá) a dva styly čáry (tmavě modrá 6 pt a tmavě červená 12 pt) ve výchozím motivu nové prezentace. Uloží snímek ve třech fázích, abyste mohli porovnat výsledky v PowerPointu.
 
 ```cpp
 #include <DOM/FillType.h>
@@ -696,23 +775,23 @@ goldFill->get_SolidFillColor()->set_Color(Color::get_SeaGreen());
 presentation->Save(u"03-theme-changed.pptx", SaveFormat::Pptx);
 ```
 
-| Počáteční styly | Změnit pravý obrys | Upravit první výplň tématu |
+| Počáteční styly | Změnit pravý obrys | Upravit první motivovou výplň |
 |:---:|:---:|:---:|
-| ![Zlaté a nebesky modré obdélníky s odpovídajícími tenkými tmavě modrými obrysy](theme-style-initial.png) | ![Nebešsky modrý obdélník nyní má silný tmavě červený obrys](theme-style-line-changed.png) | ![Levý obdélník je nyní zelený a oba obrysy zůstávají nezměněny](theme-style-fill-changed.png) |
+| ![Zlaté a nebečně modré obdélníky s odpovídajícími tenkými tmavě modrými obrysy](theme-style-initial.png) | ![Nebečně modrý obdélník má nyní silný tmavě červený obrys](theme-style-line-changed.png) | ![Levý obdélník je nyní zelený a oba obrysy zůstávají beze změny](theme-style-fill-changed.png) |
 
-Výběr jiného stylu čáry mění jen obrys pravého obdélníku. Úprava první výplně tématu aktualizuje každý tvar, který ji používá. Zde se pouze levý obdélník změní na zelenou.
+Vybrání jiného stylu čáry změní jen obrys pravého obdélníku. Úprava první motivové výplně aktualizuje každý tvar, který ji používá. Zde se zeleně změní jen levý obdélník.
 
-Na existujícím tvaru může lokální barva výplně, barva čáry nebo šířka čáry přepsat tuto část stylu tématu. Pokud změna indexu stylu nemá viditelný efekt, zkontrolujte [direct formatting](/slides/cs/cpp/shape-formatting/) tvaru.
+Na existujícím tvaru může lokální barva výplně, barva čáry nebo šířka čáry přepsat tuto část motivového stylu. Pokud změna indexu stylu nemá viditelný efekt, zkontrolujte [přímé formátování](/slides/cs/cpp/shape-formatting/) tvaru.
 
-## **Určení, zda efektivní plná výplň používá barvu tématu**
+## **Zjistit, zda účinná plná výplň používá barvu motivu**
 
-Výplň může být uložena přímo na objektu nebo zděděna z odstavce, rozložení, masteru, stylu tématu nebo jiné úrovně formátování. Zavolejte [IFillFormat::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformat/geteffective/) k rozložení této hierarchie do neměnného [IFillFormatEffectiveData](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformateffectivedata/). Nejprve zkontrolujte [IFillFormatEffectiveData::get_FillType](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformateffectivedata/get_filltype/). Pouze pokud je `FillType::Solid`, byste měli číst vlastnosti plné výplně.
+Výplň může být uložena přímo na objektu nebo zděděna z odstavce, rozložení, masteru, motivového stylu nebo jiné úrovně formátování. Zavolejte [IFillFormat::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformat/geteffective/) pro rozlišení této hierarchie do neměnných [IFillFormatEffectiveData](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformateffectivedata/). Nejprve zkontrolujte [IFillFormatEffectiveData::get_FillType](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformateffectivedata/get_filltype/). Pouze když je `FillType::Solid`, měli byste číst vlastnosti plné výplně.
 
-Pro plnou výplň [IFillFormatEffectiveData::get_SolidFillColor](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformateffectivedata/get_solidfillcolor/) vrací finální RGB hodnotu po dědičnosti, vyhledání tématu a aplikaci transformací barev. [IFillFormatEffectiveData::get_SolidFillSchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformateffectivedata/get_solidfillschemecolor/) vrací odpovídající logický slot [SchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/schemecolor/), např. `Text1` nebo `Accent6`. Hodnota `SchemeColor::NotDefined` znamená, že efektivní plná výplň není založena na schématické barvě. V pracovním postupu, kde jsou výplně buď barvy tématu nebo přímé RGB barvy, tato hodnota identifikuje přímou RGB výplň.
+Pro plnou výplň [IFillFormatEffectiveData::get_SolidFillColor](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformateffectivedata/get_solidfillcolor/) vrací finální RGB hodnotu po dědičnosti, hledání v motivu a aplikaci transformací barvy. [IFillFormatEffectiveData::get_SolidFillSchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformateffectivedata/get_solidfillschemecolor/) vrací odpovídající logický slot [SchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/schemecolor/), např. `Text1` nebo `Accent6`. Hodnota `SchemeColor::NotDefined` znamená, že účinná plná výplň není založena na schématické barvě. V workflow, kde jsou výplně buď barvy motivu nebo přímé RGB barvy, tato hodnota identifikuje přímou RGB výplň.
 
-Nevyužívejte jen lokální hodnotu [IColorFormat::get_SchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/icolorformat/get_schemecolor/) k zařazení výplně. Například část textu může mít žádnou lokálně definovanou schématickou barvu, takže její lokální hodnota je `NotDefined`, zatímco její efektivní výplň dědí barvu tématu a vyřeší se na `Text1` nebo `Accent6`. Naopak `get_SolidFillSchemeColor` vám říká, který logický slot tématu vytvořil efektivní barvu, ale neříká, zda tento slot pochází z objektu, odstavce, rozložení, masteru nebo jiné úrovně hierarchie formátování.
+Nepoužívejte jen lokální hodnotu [IColorFormat::get_SchemeColor](https://reference.aspose.com/slides/cpp/aspose.slides/icolorformat/get_schemecolor/) k zařazení výplně. Například část textu může nemít lokálně definovanou schématickou barvu, takže její lokální hodnota je `NotDefined`, zatímco její účinná výplň dědí barvu motivu a rozloží se na `Text1` nebo `Accent6`. Naopak `get_SolidFillSchemeColor` říká, který logický slot motivu vytvořil účinnou barvu, ale neříká, zda tento slot pochází z objektu, odstavce, rozložení, masteru nebo jiné úrovně hierarchie.
 
-Následující příklad načte prezentaci, auditne výplně tvarů i výplně částí textu, vytiskne každou finální RGB hodnotu a související schématickou barvu a označí plné výplně, které nebudou sledovat změny barvy tématu:
+Následující příklad načte prezentaci, zkontroluje výplně tvarů i výplně částí textu, vytiskne každou finální RGB hodnotu a související schématickou barvu a označí plné výplně, které nebudou sledovat změny barvy motivu:
 
 ```cpp
 #include <DOM/FillType.h>
@@ -798,15 +877,15 @@ for (int32_t slideIndex = 0; slideIndex < slideCount; slideIndex++)
 }
 ```
 
-Větev `NotDefined` poskytuje auditní seznam plných výplní, které nebudou reagovat na změny v tématických slotech. Přezkoumejte tyto objekty, když musí prezentace následovat novou firemní paletu. Vykázaná RGB hodnota stále ukazuje aktuální vzhled, zatímco hodnota schématu vysvětluje, zda je tento vzhled spojen s tématem.
+Větve `NotDefined` poskytují auditní seznam plných výplní, které nebudou reagovat na změny v slotách barvy motivu. Projděte tyto objekty, když prezentace musí následovat novou paletu značky. Vytisknutá RGB hodnota stále ukazuje aktuální vzhled, zatímco schématická hodnota vysvětluje, zda je tento vzhled spojen s motivem.
 
-Objekty s efektivním formátem jsou snímky. Po změně tématu prezentace, přepsání tématu nebo jakéhokoliv děděného formátování, znovu zavolejte `GetEffective` a přečtěte nový objekt `IFillFormatEffectiveData` před porovnáním nebo hlášením barev.
+Objekty efektivního formátu jsou snímky. Po změně motivu prezentace, přepsání motivu nebo jakéhokoli zděděného formátování znovu zavolejte `GetEffective` a načtěte nový objekt `IFillFormatEffectiveData` před porovnáním nebo hlášením barev.
 
-## **Čtení efektivních hodnot tématu**
+## **Číst účinné hodnoty motivu**
 
-Surová objektová témata vám říkají, co je definováno na konkrétní úrovni. Efektivní hodnoty vám říkají, co snímek nebo tvar skutečně používá po vyřešení dědičnosti a místních přepisů. Pro snímek zavolejte [IThemeable::CreateThemeEffective](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithemeable/createthemeeffective/). Pro pozadí použijte [Background::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/background/geteffective/), a pro výplň [FillFormat::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/fillformat/geteffective/).
+Surové objekty motivu říkají, co je definováno na konkrétní úrovni. Účinné hodnoty říkají, co snímek nebo tvar ve skutečnosti používá po vyřešení dědičnosti a lokálních přepsání. Pro snímek zavolejte [IThemeable::CreateThemeEffective](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithemeable/createthemeeffective/). Pro pozadí použijte [Background::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/background/geteffective/), a pro výplň [FillFormat::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/fillformat/geteffective/).
 
-Následující příklad načte efektivní téma, pozadí a první výplň tvaru ze snímku:
+Následující příklad načte účinný motiv, pozadí a první výplň tvaru ze snímku:
 
 ```cpp
 #include <DOM/FillType.h>
@@ -847,22 +926,22 @@ if (slide->get_Shapes()->get_Count() > 0)
 }
 ```
 
-Používejte efektivní data pro diagnostiku vykreslování, validaci a porovnání. Pokud prohlížíte jen [Presentation::get_MasterTheme](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_mastertheme/), můžete přehlédnout master, rozložení, snímek nebo přepsání tvaru, které mění finální vzhled.
+Používejte účinná data pro diagnostiku vykreslování, validaci a porovnání. Pokud prozkoumáte jen [Presentation::get_MasterTheme](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_mastertheme/), můžete přehlédnout přepsání masteru, rozložení, snímku nebo tvaru, které mění konečný vzhled.
 
 ## **Často kladené otázky**
 
-**Ovlivňuje aplikace externího tématu každý snímek v prezentaci?**
+**Ovlivňuje aplikace externího motivu všechny snímky v prezentaci?**
 
-Ne. [IMasterSlide::ApplyExternalThemeToDependingSlides](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslide/applyexternalthemetodependingslides/) přemapuje jen snímky, které závisí na vybraném masteru. Snímky používající jiné mastery zachovávají své existující témata.
+Ne. [IMasterSlide::ApplyExternalThemeToDependingSlides](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslide/applyexternalthemetodependingslides/) přeřadí jen snímky, které závisí na vybraném masteru. Snímky používající jiné mastery zachovají své existující motivy.
 
-**Mohu použít téma na jediný snímek bez změny masteru?**
+**Mohu aplikovat motiv na jediný snímek bez změny masteru?**
 
-Ano. Použijte [IOverrideThemeManager](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ioverridethememanager/) snímku a inicializujte jeho přepsání tématu. Změna zůstane lokální pro tento snímek; ostatní snímky nadále dědí svá existující témata.
+Ano. Použijte [IOverrideThemeManager](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ioverridethememanager/) snímku a inicializujte jeho přepsání motivu. Změna zůstane lokální pro tento snímek; ostatní snímky budou nadále dědit své existující motivy.
 
-**Jaký je nejbezpečnější způsob, jak přenést téma z jedné prezentace do druhé?**
+**Jaký je nejbezpečnější způsob, jak přenést motiv z jedné prezentace do druhé?**
 
-Při přesunu snímku a zachování jeho původního vzhledu klonujte zdrojový master do cílové prezentace a klonujte snímek s tímto masterem pomocí [IMasterSlideCollection::AddClone](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslidecollection/addclone/) a [ISlideCollection::AddClone](https://reference.aspose.com/slides/cpp/aspose.slides/islidecollection/addclone/). Tím se zachová master, rozložení i téma.
+Při přesunu snímku a zachování jeho původního vzhledu klonujte zdrojový master do cíle a klonujte snímek s tímto masterem pomocí [IMasterSlideCollection::AddClone](https://reference.aspose.com/slides/cpp/aspose.slides/imasterslidecollection/addclone/) a [ISlideCollection::AddClone](https://reference.aspose.com/slides/cpp/aspose.slides/islidecollection/addclone/). Tím se master, rozložení a motiv udrží společně.
 
-**Jak mohu vidět efektivní hodnoty po dědičnosti a přepsání?**
+**Jak mohu zobrazit účinné hodnoty po dědičnosti a přepsání?**
 
-Použijte [IThemeable::CreateThemeEffective](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithemeable/createthemeeffective/) pro snímek nebo rozložení a odpovídající metody efektivních dat pro formátovací objekty, jako [Background::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/background/geteffective/) a [FillFormat::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/fillformat/geteffective/). Tyto API vracejí vyřešené hodnoty po aplikaci dědičnosti a přepsání.
+Použijte [IThemeable::CreateThemeEffective](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithemeable/createthemeeffective/) pro snímek nebo motiv rozložení a odpovídající metody efektivních dat pro formátovací objekty, jako jsou [Background::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/background/geteffective/) a [FillFormat::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/fillformat/geteffective/). Tyto API vracejí rozřešené hodnoty po aplikaci dědičnosti a přepsání.

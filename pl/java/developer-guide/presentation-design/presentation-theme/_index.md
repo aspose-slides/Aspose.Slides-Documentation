@@ -1,5 +1,5 @@
 ---
-title: Zarządzanie motywami prezentacji w Javie
+title: Zarządzanie motywami prezentacji w Java
 linktitle: Motyw prezentacji
 type: docs
 weight: 10
@@ -11,7 +11,7 @@ keywords:
 - ustaw motyw
 - zmień motyw
 - zarządzaj motywem
-- motyw zewnętrzny
+- zewnętrzny motyw
 - THMX
 - kolor motywu
 - dodatkowa paleta
@@ -23,23 +23,23 @@ keywords:
 - prezentacja
 - Java
 - Aspose.Slides
-description: "Główne motywy prezentacji w Aspose.Slides dla Java do tworzenia, dostosowywania i konwertowania plików PowerPoint z jednolitą identyfikacją marki."
+description: "Główne motywy prezentacji w Aspose.Slides dla Javy do tworzenia, dostosowywania i konwertowania plików PowerPoint z zachowaniem spójnej identyfikacji wizualnej."
 ---
-## **Wstęp**
+## **Wprowadzenie**
 
-Motyw prezentacji definiuje skoordynowany zestaw kolorów, czcionek, stylów tła, wypełnień, linii i efektów. Obiekty świadome motywu odwołują się do tych wspólnych definicji zamiast przechowywać każdą właściwość wizualną jako stałą wartość, dzięki czemu zmiana motywu może jednocześnie zaktualizować wiele obiektów.
+Motyw prezentacji definiuje skoordynowany zestaw kolorów, czcionek, stylów tła, wypełnień, linii i efektów. Obiekty świadome motywu odwołują się do tych wspólnych definicji zamiast przechowywać każdą właściwość wizualną jako stałą wartość, więc zmiana motywu może jednocześnie zaktualizować wiele obiektów.
 
-W Aspose.Slides motyw na poziomie prezentacji jest dostępny za pośrednictwem [Presentation.getMasterTheme](https://reference.aspose.com/slides/java/com.aspose.slides/presentation/). Prezentacja może również zawierać nadpisania motywu na niższych poziomach. Master może nadpisać motyw prezentacji poprzez [MasterThemeManager.getOverrideTheme](https://reference.aspose.com/slides/java/com.aspose.slides/masterthememanager/), podczas gdy układ lub pojedynczy slajd może nadpisać odziedziczony motyw poprzez [BaseOverrideThemeManager.getOverrideTheme](https://reference.aspose.com/slides/java/com.aspose.slides/baseoverridethememanager/). W praktyce efektywny motyw dla slajdu jest rozwiązywany przez ten łańcuch dziedziczenia: motyw prezentacji, nadpisanie mastera, nadpisanie układu i nadpisanie slajdu.
+W Aspose.Slides motyw na poziomie prezentacji jest dostępny poprzez [Presentation.getMasterTheme](https://reference.aspose.com/slides/java/com.aspose.slides/presentation/). Prezentacja może również zawierać nadpisania motywu na niższych poziomach. Master może nadpisać motyw prezentacji poprzez [MasterThemeManager.getOverrideTheme](https://reference.aspose.com/slides/java/com.aspose.slides/masterthememanager/), podczas gdy układ lub pojedynczy slajd może nadpisać odziedziczony motyw poprzez [BaseOverrideThemeManager.getOverrideTheme](https://reference.aspose.com/slides/java/com.aspose.slides/baseoverridethememanager/). W praktyce efektywny motyw dla slajdu jest rozwiązywany poprzez następujący łańcuch dziedziczenia: motyw prezentacji, nadpisanie mastera, nadpisanie układu i nadpisanie slajdu.
 
 ![Komponenty motywu: kolory, czcionki, style tła i efekty](theme-constituents.png)
 
-Poniższe sekcje pokazują najczęstsze scenariusze pracy z motywem: sprawdzanie motywu, zmiana kolorów i czcionek, kopiowanie lub zastosowanie motywu, aktualizacja stylów tła i efektów oraz odczyt efektywnych wartości po rozwiązaniu dziedziczenia i nadpisań.
+Poniższe sekcje prezentują najczęstsze scenariusze pracy z motywem: przeglądanie motywu, zmiana kolorów i czcionek, kopiowanie lub zastosowanie motywu, aktualizacja stylów tła i efektów oraz odczyt wartości efektywnych po rozwiązaniu dziedziczenia i nadpisań.
 
-## **Sprawdzanie motywu**
+## **Przeglądanie motywu**
 
-Obiekt [MasterTheme](https://reference.aspose.com/slides/java/com.aspose.slides/mastertheme/) udostępnia schemat kolorów, schemat czcionek i schemat formatów motywu poprzez [MasterTheme.getColorScheme](https://reference.aspose.com/slides/java/com.aspose.slides/mastertheme/), [MasterTheme.getFontScheme](https://reference.aspose.com/slides/java/com.aspose.slides/mastertheme/) i [MasterTheme.getFormatScheme](https://reference.aspose.com/slides/java/com.aspose.slides/mastertheme/). Sprawdzanie tych kolekcji przed ich modyfikacją jest szczególnie przydatne, gdy prezentacja pochodzi z zewnętrznego źródła, ponieważ liczba i zawartość wpisów stylów może się różnić.
+Obiekt [MasterTheme](https://reference.aspose.com/slides/java/com.aspose.slides/mastertheme/) udostępnia schemat kolorów, schemat czcionek oraz schemat formatów motywu poprzez [MasterTheme.getColorScheme](https://reference.aspose.com/slides/java/com.aspose.slides/mastertheme/), [MasterTheme.getFontScheme](https://reference.aspose.com/slides/java/com.aspose.slides/mastertheme/) i [MasterTheme.getFormatScheme](https://reference.aspose.com/slides/java/com.aspose.slides/mastertheme/). Przeglądanie tych kolekcji przed ich modyfikacją jest szczególnie przydatne, gdy prezentacja pochodzi z zewnętrznego źródła, ponieważ liczba i zawartość wpisów stylów może się różnić.
 
-Poniższy przykład odczytuje podstawowe właściwości motywu i zgłasza, ile stylów tła, wypełnień, linii i efektów jest przechowywanych w motywie:
+Poniższy przykład odczytuje główne właściwości motywu i podaje, ile stylów tła, wypełnień, linii i efektów jest przechowywanych w motywie:
 
 ```java
 import com.aspose.slides.*;
@@ -60,13 +60,69 @@ try {
 }
 ```
 
-Jeśli plik używa wielu masterów, nie zakładaj, że każdy slajd ma taki sam efektywny motyw. Sprawdź master powiązany ze slajdem i użyj scenariusza efektywnego motywu przedstawionego później w tym artykule, gdy mogą występować nadpisania układu lub slajdu.
+Jeśli plik używa wielu masterów, nie zakładaj, że każdy slajd ma ten sam efektywny motyw. Przeglądnij master powiązany ze slajdem i użyj przepływu pracy z efektywnym motywem pokazanym dalej w tym artykule, gdy mogą występować nadpisania układu lub slajdu.
+
+### **Pobieranie efektywnych stylów wypełnień i linii dla określonego koloru**
+
+Aby porównać style motywu bez stosowania ich do kształtów, wywołaj [createThemeEffective](https://reference.aspose.com/slides/java/com.aspose.slides/baseoverridethememanager/#createThemeEffective--) na menedżerze tematu slajdu. Użyj otrzymanego tematu i jego [getFormatScheme](https://reference.aspose.com/slides/java/com.aspose.slides/ithemeeffectivedata/#getFormatScheme--) do wywołania [getFillStyles](https://reference.aspose.com/slides/java/com.aspose.slides/iformatschemeeffectivedata/#getFillStyles-java.awt.Color-) oraz [getLineStyles](https://reference.aspose.com/slides/java/com.aspose.slides/iformatschemeeffectivedata/#getLineStyles-java.awt.Color-).
+
+Obie metody używają parametru `styleColor` do rozwiązywania kolorów zależnych od podanej wartości. Motyw może zastosować transformacje, aby uzyskać jaśniejsze lub ciemniejsze odcienie. Stałe kolory mogą pozostać niezmienione.
+
+Poniższy przykład porównuje style wypełnień i linii domyślnego motywu nowej prezentacji przy użyciu koloru czerwonego i niebieskiego.
+
+```java
+import com.aspose.slides.*;
+import java.awt.Color;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    IThemeEffectiveData theme = slide.getThemeManager().createThemeEffective();
+    IFormatSchemeEffectiveData scheme = theme.getFormatScheme();
+
+    for (Color styleColor : new Color[] { Color.RED, Color.BLUE }) {
+        System.out.println("Style color: " + styleColor);
+
+        for (IFillFormatEffectiveData fill : scheme.getFillStyles(styleColor)) {
+            System.out.println("Fill type: " + fill.getFillType());
+
+            if (fill.getFillType() == FillType.Solid) {
+                System.out.println("  Color: " + fill.getSolidFillColor());
+            } else if (fill.getFillType() == FillType.Gradient) {
+                for (IGradientStopEffectiveData stop : fill.getGradientFormat().getGradientStops()) {
+                    System.out.println("  Gradient stop color: " + stop.getColor());
+                }
+            }
+        }
+
+        for (ILineFormatEffectiveData line : scheme.getLineStyles(styleColor)) {
+            ILineFillFormatEffectiveData fill = line.getFillFormat();
+            System.out.println("Line width: " + line.getWidth() + " pt, fill type: " + fill.getFillType());
+
+            if (fill.getFillType() == FillType.Solid) {
+                System.out.println("  Color: " + fill.getSolidFillColor());
+            } else if (fill.getFillType() == FillType.Gradient) {
+                for (IGradientStopEffectiveData stop : fill.getGradientFormat().getGradientStops()) {
+                    System.out.println("  Gradient stop color: " + stop.getColor());
+                }
+            }
+        }
+    }
+} finally {
+    presentation.dispose();
+}
+```
+
+W domyślnym motywie przełączenie z czerwonego na niebieski zmienia kolory wypełnień jednorodnych, kolory przystanków gradientu oraz kolory linii. Grubości linii pozostają takie same: 0,75, 2 i 3 punkty. Inne motywy mogą dawać różne wyniki.
+
+Metody te przeglądają efektywne style motywu bez zmiany motywu ani przypisywania stylów do kształtów. Formatowanie lokalne może nadpisać te style. Aby przeglądnąć ostateczny wygląd kształtu, zobacz [Shape Effective Properties](/slides/pl/java/shape-effective-properties/).
 
 ## **Zmiana kolorów motywu**
 
-Wypełnienia, linie i tekst świadome motywu mogą odwoływać się do logicznego koloru z wyliczenia [SchemeColor](https://reference.aspose.com/slides/java/com.aspose.slides/schemecolor/). Gdy zmienisz odpowiadający wpis w [IColorScheme](https://reference.aspose.com/slides/java/com.aspose.slides/icolorscheme/), wszystkie obiekty, które nadal odwołują się do tego koloru motywu, są rozwiązywane względem nowej wartości. Obiekty używające bezpośredniego koloru RGB nie są zmieniane przez aktualizację koloru motywu.
+Wypełnienia, linie i tekst świadome motywu mogą odwoływać się do logicznego koloru z wyliczenia [SchemeColor](https://reference.aspose.com/slides/java/com.aspose.slides/schemecolor/). Gdy zmienisz odpowiedni wpis w [IColorScheme](https://reference.aspose.com/slides/java/com.aspose.slides/icolorscheme/), wszystkie obiekty, które nadal odwołują się do tego koloru motywu, zostaną rozwiążone względem nowej wartości. Obiekty używające bezpośredniego koloru RGB nie zostaną zmienione przez aktualizację koloru motywu.
 
-Poniższy przykład end‑to‑end tworzy kształt używający `Accent4`, zmienia kolor motywu `Accent4` na czerwony, zapisuje prezentację, otwiera ją ponownie i wypisuje efektywny kolor wypełnienia:
+Poniższy kompleksowy przykład tworzy kształt wykorzystujący `Accent4`, zmienia kolor motywu `Accent4` na czerwony, zapisuje prezentację, otwiera ją ponownie i wypisuje efektywny kolor wypełnienia:
 
 ```java
 import com.aspose.slides.*;
@@ -99,17 +155,16 @@ try {
 }
 ```
 
-Ponieważ prostokąt pozostaje powiązany z `Accent4`, jego widoczny kolor staje się czerwony po zmianie motywu. Jeśli zastąpisz kolor schematu bezpośrednim kolorem na kształcie, późniejsze zmiany `Accent4` nie będą już wpływać na to wypełnienie.
+Ponieważ prostokąt pozostaje powiązany z `Accent4`, jego widoczny kolor staje się czerwony po zmianie motywu. Jeśli zamienisz kolor schematu na bezpośredni kolor na kształcie, późniejsze zmiany `Accent4` nie wpłyną już na to wypełnienie.
 
-### **Użyj kolorów z dodatkowej palety**
+### **Korzystanie z kolorów z dodatkowej palety**
 
-PowerPoint wyprowadza jaśniejsze i ciemniejsze warianty z koloru motywu, stosując transformacje kolorów. Aspose.Slides udostępnia te transformacje poprzez wyliczenie [ColorTransformOperation](https://reference.aspose.com/slides/java/com.aspose.slides/colortransformoperation/).
+PowerPoint generuje jaśniejsze i ciemniejsze warianty koloru motywu, stosując transformacje kolorów. Aspose.Slides udostępnia te transformacje poprzez wyliczenie [ColorTransformOperation](https://reference.aspose.com/slides/java/com.aspose.slides/colortransformoperation/).
 
 ![Główne kolory motywu oraz jaśniejsze i ciemniejsze kolory wygenerowane z dodatkowej palety](additional-palette-colors.png)
 
-**1** - Główne kolory motywu.
-
-**2** - Jaśniejsze i ciemniejsze warianty wygenerowane z głównych kolorów motywu.
+**1** – Główne kolory motywu.  
+**2** – Jaśniejsze i ciemniejsze warianty wyprodukowane z głównych kolorów motywu.
 
 Poniższy przykład tworzy sześć prostokątów opartych na `Accent4`, stosuje transformacje luminancji do pięciu z nich i zapisuje wynik:
 
@@ -158,33 +213,33 @@ try {
 }
 ```
 
-Te warianty pozostają oparte na kolorze motywu. Jeśli `Accent4` zmieni się później, przeliczone kolory zostaną obliczone na nowo z nowej wartości `Accent4`.
+Warianty te pozostają powiązane z kolorem motywu. Jeśli `Accent4` zmieni się później, przekształcone kolory zostaną ponownie przeliczone na podstawie nowej wartości `Accent4`.
 
-### **Mapowanie wartości `SchemeColor` na gniazda `IColorScheme`**
+### **Mapowanie wartości `SchemeColor` na sloty `IColorScheme`**
 
-Wyliczenie [SchemeColor](https://reference.aspose.com/slides/java/com.aspose.slides/schemecolor/) używa `Text1`, `Background1`, `Text2` i `Background2`, natomiast [IColorScheme](https://reference.aspose.com/slides/java/com.aspose.slides/icolorscheme/) udostępnia te same gniazda motywu jako `Dark1`, `Light1`, `Dark2` i `Light2`. Mapowanie jest stałe:
+Wyliczenie [SchemeColor](https://reference.aspose.com/slides/java/com.aspose.slides/schemecolor/) używa nazw `Text1`, `Background1`, `Text2` i `Background2`, natomiast [IColorScheme](https://reference.aspose.com/slides/java/com.aspose.slides/icolorscheme/) udostępnia te same sloty motywu jako `Dark1`, `Light1`, `Dark2` i `Light2`. Mapowanie jest stałe:
 
 * `Text1` = `Dark1`
 * `Background1` = `Light1`
 * `Text2` = `Dark2`
 * `Background2` = `Light2`
 
-Są to alternatywne nazwy tych samych gniazd motywu; nie są to wartości dynamicznie konwertowane z jednej formy na drugą.
+Są to alternatywne nazwy tych samych slotów motywu; nie są to wartości dynamicznie konwertowane z jednej formy na drugą.
 
 ## **Zmiana czcionek motywu**
 
-Schemat czcionek motywu zawiera główny zestaw czcionek dla nagłówków oraz poboczny zestaw czcionek dla tekstu podstawowego. Metody [IFontScheme.getMajor](https://reference.aspose.com/slides/java/com.aspose.slides/ifontscheme/) i [IFontScheme.getMinor](https://reference.aspose.com/slides/java/com.aspose.slides/ifontscheme/) udostępniają te zestawy.
+Schemat czcionek motywu zawiera zestaw głównych czcionek dla nagłówków oraz zestaw pomocniczych czcionek dla tekstu podstawowego. Metody [IFontScheme.getMajor](https://reference.aspose.com/slides/java/com.aspose.slides/ifontscheme/) i [IFontScheme.getMinor](https://reference.aspose.com/slides/java/com.aspose.slides/ifontscheme/) udostępniają te zestawy.
 
-Identyfikatory czcionek motywu zgodne z PowerPoint można używać w formatowaniu tekstu:
+Identyfikatory czcionek kompatybilnych z PowerPoint mogą być używane w formatowaniu tekstu:
 
-* `+mn-lt` - Czcionka tekstu podstawowego łacińska (Minor Latin Font)
-* `+mj-lt` - Czcionka nagłówka łacińska (Major Latin Font)
-* `+mn-ea` - Czcionka tekstu podstawowego wschodnioazjatycka (Minor East Asian Font)
-* `+mj-ea` - Czcionka nagłówka wschodnioazjatycka (Major East Asian Font)
-* `+mn-cs` - Czcionka tekstu podstawowego skryptu złożonego (Minor Complex Script Font)
-* `+mj-cs` - Czcionka nagłówka skryptu złożonego (Major Complex Script Font)
+* `+mn-lt` – Czcionka podstawowa łacińska (Minor Latin Font)
+* `+mj-lt` – Czcionka nagłówka łacińska (Major Latin Font)
+* `+mn-ea` – Czcionka podstawowa wschodnioazjatycka (Minor East Asian Font)
+* `+mj-ea` – Czcionka nagłówka wschodnioazjatycka (Major East Asian Font)
+* `+mn-cs` – Czcionka podstawowa skryptu złożonego (Minor Complex Script Font)
+* `+mj-cs` – Czcionka nagłówka skryptu złożonego (Major Complex Script Font)
 
-Poniższy przykład tworzy jeden nagłówek używający głównej łacińskiej czcionki motywu oraz jedną linię tekstu podstawowego używającą pobocznej łacińskiej czcionki motywu. Następnie zmienia czcionki motywu i zapisuje wynik:
+Poniższy przykład tworzy nagłówek używający głównej łacińskiej czcionki motywu oraz wiersz tekstu podstawowego używający pomocniczej łacińskiej czcionki motywu. Następnie zmienia czcionki motywu i zapisuje wynik:
 
 ```java
 import com.aspose.slides.*;
@@ -210,21 +265,21 @@ try {
 }
 ```
 
-Nagłówek podąża za główną czcionką, a tekst podstawowy podąża za czcionką poboczną. Tekst, który ma explicite nazwę czcionki zamiast identyfikatora motywu, nie przełączy się automatycznie, gdy schemat czcionek motywu ulegnie zmianie.
+Nagłówek podąża za czcionką główną, a tekst podstawowy za czcionką pomocniczą. Tekst, który ma explicite określoną nazwę czcionki zamiast identyfikatora motywu, nie zmieni się automatycznie po zmianie schematu czcionek motywu.
 
-Główne i poboczne kolekcje czcionek mogą również zawierać mapowania czcionek dla poszczególnych systemów pisma, takich jak cyrylica, arabski, japoński, gruziński i thaana. Aby sprawdzić, dodać, zastąpić lub usunąć te mapowania, zobacz [Czcionki motywu specyficzne dla skryptów](/slides/pl/java/script-specific-font-mappings/).
+Kolekcje czcionek głównej i pomocniczej mogą także zawierać mapowania czcionek dla poszczególnych systemów pisma, takich jak cyrylica, arabski, japoński, gruziński i thaana. Aby przeglądać, dodawać, zastępować lub usuwać te mapowania, zobacz [Script-Specific Theme Fonts](/slides/pl/java/script-specific-font-mappings/).
 
 {{% alert color="info" title="Tip" %}}
-Aby uzyskać więcej informacji o czcionkach w prezentacji, zobacz [Czcionki PowerPoint](/slides/pl/java/powerpoint-fonts/).
+Więcej informacji o czcionkach w prezentacjach znajdziesz w [PowerPoint Fonts](/slides/pl/java/powerpoint-fonts/).
 {{% /alert %}}
 
 ### **Rozwiązywanie odwołań do czcionek motywu**
 
-Podczas sprawdzania tekstu [IFontData.getFontName](https://reference.aspose.com/slides/java/com.aspose.slides/ifontdata/#getFontName--) może zwrócić odwołanie do motywu, takie jak `+mn-lt`, zamiast nazwy rodziny czcionki. Wywołaj [IFontData.getFontName](https://reference.aspose.com/slides/java/com.aspose.slides/ifontdata/#getFontName-com.aspose.slides.IThemeEffectiveData-) z odpowiednimi [IThemeEffectiveData](https://reference.aspose.com/slides/java/com.aspose.slides/ithemeeffectivedata/), aby rozwiązać to odwołanie. Prefiksy `+mj` i `+mn` wybierają odpowiednio główny i poboczny zestaw czcionek; przyrostki `-lt`, `-ea` i `-cs` wybierają ich łacińskie, wschodnioazjatyckie i skrypty złożone.
+Podczas przeglądania tekstu metoda [IFontData.getFontName](https://reference.aspose.com/slides/java/com.aspose.slides/ifontdata/#getFontName--) może zwrócić odwołanie do motywu, np. `+mn-lt`, zamiast nazwy rodziny czcionki. Wywołaj [IFontData.getFontName](https://reference.aspose.com/slides/java/com.aspose.slides/ifontdata/#getFontName-com.aspose.slides.IThemeEffectiveData-) z odpowiednim [IThemeEffectiveData](https://reference.aspose.com/slides/java/com.aspose.slides/ithemeeffectivedata/), aby rozwiązać to odwołanie. Prefiksy `+mj` i `+mn` wybierają odpowiednio zestaw czcionek głównych i pomocniczych; przyrostki `-lt`, `-ea` i `-cs` wybierają ich łacińskie, wschodnioazjatyckie i skrypty złożone.
 
-Uzyskaj efektywny motyw poprzez [IThemeable.createThemeEffective](https://reference.aspose.com/slides/java/com.aspose.slides/ithemeable/#createThemeEffective--) na obiekcie, którego motyw ma zastosowanie do sprawdzanego tekstu. Dla zwykłego tekstu na slajdzie wywołaj tę metodę na slajdzie, aby kontekst obejmował dziedziczony motyw slajdu i lokalne nadpisania. Podczas sprawdzania układu lub samego mastera użyj jego własnego efektywnego motywu. Nie zakładaj, że motyw pierwszego mastera ma zastosowanie do każdego slajdu.
+Uzyskaj efektywny motyw poprzez [IThemeable.createThemeEffective](https://reference.aspose.com/slides/java/com.aspose.slides/ithemeable/#createThemeEffective--) na obiekcie, którego motyw ma zastosowanie do przeglądanego tekstu. Dla zwykłego tekstu na slajdzie wywołaj tę metodę na slajdzie, aby kontekst obejmował odziedziczony motyw slajdu oraz lokalne nadpisania. Podczas przeglądania samego układu lub mastera użyj ich własnego efektywnego motywu. Nie zakładaj, że motyw pierwszego mastera ma zastosowanie do każdego slajdu.
 
-Poniższy przykład tworzy fragment tekstu, który explicite odwołuje się do pobocznej łacińskiej czcionki. Inicjalizuje schemat czcionek slajdu poprzez [IOverrideTheme.initFontSchemeFromInherited](https://reference.aspose.com/slides/java/com.aspose.slides/ioverridetheme/#initFontSchemeFromInherited--) i ustawia rodziny łacińskie głównej i pobocznej czcionki na `Arial` i `Calibri`, co sprawia, że wynik jest odtwarzalny bez pliku wejściowego.
+Poniższy przykład tworzy fragment tekstu, który explicite odwołuje się do pomocniczej łacińskiej czcionki. Inicjalizuje schemat czcionek slajdu poprzez [IOverrideTheme.initFontSchemeFromInherited](https://reference.aspose.com/slides/java/com.aspose.slides/ioverridetheme/#initFontSchemeFromInherited--) i ustawia rodziny czcionek głównej i pomocniczej łacińskiej na `Arial` i `Calibri`, co sprawia, że wynik jest replikowalny bez pliku wejściowego.
 
 ```java
 import com.aspose.slides.*;
@@ -255,24 +310,26 @@ try {
 }
 ```
 
-Wyjściem jest `+mn-lt -> Calibri` a następnie `Verdana -> Verdana`. Przechowywane odwołanie pozostaje niezmienione, podczas gdy explicite nazwa rodziny jest zwracana bez zmian. Gdyby fragment używał `+mj-lt`, rozwiązałby się do `Arial` w tym motywie.
+Wynik to `+mn-lt -> Calibri` oraz `Verdana -> Verdana`. Przechowywane odwołanie pozostaje niezmienione, natomiast explicite podana nazwa rodziny jest zwracana tak jak jest. Gdyby fragment używał `+mj-lt`, zostałby rozwiązany do `Arial` w tym motywie.
 
-Rozwiązywanie odwołania do motywu identyfikuje rodzinę czcionki określoną przez motyw. Nie sprawdza dostępności czcionki ani nie określa pliku czcionki ostatecznie używanego po podstawieniu lub fallbacku glifów podczas renderowania. Zobacz [Sekwencję wyboru czcionki](/slides/pl/java/font-selection-sequence/) i [Podstawianie czcionek](/slides/pl/java/font-substitution/) dla tych oddzielnych kroków.
+Rozwiązanie odwołania do motywu identyfikuje rodzinę czcionki określoną w motywie. Nie sprawdza dostępności czcionki ani nie określa, który plik czcionki ostatecznie zostanie użyty po podstawieniu lub odwołaniu do glifów podczas renderowania. Zobacz [Font Selection Sequence](/slides/pl/java/font-selection-sequence/) i [Font Substitution](/slides/pl/java/font-substitution/) dla tych oddzielnych kroków.
 
 ## **Kopiowanie lub zastosowanie motywu**
 
-Poniższe scenariusze rozwiązują różne problemy związane z motywem.
+Poniższe przepływy pracy rozwiązują różne problemy związane z motywami.
 
 ### **Zastosowanie zewnętrznego motywu do slajdów zależnych od mastera**
 
-Użyj [IMasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/java/com.aspose.slides/imasterslide/) gdy masz plik motywu PowerPoint (`.thmx`) i chcesz przeformatować każdy slajd zależny od konkretnego mastera. Wybierz master z kolekcji [Presentation.getMasters](https://reference.aspose.com/slides/java/com.aspose.slides/presentation/), która implementuje [IMasterSlideCollection](https://reference.aspose.com/slides/java/com.aspose.slides/imasterslidecollection/), i przekaż ścieżkę do pliku z motywem metodzie.
+Użyj [IMasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/java/com.aspose.slides/imasterslide/) gdy masz plik motywu PowerPoint (`.thmx`) i chcesz zmienić styl wszystkich slajdów zależnych od konkretnego mastera. Wybierz master z kolekcji [Presentation.getMasters](https://reference.aspose.com/slides/java/com.aspose.slides/presentation/), która implementuje [IMasterSlideCollection](https://reference.aspose.com/slides/java/com.aspose.slides/imasterslidecollection/), i przekaż ścieżkę do pliku motywu metodzie.
 
 Metoda wykonuje następujące operacje:
 
-1. Tworzy nowy slajd master oparty na wybranym masterze.
-2. Stosuje zewnętrzny motyw do nowego mastera.
-3. Przypisuje nowy master wszystkim slajdom, które wcześniej zależały od wybranego mastera.
-4. Zwraca nowo utworzony [IMasterSlide](https://reference.aspose.com/slides/java/com.aspose.slides/imasterslide/).
+1. Tworzy nowy slajd master oparty na wybranym masterze.  
+1. Zastosowuje zewnętrzny motyw do nowego mastera.  
+1. Przypisuje nowy master wszystkim slajdom, które wcześniej zależały od wybranego mastera.  
+1. Zwraca nowo utworzony [IMasterSlide](https://reference.aspose.com/slides/java/com.aspose.slides/imasterslide/).
+
+Poniższy przykład stosuje zewnętrzny motyw do slajdów zależnych od pierwszego mastera i zapisuje prezentację:
 
 ```java
 import com.aspose.slides.*;
@@ -290,17 +347,19 @@ try {
 }
 ```
 
-Nieprawidłowy, uszkodzony lub nieobsługiwany motyw może spowodować [PptxReadException](https://reference.aspose.com/slides/java/com.aspose.slides/pptxreadexception/). Waliduj ścieżki podane przez użytkowników, obsługuj błędy dostępu do systemu plików i zapisuj prezentację dopiero po pomyślnym zastosowaniu motywu.
+Nieprawidłowy, uszkodzony lub nieobsługiwany motyw może spowodować [PptxReadException](https://reference.aspose.com/slides/java/com.aspose.slides/pptxreadexception/). Waliduj ścieżki podawane przez użytkowników, obsługuj błędy dostępu do systemu plików i zapisuj prezentację dopiero po pomyślnym zastosowaniu motywu.
 
-Tylko slajdy, które zależały od wybranego mastera, są ponownie przypisane. Slajdy powiązane z innymi masterami zachowują istniejące mastery i motywy. Kolory, czcionki, wypełnienia, linie, tła i efekty świadomości motywu są rozwiązywane względem zewnętrznego motywu. Bezpośrednio przypisane kolory, czcionki, wypełnienia i inne explicite formatowanie mogą pozostać niezmienione. Nadpisania na poziomie układu i slajdu mogą również mieć pierwszeństwo przed wartościami odziedziczonymi z nowego mastera.
+Tylko slajdy zależne od wybranego mastera są ponownie przydzielane. Slajdy powiązane z innymi masterami zachowują swoje istniejące mastery i motywy. Kolory, czcionki, wypełnienia, linie, tła i efekty świadome motywu są rozwiązywane względem zewnętrznego motywu. Bezpośrednio przypisane kolory, czcionki, wypełnienia i inne explicite formatowanie mogą pozostać niezmienione. Nadpisania na poziomie układu i slajdu mogą również mieć pierwszeństwo przed wartościami dziedziczonymi z nowego mastera.
 
-Motyw może odwoływać się do czcionek, które nie są dostępne w środowisku uruchomieniowym. Dla spójnego renderowania i eksportu zainstaluj wymagane czcionki, udostępnij je poprzez [niestandardowe źródła czcionek](/slides/pl/java/custom-font/), lub skonfiguruj [podstawianie czcionek](/slides/pl/java/font-substitution/).
+Motyw może odwoływać się do czcionek, które nie są dostępne w środowisku uruchomieniowym. Dla spójnego renderowania i eksportu zainstaluj wymagane czcionki, udostępnij je przez [custom font sources](/slides/pl/java/custom-font/), lub skonfiguruj [font substitution](/slides/pl/java/font-substitution/).
 
-Jest to bezpośredni scenariusz na poziomie mastera: metoda przyjmuje ścieżkę do pliku `.thmx` i nie wymaga ręcznego tworzenia nadpisań motywu na poziomie slajdu lub układu.
+Jest to bezpośredni przepływ pracy na poziomie mastera: metoda przyjmuje ścieżkę do pliku `.thmx` i nie wymaga ręcznego tworzenia nadpisań motywu na poziomie slajdu czy układu.
 
 ### **Zastosowanie różnych zewnętrznych motywów w prezentacji z wieloma masterami**
 
-Gdy odpowiedni master nie jest znany z góry, pobierz go z reprezentatywnego slajdu poprzez [ISlide.getLayoutSlide](https://reference.aspose.com/slides/java/com.aspose.slides/islide/) i [ILayoutSlide.getMasterSlide](https://reference.aspose.com/slides/java/com.aspose.slides/ilayoutslide/). Przechowaj oryginalne odwołania do masterów przed zastosowaniem jakichkolwiek motywów, ponieważ każde wywołanie tworzy kolejny master w prezentacji.
+Gdy odpowiedni master nie jest znany z góry, pobierz go z reprezentatywnego slajdu przy użyciu [ISlide.getLayoutSlide](https://reference.aspose.com/slides/java/com.aspose.slides/islide/) i [ILayoutSlide.getMasterSlide](https://reference.aspose.com/slides/java/com.aspose.slides/ilayoutslide/). Przechowaj oryginalne referencje masterów przed zastosowaniem jakichkolwiek motywów, ponieważ każde wywołanie tworzy kolejny master w prezentacji.
+
+Poniższy przykład używa slajdów z dwóch sekcji, aby zlokalizować ich mastery i stosuje inny zewnętrzny motyw do każdej grupy:
 
 ```java
 import com.aspose.slides.*;
@@ -330,11 +389,11 @@ try {
 }
 ```
 
-Pierwsze wywołanie wpływa tylko na slajdy zależne od `firstGroupMaster`, a drugie wywołanie wpływa tylko na slajdy zależne od `secondGroupMaster`. Slajdy należące do innego mastera nie są przestylizowane.
+Pierwsze wywołanie wpływa tylko na slajdy zależne od `firstGroupMaster`, a drugie wywołanie wpływa tylko na slajdy zależne od `secondGroupMaster`. Slajdy należące do innych masterów nie zostaną przestylizowane.
 
-### **Zachowanie źródłowego motywu przy przenoszeniu slajdów**
+### **Zachowanie motywu źródłowego przy przenoszeniu slajdów**
 
-Jeśli chcesz przenieść slajd do innej prezentacji i zachować jego pierwotny projekt, sklonuj źródłowy master do docelowej prezentacji przy pomocy [IMasterSlideCollection.addClone](https://reference.aspose.com/slides/java/com.aspose.slides/imasterslidecollection/), a następnie sklonuj slajd przy użyciu [ISlideCollection.addClone](https://reference.aspose.com/slides/java/com.aspose.slides/islidecollection/) i sklonowanego mastera. To przenosi master, jego układy oraz powiązany motyw razem.
+Jeśli chcesz przenieść slajd do innej prezentacji i zachować jego oryginalny projekt, sklonuj master źródłowy do docelowej prezentacji przy użyciu [IMasterSlideCollection.addClone](https://reference.aspose.com/slides/java/com.aspose.slides/imasterslidecollection/), a następnie sklonuj slajd przy użyciu [ISlideCollection.addClone](https://reference.aspose.com/slides/java/com.aspose.slides/islidecollection/) i sklonowanego mastera. To przenosi master, jego układy oraz powiązany motyw razem.
 
 ```java
 import com.aspose.slides.*;
@@ -359,11 +418,11 @@ try {
 }
 ```
 
-Jest to preferowany scenariusz, gdy źródłowy slajd musi wyglądać identycznie w miejscu docelowym. Proste klonowanie treści na niepowiązany master docelowy może zmienić kolory, czcionki, tła i efekty sterowane motywem.
+Jest to preferowany przepływ pracy, gdy slajd źródłowy musi wyglądać tak samo w miejscu docelowym. Proste klonowanie treści na niepowiązany master docelowy może zmienić kolory, czcionki, tła i efekty sterowane przez motyw.
 
 ### **Zastosowanie wartości motywu do istniejącego slajdu**
 
-Jeśli docelowy slajd musi pozostać na swoim bieżącym masterze i układzie, zainicjalizuj nadpisanie na poziomie slajdu z motywu źródłowego. Metody [OverrideTheme.initColorSchemeFrom](https://reference.aspose.com/slides/java/com.aspose.slides/overridetheme/), [OverrideTheme.initFontSchemeFrom](https://reference.aspose.com/slides/java/com.aspose.slides/overridetheme/), i [OverrideTheme.initFormatSchemeFrom](https://reference.aspose.com/slides/java/com.aspose.slides/overridetheme/) kopiują trzy główne komponenty motywu do nadpisania.
+Jeśli docelowy slajd musi pozostać na bieżącym masterze i układzie, zainicjuj nadpisanie na poziomie slajdu z motywu źródłowego. Metody [OverrideTheme.initColorSchemeFrom](https://reference.aspose.com/slides/java/com.aspose.slides/overridetheme/), [OverrideTheme.initFontSchemeFrom](https://reference.aspose.com/slides/java/com.aspose.slides/overridetheme/) i [OverrideTheme.initFormatSchemeFrom](https://reference.aspose.com/slides/java/com.aspose.slides/overridetheme/) kopiują trzy główne składniki motywu do nadpisania.
 
 ```java
 import com.aspose.slides.*;
@@ -388,11 +447,11 @@ try {
 }
 ```
 
-Zmienia to motyw używany przez ten slajd bez zmiany motywu odziedziczonego przez inne slajdy. Aby usunąć lokalne nadpisanie i powrócić do wartości odziedziczonych, wywołaj [OverrideTheme.clear](https://reference.aspose.com/slides/java/com.aspose.slides/overridetheme/).
+Zmienia to motyw używany przez ten slajd bez zmiany motywu dziedziczonego przez inne slajdy. Aby usunąć lokalne nadpisanie i powrócić do wartości dziedziczonych, wywołaj [OverrideTheme.clear](https://reference.aspose.com/slides/java/com.aspose.slides/overridetheme/).
 
 ### **Zastosowanie nadpisania motywu do układu**
 
-Nadpisanie na poziomie układu ma zastosowanie do slajdów używających tego układu, chyba że konkretny slajd ma własne nadpisanie. Te same metody inicjalizacji mogą być użyte przez [LayoutSlideThemeManager](https://reference.aspose.com/slides/java/com.aspose.slides/layoutslidethememanager/):
+Nadpisanie na poziomie układu dotyczy slajdów, które używają tego układu, chyba że dany slajd ma własne nadpisanie. Te same metody inicjalizacji można użyć poprzez [LayoutSlideThemeManager](https://reference.aspose.com/slides/java/com.aspose.slides/layoutslidethememanager/):
 
 ```java
 import com.aspose.slides.*;
@@ -418,21 +477,23 @@ try {
 }
 ```
 
-Używaj motywu na poziomie mastera lub prezentacji, gdy wiele układów i slajdów ma współdzielić tę samą bazową konstrukcję, nadpisania układu, gdy jedna rodzina układów wymaga odmiennego stylu, oraz nadpisania slajdu tylko w rzeczywistych wyjątkach. Nadmierna liczba nadpisań na poziomie slajdu utrudnia późniejsze globalne zmiany motywu.
+Użyj motywu na poziomie mastera lub prezentacji, gdy wiele układów i slajdów ma współdzielić ten sam podstawowy projekt, nadpisania układu, gdy jedna rodzina układów wymaga innego stylu, oraz nadpisania slajdu tylko dla prawdziwych wyjątków. Nadmierne nadpisania na poziomie slajdu utrudniają późniejsze globalne zmiany motywu.
 
 <!-- visual-explanation:presentation-theme:start -->
 [![Motyw mastera zasila dwa układy; nadpisanie układu wpływa na jego slajdy, z wyjątkiem slajdu z bardziej lokalnym nadpisaniem.](visual-presentation-theme-20ad12f2193b.svg)](visual-presentation-theme-20ad12f2193b.svg)
 
-* Nadpisanie układu ma zastosowanie do slajdów używających tego układu, chyba że slajd dostarcza własne nadpisanie. Wartości oparte na motywie podążają za rozwiązanym schematem; obiekty explicite sformatowane mogą zachować lokalny wygląd. Trzymaj nadpisania tak wąsko, jak zamierzony wyjątek projektowy. *
+*Zastosowanie nadpisania układu dotyczy slajdów używających tego układu, chyba że slajd dostarcza własne nadpisanie. Wartości oparte na motywie podążają za rozwiązanym schematem; obiekty sformatowane explicite mogą zachować lokalny wygląd. Trzymaj nadpisania tak wąsko, jak przewidziany wyjątek projektowy.*
 <!-- visual-explanation:presentation-theme:end -->
 
 ## **Aktualizacja stylów tła motywu**
 
-Wypełnienia tła motywu są przechowywane w [IFormatScheme.getBackgroundFillStyles](https://reference.aspose.com/slides/java/com.aspose.slides/iformatscheme/). PowerPoint może prezentować więcej opcji tła w interfejsie niż liczba definicji wypełnień fizycznie przechowywanych w tej kolekcji, ponieważ UI może łączyć wypełnienia motywu z kolorami motywu i innymi odwołaniami stylów.
+Wypełnienia tła motywu są przechowywane w [IFormatScheme.getBackgroundFillStyles](https://reference.aspose.com/slides/java/com.aspose.slides/iformatscheme/). PowerPoint może prezentować w interfejsie więcej opcji tła niż liczba fizycznie przechowywanych definicji w tej kolekcji, ponieważ UI może łączyć wypełnienia motywu z kolorami motywu i innymi odwołaniami stylów.
 
 ![Galeria stylów tła PowerPoint dla motywu prezentacji](presentation-design_8.png)
 
-Przed użyciem stylu tła sprawdź przechowywaną kolekcję oraz bieżącą [Background.getStyleIndex](https://reference.aspose.com/slides/java/com.aspose.slides/background/). Indeks stylu `0` oznacza brak wypełnienia opartego na motywie; wartości dodatnie są odwołaniami do stylu tła motywu. To różni się od indeksowania samej kolekcji w Javie, gdzie `get_Item(0)` oznacza pierwszy przechowywany element. Nie zakładaj, że każda prezentacja zawiera taką samą liczbę stylów wypełnienia tła.
+Przed użyciem stylu tła przeglądaj przechowywaną kolekcję oraz bieżącą wartość [Background.getStyleIndex](https://reference.aspose.com/slides/java/com.aspose.slides/background/). Indeks stylu `0` oznacza brak wypełnienia motywu; wartości dodatnie są odwołaniami do stylu tła motywu. To różni się od indeksowania samej kolekcji Java, gdzie `get_Item(0)` oznacza pierwszy przechowywany element. Nie zakładaj, że każda prezentacja zawiera taką samą liczbę stylów wypełnień tła.
+
+Poniższy przykład podaje liczbę dostępnych wypełnień tła, przypisuje odwołanie do tematycznego tła pierwszemu masterowi i zapisuje prezentację:
 
 ```java
 import com.aspose.slides.*;
@@ -455,23 +516,25 @@ try {
 }
 ```
 
-Widoczny wynik zależy od wpisu motywu, na który odwołuje się master, oraz od wszelkich nadpisań tła na poziomie układu lub slajdu. Jeśli slajd używa własnego tła, zmiana wyłącznie tła mastera może nie zmieni tego slajdu. Użyj [Background.getEffective](https://reference.aspose.com/slides/java/com.aspose.slides/background/) gdy potrzebujesz znać ostateczne tło po zastosowaniu dziedziczenia.
+Widoczny wynik zależy od wpisu motywu, do którego odwołuje się master, oraz od wszelkich nadpisań tła na poziomie układu lub slajdu. Jeśli slajd używa własnego tła, zmiana jedynie tła mastera może nie wpłynąć na ten slajd. Użyj [Background.getEffective](https://reference.aspose.com/slides/java/com.aspose.slides/background/) gdy potrzebujesz znać ostateczne tło po zastosowaniu dziedziczenia.
 
 {{% alert color="warning" title="Warning" %}}
-Nie traktuj indeksu stylu jako indeksu zero‑based w kolekcji. Unikaj również twardego kodowania numeru stylu z jednego pliku i zakładania, że ma on ten sam wygląd w innym pliku; definicje stylu motywu są specyficzne dla prezentacji.
+Nie traktuj indeksu stylu jako indeksu zerowego w kolekcji. Unikaj również twardego kodowania numeru stylu z jednego pliku i zakładania, że będzie miał ten sam wygląd w innym pliku; definicje stylów motywu są specyficzne dla prezentacji.
 {{% /alert %}}
 
 {{% alert color="info" title="Tip" %}}
-Aby sformatować tło bezpośrednio i zarządzać dziedziczeniem tła, zobacz [Tło prezentacji](/slides/pl/java/presentation-background/).
+Dla bezpośredniego formatowania tła i dziedziczenia tła zobacz [Presentation Background](/slides/pl/java/presentation-background/).
 {{% /alert %}}
 
 ## **Aktualizacja efektów motywu**
 
-Schemat formatu motywu zawiera oddzielne kolekcje stylów wypełnień, linii i efektów udostępniane poprzez [IFormatScheme.getFillStyles](https://reference.aspose.com/slides/java/com.aspose.slides/iformatscheme/), [IFormatScheme.getLineStyles](https://reference.aspose.com/slides/java/com.aspose.slides/iformatscheme/), i [IFormatScheme.getEffectStyles](https://reference.aspose.com/slides/java/com.aspose.slides/iformatscheme/). Typowe motywy Office często zawierają trzy główne wpisy stylów, które wizualnie odpowiadają subtelnemu, umiarkowanemu i intensywnemu formatowaniu, ale kod powinien sprawdzać każdą kolekcję zamiast zakładać stałą liczbę.
+Schemat formatu motywu zawiera oddzielne kolekcje stylów wypełnień, linii i efektów, udostępniane poprzez [IFormatScheme.getFillStyles](https://reference.aspose.com/slides/java/com.aspose.slides/iformatscheme/), [IFormatScheme.getLineStyles](https://reference.aspose.com/slides/java/com.aspose.slides/iformatscheme/), oraz [IFormatScheme.getEffectStyles](https://reference.aspose.com/slides/java/com.aspose.slides/iformatscheme/). Typowe motywy Office często zawierają trzy główne wpisy stylów, które wizualnie odpowiadają subtelnemu, umiarkowanemu i intensywnemu formatowaniu, ale kod powinien przeglądać każdą kolekcję zamiast zakładać stałą liczbę.
 
 ![Subtelne, umiarkowane i intensywne efekty motywu zastosowane do tego samego kształtu](presentation-design_10.png)
 
-Gdy uzyskujesz dostęp do tych kolekcji w Javie, indeks kolekcji jest zero‑based: `get_Item(0)` to pierwszy przechowywany styl, a `get_Item(2)` to trzeci. Indeksy referencji stylu kształtu to odrębna koncepcja, udostępniana przez [IShapeStyle](https://reference.aspose.com/slides/java/com.aspose.slides/ishapestyle/). Modyfikacja stylu motywu wpływa na kształty, które odwołują się do tego stylu; kształty z bezpośrednim formatowaniem mogą pozostać niezmienione.
+Podczas dostępu do tych kolekcji w Javie indeks jest zerowy: `get_Item(0)` to pierwszy przechowywany styl, a `get_Item(2)` to trzeci. Indeksy referencji stylu kształtu to odrębna koncepcja, udostępniana przez [IShapeStyle](https://reference.aspose.com/slides/java/com.aspose.slides/ishapestyle/). Modyfikacja stylu motywu wpływa na kształty odwołujące się do tego stylu; kształty z bezpośrednim formatowaniem mogą pozostać niezmienione.
+
+Poniższy przykład sprawdza, czy wymagane wpisy stylów istnieją, zmienia pierwszy styl linii, zmienia trzeci styl wypełnienia, włącza zewnętrzny cień w trzecim stylu efektu i zapisuje wynik:
 
 ```java
 import com.aspose.slides.*;
@@ -497,13 +560,15 @@ try {
 }
 ```
 
-Dla kształtów odwołujących się do tych slotów, pierwszy styl linii motywu staje się czerwony, trzeci styl wypełnienia motywu staje się jednolitym zielonym lasem, a trzeci styl efektu zyskuje zewnętrzny cień o odległości 10 punktów. Dokładny wizualny wynik nadal zależy od tego, które sloty stylu każdy kształt odwołuje i czy bezpośrednie formatowanie nadpisuje motyw.
+Dla kształtów odwołujących się do tych slotów pierwszy styl linii motywu staje się czerwony, trzeci styl wypełnienia motywu staje się jednolitym zielonym lasu, a trzeci styl efektu zyskuje zewnętrzny cień o odległości 10 punktów. Dokładny wygląd wizualny nadal zależy od tego, które sloty stylów odwołują się poszczególne kształty oraz czy bezpośrednie formatowanie nadpisuje motyw.
 
 ![Style efektów motywu po zmianie linii, wypełnienia i ustawień cienia](presentation-design_11.png)
 
-## **Wybór stylów wypełnienia i linii motywu dla kształtu**
+## **Wybór stylów wypełnień i linii motywu dla kształtu**
 
-Kształt może niezależnie wybrać wypełnienie i kontur poprzez [IShapeStyle.setFillStyleIndex](https://reference.aspose.com/slides/java/com.aspose.slides/ishapestyle/#setFillStyleIndex-short-) i [IShapeStyle.setLineStyleIndex](https://reference.aspose.com/slides/java/com.aspose.slides/ishapestyle/#setLineStyleIndex-int-). Dla obu metod indeks `1` wybiera pierwszy wpis w odpowiedniej kolekcji motywu (`get_Item(0)`), a indeks `2` wybiera drugi (`get_Item(1)`).
+Kształt może niezależnie wybierać wypełnienie i kontur poprzez [IShapeStyle.setFillStyleIndex](https://reference.aspose.com/slides/java/com.aspose.slides/ishapestyle/#setFillStyleIndex-short-) i [IShapeStyle.setLineStyleIndex](https://reference.aspose.com/slides/java/com.aspose.slides/ishapestyle/#setLineStyleIndex-int-). Dla obu metod indeks `1` wybiera pierwszy wpis w odpowiedniej kolekcji motywu (`get_Item(0)`), a indeks `2` wybiera drugi (`get_Item(1)`).
+
+Poniższy przykład konfiguruje dwa style wypełnień (złoty i niebieski niebo) oraz dwa style linii (ciemnoniebieski 6 pt i ciemnoczerwony 12 pt) w domyślnym motywie nowej prezentacji. Zapisuje slajd w trzech etapach, abyś mógł porównać wyniki w PowerPoint.
 
 ```java
 import com.aspose.slides.*;
@@ -548,21 +613,23 @@ try {
 }
 ```
 
-| Początkowe style | Zmień prawy kontur | Edytuj pierwsze wypełnienie motywu |
+| Style początkowe | Zmiana prawego konturu | Edycja pierwszego wypełnienia motywu |
 |:---:|:---:|:---:|
-| ![Złote i niebieskie niebo prostokąty z dopasowanymi cienkimi ciemnoniebieskimi obramowaniami](theme-style-initial.png) | ![Niebieski niebo prostokąt ma teraz grube ciemnoczerwone obramowanie](theme-style-line-changed.png) | ![Lewy prostokąt jest teraz zielony, a oba obramowania niezmienione](theme-style-fill-changed.png) |
+| ![Złote i niebieskie niebo prostokąty z dopasowanymi cienkimi ciemnoniebieskimi konturami](theme-style-initial.png) | ![Prostokąt niebieski niebo ma teraz grubą ciemnoczerwoną obwódkę](theme-style-line-changed.png) | ![Lewy prostokąt jest teraz zielony, a oba kontury pozostają niezmienione](theme-style-fill-changed.png) |
 
-Wybór innego stylu linii zmienia tylko obramowanie prawego prostokąta. Edycja pierwszego wypełnienia motywu aktualizuje każdy kształt, który go używa. Tutaj tylko lewy prostokąt staje się zielony.
+Wybór innego stylu linii zmienia tylko kontur prawego prostokąta. Edycja pierwszego wypełnienia motywu aktualizuje każdy kształt, który go używa. Tutaj tylko lewy prostokąt staje się zielony.
 
-Na istniejącym kształcie lokalny kolor wypełnienia, kolor linii lub szerokość linii mogą nadpisać tę część stylu motywu. Jeśli zmiana indeksu stylu nie wywołuje widocznego efektu, sprawdź [bezpośrednie formatowanie](/slides/pl/java/shape-formatting/).
+Na istniejącym kształcie lokalny kolor wypełnienia, kolor linii lub grubość linii mogą nadpisać tę część stylu motywu. Jeśli zmiana indeksu stylu nie przynosi widocznego efektu, sprawdź [direct formatting](/slides/pl/java/shape-formatting/) kształtu.
 
-## **Określenie, czy efektywne wypełnienie jednolite używa koloru motywu**
+## **Określenie, czy efektywne wypełnienie jednorodne używa koloru motywu**
 
-Wypełnienie może być przechowywane bezpośrednio na obiekcie lub odziedziczone z akapitu, układu, mastera, stylu motywu lub innego poziomu formatowania. Wywołaj [IFillFormat.getEffective](https://reference.aspose.com/slides/java/com.aspose.slides/ifillformat/) aby rozwiązać tę hierarchię w niezmienny [IFillFormatEffectiveData](https://reference.aspose.com/slides/java/com.aspose.slides/ifillformateffectivedata/). Najpierw sprawdź [IFillFormatEffectiveData.getFillType](https://reference.aspose.com/slides/java/com.aspose.slides/ifillformateffectivedata/). Tylko gdy jest `FillType.Solid`, czytaj właściwości wypełnienia jednolitego.
+Wypełnienie może być przechowywane bezpośrednio w obiekcie lub dziedziczone z akapitu, układu, mastera, stylu motywu lub innego poziomu formatowania. Wywołaj [IFillFormat.getEffective](https://reference.aspose.com/slides/java/com.aspose.slides/ifillformat/) aby rozwiązać tę hierarchię w niezmienny [IFillFormatEffectiveData](https://reference.aspose.com/slides/java/com.aspose.slides/ifillformateffectivedata/). Najpierw sprawdź [IFillFormatEffectiveData.getFillType](https://reference.aspose.com/slides/java/com.aspose.slides/ifillformateffectivedata/). Tylko gdy jest `FillType.Solid`, powinieneś odczytać właściwości wypełnienia jednorodnego.
 
-Dla wypełnienia jednolitego, [IFillFormatEffectiveData.getSolidFillColor](https://reference.aspose.com/slides/java/com.aspose.slides/ifillformateffectivedata/) zwraca ostateczną wyświetloną wartość RGB po dziedziczeniu, wyszukiwaniu w motywie i zastosowaniu transformacji kolorów. [IFillFormatEffectiveData.getSolidFillSchemeColor](https://reference.aspose.com/slides/java/com.aspose.slides/ifillformateffectivedata/) zwraca odpowiadające logiczne gniazdo [SchemeColor](https://reference.aspose.com/slides/java/com.aspose.slides/schemecolor/), takie jak `Text1` lub `Accent6`. Wartość `SchemeColor.NotDefined` oznacza, że efektywne wypełnienie jednolite nie opiera się na kolorze schematu. W scenariuszu, w którym wypełnienia są albo kolorami motywu, albo bezpośrednimi kolorami RGB, ta wartość identyfikuje wypełnienie bezpośrednie RGB.
+Dla wypełnienia jednorodnego [IFillFormatEffectiveData.getSolidFillColor](https://reference.aspose.com/slides/java/com.aspose.slides/ifillformateffectivedata/) zwraca ostateczną wartość RGB po zastosowaniu dziedziczenia, wyszukiwania w motywie i transformacji kolorów. [IFillFormatEffectiveData.getSolidFillSchemeColor](https://reference.aspose.com/slides/java/com.aspose.slides/ifillformateffectivedata/) zwraca odpowiadający logiczny slot [SchemeColor](https://reference.aspose.com/slides/java/com.aspose.slides/schemecolor/), np. `Text1` lub `Accent6`. Wartość `SchemeColor.NotDefined` oznacza, że efektywne wypełnienie jednorodne nie opiera się na kolorze schematu. W przepływie pracy, w którym wypełnienia są albo kolorami motywu, albo bezpośrednimi kolorami RGB, ta wartość identyfikuje wypełnienie RGB.
 
-Nie używaj lokalnej wartości [IColorFormat.getSchemeColor](https://reference.aspose.com/slides/java/com.aspose.slides/icolorformat/) samodzielnie do klasyfikacji wypełnienia. Na przykład fragment tekstu może nie mieć lokalnie zdefiniowanego koloru schematu, więc jego lokalna wartość to `NotDefined`, podczas gdy jego efektywne wypełnienie odziedzicza kolor motywu i rozwiązuje się do `Text1` lub `Accent6`. Natomiast `getSolidFillSchemeColor` informuje, które logiczne gniazdo motywu wygenerowało efektywny kolor, ale nie mówi, czy to gniazdo pochodzi od obiektu, akapitu, układu, mastera czy innego poziomu hierarchii formatowania.
+Nie używaj wyłącznie lokalnej wartości [IColorFormat.getSchemeColor](https://reference.aspose.com/slides/java/com.aspose.slides/icolorformat/) do klasyfikacji wypełnienia. Na przykład fragment tekstu może nie mieć lokalnie zdefiniowanego koloru schematu, więc jego lokalna wartość to `NotDefined`, podczas gdy jego efektywne wypełnienie dziedziczy kolor motywu i rozwiązuje się do `Text1` lub `Accent6`. Natomiast `getSolidFillSchemeColor` informuje, który logiczny slot motywu wygenerował efektywny kolor, ale nie mówi, czy ten slot pochodzi z obiektu, akapitu, układu, mastera czy innego poziomu hierarchii formatowania.
+
+Poniższy przykład ładuje prezentację, audytuje zarówno wypełnienia kształtów, jak i wypełnienia fragmentów tekstu, wypisuje każdą ostateczną wartość RGB oraz powiązany kolor schematu i zaznacza wypełnienia jednorodne, które nie będą śledzić zmian koloru motywu:
 
 ```java
 import com.aspose.slides.*;
@@ -624,13 +691,15 @@ try {
 }
 ```
 
-Gałąź `NotDefined` dostarcza listę audytu wypełnień jednolitych, które nie będą reagować na zmiany w slotach kolorów motywu. Przejrzyj te obiekty, gdy prezentacja musi podążać za nową paletą marki. Zgłoszona wartość RGB nadal pokazuje bieżący wygląd, a wartość schematu wyjaśnia, czy ten wygląd jest połączony z motywem.
+Gałąź `NotDefined` dostarcza listę audytu wypełnień jednorodnych, które nie zareagują na zmiany w slotach kolorów motywu. Przejrzyj te obiekty, gdy prezentacja ma podążać za nową paletą marki. Zgłoszona wartość RGB nadal pokazuje bieżący wygląd, natomiast wartość schematu wyjaśnia, czy ten wygląd jest powiązany z motywem.
 
-Obiekty formatu efektywnego są migawkami. Po zmianie motywu prezentacji, nadpisania motywu lub jakiegokolwiek odziedziczonego formatowania, wywołaj ponownie `getEffective` i odczytaj nowy obiekt `IFillFormatEffectiveData` przed porównaniem lub raportowaniem kolorów.
+Obiekty formatów efektywnych są migawkami. Po zmianie motywu prezentacji, nadpisania motywu lub dowolnego formatowania dziedziczonego, wywołaj ponownie `getEffective` i odczytaj nowy obiekt `IFillFormatEffectiveData` przed porównaniem lub raportowaniem kolorów.
 
 ## **Odczyt efektywnych wartości motywu**
 
-Surowe obiekty motywu mówią, co jest zdefiniowane na danym poziomie. Efektywne wartości mówią, co slajd lub kształt faktycznie używa po rozwiązaniu dziedziczenia i lokalnych nadpisań. Dla slajdu wywołaj [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/java/com.aspose.slides/baseoverridethememanager/). Dla tła użyj [Background.getEffective](https://reference.aspose.com/slides/java/com.aspose.slides/background/), a dla wypełnienia użyj [FillFormat.getEffective](https://reference.aspose.com/slides/java/com.aspose.slides/fillformat/).
+Surowe obiekty motywu mówią, co jest zdefiniowane na danym poziomie. Efektywne wartości mówią, co slajd lub kształt faktycznie używa po rozwiązaniu dziedziczenia i lokalnych nadpisań. Dla slajdu wywołaj [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/java/com.aspose.slides/baseoverridethememanager/). Dla tła użyj [Background.getEffective](https://reference.aspose.com/slides/java/com.aspose.slides/background/), a dla wypełnienia [FillFormat.getEffective](https://reference.aspose.com/slides/java/com.aspose.slides/fillformat/).
+
+Poniższy przykład odczytuje efektywny motyw, tło i pierwsze wypełnienie kształtu ze slajdu:
 
 ```java
 import com.aspose.slides.*;
@@ -658,22 +727,22 @@ try {
 }
 ```
 
-Używaj danych efektywnych do diagnostyki renderowania, walidacji i porównań. Jeśli sprawdzasz tylko [Presentation.getMasterTheme](https://reference.aspose.com/slides/java/com.aspose.slides/presentation/), możesz pominąć master, układ, slajd lub nadpisanie kształtu, które zmieniają ostateczny wygląd.
+Używaj danych efektywnych do diagnostyki renderowania, walidacji i porównań. Jeśli przeglądasz tylko [Presentation.getMasterTheme](https://reference.aspose.com/slides/java/com.aspose.slides/presentation/), możesz pominąć master, układ, slajd lub nadpisanie kształtu, które zmieniają ostateczny wygląd.
 
 ## **FAQ**
 
 **Czy zastosowanie zewnętrznego motywu wpływa na każdy slajd w prezentacji?**
 
-Nie. [IMasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/java/com.aspose.slides/imasterslide/) ponownie przypisuje tylko slajdy, które zależą od wybranego mastera. Slajdy korzystające z innych masterów zachowują istniejące motywy.
+Nie. [IMasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/java/com.aspose.slides/imasterslide/) przypisuje tylko te slajdy, które zależą od wybranego mastera. Slajdy korzystające z innych masterów zachowują swoje istniejące motywy.
 
 **Czy mogę zastosować motyw do pojedynczego slajdu bez zmiany mastera?**
 
-Tak. Użyj [SlideThemeManager](https://reference.aspose.com/slides/java/com.aspose.slides/slidethememanager/) slajdu i zainicjuj jego nadpisanie motywu. Zmiana pozostaje lokalna dla tego slajdu; inne slajdy nadal będą dziedziczyć swoje istniejące motywy.
+Tak. Użyj [SlideThemeManager](https://reference.aspose.com/slides/java/com.aspose.slides/slidethememanager/) slajdu i zainicjuj jego nadpisanie motywu. Zmiana pozostaje lokalna dla tego slajdu; inne slajdy nadal dziedziczą swoje istniejące motywy.
 
 **Jaki jest najbezpieczniejszy sposób przeniesienia motywu z jednej prezentacji do drugiej?**
 
-Podczas przenoszenia slajdu i zachowania jego pierwotnego wyglądu, sklonuj źródłowy master do docelowej prezentacji i sklonuj slajd z tym masterem przy użyciu [IMasterSlideCollection.addClone](https://reference.aspose.com/slides/java/com.aspose.slides/imasterslidecollection/) oraz [ISlideCollection.addClone](https://reference.aspose.com/slides/java/com.aspose.slides/islidecollection/). To utrzymuje master, układy i motyw razem.
+Podczas przenoszenia slajdu i zachowania jego pierwotnego wyglądu, sklonuj master źródłowy do docelowej prezentacji i sklonuj slajd z tym masterem przy użyciu [IMasterSlideCollection.addClone](https://reference.aspose.com/slides/java/com.aspose.slides/imasterslidecollection/) oraz [ISlideCollection.addClone](https://reference.aspose.com/slides/java/com.aspose.slides/islidecollection/). To utrzymuje master, układy i motyw razem.
 
 **Jak mogę zobaczyć efektywne wartości po dziedziczeniu i nadpisaniach?**
 
-Użyj [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/java/com.aspose.slides/baseoverridethememanager/) dla slajdu lub układu oraz odpowiednich metod danych efektywnych dla obiektów formatów, takich jak [Background.getEffective](https://reference.aspose.com/slides/java/com.aspose.slides/background/) i [FillFormat.getEffective](https://reference.aspose.com/slides/java/com.aspose.slides/fillformat/). Te API zwracają rozwiązywane wartości po zastosowaniu dziedziczenia i nadpisań.
+Użyj [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/java/com.aspose.slides/baseoverridethememanager/) dla slajdu lub układu oraz odpowiadających metod efektywnych danych dla obiektów formatu, takich jak [Background.getEffective](https://reference.aspose.com/slides/java/com.aspose.slides/background/) i [FillFormat.getEffective](https://reference.aspose.com/slides/java/com.aspose.slides/fillformat/). Te API zwracają rozwiązane wartości po zastosowaniu dziedziczenia i nadpisań.

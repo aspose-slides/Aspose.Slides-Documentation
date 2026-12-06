@@ -10,39 +10,39 @@ keywords:
 - цвет категории
 - имя серии
 - точка данных
-- зазор серии
+- промежуток серии
 - PowerPoint
 - презентация
 - .NET
 - C#
 - Aspose.Slides
-description: "Узнайте, как управлять сериями диаграмм, точками данных, ячейками рабочей книги, форматированием, перекрытием, шириной зазора и отрицательными значениями в презентациях с помощью C#."
+description: "Узнайте, как управлять сериями диаграмм, точками данных, ячейками рабочей книги, форматированием, перекрытием, шириной промежутка и отрицательными значениями в презентациях с помощью C#."
 ---
 ## **Обзор**
 
-Диаграмма может хранить построенные значения в ячейках рабочей книги или непосредственно в виде числовых литералов. [IChartSeries](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/) представляет один набор связанных значений, а каждый [IChartDataPoint](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/) представляет точку в этом наборе. Объекты [IChartCategory](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartcategory/) предоставляют метки или значения группировки, общие для серии. В диаграммах, созданных с данными по умолчанию, имена серий, категории и значения точек используют объекты [IChartDataCell](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatacell/) из рабочей книги диаграммы.
+Диаграмма может хранить построенные значения в ячейках рабочей книги или напрямую как числовые литералы. [IChartSeries](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/) представляет один набор связанных значений, а каждый [IChartDataPoint](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/) представляет точку в этом наборе. [IChartCategory](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartcategory/) объекты предоставляют метки или группирующие значения, общие для серий. В диаграммах, созданных с данными по умолчанию, имена серий, категории и значения точек используют [IChartDataCell](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatacell/) объекты из рабочей книги диаграммы.
 
-Для типичной категориальной диаграммы рабочая книга по умолчанию использует строку 0 для имен серий, столбец 0 для имен категорий и остальные ячейки для значений серий. Индексы листа, строки и столбца, передаваемые в [IChartDataWorkbook.GetCell](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdataworkbook/getcell/), нулевые. Такая раскладка удобна, когда вы создаёте диаграмму с данными по умолчанию, но не следует полагать, что каждый существующий график использует её. Для загруженной презентации проверьте ячейки, на которые ссылаются серии, категории и точки данных, прежде чем изменять значения в рабочей книге.
+Для типовой категориальной диаграммы рабочая книга по умолчанию использует строку 0 для имён серий, столбец 0 для названий категорий и остальные ячейки для значений серий. Индексы листа, строки и столбца, передаваемые в [IChartDataWorkbook.GetCell](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdataworkbook/getcell/), начинаются с 0. Эта структура полезна, когда вы создаёте диаграмму с данными по умолчанию, но не следует полагать, что каждый существующий график использует её. Для загруженной презентации проверьте ячейки, на которые ссылаются серии, категории и точки данных, прежде чем изменять значения в рабочей книге.
 
-Настройки диаграммы имеют три различных уровня:
+Настройки диаграммы имеют три разных области:
 
-- Настройки уровня серии, такие как [IChartSeries.Format](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/format/), задают внешний вид по умолчанию для всех точек в одной серии.  
-- Настройки отдельной точки, такие как [IChartDataPoint.Format](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/format/), переопределяют внешний вид серии для одной точки.  
-- Настройки группы применяются к совместимым сериям, принадлежащим одному [IChartSeriesGroup](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/). Доступ к группе осуществляется через [IChartSeries.ParentSeriesGroup](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/parentseriesgroup/), когда нужно задать такие параметры, как перекрытие или ширина зазора.
+- Настройки уровня серии, такие как [IChartSeries.Format](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/format/), задают внешний вид по умолчанию для всех точек в одной серии.
+- Настройки точек данных, такие как [IChartDataPoint.Format](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/format/), переопределяют внешний вид серии для одной точки.
+- Настройки группы применяются к совместимым сериям, принадлежащим к одному [IChartSeriesGroup](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/). Доступ к группе осуществляется через [IChartSeries.ParentSeriesGroup](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/parentseriesgroup/) , когда необходимо задать параметры, такие как перекрытие или ширина промежутка.
 
-Если явное заполнение точки или серии не задано, стиль диаграммы и тема определяют автоматический внешний вид. Когда присутствует как форматирование серии, так и точки, форматирование точки имеет приоритет для этой точки.
+Когда явная заливка точки или серии не задана, стиль и тема диаграммы определяют автоматический вид. Когда присутствуют и настройки серии, и настройки точки, приоритет имеет форматирование точки.
 
 ![chart-series-powerpoint](chart-series-powerpoint.png)
 
-Для сгруппированной цилиндрической диаграммы посмотрите, как [changing the 3D series type or bar shape](/slides/ru/net/3d-chart/#change-the-3d-series-type-and-bar-shape) влияет на первую серию.
+Для кластеризованной цилиндрической диаграммы см. как [changing the 3D series type or bar shape](/slides/ru/net/3d-chart/#change-the-3d-series-type-and-bar-shape) влияет на первую серию.
 
-## **Задание значений серии с использованием числовых литералов**
+## **Установить значения серии с использованием числовых литералов**
 
-Используйте числовые литералы, когда значения серии поступают из данных приложения или вычислений и не требуют ссылок на ячейки листа. Установите [DataSourceTypeForValues](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/datasourcetypeforvalues/) в [DataSourceType.DoubleLiterals](https://reference.aspose.com/slides/net/aspose.slides.charts/datasourcetype/) перед назначением каждого [Value](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/value/) через [AsLiteralDouble](https://reference.aspose.com/slides/net/aspose.slides.charts/idoublechartvalue/asliteraldouble/).
+Используйте числовые литералы, когда значения серии поступают из данных приложения или вычислений и не требуют ссылок на ячейки листа. Установите [DataSourceTypeForValues](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/datasourcetypeforvalues/) в [DataSourceType.DoubleLiterals](https://reference.aspose.com/slides/net/aspose.slides.charts/datasourcetype/) перед назначением свойства [Value](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/value/) каждой точки через [AsLiteralDouble](https://reference.aspose.com/slides/net/aspose.slides.charts/idoublechartvalue/asliteraldouble/).
 
-Настройка коллекции определяет тип источника для всех значений точек в этой серии. Каждый [Value.DataSourceType](https://reference.aspose.com/slides/net/aspose.slides.charts/ibasechartvalue/datasourcetype/) сообщает выбранный тип; изменить его можно через настройку коллекции. При работе с `Worksheet` используйте [AsCell](https://reference.aspose.com/slides/net/aspose.slides.charts/isinglecellchartvalue/ascell/) для доступа к ссылке на ячейку. При работе с `DoubleLiterals` используйте `AsLiteralDouble` для прямого чтения или записи числа.
+Коллекция управляет типом источника всех значений точек в серии. Каждый [Value.DataSourceType](https://reference.aspose.com/slides/net/aspose.slides.charts/ibasechartvalue/datasourcetype/) сообщает выбранный тип; измените его через настройку коллекции. При `Worksheet` используйте [AsCell](https://reference.aspose.com/slides/net/aspose.slides.charts/isinglecellchartvalue/ascell/) для доступа к ссылочной ячейке. При `DoubleLiterals` используйте `AsLiteralDouble` для прямого чтения или записи числа.
 
-В следующем примере создаётся столбчатая диаграмма с сериями и категориями по умолчанию, затем вычисленные значения 10, 20 и т.д. присваиваются существующим точкам первой серии. Пример сохраняет презентацию, открывает её заново и выводит сохранённые значения.
+Следующий пример создаёт столбчатую диаграмму с сериями и категориями по умолчанию, затем назначает вычисленные значения 10, 20… существующим точкам первой серии. Пример сохраняет презентацию, открывает её снова и выводит сохранённые значения.
 
 ```cs
 using System;
@@ -74,15 +74,15 @@ foreach (var point in reopenedSeries.DataPoints)
 }
 ```
 
-Тип источника значения точки отличается от [IChartData.DataSourceType](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdata/datasourcetype/), который определяет внутреннюю или внешнюю конфигурацию рабочей книги диаграммы. Использование числовых литералов само по себе не удаляет встроенную рабочую книгу. В данном примере рабочая книга остаётся доступной для меток категорий, имён серий и остальных серий. См. [Chart Workbook](/slides/ru/net/chart-workbook/) для управления рабочей книгой.
+Тип источника значения точки отдельный от [IChartData.DataSourceType](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdata/datasourcetype/), который определяет конфигурацию внутренней или внешней рабочей книги диаграммы. Использование числовых литералов само по себе не удаляет встроенную рабочую книгу. В этом примере рабочая книга остаётся доступной для меток категорий, имён серий и остальных серий. См. [Chart Workbook](/slides/ru/net/chart-workbook/) для управления рабочей книгой.
 
-Для точечных и пузырьковых диаграмм задайте [DataSourceTypeForXValues](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/datasourcetypeforxvalues/) и [DataSourceTypeForYValues](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/datasourcetypeforyvalues/) чтобы выбрать источники для [XValue](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/xvalue/) и [YValue](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/yvalue/). Пузырьковые диаграммы также используют [DataSourceTypeForBubbleSizes](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/datasourcetypeforbubblesizes/) для [BubbleSize](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/bubblesize/). Установите каждый применимый источник в `DoubleLiterals` перед присвоением чисел через свойство `AsLiteralDouble`.
+Для диаграмм разброса и пузырьков установите [DataSourceTypeForXValues](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/datasourcetypeforxvalues/) и [DataSourceTypeForYValues](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/datasourcetypeforyvalues/) чтобы выбрать источники для [XValue](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/xvalue/) и [YValue](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/yvalue/). Пузырьковые диаграммы также используют [DataSourceTypeForBubbleSizes](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/datasourcetypeforbubblesizes/) для [BubbleSize](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/bubblesize/). Установите каждый применимый источник в `DoubleLiterals` перед присвоением чисел через свойство `AsLiteralDouble` соответствующего значения.
 
-## **Задание перекрытия серии диаграммы**
+## **Установить перекрытие серии диаграммы**
 
-[IChartSeries.Overlap](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/overlap/) показывает, насколько столбцы или бары перекрываются в 2D‑диаграмме, от ‑100 % до 100 %. Это только чтение проекции настройки в родительской группе серий. Установите [IChartSeriesGroup.Overlap](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/overlap/) для обновления всех совместимых серий в этой группе. Параметр применяется к типам диаграмм, отображающих сгруппированные столбцы или бары; он не влияет на несвязанные группы серий в комбинированных диаграммах.
+[IChartSeries.Overlap](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/overlap/) сообщает, насколько полосы или столбцы перекрываются в 2D‑диаграмме, от ‑100 % до 100 %. Это только чтение проекции настройки в родительской группе серий. Установите [IChartSeriesGroup.Overlap](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/overlap/) чтобы обновить каждую совместимую серию в этой группе. Параметр применяется к типам диаграмм, отображающих сгруппированные полосы или столбцы; он не влияет на несвязанные группы серий в комбинированной диаграмме.
 
-В следующем примере задаётся перекрытие для группы, содержащей первую серию:
+Следующий пример задаёт перекрытие для группы, содержащей первую серию:
 
 ```cs
 using Aspose.Slides;
@@ -96,7 +96,7 @@ const sbyte overlapPercent = 30;
 using var presentation = new Presentation();
 var slide = presentation.Slides[firstSlideIndex];
 
-// Новая диаграмма содержит примерные серии, категории и значения.
+// Новый график содержит примеры серий, категорий и значений.
 var chart = slide.Shapes.AddChart(ChartType.ClusteredColumn, 20, 20, 500, 200);
 
 var series = chart.ChartData.Series[firstSeriesIndex];
@@ -109,11 +109,11 @@ presentation.Save("series_overlap.pptx", SaveFormat.Pptx);
 
 ![Перекрытие серии](series_overlap.png)
 
-## **Изменение цвета заливки серии**
+## **Изменить цвет заливки серии**
 
-Используйте [IChartSeries.Format](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/format/) для задания заливки по умолчанию для всей серии. Если у точки уже задана явная заливка, её настройка [IChartDataPoint.Format](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/format/) переопределяет заливку серии для этой точки.
+Используйте [IChartSeries.Format](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/format/) чтобы задать заливку по умолчанию для всей серии. Если у точки уже задана явная заливка, её [IChartDataPoint.Format](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/format/) переопределяет заливку серии для этой точки.
 
-В следующем примере применяется сплошная синяя заливка к первой серии:
+Следующий пример применяет сплошную синюю заливку к первой серии:
 
 ```cs
 using System.Drawing;
@@ -140,9 +140,9 @@ presentation.Save("series_color.pptx", SaveFormat.Pptx);
 
 ![Цвет серии](series_color.png)
 
-## **Изменение имени серии**
+## **Изменить название серии**
 
-Имя серии хранится в рабочей книге диаграммы и обычно отображается в легенде. В рабочей книге по умолчанию для сгруппированной столбчатой диаграммы ячейка B1 находится в строке 0, столбце 1 и содержит имя первой серии. Именованные константы в следующем примере делают эту структуру явной:
+Название серии хранится в рабочей книге данных диаграммы и обычно отображается в легенде. В рабочей книге по умолчанию для кластеризованной столбчатой диаграммы ячейка B1 находится в строке 0, столбце 1 и содержит имя первой серии. В следующем примере именованные константы делают эту структуру явной:
 
 ```cs
 using Aspose.Slides;
@@ -166,7 +166,7 @@ seriesNameCell.Value = "Revenue";
 presentation.Save("series_name.pptx", SaveFormat.Pptx);
 ```
 
-Вы также можете обновить ячейку, уже использованную в [IChartSeries.Name](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/name/). Такой подход избавляет от предположений о конкретных строках и столбцах в существующей диаграмме:
+Вы также можете обновить ячейку, уже используемую [IChartSeries.Name](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/name/). Такой подход избавляет от предположений о конкретных строке и столбце в существующей диаграмме:
 
 ```cs
 using Aspose.Slides;
@@ -191,15 +191,15 @@ presentation.Save("series_name.pptx", SaveFormat.Pptx);
 
 Результат:
 
-![Имя серии](series_name.png)
+![Название серии](series_name.png)
 
-### **Создание серии с именем из нескольких ячеек**
+### **Создать серию с именем из нескольких ячеек**
 
-Составное имя серии полезно, когда название продукта и период отчёта хранятся в отдельных ячейках рабочей книги. Например, можно объединить `Product A` в B1 и `2026` в C1 в одно имя серии, оставив обе части привязанными к их исходным ячейкам.
+Составное имя серии полезно, когда имя продукта и отчетный период хранятся в отдельных ячейках рабочей книги. Например, можно объединить `Product A` из B1 и `2026` из C1 в одно имя серии, сохраняя связь обеих частей с их исходными ячейками.
 
-Для этого используйте [IChartDataWorkbook.GetCellCollection](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdataworkbook/getcellcollection/) для получения диапазона имён, затем передайте эту коллекцию в [IChartSeriesCollection.Add](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriescollection/add/). Параметр `skipHiddenCells` определяет, включать ли скрытые ячейки: `true` — исключает, `false` — включает. В примере использовано `false`, чтобы включить каждую ячейку диапазона имён.
+Используйте [IChartDataWorkbook.GetCellCollection](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdataworkbook/getcellcollection/) чтобы получить диапазон имён, затем передайте эту коллекцию в [IChartSeriesCollection.Add](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriescollection/add/). Параметр `skipHiddenCells` определяет, включать ли скрытые ячейки: `true` — исключает, `false` — включает. В этом примере используется `false`, чтобы включить каждую ячейку в диапазоне имён.
 
-В следующем примере создаётся презентация с одной серией и двумя точками данных. Диапазон B1:C1 обеспечивает только имя серии; A2:A3 — метки категорий, B2:B3 — числовые значения.
+Следующий пример создаёт презентацию с одной серией и двумя точками данных. Ячейки B1:C1 содержат только имя серии; A2:A3 — метки категорий, а B2:B3 — числовые значения.
 
 ```cs
 using Aspose.Slides;
@@ -218,13 +218,13 @@ chart.HasLegend = true;
 var workbook = chart.ChartData.ChartDataWorkbook;
 workbook.Clear(0);
 
-// Эти две ячейки задают имя серии.
+// Эти две ячейки задают название серии.
 workbook.GetCell(0, 0, 1, "Product A");
 workbook.GetCell(0, 0, 2, "2026");
 var nameCells = workbook.GetCellCollection("Sheet1!$B$1:$C$1", skipHiddenCells: false);
 var series = chart.ChartData.Series.Add(nameCells, ChartType.ClusteredColumn);
 
-// Отдельные ячейки задают категории и числовые точки данных.
+// Separate cells supply the categories and numeric data points.
 var northCategory = workbook.GetCell(0, 1, 0, "North");
 var southCategory = workbook.GetCell(0, 2, 0, "South");
 chart.ChartData.Categories.Add(northCategory);
@@ -237,15 +237,42 @@ series.DataPoints.AddDataPointForBarSeries(southValue);
 presentation.Save("composite_series_name.pptx", SaveFormat.Pptx);
 ```
 
-В результате имя серии будет `Product A 2026` (пробел между значениями ячеек). Легенда отображает его как одну запись для обеих колонок. Ниже изображение, полученное из сохранённой презентации:
+Получившееся имя серии — `Product A 2026`, между двумя значениями ячеек вставлен пробел. Легенда отображает это как одну запись для обеих колонок. Ниже изображение, сгенерированное из сохранённой презентации:
 
-![Гистограмма с данными North и South и составным именем серии Product A 2026 в легенде](composite_series_name.png)
+![Гистограмма со значениями North и South и составным названием серии Product A 2026 в легенде](composite_series_name.png)
 
-## **Получение автоматического цвета заливки серии**
+### **Получить исходные ячейки названий серий**
 
-[IChartSeries.GetAutomaticSeriesColor](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/getautomaticseriescolor/) возвращает цвет, вычисленный из индекса серии и стиля диаграммы. Это цвет, используемый, когда заливка серии явно не определена. Вызов метода лишь читает вычисленный цвет; он не назначает новую заливку.
+Чтобы узнать, откуда берётся название серии, прочитайте [IChartSeries.Name](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/name/) и проверьте её [DataSourceType](https://reference.aspose.com/slides/net/aspose.slides.charts/ibasechartvalue/datasourcetype/). Для `Worksheet` метод [GetCellsAddressInWorkbook](https://reference.aspose.com/slides/net/aspose.slides.charts/istringchartvalue/getcellsaddressinworkbook/) возвращает адрес ячеек, поставляющих название. Этот адрес исключает числовые значения серии и не представляет полный диапазон данных диаграммы.
 
-В следующем примере выводится автоматический цвет каждой серии по умолчанию:
+Для остальных типов источников метод возвращает пустую строку. Серия всё равно может иметь имя, например строковый литерал, даже если адрес листа недоступен.
+
+Следующий пример предполагает, что первая фигура на первом слайде файла `sample.pptx` — это диаграмма. Некоторые имена серий берутся из ячеек листа, одно — из строкового литерала. Пример выводит каждое имя, тип источника и, если доступно, адрес листа.
+
+```cs
+using System;
+using Aspose.Slides;
+using Aspose.Slides.Charts;
+
+using var presentation = new Presentation("sample.pptx");
+var chart = (IChart)presentation.Slides[0].Shapes[0];
+
+foreach (var series in chart.ChartData.Series)
+{
+    var name = series.Name;
+    var address = name.GetCellsAddressInWorkbook();
+
+    Console.WriteLine($"Series name: {name}");
+    Console.WriteLine($"Data source: {name.DataSourceType}");
+    Console.WriteLine(string.IsNullOrEmpty(address) ? "No worksheet address is available for this source type." : $"Worksheet address: {address}");
+}
+```
+
+## **Получить автоматический цвет заливки серии**
+
+[IChartSeries.GetAutomaticSeriesColor](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/getautomaticseriescolor/) возвращает цвет, рассчитанный из индекса серии и стиля диаграммы. Это цвет, используемый, когда заливка серии не задана явно. Вызов метода лишь читает вычисленный цвет; он не задаёт новую заливку.
+
+Следующий пример выводит автоматический цвет каждой серии по умолчанию:
 
 ```cs
 using System;
@@ -276,13 +303,13 @@ Series 1: ffc0504d
 Series 2: ff9bbb59
 ```
 
-Точные цвета зависят от стиля и темы диаграммы.
+Точные цвета зависят от стиля диаграммы и темы.
 
-## **Установка инвертированного цвета заливки для серии диаграммы**
+## **Установить инвертированный цвет заливки для серии диаграммы**
 
-Для серий баров, столбцов и пузырьков [IChartSeries.InvertIfNegative](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/invertifnegative/) позволяет отображать отрицательные значения другим цветом. Задайте обычную заливку серии сплошной, включите инверсию и укажите цвет отрицательного значения через [IChartSeries.InvertedSolidFillColor](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/invertedsolidfillcolor/). Отрицательные числа в рабочей книге остаются без изменений; меняется только их отображаемый цвет.
+Для столбчатых, колонных и пузырьковых серий [IChartSeries.InvertIfNegative](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/invertifnegative/) позволяет отображать отрицательные значения другой заливкой. Установите обычную заливку серии как сплошную, включите инверсию и задайте цвет отрицательных значений через [IChartSeries.InvertedSolidFillColor](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/invertedsolidfillcolor/). Отрицательные числа в рабочей книге остаются без изменений; меняется лишь их отображаемый цвет.
 
-В следующем примере заменяются данные диаграммы на одну серию. Строка 0 листа содержит имя серии, столбец 0 — имена категорий, столбец 1 — значения:
+Следующий пример заменяет данные диаграммы по умолчанию одной серией. Строка 0 листа содержит имя серии, столбец 0 — названия категорий, столбец 1 — значения:
 
 ```cs
 using System.Drawing;
@@ -339,7 +366,7 @@ presentation.Save("inverted_solid_fill_color.pptx", SaveFormat.Pptx);
 
 ![Инвертированный сплошной цвет заливки](inverted_solid_fill_color.png)
 
-Инверсию можно включить для отдельной точки через [IChartDataPoint.InvertIfNegative](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/invertifnegative/). В следующем примере инверсия отключена для серии и включена только для выбранной точки. Точке также присвоено отрицательное значение, чтобы эффект был виден:
+Для отдельной точки можно включить инверсию через [IChartDataPoint.InvertIfNegative](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/invertifnegative/). В следующем примере инверсия отключена для серии и включена только для выбранной точки. Точке также присвоено отрицательное значение, чтобы эффект был виден:
 
 ```cs
 using System.Drawing;
@@ -371,11 +398,11 @@ dataPoint.InvertIfNegative = true;
 presentation.Save("data_point_invert_color_if_negative.pptx", SaveFormat.Pptx);
 ```
 
-## **Очистка конкретного значения точки данных**
+## **Очистить значение конкретной точки данных**
 
-Чтобы сделать одну точку пустой, не удаляя остальные, задайте её ячейке в рабочей книге значение `null`. Для столбчатой диаграммы значение доступно через [IChartDataPoint.YValue](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/yvalue/). Точка остаётся на той же позиции категории, но диаграмма рассматривает её значение как пустое согласно настройкам отображения пустых значений.
+Чтобы сделать одну точку пустой, не удаляя остальные, установите её ячейку в рабочей книге в `null`. Для столбчатой диаграммы отображаемое значение доступно через [IChartDataPoint.YValue](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/yvalue/). Точка остаётся на той же позиции категории, но диаграмма рассматривает её значение как пустое согласно настройкам обработки пустых значений.
 
-В следующем примере очищается только вторая точка первой серии:
+Следующий пример очищает только вторую точку первой серии:
 
 ```cs
 using Aspose.Slides;
@@ -398,17 +425,17 @@ dataPoint.YValue.AsCell.Value = null;
 presentation.Save("clear_data_point_value.pptx", SaveFormat.Pptx);
 ```
 
-Точечные диаграммы используют отдельные ячейки X и Y, а пузырьковые — ещё и ячейку размера. Очищайте только ту ячейку, которая представляет значение, которое нужно удалить. Не вызывайте [IChartDataPointCollection.Clear](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/clear/) если хотите оставить остальные точки, поскольку этот метод удаляет все точки из коллекции.
+Диаграммы разброса используют отдельные ячейки X и Y, а пузырьковые — ещё и ячейку размера. Очищайте только ту ячейку, которая представляет удаляемое значение. Не вызывайте [IChartDataPointCollection.Clear](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/clear/) если хотите сохранить остальные точки, так как этот метод удаляет все точки из коллекции.
 
 ## **Управление отображением пустых ячеек**
 
-Скрытые ячейки, содержащие значения, — отдельный случай от действительно пустых ячеек. Чтобы включать или исключать данные из скрытых строк и столбцов листа, см. [Include Data from Hidden Rows and Columns](/slides/ru/net/chart-workbook/#include-data-from-hidden-rows-and-columns).
+Скрытые ячейки, содержащие значения, — отдельный случай от пустых ячеек. Чтобы включать или исключать данные из скрытых строк и столбцов листа, см. [Include Data from Hidden Rows and Columns](/slides/ru/net/chart-workbook/#include-data-from-hidden-rows-and-columns).
 
-Пустая ячейка рабочей книги обозначает отсутствие данных; ячейка, содержащая `0`, — известное числовое значение. Установите [IChartDataCell.Value](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatacell/value/) в `null`, чтобы сделать ячейку пустой. Числовой ноль остаётся нулём независимо от настройки пустой ячейки.
+Пустая ячейка рабочей книги представляет отсутствие данных; ячейка со значением `0` представляет известное числовое значение. Установите [IChartDataCell.Value](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatacell/value/) в `null`, чтобы сделать ячейку пустой. Числовой ноль остаётся нулём независимо от настроек обработки пустой ячейки.
 
-Используйте [IChart.DisplayBlanksAs](https://reference.aspose.com/slides/net/aspose.slides.charts/ichart/displayblanksas/) для выбора способа отображения пустых ячеек. Эта настройка применяется ко всей диаграмме. Она меняет способ построения пустот, не заполняя пустую ячейку нулём или интерполированным значением.
+Используйте [IChart.DisplayBlanksAs](https://reference.aspose.com/slides/net/aspose.slides.charts/ichart/displayblanksas/) чтобы выбрать, как диаграмма отображает пустые ячейки. Эта настройка применяется ко всей диаграмме. Она меняет способ построения пустот, не заполняя пустую ячейку нулём или интерполированным значением.
 
-В следующем самостоятельном примере создаётся линейная диаграмма с одной серией, очищается значение для третьего дня и сохраняется три версии диаграммы, по одной для каждого режима. Входной файл не требуется. [IChartDataWorkbook](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdataworkbook/) использует лист 0, столбец 0 для меток категорий и столбец 1 для значений; строка 0 содержит имя серии. Итоговые данные: `10, 20, empty, 30, 40`.
+Следующий автономный пример создаёт линейную диаграмму с одной серией, очищает значение для Дня 3 и сохраняет одну и ту же диаграмму в каждом режиме. Входной файл не требуется. [IChartDataWorkbook](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdataworkbook/) использует лист 0, столбец 0 — метки категорий, столбец 1 — значения; строка 0 — имя серии. Финальные данные: `10, 20, empty, 30, 40`.
 
 ```cs
 using Aspose.Slides;
@@ -437,7 +464,7 @@ for (var i = 0; i < values.Length; i++)
     series.DataPoints.AddDataPointForLineSeries(valueCell);
 }
 
-// Оставьте день 3 действительно пустым, при этом сохранив его категорию и точку данных.
+// Оставить день 3 действительно пустым, сохранив его категорию и точку данных.
 workbook.GetCell(0, 3, 1).Value = null;
 
 var modes = new[] { DisplayBlanksAsType.Gap, DisplayBlanksAsType.Zero, DisplayBlanksAsType.Span };
@@ -448,19 +475,19 @@ foreach (var mode in modes)
 }
 ```
 
-Каждый выходной файл сохраняет режим, назначенный перед сохранением: `empty_cells_Gap.pptx`, `empty_cells_Zero.pptx` и `empty_cells_Span.pptx`. Чтобы сохранить только одну версию, задайте нужный режим и сохраните презентацию один раз вместо перебора режимов.
+Каждый выходной файл сохраняет режим, выбранный перед сохранением: `empty_cells_Gap.pptx`, `empty_cells_Zero.pptx` и `empty_cells_Span.pptx`. Чтобы сохранить только одну версию, задайте нужный режим и сохраните презентацию один раз вместо перебора режимов.
 
-Сравнение ниже показывает одинаковые данные во всех трёх файлах. Третий день пуст в рабочей книге во всех случаях:
+Сравнение ниже показывает одинаковые данные во всех трёх файлах. День 3 пуст в рабочей книге во всех случаях:
 
-![Линейные диаграммы с одинаковыми данными: Gap разрывает линию на День 3, Zero обрезает линию до нуля, а Span соединяет День 2 с Днём 4.](display_blanks_as.png)
+![Линейные диаграммы с одинаковыми данными: Gap разрывает линию на День 3, Zero опускает линию к нулю, а Span соединяет День 2 с Днём 4.](display_blanks_as.png)
 
-Видимый эффект зависит от типа диаграммы. На линейной диаграмме легко сравнить все три режима. У столбчатых и баровых диаграмм нет линии, связывающей пропущенную категорию, поэтому `Span` не может создать соединительный сегмент, показанный выше; пропущенный столбец и столбец нулевой высоты могут выглядеть одинаково. Аналогично, точечная диаграмма только с маркерами не имеет соединительной линии. Не ожидайте три разных результата для каждого типа диаграммы; проверьте вывод для используемого типа.
+Видимый эффект зависит от типа диаграммы. Линейная диаграмма позволяет легко сравнивать все три режима. В столбчатых и колонных диаграммах нет линии, соединяющей пропущенную категорию, поэтому `Span` не может создать показанный выше соединительный сегмент; пропущенный столбец и столбец нулевой высоты могут выглядеть одинаково. Аналогично, в диаграмме разброса только с маркерами нет соединительной линии. Не ожидайте трёх разных результатов для каждого типа диаграммы; проверьте вывод для используемого типа.
 
-## **Установка ширины зазора между рядами серии**
+## **Установить ширину промежутка между сериями**
 
-Ширина зазора — это расстояние между соседними кластерами баров или столбцов, выраженное в проценте от ширины самого бара/столбца. Как и перекрытие, она относится к родительской группе серий, а не к отдельной серии. Установите [IChartSeriesGroup.GapWidth](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/gapwidth/) один раз для группы. Большее значение создаёт больше пространства между кластерами; меньшее — делает их плотнее.
+Ширина промежутка — это пространство между соседними кластерами полос или столбцов, выраженное в процентах от ширины полосы или столбца. Как и перекрытие, оно относится к родительской группе серий, а не к отдельной серии. Установите [IChartSeriesGroup.GapWidth](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/gapwidth/) один раз для группы. Большее значение создаёт больше пространства между кластерами; меньшее — делает их плотнее.
 
-В следующем примере изменяется ширина зазора и сохраняется только итоговая презентация:
+Следующий пример изменяет ширину промежутка и сохраняет только окончательную презентацию:
 
 ```cs
 using Aspose.Slides;
@@ -484,15 +511,15 @@ presentation.Save("gap_width_30.pptx", SaveFormat.Pptx);
 
 Результат:
 
-![Ширина зазора](gap_width.png)
+![Ширина промежутка](gap_width.png)
 
 ## **Показать или скрыть линии серии**
 
-Линии серии визуально соединяют связанные части диаграммы. Используйте [IChartSeriesGroup.HasSeriesLines](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/hasserieslines/) для отображения или скрытия их в поддерживаемых сложных баровых и PieOfPie‑диаграммах. В двумерных сложных баровых и столбчатых диаграммах они соединяют соответствующие границы стеков по категориям. В Pie of Pie и Bar of Pie диаграммах они соединяют основную часть с вторичной. Эта настройка не является универсальным соединителем для других типов диаграмм.
+Линии серии визуально соединяют связанные части диаграммы. Используйте [IChartSeriesGroup.HasSeriesLines](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/hasserieslines/) чтобы показать или скрыть их в поддерживаемых сгруппированных столбчатых и Pie‑of‑Pie диаграммах. В двумерных сгруппированных столбчатых и колонных диаграммах они соединяют соответствующие границы стеков через категории. В Pie‑of‑Pie и Bar‑of‑Pie диаграммах они соединяют основную часть с вторичной. Эта настройка не является универсальным соединителем для других типов диаграмм.
 
-Доступ к группе осуществляется через [IChartSeries.ParentSeriesGroup](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/parentseriesgroup/). Настройка применяется ко всем сериям в этой группе. [IChartSeries.HasSeriesLines](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/hasserieslines/) только для чтения и отражает настройку родительской группы; измените свойство группы, чтобы обновить её.
+Доступ к группе осуществляется через [IChartSeries.ParentSeriesGroup](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/parentseriesgroup/). Параметр применяется ко всем сериям в этой группе. [IChartSeries.HasSeriesLines](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/hasserieslines/) только для чтения и отражает настройку группы; измените свойство группы, чтобы обновить её.
 
-В следующем примере создаётся одна диаграмма [PieOfPie](https://reference.aspose.com/slides/net/aspose.slides.charts/charttype/) с данными по умолчанию. Диаграмма сохраняется дважды: со включёнными линиями серии и без, получая две презентации для сравнения.
+Следующий пример создаёт одну диаграмму [PieOfPie](https://reference.aspose.com/slides/net/aspose.slides.charts/charttype/) с данными по умолчанию. Он сохраняет одну и ту же диаграмму с включёнными линиями серии, а затем с отключёнными, получая две презентации для сравнения.
 
 ```cs
 using Aspose.Slides;
@@ -513,51 +540,41 @@ seriesGroup.HasSeriesLines = false;
 presentation.Save("series_lines_disabled.pptx", SaveFormat.Pptx);
 ```
 
-| Линии серии включены | Линии серии выключены |
+| Линии серии включены | Линии серии отключены |
 | --- | --- |
-| ![Диаграмма Pie of Pie с включенными линиями серии](series_lines_enabled.png) | ![Диаграмма Pie of Pie с выключенными линиями серии](series_lines_disabled.png) |
-| Две линии соединяют основной пирог со вторичным. | Оба пирога видны, но соединительные линии скрыты. |
+| ![Диаграмма Pie of Pie с включенными линиями серии](series_lines_enabled.png) | ![Диаграмма Pie of Pie с отключенными линиями серии](series_lines_disabled.png) |
+| Две линии соединяют главную диаграмму с вторичной. | Обе диаграммы остаются видимыми, но соединительные линии скрыты. |
 
-Линии серии отличаются от выносных линий подписи данных, которые соединяют подписи с их точками, от сеток, отмечающих интервалы по осям, и от линий в линейных диаграммах, представляющих сами данные. Эта настройка не управляет перечисленными элементами.
+Линии серии отличаются от лидирующих линий подписей данных, которые соединяют подписи с их точками; от линий сетки, отмечающих интервалы по осям; и от линий в линейных диаграммах, представляющих значения данных. Эта настройка не управляет перечисленными элементами.
 
 ## **FAQ**
 
-**Какие типы диаграмм поддерживают данные серии?**
+**Какие типы диаграмм поддерживают данные серии?**  
+Все типы диаграмм, представленные перечислением [ChartType](https://reference.aspose.com/slides/net/aspose.slides.charts/charttype/), используют данные диаграммы, но их серии не имеют одинаковой структуры значений или настроек. Например, категориальные диаграммы используют категории и значения, диаграммы разброса используют значения X и Y, а пузырьковые диаграммы добавляют размеры пузырей. Используйте метод создания точек данных, соответствующий типу серии. Параметры, такие как перекрытие и ширина промежутка, применяются только к совместимым группам столбцов или полос.
 
-Все типы диаграмм, представленные перечислением [ChartType](https://reference.aspose.com/slides/net/aspose.slides.charts/charttype/), используют данные диаграммы, но их серии не все имеют одинаковую структуру значений или параметры. Например, категориальные диаграммы используют категории и значения, точечные — X и Y, а пузырьковые — добавляют размер пузыря. Используйте метод создания точек, соответствующий типу серии. Такие параметры, как перекрытие и ширина зазора, применимы только к совместимым баровым или столбцовым группам.
+**Что такое группа серий диаграммы?**  
+[IChartSeriesGroup](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/) содержит совместимые серии, которые делят общие настройки построения на уровне группы. Комбинированная диаграмма может содержать более одной группы, поэтому изменение группы через одну серию не обязательно изменит все серии в диаграмме.
 
-**Что такое группа серий диаграммы?**
+**Содержит ли вновь созданная диаграмма данные по умолчанию?**  
+Да. По умолчанию [IShapeCollection.AddChart](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addchart/) создаёт примеры серий, категорий и значений. Вы можете изменить эти ячейки или очистить коллекции серий и категорий перед добавлением полностью пользовательского набора данных. Перегрузка метода также позволяет создать диаграмму без данных по умолчанию.
 
-[IChartSeriesGroup](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/) содержит совместимые серии, которые разделяют настройки построения на уровне группы. Комбинированная диаграмма может содержать более одной группы, поэтому изменение группы, полученной через одну серию, не обязательно изменит каждую серию в диаграмме.
+**Как объекты диаграммы связаны с ячейками рабочей книги?**  
+Имена серий, метки категорий и значения точек данных ссылаются на ячейки в [IChartDataWorkbook](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdataworkbook/). Изменение ссылочной ячейки обновляет соответствующий элемент диаграммы. При построении пользовательских данных поддерживайте выравнивание строк категорий и строк значений серий, чтобы каждая точка отображалась под нужной категорией.
 
-**Создана ли новая диаграмма с данными по умолчанию?**
+**Как очистить одну точку instead of the whole series?**  
+Установите соответствующую ячейку значения в `null`, чтобы сохранить положение категории точки как пустой. Используйте [IChartDataPointCollection.Clear](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/clear/) только тогда, когда хотите удалить все точки из серии. Если вы также удаляете категории, обновите каждую серию, чтобы её значения оставались согласованными с коллекцией категорий.
 
-Да. По умолчанию [IShapeCollection.AddChart](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addchart/) создаёт примерные серии, категории и значения. Вы можете изменить эти ячейки или очистить обе коллекции (серий и категорий) перед добавлением полностью пользовательского набора данных. Перегрузка также может создать диаграмму без данных по умолчанию.
+**Как отображаются пустые точки?**  
+Результат зависит от типа диаграммы и [IChart.DisplayBlanksAs](https://reference.aspose.com/slides/net/aspose.slides.charts/ichart/displayblanksas/). Поддерживаемые диаграммы могут показывать пустоты как разрывы, как нулевые значения или соединяя соседние точки. Выберите настройку, соответствующую смыслу отсутствующих данных в вашей презентации. См. [Управление отображением пустых ячеек](#control-the-display-of-empty-cells) для полного примера и визуального сравнения.
 
-**Как диаграмма связывается с ячейками рабочей книги?**
+**Как форматируются отрицательные значения?**  
+Для поддерживаемых столбчатых, колонных и пузырьковых серий включите [IChartSeries.InvertIfNegative](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/invertifnegative/) и задайте [IChartSeries.InvertedSolidFillColor](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/invertedsolidfillcolor/). Поведение для отдельной точки можно переопределить с помощью [IChartDataPoint.InvertIfNegative](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/invertifnegative/). Эти свойства влияют на форматирование, а не на сохранённые числовые значения.
 
-Имена серий, метки категорий и значения точек данных ссылаются на ячейки в [IChartDataWorkbook](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdataworkbook/). Изменение ссылочной ячейки обновляет соответствующий элемент диаграммы. При построении пользовательских данных поддерживайте согласованность строк категорий и строк значений серий, чтобы каждая точка строилась под нужной категорией.
+**Какое форматирование имеет приоритет, когда одновременно отформатированы серия и точка?**  
+Явное форматирование точки имеет приоритет для этой точки. Другие точки продолжают использовать явный формат серии или, если формат серии не задан, автоматический стиль и тему диаграммы. Свойства группы, такие как перекрытие и ширина промежутка, управляют расположением и не переопределяют форматирование на уровне точек.
 
-**Как очистить одну точку, а не всю серию?**
+**Есть ли ограничение на количество серий в диаграмме?**  
+Aspose.Slides не накладывает отдельного фиксированного ограничения на количество серий. На практике ограничивают размеры файла презентации, доступная память, время рендеринга и читаемость диаграммы.
 
-Установите соответствующую ячейку значения в `null`, чтобы сохранить позицию категории точки как пустую точку. Используйте [IChartDataPointCollection.Clear](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapointcollection/clear/) только когда нужно удалить все точки из серии. Если вы также удаляете категории, обновите каждую серию, чтобы их значения оставались выровненными с коллекцией категорий.
-
-**Как отображаются пустые точки?**
-
-Результат зависит от типа диаграммы и [IChart.DisplayBlanksAs](https://reference.aspose.com/slides/net/aspose.slides.charts/ichart/displayblanksas/). Поддерживаемые диаграммы могут отображать пустоты как пробелы, как нулевые значения или соединяя соседние точки. Выберите настройку, соответствующую смыслу отсутствующих данных в вашей презентации. См. раздел [Управление отображением пустых ячеек](#control-the-display-of-empty-cells) для полного примера и визуального сравнения.
-
-**Как форматируются отрицательные значения?**
-
-Для поддерживаемых баровых, столбцовых и пузырьковых серий включите [IChartSeries.InvertIfNegative](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/invertifnegative/) и задайте [IChartSeries.InvertedSolidFillColor](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseries/invertedsolidfillcolor/). Для отдельной точки поведение можно переопределить через [IChartDataPoint.InvertIfNegative](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartdatapoint/invertifnegative/). Эти свойства влияют только на форматирование, а не на хранимые численные значения.
-
-**Какой формат выигрывает, когда серия и точка отформатированы?**
-
-Явное форматирование отдельной точки имеет приоритет для этой точки. Другие точки продолжают использовать явный формат серии или, если он не задан, автоматический стиль и тему диаграммы. Параметры группы, такие как перекрытие и ширина зазора, управляют расположением и не переопределяют форматирование точек.
-
-**Есть ли ограничение на количество серий в диаграмме?**
-
-Aspose.Slides не накладывает отдельного фиксированного ограничения на количество серий. На практике ограничения задают размер файла презентации, доступная память, время рендеринга и читаемость диаграммы.
-
-**Что менять, если столбцы слишком близко или слишком далеко друг от друга?**
-
-Установите [IChartSeriesGroup.GapWidth](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/gapwidth/) в нужной родительской группе серий. Увеличьте значение, чтобы расширить пространство между кластерами, или уменьшите его, чтобы собрать кластеры ближе.
+**Что изменить, когда столбцы слишком близко или слишком далеко друг от друга?**  
+Установите [IChartSeriesGroup.GapWidth](https://reference.aspose.com/slides/net/aspose.slides.charts/ichartseriesgroup/gapwidth/) в соответствующей родительской группе серий. Увеличьте значение, чтобы расширить пространство между кластерами, или уменьшите, чтобы собрать их ближе.

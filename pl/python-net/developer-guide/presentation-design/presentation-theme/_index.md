@@ -23,21 +23,21 @@ keywords:
 - prezentacja
 - Python
 - Aspose.Slides
-description: "Główne motywy prezentacji w Aspose.Slides dla Pythona via .NET, aby tworzyć, dostosowywać i konwertować pliki PowerPoint z spójnym brandowaniem."
+description: "Główne motywy prezentacji w Aspose.Slides dla Pythona poprzez .NET, aby tworzyć, dostosowywać i konwertować pliki PowerPoint z zachowaniem spójnego brandingu."
 ---
-## **Wstęp**
+## **Wprowadzenie**
 
-Szablon prezentacji definiuje spójny zestaw kolorów, czcionek, stylów tła, wypełnień, linii i efektów. Obiekty świadome motywu odwołują się do tych wspólnych definicji zamiast przechowywać każdą właściwość wizualną jako stałą wartość, dzięki czemu zmiana motywu może jednocześnie zaktualizować wiele obiektów.
+Motyw prezentacji definiuje skoordynowany zestaw kolorów, czcionek, stylów tła, wypełnień, linii i efektów. Obiekty świadome motywu odwołują się do tych współdzielonych definicji zamiast przechowywać każdą własność wizualną jako stałą wartość, więc zmiana motywu może zaktualizować wiele obiektów jednocześnie.
 
-W Aspose.Slides motyw na poziomie prezentacji jest dostępny przez właściwość [Presentation.master_theme](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/master_theme/). Prezentacja może także zawierać nadpisania motywu na niższych poziomach. Master może nadpisać motyw prezentacji przy użyciu [MasterThemeManager.override_theme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/masterthememanager/override_theme/), układ może nadpisać odziedziczony motyw poprzez [BaseOverrideThemeManager.override_theme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/override_theme/), a pojedynczy slajd może zrobić to samo. W praktyce skuteczny motyw slajdu jest wyznaczany poprzez łańcuch dziedziczenia: motyw prezentacji, nadpisanie mastera, nadpisanie układu i nadpisanie slajdu.
+W Aspose.Slides motyw na poziomie prezentacji jest dostępny poprzez właściwość [Presentation.master_theme](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/master_theme/). Prezentacja może także zawierać nadpisania motywu na niższych poziomach. Master może nadpisać motyw prezentacji za pomocą [MasterThemeManager.override_theme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/masterthememanager/override_theme/), układ może nadpisać dziedziczony motyw za pomocą [BaseOverrideThemeManager.override_theme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/override_theme/), a pojedynczy slajd może zrobić to samo. W praktyce skuteczny motyw slajdu jest rozwiązywany poprzez następujący łańcuch dziedziczenia: motyw prezentacji, nadpisanie mastera, nadpisanie układu i nadpisanie slajdu.
 
-![Komponenty motywu: kolory, czcionki, style tła i efekty](theme-constituents.png)
+![Theme components: colors, fonts, background styles, and effects](theme-constituents.png)
 
-Poniższe sekcje pokazują najczęstsze scenariusze pracy z motywem: przeglądanie motywu, zmiana kolorów i czcionek, kopiowanie lub zastosowanie motywu, aktualizacja stylów tła i efektów oraz odczytywanie wartości po rozwiązaniu dziedziczenia i nadpisań.
+Poniższe sekcje przedstawiają najczęstsze przepływy pracy z motywem: przeglądanie motywu, zmiana kolorów i czcionek, kopiowanie lub zastosowanie motywu, aktualizacja stylów tła i efektów oraz odczyt skutecznych wartości po rozwiązaniu dziedziczenia i nadpisań.
 
 ## **Przeglądanie motywu**
 
-Obiekt [MasterTheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/) udostępnia właściwości [color_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/color_scheme/), [font_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/font_scheme/) i [format_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/format_scheme/). Przeglądanie tych kolekcji przed ich modyfikacją jest szczególnie przydatne, gdy prezentacja pochodzi ze źródła zewnętrznego, ponieważ liczba i zawartość wpisów stylów może się różnić.
+Obiekt [MasterTheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/) udostępnia właściwości [color_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/color_scheme/), [font_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/font_scheme/) i [format_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/format_scheme/). Przeglądanie tych kolekcji przed ich zmianą jest szczególnie przydatne, gdy prezentacja pochodzi z zewnętrznego źródła, ponieważ liczba i zawartość wpisów stylów może się różnić.
 
 Poniższy przykład odczytuje główne właściwości motywu i podaje, ile stylów tła, wypełnień, linii i efektów jest przechowywanych w motywie:
 
@@ -57,13 +57,58 @@ with slides.Presentation("input.pptx") as presentation:
     print(f"Effect styles: {len(theme.format_scheme.effect_styles)}")
 ```
 
-Jeśli plik używa wielu masterów, nie zakładaj, że każdy slajd ma taki sam skuteczny motyw. Przejrzyj master powiązany ze slajdem i użyj workflowu „effective‑theme” opisanego później w tym artykule, gdy mogą występować nadpisania układu lub slajdu.
+Jeśli plik używa wielu masterów, nie zakładaj, że każdy slajd ma ten sam skuteczny motyw. Przeglądnij master powiązany ze slajdem i użyj przepływu pracy „skuteczny motyw” przedstawionego później w tym artykule, gdy mogą występować nadpisania układu lub slajdu.
+
+### **Uzyskanie skutecznych stylów wypełnienia i linii dla konkretnego koloru**
+
+Aby porównać style motywu bez stosowania ich do kształtów, wywołaj [create_theme_effective](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/create_theme_effective/) w menedżerze motywu slajdu. Użyj [format_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/ithemeeffectivedata/format_scheme/) zwróconego motywu, aby wywołać [get_fill_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/iformatschemeeffectivedata/get_fill_styles/) i [get_line_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/iformatschemeeffectivedata/get_line_styles/).
+
+Obie metody używają `style_color` do rozwiązywania kolorów zależnych od podanej wartości. Motyw może stosować transformacje, aby uzyskać jaśniejsze lub ciemniejsze odcienie. Stałe kolory mogą pozostać niezmienione.
+
+Poniższy przykład porównuje style wypełnienia i linii domyślnego motywu nowej prezentacji przy użyciu czerwonego i niebieskiego.
+
+```python
+import aspose.slides as slides
+
+with slides.Presentation() as presentation:
+    slide = presentation.slides[0]
+
+    theme = slide.theme_manager.create_theme_effective()
+    scheme = theme.format_scheme
+
+    color_type = type(presentation.master_theme.color_scheme.accent1.color)
+    for style_color in (color_type.red, color_type.blue):
+        print(f"Style color: {style_color.name}")
+
+        for fill in scheme.get_fill_styles(style_color):
+            print(f"Fill type: {fill.fill_type}")
+
+            if fill.fill_type == slides.FillType.SOLID:
+                print(f"  Color: {fill.solid_fill_color}")
+            elif fill.fill_type == slides.FillType.GRADIENT:
+                for stop in fill.gradient_format.gradient_stops:
+                    print(f"  Gradient stop color: {stop.color}")
+
+        for line in scheme.get_line_styles(style_color):
+            fill = line.fill_format
+            print(f"Line width: {line.width} pt, fill type: {fill.fill_type}")
+
+            if fill.fill_type == slides.FillType.SOLID:
+                print(f"  Color: {fill.solid_fill_color}")
+            elif fill.fill_type == slides.FillType.GRADIENT:
+                for stop in fill.gradient_format.gradient_stops:
+                    print(f"  Gradient stop color: {stop.color}")
+```
+
+W domyślnym motywie przejście z czerwonego na niebieski zmienia kolory jednolitego wypełnienia, kolory przystanków gradientu i kolory linii. Szerokości linii pozostają takie same: 0,75, 2 i 3 punkty. Inne motywy mogą dawać różne wyniki.
+
+Te metody przeglądają skuteczne style motywu bez zmiany motywu ani przypisywania stylów do kształtów. Lokalne formatowanie może nadpisać te style. Aby przeglądnąć ostateczny wygląd kształtu, zobacz [Shape Effective Properties](/slides/pl/python-net/shape-effective-properties/).
 
 ## **Zmiana kolorów motywu**
 
-Wypełnienia, linie i tekst świadome motywu mogą odwoływać się do logicznego koloru z wyliczenia [SchemeColor](https://reference.aspose.com/slides/python-net/aspose.slides/schemecolor/). Gdy zmienisz odpowiedni wpis w [ColorScheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/colorscheme/) motywu, wszystkie obiekty, które nadal odwołują się do tego koloru motywu, zostaną rozwiązane względem nowej wartości. Obiekty używające bezpośredniego koloru RGB nie ulegają zmianie po aktualizacji koloru motywu.
+Wypełnienia, linie i tekst świadome motywu mogą odwoływać się do logicznego koloru z wyliczenia [SchemeColor](https://reference.aspose.com/slides/python-net/aspose.slides/schemecolor/). Gdy zmienisz odpowiedni wpis w [ColorScheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/colorscheme/) motywu, wszystkie obiekty, które nadal odwołują się do tego koloru motywu, zostaną przeliczone względem nowej wartości. Obiekty używające bezpośredniego koloru RGB nie są zmieniane przez aktualizację koloru motywu.
 
-Poniższy kompletny przykład tworzy kształt używający `ACCENT4`, zmienia kolor `accent4` motywu na czerwony, zapisuje prezentację, ponownie ją otwiera i wypisuje skuteczny kolor wypełnienia:
+Poniższy przykład końcowy tworzy kształt używający `ACCENT4`, zmienia kolor `accent4` motywu na czerwony, zapisuje prezentację, otwiera ją ponownie i wypisuje skuteczny kolor wypełnienia:
 
 ```python
 import aspose.pydrawing as draw
@@ -87,18 +132,19 @@ with slides.Presentation("theme-color.pptx") as saved_presentation:
     print(f"Effective fill color: {effective_fill.solid_fill_color}")
 ```
 
-Ponieważ prostokąt pozostaje powiązany z `ACCENT4`, po zmianie motywu jego widoczny kolor staje się czerwony. Jeśli zamienisz kolor schematowy na bezpośredni kolor w kształcie, późniejsze zmiany `accent4` nie będą już wpływać na to wypełnienie.
+Ponieważ prostokąt pozostaje powiązany z `ACCENT4`, jego widoczny kolor staje się czerwony po zmianie motywu. Jeśli zastąpisz kolor schematu bezpośrednim kolorem na kształcie, późniejsze zmiany `accent4` nie będą już wpływać na to wypełnienie.
 
-### **Używanie kolorów z dodatkowej palety**
+### **Użycie kolorów z dodatkowej palety**
 
-PowerPoint tworzy jaśniejsze i ciemniejsze warianty z koloru motywu, stosując przekształcenia kolorów. Aspose.Slides udostępnia te przekształcenia za pośrednictwem wyliczenia [ColorTransformOperation](https://reference.aspose.com/slides/python-net/aspose.slides/colortransformoperation/).
+PowerPoint tworzy jaśniejsze i ciemniejsze warianty z koloru motywu, stosując transformacje kolorów. Aspose.Slides udostępnia te transformacje poprzez wyliczenie [ColorTransformOperation](https://reference.aspose.com/slides/python-net/aspose.slides/colortransformoperation/).
 
-![Główne kolory motywu oraz jaśniejsze i ciemniejsze kolory wygenerowane z dodatkowej palety](additional-palette-colors.png)
+![Main theme colors and lighter and darker colors generated from the additional palette](additional-palette-colors.png)
 
-**1** – Główne kolory motywu.  
-**2** – Jaśniejsze i ciemniejsze warianty wyprodukowane z głównych kolorów motywu.
+**1** - Główne kolory motywu.
 
-Poniższy przykład tworzy sześć prostokątów opartych na `ACCENT4`, stosuje przekształcenia luminancji do pięciu z nich i zapisuje wynik:
+**2** - Jaśniejsze i ciemniejsze warianty wygenerowane z głównych kolorów motywu.
+
+Poniższy przykład tworzy sześć prostokątów opartych na `ACCENT4`, stosuje transformacje luminancji do pięciu z nich i zapisuje wynik:
 
 ```python
 import aspose.slides as slides
@@ -141,11 +187,11 @@ with slides.Presentation() as presentation:
     presentation.save("theme-color-palette.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Warianty te pozostają oparte na kolorze motywu. Jeśli później zmieni się `accent4`, przekształcone kolory zostaną przeliczone na nową wartość `accent4`.
+Te warianty pozostają oparte na kolorze motywu. Jeśli później `accent4` zmieni się, przekształcone kolory zostaną przeliczone z nowej wartości `accent4`.
 
 ### **Mapowanie wartości `SchemeColor` na pozycje `ColorScheme`**
 
-Wyliczenie [SchemeColor](https://reference.aspose.com/slides/python-net/aspose.slides/schemecolor/) używa `TEXT1`, `BACKGROUND1`, `TEXT2` i `BACKGROUND2`, natomiast [ColorScheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/colorscheme/) udostępnia te same pozycje motywu jako `dark1`, `light1`, `dark2` i `light2`. Mapowanie jest stałe:
+Wyliczenie [SchemeColor](https://reference.aspose.com/slides/python-net/aspose.slides/schemecolor/) używa `TEXT1`, `BACKGROUND1`, `TEXT2` i `BACKGROUND2`, podczas gdy [ColorScheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/colorscheme/) udostępnia te same pozycje motywu jako `dark1`, `light1`, `dark2` i `light2`. Mapowanie jest stałe:
 
 * `TEXT1` = `dark1`
 * `BACKGROUND1` = `light1`
@@ -156,18 +202,18 @@ Są to alternatywne nazwy tych samych pozycji motywu; nie są to wartości dynam
 
 ## **Zmiana czcionek motywu**
 
-Schemat czcionek motywu zawiera główny zestaw czcionek dla nagłówków i poboczny zestaw dla tekstu podstawowego. Właściwości [FontScheme.major](https://reference.aspose.com/slides/python-net/aspose.slides.theme/fontscheme/major/) i [FontScheme.minor](https://reference.aspose.com/slides/python-net/aspose.slides.theme/fontscheme/minor/) udostępniają te zestawy.
+Schemat czcionek motywu zawiera główny zestaw czcionek dla nagłówków oraz podrzędny zestaw czcionek dla tekstu głównego. Właściwości [FontScheme.major](https://reference.aspose.com/slides/python-net/aspose.slides.theme/fontscheme/major/) i [FontScheme.minor](https://reference.aspose.com/slides/python-net/aspose.slides.theme/fontscheme/minor/) udostępniają te zestawy.
 
-Identyfikatory czcionek kompatybilnych z PowerPoint można używać w formatowaniu tekstu:
+Identyfikatory czcionek motywu kompatybilne z PowerPoint mogą być używane w formatowaniu tekstu:
 
-* `+mn‑lt` – czcionka podstawowa łacińska (Minor Latin Font)
-* `+mj‑lt` – czcionka nagłówka łacińska (Major Latin Font)
-* `+mn‑ea` – czcionka podstawowa wschodnioazjatycka (Minor East Asian Font)
-* `+mj‑ea` – czcionka nagłówka wschodnioazjatycka (Major East Asian Font)
-* `+mn‑cs` – czcionka podstawowa skryptów złożonych (Minor Complex Script Font)
-* `+mj‑cs` – czcionka nagłówka skryptów złożonych (Major Complex Script Font)
+* `+mn-lt` – Czcionka tekstu podstawowego Latin (Minor Latin Font)
+* `+mj-lt` – Czcionka nagłówka Latin (Major Latin Font)
+* `+mn-ea` – Czcionka tekstu podstawowego East Asian (Minor East Asian Font)
+* `+mj-ea` – Czcionka nagłówka East Asian (Major East Asian Font)
+* `+mn-cs` – Czcionka tekstu podstawowego Complex Script (Minor Complex Script Font)
+* `+mj-cs` – Czcionka nagłówka Complex Script (Major Complex Script Font)
 
-Poniższy przykład tworzy jeden nagłówek używający głównej łacińskiej czcionki motywu oraz jedną linię tekstu podstawowego używającą pobocznej łacińskiej czcionki motywu. Następnie zmienia czcionki motywu i zapisuje wynik:
+Poniższy przykład tworzy jeden nagłówek używający głównej czcionki Latin motywu oraz jedną linię tekstu używającą podrzędnej czcionki Latin. Następnie zmienia czcionki motywu i zapisuje wynik:
 
 ```python
 import aspose.slides as slides
@@ -189,21 +235,21 @@ with slides.Presentation() as presentation:
     presentation.save("theme-fonts.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Nagłówek korzysta z czcionki głównej, a tekst podstawowy z czcionki pobocznej. Tekst, który ma explicite nazwę czcionki zamiast identyfikatora motywu, nie przełączy się automatycznie po zmianie schematu czcionek motywu.
+Nagłówek podąża za główną czcionką, a tekst podstawowy za czcionką podrzędną. Tekst, który ma explicite określoną nazwę czcionki zamiast identyfikatora motywu, nie zmieni się automatycznie po zmianie schematu czcionek motywu.
 
-Zbiory czcionek głównych i pobocznych mogą także zawierać mapowania czcionek dla poszczególnych systemów pisma, takich jak cyrylica, arabski, japoński, gruziński i thaana. Aby przeglądać, dodawać, zastępować lub usuwać te mapowania, zobacz [Script‑Specific Theme Fonts](/slides/pl/python-net/script-specific-font-mappings/).
+Zbiory czcionek głównego i podrzędnego mogą także zawierać mapowania czcionek dla poszczególnych systemów pisma, takich jak cyrylica, arabski, japoński, gruziński i thaana. Aby przeglądać, dodawać, zastępować lub usuwać te mapowania, zobacz [Script-Specific Theme Fonts](/slides/pl/python-net/script-specific-font-mappings/).
 
 {{% alert color="info" title="Tip" %}}
-Po więcej informacji o czcionkach w prezentacjach zobacz [Czcionki PowerPoint](/slides/pl/python-net/powerpoint-fonts/).
+Po więcej informacji o czcionkach w prezentacjach zobacz [PowerPoint Fonts](/slides/pl/python-net/powerpoint-fonts/).
 {{% /alert %}}
 
 ### **Rozwiązywanie odwołań do czcionek motywu**
 
-Podczas przeglądania tekstu [FontData.font_name](https://reference.aspose.com/slides/python-net/aspose.slides/fontdata/font_name/) może zawierać odwołanie do motywu, np. `+mn‑lt`, zamiast nazwy rodziny czcionek. Wywołaj [FontData.get_font_name](https://reference.aspose.com/slides/python-net/aspose.slides/fontdata/get_font_name/) z odpowiednim [IThemeEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides.theme/ithemeeffectivedata/), aby rozwiązać to odwołanie. Prefiksy `+mj` i `+mn` wybierają odpowiednio główne i poboczne zestawy czcionek; przyrostki `-lt`, `-ea` i `-cs` wybierają ich wersje łacińskie, wschodnioazjatyckie i skryptów złożonych.
+Podczas przeglądania tekstu [FontData.font_name](https://reference.aspose.com/slides/python-net/aspose.slides/fontdata/font_name/) może zawierać odwołanie do motywu, np. `+mn-lt`, zamiast nazwy rodziny czcionki. Wywołaj [FontData.get_font_name](https://reference.aspose.com/slides/python-net/aspose.slides/fontdata/get_font_name/) z odpowiednim [IThemeEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides.theme/ithemeeffectivedata/), aby rozwiązać to odwołanie. Prefiksy `+mj` i `+mn` wybierają odpowiednio główny i podrzędny zestaw czcionek; przyrostki `-lt`, `-ea` i `-cs` wybierają ich czcionki Latin, East Asian i Complex Script.
 
-Uzyskaj skuteczny motyw przez [Slide.create_theme_effective](https://reference.aspose.com/slides/python-net/aspose.slides/slide/create_theme_effective/) na obiekcie, którego motyw ma zastosowanie do przeglądanego tekstu. Dla zwykłego tekstu na slajdzie użyj `slide.create_theme_effective`, aby kontekst obejmował odziedziczony motyw slajdu i lokalne nadpisania. Podczas przeglądania samego układu lub mastera użyj ich własnego skutecznego motywu. Nie zakładaj, że motyw pierwszego mastera obowiązuje wszystkie slajdy.
+Uzyskaj skuteczny motyw poprzez [Slide.create_theme_effective](https://reference.aspose.com/slides/python-net/aspose.slides/slide/create_theme_effective/) na obiekcie, którego motyw ma zastosowanie do przeglądanego tekstu. Dla zwykłego tekstu na slajdzie użyj `slide.create_theme_effective`, aby kontekst obejmował dziedziczony motyw slajdu i lokalne nadpisania. Podczas przeglądania samego układu lub mastera, użyj jego własnego skutecznego motywu. Nie zakładaj, że motyw pierwszego mastera ma zastosowanie do każdego slajdu.
 
-Poniższy przykład tworzy fragment tekstu, który explicite odwołuje się do pobocznej czcionki łacińskiej. Inicjalizuje schemat czcionek slajdu poprzez [OverrideTheme.init_font_scheme_from_inherited](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_font_scheme_from_inherited/) i ustawia główne oraz poboczne rodziny łacińskie na `Arial` i `Calibri`, co sprawia, że wynik jest odtwarzalny bez pliku wejściowego.
+Poniższy przykład tworzy fragment tekstu, który explicite odwołuje się do podrzędnej czcionki Latin. Inicjalizuje schemat czcionek slajdu poprzez [OverrideTheme.init_font_scheme_from_inherited](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_font_scheme_from_inherited/) i ustawia rodziny czcionek Latin głównej i podrzędnej na `Arial` i `Calibri`, co zapewnia powtarzalny wynik bez pliku wejściowego.
 
 ```python
 import aspose.slides as slides
@@ -230,23 +276,23 @@ with slides.Presentation() as presentation:
     print(f"{explicit_font.font_name} -> {explicit_font.get_font_name(effective_theme)}")
 ```
 
-Wynik to `+mn‑lt -> Calibri` a następnie `Verdana -> Verdana`. Przechowywane odwołanie pozostaje niezmienione, natomiast explicite podana nazwa rodziny jest zwracana w takiej formie. Gdyby fragment używał `+mj‑lt`, rozwiązałby się do `Arial` w tym motywie.
+Wynik to `+mn-lt -> Calibri` a następnie `Verdana -> Verdana`. Przechowywane odwołanie pozostaje niezmienione, natomiast explicite podana nazwa rodziny jest zwracana w takiej formie. Gdyby fragment używał `+mj-lt`, zostałby rozwiązany jako `Arial` w tym motywie.
 
-Rozwiązywanie odwołania do motywu identyfikuje rodzinę czcionki określoną przez motyw. Nie sprawdza dostępności czcionki ani nie określa pliku czcionki ostatecznie używanego po podstawieniu lub odwołaniu do glifów podczas renderowania. Zobacz [Font Selection Sequence](/slides/pl/python-net/font-selection-sequence/) i [Font Substitution](/slides/pl/python-net/font-substitution/) dla tych odrębnych kroków.
+Rozwiązywanie odwołania do motywu określa rodzinę czcionki określoną przez motyw. Nie sprawdza dostępności czcionki ani nie określa pliku czcionki ostatecznie używanego po substytucji lub zastąpieniu glifów podczas renderowania. Zobacz [Font Selection Sequence](/slides/pl/python-net/font-selection-sequence/) i [Font Substitution](/slides/pl/python-net/font-substitution/) dla tych oddzielnych kroków.
 
-## **Kopiowanie lub zastosowanie motywu**
+## **Kopiowanie lub zastosowanie motivu**
 
-Poniższe workflowy rozwiązują różne problemy związane z motywami.
+Poniższe przepływy rozwiązują różne problemy związane z motywem.
 
 ### **Zastosowanie zewnętrznego motywu do slajdów zależnych od mastera**
 
-Użyj [MasterSlide.apply_external_theme_to_depending_slides](https://reference.aspose.com/slides/python-net/aspose.slides/masterslide/apply_external_theme_to_depending_slides/) gdy masz plik motywu PowerPoint (`.thmx`) i chcesz zmienić styl wszystkich slajdów zależnych od określonego mastera. Wybierz master z kolekcji [Presentation.masters](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/masters/) ([MasterSlideCollection](https://reference.aspose.com/slides/python-net/aspose.slides/masterslidecollection/)) i przekaż ścieżkę do pliku motywu metodzie.
+Użyj [MasterSlide.apply_external_theme_to_depending_slides](https://reference.aspose.com/slides/python-net/aspose.slides/masterslide/apply_external_theme_to_depending_slides/) gdy masz plik motywu PowerPoint (`.thmx`) i chcesz przekształcić każdy slajd zależny od konkretnego mastera. Wybierz mastera z kolekcji [Presentation.masters](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/masters/) ([MasterSlideCollection](https://reference.aspose.com/slides/python-net/aspose.slides/masterslidecollection/)) i przekaż ścieżkę pliku motywu do metody.
 
 Metoda wykonuje następujące operacje:
 
-1. Tworzy nowy master slajd na podstawie wybranego mastera.  
-1. Zastosowuje zewnętrzny motyw do nowego mastera.  
-1. Przypisuje nowy master do wszystkich slajdów, które wcześniej zależały od wybranego mastera.  
+1. Tworzy nowy slajd master na podstawie wybranego mastera.
+1. Zastosowuje zewnętrzny motyw do nowego mastera.
+1. Przypisuje nowego mastera do wszystkich slajdów, które wcześniej zależały od wybranego mastera.
 1. Zwraca nowo utworzony [MasterSlide](https://reference.aspose.com/slides/python-net/aspose.slides/masterslide/).
 
 Poniższy przykład stosuje zewnętrzny motyw do slajdów zależnych od pierwszego mastera i zapisuje prezentację:
@@ -263,17 +309,17 @@ with slides.Presentation("presentation.pptx") as presentation:
     presentation.save("presentation-with-external-theme.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Nieprawidłowy, uszkodzony lub nieobsługiwany motyw może spowodować [PptxException](https://reference.aspose.com/slides/python-net/aspose.slides/pptxexception/) lub jedną z jego podklas związanych z formatem. Waliduj ścieżki podawane przez użytkowników, obsługuj błędy dostępu do systemu plików i zapisuj prezentację dopiero po pomyślnym zastosowaniu motywu.
+Nieprawidłowy, uszkodzony lub nieobsługiwany motyw może spowodować [PptxException](https://reference.aspose.com/slides/python-net/aspose.slides/pptxexception/) lub jedną z jego podklas związanych z formatem. Sprawdzaj ścieżki podane przez użytkowników, obsługuj błędy dostępu do systemu plików i zapisuj prezentację dopiero po pomyślnym zastosowaniu motywu.
 
-Tylko slajdy zależne od wybranego mastera są ponownie przypisywane. Slajdy powiązane z innymi masterami zachowują swoje istniejące mastery i motywy. Kolory, czcionki, wypełnienia, linie, tła i efekty świadome motywu są rozwiązywane względem zewnętrznego motywu. Bezpośrednio przypisane kolory, czcionki, wypełnienia i inne explicite formatowanie mogą pozostać niezmienione. Nadpisania na poziomie układu i slajdu mogą także mieć pierwszeństwo przed wartościami odziedziczonymi z nowego mastera.
+Tylko slajdy zależne od wybranego mastera zostaną ponownie przypisane. Slajdy powiązane z innymi masterami zachowują swoje istniejące mastery i motywy. Kolory, czcionki, wypełnienia, linie, tła i efekty świadome motywu są rozwiązywane względem zewnętrznego motywu. Bezpośrednio przydzielone kolory, czcionki, wypełnienia i inne explicite formatowanie mogą pozostać niezmienione. Nadpisania na poziomie układu i slajdu mogą również mieć pierwszeństwo przed wartościami dziedziczonymi z nowego mastera.
 
-Motyw może odwoływać się do czcionek, które nie są dostępne w środowisku uruchomieniowym. Dla spójnego renderowania i eksportu zainstaluj wymagane czcionki, udostępnij je przez [custom font sources](/slides/pl/python-net/custom-font/), lub skonfiguruj [font substitution](/slides/pl/python-net/font-substitution/).
+Motyw może odwoływać się do czcionek, które nie są dostępne w środowisku uruchomieniowym. Dla spójnego renderowania i eksportu, zainstaluj wymagane czcionki, udostępnij je poprzez [custom font sources](/slides/pl/python-net/custom-font/), lub skonfiguruj [font substitution](/slides/pl/python-net/font-substitution/).
 
-To bezpośredni workflow na poziomie mastera: metoda przyjmuje ścieżkę do pliku `.thmx` i nie wymaga ręcznego tworzenia nadpisań motywu na poziomie slajdu lub układu.
+To jest bezpośredni przepływ na poziomie mastera: metoda przyjmuje ścieżkę do pliku `.thmx` i nie wymaga ręcznego tworzenia nadpisań motywu na poziomie slajdu lub układu.
 
-### **Zastosowanie różnych zewnętrznych motywów w prezentacji wielomastrmasterowej**
+### **Zastosowanie różnych zewnętrznych motywów w prezentacji wielomasterowej**
 
-Gdy właściwy master nie jest znany z góry, uzyskaj go z reprezentatywnego slajdu poprzez [Slide.layout_slide](https://reference.aspose.com/slides/python-net/aspose.slides/slide/layout_slide/) oraz [LayoutSlide.master_slide](https://reference.aspose.com/slides/python-net/aspose.slides/layoutslide/master_slide/). Przechowaj pierwotne odwołania do masterów przed zastosowaniem jakichkolwiek motywów, ponieważ każde wywołanie tworzy kolejny master w prezentacji.
+Gdy odpowiedni master nie jest znany z góry, pobierz go z reprezentatywnego slajdu poprzez [Slide.layout_slide](https://reference.aspose.com/slides/python-net/aspose.slides/slide/layout_slide/) i [LayoutSlide.master_slide](https://reference.aspose.com/slides/python-net/aspose.slides/layoutslide/master_slide/). Przechowaj oryginalne referencje masterów przed zastosowaniem jakichkolwiek motywów, ponieważ każde wywołanie tworzy kolejny master w prezentacji.
 
 Poniższy przykład używa slajdów z dwóch sekcji, aby zlokalizować ich mastery i stosuje inny zewnętrzny motyw do każdej grupy:
 
@@ -299,11 +345,11 @@ with slides.Presentation("multi-master-presentation.pptx") as presentation:
             presentation.save("multi-master-with-external-themes.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Pierwsze wywołanie wpływa tylko na slajdy zależne od `first_group_master`, a drugie wywołanie wpływa tylko na slajdy zależne od `second_group_master`. Slajdy należące do innych masterów nie są zmieniane.
+Pierwsze wywołanie wpływa tylko na slajdy zależne od `first_group_master`, a drugie wywołanie tylko na slajdy zależne od `second_group_master`. Slajdy należące do innych masterów nie zostaną przekształcone.
 
 ### **Zachowanie źródłowego motywu przy przenoszeniu slajdów**
 
-Jeśli chcesz przenieść slajd do innej prezentacji i zachować jego pierwotny wygląd, sklonuj źródłowy master do docelowej prezentacji przy użyciu [MasterSlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/masterslidecollection/add_clone/), a następnie sklonuj slajd przy użyciu [SlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/slidecollection/add_clone/) i sklonowanego mastera. Dzięki temu master, jego układy i powiązany motyw zostaną przeniesione razem.
+Jeśli chcesz przenieść slajd do innej prezentacji i zachować jego oryginalny projekt, sklonuj źródłowy master do docelowej prezentacji przy użyciu [MasterSlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/masterslidecollection/add_clone/), a następnie sklonuj slajd przy użyciu [SlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/slidecollection/add_clone/) i sklonowanego mastera. To przenosi master, jego układy i powiązany motyw razem.
 
 ```python
 import aspose.slides as slides
@@ -319,11 +365,11 @@ with slides.Presentation("source-theme.pptx") as source:
         target.save("theme-preserved.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Jest to preferowany workflow, gdy źródłowy slajd musi wyglądać identycznie w miejscu docelowym. Proste klonowanie zawartości na niepowiązany master docelowy może zmienić kolory, czcionki, tła i efekty sterowane przez motyw.
+Jest to preferowany przepływ, gdy źródłowy slajd musi wyglądać identycznie w miejscu docelowym. Proste klonowanie zawartości na niepowiązany master docelowy może zmienić kolory, czcionki, tła i efekty sterowane przez motyw.
 
 ### **Zastosowanie wartości motywu do istniejącego slajdu**
 
-Jeśli docelowy slajd musi pozostać na bieżącym masterze i układzie, zainicjuj nadpisanie na poziomie slajdu na podstawie źródłowego motywu. Metody [OverrideTheme.init_color_scheme_from](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_color_scheme_from/), [OverrideTheme.init_font_scheme_from](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_font_scheme_from/) i [OverrideTheme.init_format_scheme_from](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_format_scheme_from/) kopiują trzy główne komponenty motywu do nadpisania.
+Jeśli docelowy slajd ma pozostać na swoim bieżącym masterze i układzie, zainicjuj nadpisanie na poziomie slajdu na podstawie źródłowego motywu. Metody [OverrideTheme.init_color_scheme_from](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_color_scheme_from/), [OverrideTheme.init_font_scheme_from](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_font_scheme_from/) i [OverrideTheme.init_format_scheme_from](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/init_format_scheme_from/) kopiują trzy główne komponenty motywu do nadpisania.
 
 ```python
 import aspose.slides as slides
@@ -340,11 +386,11 @@ with slides.Presentation("source-theme.pptx") as source:
         target.save("theme-applied-to-slide.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Zmienia to motyw używany przez ten slajd bez zmiany motywu dziedziczonego przez inne slajdy. Aby usunąć lokalne nadpisanie i powrócić do wartości dziedziczonych, wywołaj [OverrideTheme.clear](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/clear/).
+To zmienia motyw używany przez ten slajd bez zmiany motywu dziedziczonego przez inne slajdy. Aby usunąć lokalne nadpisanie i powrócić do wartości dziedziczonych, wywołaj [OverrideTheme.clear](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/clear/).
 
 ### **Zastosowanie nadpisania motywu do układu**
 
-Nadpisanie na poziomie układu ma zastosowanie do slajdów używających tego układu, chyba że konkretny slajd ma własne nadpisanie. Te same metody inicjujące mogą być użyte przez [LayoutSlideThemeManager](https://reference.aspose.com/slides/python-net/aspose.slides.theme/layoutslidethememanager/):
+Nadpisanie na poziomie układu ma zastosowanie do slajdów używających tego układu, chyba że konkretny slajd ma własne nadpisanie. Te same metody inicjalizacji można używać przez [LayoutSlideThemeManager](https://reference.aspose.com/slides/python-net/aspose.slides.theme/layoutslidethememanager/):
 
 ```python
 import aspose.slides as slides
@@ -361,17 +407,17 @@ with slides.Presentation("source-theme.pptx") as source:
         target.save("theme-applied-to-layout.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Używaj motywu na poziomie mastera lub prezentacji, gdy wiele układów i slajdów ma współdzielić tę samą bazową koncepcję, nadpisania układu, gdy jedna rodzina układów wymaga innego stylu, oraz nadpisania slajdu tylko w prawdziwych wyjątkach. Nadmierna liczba nadpisań na poziomie slajdu utrudnia późniejsze globalne zmiany motywu.
+Użyj motywu na poziomie mastera lub prezentacji, gdy wiele układów i slajdów ma współdzielić ten sam bazowy projekt, nadpisanie układu, gdy jedna rodzina układów wymaga innego stylu, oraz nadpisanie slajdu tylko dla prawdziwych wyjątków. Nadmierne nadpisania na poziomie slajdu utrudniają późniejsze przewidywanie globalnych zmian motywu.
 
 ## **Aktualizacja stylów tła motywu**
 
-Wypełnienia tła motywu są przechowywane w [FormatScheme.background_fill_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/background_fill_styles/). PowerPoint może prezentować w interfejsie więcej opcji tła niż liczba rzeczywiście przechowywanych definicji w tej kolekcji, ponieważ UI może łączyć wypełnienia motywu z kolorami motywu i innymi odwołaniami stylów.
+Wypełnienia tła motywu są przechowywane w [FormatScheme.background_fill_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/background_fill_styles/). PowerPoint może prezentować więcej opcji tła w interfejsie niż liczba definicji wypełnień fizycznie przechowywanych w tej kolekcji, ponieważ UI może łączyć wypełnienia motywu z kolorami motywu i innymi odwołaniami stylów.
 
-![Galeria stylów tła PowerPoint dla motywu prezentacji](presentation-design_8.png)
+![PowerPoint background style gallery for a presentation theme](presentation-design_8.png)
 
-Zanim użyjesz stylu tła, przejrzyj przechowywaną kolekcję i bieżącą wartość [Background.style_index](https://reference.aspose.com/slides/python-net/aspose.slides/background/style_index/). `style_index` używa `0` dla braku wypełnienia motywu; wartości dodatnie są odwołaniami do stylów tła motywu. Jest to inne niż indeksowanie kolekcji Pythona, gdzie `[0]` oznacza pierwszy zapisany element. Nie zakładaj, że każda prezentacja zawiera taką samą liczbę stylów wypełnienia tła.
+Przed użyciem stylu tła, przeglądnij przechowywaną kolekcję i bieżącą [Background.style_index](https://reference.aspose.com/slides/python-net/aspose.slides/background/style_index/). `style_index` używa `0` dla braku tematycznego wypełnienia; dodatnie wartości są odwołaniami do stylu tła motywu. To różni się od indeksowania kolekcji Pythona bezpośrednio, gdzie `[0]` oznacza pierwszy przechowywany element. Nie zakładaj, że każda prezentacja zawiera taką samą liczbę stylów wypełnień tła.
 
-Poniższy przykład podaje liczbę dostępnych wypełnień tła, przypisuje odwołanie do motywu tła pierwszemu masterowi i zapisuje prezentację:
+Poniższy przykład podaje liczbę dostępnych wypełnień tła, przypisuje odwołanie do tematycznego tła pierwszemu masterowi i zapisuje prezentację:
 
 ```python
 import aspose.slides as slides
@@ -391,25 +437,25 @@ with slides.Presentation("input.pptx") as presentation:
     presentation.save("theme-background.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Widoczny rezultat zależy od wpisu motywu, do którego odwołuje się master, oraz od ewentualnych nadpisań tła na poziomie układu lub slajdu. Jeśli slajd używa własnego tła, zmiana tylko tła mastera może nie wpłynąć na ten slajd. Użyj [Background.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/background/get_effective/), gdy potrzebujesz znać ostateczne tło po zastosowaniu dziedziczenia.
+Widoczny wynik zależy od wpisu motywu, do którego odwołuje się master, oraz od wszelkich nadpisań tła na poziomie układu lub slajdu. Jeśli slajd używa własnego tła, zmiana samego mastera może nie wpłynąć na ten slajd. Użyj [Background.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/background/get_effective/), gdy potrzebujesz znać finalne tło po zastosowaniu dziedziczenia.
 
 {{% alert color="warning" title="Warning" %}}
-Nie traktuj `style_index` jako indeksu zerowego kolekcji. Unikaj także twardego kodowania numeru stylu z jednego pliku i zakładania, że będzie on wyglądał tak samo w innym pliku; definicje stylów motywu są specyficzne dla prezentacji.
+Nie traktuj `style_index` jako zerowo‑indeksowaną kolekcję. Unikaj także twardego kodowania numeru stylu z jednego pliku i zakładania, że będzie miał taki sam wygląd w innym pliku; definicje stylów motywu są specyficzne dla prezentacji.
 {{% /alert %}}
 
 {{% alert color="info" title="Tip" %}}
-Po informacje o bezpośrednim formatowaniu tła i dziedziczeniu tła zobacz [Presentation Background](/slides/pl/python-net/presentation-background/).
+Dla bezpośredniego formatowania tła i dziedziczenia tła zobacz [Presentation Background](/slides/pl/python-net/presentation-background/).
 {{% /alert %}}
 
 ## **Aktualizacja efektów motywu**
 
-Schemat formatowania motywu zawiera oddzielne kolekcje [FormatScheme.fill_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/fill_styles/), [FormatScheme.line_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/line_styles/) oraz [FormatScheme.effect_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/effect_styles/). Typowe motywy Office często zawierają trzy główne wpisy stylów, które wizualnie odpowiadają subtelnemu, umiarkowanemu i intensywnemu formatowaniu, ale kod powinien przeglądać każdą kolekcję zamiast zakładać stałą liczbę.
+Schemat formatu motywu zawiera osobne kolekcje [FormatScheme.fill_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/fill_styles/), [FormatScheme.line_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/line_styles/) i [FormatScheme.effect_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/effect_styles/). Typowe motywy Office często zawierają trzy główne wpisy stylów, które wizualnie odpowiadają subtelnemu, umiarkowanemu i intensywnemu formatowaniu, ale kod powinien przeglądać każdą kolekcję zamiast zakładać stałą liczbę.
 
-![Subtelne, umiarkowane i intensywne efekty motywu zastosowane do tego samego kształtu](presentation-design_10.png)
+![Subtle, moderate, and intense theme effects applied to the same shape](presentation-design_10.png)
 
-Kiedy uzyskujesz dostęp do tych kolekcji w Pythonie, indeks kolekcji jest zerowy: `[0]` to pierwszy zapisany styl, a `[2]` to trzeci. Indeksy odniesień stylu w kształcie to odrębna koncepcja, udostępniana przez [ShapeStyle](https://reference.aspose.com/slides/python-net/aspose.slides/shapestyle/). Modyfikacja stylu motywu wpływa na kształty, które odwołują się do tego stylu; kształty z bezpośrednim formatowaniem mogą pozostać niezmienione.
+Podczas dostępu do tych kolekcji w Pythonie indeks kolekcji jest zerowo‑indeksowany: `[0]` to pierwszy przechowywany styl, a `[2]` to trzeci. Indeksy odwołań stylu kształtu to odrębna koncepcja, udostępniona przez [ShapeStyle](https://reference.aspose.com/slides/python-net/aspose.slides/shapestyle/). Modyfikacja stylu motywu wpływa na kształty, które odwołują się do tego stylu; kształty z bezpośrednim formatowaniem mogą pozostać niezmienione.
 
-Poniższy przykład sprawdza, czy wymagane wpisy stylów istnieją, zmienia pierwszy styl linii, trzeci styl wypełnienia oraz włącza zewnętrzny cień w trzecim stylu efektu, a następnie zapisuje wynik:
+Poniższy przykład sprawdza, czy wymagane wpisy stylów istnieją, zmienia pierwszy styl linii, zmienia trzeci styl wypełnienia, włącza zewnętrzny cień w trzecim stylu efektu i zapisuje wynik:
 
 ```python
 import aspose.pydrawing as draw
@@ -430,15 +476,15 @@ with slides.Presentation("Subtle_Moderate_Intense.pptx") as presentation:
     presentation.save("theme-effects.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Dla kształtów odwołujących się do tych slotów, pierwszy styl linii motywu staje się czerwony, trzeci styl wypełnienia motywu staje się jednolitym zielonym lasem, a trzeci styl efektu zyskuje zewnętrzny cień o odległości 10 punktów. Dokładny wygląd nadal zależy od tego, które sloty stylów każdy kształt odwołuje oraz czy bezpośrednie formatowanie nadpisuje motyw.
+Dla kształtów odwołujących się do tych slotów, pierwszy styl linii motywu staje się czerwony, trzeci styl wypełnienia motywu staje się jednolitym zielonym lasem, a trzeci styl efektu zyskuje zewnętrzny cień o odległości 10 punktów. Dokładny efekt wizualny nadal zależy od tego, które sloty stylu każdy kształt odwołuje i czy bezpośrednie formatowanie nadpisuje motyw.
 
-![Style efektów motywu po zmianie linii, wypełnienia i ustawień cienia](presentation-design_11.png)
+![Theme effect styles after changing line, fill, and shadow settings](presentation-design_11.png)
 
 ## **Wybór stylów wypełnienia i linii motywu dla kształtu**
 
-Kształt może niezależnie wybierać wypełnienie i kontur poprzez [ShapeStyle.fill_style_index](https://reference.aspose.com/slides/python-net/aspose.slides/shapestyle/fill_style_index/) oraz [ShapeStyle.line_style_index](https://reference.aspose.com/slides/python-net/aspose.slides/shapestyle/line_style_index/). Dla obu właściwości indeks `1` wybiera pierwszy wpis w odpowiadającej kolekcji motywu (`fill_styles[0]` lub `line_styles[0]`), a indeks `2` wybiera drugi wpis.
+Kształt może wybierać wypełnienie i obrys niezależnie poprzez [ShapeStyle.fill_style_index](https://reference.aspose.com/slides/python-net/aspose.slides/shapestyle/fill_style_index/) i [ShapeStyle.line_style_index](https://reference.aspose.com/slides/python-net/aspose.slides/shapestyle/line_style_index/). Dla obu właściwości indeks `1` wybiera pierwszy wpis w odpowiedniej kolekcji motywu (`fill_styles[0]` lub `line_styles[0]`), a indeks `2` wybiera drugi wpis.
 
-Poniższy przykład definiuje dwa wypełnienia (złote i niebieskie niebo) oraz dwa kontury (ciemnoniebieski 6 pt i ciemnoczerwony 12 pt) w domyślnym motywie nowej prezentacji. Zapisuje slajd w trzech etapach, abyś mógł porównać wyniki w PowerPoint.
+Poniższy przykład definiuje dwa wypełnienia (złoto i niebieski niebo) oraz dwa kontury (ciemny niebieski 6 pt i ciemny czerwony 12 pt) w domyślnym motywie nowej prezentacji. Zapisuje slajd w trzech etapach, abyś mógł porównać wyniki w PowerPoint.
 
 ```python
 import aspose.slides as slides
@@ -478,23 +524,23 @@ with slides.Presentation() as presentation:
     presentation.save("03-theme-changed.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-| Style początkowe | Zmiana prawego konturu | Edycja pierwszego wypełnienia motywu |
+| Style początkowe | Zmieniony prawy kontur | Edytowane pierwsze wypełnienie motywu |
 |:---:|:---:|:---:|
-| ![Złote i niebieskie niebo prostokąty z dopasowanymi cienkimi ciemnoniebieskimi konturami](theme-style-initial.png) | ![Prostokąt niebieski ma teraz grubą ciemnoczerwoną obwódkę](theme-style-line-changed.png) | ![Lewy prostokąt jest teraz zielony, a oba kontury pozostają niezmienione](theme-style-fill-changed.png) |
+| ![Gold and sky-blue rectangles with matching thin dark blue outlines](theme-style-initial.png) | ![The sky-blue rectangle now has a thick dark red outline](theme-style-line-changed.png) | ![The left rectangle is now green and both outlines are unchanged](theme-style-fill-changed.png) |
 
-Wybranie innego stylu linii zmienia tylko obwódkę prawego prostokąta. Edycja pierwszego wypełnienia motywu aktualizuje każdy kształt, który go używa. Tutaj tylko lewy prostokąt zmienia się na zielony.
+Wybór innego stylu linii zmienia tylko obrys prawego prostokąta. Edycja pierwszego wypełnienia motywu aktualizuje każdy kształt, który go używa. Tutaj tylko lewy prostokąt staje się zielony.
 
-Na istniejącym kształcie lokalny kolor wypełnienia, kolor linii lub grubość linii może nadpisać tę część stylu motywu. Jeśli zmiana indeksu stylu nie przynosi widocznego efektu, sprawdź [direct formatting](/slides/pl/python-net/shape-formatting/).
+Na istniejącym kształcie lokalny kolor wypełnienia, kolor linii lub szerokość linii mogą nadpisać tę część stylu motywu. Jeśli zmiana indeksu stylu nie daje widocznego efektu, sprawdź [direct formatting](/slides/pl/python-net/shape-formatting/).
 
-## **Określenie, czy skuteczne wypełnienie stałe używa koloru motywu**
+## **Określenie, czy skuteczne jednolite wypełnienie używa koloru motywu**
 
-Wypełnienie może być zapisane bezpośrednio na obiekcie lub odziedziczone z akapitu, układu, mastera, stylu motywu lub innego poziomu formatowania. Wywołaj [FillFormat.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/fillformat/get_effective/) aby rozwiązać tę hierarchię w niezmienny [IFillFormatEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/). Najpierw sprawdź [IFillFormatEffectiveData.fill_type](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/fill_type/). Tylko gdy jest `FillType.SOLID`, należy odczytać właściwości stałego wypełnienia.
+Wypełnienie może być przechowywane bezpośrednio na obiekcie lub dziedziczone z akapitu, układu, mastera, stylu motywu lub innego poziomu formatowania. Wywołaj [FillFormat.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/fillformat/get_effective/), aby rozwiązać tę hierarchię w niezmienny [IFillFormatEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/). Najpierw sprawdź [IFillFormatEffectiveData.fill_type](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/fill_type/). Tylko gdy jest to `FillType.SOLID`, należy odczytać właściwości jednolitego wypełnienia.
 
-Dla stałego wypełnienia, [IFillFormatEffectiveData.solid_fill_color](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/solid_fill_color/) zwraca ostateczną wartość RGB po dziedziczeniu, wyszukiwaniu w motywie i zastosowaniu przekształceń kolorów. [IFillFormatEffectiveData.solid_fill_scheme_color](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/solid_fill_scheme_color/) zwraca odpowiadający logiczny slot [SchemeColor](https://reference.aspose.com/slides/python-net/aspose.slides/schemecolor/), np. `TEXT1` lub `ACCENT6`. Wartość `SchemeColor.NOT_DEFINED` oznacza, że skuteczne wypełnienie stałe nie jest oparte na kolorze schematu. W workflowie, w którym wypełnienia są albo kolorami motywu, albo bezpośrednimi kolorami RGB, ta wartość identyfikuje wypełnienie RGB.
+Dla jednolitego wypełnienia [IFillFormatEffectiveData.solid_fill_color](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/solid_fill_color/) zwraca końcową wartość RGB po dziedziczeniu, wyszukiwaniu w motywie i zastosowaniu transformacji kolorów. [IFillFormatEffectiveData.solid_fill_scheme_color](https://reference.aspose.com/slides/python-net/aspose.slides/ifillformateffectivedata/solid_fill_scheme_color/) zwraca odpowiadający logiczny slot [SchemeColor](https://reference.aspose.com/slides/python-net/aspose.slides/schemecolor/), np. `TEXT1` lub `ACCENT6`. Wartość `SchemeColor.NOT_DEFINED` oznacza, że skuteczne jednolite wypełnienie nie opiera się na kolorze schematu. W przepływie, w którym wypełnienia są albo kolorami motywu, albo bezpośrednimi kolorami RGB, ta wartość identyfikuje wypełnienie RGB.
 
-Nie używaj wyłącznie lokalnej wartości [ColorFormat.scheme_color](https://reference.aspose.com/slides/python-net/aspose.slides/colorformat/scheme_color/) do klasyfikacji wypełnienia. Na przykład fragment tekstu może nie mieć lokalnie zdefiniowanego koloru schematu, więc jego lokalna wartość to `NOT_DEFINED`, podczas gdy skuteczne wypełnienie dziedziczy kolor motywu i rozwiązuje się do `TEXT1` lub `ACCENT6`. Z drugiej strony, `solid_fill_scheme_color` informuje, który logiczny slot motywu wygenerował skuteczny kolor, ale nie mówi, czy slot ten pochodzi z obiektu, akapitu, układu, mastera czy innego poziomu hierarchii.
+Nie używaj samej lokalnej wartości [ColorFormat.scheme_color](https://reference.aspose.com/slides/python-net/aspose.slides/colorformat/scheme_color/) do klasyfikacji wypełnienia. Na przykład fragment tekstu może nie mieć lokalnie zdefiniowanego koloru schematu, więc jego lokalna wartość to `NOT_DEFINED`, podczas gdy skuteczne wypełnienie dziedziczy kolor motywu i rozwiązuje się do `TEXT1` lub `ACCENT6`. Z kolei `solid_fill_scheme_color` informuje, który logiczny slot motywu wygenerował skuteczny kolor, ale nie mówi, czy ten slot pochodzi z obiektu, akapitu, układu, mastera czy innego poziomu hierarchii formatowania.
 
-Poniższy przykład ładuje prezentację, audytuje zarówno wypełnienia kształtów, jak i wypełnienia fragmentów tekstu, wypisuje każdą ostateczną wartość RGB i powiązany kolor schematu oraz oznacza stałe wypełnienia, które nie będą podążały za zmianami kolorów motywu:
+Poniższy przykład ładuje prezentację, audytuje zarówno wypełnienia kształtów, jak i wypełnienia fragmentów tekstu, wypisuje każdy końcowy wartość RGB i powiązany kolor schematu oraz oznacza jednolite wypełnienia, które nie będą śledzić zmian koloru motywu:
 
 ```python
 import aspose.slides as slides
@@ -533,15 +579,15 @@ with slides.Presentation("input.pptx") as presentation:
                         audit_fill(portion_name, portion.portion_format.fill_format)
 ```
 
-Gałąź `NOT_DEFINED` dostarcza listę audytu stałych wypełnień, które nie będą reagować na zmiany slotów kolorów motywu. Przejrzyj te obiekty, gdy prezentacja musi podążać za nową paletą marki. Zgłoszona wartość RGB nadal pokazuje bieżący wygląd, a wartość schematu wyjaśnia, czy ten wygląd jest połączony z motywem.
+Gałąź `NOT_DEFINED` dostarcza listę jednolitych wypełnień, które nie będą reagować na zmiany w slotach kolorów motywu. Przejrzyj te obiekty, gdy prezentacja ma podążać za nową paletą marki. Zgłoszona wartość RGB nadal pokazuje aktualny wygląd, podczas gdy wartość schematu wyjaśnia, czy ten wygląd jest połączony z motywem.
 
-Obiekty skutecznego formatu są migawkami. Po zmianie motywu prezentacji, nadpisania motywu lub dowolnego dziedziczonego formatowania, ponownie wywołaj `get_effective` i odczytaj nowy obiekt `IFillFormatEffectiveData` przed porównaniem lub raportowaniem kolorów.
+Obiekty skutecznego formatu są migawkami. Po zmianie motywu prezentacji, nadpisania motywu lub dowolnego formatowania dziedziczonego, wywołaj `get_effective` ponownie i odczytaj nowy obiekt `IFillFormatEffectiveData` przed porównaniem lub raportowaniem kolorów.
 
 ## **Odczyt skutecznych wartości motywu**
 
 Surowe obiekty motywu mówią, co jest zdefiniowane na danym poziomie. Skuteczne wartości mówią, co slajd lub kształt faktycznie używa po rozwiązaniu dziedziczenia i lokalnych nadpisań. Dla slajdu wywołaj [BaseOverrideThemeManager.create_theme_effective](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/create_theme_effective/). Dla tła użyj [Background.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/background/get_effective/), a dla wypełnienia [FillFormat.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/fillformat/get_effective/).
 
-Poniższy przykład odczytuje skuteczny motyw, tło i pierwsze wypełnienie kształtu ze slajdu:
+Poniższy przykład odczytuje skuteczny motyw, tło i pierwsze wypełnienie pierwszego kształtu ze slajdu:
 
 ```python
 import aspose.slides as slides
@@ -563,22 +609,22 @@ with slides.Presentation("input.pptx") as presentation:
             print(f"First shape effective fill color: {effective_fill.solid_fill_color}")
 ```
 
-Używaj danych skutecznych do diagnostyki renderowania, walidacji i porównań. Jeśli przeglądasz tylko [Presentation.master_theme](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/master_theme/), możesz przeoczyć nadpisania mastera, układu, slajdu lub kształtu, które zmieniają ostateczny wygląd.
+Używaj danych skutecznych do diagnostyki renderowania, walidacji i porównań. Jeśli przeglądasz tylko [Presentation.master_theme](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/master_theme/), możesz przegapić master, układ, slajd lub nadpisanie kształtu, które zmieniają ostateczny wygląd.
 
 ## **FAQ**
 
 **Czy zastosowanie zewnętrznego motywu wpływa na każdy slajd w prezentacji?**
 
-Nie. [MasterSlide.apply_external_theme_to_depending_slides](https://reference.aspose.com/slides/python-net/aspose.slides/masterslide/apply_external_theme_to_depending_slides/) przepisuje tylko slajdy zależne od wybranego mastera. Slajdy używające innych masterów zachowują istniejące motywy.
+Nie. [MasterSlide.apply_external_theme_to_depending_slides](https://reference.aspose.com/slides/python-net/aspose.slides/masterslide/apply_external_theme_to_depending_slides/) przypisuje tylko slajdy zależne od wybranego mastera. Slajdy używające innych masterów zachowują istniejące motywy.
 
-**Czy mogę zastosować motyw do jednego slajdu bez zmiany mastera?**
+**Czy mogę zastosować motyw do pojedynczego slajdu bez zmiany mastera?**
 
-Tak. Użyj [SlideThemeManager](https://reference.aspose.com/slides/python-net/aspose.slides.theme/slidethememanager/) slajdu i zainicjuj jego nadpisanie motywu. Zmiana pozostaje lokalna dla tego slajdu; inne slajdy nadal dziedziczą swoje istniejące motywy.
+Tak. Użyj [SlideThemeManager](https://reference.aspose.com/slides/python-net/aspose.slides.theme/slidethememanager/) slajdu i zainicjuj jego nadpisanie motywu. Zmiana pozostaje lokalna dla tego slajdu; inne slajdy dalej dziedziczą swoje istniejące motywy.
 
 **Jaki jest najbezpieczniejszy sposób przeniesienia motywu z jednej prezentacji do drugiej?**
 
-Podczas przenoszenia slajdu i zachowania jego pierwotnego wyglądu, sklonuj źródłowy master do docelowej prezentacji i sklonuj slajd z tym masterem, używając [MasterSlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/masterslidecollection/add_clone/) oraz [SlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/slidecollection/add_clone/). Dzięki temu master, układy i motyw pozostają razem.
+Podczas przenoszenia slajdu i zachowania jego źródłowego wyglądu, sklonuj źródłowy master do docelowej prezentacji i sklonuj slajd z tym masterem przy użyciu [MasterSlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/masterslidecollection/add_clone/) oraz [SlideCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/slidecollection/add_clone/). To utrzymuje master, układy i motyw razem.
 
 **Jak mogę zobaczyć skuteczne wartości po dziedziczeniu i nadpisaniach?**
 
-Użyj [BaseOverrideThemeManager.create_theme_effective](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/create_theme_effective/) dla slajdu lub układu oraz odpowiednich metod danych skutecznych dla obiektów formatowania, takich jak [Background.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/background/get_effective/) i [FillFormat.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/fillformat/get_effective/). Te API zwracają rozwiązywane wartości po zastosowaniu dziedziczenia i nadpisań.
+Użyj [BaseOverrideThemeManager.create_theme_effective](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/create_theme_effective/) dla slajdu lub układu oraz odpowiednich metod danych skutecznych dla obiektów formatowych, takich jak [Background.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/background/get_effective/) i [FillFormat.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/fillformat/get_effective/). Te API zwracają rozwiązane wartości po zastosowaniu dziedziczenia i nadpisań.

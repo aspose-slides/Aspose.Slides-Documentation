@@ -1,5 +1,5 @@
 ---
-title: Mengelola Tema Presentasi di Python via Java
+title: Kelola Tema Presentasi di Python via Java
 linktitle: Tema Presentasi
 type: docs
 weight: 10
@@ -24,23 +24,23 @@ keywords:
 - Python
 - Java
 - Aspose.Slides
-description: "Kelola tema presentasi master di Aspose.Slides untuk Python via Java untuk membuat, menyesuaikan, dan mengonversi file PowerPoint dengan merek yang konsisten."
+description: "Kelola tema presentasi utama di Aspose.Slides untuk Python via Java untuk membuat, menyesuaikan, dan mengonversi file PowerPoint dengan penjenamaan yang konsisten."
 ---
 ## **Pendahuluan**
 
-Sebuah tema presentasi mendefinisikan sekumpulan warna, font, gaya latar belakang, isi, garis, dan efek yang terkoordinasi. Objek yang sadar tema merujuk ke definisi bersama ini alih‑alih menyimpan setiap properti visual sebagai nilai tetap, sehingga perubahan tema dapat memperbarui banyak objek sekaligus.
+Tema presentasi mendefinisikan satu set terkoordinasi warna, font, gaya latar belakang, isian, garis, dan efek. Objek yang sadar tema merujuk pada definisi bersama ini alih-alih menyimpan setiap properti visual sebagai nilai tetap, sehingga perubahan tema dapat memperbarui banyak objek sekaligus.
 
-Di Aspose.Slides, tema tingkat presentasi tersedia melalui [Presentation.getMasterTheme](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/#getMasterTheme). Presentasi juga dapat berisi penimpaan tema pada level yang lebih rendah. Sebuah master dapat menimpa tema presentasi melalui [MasterThemeManager.getOverrideTheme](https://reference.aspose.com/slides/python-java/aspose.slides/masterthememanager/#getOverrideTheme), sementara sebuah tata letak atau slide individu dapat menimpa tema yang diwariskan melalui [BaseOverrideThemeManager.getOverrideTheme](https://reference.aspose.com/slides/python-java/aspose.slides/baseoverridethememanager/#getOverrideTheme). Pada praktiknya, tema efektif untuk sebuah slide diselesaikan melalui rantai pewarisan ini: tema presentasi, penimpaan master, penimpaan tata letak, dan penimpaan slide.
+Dalam Aspose.Slides, tema tingkat presentasi tersedia melalui [Presentation.getMasterTheme](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/#getMasterTheme). Sebuah presentasi juga dapat berisi penimpaan tema pada tingkat yang lebih rendah. Sebuah master dapat menimpa tema presentasi melalui [MasterThemeManager.getOverrideTheme](https://reference.aspose.com/slides/python-java/aspose.slides/masterthememanager/#getOverrideTheme), sementara tata letak atau slide individual dapat menimpa tema yang diwariskan melalui [BaseOverrideThemeManager.getOverrideTheme](https://reference.aspose.com/slides/python-java/aspose.slides/baseoverridethememanager/#getOverrideTheme). Dalam praktiknya, tema efektif untuk sebuah slide diselesaikan melalui rantai pewarisan ini: tema presentasi, penimpaan master, penimpaan tata letak, dan penimpaan slide.
 
 ![Komponen tema: warna, font, gaya latar belakang, dan efek](theme-constituents.png)
 
-Bagian‑bagian di bawah ini menampilkan alur kerja tema yang paling umum: memeriksa tema, mengubah warna dan font, menyalin atau menerapkan tema, memperbarui gaya latar belakang dan efek, serta membaca nilai efektif setelah pewarisan dan penimpaan diselesaikan.
+Bagian-bagian di bawah ini menunjukkan alur kerja tema yang paling umum: memeriksa tema, mengubah warna dan font, menyalin atau menerapkan tema, memperbarui gaya latar belakang dan efek, serta membaca nilai efektif setelah pewarisan dan penimpaan diselesaikan.
 
 ## **Memeriksa Tema**
 
-Objek [MasterTheme](https://reference.aspose.com/slides/python-java/aspose.slides/mastertheme/) mengekspos skema warna tema, skema font, dan skema format melalui [MasterTheme.getColorScheme](https://reference.aspose.com/slides/python-java/aspose.slides/mastertheme/#getColorScheme), [MasterTheme.getFontScheme](https://reference.aspose.com/slides/python-java/aspose.slides/mastertheme/#getFontScheme), dan [MasterTheme.getFormatScheme](https://reference.aspose.com/slides/python-java/aspose.slides/mastertheme/#getFormatScheme). Memeriksa koleksi ini sebelum mengubahnya sangat berguna ketika presentasi berasal dari sumber eksternal karena jumlah dan isi entri gaya dapat bervariasi.
+Objek [MasterTheme](https://reference.aspose.com/slides/python-java/aspose.slides/mastertheme/) mengekspos skema warna tema, skema font, dan skema format melalui [MasterTheme.getColorScheme](https://reference.aspose.com/slides/python-java/aspose.slides/mastertheme/#getColorScheme), [MasterTheme.getFontScheme](https://reference.aspose.com/slides/python-java/aspose.slides/mastertheme/#getFontScheme), dan [MasterTheme.getFormatScheme](https://reference.aspose.com/slides/python-java/aspose.slides/mastertheme/#getFormatScheme). Memeriksa koleksi ini sebelum mengubahnya sangat berguna ketika presentasi berasal dari sumber eksternal karena jumlah dan konten entri gaya dapat bervariasi.
 
-Contoh berikut membaca properti tema utama dan melaporkan berapa banyak gaya latar belakang, isi, garis, dan efek yang disimpan dalam tema:
+Contoh berikut membaca properti tema utama dan melaporkan berapa banyak gaya latar belakang, isian, garis, dan efek yang disimpan dalam tema:
 
 ```python
 import jpype
@@ -67,13 +67,67 @@ finally:
     presentation.dispose()
 ```
 
-Jika sebuah file menggunakan banyak master, jangan berasumsi bahwa setiap slide memiliki tema efektif yang sama. Periksa master yang terkait dengan slide, dan gunakan alur kerja tema‑efektif yang ditunjukkan nanti dalam artikel ini ketika penimpaan tata letak atau slide mungkin ada.
+Jika sebuah file menggunakan beberapa master, jangan berasumsi bahwa setiap slide memiliki tema efektif yang sama. Periksa master yang terkait dengan slide, dan gunakan alur kerja tema-efektif yang ditunjukkan kemudian dalam artikel ini ketika penimpaan tata letak atau slide mungkin ada.
+
+### **Mendapatkan Gaya Isian dan Garis Efektif untuk Warna Tertentu**
+
+Untuk membandingkan gaya tema tanpa menerapkannya ke shape, panggil [createThemeEffective](https://reference.aspose.com/slides/python-java/aspose.slides/baseoverridethememanager/#createThemeEffective) pada manajer tema slide. Gunakan `getFormatScheme` tema yang dihasilkan untuk memanggil `getFillStyles` dan `getLineStyles`.
+
+Kedua metode menggunakan `style_color` untuk menyelesaikan warna yang bergantung pada nilai yang diberikan. Tema dapat menerapkan transformasi untuk menghasilkan nuansa yang lebih terang atau lebih gelap. Warna tetap dapat tetap tidak berubah.
+
+Contoh berikut membandingkan gaya isian dan garis tema default presentasi baru menggunakan merah dan biru.
+
+```python
+import jpype
+import asposeslides
+
+if not jpype.isJVMStarted():
+    jpype.startJVM()
+
+from asposeslides.api import FillType, Presentation
+from java.awt import Color
+
+presentation = Presentation()
+try:
+    slide = presentation.getSlides().get_Item(0)
+
+    theme = slide.getThemeManager().createThemeEffective()
+    scheme = theme.getFormatScheme()
+
+    for style_color in (Color.RED, Color.BLUE):
+        print(f"Style color: {style_color}")
+
+        for fill in scheme.getFillStyles(style_color):
+            print(f"Fill type: {fill.getFillType()}")
+
+            if fill.getFillType() == FillType.Solid:
+                print(f"  Color: {fill.getSolidFillColor()}")
+            elif fill.getFillType() == FillType.Gradient:
+                for stop in fill.getGradientFormat().getGradientStops():
+                    print(f"  Gradient stop color: {stop.getColor()}")
+
+        for line in scheme.getLineStyles(style_color):
+            fill = line.getFillFormat()
+            print(f"Line width: {line.getWidth()} pt, fill type: {fill.getFillType()}")
+
+            if fill.getFillType() == FillType.Solid:
+                print(f"  Color: {fill.getSolidFillColor()}")
+            elif fill.getFillType() == FillType.Gradient:
+                for stop in fill.getGradientFormat().getGradientStops():
+                    print(f"  Gradient stop color: {stop.getColor()}")
+finally:
+    presentation.dispose()
+```
+
+Dalam tema default, beralih dari merah ke biru mengubah warna isian padat, warna berhenti gradien, dan warna garis. Lebar garis tetap sama pada 0.75, 2, dan 3 poin. Tema lain mungkin menghasilkan hasil yang berbeda.
+
+Metode-metode ini memeriksa gaya tema efektif tanpa mengubah tema atau menetapkan gaya ke shape. Pemformatan lokal dapat menimpa gaya tersebut. Untuk memeriksa tampilan akhir sebuah shape, lihat [Shape Effective Properties](/slides/id/python-java/shape-effective-properties/).
 
 ## **Mengubah Warna Tema**
 
-Pengisian, garis, dan teks yang sadar tema dapat merujuk ke warna logis dari enumerasi [SchemeColor](https://reference.aspose.com/slides/python-java/aspose.slides/schemecolor/). Ketika Anda mengubah entri yang bersesuaian dalam [ColorScheme](https://reference.aspose.com/slides/python-java/aspose.slides/colorscheme/), semua objek yang masih merujuk ke warna tema tersebut akan diselesaikan terhadap nilai baru. Objek yang menggunakan warna RGB langsung tidak berubah oleh pembaruan warna tema.
+Isian, garis, dan teks yang sadar tema dapat merujuk pada warna logis dari enumerasi [SchemeColor](https://reference.aspose.com/slides/python-java/aspose.slides/schemecolor/). Ketika Anda mengubah entri yang sesuai di [ColorScheme](https://reference.aspose.com/slides/python-java/aspose.slides/colorscheme/), semua objek yang masih merujuk ke warna tema tersebut akan diselesaikan terhadap nilai baru. Objek yang menggunakan warna RGB langsung tidak berubah oleh pembaruan warna tema.
 
-Contoh end‑to‑end berikut membuat sebuah bentuk yang menggunakan `Accent4`, mengubah warna `Accent4` tema menjadi merah, menyimpan presentasi, membuka kembali, dan mencetak warna isi efektif:
+Contoh end-to-end berikut membuat shape yang menggunakan `Accent4`, mengubah warna `Accent4` tema menjadi merah, menyimpan presentasi, membukanya kembali, dan mencetak warna isian efektif:
 
 ```python
 import jpype
@@ -109,17 +163,17 @@ finally:
     saved_presentation.dispose()
 ```
 
-Karena persegi tetap terhubung ke `Accent4`, warnanya menjadi merah setelah tema diubah. Jika Anda mengganti warna skema dengan warna langsung pada bentuk, perubahan selanjutnya pada `Accent4` tidak lagi memengaruhi isi tersebut.
+Karena persegi panjang tetap terhubung ke `Accent4`, warnanya menjadi merah setelah tema diubah. Jika Anda mengganti warna skema dengan warna langsung pada shape, perubahan selanjutnya pada `Accent4` tidak lagi memengaruhi isian tersebut.
 
-### **Gunakan Warna dari Palet Tambahan**
+### **Menggunakan Warna dari Palet Tambahan**
 
 PowerPoint menghasilkan varian lebih terang dan lebih gelap dari warna tema dengan menerapkan transformasi warna. Aspose.Slides mengekspos transformasi ini melalui enumerasi [ColorTransformOperation](https://reference.aspose.com/slides/python-java/aspose.slides/colortransformoperation/).
 
 ![Warna tema utama serta warna lebih terang dan lebih gelap yang dihasilkan dari palet tambahan](additional-palette-colors.png)
 
-**1** – Warna tema utama.
+**1** - Warna tema utama.
 
-**2** – Varian lebih terang dan lebih gelap yang diproduksi dari warna tema utama.
+**2** - Varian lebih terang dan lebih gelap yang dihasilkan dari warna tema utama.
 
 Contoh berikut membuat enam persegi panjang berdasarkan `Accent4`, menerapkan transformasi luminansi pada lima di antaranya, dan menyimpan hasilnya:
 
@@ -173,11 +227,11 @@ finally:
     presentation.dispose()
 ```
 
-Varian‑varian ini tetap berbasis pada warna tema. Jika `Accent4` berubah nanti, warna yang ditransformasi akan dihitung kembali dari nilai `Accent4` yang baru.
+Varian-varian ini tetap berbasis pada warna tema. Jika `Accent4` berubah nanti, warna yang ditransformasi akan dihitung ulang dari nilai `Accent4` yang baru.
 
-### **Pemetaan Nilai `SchemeColor` ke Slot `ColorScheme`**
+### **Memetakan Nilai `SchemeColor` ke Slot `ColorScheme`**
 
-Enumerasi [SchemeColor](https://reference.aspose.com/slides/python-java/aspose.slides/schemecolor/) menggunakan `Text1`, `Background1`, `Text2`, dan `Background2`, sementara [ColorScheme](https://reference.aspose.com/slides/python-java/aspose.slides/colorscheme/) mengekspos slot tema yang sama sebagai `Dark1`, `Light1`, `Dark2`, dan `Light2`. Pemetaan ini tetap:
+Enumerasi [SchemeColor](https://reference.aspose.com/slides/python-java/aspose.slides/schemecolor/) menggunakan `Text1`, `Background1`, `Text2`, dan `Background2`, sementara [ColorScheme](https://reference.aspose.com/slides/python-java/aspose.slides/colorscheme/) mengekspose slot tema yang sama sebagai `Dark1`, `Light1`, `Dark2`, dan `Light2`. Pemetaan bersifat tetap:
 
 * `Text1` = `Dark1`
 * `Background1` = `Light1`
@@ -188,18 +242,18 @@ Ini adalah nama alternatif untuk slot tema yang sama; bukan nilai yang dikonvers
 
 ## **Mengubah Font Tema**
 
-Skema font tema berisi satu set font utama untuk judul dan satu set font minor untuk teks isi. Metode [FontScheme.getMajor](https://reference.aspose.com/slides/python-java/aspose.slides/fontscheme/#getMajor) dan [FontScheme.getMinor](https://reference.aspose.com/slides/python-java/aspose.slides/fontscheme/#getMinor) mengekspos set‑set tersebut.
+Skema font tema berisi satu set font utama untuk judul dan satu set font minor untuk teks isi. Metode [FontScheme.getMajor](https://reference.aspose.com/slides/python-java/aspose.slides/fontscheme/#getMajor) dan [FontScheme.getMinor](https://reference.aspose.com/slides/python-java/aspose.slides/fontscheme/#getMinor) mengekspos set tersebut.
 
-Pengidentifikasi font tema yang kompatibel dengan PowerPoint dapat digunakan dalam pemformatan teks:
+Pengidentifikasi font tema yang kompatibel PowerPoint dapat digunakan dalam pemformatan teks:
 
-* `+mn‑lt` – Font Tubuh Latin (Minor Latin Font)
-* `+mj‑lt` – Font Judul Latin (Major Latin Font)
-* `+mn‑ea` – Font Tubuh Asia Timur (Minor East Asian Font)
-* `+mj‑ea` – Font Judul Asia Timur (Major East Asian Font)
-* `+mn‑cs` – Font Tubuh Skrip Kompleks (Minor Complex Script Font)
-* `+mj‑cs` – Font Judul Skrip Kompleks (Major Complex Script Font)
+* `+mn-lt` - Font Tubuh Latin (Minor Latin Font)
+* `+mj-lt` - Font Judul Latin (Major Latin Font)
+* `+mn-ea` - Font Tubuh Asia Timur (Minor East Asian Font)
+* `+mj-ea` - Font Judul Asia Timur (Major East Asian Font)
+* `+mn-cs` - Font Tubuh Skrip Kompleks (Minor Complex Script Font)
+* `+mj-cs` - Font Judul Skrip Kompleks (Major Complex Script Font)
 
-Contoh berikut membuat satu judul yang menggunakan font tema Latin major dan satu baris isi yang menggunakan font tema Latin minor. Kemudian mengubah font tema dan menyimpan hasilnya:
+Contoh berikut membuat satu judul yang menggunakan font tema Latin utama dan satu baris isi yang menggunakan font tema Latin minor. Kemudian mengubah font tema dan menyimpan hasilnya:
 
 ```python
 import jpype
@@ -233,21 +287,21 @@ finally:
     presentation.dispose()
 ```
 
-Judul mengikuti font major dan teks isi mengikuti font minor. Teks yang memiliki nama font eksplisit alih‑alih pengidentifikasi tema tidak akan beralih secara otomatis ketika skema font tema berubah.
+Judul mengikuti font utama dan teks isi mengikuti font minor. Teks yang memiliki nama font eksplisit alih-alih pengidentifikasi tema tidak akan beralih secara otomatis ketika skema font tema berubah.
 
-Koleksi font major dan minor juga dapat berisi pemetaan font untuk sistem penulisan tertentu, seperti Cyrillic, Arab, Jepang, Georgia, dan Thaana. Untuk memeriksa, menambah, mengganti, atau menghapus pemetaan ini, lihat [Script‑Specific Theme Fonts](/slides/id/python-java/script-specific-font-mappings/).
+Koleksi font utama dan minor juga dapat berisi pemetaan font untuk sistem penulisan individual, seperti Cyrillic, Arab, Jepang, Georgia, dan Thaana. Untuk memeriksa, menambah, mengganti, atau menghapus pemetaan ini, lihat [Script-Specific Theme Fonts](/slides/id/python-java/script-specific-font-mappings/).
 
 {{% alert color="success" title="Tip" %}}
-Untuk informasi lebih lanjut tentang font presentasi, lihat [Font PowerPoint](/slides/id/python-java/powerpoint-fonts/).
+Untuk informasi lebih lanjut tentang font presentasi, lihat [PowerPoint Fonts](/slides/id/python-java/powerpoint-fonts/).
 {{% /alert %}}
 
 ### **Menyelesaikan Referensi Font Tema**
 
-Saat memeriksa teks, [FontData.getFontName](https://reference.aspose.com/slides/python-java/aspose.slides/fontdata/#getFontName) dapat mengembalikan referensi tema seperti `+mn‑lt` alih‑alih nama keluarga font. Panggil [FontData.getFontName](https://reference.aspose.com/slides/python-java/aspose.slides/fontdata/#getFontName) dengan data tema efektif yang sesuai untuk menyelesaikan referensi tersebut. Awalan `+mj` dan `+mn` memilih set font major dan minor; akhiran `-lt`, `-ea`, dan `-cs` memilih font Latin, Asia Timur, dan Skrip Kompleks masing‑masing.
+Saat memeriksa teks, [FontData.getFontName](https://reference.aspose.com/slides/python-java/aspose.slides/fontdata/#getFontName) dapat mengembalikan referensi tema seperti `+mn-lt` alih-alih nama keluarga font. Panggil [FontData.getFontName](https://reference.aspose.com/slides/python-java/aspose.slides/fontdata/#getFontName) dengan data tema efektif yang sesuai untuk menyelesaikan referensi tersebut. Awalan `+mj` dan `+mn` memilih set font utama dan minor; akhiran `-lt`, `-ea`, dan `-cs` memilih font Latin, Asia Timur, dan Skrip Kompleks masing‑masing.
 
-Dapatkan tema efektif melalui [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/python-java/aspose.slides/baseoverridethememanager/#createThemeEffective) pada pengelola tema objek yang tema‑nya berlaku untuk teks yang diperiksa. Untuk teks biasa pada slide, gunakan pengelola tema slide sehingga konteks mencakup tema yang diwariskan slide tersebut dan penimpaan lokal. Saat memeriksa tata letak atau master itu sendiri, gunakan tema efektif miliknya. Jangan berasumsi bahwa tema master pertama berlaku untuk setiap slide.
+Dapatkan tema efektif melalui [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/python-java/aspose.slides/baseoverridethememanager/#createThemeEffective) pada manajer tema objek yang temanya diterapkan pada teks yang diperiksa. Untuk teks biasa pada slide, gunakan manajer tema slide sehingga konteks mencakup tema yang diwariskan slide tersebut dan penimpaan lokal. Saat memeriksa tata letak atau master itu sendiri, gunakan tema efektifnya sendiri. Jangan berasumsi bahwa tema master pertama berlaku untuk setiap slide.
 
-Contoh berikut membuat bagian teks yang secara eksplisit merujuk ke font Latin minor. Ia menginisialisasi skema font slide melalui [OverrideTheme.initFontSchemeFromInherited](https://reference.aspose.com/slides/python-java/aspose.slides/overridetheme/#initFontSchemeFromInherited) dan menetapkan keluarga Latin major dan minor ke `Arial` dan `Calibri`, sehingga hasil dapat direproduksi tanpa file input.
+Contoh berikut membuat bagian teks yang secara eksplisit merujuk ke font Latin minor. Ia menginisialisasi skema font slide melalui [OverrideTheme.initFontSchemeFromInherited](https://reference.aspose.com/slides/python-java/aspose.slides/overridetheme/#initFontSchemeFromInherited) dan menetapkan keluarga Latin utama dan minor ke `Arial` dan `Calibri`, membuat hasil dapat direproduksi tanpa file input.
 
 ```python
 import jpype
@@ -286,26 +340,26 @@ finally:
     presentation.dispose()
 ```
 
-Outputnya adalah `+mn‑lt -> Calibri` diikuti oleh `Verdana -> Verdana`. Referensi yang disimpan tetap tidak berubah, sementara nama keluarga eksplisit dikembalikan apa adanya. Jika bagian tersebut menggunakan `+mj‑lt`, ia akan diselesaikan ke `Arial` dalam tema ini.
+Outputnya adalah `+mn-lt -> Calibri` diikuti oleh `Verdana -> Verdana`. Referensi yang disimpan tetap tidak berubah, sementara nama keluarga eksplisit dikembalikan apa adanya. Jika bagian tersebut menggunakan `+mj-lt`, maka akan diselesaikan menjadi `Arial` dalam tema ini.
 
-Menyelesaikan referensi tema mengidentifikasi keluarga font yang ditentukan oleh tema. Ini tidak memeriksa ketersediaan font atau menentukan file font yang pada akhirnya digunakan setelah substitusi atau fallback glyph saat perenderan. Lihat [Font Selection Sequence](/slides/id/python-java/font-selection-sequence/) dan [Font Substitution](/slides/id/python-java/font-substitution/) untuk langkah‑langkah terpisah tersebut.
+Menyelesaikan referensi tema mengidentifikasi keluarga font yang ditentukan oleh tema. Ini tidak memeriksa ketersediaan font atau menentukan file font yang pada akhirnya digunakan setelah substitusi atau fallback glyph selama proses rendering. Lihat [Font Selection Sequence](/slides/id/python-java/font-selection-sequence/) dan [Font Substitution](/slides/id/python-java/font-substitution/) untuk langkah‑langkah terpisah tersebut.
 
 ## **Menyalin atau Menerapkan Tema**
 
-Alur kerja di bawah ini menyelesaikan masalah terkait tema yang berbeda.
+Alur kerja di bawah ini menyelesaikan berbagai masalah yang berhubungan dengan tema.
 
-### **Menerapkan Tema Eksternal ke Slide‑slide yang Bergantung pada Master**
+### **Menerapkan Tema Eksternal ke Slide yang Bergantung pada Master**
 
-Gunakan [MasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/python-java/aspose.slides/masterslide/#applyExternalThemeToDependingSlides) ketika Anda memiliki file tema PowerPoint (`.thmx`) dan ingin mengubah gaya semua slide yang bergantung pada master tertentu. Pilih master dari koleksi [Presentation.getMasters](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/#getMasters), yang direpresentasikan oleh [MasterSlideCollection](https://reference.aspose.com/slides/python-java/aspose.slides/masterslidecollection/), dan berikan jalur file tema ke metode tersebut.
+Gunakan [MasterSlide.applyExternalThemeToDependingSlides](https://reference.aspose.com/slides/python-java/aspose.slides/masterslide/#applyExternalThemeToDependingSlides) ketika Anda memiliki file tema PowerPoint (`.thmx`) dan ingin mengubah gaya semua slide yang bergantung pada master tertentu. Pilih master dari koleksi [Presentation.getMasters](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/#getMasters), yang diwakili oleh [MasterSlideCollection](https://reference.aspose.com/slides/python-java/aspose.slides/masterslidecollection/), dan berikan jalur file tema ke metode tersebut.
 
-Metode ini melakukan operasi berikut:
+Metode melakukan operasi berikut:
 
 1. Membuat master slide baru berdasarkan master yang dipilih.
 1. Menerapkan tema eksternal ke master baru.
 1. Menetapkan master baru ke semua slide yang sebelumnya bergantung pada master yang dipilih.
 1. Mengembalikan [MasterSlide](https://reference.aspose.com/slides/python-java/aspose.slides/masterslide/) yang baru dibuat.
 
-Contoh berikut menerapkan tema eksternal ke slide‑slide yang bergantung pada master pertama dan menyimpan presentasi:
+Contoh berikut menerapkan tema eksternal ke slide yang bergantung pada master pertama dan menyimpan presentasi:
 
 ```python
 import jpype
@@ -329,15 +383,15 @@ finally:
 
 Tema yang tidak valid, rusak, atau tidak didukung dapat menyebabkan [PptxReadException](https://reference.aspose.com/slides/python-java/aspose.slides/pptxreadexception/). Validasi jalur yang diberikan pengguna, tangani kegagalan akses sistem berkas, dan simpan presentasi hanya setelah tema berhasil diterapkan.
 
-Hanya slide‑slide yang bergantung pada master yang dipilih yang dipindahkan. Slide yang terkait dengan master lain mempertahankan master dan tema mereka yang ada. Warna, font, isi, garis, latar belakang, dan efek yang sadar tema diselesaikan terhadap tema eksternal. Warna, font, isi, dan pemformatan eksplisit lainnya yang ditetapkan secara langsung mungkin tetap tidak berubah. Penimpaan pada level tata letak dan slide juga dapat mengambil prioritas atas nilai yang diwariskan dari master baru.
+Hanya slide yang bergantung pada master yang dipilih yang akan dipindahkan. Slide yang terkait dengan master lain mempertahankan master dan tema mereka yang ada. Warna, font, isian, garis, latar belakang, dan efek yang sadar tema diselesaikan terhadap tema eksternal. Warna, font, isian, dan pemformatan eksplisit yang ditetapkan secara langsung mungkin tetap tidak berubah. Penimpaan tingkat tata letak dan slide juga dapat mengambil prioritas atas nilai yang diwariskan dari master baru.
 
-Tema dapat merujuk ke font yang tidak tersedia di lingkungan runtime. Untuk rendering dan ekspor yang konsisten, instal font yang diperlukan, sediakan melalui [custom font sources](/slides/id/python-java/custom-font/), atau konfigurasikan [font substitution](/slides/id/python-java/font-substitution/).
+Tema dapat merujuk pada font yang tidak tersedia di lingkungan runtime. Untuk rendering dan ekspor yang konsisten, instal font yang diperlukan, sediakan melalui [custom font sources](/slides/id/python-java/custom-font/), atau konfigurasikan [font substitution](/slides/id/python-java/font-substitution/).
 
-Ini adalah alur kerja tingkat master langsung: metode menerima jalur file `.thmx` dan tidak memerlukan pembuatan manual penimpaan tema pada level slide atau tata letak.
+Ini adalah alur kerja tingkat master langsung: metode menerima jalur file `.thmx` dan tidak memerlukan pembuatan penimpaan tema tingkat slide atau tata letak secara manual.
 
 ### **Menerapkan Tema Eksternal Berbeda dalam Presentasi Multi‑Master**
 
-Ketika master yang relevan tidak diketahui sebelumnya, peroleh dari slide representatif melalui [Slide.getLayoutSlide](https://reference.aspose.com/slides/python-java/aspose.slides/slide/#getLayoutSlide) dan [LayoutSlide.getMasterSlide](https://reference.aspose.com/slides/python-java/aspose.slides/layoutslide/#getMasterSlide). Simpan referensi master asli sebelum menerapkan tema apa pun karena setiap pemanggilan menciptakan master lain dalam presentasi.
+Ketika master yang relevan tidak diketahui sebelumnya, dapatkan master tersebut dari slide perwakilan melalui [Slide.getLayoutSlide](https://reference.aspose.com/slides/python-java/aspose.slides/slide/#getLayoutSlide) dan [LayoutSlide.getMasterSlide](https://reference.aspose.com/slides/python-java/aspose.slides/layoutslide/#getMasterSlide). Simpan referensi master asli sebelum menerapkan tema apa pun karena setiap pemanggilan membuat master lain dalam presentasi.
 
 Contoh berikut menggunakan slide dari dua bagian untuk menemukan master mereka dan menerapkan tema eksternal yang berbeda ke setiap grup:
 
@@ -372,11 +426,11 @@ finally:
     presentation.dispose()
 ```
 
-Pemanggilan pertama memengaruhi hanya slide yang bergantung pada `first_group_master`, dan pemanggilan kedua memengaruhi hanya slide yang bergantung pada `second_group_master`. Slide yang termasuk master lain tidak diubah gayanya.
+Pemanggilan pertama hanya memengaruhi slide yang bergantung pada `first_group_master`, dan pemanggilan kedua hanya memengaruhi slide yang bergantung pada `second_group_master`. Slide yang tergabung dengan master lain tidak diubah gayanya.
 
-### **Menyimpan Tema Sumber Saat Memindahkan Slide**
+### **Mempertahankan Tema Sumber Saat Memindahkan Slide**
 
-Jika Anda ingin memindahkan slide ke presentasi lain dan mempertahankan desain aslinya, kloning master sumber ke presentasi target dengan [MasterSlideCollection.addClone](https://reference.aspose.com/slides/python-java/aspose.slides/masterslidecollection/#addClone), kemudian kloning slide dengan [SlideCollection.addClone](https://reference.aspose.com/slides/python-java/aspose.slides/slidecollection/#addClone) dan master yang dikloning. Hal ini membawa master, tata letaknya, dan tema terkait bersamaan.
+Jika Anda ingin memindahkan slide ke presentasi lain dan mempertahankan desain aslinya, kloning master sumber ke presentasi target dengan [MasterSlideCollection.addClone](https://reference.aspose.com/slides/python-java/aspose.slides/masterslidecollection/#addClone), lalu kloning slide dengan [SlideCollection.addClone](https://reference.aspose.com/slides/python-java/aspose.slides/slidecollection/#addClone) beserta master yang dikloning. Ini membawa master, tata letaknya, dan tema terkait bersamaan.
 
 ```python
 import jpype
@@ -404,11 +458,11 @@ finally:
     source.dispose()
 ```
 
-Ini adalah alur kerja yang disarankan ketika slide sumber harus terlihat sama di tujuan. Hanya mengkloning konten ke master tujuan yang tidak berhubungan dapat mengubah warna, font, latar belakang, dan efek yang digerakkan tema.
+Ini adalah alur kerja yang disarankan ketika slide sumber harus terlihat sama di tujuan. Menyalin konten ke master tujuan yang tidak terkait dapat mengubah warna, font, latar belakang, dan efek yang dipengaruhi tema.
 
 ### **Menerapkan Nilai Tema ke Slide yang Ada**
 
-Jika slide target harus tetap pada master dan tata letak saat ini, inisialisasi penimpaan level slide dari tema sumber. Metode [OverrideTheme.initColorSchemeFrom](https://reference.aspose.com/slides/python-java/aspose.slides/overridetheme/#initColorSchemeFrom), [OverrideTheme.initFontSchemeFrom](https://reference.aspose.com/slides/python-java/aspose.slides/overridetheme/#initFontSchemeFrom), dan [OverrideTheme.initFormatSchemeFrom](https://reference.aspose.com/slides/python-java/aspose.slides/overridetheme/#initFormatSchemeFrom) menyalin tiga komponen utama tema ke dalam penimpaan.
+Jika slide target harus tetap pada master dan tata letak saat ini, inisialisasi penimpaan tingkat slide dari tema sumber. Metode [OverrideTheme.initColorSchemeFrom](https://reference.aspose.com/slides/python-java/aspose.slides/overridetheme/#initColorSchemeFrom), [OverrideTheme.initFontSchemeFrom](https://reference.aspose.com/slides/python-java/aspose.slides/overridetheme/#initFontSchemeFrom), dan [OverrideTheme.initFormatSchemeFrom](https://reference.aspose.com/slides/python-java/aspose.slides/overridetheme/#initFormatSchemeFrom) menyalin tiga komponen utama tema ke penimpaan.
 
 ```python
 import jpype
@@ -441,7 +495,7 @@ Ini mengubah tema yang digunakan slide tersebut tanpa mengubah tema yang diwaris
 
 ### **Menerapkan Penimpaan Tema ke Tata Letak**
 
-Penimpaan pada level tata letak berlaku untuk slide yang menggunakan tata letak tersebut, kecuali slide tertentu memiliki penimpaan sendiri. Metode inisialisasi yang sama dapat digunakan melalui [LayoutSlideThemeManager](https://reference.aspose.com/slides/python-java/aspose.slides/layoutslidethememanager/):
+Penimpaan tingkat tata letak berlaku untuk slide yang menggunakan tata letak tersebut, kecuali slide tertentu memiliki penimpaannya sendiri. Metode inisialisasi yang sama dapat digunakan melalui [LayoutSlideThemeManager](https://reference.aspose.com/slides/python-java/aspose.slides/layoutslidethememanager/):
 
 ```python
 import jpype
@@ -471,24 +525,24 @@ finally:
     source.dispose()
 ```
 
-Gunakan tema tingkat master atau presentasi ketika banyak tata letak dan slide harus berbagi desain dasar yang sama, gunakan penimpaan tata letak ketika satu keluarga tata letak memerlukan gaya berbeda, dan gunakan penimpaan slide hanya untuk pengecualian nyata. Penimpaan level slide yang berlebihan membuat perubahan tema global di kemudian hari menjadi sulit diprediksi.
+Gunakan tema tingkat master atau presentasi ketika banyak tata letak dan slide harus berbagi desain dasar yang sama, penimpaan tata letak ketika satu keluarga tata letak memerlukan gaya yang berbeda, dan penimpaan slide hanya untuk pengecualian sejati. Penimpaan tingkat slide yang berlebihan membuat perubahan tema global di kemudian hari menjadi sulit diprediksi.
 
 
 <!-- visual-explanation:presentation-theme:start -->
-[![Sebuah tema master memberi makan dua tata letak; penimpaan tata letak memengaruhi slide‑slidenya kecuali slide dengan penimpaan yang lebih lokal.](visual-presentation-theme-20ad12f2193b.svg)](visual-presentation-theme-20ad12f2193b.svg)
+[![Sebuah tema master memberi makan dua tata letak; penimpaan tata letak memengaruhi slide-nya kecuali slide dengan penimpaan yang lebih lokal.](visual-presentation-theme-20ad12f2193b.svg)](visual-presentation-theme-20ad12f2193b.svg)
 
-*Penimpaan tata letak berlaku untuk slide yang menggunakan tata letak tersebut kecuali slide menyediakan penimpaan sendiri. Nilai berbasis tema mengikuti skema yang telah diselesaikan; objek yang diformat secara eksplisit dapat mempertahankan penampilan lokalnya. Jaga penimpaan sekecil pengecualian desain yang dimaksudkan.*
+*Penimpaan tata letak berlaku untuk slide yang menggunakan tata letak tersebut kecuali slide menyediakan penimpaannya sendiri. Nilai berbasis tema mengikuti skema yang telah diselesaikan; objek yang diformat secara eksplisit dapat mempertahankan tampilan lokalnya. Jaga penimpaan sekecil pengecualian desain yang dimaksudkan.*
 <!-- visual-explanation:presentation-theme:end -->
 
 ## **Memperbarui Gaya Latar Belakang Tema**
 
-Isi latar belakang tema disimpan dalam [FormatScheme.getBackgroundFillStyles](https://reference.aspose.com/slides/python-java/aspose.slides/formatscheme/#getBackgroundFillStyles). PowerPoint dapat menyajikan lebih banyak pilihan latar belakang di UI-nya daripada jumlah definisi isi yang secara fisik disimpan dalam koleksi ini karena UI dapat menggabungkan isi tema dengan warna tema dan referensi gaya lainnya.
+Isian latar belakang tema disimpan di [FormatScheme.getBackgroundFillStyles](https://reference.aspose.com/slides/python-java/aspose.slides/formatscheme/#getBackgroundFillStyles). PowerPoint dapat menampilkan lebih banyak pilihan latar belakang di UI-nya dibandingkan jumlah definisi isian yang secara fisik disimpan dalam koleksi ini karena UI dapat menggabungkan isian tema dengan warna tema dan referensi gaya lainnya.
 
 ![Galeri gaya latar belakang PowerPoint untuk tema presentasi](presentation-design_8.png)
 
-Sebelum menggunakan gaya latar belakang, periksa koleksi yang disimpan dan [Background.getStyleIndex](https://reference.aspose.com/slides/python-java/aspose.slides/background/#getStyleIndex) saat ini. Indeks gaya `0` berarti tidak ada isi bertema; nilai positif adalah referensi gaya latar belakang tema. Ini berbeda dari mengindeks koleksi secara langsung, di mana `get_Item(0)` berarti item pertama yang disimpan. Jangan berasumsi bahwa setiap presentasi berisi jumlah gaya isi latar belakang yang sama.
+Sebelum menggunakan gaya latar belakang, periksa koleksi yang disimpan dan [Background.getStyleIndex](https://reference.aspose.com/slides/python-java/aspose.slides/background/#getStyleIndex) saat ini. Indeks gaya `0` berarti tidak ada isian bertema; nilai positif adalah referensi gaya latar belakang tema. Ini berbeda dari mengindeks koleksi secara langsung, di mana `get_Item(0)` berarti item pertama yang disimpan. Jangan berasumsi setiap presentasi memiliki jumlah gaya isian latar belakang yang sama.
 
-Contoh berikut melaporkan jumlah isi latar belakang yang tersedia, menetapkan referensi latar belakang bertema ke master pertama, dan menyimpan presentasi:
+Contoh berikut melaporkan jumlah isian latar belakang yang tersedia, menetapkan referensi latar belakang bertema ke master pertama, dan menyimpan presentasi:
 
 ```python
 import jpype
@@ -515,10 +569,10 @@ finally:
     presentation.dispose()
 ```
 
-Hasil visual tergantung pada entri tema yang dirujuk oleh master dan pada penimpaan latar belakang di tingkat tata letak atau slide. Jika sebuah slide menggunakan latar belakangnya sendiri, mengubah hanya latar belakang master mungkin tidak mengubah slide tersebut. Gunakan [Background.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/background/#getEffective) ketika Anda perlu mengetahui latar belakang akhir setelah pewarisan diterapkan.
+Hasil yang terlihat tergantung pada entri tema yang dirujuk oleh master dan pada penimpaan latar belakang di tingkat tata letak atau slide. Jika slide menggunakan latar belakangnya sendiri, mengubah hanya latar belakang master mungkin tidak mengubah slide tersebut. Gunakan [Background.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/background/#getEffective) ketika Anda perlu mengetahui latar belakang akhir setelah pewarisan diterapkan.
 
 {{% alert color="warning" title="Warning" %}}
-Jangan memperlakukan indeks gaya sebagai indeks koleksi berbasis nol. Hindari juga mengkoding nomor gaya dari satu file dan mengasumsikan tampilannya sama di file lain; definisi gaya tema bersifat spesifik presentasi.
+Jangan memperlakukan indeks gaya sebagai indeks koleksi berbasis nol. Juga hindari mengodekan nomor gaya dari satu file dan berasumsi tampilannya sama di file lain; definisi gaya tema bersifat spesifik presentasi.
 {{% /alert %}}
 
 {{% alert color="success" title="Tip" %}}
@@ -527,13 +581,13 @@ Untuk pemformatan latar belakang langsung dan pewarisan latar belakang, lihat [P
 
 ## **Memperbarui Efek Tema**
 
-Skema format tema berisi koleksi isi, garis, dan efek terpisah yang diekspos melalui [FormatScheme.getFillStyles](https://reference.aspose.com/slides/python-java/aspose.slides/formatscheme/#getFillStyles), [FormatScheme.getLineStyles](https://reference.aspose.com/slides/python-java/aspose.slides/formatscheme/#getLineStyles), dan [FormatScheme.getEffectStyles](https://reference.aspose.com/slides/python-java/aspose.slides/formatscheme/#getEffectStyles). Tema Office tipikal sering berisi tiga entri gaya utama yang secara visual berkorespondensi dengan pemformatan halus, sedang, dan intens, tetapi kode harus memeriksa setiap koleksi alih‑alih mengasumsikan hitungan tetap.
+Skema format tema berisi koleksi terpisah isian, garis, dan efek yang diekspos melalui [FormatScheme.getFillStyles](https://reference.aspose.com/slides/python-java/aspose.slides/formatscheme/#getFillStyles), [FormatScheme.getLineStyles](https://reference.aspose.com/slides/python-java/aspose.slides/formatscheme/#getLineStyles), dan [FormatScheme.getEffectStyles](https://reference.aspose.com/slides/python-java/aspose.slides/formatscheme/#getEffectStyles). Tema Office tipikal sering berisi tiga entri gaya utama yang secara visual berkorespondensi dengan pemformatan halus, sedang, dan intens, tetapi kode harus memeriksa setiap koleksi alih‑alih mengasumsikan jumlah tetap.
 
-![Efek tema halus, sedang, dan intens yang diterapkan pada bentuk yang sama](presentation-design_10.png)
+![Efek tema halus, sedang, dan intens yang diterapkan pada shape yang sama](presentation-design_10.png)
 
-Saat mengakses koleksi ini di Python via Java, indeks koleksi berbasis nol: `get_Item(0)` adalah gaya pertama yang disimpan dan `get_Item(2)` adalah yang ketiga. Indeks referensi gaya bentuk merupakan konsep terpisah, diekspos melalui [ShapeStyle](https://reference.aspose.com/slides/python-java/aspose.slides/shapestyle/). Memodifikasi gaya tema memengaruhi bentuk yang merujuk ke gaya tema tersebut; bentuk dengan pemformatan langsung mungkin tetap tidak berubah.
+Saat mengakses koleksi ini di Python via Java, indeks koleksi berbasis nol: `get_Item(0)` adalah gaya tersimpan pertama dan `get_Item(2)` adalah gaya ketiga. Indeks referensi gaya shape merupakan konsep terpisah, diekspos melalui [ShapeStyle](https://reference.aspose.com/slides/python-java/aspose.slides/shapestyle/). Memodifikasi gaya tema memengaruhi shape yang merujuk ke gaya tema tersebut; shape dengan pemformatan langsung mungkin tetap tidak berubah.
 
-Contoh berikut memeriksa bahwa entri gaya yang diperlukan ada, mengubah gaya garis pertama, mengubah gaya isi ketiga, mengaktifkan bayangan luar pada gaya efek ketiga, dan menyimpan hasilnya:
+Contoh berikut memeriksa bahwa entri gaya yang diperlukan ada, mengubah gaya garis pertama, mengubah gaya isian ketiga, mengaktifkan bayangan luar pada gaya efek ketiga, dan menyimpan hasilnya:
 
 ```python
 import jpype
@@ -565,15 +619,15 @@ finally:
     presentation.dispose()
 ```
 
-Untuk bentuk yang merujuk ke slot‑slot ini, gaya garis tema pertama menjadi merah, gaya isi tema ketiga menjadi hijau hutan solid, dan gaya efek ketiga memperoleh bayangan luar dengan jarak 10 poin. Hasil visual tepat tetap tergantung pada slot gaya mana yang dirujuk setiap bentuk dan apakah pemformatan langsung menimpa tema.
+Untuk shape yang merujuk ke slot ini, gaya garis tema pertama menjadi merah, gaya isian tema ketiga menjadi hijau hutan padat, dan gaya efek ketiga memperoleh bayangan luar dengan jarak 10 poin. Hasil visual pasti masih bergantung pada slot gaya yang direferensikan masing‑masing shape dan apakah pemformatan langsung menimpa tema.
 
-![Gaya efek tema setelah mengubah garis, isi, dan pengaturan bayangan](presentation-design_11.png)
+![Gaya efek tema setelah mengubah pengaturan garis, isian, dan bayangan](presentation-design_11.png)
 
-## **Pilih Gaya Isi dan Garis Tema untuk Sebuah Bentuk**
+## **Memilih Gaya Isian dan Garis Tema untuk Sebuah Shape**
 
-Sebuah bentuk dapat memilih isi dan kontur secara independen melalui [ShapeStyle.setFillStyleIndex](https://reference.aspose.com/slides/python-java/aspose.slides/shapestyle/#setFillStyleIndex) dan [ShapeStyle.setLineStyleIndex](https://reference.aspose.com/slides/python-java/aspose.slides/shapestyle/#setLineStyleIndex). Untuk masing‑masing metode, indeks `1` memilih entri pertama dalam koleksi tema yang bersangkutan (`get_Item(0)`), dan indeks `2` memilih yang kedua (`get_Item(1)`).
+Sebuah shape dapat memilih isian dan outline secara independen melalui [ShapeStyle.setFillStyleIndex](https://reference.aspose.com/slides/python-java/aspose.slides/shapestyle/#setFillStyleIndex) dan [ShapeStyle.setLineStyleIndex](https://reference.aspose.com/slides/python-java/aspose.slides/shapestyle/#setLineStyleIndex). Untuk masing‑masing metode, indeks `1` memilih entri pertama dalam koleksi tema yang bersangkutan (`get_Item(0)`), dan indeks `2` memilih entri kedua (`get_Item(1)`).
 
-Contoh berikut menyiapkan dua gaya isi (emas dan biru langit) dan dua gaya garis (biru gelap 6 pt dan merah gelap 12 pt) dalam tema default presentasi baru. Ia menyimpan slide pada tiga tahap sehingga Anda dapat membandingkan hasilnya di PowerPoint.
+Contoh berikut menyiapkan dua gaya isian (emas dan biru langit) dan dua gaya garis (biru tua 6 pt dan merah tua 12 pt) dalam tema default presentasi baru. Ia menyimpan slide pada tiga tahap sehingga Anda dapat membandingkan hasilnya di PowerPoint.
 
 ```python
 import jpype
@@ -623,23 +677,23 @@ finally:
     presentation.dispose()
 ```
 
-| Gaya awal | Ubah garis kanan | Sunting isi tema pertama |
+| Gaya awal | Ubah outline kanan | Edit isian tema pertama |
 |:---:|:---:|:---:|
-| ![Persegi panjang emas dan biru langit dengan kontur tipis biru gelap yang cocok](theme-style-initial.png) | ![Persegi panjang biru langit kini memiliki kontur merah gelap tebal](theme-style-line-changed.png) | ![Persegi panjang kiri kini hijau dan kedua kontur tidak berubah](theme-style-fill-changed.png) |
+| ![Persegi panjang emas dan biru langit dengan outline tipis biru tua yang cocok](theme-style-initial.png) | ![Persegi panjang biru langit kini memiliki outline merah tua tebal](theme-style-line-changed.png) | ![Persegi panjang kiri kini hijau dan kedua outline tidak berubah](theme-style-fill-changed.png) |
 
-Memilih gaya garis yang berbeda hanya mengubah kontur persegi kanan. Menyunting isi tema pertama memperbarui setiap bentuk yang menggunakannya. Di sini, hanya persegi kiri yang menjadi hijau.
+Memilih gaya garis yang berbeda hanya mengubah outline persegi kanan. Mengedit isian tema pertama memperbarui setiap shape yang menggunakannya. Di sini, hanya persegi kiri yang menjadi hijau.
 
-Pada bentuk yang sudah ada, warna isi lokal, warna garis, atau lebar garis dapat menimpa bagian gaya tema tersebut. Jika mengubah indeks gaya tidak menghasilkan efek visual, periksa [direct formatting](/slides/id/python-java/shape-formatting/) bentuk tersebut.
+Pada shape yang sudah ada, warna isian lokal, warna garis, atau lebar garis dapat menimpa bagian tersebut dari gaya tema. Jika mengubah indeks gaya tidak memberikan efek yang terlihat, periksa [pemformatan langsung](/slides/id/python-java/shape-formatting/) shape tersebut.
 
-## **Tentukan Apakah Isi Solid Efektif Menggunakan Warna Tema**
+## **Menentukan Apakah Isian Padat Efektif Menggunakan Warna Tema**
 
-Sebuah isi dapat disimpan langsung pada objek atau diwariskan dari paragraf, tata letak, master, gaya tema, atau level pemformatan lain. Panggil [FillFormat.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/fillformat/#getEffective) untuk menyelesaikan hierarki tersebut menjadi data isi efektif yang tidak dapat diubah. Pertama periksa `getFillType` pada objek data efektif. Hanya ketika nilainya `FillType.Solid` Anda harus membaca properti isi solid.
+Sebuah isian dapat disimpan langsung pada objek atau diwariskan dari paragraf, tata letak, master, gaya tema, atau tingkat pemformatan lainnya. Panggil [FillFormat.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/fillformat/#getEffective) untuk menyelesaikan hierarki tersebut menjadi data isian efektif yang tidak dapat diubah. Pertama periksa `getFillType` pada objek data efektif. Hanya ketika nilainya `FillType.Solid` Anda harus membaca properti isian padat.
 
-Untuk isi solid, `getSolidFillColor` mengembalikan nilai RGB akhir setelah pewarisan, pencarian tema, dan transformasi warna diterapkan. `getSolidFillSchemeColor` mengembalikan slot [SchemeColor](https://reference.aspose.com/slides/python-java/aspose.slides/schemecolor/) logis yang bersesuaian, seperti `Text1` atau `Accent6`. Nilai `SchemeColor.NotDefined` berarti isi solid efektif tidak berbasis pada warna skema. Dalam alur kerja di mana isi berupa warna tema atau warna RGB langsung, nilai ini mengidentifikasi isi RGB langsung.
+Untuk isian padat, `getSolidFillColor` mengembalikan nilai RGB akhir setelah pewarisan, pencarian tema, dan transformasi warna diterapkan. `getSolidFillSchemeColor` mengembalikan slot logis [SchemeColor](https://reference.aspose.com/slides/python-java/aspose.slides/schemecolor/) yang bersesuaian, seperti `Text1` atau `Accent6`. Nilai `SchemeColor.NotDefined` berarti isian padat efektif tidak didasarkan pada warna skema. Dalam alur kerja di mana isian hanya berupa warna tema atau warna RGB langsung, nilai ini mengidentifikasi isian RGB langsung.
 
-Jangan gunakan nilai lokal [ColorFormat.getSchemeColor](https://reference.aspose.com/slides/python-java/aspose.slides/colorformat/#getSchemeColor) saja untuk mengklasifikasikan isi. Misalnya, sebuah bagian teks dapat tidak memiliki warna skema yang didefinisikan secara lokal, sehingga nilai lokalnya `NotDefined`, sementara isi efektifnya mewarisi warna tema dan menyelesaikan ke `Text1` atau `Accent6`. Sebaliknya, `getSolidFillSchemeColor` memberitahukan slot tema logis yang menghasilkan warna efektif, tetapi tidak memberitahukan apakah slot tersebut berasal dari objek, paragraf, tata letak, master, atau level hierarki pemformatan lainnya.
+Jangan gunakan nilai lokal [ColorFormat.getSchemeColor](https://reference.aspose.com/slides/python-java/aspose.slides/colorformat/#getSchemeColor) saja untuk mengklasifikasikan isian. Misalnya, sebuah bagian teks dapat tidak memiliki warna skema yang didefinisikan secara lokal, sehingga nilai lokalnya `NotDefined`, sementara isian efektifnya mewarisi warna tema dan menyelesaikannya menjadi `Text1` atau `Accent6`. Sebaliknya, `getSolidFillSchemeColor` memberi tahu Anda slot tema logis mana yang menghasilkan warna efektif, tetapi tidak memberi tahu Anda apakah slot tersebut berasal dari objek, paragraf, tata letak, master, atau tingkat hierarki pemformatan lainnya.
 
-Contoh berikut memuat presentasi, mengaudit isi bentuk dan isi bagian teks, mencetak setiap nilai RGB akhir dan skema warna terkait, serta menandai isi solid yang tidak akan melacak perubahan warna tema:
+Contoh berikut memuat presentasi, mengaudit isian shape dan isian bagian teks, mencetak setiap nilai RGB akhir dan skema warna terkait, serta menandai isian padat yang tidak akan mengikuti perubahan warna tema:
 
 ```python
 import jpype
@@ -682,15 +736,15 @@ finally:
     presentation.dispose()
 ```
 
-Cabang `NotDefined` menyediakan daftar audit isi solid yang tidak akan merespons perubahan slot warna tema. Tinjau objek‑objek tersebut ketika sebuah presentasi harus mengikuti palet merek baru. Nilai RGB yang dilaporkan tetap menunjukkan tampilan saat ini, sementara nilai skema menjelaskan apakah tampilan tersebut terhubung ke tema.
+Cabang `NotDefined` menyediakan daftar audit isian padat yang tidak akan merespons perubahan slot warna tema. Tinjau objek-objek tersebut ketika sebuah presentasi harus mengikuti palet merek baru. Nilai RGB yang dilaporkan tetap menunjukkan tampilan saat ini, sementara nilai skema menjelaskan apakah tampilan tersebut terhubung ke tema.
 
-Objek format‑efektif adalah snapshot. Setelah mengubah tema presentasi, penimpaan tema, atau pemformatan yang diwariskan, panggil `getEffective` lagi dan baca objek data isi efektif yang baru sebelum membandingkan atau melaporkan warna.
+Objek format‑efektif adalah snapshot. Setelah mengubah tema presentasi, penimpaan tema, atau pemformatan yang diwariskan apa pun, panggil `getEffective` lagi dan baca objek data isian efektif baru sebelum membandingkan atau melaporkan warna.
 
-## **Baca Nilai Tema Efektif**
+## **Membaca Nilai Tema Efektif**
 
-Objek tema mentah memberi tahu apa yang didefinisikan pada level tertentu. Nilai efektif memberi tahu apa yang sebenarnya digunakan slide atau bentuk setelah pewarisan dan penimpaan lokal diselesaikan. Untuk sebuah slide, panggil [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/python-java/aspose.slides/baseoverridethememanager/#createThemeEffective). Untuk latar belakang, gunakan [Background.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/background/#getEffective), dan untuk isi, gunakan [FillFormat.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/fillformat/#getEffective).
+Objek tema mentah memberi tahu Anda apa yang didefinisikan pada tingkat tertentu. Nilai efektif memberi tahu apa yang sebenarnya digunakan slide atau shape setelah pewarisan dan penimpaan lokal diselesaikan. Untuk sebuah slide, panggil [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/python-java/aspose.slides/baseoverridethememanager/#createThemeEffective). Untuk latar belakang, gunakan [Background.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/background/#getEffective), dan untuk isian, gunakan [FillFormat.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/fillformat/#getEffective).
 
-Contoh berikut membaca tema efektif, latar belakang, dan isi bentuk pertama dari sebuah slide:
+Contoh berikut membaca tema efektif, latar belakang, dan isian shape pertama dari sebuah slide:
 
 ```python
 import jpype
@@ -720,7 +774,7 @@ finally:
     presentation.dispose()
 ```
 
-Gunakan data efektif untuk diagnostik rendering, validasi, dan perbandingan. Jika Anda hanya memeriksa [Presentation.getMasterTheme](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/#getMasterTheme), Anda dapat melewatkan penimpaan master, tata letak, slide, atau bentuk yang mengubah tampilan akhir.
+Gunakan data efektif untuk diagnostik rendering, validasi, dan perbandingan. Jika Anda hanya memeriksa [Presentation.getMasterTheme](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/#getMasterTheme), Anda dapat melewatkan penimpaan master, tata letak, slide, atau shape yang mengubah tampilan akhir.
 
 ## **FAQ**
 
@@ -734,8 +788,8 @@ Ya. Gunakan [SlideThemeManager](https://reference.aspose.com/slides/python-java/
 
 **Apa cara paling aman untuk membawa tema dari satu presentasi ke presentasi lain?**
 
-Saat memindahkan slide dan mempertahankan tampilan sumbernya, kloning master sumber ke tujuan dan kloning slide dengan master itu menggunakan [MasterSlideCollection.addClone](https://reference.aspose.com/slides/python-java/aspose.slides/masterslidecollection/#addClone) serta [SlideCollection.addClone](https://reference.aspose.com/slides/python-java/aspose.slides/slidecollection/#addClone). Ini menjaga master, tata letak, dan tema tetap bersama.
+Ketika memindahkan slide dan mempertahankan tampilan sumbernya, kloning master sumber ke tujuan dan kloning slide dengan master itu menggunakan [MasterSlideCollection.addClone](https://reference.aspose.com/slides/python-java/aspose.slides/masterslidecollection/#addClone) serta [SlideCollection.addClone](https://reference.aspose.com/slides/python-java/aspose.slides/slidecollection/#addClone). Ini menjaga master, tata letak, dan tema bersama.
 
 **Bagaimana saya dapat melihat nilai efektif setelah pewarisan dan penimpaan?**
 
-Gunakan [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/python-java/aspose.slides/baseoverridethememanager/#createThemeEffective) untuk tema slide atau tata letak serta metode data‑efektif yang bersangkutan untuk objek format seperti [Background.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/background/#getEffective) dan [FillFormat.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/fillformat/#getEffective). API‑API ini mengembalikan nilai yang telah diselesaikan setelah pewarisan dan penimpaan diterapkan.
+Gunakan [BaseOverrideThemeManager.createThemeEffective](https://reference.aspose.com/slides/python-java/aspose.slides/baseoverridethememanager/#createThemeEffective) untuk tema slide atau tata letak serta metode data‑efektif yang sesuai untuk objek format seperti [Background.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/background/#getEffective) dan [FillFormat.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/fillformat/#getEffective). API ini mengembalikan nilai yang telah diselesaikan setelah pewarisan dan penimpaan diterapkan.

@@ -1,6 +1,6 @@
 ---
-title: Matematikai egyenletek hozzáadása PowerPoint prezentációkhoz .NET-ben
-linktitle: PowerPoint matematikai egyenletek
+title: Matematika egyenletek hozzáadása PowerPoint prezentációkhoz .NET-ben
+linktitle: PowerPoint Matematika Egyenletek
 type: docs
 weight: 80
 url: /hu/net/powerpoint-math-equations/
@@ -18,15 +18,15 @@ keywords:
 - .NET
 - C#
 - Aspose.Slides
-description: "Matematikai egyenletek beszúrása és szerkesztése PowerPoint PPT és PPTX fájlokban az Aspose.Slides for .NET segítségével, OMML támogatással, formázási vezérléssel és tiszta C# kódmintákkal."
+description: "Matematikai egyenletek beszúrása és szerkesztése PowerPoint PPT és PPTX fájlokban az Aspose.Slides for .NET segítségével, OMML támogatással, formázási vezérlésekkel és áttekinthető C# kódrészletekkel."
 ---
 ## **Áttekintés**
 
-A PowerPoint az egyenleteket Office Math Markup Language (OMML) formátumban tárolja. Az Aspose.Slides for .NET segítségével programozottan hozhat létre ugyanilyen matematikai tartalmakat: törtöket, gyököket, függvényeket, határokat, N‑értékű operátorokat, mátrixokat, tömböket és formázott matematikai blokkokat.
+A PowerPoint egyenleteket az Office Math Markup Language (OMML) formátumban tárolja. Az Aspose.Slides for .NET segítségével programkódból ugyanilyen matematikai tartalmakat hozhatunk létre: törtek, gyökök, függvények, határok, N-áris operátorok, mátrixok, tömbök és formázott matematikai blokkok.
 
-PowerPoint‑ban a felhasználók általában az **Insert > Equation** menüpontból adhatnak hozzá egyenleteket:
+PowerPointban a felhasználók általában a **Insert > Equation** menüpontból szúrják be az egyenleteket:
 
-![PowerPoint beszúrás lap az Egyenlet parancs kiválasztva](powerpoint-math-equations_1.png)
+![PowerPoint beszúrási lapfül az Egyenlet parancs kiválasztásával](powerpoint-math-equations_1.png)
 
 Az eredmény szerkeszthető matematikai szöveg a dián:
 
@@ -34,19 +34,19 @@ Az eredmény szerkeszthető matematikai szöveg a dián:
 
 Az Aspose.Slides három fő objektumon keresztül építi fel ezt a matematikai szöveget:
 
-- A matematikai alakzat, amelyet a [AddMathShape](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addmathshape/) hoz létre, az alakzat, amely tartalmazza az egyenletet.
-- A [MathPortion](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathportion/) tárolja a matematikai tartalmat az alakzat szövegdobozában.
+- Egy matematikai alakzat, amelyet a [AddMathShape](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addmathshape/) hoz létre, az az alakzat, amely tartalmazza az egyenletet.
+- A [MathPortion](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathportion/) a matematikai tartalmat a alakzat szövegdobozában tárolja.
 - A [MathParagraph](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathparagraph/) egy vagy több [MathBlock](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathblock/) objektumot tartalmaz.
 
-Az alábbi legtöbb példa a [MathematicalText](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathematicaltext/) és az [IMathElement](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/) folyékony metódusait használja a kód rövid és olvasható tartásához.
+Az alábbi példák többsége a [MathematicalText](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathematicaltext/) és az [IMathElement](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/) folyékony metódusait használja a kód rövid és olvasható tartásához.
 
-MathML exportálási szcenáriókhoz lásd a [Export Math Equations from Presentations in .NET](/slides/hu/net/exporting-math-equations/) oldalt.
+MathML export esetén lásd a [Export Math Equations from Presentations in .NET](/slides/hu/net/exporting-math-equations/) oldalt.
 
 ## **Egyenlet létrehozása**
 
-Ez a példa a [AddMathShape](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addmathshape/) használatával hoz létre egy matematikai alakzatot, és hozzáadja a Pitagorasz‑tételt:
+Ez a példa a [AddMathShape](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addmathshape/) segítségével hoz létre egy matematikai alakzatot, és hozzáadja a Pitagorasz‑tételt:
 
-![c négyzet egyenlő a négyzet + b négyzet](powerpoint-math-equations_3.png)
+![Az egyenlet c² = a² + b²](powerpoint-math-equations_3.png)
 
 ```csharp
 using Aspose.Slides;
@@ -72,12 +72,12 @@ presentation.Save("pythagorean-theorem.pptx", SaveFormat.Pptx);
 ```
 
 {{% alert color="info" title="Note" %}}
-[AddMathShape](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addmathshape/) olyan alakzatot hoz létre, amely már tartalmaz egy matematikai bekezdést. Érje el az első [MathPortion](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathportion/), szerezze meg annak [MathParagraph](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathportion/mathparagraph/), és adjon hozzá matematikai blokkokat vagy elemeket.
+[AddMathShape](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addmathshape/) egy olyan alakzatot hoz létre, amely már egy matematikai bekezdést tartalmaz. Az első [MathPortion](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathportion/) lekérésével, annak [MathParagraph](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathportion/mathparagraph/) elérésével, hozzáadhatunk matematikai blokkokat vagy elemeket.
 {{% /alert %}}
 
-### **Matematikai blokkok összekapcsolása**
+### **Matematikai blokkok egyesítése**
 
-Amikor egy egyenlet részei függetlenül [IMathBlock](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathblock/) objektumokként épülnek, a [JoinBlock](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathblock/joinblock/) segítségével kapcsolhatók össze. A példa a `c² =` részt a bal blokkban, a `a² + b²` részt a jobb blokkban építi. A [SetSuperscript](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/setsuperscript/) szerkeszthető matematikai felső indexeket hoz létre mindhárom hatványhoz.
+Ha egy egyenlet részei önállóan [IMathBlock](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathblock/) objektumokként épülnek fel, a [JoinBlock](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathblock/joinblock/) segítségével egyesíthetők. A példa a bal blokkban építi fel a `c² =` részt, a jobb blokkban pedig az `a² + b²` részt. A [SetSuperscript](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/setsuperscript/) szerkeszthető matematikai felső indexeket hoz létre mindhárom hatványhoz.
 
 ```csharp
 using Aspose.Slides;
@@ -105,15 +105,15 @@ mathParagraph.Add(combinedBlock);
 presentation.Save("equation.pptx", SaveFormat.Pptx);
 ```
 
-A [JoinBlock](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathblock/joinblock/) visszaadja a `leftBlock`‑ot, amely most már egymás után tartalmazza mindkét részt, és a `rightBlock` üres marad. Az összekapcsolt blokkot csak egyszer adja hozzá az [IMathParagraph](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathparagraph/)-hoz. Az `equation.pptx` újranyitása után a bekezdés egy blokkot tartalmaz, amely a `c² = a² + b²` kifejezést reprezentálja, a három hatvány matematikai felső indexként megmarad.
+A [JoinBlock](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathblock/joinblock/) visszaadja a `leftBlock`‑ot, amely most már sorrendben tartalmazza mindkét részt, a `rightBlock` pedig üres marad. A kombinált blokkot csak egyszer adjuk hozzá az [IMathParagraph](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathparagraph/)‑hoz. A `equation.pptx` újranyitása után a bekezdés egy blokkot tartalmaz, amely a `c² = a² + b²` egyenletet képviseli, a három hatvány matematikai felső indexként megmarad.
 
-A [Add](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelementcollection/add/) `leftBlock.Add(rightBlock)` meghívása helyette megpróbál egy blokkot közvetlenül egy másikba ágyazni, és `InvalidOperationException`-t dob.
+A [Add](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelementcollection/add/) hívása `leftBlock.Add(rightBlock)`‑ként egy blokkot közvetlenül egy másikba ágyazni próbál, és `InvalidOperationException`-t dob.
 
-## **Törtök hozzáadása**
+## **Törtek hozzáadása**
 
-A [Divide](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/divide/) használatával hozhat létre egy törtöt. Választhat törttípust a [MathFractionTypes](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathfractiontypes/)‑ből.
+A [Divide](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/divide/) segítségével hozhatunk létre törteket. A töret típusa a [MathFractionTypes](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathfractiontypes/) segítségével választható.
 
-![Ferde matematikai tört, amely egyet oszt el x‑szel](powerpoint-math-equations_4.png)
+![Ferde törtes ábra, ahol egyet osztjuk x‑szel](powerpoint-math-equations_4.png)
 
 ```csharp
 using Aspose.Slides;
@@ -134,7 +134,7 @@ mathParagraph.Add(new MathBlock(fraction));
 presentation.Save("fraction.pptx", SaveFormat.Pptx);
 ```
 
-Halmozott tört esetén használja a [MathFractionTypes.Bar](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathfractiontypes/) lehetőséget:
+Halmozott tört esetén a [MathFractionTypes.Bar](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathfractiontypes/) használható:
 
 ```csharp
 using Aspose.Slides.MathText;
@@ -144,9 +144,9 @@ var stackedFraction = new MathematicalText("x + 1").Divide("y - 1", MathFraction
 
 ## **Gyökök hozzáadása**
 
-A [Radical](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/radical/) segítségével hozhat létre négyzetgyököt, köbgyököt vagy más gyököt. A jelenlegi elem lesz az alap, a paraméter pedig a gyök kitevője.
+A [Radical](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/radical/) segítségével hozhatunk létre négyzetgyököt, köbgyököt vagy egyéb gyököt. A jelenlegi elem lesz az alappont, a paraméter pedig a gyök fokszámát jelöli.
 
-![n‑edik gyök kifejezés x‑szel a gyökjel alatt](powerpoint-math-equations_5.png)
+![n‑edik gyök kifejezés, ahol x áll a gyökjel alatt](powerpoint-math-equations_5.png)
 
 ```csharp
 using Aspose.Slides;
@@ -169,11 +169,11 @@ presentation.Save("radical.pptx", SaveFormat.Pptx);
 
 ### **A négyzetgyök fokszámának megjelenítése vagy elrejtése**
 
-A négyzetgyök megjeleníthet explicit 2‑t vagy a konvencionális √x jelölést használhatja. Az [IMathRadical](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathradical/) [HideDegree](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathradical/hidedegree/) tulajdonsága szabályozza, mely forma jelenik meg. Mindkét forma megtartja a 2‑es fokszámot és az x‑et a szerkeszthető egyenletben.
+A négyzetgyök megjeleníthet egy explicite 2‑t vagy a hagyományos √x jelölést használhatja. Az [IMathRadical](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathradical/) [HideDegree](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathradical/hidedegree/) tulajdonsága határozza meg, melyik forma jelenik meg. Mindkét forma megtartja a 2‑es fokszámot és az x‑et a szerkeszthető egyenletben.
 
-![Ugyanaz a négyzetgyök a bal oldalon HideDegree false, a jobb oldalon true értékkel](square-root-degree.png)
+![Ugyanaz a négyzetgyök, bal oldalon HideDegree false, jobb oldalon true](square-root-degree.png)
 
-A példa kétszer menti ugyanazt a négyzetgyököt. A `visible-degree.pptx` fájlban a 2 látható, a `hidden-degree.pptx` fájlban rejtett.
+A példa ugyanazt a négyzetgyököt kétszer menti. A `visible-degree.pptx` fájlban a 2 látható, a `hidden-degree.pptx` fájlban pedig rejtett.
 
 ```csharp
 using Aspose.Slides;
@@ -198,9 +198,9 @@ presentation.Save("hidden-degree.pptx", SaveFormat.Pptx);
 
 ## **Függvények és határok hozzáadása**
 
-Használja az [AsArgumentOfFunction](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/asargumentoffunction/) vagy a [Function](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/function/) metódusokat olyan függvényekhez, mint a `sin(x)`, `log(x)` vagy egyéni függvény nevek. Határokhoz tegye a `lim`‑et egy [MathLimit](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathlimit/)‑be, vagy használja a [SetLowerLimit](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/setlowerlimit/)‑t.
+A [AsArgumentOfFunction](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/asargumentoffunction/) vagy a [Function](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/function/) használható olyan függvényekhez, mint `sin(x)`, `log(x)` vagy egyedi függvénynevek. Határok esetén a `lim` elemet egy [MathLimit](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathlimit/)‑be helyezzük, vagy a [SetLowerLimit](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/setlowerlimit/)‑et használjuk.
 
-![Az x határa, amikor x a végtelenhez tart](powerpoint-math-equations_8.png)
+![Az x határa, amely x → ∞ felé tart](powerpoint-math-equations_8.png)
 
 ```csharp
 using Aspose.Slides;
@@ -222,7 +222,7 @@ mathParagraph.Add(new MathBlock(limit));
 presentation.Save("functions-and-limits.pptx", SaveFormat.Pptx);
 ```
 
-Egy egyéni függvény névhez tegye a függvény nevét a jelenlegi elemként, majd hívja a [Function](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/function/)‑t a argumentummal:
+Egy egyedi függvénynévhez a függvénynevet a jelenlegi elemként állítjuk be, majd a [Function](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/function/)‑t hívjuk az argumentummal:
 
 ```csharp
 using Aspose.Slides.MathText;
@@ -230,11 +230,11 @@ using Aspose.Slides.MathText;
 var customFunction = new MathematicalText("f").Function("x + 1");
 ```
 
-## **N‑értékű operátorok és integrálok hozzáadása**
+## **N‑áris operátorok és integrálok hozzáadása**
 
-Az [Nary](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/nary/) használható összegekre, uniókra, metszetekre és egyéb nagy operátorokra. Az [Integral](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/integral/) integrálokhoz. Mindkét módszer lehetővé teszi az alsó és felső határok beállítását.
+Az [Nary](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/nary/) összegeket, uniókat, metszeteket és más nagy operátorokat kezel. Az [Integral](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/integral/) integrálokhoz. Mindkét metódus lehetővé teszi a felső és alsó határ beállítását.
 
-![Összegzés alsó és felső határokkal](powerpoint-math-equations_7.png)
+![Összegzés alsó és felső határral](powerpoint-math-equations_7.png)
 
 ```csharp
 using Aspose.Slides;
@@ -258,9 +258,9 @@ mathParagraph.Add(new MathBlock(summation));
 presentation.Save("nary-operators.pptx", SaveFormat.Pptx);
 ```
 
-Az N‑értékű operátorok nagy operátorok opcionális határokkal. Egyszerű operátorok, például `+`, `-` és `=` általában a [MathematicalText](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathematicaltext/)‑vel kerülnek hozzáadásra és az előfordulásba illesztve.
+Az N‑áris operátorok nagy operátorok, opcionális határokkal. Egyszerű operátorok, mint a `+`, `-` és `=` általában a [MathematicalText](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathematicaltext/)‑vel kerülnek beillesztésre, majd a kifejezésbe fűzve.
 
-Integrálhoz használja a [Integral](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/integral/)‑t:
+Integrálhoz használjuk az [Integral](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/integral/)‑t:
 
 ```csharp
 using Aspose.Slides.MathText;
@@ -271,9 +271,9 @@ var integral = integralBase.Integral(MathIntegralTypes.Simple, "0", "1");
 
 ## **Összetett operátor létrehozása**
 
-Az `==` egyetlen operátorként való használatához hívja a [ToBox](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/tobox/)‑t a mindkét egyenlőségjelet tartalmazó [MathematicalText](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathematicaltext/)‑en. A kapott [IMathBox](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathbox/)-on állítsa a [OperatorEmulator](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathbox/operatoremulator/)‑t `true`‑ra, hogy a csoport matematikai operátorként működjön. Alapértelmezésben `false`.
+Az `==` egyetlen operátorként való használatához hívjuk a [ToBox](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/tobox/)‑t a mindkét egyenlőségjelet tartalmazó [MathematicalText](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathematicaltext/)‑re. Az eredményül kapott [IMathBox](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathbox/) esetén állítsuk a [OperatorEmulator](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathbox/operatoremulator/) értékét `true`‑ra, hogy a csoport matematikai operátorként viselkedjen. Alapértelmezés szerint `false`.
 
-A [NoBreak](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathbox/nobreak/) szabályozza a sortöréseket a dobozon belül. A példa kifejezetten `true`‑ra állítja, hogy a két egyenlőségjel együtt maradjon. A többi rész továbbra is sortörhet.
+A [NoBreak](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathbox/nobreak/) szabályozza a sortöréseket a dobozon belül. A példa kifeexplicit módon `true`‑ra állítja az alapértelmezett értéket, hogy a két egyenlőségjel együtt maradjon. A többi egyenlet szabadon törhet.
 
 ```csharp
 using Aspose.Slides;
@@ -298,7 +298,7 @@ presentation.Save("compound-operator.pptx", SaveFormat.Pptx);
 
 ## **Mátrixok hozzáadása**
 
-A [MathMatrix](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathmatrix/) használható sorok és oszlopok definiálásához. Alapértelmezésben a mátrix nem tartalmaz zárójeleket, ezért zárójelek, szögletes vagy kapcsos zárójelek közé kell helyezni, ha szükséges.
+A [MathMatrix](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathmatrix/) használható sorok és oszlopok definiálására. A mátrixok alapértelmezés szerint nem tartalmaznak zárójeleket, ezért ha szükség van zárójelekre, kapcsos-, szögletes- vagy kerek zárójelekre, a mátrixot kell körülvenni.
 
 ![Két soros matematikai mátrix egy üres cellával](powerpoint-math-equations_10.png)
 
@@ -325,11 +325,11 @@ mathParagraph.Add(new MathBlock(matrix));
 presentation.Save("matrix.pptx", SaveFormat.Pptx);
 ```
 
-### **Üres mátrixcellák helyőrzőinek megjelenítése vagy elrejtése**
+### **Üres mátrixcellák helykitöltőinek megjelenítése vagy elrejtése**
 
-Alapértelmezésben az [IMathMatrix.HidePlaceholders](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/hideplaceholders/) `false`. A PowerPoint pontozott keretet jelenít meg minden üres cellában szerkesztés közben. Állítsa `true`‑ra a tulajdonságot a keretek elrejtéséhez.
+Alapértelmezés szerint a [IMathMatrix.HidePlaceholders](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/hideplaceholders/) értéke `false`. A PowerPoint pontozott keretet jelenít meg minden üres cellában a szerkesztés közben. A tulajdonság `true`‑ra állításával elrejthetők ezek a keretek.
 
-Az alábbi példa két 2×2‑es mátrixot helyez egymás mellé. Mindkettő átlóban `a` és `b` szerepel. A többi két cella `null` marad.
+Az alábbi példa két 2 × 2‑es mátrixot helyez el egymás mellett. Mindkettő átlón `a` és `b` szerepel, a többi cella `null`.
 
 ```csharp
 using Aspose.Slides;
@@ -354,21 +354,21 @@ foreach (bool hide in new[] { false, true })
 presentation.Save("matrix-placeholders.pptx", SaveFormat.Pptx);
 ```
 
-Nyissa meg a `matrix-placeholders.pptx`‑et a PowerPoint normál nézetében. Kattintson bármelyik egyenletre a szerkesztéshez, majd kattintson egy üres területre a dián a két mátrix összehasonlításához.
+Nyissa meg a `matrix-placeholders.pptx`‑et a PowerPoint Normál nézetben. Kattintson bármelyik egyenlet belsejébe a szerkesztéshez, majd kattintson egy üres területre a két mátrix összehasonlításához.
 
 | `HidePlaceholders = false` | `HidePlaceholders = true` |
 |:---:|:---:|
-| ![PowerPoint pontozott kereteket mutat a két üres cellában.](matrix-placeholders-visible.png) | ![PowerPoint csak az átlós bejegyzéseket, a‑t és b‑t mutatja.](matrix-placeholders-hidden.png) |
+| ![PowerPoint pontozott keretekkel az üres cellákban.](matrix-placeholders-visible.png) | ![PowerPoint csak az átlóelemeket, a‑t és b‑t mutatja.](matrix-placeholders-hidden.png) |
 
-A helyőrzők elrejtése megőrzi minden sor és oszlop integritását. Mindkét mátrix 2×2 marad, az üres cellák `null`‑ként maradnak, nulla értékre nem változnak. A pontozott keretek csak szerkesztői segédletként jelennek meg a PowerPointban.
+A helykitöltők elrejtése megőrzi minden sor és oszlop integritását. Mindkét mátrix 2 × 2 marad, az üres cellák `null` értéket tartalmaznak, nem kapnak nullát. A pontozott keretek csak a PowerPoint szerkesztési segédeszközei.
 
 ### **Létező mátrix szerkesztése**
 
-Tegyük fel, hogy egy lineáris algebra lecke a `matrix.pptx`‑ben található koefficiens mátrixszal kezdődik, amelyet az előző példa mentett. A következő feladatnál tartsa meg az első egyenletet, cserélje le a másodikat két új egyenletre, és módosítsa a változók halmazát. Nyissa meg a meglévő mátrixot az [IMathMatrix](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/) segítségével, hogy megőrizze a továbbra is érvényes koefficienseket.
+Tegyük fel, hogy egy lineáris algebra óra a `matrix.pptx`‑ben lévő koefficiensmátrixszal kezdődik, amelyet az előző példa mentett. A következő feladatnál az első egyenletet megtartjuk, a másodikat két új egyenlettel helyettesítjük, és a változók halmazát módosítjuk. Nyissa meg a meglévő mátrixot az [IMathMatrix](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/) segítségével, hogy megőrizze a még érvényes koefficienseket.
 
-![Eredeti két soros koefficiens mátrix 1, x és egy üres cella az első sorban, valamint x, 2 és y a második sorban](matrix-before-edit.png)
+![Eredeti két soros koefficiensmátrix 1, x és egy üres cella az első sorban, x, 2, y a második sorban](matrix-before-edit.png)
 
-A sor- és oszlopszámok nulla‑tól indulnak, és a mátrix aktuális állapotára vonatkoznak minden híváskor. Egy sor beszúrása az 1‑es index előtt áthelyezi az eredeti második sort a 2‑es indexre. Egy beszúrás a 2‑es index után egy új sort ad hozzá. A 2‑es sor törlése eltávolítja az eredeti második egyenletet, és a hozzáadott sort egy pozícióval feljebb hozza. Az oszlopok hasonló módon eltolódnak.
+A sor- és oszlopindexek nullától indulnak, és az adott hívás pillanatában a mátrix állapotára vonatkoznak. Sor beszúrása az 1‑es index előtt a második sor eredeti helyét az index 2‑re toli. Beszúrás index 2 után új sorral bővül. Sor 2 törlése eltávolítja az eredeti második egyenletet, és a felvett sor egy hellyel feljebb kerül. Az oszlopok hasonló módon eltolódnak.
 
 ```csharp
 using Aspose.Slides;
@@ -408,13 +408,13 @@ matrix.SetColumnsAlignment(1, 3, MathHorizontalAlignment.Right);
 presentation.Save("updated-matrix.pptx", SaveFormat.Pptx);
 ```
 
-A [SetColumnAlignment](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/setcolumnalignment/) balra igazítja az első oszlopot. A [SetColumnsAlignment](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/setcolumnsalignment/) három egymást követő oszlopot jobbra igazít a 1‑es indexnél kezdődően. A `updated-matrix.pptx`‑ben a mátrix három egyenletet és négy változót tartalmaz. Az eredeti első sor koefficiensei `1` és `x` most az első és a harmadik oszlopban jelennek meg.
+A [SetColumnAlignment](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/setcolumnalignment/) az első oszlopot balra igazítja. A [SetColumnsAlignment](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/setcolumnsalignment/) három egymást követő oszlopot jobbra igazít a 1‑es indextől kezdve. A `updated-matrix.pptx`‑ben a mátrix három egyenletet és négy változót tartalmaz. Az eredeti első sor koefficiensei (`1` és `x`) most az első és a harmadik oszlopban jelennek meg.
 
-![Frissített három soros mátrix a sorok 1, 0, x, 0; 12, 1, 0, 0; és 0, 0, 10, 1 megjelenítésével](matrix-after-edit.png)
+![Frissített három soros mátrix, sorok: 1, 0, x, 0; 12, 1, 0, 0; 0, 0, 10, 1](matrix-after-edit.png)
 
-### **Mátrix sor- és oszloptávolság beállítása**
+### **Mátrix sor és oszlop távolságának beállítása**
 
-A példa egy 2 × 2 es mátrixot hoz létre törtökkel, minimális oszlopszélességgel 48 pont, oszloptávolsággal 12 pont és sor- távolsággal 1,5 sor.
+A példa egy 2 × 2‑es törttömböt hoz létre minimum 48 pont oszlopszélességgel, 12 pont oszloptávolsággal és 1,5 sor távolsággal.
 
 ```csharp
 using Aspose.Slides;
@@ -444,17 +444,17 @@ portion.MathParagraph.Add(new MathBlock(matrix));
 presentation.Save("matrix-spacing.pptx", SaveFormat.Pptx);
 ```
 
-A [MinColumnWidth](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/mincolumnwidth/) minden oszlop minimális szélességét twip‑ben állítja be (20 twip = 1 pont). A [ColumnGap](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/columngap/) helyet ad az egymás melletti oszlopok között. Mindkettő a két oszlop kezdőpontja közti távolságot határozza meg.
+A [MinColumnWidth](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/mincolumnwidth/) a each oszlop minimum szélességét állítja twipben (20 twip = 1 pont). A [ColumnGap](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/columngap/) szomszédos oszlopok közötti helyet ad. Mindkettő a egyes oszlopok kezdőpontjainak távolságára hatással van.
 
-A [ColumnGapRule](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/columngaprule/) és a [RowGapRule](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/rowgaprule/) a [MathSpacingRules](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathspacingrules/) értékét választja minden irányhoz. Az `Exactly` esetén mindkét távolság twip‑ben mérhető. A `Multiple` esetén a `ColumnGap` egy egysége 0,5 em‑nek felel meg, a [RowGap](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/rowgap/) egy egysége pedig fél sor. A többi oszloptávolsági szabály figyelmen kívül hagyja a `ColumnGap`‑ot.
+A [ColumnGapRule](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/columngaprule/) és [RowGapRule](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/rowgaprule/) a [MathSpacingRules](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathspacingrules/) értékét választja ki az egyes irányokhoz. `Exactly` esetén a gap érték twipben van megadva. `Multiple` esetén a `ColumnGap` egysége 0,5 em, a [RowGap](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathmatrix/rowgap/) egysége pedig fél sor. A többi oszloptávolság‑szabály figyelmen kívül hagyja a `ColumnGap`‑et.
 
-Ezek a beállítások csak a mátrixon belül érvényesek. A bekezdés távolság szabályozza a környező szöveg elrendezését. Egyenlet‑tömbök sorainak távolságával lásd a [Configure Row Spacing](#configure-row-spacing) részt.
+Ezek a beállítások csak a mátrixon belül érvényesek. A bekezdéstérköz a környező szöveg elrendezését szabályozza. Az egyenlet‑tömbök sorának távolságához lásd a [Configure Row Spacing](#configure-row-spacing) részt.
 
 ## **Egyenlet‑tömbök hozzáadása**
 
-Használja a [ToMathArray](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/tomatharray/)‑t, ha igazított egyenletekre vagy függőleges kifejezés‑tömbre van szükség.
+Használja a [ToMathArray](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/tomatharray/)‑t, ha igazított egyenletekre vagy függőlegesen egymásra halmozott kifejezésekre van szükség.
 
-![Függőleges matematikai tömb, x a y‑t fölött](powerpoint-math-equations_11.png)
+![Függőleges egyenlet‑tömb, ahol x felül, y alul](powerpoint-math-equations_11.png)
 
 ```csharp
 using Aspose.Slides;
@@ -476,11 +476,11 @@ mathParagraph.Add(new MathBlock(equationArray));
 presentation.Save("equation-array.pptx", SaveFormat.Pptx);
 ```
 
-### **Tömb illesztése a környező elemekhez**
+### **Tömb igazítása a környező elemekhez**
 
-Az [IMathArray.BaseJustification](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imatharray/basejustification/) szabályozza a tömb függőleges igazítását a mellette lévő matematikai elemekhez képest. Az alábbi példa összehasonlítja a felső sor, a tömb középpontja és az alsó sor igazítását.
+Az [IMathArray.BaseJustification](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imatharray/basejustification/) szabályozza a tömb függőleges igazítását a mellette lévő matematikai elemekhez képest. Az alábbi példa az első sor, a tömb középpontja és az utolsó sor szerint történő igazítást mutatja be.
 
-A következő példa három azonos tömböt hoz létre, mindegyik három sorral és a szomszédos `A=` és `=B` elemekkel. Minden matematikai szöveg Cambria Math betűtípust használ 24 pont méretben. Csak a tömb igazítása változik.
+Az alábbi példa három azonos tömböt hoz létre, mindegyik három sorral és a szomszédos `A=` és `=B` elemekkel. Minden matematikai szöveg Cambria Math 24 pont méretben van. Csak a tömb igazítása változik.
 
 ```csharp
 using Aspose.Slides;
@@ -527,17 +527,17 @@ MathematicalText CreateText(string value)
 }
 ```
 
-Az alábbi összehasonlítás a PowerPoint‑ban mentett prezentációt mutatja. Figyelje meg az `A=` és `=B` pozícióját az egyes tömbök mellett.
+Az alábbi összehasonlítás a PowerPoint‑ban mentett prezentációt mutatja. Figyelje meg az `A=` és `=B` pozícióját minden tömb mellett.
 
 ![Egyenlet‑tömbök PowerPointban felső, középső és alsó igazítással, azonos szomszédos elemekkel](equation-array-alignment.png)
 
-### **Sorok távolságának beállítása**
+### **Sor távolság beállítása**
 
-A [RowSpacingRule](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imatharray/rowspacingrule/) a tömbön belüli sorok távolságának szabályát választja. A [RowSpacing](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imatharray/rowspacing/) numerikus értéket ad egy explicit szabálynak, és a beépített szabályok figyelmen kívül hagyják.
+A [RowSpacingRule](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imatharray/rowspacingrule/) választja ki a sorok távolságának szabályát a tömbön belül. A [RowSpacing](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imatharray/rowspacing/) egy numerikus értéket ad egy explicit távolság szabálynak, és a preset szabályok figyelmen kívül hagyják.
 
-Pontos távolság esetén az érték pontban mérhető. Arányos távolság esetén fél sorokban: a példában a `3` érték 1,5 sort jelent. Mindkét tulajdonságot be kell állítani explicit érték megadása esetén; a numerikus érték önmagában nem választ szabályt.
+Pontos távolság esetén az érték pontban van megadva. Arányos távolság esetén fél sorban: a példában a `3` érték 1,5 sort jelent. Mindkét tulajdonságot meg kell adni explicit érték megadásakor; csak a numerikus érték megváltoztatása nem választ szabályt.
 
-Az alábbi példa öt prezentációt ment ugyanazzal a egyenlettel, igazítással és betűbeállítással. Az első három beépített sablont használ, az utolsó kettő explicit értékeket mutat.
+Az alábbi példa öt prezentációt ment ugyanazzal az egyenlettel, igazítással és betűtípussal. Az első három presetet használ; az utolsó kettő explicit értékeket mutat.
 
 ```csharp
 using Aspose.Slides;
@@ -587,11 +587,68 @@ MathematicalText CreateText(string value)
 }
 ```
 
-A tömb sorok távolsága különbözik a bekezdés távolságtól. A [SpaceBefore](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/spacebefore/) és a [SpaceAfter](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/spaceafter/) a tartalmazó bekezdés körül ad helyet, nem a tömb sorok között. Hasonlóan az [IMathParagraph.Justification](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathparagraph/justification/) a teljes matematikai bekezdést helyezi vízszintesen; nem helyettesíti a tömb függőleges igazítási beállítását.
+A tömb sor távolsága különáll a bekezdés távolságtól. A [SpaceBefore](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/spacebefore/) és [SpaceAfter](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/spaceafter/) a környező bekezdés körül ad helyet, nem a tömb sorai között. Hasonlóképpen az [IMathParagraph.Justification](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathparagraph/justification/) a teljes matematikai bekezdést vízszintesen pozicionálja, nem pedig a tömb függőleges igazítását helyettesíti.
+
+### **Egyenlet‑oszlopok vízszintes elosztása**
+
+Használja a [MaximumDistribution](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imatharray/maximumdistribution/)‑t, hogy egyenlet‑tömböt a tárolója (pl. szövegdoboz) szélességéhez nyújtson. A [ObjectDistribution](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imatharray/objectdistribution/) eloszlatja az egyenlet‑oszlopokat a tömb határain belül. Függőleges igazításhoz a [BaseJustification](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imatharray/basejustification/) használható. Függőleges sor távolsághoz a [RowSpacingRule](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imatharray/rowspacingrule/) és a [RowSpacing](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imatharray/rowspacing/).
+
+A példa ugyanazt a három sort négy egyenlő méretű keretbe helyezi. Az `x&=1&y&=2`‑ben az első és harmadik `&` az egyenlőség jeleket igazítja az adott oszlopokban. A középső `&` elválasztja az oszlopokat, így a PowerPoint helyet tud szúrni közöttük. Mind a négy tömb ugyanazzal a betűmérettel, sor távolsággal és bekezdés formázással rendelkezik.
+
+```csharp
+using Aspose.Slides;
+using Aspose.Slides.Export;
+using Aspose.Slides.MathText;
+
+using var presentation = new Presentation();
+presentation.SlideSize.SetSize(720, 440, SlideSizeScaleType.DoNotScale);
+var shapes = presentation.Slides[0].Shapes;
+
+var settings = new (string Label, bool Maximum, bool Object)[] {
+    ("Both off", false, false),
+    ("Maximum only", true, false),
+    ("Object only", false, true),
+    ("Both on", true, true)
+};
+
+int y = 5;
+foreach (var setting in settings)
+{
+    var label = shapes.AddAutoShape(ShapeType.Rectangle, 5, y, 145, 104);
+    label.TextFrame.Text = setting.Label;
+    label.TextFrame.Paragraphs[0].Portions[0].PortionFormat.FontHeight = 17;
+
+    var frame = shapes.AddMathShape(155, y, 550, 104);
+    frame.TextFrame.TextFrameFormat.AutofitType = TextAutofitType.None;
+
+    var portion = (IMathPortion)frame.TextFrame.Paragraphs[0].Portions[0];
+    portion.MathParagraph.Justification = MathJustification.LeftJustified;
+
+    var rows = new[] { Row("x&=1&y&=2"), Row("a+b+c&=12&z&=u+v"), Row("k&=0&t&=3") };
+    var array = new MathArray(rows);
+    array.MaximumDistribution = setting.Maximum;
+    array.ObjectDistribution = setting.Object;
+
+    portion.MathParagraph.Add(new MathBlock(array));
+    y += 108;
+}
+presentation.Save("equation-array-distribution.pptx", SaveFormat.Pptx);
+
+MathematicalText Row(string expression)
+{
+    var text = new MathematicalText(expression);
+    text.Format.FontHeight = 20;
+    return text;
+}
+```
+
+PowerPointban a **Both off** és **Object only** ugyanúgy néz ki, mert a kompakt tömbnek nincs extra szélessége az elosztáshoz. **Maximum only** esetén a PowerPoint a tartalom mindkét oldalán és az oszlopok között helyet hagy. **Both on** esetén a külső oszlopok elérik a rendelkezésre álló szélesség szélét, a plusz hely pedig közöttük marad.
+
+![PowerPoint négy elosztási beállítás összehasonlítása: kompakt oszlopok, hely a és közöttük, oszlopok szélei közötti elosztás](equation-array-distribution.png)
 
 ## **Trigonometrikus függvények hozzáadása**
 
-Használja az [AsArgumentOfFunction](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/asargumentoffunction/)‑t, ha az argumentum a jelenlegi elem, és a függvény neve ismert.
+Használja a [AsArgumentOfFunction](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/asargumentoffunction/)‑t, amikor az argumentum a jelenlegi elem és a függvény neve ismert.
 
 ![A trigonometrikus függvény cos alkalmazva 2x‑re](powerpoint-math-equations_6.png)
 
@@ -614,11 +671,11 @@ mathParagraph.Add(new MathBlock(cosine));
 presentation.Save("trigonometric-function.pptx", SaveFormat.Pptx);
 ```
 
-## **Alsó és felső indexek hozzáadása**
+## **Alsó‑ és felső indexek hozzáadása**
 
-Használja az alsó‑ és felső‑index segédfüggvényeket indexekhez és hatványokhoz. Ha az indexeknek a bázis bal oldalán kell megjelenniük, használja a [SetSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/setsubsuperscriptontheleft/)‑t.
+Használja az alsó‑ és felső index segédfüggvényeket indexekhez és hatványokhoz. Ha az indexeknek a bázis bal oldalán kell megjelenniük, alkalmazza a [SetSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/setsubsuperscriptontheleft/)‑t.
 
-![Nagy Y bal oldali alsó index 1‑el és felső index n‑nel](powerpoint-math-equations_9.png)
+![Nagy Y betű baloldali alsó indexszel 1 és felső indexszel n](powerpoint-math-equations_9.png)
 
 ```csharp
 using Aspose.Slides;
@@ -639,11 +696,11 @@ mathParagraph.Add(new MathBlock(scripts));
 presentation.Save("subscript-superscript.pptx", SaveFormat.Pptx);
 ```
 
-### **Jobb oldali alsó és felső indexek igazítása**
+### **Jobb‑oldali alsó‑ és felső indexek igazítása**
 
-Ha mindkét index ugyanahhoz a bázishoz tartozik, használja a [MathRightSubSuperscriptElement](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathrightsubsuperscriptelement/)-et. Ennek az [AlignScripts](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathrightsubsuperscriptelement/alignscripts/) tulajdonsága szabályozza a vízszintes helyzetüket: `false` (az alapértelmezett) hagyja, hogy a bázis kontúrját kövessék, míg `true` vízszintesen igazítja őket egymáshoz.
+Ha mindkét index ugyanahhoz a bázishoz tartozik, használja a [MathRightSubSuperscriptElement](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathrightsubsuperscriptelement/)-et. Ennek [AlignScripts](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathrightsubsuperscriptelement/alignscripts/) tulajdonsága szabályozza a vízszintes pozíciókat: `false` (alapértelmezett) a bázis kontúráját követi, `true` pedig vízszintesen igazítja a scriptet egymáshoz.
 
-Ez a példa két példányban helyezi ugyanazt a szerkeszthető kifejezést egymás mellé. Mindkét esetben matematikai dőlt f (U+1D453), alsó index 1, felső index 2, és Cambria Math 72 pont mérettel. A lejtő bázis teszi a különbséget láthatóvá a PowerPointban. Telepítse a Cambria Math betűtípust a példa futtatása előtt.
+Ez a példa két példányban helyezi el ugyanazt a szerkeszthető kifejezést egymás mellett. Mindkét esetben a matematikai dőlt f betű (U+1D453), alsó index 1, felső index 2, Cambria Math 72 pont mérettel. A lejtő bázis a különbséget láthatóvá teszi PowerPointban. Telepítse a Cambria Math betűtípust a példa futtatása előtt.
 
 ```csharp
 using Aspose.Slides;
@@ -680,15 +737,15 @@ for (var i = 0; i < 2; i++)
 presentation.Save("aligned-scripts.pptx", SaveFormat.Pptx);
 ```
 
-![Két szerkeszthető kifejezés PowerPointban, bal oldalon AlignScripts false, jobb oldalon true](aligned-scripts.png)
+![Két szerkeszthető kifejezés PowerPointban, balra AlignScripts false, jobbra true](aligned-scripts.png)
 
-Bal oldalon az alsó index balra indul tovább, a felső indexet követve a bázis kontúrját. Jobb oldalon a két index vízszintesen van egymáshoz igazítva.
+Balra az alsó index balra indul, mint a bázis kontúrja; jobbra a két index vízszintesen egymáshoz igazodik.
 
 ## **Határolók hozzáadása**
 
-Használja az [Enclose](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/enclose/) függvényt egy kifejezés határolók közé helyezéséhez. Több elemet tartalmazó határoló‑kifejezésekhez beállíthat elválasztókaraktert is.
+Használja az [Enclose](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/enclose/)‑t, hogy egy kifejezést határolók közé helyezzen. Több elemet tartalmazó határoló kifejezéseknél egy elválasztó karaktert is beállíthat.
 
-![Határoló‑kifejezés x, y és z változókra függőleges vonalakkal elválasztva](powerpoint-math-equations_13.png)
+![Határoló kifejezés, amely x‑et, y‑t és z‑t tartalmaz, függőleges vonalakkal elválasztva](powerpoint-math-equations_13.png)
 
 ```csharp
 using Aspose.Slides;
@@ -714,9 +771,9 @@ presentation.Save("delimiters.pptx", SaveFormat.Pptx);
 
 ### **Határolók méretezése és igazítása**
 
-Állítsa a [GrowToMatchOperandHeight](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathdelimiter/growtomatchoperandheight/)‑t `true`‑ra, hogy a zárójelek a magas operandus körül megnőjenek, vagy `false`‑ra, hogy az alapméretük maradjon. A [DelimiterShape](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathdelimiter/delimitershape/) a [MathDelimiterShape](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathdelimitershape/) két értékének egyiket veszi fel. A `Centered` a zárójeleket a matematikai tengely középpontjába helyezi, amely az egyenlőségjel közepén halad. A `Match` a tartalomhoz igazítja őket. Mindkét beállítás csak a határolókat érinti; a kifejezés belseje változatlan marad.
+A [GrowToMatchOperandHeight](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathdelimiter/growtomatchoperandheight/) `true`‑ra állítása lehetővé teszi, hogy a zárójelek egy magas operandus köré nőjenek, `false`‑ra állításuk a normál méretüknél tartja őket. A [DelimiterShape](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathdelimiter/delimitershape/) a [MathDelimiterShape](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathdelimitershape/) két értékének egyiket veszi fel. A `Centered` a zárójeleket a matematikai tengely közepére helyezi, amely a „=” jel közepén halad. A `Match` a zárójeleket a tartalomhoz igazítja. Mindkét beállítás csak a határolókat érinti; a kifejezés magja változatlan.
 
-A példa egy törtet helyez az `x` kitevőjébe, így a kifejezés magasabban nyúlik a vonal alá, mint alatta. Mind a négy egyenlet ugyanazt a zárójelet és betűkészletet használja.
+A példa egy törtet helyez az `x` kitevőjébe, így a kifejezés a baseline‑tól feljebb nyúlik, mint alulra. Mind a négy egyenlet ugyanazokat a zárójeleket és betűbeállításokat használja.
 
 ```csharp
 using Aspose.Slides;
@@ -749,15 +806,15 @@ AddExpression(350, 140, false, MathDelimiterShape.Match);
 presentation.Save("delimiter-sizing.pptx", SaveFormat.Pptx);
 ```
 
-PowerPointban hasonlítsa össze a sorokat a növekedés hatását láthatóvá tenni. A felső sorban a zárójelek a kitevő körül növekednek, és mindkét forma hasonló. Az alsó sorban a növekedés ki van kapcsolva. A bal oldali kisebb zárójel (`Centered`) az egyenlőségjellel igazodik, míg a jobb oldali (`Match`) magasabban helyezkedik a kifejezés körül.
+PowerPointban hasonlítsa össze a sorokat a növekedés hatását szemléltetve. A felső sorban a zárójelek növekednek a kitevő körül, mindkét alakzat hasonló. Az alsó sorban a növekedés ki van kapcsolva. A kisebb baloldali zárójelek (`Centered`) a „=” jelhez vannak igazítva, míg a jobb oldali (`Match`) magasabban helyezkednek a kifejezés körül.
 
-![Négy egyenlet PowerPointban, határoló növekedéssel felül és letiltva alul, valamint bal oldalon Centered, jobb oldalon Match](delimiter-sizing.png)
+![Négy egyenlet PowerPointban, zárójel növekedés engedélyezve felül és letiltva alul, bal oldalon Centered, jobb oldalon Match](delimiter-sizing.png)
 
-## **Szegélydoboz hozzáadása**
+## **Keretdoboz hozzáadása**
 
-Hívja a [ToBorderBox](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/toborderbox/)‑t egy törtön, hogy a teljes kifejezést keretelje. A visszaadott [IMathBorderBox](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathborderbox/) alapértelmezés szerint mind a négy oldalát mutatja. A [HideTop](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathborderbox/hidetop/), [HideBottom](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathborderbox/hidebottom/), [HideLeft](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathborderbox/hideleft/) és [HideRight](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathborderbox/hideright/) segítségével egyes oldalakat távolíthat el.
+Hívja a [ToBorderBox](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/toborderbox/)‑t egy törtön, hogy a teljes kifejezést keretbe vonja. Az eredményül kapott [IMathBorderBox](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathborderbox/) alapértelmezés szerint négy oldalt mutat. A [HideTop](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathborderbox/hidetop/), [HideBottom](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathborderbox/hidebottom/), [HideLeft](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathborderbox/hideleft/) és [HideRight](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathborderbox/hideright/) egyes oldalak eltüntetésére szolgál.
 
-A példa hat példányban helyezi el ugyanazt a törtet egy dián. A törlés bemutatásához rejtse el mind a négy oldalt, és állítsa be a [StrikethroughBottomLeftToTopRight](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathborderbox/strikethroughbottomlefttotopright/)‑t egy emelkedő átló (↗) vagy a [StrikethroughTopLeftToBottomRight](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathborderbox/strikethroughtoplefttobottomright/)‑t egy leereszkedő átló (↘) megjelenítéséhez. Használhatja a [StrikethroughHorizontal](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathborderbox/strikethroughhorizontal/) vagy a [StrikethroughVertical](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathborderbox/strikethroughvertical/) kombinációját is látható oldalakkal.
+A példa hat példányban helyezi el ugyanazt a törtet egy dián. A törlés demonstrálásához minden oldalt elrejt, és beállítja a [StrikethroughBottomLeftToTopRight](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathborderbox/strikethroughbottomlefttotopright/)‑et egy emelkedő átlóhoz (↗) vagy a [StrikethroughTopLeftToBottomRight](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathborderbox/strikethroughtoplefttobottomright/)‑et egy csökkenő átlóhoz (↘). Használható továbbá a [StrikethroughHorizontal](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathborderbox/strikethroughhorizontal/) vagy a [StrikethroughVertical](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathborderbox/strikethroughvertical/) bármilyen kombinációban a látható oldalakkal.
 
 ```csharp
 using Aspose.Slides;
@@ -795,24 +852,24 @@ AddFraction(370, 120).StrikethroughVertical = true;
 presentation.Save("border-box.pptx", SaveFormat.Pptx);
 ```
 
-![Hat szerkeszthető tört PowerPointban. Felső sor: teljes szegély, alsó és bal oldal, emelkedő átló. Alsó sor: leereszkedő átló, vízszintes vonal, függőleges vonal teljes szegéllyel.](border-box-fractions.png)
+![Hat szerkeszthető tört PowerPointban. Felső sor: teljes keret, alul és bal oldal, emelkedő átló. Alsó sor: csökkenő átló, vízszintes vonal, függőleges vonal teljes kerettel.](border-box-fractions.png)
 
-Ezen tört esetében a vízszintes átló átfedi a törtvonalat. A függőleges átló áthalad a számláló és a nevező felett, miközben a környező szegély látható marad. Ezek a vonalak a teljes kifejezést díszítik. A szokásos szöveges áthúzás csak a szövegrész karaktereinél alkalmazható. A prezentáció PowerPoint‑ban való újranyitása után a számláló és a nevező továbbra is önállóan szerkeszthető.
+Ezen tört esetén a vízszintes átló átfedi a törtvonalat. A függőleges átló a számlálót és a nevezőt is átszeli, miközben a körülötte lévő keret látható marad. Ezek a vonalak a teljes kifejezést díszítik. A szokásos szövegszakaszos áthúzás karakterekre vonatkozik. A prezentáció újbóli megnyitása után a számláló és a nevező továbbra is szerkeszthető marad.
 
 ## **Láthatóság és elrendezés vezérlése fantom elemekkel**
 
-Egy kifejezést helyezzen a [MathPhantom](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathphantom/)‑ban, hogy önállóan szabályozza a láthatóságát és a egyenlethez hozzájáruló helyet. Az [IMathPhantom](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathphantom/) tulajdonságai a következőket irányítják:
+A [MathPhantom](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathphantom/) segítségével egy kifejezést úgy tehetünk láthatóvá vagy láthatatlanná, hogy közben a kifejezés a képlet elrendezéséhez hozzájáruló helyet továbbra is foglalja. Az [IMathPhantom](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathphantom/) tulajdonságai:
 
 | Property | Effect |
 | --- | --- |
-| [Show](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathphantom/show/) | `false` értékre állítva elrejti a kifejezést. Méretei továbbra is részt vesznek az elrendezésben, hacsak a lenti tulajdonságok nem `true`. |
-| [ZeroWidth](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathphantom/zerowidth/) | A kifejezés vízszintes szélességét nullának tekinti, lehetővé téve a szomszédos elemek közelebb kerülését. |
-| [ZeroAsc](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathphantom/zeroasc/) | A kifejezés felülmúlását, az alapvonal feletti magasságot nullának tekinti, csökkentve a szomszédos elemek fölötti helyet. |
-| [ZeroDesc](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathphantom/zerodesc/) | A kifejezés leereszkedését, az alapvonal alatti mélységet nullának tekinti, így egy törtvonal vagy más tartalom közelebb kerülhet a szomszédos elemekhez. |
+| [Show](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathphantom/show/) | `false` beállítva elrejti a kifejezést. Méretei továbbra is részt vesznek az elrendezésben, hacsak a lenti tulajdonságok nem `true`. |
+| [ZeroWidth](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathphantom/zerowidth/) | A kifejezés vízszintes szélességét nullának tekinti, így a szomszédos elemek közelebb kerülhetnek. |
+| [ZeroAsc](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathphantom/zeroasc/) | A kifejezés felemelkedését (a baseline fölötti magasságot) nullának tekinti, csökkentve a fölötte lévő helyet. |
+| [ZeroDesc](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathphantom/zerodesc/) | A kifejezés leereszkedését (a baseline alatti mélységet) nullának tekinti, így például egy törtvonal vagy más tartalom közelebb kerülhet a szomszédos elemekhez. |
 
-Az alapvonal az a referencia vonal, amelyen a szokásos matematikai betűk állnak. A tartalom elrejtése nem távolítja el a méreteket, és a méret nullára állítása sem törli a kifejezést. A mögöttes kifejezés továbbra is elérhető a [Base](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathphantom/base/)‑on keresztül. Állítsa a [Show](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathphantom/show/) értékét vissza `true`‑ra a megjelenítéshez; a méretbeállítások változatlanok maradnak.
+A baseline az a referencia vonal, amelyen a szokásos matematikai betűk ülnek. A tartalom elrejtése nem szünteti meg a méreteket, a méret nullává tétele pedig nem távolítja el a kifejezést. Az alap kifejezés továbbra is elérhető a [Base](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathphantom/base/)‑on keresztül. A [Show](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathphantom/show/) visszaállítása `true`‑ra újra megjeleníti, a méret beállítások változatlanok maradnak.
 
-Az alábbi példa öt egymás mellé helyezett változatot hoz létre: egy látható tört, egy rejtett tört, amely helyet foglal, valamint három rejtett tört, amelyben egy dimenzió nullaként van kezelve. Minden változat ugyanazt a környező kifejezést és Cambria Math 24 pont betűtípust használ. Az összes egyenletforma ugyanazzal a felső pozícióval rendelkezik, amelyet a szürke segédvonal jelöl. A fantom elhelyezése egy külső tört számlálójában könnyebbé teszi a függőleges elrendezés változásának láthatóságát.
+Az alábbi példa öt egymás mellett elhelyezett változatot hoz létre: egy látható tört, egy rejtett tört, amely helyet foglal, és három rejtett tört, amelynél egy dimenziót nullának tekintenek. Mindegyik változat ugyanazt a környező kifejezést és Cambria Math 24 pont betűt használ. Az összes egyenlet‑alakzat ugyanazzal a felső pozícióval rendelkezik, amelyet a szürke segédvonal jelöl. A fantom elhelyezése egy külső tört számlálójában megkönnyíti a függőleges elrendezés változásának észlelését.
 
 ```csharp
 using Aspose.Slides;
@@ -871,13 +928,13 @@ MathematicalText CreateText(string value)
 }
 ```
 
-![Öt egyenlet PowerPointban, összehasonlítva egy látható törtet, egy helyet foglaló rejtett törtet, és a ZeroWidth, ZeroAsc vagy ZeroDesc engedélyezett rejtett törtet](math-phantom.png)
+![Öt egyenlet PowerPointban, összehasonlítva egy látható törtet, egy rejtett, de helyet foglaló törtet, valamint három rejtett törtet ZeroWidth, ZeroAsc vagy ZeroDesc beállítással](math-phantom.png)
 
-## **Tagok csoportosítása**
+## **Csoportosítás**
 
-Használja a [Group](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/group/) függvényt, hogy egy csoportosító karaktert tegyen egy kifejezés fölé vagy alá. Adj egy határt a csoportosított tagok feliratozásához.
+Használja a [Group](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/group/)‑t, hogy egy csoportosító karaktert helyezzen egy kifejezés fölé vagy alá. Hozzáadhat határt a csoportosított tagok címkézéséhez.
 
-![A kifejezés x + y csoportosítva egy alul lévő címkével](powerpoint-math-equations_15.png)
+![x + y kifejezés csoportosítva, alatta a „any text” felirat](powerpoint-math-equations_15.png)
 
 ```csharp
 using Aspose.Slides;
@@ -901,9 +958,9 @@ presentation.Save("grouped-terms.pptx", SaveFormat.Pptx);
 
 ## **Matematikai elemek formázása**
 
-Csak akkor használjon formázó segédfüggvényeket, ha azok tisztábbá teszik a képletet. Például a [Overbar](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/overbar/) egy sávot helyez egy matematikai elem fölé.
+Formázó segédfüggvényeket csak akkor használja, ha a képlet tisztaságát növelik. Például a [Overbar](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/overbar/) egy vonalat helyez egy matematikai elem fölé.
 
-![ABC matematikai kifejezés Overbar‑ral](powerpoint-math-equations_14.png)
+![ABC matematikai kifejezés overbar‑ral](powerpoint-math-equations_14.png)
 
 ```csharp
 using Aspose.Slides;
@@ -923,11 +980,11 @@ mathParagraph.Add(new MathBlock(overbar));
 presentation.Save("overbar.pptx", SaveFormat.Pptx);
 ```
 
-### **Szimbólum betűtípus használata egyenletben**
+### **Szimbólum betűkészlet használata egyenletben**
 
-Egy Wingdings nyíl beszúrásához két operandus közé hozza létre egy külön [MathematicalText](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathematicaltext/) elemet a nyílnak. Állítsa annak [SymbolFont](https://reference.aspose.com/slides/net/aspose.slides/ibaseportionformat/symbolfont/)‑t a [MathematicalText.Format](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathematicaltext/format/)-on keresztül. Így csak a nyíl kapja a Wingdings betűtípust, a két operandus formázása megmarad.
+Egy Wingdings nyilat két operándus között úgy illeszthet be, hogy egy külön [MathematicalText](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathematicaltext/) elemet hoz létre a nyílnak. A [SymbolFont](https://reference.aspose.com/slides/net/aspose.slides/ibaseportionformat/symbolfont/) beállítása a [MathematicalText.Format](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathematicaltext/format/)‑on keresztül csak a nyílnál használja a Wingdings betűkészletet, a két operandus formázását változatlanul hagyva.
 
-Válasszon karakterkódot és szimbólum betűtípust együtt. A Wingdings a `U+F0E0`‑t jobb nyílként jeleníti meg. Egy másik betűtípus más glyph‑ot vagy egyáltalán nem jeleníthet meg azon a kódponton.
+Válassza ki a karakterkódot és a szimbólum betűkészletet együtt. A Wingdings a `U+F0E0`‑t jobb nyílnak jeleníti meg. Más betűkészlet másik glifet vagy egyáltalán nem jeleníti meg azt a kódpontot.
 
 ```csharp
 using Aspose.Slides;
@@ -958,13 +1015,13 @@ A PowerPoint a mentett egyenletet az alábbi módon jeleníti meg. Mindhárom el
 
 ![Szerkeszthető egyenlet Wingdings jobb nyíllal A és B között](symbol-font-arrow.png)
 
-A [LoadOptions.DefaultSymbolFont](https://reference.aspose.com/slides/net/aspose.slides/loadoptions/defaultsymbolfont/) konfigurálja az alapértelmezett szimbólum betűtípust a prezentáció betöltésekor. Egy egyedi elemhez rendelt szimbólum betűtípus nem ágyazódik be a prezentációba. A Wingdings‑nek elérhetőnek kell lennie a megjelenítő környezetben.
+A [LoadOptions.DefaultSymbolFont](https://reference.aspose.com/slides/net/aspose.slides/loadoptions/defaultsymbolfont/) konfigurálja az alapértelmezett szimbólum betűkészletet a prezentáció betöltésekor. Egy szimbólum betűkészlet egyedi elemhez való hozzárendelése nem ágyazza be a betűkészletet a prezentációba. A Wingdings betűkészletnek elérhetőnek kell lennie a megjelenítő környezetben.
 
-### **Létező egyenlet szövegének formázása**
+### **Meglévő egyenlet szövegének formázása**
 
-Egy meglévő egyenlet szövegének formázásához járja be minden matematikai blokk elemfaát. Az [IMathElement.GetChildren](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/getchildren/) csak a közvetlen gyermekeket adja vissza, ezért rekurzívan kell hívni, hogy elérje a törtek, indexek, gyökök és egyéb beágyazott struktúrák szövegét. Ellenőrizze a jelenlegi elemet és annak gyermekeit is, hogy a kiinduló elem is beleszámítson, ha az [MathematicalText](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathematicaltext/).
+Egy létező egyenlet szövegének formázásához járja be az egyes matematikai blokkok elemtömbjét. Az [IMathElement.GetChildren](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/getchildren/) csak a közvetlen gyermekeket adja vissza, így rekurzívan kell hívni, hogy a törtek, script‑ek, gyökök és egyéb beágyazott struktúrák szövegéhez is eljusson. Ellenőrizze a jelenlegi elemet és annak gyermekeit is, hogy a kiinduló elem, ha [MathematicalText](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathematicaltext/), szintén bekerüljön.
 
-Ez a példa feltételezi, hogy egy prezentáció egy olyan egyenletet tartalmaz, mint a `z = xᵢ / ∛y`, amelynek számlálója alindexet, nevezője pedig gyököt tartalmaz. Ha csak a blokk felső szintű elemeit dolgozza fel, a tört belső szövege kimarad. A példa megtalálja a matematikai részeket a dia szövegdobozokban, eléri blokkjait az [IMathPortion.MathParagraph](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathportion/mathparagraph/)-on keresztül, és minden szövegelemen a [FontHeight](https://reference.aspose.com/slides/net/aspose.slides/baseportionformat/fontheight/) értékét 28 pontra állítja a [Format](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathematicaltext/format/) tulajdonságon keresztül.
+Ez a példa egy prezentációt feltételez, amely például a `z = xᵢ / ∛y` egyenletet tartalmazza, ahol a tört számlálóban egy alsó index, a nevezőben egy gyök szerepel. Ha csak a blokk felső szintű elemeit dolgozná fel, a tört belsejében lévő szöveg kimaradna. A példa megtalálja a matematikai részeket a dia szövegdobozokban, a blokkokat a [IMathPortion.MathParagraph](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathportion/mathparagraph/)‑on keresztül érheti el, és minden szövegelemen a [Format](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathematicaltext/format/) tulajdonságon keresztül a [FontHeight](https://reference.aspose.com/slides/net/aspose.slides/baseportionformat/fontheight/) 28 pontra állítja.
 
 ```csharp
 using Aspose.Slides;
@@ -1006,37 +1063,37 @@ void FormatMathText(IMathElement element)
 }
 ```
 
-A mentett prezentáció a frissített szövegformázást tartalmazza minden szintjén a feldolgozott egyenleteknek, miközben megőrzi a szövegtartalmat és a matematikai struktúrát.
+A mentett prezentáció minden szinten frissített szövegformázással tartalmazza a feldolgozott egyenleteket, miközben a szövegtartalmát és a matematikai struktúráját megőrzi.
 
-## **Gyorsreferencia**
+## **Gyors referencia**
 
-| Task | Main API |
+| Feladat | Fő API |
 | --- | --- |
-| Create math text | [MathematicalText](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathematicaltext/) |
-| Combine elements | [IMathElement.Join](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/join/) |
-| Create fractions | [IMathElement.Divide](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/divide/) |
-| Add superscript or subscript | [SetSuperscript](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/setsuperscript/), [SetSubscript](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/setsubscript/) |
-| Add functions | [Function](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/function/), [AsArgumentOfFunction](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/asargumentoffunction/) |
-| Add radicals | [IMathElement.Radical](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/radical/) |
-| Add limits | [SetLowerLimit](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/setlowerlimit/), [SetUpperLimit](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/setupperlimit/) |
-| Add left-side scripts | [SetSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/setsubsuperscriptontheleft/) |
-| Add summations and integrals | [Nary](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/nary/), [Integral](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/integral/) |
-| Add matrices | [MathMatrix](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathmatrix/) |
-| Add equation arrays | [ToMathArray](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/tomatharray/) |
-| Add delimiters | [Enclose](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/enclose/) |
-| Add bars and borders | [Overbar](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/overbar/), [ToBorderBox](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/toborderbox/) |
-| Group terms | [Group](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/group/) |
+| Matematikai szöveg létrehozása | [MathematicalText](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathematicaltext/) |
+| Elek kombinálása | [IMathElement.Join](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/join/) |
+| Törtek létrehozása | [IMathElement.Divide](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/divide/) |
+| Felső‑ vagy alsó index hozzáadása | [SetSuperscript](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/setsuperscript/), [SetSubscript](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/setsubscript/) |
+| Függvények hozzáadása | [Function](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/function/), [AsArgumentOfFunction](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/asargumentoffunction/) |
+| Gyökök hozzáadása | [IMathElement.Radical](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/radical/) |
+| Határok hozzáadása | [SetLowerLimit](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/setlowerlimit/), [SetUpperLimit](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/setupperlimit/) |
+| Bal‑oldali indexek hozzáadása | [SetSubSuperscriptOnTheLeft](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/setsubsuperscriptontheleft/) |
+| Összegeket és integrálokat hozzáadása | [Nary](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/nary/), [Integral](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/integral/) |
+| Mátrixok hozzáadása | [MathMatrix](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathmatrix/) |
+| Egyenlet‑tömbök hozzáadása | [ToMathArray](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/tomatharray/) |
+| Határolók hozzáadása | [Enclose](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/enclose/) |
+| Vízszintes vonalak és keretek | [Overbar](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/overbar/), [ToBorderBox](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/toborderbox/) |
+| Tagok csoportosítása | [Group](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/group/) |
 
 ## **GYIK**
 
-**Lehet meglévő PowerPoint egyenletet szerkeszteni?**
+**Szerkeszthetem a meglévő PowerPoint egyenletet?**
 
-Igen. Nyissa meg a prezentációt, keresse meg azt az alakzatot, amely [MathPortion](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathportion/)‑t tartalmaz, szerezze be annak [MathParagraph](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathportion/mathparagraph/)-ját, és frissítse a bekezdésben lévő matematikai blokkokat.
+Igen. Nyissa meg a prezentációt, keresse meg azt az alakzatot, amely [MathPortion](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathportion/)‑t tartalmaz, szerezze be annak [MathParagraph](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathportion/mathparagraph/)‑ját, és frissítse a bekezdésben lévő matematikai blokkokat.
 
-**Az egyenletek szerkeszthető PowerPoint matematikaként vannak mentve?**
+**Az egyenletek szerkeszthető PowerPoint‑matematikaként vannak mentve?**
 
-Igen. PPTX formátumba mentéskor az Aspose.Slides az egyenletet szerkeszthető Office matematikai tartalomként írja.
+Igen. PPTX formátumba mentéskor az Aspose.Slides az egyenletet szerkeszthető Office‑math tartalomként írja ki.
 
-**Lehet egyenleteket LaTeX‑be exportálni?**
+**Exportálhatok egyenleteket LaTeX‑be?**
 
-Igen. Szerezze be az egyenlet [IMathParagraph](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathparagraph/)-ját a [MathPortion](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathportion/)-ból, és hívja meg a [IMathParagraph.ToLatex](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathparagraph/tolatex/)‑t a közvetlen exportáláshoz. Teljes példa a [Export Math Equations from Presentations in .NET](/slides/hu/net/exporting-math-equations/#export-math-equations-to-latex) oldalon.
+Igen. Szerezze be az egyenlet [IMathParagraph](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathparagraph/)-ját a [MathPortion](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathportion/)-ról, és hívja a [IMathParagraph.ToLatex](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathparagraph/tolatex/)‑et a közvetlen exportáláshoz. Egy teljes példáért lásd a [Export Math Equations from Presentations in .NET](/slides/hu/net/exporting-math-equations/#export-math-equations-to-latex) oldalt.

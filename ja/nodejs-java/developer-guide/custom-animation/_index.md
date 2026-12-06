@@ -1,46 +1,46 @@
 ---
-title: JavaScript でカスタム アニメーション ビヘイビアを作成および変更する
+title: JavaScriptでカスタム アニメーション 動作を作成および修正
 linktitle: カスタム アニメーション
 type: docs
 weight: 151
 url: /ja/nodejs-java/custom-animation/
 keywords:
 - カスタム アニメーション
-- アニメーション ビヘイビア
+- アニメーション 動作
 - モーション パス
 - PowerPoint
 - プレゼンテーション
 - Node.js
 - JavaScript
 - Aspose.Slides
-description: "Aspose.Slides for Node.js を使用して、PowerPoint プレゼンテーション内のカスタム アニメーション ビヘイビアと編集可能なモーション パスを作成、検査、変更します（Java 経由）。"
+description: "Aspose.Slides for Node.js via Java を使用して、PowerPoint プレゼンテーション内のカスタム アニメーション 動作と編集可能なモーション パスを作成、検査、修正します。"
 ---
 ## **概要**
 
-カスタム アニメーション ビヘイビアを使用すると、色の変更、図形の回転、編集可能なモーション パスの追従など、アニメーション効果内の個々の操作を制御できます。このガイドでは、ビヘイビアの作成と組み合わせ方法、タイミングの設定、既存アニメーションの検査と変更、そしてプロパティがプレゼンテーションの保存と再オープン後も保持されることを確認する方法を示します。
+カスタム アニメーション 動作により、色の変更、図形の回転、編集可能なモーション パスの追従など、アニメーション効果内の個々の操作を制御できます。このガイドでは、動作の作成と結合、タイミングの設定、既存のアニメーションの検査と修正、そしてプレゼンテーションの保存と再オープン後にもプロパティが保持されていることの確認方法を示します。
 
-事前定義済み効果とクリック トリガーについては、[シェイプ アニメーション](/slides/ja/nodejs-java/shape-animation/)をご覧ください。
+事前定義されたエフェクトやクリック トリガーについては、[シェイプ アニメーション](/slides/ja/nodejs-java/shape-animation/) を参照してください。
 
 ## **アニメーション モデルの理解**
 
-アニメーションは **Timeline → Sequence → Effect → Behaviors** の階層で構成されます：
+アニメーションは **Timeline → Sequence → Effect → Behaviors** の構造で編成されます:
 
-- 【[getTimeline](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/baseslide/#getTimeline)】メソッドはスライドのタイムラインを返します。タイムラインにはメイン シーケンスとインタラクティブ シーケンスが含まれます。
-- 【[Sequence](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/sequence/)】はエフェクトを保持し、異なる図形を対象にすることがあります。
-- 【[Effect](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/effect/)】は対象図形、プリセット、サブタイプ、エフェクトのタイミングを識別します。
-- 【[Effect.getBehaviors](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/effect/#getBehaviors)】が返すコレクションには、エフェクトを実装する操作が含まれます。例えば色の変更、移動、回転、プロパティの設定などです。
+- [getTimeline](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseslide/#getTimeline) メソッドはスライド タイムラインを返し、メイン シーケンスとインタラクティブ シーケンスを含みます。
+- [Sequence](https://reference.aspose.com/slides/nodejs-java/aspose.slides/sequence/) はエフェクトを含み、異なるシェイプを対象にすることがあります。
+- [Effect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effect/) は対象シェイプ、プリセット、サブタイプ、エフェクトのタイミングを識別します。
+- [Effect.getBehaviors](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effect/#getBehaviors) が返すコレクションには、エフェクトを実装する操作が含まれます：色の変更、移動、回転、プロパティの設定、など。
 
-## **個別ビヘイビアの作成**
+## **個別の動作の作成**
 
-【[Sequence.addEffect](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/sequence/#addEffect)】を呼び出してエフェクトを作成し、【[getBehaviors](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/effect/#getBehaviors)】コレクションにアクセスします。プリセットはこのコレクションを自動的に埋めることができます。プリセットを拡張する場合はその操作を保持し、意図的に置き換える場合は【[clear](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/behaviorcollection/#clear)】を使用します。
+[Sequence.addEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/sequence/#addEffect) を呼び出してエフェクトを作成し、[getBehaviors](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effect/#getBehaviors) コレクションにアクセスします。プリセットはこのコレクションを自動的に設定できます。プリセットを拡張する場合はその操作を保持し、意図的に置き換える場合は [clear](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/#clear) を使用します。
 
-【[BehaviorFactory](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/behaviorfactory/)】は以下に示す 8 種類のビヘイビアを生成します。モーションは【[Build a Motion Path](#build-a-motion-path)】で扱います。各スニペットはモジュールのインポートを含み、`aspose.slides.via.java` と `java` パッケージがインストールされた環境で Node.js スクリプトとして実行できます。ファイル作成例は、出力を読み取る例の前に実行してください。後の編集例では使用する出力ファイルを明示します。
+[BehaviorFactory](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/) は以下に示す 8 つの動作タイプを作成します。モーションは [モーション パスの構築](#build-a-motion-path) で取り上げられています。各スニペットにはモジュールのインポートが含まれ、`aspose.slides.via.java` と `java` パッケージがインストールされていれば Node.js スクリプトとして実行できます。出力を読む例より先にファイル作成例を実行してください。後続の編集例では使用する出力ファイルを示しています。
 
 ### **回転**
 
-【[createRotationEffect](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/behaviorfactory/#createRotationEffect)】で回転ビヘイビアを作成します。【[getBy](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/rotationeffect/#getBy)】は相対角度（度）を指定し、【[getFrom](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/rotationeffect/#getFrom)】と【[getTo](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/rotationeffect/#getTo)】は開始点と終了点を指定します。
+[createRotationEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createRotationEffect) を使用して回転を作成します。[getBy](https://reference.aspose.com/slides/nodejs-java/aspose.slides/rotationeffect/#getBy) は相対角度（度）を指定し、[getFrom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/rotationeffect/#getFrom) と [getTo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/rotationeffect/#getTo) はエンドポイントを指定します。
 
-この例は Spin エフェクトから始め、プリセットの操作を 1 つの回転ビヘイビアに置き換え、その操作に 2 秒の期間を設定します。90 度の相対角度は図形の開始向きから 1/4 回転することを意味するため、明示的な開始角度は不要です。
+この例は Spin エフェクトで開始し、プリセットの操作を 1 つの回転動作に置き換え、継続時間を 2 秒に設定します。90 度の相対角度はシェイプの開始向きから 1/4 回転を表すため、明示的な開始角度は不要です。
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -68,13 +68,13 @@ try {
 }
 ```
 
-`rotation.pptx` には 1 つの図形と 1 つの回転ビヘイビアが含まれます。以下のコレクション、タイミング、回転編集例はこのファイルを使用します。
+`rotation.pptx` には 1 つのシェイプと 1 つの回転動作が含まれます。以下のコレクション、タイミング、回転編集例はこのファイルを使用します。
 
 ### **拡大縮小**
 
-【[createScaleEffect](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/behaviorfactory/#createScaleEffect)】に X/Y パーセンテージを指定します。【[getFrom](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/scaleeffect/#getFrom)】と【[getTo](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/scaleeffect/#getTo)】は開始サイズと終了サイズを、【[getBy](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/scaleeffect/#getBy)】は相対変化を表します。ここでは 100 が元のサイズを意味します。
+[createScaleEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createScaleEffect) を X/Y パーセントで使用します。[getFrom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/scaleeffect/#getFrom) と [getTo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/scaleeffect/#getTo) は開始サイズと終了サイズを表し、[getBy](https://reference.aspose.com/slides/nodejs-java/aspose.slides/scaleeffect/#getBy) は相対変化を表します。ここで 100 は元のサイズです。
 
-この例は両寸法を 100% から 125% に 2 秒かけて拡大します。水平・垂直のパーセンテージを同等にすると図形の比率が保たれ、異なるパーセンテージにすると一方の寸法が伸びます。
+この例は両方の次元を 100% から 125% に 2 秒間で拡大します。水平・垂直のパーセンテージを同じにするとシェイプの比率が保たれ、異なるパーセンテージにすると一方の次元がより伸びます。
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -103,11 +103,11 @@ try {
 }
 ```
 
-### **色**
+### **カラー**
 
-【[createColorEffect](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/behaviorfactory/#createColorEffect)】で塗りを青からオレンジに変更します。【[getFrom](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/coloreffect/#getFrom)】と【[getTo](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/coloreffect/#getTo)】は色、【[getBy](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/coloreffect/#getBy)】は色のオフセットです。【[Behavior.getProperties](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/behavior/#getProperties)】はアニメーション対象の属性を示します。
+[ColorEffect.setColorSpace](https://reference.aspose.com/slides/nodejs-java/aspose.slides/coloreffect/#setColorSpace) で [getFrom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/coloreffect/#getFrom) と [getTo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/coloreffect/#getTo) の塗りつぶしカラー間の補間方法を選択します。[ColorSpace.RGB](https://reference.aspose.com/slides/nodejs-java/aspose.slides/colorspace/#RGB) は赤・緑・青チャネルを補間し、HSL は色相・彩度・明度を使用します。HSL の場合、[ColorEffect.setDirection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/coloreffect/#setDirection) で色相輪上の [clockwise or counterclockwise](https://reference.aspose.com/slides/nodejs-java/aspose.slides/colordirection/) の経路を選びます。どちらの方向もシェイプはその場に留まり、開始色から終了色へ再生します。
 
-図形の単色塗りは青で初期化され、アニメーションの開始色と一致します。塗り色属性を選択すると、ビヘイビアが図形のどの部分を変更すべきかが決まります。色の終点だけでは属性は特定できません。保存されたエフェクトは 2 秒でオレンジに変化することを記述しています。
+この例は [createColorEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createColorEffect) を使って 3 つの長方形の塗りを赤から青へアニメーションします。すべて同時に開始し、6 秒間再生します。
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -117,34 +117,51 @@ const presentation = new aspose.slides.Presentation();
 try {
     const slide = presentation.getSlides().get_Item(0);
 
-    const shape = slide.getShapes().addAutoShape(aspose.slides.ShapeType.Rectangle, 100, 100, 160, 80);
-    shape.getFillFormat().setFillType(java.newByte(aspose.slides.FillType.Solid));
-    shape.getFillFormat().getSolidFillColor().setColor(java.getStaticFieldValue("java.awt.Color", "BLUE"));
-
-    const effect = slide.getTimeline().getMainSequence().addEffect(shape, aspose.slides.EffectType.ChangeFillColor, aspose.slides.EffectSubtype.None, aspose.slides.EffectTriggerType.OnClick);
-    effect.getBehaviors().clear();
-
     const factory = new aspose.slides.BehaviorFactory();
-    const color = factory.createColorEffect();
-    color.getProperties().add(aspose.slides.BehaviorProperty.getFillColor().getValue());
-    color.getFrom().setColor(java.getStaticFieldValue("java.awt.Color", "BLUE"));
-    const orange = java.newInstanceSync("java.awt.Color", 255, 165, 0);
-    color.getTo().setColor(orange);
-    color.getTiming().setDuration(2);
 
-    effect.getBehaviors().add(color);
+    const red = java.getStaticFieldValue("java.awt.Color", "RED");
+    const blue = java.getStaticFieldValue("java.awt.Color", "BLUE");
+    const labels = ["RGB", "HSL clockwise", "HSL counterclockwise"];
+    const spaces = [aspose.slides.ColorSpace.RGB, aspose.slides.ColorSpace.HSL, aspose.slides.ColorSpace.HSL];
+    const directions = [aspose.slides.ColorDirection.Clockwise, aspose.slides.ColorDirection.Clockwise, aspose.slides.ColorDirection.CounterClockwise];
 
-    presentation.save("color.pptx", aspose.slides.SaveFormat.Pptx);
+    let x = 30;
+    for (let i = 0; i < labels.length; i++) {
+        const shape = slide.getShapes().addAutoShape(aspose.slides.ShapeType.Rectangle, x, 190, 210, 120);
+        shape.addTextFrame(labels[i]);
+        shape.getFillFormat().setFillType(java.newByte(aspose.slides.FillType.Solid));
+        shape.getFillFormat().getSolidFillColor().setColor(red);
+
+        const effect = slide.getTimeline().getMainSequence().addEffect(shape, aspose.slides.EffectType.ChangeFillColor, aspose.slides.EffectSubtype.None, aspose.slides.EffectTriggerType.WithPrevious);
+        effect.getBehaviors().clear();
+
+        const color = factory.createColorEffect();
+        color.getProperties().add(aspose.slides.BehaviorProperty.getFillColor().getValue());
+        color.getFrom().setColor(red);
+        color.getTo().setColor(blue);
+        color.setColorSpace(spaces[i]);
+        color.setDirection(directions[i]);
+        color.getTiming().setDuration(6);
+        effect.getBehaviors().add(color);
+
+        x += 225;
+    }
+
+    presentation.save("color-spaces.pptx", aspose.slides.SaveFormat.Pptx);
 } finally {
     presentation.dispose();
 }
 ```
 
+`color-spaces.pptx` を PowerPoint で開き **F5** キーでスライドショーを開始してください。トランジション途中の塗りの様子を確認します。RGB 長方形は濃い紫を通り、時計回り HSL 長方形は緑を通り、反時計回り HSL 長方形は明るいマゼンタを通ります。
+
+![Three rectangles changing from red to blue in PowerPoint through dark purple, green, and magenta respectively.](color-spaces.gif)
+
 ### **フィルタ**
 
-【[createFilterEffect](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/behaviorfactory/#createFilterEffect)】でワイプを選択します。【[getType](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/filtereffect/#getType)】、【[getSubtype](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/filtereffect/#getSubtype)】、【[getReveal](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/filtereffect/#getReveal)】はそれぞれフィルタ、方向、表示/非表示を指定します。
+[createFilterEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createFilterEffect) を使用してワイプを選択します。[getType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/filtereffect/#getType)、[getSubtype](https://reference.aspose.com/slides/nodejs-java/aspose.slides/filtereffect/#getSubtype)、[getReveal](https://reference.aspose.com/slides/nodejs-java/aspose.slides/filtereffect/#getReveal) がフィルタ、方向、表示/非表示を指定します。
 
-この例は右方向サブタイプで図形を表示する 2 秒のワイプを構成します。フィルタ設定はエフェクト内のビヘイビアに属するため、プリセットの元の操作を除去した後に設定します。
+この例は右方向サブタイプでシェイプを表示する 2 秒のワイプを構成します。フィルタ設定はエフェクト内部の動作に属するため、プリセットの元の操作を除去した後に設定します。
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -176,9 +193,9 @@ try {
 
 ### **プロパティ**
 
-【[createPropertyEffect](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/behaviorfactory/#createPropertyEffect)】で不透明度をアニメーションします。【[getFrom](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/propertyeffect/#getFrom)】、【[getTo](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/propertyeffect/#getTo)】、【[getBy](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/propertyeffect/#getBy)】は文字列で、【[getValueType](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/propertyeffect/#getValueType)】と【[getCalcMode](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/propertyeffect/#getCalcMode)】で解釈されます。3 つすべてを無差別に設定するのではなく、終点または相対オフセットのいずれかを選択してください。
+[createPropertyEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createPropertyEffect) を使用して不透明度をアニメーションします。[getFrom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/propertyeffect/#getFrom)、[getTo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/propertyeffect/#getTo)、[getBy](https://reference.aspose.com/slides/nodejs-java/aspose.slides/propertyeffect/#getBy) は文字列で、[getValueType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/propertyeffect/#getValueType) と [getCalcMode](https://reference.aspose.com/slides/nodejs-java/aspose.slides/propertyeffect/#getCalcMode) により解釈されます。3 つすべてを無差別に設定するのではなく、エンドポイントまたは相対オフセットを選択してください。
 
-ここでは属性として不透明度を選び、数値文字列は 25% の不透明度から完全不透明度への変化を表します。線形補間によりその間が徐々に変化します。この例を別の属性に適用する場合は、属性に適した値タイプと終点値を選択してください。
+ここでは属性として不透明度を選び、数値文字列は 25% の不透明度から完全不透明へ変化させます。線形補間により徐々に変化します。この例を他の属性に適用する場合は、属性に適した値タイプとエンドポイント値を選択してください。
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -212,9 +229,9 @@ try {
 
 ### **設定**
 
-【[createSetEffect](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/behaviorfactory/#createSetEffect)】で【[getTo](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/seteffect/#getTo)】を使って可視性を設定します。セットビヘイビアは終点間を補間しません。
+[createSetEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createSetEffect) を使用して [getTo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/seteffect/#getTo) により可視性を設定します。設定動作はエンドポイント間を補間しません。
 
-この例は可視性属性を選択し、ビヘイビアが実行されると文字列 `visible` を割り当てます。最小構成のプレゼンテーションでは矩形は既に表示されているため、単独では目立った視覚変化はありません。この操作は、図形が非表示になるタイミングや表示になるタイミングを制御する他の効果と組み合わせる際に有用です。
+この例は可視性属性を選択し、動作実行時に文字列 `visible` を割り当てます。最小限のプレゼンテーションで矩形はすでに可視のため、単体では顕著な視覚変化はありません。より大きなエフェクトの一部として、シェイプの非表示/表示タイミングを制御する際に有用です。
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -244,9 +261,9 @@ try {
 
 ### **コマンド**
 
-【[createCommandEffect](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/behaviorfactory/#createCommandEffect)】を使用し、【[getType](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/commandeffect/#getType)】、【[getCommandString](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/commandeffect/#getCommandString)】、【[getShapeTarget](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/commandeffect/#getShapeTarget)】を設定します。作業ディレクトリに `sample.wav` という名前の WAV 録音ファイルを置いてください。この例は【[addAudioFrameEmbedded](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/shapecollection/#addAudioFrameEmbedded)】で埋め込み、再生コマンドをオーディオフレームに付加します。
+[createCommandEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createCommandEffect) を使用し、[getType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/commandeffect/#getType)、[getCommandString](https://reference.aspose.com/slides/nodejs-java/aspose.slides/commandeffect/#getCommandString)、[getShapeTarget](https://reference.aspose.com/slides/nodejs-java/aspose.slides/commandeffect/#getShapeTarget) を構成します。作業ディレクトリに `sample.wav` という名前の WAV 録音を配置してください。この例は [addAudioFrameEmbedded](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addAudioFrameEmbedded) で埋め込み、再生コマンドをオーディオフレームに付与します。
 
-オーディオフレームはエフェクトのターゲットでもあり、コマンドのターゲットでもあります。これにより再生リクエストが埋め込み音声に結び付けられます。コマンド文字列だけではどのメディアオブジェクトを制御するかは特定できません。エフェクトはスライドショー中のクリックで開始するよう設定されています。
+オーディオフレームはエフェクトのターゲットでもありコマンドのターゲットでもあります。これにより再生要求が埋め込み録音に結び付けられ、単なるコマンド文字列だけではどのメディアオブジェクトを制御するかが特定できません。エフェクトはスライドショー中のクリックで開始するように構成されています。
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -280,13 +297,13 @@ try {
 }
 ```
 
-保存するとコマンドは `command.pptx` に格納されますが、再生は行われません。再生には、コマンドとそのメディアターゲットをサポートするスライドショー プレイヤーが必要です。
+保存するとコマンドは `command.pptx` に格納されますが、録音は再生されません。再生にはコマンドとメディア対象をサポートするスライドショー プレイヤーが必要です。
 
-## **ビヘイビア コレクションの管理**
+## **動作コレクションの管理**
 
-【[BehaviorCollection](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/behaviorcollection/)】は 【[add](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/behaviorcollection/#add)】、【[insert](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/behaviorcollection/#insert)】、【[remove](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/behaviorcollection/#remove)】、【[removeAt](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/behaviorcollection/#removeAt)】をサポートします。この例は `rotation.pptx` を開き、拡大縮小ビヘイビアを追加し、回転の前に挿入し、回転を削除します。削除して再挿入すると、オブジェクトはコピーされずに位置だけが変更されます。
+[BehaviorCollection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/) は [add](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/#add)、[insert](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/#insert)、[remove](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/#remove)、[removeAt](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/#removeAt) をサポートします。この例は `rotation.pptx` を開き、スケールを追加し、回転の前に移動させ、回転を削除します。同一オブジェクトを削除して再挿入するとコピーは作成されず位置だけが変更されます。
 
-編集の順序はコレクションを「回転→拡大縮小」から「拡大縮小→回転」へ、最終的に「拡大縮小のみ」に変えます。インデックスは現在のコレクションを基準にするため、再順序化後の回転の新しいインデックスを使用して削除します。最終的な列挙で保存されるビヘイビアを確認します。
+編集の順序はコレクションを回転‑スケール → スケール‑回転 → スケール のみへと変化させます。インデックスは現在のコレクションを基準とするため、再配置後の回転の新しいインデックスが削除に使用されます。最終的な列挙で保存される動作が確認できます。
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -319,17 +336,17 @@ try {
 }
 ```
 
-出力は `ScaleEffect` だけです。コレクションの順序だけではビヘイビアが順に実行されるわけではありません。すべての操作を置き換えるときのみコレクションをクリアしてください。
+出力は `ScaleEffect` だけで、スケーリングのみが残ります。コレクションの順序だけでは動作を連続再生させるスケジューリングにはなりません。すべての操作を置き換える場合だけコレクションをクリアしてください。
 
-## **ビヘイビア タイミングの設定**
+## **動作タイミングの設定**
 
-【[Behavior.getTiming](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/behavior/#getTiming)】は【[Timing](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/timing/)】を公開し、【[Effect.getTiming](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/effect/#getTiming)】とは独立しています。エフェクトのタイミングはエフェクト全体をスケジュールし、ビヘイビアのタイミングはその内部の操作を記述します。
+[Behavior.getTiming](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behavior/#getTiming) は [Timing](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/) を公開し、[Effect.getTiming](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effect/#getTiming) とは独立しています。エフェクトのタイミングはエフェクト全体をスケジュールし、動作のタイミングはその内部の操作を記述します。
 
 ### **期間、遅延、繰り返し、加速の設定**
 
-`rotation.pptx` を開き、期間 (**[getDuration](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/timing/#getDuration)**) とトリガ遅延 (**[getTriggerDelayTime](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/timing/#getTriggerDelayTime)**) を秒単位で設定し、繰り返し回数を **[setRepeatCount](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/timing/#setRepeatCount)** で構成します。**[getAccelerate](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/timing/#getAccelerate)** と **[getDecelerate](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/timing/#getDecelerate)** は期間の割合で、合計が 1 を超えないようにします。
+`rotation.pptx` を開き、秒単位で期間 ([getDuration](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getDuration)) とトリガー遅延 ([getTriggerDelayTime](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getTriggerDelayTime)) を設定し、[setRepeatCount](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#setRepeatCount) で繰り返し回数を構成します。[getAccelerate](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getAccelerate) と [getDecelerate](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getDecelerate) は期間の分数で、合計が 1 以下になるようにします。
 
-入力ファイルは回転例で作成したものです。最初のビヘイビアが回転であることがわかっています。この例はそのビヘイビアのタイミングだけを変更し、90 度の角度はそのままです。角度とタイミングを分離しておくと、アニメーションを再構築せずに速度調整が容易になります。
+入力ファイルは回転例で作成したもので、最初の動作が回転であることが分かっています。この例はその動作のタイミングだけを変更し、90 度の角度はそのまま保持します。角度とタイミングを分離しておくと、アニメーションを再構築せずにペース調整が容易になります。
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -352,33 +369,33 @@ try {
 }
 ```
 
-このビヘイビアは 2 秒の期間、0.5 秒の遅延、繰り返し回数 3 を使用します。期間の最初と最後の 20% が加速と減速に使われます。
+この動作は 2 秒の期間、0.5 秒の遅延、繰り返し回数 3 で構成されます。期間の最初と最後の 20% が加速および減速に使用されます。
 
-他の繰り返しポリシーとして **[getRepeatDuration](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/timing/#getRepeatDuration)**、**[getRepeatUntilEndSlide](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/timing/#getRepeatUntilEndSlide)**、**[getRepeatUntilNextClick](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/timing/#getRepeatUntilNextClick)** があります。すべて同時に有効にせず、目的に合ったポリシーを選択してください。**[getAutoReverse](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/timing/#getAutoReverse)** は前進後に逆再生します。加速と減速は連続的な変化に適用され、離散的な代入やコマンドには適用されません。
+その他の繰り返しポリシーには [getRepeatDuration](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getRepeatDuration)、[getRepeatUntilEndSlide](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getRepeatUntilEndSlide)、[getRepeatUntilNextClick](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getRepeatUntilNextClick) があり、すべて同時に有効にせずに 1 つを選択してください。[getAutoReverse](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getAutoReverse) は前方再生の後に逆再生を行います。加速と減速は連続的な変化に適用され、離散的な代入やコマンドには適用されません。
 
-## **モーション パスの作成**
+## **モーション パスの構築**
 
-【[createMotionEffect](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/behaviorfactory/#createMotionEffect)】でモーションを作成します。**[getFrom](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/motioneffect/#getFrom)**、**[getTo](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/motioneffect/#getTo)**、**[getBy](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/motioneffect/#getBy)** はパーセンテージベースの座標またはオフセットを表します。編集可能なルートが必要な場合は 【[MotionPath](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/motionpath/)】 を作成し、**[MotionEffect.setPath](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/motioneffect/#setPath)** で割り当てます。**[MotionPath](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/motionpath/)** はパスコマンドを保持します。
+[createMotionEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createMotionEffect) を使用してモーションを作成します。[getFrom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioneffect/#getFrom)、[getTo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioneffect/#getTo)、[getBy](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioneffect/#getBy) はパーセンテージベースの座標またはオフセットを示します。編集可能なルートが必要な場合は [MotionPath](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motionpath/) を作成し、[MotionEffect.setPath](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioneffect/#setPath) で割り当てます。[MotionPath](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motionpath/) はパスコマンドを保持します。
 
-**[MotionCommandPathType](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/motioncommandpathtype/)** は操作を選択します：
+[MotionCommandPathType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioncommandpathtype/) は操作を選択します:
 
-| コマンド | ポイント数 | 意味 |
+| コマンド | ポイント | 意味 |
 | --- | --- | --- |
-| MoveTo | 1 | 開始位置を設定します。 |
-| LineTo | 1 | 直線セグメントの終点まで移動します。 |
-| CurveTo | 3 | 2 つの制御点と終点で定義された三次ベジェ曲線に従います。 |
-| CloseLoop | 0 | 開始位置に戻ります。 |
-| End | 0 | パスを終了します。 |
+| MoveTo | One | 開始位置を設定します。 |
+| LineTo | One | 直線セグメントの終点まで移動します。 |
+| CurveTo | Three | 2 つの制御点と終点で定義された三次ベジェ曲線に従います。 |
+| CloseLoop | None | 開始位置に戻ります。 |
+| End | None | パスを終了します。 |
 
-**[MotionPathPointsType](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/motionpathpointstype/)** はコーナーやスムーズ点など、ポイントの編集特性を記述します。コマンドタイプの代替ではありません。下の曲線例では曲線ポイントタイプ、直線セグメントではコーナーポイントタイプを使用します。
+[MotionPathPointsType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motionpathpointstype/) はコーナー点やスムーズ点など、点の編集特性を示します。コマンドタイプを置き換えるものではありません。下の曲線例では曲線点タイプを、直線セグメントではコーナー点タイプを使用してください。
 
-パス座標はスライド寸法に正規化されます。X の変位 0.25 はスライド幅の 1/4 を表し、0.25 ポイントではありません。Y は下方向が正です。絶対コマンドはパス座標系で位置を指定し、相対コマンドは現在位置からのオフセットを指定します。これは **[getOrigin](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/motioneffect/#getOrigin)**（パスの基準フレーム選択）や **[getPathEditMode](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/motioneffect/#getPathEditMode)**（図形移動時のパス動作制御）とは別です。
+パス座標はスライド寸法に正規化されます。X の 0.25 はスライド幅の 1/4 を表し、0.25 ポイントではありません。Y は下方向が正です。絶対コマンドはパス座標系で位置を指定し、相対コマンドは現在位置からのオフセットを指定します。これは [getOrigin](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioneffect/#getOrigin) がパスの基準フレームを選択し、[getPathEditMode](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioneffect/#getPathEditMode) がシェイプ移動時のパスの動作を制御することとは別です。
 
 ### **直線パスの作成**
 
-開始点、1 本の直線セグメント、終了コマンドを持つモーションビヘイビアを作成します。**[MotionPath.add](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/motionpath/#add)** はコマンドタイプ、ポイント配列、ポイントタイプ、相対座標フラグを受け取ります。
+開始点、1 本の直線セグメント、終了コマンドからなるモーション動作を作成します。[MotionPath.add](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motionpath/#add) はコマンドタイプ、点配列、点タイプ、相対座標フラグを受け取ります。
 
-開始コマンドは (0, 0) を設定し、線は (0.25, 0) で終わります。これによりスライド幅の 1/4 の水平変位が得られます。終了コマンドには座標ポイントはありません。パスを割り当てた後、モーションビヘイビアをエフェクトに追加すると、そのルートが矩形に結び付けられます。
+開始コマンドは (0, 0) を設定し、直線は (0.25, 0) で終わり、スライド幅の 1/4 の水平変位になります。終了コマンドには座標点はありません。パスを割り当てた後、モーション動作をエフェクトに追加すると、そのルートが矩形に接続されます。
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -412,13 +429,13 @@ try {
 }
 ```
 
-`motion.pptx` には 3 つのパスコマンドを持つ 1 つのモーションビヘイビアが含まれます。以下のファイル編集例はこの既知の構造を使用します。
+`motion.pptx` には 3 つのパスコマンドを持つ 1 つのモーション動作が含まれます。以下のファイル編集例はこの構造を前提にしています。
 
 ### **絶対座標と相対座標の比較**
 
-この 2 つのパスオブジェクトは同じルートを表します。絶対コマンドは (0.3, 0.1) に終わり、相対コマンドは現在位置に (0.1, 0.1) を加えて (0.2, 0) になります。
+この 2 つのパスオブジェクトは同じルートを表します。絶対コマンドは (0.3, 0.1) で終了し、相対コマンドは現在位置に (0.1, 0.1) を加えて (0.2, 0) となります。
 
-両パスは同じ開始位置です。相対線の場合は X と Y のオフセットを現在位置に加えて終点を求め、絶対線の場合は終点を直接読み取ります。フラグだけを切り替えて座標変換を行わないと、別のルートになります。
+両方のパスは同じ開始位置です。相対直線の場合は現在位置に X と Y のオフセットを加えて終点を求め、絶対直線の場合は直接終点を読むだけです。フラグだけを切り替えて座標を変換しないと別のルートになってしまいます。
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -433,13 +450,13 @@ relativePath.add(aspose.slides.MotionCommandPathType.MoveTo, java.newArray("java
 relativePath.add(aspose.slides.MotionCommandPathType.LineTo, java.newArray("java.awt.geom.Point2D$Float", [java.newInstanceSync("java.awt.geom.Point2D$Float", java.newFloat(0.1), java.newFloat(0.1))]), aspose.slides.MotionPathPointsType.Corner, true);
 ```
 
-いずれかのパスをモーションビヘイビアに割り当ててプレゼンテーションで使用できます。最後の Boolean 引数はそのコマンドの座標が相対かどうかを選択します。
+いずれかのパスをモーション動作に割り当ててプレゼンテーションで使用してください。最後の Boolean 引数はそのコマンドの相対座標使用を選択します。
 
 ### **直線を曲線に置き換える**
 
-`motion.pptx` を開き、直線コマンドを三次ベジェ曲線に置き換えます。最初に 2 つの制御点を、次に終点を指定します。
+`motion.pptx` を開き、直線コマンドを三次ベジェ曲線に置き換えます。まず 2 つの制御点を提供し、続いて終点を指定します。
 
-開始位置は前のコマンドで供給されます。最初の 2 点が曲線を形作り、3 点目が目的地です。3 点が連続した目的地というわけではありません。コマンドタイプ、ポイント編集タイプ、ポイント配列を同時に更新すると、セグメントが新しいジオメトリと整合します。
+開始位置は前のコマンドが提供します。最初の 2 点が曲線を形作り、3 番目が目的地です。3 番目は連続した目的地ではありません。コマンドタイプ、点編集タイプ、点配列を同時に更新すると、新しいジオメトリに合わせてセグメントが一貫します。
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -461,17 +478,23 @@ try {
 }
 ```
 
-`curve.pptx` のパスは依然として 3 つのコマンドを持ちますが、真ん中のコマンドが曲線を定義しています。
+`curve.pptx` のパスは依然として 3 つのコマンドを持ち、中央コマンドが曲線になっています。
+
+<!-- visual-explanation:custom-animation:start -->
+[![Orange straight segment ends at .25,0; its blue cubic replacement uses two labelled control points and ends at .3,.1.](visual-custom-animation-b1f00ab59d82.svg)](visual-custom-animation-b1f00ab59d82.svg)
+
+*元の直線は (0.25, 0) で終わります。その青い曲線置換は制御点 (0.1, 0) と (0.2, 0.1) を使用し、最終的に (0.3, 0.1) で終了します。前のコマンドが開始位置を供給し、制御点は連続した終点ではありません。*
+<!-- visual-explanation:custom-animation:end -->
 
 ## **保存されたパスの検査と編集**
 
-各 【[MotionCmdPath](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/motioncmdpath/)】は 【[getPoints](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/motioncmdpath/#getPoints)】、【[getCommandType](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/motioncmdpath/#getCommandType)】、【[getPointsType](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/motioncmdpath/#getPointsType)】、【[isRelative](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/motioncmdpath/#isRelative)】を公開します。以下の例は `motion.pptx` の既知の 3 コマンドパスを使用します。任意の入力の場合は、対象エフェクトを特定し、インデックスで編集する前にコマンドタイプとポイント数を確認してください。
+各 [MotionCmdPath](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioncmdpath/) は [getPoints](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioncmdpath/#getPoints)、[getCommandType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioncmdpath/#getCommandType)、[getPointsType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioncmdpath/#getPointsType)、[isRelative](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioncmdpath/#isRelative) を公開します。以下の例は `motion.pptx` の既知の 3 コマンドパスを使用します。任意の入力に対しては、編集前に対象エフェクトを特定し、コマンドタイプと点数をインデックスで確認してください。
 
 ### **コマンドと座標の読み取り**
 
-パスを変更せずに読み取ります。終了コマンドと閉ループコマンドはポイントを必要としないため、null のポイント配列を許容します。
+パスを変更せずに読み取ります。終了コマンドや閉ループコマンドは点が不要なため、null の点配列に備えてください。
 
-出力は各数値コマンドタイプと相対座標フラグの組み合わせを示し、その後にポイントを列挙します。これにより、パスを変更する前に終点とオフセットを区別できます。曲線は 3 点を、直線は 1 点だけを一覧表示します。
+出力は各数値コマンドタイプと相対座標フラグをペアで示し、続いて点を列挙します。これにより、パスを変更する前にエンドポイントとオフセットを区別できます。曲線は 3 点を、ここでは直線は 1 点だけを列挙します。
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -498,13 +521,13 @@ try {
 }
 ```
 
-この一覧には開始点、絶対線 (0.25, 0) の終点、そして終了コマンドが含まれます。
+リストには開始点、絶対直線 (0.25, 0) および終了コマンドが含まれます。
 
-### **終点の変更**
+### **エンドポイントの変更**
 
-`motion.pptx` を開き、直線のポイント配列を置き換えて終点を移動します。
+`motion.pptx` を開き、直線の点配列を置き換えてエンドポイントを移動します。
 
-入力ファイルではインデックス 0 が開始コマンド、インデックス 1 が直線です。直線の単一ポイントを置き換えると、コマンドタイプ、タイミング、コレクション内の位置は変わらず、目的地だけが変更されます。コマンドが絶対座標を使用しているため、新しいペアはオフセットではなく位置を指定します。
+入力ファイルではインデックス 0 が開始コマンド、インデックス 1 が直線です。直線の単一点を置き換えることで、コマンドタイプ、タイミング、コレクション内位置を変えずに目的地だけを変更できます。コマンドは絶対座標を使用しているため、新しいペアは位置を指定します。
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -523,13 +546,13 @@ try {
 }
 ```
 
-`motion-endpoint.pptx` の線は (0.4, 0.1) で終わり、元のファイルは変更されません。
+`motion-endpoint.pptx` の直線は (0.4, 0.1) で終わり、元ファイルは変更されません。
 
 ### **セグメントの置き換え**
 
-【[insert](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/motionpath/#insert)】 と 【[removeAt](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/motionpath/#removeAt)】 を使用して `motion.pptx` の線を置き換えます。挿入により古い線はインデックス 2 にシフトします。
+[insert](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motionpath/#insert) と [removeAt](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motionpath/#removeAt) を使用して `motion.pptx` の直線を置き換えます。挿入により古い直線はインデックス 2 にシフトします。
 
-この操作は既存座標の編集ではなく、コマンドオブジェクト自体の置換を示します。挿入後、一時的にコレクションは開始コマンド、新しい線、古い線、終了コマンドの 4 要素になります。インデックス 2 を削除すると古い線が破棄され、新しいルートが残ります。
+これは既存座標を編集するのではなく、コマンドオブジェクト自体を置き換える例です。挿入後、コレクションは開始コマンド、新しい直線、古い直線、終了コマンドの順に一時的に含まれます。インデックス 2 を削除すると古い直線が除去され、新しいルートが残ります。
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -550,13 +573,13 @@ try {
 }
 ```
 
-保存されたパスは依然として 3 つのコマンドを持ち、新しい線は (0.2, 0.1) で終わり、最後に終了コマンドが続きます。
+保存されたパスは依然として 3 つのコマンドを持ち、新しい直線は (0.2, 0.1) で終わり、終了コマンドが最後に位置します。
 
-## **既存ビヘイビアの変更と検証**
+## **既存動作の修正と検証**
 
-ビヘイビアのインデックスが不明な場合はタイプで選択します。この例は `rotation.pptx` を開き、【[RotationEffect](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/rotationeffect/)】を見つけて角度を変更し、再オープン後に保存された値を確認します。
+動作のインデックスが不明な場合はタイプで選択します。この例は `rotation.pptx` を開き、[RotationEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/rotationeffect/) を見つけて角度を変更し、再オープン後に保存された値を確認します。
 
-タイプチェックにより、回転でないビヘイビアはループでスキップされます。2 回目の読み込みは保存されたファイルを別のプレゼンテーション オブジェクトに読み込むため、比較はメモリ上の値ではなく永続化されたデータを対象とします。この例は対象エフェクトがメインシーケンスの最初にあることを前提としていますが、タイプでビヘイビアを選択しても任意のプレゼンテーションで正しいエフェクトが見つかるとは限りません。
+タイプチェックにより、回転でない動作はループでスキップされます。2 回目のロードは保存されたファイルを別のプレゼンテーション オブジェクトに読み込み、比較はメモリ上の値ではなく永続化データを確認します。この例は既知のエフェクトがメインシーケンスの最初にあることを前提としていますが、タイプで動作を選択しても任意のプレゼンテーションで正しいエフェクトが見つかるとは限りません。
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -595,41 +618,41 @@ try {
 }
 ```
 
-出力は `Rotation preserved: true` です。同様のタイプチェック パターンを他のビヘイビアにも適用してください。完全な保存チェックでは、対象図形、エフェクト、ビヘイビアタイプと順序、タイミング、パスコマンドを比較し、浮動小数点値には数値許容差を使用します。アニメーション構成が不明なプレゼンテーションについては、[Shape Animations の読み取り](/slides/ja/nodejs-java/shape-animation/#read-shape-animations) を参照し、メインシーケンスとインタラクティブシーケンスを走査してください。
+出力は `Rotation preserved: true` です。その他の動作でも同様のタイプチェック パターンを適用してください。完全な保存確認には、対象シェイプ、エフェクト、動作タイプと順序、タイミング、パスコマンドを比較し、浮動小数点値には数値許容誤差を使用します。アニメーションレイアウトが不明なプレゼンテーションについては、[Read Shape Animations](/slides/ja/nodejs-java/shape-animation/#read-shape-animations) でメインおよびインタラクティブシーケンスの走査方法を参照してください。
 
-## **ビヘイビアの順序、プリセット、再生**
+## **動作の順序、プリセット、再生**
 
-【[BehaviorCollection](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/behaviorcollection/)】の順序はエフェクト内の操作の保存順序です。これは「前のビヘイビアが自動的に待機する」プレイリストではありません。スケジューリングはタイミングとエフェクト全体が決定します。ビヘイビアは重複して実行でき、同一プロパティへの操作は 【[getAdditive](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/behavior/#getAdditive)】 や 【[getAccumulate](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/behavior/#getAccumulate)】 を通じて相互作用することがあります。単にコレクションの順序を変えるだけで「移動、次に回転」を実現しようとしないでください。明示的なタイミングや別エフェクトを使用してください（[Shape Animation](/slides/ja/nodejs-java/shape-animation/) 参照）。
+[BehaviorCollection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/) の順序はエフェクトの操作が保存される順序です。これ自体が「前の動作が終わるまで待つ」プレイリストではなく、タイミングとエフェクトがスケジューリングを決定します。動作は重なり合うことができ、同一プロパティへの操作は [getAdditive](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behavior/#getAdditive) や [getAccumulate](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behavior/#getAccumulate) を介して相互作用します。「移動→回転」のようにコレクション順序だけでスケジュールしようとしないでください。明示的なタイミング設定または [Shape Animation](/slides/ja/nodejs-java/shape-animation/) で説明されているように別エフェクトを使用してください。
 
-エフェクトの 【[getType](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/effect/#getType)】 と 【[getSubtype](https://reference.aspose.com/slides/ja/nodejs-java/aspose.slides/effect/#getSubtype)】はプリセットを記述しますが、編集されたビヘイビア ツリーの完全な記述ではありません。ビヘイビアをカスタマイズする前に、プリセットとサブタイプを選択してください。プリセットを変更するとコレクションが再構築され、カスタム操作が失われることがあります。例えば、カスタム Spin エフェクトを Fade に変更すると、回転ビヘイビアはセットやフィルタ ビヘイビアに置き換えられます。プリセットやサブタイプを変更した後はコレクションを再度検査してください。プリセットのビヘイビアをクリアすると、プリセットが必要とする可視化や初期化操作も失われる可能性があります。この例では可視図形を使用し、ビヘイビアを置き換えているため、すべてのプリセット実装を再構築しているわけではありません。
+エフェクトの [getType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effect/#getType) と [getSubtype](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effect/#getSubtype) はプリセットを記述しますが、編集された動作ツリーの完全な記述ではありません。カスタマイズ前にプリセットとサブタイプを選択してください。プリセットを変更するとコレクションが再構築され、カスタム操作が失われる可能性があります。たとえば、カスタム Spin エフェクトを Fade に変更すると回転動作が set と filter に置き換えられます。プリセットやサブタイプを変更した後はコレクションを再度確認してください。プリセットの動作をクリアすると、プリセットが必要とする可視化や初期化操作も削除される可能性があります。例では明示的に可視シェイプを使用し、動作を置き換えているため、すべてのプリセット実装を再構築しているわけではありません。
 
-## **形式互換性**
+## **フォーマット互換性**
 
-保存されたビヘイビア ツリーがすべてのビューアやエクスポート レンダラで同一の再生を保証するわけではありません。保存データとレンダリング結果を個別に確認してください。
+保存された動作ツリーがすべてのビューアやエクスポートレンダラで同一に再生されることは保証されません。保存データとレンダリング結果は別々に確認してください。
 
-| 形式または出力 | 確認項目 |
+| フォーマットまたは出力 | 確認項目 |
 | --- | --- |
-| PPTX | 例の主要形式として使用します。再オープンして編集可能なビヘイビア ツリーを確認し、対象の PowerPoint バージョンで再生をチェックしてください。 |
-| PPT | 従来のバイナリ形式は PPTX と異なる場合があります。別途保存‑再オープンサイクルと再生をテストし、PPTX の成功だけで全組み合わせのサポートを推測しないでください。 |
-| PDF、PNG、JPEG などの静的スライド画像 | 静的なスライド表現であり、再生可能なビヘイビア タイムラインや最終フレームは保証されません。 |
-| [HTML5](/slides/ja/nodejs-java/export-to-html5/) | エクスポートオプションでシェイプ アニメーションを有効にすれば、サポートされたアニメーションを再生できます。ブラウザでカスタム組み合わせをテストしてください。 |
-| [Animated GIF](/slides/ja/nodejs-java/convert-powerpoint-to-animated-gif/) | レンダリングされたフレームを保存しますが、編集可能なビヘイビアやクリック トリガは含まれません。実際のモーションを確認してください。 |
-| [Video](/slides/ja/nodejs-java/convert-powerpoint-to-video/) | アニメーションフレームをレンダリングし、動画としてエンコードします。サポートはレンダラの [supported animations and effects](/slides/ja/nodejs-java/convert-powerpoint-to-video/#supported-animations-and-effects) に限定され、コマンドやインタラクティブ イベントは編集可能なタイムラインになりません。 |
+| PPTX | これらの例の主要フォーマットとして使用します。再オープンして編集可能な動作ツリーを確認し、目的の PowerPoint バージョンで再生をチェックしてください。 |
+| PPT | レガシー バイナリ表現は PPTX と異なる場合があります。別途保存‑再オープンサイクルと再生をテストし、PPTX の成功だけですべてのカスタム組み合わせがサポートされると推測しないでください。 |
+| PDF、PNG、JPEG などの静的スライド画像 | 静的スライドの表現であり、再生可能な動作タイムラインや最終アニメーションフレームの保証はありません。 |
+| [HTML5](/slides/ja/nodejs-java/export-to-html5/) | エクスポートオプションでシェイプ アニメーションを有効にするとサポートされたアニメーションが再生できます。ブラウザでカスタム組み合わせをテストしてください。 |
+| [Animated GIF](/slides/ja/nodejs-java/convert-powerpoint-to-animated-gif/) | レンダリングされたフレームを保存しますが、編集可能な動作やクリックトリガーはありません。実際のレンダリングされた動きを確認してください。 |
+| [Video](/slides/ja/nodejs-java/convert-powerpoint-to-video/) | アニメーションフレームをレンダリングし、ビデオとしてエンコードします。サポートはレンダラの [supported animations and effects](/slides/ja/nodejs-java/convert-powerpoint-to-video/#supported-animations-and-effects) に限定され、コマンドやインタラクティブ イベントは編集可能なタイムラインに変換されません。 |
 
 ## **FAQ**
 
-**なぜ効果にビヘイビアが何も追加していないのに含まれているのですか？**
+**エフェクトに動作が何も追加していないのに含まれているのはなぜですか？**
 
-事前定義された効果を作成すると、基になる操作が自動的に生成されることがあります。拡張するか置き換えるかを判断する前に、まずそれらを検査してください。
+事前定義エフェクトを作成すると、その基礎となる操作が生成されることがあります。拡張するか置き換えるかを決める前にそれらを検査してください。
 
-**ビヘイビアを先頭に移動すれば最初に再生されますか？**
+**動作を先頭に移動すると最初に再生されますか？**
 
-必ずしもそうではありません。コレクション順序はタイミングの代替になりません。遅延、期間、同一プロパティへの操作間の相互作用を確認してください。
+必ずしもそうではありません。コレクション順序はタイミングの代わりにはなりません。遅延、期間、同一プロパティへの操作間の相互作用を確認してください。
 
-**終了コマンドにポイントがないのはなぜですか？**
+**終了コマンドに点がないのはなぜですか？**
 
-パスの終了を示すだけで座標は不要です。ファイルから読み取ったパスを検査する際は、ポイント配列が null であることを確認してください。
+終了コマンドはパスの終端を示すだけで座標は不要です。ファイルから読み取ったパスを検査する際は、null の点配列があるか確認してください。
 
-**ラウンドトリップが成功すれば再生も保証されますか？**
+**ラウンドトリップが成功すれば再生が保証されますか？**
 
-いいえ。再オープンはプロパティの保持を確認するだけです。スライドショー プレイヤーやアニメーション エクスポートで実際の視覚的再生を別途テストしてください。
+いいえ。再オープンはプロパティの保持を確認しますが、スライドショー プレイヤーやアニメーションのエクスポートで実際の再生を別途テストする必要があります。

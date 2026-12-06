@@ -1,5 +1,5 @@
 ---
-title: 在 PHP 簡報中管理圖表資料系列
+title: 在 PHP 中管理簡報的圖表資料系列
 linktitle: 資料系列
 type: docs
 url: /zh-hant/php-java/chart-series/
@@ -10,39 +10,39 @@ keywords:
 - 系列名稱
 - 資料點
 - 工作簿儲存格
-- 系列間隙
+- 系列間距
 - 負值
 - PowerPoint
 - 簡報
 - PHP
 - Aspose.Slides
-description: "了解如何使用 PHP 在簡報中管理圖表系列、資料點、工作簿儲存格、格式設定、重疊、間隙寬度與負值。"
+description: "了解如何使用 PHP 在簡報中管理圖表系列、資料點、工作簿儲存格、格式設定、重疊、間距寬度和負值。"
 ---
 ## **概觀**
 
-圖表可以將其繪製的值儲存在工作簿儲存格中，或直接作為數值文字。 [ChartSeries](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/) 代表一組相關的值，而每個 [ChartDataPoint](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/) 代表該系列中的一個點。 [ChartCategory](https://reference.aspose.com/slides/php-java/aspose.slides/chartcategory/) 物件提供系列共用的標籤或分組值。 在使用預設資料建立的圖表中，系列名稱、類別和點值使用來自圖表工作簿的 [ChartDataCell](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatacell/) 物件。
+圖表可以將其繪製的值儲存在工作簿儲存格中，或直接作為數值文字常數。[ChartSeries](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/) 代表一組相關的值，而每個 [ChartDataPoint](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/) 代表該系列中的一個點。[ChartCategory](https://reference.aspose.com/slides/php-java/aspose.slides/chartcategory/) 物件提供系列共用的標籤或分組值。在使用預設資料建立的圖表中，系列名稱、類別和點值使用來自圖表工作簿的 [ChartDataCell](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatacell/) 物件。
 
-對於典型的類別圖表，預設工作簿使用第 0 列作為系列名稱，第 0 行作為類別名稱，其餘儲存格則存放系列值。 傳遞給 [ChartDataWorkbook::getCell](https://reference.aspose.com/slides/php-java/aspose.slides/chartdataworkbook/getcell/) 的工作表、列與欄索引皆為從零開始。 這種佈局在建立使用預設資料的圖表時很有用，但不要假設每個現有圖表都使用它。 對於已載入的簡報，請在變更工作簿值之前檢查系列、類別和資料點所引用的儲存格。
+對於一般的類別圖表，預設工作簿將第 0 列用於系列名稱，第 0 欄用於類別名稱，其餘儲存格用於系列值。傳遞給 [ChartDataWorkbook::getCell](https://reference.aspose.com/slides/php-java/aspose.slides/chartdataworkbook/#getCell) 的工作表、列和欄索引都是從 0 開始的。此佈局在建立預設資料圖表時很有用，但請不要假設每個現有圖表都使用它。對於已載入的簡報，請在變更工作簿值之前，先檢查系列、類別和資料點所參照的儲存格。
 
 圖表設定有三種不同的範圍：
 
-- 系列層級設定，例如 [ChartSeries::getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/getformat/)，提供單一系列中所有點的預設外觀。
-- 資料點層級設定，例如 [ChartDataPoint::getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/getformat/)，覆寫單一點的系列外觀。
-- 群組設定套用於屬於同一個 [ChartSeriesGroup](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/) 的相容系列。 需要設定如重疊或間隙寬度等選項時，請透過 [ChartSeries::getParentSeriesGroup](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/getparentseriesgroup/) 取得群組。
+- 系列層級設定，例如 [ChartSeries::getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getFormat)，提供該系列中所有點的預設外觀。
+- 資料點層級設定，例如 [ChartDataPoint::getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/#getFormat)，會覆寫該點的系列外觀。
+- 群組設定套用於屬於同一個 [ChartSeriesGroup](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/) 的相容系列。需要設定重疊或間隙寬度等選項時，請透過 [ChartSeries::getParentSeriesGroup](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getParentSeriesGroup) 取得群組。
 
-當未設定明確的點或系列填充時，圖表樣式與主題會決定自動外觀。 當同時存在系列與點的格式設定時，點的格式會覆寫該點的系列格式。
+當未明確設定點或系列的填色時，圖表樣式與佈景主題會決定自動外觀。當系列與點的格式同時存在時，點的格式會優先套用於該點。
 
 ![chart-series-powerpoint](chart-series-powerpoint.png)
 
-對於群集圓柱圖，請參考 [changing the 3D series type or bar shape](/slides/zh-hant/php-java/3d-chart/#change-the-3d-series-type-and-bar-shape) 如何影響第一個系列。
+對於群聚柱狀圓柱圖，請參考 [changing the 3D series type or bar shape](/slides/zh-hant/php-java/3d-chart/#change-the-3d-series-type-and-bar-shape) 如何影響第一個系列。
 
-## **使用數值文字設定系列值**
+## **使用數值文字常數設定系列值**
 
-當系列值來源於應用程式資料或計算，且不需要工作表儲存格參照時，請使用數值文字。 在將每個點的 [getValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/getvalue/) 結果透過 [setAsLiteralDouble](https://reference.aspose.com/slides/php-java/aspose.slides/doublechartvalue/setasliteraldouble/) 指派之前，先以 [DataSourceType::DoubleLiterals](https://reference.aspose.com/slides/php-java/aspose.slides/datasourcetype/) 呼叫 [setDataSourceTypeForValues](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/setdatasourcetypeforvalues/)。
+當系列值來自應用程式資料或計算，且不需要工作表儲存格參照時，請使用數值文字常數。先以 [DataSourceType::DoubleLiterals](https://reference.aspose.com/slides/php-java/aspose.slides/datasourcetype/) 呼叫 [setDataSourceTypeForValues](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForValues)，再透過 [setAsLiteralDouble](https://reference.aspose.com/slides/php-java/aspose.slides/doublechartvalue/#setAsLiteralDouble) 指派每個點的 [getValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/#getValue) 結果。
 
-集合設定會控制該系列中所有點值的來源類型。 每個點值的 [getDataSourceType](https://reference.aspose.com/slides/php-java/aspose.slides/basechartvalue/) 方法會回報所選類型；請透過集合設定變更它。 使用 `Worksheet` 時，使用 [getAsCell](https://reference.aspose.com/slides/php-java/aspose.slides/doublechartvalue/getascell/) 存取參照的儲存格。 使用 `DoubleLiterals` 時，使用 [getAsLiteralDouble](https://reference.aspose.com/slides/php-java/aspose.slides/doublechartvalue/getasliteraldouble/) 或 `setAsLiteralDouble` 直接讀寫數字。
+集合設定會控制該系列中所有點值的來源類型。每個點值的 [getDataSourceType](https://reference.aspose.com/slides/php-java/aspose.slides/basechartvalue/) 方法會回報所選類型；可透過集合設定變更。使用 `Worksheet` 時，請以 [getAsCell](https://reference.aspose.com/slides/php-java/aspose.slides/doublechartvalue/#getAsCell) 取得參照的儲存格。使用 `DoubleLiterals` 時，請以 [getAsLiteralDouble](https://reference.aspose.com/slides/php-java/aspose.slides/doublechartvalue/#getAsLiteralDouble) 或 `setAsLiteralDouble` 直接讀寫數字。
 
-以下範例建立一個具有預設系列與類別的直條圖，然後將計算出的 10、20 等值指派給其第一個系列的現有點。 程式會儲存簡報、重新開啟，並列印已儲存的值。
+以下範例建立一個柱狀圖，使用預設的系列與類別，然後將計算出的 10、20 等值指派給第一個系列的現有點。最後儲存簡報，重新開啟，並印出儲存的值。
 
 ```php
 use aspose\slides\ChartType;
@@ -83,15 +83,15 @@ try {
 }
 ```
 
-點值來源類型與 [ChartData::getDataSourceType](https://reference.aspose.com/slides/php-java/aspose.slides/chartdata/getdatasourcetype/) 分開，後者識別圖表的內部或外部工作簿配置。 使用數值文字本身並不會移除內嵌工作簿。 在此範例中，工作簿仍可供類別標籤、系列名稱及其他系列使用。 請參閱 [Chart Workbook](/slides/zh-hant/php-java/chart-workbook/) 以了解工作簿管理。
+點值的來源類型與 [ChartData::getDataSourceType](https://reference.aspose.com/slides/php-java/aspose.slides/chartdata/#getDataSourceType) 不同，後者識別圖表的內部或外部工作簿設定。使用數值文字常數本身不會移除內嵌工作簿。在此範例中，工作簿仍保留用於類別標籤、系列名稱與其他系列。請參考 [Chart Workbook](/slides/zh-hant/php-java/chart-workbook/) 取得工作簿管理說明。
 
-對於散佈圖與氣泡圖，請分別使用 [setDataSourceTypeForXValues](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/setdatasourcetypeforxvalues/) 與 [setDataSourceTypeForYValues](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/setdatasourcetypeforyvalues/) 來選擇 [getXValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/getxvalue/) 與 [getYValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/getyvalue/) 的來源。 氣泡圖亦使用 [setDataSourceTypeForBubbleSizes](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/setdatasourcetypeforbubblesizes/) 來設定 [getBubbleSize](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/getbubblesize/)。 在指派數字之前，先將每個相關來源設為 `DoubleLiterals`，再使用該值的 `setAsLiteralDouble` 方法。
+對於散佈圖與氣泡圖，請使用 [setDataSourceTypeForXValues](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForXValues) 與 [setDataSourceTypeForYValues](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForYValues) 分別選擇 [getXValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/#getXValue) 與 [getYValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/#getYValue) 的來源。氣泡圖亦使用 [setDataSourceTypeForBubbleSizes](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/#setDataSourceTypeForBubbleSizes) 針對 [getBubbleSize](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/#getBubbleSize) 設定來源。在指派數字前，先將每個適用的來源設為 `DoubleLiterals`，然後使用該值的 `setAsLiteralDouble` 方法。
 
 ## **設定圖表系列重疊**
 
-[ChartSeries::getOverlap](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/getoverlap/) 會回報 2D 圖表中條形或柱形的重疊程度，範圍從 -100 到 100 百分比。 這是父系列群組設定的唯讀投射。 使用 [ChartSeriesGroup::setOverlap](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/setoverlap/) 以更新該群組中所有相容的系列。 此選項僅適用於顯示群組條形或柱形的圖表類型；不會影響組合圖中不相關的系列群組。
+[ChartSeries::getOverlap](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getOverlap) 回報 2D 圖表中條形或柱形的重疊程度，範圍為 -100 到 100%。此屬性為唯讀，反映父系列群組的設定。請使用 [ChartSeriesGroup::setOverlap](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/#setOverlap) 更新該群組中所有相容系列。此選項僅適用於顯示分組條形或柱形的圖表類型；不會影響組合圖中不相關的系列群組。
 
-以下範例設定包含第一個系列的群組的重疊：
+以下範例設定包含第一個系列的群組的重疊值：
 
 ```php
 $firstSlideIndex = 0;
@@ -102,7 +102,7 @@ $presentation = new Presentation();
 try {
     $slide = $presentation->getSlides()->get_Item($firstSlideIndex);
 
-    // 新圖表包含樣本系列、類別和數值。
+    // 新的圖表包含範例系列、類別和數值。
     $chart = $slide->getShapes()->addChart(ChartType::ClusteredColumn, 20, 20, 500, 200);
 
     $series = $chart->getChartData()->getSeries()->get_Item($firstSeriesIndex);
@@ -122,7 +122,7 @@ try {
 
 ## **變更系列填色**
 
-使用 [ChartSeries::getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/getformat/) 可為整個系列設定預設填色。 若某個點已明確設定填色，則其 [ChartDataPoint::getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/getformat/) 會覆寫該點的系列填色。
+使用 [ChartSeries::getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getFormat) 為整個系列設定預設填色。如果某個點已具有明確的填色，則其 [ChartDataPoint::getFormat](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/#getFormat) 設定會覆寫系列的填色。
 
 以下範例為第一個系列套用實心藍色填色：
 
@@ -155,7 +155,7 @@ try {
 
 ## **變更系列名稱**
 
-系列名稱儲存在圖表資料工作簿中，通常顯示於圖例。 在預設為群集直條圖建立的工作簿中，儲存格 B1 位於第 0 列第 1 欄，內含第一個系列的名稱。 以下範例中的命名變數明確說明了此結構：
+系列名稱儲存在圖表資料工作簿中，通常會顯示在圖例中。對於群聚柱狀圖的預設工作簿，儲存格 B1（第 0 列第 1 欄）即為第一個系列的名稱。以下範例中的變數說明了此結構：
 
 ```php
 $firstSlideIndex = 0;
@@ -181,7 +181,7 @@ try {
 }
 ```
 
-您也可以直接更新由 [ChartSeries::getName](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/getname/) 參照的儲存格。 這種做法避免在現有圖表中假設特定的列與欄：
+您也可以直接更新由 [ChartSeries::getName](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getName) 參照的儲存格。此做法避免在現有圖表中假設特定的列與欄：
 
 ```php
 $firstSlideIndex = 0;
@@ -210,13 +210,13 @@ try {
 
 ![The series name](series_name.png)
 
-### **從多個儲存格建立帶名稱的系列**
+### **從多個儲存格建立系列名稱**
 
-當產品名稱與報告期間分別儲存在不同工作簿儲存格時，複合系列名稱相當有用。例如，您可以將 B1 中的 `Product A` 與 C1 中的 `2026` 合併為單一系列名稱，同時保留兩個部份與來源儲存格的連結。
+當產品名稱與報告期間分別儲存在不同的工作簿儲存格時，複合系列名稱會很有用。例如，您可以將 B1 的 `Product A` 與 C1 的 `2026` 合併為單一系列名稱，同時保留兩個部份與來源儲存格的連結。
 
-使用 [ChartDataWorkbook::getCellCollection](https://reference.aspose.com/slides/php-java/aspose.slides/chartdataworkbook/getcellcollection/) 取得名稱範圍，然後將該集合傳遞給 [ChartSeriesCollection::add](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriescollection/add/)。 `skipHiddenCells` 參數控制是否包含隱藏儲存格：`true` 會排除，`false` 會包含。本範例使用 `false` 以包含名稱範圍內的每個儲存格。
+使用 [ChartDataWorkbook::getCellCollection](https://reference.aspose.com/slides/php-java/aspose.slides/chartdataworkbook/#getCellCollection) 取得名稱範圍，然後將該集合傳遞給 [ChartSeriesCollection::add](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriescollection/#add)。`skipHiddenCells` 參數決定是否排除隱藏儲存格：`true` 排除，`false` 包含。本範例以 `false` 包含名稱範圍內的所有儲存格。
 
-以下範例建立一個包含一個系列與兩個資料點的簡報。 儲存格 B1:C1 只提供系列名稱；A2:A3 提供類別標籤；B2:B3 提供數值。
+以下範例建立一個簡報，內含一個系列與兩個資料點。B1:C1 提供系列名稱；A2:A3 提供類別標籤；B2:B3 提供數值。
 
 ```php
 use aspose\slides\ChartType;
@@ -242,7 +242,7 @@ try {
     $nameCells = $workbook->getCellCollection('Sheet1!$B$1:$C$1', false);
     $series = $chart->getChartData()->getSeries()->add($nameCells, ChartType::ClusteredColumn);
 
-    // 分別的儲存格提供類別和數值資料點。
+    // 分開的儲存格提供類別和數值資料點。
     $northCategory = $workbook->getCell(0, 1, 0, "North");
     $southCategory = $workbook->getCell(0, 2, 0, "South");
     $chart->getChartData()->getCategories()->add($northCategory);
@@ -258,13 +258,46 @@ try {
 }
 ```
 
-產生的系列名稱為 `Product A 2026`，兩個儲存格值之間保留一個空格。 圖例會將其顯示為同一條目。 下圖說明了結果：
+產生的系列名稱為 `Product A 2026`，兩個儲存格值之間有一個空格。圖例會將其顯示為單一條目。下圖示範結果：
 
 ![Column chart with North and South values and the composite series name Product A 2026 in the legend](composite_series_name.png)
 
+### **取得系列名稱的來源儲存格**
+
+若要查詢系列名稱的來源，先讀取 [ChartSeries::getName](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getName) 並檢查其 [getDataSourceType](https://reference.aspose.com/slides/php-java/aspose.slides/basechartvalue/#getDataSourceType)。當為 `Worksheet` 時，[getCellsAddressInWorkbook](https://reference.aspose.com/slides/php-java/aspose.slides/stringchartvalue/#getCellsAddressInWorkbook) 會回傳提供名稱的儲存格位址。此位址不包含系列的數值，也不代表圖表的完整資料範圍。
+
+對於其他來源類型，該方法會回傳空字串。即使沒有工作表位址，系列仍可有名稱（例如字串文字常數）。
+
+以下範例假設 `sample.pptx` 第一張投影片的第一個圖形是圖表。某些系列名稱來自工作表儲存格，另有一個是字串文字常數。程式會列印每個名稱、其來源類型，以及（如有）工作表位址。
+
+```php
+use aspose\slides\DataSourceType;
+use aspose\slides\Presentation;
+
+$presentation = new Presentation("sample.pptx");
+try {
+    $chart = $presentation->getSlides()->get_Item(0)->getShapes()->get_Item(0);
+
+    $seriesCollection = $chart->getChartData()->getSeries();
+    $seriesCount = java_values($seriesCollection->size());
+    for ($i = 0; $i < $seriesCount; $i++) {
+        $name = $seriesCollection->get_Item($i)->getName();
+        $address = java_values($name->getCellsAddressInWorkbook());
+        $sourceType = java_values($name->getDataSourceType());
+        $source = $sourceType == DataSourceType::Worksheet ? "Worksheet" : "StringLiterals";
+
+        echo "Series name: ", $name, PHP_EOL;
+        echo "Data source: ", $source, PHP_EOL;
+        echo ($address === null || $address === "" ? "No worksheet address is available for this source type." : "Worksheet address: " . $address), PHP_EOL;
+    }
+} finally {
+    $presentation->dispose();
+}
+```
+
 ## **取得自動系列填色**
 
-[ChartSeries::getAutomaticSeriesColor](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/getautomaticseriescolor/) 會回傳依系列索引與圖表樣式計算出的顏色。 這是當系列填色未明確定義時所使用的顏色。 呼叫此方法僅會讀取計算出的顏色，並不會指派新的填色。
+[ChartSeries::getAutomaticSeriesColor](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getAutomaticSeriesColor) 會回傳根據系列索引與圖表樣式計算出的顏色。這是系列未明確定義填色時使用的顏色。呼叫此方法僅讀取計算出的顏色，不會指派新填色。
 
 以下範例列印每個預設系列的自動顏色：
 
@@ -301,13 +334,13 @@ Series 1: java.awt.Color[r=192,g=80,b=77]
 Series 2: java.awt.Color[r=155,g=187,b=89]
 ```
 
-實際顏色取決於圖表樣式與主題。
+實際顏色取決於圖表樣式與佈景主題。
 
-## **設定系列反轉填色**
+## **為圖表系列設定負值倒置填色**
 
-對於條形、柱形與氣泡系列，使用 [ChartSeries::setInvertIfNegative](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/setinvertifnegative/) 可以在負值時顯示不同的填色。 將一般系列填色設為實色、啟用反轉，並透過 [ChartSeries::getInvertedSolidFillColor](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/getinvertedsolidfillcolor/) 指派負值顏色。 負數在工作簿中保持不變，僅改變顯示顏色。
+對於條形、柱形與氣泡系列，[ChartSeries::setInvertIfNegative](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#setInvertIfNegative) 可在負值時使用不同的填色。先將系列的常規填色設定為實心，啟用倒置，並透過 [ChartSeries::getInvertedSolidFillColor](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getInvertedSolidFillColor) 指定負值顏色。負數本身在工作簿中保持不變，僅改變顯示的顏色。
 
-以下範例以單一系列取代預設圖表資料。 工作表第 0 列包含系列名稱，第 0 欄包含類別名稱，第 1 欄包含數值：
+以下範例以一個系列取代預設圖表資料。工作表第 0 列為系列名稱，第 0 欄為類別名稱，第 1 欄為數值：
 
 ```php
 $firstSlideIndex = 0;
@@ -367,7 +400,7 @@ try {
 
 ![The inverted solid fill color](inverted_solid_fill_color.png)
 
-您也可以透過 [ChartDataPoint::setInvertIfNegative](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/setinvertifnegative/) 為單一點啟用反轉。 在下列範例中，系列的反轉被關閉，僅為選取的點啟用，且該點亦被指派負值以顯示效果：
+您也可以對單一點啟用倒置，方法是呼叫 [ChartDataPoint::setInvertIfNegative](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/#setInvertIfNegative)。以下範例在系列層面停用倒置，僅為選取的點啟用，同時為該點指派負值以顯示效果：
 
 ```php
 $firstSlideIndex = 0;
@@ -401,9 +434,9 @@ try {
 }
 ```
 
-## **清除特定資料點值**
+## **清除特定資料點的值**
 
-若要讓某一點變為空白而不移除其他點，請將其對應的工作簿儲存格設定為 `null`。 對於直條圖，可透過 [ChartDataPoint::getValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/getvalue/) 取得繪製值。 資料點仍保留在相同的類別位置，但圖表會依據圖表的空值設定將其視為空白。
+若要讓某個點變成空白而不移除其他點，請將其對應的工作簿儲存格設為 `null`。對於柱狀圖，可透過 [ChartDataPoint::getValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/#getValue) 取得繪製值。資料點仍保留在相同的類別位置，但圖表會根據空白值設定將其視為空白。
 
 以下範例僅清除第一個系列的第二個點：
 
@@ -430,17 +463,17 @@ try {
 }
 ```
 
-散佈圖使用分別的 X 與 Y 儲存格，氣泡圖亦使用大小儲存格。 請僅清除代表欲移除之值的儲存格。 若希望保留其他點，請勿呼叫 [ChartDataPointCollection::clear](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/clear/)，因為該方法會移除該系列的所有資料點。
+散佈圖使用獨立的 X 與 Y 儲存格，氣泡圖亦使用大小儲存格。僅清除您想移除的值所對應的儲存格。不要在想保留其他點時呼叫 [ChartDataPointCollection::clear](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/#clear)，因為該方法會移除該系列的所有資料點。
 
-## **控制空儲存格的顯示**
+## **控制空白儲存格的顯示方式**
 
-隱藏且含有值的儲存格屬於不同情況，與空儲存格分開處理。 若要包括或排除來自隱藏工作表列與欄的資料，請參閱 [Include Data from Hidden Rows and Columns](/slides/zh-hant/php-java/chart-workbook/#include-data-from-hidden-rows-and-columns)。
+隱藏儲存格內含值的情況與完全空白儲存格是不同的案例。若要包含或排除隱藏列與欄的資料，請參考 [Include Data from Hidden Rows and Columns](/slides/zh-hant/php-java/chart-workbook/#include-data-from-hidden-rows-and-columns)。
 
-空的工作簿儲存格代表缺失資料；儲存格內含 `0` 則代表已知的數值。 呼叫 [ChartDataCell::setValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatacell/setvalue/) 並傳入 `null` 即可使儲存格變為空白。 數值零即使在空儲存格設定下仍保持為零。
+空白工作簿儲存格代表遺失的資料；包含 `0` 的儲存格則代表已知的數值。呼叫 [ChartDataCell::setValue](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatacell/#setValue) 並傳入 `null`，即可使儲存格變為空白。數值零即使在空白儲存格設定下仍保持為零。
 
-使用 [Chart::setDisplayBlanksAs](https://reference.aspose.com/slides/php-java/aspose.slides/chart/setdisplayblanksas/) 選擇圖表如何顯示空儲存格。 此設定套用於整張圖表，會改變空白的繪製方式，而不會將空的工作簿儲存格填入零或插值。
+使用 [Chart::setDisplayBlanksAs](https://reference.aspose.com/slides/php-java/aspose.slides/chart/#setDisplayBlanksAs) 選擇圖表如何顯示空白儲存格。此設定套用於整個圖表，會改變空白的繪製方式，而不會在工作簿儲存格中填入零或插值。
 
-以下自包含範例建立一個包含單一系列的折線圖，清除第 3 天的值，並以每種模式分別儲存相同的圖表。 無需輸入檔案。 [ChartDataWorkbook](https://reference.aspose.com/slides/php-java/aspose.slides/chartdataworkbook/) 使用工作表 0，第 0 欄作為類別標籤，第 1 欄作為數值；第 0 列保存系列名稱。 最終資料為 `10, 20, empty, 30, 40`。
+以下自包含範例建立一個折線圖，包含一個系列，清除第 3 天的值，並以每種模式分別儲存相同圖表。此範例不需要輸入檔案。[ChartDataWorkbook](https://reference.aspose.com/slides/php-java/aspose.slides/chartdataworkbook/) 使用工作表 0，第 0 欄作為類別標籤，第 1 欄作為數值；第 0 列保存系列名稱。最終資料為 `10, 20, empty, 30, 40`。
 
 ```php
 use aspose\slides\ChartType;
@@ -470,7 +503,7 @@ try {
         $series->getDataPoints()->addDataPointForLineSeries($valueCell);
     }
 
-    // 將第 3 天真正保留為空白，同時保留其類別與資料點。
+    // 將第 3 天真正留空，同時保留其類別與資料點。
     $workbook->getCell(0, 3, 1)->setValue(null);
 
     $modes = [DisplayBlanksAsType::Gap, DisplayBlanksAsType::Zero, DisplayBlanksAsType::Span];
@@ -484,19 +517,19 @@ try {
 }
 ```
 
-每個輸出檔案會在儲存前記錄其模式：`empty_cells_Gap.pptx`、`empty_cells_Zero.pptx` 與 `empty_cells_Span.pptx`。 若只需一個版本，請設定所需模式並僅儲存一次簡報，而非對所有模式迭代。
+每個輸出檔案皆在儲存前設定對應模式：`empty_cells_Gap.pptx`、`empty_cells_Zero.pptx` 與 `empty_cells_Span.pptx`。若只想產生單一版本，請先指定所需模式，然後僅儲存一次簡報，而非對所有模式迭代。
 
-下方比較顯示三個檔案中相同的資料。 第 3 天在工作簿中皆為空白：
+以下比較顯示三個檔案中的相同資料。第 3 天在工作簿中皆為空白：
 
 ![Line charts with identical data: Gap breaks the line at Day 3, Zero drops the line to zero, and Span connects Day 2 to Day 4.](display_blanks_as.png)
 
-可見效果取決於圖表類型。 折線圖能清楚比較三種模式。 條形與柱形圖因缺少連接線，`Span` 無法產生上述的連接段落；缺失的柱形與零高度的柱形看起來也可能相似。 同樣地，僅有標記的散佈圖也沒有連接線。 不要期望每種圖表類型都有三種明顯的結果；請檢查您使用的圖表類型的輸出。
+可見效果取決於圖表類型。折線圖能清楚比較三種模式；條形與柱形圖沒有連線可跨過遺失的類別，因此 `Span` 無法產生上圖所示的連接段落；缺少的柱形與零高度柱形在外觀上也可能相似。同樣，僅有標記的散佈圖亦不會有連線。請不要期待每種圖表類型皆有三種明顯結果；請檢查您使用的圖表類型的輸出。
 
-## **設定系列間隙寬度**
+## **設定系列間距寬度**
 
-間隙寬度是相鄰條形或柱形叢集之間的空間，表達為條形或柱形寬度的百分比。 如同重疊，它屬於父系列群組而非單一系列。 只需對該群組呼叫一次 [ChartSeriesGroup::setGapWidth](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/setgapwidth/)。 較大的值會在叢集間產生更多空間，較小的值則使其更密集。
+間距寬度是相鄰條形或柱形叢集之間的空間，表示為條形或柱形寬度的百分比。與重疊類似，它屬於父系列群組，而非單一系列。對群組呼叫一次 [ChartSeriesGroup::setGapWidth](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/#setGapWidth) 即可。較大的值會在叢集之間產生更多空間，較小的值則使它們更緊密。
 
-以下範例變更間隙寬度，並僅儲存最終的簡報：
+以下範例變更間距寬度，並僅儲存最終的簡報：
 
 ```php
 $firstSlideIndex = 0;
@@ -526,11 +559,11 @@ try {
 
 ## **顯示或隱藏系列線條**
 
-系列線條在圖表中視覺上連接相關部份。 使用 [ChartSeriesGroup::setSeriesLines](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/setserieslines/) 可在受支援的堆疊條形與堆疊圓餅圖表中顯示或隱藏它們。 在二維堆疊條形與柱形圖表中，它們連接跨類別的相對堆疊邊界。 在 Pie of Pie 與 Bar of Pie 圖表中，則連接主圖與次圖。 此設定僅適用於上述圖表類型，並非一般圖表的連接器。
+系列線條可視覺上連接圖表中相關的部分。使用 [ChartSeriesGroup::setSeriesLines](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/#setSeriesLines) 於支援的堆疊條形與堆疊餅圖中顯示或隱藏它們。在二維堆疊條形與柱形圖中，系列線條會連接跨類別的堆疊邊界；在 Pie of Pie 與 Bar of Pie 圖表中，則連接主圖與次圖。此設定並非一般圖表類型的連接器。
 
-透過 [ChartSeries::getParentSeriesGroup](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/getparentseriesgroup/) 取得群組。 該設定會套用於群組中每個系列。 [ChartSeries::hasSeriesLines](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/hasserieslines/) 為唯讀屬性，反映父群組的設定；請呼叫群組的 setter 進行更新。
+透過 [ChartSeries::getParentSeriesGroup](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getParentSeriesGroup) 取得群組。設定會套用至該群組中的每個系列。[ChartSeries::hasSeriesLines](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#hasSeriesLines) 為唯讀屬性，反映父群組的設定；請呼叫群組的 setter 以更新。
 
-以下範例建立一個使用預設資料的 [ChartType::PieOfPie](https://reference.aspose.com/slides/php-java/aspose.slides/charttype/) 圖表，分別以啟用與關閉系列線條儲存相同圖表，產生兩個簡報以作比較。
+以下範例建立一個使用預設資料的 [ChartType::PieOfPie](https://reference.aspose.com/slides/php-java/aspose.slides/charttype/) 圖表，分別以啟用與停用系列線條儲存兩個簡報，以供比較。
 
 ```php
 use aspose\slides\ChartType;
@@ -558,48 +591,48 @@ try {
 | Series lines enabled | Series lines disabled |
 | --- | --- |
 | ![Pie of Pie chart with series lines enabled](series_lines_enabled.png) | ![Pie of Pie chart with series lines disabled](series_lines_disabled.png) |
-| The two lines connect the main pie to the secondary pie. | Both pies remain visible, but the connecting lines are hidden. |
+| 兩條線將主餅圖連接至次餅圖。 | 兩個餅圖仍可見，但連接線被隱藏。 |
 
-系列線條不同於資料標籤指引線（連接標籤與其資料點）、格線（標示圖表軸上的間隔），以及折線圖中的線條（代表資料值）。 此設定不會控制上述元素。
+系列線條不同於資料標籤領導線（將標籤連接至資料點）、格線（標示座標軸間隔）以及折線圖中的線條（表示資料值）。此設定不會控制上述這些元素。
 
-## **常見問題**
+## **常見問與答**
 
 **哪些圖表類型支援資料系列？**
 
-所有由 [ChartType](https://reference.aspose.com/slides/php-java/aspose.slides/charttype/) 列舉表示的圖表類型皆使用圖表資料，但其系列並非全部具備相同的值結構或設定。例如，類別圖使用類別與數值，散佈圖使用 X 與 Y 值，氣泡圖則額外加入氣泡大小。 請使用符合系列類型的資料點建立方式。 重疊與間隙寬度等選項僅適用於相容的條形或柱形群組。
+所有由 [ChartType](https://reference.aspose.com/slides/php-java/aspose.slides/charttype/) 列舉的圖表類型都使用圖表資料，但它們的系列結構與設定並不完全相同。例如，類別圖表使用類別與值，散佈圖使用 X 與 Y 值，氣泡圖則額外使用氣泡大小。請使用與系列類型相符的資料點建立方法。重疊與間距寬度等選項僅適用於相容的條形或柱形群組。
 
 **什麼是圖表系列群組？**
 
-[ChartSeriesGroup](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/) 包含共享群組層級繪圖設定的相容系列。 組合圖表可能包含多個群組，因此透過單一系列取得的群組設定不一定會影響圖表中的所有系列。
+[ChartSeriesGroup](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/) 包含共享群組層級繪圖設定的相容系列。組合圖表可以包含多個群組，因此透過某一系列取得的群組設定不一定會影響圖表中的所有系列。
 
-**新建立的圖表會包含預設資料嗎？**
+**新建立的圖表會有預設資料嗎？**
 
-會。 預設情況下，[ShapeCollection::addChart](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/addchart/) 會建立範例系列、類別與數值。 您可以編輯這些儲存格，或在加入完全自訂的資料集之前先清除系列與類別集合。 也有覆載方法可在不使用預設資料的情況下建立圖表。
+會。預設情況下，[ShapeCollection::addChart](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addChart) 會建立範例系列、類別與數值。您可以編輯這些儲存格，或在加入完全自訂的資料集之前先清除系列與類別集合。也有提供不含預設資料的重載方法。
 
-**圖表物件如何連結到工作簿儲存格？**
+**圖表物件如何與工作簿儲存格連結？**
 
-系列名稱、類別標籤與資料點值皆參照 [ChartDataWorkbook](https://reference.aspose.com/slides/php-java/aspose.slides/chartdataworkbook/) 中的儲存格。 變更被參照的儲存格會更新相應的圖表元素。 建立自訂資料時，請保持類別列與系列值列對齊，以確保每個點繪製在預期的類別下。
+系列名稱、類別標籤與資料點值皆參照 [ChartDataWorkbook](https://reference.aspose.com/slides/php-java/aspose.slides/chartdataworkbook/) 中的儲存格。變更參照的儲存格會更新相應的圖表元素。自行建立自訂資料時，請確保類別列與系列值列對齊，以使每個點都繪製在預期的類別下。
 
 **如何只清除單一點而不是整個系列？**
 
-將相關的值儲存格設定為 `null`，即可保留該點的類別位置作為空白點。 只在您確實想移除該系列所有點時才使用 [ChartDataPointCollection::clear](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/clear/)，因為該方法會移除該系列的全部資料點。 若同時移除類別，請更新所有系列，使其值仍與類別集合保持對齊。
+將相關的值儲存格設為 `null`，即可保留該點的類別位置作為空白點。僅在您確實想移除該系列所有點時才使用 [ChartDataPointCollection::clear](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapointcollection/#clear)。
 
-**空點會如何顯示？**
+**空白點會如何顯示？**
 
-結果取決於圖表類型以及透過 [Chart::setDisplayBlanksAs](https://reference.aspose.com/slides/php-java/aspose.slides/chart/setdisplayblanksas/) 設定的顯示方式。 支援的圖表可以將空白顯示為間隙、零值，或透過連接相鄰點的方式呈現。 請選擇與簡報中缺失資料意義相符的設定。 完整範例與視覺比較請參閱 [Control the Display of Empty Cells](#control-the-display-of-empty-cells)。
+結果取決於圖表類型以及透過 [Chart::setDisplayBlanksAs](https://reference.aspose.com/slides/php-java/aspose.slides/chart/#setDisplayBlanksAs) 設定的顯示方式。支援的圖表可以將空白顯示為間隙、零值或連接相鄰點。請選擇符合簡報中遺失資料意涵的設定。完整範例與視覺比較請參考 [Control the Display of Empty Cells](#control-the-display-of-empty-cells)。
 
-**負值如何格式化？**
+**負值的格式如何設定？**
 
-對於受支援的條形、柱形與氣泡系列，可呼叫 [ChartSeries::setInvertIfNegative](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/setinvertifnegative/)，並設定由 [ChartSeries::getInvertedSolidFillColor](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/getinvertedsolidfillcolor/) 回傳的顏色。 您也可以透過 [ChartDataPoint::setInvertIfNegative](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/setinvertifnegative/) 為單一點覆寫此行為。 這些方法僅影響格式化，不會改變儲存的數值。
+對於支援的條形、柱形與氣泡系列，呼叫 [ChartSeries::setInvertIfNegative](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#setInvertIfNegative) 並設定由 [ChartSeries::getInvertedSolidFillColor](https://reference.aspose.com/slides/php-java/aspose.slides/chartseries/#getInvertedSolidFillColor) 回傳的顏色。您也可以使用 [ChartDataPoint::setInvertIfNegative](https://reference.aspose.com/slides/php-java/aspose.slides/chartdatapoint/#setInvertIfNegative) 為個別點覆寫此行為。這些方法影響格式，並不會變更儲存的數值。
 
-**當系列與資料點同時設定格式時，哪個優先？**
+**當系列與點同時設定格式時，哪個會生效？**
 
-明確的資料點格式會在該點上優先。 其他點會繼續使用明確的系列格式，或在系列格式未定義時使用自動圖表樣式與主題。 群組設定（如重疊與間隙寬度）控制版面配置，並非點層級的格式覆寫。
+明確的資料點格式會優先套用於該點。其他點則繼續使用明確的系列格式，或在系列未定義格式時使用自動圖表樣式與佈景主題。群組設定（如重疊與間距寬度）屬於版面配置，並不會覆寫點層級的格式。
 
-**圖表可包含的系列數量有限制嗎？**
+**圖表可以包含多少系列？有無上限？**
 
-Aspose.Slides 並未設置固定的系列數量上限。 實際上，簡報檔案的限制、可用記憶體、渲染時間以及圖表可讀性會決定實務上的上限。
+Aspose.Slides 本身未設定固定的系列數上限。實務上，簡報檔案的限制、可用記憶體、渲染時間與圖表可讀性會決定實際可容納的系列數量。
 
-**當柱狀圖過於靠近或過於分散時，我應該調整什麼？**
+**當柱形太靠近或太分散時，應如何調整？**
 
-對相應的父系列群組呼叫 [ChartSeriesGroup::setGapWidth](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/setgapwidth/)。 增大數值會擴大叢集之間的間距，減小則使叢集更靠近。
+對相應的父系列群組呼叫 [ChartSeriesGroup::setGapWidth](https://reference.aspose.com/slides/php-java/aspose.slides/chartseriesgroup/#setGapWidth)。增大數值會擴大叢集之間的間距，減小則使叢集更緊密。

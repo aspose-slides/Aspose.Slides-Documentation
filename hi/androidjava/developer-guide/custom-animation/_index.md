@@ -1,46 +1,46 @@
 ---
-title: एंड्रॉइड पर कस्टम एनीमेशन व्यवहार बनाएं और संशोधित करें
+title: Android पर कस्टम एनीमेशन बिहेवियर्स बनाएं और संशोधित करें
 linktitle: कस्टम एनीमेशन
 type: docs
 weight: 151
 url: /hi/androidjava/custom-animation/
 keywords:
 - कस्टम एनीमेशन
-- एनीमेशन व्यवहार
+- एनीमेशन बिहेवियर
 - मोशन पाथ
-- पॉवरपॉइंट
-- प्रेज़ेंटेशन
-- एंड्रॉइड
-- जावा
+- PowerPoint
+- प्रस्तुति
+- Android
+- Java
 - Aspose.Slides
-description: "Aspose.Slides for Android via Java के साथ PowerPoint प्रेज़ेंटेशन में कस्टम एनीमेशन व्यवहार और संपादन योग्य मोशन पाथ बनाएं, निरीक्षण करें और संशोधित करें।"
+description: "PowerPoint प्रस्तुतियों में Aspose.Slides for Android द्वारा Java के माध्यम से कस्टम एनीमेशन बिहेवियर्स और संपादन योग्य मोशन पाथ बनाएं, देखें और संशोधित करें।"
 ---
-## **अवलोकन**
+## **सारांश**
 
-कस्टम एनीमेशन व्यवहार आपको एनीमेशन इफ़ेक्ट के भीतर व्यक्तिगत ऑपरेशन को नियंत्रित करने की अनुमति देते हैं, जैसे रंग बदलना, आकृति को घुमाना, या संपादन योग्य मोशन पाथ का अनुसरण करना। यह गाइड दिखाता है कि व्यवहारों को कैसे बनाया और संयोजित किया जाए, उनका टाइमिंग कैसे कॉन्फ़िगर किया जाए, मौजूदा एनीमेशन को कैसे निरीक्षण और संशोधित किया जाए, और यह सत्यापित किया जाए कि उनके गुण प्रेज़ेंटेशन को सहेजने और पुनः खोलने पर भी बने रहते हैं।
+कस्टम एनिमेशन बिहेवियर्स आपको एनीमेशन इफ़ेक्ट के भीतर व्यक्तिगत ऑपरेशनों को नियंत्रित करने की अनुमति देती हैं, जैसे रंग बदलना, आकार को घुमाना, या संपादन योग्य मोशन पाथ का अनुसरण करना। यह गाइड दिखाता है कि कैसे बिहेवियर्स को बनाएं और जोड़ें, उनका टाइमिंग कॉन्फ़िगर करें, मौजूदा एनीमेशन को देखें और संशोधित करें, और यह सत्यापित करें कि उनका प्रॉपर्टी सेव करने और प्रस्तुति को फिर से खोलने पर भी बना रहे।
 
-प्रीडिफ़ाइन्ड इफ़ेक्ट्स और क्लिक ट्रिगर्स के लिए, देखें [आकार एनीमेशन](/slides/hi/androidjava/shape-animation/)।
+पूर्वनिर्धारित प्रभावों और क्लिक ट्रिगर्स के लिए, देखें [आकार एनीमेशन](/slides/hi/androidjava/shape-animation/)।
 
 ## **एनीमेशन मॉडल को समझें**
 
-एक एनीमेशन **Timeline → Sequence → Effect → Behaviors** के रूप में व्यवस्थित होता है:
+एक एनीमेशन को **Timeline → Sequence → Effect → Behaviors** रूप में व्यवस्थित किया जाता है:
 
-- The [getTimeline](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/ibaseslide/#getTimeline--) method स्लाइड टाइमलाइन लौटाता है, जिसमें इसका मुख्य क्रम और इंटरैक्टिव क्रम होते हैं।
-- एक [ISequence](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/isequence/) प्रभावों को समाहित करता है, जो संभवतः विभिन्न आकृतियों को लक्षित कर सकते हैं।
-- एक [IEffect](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/ieffect/) लक्ष्य आकृति, प्रीसेट, सबटाइप, और इफ़ेक्ट टाइमिंग को पहचानता है।
-- जो संग्रह [IEffect.getBehaviors](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/ieffect/#getBehaviors--) द्वारा लौटाया जाता है, वह उन संचालन को सम्मिलित करता है जो इफ़ेक्ट को लागू करते हैं: रंग बदलना, गति, घुमाव, कोई प्रॉपर्टी सेट करना, आदि।
+- The [getTimeline](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibaseslide/#getTimeline--) method returns the slide timeline, which contains its main sequence and interactive sequences.
+- An [ISequence](https://reference.aspose.com/slides/androidjava/com.aspose.slides/isequence/) contains effects, potentially targeting different shapes.
+- An [IEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffect/) identifies a target shape, preset, subtype, and effect timing.
+- The collection returned by [IEffect.getBehaviors](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffect/#getBehaviors--) contains the operations that implement the effect: changing color, moving, rotating, setting a property, and so on.
 
-## **व्यक्तिगत व्यवहार बनाएं**
+## **व्यक्तिगत बिहेवियर्स बनाएं**
 
-[ISequence.addEffect](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/isequence/#addEffect-com.aspose.slides.IShape-int-int-int-) को कॉल करके आप एक इफ़ेक्ट बनाते हैं और [getBehaviors](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/ieffect/#getBehaviors--) संग्रह तक पहुँचते हैं। एक प्रीसेट इस संग्रह को स्वचालित रूप से भर सकता है। प्रीसेट को विस्तारित करते समय उसकी ऑपरेशन्स रखें, या इच्छित रूप से उन्हें बदलते समय [clear](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/ibehaviorcollection/#clear--) का उपयोग करें।
+Call [ISequence.addEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/isequence/#addEffect-com.aspose.slides.IShape-int-int-int-) to create an effect and access the [getBehaviors](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffect/#getBehaviors--) collection. A preset can populate this collection automatically. Keep its operations when extending the preset, or use [clear](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorcollection/#clear--) when deliberately replacing them.
 
-[IBehaviorFactory](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/ibehaviorfactory/) नीचे दर्शाए गए आठ व्यवहार प्रकार बनाता है। मोशन को [Build a Motion Path](#build-a-motion-path) में कवर किया गया है। प्रत्येक स्निपेट में उसके इम्पोर्ट शामिल हैं; इन्हें किसी मेथड के भीतर रखकर निष्पादन योग्य बनाएं। बाद के संपादन उदाहरण दर्शाते हैं कि वे किस आउटपुट फ़ाइल का उपयोग करते हैं। एंड्रॉइड में, नमूना फ़ाइल नामों को ऐप‑एक्सेसिबल डायरेक्टरी के पूर्ण पाथ से बदलें, जैसे आपके ऐप की फ़ाइल्स डायरेक्टरी।
+[IBehaviorFactory](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorfactory/) creates the eight behavior types illustrated below. Motion is covered in [Build a Motion Path](#build-a-motion-path). Each snippet includes its imports; place its executable statements inside a method. Later editing examples state which output file they use. On Android, replace the sample file names with full paths in an app-accessible directory, such as your app's files directory.
 
-### **घुमाव**
+### **घूर्णन**
 
-[createRotationEffect](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/ibehaviorfactory/#createRotationEffect--) का उपयोग करके घुमाव बनाएँ। [getBy](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/irotationeffect/#getBy--) डिग्री में सापेक्ष कोण निर्दिष्ट करता है; [getFrom](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/irotationeffect/#getFrom--) और [getTo](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/irotationeffect/#getTo--) अंत बिंदु निर्दिष्ट करते हैं।
+Use [createRotationEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorfactory/#createRotationEffect--) to create a rotation. [getBy](https://reference.aspose.com/slides/androidjava/com.aspose.slides/irotationeffect/#getBy--) specifies a relative angle in degrees; [getFrom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/irotationeffect/#getFrom--) and [getTo](https://reference.aspose.com/slides/androidjava/com.aspose.slides/irotationeffect/#getTo--) specify endpoints.
 
-उदाहरण एक Spin इफ़ेक्ट से शुरू होता है, उसकी प्रीसेट ऑपरेशन्स को एक घुमाव व्यवहार से बदलता है, और उस ऑपरेशन को दो‑सेकंड की अवधि देता है। 90 डिग्री का सापेक्ष कोण आकृति की प्रारंभिक अभिविन्यास से एक चौथाई घुमाव दर्शाता है, इसलिए स्पष्ट प्रारंभिक कोण की आवश्यकता नहीं है।
+The example starts with a Spin effect, replaces its preset operations with one rotation behavior, and gives that operation a two-second duration. A relative angle of 90 degrees expresses a quarter-turn from the shape's starting orientation, so no explicit starting angle is needed.
 
 ```java
 import com.aspose.slides.*;
@@ -67,13 +67,13 @@ try {
 }
 ```
 
-`rotation.pptx` में एक आकृति और एक घुमाव व्यवहार है। नीचे दिखाए गए संग्रह, टाइमिंग, और घुमाव‑संपादन उदाहरण इसी फ़ाइल का उपयोग करते हैं।
+`rotation.pptx` contains one shape and one rotation behavior. The collection, timing, and rotation-editing examples below use this file.
 
-### **आकार परिवर्तन**
+### **स्केल**
 
-[createScaleEffect](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/ibehaviorfactory/#createScaleEffect--) को X/Y प्रतिशत के साथ उपयोग करें: [getFrom](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/iscaleeffect/#getFrom--) और [getTo](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/iscaleeffect/#getTo--) प्रारंभिक और अंतिम आकार बताते हैं, जबकि [getBy](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/iscaleeffect/#getBy--) सापेक्ष परिवर्तन बताता है। यहाँ, 100 मूल आकार को दर्शाता है।
+Use [createScaleEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorfactory/#createScaleEffect--) with X/Y percentages: [getFrom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iscaleeffect/#getFrom--) and [getTo](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iscaleeffect/#getTo--) describe the starting and ending size, while [getBy](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iscaleeffect/#getBy--) describes a relative change. Here, 100 means the original size.
 
-उदाहरण दो सेकंड में दोनों आयामों को 100 % से 125 % तक बढ़ाता है। बराबर क्षैतिज और लंबवत प्रतिशत आकार बना रखते हैं; अलग‑अलग प्रतिशत एक आयाम को दूसरे से अधिक खींच देंगे।
+The example grows both dimensions from 100% to 125% over two seconds. Using equal horizontal and vertical percentages keeps the shape's proportions; different percentages would stretch one dimension more than the other.
 
 ```java
 import com.aspose.slides.*;
@@ -104,9 +104,9 @@ try {
 
 ### **रंग**
 
-[createColorEffect](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/ibehaviorfactory/#createColorEffect--) का उपयोग करके भराव को नीले से नारंगी में बदलें। [getFrom](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/icoloreffect/#getFrom--) और [getTo](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/icoloreffect/#getTo--) रंग हैं; [getBy](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/icoloreffect/#getBy--) रंग का ऑफ़सेट है। [IBehavior.getProperties](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/ibehavior/#getProperties--) वह विशेषता पहचानता है जो एनीमेट हो रही है।
+Choose how PowerPoint interpolates between the [getFrom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icoloreffect/#getFrom--) and [getTo](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icoloreffect/#getTo--) fill colors with [IColorEffect.setColorSpace](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icoloreffect/#setColorSpace-int-). [ColorSpace.RGB](https://reference.aspose.com/slides/androidjava/com.aspose.slides/colorspace/#RGB) interpolates the red, green, and blue channels. HSL uses hue, saturation, and lightness. For HSL, [IColorEffect.setDirection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icoloreffect/#setDirection-int-) selects the [clockwise or counterclockwise](https://reference.aspose.com/slides/androidjava/com.aspose.slides/colordirection/) path around the hue wheel. Both directions play from the starting color to the ending color while the shape stays in place.
 
-आकृति का सॉलिड फ़िल नीले रंग से प्रारंभ किया गया है, जो एनीमेशन के शुरुआती रंग से मेल खाता है। फ़िल‑कलर विशेषता का चयन व्यवहार को बताता है कि आकृति के किस भाग को बदलना है; केवल रंग के अंत बिंदु उस विशेषता की पहचान नहीं करते। सहेजा गया इफ़ेक्ट दो‑सेकंड के ट्रांज़िशन को ऑरेंज में वर्णित करता है।
+The example uses [createColorEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorfactory/#createColorEffect--) to animate the fill of three rectangles from red to blue. All three start together and run for six seconds.
 
 ```java
 import com.aspose.slides.*;
@@ -116,34 +116,49 @@ Presentation presentation = new Presentation();
 try {
     ISlide slide = presentation.getSlides().get_Item(0);
 
-    IAutoShape shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, 100, 100, 160, 80);
-    shape.getFillFormat().setFillType(FillType.Solid);
-    shape.getFillFormat().getSolidFillColor().setColor(Color.BLUE);
-
-    IEffect effect = slide.getTimeline().getMainSequence().addEffect(shape, EffectType.ChangeFillColor, EffectSubtype.None, EffectTriggerType.OnClick);
-    effect.getBehaviors().clear();
-
     IBehaviorFactory factory = new BehaviorFactory();
-    IColorEffect color = factory.createColorEffect();
-    color.getProperties().add(BehaviorProperty.getFillColor().getValue());
-    color.getFrom().setColor(Color.BLUE);
-    int orange = Color.rgb(255, 165, 0);
-    color.getTo().setColor(orange);
-    color.getTiming().setDuration(2f);
 
-    effect.getBehaviors().add(color);
+    String[] labels = { "RGB", "HSL clockwise", "HSL counterclockwise" };
+    int[] spaces = { ColorSpace.RGB, ColorSpace.HSL, ColorSpace.HSL };
+    int[] directions = { ColorDirection.Clockwise, ColorDirection.Clockwise, ColorDirection.CounterClockwise };
 
-    presentation.save("color.pptx", SaveFormat.Pptx);
+    int x = 30;
+    for (int i = 0; i < labels.length; i++) {
+        IAutoShape shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, x, 190, 210, 120);
+        shape.addTextFrame(labels[i]);
+        shape.getFillFormat().setFillType(FillType.Solid);
+        shape.getFillFormat().getSolidFillColor().setColor(Color.RED);
+
+        IEffect effect = slide.getTimeline().getMainSequence().addEffect(shape, EffectType.ChangeFillColor, EffectSubtype.None, EffectTriggerType.WithPrevious);
+        effect.getBehaviors().clear();
+
+        IColorEffect color = factory.createColorEffect();
+        color.getProperties().add(BehaviorProperty.getFillColor().getValue());
+        color.getFrom().setColor(Color.RED);
+        color.getTo().setColor(Color.BLUE);
+        color.setColorSpace(spaces[i]);
+        color.setDirection(directions[i]);
+        color.getTiming().setDuration(6f);
+        effect.getBehaviors().add(color);
+
+        x += 225;
+    }
+
+    presentation.save("color-spaces.pptx", SaveFormat.Pptx);
 } finally {
     presentation.dispose();
 }
 ```
 
+Open `color-spaces.pptx` in PowerPoint and press **F5** to start the slide show. Watch the fills halfway through the transition. The RGB rectangle passes through dark purple, the clockwise HSL rectangle through green, and the counterclockwise HSL rectangle through bright magenta.
+
+![तीन आयतें रेड से ब्लू में पॉवरपॉइंट में क्रमशः डार्क पर्पल, ग्रीन और मैजेंटा के माध्यम से बदलती हुई।](color-spaces.gif)
+
 ### **फ़िल्टर**
 
-[createFilterEffect](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/ibehaviorfactory/#createFilterEffect--) का उपयोग करके एक वाइप चुनें। [getType](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/ifiltereffect/#getType--), [getSubtype](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/ifiltereffect/#getSubtype--), और [getReveal](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/ifiltereffect/#getReveal--) क्रमशः फ़िल्टर, दिशा, और आकृति को प्रकट या छिपाने को निर्धारित करते हैं।
+Use [createFilterEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorfactory/#createFilterEffect--) to select a wipe. [getType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifiltereffect/#getType--), [getSubtype](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifiltereffect/#getSubtype--), and [getReveal](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifiltereffect/#getReveal--) specify the filter, direction, and whether to reveal or hide the shape.
 
-यह उदाहरण दो‑सेकंड की वाइप को सेट करता है जो दाएँ‑दिशा सबटाइप का उपयोग करके आकृति को प्रकट करता है। फ़िल्टर सेटिंग्स इफ़ेक्ट के भीतर व्यवहार का हिस्सा हैं, इसलिए उन्हें प्रीसेट की मूल ऑपरेशन्स हटाने के बाद कॉन्फ़िगर किया जाता है।
+This example configures a two-second wipe that reveals the shape using the right-direction subtype. The filter settings belong to the behavior inside the effect, so they are configured after the preset's original operations have been removed.
 
 ```java
 import com.aspose.slides.*;
@@ -174,9 +189,9 @@ try {
 
 ### **प्रॉपर्टी**
 
-[createPropertyEffect](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/ibehaviorfactory/#createPropertyEffect--) का उपयोग करके अपारदर्शिता (opacity) एनीमेट करें। [getFrom](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/ipropertyeffect/#getFrom--), [getTo](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/ipropertyeffect/#getTo--), और [getBy](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/ipropertyeffect/#getBy--) स्ट्रिंग्स हैं जो क्रमशः [getValueType](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/ipropertyeffect/#getValueType--) और [getCalcMode](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/ipropertyeffect/#getCalcMode--) द्वारा व्याख्यायित होती हैं। सभी तीन को एक साथ सेट करने के बजाय अंत बिंदु या सापेक्ष ऑफ़सेट चुनें।
+Use [createPropertyEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorfactory/#createPropertyEffect--) to animate opacity. [getFrom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ipropertyeffect/#getFrom--), [getTo](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ipropertyeffect/#getTo--), and [getBy](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ipropertyeffect/#getBy--) are strings interpreted using [getValueType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ipropertyeffect/#getValueType--) and [getCalcMode](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ipropertyeffect/#getCalcMode--). Choose endpoints or a relative offset rather than setting all three indiscriminately.
 
-यहाँ चयनित विशेषता opacity है, और संख्यात्मक स्ट्रिंग्स 25 % opacity से पूर्ण opacity तक परिवर्तन दर्शाती हैं। रैखिक इंटरपोलेशन इन मूल्यों के बीच क्रमिक परिवर्तन बताता है। इस उदाहरण को किसी अन्य विशेषता पर अनुकूलित करते समय उचित value type और endpoint मान चुनें।
+Here, the selected attribute is opacity, and the numeric strings represent a change from 25% opacity to full opacity. Linear interpolation describes a gradual change between those values. When adapting this example to another attribute, choose a value type and endpoint values appropriate to that attribute.
 
 ```java
 import com.aspose.slides.*;
@@ -209,9 +224,9 @@ try {
 
 ### **सेट**
 
-[createSetEffect](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/ibehaviorfactory/#createSetEffect--) का उपयोग करके [getTo](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/iseteffect/#getTo--) के माध्यम से दृश्यता (visibility) सेट करें। सेट व्यवहार अंत बिंदुओं के बीच इंटरपोलेशन नहीं करता।
+Use [createSetEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorfactory/#createSetEffect--) to assign visibility through [getTo](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iseteffect/#getTo--). A set behavior does not interpolate between endpoints.
 
-उदाहरण दृश्यता विशेषता चुनता है और व्यवहार के चलने पर स्ट्रिंग `visible` असाइन करता है। इस न्यूनतम प्रेजेंटेशन में आयत पहले से ही दृश्यमान है, इसलिए असाइनमेंट स्वयं में स्पष्ट दृश्य परिवर्तन नहीं दे सकता। यह ऑपरेशन बड़े इफ़ेक्ट का भाग बनाकर उपयोगी होता है जो यह भी नियंत्रित करता है कि आकृति कब छिपे या दिखे।
+The example selects the visibility attribute and assigns the string `visible` when the behavior runs. The rectangle is already visible in this minimal presentation, so the assignment may not produce an obvious visual change on its own. Such an operation is useful as part of a larger effect that also controls when the shape becomes hidden or visible.
 
 ```java
 import com.aspose.slides.*;
@@ -240,9 +255,9 @@ try {
 
 ### **कमांड**
 
-[createCommandEffect](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/ibehaviorfactory/#createCommandEffect--) का उपयोग करके [getType](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/icommandeffect/#getType--), [getCommandString](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/icommandeffect/#getCommandString--), और [getShapeTarget](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/icommandeffect/#getShapeTarget--) कॉन्फ़िगर करें। कार्यशील डायरेक्टरी में `sample.wav` नामक WAV रिकॉर्डिंग रखें। यह उदाहरण इसे [addAudioFrameEmbedded](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/ishapecollection/#addAudioFrameEmbedded-float-float-float-float-java.io.InputStream-) से एम्बेड करता है और ऑडियो फ़्रेम को प्ले कमांड से जोड़ता है।
+Use [createCommandEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorfactory/#createCommandEffect--) and configure [getType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icommandeffect/#getType--), [getCommandString](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icommandeffect/#getCommandString--), and [getShapeTarget](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icommandeffect/#getShapeTarget--). Place a WAV recording named `sample.wav` in the working directory. This example embeds it with [addAudioFrameEmbedded](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapecollection/#addAudioFrameEmbedded-float-float-float-float-java.io.InputStream-) and attaches a play command to the audio frame.
 
-ऑडियो फ़्रेम इफ़ेक्ट का लक्ष्य और कमांड का लक्ष्य दोनों है। यह प्ले अनुरोध को एम्बेडेड रिकॉर्डिंग से जोड़ता है; केवल कमांड स्ट्रिंग यह नहीं बताती कि कौन सा मीडिया ऑब्जेक्ट नियंत्रित किया जायेगा। इफ़ेक्ट स्लाइडशो के दौरान क्लिक पर शुरू होने के लिए कॉन्फ़िगर किया गया है।
+The audio frame is both the effect's target and the command's target. This connects the play request to the embedded recording; a command string by itself does not identify which media object to control. The effect is configured to start on a click during the slideshow.
 
 ```java
 import com.aspose.slides.*;
@@ -276,13 +291,13 @@ try {
 }
 ```
 
-सहेजने से कमांड `command.pptx` में संग्रहित होता है; यह रिकॉर्डिंग नहीं चलाता। प्लेबैक के लिये ऐसा स्लाइडशो प्लेयर चाहिए जो कमांड और उसके मीडिया लक्ष्य को सपोर्ट करे।
+Saving stores the command in `command.pptx`; it does not play the recording. Playback requires a slideshow player that supports the command and its media target.
 
-## **व्यवहार संग्रह का प्रबंधन**
+## **बिहेवियर कलेक्शन को प्रबंधित करें**
 
-[IBehaviorCollection](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/ibehaviorcollection/) में [add](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/ibehaviorcollection/#add-com.aspose.slides.IBehavior-), [insert](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/ibehaviorcollection/#insert-int-com.aspose.slides.IBehavior-), [remove](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/ibehaviorcollection/#remove-com.aspose.slides.IBehavior-), और [removeAt](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/ibehaviorcollection/#removeAt-int-) समर्थित हैं। यह उदाहरण `rotation.pptx` खोलता है, स्केलिंग जोड़ता है, घुमाव से पहले उसे इक़्तित करता है, और घुमाव को हटाता है। समान वस्तु को हटाकर फिर री‑इंसर्ट करने से उसकी संग्रहीत स्थिति बदलती है, लेकिन कॉपी नहीं बनती।
+[IBehaviorCollection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorcollection/) supports [add](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorcollection/#add-com.aspose.slides.IBehavior-), [insert](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorcollection/#insert-int-com.aspose.slides.IBehavior-), [remove](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorcollection/#remove-com.aspose.slides.IBehavior-), and [removeAt](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorcollection/#removeAt-int-). This example opens `rotation.pptx`, adds scaling, moves it before rotation, and removes the rotation. Removing and reinserting the same object changes its stored position without making a copy.
 
-संपादनों की क्रमबद्धता संग्रह को rotation–scale → scale–rotation → केवल scale में बदल देती है। इंडेक्स वर्तमान संग्रह को दर्शाते हैं, इसलिए हटाना क्रमबद्धन के बाद घुमाव के नए इंडेक्स का उपयोग करता है। अंतिम इंटेरेशन बताता है कि कौन सा व्यवहार सहेजा जायेगा।
+The sequence of edits changes the collection from rotation–scale to scale–rotation, then to scale only. Indices refer to the current collection, so the removal uses the rotation's new index after reordering. The final enumeration confirms which behavior will be saved.
 
 ```java
 import com.aspose.slides.*;
@@ -313,17 +328,17 @@ try {
 }
 ```
 
-आउटपुट `ScaleEffect` है: केवल स्केलिंग बची है। संग्रह क्रमस्वतः व्यवहारों को एक‑के‑बाद‑एक चलाने के लिये शेड्यूल नहीं करता। सभी ऑपरेशन्स को बदलते समय ही संग्रह को साफ़ करें।
+The output is `ScaleEffect`: only scaling remains. Collection order does not, by itself, schedule behaviors one after another. Clear the collection only when replacing all its operations.
 
-## **व्यवहार टाइमिंग कॉन्फ़िगर करना**
+## **बिहेवियर टाइमिंग कॉन्फ़िगर करें**
 
-[IBehavior.getTiming](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/ibehavior/#getTiming--) [ITiming](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/itiming/) को उजागर करता है, जो [IEffect.getTiming](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/ieffect/#getTiming--) से स्वतंत्र है। इफ़ेक्ट टाइमिंग बाहरी इफ़ेक्ट को शेड्यूल करता है; व्यवहार टाइमिंग उसके भीतर ऑपरेशन को दर्शाता है।
+[IBehavior.getTiming](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehavior/#getTiming--) exposes [ITiming](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itiming/), independently of [IEffect.getTiming](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffect/#getTiming--). Effect timing schedules the enclosing effect; behavior timing describes an operation inside it.
 
-### **अवधि, देरी, दोहराव, और एक्सेलेरेशन सेट करना**
+### **अवधि, देरी, पुनरावृत्ति और एक्सेलेरेशन सेट करें**
 
-`rotation.pptx` खोलें और अवधि ([getDuration](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/itiming/#getDuration--)) तथा ट्रिगर देरी ([getTriggerDelayTime](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/itiming/#getTriggerDelayTime--)) को सेकंड में सेट करें, फिर [setRepeatCount](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/itiming/#setRepeatCount-float-) के द्वारा री‑पीट काउंट कॉन्फ़िगर करें। [getAccelerate](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/itiming/#getAccelerate--) और [getDecelerate](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/itiming/#getDecelerate--) अवधि के अंश हैं; उनका योग अधिकतम 1 रखें।
+Open `rotation.pptx` and set the duration ([getDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itiming/#getDuration--)) and trigger delay ([getTriggerDelayTime](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itiming/#getTriggerDelayTime--)) in seconds, then configure the repeat count through [setRepeatCount](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itiming/#setRepeatCount-float-). [getAccelerate](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itiming/#getAccelerate--) and [getDecelerate](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itiming/#getDecelerate--) are fractions of the duration; keep their sum at most 1.
 
-इनपुट फ़ाइल वह है जो घुमाव उदाहरण में बनाई गई थी, जहाँ पहला व्यवहार घुमाव है। यह उदाहरण केवल उसी व्यवहार की टाइमिंग बदलता है; 90‑डिग्री कोण अपरिवर्तित रहता है। कोण और टाइमिंग को अलग‑अलग रखने से गति को पुनः‑निर्माण किए बिना समायोजित करना आसान होता है।
+The input file is the one created in the rotation example, where the first behavior is known to be a rotation. This example changes only that behavior's timing; its 90-degree angle remains intact. Keeping the angle and timing separate makes it easier to adjust the pace without rebuilding the animation.
 
 ```java
 import com.aspose.slides.*;
@@ -345,33 +360,33 @@ try {
 }
 ```
 
-यह व्यवहार दो‑सेकंड की अवधि, आधा‑सेकंड की देरी, और 3 का री‑पीट काउंट उपयोग करता है। उसकी अवधि के पहले और अंतिम 20 % एक्सेलेरेशन और डिकेलेरेशन के लिये प्रयोग किए जाते हैं।
+The behavior uses a two-second duration, a half-second delay, and a repeat count of 3. The first and last 20% of its duration are used for acceleration and deceleration.
 
-अन्य री‑पीट नीतियों में [getRepeatDuration](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/itiming/#getRepeatDuration--), [getRepeatUntilEndSlide](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/itiming/#getRepeatUntilEndSlide--), और [getRepeatUntilNextClick](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/itiming/#getRepeatUntilNextClick--) शामिल हैं; सभी को एक‑साथ सक्षम करने के बजाय एक नीति चुनें। [getAutoReverse](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/itiming/#getAutoReverse--) फॉरवर्ड पास के बाद एनीमेशन को उल्टा चलाता है। एक्सेलेरेशन और डिकेलेरेशन सतत परिवर्तनों पर लागू होते हैं, न कि डिस्क्रीट असाइनमेंट या कमांड पर।
+Other repeat policies include [getRepeatDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itiming/#getRepeatDuration--), [getRepeatUntilEndSlide](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itiming/#getRepeatUntilEndSlide--), and [getRepeatUntilNextClick](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itiming/#getRepeatUntilNextClick--); choose a policy rather than enabling them all together. [getAutoReverse](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itiming/#getAutoReverse--) plays the animation backwards after the forward pass. Acceleration and deceleration apply to continuous changes, not discrete assignments or commands.
 
-## **मोशन पाथ बनाना**
+## **मोशन पाथ बनाएं**
 
-[createMotionEffect](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/ibehaviorfactory/#createMotionEffect--) का उपयोग करके मोशन बनाएँ। इसके [getFrom](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/imotioneffect/#getFrom--), [getTo](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/imotioneffect/#getTo--), और [getBy](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/imotioneffect/#getBy--) प्रतिशत‑आधारित निर्देशांक या ऑफ़सेट दर्शाते हैं। संपादन योग्य मार्ग के लिये, एक [MotionPath](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/motionpath/) बनाएँ और उसे [IMotionEffect.setPath](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/imotioneffect/#setPath-com.aspose.slides.IMotionPath-) से असाइन करें। [IMotionPath](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/imotionpath/) पाथ कमांड्स संग्रहीत करता है।
+Use [createMotionEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorfactory/#createMotionEffect--) to create motion. Its [getFrom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotioneffect/#getFrom--), [getTo](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotioneffect/#getTo--), and [getBy](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotioneffect/#getBy--) describe percentage-based coordinates or offsets. For an editable route, create a [MotionPath](https://reference.aspose.com/slides/androidjava/com.aspose.slides/motionpath/) and assign it with [IMotionEffect.setPath](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotioneffect/#setPath-com.aspose.slides.IMotionPath-). [IMotionPath](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotionpath/) stores the path commands.
 
-[MotionCommandPathType](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/motioncommandpathtype/) ऑपरेशन चुनता है:
+[MotionCommandPathType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/motioncommandpathtype/) selects the operation:
 
-| कमांड | बिंदु | अर्थ |
+| Command | Points | Meaning |
 | --- | --- | --- |
-| MoveTo | एक | प्रारंभिक स्थिति निर्धारित करें। |
-| LineTo | एक | सीधी रेखा के साथ अंत बिंदु तक जाएँ। |
-| CurveTo | तीन | दो नियंत्रण बिंदुओं और एक अंत बिंदु द्वारा परिभाषित घनात्मक वक्र का अनुसरण करें। |
-| CloseLoop | कोई नहीं | प्रारंभिक स्थिति पर वापस आएँ। |
-| End | कोई नहीं | पाथ समाप्त करें। |
+| MoveTo | One | Set the starting position. |
+| LineTo | One | Move along a straight segment to its endpoint. |
+| CurveTo | Three | Follow a cubic curve defined by two control points and an endpoint. |
+| CloseLoop | None | Return to the starting position. |
+| End | None | Finish the path. |
 
-[MotionPathPointsType](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/motionpathpointstype/) बिंदु‑संपादन विशेषताओं को वर्णित करता है, जैसे कोना या स्मूद बिंदु। यह कमांड प्रकार को बदलता नहीं है। नीचे वक्र उदाहरण के लिये वक्र बिंदु प्रकार और सीधी रेखा सेगमेंट के लिये कोना बिंदु प्रकार उपयोग करें।
+[MotionPathPointsType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/motionpathpointstype/) describes point-editing characteristics, such as corner or smooth points. It does not replace the command type. Use a curve point type for the curve example below, and a corner point type for the straight segments.
 
-पाथ निर्देशांक स्लाइड आयामों के अनुसार सामान्यीकृत होते हैं: X विस्थापन 0.25 स्लाइड चौड़ाई के एक चौथे हिस्से को दर्शाता है, 0.25 पॉइंट्स नहीं। सकारात्मक Y नीचे की ओर चलता है। एब्सोल्यूट कमांड पाथ कॉर्डिनेट सिस्टम में स्थितियों को निर्दिष्ट करता है; रिलेटिव कमांड वर्तमान स्थिति से ऑफ़सेट निर्दिष्ट करता है। यह [getOrigin](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/imotioneffect/#getOrigin--) से अलग है, जो पाथ के रेफ़रेंस फ्रेम को चुनता है, और [getPathEditMode](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/imotioneffect/#getPathEditMode--) से, जो आकृति के मूव होने पर पाथ के मूवमेंट को नियंत्रित करता है।
+Path coordinates are normalized to slide dimensions: an X displacement of 0.25 represents one quarter of the slide width, not 0.25 points. Positive Y runs downward. Absolute commands specify positions in the path coordinate system; relative commands specify offsets from the current position. This is separate from [getOrigin](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotioneffect/#getOrigin--), which selects the path's reference frame, and [getPathEditMode](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotioneffect/#getPathEditMode--), which controls how the path moves when the shape is moved.
 
-### **सीधा पाथ बनाना**
+### **सीधा पाथ बनाएं**
 
-एक मोशन व्यवहार को प्रारंभ बिंदु, एक सीधा सेगमेंट, और एक एंड कमांड के साथ बनाएँ। [IMotionPath.add](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/imotionpath/#add-int-android.graphics.PointF---int-boolean-) कमांड प्रकार, उसके बिंदु, बिंदु प्रकार, और रिलेटिव‑कोऑर्डिनेट फ़्लैग लेता है।
+Create a motion behavior with a starting point, one straight segment, and an end command. [IMotionPath.add](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotionpath/#add-int-android.graphics.PointF---int-boolean-) takes the command type, its points, the point type, and a relative-coordinate flag.
 
-प्रारंभिक कमांड (0, 0) स्थापित करता है, और रेखा (0.25, 0) पर समाप्त होती है, जिससे पाथ स्लाइड चौड़ाई के एक चौथे हिस्से का क्षैतिज विस्थापन प्राप्त करता है। एंड कमांड में कोई बिंदु नहीं होते। पाथ असाइन करने के बाद, मोशन व्यवहार को इफ़ेक्ट में जोड़ने से वह रेक्टेंज से जुड़ जाता है।
+The starting command establishes (0, 0), and the line ends at (0.25, 0), giving the route a horizontal displacement of one quarter of the slide width. The ending command has no coordinate points. Once the path is assigned, adding the motion behavior to the effect connects that route to the rectangle.
 
 ```java
 import com.aspose.slides.*;
@@ -405,13 +420,13 @@ try {
 }
 ```
 
-`motion.pptx` में तीन पाथ कमांड्स वाला एक मोशन व्यवहार है। नीचे के फ़ाइल‑संपादन उदाहरण इसी संरचना पर आधारित हैं।
+`motion.pptx` contains one motion behavior with three path commands. The following file-editing examples use this known structure.
 
-### **एब्सोल्यूट और रिलेटिव कोऑर्डिनेट की तुलना**
+### **एब्सोल्यूट और रिलेटिव कॉर्डिनेट्स की तुलना करें**
 
-इन दो पाथ ऑब्जेक्ट्स का मार्ग समान है। एब्सोल्यूट कमांड (0.3, 0.1) पर समाप्त होता है; रिलेटिव कमांड वर्तमान स्थिति में (0.1, 0.1) जोड़कर (0.2, 0) बनाता है।
+These two path objects describe the same route. The absolute command ends at (0.3, 0.1); the relative command adds (0.1, 0.1) to the current position, (0.2, 0).
 
-दोनों पाथ एक ही प्रारंभिक स्थिति से शुरू होते हैं। रिलेटिव रेखा के लिये वर्तमान स्थिति में X‑और‑Y ऑफ़सेट जोड़ें अंत बिंदु पाने के लिये; एब्सोल्यूट रेखा के लिये अंत बिंदु सीधे पढ़ें। फ़्लैग को बदले बिना कोऑर्डिनेट को परिवर्तित नहीं किया जाए तो अलग मार्ग बन जाएगा।
+Both paths start at the same position. For the relative line, add its X and Y offsets to the current position to obtain the endpoint; for the absolute line, read the endpoint directly. Switching the flag without converting the coordinates would describe a different route.
 
 ```java
 import com.aspose.slides.*;
@@ -426,13 +441,13 @@ relativePath.add(MotionCommandPathType.MoveTo, new PointF[] { new PointF(0.2f, 0
 relativePath.add(MotionCommandPathType.LineTo, new PointF[] { new PointF(0.1f, 0.1f) }, MotionPathPointsType.Corner, true);
 ```
 
-किसी भी पाथ को मोशन व्यवहार में असाइन करके प्रेज़ेंटेशन में उपयोग किया जा सकता है। अंतिम Boolean तर्क उस कमांड के लिये रिलेटिव कोऑर्डिनेट चुनता है।
+Assign either path to a motion behavior to use it in a presentation. The final Boolean argument selects relative coordinates for that command.
 
-### **रेखा को वक्र से बदलना**
+### **लाइन को कर्व से बदलें**
 
-`motion.pptx` खोलें और उसकी रेखा कमांड को घनात्मक वक्र से बदलें। पहले दो नियंत्रण बिंदु प्रदान करें, फिर अंत बिंदु दें।
+Open `motion.pptx` and replace its line command with a cubic curve. Supply the two control points first, followed by the endpoint.
 
-प्रारंभिक स्थिति पूर्व कमांड द्वारा प्रदान की गई है। पहले दो बिंदु वक्र को आकार देते हैं, तीसरा उसके लक्ष्य बिंदु के रूप में कार्य करता है; ये तीन लगातार लक्ष्य बिंदु नहीं हैं। कमांड प्रकार, बिंदु‑संपादन प्रकार, और बिंदु एरे को एक साथ अपडेट करने से सेगमेंट नई ज्यामिति के साथ संरेखित रहता है।
+The starting position is supplied by the preceding command. The first two points shape the curve, while the third is its destination; they are not three successive destinations. Updating the command type, point-editing type, and point array together keeps the segment consistent with its new geometry.
 
 ```java
 import com.aspose.slides.*;
@@ -454,17 +469,23 @@ try {
 }
 ```
 
-`curve.pptx` में अभी भी तीन कमांड्स हैं; मध्य कमांड अब वक्र को परिभाषित करता है।
+The path in `curve.pptx` still has three commands; its middle command now defines a curve.
 
-## **सहेजे गए पाथ का निरीक्षण और संपादन**
+<!-- visual-explanation:custom-animation:start -->
+[![ऑरेंज सीधा खंड .25,0 पर समाप्त होता है; इसका ब्लू क्यूबिक रिप्लेसमेंट दो लेबल्ड कंट्रोल पॉइंट्स का उपयोग करता है और .3,.1 पर समाप्त होता है.](visual-custom-animation-b1f00ab59d82.svg)](visual-custom-animation-b1f00ab59d82.svg)
 
-प्रत्येक [IMotionCmdPath](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/imotioncmdpath/) [getPoints](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/imotioncmdpath/#getPoints--), [getCommandType](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/imotioncmdpath/#getCommandType--), [getPointsType](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/imotioncmdpath/#getPointsType--), और [isRelative](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/imotioncmdpath/#isRelative--) को उजागर करता है। नीचे के उदाहरण `motion.pptx` में ज्ञात तीन‑कमांड पाथ का उपयोग करते हैं। मनमानी इनपुट के लिये, प्रभाव को खोजें और इंडेक्स द्वारा संपादन से पहले कमांड प्रकार और बिंदु संख्या जाँचें।
+*मूल लाइन (0.25, 0) पर समाप्त होती है। इसका क्यूबिक रिप्लेसमेंट कंट्रोल पॉइंट्स (0.1, 0) और (0.2, 0.1) का उपयोग करता है, फिर (0.3, 0.1) पर समाप्त होता है। पूर्ववर्ती कमांड शुरूआत प्रदान करता है; कंट्रोल पॉइंट्स क्रमिक डेस्टिनेशन नहीं होते।*
+<!-- visual-explanation:custom-animation:end -->
 
-### **कमांड और निर्देशांक पढ़ना**
+## **सेव की गई पाथ को देखें और संपादित करें**
 
-पाथ को बदले बिना पढ़ें। एंड और क्लोज‑लूप कमांड्स को बिंदुओं की आवश्यकता नहीं होती, इसलिए null बिंदु एरे की अनुमति रखें।
+Each [IMotionCmdPath](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotioncmdpath/) exposes [getPoints](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotioncmdpath/#getPoints--), [getCommandType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotioncmdpath/#getCommandType--), [getPointsType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotioncmdpath/#getPointsType--), and [isRelative](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotioncmdpath/#isRelative--). The following examples use the known three-command path in `motion.pptx`. For arbitrary input, locate the intended effect and check command types and point counts before editing by index.
 
-आउटपुट प्रत्येक संख्यात्मक कमांड प्रकार को उसके रिलेटिव‑कोऑर्डिनेट फ़्लैग के साथ जोड़ता है, फिर बिंदु सूचीबद्ध करता है। यह आपको बिंदु को ऑफ़सेट या अंत बिंदु के रूप में पहचानने में मदद करता है। वक्र में तीन बिंदु होंगे, जबकि इस फ़ाइल की सीधी रेखा में केवल एक बिंदु दिखेगा।
+### **कमांड और कॉर्डिनेट्स पढ़ें**
+
+Read the path without changing it. End and close-loop commands need no points, so allow for a null point array.
+
+The output pairs each numeric command type with its relative-coordinate flag before listing its points. This lets you distinguish an endpoint from an offset before modifying the path. A curve would list three points, whereas the straight line in this file lists only one.
 
 ```java
 import com.aspose.slides.*;
@@ -488,13 +509,13 @@ try {
 }
 ```
 
-सूची में एक प्रारंभिक बिंदु, (0.25, 0) पर समाप्त एब्सोल्यूट रेखा, और एक एंड कमांड शामिल है।
+The listing contains a starting point, an absolute line ending at (0.25, 0), and an end command.
 
-### **अंत बिंदु बदलना**
+### **एन्डपॉइंट बदलें**
 
-`motion.pptx` खोलें और रेखा के बिंदु एरे को बदलकर उसका अंत बिंदु बदलें।
+Open `motion.pptx` and replace the line's point array to move its endpoint.
 
-इनपुट फ़ाइल में, इंडेक्स 0 प्रारंभिक कमांड है और इंडेक्स 1 रेखा है। रेखा के एकल बिंदु को बदलने से उसकी गन्तव्य बदलती है, जबकि कमांड प्रकार, टाइमिंग, या संग्रह में उसकी स्थिति नहीं बदलती। क्योंकि कमांड एब्सोल्यूट कोऑर्डिनेट उपयोग करता है, नया युग्म स्थिति को दर्शाता है, न कि ऑफ़सेट जोड़ता है।
+In the input file, index 0 is the starting command and index 1 is the line. Replacing the line's single point changes its destination without changing its command type, timing, or position in the collection. Because the command uses absolute coordinates, the new pair specifies a position rather than an added offset.
 
 ```java
 import com.aspose.slides.*;
@@ -513,13 +534,13 @@ try {
 }
 ```
 
-`motion-endpoint.pptx` में रेखा (0.4, 0.1) पर समाप्त होती है; मूल फ़ाइल अपरिवर्तित रहती है।
+The line in `motion-endpoint.pptx` ends at (0.4, 0.1); the original file is unchanged.
 
-### **सेगमेंट बदलना**
+### **सेगमेंट बदलें**
 
-[insert](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/imotionpath/#insert-int-int-android.graphics.PointF---int-boolean-) और [removeAt](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/imotionpath/#removeAt-int-) का उपयोग करके `motion.pptx` में रेखा को बदलें। इंसर्शन पुराने रेखा को इंडेक्स 2 पर शिफ्ट करता है।
+Use [insert](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotionpath/#insert-int-int-android.graphics.PointF---int-boolean-) and [removeAt](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imotionpath/#removeAt-int-) to replace the line in `motion.pptx`. Inserting shifts the old line to index 2.
 
-यह कमांड ऑब्जेक्ट को बदलने का प्रदर्शन करता है, न कि उसके मौजूदा निर्देशांक को संपादित करने का। इंसर्शन के बाद, संग्रह अस्थायी रूप से प्रारंभिक कमांड, नई रेखा, पुरानी रेखा, और एंड कमांड रखता है। इंडेक्स 2 को हटाने से पुरानी रेखा हट जाती है और नई पाथ बनी रहती है।
+This demonstrates replacing a command object rather than editing its existing coordinates. After insertion, the collection temporarily contains the starting command, the new line, the old line, and the end command. Removing index 2 discards the old line and leaves the new route in place.
 
 ```java
 import com.aspose.slides.*;
@@ -540,13 +561,13 @@ try {
 }
 ```
 
-सहेजा गया पाथ अभी भी तीन कमांड रखता है, नई रेखा (0.2, 0.1) पर समाप्त होती है और एंड कमांड आखरी में है।
+The saved path still has three commands, with the new line ending at (0.2, 0.1) and the end command last.
 
-## **मौजूद व्यवहार को संशोधित और सत्यापित करना**
+## **मौजूद बिहेवियर को संशोधित और सत्यापित करें**
 
-जब व्यवहार का इंडेक्स ज्ञात नहीं होता, तो प्रकार द्वारा चुनें। यह उदाहरण `rotation.pptx` खोलता है, उसका [IRotationEffect](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/irotationeffect/) खोजता है, कोण बदलता है, और पुनः खोलने पर सहेजी गई मान की जाँच करता है।
+When the behavior's index is unknown, select it by type. This example opens `rotation.pptx`, finds its [IRotationEffect](https://reference.aspose.com/slides/androidjava/com.aspose.slides/irotationeffect/), changes the angle, and checks the saved value after reopening.
 
-प्रकार जाँच लूप को उन व्यवहारों को छोड़ने देती है जो घुमाव नहीं हैं। दूसरा लोड अलग प्रेज़ेंटेशन ऑब्जेक्ट में सहेजी गई फ़ाइल पढ़ता है, इसलिए तुलना स्थायी डेटा की होती है, न कि मेमोरी में अभी मौजूद मान की। यह उदाहरण अभी भी मानता है कि ज्ञात इफ़ेक्ट मुख्य क्रम में पहला है; प्रकार द्वारा व्यवहार चुनना मनमानी प्रेज़ेंटेशन में सही इफ़ेक्ट खोज नहीं सकता।
+The type check allows the loop to skip behaviors that are not rotations. The second load reads the saved file into a separate presentation object, so the comparison checks persisted data rather than the value still held in memory. This example still assumes the known effect is first in the main sequence; selecting a behavior by type does not locate the correct effect in an arbitrary presentation.
 
 ```java
 import com.aspose.slides.*;
@@ -584,37 +605,41 @@ try {
 }
 ```
 
-आउटपुट `Rotation preserved: true` है। समान प्रकार‑जाँच पैटर्न अन्य व्यवहारों पर लागू करें। पूर्ण संरक्षण जाँच के लिये लक्ष्य आकृति, इफ़ेक्ट, व्यवहार प्रकार और क्रम, टाइमिंग, तथा पाथ कमांड्स की तुलना करें। फ्लोटिंग‑पॉइंट मानों के लिये संख्यात्मक सहनशीलता उपयोग करें। एक ऐसी प्रेज़ेंटेशन के लिये जहाँ एनीमेशन लेआउट अज्ञात हो, देखें [Read Shape Animations](/slides/hi/androidjava/shape-animation/#read-shape-animations) ताकि मुख्य और इंटरैक्टिव क्रम की यात्रा की जा सके।
+The output is `Rotation preserved: true`. Apply the same type-checking pattern to other behaviors. For a complete preservation check, compare the target shape, effect, behavior types and order, timing, and path commands. Use a numeric tolerance for floating-point values. For a presentation with an unknown animation layout, see [Read Shape Animations](/slides/hi/androidjava/shape-animation/#read-shape-animations) for traversal of main and interactive sequences.
 
-## **व्यवहार क्रम, प्रीसेट, और प्लेबैक**
+## **बिहेवियर क्रम, प्रीसेट और प्लेबैक**
 
-[IBehaviorCollection](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/ibehaviorcollection/) में क्रम इफ़ेक्ट के ऑपरेशन्स का संग्रहीत क्रम है। यह एक प्लेलिस्ट नहीं है जहाँ हर व्यवहार स्वतः पिछले को इंतज़ार करता है। टाइमिंग और सम्मिलित इफ़ेक्ट शेड्यूलिंग तय करते हैं। व्यवहार ओवरलैप कर सकते हैं, और समान प्रॉपर्टी पर ऑपरेशन्स [getAdditive](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/ibehavior/#getAdditive--) तथा [getAccumulate](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/ibehavior/#getAccumulate--) के माध्यम से इंटरैक्ट कर सकते हैं। केवल संग्रह पुनः‑क्रमबद्धन का उपयोग “move, then rotate” शेड्यूल करने के लिये न करें; स्पष्ट टाइमिंग या अलग‑अलग इफ़ेक्ट का उपयोग करें जैसा कि [आकार एनीमेशन](/slides/hi/androidjava/shape-animation/) में बताया गया है।
+The order in [IBehaviorCollection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehaviorcollection/) is the stored order of an effect's operations. It is not a playlist in which every behavior automatically waits for the preceding one. Timing and the enclosing effect determine scheduling. Behaviors can overlap, and operations on the same property may interact through [getAdditive](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehavior/#getAdditive--) and [getAccumulate](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ibehavior/#getAccumulate--). Do not use collection reordering alone to schedule “move, then rotate”; use explicit timing or separate effects as described in [Shape Animation](/slides/hi/androidjava/shape-animation/)।
 
-इफ़ेक्ट का [getType](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/ieffect/#getType--) और [getSubtype](https://reference.aspose.com/slides/hi/androidjava/com.aspose.slides/ieffect/#getSubtype--) उसका प्रीसेट वर्णन करते हैं। ये संपादित व्यवहार वृक्ष का पूरा विवरण नहीं देते। प्रीसेट और सबटाइप को बदलने से संग्रह पुनः बन सकता है और आपके कस्टम ऑपरेशन्स हट सकते हैं। उदाहरण के लिये, कस्टमाइज़्ड Spin इफ़ेक्ट को Fade में बदलने से उसका घुमाव व्यवहार सेट और फ़िल्टर व्यवहारों से बदल सकता है। प्रीसेट या सबटाइप बदलने के बाद संग्रह को पुनः‑जाँचें। प्रीसेट व्यवहारों को साफ़ करना उन दृश्यता या इनिशियलाइज़ेशन ऑपरेशन्स को भी हटा सकता है जो प्रीसेट को आवश्यक होते हैं। यहाँ उपयोग किए गए उदाहरण दृश्यमान आकृतियों को बदलते हैं और व्यवहारों को बदलते हैं; वे हर प्रीसेट की पूरी इम्प्लीमेंटेशन को पुनः‑निर्मित नहीं करते।
+The effect's [getType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffect/#getType--) and [getSubtype](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ieffect/#getSubtype--) describe its preset. They are not a complete description of an edited behavior tree. Choose the preset and subtype before customizing behaviors: changing the preset can rebuild the collection and discard your custom operations. For example, changing a customized Spin effect to Fade can replace its rotation behavior with set and filter behaviors. Inspect the collection again after changing a preset or subtype. Clearing preset behaviors can also remove visibility or initialization operations that the preset needs. The examples deliberately use visible shapes and replace the behaviors; they do not reconstruct every preset's implementation.
 
 ## **फ़ॉर्मेट संगतता**
 
-एक संरक्षित व्यवहार वृक्ष हर व्यूअर या एक्सपोर्ट रेंडरर में समान प्लेबैक की गारंटी नहीं देता। सहेजे गए डेटा और रेंडर किए गए आउटपुट को अलग‑अलग जाँचें।
+A preserved behavior tree does not guarantee identical playback in every viewer or export renderer. Check the saved data and the rendered output separately.
 
-| फ़ॉर्मेट या आउटपुट | क्या सत्यापित करें |
+| Format or output | What to verify |
 | --- | --- |
-| PPTX | इन उदाहरणों के लिये मुख्य फ़ॉर्मेट के रूप में उपयोग करें। इसे पुनः‑खोलें ताकि संपादनीय व्यवहार वृक्ष की पुष्टि हो, फिर इच्छित PowerPoint संस्करण में प्लेबैक जाँचें। |
-| PPT | लेगेसी बाइनरी प्रतिनिधित्व PPTX से भिन्न हो सकता है। अलग‑अलग सेव‑और‑पुनः‑खोल चक्र और प्लेबैक टेस्ट करें; सफल PPTX आउटपुट से सभी कस्टम संयोजन के समर्थन का अनुमान न लगाएँ। |
-| PDF, PNG, JPEG, और अन्य स्टैटिक स्लाइड इमेज | स्टैटिक स्लाइड प्रतिनिधित्व होते हैं, न कि चलने योग्य टाइमलाइन या अन्तिम एनीमेशन फ़्रेम। |
-| [HTML5](/slides/hi/androidjava/export-to-html5/) | यदि एक्सपोर्ट विकल्पों में आकार एनीमेशन सक्षम हो तो समर्थित एनीमेशन चलाया जा सकता है। ब्राउज़र में कस्टम संयोजनों को टेस्ट करें। |
-| [Animated GIF](/slides/hi/androidjava/convert-powerpoint-to-animated-gif/) | रेंडर किए गए फ्रेम संग्रहीत करता है, न कि संपादनीय व्यवहार या क्लिक‑ट्रिगर इंटरैक्शन। वास्तविक रेंडर किया गया मोशन जाँचें। |
-| [Video](/slides/hi/androidjava/convert-powerpoint-to-video/) | एनीमेशन फ़्रेम को रेंडर करके वीडियो में एन्कोड करता है। समर्थन रेंडरर के [supported animations and effects](/slides/hi/androidjava/convert-powerpoint-to-video/#supported-animations-and-effects) तक सीमित है; कमांड और इंटरैक्टिव इवेंट संपादनीय टाइमलाइन नहीं बनते। |
+| PPTX | Use as the primary format for these examples. Reopen it to verify the editable behavior tree, then check playback in the intended PowerPoint version. |
+| PPT | Legacy binary representation can differ from PPTX. Test a separate save-and-reopen cycle and playback; do not infer support for every custom combination from successful PPTX output. |
+| PDF, PNG, JPEG, and other static slide images | Contain a static slide representation, not a playable behavior timeline or a guaranteed final animation frame. |
+| [HTML5](/slides/hi/androidjava/export-to-html5/) | Can play supported animations when shape animation is enabled in the export options. Test custom combinations in the browser. |
+| [Animated GIF](/slides/hi/androidjava/convert-powerpoint-to-animated-gif/) | Stores rendered frames, not editable behaviors or click-triggered interaction. Check the actual rendered motion. |
+| [Video](/slides/hi/androidjava/convert-powerpoint-to-video/) | Render animation frames and encode them as video. Support is limited to the renderer's [supported animations and effects](/slides/hi/androidjava/convert-powerpoint-to-video/#supported-animations-and-effects); commands and interactive events do not become an editable timeline. |
 
 ## **अक्सर पूछे जाने वाले प्रश्न**
 
-**मेरे इफ़ेक्ट में व्यवहार क्यों दिखते हैं जबकि मैंने कुछ नहीं जोड़ा?**  
-प्रीडिफ़ाइन्ड इफ़ेक्ट बनाने से उसके अंतर्निहित ऑपरेशन्स बन सकते हैं। उन्हें विस्तारित करने या बदलने से पहले निरीक्षण करें।
+**मेरे इफ़ेक्ट में मेरे द्वारा कोई बिहेवियर जोड़ने से पहले ही बिहेवियर्स क्यों होते हैं?**
 
-**क्या व्यवहार को शुरुआत में ले जाने से वह पहले चलाता है?**  
-ज़रूरी नहीं। संग्रह क्रम केवल टाइमिंग का विकल्प नहीं है। देरी, अवधि, और समान प्रॉपर्टी पर ऑपरेशन्स के बीच इंटरैक्शन जाँचें।
+Creating a predefined effect can create its underlying operations. Inspect them before deciding whether to extend the preset or replace its behaviors.
 
-**एंड कमांड के पास बिंदु क्यों नहीं होते?**  
-यह पाथ के अंत को दर्शाता है और किसी निर्देशांक की आवश्यकता नहीं होती। फ़ाइल से पढ़े पाथ को निरीक्षण करते समय null बिंदु एरे की जाँच करें।
+**क्या बिहेवियर को शुरुआत में ले जाने से वह पहले चलेगा?**
 
-**क्या सफल राउंड‑ट्रिप प्लेबैक की पुष्टि करता है?**  
-नहीं। पुनः‑खोलना केवल उस गुण की संरक्षा की पुष्टि करता है जिसे आपने जाँचा। स्लाइडशो प्लेयर या एनीमेटेड एक्सपोर्ट को अलग‑अलग टेस्ट करें ताकि उसकी दृश्य व्यवहार की पुष्टि हो सके।
+Not necessarily. Collection order is not a substitute for timing. Check delays, durations, and interactions between operations on the same property.
+
+**एक एंड कमांड में कोई पॉइंट्स क्यों नहीं होते?**
+
+It marks the end of the path and needs no coordinates. Check for a null point array when inspecting a path read from a file.
+
+**क्या सफल राउंड ट्रिप प्लेबैक की पुष्टि के लिए पर्याप्त है?**
+
+No. Reopening confirms preservation of the properties you checked. Test the slideshow player or animated export separately to confirm its visual behavior.

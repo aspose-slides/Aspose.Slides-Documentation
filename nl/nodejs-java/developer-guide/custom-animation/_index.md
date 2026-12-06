@@ -1,5 +1,5 @@
 ---
-title: Aanmaken en wijzigen van aangepaste animatie‑gedragingen in JavaScript
+title: Aanmaken en wijzigen van aangepaste animatiegedragingen in JavaScript
 linktitle: Aangepaste animatie
 type: docs
 weight: 151
@@ -13,34 +13,34 @@ keywords:
 - Node.js
 - JavaScript
 - Aspose.Slides
-description: "Aanmaken, inspecteren en aanpassen van aangepaste animatie‑gedragingen en bewerkbare bewegingspaden in PowerPoint‑presentaties met Aspose.Slides voor Node.js via Java."
+description: "Maak, inspecteer en wijzig aangepaste animatiegedragingen en bewerkbare bewegingspaden in PowerPoint‑presentaties met Aspose.Slides voor Node.js via Java."
 ---
 ## **Overzicht**
 
-Aangepaste animatie‑gedragingen laten u individuele bewerkingen binnen een animatie‑effect beheersen, zoals het wijzigen van een kleur, het roteren van een vorm of het volgen van een bewerkbaar bewegingspad. Deze gids laat zien hoe u gedragingen maakt en combineert, hun timing configureert, bestaande animaties inspecteert en wijzigt, en verifieert dat hun eigenschappen behouden blijven bij het opslaan en opnieuw openen van een presentatie.
+Aangepaste animatie‑gedragingen geven u controle over individuele bewerkingen binnen een animatie‑effect, zoals het wijzigen van een kleur, het draaien van een vorm of het volgen van een bewerkbaar bewegingspad. Deze gids toont hoe u gedragingen maakt en combineert, hun timing configureert, bestaande animaties inspecteert en wijzigt, en verifieert dat hun eigenschappen behouden blijven bij het opslaan en opnieuw openen van een presentatie.
 
-Voor vooraf gedefinieerde effecten en klik‑triggers, zie [Vormanimatie](/slides/nl/nodejs-java/shape-animation/)​.
+Voor vooraf gedefinieerde effecten en klik‑triggers, zie [Vormanimatie](/slides/nl/nodejs-java/shape-animation/).
 
 ## **Begrijp het animatiemodel**
 
 Een animatie is georganiseerd als **Timeline → Sequence → Effect → Behaviors**:
 
-- De [getTimeline](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/baseslide/#getTimeline)‑methode geeft de diavoorstelling‑timeline terug, die de hoofd‑sequentie en interactieve sequenties bevat.
-- Een [Sequence](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/sequence/) bevat effecten, eventueel gericht op verschillende vormen.
-- Een [Effect](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/effect/) identificeert een doel­vorm, preset, subtype en effect‑timing.
-- De collectie die wordt geretourneerd door [Effect.getBehaviors](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/effect/#getBehaviors) bevat de bewerkingen die het effect implementeren: kleur wijzigen, verplaatsen, roteren, een eigenschap instellen, enzovoort.
+- De [getTimeline](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseslide/#getTimeline)‑methode retourneert de dia‑tijdlijn, die de hoofdreeks en interactieve reeksen bevat.
+- Een [Sequence](https://reference.aspose.com/slides/nodejs-java/aspose.slides/sequence/) bevat effecten, eventueel gericht op verschillende vormen.
+- Een [Effect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effect/) identificeert een doelvorm, preset, subtype en timing van het effect.
+- De collectie die wordt geretourneerd door [Effect.getBehaviors](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effect/#getBehaviors) bevat de bewerkingen die het effect implementeren: kleur wijzigen, verplaatsen, draaien, een eigenschap instellen, enzovoort.
 
 ## **Maak individuele gedragingen**
 
-Roep [Sequence.addEffect](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/sequence/#addEffect) aan om een effect te maken en de [getBehaviors](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/effect/#getBehaviors)‑collectie te benaderen. Een preset kan deze collectie automatisch vullen. Houd de bewerkingen wanneer u de preset uitbreidt, of gebruik [clear](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/behaviorcollection/#clear) wanneer u ze bewust vervangt.
+Roep [Sequence.addEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/sequence/#addEffect) aan om een effect te maken en krijg toegang tot de [getBehaviors](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effect/#getBehaviors)‑collectie. Een preset kan deze collectie automatisch vullen. Houd de bewerkingen wanneer u de preset uitbreidt, of gebruik [clear](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/#clear) wanneer u ze opzettelijk wilt vervangen.
 
-[BehaviorFactory](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/behaviorfactory/) maakt de acht hieronder geïllustreerde gedragingstypen. Beweging wordt behandeld in [Bouw een bewegingspad]#build-a-motion-path​. Elk fragment bevat de benodigde module‑imports en kan als Node.js‑script worden uitgevoerd met de pakketten `aspose.slides.via.java` en `java` geïnstalleerd. Voer de voorbeelden voor bestand‑creatie eerst uit, daarna de voorbeelden die hun output lezen. Latere bewerkingsvoorbeelden geven aan welk uitvoerbestand ze gebruiken.
+[BehaviorFactory](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/) creëert de acht hieronder geïllustreerde gedragingstypen. Beweging wordt behandeld in [Bouw een bewegingspad](#build-a-motion-path). Elk fragment bevat de benodigde module‑imports en kan als een Node.js‑script worden uitgevoerd met de pakketten `aspose.slides.via.java` en `java`. Voer de voorbeelden voor het maken van bestanden eerst uit, vóór de voorbeelden die hun output lezen. Latere bewerkingsvoorbeelden vermelden welk output‑bestand ze gebruiken.
 
 ### **Rotatie**
 
-Gebruik [createRotationEffect](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/behaviorfactory/#createRotationEffect) om een rotatie te maken. [getBy](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/rotationeffect/#getBy) specificeert een relatieve hoek in graden; [getFrom](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/rotationeffect/#getFrom) en [getTo](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/rotationeffect/#getTo) geven de eindpunten aan.
+Gebruik [createRotationEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createRotationEffect) om een rotatie te maken. [getBy](https://reference.aspose.com/slides/nodejs-java/aspose.slides/rotationeffect/#getBy) specificeert een relatieve hoek in graden; [getFrom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/rotationeffect/#getFrom) en [getTo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/rotationeffect/#getTo) geven de eindpunten aan.
 
-Het voorbeeld begint met een Spin‑effect, vervangt de preset‑bewerkingen door één rotatie‑gedrag, en geeft die bewerking een duur van twee seconden. Een relatieve hoek van 90 graad betekent een kwart draai vanaf de beginnende oriëntatie van de vorm, dus er is geen expliciete start‑hoek nodig.
+Het voorbeeld begint met een Spin‑effect, vervangt de preset‑bewerkingen door één rotatie‑gedrag, en geeft die bewerking een duur van twee seconden. Een relatieve hoek van 90 graden betekent een kwartslag vanaf de beginnende oriëntatie van de vorm, dus een expliciete start‑hoek is niet nodig.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -70,11 +70,11 @@ try {
 
 `rotation.pptx` bevat één vorm en één rotatie‑gedrag. De collectie, timing‑ en rotatie‑bewerkingsvoorbeelden hieronder gebruiken dit bestand.
 
-### **Schaal**
+### **Schalen**
 
-Gebruik [createScaleEffect](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/behaviorfactory/#createScaleEffect) met X/Y‑percentages: [getFrom](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/scaleeffect/#getFrom) en [getTo](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/scaleeffect/#getTo) beschrijven de start‑ en eindgrootte, terwijl [getBy](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/scaleeffect/#getBy) een relatieve wijziging beschrijft. Hier betekent 100 de oorspronkelijke grootte.
+Gebruik [createScaleEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createScaleEffect) met X/Y‑percentages: [getFrom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/scaleeffect/#getFrom) en [getTo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/scaleeffect/#getTo) beschrijven de start‑ en eindgrootte, terwijl [getBy](https://reference.aspose.com/slides/nodejs-java/aspose.slides/scaleeffect/#getBy) een relatieve wijziging beschrijft. Hier betekent 100 de originele grootte.
 
-Het voorbeeld vergroot beide dimensies van 100 % naar 125 % gedurende twee seconden. Het gebruik van gelijke horizontale en verticale percentages behoudt de verhoudingen van de vorm; verschillende percentages zouden één dimensie meer rekken dan de andere.
+Het voorbeeld laat beide dimensies groeien van 100 % naar 125 % in twee seconden. Gelijke horizontale en verticale percentages behouden de verhoudingen van de vorm; verschillende percentages zouden één dimensie meer uitrekken dan de andere.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -105,9 +105,9 @@ try {
 
 ### **Kleur**
 
-Gebruik [createColorEffect](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/behaviorfactory/#createColorEffect) om de vulling van blauw naar oranje te veranderen. [getFrom](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/coloreffect/#getFrom) en [getTo](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/coloreffect/#getTo) zijn kleuren; [getBy](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/coloreffect/#getBy) is een kleur‑offset. [Behavior.getProperties](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/behavior/#getProperties) identificeert het geanimeerde attribuut.
+Kies hoe PowerPoint tussen de [getFrom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/coloreffect/#getFrom)‑ en [getTo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/coloreffect/#getTo)‑vullingen interpoleert met [ColorEffect.setColorSpace](https://reference.aspose.com/slides/nodejs-java/aspose.slides/coloreffect/#setColorSpace). [ColorSpace.RGB](https://reference.aspose.com/slides/nodejs-java/aspose.slides/colorspace/#RGB) interpoleert de rode, groene en blauwe kanalen. HSL gebruikt tint, verzadiging en helderheid. Voor HSL selecteert [ColorEffect.setDirection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/coloreffect/#setDirection) het [kloksgewijs of tegen‑kloksgewijs](https://reference.aspose.com/slides/nodejs-java/aspose.slides/colordirection/) pad rond het tintwiel. Beide richtingen gaan van de start‑kleur naar de eind‑kleur terwijl de vorm op zijn plaats blijft.
 
-De solide vulling van de vorm wordt geïnitialiseerd op blauw, passend bij de startkleur van de animatie. Het selecteren van het vulling‑kleur‑attribuut vertelt het gedrag welk deel van de vorm gewijzigd moet worden; de kleur‑eindpunten alleen identificeren dat attribuut niet. Het opgeslagen effect beschrijft een overgang van twee seconden naar oranje.
+Het voorbeeld gebruikt [createColorEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createColorEffect) om de vulling van drie rechthoeken van rood naar blauw te animeren. Alle drie beginnen tegelijk en duren zes seconden.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -117,34 +117,51 @@ const presentation = new aspose.slides.Presentation();
 try {
     const slide = presentation.getSlides().get_Item(0);
 
-    const shape = slide.getShapes().addAutoShape(aspose.slides.ShapeType.Rectangle, 100, 100, 160, 80);
-    shape.getFillFormat().setFillType(java.newByte(aspose.slides.FillType.Solid));
-    shape.getFillFormat().getSolidFillColor().setColor(java.getStaticFieldValue("java.awt.Color", "BLUE"));
-
-    const effect = slide.getTimeline().getMainSequence().addEffect(shape, aspose.slides.EffectType.ChangeFillColor, aspose.slides.EffectSubtype.None, aspose.slides.EffectTriggerType.OnClick);
-    effect.getBehaviors().clear();
-
     const factory = new aspose.slides.BehaviorFactory();
-    const color = factory.createColorEffect();
-    color.getProperties().add(aspose.slides.BehaviorProperty.getFillColor().getValue());
-    color.getFrom().setColor(java.getStaticFieldValue("java.awt.Color", "BLUE"));
-    const orange = java.newInstanceSync("java.awt.Color", 255, 165, 0);
-    color.getTo().setColor(orange);
-    color.getTiming().setDuration(2);
 
-    effect.getBehaviors().add(color);
+    const red = java.getStaticFieldValue("java.awt.Color", "RED");
+    const blue = java.getStaticFieldValue("java.awt.Color", "BLUE");
+    const labels = ["RGB", "HSL clockwise", "HSL counterclockwise"];
+    const spaces = [aspose.slides.ColorSpace.RGB, aspose.slides.ColorSpace.HSL, aspose.slides.ColorSpace.HSL];
+    const directions = [aspose.slides.ColorDirection.Clockwise, aspose.slides.ColorDirection.Clockwise, aspose.slides.ColorDirection.CounterClockwise];
 
-    presentation.save("color.pptx", aspose.slides.SaveFormat.Pptx);
+    let x = 30;
+    for (let i = 0; i < labels.length; i++) {
+        const shape = slide.getShapes().addAutoShape(aspose.slides.ShapeType.Rectangle, x, 190, 210, 120);
+        shape.addTextFrame(labels[i]);
+        shape.getFillFormat().setFillType(java.newByte(aspose.slides.FillType.Solid));
+        shape.getFillFormat().getSolidFillColor().setColor(red);
+
+        const effect = slide.getTimeline().getMainSequence().addEffect(shape, aspose.slides.EffectType.ChangeFillColor, aspose.slides.EffectSubtype.None, aspose.slides.EffectTriggerType.WithPrevious);
+        effect.getBehaviors().clear();
+
+        const color = factory.createColorEffect();
+        color.getProperties().add(aspose.slides.BehaviorProperty.getFillColor().getValue());
+        color.getFrom().setColor(red);
+        color.getTo().setColor(blue);
+        color.setColorSpace(spaces[i]);
+        color.setDirection(directions[i]);
+        color.getTiming().setDuration(6);
+        effect.getBehaviors().add(color);
+
+        x += 225;
+    }
+
+    presentation.save("color-spaces.pptx", aspose.slides.SaveFormat.Pptx);
 } finally {
     presentation.dispose();
 }
 ```
 
+Open `color-spaces.pptx` in PowerPoint en druk op **F5** om de diavoorstelling te starten. Bekijk de vullingen halverwege de overgang. De RGB‑rechthoek passeert door donkerpaars, de kloksgewijze HSL‑rechthoek door groen, en de tegen‑kloksgewijze HSL‑rechthoek door fel magenta.
+
+![Drie rechthoeken die van rood naar blauw verlopen in PowerPoint via respectievelijk donkerpaars, groen en magenta.](color-spaces.gif)
+
 ### **Filter**
 
-Gebruik [createFilterEffect](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/behaviorfactory/#createFilterEffect) om een veeg‑effect te selecteren. [getType](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/filtereffect/#getType), [getSubtype](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/filtereffect/#getSubtype) en [getReveal](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/filtereffect/#getReveal) specificeren het filter, de richting en of de vorm onthuld of verborgen wordt.
+Gebruik [createFilterEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createFilterEffect) om een veeg‑filter te selecteren. [getType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/filtereffect/#getType), [getSubtype](https://reference.aspose.com/slides/nodejs-java/aspose.slides/filtereffect/#getSubtype) en [getReveal](https://reference.aspose.com/slides/nodejs-java/aspose.slides/filtereffect/#getReveal) geven respectievelijk het filter, de richting en of de vorm wordt getoond of verborgen.
 
-Dit voorbeeld configureert een veeg van twee seconden die de vorm onthult met het subtype “right‑direction”. De filterinstellingen behoren tot het gedrag binnen het effect, dus ze worden geconfigureerd nadat de oorspronkelijke bewerkingen van de preset zijn verwijderd.
+Dit voorbeeld configureert een veeg van twee seconden die de vorm zichtbaar maakt met het subtype rechts‑richting. De filterinstellingen behoren tot het gedrag binnen het effect, dus ze worden geconfigureerd nadat de oorspronkelijke bewerkingen van de preset zijn verwijderd.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -176,9 +193,9 @@ try {
 
 ### **Eigenschap**
 
-Gebruik [createPropertyEffect](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/behaviorfactory/#createPropertyEffect) om de opacity te animeren. [getFrom](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/propertyeffect/#getFrom), [getTo](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/propertyeffect/#getTo) en [getBy](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/propertyeffect/#getBy) zijn strings die worden geïnterpreteerd via [getValueType](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/propertyeffect/#getValueType) en [getCalcMode](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/propertyeffect/#getCalcMode). Kies eindpunten of een relatieve offset in plaats van alle drie ondoordacht in te stellen.
+Gebruik [createPropertyEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createPropertyEffect) om de opacity te animeren. [getFrom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/propertyeffect/#getFrom), [getTo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/propertyeffect/#getTo) en [getBy](https://reference.aspose.com/slides/nodejs-java/aspose.slides/propertyeffect/#getBy) zijn strings die worden geïnterpreteerd met [getValueType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/propertyeffect/#getValueType) en [getCalcMode](https://reference.aspose.com/slides/nodejs-java/aspose.slides/propertyeffect/#getCalcMode). Kies eindpunten of een relatieve offset in plaats van alle drie ondoordacht in te stellen.
 
-Hier is het geselecteerde attribuut opacity, en de numerieke strings vertegenwoordigen een wijziging van 25 % opacity naar volledige opacity. Lineaire interpolatie beschrijft een geleidelijke overgang tussen die waarden. Wanneer u dit voorbeeld aanpast voor een ander attribuut, kies dan een waardetype en eindwaarden die passend zijn voor dat attribuut.
+Hier is het geselecteerde attribuut opacity, en de numerieke strings vertegenwoordigen een wijziging van 25 % opacity naar volledige opacity. Lineaire interpolatie beschrijft een geleidelijke wijziging tussen die waarden. Bij het aanpassen van dit voorbeeld naar een ander attribuut, kies een waardetype en eindwaarden die passen bij dat attribuut.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -212,9 +229,9 @@ try {
 
 ### **Instellen**
 
-Gebruik [createSetEffect](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/behaviorfactory/#createSetEffect) om zichtbaarheid toe te wijzen via [getTo](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/seteffect/#getTo). Een set‑gedrag interpoleert niet tussen eindpunten.
+Gebruik [createSetEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createSetEffect) om zichtbaarheid toe te wijzen via [getTo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/seteffect/#getTo). Een set‑gedrag interpoleert niet tussen eindpunten.
 
-Het voorbeeld selecteert het zichtbaarheid‑attribuut en kent de string `visible` toe wanneer het gedrag wordt uitgevoerd. De rechthoek is al zichtbaar in deze minimale presentatie, dus de toewijzing veroorzaakt mogelijk geen duidelijke visuele wijziging op zich. Zo’n bewerking is nuttig als onderdeel van een groter effect dat ook regelt wanneer de vorm verborgen of zichtbaar wordt.
+Het voorbeeld selecteert het zichtbaarheid‑attribuut en kent de string `visible` toe wanneer het gedrag wordt uitgevoerd. De rechthoek is al zichtbaar in deze minimale presentatie, dus de toewijzing veroorzaakt mogelijk geen duidelijke visuele wijziging op zichzelf. Zo’n bewerking is nuttig als onderdeel van een groter effect dat ook bepaalt wanneer de vorm verborgen of zichtbaar wordt.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -244,9 +261,9 @@ try {
 
 ### **Opdracht**
 
-Gebruik [createCommandEffect](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/behaviorfactory/#createCommandEffect) en configureer [getType](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/commandeffect/#getType), [getCommandString](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/commandeffect/#getCommandString) en [getShapeTarget](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/commandeffect/#getShapeTarget). Plaats een WAV‑opname genaamd `sample.wav` in de werkmap. Dit voorbeeld embedt het via [addAudioFrameEmbedded](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/shapecollection/#addAudioFrameEmbedded) en koppelt een afspeelopdracht aan het audio‑frame.
+Gebruik [createCommandEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createCommandEffect) en configureer [getType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/commandeffect/#getType), [getCommandString](https://reference.aspose.com/slides/nodejs-java/aspose.slides/commandeffect/#getCommandString) en [getShapeTarget](https://reference.aspose.com/slides/nodejs-java/aspose.slides/commandeffect/#getShapeTarget). Plaats een WAV‑opname met de naam `sample.wav` in de werkmap. Dit voorbeeld embedt deze met [addAudioFrameEmbedded](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addAudioFrameEmbedded) en koppelt een afspeel‑opdracht aan het audiokader.
 
-Het audio‑frame is zowel het doel van het effect als van de opdracht. Dit verbindt de afspeel‑request met de ingebedde opname; een opdracht‑string op zichzelf bepaalt niet welk media‑object besturing krijgt. Het effect wordt geconfigureerd om te starten bij een klik tijdens de diavoorstelling.
+Het audiokader is zowel het doel van het effect als van de opdracht. Dit verbindt het afspeel‑verzoek met de ingesloten opname; een opdracht‑string op zichzelf identificeert niet welk media‑object moet worden bestuurd. Het effect is geconfigureerd om te starten bij een klik tijdens de diavoorstelling.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -280,13 +297,13 @@ try {
 }
 ```
 
-Opslaan legt de opdracht vast in `command.pptx`; het speelt de opname niet af. Afspelen vereist een diavoorstellings‑speler die de opdracht en het mediadoel ondersteunt.
+Opslaan legt de opdracht vast in `command.pptx`; het speelt de opname niet af. Afspelen vereist een diavoorstelling‑speler die de opdracht en het bijbehorende media‑doel ondersteunt.
 
-## **Beheer de Gedragscollectie**
+## **Beheer de collectie van gedragingen**
 
-[BehaviorCollection](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/behaviorcollection/) ondersteunt [add](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/behaviorcollection/#add), [insert](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/behaviorcollection/#insert), [remove](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/behaviorcollection/#remove) en [removeAt](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/behaviorcollection/#removeAt). Dit voorbeeld opent `rotation.pptx`, voegt schaling toe, verplaatst deze vóór de rotatie, en verwijdert de rotatie. Het verwijderen en opnieuw invoegen van hetzelfde object wijzigt de opgeslagen positie zonder een kopie te maken.
+[BehaviorCollection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/) ondersteunt [add](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/#add), [insert](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/#insert), [remove](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/#remove) en [removeAt](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/#removeAt). Dit voorbeeld opent `rotation.pptx`, voegt schalen toe, plaatst het vóór rotatie, en verwijdert de rotatie. Verwijderen en opnieuw invoegen van hetzelfde object wijzigt de opgeslagen positie zonder een kopie te maken.
 
-De reeks bewerkingen verandert de collectie van rotatie‑schaal naar schaal‑rotatie, vervolgens naar alleen schaal. Indexen verwijzen naar de huidige collectie, dus de verwijdering gebruikt de nieuwe index van de rotatie na herordening. De definitieve enumeratie bevestigt welk gedrag wordt opgeslagen.
+De reeks bewerkingen verandert de collectie van rotatie‑schaling naar schaal‑rotatie, en daarna naar alleen schaal. Indexen verwijzen naar de huidige collectie, dus de verwijdering gebruikt de nieuwe index van de rotatie na het herschikken. De uiteindelijke enumeratie bevestigt welk gedrag wordt opgeslagen.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -319,17 +336,17 @@ try {
 }
 ```
 
-De output is `ScaleEffect`: alleen schaal blijft over. De volgorde van de collectie plant gedragingen niet automatisch één na één. Maak de collectie leeg alleen wanneer u al haar bewerkingen vervangt.
+De output is `ScaleEffect`: alleen schalen blijft over. De volgorde van de collectie bepaalt op zichzelf niet dat gedragingen één na de andere worden afgespeeld. Maak de collectie leeg alleen wanneer u al haar bewerkingen vervangt.
 
-## **Configureer de Timing van Gedrag**
+## **Configureer timing van gedragingen**
 
-[Behavior.getTiming](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/behavior/#getTiming) onthult [Timing](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/timing/), onafhankelijk van [Effect.getTiming](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/effect/#getTiming). Effect‑timing plant het omvattende effect; gedrag‑timing beschrijft een bewerking binnen dat effect.
+[Behavior.getTiming](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behavior/#getTiming) onthult [Timing](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/), onafhankelijk van [Effect.getTiming](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effect/#getTiming). Effect‑timing plant het omvattende effect; gedrag‑timing beschrijft een bewerking erin.
 
-### **Stel Duur, Vertraging, Herhaling en Versnelling in**
+### **Duur, vertraging, herhaling en acceleratie instellen**
 
-Open `rotation.pptx` en stel de duur ([getDuration](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/timing/#getDuration)) en trigger‑vertraging ([getTriggerDelayTime](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/timing/#getTriggerDelayTime)) in seconden in, waarna u het herhalingsaantal configureert via [setRepeatCount](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/timing/#setRepeatCount). [getAccelerate](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/timing/#getAccelerate) en [getDecelerate](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/timing/#getDecelerate) zijn fracties van de duur; hun som mag maximaal 1 bedragen.
+Open `rotation.pptx` en stel de duur ([getDuration](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getDuration)) en trigger‑vertraging ([getTriggerDelayTime](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getTriggerDelayTime)) in seconden in, configureer vervolgens het aantal herhalingen via [setRepeatCount](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#setRepeatCount). [getAccelerate](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getAccelerate) en [getDecelerate](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getDecelerate) zijn fracties van de duur; houd hun som ≤ 1.
 
-Het invoerbestand is datgene dat in het rotatie‑voorbeeld werd aangemaakt, waarbij het eerste gedrag bekend is als een rotatie. Dit voorbeeld wijzigt alleen de timing van dat gedrag; de 90‑graden rotatie blijft ongewijzigd. Het gescheiden houden van hoek en timing maakt het makkelijker het tempo aan te passen zonder de animatie opnieuw te bouwen.
+Het invoerbestand is het bestand dat in het rotatie‑voorbeeld is aangemaakt, waarbij bekend is dat het eerste gedrag een rotatie is. Dit voorbeeld wijzigt alleen de timing van dat gedrag; de hoek van 90 graden blijft behouden. Het scheiden van hoek en timing maakt het gemakkelijker het tempo aan te passen zonder de animatie opnieuw op te bouwen.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -352,33 +369,33 @@ try {
 }
 ```
 
-Het gedrag gebruikt een duur van twee seconden, een vertraging van een halve seconde en een herhalingsaantal van 3. De eerste en laatste 20 % van de duur worden gebruikt voor versnelling en vertraging.
+Het gedrag gebruikt een duur van twee seconden, een vertraging van een halve seconde, en een herhalings‑count van 3. De eerste en laatste 20 % van de duur worden gebruikt voor acceleratie en deceleratie.
 
-Andere herhalingsopties omvatten [getRepeatDuration](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/timing/#getRepeatDuration), [getRepeatUntilEndSlide](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/timing/#getRepeatUntilEndSlide) en [getRepeatUntilNextClick](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/timing/#getRepeatUntilNextClick); kies één beleid in plaats van ze allen tegelijk in te schakelen. [getAutoReverse](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/timing/#getAutoReverse) speelt de animatie achterwaarts af na de voorwaartse fase. Versnelling en vertraging gelden voor continue wijzigingen, niet voor discrete toewijzingen of opdrachten.
+Andere herhalings‑beleid omvatten [getRepeatDuration](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getRepeatDuration), [getRepeatUntilEndSlide](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getRepeatUntilEndSlide) en [getRepeatUntilNextClick](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getRepeatUntilNextClick); kies één beleid in plaats van ze allen tegelijk in te schakelen. [getAutoReverse](https://reference.aspose.com/slides/nodejs-java/aspose.slides/timing/#getAutoReverse) speelt de animatie achteruit af na de voorwaartse passage. Acceleratie en deceleratie gelden voor continue wijzigingen, niet voor discrete toewijzingen of opdrachten.
 
-## **Bouw een Bewegingspad**
+## **Bouw een bewegingspad**
 
-Gebruik [createMotionEffect](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/behaviorfactory/#createMotionEffect) om beweging te creëren. Zijn [getFrom](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/motioneffect/#getFrom), [getTo](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/motioneffect/#getTo) en [getBy](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/motioneffect/#getBy) beschrijven op percentages gebaseerde coördinaten of offsets. Voor een bewerkbare route, maak een [MotionPath](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/motionpath/) aan en wijs deze toe met [MotionEffect.setPath](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/motioneffect/#setPath). [MotionPath](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/motionpath/) slaat de pad‑opdrachten op.
+Gebruik [createMotionEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorfactory/#createMotionEffect) om beweging te maken. Zijn [getFrom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioneffect/#getFrom), [getTo](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioneffect/#getTo) en [getBy](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioneffect/#getBy) beschrijven op percentages gebaseerde coördinaten of offsets. Voor een bewerkbaar traject, maak een [MotionPath](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motionpath/) en wijs die toe met [MotionEffect.setPath](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioneffect/#setPath). [MotionPath](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motionpath/) slaat de pad‑opdrachten op.
 
-[MotionCommandPathType](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/motioncommandpathtype/) selecteert de bewerking:
+[MotionCommandPathType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioncommandpathtype/) selecteert de bewerking:
 
 | Opdracht | Punten | Betekenis |
 | --- | --- | --- |
 | MoveTo | Eén | Stel de startpositie in. |
-| LineTo | Eén | Verplaats langs een rechte segment naar het eindpunt. |
+| LineTo | Eén | Ga langs een rechte segment tot het eindpunt. |
 | CurveTo | Drie | Volg een kubieke curve gedefinieerd door twee controlepunten en een eindpunt. |
 | CloseLoop | Geen | Keer terug naar de startpositie. |
 | End | Geen | Beëindig het pad. |
 
-[MotionPathPointsType](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/motionpathpointstype/) beschrijft de bewerkingskenmerken van een punt, zoals hoek‑ of vloeiende punten. Het vervangt niet het type opdracht. Gebruik een curve‑punt‑type voor het curve‑voorbeeld hieronder, en een hoek‑punt‑type voor de rechte segmenten.
+[MotionPathPointsType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motionpathpointstype/) beschrijft kenmerken van punt‑bewerking, zoals hoek‑ of vloeiende punten. Het vervangt niet het type opdracht. Gebruik een curve‑punt‑type voor het curve‑voorbeeld hieronder, en een hoek‑punt‑type voor de rechte segmenten.
 
-Pad‑coördinaten worden genormaliseerd naar de dia‑afmetingen: een X‑verplaatsing van 0,25 staat voor een kwart van de dia‑breedte, niet voor 0,25 punten. Positieve Y loopt naar beneden. Absolute opdrachten geven posities in het pad‑coördinatensysteem; relatieve opdrachten geven offsets ten opzichte van de huidige positie. Dit staat los van [getOrigin](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/motioneffect/#getOrigin), dat het referentiekader van het pad selecteert, en [getPathEditMode](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/motioneffect/#getPathEditMode), dat regelt hoe het pad beweegt wanneer de vorm wordt verplaatst.
+Pad‑coördinaten zijn genormaliseerd ten opzichte van de dia‑afmetingen: een X‑verschuiving van 0,25 vertegenwoordigt een kwart van de dia‑breedte, niet 0,25 punten. Positieve Y loopt naar beneden. Absolute opdrachten geven posities op in het pad‑coördinatensysteem; relatieve opdrachten geven offsets ten opzichte van de huidige positie. Dit staat los van [getOrigin](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioneffect/#getOrigin), die het referentiekader van het pad kiest, en [getPathEditMode](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioneffect/#getPathEditMode), die bepaalt hoe het pad beweegt wanneer de vorm wordt verplaatst.
 
-### **Maak een Rechte Route**
+### **Maak een recht pad**
 
-Creëer een bewegingsgedrag met een startpunt, één recht segment en een eind‑opdracht. [MotionPath.add](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/motionpath/#add) neemt het opdrachttype, de punten, het punt‑type en een relatieve‑coördinaat‑vlag.
+Maak een bewegings‑gedrag met een startpunt, één recht segment, en een eind‑opdracht. [MotionPath.add](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motionpath/#add) neemt het opdrachttype, zijn punten, het punt‑type en een relatieve‑coördinaat‑vlag.
 
-De start‑opdracht zet (0, 0), en de lijn eindigt op (0.25, 0), waardoor de route een horizontale verplaatsing krijgt van een kwart van de dia‑breedte. De eind‑opdracht heeft geen coördinaat‑punten. Zodra het pad is toegewezen, verbindt het toevoegen van het bewegingsgedrag aan het effect die route met de rechthoek.
+De start‑opdracht zet (0, 0), en de lijn eindigt op (0,25, 0), waardoor het traject een horizontale verschuiving krijgt van een kwart van de dia‑breedte. De eind‑opdracht heeft geen coördinaatpunten. Zodra het pad is toegewezen, koppelt het toevoegen van het bewegings‑gedrag aan het effect dat traject aan de rechthoek.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -412,13 +429,13 @@ try {
 }
 ```
 
-`motion.pptx` bevat één bewegingsgedrag met drie pad‑opdrachten. De volgende bewerkingsvoorbeelden gebruiken deze bekende structuur.
+`motion.pptx` bevat één bewegings‑gedrag met drie pad‑opdrachten. De volgende bewerkings‑voorbeelden gebruiken deze bekende structuur.
 
-### **Vergelijk Absolute en Relatieve Coördinaten**
+### **Vergelijk absolute en relatieve coördinaten**
 
-Deze twee pad‑objecten beschrijven dezelfde route. De absolute opdracht eindigt op (0.3, 0.1); de relatieve opdracht voegt (0.1, 0.1) toe aan de huidige positie, (0.2, 0).
+Deze twee pad‑objecten beschrijven hetzelfde traject. De absolute opdracht eindigt op (0,3, 0,1); de relatieve opdracht voegt (0,1, 0,1) toe aan de huidige positie, (0,2, 0).
 
-Beide paden starten op dezelfde positie. Voor de relatieve lijn voeg je de X‑ en Y‑offsets toe aan de huidige positie om het eindpunt te krijgen; voor de absolute lijn lees je het eindpunt direct. Het omwisselen van de vlag zonder de coördinaten om te rekenen, zou een andere route beschrijven.
+Beide paden beginnen op dezelfde positie. Voor de relatieve lijn voeg je de X‑ en Y‑offsets toe aan de huidige positie om het eindpunt te verkrijgen; voor de absolute lijn lees je het eindpunt direct. Het omwisselen van de vlag zonder de coördinaten te converteren zou een ander traject beschrijven.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -433,13 +450,13 @@ relativePath.add(aspose.slides.MotionCommandPathType.MoveTo, java.newArray("java
 relativePath.add(aspose.slides.MotionCommandPathType.LineTo, java.newArray("java.awt.geom.Point2D$Float", [java.newInstanceSync("java.awt.geom.Point2D$Float", java.newFloat(0.1), java.newFloat(0.1))]), aspose.slides.MotionPathPointsType.Corner, true);
 ```
 
-Wijs één van de paden toe aan een bewegingsgedrag om het in een presentatie te gebruiken. Het laatste Booleaanse argument selecteert relatieve coördinaten voor die opdracht.
+Ken een van beide paden toe aan een bewegings‑gedrag om het in een presentatie te gebruiken. Het laatste Boolean‑argument selecteert relatieve coördinaten voor die opdracht.
 
-### **Vervang een Lijn door een Curve**
+### **Vervang een lijn door een curve**
 
-Open `motion.pptx` en vervang de lijn‑opdracht door een kubieke curve. Geef eerst de twee controlepunten op, gevolgd door het eindpunt.
+Open `motion.pptx` en vervang de lijn‑opdracht door een kubieke curve. Lever eerst de twee controlepunten, gevolgd door het eindpunt.
 
-De startpositie wordt geleverd door de voorafgaande opdracht. De eerste twee punten vormen de curve, terwijl het derde punt de bestemming is; het zijn geen drie opeenvolgende bestemmingen. Het aanpassen van het opdrachttype, het punt‑bewerkings‑type en de punt‑array tegelijk houdt het segment consistent met de nieuwe geometrie.
+De startpositie wordt geleverd door de voorafgaande opdracht. De eerste twee punten vormen de curve, terwijl het derde punt de bestemming is; het zijn geen drie opeenvolgende bestemmingen. Het gelijktijdig bijwerken van het opdrachttype, het punt‑bewerkings‑type en de punt‑array houdt het segment consistent met de nieuwe geometrie.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -463,15 +480,22 @@ try {
 
 Het pad in `curve.pptx` heeft nog steeds drie opdrachten; de middelste opdracht definieert nu een curve.
 
-## **Inspecteer en Bewerk een Opgeslagen Pad**
 
-Elke [MotionCmdPath](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/motioncmdpath/) onthult [getPoints](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/motioncmdpath/#getPoints), [getCommandType](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/motioncmdpath/#getCommandType), [getPointsType](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/motioncmdpath/#getPointsType) en [isRelative](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/motioncmdpath/#isRelative). De volgende voorbeelden gebruiken het bekende drie‑opdrachten‑pad in `motion.pptx`. Voor willekeurige input, lokaliseer het bedoelde effect en controleer opdracht‑types en punt‑aantallen vóór bewerking op index.
+<!-- visual-explanation:custom-animation:start -->
+[![Oranje rechte segment eindigt op .25,0; zijn blauwe kubieke vervanging gebruikt twee gelabelde controlepunten en eindigt op .3,.1.](visual-custom-animation-b1f00ab59d82.svg)](visual-custom-animation-b1f00ab59d82.svg)
 
-### **Lees Opdrachten en Coördinaten**
+*De oorspronkelijke lijn eindigt op (0,25, 0). De kubieke vervanging gebruikt controlepunten (0,1, 0) en (0,2, 0,1), en eindigt vervolgens op (0,3, 0,1). De voorafgaande opdracht levert de start; controlepunten zijn geen opeenvolgende bestemmingen.*
+<!-- visual-explanation:custom-animation:end -->
 
-Lees het pad zonder het te wijzigen. Eind‑ en sluit‑loop‑opdrachten hebben geen punten, dus houd rekening met een null‑punt‑array.
+## **Inspecteer en bewerk een opgeslagen pad**
 
-De output koppelt elk numeriek opdrachttype aan zijn relatieve‑coördinaat‑vlag vóór het opsommen van de punten. Dit laat u een eindpunt onderscheiden van een offset voordat u het pad wijzigt. Een curve zou drie punten opsommen, terwijl de rechte lijn in dit bestand er slechts één heeft.
+Elke [MotionCmdPath](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioncmdpath/) onthult [getPoints](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioncmdpath/#getPoints), [getCommandType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioncmdpath/#getCommandType), [getPointsType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioncmdpath/#getPointsType) en [isRelative](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motioncmdpath/#isRelative). De volgende voorbeelden gebruiken het bekende drie‑opdracht‑pad in `motion.pptx`. Voor willekeurige input, lokaliseer het beoogde effect en controleer opdracht‑typen en aantal punten vóór bewerking op index.
+
+### **Lees opdrachten en coördinaten**
+
+Lees het pad zonder het te wijzigen. Eind‑ en *close‑loop*‑opdrachten hebben geen punten nodig, dus houd rekening met een nul‑punt‑array.
+
+De output koppelt elk numeriek opdrachttype aan zijn relatieve‑coördinaat‑vlag voordat de punten worden opgesomd. Dit stelt u in staat een eindpunt van een offset te onderscheiden vóór het wijzigen van het pad. Een curve zou drie punten opsommen, terwijl de rechte lijn in dit bestand er slechts één heeft.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -498,13 +522,13 @@ try {
 }
 ```
 
-De lijst bevat een startpunt, een absolute lijn die eindigt op (0.25, 0), en een eind‑opdracht.
+De lijst bevat een startpunt, een absolute lijn eindigend op (0,25, 0), en een eind‑opdracht.
 
-### **Wijzig een Eindpunt**
+### **Wijzig een eindpunt**
 
 Open `motion.pptx` en vervang de punt‑array van de lijn om het eindpunt te verplaatsen.
 
-In het invoerbestand is index 0 de start‑opdracht en index 1 de lijn. Het vervangen van het enkele punt van de lijn verandert de bestemming zonder het opdrachttype, de timing of de positie in de collectie te wijzigen. Omdat de opdracht absolute coördinaten gebruikt, geeft het nieuwe paar een positie aan in plaats van een toegevoegde offset.
+In het invoerbestand is index 0 de start‑opdracht en index 1 de lijn. Het vervangen van het enkele punt van de lijn verandert de bestemming zonder het opdrachttype, de timing of de positie in de collectie te wijzigen. Omdat de opdracht absolute coördinaten gebruikt, specificeert het nieuwe paar een positie in plaats van een toegevoegde offset.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -523,13 +547,13 @@ try {
 }
 ```
 
-De lijn in `motion-endpoint.pptx` eindigt op (0.4, 0.1); het oorspronkelijke bestand blijft ongewijzigd.
+De lijn in `motion-endpoint.pptx` eindigt op (0,4, 0,1); het originele bestand blijft ongewijzigd.
 
-### **Vervang een Segment**
+### **Vervang een segment**
 
-Gebruik [insert](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/motionpath/#insert) en [removeAt](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/motionpath/#removeAt) om de lijn in `motion.pptx` te vervangen. Invoegen verschuift de oude lijn naar index 2.
+Gebruik [insert](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motionpath/#insert) en [removeAt](https://reference.aspose.com/slides/nodejs-java/aspose.slides/motionpath/#removeAt) om de lijn in `motion.pptx` te vervangen. Invoegen verschuift de oude lijn naar index 2.
 
-Dit laat zien hoe u een opdracht‑object vervangt in plaats van de bestaande coördinaten te bewerken. Na invoeging bevat de collectie tijdelijk de start‑opdracht, de nieuwe lijn, de oude lijn en de eind‑opdracht. Het verwijderen van index 2 verwijdert de oude lijn en laat de nieuwe route achter.
+Dit toont hoe een opdracht‑object wordt vervangen in plaats van de bestaande coördinaten te bewerken. Na invoegen bevat de collectie tijdelijk de start‑opdracht, de nieuwe lijn, de oude lijn en de eind‑opdracht. Het verwijderen van index 2 werpt de oude lijn weg en laat de nieuwe route intact.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -550,13 +574,13 @@ try {
 }
 ```
 
-Het opgeslagen pad heeft nog steeds drie opdrachten, waarbij de nieuwe lijn eindigt op (0.2, 0.1) en de eind‑opdracht als laatste staat.
+Het opgeslagen pad heeft nog steeds drie opdrachten, met de nieuwe lijn eindigend op (0,2, 0,1) en de eind‑opdracht als laatste.
 
-## **Wijzig en Verifieer een Bestaand Gedrag**
+## **Wijzig en verifieer een bestaand gedrag**
 
-Wanneer de index van een gedrag onbekend is, selecteer het op type. Dit voorbeeld opent `rotation.pptx`, vindt de [RotationEffect](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/rotationeffect/), wijzigt de hoek, en controleert de opgeslagen waarde na opnieuw openen.
+Wanneer de index van het gedrag onbekend is, selecteer het op type. Dit voorbeeld opent `rotation.pptx`, vindt de [RotationEffect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/rotationeffect/), wijzigt de hoek, en controleert de opgeslagen waarde na opnieuw openen.
 
-De type‑check laat de lus gedragingen die geen rotaties zijn overslaan. De tweede lading leest het opgeslagen bestand in een apart presentatie‑object, zodat de vergelijking de persistente gegevens controleert en niet de nog in het geheugen aanwezige waarde. Dit voorbeeld gaat nog steeds uit van het feit dat het bekende effect eerst in de hoofd‑sequentie staat; selecteren op type vindt niet per se het juiste effect in een willekeurige presentatie.
+De type‑controle laat de lus de gedragingen overslaan die geen rotaties zijn. De tweede lading leest het opgeslagen bestand in een apart presentatie‑object, zodat de vergelijking de gepresenteerde data controleert in plaats van de nog in het geheugen aanwezige waarde. Dit voorbeeld gaat nog steeds uit van het feit dat het bekende effect eerst in de hoofdreeks staat; selecteren op type vindt niet per se het juiste effect in een willekeurige presentatie.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -595,32 +619,32 @@ try {
 }
 ```
 
-De output is `Rotation preserved: true`. Pas hetzelfde type‑checkpatroon toe op andere gedragingen. Voor een volledige behoud‑check, vergelijk de doel‑vorm, effect, gedragstypen en -volgorde, timing en pad‑opdrachten. Gebruik een numerieke tolerantie voor floating‑point‑waarden. Voor een presentatie met een onbekende animatie‑indeling, zie [Lees Vormanimaties](/slides/nl/nodejs-java/shape-animation/#read-shape-animations) voor doorlopen van hoofd‑ en interactieve sequenties.
+De output is `Rotation preserved: true`. Pas hetzelfde type‑checkpatroon toe op andere gedragingen. Voor een volledige preservatie‑controle, vergelijk de doelvorm, het effect, de gedragingstypen en -volgorde, timing en pad‑opdrachten. Gebruik een numerieke tolerantie voor drijvende‑komma waarden. Voor een presentatie met een onbekende animatie‑structuur, zie [Lees vormanimaties](/slides/nl/nodejs-java/shape-animation/#read-shape-animations) voor traversatie van hoofd‑ en interactieve reeksen.
 
-## **Gedragsvolgorde, Presets en Afspeelgedrag**
+## **Volgorde van gedragingen, presets en afspelen**
 
-De volgorde in [BehaviorCollection](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/behaviorcollection/) is de opgeslagen volgorde van de bewerkingen van een effect. Het is geen afspeellijst waarbij elk gedrag automatisch wacht op het voorgaande. Timing en het omvattende effect bepalen de planning. Gedragingen kunnen overlappen, en bewerkingen op dezelfde eigenschap kunnen interageren via [getAdditive](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/behavior/#getAdditive) en [getAccumulate](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/behavior/#getAccumulate). Gebruik geen herordening van de collectie alleen om “verplaats, dan roteer” te plannen; gebruik expliciete timing of aparte effecten zoals beschreven in [Vormanimatie](/slides/nl/nodejs-java/shape-animation/)​.
+De volgorde in [BehaviorCollection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behaviorcollection/) is de opgeslagen volgorde van de bewerkingen van een effect. Het is geen afspeellijst waarin elk gedrag automatisch wacht op het voorgaande. Timing en het omvattende effect bepalen de planning. Gedragingen kunnen overlappen, en bewerkingen op dezelfde eigenschap kunnen via [getAdditive](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behavior/#getAdditive) en [getAccumulate](https://reference.aspose.com/slides/nodejs-java/aspose.slides/behavior/#getAccumulate) op elkaar inwerken. Gebruik geen herschikking van de collectie alleen om “verplaats, vervolgens roteer” te plannen; gebruik expliciete timing of aparte effecten zoals beschreven in [Vormanimatie](/slides/nl/nodejs-java/shape-animation/).
 
-Het [getType](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/effect/#getType) en [getSubtype](https://reference.aspose.com/slides/nl/nodejs-java/aspose.slides/effect/#getSubtype) van het effect beschrijven de preset. Ze vormen geen volledige beschrijving van een bewerkte gedragsboom. Kies eerst preset en subtype voordat u gedragingen aanpast: het wijzigen van de preset kan de collectie opnieuw bouwen en uw aangepaste bewerkingen verwijderen. Bijvoorbeeld, een aangepaste Spin‑effect veranderen in Fade kan het rotatie‑gedrag vervangen door set‑ en filter‑gedragingen. Controleer de collectie opnieuw na het wijzigen van een preset of subtype. Het leegmaken van preset‑gedragingen kan ook zichtbaarheid‑ of initialisatie‑bewerkingen verwijderen die de preset nodig heeft. De voorbeelden gebruiken bewust zichtbare vormen en vervangen de gedragingen; ze reconstrueren niet elke implementatie van een preset.
+De [getType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effect/#getType) en [getSubtype](https://reference.aspose.com/slides/nodejs-java/aspose.slides/effect/#getSubtype) van het effect beschrijven de preset. Ze vormen geen volledige beschrijving van een bewerkt gedrag‑boom. Kies preset en subtype vóór het aanpassen van gedragingen: het wijzigen van de preset kan de collectie opnieuw opbouwen en uw aangepaste bewerkingen verwijderen. Bijvoorbeeld, het wijzigen van een aangepaste Spin‑effect naar Fade kan het rotatie‑gedrag vervangen door set‑ en filter‑gedragingen. Inspecteer de collectie opnieuw na wijziging van een preset of subtype. Het leegmaken van preset‑gedragingen kan ook zichtbaarheid‑ of initialisatie‑bewerkingen verwijderen die de preset nodig heeft. De voorbeelden gebruiken doelbewust zichtbare vormen en vervangen de gedragingen; ze herbouwen niet elke implementatie van een preset.
 
-## **Formaatcompatibiliteit**
+## **Formaatscompatibiliteit**
 
-Een bewaarde gedragsboom garandeert geen identieke weergave in elke viewer of export‑renderer. Controleer de opgeslagen gegevens en de gerenderde output afzonderlijk.
+Een bewaarde gedrag‑boom garandeert geen identieke weergave in elke viewer of export‑renderer. Controleer de opgeslagen data en de gerenderde output apart.
 
-| Formaat of output | Te verifiëren |
+| Formaat of output | Wat te verifiëren |
 | --- | --- |
-| PPTX | Gebruik als primair formaat voor deze voorbeelden. Open opnieuw om de bewerkbare gedragsboom te verifiëren, en controleer daarna de weergave in de beoogde PowerPoint‑versie. |
-| PPT | Het oudere binaire formaat kan verschillen van PPTX. Test een aparte opslaan‑en‑heropen‑cyclus en weergave; concludeer niet dat elke aangepaste combinatie werkt alleen omdat PPTX slaagt. |
-| PDF, PNG, JPEG en andere statische dia‑afbeeldingen | Bevatten een statische dia‑weergave, niet een afspeelbare gedrag‑tijdlijn of een gegarandeerd eind‑animatieframe. |
+| PPTX | Gebruik dit als primair formaat voor deze voorbeelden. Open het opnieuw om de bewerkbare gedrag‑boom te verifiëren, en controleer vervolgens de weergave in de beoogde PowerPoint‑versie. |
+| PPT | De legacy‑binaire representatie kan afwijken van PPTX. Test een afzonderlijke opslaan‑en‑opnieuw‑open‑cyclus en weergave; leid geen algemene ondersteuning af uit een succesvolle PPTX‑output. |
+| PDF, PNG, JPEG en andere statische dia‑afbeeldingen | Bevatten een statische weergave van de dia, geen afspeelbare gedrag‑tijdlijn of gegarandeerd eind‑animatie‑frame. |
 | [HTML5](/slides/nl/nodejs-java/export-to-html5/) | Kan ondersteunde animaties afspelen wanneer vormanimatie is ingeschakeld in de exportopties. Test aangepaste combinaties in de browser. |
-| [Animated GIF](/slides/nl/nodejs-java/convert-powerpoint-to-animated-gif/) | Slaat gerenderde frames op, niet bewerkbare gedragingen of klik‑gestuurde interactie. Controleer de feitelijke gerenderde beweging. |
-| [Video](/slides/nl/nodejs-java/convert-powerpoint-to-video/) | Rendert animatie‑frames en codeert ze als video. De ondersteuning is beperkt tot de renderer‑[ondersteunde animaties en effecten](/slides/nl/nodejs-java/convert-powerpoint-to-video/#supported-animations-and-effects); opdrachten en interactieve events worden niet een bewerkbare tijdlijn. |
+| [Geanimeerde GIF](/slides/nl/nodejs-java/convert-powerpoint-to-animated-gif/) | Slaat gerenderde frames op, niet bewerkbare gedragingen of klik‑gestuurde interactie. Controleer de feitelijke gerenderde beweging. |
+| [Video](/slides/nl/nodejs-java/convert-powerpoint-to-video/) | Rendert animatie‑frames en codeert ze als video. De ondersteuning is beperkt tot de renderer‑[ondersteunde animaties en effecten](/slides/nl/nodejs-java/convert-powerpoint-to-video/#supported-animations-and-effects); opdrachten en interactieve gebeurtenissen worden geen bewerkbare tijdlijn. |
 
 ## **FAQ**
 
 **Waarom bevat mijn effect gedragingen voordat ik er een toevoeg?**
 
-Het maken van een vooraf gedefinieerd effect kan de onderliggende bewerkingen genereren. Inspecteer ze voordat u beslist of u de preset uitbreidt of de gedragingen vervangt.
+Het maken van een vooraf gedefinieerd effect kan de onderliggende bewerkingen aanmaken. Inspecteer ze voordat u beslist of u de preset uitbreidt of de gedragingen vervangt.
 
 **Zorgt het verplaatsen van een gedrag naar het begin ervoor dat het als eerste wordt afgespeeld?**
 
@@ -628,8 +652,8 @@ Niet per se. De volgorde van de collectie is geen vervanging voor timing. Contro
 
 **Waarom heeft een eind‑opdracht geen punten?**
 
-Het markeert het einde van het pad en heeft geen coördinaten nodig. Houd rekening met een null‑punt‑array bij het inspecteren van een pad dat uit een bestand is gelezen.
+Het markeert het einde van het pad en heeft geen coördinaten nodig. Let op een nul‑punt‑array wanneer u een pad inspecteert dat uit een bestand is gelezen.
 
 **Is een succesvolle round‑trip voldoende om weergave te bevestigen?**
 
-Nee. Het opnieuw openen bevestigt alleen de behoud van de gecontroleerde eigenschappen. Test de diavoorstellings‑speler of geanimeerde export apart om het visuele gedrag te bevestigen.
+Nee. Het opnieuw openen bevestigt alleen de bewaarde eigenschappen die u hebt gecontroleerd. Test de diavoorstelling‑speler of de geanimeerde export apart om het visuele gedrag te bevestigen.
