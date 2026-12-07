@@ -282,6 +282,73 @@ For more information about presentation fonts, see [PowerPoint Fonts](/slides/an
 
 {{% /alert %}}
 
+### **Select a Theme Font Collection for a Shape**
+
+Call [setFontCollectionIndex](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapestyle/#setFontCollectionIndex-byte-) on the shape's [IShapeStyle](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ishapestyle/) object with [Major or Minor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/fontcollectionindex/). This selects a font collection for the shape without assigning a font by name or changing the theme's font definitions. An explicit font name on a paragraph or text portion can override the shape's selection.
+
+The example creates two shapes with Latin text and leaves the typeface unspecified in both paragraphs and portions. It reads each shape's effective Latin font with [getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iportionformat/#getEffective--), changes the theme fonts, and saves the presentation. It then reopens the file to read the updated fonts. Other writing systems can use different fonts from the same collections.
+
+```java
+import com.aspose.slides.*;
+import java.util.function.Function;
+
+Function<IAutoShape, String> getLatinFont = shape -> {
+    IPortion portion = shape.getTextFrame().getParagraphs().get_Item(0).getPortions().get_Item(0);
+    return portion.getPortionFormat().getEffective().getLatinFont().getFontName();
+};
+
+Presentation presentation = new Presentation();
+try {
+    IFontScheme fonts = presentation.getMasterTheme().getFontScheme();
+    fonts.getMajor().setLatinFont(new FontData("Times New Roman"));
+    fonts.getMinor().setLatinFont(new FontData("Courier New"));
+
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    IAutoShape heading = shapes.addAutoShape(ShapeType.Rectangle, 60, 100, 600, 80);
+    heading.addTextFrame("Major theme font");
+    heading.getShapeStyle().setFontCollectionIndex(FontCollectionIndex.Major);
+
+    IAutoShape body = shapes.addAutoShape(ShapeType.Rectangle, 60, 200, 600, 80);
+    body.addTextFrame("Minor theme font");
+    body.getShapeStyle().setFontCollectionIndex(FontCollectionIndex.Minor);
+
+    System.out.println(getLatinFont.apply(heading));
+    System.out.println(getLatinFont.apply(body));
+
+    fonts.getMajor().setLatinFont(new FontData("Arial Black"));
+    fonts.getMinor().setLatinFont(new FontData("Georgia"));
+    
+    presentation.save("ThemeFontCollections.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+
+Presentation saved = new Presentation("ThemeFontCollections.pptx");
+try {
+    IShapeCollection savedShapes = saved.getSlides().get_Item(0).getShapes();
+    System.out.println(getLatinFont.apply((IAutoShape) savedShapes.get_Item(0)));
+    System.out.println(getLatinFont.apply((IAutoShape) savedShapes.get_Item(1)));
+} finally {
+    saved.dispose();
+}
+```
+
+The first two lines show the major and minor Latin fonts before the change. The last two show the updated fonts.
+
+```text
+Times New Roman
+Courier New
+Arial Black
+Georgia
+```
+
+The same shapes appear in PowerPoint as shown below.
+
+| Before changing the theme fonts | After changing the theme fonts |
+| --- | --- |
+| ![Major text in Times New Roman and minor text in Courier New](theme-fonts-before.png) | ![Major text in Arial Black and minor text in Georgia](theme-fonts-after.png) |
+
 ### **Resolve Theme Font References**
 
 When inspecting text, [IFontData.getFontName](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifontdata/#getFontName--) can return a theme reference such as `+mn-lt` instead of a font family name. Call [IFontData.getFontName](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifontdata/#getFontName-com.aspose.slides.IThemeEffectiveData-) with the appropriate [IThemeEffectiveData](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ithemeeffectivedata/) to resolve that reference. The `+mj` and `+mn` prefixes select the major and minor font sets; the `-lt`, `-ea`, and `-cs` suffixes select their Latin, East Asian, and Complex Script fonts, respectively.

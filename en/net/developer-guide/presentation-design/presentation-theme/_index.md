@@ -262,6 +262,68 @@ For more information about presentation fonts, see [PowerPoint Fonts](/slides/ne
 
 {{% /alert %}}
 
+### **Select a Theme Font Collection for a Shape**
+
+Set [FontCollectionIndex](https://reference.aspose.com/slides/net/aspose.slides/ishapestyle/fontcollectionindex/) on the shape's [IShapeStyle](https://reference.aspose.com/slides/net/aspose.slides/ishapestyle/) object to [Major or Minor](https://reference.aspose.com/slides/net/aspose.slides/fontcollectionindex/). This selects a font collection for the shape without assigning a font by name or changing the theme's font definitions. An explicit font name on a paragraph or text portion can override the shape's selection.
+
+The example creates two shapes with Latin text and leaves the typeface unspecified in both paragraphs and portions. It reads each shape's effective Latin font with [GetEffective](https://reference.aspose.com/slides/net/aspose.slides/iportionformat/geteffective/), changes the theme fonts, and saves the presentation. It then reopens the file to read the updated fonts. Other writing systems can use different fonts from the same collections.
+
+```csharp
+using System;
+using Aspose.Slides;
+using Aspose.Slides.Export;
+
+using var presentation = new Presentation();
+
+var fonts = presentation.MasterTheme.FontScheme;
+fonts.Major.LatinFont = new FontData("Times New Roman");
+fonts.Minor.LatinFont = new FontData("Courier New");
+
+var shapes = presentation.Slides[0].Shapes;
+
+var heading = shapes.AddAutoShape(ShapeType.Rectangle, 60, 100, 600, 80);
+heading.AddTextFrame("Major theme font");
+heading.ShapeStyle.FontCollectionIndex = FontCollectionIndex.Major;
+
+var body = shapes.AddAutoShape(ShapeType.Rectangle, 60, 200, 600, 80);
+body.AddTextFrame("Minor theme font");
+body.ShapeStyle.FontCollectionIndex = FontCollectionIndex.Minor;
+
+Console.WriteLine(GetLatinFont(heading));
+Console.WriteLine(GetLatinFont(body));
+
+fonts.Major.LatinFont = new FontData("Arial Black");
+fonts.Minor.LatinFont = new FontData("Georgia");
+
+presentation.Save("ThemeFontCollections.pptx", SaveFormat.Pptx);
+
+using var saved = new Presentation("ThemeFontCollections.pptx");
+var savedShapes = saved.Slides[0].Shapes;
+Console.WriteLine(GetLatinFont((IAutoShape)savedShapes[0]));
+Console.WriteLine(GetLatinFont((IAutoShape)savedShapes[1]));
+
+static string GetLatinFont(IAutoShape shape)
+{
+    var portion = shape.TextFrame.Paragraphs[0].Portions[0];
+    return portion.PortionFormat.GetEffective().LatinFont.FontName;
+}
+```
+
+The first two lines show the major and minor Latin fonts before the change. The last two show the updated fonts.
+
+```text
+Times New Roman
+Courier New
+Arial Black
+Georgia
+```
+
+The same shapes appear in PowerPoint as shown below.
+
+| Before changing the theme fonts | After changing the theme fonts |
+| --- | --- |
+| ![Major text in Times New Roman and minor text in Courier New](theme-fonts-before.png) | ![Major text in Arial Black and minor text in Georgia](theme-fonts-after.png) |
+
 ### **Resolve Theme Font References**
 
 When inspecting text, [IFontData.FontName](https://reference.aspose.com/slides/net/aspose.slides/ifontdata/fontname/) can contain a theme reference such as `+mn-lt` instead of a font family name. Call [IFontData.GetFontName](https://reference.aspose.com/slides/net/aspose.slides/ifontdata/getfontname/) with the appropriate [IThemeEffectiveData](https://reference.aspose.com/slides/net/aspose.slides.theme/ithemeeffectivedata/) to resolve that reference. The `+mj` and `+mn` prefixes select the major and minor font sets; the `-lt`, `-ea`, and `-cs` suffixes select their Latin, East Asian, and Complex Script fonts, respectively.

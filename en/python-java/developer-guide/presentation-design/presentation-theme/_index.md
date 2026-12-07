@@ -298,6 +298,75 @@ For more information about presentation fonts, see [PowerPoint Fonts](/slides/py
 
 {{% /alert %}}
 
+### **Select a Theme Font Collection for a Shape**
+
+Call [setFontCollectionIndex](https://reference.aspose.com/slides/python-java/aspose.slides/shapestyle/#setFontCollectionIndex) on the shape's [ShapeStyle](https://reference.aspose.com/slides/python-java/aspose.slides/shapestyle/) object with [Major or Minor](https://reference.aspose.com/slides/python-java/aspose.slides/fontcollectionindex/). This selects a font collection for the shape without assigning a font by name or changing the theme's font definitions. An explicit font name on a paragraph or text portion can override the shape's selection.
+
+The example creates two shapes with Latin text and leaves the typeface unspecified in both paragraphs and portions. It reads each shape's effective Latin font with [getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/portionformat/#getEffective), changes the theme fonts, and saves the presentation. It then reopens the file to read the updated fonts. Other writing systems can use different fonts from the same collections.
+
+```python
+import jpype
+import asposeslides
+
+if not jpype.isJVMStarted():
+    jpype.startJVM()
+
+from asposeslides.api import FontCollectionIndex, FontData, Presentation, SaveFormat, ShapeType
+
+def get_latin_font(shape):
+    portion = shape.getTextFrame().getParagraphs().get_Item(0).getPortions().get_Item(0)
+    return portion.getPortionFormat().getEffective().getLatinFont().getFontName()
+
+presentation = Presentation()
+try:
+    fonts = presentation.getMasterTheme().getFontScheme()
+    fonts.getMajor().setLatinFont(FontData("Times New Roman"))
+    fonts.getMinor().setLatinFont(FontData("Courier New"))
+
+    shapes = presentation.getSlides().get_Item(0).getShapes()
+
+    heading = shapes.addAutoShape(ShapeType.Rectangle, 60, 100, 600, 80)
+    heading.addTextFrame("Major theme font")
+    heading.getShapeStyle().setFontCollectionIndex(FontCollectionIndex.Major)
+
+    body = shapes.addAutoShape(ShapeType.Rectangle, 60, 200, 600, 80)
+    body.addTextFrame("Minor theme font")
+    body.getShapeStyle().setFontCollectionIndex(FontCollectionIndex.Minor)
+
+    print(get_latin_font(heading))
+    print(get_latin_font(body))
+
+    fonts.getMajor().setLatinFont(FontData("Arial Black"))
+    fonts.getMinor().setLatinFont(FontData("Georgia"))
+    
+    presentation.save("ThemeFontCollections.pptx", SaveFormat.Pptx)
+finally:
+    presentation.dispose()
+
+saved = Presentation("ThemeFontCollections.pptx")
+try:
+    saved_shapes = saved.getSlides().get_Item(0).getShapes()
+    print(get_latin_font(saved_shapes.get_Item(0)))
+    print(get_latin_font(saved_shapes.get_Item(1)))
+finally:
+    saved.dispose()
+```
+
+The first two lines show the major and minor Latin fonts before the change. The last two show the updated fonts.
+
+```text
+Times New Roman
+Courier New
+Arial Black
+Georgia
+```
+
+The same shapes appear in PowerPoint as shown below.
+
+| Before changing the theme fonts | After changing the theme fonts |
+| --- | --- |
+| ![Major text in Times New Roman and minor text in Courier New](theme-fonts-before.png) | ![Major text in Arial Black and minor text in Georgia](theme-fonts-after.png) |
+
 ### **Resolve Theme Font References**
 
 When inspecting text, [FontData.getFontName](https://reference.aspose.com/slides/python-java/aspose.slides/fontdata/#getFontName) can return a theme reference such as `+mn-lt` instead of a font family name. Call [FontData.getFontName](https://reference.aspose.com/slides/python-java/aspose.slides/fontdata/#getFontName) with the appropriate effective theme data to resolve that reference. The `+mj` and `+mn` prefixes select the major and minor font sets; the `-lt`, `-ea`, and `-cs` suffixes select their Latin, East Asian, and Complex Script fonts, respectively.

@@ -295,6 +295,74 @@ For more information about presentation fonts, see [PowerPoint Fonts](/slides/no
 
 {{% /alert %}}
 
+### **Select a Theme Font Collection for a Shape**
+
+Call [setFontCollectionIndex](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapestyle/#setFontCollectionIndex) on the shape's [ShapeStyle](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapestyle/) object with [Major or Minor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/fontcollectionindex/). This selects a font collection for the shape without assigning a font by name or changing the theme's font definitions. An explicit font name on a paragraph or text portion can override the shape's selection.
+
+The example creates two shapes with Latin text and leaves the typeface unspecified in both paragraphs and portions. It reads each shape's effective Latin font with [getEffective](https://reference.aspose.com/slides/nodejs-java/aspose.slides/portionformat/#getEffective), changes the theme fonts, and saves the presentation. It then reopens the file to read the updated fonts. Other writing systems can use different fonts from the same collections.
+
+```javascript
+const aspose = {};
+aspose.slides = require("aspose.slides.via.java");
+const java = require("java");
+
+const getLatinFont = (shape) => {
+    const portion = shape.getTextFrame().getParagraphs().get_Item(0).getPortions().get_Item(0);
+    return portion.getPortionFormat().getEffective().getLatinFont().getFontName();
+};
+
+const presentation = new aspose.slides.Presentation();
+try {
+    const fonts = presentation.getMasterTheme().getFontScheme();
+    fonts.getMajor().setLatinFont(new aspose.slides.FontData("Times New Roman"));
+    fonts.getMinor().setLatinFont(new aspose.slides.FontData("Courier New"));
+
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    const heading = shapes.addAutoShape(aspose.slides.ShapeType.Rectangle, 60, 100, 600, 80);
+    heading.addTextFrame("Major theme font");
+    heading.getShapeStyle().setFontCollectionIndex(java.newByte(aspose.slides.FontCollectionIndex.Major));
+
+    const body = shapes.addAutoShape(aspose.slides.ShapeType.Rectangle, 60, 200, 600, 80);
+    body.addTextFrame("Minor theme font");
+    body.getShapeStyle().setFontCollectionIndex(java.newByte(aspose.slides.FontCollectionIndex.Minor));
+
+    console.log(getLatinFont(heading));
+    console.log(getLatinFont(body));
+
+    fonts.getMajor().setLatinFont(new aspose.slides.FontData("Arial Black"));
+    fonts.getMinor().setLatinFont(new aspose.slides.FontData("Georgia"));
+    
+    presentation.save("ThemeFontCollections.pptx", aspose.slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+
+const saved = new aspose.slides.Presentation("ThemeFontCollections.pptx");
+try {
+    const savedShapes = saved.getSlides().get_Item(0).getShapes();
+    console.log(getLatinFont(savedShapes.get_Item(0)));
+    console.log(getLatinFont(savedShapes.get_Item(1)));
+} finally {
+    saved.dispose();
+}
+```
+
+The first two lines show the major and minor Latin fonts before the change. The last two show the updated fonts.
+
+```text
+Times New Roman
+Courier New
+Arial Black
+Georgia
+```
+
+The same shapes appear in PowerPoint as shown below.
+
+| Before changing the theme fonts | After changing the theme fonts |
+| --- | --- |
+| ![Major text in Times New Roman and minor text in Courier New](theme-fonts-before.png) | ![Major text in Arial Black and minor text in Georgia](theme-fonts-after.png) |
+
 ### **Resolve Theme Font References**
 
 When inspecting text, [FontData.getFontName](https://reference.aspose.com/slides/nodejs-java/aspose.slides/fontdata/) can return a theme reference such as `+mn-lt` instead of a font family name. Call [FontData.getFontName](https://reference.aspose.com/slides/nodejs-java/aspose.slides/fontdata/) with the appropriate effective theme to resolve that reference. The `+mj` and `+mn` prefixes select the major and minor font sets; the `-lt`, `-ea`, and `-cs` suffixes select their Latin, East Asian, and Complex Script fonts, respectively.
