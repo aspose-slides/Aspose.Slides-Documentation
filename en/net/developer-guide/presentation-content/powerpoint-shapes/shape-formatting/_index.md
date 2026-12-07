@@ -65,6 +65,62 @@ The result:
 
 ![The formatted lines in the presentation](formatted-lines.png)
 
+### **Check Whether Line Formatting Is Defined Locally**
+
+[ILineFormat.IsFormatNotDefined](https://reference.aspose.com/slides/net/aspose.slides/ilineformat/isformatnotdefined/) returns `true` when a shape has no local line formatting. The shape can still have a visible outline from its theme style or inherited formatting. Use [ILineFormat.GetEffective](https://reference.aspose.com/slides/net/aspose.slides/ilineformat/geteffective/) to read the [effective line properties](https://reference.aspose.com/slides/net/aspose.slides/ilineformateffectivedata/).
+
+This example creates three rectangles. The first uses the default style, the second has a custom outline, and the third explicitly disables the outline. The loop reads the settings without changing them.
+
+```csharp
+using System;
+using System.Drawing;
+using Aspose.Slides;
+using Aspose.Slides.Export;
+
+using var presentation = new Presentation();
+var shapes = presentation.Slides[0].Shapes;
+
+// Leave the first rectangle's line formatting undefined.
+shapes.AddAutoShape(ShapeType.Rectangle, 80, 100, 160, 100);
+
+var custom = shapes.AddAutoShape(ShapeType.Rectangle, 280, 100, 160, 100);
+custom.LineFormat.Width = 5;
+custom.LineFormat.FillFormat.FillType = FillType.Solid;
+custom.LineFormat.FillFormat.SolidFillColor.Color = Color.OrangeRed;
+
+var noOutline = shapes.AddAutoShape(ShapeType.Rectangle, 480, 100, 160, 100);
+noOutline.LineFormat.FillFormat.FillType = FillType.NoFill;
+
+foreach (IShape shape in shapes)
+{
+    var line = shape.LineFormat;
+    var effective = line.GetEffective();
+
+    Console.WriteLine($"IsFormatNotDefined: {line.IsFormatNotDefined}");
+    Console.WriteLine($"Fill type: {effective.FillFormat.FillType}");
+    Console.WriteLine($"Width: {effective.Width} pt");
+    if (effective.FillFormat.FillType == FillType.Solid)
+    {
+        Console.WriteLine($"Color: #{effective.FillFormat.SolidFillColor.ToArgb() & 0xFFFFFF:X6}");
+    }
+    Console.WriteLine();
+}
+
+presentation.Save("LineFormatting.pptx", SaveFormat.Pptx);
+```
+
+The image shows the rectangles in PowerPoint. The table lists the values reported with the default presentation theme.
+
+![Three blue rectangles in PowerPoint with a dark blue outline, a thick orange-red outline, and no outline, from left to right](line-formatting.png)
+
+| Rectangle | IsFormatNotDefined | Effective fill type | Effective width | Effective color |
+| --- | --- | --- | --- | --- |
+| Left | `true` | `Solid` | 2 pt | `#385D8A` |
+| Middle | `false` | `Solid` | 5 pt | `#FF4500` |
+| Right | `false` | `NoFill` | 2 pt | — |
+
+The left and right rectangles have the same effective line width. On the right, setting [FillType](https://reference.aspose.com/slides/net/aspose.slides/ifillformat/filltype/) to [NoFill](https://reference.aspose.com/slides/net/aspose.slides/filltype/) explicitly overrides the style and hides the outline. This local setting makes `IsFormatNotDefined` return `false`.
+
 ### **Set Custom Line Dash Patterns**
 
 Use [ILineFormat.CustomDashPattern](https://reference.aspose.com/slides/net/aspose.slides/ilineformat/customdashpattern/) when predefined line styles do not provide the dash lengths and gaps you need, for example for branded outlines or technical diagrams. Assigning a pattern automatically sets [ILineFormat.DashStyle](https://reference.aspose.com/slides/net/aspose.slides/ilineformat/dashstyle/) to [LineDashStyle.Custom](https://reference.aspose.com/slides/net/aspose.slides/linedashstyle/).
