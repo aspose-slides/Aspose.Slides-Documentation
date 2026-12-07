@@ -71,6 +71,66 @@ The result:
 
 ![The formatted lines in the presentation](formatted-lines.png)
 
+### **Check Whether Line Formatting Is Defined Locally**
+
+[LineFormat::isFormatNotDefined](https://reference.aspose.com/slides/php-java/aspose.slides/lineformat/#isFormatNotDefined) returns `true` when a shape has no local line formatting. The shape can still have a visible outline from its theme style or inherited formatting. Use [LineFormat::getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/lineformat/#getEffective) to read the [effective line properties](/slides/php-java/shape-effective-properties/).
+
+This example creates three rectangles. The first uses the default style, the second has a custom outline, and the third explicitly disables the outline. The loop reads the settings without changing them.
+
+```php
+use aspose\slides\FillType;
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+use aspose\slides\ShapeType;
+
+$presentation = new Presentation();
+try {
+    $shapes = $presentation->getSlides()->get_Item(0)->getShapes();
+
+    // Leave the first rectangle's line formatting undefined.
+    $shapes->addAutoShape(ShapeType::Rectangle, 80, 100, 160, 100);
+
+    $custom = $shapes->addAutoShape(ShapeType::Rectangle, 280, 100, 160, 100);
+    $custom->getLineFormat()->setWidth(5);
+    $custom->getLineFormat()->getFillFormat()->setFillType(FillType::Solid);
+    $custom->getLineFormat()->getFillFormat()->getSolidFillColor()->setColor(new Java("java.awt.Color", 255, 69, 0));
+
+    $noOutline = $shapes->addAutoShape(ShapeType::Rectangle, 480, 100, 160, 100);
+    $noOutline->getLineFormat()->getFillFormat()->setFillType(FillType::NoFill);
+
+    for ($i = 0; $i < java_values($shapes->size()); $i++) {
+        $shape = $shapes->get_Item($i);
+        $line = $shape->getLineFormat();
+        $effective = $line->getEffective();
+        $fillType = java_values($effective->getFillFormat()->getFillType());
+
+        echo "isFormatNotDefined: ", java_values($line->isFormatNotDefined()) ? "true" : "false", PHP_EOL;
+        echo "Fill type: ", [FillType::Solid => "Solid", FillType::NoFill => "NoFill"][$fillType] ?? $fillType, PHP_EOL;
+        echo "Width: ", $effective->getWidth(), " pt", PHP_EOL;
+        if ($fillType == FillType::Solid) {
+            printf("Color: #%06X\n", java_values($effective->getFillFormat()->getSolidFillColor()->getRGB()) & 0xFFFFFF);
+        }
+        echo PHP_EOL;
+    }
+
+    $presentation->save("LineFormatting.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
+```
+
+The image shows the rectangles in PowerPoint. The table lists the values reported with the default presentation theme.
+
+![Three blue rectangles in PowerPoint with a dark blue outline, a thick orange-red outline, and no outline, from left to right](line-formatting.png)
+
+| Rectangle | isFormatNotDefined | Effective fill type | Effective width | Effective color |
+| --- | --- | --- | --- | --- |
+| Left | `true` | `Solid` | 2 pt | `#385D8A` |
+| Middle | `false` | `Solid` | 5 pt | `#FF4500` |
+| Right | `false` | `NoFill` | 2 pt | — |
+
+The left and right rectangles have the same effective line width. On the right, calling [FillFormat::setFillType](https://reference.aspose.com/slides/php-java/aspose.slides/fillformat/#setFillType) with [NoFill](https://reference.aspose.com/slides/php-java/aspose.slides/filltype/) explicitly overrides the style and hides the outline. This local setting makes `isFormatNotDefined` return `false`.
+
 ### **Set Custom Line Dash Patterns**
 
 Use [LineFormat::setCustomDashPattern](https://reference.aspose.com/slides/php-java/aspose.slides/lineformat/#setCustomDashPattern) when predefined line styles do not provide the dash lengths and gaps you need, for example for branded outlines or technical diagrams. Assigning a pattern automatically changes the line dash style to [LineDashStyle::Custom](https://reference.aspose.com/slides/php-java/aspose.slides/linedashstyle/).

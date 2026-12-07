@@ -82,6 +82,83 @@ The result:
 
 ![The formatted lines in the presentation](formatted-lines.png)
 
+### **Check Whether Line Formatting Is Defined Locally**
+
+[ILineFormat::get_IsFormatNotDefined](https://reference.aspose.com/slides/cpp/aspose.slides/ilineformat/get_isformatnotdefined/) returns `true` when a shape has no local line formatting. The shape can still have a visible outline from its theme style or inherited formatting. Use [ILineFormat::GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/ilineformat/geteffective/) to read the [effective line properties](https://reference.aspose.com/slides/cpp/aspose.slides/ilineformateffectivedata/).
+
+This example creates three rectangles. The first uses the default style, the second has a custom outline, and the third explicitly disables the outline. The loop reads the settings without changing them.
+
+```cpp
+#include <DOM/FillType.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/IColorFormat.h>
+#include <DOM/IFillFormat.h>
+#include <DOM/ILineFillFormat.h>
+#include <DOM/ILineFormat.h>
+#include <DOM/ILineFormatEffectiveData.h>
+#include <DOM/ILineFillFormatEffectiveData.h>
+#include <DOM/IShape.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/ISlide.h>
+#include <DOM/Presentation.h>
+#include <DOM/ShapeType.h>
+#include <Export/SaveFormat.h>
+#include <drawing/color.h>
+#include <system/console.h>
+#include <system/enumerator_adapter.h>
+#include <system/smart_ptr.h>
+
+using namespace Aspose::Slides;
+using namespace System;
+using namespace Aspose::Slides::Export;
+using namespace System::Drawing;
+
+auto presentation = MakeObject<Presentation>();
+auto shapes = presentation->get_Slide(0)->get_Shapes();
+
+// Leave the first rectangle's line formatting undefined.
+shapes->AddAutoShape(ShapeType::Rectangle, 80, 100, 160, 100);
+
+auto custom = shapes->AddAutoShape(ShapeType::Rectangle, 280, 100, 160, 100);
+custom->get_LineFormat()->set_Width(5);
+custom->get_LineFormat()->get_FillFormat()->set_FillType(FillType::Solid);
+custom->get_LineFormat()->get_FillFormat()->get_SolidFillColor()->set_Color(Color::get_OrangeRed());
+
+auto noOutline = shapes->AddAutoShape(ShapeType::Rectangle, 480, 100, 160, 100);
+noOutline->get_LineFormat()->get_FillFormat()->set_FillType(FillType::NoFill);
+
+for (auto&& shape : IterateOver(shapes))
+{
+    auto line = shape->get_LineFormat();
+    auto effective = line->GetEffective();
+
+    Console::WriteLine(u"IsFormatNotDefined: {0}", line->get_IsFormatNotDefined());
+    Console::WriteLine(u"Fill type: {0}", effective->get_FillFormat()->get_FillType());
+    Console::WriteLine(u"Width: {0} pt", effective->get_Width());
+    if (effective->get_FillFormat()->get_FillType() == FillType::Solid)
+    {
+        auto rgb = effective->get_FillFormat()->get_SolidFillColor().ToArgb() & 0xFFFFFF;
+        Console::WriteLine(u"Color: #{0:X6}", rgb);
+    }
+    Console::WriteLine();
+}
+
+presentation->Save(u"LineFormatting.pptx", SaveFormat::Pptx);
+presentation->Dispose();
+```
+
+The image shows the rectangles in PowerPoint. The table lists the values reported with the default presentation theme.
+
+![Three blue rectangles in PowerPoint with a dark blue outline, a thick orange-red outline, and no outline, from left to right](line-formatting.png)
+
+| Rectangle | IsFormatNotDefined | Effective fill type | Effective width | Effective color |
+| --- | --- | --- | --- | --- |
+| Left | `true` | `Solid` | 2 pt | `#385D8A` |
+| Middle | `false` | `Solid` | 5 pt | `#FF4500` |
+| Right | `false` | `NoFill` | 2 pt | — |
+
+The left and right rectangles have the same effective line width. On the right, setting [IFillFormat::set_FillType](https://reference.aspose.com/slides/cpp/aspose.slides/ifillformat/set_filltype/) to [FillType::NoFill](https://reference.aspose.com/slides/cpp/aspose.slides/filltype/) explicitly overrides the style and hides the outline. This local setting makes `get_IsFormatNotDefined` return `false`.
+
 ### **Set Custom Line Dash Patterns**
 
 Use [ILineFormat::set_CustomDashPattern](https://reference.aspose.com/slides/cpp/aspose.slides/ilineformat/set_customdashpattern/) when predefined line styles do not provide the dash lengths and gaps you need, for example for branded outlines or technical diagrams. Assigning a pattern automatically changes the dash style to [LineDashStyle::Custom](https://reference.aspose.com/slides/cpp/aspose.slides/linedashstyle/).

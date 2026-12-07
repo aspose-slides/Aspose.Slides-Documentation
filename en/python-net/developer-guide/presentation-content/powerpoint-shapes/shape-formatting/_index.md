@@ -63,6 +63,55 @@ The result:
 
 ![The formatted lines in the presentation](formatted-lines.png)
 
+### **Check Whether Line Formatting Is Defined Locally**
+
+[LineFormat.is_format_not_defined](https://reference.aspose.com/slides/python-net/aspose.slides/lineformat/is_format_not_defined/) returns `True` when a shape has no local line formatting. The shape can still have a visible outline from its theme style or inherited formatting. Use [LineFormat.get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/lineformat/get_effective/) to read the [effective line properties](https://reference.aspose.com/slides/python-net/aspose.slides/ilineformateffectivedata/).
+
+This example creates three rectangles. The first uses the default style, the second has a custom outline, and the third explicitly disables the outline. The loop reads the settings without changing them.
+
+```python
+import aspose.slides as slides
+
+with slides.Presentation() as presentation:
+    shapes = presentation.slides[0].shapes
+
+    # Leave the first rectangle's line formatting undefined.
+    shapes.add_auto_shape(slides.ShapeType.RECTANGLE, 80, 100, 160, 100)
+
+    custom = shapes.add_auto_shape(slides.ShapeType.RECTANGLE, 280, 100, 160, 100)
+    custom.line_format.width = 5
+    custom.line_format.fill_format.fill_type = slides.FillType.SOLID
+    custom.line_format.fill_format.solid_fill_color.color = slides.Color.orange_red
+
+    no_outline = shapes.add_auto_shape(slides.ShapeType.RECTANGLE, 480, 100, 160, 100)
+    no_outline.line_format.fill_format.fill_type = slides.FillType.NO_FILL
+
+    for shape in shapes:
+        line = shape.line_format
+        effective = line.get_effective()
+
+        print(f"is_format_not_defined: {line.is_format_not_defined}")
+        print(f"Fill type: {slides.FillType(effective.fill_format.fill_type).name}")
+        print(f"Width: {effective.width:g} pt")
+        if effective.fill_format.fill_type == slides.FillType.SOLID:
+            print(f"Color: #{effective.fill_format.solid_fill_color.to_argb() & 0xFFFFFF:06X}")
+        print()
+
+    presentation.save("line_formatting.pptx", slides.export.SaveFormat.PPTX)
+```
+
+The image shows the rectangles in PowerPoint. The table lists the values reported with the default presentation theme.
+
+![Three blue rectangles in PowerPoint with a dark blue outline, a thick orange-red outline, and no outline, from left to right](line-formatting.png)
+
+| Rectangle | is_format_not_defined | Effective fill type | Effective width | Effective color |
+| --- | --- | --- | --- | --- |
+| Left | `True` | `SOLID` | 2 pt | `#385D8A` |
+| Middle | `False` | `SOLID` | 5 pt | `#FF4500` |
+| Right | `False` | `NO_FILL` | 2 pt | — |
+
+The left and right rectangles have the same effective line width. On the right, setting [fill_type](https://reference.aspose.com/slides/python-net/aspose.slides/fillformat/fill_type/) to [NO_FILL](https://reference.aspose.com/slides/python-net/aspose.slides/filltype/) explicitly overrides the style and hides the outline. This local setting makes `is_format_not_defined` return `False`.
+
 ### **Set Custom Line Dash Patterns**
 
 Use [LineFormat.custom_dash_pattern](https://reference.aspose.com/slides/python-net/aspose.slides/lineformat/custom_dash_pattern/) when predefined line styles do not provide the dash lengths and gaps you need, for example for branded outlines or technical diagrams. Assigning a pattern automatically sets [LineFormat.dash_style](https://reference.aspose.com/slides/python-net/aspose.slides/lineformat/dash_style/) to [LineDashStyle.CUSTOM](https://reference.aspose.com/slides/python-net/aspose.slides/linedashstyle/).
@@ -573,7 +622,7 @@ with slides.Presentation() as presentation:
         before.save("color-copy-before.png", slides.ImageFormat.PNG)
 
     # Theme references follow the new accent color; the fixed RGB value does not.
-    presentation.master_theme.color_scheme.accent1.color = draw.Color.orange_red
+    presentation.master_theme.color_scheme.accent1.color = "#FF4500"
 
     with slide.get_image(1.0, 1.0) as after:
         after.save("color-copy-after.png", slides.ImageFormat.PNG)

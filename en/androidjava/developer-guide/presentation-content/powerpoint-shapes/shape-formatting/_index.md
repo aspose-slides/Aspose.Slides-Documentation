@@ -68,6 +68,63 @@ The result:
 
 ![The formatted lines in the presentation](formatted-lines.png)
 
+### **Check Whether Line Formatting Is Defined Locally**
+
+[ILineFormat.isFormatNotDefined](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilineformat/#isFormatNotDefined--) returns `true` when a shape has no local line formatting. The shape can still have a visible outline from its theme style or inherited formatting. Use [ILineFormat.getEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilineformat/#getEffective--) to read the [effective line properties](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilineformateffectivedata/).
+
+This example creates three rectangles. The first uses the default style, the second has a custom outline, and the third explicitly disables the outline. The loop reads the settings without changing them.
+
+```java
+import com.aspose.slides.*;
+import android.graphics.Color;
+
+Presentation presentation = new Presentation();
+try {
+    IShapeCollection shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    // Leave the first rectangle's line formatting undefined.
+    shapes.addAutoShape(ShapeType.Rectangle, 80, 100, 160, 100);
+
+    IAutoShape custom = shapes.addAutoShape(ShapeType.Rectangle, 280, 100, 160, 100);
+    custom.getLineFormat().setWidth(5);
+    custom.getLineFormat().getFillFormat().setFillType(FillType.Solid);
+    custom.getLineFormat().getFillFormat().getSolidFillColor().setColor(Color.rgb(255, 69, 0));
+
+    IAutoShape noOutline = shapes.addAutoShape(ShapeType.Rectangle, 480, 100, 160, 100);
+    noOutline.getLineFormat().getFillFormat().setFillType(FillType.NoFill);
+
+    for (IShape shape : shapes) {
+        ILineFormat line = shape.getLineFormat();
+        ILineFormatEffectiveData effective = line.getEffective();
+        byte fillType = effective.getFillFormat().getFillType();
+
+        System.out.println("isFormatNotDefined: " + line.isFormatNotDefined());
+        System.out.println("Fill type: " + FillType.getName(FillType.class, fillType));
+        System.out.println("Width: " + effective.getWidth() + " pt");
+        if (fillType == FillType.Solid) {
+            System.out.printf("Color: #%06X%n", effective.getFillFormat().getSolidFillColor() & 0xFFFFFF);
+        }
+        System.out.println();
+    }
+
+    presentation.save("LineFormatting.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+The image shows the rectangles in PowerPoint. The table lists the values reported with the default presentation theme.
+
+![Three blue rectangles in PowerPoint with a dark blue outline, a thick orange-red outline, and no outline, from left to right](line-formatting.png)
+
+| Rectangle | isFormatNotDefined | Effective fill type | Effective width | Effective color |
+| --- | --- | --- | --- | --- |
+| Left | `true` | `Solid` | 2 pt | `#385D8A` |
+| Middle | `false` | `Solid` | 5 pt | `#FF4500` |
+| Right | `false` | `NoFill` | 2 pt | — |
+
+The left and right rectangles have the same effective line width. On the right, calling [IFillFormat.setFillType](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ifillformat/#setFillType-byte-) with [NoFill](https://reference.aspose.com/slides/androidjava/com.aspose.slides/filltype/#NoFill) explicitly overrides the style and hides the outline. This local setting makes `isFormatNotDefined` return `false`.
+
 ### **Set Custom Line Dash Patterns**
 
 Use [ILineFormat.setCustomDashPattern](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilineformat/#setCustomDashPattern-float---) when predefined line styles do not provide the dash lengths and gaps you need, for example for branded outlines or technical diagrams. Assigning a pattern automatically changes the line dash style to [LineDashStyle.Custom](https://reference.aspose.com/slides/androidjava/com.aspose.slides/linedashstyle/).

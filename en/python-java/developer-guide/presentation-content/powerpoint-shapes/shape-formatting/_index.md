@@ -73,6 +73,67 @@ The result:
 
 ![The formatted lines in the presentation](formatted-lines.png)
 
+### **Check Whether Line Formatting Is Defined Locally**
+
+[LineFormat.isFormatNotDefined](https://reference.aspose.com/slides/python-java/aspose.slides/lineformat/#isFormatNotDefined) returns `True` when a shape has no local line formatting. The shape can still have a visible outline from its theme style or inherited formatting. Use [LineFormat.getEffective](https://reference.aspose.com/slides/python-java/aspose.slides/lineformat/#getEffective) to read the effective line properties.
+
+This example creates three rectangles. The first uses the default style, the second has a custom outline, and the third explicitly disables the outline. The loop reads the settings without changing them.
+
+```python
+import jpype
+import asposeslides
+
+if not jpype.isJVMStarted():
+    jpype.startJVM()
+
+from asposeslides.api import FillType, Presentation, SaveFormat, ShapeType
+from java.awt import Color
+
+presentation = Presentation()
+try:
+    shapes = presentation.getSlides().get_Item(0).getShapes()
+
+    # Leave the first rectangle's line formatting undefined.
+    shapes.addAutoShape(ShapeType.Rectangle, 80, 100, 160, 100)
+
+    custom = shapes.addAutoShape(ShapeType.Rectangle, 280, 100, 160, 100)
+    custom.getLineFormat().setWidth(5)
+    custom.getLineFormat().getFillFormat().setFillType(FillType.Solid)
+    custom.getLineFormat().getFillFormat().getSolidFillColor().setColor(Color(255, 69, 0))
+
+    no_outline = shapes.addAutoShape(ShapeType.Rectangle, 480, 100, 160, 100)
+    no_outline.getLineFormat().getFillFormat().setFillType(FillType.NoFill)
+
+    for shape in shapes:
+        line = shape.getLineFormat()
+        effective = line.getEffective()
+        fill_type = effective.getFillFormat().getFillType()
+
+        print("isFormatNotDefined:", line.isFormatNotDefined())
+        print("Fill type:", FillType.getName(FillType.class_, fill_type))
+        print("Width:", effective.getWidth(), "pt")
+        if fill_type == FillType.Solid:
+            color = effective.getFillFormat().getSolidFillColor()
+            print(f"Color: #{color.getRGB() & 0xFFFFFF:06X}")
+        print()
+
+    presentation.save("LineFormatting.pptx", SaveFormat.Pptx)
+finally:
+    presentation.dispose()
+```
+
+The image shows the rectangles in PowerPoint. The table lists the values reported with the default presentation theme.
+
+![Three blue rectangles in PowerPoint with a dark blue outline, a thick orange-red outline, and no outline, from left to right](line-formatting.png)
+
+| Rectangle | isFormatNotDefined | Effective fill type | Effective width | Effective color |
+| --- | --- | --- | --- | --- |
+| Left | `True` | `Solid` | 2 pt | `#385D8A` |
+| Middle | `False` | `Solid` | 5 pt | `#FF4500` |
+| Right | `False` | `NoFill` | 2 pt | — |
+
+The left and right rectangles have the same effective line width. On the right, calling [FillFormat.setFillType](https://reference.aspose.com/slides/python-java/aspose.slides/fillformat/#setFillType) with [NoFill](https://reference.aspose.com/slides/python-java/aspose.slides/filltype/) explicitly overrides the style and hides the outline. This local setting makes `isFormatNotDefined` return `False`.
+
 ### **Set Custom Line Dash Patterns**
 
 Use [LineFormat.setCustomDashPattern](https://reference.aspose.com/slides/python-java/aspose.slides/lineformat/#setCustomDashPattern) when predefined line styles do not provide the dash lengths and gaps you need, for example for branded outlines or technical diagrams. Assigning a pattern automatically changes the line dash style to [LineDashStyle.Custom](https://reference.aspose.com/slides/python-java/aspose.slides/linedashstyle/).

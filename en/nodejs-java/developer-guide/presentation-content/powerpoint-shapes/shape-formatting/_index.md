@@ -68,6 +68,66 @@ The result:
 
 ![The formatted lines in the presentation](formatted-lines.png)
 
+### **Check Whether Line Formatting Is Defined Locally**
+
+[LineFormat.isFormatNotDefined](https://reference.aspose.com/slides/nodejs-java/aspose.slides/lineformat/#isFormatNotDefined) returns `true` when a shape has no local line formatting. The shape can still have a visible outline from its theme style or inherited formatting. Use [LineFormat.getEffective](https://reference.aspose.com/slides/nodejs-java/aspose.slides/lineformat/#getEffective) to read the effective line properties.
+
+This example creates three rectangles. The first uses the default style, the second has a custom outline, and the third explicitly disables the outline. The loop reads the settings without changing them.
+
+```javascript
+const aspose = { slides: require("aspose.slides.via.java") };
+const java = require("java");
+
+let presentation = new aspose.slides.Presentation();
+try {
+    let shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    // Leave the first rectangle's line formatting undefined.
+    shapes.addAutoShape(aspose.slides.ShapeType.Rectangle, 80, 100, 160, 100);
+
+    let custom = shapes.addAutoShape(aspose.slides.ShapeType.Rectangle, 280, 100, 160, 100);
+    custom.getLineFormat().setWidth(5);
+    custom.getLineFormat().getFillFormat().setFillType(java.newByte(aspose.slides.FillType.Solid));
+    custom.getLineFormat().getFillFormat().getSolidFillColor().setColor(java.newInstanceSync("java.awt.Color", 255, 69, 0));
+
+    let noOutline = shapes.addAutoShape(aspose.slides.ShapeType.Rectangle, 480, 100, 160, 100);
+    noOutline.getLineFormat().getFillFormat().setFillType(java.newByte(aspose.slides.FillType.NoFill));
+
+    for (let i = 0; i < shapes.size(); i++) {
+        let shape = shapes.get_Item(i);
+        let line = shape.getLineFormat();
+        let effective = line.getEffective();
+        let fillType = effective.getFillFormat().getFillType();
+
+        let fillTypeName = fillType === aspose.slides.FillType.Solid ? "Solid" : "NoFill";
+        console.log("isFormatNotDefined: " + line.isFormatNotDefined());
+        console.log("Fill type: " + fillTypeName);
+        console.log("Width: " + effective.getWidth() + " pt");
+        if (fillType === aspose.slides.FillType.Solid) {
+            let rgb = effective.getFillFormat().getSolidFillColor().getRGB() & 0xFFFFFF;
+            console.log("Color: #" + rgb.toString(16).padStart(6, "0").toUpperCase());
+        }
+        console.log();
+    }
+
+    presentation.save("LineFormatting.pptx", aspose.slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+The image shows the rectangles in PowerPoint. The table lists the values reported with the default presentation theme.
+
+![Three blue rectangles in PowerPoint with a dark blue outline, a thick orange-red outline, and no outline, from left to right](line-formatting.png)
+
+| Rectangle | isFormatNotDefined | Effective fill type | Effective width | Effective color |
+| --- | --- | --- | --- | --- |
+| Left | `true` | `Solid` | 2 pt | `#385D8A` |
+| Middle | `false` | `Solid` | 5 pt | `#FF4500` |
+| Right | `false` | `NoFill` | 2 pt | — |
+
+The left and right rectangles have the same effective line width. On the right, calling [FillFormat.setFillType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/fillformat/#setFillType) with [NoFill](https://reference.aspose.com/slides/nodejs-java/aspose.slides/filltype/#NoFill) explicitly overrides the style and hides the outline. This local setting makes `isFormatNotDefined` return `false`.
+
 ### **Set Custom Line Dash Patterns**
 
 Use [LineFormat.setCustomDashPattern](https://reference.aspose.com/slides/nodejs-java/aspose.slides/lineformat/#setCustomDashPattern) when predefined line styles do not provide the dash lengths and gaps you need, for example for branded outlines or technical diagrams. Assigning a pattern automatically changes the line dash style to [LineDashStyle.Custom](https://reference.aspose.com/slides/nodejs-java/aspose.slides/linedashstyle/).
