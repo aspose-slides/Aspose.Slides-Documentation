@@ -299,6 +299,76 @@ For more information about presentation fonts, see [PowerPoint Fonts](/slides/ph
 
 {{% /alert %}}
 
+### **Select a Theme Font Collection for a Shape**
+
+Call [setFontCollectionIndex](https://reference.aspose.com/slides/php-java/aspose.slides/shapestyle/#setFontCollectionIndex) on the shape's [ShapeStyle](https://reference.aspose.com/slides/php-java/aspose.slides/shapestyle/) object with [Major or Minor](https://reference.aspose.com/slides/php-java/aspose.slides/fontcollectionindex/). This selects a font collection for the shape without assigning a font by name or changing the theme's font definitions. An explicit font name on a paragraph or text portion can override the shape's selection.
+
+The example creates two shapes with Latin text and leaves the typeface unspecified in both paragraphs and portions. It reads each shape's effective Latin font with [getEffective](https://reference.aspose.com/slides/php-java/aspose.slides/portionformat/#getEffective), changes the theme fonts, and saves the presentation. It then reopens the file to read the updated fonts. Other writing systems can use different fonts from the same collections.
+
+```php
+use aspose\slides\FontCollectionIndex;
+use aspose\slides\FontData;
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+use aspose\slides\ShapeType;
+
+$getLatinFont = function ($shape) {
+    $portion = $shape->getTextFrame()->getParagraphs()->get_Item(0)->getPortions()->get_Item(0);
+    return $portion->getPortionFormat()->getEffective()->getLatinFont()->getFontName();
+};
+
+$presentation = new Presentation();
+try {
+    $fonts = $presentation->getMasterTheme()->getFontScheme();
+    $fonts->getMajor()->setLatinFont(new FontData("Times New Roman"));
+    $fonts->getMinor()->setLatinFont(new FontData("Courier New"));
+
+    $shapes = $presentation->getSlides()->get_Item(0)->getShapes();
+
+    $heading = $shapes->addAutoShape(ShapeType::Rectangle, 60, 100, 600, 80);
+    $heading->addTextFrame("Major theme font");
+    $heading->getShapeStyle()->setFontCollectionIndex(FontCollectionIndex::Major);
+
+    $body = $shapes->addAutoShape(ShapeType::Rectangle, 60, 200, 600, 80);
+    $body->addTextFrame("Minor theme font");
+    $body->getShapeStyle()->setFontCollectionIndex(FontCollectionIndex::Minor);
+
+    echo $getLatinFont($heading) . PHP_EOL;
+    echo $getLatinFont($body) . PHP_EOL;
+
+    $fonts->getMajor()->setLatinFont(new FontData("Arial Black"));
+    $fonts->getMinor()->setLatinFont(new FontData("Georgia"));
+    
+    $presentation->save("ThemeFontCollections.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
+
+$saved = new Presentation("ThemeFontCollections.pptx");
+try {
+    $savedShapes = $saved->getSlides()->get_Item(0)->getShapes();
+    echo $getLatinFont($savedShapes->get_Item(0)) . PHP_EOL;
+    echo $getLatinFont($savedShapes->get_Item(1)) . PHP_EOL;
+} finally {
+    $saved->dispose();
+}
+```
+
+The first two lines show the major and minor Latin fonts before the change. The last two show the updated fonts.
+
+```text
+Times New Roman
+Courier New
+Arial Black
+Georgia
+```
+
+The same shapes appear in PowerPoint as shown below.
+
+| Before changing the theme fonts | After changing the theme fonts |
+| --- | --- |
+| ![Major text in Times New Roman and minor text in Courier New](theme-fonts-before.png) | ![Major text in Arial Black and minor text in Georgia](theme-fonts-after.png) |
+
 ### **Resolve Theme Font References**
 
 When inspecting text, [FontData::getFontName](https://reference.aspose.com/slides/php-java/aspose.slides/fontdata/) can return a theme reference such as `+mn-lt` instead of a font family name. Call [FontData::getFontName](https://reference.aspose.com/slides/php-java/aspose.slides/fontdata/) with the appropriate effective theme data to resolve that reference. The `+mj` and `+mn` prefixes select the major and minor font sets; the `-lt`, `-ea`, and `-cs` suffixes select their Latin, East Asian, and Complex Script fonts, respectively.

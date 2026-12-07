@@ -350,6 +350,91 @@ For more information about presentation fonts, see [PowerPoint Fonts](/slides/cp
 
 {{% /alert %}}
 
+### **Select a Theme Font Collection for a Shape**
+
+Call [set_FontCollectionIndex](https://reference.aspose.com/slides/cpp/aspose.slides/ishapestyle/set_fontcollectionindex/) on the shape's [IShapeStyle](https://reference.aspose.com/slides/cpp/aspose.slides/ishapestyle/) object with [Major or Minor](https://reference.aspose.com/slides/cpp/aspose.slides/fontcollectionindex/). This selects a font collection for the shape without assigning a font by name or changing the theme's font definitions. An explicit font name on a paragraph or text portion can override the shape's selection.
+
+The example creates two shapes with Latin text and leaves the typeface unspecified in both paragraphs and portions. It reads each shape's effective Latin font with [GetEffective](https://reference.aspose.com/slides/cpp/aspose.slides/iportionformat/geteffective/), changes the theme fonts, and saves the presentation. It then reopens the file to read the updated fonts. Other writing systems can use different fonts from the same collections.
+
+```cpp
+#include <DOM/FontCollectionIndex.h>
+#include <DOM/Fonts/FontData.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/IFonts.h>
+#include <DOM/IParagraph.h>
+#include <DOM/IPortion.h>
+#include <DOM/IPortionFormat.h>
+#include <DOM/IPortionFormatEffectiveData.h>
+#include <DOM/IShape.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/IShapeStyle.h>
+#include <DOM/ISlide.h>
+#include <DOM/ITextFrame.h>
+#include <DOM/Presentation.h>
+#include <DOM/ShapeType.h>
+#include <DOM/Theme/IFontScheme.h>
+#include <DOM/Theme/IMasterTheme.h>
+#include <Export/SaveFormat.h>
+#include <system/console.h>
+#include <system/object_ext.h>
+
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+using namespace System;
+
+auto getLatinFont = [](const SharedPtr<IAutoShape>& shape)
+{
+    auto portion = shape->get_TextFrame()->get_Paragraph(0)->get_Portion(0);
+    return portion->get_PortionFormat()->GetEffective()->get_LatinFont()->get_FontName();
+};
+
+auto presentation = MakeObject<Presentation>();
+
+auto fonts = presentation->get_MasterTheme()->get_FontScheme();
+fonts->get_Major()->set_LatinFont(MakeObject<FontData>(u"Times New Roman"));
+fonts->get_Minor()->set_LatinFont(MakeObject<FontData>(u"Courier New"));
+
+auto shapes = presentation->get_Slide(0)->get_Shapes();
+
+auto heading = shapes->AddAutoShape(ShapeType::Rectangle, 60, 100, 600, 80);
+heading->AddTextFrame(u"Major theme font");
+heading->get_ShapeStyle()->set_FontCollectionIndex(FontCollectionIndex::Major);
+
+auto body = shapes->AddAutoShape(ShapeType::Rectangle, 60, 200, 600, 80);
+body->AddTextFrame(u"Minor theme font");
+body->get_ShapeStyle()->set_FontCollectionIndex(FontCollectionIndex::Minor);
+
+Console::WriteLine(getLatinFont(heading));
+Console::WriteLine(getLatinFont(body));
+
+fonts->get_Major()->set_LatinFont(MakeObject<FontData>(u"Arial Black"));
+fonts->get_Minor()->set_LatinFont(MakeObject<FontData>(u"Georgia"));
+
+presentation->Save(u"ThemeFontCollections.pptx", SaveFormat::Pptx);
+
+auto saved = MakeObject<Presentation>(u"ThemeFontCollections.pptx");
+auto savedSlide = saved->get_Slide(0);
+auto savedHeading = ExplicitCast<IAutoShape>(savedSlide->get_Shape(0));
+auto savedBody = ExplicitCast<IAutoShape>(savedSlide->get_Shape(1));
+Console::WriteLine(getLatinFont(savedHeading));
+Console::WriteLine(getLatinFont(savedBody));
+```
+
+The first two lines show the major and minor Latin fonts before the change. The last two show the updated fonts.
+
+```text
+Times New Roman
+Courier New
+Arial Black
+Georgia
+```
+
+The same shapes appear in PowerPoint as shown below.
+
+| Before changing the theme fonts | After changing the theme fonts |
+| --- | --- |
+| ![Major text in Times New Roman and minor text in Courier New](theme-fonts-before.png) | ![Major text in Arial Black and minor text in Georgia](theme-fonts-after.png) |
+
 ### **Resolve Theme Font References**
 
 When inspecting text, [IFontData::get_FontName](https://reference.aspose.com/slides/cpp/aspose.slides/ifontdata/get_fontname/) can contain a theme reference such as `+mn-lt` instead of a font family name. Call [IFontData::GetFontName](https://reference.aspose.com/slides/cpp/aspose.slides/ifontdata/getfontname/) with the appropriate [IThemeEffectiveData](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithemeeffectivedata/) to resolve that reference. The `+mj` and `+mn` prefixes select the major and minor font sets; the `-lt`, `-ea`, and `-cs` suffixes select their Latin, East Asian, and Complex Script fonts, respectively.

@@ -246,6 +246,66 @@ For more information about presentation fonts, see [PowerPoint Fonts](/slides/py
 
 {{% /alert %}}
 
+### **Select a Theme Font Collection for a Shape**
+
+Set [font_collection_index](https://reference.aspose.com/slides/python-net/aspose.slides/shapestyle/font_collection_index/) on the shape's [ShapeStyle](https://reference.aspose.com/slides/python-net/aspose.slides/shapestyle/) object to [MAJOR or MINOR](https://reference.aspose.com/slides/python-net/aspose.slides/fontcollectionindex/). This selects a font collection for the shape without assigning a font by name or changing the theme's font definitions. An explicit font name on a paragraph or text portion can override the shape's selection.
+
+The example creates two shapes with Latin text and leaves the typeface unspecified in both paragraphs and portions. It reads each shape's effective Latin font with [get_effective](https://reference.aspose.com/slides/python-net/aspose.slides/portionformat/get_effective/), changes the theme fonts, and saves the presentation. It then reopens the file to read the updated fonts. Other writing systems can use different fonts from the same collections.
+
+```python
+import aspose.slides as slides
+
+
+def get_latin_font(shape):
+    portion = shape.text_frame.paragraphs[0].portions[0]
+    return portion.portion_format.get_effective().latin_font.font_name
+
+
+with slides.Presentation() as presentation:
+
+    fonts = presentation.master_theme.font_scheme
+    fonts.major.latin_font = slides.FontData("Times New Roman")
+    fonts.minor.latin_font = slides.FontData("Courier New")
+
+    shapes = presentation.slides[0].shapes
+
+    heading = shapes.add_auto_shape(slides.ShapeType.RECTANGLE, 60, 100, 600, 80)
+    heading.add_text_frame("Major theme font")
+    heading.shape_style.font_collection_index = slides.FontCollectionIndex.MAJOR
+
+    body = shapes.add_auto_shape(slides.ShapeType.RECTANGLE, 60, 200, 600, 80)
+    body.add_text_frame("Minor theme font")
+    body.shape_style.font_collection_index = slides.FontCollectionIndex.MINOR
+
+    print(get_latin_font(heading))
+    print(get_latin_font(body))
+
+    fonts.major.latin_font = slides.FontData("Arial Black")
+    fonts.minor.latin_font = slides.FontData("Georgia")
+    
+    presentation.save("ThemeFontCollections.pptx", slides.export.SaveFormat.PPTX)
+
+with slides.Presentation("ThemeFontCollections.pptx") as saved:
+    saved_shapes = saved.slides[0].shapes
+    print(get_latin_font(saved_shapes[0]))
+    print(get_latin_font(saved_shapes[1]))
+```
+
+The first two lines show the major and minor Latin fonts before the change. The last two show the updated fonts.
+
+```text
+Times New Roman
+Courier New
+Arial Black
+Georgia
+```
+
+The same shapes appear in PowerPoint as shown below.
+
+| Before changing the theme fonts | After changing the theme fonts |
+| --- | --- |
+| ![Major text in Times New Roman and minor text in Courier New](theme-fonts-before.png) | ![Major text in Arial Black and minor text in Georgia](theme-fonts-after.png) |
+
 ### **Resolve Theme Font References**
 
 When inspecting text, [FontData.font_name](https://reference.aspose.com/slides/python-net/aspose.slides/fontdata/font_name/) can contain a theme reference such as `+mn-lt` instead of a font family name. Call [FontData.get_font_name](https://reference.aspose.com/slides/python-net/aspose.slides/fontdata/get_font_name/) with the appropriate [IThemeEffectiveData](https://reference.aspose.com/slides/python-net/aspose.slides.theme/ithemeeffectivedata/) to resolve that reference. The `+mj` and `+mn` prefixes select the major and minor font sets; the `-lt`, `-ea`, and `-cs` suffixes select their Latin, East Asian, and Complex Script fonts, respectively.
