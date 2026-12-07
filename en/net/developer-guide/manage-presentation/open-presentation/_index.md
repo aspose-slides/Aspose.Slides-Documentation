@@ -47,6 +47,8 @@ using var presentation = new Presentation("sample.pptx");
 Console.WriteLine("Slide count: " + presentation.Slides.Count);
 ```
 
+> **Note:** Opening a presentation may fail with `Aspose.Slides.PptxReadException: Root element is missing` if the file contains a `docMetadata\LabelInfo.xml` entry that exists but has a size of 0 bytes. Upgrade to Aspose.Slides for .NET version 26.12 (available via ZIP, MSI, or NuGet) to resolve this issue.
+
 ## **Open Password-Protected Presentations**
 
 An opening password encrypts presentation content. To load the complete presentation, assign the correct password to [LoadOptions.Password](https://reference.aspose.com/slides/net/aspose.slides/loadoptions/password/) and pass the options to the [Presentation](https://reference.aspose.com/slides/net/aspose.slides/presentation/) constructor. Loading fails when the password is missing or incorrect.
