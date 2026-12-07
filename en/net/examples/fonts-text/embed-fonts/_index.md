@@ -172,3 +172,9 @@ The code writes "full.pptx", "used.pptx", "preview.png", plus "result.json". Che
 Font availability and legal embedding permission are different checks. Preserve the font license and respect embedding restrictions for every font you use. Used-character embedding can require replacement fonts when later edits introduce new characters. PowerPoint and other readers may handle embedded fonts differently; inspect the intended reader.
 
 Read the [detailed guide](/slides/net/embedded-font/) for the full API and platform requirements.
+
+## **Memory Usage Considerations**
+
+When an embedded font such as **Fira Sans Condensed** is used with many distinct font sizes, each size can add roughly **63 MB** of managed memory to the process-wide font cache. This memory is **not released** when `Presentation.Dispose()` is called; it is only cleared after the presentation is fully disposed and `FontsLoader.ClearCache()` is invoked.
+
+The issue was addressed in **Aspose.Slides for .NET 26.12**. Upgrading to version 26.12 (or later) resolves the per-size memory growth.
