@@ -69,6 +69,17 @@ Aspose.Slides includes code from third-party open-source components. They are pa
 | Double Conversion | BSD-style license |
 | ICU (International Components for Unicode) | Unicode copyright and terms of use |
 
+## **Native Drawing Library**
+
+The Aspose.Slides.NET6.CrossPlatform package includes a native drawing library (`libaspose.slides.drawing.capi`) for Linux platforms. This library statically links third-party components that have known vulnerabilities:
+
+- **libtiff** 4.0.8 (required ≥ 4.7.2)
+- **libjpeg-turbo** 1.4.90 (required ≥ 2.0.91)
+- **ICU4C** 59.0.1 (required ≥ 66.1)
+- **zlib** 1.2.11 (required ≥ 1.2.12.1)
+
+These versions correspond to the CVEs reported in the security scan. No VEX statements are currently provided, and it is not confirmed whether the Windows (`aspose.slides.drawing.capi_vc14x64.dll`) and macOS builds embed the same library versions.
+
 ## **FAQ**
 
 **What systems are used to monitor for vulnerabilities in Aspose code?**
