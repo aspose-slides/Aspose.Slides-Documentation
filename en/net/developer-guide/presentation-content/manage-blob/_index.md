@@ -233,6 +233,8 @@ presentation.Save("large.pdf", SaveFormat.Pdf);
 presentation.Dispose();
 ```
 
+> **Note:** The time taken by `Dispose()` can increase with the amount of memory held by the presentation. When large blobs remain in memory (for example, when `MaxBlobsBytesInMemory` is set high), the runtime must release more unmanaged resources, which may make `Dispose()` noticeably slower. Reducing in-memory blob size with BLOB settings or allowing temporary files can help keep disposal time short.
+
 ## **FAQ**
 
 ### What data in an Aspose.Slides presentation is treated as BLOB and controlled by BLOB options?
