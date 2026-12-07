@@ -657,6 +657,8 @@ using (Presentation presentation = new Presentation(inputPath))
 - **Nested shape models:** Table, chart, and SmartArt objects implement [IShape](https://reference.aspose.com/slides/net/aspose.slides/ishape/), but their images are often stored in nested table cell, chart element, or SmartArt node formatting objects.
 - **Cropped or transformed pictures:** Accessing [IPPImage](https://reference.aspose.com/slides/net/aspose.slides/ippimage/) gives you the stored image resource. It does not render cropping, transparency, recoloring, rotation, or other visual effects applied by the shape.
 
+- **Avoid access-violation crashes:** When calling `IImage.Save` on `IPPImage.Image`, keep the returned `IImage` instance alive until the save completes (e.g., wrap it in a `using` block or call `GC.KeepAlive`). Otherwise the native image may be finalized during the save, causing an access-violation crash.
+
 ## **FAQ**
 
 ### Can I extract the original image without cropping, effects, or shape transformations?
