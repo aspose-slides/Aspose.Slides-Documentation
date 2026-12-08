@@ -15,3 +15,4 @@ Start with [Run the Python Examples](/slides/python-net/examples/getting-started
 - [Process Presentations with Large Media](/slides/python-net/examples/optimization-batch/large-media/)
 - [Convert Multiple Presentations](/slides/python-net/examples/optimization-batch/batch-conversion/)
 - [Track Progress and Cancel Processing](/slides/python-net/examples/optimization-batch/progress-cancellation/)
+- [Diagnose Font Substitution and PDF Export Failures](/slides/python-net/examples/optimization-batch/warnings/)
