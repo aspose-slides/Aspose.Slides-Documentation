@@ -272,6 +272,43 @@ var integralBase = new MathematicalText("x").Join(new MathematicalText("dx").ToB
 var integral = integralBase.Integral(MathIntegralTypes.Simple, "0", "1");
 ```
 
+### **Mark a Differential in an Integral**
+
+To mark `dx` as a differential, call [ToBox](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/tobox/) on the [MathematicalText](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathematicaltext/) containing `dx`. Set [Differential](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathbox/differential/) on the resulting [IMathBox](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathbox/) to `true`. The default is `false`.
+
+This property controls horizontal spacing in the equation. It does not calculate a derivative, evaluate an integral, or turn the text into a symbolic computation object.
+
+The following example uses [Join](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/join/) to append `dx` to the integrand `x` and [Integral](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/integral/) to create two editable integrals side by side.
+
+```csharp
+using Aspose.Slides;
+using Aspose.Slides.Export;
+using Aspose.Slides.MathText;
+
+using var presentation = new Presentation();
+var slide = presentation.Slides[0];
+
+foreach (var enabled in new[] { false, true })
+{
+    var dx = new MathematicalText("dx").ToBox();
+    dx.Differential = enabled;
+
+    var integrand = new MathematicalText("x").Join(dx);
+    var integral = integrand.Integral(MathIntegralTypes.Simple);
+
+    var shape = slide.Shapes.AddMathShape(enabled ? 360 : 60, 50, 300, 100);
+    var portion = (MathPortion)shape.TextFrame.Paragraphs[0].Portions[0];
+    portion.PortionFormat.FontHeight = 36;
+    portion.MathParagraph.Add(new MathBlock(integral));
+}
+
+presentation.Save("Differential.pptx", SaveFormat.Pptx);
+```
+
+The saved presentation retains both settings. In Microsoft PowerPoint, the integral on the right (`true`) has more space between `x` and `dx` than the one on the left (`false`).
+
+![PowerPoint shows a wider gap before dx with Differential set to true on the right](integral-differential.png)
+
 ## **Create a Compound Operator**
 
 To use `==` as a single operator between two operands, call [ToBox](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathelement/tobox/) on the [MathematicalText](https://reference.aspose.com/slides/net/aspose.slides.mathtext/mathematicaltext/) containing both equals signs. On the resulting [IMathBox](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathbox/), set [OperatorEmulator](https://reference.aspose.com/slides/net/aspose.slides.mathtext/imathbox/operatoremulator/) to `true` so the group acts as a mathematical operator. The default is `false`.
