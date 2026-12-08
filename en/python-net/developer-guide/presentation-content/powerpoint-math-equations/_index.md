@@ -268,6 +268,40 @@ integral_base = math.MathematicalText("x").join(math.MathematicalText("dx").to_b
 integral = integral_base.integral(math.MathIntegralTypes.SIMPLE, "0", "1")
 ```
 
+### **Mark a Differential in an Integral**
+
+To mark `dx` as a differential, call [to_box](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/to_box/) on the [MathematicalText](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathematicaltext/) containing `dx`. Set [differential](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathbox/differential/) on the resulting [MathBox](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathbox/) to `True`. The default is `False`.
+
+This property controls horizontal spacing in the equation. It does not calculate a derivative, evaluate an integral, or turn the text into a symbolic computation object.
+
+The following example uses [join](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/join/) to append `dx` to the integrand `x` and [integral](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/integral/) to create two editable integrals side by side.
+
+```py
+import aspose.slides as slides
+import aspose.slides.mathtext as math
+
+with slides.Presentation() as presentation:
+    slide = presentation.slides[0]
+
+    for enabled in (False, True):
+        dx = math.MathematicalText("dx").to_box()
+        dx.differential = enabled
+
+        integrand = math.MathematicalText("x").join(dx)
+        integral = integrand.integral(math.MathIntegralTypes.SIMPLE)
+
+        shape = slide.shapes.add_math_shape(360 if enabled else 60, 50, 300, 100)
+        portion = shape.text_frame.paragraphs[0].portions[0]
+        portion.portion_format.font_height = 36
+        portion.math_paragraph.add(math.MathBlock(integral))
+
+    presentation.save("Differential.pptx", slides.export.SaveFormat.PPTX)
+```
+
+The saved presentation retains both settings. In Microsoft PowerPoint, the integral on the right (`True`) has more space between `x` and `dx` than the one on the left (`False`).
+
+![PowerPoint shows a wider gap before dx with differential set to True on the right](integral-differential.png)
+
 ## **Create a Compound Operator**
 
 To use `==` as a single operator between two operands, call [to_box](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathelementbase/to_box/) on the [MathematicalText](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathematicaltext/) containing both equals signs. On the resulting [MathBox](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathbox/), set [operator_emulator](https://reference.aspose.com/slides/python-net/aspose.slides.mathtext/mathbox/operator_emulator/) to `True` so the group acts as a mathematical operator. The default is `False`.

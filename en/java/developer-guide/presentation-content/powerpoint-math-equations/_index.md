@@ -292,6 +292,44 @@ IMathBlock integralBase = new MathematicalText("x").join(new MathematicalText("d
 IMathNaryOperator integral = integralBase.integral(MathIntegralTypes.Simple, "0", "1");
 ```
 
+### **Mark a Differential in an Integral**
+
+To mark `dx` as a differential, call [toBox](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#toBox--) on the [MathematicalText](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/) containing `dx`. Call [setDifferential](https://reference.aspose.com/slides/java/com.aspose.slides/imathbox/#setDifferential-boolean-) on the resulting [IMathBox](https://reference.aspose.com/slides/java/com.aspose.slides/imathbox/) with `true`. The default is `false`.
+
+This setting controls horizontal spacing in the equation. It does not calculate a derivative, evaluate an integral, or turn the text into a symbolic computation object.
+
+The following example uses [join](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#join-com.aspose.slides.IMathElement-) to append `dx` to the integrand `x` and [integral](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#integral-int-) to create two editable integrals side by side.
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation();
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    for (boolean enabled : new boolean[] { false, true }) {
+        IMathBox dx = new MathematicalText("dx").toBox();
+        dx.setDifferential(enabled);
+
+        IMathBlock integrand = new MathematicalText("x").join(dx);
+        IMathNaryOperator integral = integrand.integral(MathIntegralTypes.Simple);
+
+        IAutoShape shape = slide.getShapes().addMathShape(enabled ? 360 : 60, 50, 300, 100);
+        MathPortion portion = (MathPortion) shape.getTextFrame().getParagraphs().get_Item(0).getPortions().get_Item(0);
+        portion.getPortionFormat().setFontHeight(36);
+        portion.getMathParagraph().add(new MathBlock(integral));
+    }
+
+    presentation.save("Differential.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+The saved presentation retains both settings. In Microsoft PowerPoint, the integral on the right (`true`) has more space between `x` and `dx` than the one on the left (`false`).
+
+![PowerPoint shows a wider gap before dx with setDifferential(true) on the right](integral-differential.png)
+
 ## **Create a Compound Operator**
 
 To use `==` as a single operator between two operands, call [toBox](https://reference.aspose.com/slides/java/com.aspose.slides/imathelement/#toBox--) on the [MathematicalText](https://reference.aspose.com/slides/java/com.aspose.slides/mathematicaltext/) containing both equals signs. On the resulting [IMathBox](https://reference.aspose.com/slides/java/com.aspose.slides/imathbox/), call [setOperatorEmulator](https://reference.aspose.com/slides/java/com.aspose.slides/imathbox/#setOperatorEmulator-boolean-) with `true` so the group acts as a mathematical operator. The default is `false`.

@@ -392,6 +392,61 @@ auto integralBase = System::MakeObject<MathematicalText>(u"x")->Join(System::Mak
 auto integral = integralBase->Integral(MathIntegralTypes::Simple, u"0", u"1");
 ```
 
+### **Mark a Differential in an Integral**
+
+To mark `dx` as a differential, call [ToBox](https://reference.aspose.com/slides/cpp/aspose.slides.mathtext/imathelement/tobox/) on the [MathematicalText](https://reference.aspose.com/slides/cpp/aspose.slides.mathtext/mathematicaltext/) containing `dx`. Call [set_Differential](https://reference.aspose.com/slides/cpp/aspose.slides.mathtext/imathbox/set_differential/) on the resulting [IMathBox](https://reference.aspose.com/slides/cpp/aspose.slides.mathtext/imathbox/) with `true`. The default is `false`.
+
+This property controls horizontal spacing in the equation. It does not calculate a derivative, evaluate an integral, or turn the text into a symbolic computation object.
+
+The following example uses [Join](https://reference.aspose.com/slides/cpp/aspose.slides.mathtext/imathelement/join/) to append `dx` to the integrand `x` and [Integral](https://reference.aspose.com/slides/cpp/aspose.slides.mathtext/imathelement/integral/) to create two editable integrals side by side.
+
+```cpp
+#include <DOM/IAutoShape.h>
+#include <DOM/IParagraph.h>
+#include <DOM/IPortion.h>
+#include <DOM/IPortionFormat.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/ISlide.h>
+#include <DOM/ITextFrame.h>
+#include <DOM/MathText/IMathBlock.h>
+#include <DOM/MathText/IMathBox.h>
+#include <DOM/MathText/IMathParagraph.h>
+#include <DOM/MathText/MathBlock.h>
+#include <DOM/MathText/MathIntegralTypes.h>
+#include <DOM/MathText/MathPortion.h>
+#include <DOM/MathText/MathematicalText.h>
+#include <DOM/Presentation.h>
+#include <Export/SaveFormat.h>
+
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+using namespace Aspose::Slides::MathText;
+
+auto presentation = System::MakeObject<Presentation>();
+auto slide = presentation->get_Slide(0);
+
+for (auto enabled : { false, true })
+{
+    auto dx = System::MakeObject<MathematicalText>(u"dx")->ToBox();
+    dx->set_Differential(enabled);
+
+    auto integrand = System::MakeObject<MathematicalText>(u"x")->Join(dx);
+    auto integral = integrand->Integral(MathIntegralTypes::Simple);
+
+    auto shape = slide->get_Shapes()->AddMathShape(enabled ? 360.0f : 60.0f, 50.0f, 300.0f, 100.0f);
+    auto portion = System::ExplicitCast<MathPortion>(shape->get_TextFrame()->get_Paragraph(0)->get_Portion(0));
+    portion->get_PortionFormat()->set_FontHeight(36);
+    portion->get_MathParagraph()->Add(System::MakeObject<MathBlock>(integral));
+}
+
+presentation->Save(u"Differential.pptx", SaveFormat::Pptx);
+presentation->Dispose();
+```
+
+The saved presentation retains both settings. In Microsoft PowerPoint, the integral on the right (`true`) has more space between `x` and `dx` than the one on the left (`false`).
+
+![PowerPoint shows a wider gap before dx with Differential set to true on the right](integral-differential.png)
+
 ## **Create a Compound Operator**
 
 To use `==` as a single operator between two operands, call [ToBox](https://reference.aspose.com/slides/cpp/aspose.slides.mathtext/imathelement/tobox/) on the [MathematicalText](https://reference.aspose.com/slides/cpp/aspose.slides.mathtext/mathematicaltext/) containing both equals signs. On the resulting [IMathBox](https://reference.aspose.com/slides/cpp/aspose.slides.mathtext/imathbox/), call [set_OperatorEmulator](https://reference.aspose.com/slides/cpp/aspose.slides.mathtext/imathbox/set_operatoremulator/) with `true` so the group acts as a mathematical operator. The default is `false`.
