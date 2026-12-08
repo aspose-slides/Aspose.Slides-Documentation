@@ -488,7 +488,7 @@ This changes the theme used by that slide without changing the theme inherited b
 
 ### **Apply a Theme Override to a Layout**
 
-A layout-level override applies to slides that use that layout, unless a particular slide has its own override. The same initialization methods can be used through the layout's [LayoutSlideThemeManager](https://reference.aspose.com/slides/net/aspose.slides.theme/layoutslidethememanager/):
+A slide inherits each theme component from its layout unless the slide overrides that component. You can use the same initialization methods through the layout's [LayoutSlideThemeManager](https://reference.aspose.com/slides/net/aspose.slides.theme/layoutslidethememanager/).
 
 ```csharp
 using Aspose.Slides;
@@ -507,6 +507,45 @@ target.Save("theme-applied-to-layout.pptx", SaveFormat.Pptx);
 ```
 
 Use a master or presentation-level theme when many layouts and slides should share the same base design, a layout override when one layout family needs different styling, and a slide override only for true exceptions. Excessive slide-level overrides make later global theme changes harder to predict.
+
+## **Check for Theme Overrides**
+
+Use [IsOverrideThemeEnabled](https://reference.aspose.com/slides/net/aspose.slides.theme/ioverridethememanager/isoverridethemeenabled/) to check whether a slide or layout has an active local override. Inspect [OverrideTheme](https://reference.aspose.com/slides/net/aspose.slides.theme/ioverridethememanager/overridetheme/) to see which components it defines.
+
+The following example reports each slide and its layout separately without modifying the presentation. For each scheme, `True` means the component is defined locally.
+
+```csharp
+using System;
+using Aspose.Slides;
+using Aspose.Slides.Theme;
+
+using var presentation = new Presentation("presentation.pptx");
+
+foreach (var slide in presentation.Slides)
+{
+    Console.WriteLine($"Slide {slide.SlideNumber}");
+    PrintOverride("Slide", slide.ThemeManager);
+    PrintOverride("Layout", slide.LayoutSlide.ThemeManager);
+}
+
+void PrintOverride(string level, IOverrideThemeManager manager)
+{
+    var theme = manager.OverrideTheme;
+
+    Console.WriteLine($"  {level}:");
+    Console.WriteLine($"    IsOverrideThemeEnabled: {manager.IsOverrideThemeEnabled}");
+    Console.WriteLine($"    IsEmpty: {theme.IsEmpty}");
+    Console.WriteLine($"    ColorScheme: {theme.ColorScheme != null}");
+    Console.WriteLine($"    FontScheme: {theme.FontScheme != null}");
+    Console.WriteLine($"    FormatScheme: {theme.FormatScheme != null}");
+}
+```
+
+When [IsEmpty](https://reference.aspose.com/slides/net/aspose.slides.theme/ioverridetheme/isempty/) returns `true`, the override defines no local theme components. The slide or layout still uses the inherited theme.
+
+An active override can define just one component, such as the font scheme. It may have no visible effect if the local values match the inherited values.
+
+This report shows where theme components are defined. To read the effective theme after Aspose.Slides resolves inheritance and applies overrides, use [CreateThemeEffective](https://reference.aspose.com/slides/net/aspose.slides.theme/baseoverridethememanager/createthemeeffective/).
 
 ## **Update Theme Background Styles**
 

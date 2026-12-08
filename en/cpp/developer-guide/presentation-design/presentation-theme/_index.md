@@ -646,7 +646,7 @@ This changes the theme used by that slide without changing the theme inherited b
 
 ### **Apply a Theme Override to a Layout**
 
-A layout-level override applies to slides that use that layout, unless a particular slide has its own override. The same initialization methods can be used through the layout's [IOverrideThemeManager](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ioverridethememanager/):
+A slide inherits each theme component from its layout unless the slide overrides that component. You can use the same initialization methods through the layout's [IOverrideThemeManager](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ioverridethememanager/).
 
 ```cpp
 #include <DOM/ILayoutSlide.h>
@@ -675,6 +675,56 @@ target->Save(u"theme-applied-to-layout.pptx", SaveFormat::Pptx);
 ```
 
 Use a master or presentation-level theme when many layouts and slides should share the same base design, a layout override when one layout family needs different styling, and a slide override only for true exceptions. Excessive slide-level overrides make later global theme changes harder to predict.
+
+## **Check for Theme Overrides**
+
+Use [get_IsOverrideThemeEnabled](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ioverridethememanager/get_isoverridethemeenabled/) to check whether a slide or layout has an active local override. Inspect [get_OverrideTheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ioverridethememanager/get_overridetheme/) to see which components it defines.
+
+The following example reports each slide and its layout separately without modifying the presentation. For each scheme, `True` means the component is defined locally.
+
+```cpp
+#include <DOM/ILayoutSlide.h>
+#include <DOM/ISlide.h>
+#include <DOM/ISlideCollection.h>
+#include <DOM/Presentation.h>
+#include <DOM/Theme/IColorScheme.h>
+#include <DOM/Theme/IFontScheme.h>
+#include <DOM/Theme/IFormatScheme.h>
+#include <DOM/Theme/IOverrideTheme.h>
+#include <DOM/Theme/IOverrideThemeManager.h>
+#include <system/console.h>
+
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Theme;
+using namespace System;
+
+auto presentation = MakeObject<Presentation>(u"presentation.pptx");
+
+auto printOverride = [](const String& level, const SharedPtr<IOverrideThemeManager>& manager)
+{
+    auto theme = manager->get_OverrideTheme();
+
+    Console::WriteLine(u"  {0}:", level);
+    Console::WriteLine(u"    IsOverrideThemeEnabled: {0}", manager->get_IsOverrideThemeEnabled());
+    Console::WriteLine(u"    IsEmpty: {0}", theme->get_IsEmpty());
+    Console::WriteLine(u"    ColorScheme: {0}", theme->get_ColorScheme() != nullptr);
+    Console::WriteLine(u"    FontScheme: {0}", theme->get_FontScheme() != nullptr);
+    Console::WriteLine(u"    FormatScheme: {0}", theme->get_FormatScheme() != nullptr);
+};
+
+for (auto slide : presentation->get_Slides())
+{
+    Console::WriteLine(u"Slide {0}", slide->get_SlideNumber());
+    printOverride(u"Slide", slide->get_ThemeManager());
+    printOverride(u"Layout", slide->get_LayoutSlide()->get_ThemeManager());
+}
+```
+
+When [get_IsEmpty](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ioverridetheme/get_isempty/) returns `true`, the override defines no local theme components. The slide or layout still uses the inherited theme.
+
+An active override can define just one component, such as the font scheme. It may have no visible effect if the local values match the inherited values.
+
+This report shows where theme components are defined. To read the effective theme after Aspose.Slides resolves inheritance and applies overrides, use [CreateThemeEffective](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithememanager/createthemeeffective/).
 
 ## **Update Theme Background Styles**
 

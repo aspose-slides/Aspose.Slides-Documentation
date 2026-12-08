@@ -527,7 +527,7 @@ This changes the theme used by that slide without changing the theme inherited b
 
 ### **Apply a Theme Override to a Layout**
 
-A layout-level override applies to slides that use that layout, unless a particular slide has its own override. The same initialization methods can be used through the [LayoutSlideThemeManager](https://reference.aspose.com/slides/androidjava/com.aspose.slides/layoutslidethememanager/):
+A slide inherits each theme component from its layout unless the slide overrides that component. You can use the same initialization methods through the layout's [LayoutSlideThemeManager](https://reference.aspose.com/slides/androidjava/com.aspose.slides/layoutslidethememanager/).
 
 ```java
 import com.aspose.slides.*;
@@ -561,6 +561,45 @@ Use a master or presentation-level theme when many layouts and slides should sha
 
 *A layout override applies to slides using that layout unless a slide supplies its own override. Theme-based values follow their resolved scheme; explicitly formatted objects can retain their local appearance. Keep overrides as narrow as the intended design exception.*
 <!-- visual-explanation:presentation-theme:end -->
+
+## **Check for Theme Overrides**
+
+Use [isOverrideThemeEnabled](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioverridethememanager/#isOverrideThemeEnabled--) to check whether a slide or layout has an active local override. Inspect [getOverrideTheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioverridethememanager/#getOverrideTheme--) to see which components it defines.
+
+The following example reports each slide and its layout separately without modifying the presentation. For each scheme, `true` means the component is defined locally.
+
+```java
+import com.aspose.slides.*;
+import java.util.function.BiConsumer;
+
+BiConsumer<String, IOverrideThemeManager> printOverride = (level, manager) -> {
+    IOverrideTheme theme = manager.getOverrideTheme();
+
+    System.out.println("  " + level + ":");
+    System.out.println("    isOverrideThemeEnabled: " + manager.isOverrideThemeEnabled());
+    System.out.println("    isEmpty: " + theme.isEmpty());
+    System.out.println("    ColorScheme: " + (theme.getColorScheme() != null));
+    System.out.println("    FontScheme: " + (theme.getFontScheme() != null));
+    System.out.println("    FormatScheme: " + (theme.getFormatScheme() != null));
+};
+
+Presentation presentation = new Presentation("presentation.pptx");
+try {
+    for (ISlide slide : presentation.getSlides()) {
+        System.out.println("Slide " + slide.getSlideNumber());
+        printOverride.accept("Slide", slide.getThemeManager());
+        printOverride.accept("Layout", slide.getLayoutSlide().getThemeManager());
+    }
+} finally {
+    presentation.dispose();
+}
+```
+
+When [isEmpty](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ioverridetheme/#isEmpty--) returns `true`, the override defines no local theme components. The slide or layout still uses the inherited theme.
+
+An active override can define just one component, such as the font scheme. It may have no visible effect if the local values match the inherited values.
+
+This report shows where theme components are defined. To read the effective theme after Aspose.Slides resolves inheritance and applies overrides, use [createThemeEffective](https://reference.aspose.com/slides/androidjava/com.aspose.slides/baseoverridethememanager/#createThemeEffective--).
 
 ## **Update Theme Background Styles**
 

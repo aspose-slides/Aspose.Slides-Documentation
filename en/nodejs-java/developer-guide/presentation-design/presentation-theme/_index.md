@@ -546,7 +546,7 @@ This changes the theme used by that slide without changing the theme inherited b
 
 ### **Apply a Theme Override to a Layout**
 
-A layout-level override applies to slides that use that layout, unless a particular slide has its own override. The same initialization methods can be used through the [LayoutSlideThemeManager](https://reference.aspose.com/slides/nodejs-java/aspose.slides/layoutslidethememanager/):
+A slide inherits each theme component from its layout unless the slide overrides that component. You can use the same initialization methods through the layout's [LayoutSlideThemeManager](https://reference.aspose.com/slides/nodejs-java/aspose.slides/layoutslidethememanager/).
 
 ```javascript
 const aspose = {};
@@ -581,6 +581,48 @@ Use a master or presentation-level theme when many layouts and slides should sha
 
 *A layout override applies to slides using that layout unless a slide supplies its own override. Theme-based values follow their resolved scheme; explicitly formatted objects can retain their local appearance. Keep overrides as narrow as the intended design exception.*
 <!-- visual-explanation:presentation-theme:end -->
+
+## **Check for Theme Overrides**
+
+Use [isOverrideThemeEnabled](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseoverridethememanager/#isOverrideThemeEnabled) to check whether a slide or layout has an active local override. Inspect [getOverrideTheme](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseoverridethememanager/#getOverrideTheme) to see which components it defines.
+
+The following example reports each slide and its layout separately without modifying the presentation. For each scheme, `true` means the component is defined locally.
+
+```javascript
+const aspose = {};
+aspose.slides = require("aspose.slides.via.java");
+
+function printOverride(level, manager) {
+    const theme = manager.getOverrideTheme();
+
+    console.log("  " + level + ":");
+    console.log("    isOverrideThemeEnabled: " + manager.isOverrideThemeEnabled());
+    console.log("    isEmpty: " + theme.isEmpty());
+    console.log("    ColorScheme: " + (theme.getColorScheme() !== null));
+    console.log("    FontScheme: " + (theme.getFontScheme() !== null));
+    console.log("    FormatScheme: " + (theme.getFormatScheme() !== null));
+}
+
+const presentation = new aspose.slides.Presentation("presentation.pptx");
+try {
+    const slides = presentation.getSlides();
+    for (let i = 0; i < slides.size(); i++) {
+        const slide = slides.get_Item(i);
+
+        console.log("Slide " + slide.getSlideNumber());
+        printOverride("Slide", slide.getThemeManager());
+        printOverride("Layout", slide.getLayoutSlide().getThemeManager());
+    }
+} finally {
+    presentation.dispose();
+}
+```
+
+When [isEmpty](https://reference.aspose.com/slides/nodejs-java/aspose.slides/overridetheme/#isEmpty) returns `true`, the override defines no local theme components. The slide or layout still uses the inherited theme.
+
+An active override can define just one component, such as the font scheme. It may have no visible effect if the local values match the inherited values.
+
+This report shows where theme components are defined. To read the effective theme after Aspose.Slides resolves inheritance and applies overrides, use [createThemeEffective](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseoverridethememanager/#createThemeEffective).
 
 ## **Update Theme Background Styles**
 

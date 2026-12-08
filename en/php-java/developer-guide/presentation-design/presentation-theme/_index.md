@@ -553,7 +553,7 @@ This changes the theme used by that slide without changing the theme inherited b
 
 ### **Apply a Theme Override to a Layout**
 
-A layout-level override applies to slides that use that layout, unless a particular slide has its own override. The same initialization methods can be used through the [LayoutSlideThemeManager](https://reference.aspose.com/slides/php-java/aspose.slides/layoutslidethememanager/):
+A slide inherits each theme component from its layout unless the slide overrides that component. You can use the same initialization methods through the layout's [LayoutSlideThemeManager](https://reference.aspose.com/slides/php-java/aspose.slides/layoutslidethememanager/).
 
 ```php
 use aspose\slides\Presentation;
@@ -580,6 +580,46 @@ try {
 ```
 
 Use a master or presentation-level theme when many layouts and slides should share the same base design, a layout override when one layout family needs different styling, and a slide override only for true exceptions. Excessive slide-level overrides make later global theme changes harder to predict.
+
+## **Check for Theme Overrides**
+
+Use [isOverrideThemeEnabled](https://reference.aspose.com/slides/php-java/aspose.slides/baseoverridethememanager/#isOverrideThemeEnabled) to check whether a slide or layout has an active local override. Inspect [getOverrideTheme](https://reference.aspose.com/slides/php-java/aspose.slides/baseoverridethememanager/#getOverrideTheme) to see which components it defines.
+
+The following example reports each slide and its layout separately without modifying the presentation. For each scheme, `true` means the component is defined locally.
+
+```php
+use aspose\slides\Presentation;
+
+$printOverride = function ($level, $manager) {
+    $theme = $manager->getOverrideTheme();
+
+    echo "  $level:", PHP_EOL;
+    echo "    isOverrideThemeEnabled: ", java_values($manager->isOverrideThemeEnabled()) ? "true" : "false", PHP_EOL;
+    echo "    isEmpty: ", java_values($theme->isEmpty()) ? "true" : "false", PHP_EOL;
+    echo "    ColorScheme: ", java_is_null($theme->getColorScheme()) ? "false" : "true", PHP_EOL;
+    echo "    FontScheme: ", java_is_null($theme->getFontScheme()) ? "false" : "true", PHP_EOL;
+    echo "    FormatScheme: ", java_is_null($theme->getFormatScheme()) ? "false" : "true", PHP_EOL;
+};
+
+$presentation = new Presentation("presentation.pptx");
+try {
+    $slideCount = java_values($presentation->getSlides()->size());
+    for ($i = 0; $i < $slideCount; $i++) {
+        $slide = $presentation->getSlides()->get_Item($i);
+        echo "Slide ", $slide->getSlideNumber(), PHP_EOL;
+        $printOverride("Slide", $slide->getThemeManager());
+        $printOverride("Layout", $slide->getLayoutSlide()->getThemeManager());
+    }
+} finally {
+    $presentation->dispose();
+}
+```
+
+When [isEmpty](https://reference.aspose.com/slides/php-java/aspose.slides/overridetheme/#isEmpty) returns `true`, the override defines no local theme components. The slide or layout still uses the inherited theme.
+
+An active override can define just one component, such as the font scheme. It may have no visible effect if the local values match the inherited values.
+
+This report shows where theme components are defined. To read the effective theme after Aspose.Slides resolves inheritance and applies overrides, use [createThemeEffective](https://reference.aspose.com/slides/php-java/aspose.slides/baseoverridethememanager/#createThemeEffective).
 
 ## **Update Theme Background Styles**
 
