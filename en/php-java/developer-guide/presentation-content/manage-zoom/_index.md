@@ -512,6 +512,63 @@ try {
 }
 ```
 
+### **Find a Summary Zoom Entry by Target Section**
+
+This example opens `input.pptx`, a presentation with several sections and one summary zoom on the first slide. It finds the section whose [Section::getName](https://reference.aspose.com/slides/php-java/aspose.slides/section/#getName) is “Results” and checks that the name is unique. It then gives that section's preview a red, 4-point border and saves the presentation as `updated.pptx`.
+
+[SummaryZoomSectionCollection::getSummarySection](https://reference.aspose.com/slides/php-java/aspose.slides/summaryzoomsectioncollection/#getSummarySection) matches the target by its [Section::getSectionId](https://reference.aspose.com/slides/php-java/aspose.slides/section/#getSectionId) regardless of its position in either collection. A section can exist in the presentation but have no entry in the selected summary zoom. In that case, the method returns `null` and leaves the collection unchanged.
+
+```php
+use aspose\slides\FillType;
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+
+$presentation = new Presentation("input.pptx");
+try {
+    $sections = [];
+    $sectionCollection = $presentation->getSections();
+    $sectionCount = java_values($sectionCollection->size());
+    for ($i = 0; $i < $sectionCount; $i++) {
+        $section = $sectionCollection->get_Item($i);
+        if (java_values($section->getName()) === "Results") {
+            $sections[] = $section;
+        }
+    }
+    if (count($sections) !== 1) {
+        echo "Expected one section named 'Results'. Found ", count($sections), ".", PHP_EOL;
+        return;
+    }
+
+    $frames = [];
+    $shapes = $presentation->getSlides()->get_Item(0)->getShapes();
+    $shapeCount = java_values($shapes->size());
+    for ($i = 0; $i < $shapeCount; $i++) {
+        $shape = $shapes->get_Item($i);
+        if (java_instanceof($shape, new JavaClass("com.aspose.slides.ISummaryZoomFrame"))) {
+            $frames[] = $shape;
+        }
+    }
+    if (count($frames) !== 1) {
+        echo "Expected one summary zoom on the first slide. Found ", count($frames), ".", PHP_EOL;
+        return;
+    }
+
+    $entry = $frames[0]->getSummaryZoomCollection()->getSummarySection($sections[0]);
+    if (java_is_null($entry)) {
+        echo "The 'Results' section is missing from this summary zoom.", PHP_EOL;
+        return;
+    }
+
+    $entry->getLineFormat()->getFillFormat()->setFillType(FillType::Solid);
+    $entry->getLineFormat()->getFillFormat()->getSolidFillColor()->setColor(java("java.awt.Color")->RED);
+    $entry->getLineFormat()->setWidth(4);
+
+    $presentation->save("updated.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
+```
+
 ### **Format Summary Zoom Sections**
 
 This example formats the first entry in [SummaryZoomFrame::getSummaryZoomCollection](https://reference.aspose.com/slides/php-java/aspose.slides/summaryzoomframe/#getSummaryZoomCollection), using the zero-based index `0`. It requires a local image for [ZoomObject::setZoomImage](https://reference.aspose.com/slides/php-java/aspose.slides/zoomobject/#setZoomImage), applies a 1.5-point, dash-dot black border, and sets [ZoomObject::setTransitionDuration](https://reference.aspose.com/slides/php-java/aspose.slides/zoomobject/#setTransitionDuration) to 1.5 seconds. Passing `false` to [ZoomObject::setReturnToParent](https://reference.aspose.com/slides/php-java/aspose.slides/zoomobject/#setReturnToParent) disables the automatic return to the summary slide for this entry.
