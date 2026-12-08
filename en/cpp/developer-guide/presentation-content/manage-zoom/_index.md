@@ -88,6 +88,61 @@ overviewSlide->get_Shapes()->AddZoomFrame(200, 250, 250, 200, thirdSlide);
 presentation->Save(u"presentation.pptx", SaveFormat::Pptx);
 ```
 
+### **Insert a Slide Zoom Between Shapes**
+
+Use [IShapeCollection::InsertZoomFrame](https://reference.aspose.com/slides/cpp/aspose.slides/ishapecollection/insertzoomframe/) to choose where a slide zoom appears in the stacking order. The first argument is a zero-based index in the navigation slide's shape collection. The last argument identifies the target slide, which must belong to the same presentation.
+
+In this example, the background rectangle starts at index `0` and the circle at index `1`. Inserting the zoom at index `1` shifts every existing shape at or after that position up by one index. The zoom now sits above the rectangle, and the circle at index `2` overlaps only the upper-right corner of the preview.
+
+```cpp
+#include <DOM/Presentation.h>
+#include <DOM/ISlide.h>
+#include <DOM/ISlideCollection.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/ShapeType.h>
+#include <DOM/IAutoShape.h>
+#include <DOM/ITextFrame.h>
+#include <DOM/IParagraph.h>
+#include <DOM/IPortion.h>
+#include <DOM/IPortionFormat.h>
+#include <DOM/IFillFormat.h>
+#include <DOM/FillType.h>
+#include <DOM/IColorFormat.h>
+#include <DOM/Zoom/IZoomFrame.h>
+#include <drawing/color.h>
+#include <Export/SaveFormat.h>
+
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+using namespace System::Drawing;
+
+auto presentation = System::MakeObject<Presentation>();
+
+auto navigationSlide = presentation->get_Slide(0);
+auto targetSlide = presentation->get_Slides()->AddEmptySlide(navigationSlide->get_LayoutSlide());
+
+auto title = targetSlide->get_Shapes()->AddAutoShape(ShapeType::Rectangle, 100, 180, 520, 120);
+title->get_TextFrame()->set_Text(u"Project details");
+title->get_TextFrame()->get_Paragraph(0)->get_Portion(0)->get_PortionFormat()->set_FontHeight(40);
+
+auto shapes = navigationSlide->get_Shapes();
+auto background = shapes->AddAutoShape(ShapeType::Rectangle, 70, 45, 580, 440);
+background->get_FillFormat()->set_FillType(FillType::Solid);
+background->get_FillFormat()->get_SolidFillColor()->set_Color(Color::get_MidnightBlue());
+
+auto circle = shapes->AddAutoShape(ShapeType::Ellipse, 565, 60, 64, 64);
+circle->get_FillFormat()->set_FillType(FillType::Solid);
+circle->get_FillFormat()->get_SolidFillColor()->set_Color(Color::get_Gold());
+
+shapes->InsertZoomFrame(1, 120, 85, 480, 360, targetSlide);
+
+presentation->Save(u"slide-zoom.pptx", SaveFormat::Pptx);
+```
+
+![Navigation slide with a dark blue rectangle behind the zoom preview and a gold circle over its upper-right corner](insert-slide-zoom.png)
+
+In PowerPoint slide show mode, click the exposed part of the preview to open the target slide.
+
 ### **Create Zoom Frames with Custom Images**
 
 Pass a custom image to [IShapeCollection::AddZoomFrame](https://reference.aspose.com/slides/cpp/aspose.slides/ishapecollection/addzoomframe/) to replace the target slide's default preview. This example requires a local image, loads it with [Images::FromFile](https://reference.aspose.com/slides/cpp/aspose.slides/images/fromfile/), and adds it to the presentation using [IImageCollection::AddImage](https://reference.aspose.com/slides/cpp/aspose.slides/iimagecollection/addimage/). The resulting frame displays that image while still linking to the second slide.

@@ -72,6 +72,41 @@ with slides.Presentation() as presentation:
     presentation.save("presentation.pptx", slides.export.SaveFormat.PPTX)
 ```
 
+### **Insert a Slide Zoom Between Shapes**
+
+Use [ShapeCollection.insert_zoom_frame](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/insert_zoom_frame/) to choose where a slide zoom appears in the stacking order. The first argument is a zero-based index in the navigation slide's shape collection. The last argument identifies the target slide, which must belong to the same presentation.
+
+In this example, the background rectangle starts at index `0` and the circle at index `1`. Inserting the zoom at index `1` shifts every existing shape at or after that position up by one index. The zoom now sits above the rectangle, and the circle at index `2` overlaps only the upper-right corner of the preview.
+
+```python
+import aspose.slides as slides
+
+with slides.Presentation() as presentation:
+    navigation_slide = presentation.slides[0]
+    target_slide = presentation.slides.add_empty_slide(navigation_slide.layout_slide)
+
+    title = target_slide.shapes.add_auto_shape(slides.ShapeType.RECTANGLE, 100, 180, 520, 120)
+    title.text_frame.text = "Project details"
+    title.text_frame.paragraphs[0].portions[0].portion_format.font_height = 40
+
+    shapes = navigation_slide.shapes
+    background = shapes.add_auto_shape(slides.ShapeType.RECTANGLE, 70, 45, 580, 440)
+    background.fill_format.fill_type = slides.FillType.SOLID
+    background.fill_format.solid_fill_color.preset_color = slides.PresetColor.MIDNIGHT_BLUE
+
+    circle = shapes.add_auto_shape(slides.ShapeType.ELLIPSE, 565, 60, 64, 64)
+    circle.fill_format.fill_type = slides.FillType.SOLID
+    circle.fill_format.solid_fill_color.preset_color = slides.PresetColor.GOLD
+
+    shapes.insert_zoom_frame(1, 120, 85, 480, 360, target_slide)
+
+    presentation.save("slide-zoom.pptx", slides.export.SaveFormat.PPTX)
+```
+
+![Navigation slide with a dark blue rectangle behind the zoom preview and a gold circle over its upper-right corner](insert-slide-zoom.png)
+
+In PowerPoint slide show mode, click the exposed part of the preview to open the target slide.
+
 ### **Create Zoom Frames with Custom Images**
 
 Pass a custom image to [ShapeCollection.add_zoom_frame](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_zoom_frame/) to replace the target slide's default preview. This example requires a local image, loads it with [Images.from_file](https://reference.aspose.com/slides/python-net/aspose.slides/images/from_file/), and adds it to the presentation using [ImageCollection.add_image](https://reference.aspose.com/slides/python-net/aspose.slides/imagecollection/add_image/). The resulting frame displays that image while still linking to the second slide.

@@ -74,6 +74,44 @@ overviewSlide.Shapes.AddZoomFrame(200, 250, 250, 200, thirdSlide);
 presentation.Save("presentation.pptx", SaveFormat.Pptx);
 ```
 
+### **Insert a Slide Zoom Between Shapes**
+
+Use [IShapeCollection.InsertZoomFrame](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/insertzoomframe/) to choose where a slide zoom appears in the stacking order. The first argument is a zero-based index in the navigation slide's shape collection. The last argument identifies the target slide, which must belong to the same presentation.
+
+In this example, the background rectangle starts at index `0` and the circle at index `1`. Inserting the zoom at index `1` shifts every existing shape at or after that position up by one index. The zoom now sits above the rectangle, and the circle at index `2` overlaps only the upper-right corner of the preview.
+
+```csharp
+using System.Drawing;
+using Aspose.Slides;
+using Aspose.Slides.Export;
+
+using var presentation = new Presentation();
+
+var navigationSlide = presentation.Slides[0];
+var targetSlide = presentation.Slides.AddEmptySlide(navigationSlide.LayoutSlide);
+
+var title = targetSlide.Shapes.AddAutoShape(ShapeType.Rectangle, 100, 180, 520, 120);
+title.TextFrame.Text = "Project details";
+title.TextFrame.Paragraphs[0].Portions[0].PortionFormat.FontHeight = 40;
+
+var shapes = navigationSlide.Shapes;
+var background = shapes.AddAutoShape(ShapeType.Rectangle, 70, 45, 580, 440);
+background.FillFormat.FillType = FillType.Solid;
+background.FillFormat.SolidFillColor.Color = Color.MidnightBlue;
+
+var circle = shapes.AddAutoShape(ShapeType.Ellipse, 565, 60, 64, 64);
+circle.FillFormat.FillType = FillType.Solid;
+circle.FillFormat.SolidFillColor.Color = Color.Gold;
+
+shapes.InsertZoomFrame(1, 120, 85, 480, 360, targetSlide);
+
+presentation.Save("slide-zoom.pptx", SaveFormat.Pptx);
+```
+
+![Navigation slide with a dark blue rectangle behind the zoom preview and a gold circle over its upper-right corner](insert-slide-zoom.png)
+
+In PowerPoint slide show mode, click the exposed part of the preview to open the target slide.
+
 ### **Create Zoom Frames with Custom Images**
 
 Pass a custom image to [IShapeCollection.AddZoomFrame](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/addzoomframe/) to replace the target slide's default preview. This example requires a local image, loads it with [Images.FromFile](https://reference.aspose.com/slides/net/aspose.slides/images/fromfile/), and adds it to the presentation using [IImageCollection.AddImage](https://reference.aspose.com/slides/net/aspose.slides/iimagecollection/addimage/). The resulting frame displays that image while still linking to the second slide.

@@ -77,6 +77,46 @@ try {
 }
 ```
 
+### **Insert a Slide Zoom Between Shapes**
+
+Use [ShapeCollection.insertZoomFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#insertZoomFrame) to choose where a slide zoom appears in the stacking order. The first argument is a zero-based index in the navigation slide's shape collection. The last argument identifies the target slide, which must belong to the same presentation.
+
+In this example, the background rectangle starts at index `0` and the circle at index `1`. Inserting the zoom at index `1` shifts every existing shape at or after that position up by one index. The zoom now sits above the rectangle, and the circle at index `2` overlaps only the upper-right corner of the preview.
+
+```javascript
+const aspose = { slides: require("aspose.slides.via.java") };
+const java = require("java");
+
+const presentation = new aspose.slides.Presentation();
+try {
+    const navigationSlide = presentation.getSlides().get_Item(0);
+    const targetSlide = presentation.getSlides().addEmptySlide(navigationSlide.getLayoutSlide());
+
+    const title = targetSlide.getShapes().addAutoShape(aspose.slides.ShapeType.Rectangle, 100, 180, 520, 120);
+    title.getTextFrame().setText("Project details");
+    title.getTextFrame().getParagraphs().get_Item(0).getPortions().get_Item(0).getPortionFormat().setFontHeight(java.newFloat(40));
+
+    const shapes = navigationSlide.getShapes();
+    const background = shapes.addAutoShape(aspose.slides.ShapeType.Rectangle, 70, 45, 580, 440);
+    background.getFillFormat().setFillType(java.newByte(aspose.slides.FillType.Solid));
+    background.getFillFormat().getSolidFillColor().setColor(java.newInstanceSync("java.awt.Color", 25, 25, 112));
+
+    const circle = shapes.addAutoShape(aspose.slides.ShapeType.Ellipse, 565, 60, 64, 64);
+    circle.getFillFormat().setFillType(java.newByte(aspose.slides.FillType.Solid));
+    circle.getFillFormat().getSolidFillColor().setColor(java.newInstanceSync("java.awt.Color", 255, 215, 0));
+
+    shapes.insertZoomFrame(1, 120, 85, 480, 360, targetSlide);
+
+    presentation.save("slide-zoom.pptx", aspose.slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+![Navigation slide with a dark blue rectangle behind the zoom preview and a gold circle over its upper-right corner](insert-slide-zoom.png)
+
+In PowerPoint slide show mode, click the exposed part of the preview to open the target slide.
+
 ### **Create Zoom Frames with Custom Images**
 
 Pass a custom image to [ShapeCollection.addZoomFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addZoomFrame) to replace the target slide's default preview. This example requires a local image, loads it with [Images.fromFile](https://reference.aspose.com/slides/nodejs-java/aspose.slides/images/#fromFile), and adds it to the presentation using [ImageCollection.addImage](https://reference.aspose.com/slides/nodejs-java/aspose.slides/imagecollection/#addImage). The resulting frame displays that image while still linking to the second slide.
