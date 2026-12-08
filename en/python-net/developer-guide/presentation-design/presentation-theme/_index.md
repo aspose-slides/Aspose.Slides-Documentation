@@ -453,7 +453,7 @@ This changes the theme used by that slide without changing the theme inherited b
 
 ### **Apply a Theme Override to a Layout**
 
-A layout-level override applies to slides that use that layout, unless a particular slide has its own override. The same initialization methods can be used through the layout's [LayoutSlideThemeManager](https://reference.aspose.com/slides/python-net/aspose.slides.theme/layoutslidethememanager/):
+A slide inherits each theme component from its layout unless the slide overrides that component. You can use the same initialization methods through the layout's [LayoutSlideThemeManager](https://reference.aspose.com/slides/python-net/aspose.slides.theme/layoutslidethememanager/).
 
 ```python
 import aspose.slides as slides
@@ -471,6 +471,40 @@ with slides.Presentation("source-theme.pptx") as source:
 ```
 
 Use a master or presentation-level theme when many layouts and slides should share the same base design, a layout override when one layout family needs different styling, and a slide override only for true exceptions. Excessive slide-level overrides make later global theme changes harder to predict.
+
+## **Check for Theme Overrides**
+
+Use [BaseOverrideThemeManager.is_override_theme_enabled](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/is_override_theme_enabled/) to check whether a slide or layout has an active local override. Inspect [BaseOverrideThemeManager.override_theme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/override_theme/) to see which components it defines.
+
+The following example reports each slide and its layout separately without modifying the presentation. For each scheme, `True` means the component is defined locally.
+
+```python
+import aspose.slides as slides
+
+
+def print_override(level, manager):
+    theme = manager.override_theme
+
+    print(f"  {level}:")
+    print(f"    is_override_theme_enabled: {manager.is_override_theme_enabled}")
+    print(f"    is_empty: {theme.is_empty}")
+    print(f"    color_scheme: {theme.color_scheme is not None}")
+    print(f"    font_scheme: {theme.font_scheme is not None}")
+    print(f"    format_scheme: {theme.format_scheme is not None}")
+
+
+with slides.Presentation("presentation.pptx") as presentation:
+    for slide in presentation.slides:
+        print(f"Slide {slide.slide_number}")
+        print_override("Slide", slide.theme_manager)
+        print_override("Layout", slide.layout_slide.theme_manager)
+```
+
+When [OverrideTheme.is_empty](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/is_empty/) returns `True`, the override defines no local theme components. The slide or layout still uses the inherited theme.
+
+An active override can define just one component, such as the font scheme. It may have no visible effect if the local values match the inherited values.
+
+This report shows where theme components are defined. To read the effective theme after Aspose.Slides resolves inheritance and applies overrides, use [BaseOverrideThemeManager.create_theme_effective](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/create_theme_effective/).
 
 ## **Update Theme Background Styles**
 
