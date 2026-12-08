@@ -475,6 +475,58 @@ try {
 }
 ```
 
+### **Find a Summary Zoom Entry by Target Section**
+
+This example opens `input.pptx`, a presentation with several sections and one summary zoom on the first slide. It finds the section whose [ISection.getName](https://reference.aspose.com/slides/androidjava/com.aspose.slides/isection/#getName--) is “Results” and checks that the name is unique. It then gives that section's preview a red, 4-point border and saves the presentation as `updated.pptx`.
+
+[ISummaryZoomSectionCollection.getSummarySection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/isummaryzoomsectioncollection/#getSummarySection-com.aspose.slides.ISection-) matches the target by its [ISection.getSectionId](https://reference.aspose.com/slides/androidjava/com.aspose.slides/isection/#getSectionId--) regardless of its position in either collection. A section can exist in the presentation but have no entry in the selected summary zoom. In that case, the method returns `null` and leaves the collection unchanged.
+
+```java
+import com.aspose.slides.*;
+import android.graphics.Color;
+import java.util.ArrayList;
+import java.util.List;
+
+Presentation presentation = new Presentation("input.pptx");
+try {
+    List<ISection> sections = new ArrayList<>();
+    for (ISection section : presentation.getSections()) {
+        if ("Results".equals(section.getName())) {
+            sections.add(section);
+        }
+    }
+    if (sections.size() != 1) {
+        System.out.println("Expected one section named 'Results'. Found " + sections.size() + ".");
+        return;
+    }
+
+    List<ISummaryZoomFrame> frames = new ArrayList<>();
+    for (IShape shape : presentation.getSlides().get_Item(0).getShapes()) {
+        if (shape instanceof ISummaryZoomFrame) {
+            frames.add((ISummaryZoomFrame) shape);
+        }
+    }
+    if (frames.size() != 1) {
+        System.out.println("Expected one summary zoom on the first slide. Found " + frames.size() + ".");
+        return;
+    }
+
+    ISummaryZoomSection entry = frames.get(0).getSummaryZoomCollection().getSummarySection(sections.get(0));
+    if (entry == null) {
+        System.out.println("The 'Results' section is missing from this summary zoom.");
+        return;
+    }
+
+    entry.getLineFormat().getFillFormat().setFillType(FillType.Solid);
+    entry.getLineFormat().getFillFormat().getSolidFillColor().setColor(Color.RED);
+    entry.getLineFormat().setWidth(4);
+
+    presentation.save("updated.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
 ### **Format Summary Zoom Sections**
 
 This example formats the first entry in [ISummaryZoomFrame.getSummaryZoomCollection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/isummaryzoomframe/#getSummaryZoomCollection--), using the zero-based index `0`. It requires a local image for [IZoomObject.setZoomImage](https://reference.aspose.com/slides/androidjava/com.aspose.slides/izoomobject/#setZoomImage-com.aspose.slides.IPPImage-), applies a 1.5-point, dash-dot black border, and sets [IZoomObject.setTransitionDuration](https://reference.aspose.com/slides/androidjava/com.aspose.slides/izoomobject/#setTransitionDuration-float-) to 1.5 seconds. Passing `false` to [IZoomObject.setReturnToParent](https://reference.aspose.com/slides/androidjava/com.aspose.slides/izoomobject/#setReturnToParent-boolean-) disables the automatic return to the summary slide for this entry.

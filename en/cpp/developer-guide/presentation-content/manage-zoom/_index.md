@@ -614,6 +614,84 @@ summaryZoomFrame->get_SummaryZoomCollection()->RemoveSummaryZoomSection(firstSec
 presentation->Save(u"presentation.pptx", SaveFormat::Pptx);
 ```
 
+### **Find a Summary Zoom Entry by Target Section**
+
+This example opens `input.pptx`, a presentation with several sections and one summary zoom on the first slide. It finds the section whose [ISection::get_Name](https://reference.aspose.com/slides/cpp/aspose.slides/isection/get_name/) is “Results” and checks that the name is unique. It then gives that section's preview a red, 4-point border and saves the presentation as `updated.pptx`.
+
+[ISummaryZoomSectionCollection::GetSummarySection](https://reference.aspose.com/slides/cpp/aspose.slides/isummaryzoomsectioncollection/getsummarysection/) matches the target by its [ISection::get_SectionId](https://reference.aspose.com/slides/cpp/aspose.slides/isection/get_sectionid/) regardless of its position in either collection. A section can exist in the presentation but have no entry in the selected summary zoom. In that case, the method returns `nullptr` and leaves the collection unchanged.
+
+```cpp
+#include <DOM/Presentation.h>
+#include <DOM/ISlide.h>
+#include <DOM/IShape.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/ISection.h>
+#include <DOM/ISectionCollection.h>
+#include <DOM/Zoom/ISummaryZoomFrame.h>
+#include <DOM/Zoom/ISummaryZoomSectionCollection.h>
+#include <DOM/Zoom/ISummaryZoomSection.h>
+#include <DOM/ILineFormat.h>
+#include <DOM/ILineFillFormat.h>
+#include <DOM/IColorFormat.h>
+#include <DOM/FillType.h>
+#include <Export/SaveFormat.h>
+#include <drawing/color.h>
+#include <system/console.h>
+
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+using namespace System::Drawing;
+
+auto presentation = System::MakeObject<Presentation>(u"input.pptx");
+
+System::SharedPtr<ISection> targetSection;
+auto sectionCount = 0;
+for (auto section : presentation->get_Sections())
+{
+    if (section->get_Name() == u"Results")
+    {
+        targetSection = section;
+        ++sectionCount;
+    }
+}
+if (sectionCount != 1)
+{
+    System::Console::WriteLine(u"Expected one section named 'Results'. Found {0}.", sectionCount);
+    return;
+}
+
+System::SharedPtr<ISummaryZoomFrame> summaryFrame;
+auto frameCount = 0;
+for (auto shape : presentation->get_Slide(0)->get_Shapes())
+{
+    auto frame = System::DynamicCast<ISummaryZoomFrame>(shape);
+    if (frame)
+    {
+        summaryFrame = frame;
+        ++frameCount;
+    }
+}
+if (frameCount != 1)
+{
+    System::Console::WriteLine(u"Expected one summary zoom on the first slide. Found {0}.", frameCount);
+    return;
+}
+
+auto entry = summaryFrame->get_SummaryZoomCollection()->GetSummarySection(targetSection);
+if (!entry)
+{
+    System::Console::WriteLine(u"The 'Results' section is missing from this summary zoom.");
+    return;
+}
+
+auto lineFormat = entry->get_LineFormat();
+lineFormat->get_FillFormat()->set_FillType(FillType::Solid);
+lineFormat->get_FillFormat()->get_SolidFillColor()->set_Color(Color::get_Red());
+lineFormat->set_Width(4);
+
+presentation->Save(u"updated.pptx", SaveFormat::Pptx);
+```
+
 ### **Format Summary Zoom Sections**
 
 This example formats the first entry in [ISummaryZoomFrame::get_SummaryZoomCollection](https://reference.aspose.com/slides/cpp/aspose.slides/isummaryzoomframe/get_summaryzoomcollection/), using the zero-based index `0`. It requires a local image for [IZoomObject::set_ZoomImage](https://reference.aspose.com/slides/cpp/aspose.slides/izoomobject/set_zoomimage/), applies a 1.5-point, dash-dot black border, and sets [IZoomObject::set_TransitionDuration](https://reference.aspose.com/slides/cpp/aspose.slides/izoomobject/set_transitionduration/) to 1.5 seconds. Setting [IZoomObject::set_ReturnToParent](https://reference.aspose.com/slides/cpp/aspose.slides/izoomobject/set_returntoparent/) to `false` disables the automatic return to the summary slide for this entry.

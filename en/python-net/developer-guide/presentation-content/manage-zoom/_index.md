@@ -402,6 +402,41 @@ with slides.Presentation() as presentation:
     presentation.save("presentation.pptx", slides.export.SaveFormat.PPTX)
 ```
 
+### **Find a Summary Zoom Entry by Target Section**
+
+This example opens `input.pptx`, a presentation with several sections and one summary zoom on the first slide. It finds the section whose [Section.name](https://reference.aspose.com/slides/python-net/aspose.slides/section/name/) is “Results” and checks that the name is unique. It then gives that section's preview a red, 4-point border and saves the presentation as `updated.pptx`.
+
+[SummaryZoomSectionCollection.get_summary_section](https://reference.aspose.com/slides/python-net/aspose.slides/summaryzoomsectioncollection/get_summary_section/) matches the target by its [Section.section_id](https://reference.aspose.com/slides/python-net/aspose.slides/section/section_id/) regardless of its position in either collection. A section can exist in the presentation but have no entry in the selected summary zoom. In that case, the method returns `None` and leaves the collection unchanged.
+
+```python
+import aspose.slides as slides
+
+def update_summary_zoom():
+    with slides.Presentation("input.pptx") as presentation:
+        sections = [section for section in presentation.sections if section.name == "Results"]
+        if len(sections) != 1:
+            print(f"Expected one section named 'Results'. Found {len(sections)}.")
+            return
+
+        frames = [shape for shape in presentation.slides[0].shapes if isinstance(shape, slides.SummaryZoomFrame)]
+        if len(frames) != 1:
+            print(f"Expected one summary zoom on the first slide. Found {len(frames)}.")
+            return
+
+        entry = frames[0].summary_zoom_collection.get_summary_section(sections[0])
+        if entry is None:
+            print("The 'Results' section is missing from this summary zoom.")
+            return
+
+        entry.line_format.fill_format.fill_type = slides.FillType.SOLID
+        entry.line_format.fill_format.solid_fill_color.preset_color = slides.PresetColor.RED
+        entry.line_format.width = 4
+
+        presentation.save("updated.pptx", slides.export.SaveFormat.PPTX)
+
+update_summary_zoom()
+```
+
 ### **Format Summary Zoom Sections**
 
 This example formats the first entry in [SummaryZoomFrame.summary_zoom_collection](https://reference.aspose.com/slides/python-net/aspose.slides/summaryzoomframe/summary_zoom_collection/), using the zero-based index `0`. It requires a local image for [ZoomObject.zoom_image](https://reference.aspose.com/slides/python-net/aspose.slides/zoomobject/zoom_image/), applies a 1.5-point, dash-dot black border, and sets [ZoomObject.transition_duration](https://reference.aspose.com/slides/python-net/aspose.slides/zoomobject/transition_duration/) to 1.5 seconds. Setting [ZoomObject.return_to_parent](https://reference.aspose.com/slides/python-net/aspose.slides/zoomobject/return_to_parent/) to `False` disables the automatic return to the summary slide for this entry.
