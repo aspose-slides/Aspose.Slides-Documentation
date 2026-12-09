@@ -551,6 +551,59 @@ try {
 
 This changes the theme used by that slide without changing the theme inherited by other slides. To remove the local override and return to inherited values, call [OverrideTheme::clear](https://reference.aspose.com/slides/php-java/aspose.slides/overridetheme/).
 
+### **Apply an Additional Color Scheme**
+
+If a template includes alternative palettes, you can reuse one on a single slide. Read [MasterTheme::getExtraColorSchemes](https://reference.aspose.com/slides/php-java/aspose.slides/mastertheme/#getExtraColorSchemes) from the slide's master and select a scheme by its [getName](https://reference.aspose.com/slides/php-java/aspose.slides/extracolorscheme/#getName).
+
+Download [additional_color_schemes.pptx](additional_color_schemes.pptx) and place it in the working directory. Both slides share a master with two additional schemes, `Ocean` and `Sunset`. The example lists the available schemes and applies `Ocean` to the first slide only if exactly one name matches.
+
+```php
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+
+$presentation = new Presentation("additional_color_schemes.pptx");
+try {
+    $slide = $presentation->getSlides()->get_Item(0);
+    $schemes = $slide->getLayoutSlide()->getMasterSlide()->getThemeManager()->getOverrideTheme()->getExtraColorSchemes();
+
+    if (java_values($schemes->size()) === 0) {
+        echo "The slide master has no additional color schemes." . PHP_EOL;
+        return;
+    }
+
+    $iterator = $schemes->iterator();
+    while (java_values($iterator->hasNext())) {
+        $scheme = $iterator->next();
+        echo java_values($scheme->getName()) . PHP_EOL;
+    }
+
+    $schemeName = "Ocean";
+    $matches = [];
+    $iterator = $schemes->iterator();
+    while (java_values($iterator->hasNext())) {
+        $scheme = $iterator->next();
+        if ($schemeName === java_values($scheme->getName())) {
+            $matches[] = $scheme;
+        }
+    }
+    if (count($matches) !== 1) {
+        echo "Expected one scheme named '$schemeName', found " . count($matches) . "." . PHP_EOL;
+        return;
+    }
+
+    $slide->getThemeManager()->applyColorScheme($matches[0]);
+    $presentation->save("output.pptx", SaveFormat::Pptx);
+} finally {
+    $presentation->dispose();
+}
+```
+
+[SlideThemeManager::applyColorScheme](https://reference.aspose.com/slides/php-java/aspose.slides/slidethememanager/) creates or updates the slide's color scheme override. The shared master palette, the slide's font and format schemes, and the theme settings of other slides stay unchanged.
+
+In PowerPoint, the first three rectangles change color because their fills reference `Accent1`, `Accent2`, and `Accent3`. The fourth keeps its [explicit RGB fill](/slides/php-java/shape-formatting/). The second slide still looks like the first slide did before the change.
+
+![First slide before and after applying Ocean. The three theme colors change while the gray RGB fill stays the same.](additional-color-scheme.png)
+
 ### **Apply a Theme Override to a Layout**
 
 A slide inherits each theme component from its layout unless the slide overrides that component. You can use the same initialization methods through the layout's [LayoutSlideThemeManager](https://reference.aspose.com/slides/php-java/aspose.slides/layoutslidethememanager/).

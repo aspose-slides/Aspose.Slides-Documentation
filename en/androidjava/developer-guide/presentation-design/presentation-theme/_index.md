@@ -525,6 +525,56 @@ try {
 
 This changes the theme used by that slide without changing the theme inherited by other slides. To remove the local override and return to inherited values, call [OverrideTheme.clear](https://reference.aspose.com/slides/androidjava/com.aspose.slides/overridetheme/).
 
+### **Apply an Additional Color Scheme**
+
+If a template includes alternative palettes, you can reuse one on a single slide. Read [IMasterTheme.getExtraColorSchemes](https://reference.aspose.com/slides/androidjava/com.aspose.slides/imastertheme/#getExtraColorSchemes--) from the slide's master and select a scheme by its [getName](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iextracolorscheme/#getName--).
+
+Download [additional_color_schemes.pptx](additional_color_schemes.pptx) and place it in the working directory. Both slides share a master with two additional schemes, `Ocean` and `Sunset`. The example lists the available schemes and applies `Ocean` to the first slide only if exactly one name matches.
+
+```java
+import com.aspose.slides.*;
+import java.util.ArrayList;
+import java.util.List;
+
+Presentation presentation = new Presentation("additional_color_schemes.pptx");
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
+    IExtraColorSchemeCollection schemes = slide.getLayoutSlide().getMasterSlide().getThemeManager().getOverrideTheme().getExtraColorSchemes();
+
+    if (schemes.size() == 0) {
+        System.out.println("The slide master has no additional color schemes.");
+        return;
+    }
+
+    for (IExtraColorScheme scheme : schemes) {
+        System.out.println(scheme.getName());
+    }
+
+    String schemeName = "Ocean";
+    List<IExtraColorScheme> matches = new ArrayList<>();
+    for (IExtraColorScheme scheme : schemes) {
+        if (schemeName.equals(scheme.getName())) {
+            matches.add(scheme);
+        }
+    }
+    if (matches.size() != 1) {
+        System.out.println("Expected one scheme named '" + schemeName + "', found " + matches.size() + ".");
+        return;
+    }
+
+    slide.getThemeManager().applyColorScheme(matches.get(0));
+    presentation.save("output.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+[IThemeManager.applyColorScheme](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ithememanager/#applyColorScheme-com.aspose.slides.IExtraColorScheme-) creates or updates the slide's color scheme override. The shared master palette, the slide's font and format schemes, and the theme settings of other slides stay unchanged.
+
+In PowerPoint, the first three rectangles change color because their fills reference `Accent1`, `Accent2`, and `Accent3`. The fourth keeps its [explicit RGB fill](/slides/androidjava/shape-formatting/). The second slide still looks like the first slide did before the change.
+
+![First slide before and after applying Ocean. The three theme colors change while the gray RGB fill stays the same.](additional-color-scheme.png)
+
 ### **Apply a Theme Override to a Layout**
 
 A slide inherits each theme component from its layout unless the slide overrides that component. You can use the same initialization methods through the layout's [LayoutSlideThemeManager](https://reference.aspose.com/slides/androidjava/com.aspose.slides/layoutslidethememanager/).

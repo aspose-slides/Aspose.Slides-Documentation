@@ -486,6 +486,51 @@ target.Save("theme-applied-to-slide.pptx", SaveFormat.Pptx);
 
 This changes the theme used by that slide without changing the theme inherited by other slides. To remove the local override and return to inherited values, call [OverrideTheme.Clear](https://reference.aspose.com/slides/net/aspose.slides.theme/overridetheme/clear/).
 
+### **Apply an Additional Color Scheme**
+
+If a template includes alternative palettes, you can reuse one on a single slide. Read [IMasterTheme.ExtraColorSchemes](https://reference.aspose.com/slides/net/aspose.slides.theme/imastertheme/extracolorschemes/) from the slide's master and select a scheme by its [Name](https://reference.aspose.com/slides/net/aspose.slides.theme/iextracolorscheme/name/).
+
+Download [additional_color_schemes.pptx](additional_color_schemes.pptx) and place it in the working directory. Both slides share a master with two additional schemes, `Ocean` and `Sunset`. The example lists the available schemes and applies `Ocean` to the first slide only if exactly one name matches.
+
+```csharp
+using System;
+using System.Linq;
+using Aspose.Slides;
+using Aspose.Slides.Export;
+
+using var presentation = new Presentation("additional_color_schemes.pptx");
+var slide = presentation.Slides[0];
+var schemes = slide.LayoutSlide.MasterSlide.ThemeManager.OverrideTheme.ExtraColorSchemes;
+
+if (schemes.Count == 0)
+{
+    Console.WriteLine("The slide master has no additional color schemes.");
+    return;
+}
+
+foreach (var scheme in schemes)
+{
+    Console.WriteLine(scheme.Name);
+}
+
+var schemeName = "Ocean";
+var matches = schemes.Where(scheme => scheme.Name == schemeName).ToArray();
+if (matches.Length != 1)
+{
+    Console.WriteLine($"Expected one scheme named '{schemeName}', found {matches.Length}.");
+    return;
+}
+
+slide.ThemeManager.ApplyColorScheme(matches[0]);
+presentation.Save("output.pptx", SaveFormat.Pptx);
+```
+
+[IThemeManager.ApplyColorScheme](https://reference.aspose.com/slides/net/aspose.slides.theme/ithememanager/applycolorscheme/) creates or updates the slide's color scheme override. The shared master palette, the slide's font and format schemes, and the theme settings of other slides stay unchanged.
+
+In PowerPoint, the first three rectangles change color because their fills reference `Accent1`, `Accent2`, and `Accent3`. The fourth keeps its [explicit RGB fill](/slides/net/shape-formatting/). The second slide still looks like the first slide did before the change.
+
+![First slide before and after applying Ocean. The three theme colors change while the gray RGB fill stays the same.](additional-color-scheme.png)
+
 ### **Apply a Theme Override to a Layout**
 
 A slide inherits each theme component from its layout unless the slide overrides that component. You can use the same initialization methods through the layout's [LayoutSlideThemeManager](https://reference.aspose.com/slides/net/aspose.slides.theme/layoutslidethememanager/).

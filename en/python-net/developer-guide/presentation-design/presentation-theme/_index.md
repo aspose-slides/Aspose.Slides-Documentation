@@ -451,6 +451,40 @@ with slides.Presentation("source-theme.pptx") as source:
 
 This changes the theme used by that slide without changing the theme inherited by other slides. To remove the local override and return to inherited values, call [OverrideTheme.clear](https://reference.aspose.com/slides/python-net/aspose.slides.theme/overridetheme/clear/).
 
+### **Apply an Additional Color Scheme**
+
+If a template includes alternative palettes, you can reuse one on a single slide. Read [MasterTheme.extra_color_schemes](https://reference.aspose.com/slides/python-net/aspose.slides.theme/mastertheme/extra_color_schemes/) from the slide's master and select a scheme by its [name](https://reference.aspose.com/slides/python-net/aspose.slides.theme/extracolorscheme/name/).
+
+Download [additional_color_schemes.pptx](additional_color_schemes.pptx) and place it in the working directory. Both slides share a master with two additional schemes, `Ocean` and `Sunset`. The example lists the available schemes and applies `Ocean` to the first slide only if exactly one name matches.
+
+```python
+import aspose.slides as slides
+
+with slides.Presentation("additional_color_schemes.pptx") as presentation:
+    slide = presentation.slides[0]
+    schemes = slide.layout_slide.master_slide.theme_manager.override_theme.extra_color_schemes
+
+    if len(schemes) == 0:
+        print("The slide master has no additional color schemes.")
+    else:
+        for scheme in schemes:
+            print(scheme.name)
+
+        scheme_name = "Ocean"
+        matches = [scheme for scheme in schemes if scheme.name == scheme_name]
+        if len(matches) != 1:
+            print(f"Expected one scheme named '{scheme_name}', found {len(matches)}.")
+        else:
+            slide.theme_manager.apply_color_scheme(matches[0])
+            presentation.save("output.pptx", slides.export.SaveFormat.PPTX)
+```
+
+[SlideThemeManager.apply_color_scheme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/slidethememanager/apply_color_scheme/) creates or updates the slide's color scheme override. The shared master palette, the slide's font and format schemes, and the theme settings of other slides stay unchanged.
+
+In PowerPoint, the first three rectangles change color because their fills reference `Accent1`, `Accent2`, and `Accent3`. The fourth keeps its [explicit RGB fill](/slides/python-net/shape-formatting/). The second slide still looks like the first slide did before the change.
+
+![First slide before and after applying Ocean. The three theme colors change while the gray RGB fill stays the same.](additional-color-scheme.png)
+
 ### **Apply a Theme Override to a Layout**
 
 A slide inherits each theme component from its layout unless the slide overrides that component. You can use the same initialization methods through the layout's [LayoutSlideThemeManager](https://reference.aspose.com/slides/python-net/aspose.slides.theme/layoutslidethememanager/).
