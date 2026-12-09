@@ -139,6 +139,46 @@ try {
 }
 ```
 
+### **Restrict Geometry Editing on an Auto Shape**
+
+Use an auto shape's [getAutoShapeLock](https://reference.aspose.com/slides/nodejs-java/aspose.slides/autoshape/#getAutoShapeLock) method to control how users can edit its geometry. The example creates four identical right arrows. The first is unlocked for comparison. Each of the other three has a single restriction and is labeled with the name of its lock.
+
+```javascript
+const aspose = { slides: require("aspose.slides.via.java") };
+
+const presentation = new aspose.slides.Presentation();
+try {
+    const shapes = presentation.getSlides().get_Item(0).getShapes();
+
+    function addArrow(y, label) {
+        const arrow = shapes.addAutoShape(aspose.slides.ShapeType.RightArrow, 90, y, 540, 105);
+        arrow.getTextFrame().setText(label);
+        return arrow;
+    }
+
+    addArrow(30, "Unlocked");
+    addArrow(155, "EditPointsLocked").getAutoShapeLock().setEditPointsLocked(true);
+    addArrow(280, "AdjustHandlesLocked").getAutoShapeLock().setAdjustHandlesLocked(true);
+    addArrow(405, "ShapeTypeLocked").getAutoShapeLock().setShapeTypeLocked(true);
+
+    presentation.save("GeometryLocks.pptx", aspose.slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+Open `GeometryLocks.pptx` in desktop PowerPoint. Select the **Unlocked** arrow to see its yellow adjustment handles and inspect the commands under **Shape Format > Edit Shape**. Then select each labeled arrow in turn.
+
+| Arrow | What changes in PowerPoint |
+| --- | --- |
+| [EditPointsLocked](https://reference.aspose.com/slides/nodejs-java/aspose.slides/autoshapelock/#setEditPointsLocked) | **Edit Points** is disabled, preventing direct edits to the points that define the arrow's contour. |
+| [AdjustHandlesLocked](https://reference.aspose.com/slides/nodejs-java/aspose.slides/autoshapelock/#setAdjustHandlesLocked) | The yellow handles for adjusting the shaft thickness and arrowhead length disappear. The white resize handles remain available to resize the whole arrow. |
+| [ShapeTypeLocked](https://reference.aspose.com/slides/nodejs-java/aspose.slides/autoshapelock/#setShapeTypeLocked) | **Change Shape** is disabled, preventing the user from replacing the arrow with another shape type. |
+
+![PowerPoint selections showing two yellow adjustment handles on the unlocked arrow and only white resize handles on the arrow with AdjustHandlesLocked enabled.](arrow-adjustment-handles.png)
+
+Moving, resizing, and editing text have separate lock settings. Presentation editors interpret geometry locks as editing restrictions. The file remains unencrypted, and code can still modify a locked shape through the API.
+
 ### **Preserve a Picture Crop**
 
 Place a photo named `photo.jpg` in the working directory. The example crops 12% from the left and 8% from the right, then calls [setCropLocked](https://reference.aspose.com/slides/nodejs-java/aspose.slides/pictureframelock/#setCropLocked) on the picture frame's lock. Passing `true` restricts further cropping and preserves the existing crop.

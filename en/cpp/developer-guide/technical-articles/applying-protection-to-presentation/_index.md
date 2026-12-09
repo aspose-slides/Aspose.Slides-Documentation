@@ -198,6 +198,55 @@ presentation->Save(u"RemovedProtectionSample.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
+### **Restrict Geometry Editing on an Auto Shape**
+
+Use an auto shape's [get_AutoShapeLock](https://reference.aspose.com/slides/cpp/aspose.slides/iautoshape/get_autoshapelock/) to control how users can edit its geometry. The example creates four identical right arrows. The first is unlocked for comparison. Each of the other three has a single restriction and is labeled with the lock that controls it.
+
+```cpp
+#include <DOM/IAutoShape.h>
+#include <DOM/IAutoShapeLock.h>
+#include <DOM/IShapeCollection.h>
+#include <DOM/ISlide.h>
+#include <DOM/ITextFrame.h>
+#include <DOM/Presentation.h>
+#include <DOM/ShapeType.h>
+#include <Export/SaveFormat.h>
+
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+using namespace System;
+
+auto presentation = MakeObject<Presentation>();
+auto shapes = presentation->get_Slide(0)->get_Shapes();
+
+auto addArrow = [&shapes](float y, const String& label)
+{
+    auto arrow = shapes->AddAutoShape(ShapeType::RightArrow, 90, y, 540, 105);
+    arrow->get_TextFrame()->set_Text(label);
+    return arrow;
+};
+
+addArrow(30, u"Unlocked");
+addArrow(155, u"EditPointsLocked")->get_AutoShapeLock()->set_EditPointsLocked(true);
+addArrow(280, u"AdjustHandlesLocked")->get_AutoShapeLock()->set_AdjustHandlesLocked(true);
+addArrow(405, u"ShapeTypeLocked")->get_AutoShapeLock()->set_ShapeTypeLocked(true);
+
+presentation->Save(u"GeometryLocks.pptx", SaveFormat::Pptx);
+presentation->Dispose();
+```
+
+Open `GeometryLocks.pptx` in desktop PowerPoint. Select the **Unlocked** arrow to see its yellow adjustment handles and inspect the commands under **Shape Format > Edit Shape**. Then select each labeled arrow in turn.
+
+| Arrow | What changes in PowerPoint |
+| --- | --- |
+| [EditPointsLocked](https://reference.aspose.com/slides/cpp/aspose.slides/iautoshapelock/set_editpointslocked/) | **Edit Points** is disabled, preventing direct edits to the points that define the arrow's contour. |
+| [AdjustHandlesLocked](https://reference.aspose.com/slides/cpp/aspose.slides/iautoshapelock/set_adjusthandleslocked/) | The yellow handles for adjusting the shaft thickness and arrowhead length disappear. The white resize handles remain available to resize the whole arrow. |
+| [ShapeTypeLocked](https://reference.aspose.com/slides/cpp/aspose.slides/iautoshapelock/set_shapetypelocked/) | **Change Shape** is disabled, preventing the user from replacing the arrow with another shape type. |
+
+![PowerPoint selections showing two yellow adjustment handles on the unlocked arrow and only white resize handles on the arrow with AdjustHandlesLocked enabled.](arrow-adjustment-handles.png)
+
+Moving, resizing, and editing text have separate lock settings. Presentation editors interpret geometry locks as editing restrictions. The file remains unencrypted, and code can still modify a locked shape through the API.
+
 ### **Preserve a Picture Crop**
 
 Place a photo named `photo.jpg` in the working directory. The example crops 12% from the left and 8% from the right, then calls [set_CropLocked](https://reference.aspose.com/slides/cpp/aspose.slides/ipictureframelock/set_croplocked/) on the picture frame lock to preserve the crop and restrict further cropping.
