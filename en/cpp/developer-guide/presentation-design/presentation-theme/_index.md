@@ -644,6 +644,70 @@ target->Save(u"theme-applied-to-slide.pptx", SaveFormat::Pptx);
 
 This changes the theme used by that slide without changing the theme inherited by other slides. To remove the local override and return to inherited values, call [OverrideTheme::Clear](https://reference.aspose.com/slides/cpp/aspose.slides.theme/overridetheme/clear/).
 
+### **Apply an Additional Color Scheme**
+
+If a template includes alternative palettes, you can reuse one on a single slide. Read [IMasterTheme::get_ExtraColorSchemes](https://reference.aspose.com/slides/cpp/aspose.slides.theme/imastertheme/get_extracolorschemes/) from the slide's master and select a scheme by its [get_Name](https://reference.aspose.com/slides/cpp/aspose.slides.theme/iextracolorscheme/get_name/).
+
+Download [additional_color_schemes.pptx](additional_color_schemes.pptx) and place it in the working directory. Both slides share a master with two additional schemes, `Ocean` and `Sunset`. The example lists the available schemes and applies `Ocean` to the first slide only if exactly one name matches.
+
+```cpp
+#include <DOM/ILayoutSlide.h>
+#include <DOM/IMasterSlide.h>
+#include <DOM/ISlide.h>
+#include <DOM/Presentation.h>
+#include <DOM/Theme/IExtraColorScheme.h>
+#include <DOM/Theme/IExtraColorSchemeCollection.h>
+#include <DOM/Theme/IMasterTheme.h>
+#include <DOM/Theme/IMasterThemeManager.h>
+#include <DOM/Theme/IOverrideThemeManager.h>
+#include <Export/SaveFormat.h>
+#include <system/console.h>
+
+using namespace Aspose::Slides;
+using namespace Aspose::Slides::Export;
+using namespace Aspose::Slides::Theme;
+using namespace System;
+
+auto presentation = MakeObject<Presentation>(u"additional_color_schemes.pptx");
+auto slide = presentation->get_Slide(0);
+auto schemes = slide->get_LayoutSlide()->get_MasterSlide()->get_ThemeManager()->get_OverrideTheme()->get_ExtraColorSchemes();
+
+if (schemes->get_Count() == 0)
+{
+    Console::WriteLine(u"The slide master has no additional color schemes.");
+    return;
+}
+
+auto schemeName = u"Ocean";
+SharedPtr<IExtraColorScheme> match;
+auto matchCount = 0;
+for (auto i = 0; i < schemes->get_Count(); ++i)
+{
+    auto scheme = schemes->idx_get(i);
+    Console::WriteLine(scheme->get_Name());
+    if (scheme->get_Name() == schemeName)
+    {
+        match = scheme;
+        ++matchCount;
+    }
+}
+
+if (matchCount != 1)
+{
+    Console::WriteLine(u"Expected one scheme named '{0}', found {1}.", schemeName, matchCount);
+    return;
+}
+
+slide->get_ThemeManager()->ApplyColorScheme(match);
+presentation->Save(u"output.pptx", SaveFormat::Pptx);
+```
+
+[IThemeManager::ApplyColorScheme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ithememanager/applycolorscheme/) creates or updates the slide's color scheme override. The shared master palette, the slide's font and format schemes, and the theme settings of other slides stay unchanged.
+
+In PowerPoint, the first three rectangles change color because their fills reference `Accent1`, `Accent2`, and `Accent3`. The fourth keeps its [explicit RGB fill](/slides/cpp/shape-formatting/). The second slide still looks like the first slide did before the change.
+
+![First slide before and after applying Ocean. The three theme colors change while the gray RGB fill stays the same.](additional-color-scheme.png)
+
 ### **Apply a Theme Override to a Layout**
 
 A slide inherits each theme component from its layout unless the slide overrides that component. You can use the same initialization methods through the layout's [IOverrideThemeManager](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ioverridethememanager/).
