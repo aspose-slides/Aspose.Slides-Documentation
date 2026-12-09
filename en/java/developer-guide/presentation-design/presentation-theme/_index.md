@@ -679,11 +679,11 @@ For shapes that reference these slots, the first theme line style becomes red, t
 
 ![Theme effect styles after changing line, fill, and shadow settings](presentation-design_11.png)
 
-## **Select Theme Fill and Line Styles for a Shape**
+## **Select Theme Fill, Line, and Effect Styles for a Shape**
 
-A shape can select its fill and outline independently through [IShapeStyle.setFillStyleIndex](https://reference.aspose.com/slides/java/com.aspose.slides/ishapestyle/#setFillStyleIndex-short-) and [IShapeStyle.setLineStyleIndex](https://reference.aspose.com/slides/java/com.aspose.slides/ishapestyle/#setLineStyleIndex-int-). For either method, index `1` selects the first entry in the corresponding theme collection (`get_Item(0)`), and index `2` selects the second (`get_Item(1)`).
+A shape can select its fill, outline, and effects independently through [IShapeStyle.setFillStyleIndex](https://reference.aspose.com/slides/java/com.aspose.slides/ishapestyle/#setFillStyleIndex-short-), [IShapeStyle.setLineStyleIndex](https://reference.aspose.com/slides/java/com.aspose.slides/ishapestyle/#setLineStyleIndex-int-), and [IShapeStyle.setEffectStyleIndex](https://reference.aspose.com/slides/java/com.aspose.slides/ishapestyle/#setEffectStyleIndex-long-). Positive style references are one-based, while collection indices are zero-based. For example, `setEffectStyleIndex(2)` selects `getEffectStyles().get_Item(1)`.
 
-The following example sets up two fill styles (gold and sky blue) and two line styles (dark blue at 6 pt and dark red at 12 pt) in the default theme of a new presentation. It saves the slide at three stages so you can compare the results in PowerPoint.
+The following example sets up two fill styles (gold and sky blue) and two line styles (dark blue at 6 pt and dark red at 12 pt) in the default theme of a new presentation. The number and content of effect styles vary by theme. The example uses the first two effect styles in the default theme and sets the outer shadow distance in the second style to 20 pt.
 
 ```java
 import com.aspose.slides.*;
@@ -692,6 +692,7 @@ import java.awt.Color;
 Presentation presentation = new Presentation();
 try {
     IFormatScheme styles = presentation.getMasterTheme().getFormatScheme();
+    IEffectStyleCollection effects = styles.getEffectStyles();
 
     IFillFormat goldFill = styles.getFillStyles().get_Item(0);
     goldFill.setFillType(FillType.Solid);
@@ -723,18 +724,28 @@ try {
 
     goldFill.getSolidFillColor().setColor(new Color(46, 139, 87));
     presentation.save("03-theme-changed.pptx", SaveFormat.Pptx);
+
+    effects.get_Item(1).getEffectFormat().enableOuterShadowEffect();
+    effects.get_Item(1).getEffectFormat().getOuterShadowEffect().setDistance(20);
+    left.getShapeStyle().setEffectStyleIndex(1);
+    right.getShapeStyle().setEffectStyleIndex(2);
+    presentation.save("04-effects.pptx", SaveFormat.Pptx);
 } finally {
     presentation.dispose();
 }
 ```
 
-| Initial styles | Change the right outline | Edit the first theme fill |
-|:---:|:---:|:---:|
-| ![Gold and sky-blue rectangles with matching thin dark blue outlines](theme-style-initial.png) | ![The sky-blue rectangle now has a thick dark red outline](theme-style-line-changed.png) | ![The left rectangle is now green and both outlines are unchanged](theme-style-fill-changed.png) |
+| Initial styles | Change the right outline | Edit the first theme fill | Apply different effect styles |
+|:---:|:---:|:---:|:---:|
+| ![Gold and sky-blue rectangles with matching thin dark blue outlines](theme-style-initial.png) | ![The sky-blue rectangle now has a thick dark red outline](theme-style-line-changed.png) | ![The left rectangle is now green and both outlines are unchanged](theme-style-fill-changed.png) | ![PowerPoint shows a short shadow under the left rectangle and a longer shadow under the right rectangle](theme-style-effects.png) |
 
 Selecting a different line style changes only the right rectangle's outline. Editing the first theme fill updates every shape that uses it. Here, only the left rectangle turns green.
 
 On an existing shape, a local fill color, line color, or line width can override that part of the theme style. If changing a style index has no visible effect, check the shape's [direct formatting](/slides/java/shape-formatting/).
+
+Changing the shadow distance in [IFormatScheme.getEffectStyles](https://reference.aspose.com/slides/java/com.aspose.slides/iformatscheme/#getEffectStyles--) changes the theme definition for all shapes that use it. Calling `setEffectStyleIndex` only selects a style for that shape.
+
+Local effects can override theme effects. Calling `setEffectStyleIndex(0)` removes the theme effect reference and leaves locally assigned effects in place. See [Check Effective Shape Effects](/slides/java/shape-effect/#check-effective-shape-effects).
 
 ## **Determine Whether an Effective Solid Fill Uses a Theme Color**
 

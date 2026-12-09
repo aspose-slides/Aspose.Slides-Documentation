@@ -581,17 +581,18 @@ For shapes that reference these slots, the first theme line style becomes red, t
 
 ![Theme effect styles after changing line, fill, and shadow settings](presentation-design_11.png)
 
-## **Select Theme Fill and Line Styles for a Shape**
+## **Select Theme Fill, Line, and Effect Styles for a Shape**
 
-A shape can select its fill and outline independently through [ShapeStyle.fill_style_index](https://reference.aspose.com/slides/python-net/aspose.slides/shapestyle/fill_style_index/) and [ShapeStyle.line_style_index](https://reference.aspose.com/slides/python-net/aspose.slides/shapestyle/line_style_index/). For both properties, index `1` selects the first entry in the corresponding theme collection (`fill_styles[0]` or `line_styles[0]`), and index `2` selects the second entry.
+A shape can select its fill, outline, and effects independently through [ShapeStyle.fill_style_index](https://reference.aspose.com/slides/python-net/aspose.slides/shapestyle/fill_style_index/), [ShapeStyle.line_style_index](https://reference.aspose.com/slides/python-net/aspose.slides/shapestyle/line_style_index/), and [ShapeStyle.effect_style_index](https://reference.aspose.com/slides/python-net/aspose.slides/shapestyle/effect_style_index/). Positive style references are one-based, while collection indices are zero-based. For example, `effect_style_index = 2` selects `effect_styles[1]`.
 
-The following example defines two fills (gold and sky blue) and two outlines (dark blue at 6 pt and dark red at 12 pt) in the default theme of a new presentation. It saves the slide at three stages so you can compare the results in PowerPoint.
+The following example sets up two fill styles (gold and sky blue) and two line styles (dark blue at 6 pt and dark red at 12 pt) in the default theme of a new presentation. The number and content of effect styles vary by theme. The example uses the first two effect styles in the default theme and sets the outer shadow distance in the second style to 20 pt.
 
 ```python
 import aspose.slides as slides
 
 with slides.Presentation() as presentation:
     styles = presentation.master_theme.format_scheme
+    effects = styles.effect_styles
 
     gold_fill = styles.fill_styles[0]
     gold_fill.fill_type = slides.FillType.SOLID
@@ -623,15 +624,25 @@ with slides.Presentation() as presentation:
 
     gold_fill.solid_fill_color.preset_color = slides.PresetColor.SEA_GREEN
     presentation.save("03-theme-changed.pptx", slides.export.SaveFormat.PPTX)
+
+    effects[1].effect_format.enable_outer_shadow_effect()
+    effects[1].effect_format.outer_shadow_effect.distance = 20
+    left.shape_style.effect_style_index = 1
+    right.shape_style.effect_style_index = 2
+    presentation.save("04-effects.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-| Initial styles | Change the right outline | Edit the first theme fill |
-|:---:|:---:|:---:|
-| ![Gold and sky-blue rectangles with matching thin dark blue outlines](theme-style-initial.png) | ![The sky-blue rectangle now has a thick dark red outline](theme-style-line-changed.png) | ![The left rectangle is now green and both outlines are unchanged](theme-style-fill-changed.png) |
+| Initial styles | Change the right outline | Edit the first theme fill | Apply different effect styles |
+|:---:|:---:|:---:|:---:|
+| ![Gold and sky-blue rectangles with matching thin dark blue outlines](theme-style-initial.png) | ![The sky-blue rectangle now has a thick dark red outline](theme-style-line-changed.png) | ![The left rectangle is now green and both outlines are unchanged](theme-style-fill-changed.png) | ![PowerPoint shows a short shadow under the left rectangle and a longer shadow under the right rectangle](theme-style-effects.png) |
 
 Selecting a different line style changes only the right rectangle's outline. Editing the first theme fill updates every shape that uses it. Here, only the left rectangle turns green.
 
 On an existing shape, a local fill color, line color, or line width can override that part of the theme style. If changing a style index has no visible effect, check the shape's [direct formatting](/slides/python-net/shape-formatting/).
+
+Changing the shadow distance in [FormatScheme.effect_styles](https://reference.aspose.com/slides/python-net/aspose.slides.theme/formatscheme/effect_styles/) changes the theme definition for all shapes that use it. Assigning `effect_style_index` only selects a style for that shape.
+
+Local effects can override theme effects. Setting `effect_style_index` to `0` removes the theme effect reference and leaves locally assigned effects in place. See [Check Effective Shape Effects](/slides/python-net/shape-effect/#check-effective-shape-effects).
 
 ## **Determine Whether an Effective Solid Fill Uses a Theme Color**
 

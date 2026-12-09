@@ -845,16 +845,18 @@ For shapes that reference these slots, the first theme line style becomes red, t
 
 ![Theme effect styles after changing line, fill, and shadow settings](presentation-design_11.png)
 
-## **Select Theme Fill and Line Styles for a Shape**
+## **Select Theme Fill, Line, and Effect Styles for a Shape**
 
-A shape can select its fill and outline independently through [IShapeStyle::set_FillStyleIndex](https://reference.aspose.com/slides/cpp/aspose.slides/ishapestyle/set_fillstyleindex/) and [IShapeStyle::set_LineStyleIndex](https://reference.aspose.com/slides/cpp/aspose.slides/ishapestyle/set_linestyleindex/). For both setters, index `1` selects the first entry in the corresponding theme collection (`idx_get(0)`), and index `2` selects the second entry.
+A shape can select its fill, outline, and effects independently through [IShapeStyle::set_FillStyleIndex](https://reference.aspose.com/slides/cpp/aspose.slides/ishapestyle/set_fillstyleindex/), [IShapeStyle::set_LineStyleIndex](https://reference.aspose.com/slides/cpp/aspose.slides/ishapestyle/set_linestyleindex/), and [IShapeStyle::set_EffectStyleIndex](https://reference.aspose.com/slides/cpp/aspose.slides/ishapestyle/set_effectstyleindex/). Positive style references are one-based, while collection indices are zero-based. For example, `set_EffectStyleIndex(2)` selects `effects->idx_get(1)`.
 
-The following example sets up two fill styles (gold and sky blue) and two line styles (dark blue at 6 pt and dark red at 12 pt) in the default theme of a new presentation. It saves the slide at three stages so you can compare the results in PowerPoint.
+The following example sets up two fill styles (gold and sky blue) and two line styles (dark blue at 6 pt and dark red at 12 pt) in the default theme of a new presentation. The number and content of effect styles vary by theme. The example uses the first two effect styles in the default theme and sets the outer shadow distance in the second style to 20 pt.
 
 ```cpp
+#include <DOM/Effects/IOuterShadow.h>
 #include <DOM/FillType.h>
 #include <DOM/IAutoShape.h>
 #include <DOM/IColorFormat.h>
+#include <DOM/IEffectFormat.h>
 #include <DOM/IFillFormat.h>
 #include <DOM/ILineFormat.h>
 #include <DOM/IShapeCollection.h>
@@ -862,6 +864,8 @@ The following example sets up two fill styles (gold and sky blue) and two line s
 #include <DOM/ISlide.h>
 #include <DOM/Presentation.h>
 #include <DOM/ShapeType.h>
+#include <DOM/Theme/IEffectStyle.h>
+#include <DOM/Theme/IEffectStyleCollection.h>
 #include <DOM/Theme/IFillFormatCollection.h>
 #include <DOM/Theme/IFormatScheme.h>
 #include <DOM/Theme/ILineFormatCollection.h>
@@ -875,7 +879,9 @@ using namespace System;
 using namespace System::Drawing;
 
 auto presentation = MakeObject<Presentation>();
+
 auto styles = presentation->get_MasterTheme()->get_FormatScheme();
+auto effects = styles->get_EffectStyles();
 
 auto goldFill = styles->get_FillStyles()->idx_get(0);
 goldFill->set_FillType(FillType::Solid);
@@ -909,15 +915,26 @@ presentation->Save(u"02-line-changed.pptx", SaveFormat::Pptx);
 
 goldFill->get_SolidFillColor()->set_Color(Color::get_SeaGreen());
 presentation->Save(u"03-theme-changed.pptx", SaveFormat::Pptx);
+
+auto effectFormat = effects->idx_get(1)->get_EffectFormat();
+effectFormat->EnableOuterShadowEffect();
+effectFormat->get_OuterShadowEffect()->set_Distance(20.0f);
+leftStyle->set_EffectStyleIndex(1);
+rightStyle->set_EffectStyleIndex(2);
+presentation->Save(u"04-effects.pptx", SaveFormat::Pptx);
 ```
 
-| Initial styles | Change the right outline | Edit the first theme fill |
-|:---:|:---:|:---:|
-| ![Gold and sky-blue rectangles with matching thin dark blue outlines](theme-style-initial.png) | ![The sky-blue rectangle now has a thick dark red outline](theme-style-line-changed.png) | ![The left rectangle is now green and both outlines are unchanged](theme-style-fill-changed.png) |
+| Initial styles | Change the right outline | Edit the first theme fill | Apply different effect styles |
+|:---:|:---:|:---:|:---:|
+| ![Gold and sky-blue rectangles with matching thin dark blue outlines](theme-style-initial.png) | ![The sky-blue rectangle now has a thick dark red outline](theme-style-line-changed.png) | ![The left rectangle is now green and both outlines are unchanged](theme-style-fill-changed.png) | ![PowerPoint shows a short shadow under the left rectangle and a longer shadow under the right rectangle](theme-style-effects.png) |
 
 Selecting a different line style changes only the right rectangle's outline. Editing the first theme fill updates every shape that uses it. Here, only the left rectangle turns green.
 
 On an existing shape, a local fill color, line color, or line width can override that part of the theme style. If changing a style index has no visible effect, check the shape's [direct formatting](/slides/cpp/shape-formatting/).
+
+Changing the shadow distance in [IFormatScheme::get_EffectStyles](https://reference.aspose.com/slides/cpp/aspose.slides.theme/iformatscheme/get_effectstyles/) changes the theme definition for all shapes that use it. Calling `set_EffectStyleIndex` only selects a style for that shape.
+
+Local effects can override theme effects. Calling `set_EffectStyleIndex(0)` removes the theme effect reference and leaves locally assigned effects in place. See [Check Effective Shape Effects](/slides/cpp/shape-effect/#check-effective-shape-effects).
 
 ## **Determine Whether an Effective Solid Fill Uses a Theme Color**
 
