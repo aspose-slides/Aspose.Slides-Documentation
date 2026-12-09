@@ -630,11 +630,11 @@ For shapes that reference these slots, the first theme line style becomes red, t
 
 ![Theme effect styles after changing line, fill, and shadow settings](presentation-design_11.png)
 
-## **Select Theme Fill and Line Styles for a Shape**
+## **Select Theme Fill, Line, and Effect Styles for a Shape**
 
-A shape can select its fill and outline independently through [FillStyleIndex](https://reference.aspose.com/slides/net/aspose.slides/ishapestyle/fillstyleindex/) and [LineStyleIndex](https://reference.aspose.com/slides/net/aspose.slides/ishapestyle/linestyleindex/). For both properties, index `1` selects the first entry in the corresponding theme collection (`FillStyles[0]` or `LineStyles[0]`), and index `2` selects the second entry.
+A shape can select its fill, outline, and effects independently through [FillStyleIndex](https://reference.aspose.com/slides/net/aspose.slides/ishapestyle/fillstyleindex/), [LineStyleIndex](https://reference.aspose.com/slides/net/aspose.slides/ishapestyle/linestyleindex/), and [EffectStyleIndex](https://reference.aspose.com/slides/net/aspose.slides/ishapestyle/effectstyleindex/). Positive style references are one-based, while collection indices are zero-based. For example, `EffectStyleIndex = 2` selects `EffectStyles[1]`.
 
-The following example sets up two fill styles (gold and sky blue) and two line styles (dark blue at 6 pt and dark red at 12 pt) in the default theme of a new presentation. It saves the slide at three stages so you can compare the results in PowerPoint.
+The following example sets up two fill styles (gold and sky blue) and two line styles (dark blue at 6 pt and dark red at 12 pt) in the default theme of a new presentation. The number and content of effect styles vary by theme. The example uses the first two effect styles in the default theme and sets the outer shadow distance in the second style to 20 pt.
 
 ```csharp
 using System.Drawing;
@@ -642,7 +642,9 @@ using Aspose.Slides;
 using Aspose.Slides.Export;
 
 using var presentation = new Presentation();
+
 var styles = presentation.MasterTheme.FormatScheme;
+var effects = styles.EffectStyles;
 
 var goldFill = styles.FillStyles[0];
 goldFill.FillType = FillType.Solid;
@@ -674,15 +676,25 @@ presentation.Save("02-line-changed.pptx", SaveFormat.Pptx);
 
 goldFill.SolidFillColor.Color = Color.SeaGreen;
 presentation.Save("03-theme-changed.pptx", SaveFormat.Pptx);
+
+effects[1].EffectFormat.EnableOuterShadowEffect();
+effects[1].EffectFormat.OuterShadowEffect.Distance = 20;
+left.ShapeStyle.EffectStyleIndex = 1;
+right.ShapeStyle.EffectStyleIndex = 2;
+presentation.Save("04-effects.pptx", SaveFormat.Pptx);
 ```
 
-| Initial styles | Change the right outline | Edit the first theme fill |
-|:---:|:---:|:---:|
-| ![Gold and sky-blue rectangles with matching thin dark blue outlines](theme-style-initial.png) | ![The sky-blue rectangle now has a thick dark red outline](theme-style-line-changed.png) | ![The left rectangle is now green and both outlines are unchanged](theme-style-fill-changed.png) |
+| Initial styles | Change the right outline | Edit the first theme fill | Apply different effect styles |
+|:---:|:---:|:---:|:---:|
+| ![Gold and sky-blue rectangles with matching thin dark blue outlines](theme-style-initial.png) | ![The sky-blue rectangle now has a thick dark red outline](theme-style-line-changed.png) | ![The left rectangle is now green and both outlines are unchanged](theme-style-fill-changed.png) | ![PowerPoint shows a short shadow under the left rectangle and a longer shadow under the right rectangle](theme-style-effects.png) |
 
 Selecting a different line style changes only the right rectangle's outline. Editing the first theme fill updates every shape that uses it. Here, only the left rectangle turns green.
 
 On an existing shape, a local fill color, line color, or line width can override that part of the theme style. If changing a style index has no visible effect, check the shape's [direct formatting](/slides/net/shape-formatting/).
+
+Changing the shadow distance in [EffectStyles](https://reference.aspose.com/slides/net/aspose.slides.theme/iformatscheme/effectstyles/) changes the theme definition for all shapes that use it. Assigning `EffectStyleIndex` only selects a style for that shape.
+
+Local effects can override theme effects. Setting `EffectStyleIndex` to `0` removes the theme effect reference and leaves locally assigned effects in place. See [Check Effective Shape Effects](/slides/net/shape-effect/#check-effective-shape-effects).
 
 ## **Determine Whether an Effective Solid Fill Uses a Theme Color**
 
