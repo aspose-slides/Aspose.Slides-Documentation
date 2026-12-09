@@ -137,9 +137,55 @@ finally:
     presentation.dispose()
 ```
 
+### **Restrict Geometry Editing on an Auto Shape**
+
+Use an auto shape's [getAutoShapeLock](https://reference.aspose.com/slides/python-java/aspose.slides/autoshape/#getAutoShapeLock) method to control how users can edit its geometry. The example creates four identical right arrows. The first is unlocked for comparison. Each of the other three has a single restriction and is labeled with the name of its lock.
+
+```python
+import jpype
+import asposeslides
+
+if not jpype.isJVMStarted():
+    jpype.startJVM()
+
+from asposeslides.api import Presentation, SaveFormat, ShapeType
+
+
+def add_arrow(shapes, y, label):
+    arrow = shapes.addAutoShape(ShapeType.RightArrow, 90, y, 540, 105)
+    arrow.getTextFrame().setText(label)
+    return arrow
+
+
+presentation = Presentation()
+try:
+    shapes = presentation.getSlides().get_Item(0).getShapes()
+
+    add_arrow(shapes, 30, "Unlocked")
+    add_arrow(shapes, 155, "EditPointsLocked").getAutoShapeLock().setEditPointsLocked(True)
+    add_arrow(shapes, 280, "AdjustHandlesLocked").getAutoShapeLock().setAdjustHandlesLocked(True)
+    add_arrow(shapes, 405, "ShapeTypeLocked").getAutoShapeLock().setShapeTypeLocked(True)
+
+    presentation.save("GeometryLocks.pptx", SaveFormat.Pptx)
+finally:
+    presentation.dispose()
+```
+
+Open `GeometryLocks.pptx` in desktop PowerPoint. Select the **Unlocked** arrow to see its yellow adjustment handles and inspect the commands under **Shape Format > Edit Shape**. Then select each labeled arrow in turn.
+
+| Arrow | What changes in PowerPoint |
+| --- | --- |
+| [EditPointsLocked](https://reference.aspose.com/slides/python-java/aspose.slides/autoshapelock/#setEditPointsLocked) | **Edit Points** is disabled, preventing direct edits to the points that define the arrow's contour. |
+| [AdjustHandlesLocked](https://reference.aspose.com/slides/python-java/aspose.slides/autoshapelock/#setAdjustHandlesLocked) | The yellow handles for adjusting the shaft thickness and arrowhead length disappear. The white resize handles remain available to resize the whole arrow. |
+| [ShapeTypeLocked](https://reference.aspose.com/slides/python-java/aspose.slides/autoshapelock/#setShapeTypeLocked) | **Change Shape** is disabled, preventing the user from replacing the arrow with another shape type. |
+
+![PowerPoint selections showing two yellow adjustment handles on the unlocked arrow and only white resize handles on the arrow with AdjustHandlesLocked enabled.](arrow-adjustment-handles.png)
+
+Moving, resizing, and editing text have separate lock settings. Presentation editors interpret geometry locks as editing restrictions. The file remains unencrypted, and code can still modify a locked shape through the API.
+
 ### **Preserve a Picture Crop**
 
-Place a photo named `photo.jpg` in the working directory. The example crops 12% from the left and 8% from the right, then calls [setCropLocked](https://reference.aspose.com/slides/python-java/aspose.slides/pictureframelock/#setCropLocked) with `True` to preserve the crop.
+Place a photo named `photo.jpg` in the working directory. The example crops 12% from the left and 8% from the right, then calls [setCropLocked](https://reference.aspose.com/slides/python-java/aspose.slides/pictureframelock/#setCropLocked) on the picture frame’s lock. Passing `True` restricts further cropping and preserves the existing crop.
 
 ```python
 from pathlib import Path
@@ -172,11 +218,11 @@ finally:
     presentation.dispose()
 ```
 
-In `PictureLocked.pptx`, PowerPoint disables the **Crop** command when you select the photo.
+`PictureLocked.pptx` stores the crop lock as `True`. In PowerPoint, the **Crop** command is disabled when the photo is selected.
 
 ### **Keep a Diagram Grouped**
 
-The example groups a rectangle and an arrow, then calls [setUngroupingLocked](https://reference.aspose.com/slides/python-java/aspose.slides/groupshapelock/#setUngroupingLocked) with `True` to keep the two shapes together. You can still move the group or change a component’s fill.
+The example groups a rectangle and an arrow, then calls [setUngroupingLocked](https://reference.aspose.com/slides/python-java/aspose.slides/groupshapelock/#setUngroupingLocked) on the group’s lock to keep the diagram’s components together. Other edits, such as moving the group or changing a component’s fill, remain available.
 
 ```python
 import jpype
@@ -201,7 +247,7 @@ finally:
     presentation.dispose()
 ```
 
-In `DiagramLocked.pptx`, PowerPoint disables the **Ungroup** command when you select the whole diagram.
+`DiagramLocked.pptx` stores the ungrouping lock as `True`. In PowerPoint, the **Ungroup** command is disabled when the whole diagram is selected.
 
 ### **Report Existing Shape Locks**
 

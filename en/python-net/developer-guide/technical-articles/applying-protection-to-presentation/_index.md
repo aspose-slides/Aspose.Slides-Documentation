@@ -110,6 +110,41 @@ with slides.Presentation("ProtectedSample.pptx") as presentation:
     presentation.save("RemovedProtectionSample.pptx", slides.export.SaveFormat.PPTX)
 ```
 
+### **Restrict Geometry Editing on an Auto Shape**
+
+Use an auto shape's [auto_shape_lock](https://reference.aspose.com/slides/python-net/aspose.slides/autoshape/auto_shape_lock/) to control how users can edit its geometry. The example creates four identical right arrows. The first is unlocked for comparison. Each of the other three has a single restriction and is labeled with the property that controls it.
+
+```python
+import aspose.slides as slides
+
+with slides.Presentation() as presentation:
+    shapes = presentation.slides[0].shapes
+
+    def add_arrow(y, label):
+        arrow = shapes.add_auto_shape(slides.ShapeType.RIGHT_ARROW, 90, y, 540, 105)
+        arrow.text_frame.text = label
+        return arrow
+
+    add_arrow(30, "Unlocked")
+    add_arrow(155, "edit_points_locked").auto_shape_lock.edit_points_locked = True
+    add_arrow(280, "adjust_handles_locked").auto_shape_lock.adjust_handles_locked = True
+    add_arrow(405, "shape_type_locked").auto_shape_lock.shape_type_locked = True
+
+    presentation.save("GeometryLocks.pptx", slides.export.SaveFormat.PPTX)
+```
+
+Open `GeometryLocks.pptx` in desktop PowerPoint. Select the **Unlocked** arrow to see its yellow adjustment handles and inspect the commands under **Shape Format > Edit Shape**. Then select each labeled arrow in turn.
+
+| Arrow | What changes in PowerPoint |
+| --- | --- |
+| [edit_points_locked](https://reference.aspose.com/slides/python-net/aspose.slides/autoshapelock/edit_points_locked/) | **Edit Points** is disabled, preventing direct edits to the points that define the arrow's contour. |
+| [adjust_handles_locked](https://reference.aspose.com/slides/python-net/aspose.slides/autoshapelock/adjust_handles_locked/) | The yellow handles for adjusting the shaft thickness and arrowhead length disappear. The white resize handles remain available to resize the whole arrow. |
+| [shape_type_locked](https://reference.aspose.com/slides/python-net/aspose.slides/autoshapelock/shape_type_locked/) | **Change Shape** is disabled, preventing the user from replacing the arrow with another shape type. |
+
+![PowerPoint selections showing two yellow adjustment handles on the unlocked arrow and only white resize handles on the arrow with adjust_handles_locked enabled.](arrow-adjustment-handles.png)
+
+Moving, resizing, and editing text have separate lock settings. Presentation editors interpret geometry locks as editing restrictions. The file remains unencrypted, and code can still modify a locked shape through the API.
+
 ### **Preserve a Picture Crop**
 
 Place a photo named `photo.jpg` in the working directory. The example crops 12% from the left and 8% from the right, then sets [crop_locked](https://reference.aspose.com/slides/python-net/aspose.slides/pictureframelock/crop_locked/) on the picture frame. This flag restricts further cropping and preserves the existing crop.
