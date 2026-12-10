@@ -178,7 +178,7 @@ if (require.main === module) process.exit(0);
 
 ## **Set Audio Playback**
 
-Configure the audio frame to play automatically when the slide appears.
+Set the audio frame to play automatically at the Loud volume preset when the slide appears. The example reopens the saved deck and checks both settings.
 
 ```js
 const fs = require("node:fs");
@@ -198,6 +198,7 @@ if (process.env.ASPOSE_LICENSE_PATH) {
 const output = path.join(__dirname, "output");
 fs.mkdirSync(output, { recursive: true });
 
+const deckPath = path.join(output, "set-audio-playback.pptx");
 const presentation = new slides.Presentation();
 try {
     // Create the sample input for this operation.
@@ -217,12 +218,26 @@ try {
     // Assume the first shape is an audio frame.
     let audioFrame = slide.getShapes().get_Item(0);
 
-    // Play automatically when the slide appears.
+    // Play automatically when the slide appears, at the Loud volume preset.
     audioFrame.setPlayMode(slides.AudioPlayModePreset.Auto);
+    audioFrame.setVolume(slides.AudioVolumeMode.Loud);
 
-    presentation.save(path.join(output, "set-audio-playback.pptx"), slides.SaveFormat.Pptx);
+    presentation.save(deckPath, slides.SaveFormat.Pptx);
 } finally {
     presentation.dispose();
+}
+
+const reopened = new slides.Presentation(deckPath);
+try {
+    const savedFrame = reopened.getSlides().get_Item(0).getShapes().get_Item(0);
+    const automatic = savedFrame.getPlayMode() === slides.AudioPlayModePreset.Auto;
+    const loud = savedFrame.getVolume() === slides.AudioVolumeMode.Loud;
+    if (!automatic || !loud) {
+        throw new Error("The saved audio frame must play automatically at Loud volume.");
+    }
+    fs.writeFileSync(path.join(output, "set-audio-playback.json"), JSON.stringify({ automatic, loud }) + "\n");
+} finally {
+    reopened.dispose();
 }
 
 // The native Java bridge keeps the event loop alive after synchronous work.
