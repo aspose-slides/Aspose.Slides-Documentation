@@ -17,31 +17,46 @@ description: "Handle OLE objects in Aspose.Slides for Node.js: insert, link, upd
 
 This article demonstrates embedding a file as an OLE object and updating its data using **Aspose.Slides for Node.js via Java**.
 
+[Download the complete project](example.zip) and extract it into a writable folder. Follow the [Node.js via Java setup guide](/slides/nodejs-java/examples/getting-started/), then run `npm ci` and `npm start`. Run `node filename.js` for any individual program. Results are written to `output/`.
+
 ## **Add an OLE Object**
 
 Embed a PDF file into a presentation.
 
 ```js
-var aspose = aspose || {};
-aspose.slides = require("aspose.slides.via.java");
-const fs = require("fs");
+const fs = require("node:fs");
+const path = require("node:path");
 const java = require("java");
+java.options.push("-Djava.awt.headless=true");
+const slides = require("aspose.slides.via.java");
 
-function addOleObject() {
-    let presentation = new aspose.slides.Presentation();
+if (process.env.ASPOSE_LICENSE_PATH) {
     try {
-        let slide = presentation.getSlides().get_Item(0);
-
-        let pdfStream = fs.readFileSync("doc.pdf");
-        let pdfData = java.newArray("byte", Array.from(pdfStream));
-        let dataInfo = new aspose.slides.OleEmbeddedDataInfo(pdfData, "pdf");
-        let oleFrame = slide.getShapes().addOleObjectFrame(20, 20, 50, 50, dataInfo);
-
-        presentation.save("ole_object.pptx", aspose.slides.SaveFormat.Pptx);
-    } finally {
-        presentation.dispose();
+        new slides.License().setLicense(process.env.ASPOSE_LICENSE_PATH);
+    } catch {
+        throw new Error("Aspose.Slides rejected the configured license.");
     }
 }
+
+const output = path.join(__dirname, "output");
+fs.mkdirSync(output, { recursive: true });
+
+const presentation = new slides.Presentation();
+try {
+    let slide = presentation.getSlides().get_Item(0);
+
+    let pdfStream = fs.readFileSync(path.join(__dirname, "fixtures", "sample.pdf"));
+    let pdfData = java.newArray("byte", Array.from(pdfStream, value => (value << 24) >> 24));
+    let dataInfo = new slides.OleEmbeddedDataInfo(pdfData, "pdf");
+    let oleFrame = slide.getShapes().addOleObjectFrame(20, 20, 50, 50, dataInfo);
+
+    presentation.save(path.join(output, "add-an-ole-object.pptx"), slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+
+// The native Java bridge keeps the event loop alive after synchronous work.
+if (require.main === module) process.exit(0);
 ```
 
 ## **Access an OLE Object**
@@ -49,27 +64,58 @@ function addOleObject() {
 Retrieve the first OLE object frame on a slide.
 
 ```js
-var aspose = aspose || {};
-aspose.slides = require("aspose.slides.via.java");
+const fs = require("node:fs");
+const path = require("node:path");
 const java = require("java");
+java.options.push("-Djava.awt.headless=true");
+const slides = require("aspose.slides.via.java");
 
-function accessOleObject() {
-    let presentation = new aspose.slides.Presentation("ole_object.pptx");
+if (process.env.ASPOSE_LICENSE_PATH) {
     try {
-        let slide = presentation.getSlides().get_Item(0);
-
-        let firstOleFrame = null;
-        for (let i = 0; i < slide.getShapes().size(); i++) {
-            let shape = slide.getShapes().get_Item(i);
-            if (java.instanceOf(shape, "com.aspose.slides.IOleObjectFrame")) {
-                firstOleFrame = shape;
-                break;
-            }
-        }
-    } finally {
-        presentation.dispose();
+        new slides.License().setLicense(process.env.ASPOSE_LICENSE_PATH);
+    } catch {
+        throw new Error("Aspose.Slides rejected the configured license.");
     }
 }
+
+const output = path.join(__dirname, "output");
+fs.mkdirSync(output, { recursive: true });
+
+let observed;
+const presentation = new slides.Presentation();
+try {
+    // Create the sample input for this operation.
+    {
+        let slide = presentation.getSlides().get_Item(0);
+
+        let pdfStream = fs.readFileSync(path.join(__dirname, "fixtures", "sample.pdf"));
+        let pdfData = java.newArray("byte", Array.from(pdfStream, value => (value << 24) >> 24));
+        let dataInfo = new slides.OleEmbeddedDataInfo(pdfData, "pdf");
+        let oleFrame = slide.getShapes().addOleObjectFrame(20, 20, 50, 50, dataInfo);
+    }
+
+    let slide = presentation.getSlides().get_Item(0);
+
+    let firstOleFrame = null;
+    for (let i = 0; i < slide.getShapes().size(); i++) {
+        let shape = slide.getShapes().get_Item(i);
+        if (java.instanceOf(shape, "com.aspose.slides.IOleObjectFrame")) {
+            firstOleFrame = shape;
+            break;
+        }
+    }
+    observed = Buffer.from(firstOleFrame.getEmbeddedData().getEmbeddedFileData()).equals(fs.readFileSync(path.join(__dirname, 'fixtures', 'sample.pdf')));
+
+    presentation.save(path.join(output, "access-an-ole-object.pptx"), slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+
+console.log(observed);
+fs.writeFileSync(path.join(output, "access-an-ole-object.json"), JSON.stringify({ observed }) + "\n");
+
+// The native Java bridge keeps the event loop alive after synchronous work.
+if (require.main === module) process.exit(0);
 ```
 
 ## **Remove an OLE Object**
@@ -77,24 +123,49 @@ function accessOleObject() {
 Delete an embedded OLE object from the slide.
 
 ```js
-var aspose = aspose || {};
-aspose.slides = require("aspose.slides.via.java");
+const fs = require("node:fs");
+const path = require("node:path");
+const java = require("java");
+java.options.push("-Djava.awt.headless=true");
+const slides = require("aspose.slides.via.java");
 
-function removeOleObject() {
-    let presentation = new aspose.slides.Presentation("ole_object.pptx");
+if (process.env.ASPOSE_LICENSE_PATH) {
     try {
-        let slide = presentation.getSlides().get_Item(0);
-
-        // Assuming the first shape is the OLE object frame.
-        let oleFrame = slide.getShapes().get_Item(0);
-        
-        slide.getShapes().remove(oleFrame);
-
-        presentation.save("ole_object_removed.pptx", aspose.slides.SaveFormat.Pptx);
-    } finally {
-        presentation.dispose();
+        new slides.License().setLicense(process.env.ASPOSE_LICENSE_PATH);
+    } catch {
+        throw new Error("Aspose.Slides rejected the configured license.");
     }
 }
+
+const output = path.join(__dirname, "output");
+fs.mkdirSync(output, { recursive: true });
+
+const presentation = new slides.Presentation();
+try {
+    // Create the sample input for this operation.
+    {
+        let slide = presentation.getSlides().get_Item(0);
+
+        let pdfStream = fs.readFileSync(path.join(__dirname, "fixtures", "sample.pdf"));
+        let pdfData = java.newArray("byte", Array.from(pdfStream, value => (value << 24) >> 24));
+        let dataInfo = new slides.OleEmbeddedDataInfo(pdfData, "pdf");
+        let oleFrame = slide.getShapes().addOleObjectFrame(20, 20, 50, 50, dataInfo);
+    }
+
+    let slide = presentation.getSlides().get_Item(0);
+
+    // Assuming the first shape is the OLE object frame.
+    let oleFrame = slide.getShapes().get_Item(0);
+
+    slide.getShapes().remove(oleFrame);
+
+    presentation.save(path.join(output, "remove-an-ole-object.pptx"), slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+
+// The native Java bridge keeps the event loop alive after synchronous work.
+if (require.main === module) process.exit(0);
 ```
 
 ## **Update OLE Object Data**
@@ -102,27 +173,50 @@ function removeOleObject() {
 Replace the data embedded in an existing OLE object.
 
 ```js
-var aspose = aspose || {};
-aspose.slides = require("aspose.slides.via.java");
-const fs = require("fs");
+const fs = require("node:fs");
+const path = require("node:path");
 const java = require("java");
+java.options.push("-Djava.awt.headless=true");
+const slides = require("aspose.slides.via.java");
 
-function updateOleObject() {
-    let presentation = new aspose.slides.Presentation("ole_object.pptx");
+if (process.env.ASPOSE_LICENSE_PATH) {
     try {
-        let slide = presentation.getSlides().get_Item(0);
-
-        // Assuming the first shape is the OLE object frame.
-        let oleFrame = slide.getShapes().get_Item(0);
-
-        let dataStream = fs.readFileSync("picture.png");
-        let newData = java.newArray("byte", Array.from(dataStream));
-        let dataInfo = new aspose.slides.OleEmbeddedDataInfo(newData, "png");
-        oleFrame.setEmbeddedData(dataInfo);
-
-        presentation.save("ole_object_updated.pptx", aspose.slides.SaveFormat.Pptx);
-    } finally {
-        presentation.dispose();
+        new slides.License().setLicense(process.env.ASPOSE_LICENSE_PATH);
+    } catch {
+        throw new Error("Aspose.Slides rejected the configured license.");
     }
 }
+
+const output = path.join(__dirname, "output");
+fs.mkdirSync(output, { recursive: true });
+
+const presentation = new slides.Presentation();
+try {
+    // Create the sample input for this operation.
+    {
+        let slide = presentation.getSlides().get_Item(0);
+
+        let pdfStream = fs.readFileSync(path.join(__dirname, "fixtures", "sample.pdf"));
+        let pdfData = java.newArray("byte", Array.from(pdfStream, value => (value << 24) >> 24));
+        let dataInfo = new slides.OleEmbeddedDataInfo(pdfData, "pdf");
+        let oleFrame = slide.getShapes().addOleObjectFrame(20, 20, 50, 50, dataInfo);
+    }
+
+    let slide = presentation.getSlides().get_Item(0);
+
+    // Assuming the first shape is the OLE object frame.
+    let oleFrame = slide.getShapes().get_Item(0);
+
+    let dataStream = fs.readFileSync(path.join(__dirname, "fixtures", "picture.png"));
+    let newData = java.newArray("byte", Array.from(dataStream, value => (value << 24) >> 24));
+    let dataInfo = new slides.OleEmbeddedDataInfo(newData, "png");
+    oleFrame.setEmbeddedData(dataInfo);
+
+    presentation.save(path.join(output, "update-ole-object-data.pptx"), slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+
+// The native Java bridge keeps the event loop alive after synchronous work.
+if (require.main === module) process.exit(0);
 ```

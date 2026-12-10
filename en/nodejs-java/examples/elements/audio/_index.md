@@ -17,30 +17,48 @@ description: "Discover Aspose.Slides for Node.js audio examples: insert, play, t
 
 This article demonstrates how to embed audio frames and control playback with **Aspose.Slides for Node.js via Java**. The following examples show basic audio operations.
 
+[Download the complete project](example.zip) and extract it into a writable folder. Follow the [Node.js via Java setup guide](/slides/nodejs-java/examples/getting-started/), then run `npm ci` and `npm start`. Run `node filename.js` for any individual program. Results are written to `output/`.
+
 ## **Add an Audio Frame**
 
-The code example below adds an audio frame on a presentation slide.
+Embed the bundled WAV tone from a Java input stream.
 
 ```js
-var aspose = aspose || {};
-aspose.slides = require("aspose.slides.via.java");
+const fs = require("node:fs");
+const path = require("node:path");
 const java = require("java");
+java.options.push("-Djava.awt.headless=true");
+const slides = require("aspose.slides.via.java");
 
-function addAudio() {
-    let presentation = new aspose.slides.Presentation();
+if (process.env.ASPOSE_LICENSE_PATH) {
     try {
-        let slide = presentation.getSlides().get_Item(0);
-
-        let audioData = java.newInstanceSync(
-            "java.io.FileInputStream", java.newInstanceSync("java.io.File", "audio.wav"));
-
-        let audioFrame = slide.getShapes().addAudioFrameEmbedded(50, 50, 100, 100, audioData);
-
-        presentation.save("audio.pptx", aspose.slides.SaveFormat.Pptx);
-    } finally {
-        presentation.dispose();
+        new slides.License().setLicense(process.env.ASPOSE_LICENSE_PATH);
+    } catch {
+        throw new Error("Aspose.Slides rejected the configured license.");
     }
 }
+
+const output = path.join(__dirname, "output");
+fs.mkdirSync(output, { recursive: true });
+
+const presentation = new slides.Presentation();
+try {
+    let slide = presentation.getSlides().get_Item(0);
+    const audioPath = path.join(__dirname, "fixtures", "tone.wav");
+    const audioData = java.newInstanceSync("java.io.FileInputStream", audioPath);
+    try {
+        slide.getShapes().addAudioFrameEmbedded(50, 50, 100, 100, audioData);
+    } finally {
+        audioData.close();
+    }
+
+    presentation.save(path.join(output, "add-an-audio-frame.pptx"), slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+
+// The native Java bridge keeps the event loop alive after synchronous work.
+if (require.main === module) process.exit(0);
 ```
 
 ## **Access an Audio Frame**
@@ -48,28 +66,61 @@ function addAudio() {
 This code retrieves the first audio frame on a slide.
 
 ```js
-var aspose = aspose || {};
-aspose.slides = require("aspose.slides.via.java");
+const fs = require("node:fs");
+const path = require("node:path");
 const java = require("java");
+java.options.push("-Djava.awt.headless=true");
+const slides = require("aspose.slides.via.java");
 
-function accessAudio() {
-    let presentation = new aspose.slides.Presentation("audio.pptx");
+if (process.env.ASPOSE_LICENSE_PATH) {
     try {
-        let slide = presentation.getSlides().get_Item(0);
-
-        // Access the first audio frame on the slide.
-        let firstAudio = null;
-        for (let i = 0; i < slide.getShapes().size(); i++) {
-            let shape = slide.getShapes().get_Item(i);
-            if (java.instanceOf(shape, "com.aspose.slides.IAudioFrame")) {
-                firstAudio = shape;
-                break;
-            }
-        }
-    } finally {
-        presentation.dispose();
+        new slides.License().setLicense(process.env.ASPOSE_LICENSE_PATH);
+    } catch {
+        throw new Error("Aspose.Slides rejected the configured license.");
     }
 }
+
+const output = path.join(__dirname, "output");
+fs.mkdirSync(output, { recursive: true });
+
+let observed;
+const presentation = new slides.Presentation();
+try {
+    // Create the sample input for this operation.
+    {
+        let slide = presentation.getSlides().get_Item(0);
+        const audioPath = path.join(__dirname, "fixtures", "tone.wav");
+        const audioData = java.newInstanceSync("java.io.FileInputStream", audioPath);
+        try {
+            slide.getShapes().addAudioFrameEmbedded(50, 50, 100, 100, audioData);
+        } finally {
+            audioData.close();
+        }
+    }
+
+    let slide = presentation.getSlides().get_Item(0);
+
+    // Access the first audio frame on the slide.
+    let firstAudio = null;
+    for (let i = 0; i < slide.getShapes().size(); i++) {
+        let shape = slide.getShapes().get_Item(i);
+        if (java.instanceOf(shape, "com.aspose.slides.IAudioFrame")) {
+            firstAudio = shape;
+            break;
+        }
+    }
+    observed = Buffer.from(firstAudio.getEmbeddedAudio().getBinaryData()).equals(fs.readFileSync(path.join(__dirname, 'fixtures', 'tone.wav')));
+
+    presentation.save(path.join(output, "access-an-audio-frame.pptx"), slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+
+console.log(observed);
+fs.writeFileSync(path.join(output, "access-an-audio-frame.json"), JSON.stringify({ observed }) + "\n");
+
+// The native Java bridge keeps the event loop alive after synchronous work.
+if (require.main === module) process.exit(0);
 ```
 
 ## **Remove an Audio Frame**
@@ -77,25 +128,52 @@ function accessAudio() {
 Delete a previously added audio frame.
 
 ```js
-var aspose = aspose || {};
-aspose.slides = require("aspose.slides.via.java");
+const fs = require("node:fs");
+const path = require("node:path");
+const java = require("java");
+java.options.push("-Djava.awt.headless=true");
+const slides = require("aspose.slides.via.java");
 
-function removeAudio() {
-    let presentation = new aspose.slides.Presentation("audio.pptx");
+if (process.env.ASPOSE_LICENSE_PATH) {
     try {
-        let slide = presentation.getSlides().get_Item(0);
-
-        // Assume the first shape is the audio frame.
-        let audioFrame = slide.getShapes().get_Item(0);
-
-        // Remove the audio frame.
-        slide.getShapes().remove(audioFrame);
-
-        presentation.save("audio_removed.pptx", aspose.slides.SaveFormat.Pptx);
-    } finally {
-        presentation.dispose();
+        new slides.License().setLicense(process.env.ASPOSE_LICENSE_PATH);
+    } catch {
+        throw new Error("Aspose.Slides rejected the configured license.");
     }
 }
+
+const output = path.join(__dirname, "output");
+fs.mkdirSync(output, { recursive: true });
+
+const presentation = new slides.Presentation();
+try {
+    // Create the sample input for this operation.
+    {
+        let slide = presentation.getSlides().get_Item(0);
+        const audioPath = path.join(__dirname, "fixtures", "tone.wav");
+        const audioData = java.newInstanceSync("java.io.FileInputStream", audioPath);
+        try {
+            slide.getShapes().addAudioFrameEmbedded(50, 50, 100, 100, audioData);
+        } finally {
+            audioData.close();
+        }
+    }
+
+    let slide = presentation.getSlides().get_Item(0);
+
+    // Assume the first shape is the audio frame.
+    let audioFrame = slide.getShapes().get_Item(0);
+
+    // Remove the audio frame.
+    slide.getShapes().remove(audioFrame);
+
+    presentation.save(path.join(output, "remove-an-audio-frame.pptx"), slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+
+// The native Java bridge keeps the event loop alive after synchronous work.
+if (require.main === module) process.exit(0);
 ```
 
 ## **Set Audio Playback**
@@ -103,23 +181,50 @@ function removeAudio() {
 Configure the audio frame to play automatically when the slide appears.
 
 ```js
-var aspose = aspose || {};
-aspose.slides = require("aspose.slides.via.java");
+const fs = require("node:fs");
+const path = require("node:path");
+const java = require("java");
+java.options.push("-Djava.awt.headless=true");
+const slides = require("aspose.slides.via.java");
 
-function setAudioPlayback() {
-    let presentation = new aspose.slides.Presentation("audio.pptx");
+if (process.env.ASPOSE_LICENSE_PATH) {
     try {
-        let slide = presentation.getSlides().get_Item(0);
-
-        // Assume the first shape is an audio frame.
-        let audioFrame = slide.getShapes().get_Item(0);
-
-        // Play automatically when the slide appears.
-        audioFrame.setPlayMode(aspose.slides.AudioPlayModePreset.Auto);
-
-        presentation.save("audio_playback.pptx", aspose.slides.SaveFormat.Pptx);
-    } finally {
-        presentation.dispose();
+        new slides.License().setLicense(process.env.ASPOSE_LICENSE_PATH);
+    } catch {
+        throw new Error("Aspose.Slides rejected the configured license.");
     }
 }
+
+const output = path.join(__dirname, "output");
+fs.mkdirSync(output, { recursive: true });
+
+const presentation = new slides.Presentation();
+try {
+    // Create the sample input for this operation.
+    {
+        let slide = presentation.getSlides().get_Item(0);
+        const audioPath = path.join(__dirname, "fixtures", "tone.wav");
+        const audioData = java.newInstanceSync("java.io.FileInputStream", audioPath);
+        try {
+            slide.getShapes().addAudioFrameEmbedded(50, 50, 100, 100, audioData);
+        } finally {
+            audioData.close();
+        }
+    }
+
+    let slide = presentation.getSlides().get_Item(0);
+
+    // Assume the first shape is an audio frame.
+    let audioFrame = slide.getShapes().get_Item(0);
+
+    // Play automatically when the slide appears.
+    audioFrame.setPlayMode(slides.AudioPlayModePreset.Auto);
+
+    presentation.save(path.join(output, "set-audio-playback.pptx"), slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+
+// The native Java bridge keeps the event loop alive after synchronous work.
+if (require.main === module) process.exit(0);
 ```

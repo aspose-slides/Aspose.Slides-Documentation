@@ -19,48 +19,65 @@ Master slides form the top level of the slide inheritance hierarchy in PowerPoin
 
 This article demonstrates how to create, modify, and manage master slides using Aspose.Slides for Node.js via Java.
 
+[Download the complete project](example.zip) and extract it into a writable folder. Follow the [Node.js via Java setup guide](/slides/nodejs-java/examples/getting-started/), then run `npm ci` and `npm start`. Run `node filename.js` for any individual program. Results are written to `output/`.
+
 ## **Add a Master Slide**
 
 This example shows how to create a new master slide by cloning the default one. It then adds a company name banner to all slides through layout inheritance.
 
 ```js
-var aspose = aspose || {};
-aspose.slides = require("aspose.slides.via.java");
+const fs = require("node:fs");
+const path = require("node:path");
 const java = require("java");
+java.options.push("-Djava.awt.headless=true");
+const slides = require("aspose.slides.via.java");
 
-function addMasterSlide() {
-    let presentation = new aspose.slides.Presentation();
+if (process.env.ASPOSE_LICENSE_PATH) {
     try {
-        // Clone the default master slide.
-        let defaultMasterSlide = presentation.getMasters().get_Item(0);
-        let newMasterSlide = presentation.getMasters().addClone(defaultMasterSlide);
-
-        let textBoxFillType = java.newByte(aspose.slides.FillType.NoFill);
-
-        // Add a banner with company name to the top of the master slide.
-        let textBox = newMasterSlide.getShapes().addAutoShape(aspose.slides.ShapeType.Rectangle, 0, 0, 720, 25);
-        textBox.getTextFrame().setText("Company Name");
-        textBox.getFillFormat().setFillType(textBoxFillType);
-
-        let paragraphFillType = java.newByte(aspose.slides.FillType.Solid);
-        let paragraphFillColor = java.getStaticFieldValue("java.awt.Color", "BLACK");
-
-        let paragraph = textBox.getTextFrame().getParagraphs().get_Item(0);
-        paragraph.getParagraphFormat().getDefaultPortionFormat().getFillFormat().setFillType(paragraphFillType);
-        paragraph.getParagraphFormat().getDefaultPortionFormat().getFillFormat().getSolidFillColor().setColor(paragraphFillColor);
-
-        // Assign the new master slide to a layout slide.
-        let layoutSlide = presentation.getLayoutSlides().get_Item(0);
-        layoutSlide.setMasterSlide(newMasterSlide);
-
-        // Assign the layout slide to the first slide in the presentation.
-        presentation.getSlides().get_Item(0).setLayoutSlide(layoutSlide);
-
-        presentation.save("master_slide.pptx", aspose.slides.SaveFormat.Pptx);
-    } finally {
-        presentation.dispose();
+        new slides.License().setLicense(process.env.ASPOSE_LICENSE_PATH);
+    } catch {
+        throw new Error("Aspose.Slides rejected the configured license.");
     }
 }
+
+const output = path.join(__dirname, "output");
+fs.mkdirSync(output, { recursive: true });
+
+const presentation = new slides.Presentation();
+try {
+    // Clone the default master slide.
+    let defaultMasterSlide = presentation.getMasters().get_Item(0);
+    let newMasterSlide = presentation.getMasters().addClone(defaultMasterSlide);
+    newMasterSlide.setName("Company master");
+
+    let textBoxFillType = java.newByte(slides.FillType.NoFill);
+
+    // Add a banner with company name to the top of the master slide.
+    let textBox = newMasterSlide.getShapes().addAutoShape(slides.ShapeType.Rectangle, 0, 0, 720, 25);
+    textBox.getTextFrame().setText("Company Name");
+    textBox.getFillFormat().setFillType(textBoxFillType);
+
+    let paragraphFillType = java.newByte(slides.FillType.Solid);
+    let paragraphFillColor = java.getStaticFieldValue("java.awt.Color", "BLACK");
+
+    let paragraph = textBox.getTextFrame().getParagraphs().get_Item(0);
+    paragraph.getParagraphFormat().getDefaultPortionFormat().getFillFormat().setFillType(paragraphFillType);
+    paragraph.getParagraphFormat().getDefaultPortionFormat().getFillFormat().getSolidFillColor().setColor(paragraphFillColor);
+
+    // Assign the new master slide to a layout slide.
+    let layoutSlide = presentation.getLayoutSlides().get_Item(0);
+    layoutSlide.setMasterSlide(newMasterSlide);
+
+    // Assign the layout slide to the first slide in the presentation.
+    presentation.getSlides().get_Item(0).setLayoutSlide(layoutSlide);
+
+    presentation.save(path.join(output, "add-a-master-slide.pptx"), slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+
+// The native Java bridge keeps the event loop alive after synchronous work.
+if (require.main === module) process.exit(0);
 ```
 
 > 💡 **Note 1:** Master slides provide a way to apply consistent branding or shared design elements across all slides. Any changes made to the master will automatically reflect on dependent layout and normal slides.
@@ -75,47 +92,85 @@ function addMasterSlide() {
 You can access master slides using the presentation master collection. Here’s how to retrieve and work with them:
 
 ```js
-var aspose = aspose || {};
-aspose.slides = require("aspose.slides.via.java");
+const fs = require("node:fs");
+const path = require("node:path");
 const java = require("java");
+java.options.push("-Djava.awt.headless=true");
+const slides = require("aspose.slides.via.java");
 
-function accessMasterSlide() {
-    let presentation = new aspose.slides.Presentation("master_slide.pptx");
+if (process.env.ASPOSE_LICENSE_PATH) {
     try {
-        let firstMasterSlide = presentation.getMasters().get_Item(0);
-
-        // Change the background type.
-        let backgroundType = java.newByte(aspose.slides.BackgroundType.OwnBackground);
-        firstMasterSlide.getBackground().setType(backgroundType);
-    } finally {
-        presentation.dispose();
+        new slides.License().setLicense(process.env.ASPOSE_LICENSE_PATH);
+    } catch {
+        throw new Error("Aspose.Slides rejected the configured license.");
     }
 }
+
+const output = path.join(__dirname, "output");
+fs.mkdirSync(output, { recursive: true });
+
+let observed;
+const presentation = new slides.Presentation();
+try {
+    let firstMasterSlide = presentation.getMasters().get_Item(0);
+
+    // Change the background type.
+    let backgroundType = java.newByte(slides.BackgroundType.OwnBackground);
+    firstMasterSlide.getBackground().setType(backgroundType);
+    observed = firstMasterSlide.getBackground().getType() === slides.BackgroundType.OwnBackground;
+
+    presentation.save(path.join(output, "access-a-master-slide.pptx"), slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+
+console.log(observed);
+fs.writeFileSync(path.join(output, "access-a-master-slide.json"), JSON.stringify({ observed }) + "\n");
+
+// The native Java bridge keeps the event loop alive after synchronous work.
+if (require.main === module) process.exit(0);
 ```
 
 ## **Remove a Master Slide**
 
-Master slides can be removed either by index or by reference. A master slide that is still used by a slide cannot be removed—Aspose.Slides throws a `PptxEditException` with the message "this master slide is used in presentation". In `master_slide.pptx` the master at index 0 is the one no slide uses, so it is the one that can be removed.
+Remove an unused master while retaining the one used by the first slide.
 
 ```js
-var aspose = aspose || {};
-aspose.slides = require("aspose.slides.via.java");
+const fs = require("node:fs");
+const path = require("node:path");
+const java = require("java");
+java.options.push("-Djava.awt.headless=true");
+const slides = require("aspose.slides.via.java");
 
-function removeMasterSlide() {
-    let presentation = new aspose.slides.Presentation("master_slide.pptx");
+if (process.env.ASPOSE_LICENSE_PATH) {
     try {
-        // Remove a master slide by index.
-        presentation.getMasters().removeAt(0);
-
-        // The same master slide can be removed by reference instead:
-        // let firstMasterSlide = presentation.getMasters().get_Item(0);
-        // presentation.getMasters().remove(firstMasterSlide);
-
-        presentation.save("master_slide_removed.pptx", aspose.slides.SaveFormat.Pptx);
-    } finally {
-        presentation.dispose();
+        new slides.License().setLicense(process.env.ASPOSE_LICENSE_PATH);
+    } catch {
+        throw new Error("Aspose.Slides rejected the configured license.");
     }
 }
+
+const output = path.join(__dirname, "output");
+fs.mkdirSync(output, { recursive: true });
+
+const presentation = new slides.Presentation();
+try {
+    const activeMaster = presentation.getMasters().get_Item(0);
+    presentation.getMasters().addClone(activeMaster);
+    // Remove a master slide by index.
+    presentation.getMasters().removeAt(1);
+
+    // The same master slide can be removed by reference instead:
+    // let firstMasterSlide = presentation.getMasters().get_Item(0);
+    // presentation.getMasters().remove(firstMasterSlide);
+
+    presentation.save(path.join(output, "remove-a-master-slide.pptx"), slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+
+// The native Java bridge keeps the event loop alive after synchronous work.
+if (require.main === module) process.exit(0);
 ```
 
 ## **Remove Unused Master Slides**
@@ -123,18 +178,35 @@ function removeMasterSlide() {
 Some presentations contain master slides that are not in use. Removing these slides can help reduce file size.
 
 ```js
-var aspose = aspose || {};
-aspose.slides = require("aspose.slides.via.java");
+const fs = require("node:fs");
+const path = require("node:path");
+const java = require("java");
+java.options.push("-Djava.awt.headless=true");
+const slides = require("aspose.slides.via.java");
 
-function removeUnusedMasterSlides() {
-    let presentation = new aspose.slides.Presentation("master_slide.pptx");
+if (process.env.ASPOSE_LICENSE_PATH) {
     try {
-        // Remove all unused master slides (even those marked as Preserve).
-        presentation.getMasters().removeUnused(true);
-
-        presentation.save("unused_master_slides_removed.pptx", aspose.slides.SaveFormat.Pptx);
-    } finally {
-        presentation.dispose();
+        new slides.License().setLicense(process.env.ASPOSE_LICENSE_PATH);
+    } catch {
+        throw new Error("Aspose.Slides rejected the configured license.");
     }
 }
+
+const output = path.join(__dirname, "output");
+fs.mkdirSync(output, { recursive: true });
+
+const presentation = new slides.Presentation();
+try {
+    const activeMaster = presentation.getMasters().get_Item(0);
+    presentation.getMasters().addClone(activeMaster);
+    // Remove all unused master slides (even those marked as Preserve).
+    presentation.getMasters().removeUnused(true);
+
+    presentation.save(path.join(output, "remove-unused-master-slides.pptx"), slides.SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+
+// The native Java bridge keeps the event loop alive after synchronous work.
+if (require.main === module) process.exit(0);
 ```
