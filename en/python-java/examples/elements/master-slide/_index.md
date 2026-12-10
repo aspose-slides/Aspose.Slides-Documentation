@@ -23,27 +23,46 @@ Master slides form the top level of the slide inheritance hierarchy in PowerPoin
 
 This article demonstrates how to create, modify, and manage master slides using **Aspose.Slides for Python via Java**.
 
-Install the package as described in [Installation](/slides/python-java/installation/). Each example imports `asposeslides` before starting the JVM, then imports the API after the JVM is running.
+[Download the complete Python project](example.zip) and extract it into a writable folder. Install the pinned requirements as shown in the [Python via Java setup guide](/slides/python-java/examples/getting-started/).
+
+Run `run_all.py` with the virtual environment's Python to run every example. Each script also runs by itself and writes its result under `output/`.
 
 ## **Add a Master Slide**
 
 This example shows how to create a new master slide by cloning the default one. It then adds a company name banner to all slides through layout inheritance.
 
 ```python
+import json
+import os
+from pathlib import Path
+
 import jpype
 import asposeslides
 
-if not jpype.isJVMStarted():
-    jpype.startJVM()
+ROOT = Path(__file__).resolve().parent
 
-from asposeslides.api import FillType, Presentation, ShapeType
+if not jpype.isJVMStarted():
+    jpype.startJVM("-Djava.awt.headless=true")
+
+from asposeslides.api import FillType, License, Presentation, SaveFormat, ShapeType
 from java.awt import Color
+
+license_path = os.environ.get("ASPOSE_LICENSE_PATH")
+if license_path:
+    try:
+        License().setLicense(license_path)
+    except jpype.JException:
+        raise RuntimeError("Aspose.Slides rejected the configured license.") from None
+
+output = ROOT / "output"
+output.mkdir(exist_ok=True)
 
 presentation = Presentation()
 try:
     # Clone the default master slide.
     default_master_slide = presentation.getMasters().get_Item(0)
     new_master_slide = presentation.getMasters().addClone(default_master_slide)
+    new_master_slide.setName("Company master")
 
     # Add a banner with the company name to the top of the master slide.
     text_box = new_master_slide.getShapes().addAutoShape(ShapeType.Rectangle, 0, 0, 720, 25)
@@ -59,8 +78,13 @@ try:
 
     # Assign the layout slide to the first slide in the presentation.
     presentation.getSlides().get_Item(0).setLayoutSlide(layout_slide)
+
+    observed = str(presentation.getSlides().get_Item(0).getLayoutSlide().getMasterSlide().getName())
+    presentation.save(str(output / "add_a_master_slide.pptx"), SaveFormat.Pptx)
 finally:
     presentation.dispose()
+
+(output / "add_a_master_slide.json").write_text(json.dumps({"observed": observed}, ensure_ascii=False) + "\n", encoding="utf-8")
 ```
 
 {{% alert color="info" title="Note" %}}
@@ -78,51 +102,84 @@ Shapes and formatting added to a master slide are inherited by layout slides and
 You can access master slides through the presentation's master collection. This example retrieves the first master slide and changes its background type.
 
 ```python
+import json
+import os
+from pathlib import Path
+
 import jpype
 import asposeslides
 
-if not jpype.isJVMStarted():
-    jpype.startJVM()
+ROOT = Path(__file__).resolve().parent
 
-from asposeslides.api import BackgroundType, Presentation
+if not jpype.isJVMStarted():
+    jpype.startJVM("-Djava.awt.headless=true")
+
+from asposeslides.api import BackgroundType, License, Presentation, SaveFormat
+
+license_path = os.environ.get("ASPOSE_LICENSE_PATH")
+if license_path:
+    try:
+        License().setLicense(license_path)
+    except jpype.JException:
+        raise RuntimeError("Aspose.Slides rejected the configured license.") from None
+
+output = ROOT / "output"
+output.mkdir(exist_ok=True)
 
 presentation = Presentation()
 try:
     first_master_slide = presentation.getMasters().get_Item(0)
     first_master_slide.getBackground().setType(BackgroundType.OwnBackground)
+
+    observed = first_master_slide.getBackground().getType() == BackgroundType.OwnBackground
+    presentation.save(str(output / "access_a_master_slide.pptx"), SaveFormat.Pptx)
 finally:
     presentation.dispose()
+
+(output / "access_a_master_slide.json").write_text(json.dumps({"observed": observed}, ensure_ascii=False) + "\n", encoding="utf-8")
 ```
 
 ## **Remove a Master Slide**
 
-A master slide can be removed by index or by reference after it is no longer used. This example assigns a cloned master slide to the presentation and then removes the original master by index.
+Remove an unused master and retain the master used by the slide.
 
 ```python
+import json
+import os
+from pathlib import Path
+
 import jpype
 import asposeslides
 
-if not jpype.isJVMStarted():
-    jpype.startJVM()
+ROOT = Path(__file__).resolve().parent
 
-from asposeslides.api import Presentation
+if not jpype.isJVMStarted():
+    jpype.startJVM("-Djava.awt.headless=true")
+
+from asposeslides.api import License, Presentation, SaveFormat
+
+license_path = os.environ.get("ASPOSE_LICENSE_PATH")
+if license_path:
+    try:
+        License().setLicense(license_path)
+    except jpype.JException:
+        raise RuntimeError("Aspose.Slides rejected the configured license.") from None
+
+output = ROOT / "output"
+output.mkdir(exist_ok=True)
 
 presentation = Presentation()
 try:
-    default_master_slide = presentation.getMasters().get_Item(0)
-    new_master_slide = presentation.getMasters().addClone(default_master_slide)
+    active_master = presentation.getMasters().get_Item(0)
+    presentation.getMasters().addClone(active_master)
+    presentation.getMasters().removeAt(1)
 
-    layout_slide = presentation.getLayoutSlides().get_Item(0)
-    layout_slide.setMasterSlide(new_master_slide)
-    presentation.getSlides().get_Item(0).setLayoutSlide(layout_slide)
-
-    # Remove the unused original master slide by index.
-    presentation.getMasters().removeAt(0)
-
-    # Alternatively, remove an unused master slide by reference:
-    # presentation.getMasters().remove(unused_master_slide)
+    observed = [presentation.getMasters().size(), presentation.getSlides().get_Item(0).getLayoutSlide().getMasterSlide() == active_master]
+    presentation.save(str(output / "remove_a_master_slide.pptx"), SaveFormat.Pptx)
 finally:
     presentation.dispose()
+
+(output / "remove_a_master_slide.json").write_text(json.dumps({"observed": observed}, ensure_ascii=False) + "\n", encoding="utf-8")
 ```
 
 ## **Remove Unused Master Slides**
@@ -130,13 +187,29 @@ finally:
 Some presentations contain master slides that are not in use. Removing these slides can help reduce the file size.
 
 ```python
+import json
+import os
+from pathlib import Path
+
 import jpype
 import asposeslides
 
-if not jpype.isJVMStarted():
-    jpype.startJVM()
+ROOT = Path(__file__).resolve().parent
 
-from asposeslides.api import Presentation
+if not jpype.isJVMStarted():
+    jpype.startJVM("-Djava.awt.headless=true")
+
+from asposeslides.api import License, Presentation, SaveFormat
+
+license_path = os.environ.get("ASPOSE_LICENSE_PATH")
+if license_path:
+    try:
+        License().setLicense(license_path)
+    except jpype.JException:
+        raise RuntimeError("Aspose.Slides rejected the configured license.") from None
+
+output = ROOT / "output"
+output.mkdir(exist_ok=True)
 
 presentation = Presentation()
 try:
@@ -145,6 +218,11 @@ try:
 
     # Remove all unused master slides, including those marked as Preserve.
     presentation.getMasters().removeUnused(True)
+
+    observed = presentation.getMasters().size()
+    presentation.save(str(output / "remove_unused_master_slides.pptx"), SaveFormat.Pptx)
 finally:
     presentation.dispose()
+
+(output / "remove_unused_master_slides.json").write_text(json.dumps({"observed": observed}, ensure_ascii=False) + "\n", encoding="utf-8")
 ```

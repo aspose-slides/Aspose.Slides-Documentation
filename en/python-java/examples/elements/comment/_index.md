@@ -22,22 +22,40 @@ description: "Manage modern slide comments in Aspose.Slides for Python via Java:
 
 This article demonstrates how to add, read, remove, and reply to modern comments using **Aspose.Slides for Python via Java**.
 
-Install the package as described in [Installation](/slides/python-java/installation/). Each example imports `asposeslides` before starting the JVM, then imports the API and required Java types after the JVM is running. The access and removal examples use `modern_comment.pptx`, created by the first example.
+[Download the complete Python project](example.zip) and extract it into a writable folder. Install the pinned requirements as shown in the [Python via Java setup guide](/slides/python-java/examples/getting-started/).
+
+Run `run_all.py` with the virtual environment's Python to run every example. Each script also runs by itself and writes its result under `output/`.
 
 ## **Add a Modern Comment**
 
 Create a comment authored by a user and save the presentation.
 
 ```python
+import json
+import os
+from pathlib import Path
+
 import jpype
 import asposeslides
 
-if not jpype.isJVMStarted():
-    jpype.startJVM()
+ROOT = Path(__file__).resolve().parent
 
-from asposeslides.api import Presentation, SaveFormat
+if not jpype.isJVMStarted():
+    jpype.startJVM("-Djava.awt.headless=true")
+
+from asposeslides.api import License, Presentation, SaveFormat
 from java.awt.geom import Point2D
 from java.util import Date
+
+license_path = os.environ.get("ASPOSE_LICENSE_PATH")
+if license_path:
+    try:
+        License().setLicense(license_path)
+    except jpype.JException:
+        raise RuntimeError("Aspose.Slides rejected the configured license.") from None
+
+output = ROOT / "output"
+output.mkdir(exist_ok=True)
 
 presentation = Presentation()
 try:
@@ -46,39 +64,60 @@ try:
     position = Point2D.Float(100, 100)
     author.getComments().addModernComment("This is a modern comment", slide, None, position, Date())
 
-    presentation.save("modern_comment.pptx", SaveFormat.Pptx)
+    observed = [str(author.getName()), author.getComments().size()]
+    presentation.save(str(output / "add_a_modern_comment.pptx"), SaveFormat.Pptx)
 finally:
     presentation.dispose()
+
+(output / "add_a_modern_comment.json").write_text(json.dumps({"observed": observed}, ensure_ascii=False) + "\n", encoding="utf-8")
 ```
 
 ## **Access a Modern Comment**
 
-Read the first modern comment from an existing presentation.
+Read the author, comment text, and position of a modern comment.
 
 ```python
+import json
+import os
+from pathlib import Path
+
 import jpype
 import asposeslides
 
+ROOT = Path(__file__).resolve().parent
+
 if not jpype.isJVMStarted():
-    jpype.startJVM()
+    jpype.startJVM("-Djava.awt.headless=true")
 
-from asposeslides.api import Presentation
+from asposeslides.api import License, Presentation, SaveFormat
+from java.awt.geom import Point2D
+from java.util import Date
 
-presentation = Presentation("modern_comment.pptx")
+license_path = os.environ.get("ASPOSE_LICENSE_PATH")
+if license_path:
+    try:
+        License().setLicense(license_path)
+    except jpype.JException:
+        raise RuntimeError("Aspose.Slides rejected the configured license.") from None
+
+output = ROOT / "output"
+output.mkdir(exist_ok=True)
+
+presentation = Presentation()
 try:
-    if presentation.getCommentAuthors().size() > 0:
-        author = presentation.getCommentAuthors().get_Item(0)
-        if author.getComments().size() > 0:
-            comment = author.getComments().get_Item(0)
-            print("Author:", author.getName())
-            print("Comment:", comment.getText())
-            print("Position:", comment.getPosition())
-        else:
-            print("The first author has no comments.")
-    else:
-        print("The presentation has no comment authors.")
+    slide = presentation.getSlides().get_Item(0)
+    author = presentation.getCommentAuthors().addAuthor("User", "U1")
+    position = Point2D.Float(100, 100)
+    comment = author.getComments().addModernComment("This is a modern comment", slide, None, position, Date())
+    comment = author.getComments().get_Item(0)
+    print(author.getName(), comment.getText(), comment.getPosition())
+
+    observed = [str(author.getName()), int(comment.getPosition().getX())]
+    presentation.save(str(output / "access_a_modern_comment.pptx"), SaveFormat.Pptx)
 finally:
     presentation.dispose()
+
+(output / "access_a_modern_comment.json").write_text(json.dumps({"observed": observed}, ensure_ascii=False) + "\n", encoding="utf-8")
 ```
 
 ## **Remove a Modern Comment**
@@ -86,29 +125,46 @@ finally:
 Remove the first comment and save the updated presentation.
 
 ```python
+import json
+import os
+from pathlib import Path
+
 import jpype
 import asposeslides
 
+ROOT = Path(__file__).resolve().parent
+
 if not jpype.isJVMStarted():
-    jpype.startJVM()
+    jpype.startJVM("-Djava.awt.headless=true")
 
-from asposeslides.api import Presentation, SaveFormat
+from asposeslides.api import License, Presentation, SaveFormat
+from java.awt.geom import Point2D
+from java.util import Date
 
-presentation = Presentation("modern_comment.pptx")
+license_path = os.environ.get("ASPOSE_LICENSE_PATH")
+if license_path:
+    try:
+        License().setLicense(license_path)
+    except jpype.JException:
+        raise RuntimeError("Aspose.Slides rejected the configured license.") from None
+
+output = ROOT / "output"
+output.mkdir(exist_ok=True)
+
+presentation = Presentation()
 try:
-    if presentation.getCommentAuthors().size() > 0:
-        author = presentation.getCommentAuthors().get_Item(0)
-        if author.getComments().size() > 0:
-            comment = author.getComments().get_Item(0)
-            comment.remove()
-        else:
-            print("The first author has no comments.")
-    else:
-        print("The presentation has no comment authors.")
+    slide = presentation.getSlides().get_Item(0)
+    author = presentation.getCommentAuthors().addAuthor("User", "U1")
+    position = Point2D.Float(100, 100)
+    comment = author.getComments().addModernComment("This is a modern comment", slide, None, position, Date())
+    comment.remove()
 
-    presentation.save("modern_comment_removed.pptx", SaveFormat.Pptx)
+    observed = author.getComments().size()
+    presentation.save(str(output / "remove_a_modern_comment.pptx"), SaveFormat.Pptx)
 finally:
     presentation.dispose()
+
+(output / "remove_a_modern_comment.json").write_text(json.dumps({"observed": observed}, ensure_ascii=False) + "\n", encoding="utf-8")
 ```
 
 ## **Reply to a Modern Comment**
@@ -116,15 +172,31 @@ finally:
 Create a parent comment, add two replies, and save the presentation.
 
 ```python
+import json
+import os
+from pathlib import Path
+
 import jpype
 import asposeslides
 
-if not jpype.isJVMStarted():
-    jpype.startJVM()
+ROOT = Path(__file__).resolve().parent
 
-from asposeslides.api import Presentation, SaveFormat
+if not jpype.isJVMStarted():
+    jpype.startJVM("-Djava.awt.headless=true")
+
+from asposeslides.api import License, Presentation, SaveFormat
 from java.awt.geom import Point2D
 from java.util import Date
+
+license_path = os.environ.get("ASPOSE_LICENSE_PATH")
+if license_path:
+    try:
+        License().setLicense(license_path)
+    except jpype.JException:
+        raise RuntimeError("Aspose.Slides rejected the configured license.") from None
+
+output = ROOT / "output"
+output.mkdir(exist_ok=True)
 
 presentation = Presentation()
 try:
@@ -144,7 +216,10 @@ try:
     reply1.setParentComment(parent_comment)
     reply2.setParentComment(parent_comment)
 
-    presentation.save("modern_comment_replies.pptx", SaveFormat.Pptx)
+    observed = [reply.getParentComment() == parent_comment for reply in (reply1, reply2)]
+    presentation.save(str(output / "reply_to_a_modern_comment.pptx"), SaveFormat.Pptx)
 finally:
     presentation.dispose()
+
+(output / "reply_to_a_modern_comment.json").write_text(json.dumps({"observed": observed}, ensure_ascii=False) + "\n", encoding="utf-8")
 ```

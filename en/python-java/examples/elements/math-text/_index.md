@@ -17,20 +17,38 @@ description: "Explore Aspose.Slides for Python via Java mathematical text exampl
 
 This article demonstrates working with mathematical text shapes and formatting equations using **Aspose.Slides for Python via Java**.
 
-Install the package as described in [Installation](/slides/python-java/installation/). Each example imports `asposeslides` before starting the JVM, then imports the API after the JVM is running.
+[Download the complete Python project](example.zip) and extract it into a writable folder. Install the pinned requirements as shown in the [Python via Java setup guide](/slides/python-java/examples/getting-started/).
+
+Run `run_all.py` with the virtual environment's Python to run every example. Each script also runs by itself and writes its result under `output/`.
 
 ## **Add Math Text**
 
 Create a math shape containing a fraction and the Pythagorean formula.
 
 ```python
+import json
+import os
+from pathlib import Path
+
 import jpype
 import asposeslides
 
-if not jpype.isJVMStarted():
-    jpype.startJVM()
+ROOT = Path(__file__).resolve().parent
 
-from asposeslides.api import MathBlock, MathematicalText, Presentation
+if not jpype.isJVMStarted():
+    jpype.startJVM("-Djava.awt.headless=true")
+
+from asposeslides.api import License, MathBlock, MathematicalText, Presentation, SaveFormat
+
+license_path = os.environ.get("ASPOSE_LICENSE_PATH")
+if license_path:
+    try:
+        License().setLicense(license_path)
+    except jpype.JException:
+        raise RuntimeError("Aspose.Slides rejected the configured license.") from None
+
+output = ROOT / "output"
+output.mkdir(exist_ok=True)
 
 presentation = Presentation()
 try:
@@ -51,8 +69,13 @@ try:
     # Add equation: c² = a² + b².
     math_block = MathematicalText("c").setSuperscript("2").join("=").join(MathematicalText("a").setSuperscript("2")).join("+").join(MathematicalText("b").setSuperscript("2"))
     math_paragraph.add(math_block)
+
+    observed = math_paragraph.getCount()
+    presentation.save(str(output / "add_math_text.pptx"), SaveFormat.Pptx)
 finally:
     presentation.dispose()
+
+(output / "add_math_text.json").write_text(json.dumps({"observed": observed}, ensure_ascii=False) + "\n", encoding="utf-8")
 ```
 
 ## **Access Math Text**
@@ -60,13 +83,29 @@ finally:
 Locate a shape that contains a math paragraph on the slide.
 
 ```python
+import json
+import os
+from pathlib import Path
+
 import jpype
 import asposeslides
 
-if not jpype.isJVMStarted():
-    jpype.startJVM()
+ROOT = Path(__file__).resolve().parent
 
-from asposeslides.api import AutoShape, MathBlock, MathematicalText, MathPortion, Presentation
+if not jpype.isJVMStarted():
+    jpype.startJVM("-Djava.awt.headless=true")
+
+from asposeslides.api import AutoShape, License, MathBlock, MathPortion, MathematicalText, Presentation, SaveFormat
+
+license_path = os.environ.get("ASPOSE_LICENSE_PATH")
+if license_path:
+    try:
+        License().setLicense(license_path)
+    except jpype.JException:
+        raise RuntimeError("Aspose.Slides rejected the configured license.") from None
+
+output = ROOT / "output"
+output.mkdir(exist_ok=True)
 
 presentation = Presentation()
 try:
@@ -107,8 +146,13 @@ try:
         fraction = MathematicalText("x").divide("y")
 
         # Use math_paragraph or fraction as needed.
+
+    observed = math_paragraph.getCount()
+    presentation.save(str(output / "access_math_text.pptx"), SaveFormat.Pptx)
 finally:
     presentation.dispose()
+
+(output / "access_math_text.json").write_text(json.dumps({"observed": observed}, ensure_ascii=False) + "\n", encoding="utf-8")
 ```
 
 ## **Remove Math Text**
@@ -116,13 +160,29 @@ finally:
 Delete a math shape from the slide.
 
 ```python
+import json
+import os
+from pathlib import Path
+
 import jpype
 import asposeslides
 
-if not jpype.isJVMStarted():
-    jpype.startJVM()
+ROOT = Path(__file__).resolve().parent
 
-from asposeslides.api import MathBlock, MathematicalText, Presentation
+if not jpype.isJVMStarted():
+    jpype.startJVM("-Djava.awt.headless=true")
+
+from asposeslides.api import License, MathBlock, MathematicalText, Presentation, SaveFormat
+
+license_path = os.environ.get("ASPOSE_LICENSE_PATH")
+if license_path:
+    try:
+        License().setLicense(license_path)
+    except jpype.JException:
+        raise RuntimeError("Aspose.Slides rejected the configured license.") from None
+
+output = ROOT / "output"
+output.mkdir(exist_ok=True)
 
 presentation = Presentation()
 try:
@@ -138,8 +198,13 @@ try:
 
     # Remove the math shape.
     slide.getShapes().remove(math_shape)
+
+    observed = slide.getShapes().size()
+    presentation.save(str(output / "remove_math_text.pptx"), SaveFormat.Pptx)
 finally:
     presentation.dispose()
+
+(output / "remove_math_text.json").write_text(json.dumps({"observed": observed}, ensure_ascii=False) + "\n", encoding="utf-8")
 ```
 
 ## **Format Math Text**
@@ -147,13 +212,29 @@ finally:
 Set font properties for a math portion.
 
 ```python
+import json
+import os
+from pathlib import Path
+
 import jpype
 import asposeslides
 
-if not jpype.isJVMStarted():
-    jpype.startJVM()
+ROOT = Path(__file__).resolve().parent
 
-from asposeslides.api import MathBlock, MathematicalText, Presentation
+if not jpype.isJVMStarted():
+    jpype.startJVM("-Djava.awt.headless=true")
+
+from asposeslides.api import License, MathBlock, MathematicalText, Presentation, SaveFormat
+
+license_path = os.environ.get("ASPOSE_LICENSE_PATH")
+if license_path:
+    try:
+        License().setLicense(license_path)
+    except jpype.JException:
+        raise RuntimeError("Aspose.Slides rejected the configured license.") from None
+
+output = ROOT / "output"
+output.mkdir(exist_ok=True)
 
 presentation = Presentation()
 try:
@@ -166,7 +247,13 @@ try:
     fraction = MathematicalText("x").divide("y")
     math_paragraph.add(MathBlock(fraction))
 
+    paragraph.getParagraphFormat().getDefaultPortionFormat().setFontHeight(20)
     text_portion.getPortionFormat().setFontHeight(20)
+
+    observed = [math_paragraph.getCount(), float(text_portion.getPortionFormat().getFontHeight())]
+    presentation.save(str(output / "format_math_text.pptx"), SaveFormat.Pptx)
 finally:
     presentation.dispose()
+
+(output / "format_math_text.json").write_text(json.dumps({"observed": observed}, ensure_ascii=False) + "\n", encoding="utf-8")
 ```

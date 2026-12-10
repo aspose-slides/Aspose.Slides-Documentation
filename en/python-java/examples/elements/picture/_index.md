@@ -19,24 +19,42 @@ description: "Insert and access pictures created in memory using Aspose.Slides f
 
 This article demonstrates how to insert and access pictures from in-memory images using **Aspose.Slides for Python via Java**. The examples below create an image in memory, place it on a slide, and then retrieve the picture frame.
 
-Install the package as described in [Installation](/slides/python-java/installation/). Each example imports `asposeslides` before starting the JVM, then imports the API after the JVM is running.
+[Download the complete Python project](example.zip) and extract it into a writable folder. Install the pinned requirements as shown in the [Python via Java setup guide](/slides/python-java/examples/getting-started/).
+
+Run `run_all.py` with the virtual environment's Python to run every example. Each script also runs by itself and writes its result under `output/`.
 
 ## **Add a Picture**
 
 This code generates a small bitmap, converts it to a stream, and inserts it as a picture frame on the first slide.
 
 ```python
+import json
+import os
+from pathlib import Path
+
 import jpype
 import asposeslides
 
-if not jpype.isJVMStarted():
-    jpype.startJVM()
+ROOT = Path(__file__).resolve().parent
 
+if not jpype.isJVMStarted():
+    jpype.startJVM("-Djava.awt.headless=true")
+
+from asposeslides.api import License, Presentation, SaveFormat, ShapeType
 from java.awt import Color
 from java.awt.image import BufferedImage
 from java.io import ByteArrayInputStream, ByteArrayOutputStream
 from javax.imageio import ImageIO
-from asposeslides.api import Presentation, SaveFormat, ShapeType
+
+license_path = os.environ.get("ASPOSE_LICENSE_PATH")
+if license_path:
+    try:
+        License().setLicense(license_path)
+    except jpype.JException:
+        raise RuntimeError("Aspose.Slides rejected the configured license.") from None
+
+output = ROOT / "output"
+output.mkdir(exist_ok=True)
 
 presentation = Presentation()
 try:
@@ -64,9 +82,12 @@ try:
     # Insert a picture frame showing the image on the first slide.
     slide.getShapes().addPictureFrame(ShapeType.Rectangle, 50, 50, bitmap.getWidth(), bitmap.getHeight(), image)
 
-    presentation.save("picture.pptx", SaveFormat.Pptx)
+    observed = [image.getWidth(), image.getHeight()]
+    presentation.save(str(output / "add_a_picture.pptx"), SaveFormat.Pptx)
 finally:
     presentation.dispose()
+
+(output / "add_a_picture.json").write_text(json.dumps({"observed": observed}, ensure_ascii=False) + "\n", encoding="utf-8")
 ```
 
 ## **Access a Picture**
@@ -74,16 +95,32 @@ finally:
 This example ensures a slide contains a picture frame and then accesses the first one it finds.
 
 ```python
+import json
+import os
+from pathlib import Path
+
 import jpype
 import asposeslides
 
-if not jpype.isJVMStarted():
-    jpype.startJVM()
+ROOT = Path(__file__).resolve().parent
 
+if not jpype.isJVMStarted():
+    jpype.startJVM("-Djava.awt.headless=true")
+
+from asposeslides.api import License, PictureFrame, Presentation, SaveFormat, ShapeType
 from java.awt.image import BufferedImage
 from java.io import ByteArrayInputStream, ByteArrayOutputStream
 from javax.imageio import ImageIO
-from asposeslides.api import PictureFrame, Presentation, ShapeType
+
+license_path = os.environ.get("ASPOSE_LICENSE_PATH")
+if license_path:
+    try:
+        License().setLicense(license_path)
+    except jpype.JException:
+        raise RuntimeError("Aspose.Slides rejected the configured license.") from None
+
+output = ROOT / "output"
+output.mkdir(exist_ok=True)
 
 presentation = Presentation()
 try:
@@ -106,6 +143,11 @@ try:
 
     if picture_frame is None:
         print("The slide contains no picture frames.")
+
+    observed = [int(picture_frame.getWidth()), int(picture_frame.getHeight())]
+    presentation.save(str(output / "access_a_picture.pptx"), SaveFormat.Pptx)
 finally:
     presentation.dispose()
+
+(output / "access_a_picture.json").write_text(json.dumps({"observed": observed}, ensure_ascii=False) + "\n", encoding="utf-8")
 ```
