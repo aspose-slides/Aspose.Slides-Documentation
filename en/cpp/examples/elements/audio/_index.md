@@ -291,7 +291,7 @@ catch (const std::exception& error)
 
 ## **Set Audio Playback**
 
-Configure the audio frame to play automatically when the slide appears.
+Configure the audio frame to play automatically at 75% volume when the slide appears.
 
 CMake target `set-audio-playback`.
 
@@ -346,8 +346,9 @@ try
     auto audio = presentation->get_Audios()->AddAudio(input);
     auto audioFrame = slide->get_Shapes()->AddAudioFrameEmbedded(50.0f, 50.0f, 100.0f, 100.0f, audio);
 
-    // Play automatically when the slide appears.
+    // Play automatically at 75% volume when the slide appears.
     audioFrame->set_PlayMode(AudioPlayModePreset::Auto);
+    audioFrame->set_VolumeValue(75.0f);
 
     // Reopen the saved deck and check the result.
     presentation->Save(u"set-audio-playback.pptx", Aspose::Slides::Export::SaveFormat::Pptx);
@@ -361,7 +362,8 @@ try
         check(bytes->get_Length() == input->get_Length() &&
               std::equal(bytes->begin(), bytes->end(), input->begin()), "embedded audio bytes");
         check(frame->get_PlayMode() == AudioPlayModePreset::Auto, "autoplay setting");
-        result << "{\"embedded_bytes_match\":true,\"play_mode\":\"auto\"}\n";
+        check(frame->get_VolumeValue() == 75.0f, "audio volume");
+        result << "{\"embedded_bytes_match\":true,\"play_mode\":\"auto\",\"volume_percent\":75}\n";
     }
     result.flush();
     check(static_cast<bool>(result), "write results file");
