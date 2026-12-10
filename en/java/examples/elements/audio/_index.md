@@ -7,33 +7,68 @@ keywords:
 - code example
 - audio
 - PowerPoint
-- OpenDocument
 - presentation
 - Java
 - Aspose.Slides
-description: "Discover Aspose.Slides for Java audio examples: insert, play, trim, and extract sound in PPT, PPTX, and ODP presentations with clear Java code."
+description: "Embed a WAV in PPTX, find and remove its audio frame, and set automatic playback with Aspose.Slides for Java."
 ---
 
 This article demonstrates how to embed audio frames and control playback with **Aspose.Slides for Java**. The following examples show basic audio operations.
 
+[Download the complete Maven project](example.zip) and extract it into a writable folder. Use the JDK and Maven versions in the [Java setup guide](/slides/java/examples/getting-started/).
+
+Run `mvn -f pom.xml compile exec:java "-Dexec.mainClass=RunAll"` from the extracted folder to run every example. To run one example, replace `RunAll` with the class name shown in its code. Each program writes its own file under `output/` and checks the saved presentation after reopening it.
+
+The archive includes the short WAV used in every recipe. The playback option is saved as presentation data.
+
 ## **Add an Audio Frame**
 
-Insert an empty audio frame that can later hold embedded sound data.
+Insert an audio frame containing the bundled WAV tone.
 
 ```java
 import com.aspose.slides.*;
 import java.io.ByteArrayInputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
-static void addAudio() {
-    Presentation presentation = new Presentation();
-    try {
-        ISlide slide = presentation.getSlides().get_Item(0);
+public class AddAudio {
+    public static void main(String[] args) throws Exception {
+        String licensePath = System.getenv("ASPOSE_LICENSE_PATH");
+        if (licensePath != null && !licensePath.isBlank()) {
+            new License().setLicense(licensePath);
+        }
+        Path output = Path.of("output", "audio-1.pptx");
+        Files.createDirectories(output.getParent());
+        Presentation presentation = new Presentation();
+        try {
+            ISlide slide = presentation.getSlides().get_Item(0);
 
-        // Create an empty audio frame (audio will be embedded later).
-        IAudioFrame audioFrame = slide.getShapes().addAudioFrameEmbedded(
-                50, 50, 100, 100, new ByteArrayInputStream(new byte[0]));
-    } finally {
-        presentation.dispose();
+            // Create an empty audio frame (audio will be embedded later).
+            IAudioFrame audioFrame = slide.getShapes().addAudioFrameEmbedded(
+                    50, 50, 100, 100, new ByteArrayInputStream(Files.readAllBytes(Path.of("fixtures/tone.wav"))));
+            verify(presentation);
+            presentation.save(output.toString(), SaveFormat.Pptx);
+        } finally {
+            presentation.dispose();
+        }
+        Presentation reopened = new Presentation(output.toString());
+        try {
+            verify(reopened);
+        } finally {
+            reopened.dispose();
+        }
+        Files.writeString(Path.of("output", "audio-1.json"), "{\"recipe\": \"audio-1\", \"verified\": true}\n");
+    }
+
+    private static void verify(Presentation deck) throws Exception {
+        IShapeCollection shapes = deck.getSlides().get_Item(0).getShapes();
+        require(shapes.get_Item(0) instanceof IAudioFrame item && item.getEmbeddedAudio() != null && java.util.Arrays.equals(item.getEmbeddedAudio().getBinaryData(), Files.readAllBytes(Path.of("fixtures/tone.wav"))), "Expected the embedded sample WAV data");
+    }
+
+    private static void require(boolean condition, String message) {
+        if (!condition) {
+            throw new IllegalStateException(message);
+        }
     }
 }
 ```
@@ -45,25 +80,56 @@ This code retrieves the first audio frame on a slide.
 ```java
 import com.aspose.slides.*;
 import java.io.ByteArrayInputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
-static void accessAudio() {
-    Presentation presentation = new Presentation();
-    try {
-        ISlide slide = presentation.getSlides().get_Item(0);
-
-        slide.getShapes().addAudioFrameEmbedded(
-                50, 50, 100, 100, new ByteArrayInputStream(new byte[0]));
-
-        // Access the first audio frame on the slide.
-        IAudioFrame firstAudio = null;
-        for (IShape shape : slide.getShapes()) {
-            if (shape instanceof IAudioFrame) {
-                firstAudio = (IAudioFrame) shape;
-                break;
-            }
+public class AccessAudio {
+    public static void main(String[] args) throws Exception {
+        String licensePath = System.getenv("ASPOSE_LICENSE_PATH");
+        if (licensePath != null && !licensePath.isBlank()) {
+            new License().setLicense(licensePath);
         }
-    } finally {
-        presentation.dispose();
+        Path output = Path.of("output", "audio-2.pptx");
+        Files.createDirectories(output.getParent());
+        Presentation presentation = new Presentation();
+        try {
+            ISlide slide = presentation.getSlides().get_Item(0);
+
+            slide.getShapes().addAudioFrameEmbedded(
+                    50, 50, 100, 100, new ByteArrayInputStream(Files.readAllBytes(Path.of("fixtures/tone.wav"))));
+
+            // Access the first audio frame on the slide.
+            IAudioFrame firstAudio = null;
+            for (IShape shape : slide.getShapes()) {
+                if (shape instanceof IAudioFrame) {
+                    firstAudio = (IAudioFrame) shape;
+                    break;
+                }
+            }
+            require(firstAudio != null, "Expected result of audio operation");
+            verify(presentation);
+            presentation.save(output.toString(), SaveFormat.Pptx);
+        } finally {
+            presentation.dispose();
+        }
+        Presentation reopened = new Presentation(output.toString());
+        try {
+            verify(reopened);
+        } finally {
+            reopened.dispose();
+        }
+        Files.writeString(Path.of("output", "audio-2.json"), "{\"recipe\": \"audio-2\", \"verified\": true}\n");
+    }
+
+    private static void verify(Presentation deck) throws Exception {
+        IShapeCollection shapes = deck.getSlides().get_Item(0).getShapes();
+        require(shapes.get_Item(0) instanceof IAudioFrame item && item.getEmbeddedAudio() != null && java.util.Arrays.equals(item.getEmbeddedAudio().getBinaryData(), Files.readAllBytes(Path.of("fixtures/tone.wav"))), "Expected the embedded sample WAV data");
+    }
+
+    private static void require(boolean condition, String message) {
+        if (!condition) {
+            throw new IllegalStateException(message);
+        }
     }
 }
 ```
@@ -75,19 +141,49 @@ Delete a previously added audio frame.
 ```java
 import com.aspose.slides.*;
 import java.io.ByteArrayInputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
-static void removeAudio() {
-    Presentation presentation = new Presentation();
-    try {
-        ISlide slide = presentation.getSlides().get_Item(0);
+public class RemoveAudio {
+    public static void main(String[] args) throws Exception {
+        String licensePath = System.getenv("ASPOSE_LICENSE_PATH");
+        if (licensePath != null && !licensePath.isBlank()) {
+            new License().setLicense(licensePath);
+        }
+        Path output = Path.of("output", "audio-3.pptx");
+        Files.createDirectories(output.getParent());
+        Presentation presentation = new Presentation();
+        try {
+            ISlide slide = presentation.getSlides().get_Item(0);
 
-        IAudioFrame audioFrame = slide.getShapes().addAudioFrameEmbedded(
-                50, 50, 100, 100, new ByteArrayInputStream(new byte[0]));
+            IAudioFrame audioFrame = slide.getShapes().addAudioFrameEmbedded(
+                    50, 50, 100, 100, new ByteArrayInputStream(Files.readAllBytes(Path.of("fixtures/tone.wav"))));
 
-        // Remove the audio frame.
-        slide.getShapes().remove(audioFrame);
-    } finally {
-        presentation.dispose();
+            // Remove the audio frame.
+            slide.getShapes().remove(audioFrame);
+            verify(presentation);
+            presentation.save(output.toString(), SaveFormat.Pptx);
+        } finally {
+            presentation.dispose();
+        }
+        Presentation reopened = new Presentation(output.toString());
+        try {
+            verify(reopened);
+        } finally {
+            reopened.dispose();
+        }
+        Files.writeString(Path.of("output", "audio-3.json"), "{\"recipe\": \"audio-3\", \"verified\": true}\n");
+    }
+
+    private static void verify(Presentation deck) throws Exception {
+        IShapeCollection shapes = deck.getSlides().get_Item(0).getShapes();
+        require(java.util.Arrays.stream(shapes.toArray()).noneMatch(IAudioFrame.class::isInstance), "Removed audio frame must be absent");
+    }
+
+    private static void require(boolean condition, String message) {
+        if (!condition) {
+            throw new IllegalStateException(message);
+        }
     }
 }
 ```
@@ -99,19 +195,49 @@ Configure the audio frame to play automatically when the slide appears.
 ```java
 import com.aspose.slides.*;
 import java.io.ByteArrayInputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
-static void setAudioPlayback() {
-    Presentation presentation = new Presentation();
-    try {
-        ISlide slide = presentation.getSlides().get_Item(0);
-        
-        IAudioFrame audioFrame = slide.getShapes().addAudioFrameEmbedded(
-                50, 50, 100, 100, new ByteArrayInputStream(new byte[0]));
+public class SetAudioPlayback {
+    public static void main(String[] args) throws Exception {
+        String licensePath = System.getenv("ASPOSE_LICENSE_PATH");
+        if (licensePath != null && !licensePath.isBlank()) {
+            new License().setLicense(licensePath);
+        }
+        Path output = Path.of("output", "audio-4.pptx");
+        Files.createDirectories(output.getParent());
+        Presentation presentation = new Presentation();
+        try {
+            ISlide slide = presentation.getSlides().get_Item(0);
 
-        // Play automatically when the slide appears.
-        audioFrame.setPlayMode(AudioPlayModePreset.Auto);
-    } finally {
-        presentation.dispose();
+            IAudioFrame audioFrame = slide.getShapes().addAudioFrameEmbedded(
+                    50, 50, 100, 100, new ByteArrayInputStream(Files.readAllBytes(Path.of("fixtures/tone.wav"))));
+
+            // Play automatically when the slide appears.
+            audioFrame.setPlayMode(AudioPlayModePreset.Auto);
+            verify(presentation);
+            presentation.save(output.toString(), SaveFormat.Pptx);
+        } finally {
+            presentation.dispose();
+        }
+        Presentation reopened = new Presentation(output.toString());
+        try {
+            verify(reopened);
+        } finally {
+            reopened.dispose();
+        }
+        Files.writeString(Path.of("output", "audio-4.json"), "{\"recipe\": \"audio-4\", \"verified\": true}\n");
+    }
+
+    private static void verify(Presentation deck) throws Exception {
+        IShapeCollection shapes = deck.getSlides().get_Item(0).getShapes();
+        require(shapes.get_Item(0) instanceof IAudioFrame item && item.getEmbeddedAudio() != null && java.util.Arrays.equals(item.getEmbeddedAudio().getBinaryData(), Files.readAllBytes(Path.of("fixtures/tone.wav"))) && item.getPlayMode() == AudioPlayModePreset.Auto, "Expected the embedded sample WAV data");
+    }
+
+    private static void require(boolean condition, String message) {
+        if (!condition) {
+            throw new IllegalStateException(message);
+        }
     }
 }
 ```
