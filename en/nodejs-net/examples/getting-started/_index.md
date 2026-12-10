@@ -34,6 +34,8 @@ If the Linux bridge build cannot find Node.js headers, set `npm_config_nodedir` 
 4. Optionally set `ASPOSE_LICENSE_PATH` to the absolute path of your license file in the terminal session. Leave it unset to run in evaluation mode. Evaluation exports may have a watermark and SDK text getters may return shortened text.
 5. Run `node getting-started.js`. Look in `output/` for `hello.pptx`, `hello.pdf` and `hello.png`.
 
+On Windows, extract and build in a short path such as `C:\slides-start`. If `npm ci` reports the MSBuild workload resolver error `MSB4242` while installing `edge-js` from a deeply nested directory, extract the ZIP to a shorter path and retry.
+
 The project creates its own input data. On Windows, if npm cannot find Node or the native bridge, check that the x64 Node.js and .NET SDK directories are on `PATH` in the current terminal. An excessively long `PATH` can prevent npm’s Windows command shell from launching.
 
 ## Create, save and reopen the presentation
