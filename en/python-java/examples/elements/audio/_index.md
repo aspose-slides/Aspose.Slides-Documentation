@@ -181,7 +181,7 @@ finally:
 
 ## **Set Audio Playback**
 
-Configure the audio frame to play automatically when the slide appears.
+Set the audio frame to play automatically at the Loud volume preset when the slide appears. Reopen the saved presentation to check both settings.
 
 ```python
 import json
@@ -196,7 +196,7 @@ ROOT = Path(__file__).resolve().parent
 if not jpype.isJVMStarted():
     jpype.startJVM("-Djava.awt.headless=true")
 
-from asposeslides.api import AudioPlayModePreset, License, Presentation, SaveFormat
+from asposeslides.api import AudioFrame, AudioPlayModePreset, AudioVolumeMode, License, Presentation, SaveFormat
 from java.io import ByteArrayInputStream
 
 license_path = os.environ.get("ASPOSE_LICENSE_PATH")
@@ -217,13 +217,27 @@ try:
     audio_frame = slide.getShapes().addAudioFrameEmbedded(50, 50, 100, 100, audio_stream)
     audio_stream.close()
 
-    # Play automatically when the slide appears.
+    # Set the autoplay trigger and an audible volume preset.
     audio_frame.setPlayMode(AudioPlayModePreset.Auto)
-
-    observed = audio_frame.getPlayMode() == AudioPlayModePreset.Auto
-    presentation.save(str(output / "set_audio_playback.pptx"), SaveFormat.Pptx)
+    audio_frame.setVolume(AudioVolumeMode.Loud)
+    playback_path = output / "set_audio_playback.pptx"
+    presentation.save(str(playback_path), SaveFormat.Pptx)
 finally:
     presentation.dispose()
+
+reopened = Presentation(str(playback_path))
+try:
+    slide = reopened.getSlides().get_Item(0)
+    saved_frame = next(shape for shape in slide.getShapes() if isinstance(shape, AudioFrame))
+    observed = {
+        "autoplay": saved_frame.getPlayMode() == AudioPlayModePreset.Auto,
+        "loud": saved_frame.getVolume() == AudioVolumeMode.Loud,
+        "volume_percent": float(saved_frame.getVolumeValue()),
+    }
+    if not (observed["autoplay"] and observed["loud"] and observed["volume_percent"] > 0):
+        raise RuntimeError("The saved audio frame lost its autoplay or audible-volume setting.")
+finally:
+    reopened.dispose()
 
 (output / "set_audio_playback.json").write_text(json.dumps({"observed": observed}, ensure_ascii=False) + "\n", encoding="utf-8")
 ```
