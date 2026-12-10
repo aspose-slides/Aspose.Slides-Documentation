@@ -3,45 +3,67 @@ title: Demos Setup
 type: docs
 weight: 70
 url: /jasperreports/demos-setup/
-description: "Set up the demo projects from the Aspose.Slides for JasperReports download, change the exporter class they use, and build them with Ant."
+description: "Build the JasperReports Shapes demo and export the filled report to PPT and PPTX."
 ---
 
-## **What the demos are**
+## What the demos are
 
-The *samples* folder of the Aspose.Slides for JasperReports download has eight demo projects: *charts*, *fonts*, *images*, *landscape*, *shapes*, *subreport*, *text* and *xmldatasource*. They are standard JasperReports demos, changed to add a `ppt` build target that exports the filled report to PPT. The download contains no exported presentations; you create them by building a demo.
+The Aspose.Slides for JasperReports distribution includes eight JasperReports samples adapted to export to PowerPoint. Start with **Shapes**. It draws lines, rectangles, and ellipses and labels them on one page.
 
-## **Change the exporter class before you build**
+[Download the complete Maven project](example.zip). It contains the Shapes design, a Java exporter program, a Maven build, and the report license notices. The project adapts the [JasperReports 6.16.0 Shapes design](https://github.com/Jaspersoft/jasperreports/blob/7338836d793ef4f43d97cc2cfeb98b2115b731d1/jasperreports/demo/samples/shapes/reports/ShapesReport.jrxml) to use DejaVu Sans 8 pt so its longer labels fit in the tested exports on both operating systems.
 
-As shipped, the demos' Java code uses `com.aspose.slides.jasperreports.JRPptExporter`, a class that the current jars do not contain, so the demos do not compile. In the demo's application class (for example, *ShapesApp.java* in the *shapes* demo), replace `JRPptExporter` with `ASPptExporter`, the PPT exporter in the same package. The *fonts* demo imports the whole package, so only the class name in its code changes.
+## Build a demo
 
-The demos also use JasperReports classes that later JasperReports versions removed, such as `JExcelApiExporter` and `JRExporterParameter.FONT_MAP`. With the change above, the demos compile as follows:
+Install the exporter and choose a license mode in [Set up JasperReports examples](/slides/jasperreports/examples/getting-started/). The report design supplies the shapes and labels. A `JREmptyDataSource(1)` provides its single record, with no external data source.
 
-| JasperReports version | Demos that compile |
-| :- | :- |
-| 5.5.1 | all eight |
-| 5.5.2 and 6.4.0 | *charts*, *images*, *landscape*, *shapes* and *xmldatasource* |
-| 6.16.0 | *charts* |
+```java
+import com.aspose.slides.jasperreports.ASPptxExporter;
+import com.aspose.slides.jasperreports.ASAbstractExporter;
+import com.aspose.slides.jasperreports.ASPptExporter;
+import net.sf.jasperreports.engine.JRException;
+import com.aspose.slides.jasperreports.License;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.HashMap;
+import net.sf.jasperreports.engine.JREmptyDataSource;
+import net.sf.jasperreports.engine.JRExporterParameter;
+import net.sf.jasperreports.engine.JasperCompileManager;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
 
-## **Build a demo**
+public class ShapesExport {
+    public static void main(String[] args) throws Exception {
+        String licensePath = System.getenv("ASPOSE_LICENSE_PATH");
+        License license = new License();
+        if (licensePath != null) {
+            try (InputStream input = Files.newInputStream(Path.of(licensePath))) {
+                license.setLicense(input);
+            }
+        }
+        if (license.isLicensed() != (licensePath != null)) {
+            throw new IllegalStateException("The exporter did not enter the requested license mode.");
+        }
 
-Each demo's *build.xml* expects the folder layout of a JasperReports project: it compiles against *../../../build/classes* and the jars in *../../../lib*, relative to the demo folder.
+        Path output = Files.createDirectories(Path.of("output"));
+        var design = JasperCompileManager.compileReport("ShapesReport.jrxml");
+        JasperPrint print = JasperFillManager.fillReport(design, new HashMap<>(), new JREmptyDataSource(1));
+        export(new ASPptExporter(), print, output.resolve("shapes.ppt"));
+        export(new ASPptxExporter(), print, output.resolve("shapes.pptx"));
+    }
 
-1. Copy the demo folder to *demo/samples* in your JasperReports project folder.
-2. Copy *aspose.slides.jasperreports.library-xx.x.jar* from the download's *lib* subfolder that covers your JasperReports version to the *lib* folder of the JasperReports project. See [Installing Aspose.Slides for JasperReports](/slides/jasperreports/installing-aspose-slides-for-jasperreports/).
-3. Put the jar of your JasperReports version and the jars it depends on in the same *lib* folder. Besides the demo files, *build.xml* puts only *build/classes* and the jars under *lib* on the classpath, and *build/classes* holds JasperReports classes only after you compile JasperReports from source.
-4. The *charts*, *subreport* and *text* demos read the HSQLDB sample database of JasperReports (`jdbc:hsqldb:hsql://localhost`), so start its server first, as described in *samples/Readme.txt* of the download. The other demos need no database.
-5. In the demo folder, compile the application, compile the report design, fill it, and export it to PPT:
-
-```bash
-ant javac
-ant compile
-ant fill
-ant ppt
+    private static void export(ASAbstractExporter exporter, JasperPrint print, Path file) throws JRException {
+        exporter.setParameter(JRExporterParameter.JASPER_PRINT, print);
+        exporter.setParameter(JRExporterParameter.OUTPUT_FILE_NAME, file.toString());
+        exporter.exportReport();
+    }
+}
 ```
 
-The `ppt` target writes the presentation next to the filled report, named after the report (for example, *LandscapeReport.ppt*).
+From the extracted project directory, run `mvn compile exec:java "-Dexec.mainClass=ShapesExport"`. Open `output/shapes.ppt` and `output/shapes.pptx`. Each contains one slide with all 13 labels, four lines, and two ellipses. The Shapes geometry remains editable. The evaluation watermark can overlap shapes and labels.
 
-Two demos need more than the steps above:
+## Change the exporter class before you build
 
-- The *images* demo loads one picture from `http://jasperreports.sourceforge.net/jasperreports.png` when it exports. That address now redirects to HTTPS, so the `ppt` step writes no presentation until you change the address to `https://` in *ImagesReport.jrxml*. With JasperReports 6.4.0, exporting that picture fails even over HTTPS.
-- The *xmldatasource* report uses the Arial font. On a system without Arial, `ant fill` prints that the font "is not available to the JVM" and writes no filled report, so `ant ppt` has nothing to export. The build still reports success, so check the output of each step.
+Some older demo sources still call `com.aspose.slides.jasperreports.JRPptExporter`. Use `ASPptExporter` for PPT and `ASPptxExporter` for PPTX with version 26.6. The original Ant projects expect the JasperReports source tree and some expect the JasperReports demo database. The Maven project above runs the Shapes workflow in a standalone directory.
+
+Browse the other [JasperReports examples](/slides/jasperreports/examples/).

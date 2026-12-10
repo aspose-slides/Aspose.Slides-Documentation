@@ -3,114 +3,80 @@ title: PPT, PPTX, PDF and HTML Export
 type: docs
 weight: 20
 url: /jasperreports/ppt-pptx-pdf-and-html-export/
-description: "Choose the Aspose.Slides for JasperReports exporter for PPT, PPTX, PDF or HTML output, export a filled report with it, and map report fonts to presentation fonts."
+description: "Export a filled JasperReports report using the four exporters in Aspose.Slides for JasperReports 26.6."
 ---
 
-## **Exporters**
+## Exporters
 
-Aspose.Slides for JasperReports adds four exporters to JasperReports. Each one takes a filled report (`JasperPrint`) and exports every report page: as a slide in PPT and PPTX, as a page in PDF, and as an SVG image in a single HTML file.
+The Aspose.Slides for JasperReports 26.6 library JAR for JasperReports 6.16.0 provides these four exporters in `com.aspose.slides.jasperreports`.
 
-| Output format | Exporter class |
-| :- | :- |
-| PPT (PowerPoint 97–2003) | `ASPptExporter` |
-| PPTX | `ASPptxExporter` |
-| PDF | `ASPdfExporter` |
-| HTML | `ASHtmlExporter` |
+| Output | Exporter class | One report page becomes |
+| --- | --- | --- |
+| PPT | `ASPptExporter` | One PowerPoint 97–2003 slide |
+| PPTX | `ASPptxExporter` | One PowerPoint slide |
+| PDF | `ASPdfExporter` | One PDF page |
+| HTML | `ASHtmlExporter` | One inline SVG in the HTML document |
 
-The classes are in the `com.aspose.slides.jasperreports` package of the library jar, and they do not use Microsoft PowerPoint. Pass the report and the output file to an exporter with `setParameter` and `JRExporterParameter`, which JasperReports marks as deprecated: the exporters do not accept the newer `setExporterInput` and `setExporterOutput` configuration.
+Use `JRExporterParameter.JASPER_PRINT` and `JRExporterParameter.OUTPUT_FILE_NAME` through the legacy `setParameter` API. JasperReports deprecates these parameters, so a compiler deprecation note is expected when building this 26.6 example. Using only `setExporterInput` and `setExporterOutput` leaves the Aspose exporters without an output destination. Other output types, such as XLSX, CSV, or standalone PNG, have no corresponding Aspose exporter in this JAR.
 
-## **Export a report to all four formats**
+## Export a report to all four formats
 
-The program below builds on the project from [Your first export](/slides/jasperreports/#your-first-export). It compiles and fills *hello.jrxml* once, then passes the filled report to each exporter in turn. Save it as *src/main/java/ExportAllFormats.java* in that project:
+[Download the complete Maven project](example.zip). Install the exporter and choose a license mode in [Set up JasperReports examples](/slides/jasperreports/examples/getting-started/).
 
 ```java
-import java.util.HashMap;
-
+import com.aspose.slides.jasperreports.ASPptxExporter;
 import com.aspose.slides.jasperreports.ASAbstractExporter;
 import com.aspose.slides.jasperreports.ASHtmlExporter;
 import com.aspose.slides.jasperreports.ASPdfExporter;
 import com.aspose.slides.jasperreports.ASPptExporter;
-import com.aspose.slides.jasperreports.ASPptxExporter;
-import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
+import com.aspose.slides.jasperreports.License;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.HashMap;
+import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRExporterParameter;
 import net.sf.jasperreports.engine.JasperCompileManager;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
-import net.sf.jasperreports.engine.JasperReport;
 
 public class ExportAllFormats {
     public static void main(String[] args) throws Exception {
-        // Compile and fill the report once.
-        JasperReport report = JasperCompileManager.compileReport("hello.jrxml");
-        JasperPrint jasperPrint = JasperFillManager.fillReport(report, new HashMap<String, Object>(), new JREmptyDataSource());
+        String licensePath = System.getenv("ASPOSE_LICENSE_PATH");
+        License license = new License();
+        if (licensePath != null) {
+            try (InputStream input = Files.newInputStream(Path.of(licensePath))) {
+                license.setLicense(input);
+            }
+        }
+        if (license.isLicensed() != (licensePath != null)) {
+            throw new IllegalStateException("The exporter did not enter the requested license mode.");
+        }
 
-        // Export the same filled report with each exporter.
-        export(new ASPptExporter(), jasperPrint, "hello.ppt");
-        export(new ASPptxExporter(), jasperPrint, "hello.pptx");
-        export(new ASPdfExporter(), jasperPrint, "hello.pdf");
-        export(new ASHtmlExporter(), jasperPrint, "hello.html");
+        Path output = Files.createDirectories(Path.of("output"));
+        var design = JasperCompileManager.compileReport("hello.jrxml");
+        JasperPrint print = JasperFillManager.fillReport(design, new HashMap<>(), new JREmptyDataSource(1));
+        export(new ASPptExporter(), print, output.resolve("report.ppt"));
+        export(new ASPptxExporter(), print, output.resolve("report.pptx"));
+        export(new ASPdfExporter(), print, output.resolve("report.pdf"));
+        export(new ASHtmlExporter(), print, output.resolve("report.html"));
     }
 
-    private static void export(ASAbstractExporter exporter, JasperPrint jasperPrint, String outputFileName) throws JRException {
-        exporter.setParameter(JRExporterParameter.JASPER_PRINT, jasperPrint);
-        exporter.setParameter(JRExporterParameter.OUTPUT_FILE_NAME, outputFileName);
+    private static void export(ASAbstractExporter exporter, JasperPrint print, Path file) throws JRException {
+        exporter.setParameter(JRExporterParameter.JASPER_PRINT, print);
+        exporter.setParameter(JRExporterParameter.OUTPUT_FILE_NAME, file.toString());
         exporter.exportReport();
     }
 }
 ```
 
-Run it from the project folder:
-
-```bash
-mvn compile exec:java "-Dexec.mainClass=ExportAllFormats"
-```
-
-The program saves *hello.ppt*, *hello.pptx*, *hello.pdf* and *hello.html* in the project folder. The helper method takes `ASAbstractExporter`, the base class of all four exporters. Without a license, every output file carries the evaluation watermark — see [Evaluate Aspose.Slides](/slides/jasperreports/evaluate-aspose-slides/).
+From the extracted project directory, run `mvn compile exec:java "-Dexec.mainClass=ExportAllFormats"`. Open `output/report.ppt`, `output/report.pptx`, `output/report.pdf`, and `output/report.html`. Each shows “Hello from JasperReports!” on a single slide or page. The evaluation watermark can extend past the PDF page edges.
 
 ![A report exported to a presentation without a license](ppt-pptx-pdf-and-html-export_1.png)
 
-## **Map fonts**
+## Map fonts
 
-The PPT and PPTX exporters write the font names of the report design into the presentation unchanged. When a text element names no font, JasperReports uses its default font, `SansSerif`, which is a Java logical font name rather than an installed font. To replace such names, pass a map from report font names to the font names you want in the presentation in the `ASExporterParameters.PPT_FONT_MAP` parameter. The keys must match the font names in the report exactly, including case. Each value must be a font that Java finds on the machine that runs the export; the exporters ignore an entry whose font Java cannot find.
+For PPT and PPTX, pass a map using `ASExporterParameters.PPT_FONT_MAP`. Use the exact report font name, including case, as the key. The target font must be available to the export JVM. See [Export fonts and images to PPTX](/slides/jasperreports/examples/fonts-images/) for a tested mapping and its missing-font cases.
 
-Save this program as *src/main/java/MapFonts.java* in the same project. It exports *hello.jrxml* to PPTX with `SansSerif` replaced by Arial:
-
-```java
-import java.util.HashMap;
-import java.util.Map;
-
-import com.aspose.slides.jasperreports.ASExporterParameters;
-import com.aspose.slides.jasperreports.ASPptxExporter;
-import net.sf.jasperreports.engine.JREmptyDataSource;
-import net.sf.jasperreports.engine.JRExporterParameter;
-import net.sf.jasperreports.engine.JasperCompileManager;
-import net.sf.jasperreports.engine.JasperFillManager;
-import net.sf.jasperreports.engine.JasperPrint;
-import net.sf.jasperreports.engine.JasperReport;
-
-public class MapFonts {
-    public static void main(String[] args) throws Exception {
-        JasperReport report = JasperCompileManager.compileReport("hello.jrxml");
-        JasperPrint jasperPrint = JasperFillManager.fillReport(report, new HashMap<String, Object>(), new JREmptyDataSource());
-
-        // Map the report font name to the font name to write to the presentation.
-        Map<String, String> fontMap = new HashMap<String, String>();
-        fontMap.put("SansSerif", "Arial");
-
-        ASPptxExporter exporter = new ASPptxExporter();
-        exporter.setParameter(JRExporterParameter.JASPER_PRINT, jasperPrint);
-        exporter.setParameter(JRExporterParameter.OUTPUT_FILE_NAME, "hello-arial.pptx");
-        exporter.setParameter(ASExporterParameters.PPT_FONT_MAP, fontMap);
-        exporter.exportReport();
-    }
-}
-```
-
-Run it from the project folder:
-
-```bash
-mvn compile exec:java "-Dexec.mainClass=MapFonts"
-```
-
-In the saved *hello-arial.pptx*, the report's text uses Arial instead of `SansSerif`. On a machine where Java does not find Arial, such as a Linux system without it, the text keeps `SansSerif`. On JasperReports Server, set the same map through the `fontMap` property of the export parameters bean — see [Integration with JasperServer](/slides/jasperreports/integration-with-jasperserver/#set-font-mapping-and-the-license).
+Browse the other [JasperReports examples](/slides/jasperreports/examples/).
