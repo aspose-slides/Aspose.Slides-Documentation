@@ -30,9 +30,9 @@ description: "Convert PowerPoint presentations to HTML on Android. Use Aspose.Sl
 
 ## **Overview**
 
-Aspose.Slides for Android via Java can save PowerPoint presentations as HTML without Microsoft PowerPoint. The basic conversion is a single [Presentation](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presentation/) load and a `save` call with [SaveFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/saveformat/). Use [HtmlOptions](https://reference.aspose.com/slides/androidjava/com.aspose.slides/htmloptions/) when you need to control the exported layout, fonts, images, notes, comments, SVG output, or linked resources.
+Aspose.Slides for Android via Java can save PowerPoint presentations as HTML without Microsoft PowerPoint. Load the file into a [Presentation](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presentation/) object and call [save](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presentation/#save-java.lang.String-int-) with [SaveFormat.Html](https://reference.aspose.com/slides/androidjava/com.aspose.slides/saveformat/). Use [HtmlOptions](https://reference.aspose.com/slides/androidjava/com.aspose.slides/htmloptions/) when you need to control the exported layout, fonts, images, notes, comments, SVG output, or linked resources.
 
-This guide focuses on practical HTML export scenarios:
+This guide covers the following tasks.
 
 - Export a whole presentation or selected slides.
 - Generate fixed-layout, responsive, or SVG-based HTML.
@@ -41,7 +41,7 @@ This guide focuses on practical HTML export scenarios:
 - Embed fonts or save font files separately.
 - Choose how external resources and media files are written and referenced.
 
-By default, HTML export produces a self-contained HTML document where most resources are embedded. This is convenient for sharing one file, but it can increase output size. For web publishing, consider external resources, lower image DPI, and only embedding fonts that are not reliably available in the target environment.
+By default, HTML export produces a self-contained HTML document with most resources embedded. This is convenient for sharing one file, but it can increase output size. For web publishing, consider external resources, a lower image resolution, and embedding only the fonts your readers may be missing.
 
 ## **Convert a Presentation to HTML**
 
@@ -58,7 +58,7 @@ try {
 }
 ```
 
-This example writes one HTML file. The presentation object is disposed in the `finally` block, which releases file handles and rendering resources after export.
+This example writes one HTML file. Calling `dispose` in the `finally` block releases the presentation’s file handles and rendering resources after export.
 
 ## **Use HtmlOptions**
 
@@ -72,11 +72,11 @@ This example writes one HTML file. The presentation object is disposed in the `f
 - `SvgResponsiveLayout`: makes exported SVG content adapt to its container.
 - `ShowHiddenSlides`: includes hidden slides when required.
 
-The following sections show the most common options separately so you can combine only the ones your workflow needs.
+You can combine these settings in a single HTML export.
 
 ## **Convert Selected Slides to HTML**
 
-The `Presentation.save` overload that accepts slide numbers uses 1-based slide positions. The loop below saves every slide to a separate HTML file.
+The [Presentation.save](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presentation/#save-java.lang.String-int---int-) overload accepts slide numbers starting at 1. The loop adds 1 to each zero-based index and saves each slide to a separate HTML file.
 
 ```java
 import com.aspose.slides.*;
@@ -101,7 +101,7 @@ Use this pattern when a website or application needs one HTML page per slide. If
 
 ## **Create Responsive HTML**
 
-[ResponsiveHtmlController](https://reference.aspose.com/slides/androidjava/com.aspose.slides/responsivehtmlcontroller/) provides responsive HTML output through [HtmlFormatter](https://reference.aspose.com/slides/androidjava/com.aspose.slides/htmlformatter/). Use it when the exported page should adapt better to browser width.
+[ResponsiveHtmlController](https://reference.aspose.com/slides/androidjava/com.aspose.slides/responsivehtmlcontroller/) works with [HtmlFormatter](https://reference.aspose.com/slides/androidjava/com.aspose.slides/htmlformatter/) to make the exported page adapt to the width of the browser window.
 
 ```java
 import com.aspose.slides.*;
@@ -120,7 +120,7 @@ try {
 }
 ```
 
-For SVG-based responsive layout, set `SvgResponsiveLayout` on [HtmlOptions](https://reference.aspose.com/slides/androidjava/com.aspose.slides/htmloptions/). This is useful when the slide content is exported as scalable SVG markup.
+To make SVG slide content scale with its container, call `setSvgResponsiveLayout(true)` on [HtmlOptions](https://reference.aspose.com/slides/androidjava/com.aspose.slides/htmloptions/).
 
 ```java
 import com.aspose.slides.*;
@@ -138,13 +138,13 @@ try {
 
 ## **Include Speaker Notes and Comments**
 
-Use [NotesCommentsLayoutingOptions](https://reference.aspose.com/slides/androidjava/com.aspose.slides/notescommentslayoutingoptions/) through `HtmlOptions.SlidesLayoutOptions` to include speaker notes or comments. Notes and comments are hidden by default unless you choose their positions.
+Use [NotesCommentsLayoutingOptions](https://reference.aspose.com/slides/androidjava/com.aspose.slides/notescommentslayoutingoptions/) through `HtmlOptions.setSlidesLayoutOptions` to include speaker notes or comments. Notes and comments are hidden by default unless you choose their positions.
 
-Suppose the source presentation contains speaker notes:
+The source slide has speaker notes.
 
 ![Slide with speaker notes in PowerPoint](slide_with_notes.png)
 
-The following code exports the slide content with speaker notes below the slide.
+Calling `setNotesPosition` with `NotesPositions.BottomFull` places the full speaker notes below each slide.
 
 ```java
 import com.aspose.slides.*;
@@ -163,7 +163,7 @@ try {
 }
 ```
 
-The exported HTML includes the notes area:
+The notes appear beneath the slide in the exported HTML.
 
 ![HTML output with the slide and speaker notes](HTML_with_notes.png)
 
@@ -187,7 +187,7 @@ try {
 }
 ```
 
-By default, cropped areas of images may be removed from the exported output. Keep cropped data only when users must be able to recover or inspect those hidden image parts. Keeping it can increase the HTML size.
+HTML export may discard the cropped portions of images. Call `setDeletePicturesCroppedAreas(false)` to retain them if users need to inspect or recover them later. Retaining this data can increase the file size.
 
 ```java
 import com.aspose.slides.*;
@@ -224,7 +224,67 @@ try {
 }
 ```
 
-For a custom document header, a linked CSS file, or custom markup around slides and shapes, implement [IHtmlFormattingController](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ihtmlformattingcontroller/) and pass it to [HtmlFormatter](https://reference.aspose.com/slides/androidjava/com.aspose.slides/htmlformatter/) with `createCustomFormatter`.
+For a custom document header, a linked CSS file, or custom markup around slides and shapes, implement [IHtmlFormattingController](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ihtmlformattingcontroller/) and pass it to [HtmlFormatter.createCustomFormatter](https://reference.aspose.com/slides/androidjava/com.aspose.slides/htmlformatter/#createCustomFormatter-com.aspose.slides.IHtmlFormattingController-).
+
+### **Reserve Space for Each Slide**
+
+An absolutely positioned SVG takes up no space in the page flow. To keep a caption beneath each slide, open a container in [writeSlideStart](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ihtmlformattingcontroller/#writeSlideStart-com.aspose.slides.IHtmlGenerator-com.aspose.slides.ISlide-) and give it the exported slide's width and height. Close the container in [writeSlideEnd](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ihtmlformattingcontroller/#writeSlideEnd-com.aspose.slides.IHtmlGenerator-com.aspose.slides.ISlide-) before writing the caption.
+
+Read both dimensions from [getSlideImageSize](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ihtmlgenerator/#getSlideImageSize--). [getSlideImageSizeUnit](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ihtmlgenerator/#getSlideImageSizeUnit--) identifies their unit as an enumeration value, such as `SvgCoordinateUnit.Inch`. [getSlideImageSizeUnitCode](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ihtmlgenerator/#getSlideImageSizeUnitCode--) supplies the corresponding CSS suffix, such as `in`. Append it to each value. Assuming pixels or substituting the presentation's dimensions in points can give the container the wrong size.
+
+This example exports `two-slides.pptx`, a presentation with two slides, using the default SVG output. Java string concatenation uses a period as the decimal separator for the CSS dimensions regardless of the current locale.
+
+```java
+import com.aspose.slides.*;
+import com.aspose.slides.android.SizeF;
+
+class SlideContainerController implements IHtmlFormattingController {
+    @Override
+    public void writeDocumentStart(IHtmlGenerator generator, IPresentation presentation) {
+        generator.addHtml("<!doctype html><html><head><title>Slides</title><style>" +
+                ".slide { position: relative; } .slide > svg { position: absolute; top: 0; left: 0; }" +
+                "</style></head><body>");
+    }
+
+    @Override
+    public void writeSlideStart(IHtmlGenerator generator, ISlide slide) {
+        SizeF size = generator.getSlideImageSize();
+        String unit = generator.getSlideImageSizeUnitCode();
+        String style = "width:" + size.getWidth() + unit + ";height:" + size.getHeight() + unit;
+        generator.addHtml("<div class='slide' style='" + style + "'>");
+    }
+
+    @Override
+    public void writeSlideEnd(IHtmlGenerator generator, ISlide slide) {
+        generator.addHtml("</div><p>Slide " + slide.getSlideNumber() + "</p>");
+    }
+
+    @Override
+    public void writeDocumentEnd(IHtmlGenerator generator, IPresentation presentation) {
+        generator.addHtml("</body></html>");
+    }
+
+    @Override
+    public void writeShapeStart(IHtmlGenerator generator, IShape shape) { }
+
+    @Override
+    public void writeShapeEnd(IHtmlGenerator generator, IShape shape) { }
+}
+
+Presentation presentation = new Presentation("two-slides.pptx");
+try {
+    HtmlOptions options = new HtmlOptions();
+    options.setHtmlFormatter(HtmlFormatter.createCustomFormatter(new SlideContainerController()));
+
+    presentation.save("slides.html", SaveFormat.Html, options);
+} finally {
+    presentation.dispose();
+}
+```
+
+The container reserves space for the slide so the caption and the next slide follow it. The exported SVG keeps its own dimensions. For content that scales with the browser window, see [Create Responsive HTML](#create-responsive-html).
+
+![The same two slides overlap with automatic container height and appear above their captions with the height reported by the generator.](slide-container-height.png)
 
 ## **Embed Fonts**
 
@@ -235,7 +295,7 @@ import com.aspose.slides.*;
 
 Presentation presentation = new Presentation("presentation.pptx");
 try {
-    String[] fontNamesToExclude = { "Arial", "Calibri" };
+    String[] fontNamesToExclude = { "Arial" };
     EmbedAllFontsHtmlController fontController = new EmbedAllFontsHtmlController(fontNamesToExclude);
     HtmlFormatter formatter = HtmlFormatter.createCustomFormatter(fontController);
 
@@ -350,10 +410,10 @@ In this example, font files are saved to `html-output/fonts`, and the HTML refer
 
 Self-contained HTML is easy to move around, but embedded Base64 resources can make the file large. If your application needs external image files, implement [ILinkEmbedController](https://reference.aspose.com/slides/androidjava/com.aspose.slides/ilinkembedcontroller/) and pass it to the [HtmlOptions](https://reference.aspose.com/slides/androidjava/com.aspose.slides/htmloptions/) constructor.
 
-When you externalize resources, choose two paths deliberately:
+When you save resources separately, specify where to write the files and how the browser will find them.
 
 - The file system output path, where your application writes generated images, fonts, audio, or video.
-- The URL path, which is what the browser uses from the HTML document to load those files.
+- The URL path the browser uses to load those files from the HTML page.
 
 ## **Export Media Files**
 
@@ -361,9 +421,9 @@ When you externalize resources, choose two paths deliberately:
 
 - `path`: the directory where generated media files will be written.
 - `fileName`: the HTML file name being generated.
-- `baseUri`: an absolute URI for the media directory. It must parse as a URI, so pass a `file:///` or `http(s)://` string, not a plain file system path.
+- `baseUri`: the absolute URI prefix used in the HTML links to media files.
 
-Exported media files are referenced in the generated HTML by file name only, relative to the HTML document. So `path` must be the directory that also holds the HTML file, otherwise the browser cannot resolve the links. For local preview, build the `file:///` URI with `Paths.get(mediaDirectory).toUri().toString()`. For a deployed application, use the absolute URL of the published media directory.
+The generated HTML references media files by file name only, relative to the HTML document, so `path` must be the directory that also receives the HTML file. `baseUri` has to be an absolute URI: for local preview, build a `file:///` URI from the output directory; for a deployed application, use the absolute URL of the published directory.
 
 ```java
 import com.aspose.slides.*;
@@ -422,32 +482,30 @@ For batch conversion:
 
 ## **FAQ**
 
-### Are hyperlinks preserved in HTML output?
+**Are hyperlinks preserved in HTML output?**
 
 Yes. Presentation hyperlinks are exported to HTML and remain clickable when the target URL is valid.
 
-### Can I convert presentations to HTML in parallel?
+**Can I convert presentations to HTML in parallel?**
 
-Yes, but do not share one [Presentation](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presentation/) instance across threads. Process different files with separate presentation instances, separate streams, and separate output directories. See the [multithreading guidance](/slides/androidjava/multithreading/) for details.
+Yes. Use a separate [Presentation](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presentation/) instance for each thread. Give each conversion its own streams and output directory. See the [multithreading guidance](/slides/androidjava/multithreading/) for details.
 
-### Is a Presentation object thread-safe?
+**Is a Presentation object thread-safe?**
 
 No. A single [Presentation](https://reference.aspose.com/slides/androidjava/com.aspose.slides/presentation/) instance should be loaded, modified, saved, and disposed on one thread. For parallel work, create an independent instance per thread or process.
 
-### Why is the generated HTML file large?
+**Why is the generated HTML file large?**
 
 The default export can embed resources directly in the HTML. Embedded fonts, high-DPI images, media, SVG content, and retained cropped image areas also increase size. Use external resources, exclude common fonts from embedding, and lower `PicturesCompression` when smaller output is more important than maximum fidelity.
 
-### Why does a PowerPoint font size such as 24 pt appear as 17.999819 pt in HTML?
+**Why can font sizes look different in the exported HTML?**
 
-This can happen because PowerPoint and HTML use different DPI models. PowerPoint stores text sizes in typographic points based on 72 DPI, while HTML layout is based on CSS pixels in a 96 DPI model. When Aspose.Slides exports a presentation to HTML, the font size is translated between these systems, and the conversion may introduce small rounding differences.
+PowerPoint measures font sizes in points (72 per inch), while HTML can express them in CSS pixels (96 per inch). Check the units first. For example, 24 CSS pixels equal 18 pt. A small difference such as 17.999819 pt instead of 18 pt can result from rounding during conversion.
 
-These values do not indicate a real visual font-size change. They are only a mathematical side effect of converting text metrics between PowerPoint and HTML.
+**How should I choose baseUri for media export?**
 
-### How should I choose baseUri for media export?
+Choose `baseUri` from the browser's point of view and pass it as an absolute URI. For local preview, you can derive it from the output directory with `Paths.get(mediaDirectory).toUri().toString()`. For deployment, use the absolute URL of the published directory. The file system `path` and browser `baseUri` do not have to be the same string, but they must describe the same location, and that location has to be the directory holding the generated HTML file because media links are written relative to it.
 
-Pass `baseUri` as an absolute URI. A plain file system path or a relative path raises a URI format error in the [VideoPlayerHtmlController](https://reference.aspose.com/slides/androidjava/com.aspose.slides/videoplayerhtmlcontroller/) constructor. For local preview, derive it from the output directory with `Paths.get(mediaDirectory).toUri().toString()`. For deployment, use the absolute URL of the published media directory. Note that the generated `<video>` and `<img>` elements reference exported media by file name relative to the HTML document, so the file system `path` still has to be the directory that holds the HTML file.
+**Can I include hidden slides?**
 
-### Can I include hidden slides?
-
-Yes. Set `ShowHiddenSlides` to `true` on [HtmlOptions](https://reference.aspose.com/slides/androidjava/com.aspose.slides/htmloptions/) when hidden slides must be exported.
+Yes. Call `setShowHiddenSlides(true)` on [HtmlOptions](https://reference.aspose.com/slides/androidjava/com.aspose.slides/htmloptions/) when hidden slides must be exported.

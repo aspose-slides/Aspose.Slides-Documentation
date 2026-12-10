@@ -30,9 +30,9 @@ description: "Convert PowerPoint presentations to HTML in Python via Java. Use A
 
 ## **Overview**
 
-Aspose.Slides for Python via Java can save PowerPoint presentations as HTML without Microsoft PowerPoint. The basic conversion is a single [Presentation](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/) load and a [save](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/#save) call with [SaveFormat](https://reference.aspose.com/slides/python-java/aspose.slides/saveformat/). Use [HtmlOptions](https://reference.aspose.com/slides/python-java/aspose.slides/htmloptions/) when you need to control the exported layout, fonts, images, notes, comments, SVG output, or linked resources.
+Aspose.Slides for Python via Java can save PowerPoint presentations as HTML without Microsoft PowerPoint. Load the file into a [Presentation](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/) object and call [save](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/#save) with [SaveFormat.Html](https://reference.aspose.com/slides/python-java/aspose.slides/saveformat/#Html). Use [HtmlOptions](https://reference.aspose.com/slides/python-java/aspose.slides/htmloptions/) when you need to control the exported layout, fonts, images, notes, comments, SVG output, or linked resources.
 
-This guide focuses on practical HTML export scenarios:
+This guide covers the following tasks.
 
 - Export a whole presentation or selected slides.
 - Generate fixed-layout, responsive, or SVG-based HTML.
@@ -41,7 +41,7 @@ This guide focuses on practical HTML export scenarios:
 - Embed fonts or save font files separately.
 - Choose how external resources and media files are written and referenced.
 
-By default, HTML export produces a self-contained HTML document where most resources are embedded. This is convenient for sharing one file, but it can increase output size. For web publishing, consider external resources, lower image DPI, and only embedding fonts that are not reliably available in the target environment.
+By default, HTML export produces a self-contained HTML document with most resources embedded. This is convenient for sharing one file, but it can increase output size. For web publishing, consider external resources, a lower image resolution, and embedding only the fonts your readers may be missing.
 
 ## **Convert a Presentation to HTML**
 
@@ -65,7 +65,7 @@ finally:
 
 Each example loads `presentation.pptx` from the current working directory. Install Aspose.Slides for Python via Java and a compatible Java runtime before running it. The JVM is started once per Python process.
 
-This example writes one HTML file. The presentation object is disposed of in the `finally` block, which releases file handles and rendering resources after export.
+This example writes one HTML file. Calling [dispose](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/#dispose) in the `finally` block releases the presentationвЂ™s file handles and rendering resources after export.
 
 ## **Configure HTML Export**
 
@@ -79,11 +79,11 @@ This example writes one HTML file. The presentation object is disposed of in the
 - [setSvgResponsiveLayout](https://reference.aspose.com/slides/python-java/aspose.slides/htmloptions/#setSvgResponsiveLayout): makes exported SVG content adapt to its container.
 - [setShowHiddenSlides](https://reference.aspose.com/slides/python-java/aspose.slides/htmloptions/#setShowHiddenSlides): includes hidden slides when required.
 
-The following sections show the most common options separately so you can combine only the ones your workflow needs.
+You can combine these settings in a single HTML export.
 
 ## **Convert Selected Slides to HTML**
 
-The [Presentation.save](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/#save) overload that accepts slide numbers uses 1-based slide positions. The loop below saves every slide to a separate HTML file.
+The [Presentation.save](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/#save) overload accepts slide numbers starting at 1. The loop adds 1 to each zero-based index and saves each slide to a separate HTML file.
 
 ```python
 import jpype
@@ -110,7 +110,7 @@ Use this pattern when a website or application needs one HTML page per slide. If
 
 ## **Create Responsive HTML**
 
-[ResponsiveHtmlController](https://reference.aspose.com/slides/python-java/aspose.slides/responsivehtmlcontroller/) provides responsive HTML output through [HtmlFormatter](https://reference.aspose.com/slides/python-java/aspose.slides/htmlformatter/). Use it when the exported page should adapt better to browser width.
+[ResponsiveHtmlController](https://reference.aspose.com/slides/python-java/aspose.slides/responsivehtmlcontroller/) works with [HtmlFormatter](https://reference.aspose.com/slides/python-java/aspose.slides/htmlformatter/) to make the exported page adapt to the width of the browser window.
 
 ```python
 import jpype
@@ -134,7 +134,7 @@ finally:
     presentation.dispose()
 ```
 
-For SVG-based responsive layout, call [HtmlOptions.setSvgResponsiveLayout](https://reference.aspose.com/slides/python-java/aspose.slides/htmloptions/#setSvgResponsiveLayout) with `True`. This is useful when the slide content is exported as scalable SVG markup.
+To make SVG slide content scale with its container, call [HtmlOptions.setSvgResponsiveLayout](https://reference.aspose.com/slides/python-java/aspose.slides/htmloptions/#setSvgResponsiveLayout) with `True`.
 
 ```python
 import jpype
@@ -159,11 +159,11 @@ finally:
 
 Use [NotesCommentsLayoutingOptions](https://reference.aspose.com/slides/python-java/aspose.slides/notescommentslayoutingoptions/) through [HtmlOptions.setSlidesLayoutOptions](https://reference.aspose.com/slides/python-java/aspose.slides/htmloptions/#setSlidesLayoutOptions) to include speaker notes or comments. Notes and comments are hidden by default unless you choose their positions.
 
-Suppose the source presentation contains speaker notes:
+The source slide has speaker notes.
 
 ![Slide with speaker notes in PowerPoint](slide_with_notes.png)
 
-The following code exports the slide content with speaker notes below the slide.
+Calling [setNotesPosition](https://reference.aspose.com/slides/python-java/aspose.slides/notescommentslayoutingoptions/#setNotesPosition) with [NotesPositions.BottomFull](https://reference.aspose.com/slides/python-java/aspose.slides/notespositions/#BottomFull) places the full speaker notes below each slide.
 
 ```python
 import jpype
@@ -187,7 +187,7 @@ finally:
     presentation.dispose()
 ```
 
-The exported HTML includes the notes area:
+The notes appear beneath the slide in the exported HTML.
 
 ![HTML output with the slide and speaker notes](HTML_with_notes.png)
 
@@ -216,7 +216,7 @@ finally:
     presentation.dispose()
 ```
 
-By default, cropped areas of images may be removed from the exported output. Keep cropped data only when users must be able to recover or inspect those hidden image parts. Keeping it can increase the HTML size.
+HTML export may discard the cropped portions of images. Call [setDeletePicturesCroppedAreas](https://reference.aspose.com/slides/python-java/aspose.slides/htmloptions/#setDeletePicturesCroppedAreas) with `False` to retain them if users need to inspect or recover them later. Retaining this data can increase the file size.
 
 ```python
 import jpype
@@ -263,7 +263,72 @@ finally:
     presentation.dispose()
 ```
 
-For a custom document header, a linked CSS file, or custom markup around slides and shapes, use a custom formatting controller through a JPype interface proxy and pass it to [HtmlFormatter](https://reference.aspose.com/slides/python-java/aspose.slides/htmlformatter/) with [HtmlFormatter.createCustomFormatter](https://reference.aspose.com/slides/python-java/aspose.slides/htmlformatter/#createCustomFormatter).
+For a custom document header, a linked CSS file, or custom markup around slides and shapes, implement `IHtmlFormattingController` using a JPype proxy and pass it to [HtmlFormatter.createCustomFormatter](https://reference.aspose.com/slides/python-java/aspose.slides/htmlformatter/#createCustomFormatter).
+
+### **Reserve Space for Each Slide**
+
+An absolutely positioned SVG takes up no space in the page flow. To keep a caption beneath each slide, open a container in `writeSlideStart` and give it the exported slide's width and height. Close the container in `writeSlideEnd` before writing the caption.
+
+Read both dimensions from `getSlideImageSize`. `getSlideImageSizeUnit` identifies their unit as an enumeration value, such as `SvgCoordinateUnit.Inch`. `getSlideImageSizeUnitCode` supplies the corresponding CSS suffix, such as `in`. Append it to each value. Assuming pixels or substituting the presentation's dimensions in points can give the container the wrong size.
+
+This example exports `two-slides.pptx`, a presentation with two slides, using the default SVG output. Python f-string formatting uses a period as the decimal separator for the CSS dimensions regardless of the current locale.
+
+```python
+import jpype
+import asposeslides
+
+if not jpype.isJVMStarted():
+    jpype.startJVM()
+
+from asposeslides.api import HtmlFormatter, HtmlOptions, Presentation, SaveFormat
+
+
+@jpype.JImplements("com.aspose.slides.IHtmlFormattingController")
+class SlideContainerController:
+    @jpype.JOverride
+    def writeDocumentStart(self, generator, presentation):
+        generator.addHtml("<!doctype html><html><head><title>Slides</title><style>")
+        generator.addHtml(".slide { position: relative; } .slide > svg { position: absolute; top: 0; left: 0; }")
+        generator.addHtml("</style></head><body>")
+
+    @jpype.JOverride
+    def writeSlideStart(self, generator, slide):
+        size = generator.getSlideImageSize()
+        unit = generator.getSlideImageSizeUnitCode()
+        style = f"width:{size.getWidth()}{unit};height:{size.getHeight()}{unit}"
+        generator.addHtml(f"<div class='slide' style='{style}'>")
+
+    @jpype.JOverride
+    def writeSlideEnd(self, generator, slide):
+        generator.addHtml(f"</div><p>Slide {slide.getSlideNumber()}</p>")
+
+    @jpype.JOverride
+    def writeDocumentEnd(self, generator, presentation):
+        generator.addHtml("</body></html>")
+
+    @jpype.JOverride
+    def writeShapeStart(self, generator, shape):
+        pass
+
+    @jpype.JOverride
+    def writeShapeEnd(self, generator, shape):
+        pass
+
+
+presentation = Presentation("two-slides.pptx")
+try:
+    options = HtmlOptions()
+    formatter = HtmlFormatter.createCustomFormatter(SlideContainerController())
+    options.setHtmlFormatter(formatter)
+
+    presentation.save("slides.html", SaveFormat.Html, options)
+finally:
+    presentation.dispose()
+```
+
+The container reserves space for the slide so the caption and the next slide follow it. The exported SVG keeps its own dimensions. For content that scales with the browser window, see [Create Responsive HTML](#create-responsive-html).
+
+![The same two slides overlap with automatic container height and appear above their captions with the height reported by the generator.](slide-container-height.png)
 
 ## **Embed Fonts**
 
@@ -298,10 +363,10 @@ Exclude fonts only when you are confident that the target browsers or systems al
 
 Self-contained HTML is easy to move around, but embedded Base64 resources can make the file large. If your application needs external image files, implement a resource-linking controller through a JPype interface proxy and pass it to the [HtmlOptions](https://reference.aspose.com/slides/python-java/aspose.slides/htmloptions/) constructor.
 
-When you externalize resources, choose two paths deliberately:
+When you save resources separately, specify where to write the files and how the browser will find them.
 
 - The file system output path, where your application writes generated images, fonts, audio, or video.
-- The URL path, which is what the browser uses from the HTML document to load those files.
+- The URL path the browser uses to load those files from the HTML page.
 
 ## **Export Media Files**
 
@@ -368,9 +433,9 @@ Yes. Presentation hyperlinks are exported to HTML and remain clickable when the 
 
 **Can I convert presentations to HTML in parallel?**
 
-Yes, but do not share one [Presentation](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/) instance across threads. Process different files with separate presentation instances, separate streams, and separate output directories. See the [multithreading guidance](/slides/python-java/multithreading/) for details.
+Yes. Use a separate [Presentation](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/) instance for each thread. Give each conversion its own streams and output directory. See the [multithreading guidance](/slides/python-java/multithreading/) for details.
 
-**Is a presentation object thread-safe?**
+**Is a Presentation object thread-safe?**
 
 No. A single [Presentation](https://reference.aspose.com/slides/python-java/aspose.slides/presentation/) instance should be loaded, modified, saved, and disposed of on one thread. For parallel work, create an independent instance per thread or process.
 
@@ -378,9 +443,9 @@ No. A single [Presentation](https://reference.aspose.com/slides/python-java/aspo
 
 The default export can embed resources directly in the HTML. Embedded fonts, high-DPI images, media, SVG content, and retained cropped image areas also increase size. Use external resources, exclude common fonts from embedding, and pass a lower DPI value to [HtmlOptions.setPicturesCompression](https://reference.aspose.com/slides/python-java/aspose.slides/htmloptions/#setPicturesCompression) when smaller output is more important than maximum fidelity.
 
-**Why can font-size values in HTML differ from PowerPoint values?**
+**Why can font sizes look different in the exported HTML?**
 
-The exported page can use SVG coordinate systems and scaling transforms. A raw CSS or SVG font-size value alone does not describe the final displayed size. Compare the rendered slide at the intended zoom level, and check font availability if the text looks different.
+PowerPoint measures font sizes in points (72 per inch), while HTML can express them in CSS pixels (96 per inch). Check the units first. For example, 24 CSS pixels equal 18 pt. A small difference such as 17.999819 pt instead of 18 pt can result from rounding during conversion.
 
 **How should I choose baseUri for media export?**
 
