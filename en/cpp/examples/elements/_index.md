@@ -11,5 +11,7 @@ keywords:
 - presentation
 - C++
 - Aspose.Slides
-description: "Browse Aspose.Slides for C++ elements examples: add, style, and animate shapes, text, images, charts, and tables in PowerPoint and OpenDocument presentations."
+description: "Browse runnable Aspose.Slides for C++ examples for slides, shapes, text, charts, tables, comments, and media."
 ---
+
+Use the [C++ setup guide](/slides/cpp/examples/getting-started/) to install the tested 26.11 SDK and build tools. Each example below includes a CMake project with runnable programs and expected results.
