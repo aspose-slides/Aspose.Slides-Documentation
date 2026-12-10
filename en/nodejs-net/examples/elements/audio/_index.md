@@ -6,7 +6,7 @@ url: /nodejs-net/examples/elements/audio/
 description: "Embed, access and remove PowerPoint audio frames and set playback using Node.js via .NET."
 ---
 
-Embed the included short WAV tone, access its frame and set playback to start automatically. Create and remove a temporary duplicate frame before saving.
+Embed the included short WAV tone, access its frame and set automatic playback at the Loud volume preset. Create and remove a temporary duplicate frame before saving.
 
 [Download the complete project](example.zip), then follow the [setup guide](/slides/nodejs-net/examples/getting-started/). From the extracted folder, run `npm ci` and then `node audio.js`. The program writes `output/audio.pptx` and checks the saved presentation after reopening it.
 
@@ -14,7 +14,7 @@ Embed the included short WAV tone, access its frame and set playback to start au
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { License, Presentation, SaveFormat, AudioFrame, AudioPlayModePreset } = require('aspose.slides.via.net');
+const { License, Presentation, SaveFormat, AudioFrame, AudioPlayModePreset, AudioVolumeMode } = require('aspose.slides.via.net');
 
 if (process.env.ASPOSE_LICENSE_PATH) {
   new License().setLicense(process.env.ASPOSE_LICENSE_PATH);
@@ -31,6 +31,7 @@ try {
   const frame = shapes.get(0);
   assert.ok(frame instanceof AudioFrame);
   frame.playMode = AudioPlayModePreset.Auto;
+  frame.volume = AudioVolumeMode.Loud;
 
   const temporary = shapes.addAudioFrameEmbedded(210, 50, 100, 60, bytes);
   shapes.remove(temporary);
@@ -46,6 +47,7 @@ try {
     .filter(shape => shape instanceof AudioFrame);
   assert.equal(frames.length, 1);
   assert.equal(frames[0].playMode, AudioPlayModePreset.Auto);
+  assert.equal(frames[0].volume, AudioVolumeMode.Loud);
   const original = fs.readFileSync(path.join(__dirname, 'fixtures', 'tone.wav'));
   assert.deepEqual(Buffer.from(frames[0].embeddedAudio.binaryData), original);
 } finally {
