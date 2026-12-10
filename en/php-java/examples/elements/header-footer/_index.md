@@ -18,24 +18,38 @@ description: "Control headers and footers in PHP with Aspose.Slides: add or edit
 
 Shows how to add footers and update date and time placeholders using **Aspose.Slides for PHP via Java**.
 
+[Download the complete example project](example.zip) and follow its README to [set up the local bridge](/slides/php-java/examples/getting-started/). Run `python bridge.py run-all.php` from the extracted directory or pass an individual PHP filename. Linux users can use `python3`. The PHP files read the bundled fixtures and write their results beside the scripts. Examples that read a slide element print its observed value and save the same result as JSON.
+
 ## **Add a Footer**
 
 Add text to the footer area of a slide and make it visible.
 
 ```php
+<?php
+
+declare(strict_types=1);
+
+require_once __DIR__ . '/bootstrap.php';
+
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+
 function addHeaderFooter() {
     $presentation = new Presentation();
     try {
         $slide = $presentation->getSlides()->get_Item(0);
 
-        $slide->getHeaderFooterManager()->setFooterText("My footer");
-        $slide->getHeaderFooterManager()->setFooterVisibility(true);
+        $manager = $slide->getHeaderFooterManager();
+        $manager->setFooterVisibility(true);
+        $manager->setFooterText("My footer");
 
-        $presentation->save("footer.pptx", SaveFormat::Pptx);
+        $presentation->save(__DIR__ . '/footer.pptx', SaveFormat::Pptx);
     } finally {
         $presentation->dispose();
     }
 }
+
+addHeaderFooter();
 ```
 
 ## **Update Date and Time**
@@ -43,17 +57,29 @@ function addHeaderFooter() {
 Modify the date and time placeholder on a slide.
 
 ```php
+<?php
+
+declare(strict_types=1);
+
+require_once __DIR__ . '/bootstrap.php';
+
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+
 function updateDateTime() {
     $presentation = new Presentation();
     try {
         $slide = $presentation->getSlides()->get_Item(0);
 
-        $slide->getHeaderFooterManager()->setDateTimeText("01/01/2024");
-        $slide->getHeaderFooterManager()->setDateTimeVisibility(true);
+        $manager = $slide->getHeaderFooterManager();
+        $manager->setDateTimeVisibility(true);
+        $manager->setDateTimeText("01/01/2024");
 
-        $presentation->save("datetime.pptx", SaveFormat::Pptx);
+        $presentation->save(__DIR__ . '/datetime.pptx', SaveFormat::Pptx);
     } finally {
         $presentation->dispose();
     }
 }
+
+updateDateTime();
 ```

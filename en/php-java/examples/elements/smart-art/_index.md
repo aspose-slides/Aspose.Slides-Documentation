@@ -20,11 +20,23 @@ description: "Build and edit SmartArt in PHP with Aspose.Slides: add nodes, chan
 
 Shows how to add SmartArt graphics, access them, remove them, and change layouts using **Aspose.Slides for PHP via Java**.
 
+[Download the complete example project](example.zip) and follow its README to [set up the local bridge](/slides/php-java/examples/getting-started/). Run `python bridge.py run-all.php` from the extracted directory or pass an individual PHP filename. Linux users can use `python3`. The PHP files read the bundled fixtures and write their results beside the scripts. Examples that read a slide element print its observed value and save the same result as JSON.
+
 ## **Add SmartArt**
 
 Insert a SmartArt graphic using one of the built-in layouts.
 
 ```php
+<?php
+
+declare(strict_types=1);
+
+require_once __DIR__ . '/bootstrap.php';
+
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+use aspose\slides\SmartArtLayoutType;
+
 function addSmartArt() {
     $presentation = new Presentation();
     try {
@@ -32,11 +44,13 @@ function addSmartArt() {
 
         $smart = $slide->getShapes()->addSmartArt(50, 50, 400, 300, SmartArtLayoutType::BasicProcess);
 
-        $presentation->save("smart_art.pptx", SaveFormat::Pptx);
+        $presentation->save(__DIR__ . '/smart_art.pptx', SaveFormat::Pptx);
     } finally {
         $presentation->dispose();
     }
 }
+
+addSmartArt();
 ```
 
 ## **Access SmartArt**
@@ -44,8 +58,16 @@ function addSmartArt() {
 Retrieve the first SmartArt object on a slide.
 
 ```php
+<?php
+
+declare(strict_types=1);
+
+require_once __DIR__ . '/bootstrap.php';
+
+use aspose\slides\Presentation;
+
 function accessSmartArt() {
-    $presentation = new Presentation("smart_art.pptx");
+    $presentation = new Presentation(__DIR__ . '/fixtures/smart_art.pptx');
     try {
         $slide = $presentation->getSlides()->get_Item(0);
 
@@ -54,15 +76,20 @@ function accessSmartArt() {
         $shapeCount = java_values($slide->getShapes()->size());
         for ($index = 0; $index < $shapeCount; $index++) {
             $shape = $slide->getShapes()->get_Item($index);
-            if (java_instanceof($shape, new JavaClass("com.aspose.slides.SmartArt"))) {
+            if (java_instanceof($shape, java("com.aspose.slides.SmartArt"))) {
                 $firstSmartArt = $shape;
                 break;
             }
         }
+        $value = java_values($firstSmartArt->getLayout());
+        echo json_encode($value, JSON_THROW_ON_ERROR) . PHP_EOL;
+        file_put_contents(__DIR__ . '/accessSmartArt.json', json_encode(['value' => $value], JSON_THROW_ON_ERROR));
     } finally {
         $presentation->dispose();
     }
 }
+
+accessSmartArt();
 ```
 
 ## **Remove SmartArt**
@@ -70,8 +97,17 @@ function accessSmartArt() {
 Delete a SmartArt shape from the slide.
 
 ```php
+<?php
+
+declare(strict_types=1);
+
+require_once __DIR__ . '/bootstrap.php';
+
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+
 function removeSmartArt() {
-    $presentation = new Presentation("smart_art.pptx");
+    $presentation = new Presentation(__DIR__ . '/fixtures/smart_art.pptx');
     try {
         $slide = $presentation->getSlides()->get_Item(0);
 
@@ -80,11 +116,13 @@ function removeSmartArt() {
 
         $slide->getShapes()->remove($smartArt);
 
-        $presentation->save("smart_art_removed.pptx", SaveFormat::Pptx);
+        $presentation->save(__DIR__ . '/smart_art_removed.pptx', SaveFormat::Pptx);
     } finally {
         $presentation->dispose();
     }
 }
+
+removeSmartArt();
 ```
 
 ## **Change SmartArt Layout**
@@ -92,8 +130,18 @@ function removeSmartArt() {
 Update the layout type of an existing SmartArt graphic.
 
 ```php
+<?php
+
+declare(strict_types=1);
+
+require_once __DIR__ . '/bootstrap.php';
+
+use aspose\slides\Presentation;
+use aspose\slides\SaveFormat;
+use aspose\slides\SmartArtLayoutType;
+
 function changeSmartArtLayout() {
-    $presentation = new Presentation("smart_art.pptx");
+    $presentation = new Presentation(__DIR__ . '/fixtures/smart_art.pptx');
     try {
         $slide = $presentation->getSlides()->get_Item(0);
 
@@ -103,9 +151,11 @@ function changeSmartArtLayout() {
         // Change the layout of the SmartArt.
         $smartArt->setLayout(SmartArtLayoutType::VerticalPictureList);
 
-        $presentation->save("smart_art_layout_changed.pptx", SaveFormat::Pptx);
+        $presentation->save(__DIR__ . '/smart_art_layout_changed.pptx', SaveFormat::Pptx);
     } finally {
         $presentation->dispose();
     }
 }
+
+changeSmartArtLayout();
 ```
