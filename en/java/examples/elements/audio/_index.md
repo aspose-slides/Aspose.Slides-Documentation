@@ -190,7 +190,7 @@ public class RemoveAudio {
 
 ## **Set Audio Playback**
 
-Configure the audio frame to play automatically when the slide appears.
+Configure the audio frame to play automatically at the `Loud` volume preset when the slide appears.
 
 ```java
 import com.aspose.slides.*;
@@ -213,8 +213,9 @@ public class SetAudioPlayback {
             IAudioFrame audioFrame = slide.getShapes().addAudioFrameEmbedded(
                     50, 50, 100, 100, new ByteArrayInputStream(Files.readAllBytes(Path.of("fixtures/tone.wav"))));
 
-            // Play automatically when the slide appears.
+            // Set the playback trigger and an audible volume.
             audioFrame.setPlayMode(AudioPlayModePreset.Auto);
+            audioFrame.setVolume(AudioVolumeMode.Loud);
             verify(presentation);
             presentation.save(output.toString(), SaveFormat.Pptx);
         } finally {
@@ -231,7 +232,14 @@ public class SetAudioPlayback {
 
     private static void verify(Presentation deck) throws Exception {
         IShapeCollection shapes = deck.getSlides().get_Item(0).getShapes();
-        require(shapes.get_Item(0) instanceof IAudioFrame item && item.getEmbeddedAudio() != null && java.util.Arrays.equals(item.getEmbeddedAudio().getBinaryData(), Files.readAllBytes(Path.of("fixtures/tone.wav"))) && item.getPlayMode() == AudioPlayModePreset.Auto, "Expected the embedded sample WAV data");
+        if (!(shapes.get_Item(0) instanceof IAudioFrame audioFrame)) {
+            throw new IllegalStateException("Expected an audio frame");
+        }
+        require(audioFrame.getEmbeddedAudio() != null
+                && java.util.Arrays.equals(audioFrame.getEmbeddedAudio().getBinaryData(),
+                        Files.readAllBytes(Path.of("fixtures/tone.wav"))), "Expected the embedded sample WAV data");
+        require(audioFrame.getPlayMode() == AudioPlayModePreset.Auto, "Expected automatic playback");
+        require(audioFrame.getVolume() == AudioVolumeMode.Loud, "Expected the Loud volume preset");
     }
 
     private static void require(boolean condition, String message) {
