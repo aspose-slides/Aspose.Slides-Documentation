@@ -9,7 +9,7 @@ feature_group: slides
 translationKey: slides-feature-custom-xml
 feature_catalogue_version: 3
 feature_guides:
-- /slides/net/managing-tags-and-custom-data/
+- /slides/net/manage-custom-xml-parts/
 ---
 
 ## **Overview**
@@ -48,6 +48,6 @@ Yes. Add the part to the shape’s custom-data collection when the data belongs 
 
 ## **Guides**
 
-- [Manage Tags and Custom Data in Presentations in .NET](/slides/net/managing-tags-and-custom-data/)
+- [Manage Custom XML Parts in PowerPoint Presentations in .NET](/slides/net/manage-custom-xml-parts/)
 
 Related feature: [Add custom document properties](/slides/features/custom-properties/).
