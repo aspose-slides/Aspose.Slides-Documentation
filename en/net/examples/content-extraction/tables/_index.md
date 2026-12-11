@@ -132,7 +132,7 @@ Rows and columns in each table are zero-based; slide numbers are one-based. JSON
 ## **Learn more**
 
 - [Manage Presentation Tables in .NET](/slides/net/manage-table/)
-- [Manage Table Cells in Presentations in .NET](/slides/net/manage-cells/)
+- [Identify a Merged Table Cell in .NET](/slides/net/merge-and-split-table-cells/)
 
 
 ## **Open and run the complete project**

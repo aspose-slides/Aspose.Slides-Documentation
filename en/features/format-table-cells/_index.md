@@ -9,7 +9,7 @@ feature_group: tables
 translationKey: slides-feature-format-table-cells
 feature_catalogue_version: 3
 feature_guides:
-- /slides/net/manage-cells/
+- /slides/net/format-table-cells/
 ---
 
 ## **Overview**
@@ -64,6 +64,6 @@ Cell fill paints the background. Text formatting applies to the paragraphs and p
 
 ## **Guides**
 
-- [Manage Table Cells in Presentations in .NET](/slides/net/manage-cells/)
+- [Format PowerPoint Table Cells in .NET](/slides/net/format-table-cells/)
 
 Related feature: [Apply table styles](/slides/features/table-styles/).

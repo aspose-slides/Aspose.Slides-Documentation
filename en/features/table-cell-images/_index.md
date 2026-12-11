@@ -9,7 +9,7 @@ feature_group: tables
 translationKey: slides-feature-table-cell-images
 feature_catalogue_version: 3
 feature_guides:
-- /slides/net/manage-cells/
+- /slides/net/format-table-cells/
 ---
 
 ## **Overview**
@@ -63,6 +63,6 @@ Choose picture-fill settings such as stretch or tile according to the desired re
 
 ## **Guides**
 
-- [Manage Table Cells in Presentations in .NET](/slides/net/manage-cells/)
+- [Add an Image Inside a Table Cell in .NET](/slides/net/format-table-cells/)
 
 Related feature: [Add pictures to slides](/slides/features/picture-frames/).
