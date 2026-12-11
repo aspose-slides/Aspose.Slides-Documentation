@@ -140,7 +140,7 @@ CSV parsing uses the .NET TextFieldParser and invariant number/date conversion. 
 
 - [Manage Presentation Tables in .NET](/slides/net/manage-table/)
 - [Manage Rows and Columns in PowerPoint Tables in .NET](/slides/net/manage-rows-and-columns/)
-- [Manage Table Cells in Presentations in .NET](/slides/net/manage-cells/)
+- [Format PowerPoint Table Cells in .NET](/slides/net/format-table-cells/)
 
 
 ## **Open and run the complete project**

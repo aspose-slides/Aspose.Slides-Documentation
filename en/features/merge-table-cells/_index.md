@@ -9,7 +9,7 @@ feature_group: tables
 translationKey: slides-feature-merge-table-cells
 feature_catalogue_version: 3
 feature_guides:
-- /slides/net/manage-cells/
+- /slides/net/merge-and-split-table-cells/
 ---
 
 ## **Overview**
@@ -62,6 +62,6 @@ Read the merged cell’s first row and first column indices. Use that origin cel
 
 ## **Guides**
 
-- [Manage Table Cells in Presentations in .NET](/slides/net/manage-cells/)
+- [Merge Table Cells in .NET](/slides/net/merge-and-split-table-cells/)
 
 Related feature: [Create tables on slides](/slides/features/create-tables/).

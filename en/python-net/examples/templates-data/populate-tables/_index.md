@@ -130,4 +130,4 @@ print(result)
 
 A header-only CSV produces a header-only table. The example rejects a missing field, an invalid date, or a locale-formatted amount. To try your own CSV, append its path to your platform’s `example.py` command.
 
-See also [Manage table rows and columns](/slides/python-net/manage-rows-and-columns/), [Work with table cells](/slides/python-net/manage-cells/).
+See also [Manage table rows and columns](/slides/python-net/manage-rows-and-columns/), [Format PowerPoint table cells](/slides/python-net/format-table-cells/).
