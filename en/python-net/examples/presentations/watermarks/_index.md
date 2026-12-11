@@ -145,4 +145,4 @@ Compare `output/text-watermark.pptx`, `output/image-watermark.pptx`, and `output
 
 A watermark is a visual label. Readers who can edit the presentation can remove it.
 
-See also [Add a watermark](/slides/python-net/watermark/), [Tag shapes](/slides/python-net/managing-tags-and-custom-data/).
+See also [Add a watermark](/slides/python-net/watermark/), [Tag shapes](/slides/python-net/manage-presentation-tags/).
