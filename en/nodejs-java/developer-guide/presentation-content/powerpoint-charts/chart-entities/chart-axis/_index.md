@@ -31,9 +31,9 @@ This article explains how to customize chart axes with Aspose.Slides for Node.js
 
 ## **Get the Max Values on the Vertical Axis on Charts**
 
-Create a [Presentation](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presentation/) and add an area chart with default data. Call [validateChartLayout](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chart/validatechartlayout/) before reading calculated axis values so that the chart layout is up to date.
+Create a [Presentation](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presentation/) and add an area chart with default data. Call [validateChartLayout](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chart/#validateChartLayout) before reading calculated axis values so that the chart layout is up to date.
 
-Read [getActualMaxValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/getactualmaxvalue/) and [getActualMinValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/getactualminvalue/) for the axis limits, and [getActualMajorUnit](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/getactualmajorunit/) and [getActualMinorUnit](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/getactualminorunit/) for the tick intervals. [getActualMajorUnitScale](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/getactualmajorunitscale/) and [getActualMinorUnitScale](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/getactualminorunitscale/) provide time-unit scales, which are relevant to date axes. The example stores these values in local variables and saves the chart.
+Read [getActualMaxValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/#getActualMaxValue) and [getActualMinValue](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/#getActualMinValue) for the axis limits, and [getActualMajorUnit](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/#getActualMajorUnit) and [getActualMinorUnit](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/#getActualMinorUnit) for the tick intervals. [getActualMajorUnitScale](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/#getActualMajorUnitScale) and [getActualMinorUnitScale](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/#getActualMinorUnitScale) provide time-unit scales, which are relevant to date axes. The example stores these values in local variables and saves the chart.
 
 ```javascript
 var aspose = aspose || {};
@@ -63,7 +63,7 @@ try {
 
 ## **Swap the Data between Axes**
 
-Use [switchRowColumn](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdata/switchrowcolumn/) to exchange the roles of series and categories in chart data. Each former category becomes a series, and each former series becomes a category. This changes how the data is grouped; it does not exchange the horizontal and vertical axes. The example uses [setRange](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdata/setrange/) to bind the default data to `Sheet1!A1:D5`, including the header row and category column, before switching rows and columns. It saves a chart with four series and three categories.
+Use [switchRowColumn](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdata/#switchRowColumn) to exchange the roles of series and categories in chart data. Each former category becomes a series, and each former series becomes a category. This changes how the data is grouped; it does not exchange the horizontal and vertical axes. The example uses [setRange](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdata/#setRange) to bind the default data to `Sheet1!A1:D5`, including the header row and category column, before switching rows and columns. It saves a chart with four series and three categories.
 
 ```javascript
 var aspose = aspose || {};
@@ -85,7 +85,7 @@ try {
 
 ## **Reverse the Plotting Order of an Axis**
 
-Use [setPlotOrderReversed](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/setplotorderreversed/) to reverse a category or value axis. For example, a horizontal bar chart can show project stages from top to bottom in the same order as the worksheet: Planning, Development, Testing. Reversing an axis changes the plotting direction; it does not sort or rearrange the workbook data. By comparison, [switchRowColumn](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdata/switchrowcolumn/) exchanges the roles of series and categories.
+Use [setPlotOrderReversed](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/#setPlotOrderReversed) to reverse a category or value axis. For example, a horizontal bar chart can show project stages from top to bottom in the same order as the worksheet: Planning, Development, Testing. Reversing an axis changes the plotting direction; it does not sort or rearrange the workbook data. By comparison, [switchRowColumn](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdata/#switchRowColumn) exchanges the roles of series and categories.
 
 The following example creates a horizontal bar chart with three stages and one series. It saves a presentation with three slides: normal order, reversed categories, and reversed values. Each copy uses the same dataset, and only one axis is reversed on each copy.
 
@@ -134,7 +134,7 @@ try {
 }
 ```
 
-Reversing an axis can also move the perpendicular axis to the opposite side of the plot. [setCrossType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/setcrosstype/) controls where the other axis crosses the axis being configured. In slide 2, calling it with `aspose.slides.CrossesType.Maximum` on the reversed category axis keeps the horizontal value axis at the bottom. For a specific crossing point, use [setCrossAt](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/setcrossat/). Check the crossing settings when changing direction, especially if the chart already has a custom crossing point. Call `setPlotOrderReversed` with `false` to restore the normal plotting direction; crossing settings are separate.
+Reversing an axis can also move the perpendicular axis to the opposite side of the plot. [setCrossType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/#setCrossType) controls where the other axis crosses the axis being configured. In slide 2, calling it with `aspose.slides.CrossesType.Maximum` on the reversed category axis keeps the horizontal value axis at the bottom. For a specific crossing point, use [setCrossAt](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/#setCrossAt). Check the crossing settings when changing direction, especially if the chart already has a custom crossing point. Call `setPlotOrderReversed` with `false` to restore the normal plotting direction; crossing settings are separate.
 
 | Normal order (slide 1) | Reversed categories (slide 2) | Reversed values (slide 3) |
 | --- | --- | --- |
@@ -143,7 +143,7 @@ Reversing an axis can also move the perpendicular axis to the opposite side of t
 
 ## **Disable the Vertical Axis for Line Charts**
 
-Call [setVisible](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/setvisible/) with `false` on the vertical axis to hide it. The example creates a line chart with default data and saves it with the vertical axis hidden.
+Call [setVisible](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/#setVisible) with `false` on the vertical axis to hide it. The example creates a line chart with default data and saves it with the vertical axis hidden.
 
 ```javascript
 var aspose = aspose || {};
@@ -164,7 +164,7 @@ try {
 
 ## **Disable the Horizontal Axis for Line Charts**
 
-Call [setVisible](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/setvisible/) with `false` on the horizontal axis to hide it. The example creates a line chart with default data and saves it with the horizontal axis hidden.
+Call [setVisible](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/#setVisible) with `false` on the horizontal axis to hide it. The example creates a line chart with default data and saves it with the horizontal axis hidden.
 
 ```javascript
 var aspose = aspose || {};
@@ -185,7 +185,7 @@ try {
 
 ## **Show or Hide Chart Gridlines**
 
-Call [getShowMajorGridLines](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/getshowmajorgridlines/) and [getShowMinorGridLines](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/getshowminorgridlines/) to check which gridlines an axis displays. To show minor gridlines, use [getMinorGridLinesFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/getminorgridlinesformat/) and set the line fill to a solid, visible color. To hide them, set the fill to [FillType.NoFill](https://reference.aspose.com/slides/nodejs-java/aspose.slides/filltype/). Use [getMajorGridLinesFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/getmajorgridlinesformat/) to change the line fill for major gridlines in the same way. Changing the fill preserves axis visibility and tick marks.
+Call [getShowMajorGridLines](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/#getShowMajorGridLines) and [getShowMinorGridLines](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/#getShowMinorGridLines) to check which gridlines an axis displays. To show minor gridlines, use [getMinorGridLinesFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/#getMinorGridLinesFormat) and set the line fill to a solid, visible color. To hide them, set the fill to [FillType.NoFill](https://reference.aspose.com/slides/nodejs-java/aspose.slides/filltype/). Use [getMajorGridLinesFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/#getMajorGridLinesFormat) to change the line fill for major gridlines in the same way. Changing the fill preserves axis visibility and tick marks.
 
 The vertical axis of this clustered column chart initially shows only major gridlines. The example displays the minor gridlines in dark orange, then hides them again before saving the presentation. It prints the gridline visibility at each step.
 
@@ -223,7 +223,7 @@ try {
 
 ## **Change a Category Axis**
 
-Use [setCategoryAxisType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/setcategoryaxistype/) to choose a date or text category axis. This example requires `ExistingChart.pptx`, with a chart as the first shape on the first slide and category cells containing numeric Excel date values. It changes the horizontal axis to a date axis. Calling [setAutomaticMajorUnit](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/setautomaticmajorunit/) with `false`, [setMajorUnit](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/setmajorunit/) with `1`, and [setMajorUnitScale](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/setmajorunitscale/) with `TimeUnitType.Months` places major ticks at one-month intervals.
+Use [setCategoryAxisType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/#setCategoryAxisType) to choose a date or text category axis. This example requires `ExistingChart.pptx`, with a chart as the first shape on the first slide and category cells containing numeric Excel date values. It changes the horizontal axis to a date axis. Calling [setAutomaticMajorUnit](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/#setAutomaticMajorUnit) with `false`, [setMajorUnit](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/#setMajorUnit) with `1`, and [setMajorUnitScale](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/#setMajorUnitScale) with `TimeUnitType.Months` places major ticks at one-month intervals.
 
 ```javascript
 var aspose = aspose || {};
@@ -247,11 +247,11 @@ try {
 
 ### **Determine the Category Axis Type from Data**
 
-Call [setCategoryAxisTypeAutomatically](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/setcategoryaxistypeautomatically/) after populating the categories, then read [getCategoryAxisType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/getcategoryaxistype/) to inspect the selection. This is useful when the same chart receives either text labels or numeric date values. The method determines the type when called; it does not enable a persistent mode that reevaluates later data changes. Call it again after replacing the categories.
+Call [setCategoryAxisTypeAutomatically](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/#setCategoryAxisTypeAutomatically) after populating the categories, then read [getCategoryAxisType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/#getCategoryAxisType) to inspect the selection. This is useful when the same chart receives either text labels or numeric date values. The method determines the type when called; it does not enable a persistent mode that reevaluates later data changes. Call it again after replacing the categories.
 
-The following example creates a chart with text categories and prints `true` when the selected type is `CategoryAxisType.Text`. It then replaces the category cell values with dates and calls the method again, printing `true` when the selected type is `CategoryAxisType.Date`. Dates are stored as numeric OLE Automation values, calculated for these dates as the number of days since December 30, 1899, rather than date strings. The JavaScript calculation uses UTC timestamps and divides the difference by 86,400,000 milliseconds per day; month indices are zero-based. Use `java.newDouble` to pass each date value to Java as a double. [setCustomNumberFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatacell/setcustomnumberformat/) controls how those values are displayed; it does not convert text into numeric dates. For more on category cells, see [Chart Workbook](/slides/nodejs-java/chart-workbook/).
+The following example creates a chart with text categories and prints `true` when the selected type is `CategoryAxisType.Text`. It then replaces the category cell values with dates and calls the method again, printing `true` when the selected type is `CategoryAxisType.Date`. Dates are stored as numeric OLE Automation values, calculated for these dates as the number of days since December 30, 1899, rather than date strings. The JavaScript calculation uses UTC timestamps and divides the difference by 86,400,000 milliseconds per day; month indices are zero-based. Use `java.newDouble` to pass each date value to Java as a double. [setCustomNumberFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/chartdatacell/#setCustomNumberFormat) controls how those values are displayed; it does not convert text into numeric dates. For more on category cells, see [Choose How to Store Category Labels](/slides/nodejs-java/manage-chart-workbook-data/#choose-how-to-store-category-labels).
 
-Use automatic determination when the input is known to contain text categories or numeric dates, as in this example. For ordinary numeric labels, mixed categories, or empty data, explicitly call [setCategoryAxisType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/setcategoryaxistype/) to match the intended meaning. Numeric values alone do not establish that the categories represent dates.
+Use automatic determination when the input is known to contain text categories or numeric dates, as in this example. For ordinary numeric labels, mixed categories, or empty data, explicitly call [setCategoryAxisType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/#setCategoryAxisType) to match the intended meaning. Numeric values alone do not establish that the categories represent dates.
 
 ```javascript
 var aspose = aspose || {};
@@ -307,7 +307,7 @@ try {
 
 ## **Control Category Axis Label Intervals**
 
-When a chart has many categories, reduce the number of visible axis labels without removing categories or data points. Call [setAutomaticTickLabelSpacing](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/setautomaticticklabelspacing/) with `false`, then pass the desired category interval to [setTickLabelSpacing](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/setticklabelspacing/). For text categories in their normal order, counting starts at the first category:
+When a chart has many categories, reduce the number of visible axis labels without removing categories or data points. Call [setAutomaticTickLabelSpacing](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/#setAutomaticTickLabelSpacing) with `false`, then pass the desired category interval to [setTickLabelSpacing](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/#setTickLabelSpacing). For text categories in their normal order, counting starts at the first category:
 
 | Interval | Labels displayed in the example |
 | --- | --- |
@@ -317,7 +317,7 @@ When a chart has many categories, reduce the number of visible axis labels witho
 
 An interval of `3` displays every third label, leaving two labels hidden between displayed labels. It does not remove the corresponding columns. Automatic spacing chooses an interval based on the available space; it does not necessarily display every label.
 
-Tick marks have separate controls. Call [setAutomaticTickMarksSpacing](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/setautomatictickmarksspacing/) with `false` and use [setTickMarksSpacing](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/settickmarksspacing/) to set their interval. For example, `1` keeps a tick mark at every category interval while labels appear only every third category. Use [setMajorTickMark](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/setmajortickmark/) with a visible style so you can see the result. Calling either automatic-spacing setter with `true` again lets the chart choose that interval again.
+Tick marks have separate controls. Call [setAutomaticTickMarksSpacing](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/#setAutomaticTickMarksSpacing) with `false` and use [setTickMarksSpacing](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/#setTickMarksSpacing) to set their interval. For example, `1` keeps a tick mark at every category interval while labels appear only every third category. Use [setMajorTickMark](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/#setMajorTickMark) with a visible style so you can see the result. Calling either automatic-spacing setter with `true` again lets the chart choose that interval again.
 
 The following self-contained example creates 24 categories and one series, then saves three slides in `CategoryAxisIntervals.pptx`: automatic spacing, manual label spacing with independent tick marks, and restored automatic spacing. The two copies retain the original chart data. No input presentation is required. Horizontal label text makes the difference in density easy to see.
 
@@ -385,13 +385,13 @@ try {
 
 ### **Choose the Correct Axis and Interval**
 
-Use this category-count interval for a text category axis, such as the category axis of a column, line, area, or bar chart. In a column chart, it is the horizontal axis. In a horizontal bar chart, the category axis is vertical, so apply these settings to the axis returned by [getVerticalAxis](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axesmanager/getverticalaxis/). Tick-mark spacing also applies to a series axis in charts that have one.
+Use this category-count interval for a text category axis, such as the category axis of a column, line, area, or bar chart. In a column chart, it is the horizontal axis. In a horizontal bar chart, the category axis is vertical, so apply these settings to the axis returned by [getVerticalAxis](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axesmanager/#getVerticalAxis). Tick-mark spacing also applies to a series axis in charts that have one.
 
-Do not use category label spacing to set the numeric scale of a value axis. On a value axis, [setMajorUnit](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/setmajorunit/) specifies a difference in values: for example, a major unit of `10` produces ticks at 0, 10, 20, and so on when the axis starts at zero. A category label interval of `3` instead counts category positions, regardless of their data values. Scatter and bubble charts use value axes rather than a text category axis. For a date axis, use time-based major units and scales as described in [Change a Category Axis](#change-a-category-axis).
+Do not use category label spacing to set the numeric scale of a value axis. On a value axis, [setMajorUnit](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/#setMajorUnit) specifies a difference in values: for example, a major unit of `10` produces ticks at 0, 10, 20, and so on when the axis starts at zero. A category label interval of `3` instead counts category positions, regardless of their data values. Scatter and bubble charts use value axes rather than a text category axis. For a date axis, use time-based major units and scales as described in [Change a Category Axis](#change-a-category-axis).
 
 ## **Set the Date Format for Category Axis Values**
 
-The example replaces the default chart data with four annual values. Dates are stored as OLE Automation serial numbers in the first worksheet (index `0`), calculated as the number of days since December 30, 1899, for these dates. The JavaScript calculation uses UTC timestamps and divides the difference by 86,400,000 milliseconds per day. Use [setCategoryAxisType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/setcategoryaxistype/) with `CategoryAxisType.Date`, call [setNumberFormatLinkedToSource](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/setnumberformatlinkedtosource/) with `false`, and pass `yyyy` to [setNumberFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/setnumberformat/) so the category labels display four-digit years independently of the cell formatting.
+The example replaces the default chart data with four annual values. Dates are stored as OLE Automation serial numbers in the first worksheet (index `0`), calculated as the number of days since December 30, 1899, for these dates. The JavaScript calculation uses UTC timestamps and divides the difference by 86,400,000 milliseconds per day. Use [setCategoryAxisType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/#setCategoryAxisType) with `CategoryAxisType.Date`, call [setNumberFormatLinkedToSource](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/#setNumberFormatLinkedToSource) with `false`, and pass `yyyy` to [setNumberFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/#setNumberFormat) so the category labels display four-digit years independently of the cell formatting.
 
 ```javascript
 var aspose = aspose || {};
@@ -433,7 +433,7 @@ try {
 
 ## **Set a Rotation Angle for a Chart Axis Title**
 
-Call [setTitle](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/settitle/) with `true` on the vertical axis, provide title text, and use [setRotationAngle](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textframeformat/setrotationangle/) to rotate the title. The angle is measured in degrees; this example saves a column chart with its value-axis title rotated by 90 degrees.
+Call [setTitle](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/#setTitle) with `true` on the vertical axis, provide title text, and use [setRotationAngle](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textframeformat/#setRotationAngle) to rotate the title. The angle is measured in degrees; this example saves a column chart with its value-axis title rotated by 90 degrees.
 
 ```javascript
 var aspose = aspose || {};
@@ -456,7 +456,7 @@ try {
 
 ## **Set the Axis Position on a Category or Value Axis**
 
-Use [setAxisBetweenCategories](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/setaxisbetweencategories/) to control whether the value axis crosses the category axis between categories or at category tick marks. This setting applies to category axes. The example sets it to `true` on the horizontal category axis of a column chart and saves the result.
+Use [setAxisBetweenCategories](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/#setAxisBetweenCategories) to control whether the value axis crosses the category axis between categories or at category tick marks. This setting applies to category axes. The example sets it to `true` on the horizontal category axis of a column chart and saves the result.
 
 ```javascript
 var aspose = aspose || {};
@@ -477,7 +477,7 @@ try {
 
 ## **Set the Display Unit on a Chart Value Axis**
 
-Use [setDisplayUnit](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/setdisplayunit/) to scale the labels on a value axis without changing the underlying data. With [DisplayUnitType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/displayunittype/) set to `Millions`, a value of 60,000,000 is displayed as 60. The example creates a column chart and applies the millions display unit to its vertical axis.
+Use [setDisplayUnit](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/#setDisplayUnit) to scale the labels on a value axis without changing the underlying data. With [DisplayUnitType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/displayunittype/) set to `Millions`, a value of 60,000,000 is displayed as 60. The example creates a column chart and applies the millions display unit to its vertical axis.
 
 ```javascript
 var aspose = aspose || {};
@@ -500,11 +500,11 @@ try {
 
 A logarithmic value axis is useful when positive values span several orders of magnitude. For example, a service might receive 10, 100, 1,000, 10,000, and 100,000 requests over five periods. On a linear scale, the smaller values appear close together near zero. A logarithmic scale makes their relative growth easier to compare: equal distances represent equal ratios rather than equal differences.
 
-Call [setLogarithmic](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/setlogarithmic/) with `true` on the value axis and use [setLogBase](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/setlogbase/) to choose the base. This changes how the existing values are displayed; it does not change the data or add a logarithmic trend line. A trend line represents a fitted relationship in the data and is a separate feature.
+Call [setLogarithmic](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/#setLogarithmic) with `true` on the value axis and use [setLogBase](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/#setLogBase) to choose the base. This changes how the existing values are displayed; it does not change the data or add a logarithmic trend line. A trend line represents a fitted relationship in the data and is a separate feature.
 
 ### **Choose the Value Axis and Base**
 
-For a line or column chart, the value axis is returned by [getVerticalAxis](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axesmanager/getverticalaxis/). For a horizontal bar chart, it is returned by [getHorizontalAxis](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axesmanager/gethorizontalaxis/). Scatter and bubble charts have two value axes, so choose the horizontal axis for X values, the vertical axis for Y values, or both. Do not apply logarithmic scaling to a category axis.
+For a line or column chart, the value axis is returned by [getVerticalAxis](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axesmanager/#getVerticalAxis). For a horizontal bar chart, it is returned by [getHorizontalAxis](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axesmanager/#getHorizontalAxis). Scatter and bubble charts have two value axes, so choose the horizontal axis for X values, the vertical axis for Y values, or both. Do not apply logarithmic scaling to a category axis.
 
 The default logarithmic base is `10`. For PPTX charts, use a base from `2` through `1000`, inclusive; fractional bases such as `2.5` are also supported. With base `10`, successive powers such as 10, 100, 1,000, and 10,000 are equally spaced.
 
@@ -570,8 +570,8 @@ A logarithmic scale can display only strictly positive values. Check the data be
 
 **How do I set the value at which one axis crosses the other (axis crossing)?**
 
-Use [setCrossType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/setcrosstype/) to select the crossing behavior. To specify a numeric crossing value, use [setCrossAt](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/setcrossat/). These settings let you move the axis crossing to a suitable baseline.
+Use [setCrossType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/#setCrossType) to select the crossing behavior. To specify a numeric crossing value, use [setCrossAt](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/#setCrossAt). These settings let you move the axis crossing to a suitable baseline.
 
 **How can I position tick labels relative to the axis?**
 
-Call [setTickLabelPosition](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/setticklabelposition/) using [TickLabelPositionType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/ticklabelpositiontype/): `Low`, `High`, `NextTo`, or `None`. To control the tick marks themselves, use [setMajorTickMark](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/setmajortickmark/) or [setMinorTickMark](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/setminortickmark/); these are separate from label positioning.
+Call [setTickLabelPosition](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/#setTickLabelPosition) using [TickLabelPositionType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/ticklabelpositiontype/): `Low`, `High`, `NextTo`, or `None`. To control the tick marks themselves, use [setMajorTickMark](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/#setMajorTickMark) or [setMinorTickMark](https://reference.aspose.com/slides/nodejs-java/aspose.slides/axis/#setMinorTickMark); these are separate from label positioning.

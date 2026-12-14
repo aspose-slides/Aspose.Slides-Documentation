@@ -163,7 +163,7 @@ Embedded values are preserved as numbers or null. For external workbooks the JSO
 
 ## **Learn more**
 
-- [Manage Chart Workbooks in Presentations in .NET](/slides/net/chart-workbook/)
+- [Manage Chart Workbook Data and Worksheets in .NET](/slides/net/manage-chart-workbook-data/)
 - [Manage Chart Data Series in Presentations in .NET](/slides/net/chart-series/)
 
 

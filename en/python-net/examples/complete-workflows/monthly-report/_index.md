@@ -159,4 +159,4 @@ The supplied data has 46 units and $1,355.50 in sales. The first slide summarize
 
 The CSV uses integer units and cents so totals stay exact. The program rejects an empty data file. To substitute the data, use `--sales` and `--month` and choose a new `--output` folder. Review wrapping and reserve extra summary space for longer lists or labels.
 
-See also [Edit chart data](/slides/python-net/chart-workbook/), [Clone slides](/slides/python-net/clone-slides/).
+See also [Edit chart data](/slides/python-net/manage-chart-workbook-data/), [Clone slides](/slides/python-net/clone-slides/).
