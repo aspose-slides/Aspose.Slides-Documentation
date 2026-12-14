@@ -292,7 +292,7 @@ try {
 }
 ```
 
-For related topics, see [Presentation Background](/slides/php-java/presentation-background/) and [Presentation Theme](/slides/php-java/presentation-theme/).
+For related topics, see [Presentation Background](/slides/php-java/presentation-background/) and [How Slides Inherit a Theme](/slides/php-java/inspect-presentation-themes/#how-slides-inherit-a-theme).
 
 ## **Clone a Slide Master to Another Presentation**
 

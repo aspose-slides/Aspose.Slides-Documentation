@@ -312,7 +312,7 @@ finally:
     presentation.dispose()
 ```
 
-For related topics, see [Presentation Background](/slides/python-java/presentation-background/) and [Presentation Theme](/slides/python-java/presentation-theme/).
+For related topics, see [Presentation Background](/slides/python-java/presentation-background/) and [How Slides Inherit a Theme](/slides/python-java/inspect-presentation-themes/#how-slides-inherit-a-theme).
 
 ## **Clone a Slide Master to Another Presentation**
 

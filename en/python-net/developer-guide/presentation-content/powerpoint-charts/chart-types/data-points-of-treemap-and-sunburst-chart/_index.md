@@ -228,4 +228,4 @@ Yes, supported chart fills and label settings are included during rendering. For
 - [Create Treemap charts](/slides/python-net/create-chart/#create-tree-map-charts)
 - [Create Sunburst charts](/slides/python-net/create-chart/#create-sunburst-charts)
 - [Export presentation charts](/slides/python-net/export-chart/)
-- [Manage presentation themes](/slides/python-net/presentation-theme/)
+- [Customize and apply presentation themes](/slides/python-net/customize-and-apply-presentation-themes/)

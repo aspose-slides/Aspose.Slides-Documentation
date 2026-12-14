@@ -241,4 +241,4 @@ Yes, supported chart fills and label settings are included during rendering. For
 - [Create Treemap charts](/slides/net/create-chart/#create-tree-map-charts)
 - [Create Sunburst charts](/slides/net/create-chart/#create-sunburst-charts)
 - [Export presentation charts](/slides/net/export-chart/)
-- [Manage presentation themes](/slides/net/presentation-theme/)
+- [Customize and apply presentation themes](/slides/net/customize-and-apply-presentation-themes/)

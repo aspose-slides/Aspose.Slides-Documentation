@@ -261,4 +261,4 @@ Yes, supported chart fills and label settings are included during rendering. For
 - [Create Treemap charts](/slides/java/create-chart/#create-tree-map-charts)
 - [Create Sunburst charts](/slides/java/create-chart/#create-sunburst-charts)
 - [Export presentation charts](/slides/java/export-chart/)
-- [Manage presentation themes](/slides/java/presentation-theme/)
+- [Customize and apply presentation themes](/slides/java/customize-and-apply-presentation-themes/)

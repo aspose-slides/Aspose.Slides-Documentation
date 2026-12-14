@@ -357,7 +357,7 @@ presentation->Save(u"presentation-master-background.pptx", SaveFormat::Pptx);
 presentation->Dispose();
 ```
 
-For related topics, see [Presentation Background](/slides/cpp/presentation-background/) and [Presentation Theme](/slides/cpp/presentation-theme/).
+For related topics, see [Presentation Background](/slides/cpp/presentation-background/) and [How Slides Inherit a Theme](/slides/cpp/inspect-presentation-themes/#how-slides-inherit-a-theme).
 
 ## **Clone a Slide Master to Another Presentation**
 

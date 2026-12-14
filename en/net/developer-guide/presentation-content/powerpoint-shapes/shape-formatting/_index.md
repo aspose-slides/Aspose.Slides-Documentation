@@ -695,7 +695,7 @@ The copied definition is independent of the source. Subsequently changing the so
 
 Saving and reopening the PPTX preserves the copied color's [IColorFormat.ColorType](https://reference.aspose.com/slides/net/aspose.slides/icolorformat/colortype/), theme reference, and [IColorFormat.ColorTransform](https://reference.aspose.com/slides/net/aspose.slides/icolorformat/colortransform/) collection; it does not flatten the definition to RGB.
 
-When copying between different theme contexts, such as presentations with different accent palettes, the copied reference resolves against the destination's theme. The same reference and transformations can therefore produce a different visible color. See [Presentation Theme](/slides/net/presentation-theme/) for more about configuring theme colors.
+When copying between different theme contexts, such as presentations with different accent palettes, the copied reference resolves against the destination's theme. The same reference and transformations can therefore produce a different visible color. See [Change Theme Colors](/slides/net/customize-and-apply-presentation-themes/#change-theme-colors) for more about configuring theme colors.
 
 ## **Use the Slide Background as a Shape Fill**
 

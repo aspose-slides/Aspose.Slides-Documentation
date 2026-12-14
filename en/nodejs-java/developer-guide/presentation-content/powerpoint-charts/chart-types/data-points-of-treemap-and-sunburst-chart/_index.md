@@ -255,7 +255,7 @@ Yes, supported chart fills and label settings are included during rendering. For
 
 ## **See Also**
 
-- [Create Treemap charts](/slides/nodejs-java/create-chart/#creating-tree-map-charts)
-- [Create Sunburst charts](/slides/nodejs-java/create-chart/#creating-sunburst-charts)
+- [Create Treemap charts](/slides/nodejs-java/create-chart/#create-tree-map-charts)
+- [Create Sunburst charts](/slides/nodejs-java/create-chart/#create-sunburst-charts)
 - [Export presentation charts](/slides/nodejs-java/export-chart/)
-- [Manage presentation themes](/slides/nodejs-java/presentation-theme/)
+- [Customize and apply presentation themes](/slides/nodejs-java/customize-and-apply-presentation-themes/)

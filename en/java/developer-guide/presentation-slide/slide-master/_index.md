@@ -290,7 +290,7 @@ try {
 }
 ```
 
-For related topics, see [Presentation Background](/slides/java/presentation-background/) and [Presentation Theme](/slides/java/presentation-theme/).
+For related topics, see [Presentation Background](/slides/java/presentation-background/) and [How Slides Inherit a Theme](/slides/java/inspect-presentation-themes/#how-slides-inherit-a-theme).
 
 ## **Clone a Slide Master to Another Presentation**
 

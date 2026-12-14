@@ -30,7 +30,7 @@ You can also add fonts at application runtime, use embedded fonts from a present
 
 ## **Font Selection**
 
-Text can reference a theme font, such as `+mn-lt`, rather than an explicit family name. See [Resolve Theme Font References](/slides/nodejs-java/presentation-theme/#resolve-theme-font-references) to obtain the family specified by the applicable theme. Resolving that reference is separate from checking font availability and applying rendering-time substitution or glyph fallback; it does not identify the font file ultimately used to render the text.
+Text can reference a theme font, such as `+mn-lt`, rather than an explicit family name. See [Resolve Theme Font References](/slides/nodejs-java/inspect-presentation-themes/#resolve-theme-font-references) to obtain the family specified by the applicable theme. Resolving that reference is separate from checking font availability and applying rendering-time substitution or glyph fallback; it does not identify the font file ultimately used to render the text.
 
 Certain rules apply to fonts in a presentation when the presentation is loaded, rendered, or converted to another format. For example, when you try to convert a presentation (its slides) to images, the presentation's fonts are checked to verify that the chosen fonts are available in the operating system. If the fonts are confirmed to be missing, they are replaced — see [**Font Replacement**](/slides/nodejs-java/font-replacement/) and [**Font Substitution**](/slides/nodejs-java/font-substitution/).
 
@@ -54,7 +54,7 @@ We do not distribute any fonts, either paid or free. Our API allows you to load 
 
 **How can I determine which fonts are actually used in a presentation before conversion?**
 
-Aspose.Slides lets you inspect the fonts used via the [font manager](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presentation/getfontsmanager/), so you can decide whether to [embed](/slides/nodejs-java/embedded-font/), [replace](/slides/nodejs-java/font-replacement/), or add [external sources](/slides/nodejs-java/custom-font/). This helps you prevent unwanted substitutions during rendering and export.
+Aspose.Slides lets you inspect the fonts used via the [font manager](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presentation/#getFontsManager), so you can decide whether to [embed](/slides/nodejs-java/embedded-font/), [replace](/slides/nodejs-java/font-replacement/), or add [external sources](/slides/nodejs-java/custom-font/). This helps you prevent unwanted substitutions during rendering and export.
 
 **Can I add extra font directories without installing them on the operating system?**
 

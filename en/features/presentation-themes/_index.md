@@ -9,7 +9,8 @@ feature_group: slides
 translationKey: slides-feature-presentation-themes
 feature_catalogue_version: 3
 feature_guides:
-- /slides/net/presentation-theme/
+- /slides/net/inspect-presentation-themes/
+- /slides/net/customize-and-apply-presentation-themes/
 ---
 
 ## **Overview**
@@ -58,6 +59,7 @@ Yes. Inspect the theme associated with the layout and its master, and read effec
 
 ## **Guides**
 
-- [Manage Presentation Themes in .NET](/slides/net/presentation-theme/)
+- [Inspect PowerPoint Themes and Overrides in .NET](/slides/net/inspect-presentation-themes/)
+- [Customize and Apply PowerPoint Themes in .NET](/slides/net/customize-and-apply-presentation-themes/)
 
 Related feature: [Set shape fills](/slides/features/shape-fills/).

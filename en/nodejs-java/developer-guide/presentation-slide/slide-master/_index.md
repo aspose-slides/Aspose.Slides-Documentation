@@ -43,7 +43,7 @@ In Aspose.Slides, a slide master is represented by the [MasterSlide](https://ref
 
 {{% alert color="info" title="Inheritance" %}}
 
-When the same property is defined at more than one level, the more specific level wins. For example, if a master slide and a layout slide both define a background, slides based on that layout use the layout background. For more information about layout slides, see [Apply or Change Slide Layouts](/nodejs-java/slide-layout/).
+When the same property is defined at more than one level, the more specific level wins. For example, if a master slide and a layout slide both define a background, slides based on that layout use the layout background. For more information about layout slides, see [Apply or Change Slide Layouts](/slides/nodejs-java/slide-layout/).
 
 {{% /alert %}}
 
@@ -141,7 +141,7 @@ try {
 }
 ```
 
-For more information about picture frames, see [Picture Frame](/nodejs-java/picture-frame/).
+For more information about picture frames, see [Picture Frame](/slides/nodejs-java/picture-frame/).
 
 ## **Control the Visibility of Master Graphics**
 
@@ -282,7 +282,7 @@ try {
 
 ![Formatted title placeholder inherited by normal slides](slide-master_8.png)
 
-For more placeholder and text formatting options, see [Set Prompt Text in Placeholder](/nodejs-java/manage-placeholder/) and [Text Formatting](/nodejs-java/text-formatting/).
+For more placeholder and text formatting options, see [Set Prompt Text in Placeholder](/slides/nodejs-java/manage-placeholder/) and [Text Formatting](/slides/nodejs-java/text-formatting/).
 
 ## **Change a Slide Master Background**
 
@@ -310,7 +310,7 @@ try {
 }
 ```
 
-For related topics, see [Presentation Background](/nodejs-java/presentation-background/) and [Presentation Theme](/nodejs-java/presentation-theme/).
+For related topics, see [Presentation Background](/slides/nodejs-java/presentation-background/) and [How Slides Inherit a Theme](/slides/nodejs-java/inspect-presentation-themes/#how-slides-inherit-a-theme).
 
 ## **Clone a Slide Master to Another Presentation**
 
@@ -333,7 +333,7 @@ try {
 }
 ```
 
-If you need to clone normal slides together with their master, see [Clone Slides](/nodejs-java/clone-slides/).
+If you need to clone normal slides together with their master, see [Clone Slides](/slides/nodejs-java/clone-slides/).
 
 ## **Add Multiple Slide Masters**
 
