@@ -22,11 +22,11 @@ description: "Learn how to retrieve text portion bounds in PowerPoint presentati
 
 A text portion represents a specific fragment of text inside a paragraph and allows you to work with that fragment independently from surrounding content. In Aspose.Slides, portions can be used when you need to retrieve the bounds of a text fragment, apply formatting to only part of a paragraph, or control text behavior at a more detailed level.
 
-This article shows how to get the bounding rectangle of a portion by using [Portion.getRect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/portion/getrect/). It also shows how to get the coordinates of the beginning of a portion by using [Portion.getCoordinates](https://reference.aspose.com/slides/nodejs-java/aspose.slides/portion/getcoordinates/). In addition, it highlights common portion-related scenarios, such as applying a hyperlink to a single text fragment, understanding how formatting is resolved through portion, paragraph, text frame, and theme inheritance, and handling cases where a specified font is unavailable.
+This article shows how to get the bounding rectangle of a portion by using [Portion.getRect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/portion/#getRect). It also shows how to get the coordinates of the beginning of a portion by using [Portion.getCoordinates](https://reference.aspose.com/slides/nodejs-java/aspose.slides/portion/#getCoordinates). In addition, it highlights common portion-related scenarios, such as applying a hyperlink to a single text fragment, understanding how formatting is resolved through portion, paragraph, text frame, and theme inheritance, and handling cases where a specified font is unavailable.
 
 ## **Get Bounds of a Text Portion**
 
-Use [Portion.getRect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/portion/getrect/) to retrieve the bounding rectangle of a text portion:
+Use [Portion.getRect](https://reference.aspose.com/slides/nodejs-java/aspose.slides/portion/#getRect) to retrieve the bounding rectangle of a text portion:
 
 ```javascript
 var aspose = aspose || {};
@@ -55,7 +55,7 @@ try {
 
 ## **Get Coordinates of a Text Portion**
 
-Use [Portion.getCoordinates](https://reference.aspose.com/slides/nodejs-java/aspose.slides/portion/getcoordinates/) to retrieve the coordinates of the beginning of a text portion:
+Use [Portion.getCoordinates](https://reference.aspose.com/slides/nodejs-java/aspose.slides/portion/#getCoordinates) to retrieve the coordinates of the beginning of a text portion:
 
 ```javascript
 var aspose = aspose || {};
@@ -93,7 +93,7 @@ try {
 
 ### Can I apply a hyperlink to only part of the text within a single paragraph?
 
-Yes, you can [assign a hyperlink](/slides/nodejs-java/manage-hyperlinks/) to an individual portion; only that fragment will be clickable, not the entire paragraph.
+Yes, you can [assign a hyperlink](/slides/nodejs-java/create-and-format-hyperlinks/) to an individual portion; only that fragment will be clickable, not the entire paragraph.
 
 ### How does style inheritance work: what does a portion override, and what is taken from a paragraph or text frame?
 

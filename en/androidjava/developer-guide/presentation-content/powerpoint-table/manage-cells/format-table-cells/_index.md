@@ -177,7 +177,7 @@ The behavior depends on the [fill mode](https://reference.aspose.com/slides/andr
 
 **Can I assign a hyperlink to all the content of a cell?**
 
-[Hyperlinks](/slides/androidjava/manage-hyperlinks/) are set at the text (portion) level inside the cell’s text frame or at the level of the entire table/shape. In practice, you assign the link to a portion or to all the text in the cell.
+[Hyperlinks](/slides/androidjava/create-and-format-hyperlinks/) are set at the text (portion) level inside the cell’s text frame or at the level of the entire table/shape. In practice, you assign the link to a portion or to all the text in the cell.
 
 **Can I set different fonts within a single cell?**
 
