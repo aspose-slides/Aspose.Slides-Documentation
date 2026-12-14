@@ -148,4 +148,4 @@ if __name__ == "__main__":
 
 The internal chart reports the three categories and both numeric series, including zero, a negative value and decimals. For an external workbook, the script records its path and leaves categories, series and the local workbook unset. Accessing chart values can load the external workbook, so the script checks the data source first. This example reads clustered column data with a single category axis. It follows standard PPTX part relationships to copy original embedded XLSX bytes. Cached chart values can exist without a workbook part. The report distinguishes those charts from charts with a workbook.
 
-The report is saved as `output/report.json`. Read more in the [Python developer guide](/slides/python-net/chart-workbook/).
+The report is saved as `output/report.json`. Read more in the [Python developer guide](/slides/python-net/manage-chart-workbook-data/).

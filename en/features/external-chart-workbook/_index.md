@@ -9,7 +9,7 @@ feature_group: charts
 translationKey: slides-feature-external-chart-workbook
 feature_catalogue_version: 3
 feature_guides:
-- /slides/net/chart-workbook/
+- /slides/net/external-chart-workbooks/
 ---
 
 ## **Overview**
@@ -71,7 +71,7 @@ image.Save("external-chart-workbook.png", ImageFormat.Png);
 
 ### **Can I read every cached value when the linked file is missing?**
 
-Aspose.Slides for .NET 26.11 can [read stored chart values directly](/slides/net/chart-workbook/#read-cached-chart-values-without-a-workbook) without opening the linked workbook. This includes ordinary values, X/Y values, bubble sizes and category values when those caches exist. Cached data may be absent or stale; it is not a complete workbook. Refreshing from the source still requires an available supported workbook. For other SDKs and versions, check their corresponding chart guide.
+Aspose.Slides for .NET 26.11 can [read stored chart values directly](/slides/net/cached-chart-data/#read-cached-chart-values-without-a-workbook) without opening the linked workbook. This includes ordinary values, X/Y values, bubble sizes and category values when those caches exist. Cached data may be absent or stale; it is not a complete workbook. Refreshing from the source still requires an available supported workbook. For other SDKs and versions, check their corresponding chart guide.
 
 ### **What happens if the external workbook is moved?**
 
@@ -83,6 +83,6 @@ Yes. Choose whether to update chart data when setting the link. Refreshing requi
 
 ## **Guides**
 
-- [Manage Chart Workbooks in Presentations in .NET](/slides/net/chart-workbook/)
+- [Manage External Chart Workbooks in .NET](/slides/net/external-chart-workbooks/)
 
 Related feature: [Fill editable charts with data](/slides/features/chart-data-binding/).

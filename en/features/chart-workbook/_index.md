@@ -9,7 +9,7 @@ feature_group: charts
 translationKey: slides-feature-chart-workbook
 feature_catalogue_version: 3
 feature_guides:
-- /slides/net/chart-workbook/
+- /slides/net/manage-chart-workbook-data/
 ---
 
 ## **Overview**
@@ -73,7 +73,7 @@ Yes. The chart-data API can read the embedded workbook as a stream and write a r
 
 ## **Guides**
 
-- [Manage Chart Workbooks in Presentations in .NET](/slides/net/chart-workbook/)
+- [Manage Chart Workbook Data and Worksheets in .NET](/slides/net/manage-chart-workbook-data/)
 
 Related feature: [Recalculate chart workbook formulas](/slides/features/chart-formulas/).
 

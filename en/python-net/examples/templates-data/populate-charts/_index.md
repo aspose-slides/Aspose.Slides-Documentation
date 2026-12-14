@@ -125,4 +125,4 @@ Open `output/sales-chart.pptx` and edit the chart data to see East and West and 
 
 The example replaces the sample chart data on worksheet 0. To use another record, append its path to your platform’s `example.py` command. Use the same schema.
 
-See also [Work with chart workbooks](/slides/python-net/chart-workbook/), [Manage chart series](/slides/python-net/chart-series/).
+See also [Work with chart workbooks](/slides/python-net/manage-chart-workbook-data/), [Manage chart series](/slides/python-net/chart-series/).

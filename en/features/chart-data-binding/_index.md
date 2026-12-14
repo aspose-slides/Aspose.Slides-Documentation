@@ -9,7 +9,7 @@ feature_group: generation
 translationKey: slides-feature-chart-data-binding
 feature_catalogue_version: 3
 feature_guides:
-- /slides/net/chart-workbook/
+- /slides/net/manage-chart-workbook-data/
 ---
 
 ## **Overview**
@@ -72,7 +72,7 @@ Decide whether a missing record means zero, a blank or an excluded category befo
 
 ## **Guides**
 
-- [Manage Chart Workbooks in Presentations in .NET](/slides/net/chart-workbook/)
+- [Manage Chart Workbook Data and Worksheets in .NET](/slides/net/manage-chart-workbook-data/)
 
 Related feature: [Create editable charts](/slides/features/create-charts/).
 

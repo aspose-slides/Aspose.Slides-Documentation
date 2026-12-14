@@ -81,7 +81,7 @@ Both versions update the category labels, series names, and chart data points. T
 ## **Learn more**
 
 - [Create or Update PowerPoint Presentation Charts in .NET](/slides/net/create-chart/)
-- [Manage Chart Workbooks in Presentations in .NET](/slides/net/chart-workbook/)
+- [Manage Chart Workbook Data and Worksheets in .NET](/slides/net/manage-chart-workbook-data/)
 - [Manage Chart Data Series in Presentations in .NET](/slides/net/chart-series/)
 
 

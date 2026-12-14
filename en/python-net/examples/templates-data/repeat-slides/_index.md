@@ -131,4 +131,4 @@ print(result)
 
 Use at least one record, an image from the supplied fixtures, and two numeric values per record. Rename `output` or use a new extracted folder before running again. To use different records, append the JSON file path to your platform’s `example.py` command.
 
-See also [Clone slides](/slides/python-net/clone-slides/), [Update chart workbook data](/slides/python-net/chart-workbook/), [Replace a picture](/slides/python-net/picture-frame/).
+See also [Clone slides](/slides/python-net/clone-slides/), [Update chart workbook data](/slides/python-net/manage-chart-workbook-data/), [Replace a picture](/slides/python-net/picture-frame/).
