@@ -641,7 +641,7 @@ The copied definition is independent of the source. Subsequently changing the so
 
 Saving and reopening the PPTX preserves the copied color's [ColorFormat.color_type](https://reference.aspose.com/slides/python-net/aspose.slides/colorformat/color_type/), theme reference, and [ColorFormat.color_transform](https://reference.aspose.com/slides/python-net/aspose.slides/colorformat/color_transform/) collection; it does not flatten the definition to RGB.
 
-When copying between different theme contexts, such as presentations with different accent palettes, the copied reference resolves against the destination's theme. The same reference and transformations can therefore produce a different visible color. See [Presentation Theme](/slides/python-net/presentation-theme/) for more about configuring theme colors.
+When copying between different theme contexts, such as presentations with different accent palettes, the copied reference resolves against the destination's theme. The same reference and transformations can therefore produce a different visible color. See [Change Theme Colors](/slides/python-net/customize-and-apply-presentation-themes/#change-theme-colors) for more about configuring theme colors.
 
 ## **Use the Slide Background as a Shape Fill**
 

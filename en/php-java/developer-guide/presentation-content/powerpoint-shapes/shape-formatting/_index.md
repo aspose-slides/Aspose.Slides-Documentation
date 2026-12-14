@@ -821,7 +821,7 @@ The copied definition is independent of the source. Subsequently changing the so
 
 Saving and reopening the PPTX preserves the copied color's type returned by [ColorFormat::getColorType](https://reference.aspose.com/slides/php-java/aspose.slides/colorformat/#getColorType), theme reference, and transformation collection returned by [ColorFormat::getColorTransform](https://reference.aspose.com/slides/php-java/aspose.slides/colorformat/#getColorTransform); it does not flatten the definition to RGB.
 
-When copying between different theme contexts, such as presentations with different accent palettes, the copied reference resolves against the destination's theme. The same reference and transformations can therefore produce a different visible color. See [Presentation Theme](/slides/php-java/presentation-theme/) for more about configuring theme colors.
+When copying between different theme contexts, such as presentations with different accent palettes, the copied reference resolves against the destination's theme. The same reference and transformations can therefore produce a different visible color. See [Change Theme Colors](/slides/php-java/customize-and-apply-presentation-themes/#change-theme-colors) for more about configuring theme colors.
 
 ## **Use the Slide Background as a Shape Fill**
 

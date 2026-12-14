@@ -272,7 +272,7 @@ masterSlide.Background.FillFormat.SolidFillColor.Color = Color.ForestGreen;
 presentation.Save("presentation-master-background.pptx", SaveFormat.Pptx);
 ```
 
-For related topics, see [Presentation Background](/slides/net/presentation-background/) and [Presentation Theme](/slides/net/presentation-theme/).
+For related topics, see [Presentation Background](/slides/net/presentation-background/) and [How Slides Inherit a Theme](/slides/net/inspect-presentation-themes/#how-slides-inherit-a-theme).
 
 ## **Clone a Slide Master to Another Presentation**
 

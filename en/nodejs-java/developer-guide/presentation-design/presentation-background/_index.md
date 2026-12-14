@@ -34,7 +34,7 @@ Aspose.Slides allows you to set a solid color as the background for a specific s
 1. Create an instance of the [Presentation](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presentation/) class.
 2. Set the slide’s [BackgroundType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/backgroundtype/) to `OwnBackground`.
 3. Set the slide background [FillType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/filltype/) to `Solid`.
-4. Use the [getSolidFillColor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/fillformat/#getSolidFillColor--) method on [FillFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/fillformat/) to specify the solid background color.
+4. Use the [getSolidFillColor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/fillformat/#getSolidFillColor) method on [FillFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/fillformat/) to specify the solid background color.
 5. Save the modified presentation.
 
 The following JavaScript example shows how to set a blue solid color as the background for a normal slide:
@@ -68,7 +68,7 @@ Aspose.Slides allows you to set a solid color as the background for the master s
 1. Create an instance of the [Presentation](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presentation/) class.
 2. Set the master slide’s [BackgroundType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/backgroundtype/) (via `getMasters`) to `OwnBackground`.
 3. Set the master slide background [FillType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/filltype/) to `Solid`.
-4. Use the [getSolidFillColor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/fillformat/#getSolidFillColor--) method to specify the solid background color.
+4. Use the [getSolidFillColor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/fillformat/#getSolidFillColor) method to specify the solid background color.
 5. Save the modified presentation.
 
 The following JavaScript example shows how to set a solid color (green) as the background for a master slide:
@@ -289,8 +289,8 @@ try {
 
 ### Can I reset a custom background and restore the theme/layout background?
 
-Yes. Remove the slide’s custom fill, and the background will be inherited again from the corresponding [layout](/slides/nodejs-java/slide-layout/)/[master](/slides/nodejs-java/slide-master/) slide (i.e., the [theme background](/slides/nodejs-java/presentation-theme/)).
+Yes. Remove the slide’s custom fill, and the background will be inherited again from the corresponding [layout](/slides/nodejs-java/slide-layout/)/[master](/slides/nodejs-java/slide-master/) slide (i.e., the [theme background](/slides/nodejs-java/customize-and-apply-presentation-themes/#update-theme-background-styles)).
 
 ### What happens to the background if I change the presentation’s theme later?
 
-If a slide has its own fill, it will remain unchanged. If the background is inherited from the [layout](/slides/nodejs-java/slide-layout/)/[master](/slides/nodejs-java/slide-master/), it will update to match the [new theme](/slides/nodejs-java/presentation-theme/).
+If a slide has its own fill, it will remain unchanged. If the background is inherited from the [layout](/slides/nodejs-java/slide-layout/)/[master](/slides/nodejs-java/slide-master/), it will update to match the [new theme](/slides/nodejs-java/customize-and-apply-presentation-themes/#update-theme-background-styles).

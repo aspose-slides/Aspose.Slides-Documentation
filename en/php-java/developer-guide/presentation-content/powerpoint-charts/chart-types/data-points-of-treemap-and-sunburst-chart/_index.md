@@ -260,4 +260,4 @@ Yes, supported chart fills and label settings are included during rendering. For
 - [Create Treemap charts](/slides/php-java/create-chart/#create-tree-map-charts)
 - [Create Sunburst charts](/slides/php-java/create-chart/#create-sunburst-charts)
 - [Export presentation charts](/slides/php-java/export-chart/)
-- [Manage presentation themes](/slides/php-java/presentation-theme/)
+- [Customize and apply presentation themes](/slides/php-java/customize-and-apply-presentation-themes/)

@@ -257,7 +257,7 @@ with slides.Presentation("presentation.pptx") as presentation:
     presentation.save("presentation-master-background.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-For related topics, see [Presentation Background](/slides/python-net/presentation-background/) and [Presentation Theme](/slides/python-net/presentation-theme/).
+For related topics, see [Presentation Background](/slides/python-net/presentation-background/) and [How Slides Inherit a Theme](/slides/python-net/inspect-presentation-themes/#how-slides-inherit-a-theme).
 
 ## **Clone a Slide Master to Another Presentation**
 

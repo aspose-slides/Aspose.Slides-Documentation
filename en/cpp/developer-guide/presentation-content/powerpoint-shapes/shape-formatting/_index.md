@@ -1023,7 +1023,7 @@ The copied definition is independent of the source. Subsequently changing the so
 
 Saving and reopening the PPTX preserves the copied color's type, available through [IColorFormat::get_ColorType](https://reference.aspose.com/slides/cpp/aspose.slides/icolorformat/get_colortype/), its theme reference, and the transformation collection returned by [IColorFormat::get_ColorTransform](https://reference.aspose.com/slides/cpp/aspose.slides/icolorformat/get_colortransform/); it does not flatten the definition to RGB.
 
-When copying between different theme contexts, such as presentations with different accent palettes, the copied reference resolves against the destination's theme. The same reference and transformations can therefore produce a different visible color. See [Presentation Theme](/slides/cpp/presentation-theme/) for more about configuring theme colors.
+When copying between different theme contexts, such as presentations with different accent palettes, the copied reference resolves against the destination's theme. The same reference and transformations can therefore produce a different visible color. See [Change Theme Colors](/slides/cpp/customize-and-apply-presentation-themes/#change-theme-colors) for more about configuring theme colors.
 
 ## **Use the Slide Background as a Shape Fill**
 
