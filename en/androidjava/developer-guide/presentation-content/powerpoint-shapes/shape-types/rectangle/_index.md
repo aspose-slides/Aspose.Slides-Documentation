@@ -60,7 +60,7 @@ To add a formatted rectangle to a slide, please follow the steps below:
 - Obtain the reference of a slide by using its Index.
 - Add an [IAutoShape](https://reference.aspose.com/slides/androidjava/com.aspose.slides/IAutoShape) of Rectangle type using [addAutoShape](https://reference.aspose.com/slides/androidjava/com.aspose.slides/IShapeCollection#addAutoShape-int-float-float-float-float-) method exposed by [IShapeCollection](https://reference.aspose.com/slides/androidjava/com.aspose.slides/IShapeCollection) object.
 - Set the [Fill Type](https://reference.aspose.com/slides/androidjava/com.aspose.slides/FillType) of the Rectangle to Solid.
-- Set the Color of the Rectangle using [SolidFillColor.setColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/IColorFormat#setColor-java.awt.Color-) method as exposed by [IFillFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/IFillFormat) object associated with the [IShape](https://reference.aspose.com/slides/androidjava/com.aspose.slides/IShape) object.
+- Set the Color of the Rectangle using [SolidFillColor.setColor](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icolorformat/#setColor-java.lang.Integer-) method as exposed by [IFillFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/IFillFormat) object associated with the [IShape](https://reference.aspose.com/slides/androidjava/com.aspose.slides/IShape) object.
 - Set the Color of the lines of the Rectangle.
 - Set the Width of the lines of the Rectangle.
 - Write the modified presentation as PPTX file.
@@ -112,7 +112,7 @@ Yes. [Outer/inner shadow, glow, and soft edges](/slides/androidjava/shape-effect
 
 ### Can I turn a rectangle into a button with a hyperlink?
 
-Yes. [Assign a hyperlink](/slides/androidjava/manage-hyperlinks/) to the shape click (jump to a slide, file, web address, or e-mail).
+Yes. [Assign a hyperlink](/slides/androidjava/create-and-format-hyperlinks/) to the shape click (jump to a slide, file, web address, or e-mail).
 
 ### How can I protect a rectangle from moving and changes?
 

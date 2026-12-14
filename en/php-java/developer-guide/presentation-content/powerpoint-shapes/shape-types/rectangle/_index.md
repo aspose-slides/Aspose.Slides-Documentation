@@ -104,7 +104,7 @@ Yes. [Outer/inner shadow, glow, and soft edges](/slides/php-java/shape-effect/) 
 
 ### Can I turn a rectangle into a button with a hyperlink?
 
-Yes. [Assign a hyperlink](/slides/php-java/manage-hyperlinks/) to the shape click (jump to a slide, file, web address, or e-mail).
+Yes. [Assign a hyperlink](/slides/php-java/create-and-format-hyperlinks/) to the shape click (jump to a slide, file, web address, or e-mail).
 
 ### How can I protect a rectangle from moving and changes?
 
@@ -112,7 +112,7 @@ Use shape locks: you can forbid moving, resizing, selection, or text editing to 
 
 ### Can I convert a rectangle to a raster image or SVG?
 
-Yes. You can [render the shape](https://reference.aspose.com/slides/php-java/aspose.slides/shape/#getImage) to an image with a specified size/scale or [export it as SVG](https://reference.aspose.com/slides/php-java/aspose.slides/shape/writeassvg/) for vector use.
+Yes. You can [render the shape](https://reference.aspose.com/slides/php-java/aspose.slides/shape/#getImage) to an image with a specified size/scale or [export it as SVG](https://reference.aspose.com/slides/php-java/aspose.slides/shape/#writeAsSvg) for vector use.
 
 ### How do I quickly get the actual (effective) properties of a rectangle considering theme and inheritance?
 

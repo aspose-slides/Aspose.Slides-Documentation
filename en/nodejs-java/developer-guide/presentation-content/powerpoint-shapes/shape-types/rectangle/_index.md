@@ -32,7 +32,7 @@ To add a simple rectangle to a selected slide of the presentation, please follow
 
 - Create an instance of [Presentation](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presentation) class.
 - Obtain the reference of a slide by using its Index.
-- Add an [AutoShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/AutoShape) of Rectangle type using [addAutoShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/ShapeCollection#addAutoShape-int-float-float-float-float-) method exposed by [ShapeCollection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/ShapeCollection) object.
+- Add an [AutoShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/AutoShape) of Rectangle type using [addAutoShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addAutoShape) method exposed by [ShapeCollection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/ShapeCollection) object.
 - Write the modified presentation as a PPTX file.
 
 In the example given below, we have added a simple rectangle to the first slide of the presentation.
@@ -62,9 +62,9 @@ To add a formatted rectangle to a slide, please follow the steps below:
 
 - Create an instance of [Presentation](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presentation) class.
 - Obtain the reference of a slide by using its Index.
-- Add an [AutoShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/AutoShape) of Rectangle type using [addAutoShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/ShapeCollection#addAutoShape-int-float-float-float-float-) method exposed by [ShapeCollection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/ShapeCollection) object.
+- Add an [AutoShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/AutoShape) of Rectangle type using [addAutoShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addAutoShape) method exposed by [ShapeCollection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/ShapeCollection) object.
 - Set the [Fill Type](https://reference.aspose.com/slides/nodejs-java/aspose.slides/FillType) of the Rectangle to Solid.
-- Set the Color of the Rectangle using [SolidFillColor.setColor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/ColorFormat#setColor-java.awt.Color-) method as exposed by [FillFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/FillFormat) object associated with the [Shape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/Shape) object.
+- Set the Color of the Rectangle using [SolidFillColor.setColor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/colorformat/#setColor) method as exposed by [FillFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/FillFormat) object associated with the [Shape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/Shape) object.
 - Set the Color of the lines of the Rectangle.
 - Set the Width of the lines of the Rectangle.
 - Write the modified presentation as PPTX file.
@@ -115,7 +115,7 @@ Yes. [Outer/inner shadow, glow, and soft edges](/slides/nodejs-java/shape-effect
 
 ### Can I turn a rectangle into a button with a hyperlink?
 
-Yes. [Assign a hyperlink](/slides/nodejs-java/manage-hyperlinks/) to the shape click (jump to a slide, file, web address, or e-mail).
+Yes. [Assign a hyperlink](/slides/nodejs-java/create-and-format-hyperlinks/) to the shape click (jump to a slide, file, web address, or e-mail).
 
 ### How can I protect a rectangle from moving and changes?
 
@@ -123,7 +123,7 @@ Use shape locks: you can forbid moving, resizing, selection, or text editing to 
 
 ### Can I convert a rectangle to a raster image or SVG?
 
-Yes. You can [render the shape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/#getImage) to an image with a specified size/scale or [export it as SVG](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/writeassvg/) for vector use.
+Yes. You can [render the shape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/#getImage) to an image with a specified size/scale or [export it as SVG](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/#writeAsSvgToStream) for vector use.
 
 ### How do I quickly get the actual (effective) properties of a rectangle considering theme and inheritance?
 

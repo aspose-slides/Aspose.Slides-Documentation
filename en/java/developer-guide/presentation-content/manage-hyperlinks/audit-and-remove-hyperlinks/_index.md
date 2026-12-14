@@ -1,0 +1,380 @@
+---
+title: Audit and Remove PowerPoint Hyperlinks in Java
+linktitle: Audit and Remove Hyperlinks
+type: docs
+weight: 20
+url: /java/audit-and-remove-hyperlinks/
+keywords:
+- hyperlink inventory
+- audit hyperlinks
+- remove hyperlink
+- click action
+- mouse-over action
+- SmartArt
+- hyperlink destination
+- PowerPoint
+- presentation
+- Java
+- Aspose.Slides
+description: "Inspect PowerPoint click and mouse-over actions in Java. Generate a JSON inventory, remove unwanted hyperlinks, and verify the saved presentation with Aspose.Slides for Java."
+---
+
+## **Overview**
+
+Use Aspose.Slides for Java to find out which objects have hyperlinks, what triggers each action, and where it leads. You can [remove links from the first slide](#remove-hyperlinks-from-presentations), [clear links in SmartArt](#clear-hyperlinks-before-replacing-smartart-text), or apply a policy across the presentation.
+
+For presentations containing relative hyperlinks, see [Manage the Hyperlink Base](/slides/java/presentation-properties/#manage-the-hyperlink-base) to read, change, or clear the document-level base.
+
+## **Build a Complete Hyperlink Inventory**
+
+Before distributing a presentation, inventory its interactive actions as well as its web links. [getAnyHyperlinks](https://reference.aspose.com/slides/java/com.aspose.slides/ihyperlinkqueries/#getAnyHyperlinks--) returns [IHyperlinkContainer](https://reference.aspose.com/slides/java/com.aspose.slides/ihyperlinkcontainer/) objects, not a flat list of URL strings. Inspect both [getHyperlinkClick](https://reference.aspose.com/slides/java/com.aspose.slides/ihyperlinkcontainer/#getHyperlinkClick--) and [getHyperlinkMouseOver](https://reference.aspose.com/slides/java/com.aspose.slides/ihyperlinkcontainer/#getHyperlinkMouseOver--) on each container. They are independent: the same container can expose both actions, so a complete report needs up to two rows per container.
+
+Scanning only shape-level hyperlinks can miss links attached to text portions. Query the appropriate scope instead, and retain the returned containers so that you can later update or remove their actions.
+
+### **Query Presentation, Slide, and Text-Frame Scopes**
+
+The [IHyperlinkQueries](https://reference.aspose.com/slides/java/com.aspose.slides/ihyperlinkqueries/) interface is available through [IPresentation.getHyperlinkQueries](https://reference.aspose.com/slides/java/com.aspose.slides/ipresentation/#getHyperlinkQueries--), [IBaseSlide.getHyperlinkQueries](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseslide/#getHyperlinkQueries--), and [ITextFrame.getHyperlinkQueries](https://reference.aspose.com/slides/java/com.aspose.slides/itextframe/#getHyperlinkQueries--). Each scope supports the same queries:
+
+- [getHyperlinkClicks](https://reference.aspose.com/slides/java/com.aspose.slides/ihyperlinkqueries/#getHyperlinkClicks--) returns containers with a click action.
+- [getHyperlinkMouseOvers](https://reference.aspose.com/slides/java/com.aspose.slides/ihyperlinkqueries/#getHyperlinkMouseOvers--) returns containers with a mouse-over action.
+- [getAnyHyperlinks](https://reference.aspose.com/slides/java/com.aspose.slides/ihyperlinkqueries/#getAnyHyperlinks--) returns containers with either or both actions.
+
+This example assigns click and mouse-over actions to a shape and its text, and a macro action to a separate button. It compares the number of containers returned by [getAnyHyperlinks](https://reference.aspose.com/slides/java/com.aspose.slides/ihyperlinkqueries/#getAnyHyperlinks--) with the counts for each activation type. A text-frame query counts only links in the text. The enclosing shape's own actions appear in the slide and presentation queries.
+
+```java
+import com.aspose.slides.*;
+
+class QueryCounts {
+    void print(String scope, IHyperlinkQueries queries) {
+        int clickCount = queries.getHyperlinkClicks().size();
+        int mouseOverCount = queries.getHyperlinkMouseOvers().size();
+        int anyCount = queries.getAnyHyperlinks().size();
+        System.out.println(scope + ": click=" + clickCount + ", mouse-over=" + mouseOverCount + ", any=" + anyCount);
+    }
+}
+
+QueryCounts counts = new QueryCounts();
+Presentation presentation = new Presentation();
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
+    ISlide destination = presentation.getSlides().addEmptySlide(slide.getLayoutSlide());
+
+    IAutoShape shape = slide.getShapes().addAutoShape(ShapeType.Rectangle, 20, 20, 400, 60);
+    shape.getTextFrame().setText("Click the text to go to slide 2");
+    shape.getHyperlinkManager().setExternalHyperlinkClick("https://example.com/");
+    shape.getHyperlinkClick().setTooltip("Public website");
+    shape.getHyperlinkManager().setExternalHyperlinkMouseOver("file:///C:/private/report.xlsx");
+
+    IPortionFormat portionFormat = shape.getTextFrame().getParagraphs().get_Item(0).getPortions().get_Item(0).getPortionFormat();
+    portionFormat.getHyperlinkManager().setInternalHyperlinkClick(destination);
+    portionFormat.getHyperlinkManager().setExternalHyperlinkMouseOver("https://example.com/help");
+
+    IAutoShape macroButton = slide.getShapes().addAutoShape(ShapeType.Rectangle, 20, 120, 200, 60);
+    macroButton.getHyperlinkManager().setMacroHyperlinkClick("ReviewPresentation");
+
+    counts.print("Presentation", presentation.getHyperlinkQueries());
+    counts.print("Slide 1", slide.getHyperlinkQueries());
+    counts.print("Text frame", shape.getTextFrame().getHyperlinkQueries());
+    
+    presentation.save("hyperlink-audit-input.pptx", SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
+For this example, presentation and slide queries each report three click containers, two mouse-over containers, and three containers with either action. The text-frame query reports one container in each category.
+
+### **Classify Actions and Destinations**
+
+Use [IHyperlink.getActionType](https://reference.aspose.com/slides/java/com.aspose.slides/ihyperlink/#getActionType--) to interpret an action before interpreting its destination. The [HyperlinkActionType](https://reference.aspose.com/slides/java/com.aspose.slides/hyperlinkactiontype/) values cover more than web navigation:
+
+| Values | Meaning for an audit |
+| --- | --- |
+| `Hyperlink` | External hyperlink; inspect the URL and its scheme. |
+| `JumpSpecificSlide` | Internal navigation to a particular slide. |
+| `JumpFirstSlide`, `JumpPreviousSlide`, `JumpNextSlide`, `JumpLastSlide`, `JumpLastViewedSlide` | Built-in slideshow navigation, resolved in slideshow context. |
+| `JumpEndShow`, `StartCustomSlideShow` | End the current show or start a custom show. |
+| `StartMacro` | Execute a macro. |
+| `StartProgram` | Launch a program. |
+| `OpenFile`, `OpenPresentation` | Open a file or another presentation; review separately from web URLs. |
+| `StartStopMedia` | Start or stop media playback. |
+| `NoAction`, `Unknown` | No navigation action, or an unrecognized action requiring review. |
+
+Read external destinations from [getExternalUrl](https://reference.aspose.com/slides/java/com.aspose.slides/ihyperlink/#getExternalUrl--) and specific internal destinations from [getTargetSlide](https://reference.aspose.com/slides/java/com.aspose.slides/ihyperlink/#getTargetSlide--). Internal actions and built-in commands may have no external URL; an empty URL does not mean that the container has no action. Preserve the value returned by [getExternalUrlOriginal](https://reference.aspose.com/slides/java/com.aspose.slides/ihyperlink/#getExternalUrlOriginal--) when it differs from the normalized URL, and include the tooltip returned by [getTooltip](https://reference.aspose.com/slides/java/com.aspose.slides/ihyperlink/#getTooltip--) when available.
+
+### **Report, Sanitize, and Verify Hyperlinks**
+
+This example opens the presentation from the preceding example and writes one JSON record per action. It uses [getAnyHyperlinks](https://reference.aspose.com/slides/java/com.aspose.slides/ihyperlinkqueries/#getAnyHyperlinks--) to collect containers on ordinary slides, masters, layouts, and notes, including the notes and handout masters when present. It uses reference equality to count each container once, applies the policy described below, and reopens the saved presentation to check both click and mouse-over actions.
+
+The report records a one-based slide index and [getSlideId](https://reference.aspose.com/slides/java/com.aspose.slides/ibaseslide/#getSlideId--) where available. [ISlideComponent.getSlide](https://reference.aspose.com/slides/java/com.aspose.slides/islidecomponent/#getSlide--) supplies the owning slide for supported containers. Masters, layouts, and notes have no ordinary slide index and are identified by their scope. Shape containers and text-portion formatting containers are labeled separately; other container types retain their runtime type name. Each container gets a report-local ID so its two actions can be correlated. The report stores action types as the integer constants defined by the Java enumeration.
+
+This deliberately restrictive application policy allows only absolute HTTPS URLs and valid internal slide targets. It rejects macros, programs, file actions, other slideshow actions, unknown actions, and other URL schemes. These rejections are policy decisions, not an Aspose.Slides safety verdict. HTTPS alone does not establish trust: add host allowlists and other checks for your application. Both original and normalized external URLs are checked. The example audits metadata without following links or running actions.
+
+For remediation, the manager returned by [getHyperlinkManager](https://reference.aspose.com/slides/java/com.aspose.slides/ihyperlinkcontainer/#getHyperlinkManager--) supports [setExternalHyperlinkClick](https://reference.aspose.com/slides/java/com.aspose.slides/ihyperlinkmanager/#setExternalHyperlinkClick-java.lang.String-), [removeHyperlinkClick](https://reference.aspose.com/slides/java/com.aspose.slides/ihyperlinkmanager/#removeHyperlinkClick--), and [removeHyperlinkMouseOver](https://reference.aspose.com/slides/java/com.aspose.slides/ihyperlinkmanager/#removeHyperlinkMouseOver--). Here, prohibited external click links are replaced with a fixed HTTPS landing page; other prohibited clicks and prohibited mouse-over actions are removed independently. Set `replaceExternalClicks` to `false` to remove all policy violations instead. Choose an application-owned replacement page before deployment.
+
+The report's export flag uses a conservative PDF review policy: flag mouse-over actions and anything other than an external link or specific slide jump as potentially unsupported. It is a review hint, not a capability test or a guarantee that unflagged links will survive export. Supported [PDF](/slides/java/convert-powerpoint-to-pdf/) and [HTML](/slides/java/convert-powerpoint-to-html/) exports may preserve hyperlinks, depending on the action, export options, and viewer. Raster [images](/slides/java/convert-powerpoint-to-png/) and [video](/slides/java/convert-powerpoint-to-video/) cannot preserve interactive hyperlinks; flag every action when auditing for those outputs.
+
+```java
+import com.aspose.slides.*;
+import java.io.IOException;
+import java.net.URI;
+import java.net.URISyntaxException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.IdentityHashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
+
+class HyperlinkAudit {
+    Integer slideIndex(IPresentation presentation, IBaseSlide slide) {
+        for (int index = 0; index < presentation.getSlides().size(); index++) {
+            if (presentation.getSlides().get_Item(index) == slide) return index + 1;
+        }
+        return null;
+    }
+
+    boolean isHttps(String value) {
+        if (value == null || value.isEmpty()) return false;
+        try {
+            URI uri = new URI(value);
+            return uri.isAbsolute() && "https".equalsIgnoreCase(uri.getScheme()) && uri.getHost() != null;
+        } catch (URISyntaxException exception) {
+            return false;
+        }
+    }
+
+    String policyViolation(IHyperlink link) {
+        if (link == null) return null;
+        if (link.getActionType() == HyperlinkActionType.JumpSpecificSlide) {
+            return link.getTargetSlide() == null ? "Missing target slide" : null;
+        }
+        if (link.getActionType() != HyperlinkActionType.Hyperlink) return "Action is not allowed";
+        if (!isHttps(link.getExternalUrl())) return "Normalized URL is not absolute HTTPS";
+        String original = link.getExternalUrlOriginal();
+        if (original != null && !original.isEmpty() && !isHttps(original)) return "Original URL is not absolute HTTPS";
+        return null;
+    }
+
+    void addScope(List<IHyperlinkContainer> found, IBaseSlide slide) {
+        if (slide != null) {
+            for (IHyperlinkContainer container : slide.getHyperlinkQueries().getAnyHyperlinks()) {
+                found.add(container);
+            }
+        }
+    }
+
+    List<IHyperlinkContainer> collectContainers(IPresentation presentation) {
+        List<IHyperlinkContainer> found = new ArrayList<>();
+        for (IHyperlinkContainer container : presentation.getHyperlinkQueries().getAnyHyperlinks()) {
+            found.add(container);
+        }
+        for (IMasterSlide master : presentation.getMasters()) addScope(found, master);
+        for (ILayoutSlide layout : presentation.getLayoutSlides()) addScope(found, layout);
+        for (ISlide slide : presentation.getSlides()) addScope(found, slide.getNotesSlideManager().getNotesSlide());
+        addScope(found, presentation.getMasterNotesSlideManager().getMasterNotesSlide());
+        addScope(found, presentation.getMasterHandoutSlideManager().getMasterHandoutSlide());
+
+        Set<IHyperlinkContainer> seen = Collections.newSetFromMap(new IdentityHashMap<IHyperlinkContainer, Boolean>());
+        List<IHyperlinkContainer> unique = new ArrayList<>();
+        for (IHyperlinkContainer container : found) {
+            if (seen.add(container)) unique.add(container);
+        }
+        return unique;
+    }
+
+    void addRow(List<Map<String, Object>> rows, IPresentation presentation, IHyperlink link, String activation, IHyperlinkContainer container, int containerId) {
+        if (link == null) return;
+        IBaseSlide ownerSlide = container instanceof ISlideComponent ? ((ISlideComponent) container).getSlide() : null;
+        ISlide targetSlide = link.getTargetSlide();
+        String violation = policyViolation(link);
+        String ownerType = container instanceof IShape ? "Shape" : container instanceof IPortionFormat ? "Text portion" : container.getClass().getSimpleName();
+        boolean ordinaryAction = link.getActionType() == HyperlinkActionType.Hyperlink || link.getActionType() == HyperlinkActionType.JumpSpecificSlide;
+
+        Map<String, Object> row = new LinkedHashMap<>();
+        row.put("ContainerId", containerId);
+        row.put("SlideIndex", slideIndex(presentation, ownerSlide));
+        row.put("SlideId", ownerSlide == null ? null : ownerSlide.getSlideId());
+        row.put("Scope", ownerSlide == null ? null : ownerSlide.getClass().getSimpleName());
+        row.put("OwnerType", ownerType);
+        row.put("Activation", activation);
+        row.put("ActionType", link.getActionType());
+        row.put("ExternalUrl", link.getExternalUrl());
+        row.put("TargetSlideIndex", slideIndex(presentation, targetSlide));
+        row.put("TargetSlideId", targetSlide == null ? null : targetSlide.getSlideId());
+        row.put("Tooltip", link.getTooltip());
+        row.put("OriginalExternalUrl", Objects.equals(link.getExternalUrlOriginal(), link.getExternalUrl()) ? null : link.getExternalUrlOriginal());
+        row.put("PotentiallyUnsafe", violation != null);
+        row.put("PolicyViolation", violation);
+        row.put("TargetExport", "PDF");
+        row.put("PotentiallyUnsupportedByExport", "mouse-over".equals(activation) || !ordinaryAction);
+        rows.add(row);
+    }
+
+    // Serialize this report's flat rows without an additional JSON dependency.
+    String jsonValue(Object value) {
+        if (value == null) return "null";
+        if (value instanceof Number || value instanceof Boolean) return value.toString();
+        StringBuilder escaped = new StringBuilder("\"");
+        for (char character : value.toString().toCharArray()) {
+            if (character == '"' || character == '\\') {
+                escaped.append('\\').append(character);
+            } else if (character < 0x20 || Character.isSurrogate(character)) {
+                escaped.append(String.format("\\u%04x", (int) character));
+            } else {
+                escaped.append(character);
+            }
+        }
+        return escaped.append('"').toString();
+    }
+
+    String toJson(List<Map<String, Object>> rows) {
+        List<String> objects = new ArrayList<>();
+        for (Map<String, Object> row : rows) {
+            List<String> fields = new ArrayList<>();
+            for (Map.Entry<String, Object> field : row.entrySet()) {
+                fields.add("    " + jsonValue(field.getKey()) + ": " + jsonValue(field.getValue()));
+            }
+            objects.add("  {\n" + String.join(",\n", fields) + "\n  }");
+        }
+        return "[\n" + String.join(",\n", objects) + "\n]\n";
+    }
+}
+
+boolean replaceExternalClicks = true;
+String replacementUrl = "https://example.com/blocked-link";
+HyperlinkAudit audit = new HyperlinkAudit();
+Presentation presentation = new Presentation("hyperlink-audit-input.pptx");
+try {
+    List<IHyperlinkContainer> containers = audit.collectContainers(presentation);
+    List<Map<String, Object>> rows = new ArrayList<>();
+    for (int index = 0; index < containers.size(); index++) {
+        IHyperlinkContainer container = containers.get(index);
+        audit.addRow(rows, presentation, container.getHyperlinkClick(), "click", container, index + 1);
+        audit.addRow(rows, presentation, container.getHyperlinkMouseOver(), "mouse-over", container, index + 1);
+    }
+    String json = audit.toJson(rows);
+    byte[] jsonData = json.getBytes(StandardCharsets.UTF_8);
+    Files.write(Paths.get("hyperlink-audit.json"), jsonData);
+
+    for (IHyperlinkContainer container : containers) {
+        IHyperlink click = container.getHyperlinkClick();
+        if (audit.policyViolation(click) != null) {
+            if (replaceExternalClicks && click.getActionType() == HyperlinkActionType.Hyperlink) {
+                container.getHyperlinkManager().setExternalHyperlinkClick(replacementUrl);
+            } else {
+                container.getHyperlinkManager().removeHyperlinkClick();
+            }
+        }
+        if (audit.policyViolation(container.getHyperlinkMouseOver()) != null) {
+            container.getHyperlinkManager().removeHyperlinkMouseOver();
+        }
+    }
+    presentation.save("hyperlink-sanitized.pptx", SaveFormat.Pptx);
+
+    Presentation reopened = new Presentation("hyperlink-sanitized.pptx");
+    try {
+        List<IHyperlinkContainer> remainingContainers = audit.collectContainers(reopened);
+        int violations = 0;
+        for (IHyperlinkContainer container : remainingContainers) {
+            if (audit.policyViolation(container.getHyperlinkClick()) != null) violations++;
+            if (audit.policyViolation(container.getHyperlinkMouseOver()) != null) violations++;
+        }
+        System.out.println("Audit rows: " + rows.size() + "; prohibited actions after reopening: " + violations);
+        if (violations != 0) {
+            System.out.println("Verification failed: do not distribute the saved presentation.");
+        }
+    } finally {
+        reopened.dispose();
+    }
+} catch (IOException exception) {
+    System.out.println("Unable to write the audit report: " + exception.getMessage());
+} finally {
+    presentation.dispose();
+}
+```
+
+With the input created above, the report contains five action rows. The file mouse-over link and macro click are removed, while the HTTPS links and internal slide navigation remain. The verification prints zero prohibited actions. An input containing a prohibited external click URL also exercises the replacement branch. A container with an allowed click and a prohibited mouse-over keeps its click action.
+
+This selective cleanup differs from [removeAllHyperlinks](https://reference.aspose.com/slides/java/com.aspose.slides/ihyperlinkqueries/#removeAllHyperlinks--), which removes both activation types throughout the selected scope regardless of policy. Verification here checks hyperlink actions only; it does not remove embedded VBA projects, OLE objects, or other active content, and it does not validate an exported PDF or HTML file.
+
+## **Remove Hyperlinks from Presentations**
+
+Use [getAnyHyperlinks](https://reference.aspose.com/slides/java/com.aspose.slides/ihyperlinkqueries/#getAnyHyperlinks--) to collect hyperlink containers, including text-portion links, before changing them. The example opens `pres.pptx`, removes click and mouse-over actions from the first slide, and saves a copy as `pres-removed-hyperlinks.pptx`. To remove only one type, call only [removeHyperlinkClick](https://reference.aspose.com/slides/java/com.aspose.slides/ihyperlinkmanager/#removeHyperlinkClick--) or [removeHyperlinkMouseOver](https://reference.aspose.com/slides/java/com.aspose.slides/ihyperlinkmanager/#removeHyperlinkMouseOver--); removing a click action does not remove its mouse-over counterpart.
+
+```java
+import com.aspose.slides.*;
+import java.util.ArrayList;
+import java.util.List;
+
+Presentation presentation = new Presentation("pres.pptx");
+try {
+    if (presentation.getSlides().size() > 0) {
+        List<IHyperlinkContainer> containers = new ArrayList<>();
+        for (IHyperlinkContainer container : presentation.getSlides().get_Item(0).getHyperlinkQueries().getAnyHyperlinks()) {
+            containers.add(container);
+        }
+        for (IHyperlinkContainer container : containers) {
+            container.getHyperlinkManager().removeHyperlinkClick();
+            container.getHyperlinkManager().removeHyperlinkMouseOver();
+        }
+        presentation.save("pres-removed-hyperlinks.pptx", SaveFormat.Pptx);
+    } else {
+        System.out.println("The presentation has no slides to process.");
+    }
+} finally {
+    presentation.dispose();
+}
+```
+
+For unconditional removal, [removeAllHyperlinks](https://reference.aspose.com/slides/java/com.aspose.slides/ihyperlinkqueries/#removeAllHyperlinks--) removes both activation types in the selected scope in one call. For selective cleanup and coverage of masters, layouts, and notes, see [Report, Sanitize, and Verify Hyperlinks](#report-sanitize-and-verify-hyperlinks).
+
+### **Clear Hyperlinks Before Replacing SmartArt Text**
+
+When you replace a paragraph in an existing SmartArt node, clearing its text portions can leave an old hyperlink in effect. Retrieve the paragraph through [ISmartArtNode.getTextFrame](https://reference.aspose.com/slides/java/com.aspose.slides/ismartartnode/#getTextFrame--). Before clearing its portions, call [getHyperlinkQueries](https://reference.aspose.com/slides/java/com.aspose.slides/itextframe/#getHyperlinkQueries--) on the text frame of the node shape that displays the paragraph, then call [removeAllHyperlinks](https://reference.aspose.com/slides/java/com.aspose.slides/ihyperlinkqueries/#removeAllHyperlinks--) on the returned object. This removes every hyperlink in that frame, including links in its other paragraphs.
+
+The example assumes that the third shape on the first slide of `SmartArtHyperlink.pptx` is a SmartArt graphic. It replaces the first paragraph of the fourth node. The node's first shape must display that paragraph. The example checks the changes in memory without saving the file.
+
+After adding both portions, the example reads their effective formatting with [getEffective](https://reference.aspose.com/slides/java/com.aspose.slides/iportionformat/#getEffective--). On that formatting, [getHyperlinkClick](https://reference.aspose.com/slides/java/com.aspose.slides/iportionformateffectivedata/#getHyperlinkClick--) returns the new hyperlink for the first portion and `null` for the second.
+
+```java
+import com.aspose.slides.*;
+
+Presentation presentation = new Presentation("SmartArtHyperlink.pptx");
+try {
+    ISlide slide = presentation.getSlides().get_Item(0);
+
+    ISmartArt smartArt = (ISmartArt) slide.getShapes().get_Item(2);
+    ISmartArtNode node = smartArt.getAllNodes().get_Item(3);
+    IParagraph paragraph = node.getTextFrame().getParagraphs().get_Item(0);
+
+    node.getShapes().get_Item(0).getTextFrame().getHyperlinkQueries().removeAllHyperlinks();
+    paragraph.getPortions().clear();
+
+    IPortion link = new Portion("New reference");
+    link.getPortionFormat().setHyperlinkClick(new Hyperlink("https://example.com/new"));
+    paragraph.getPortions().add(link);
+    IPortion text = new Portion(" (updated)");
+    paragraph.getPortions().add(text);
+
+    System.out.println(link.getPortionFormat().getEffective().getHyperlinkClick().getExternalUrl()); // https://example.com/new
+    System.out.println(text.getPortionFormat().getEffective().getHyperlinkClick()); // null
+} finally {
+    presentation.dispose();
+}
+```
+
+## **FAQ**
+
+**Can I remove a mouse-over action without changing the click action?**
+
+Yes. Call [removeHyperlinkMouseOver](https://reference.aspose.com/slides/java/com.aspose.slides/ihyperlinkmanager/#removeHyperlinkMouseOver--) on the container's hyperlink manager. The click action stays in place.
+
+**Will hyperlinks be preserved when exporting to PDF, HTML, images, or video?**
+
+Supported PDF and HTML exports may preserve hyperlinks; raster images and video cannot. See the export considerations in [Report, Sanitize, and Verify Hyperlinks](#report-sanitize-and-verify-hyperlinks).

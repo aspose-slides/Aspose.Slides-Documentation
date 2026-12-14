@@ -87,7 +87,7 @@ finally:
 
 **Can I apply a hyperlink to only part of the text within a single paragraph?**
 
-Yes, you can [assign a hyperlink](/slides/python-java/manage-hyperlinks/) to an individual portion; only that fragment will be clickable, not the entire paragraph.
+Yes, you can [assign a hyperlink](/slides/python-java/create-and-format-hyperlinks/) to an individual portion; only that fragment will be clickable, not the entire paragraph.
 
 **How does style inheritance work: what does a portion override, and what is taken from a paragraph or text frame?**
 

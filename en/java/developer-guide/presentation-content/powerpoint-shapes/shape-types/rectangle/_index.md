@@ -111,7 +111,7 @@ Yes. [Outer/inner shadow, glow, and soft edges](/slides/java/shape-effect/) are 
 
 ### Can I turn a rectangle into a button with a hyperlink?
 
-Yes. [Assign a hyperlink](/slides/java/manage-hyperlinks/) to the shape click (jump to a slide, file, web address, or e-mail).
+Yes. [Assign a hyperlink](/slides/java/create-and-format-hyperlinks/) to the shape click (jump to a slide, file, web address, or e-mail).
 
 ### How can I protect a rectangle from moving and changes?
 
