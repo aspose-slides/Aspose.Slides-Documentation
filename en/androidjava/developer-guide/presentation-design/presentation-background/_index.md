@@ -213,7 +213,7 @@ try {
 
 {{% alert color="info" %}}
 
-Read more: [**Tile Picture As Texture**](/slides/androidjava/shape-formatting/#tile-picture-as-texture).
+Read more: [**Tile Picture as Texture**](/slides/androidjava/shape-fills-and-transparency/#tile-picture-as-texture).
 
 {{% /alert %}}
 

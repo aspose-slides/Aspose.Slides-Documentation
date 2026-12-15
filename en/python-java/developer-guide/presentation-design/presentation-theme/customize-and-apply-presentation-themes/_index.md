@@ -472,7 +472,7 @@ finally:
 
 [BaseOverrideThemeManager.applyColorScheme](https://reference.aspose.com/slides/python-java/aspose.slides/baseoverridethememanager/#applyColorScheme) creates or updates the slide's color scheme override. The shared master palette, the slide's font and format schemes, and the theme settings of other slides stay unchanged.
 
-In PowerPoint, the first three rectangles change color because their fills reference `Accent1`, `Accent2`, and `Accent3`. The fourth keeps its [explicit RGB fill](/slides/python-java/shape-formatting/). The second slide still looks like the first slide did before the change.
+In PowerPoint, the first three rectangles change color because their fills reference `Accent1`, `Accent2`, and `Accent3`. The fourth keeps its [explicit RGB fill](/slides/python-java/shape-fills-and-transparency/#copy-colors-while-preserving-theme-references). The second slide still looks like the first slide did before the change.
 
 ![First slide before and after applying Ocean. The three theme colors change while the gray RGB fill stays the same.](additional-color-scheme.png)
 
@@ -685,7 +685,7 @@ finally:
 
 Selecting a different line style changes only the right rectangle's outline. Editing the first theme fill updates every shape that uses it. Here, only the left rectangle turns green.
 
-On an existing shape, a local fill color, line color, or line width can override that part of the theme style. If changing a style index has no visible effect, check the shape's [direct formatting](/slides/python-java/shape-formatting/).
+On an existing shape, a local fill color, line color, or line width can override that part of the theme style. If changing a style index has no visible effect, check the shape's [fill color](/slides/python-java/shape-fills-and-transparency/#solid-color-fill) and [local line settings](/slides/python-java/format-shape-outlines/#check-whether-line-formatting-is-defined-locally).
 
 Changing the shadow distance in [FormatScheme.getEffectStyles](https://reference.aspose.com/slides/python-java/aspose.slides/formatscheme/#getEffectStyles) changes the theme definition for all shapes that use it. Calling `setEffectStyleIndex` only selects a style for that shape.
 

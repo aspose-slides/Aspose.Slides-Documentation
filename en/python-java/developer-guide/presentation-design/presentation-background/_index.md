@@ -238,7 +238,7 @@ finally:
 
 {{% alert color="info" title="Note" %}}
 
-Read more: [Tile Picture as Texture](/slides/python-java/shape-formatting/#tile-picture-as-texture).
+Read more: [**Tile Picture as Texture**](/slides/python-java/shape-fills-and-transparency/#tile-picture-as-texture).
 
 {{% /alert %}}
 

@@ -9,7 +9,8 @@ feature_group: shapes
 translationKey: slides-feature-shape-fills
 feature_catalogue_version: 3
 feature_guides:
-- /slides/net/shape-formatting/
+- /slides/net/shape-fills-and-transparency/
+- /slides/net/shape-gradient-fills/
 ---
 
 ## **Overview**
@@ -55,6 +56,7 @@ Each stop associates a color with a position along the gradient. Additional stop
 
 ## **Guides**
 
-- [Format PowerPoint Shapes in .NET](/slides/net/shape-formatting/)
+- [Apply Shape Fills and Transparency in .NET](/slides/net/shape-fills-and-transparency/)
+- [Apply Gradient Fills to PowerPoint Shapes in .NET](/slides/net/shape-gradient-fills/)
 
 Related feature: [Change themes and color schemes](/slides/features/presentation-themes/).
