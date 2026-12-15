@@ -224,6 +224,12 @@ foreach (var font in allFonts)
 presentation.Save("WithEmbeddedFonts.pptx", SaveFormat.Pptx);
 ```
 
+## Embedded Font Scope and Substitution
+
+- **Embedded font substitution behavior**: In Linux containers, if a font is embedded in a presentation, Aspose.Slides uses the embedded font for any missing fonts, not only for the family it belongs to. This is the current behavior and cannot be changed with a setting; the embedded font takes precedence over normal substitution rules.
+- **Retrieving raw TrueType data**: `IFontsManager.GetFontBytes` returns the font data as stored (compressed EOT). At present there is no API that provides the uncompressed TrueType bytes of an embedded font directly.
+- **GetRect and substitution rules**: Font substitution rules affect rendering but `Portion.GetRect()` always measures using the actual font data that is embedded. To have measurements reflect the substituted font, replace the embedded font with an installed font (e.g., using `FontsManager.ReplaceFont`) before calling `GetRect()`.
+
 ## **Compress Embedded Fonts**
 
 [CompressEmbeddedFonts](https://reference.aspose.com/slides/net/aspose.slides.lowcode/compress/compressembeddedfonts/) reduces embedded font data by removing unused characters. It operates on fonts that are already embedded, so the size reduction depends on how much unused font data the presentation contains.
