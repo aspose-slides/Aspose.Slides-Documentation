@@ -33,10 +33,10 @@ Before you begin, install the `aspose.slides.via.java` package from npm, togethe
 To create a presentation and put a text box on its first slide, follow these steps:
 
 1. Create an instance of the [Presentation](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presentation/) class. A new presentation already contains one empty slide.
-1. Get that slide from the [slide collection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presentation/getslides/) by its index, 0.
-1. Add a rectangle with the [addAutoShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/addautoshape/) method and set its text with [setText](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textframe/settext/).
-1. Save the presentation as a PPTX file with the [save](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presentation/save/) method.
-1. Release the presentation with the [dispose](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presentation/dispose/) method, and end the process.
+1. Get that slide from the [slide collection](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presentation/#getSlides) by its index, 0.
+1. Add a rectangle with the [addAutoShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addAutoShape) method and set its text with [setText](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textframe/#setText).
+1. Save the presentation as a PPTX file with the [save](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presentation/#save) method.
+1. Release the presentation with the [dispose](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presentation/#dispose) method, and end the process.
 
 ```javascript
 const asposeSlides = require("aspose.slides.via.java");
@@ -65,7 +65,7 @@ Without a license, Aspose.Slides also adds an evaluation watermark to every slid
 
 ### What formats can I save a new presentation to?
 
-You can save to [PPTX, PPT, and ODP](/slides/nodejs-java/save-presentation/), and export to [PDF](/slides/nodejs-java/convert-powerpoint-to-pdf/), [XPS](/slides/nodejs-java/convert-powerpoint-to-xps/), [HTML](/slides/nodejs-java/convert-powerpoint-to-html/), [SVG](/slides/nodejs-java/render-a-slide-as-an-svg-image/), and [images](/slides/nodejs-java/convert-powerpoint-to-png/), among others.
+You can save to [PPTX, PPT, and ODP](/slides/nodejs-java/save-presentation/), and export to [PDF](/slides/nodejs-java/convert-powerpoint-to-pdf/), [XPS](/slides/nodejs-java/convert-powerpoint-to-xps/), [HTML](/slides/nodejs-java/html-export-options/), [SVG](/slides/nodejs-java/render-a-slide-as-an-svg-image/), and [images](/slides/nodejs-java/convert-powerpoint-to-png/), among others.
 
 ### Can I start from a template (POTX/POTM) and save as a regular PPTX?
 

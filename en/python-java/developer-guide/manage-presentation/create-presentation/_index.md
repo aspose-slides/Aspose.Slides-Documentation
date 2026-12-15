@@ -81,7 +81,7 @@ The result:
 
 **What formats can I save a new presentation to?**
 
-You can save to [PPTX, PPT, and ODP](/slides/python-java/save-presentation/), and export to [PDF](/slides/python-java/convert-powerpoint-to-pdf/), [XPS](/slides/python-java/convert-powerpoint-to-xps/), [HTML](/slides/python-java/convert-powerpoint-to-html/), [SVG](/slides/python-java/render-a-slide-as-an-svg-image/), and [images](/slides/python-java/convert-powerpoint-to-png/), among others.
+You can save to [PPTX, PPT, and ODP](/slides/python-java/save-presentation/), and export to [PDF](/slides/python-java/convert-powerpoint-to-pdf/), [XPS](/slides/python-java/convert-powerpoint-to-xps/), [HTML](/slides/python-java/html-export-options/), [SVG](/slides/python-java/render-a-slide-as-an-svg-image/), and [images](/slides/python-java/convert-powerpoint-to-png/), among others.
 
 **Can I start from a template (POTX/POTM) and save as a regular PPTX?**
 

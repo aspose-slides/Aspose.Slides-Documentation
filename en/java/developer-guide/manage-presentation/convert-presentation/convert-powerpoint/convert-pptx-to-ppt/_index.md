@@ -31,7 +31,7 @@ For Java sample code to convert PPTX to PPT, please see the section below i.e. [
 
 - [Convert PPTX to PDF in Java](/slides/java/convert-powerpoint-to-pdf/)
 - [Convert PPTX to XPS in Java](/slides/java/convert-powerpoint-to-xps/)
-- [Convert PPTX to HTML in Java](/slides/java/convert-powerpoint-to-html/)
+- [Convert PPTX to HTML in Java](/slides/java/html-export-options/)
 - [Convert PPTX to ODP in Java](/slides/java/save-presentation/)
 - [Convert PPTX to PNG in Java](/slides/java/convert-powerpoint-to-png/)
 

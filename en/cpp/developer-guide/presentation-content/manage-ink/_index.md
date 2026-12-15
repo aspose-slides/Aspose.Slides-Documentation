@@ -30,7 +30,7 @@ The [Aspose.Slides.Ink](https://reference.aspose.com/slides/cpp/aspose.slides.in
 
 ## **Differences between Regular Objects and Ink Objects**
 
-Objects on a PowerPoint slide are typically represented by shape objects. In its simplest form, a shape is a container that defines the area of the object itself (its frame) along with properties such as the container size, shape, and background. For more information, see [Shape Layout Format](https://docs.aspose.com/slides/cpp/shape-manipulations/#access-layout-formats-for-shape).
+Objects on a PowerPoint slide are typically represented by shape objects. In its simplest form, a shape is a container that defines the area of the object itself (its frame) along with properties such as the container size, shape, and background. For more information, see [Shape Layout Format](/slides/cpp/shape-manipulations/#inspect-shapes-on-layout-slides).
 
 However, when PowerPoint handles an ink object, it ignores all properties of the object frame (container) except its size. The size of the container area is determined by the standard [IShape::get_Width](https://reference.aspose.com/slides/cpp/aspose.slides/ishape/get_width/) and [IShape::get_Height](https://reference.aspose.com/slides/cpp/aspose.slides/ishape/get_height/) methods:
 
@@ -248,10 +248,10 @@ You can configure ink options for PDF, HTML, SVG, TIFF, and bitmap slide images 
 
 **Further reading**
 
-* To read about shapes in general, see the [PowerPoint Shapes](https://docs.aspose.com/slides/cpp/powerpoint-shapes/) section.
-* For more information on effective values, see [Shape Effective Properties](https://docs.aspose.com/slides/cpp/shape-effective-properties/#get-effective-font-height-value).
-* For details on PDF export, see [Convert PPT and PPTX to PDF](https://docs.aspose.com/slides/cpp/convert-powerpoint-to-pdf/).
-* For details on HTML export, see [Convert PowerPoint Presentations to HTML](https://docs.aspose.com/slides/cpp/convert-powerpoint-to-html/).
-* For details on SVG export, see [Render Presentation Slides as SVG Images](https://docs.aspose.com/slides/cpp/render-a-slide-as-an-svg-image/).
-* For details on TIFF export, see [Convert PowerPoint Presentations to TIFF](https://docs.aspose.com/slides/cpp/convert-powerpoint-to-tiff/).
-* For details on slide-to-image rendering, see [Convert Presentation Slides to Images](https://docs.aspose.com/slides/cpp/convert-slide/).
+* To read about shapes in general, see the [PowerPoint Shapes](/slides/cpp/powerpoint-shapes/) section.
+* For more information on effective values, see [Shape Effective Properties](/slides/cpp/shape-effective-properties/#compare-local-inherited-and-effective-values).
+* For details on PDF export, see [Convert PPT and PPTX to PDF](/slides/cpp/convert-powerpoint-to-pdf/).
+* For details on HTML export, see [Convert PowerPoint Presentations to HTML](/slides/cpp/html-export-options/).
+* For details on SVG export, see [Render Presentation Slides as SVG Images](/slides/cpp/render-a-slide-as-an-svg-image/).
+* For details on TIFF export, see [Convert PowerPoint Presentations to TIFF](/slides/cpp/convert-powerpoint-to-tiff/).
+* For details on slide-to-image rendering, see [Convert Presentation Slides to Images](/slides/cpp/convert-slide/).

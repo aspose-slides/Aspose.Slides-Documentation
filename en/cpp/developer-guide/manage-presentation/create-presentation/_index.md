@@ -68,7 +68,7 @@ The rectangle's top-left corner is 50 points from the left edge and 50 points fr
 
 ### What formats can I save a new presentation to?
 
-You can save to [PPTX, PPT, and ODP](/slides/cpp/save-presentation/), and export to [PDF](/slides/cpp/convert-powerpoint-to-pdf/), [XPS](/slides/cpp/convert-powerpoint-to-xps/), [HTML](/slides/cpp/convert-powerpoint-to-html/), [SVG](/slides/cpp/render-a-slide-as-an-svg-image/), and [images](/slides/cpp/convert-powerpoint-to-png/), among others.
+You can save to [PPTX, PPT, and ODP](/slides/cpp/save-presentation/), and export to [PDF](/slides/cpp/convert-powerpoint-to-pdf/), [XPS](/slides/cpp/convert-powerpoint-to-xps/), [HTML](/slides/cpp/html-export-options/), [SVG](/slides/cpp/render-a-slide-as-an-svg-image/), and [images](/slides/cpp/convert-powerpoint-to-png/), among others.
 
 ### Can I start from a template (POTX/POTM) and save as a regular PPTX?
 

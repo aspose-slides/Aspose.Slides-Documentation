@@ -64,4 +64,4 @@ Yes. Aspose.Slides’ renderer follows the presentation’s formatting (themes, 
 
 ### Where can I find available rendering/export capabilities beyond chart images?
 
-See the [API](https://reference.aspose.com/slides/java/com.aspose.slides/)/[documentation](/slides/java/convert-powerpoint/) for output targets ([PDF](/slides/java/convert-powerpoint-to-pdf/), [SVG](/slides/java/render-a-slide-as-an-svg-image/), [XPS](/slides/java/convert-powerpoint-to-xps/), [HTML](/slides/java/convert-powerpoint-to-html/), etc.) and related rendering options.
+See the [API](https://reference.aspose.com/slides/java/com.aspose.slides/)/[documentation](/slides/java/convert-powerpoint/) for output targets ([PDF](/slides/java/convert-powerpoint-to-pdf/), [SVG](/slides/java/render-a-slide-as-an-svg-image/), [XPS](/slides/java/convert-powerpoint-to-xps/), [HTML](/slides/java/html-export-options/), etc.) and related rendering options.

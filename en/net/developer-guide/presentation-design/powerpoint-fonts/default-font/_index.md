@@ -64,7 +64,7 @@ using (Presentation pptx = new Presentation("DefaultFonts.pptx", loadOptions))
 
 ### What exactly do DefaultRegularFont and DefaultAsianFont affect—only export, or also thumbnails, PDF, XPS, HTML, and SVG?
 
-They participate in the rendering pipeline for all supported outputs. This includes slide thumbnails, [PDF](/slides/net/convert-powerpoint-to-pdf/), [XPS](/slides/net/convert-powerpoint-to-xps/), [raster images](/slides/net/convert-powerpoint-to-png/), [HTML](/slides/net/convert-powerpoint-to-html/), and [SVG](/slides/net/render-a-slide-as-an-svg-image/), because Aspose.Slides uses the same layout and glyph resolution logic across these targets.
+They participate in the rendering pipeline for all supported outputs. This includes slide thumbnails, [PDF](/slides/net/convert-powerpoint-to-pdf/), [XPS](/slides/net/convert-powerpoint-to-xps/), [raster images](/slides/net/convert-powerpoint-to-png/), [HTML](/slides/net/html-export-options/), and [SVG](/slides/net/render-a-slide-as-an-svg-image/), because Aspose.Slides uses the same layout and glyph resolution logic across these targets.
 
 ### Are default fonts applied when simply reading and saving a PPTX without any rendering?
 

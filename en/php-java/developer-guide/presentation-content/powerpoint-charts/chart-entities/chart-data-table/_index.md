@@ -20,7 +20,7 @@ Aspose.Slides for PHP via Java lets you display a chart's data table and customi
 
 ## **Set Font Properties**
 
-To display a chart's data table, pass `true` to [setDataTable](https://reference.aspose.com/slides/php-java/aspose.slides/chart/setdatatable/). Use [getChartDataTable](https://reference.aspose.com/slides/php-java/aspose.slides/chart/getchartdatatable/) to access the table and configure its text formatting.
+To display a chart's data table, pass `true` to [setDataTable](https://reference.aspose.com/slides/php-java/aspose.slides/chart/#setDataTable). Use [getChartDataTable](https://reference.aspose.com/slides/php-java/aspose.slides/chart/#getChartDataTable) to access the table and configure its text formatting.
 
 1. Load the presentation using the [Presentation](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/) class.
 1. Add a clustered column chart to the first slide.
@@ -55,11 +55,11 @@ try {
 
 ## **Customize Data Table Borders**
 
-Enable the table with [Chart::setDataTable](https://reference.aspose.com/slides/php-java/aspose.slides/chart/setdatatable/) and access it through [Chart::getChartDataTable](https://reference.aspose.com/slides/php-java/aspose.slides/chart/getchartdatatable/). You can control three types of borders independently:
+Enable the table with [Chart::setDataTable](https://reference.aspose.com/slides/php-java/aspose.slides/chart/#setDataTable) and access it through [Chart::getChartDataTable](https://reference.aspose.com/slides/php-java/aspose.slides/chart/#getChartDataTable). You can control three types of borders independently:
 
-- [setBorderHorizontal](https://reference.aspose.com/slides/php-java/aspose.slides/datatable/setborderhorizontal/) controls horizontal cell borders.
-- [setBorderVertical](https://reference.aspose.com/slides/php-java/aspose.slides/datatable/setbordervertical/) controls vertical cell borders.
-- [setBorderOutline](https://reference.aspose.com/slides/php-java/aspose.slides/datatable/setborderoutline/) controls the outer border of the table.
+- [setBorderHorizontal](https://reference.aspose.com/slides/php-java/aspose.slides/datatable/#setBorderHorizontal) controls horizontal cell borders.
+- [setBorderVertical](https://reference.aspose.com/slides/php-java/aspose.slides/datatable/#setBorderVertical) controls vertical cell borders.
+- [setBorderOutline](https://reference.aspose.com/slides/php-java/aspose.slides/datatable/#setBorderOutline) controls the outer border of the table.
 
 Pass `true` to each method to display its borders or `false` to hide them. The following example creates a clustered column chart with default data, displays horizontal borders and the outer border, and hides vertical borders. It requires no input file. The chart's position and size are specified in points.
 
@@ -92,11 +92,11 @@ The comparison below uses the same chart data and legend key setting in all four
 
 ## **Show or Hide Legend Keys**
 
-Legend keys are small colored markers beside the series names in the data table. They help readers match each table row to a chart series. Pass `true` to [setShowLegendKey](https://reference.aspose.com/slides/php-java/aspose.slides/datatable/setshowlegendkey/) to show these markers or `false` to hide them.
+Legend keys are small colored markers beside the series names in the data table. They help readers match each table row to a chart series. Pass `true` to [setShowLegendKey](https://reference.aspose.com/slides/php-java/aspose.slides/datatable/#setShowLegendKey) to show these markers or `false` to hide them.
 
-The chart's separate legend is controlled by [Chart::setLegend](https://reference.aspose.com/slides/php-java/aspose.slides/chart/setlegend/). These settings are independent: hiding the separate legend does not hide the keys inside the data table, and hiding the table's keys does not hide the separate legend.
+The chart's separate legend is controlled by [Chart::setLegend](https://reference.aspose.com/slides/php-java/aspose.slides/chart/#setLegend). These settings are independent: hiding the separate legend does not hide the keys inside the data table, and hiding the table's keys does not hide the separate legend.
 
-The following example creates a chart with default data, enables its data table, and shows legend keys inside it while hiding the separate legend. All table borders are explicitly enabled. No input presentation is required. To hide only the table's keys, pass `false` to [setShowLegendKey](https://reference.aspose.com/slides/php-java/aspose.slides/datatable/setshowlegendkey/).
+The following example creates a chart with default data, enables its data table, and shows legend keys inside it while hiding the separate legend. All table borders are explicitly enabled. No input presentation is required. To hide only the table's keys, pass `false` to [setShowLegendKey](https://reference.aspose.com/slides/php-java/aspose.slides/datatable/#setShowLegendKey).
 
 ```php
 use aspose\slides\ChartType;
@@ -131,16 +131,16 @@ The comparison below shows the same table with legend keys enabled and disabled.
 
 **Can I show legend keys in a chart's data table?**
 
-Yes. Pass `true` to [setShowLegendKey](https://reference.aspose.com/slides/php-java/aspose.slides/datatable/setshowlegendkey/) to display legend keys or `false` to hide them.
+Yes. Pass `true` to [setShowLegendKey](https://reference.aspose.com/slides/php-java/aspose.slides/datatable/#setShowLegendKey) to display legend keys or `false` to hide them.
 
 **Will the data table be preserved when exporting the presentation to PDF, HTML, or images?**
 
-Yes. Aspose.Slides renders the chart and its displayed data table as part of the slide when exporting to [PDF](/slides/php-java/convert-powerpoint-to-pdf/), [HTML](/slides/php-java/convert-powerpoint-to-html/), or [images](/slides/php-java/convert-powerpoint-to-png/).
+Yes. Aspose.Slides renders the chart and its displayed data table as part of the slide when exporting to [PDF](/slides/php-java/convert-powerpoint-to-pdf/), [HTML](/slides/php-java/html-export-options/), or [images](/slides/php-java/convert-powerpoint-to-png/).
 
 **Can I work with data tables in charts loaded from a template?**
 
-Yes. For a chart loaded from an existing presentation or template, use [hasDataTable](https://reference.aspose.com/slides/php-java/aspose.slides/chart/hasdatatable/) and [setDataTable](https://reference.aspose.com/slides/php-java/aspose.slides/chart/setdatatable/) to check or change whether its data table is displayed.
+Yes. For a chart loaded from an existing presentation or template, use [hasDataTable](https://reference.aspose.com/slides/php-java/aspose.slides/chart/#hasDataTable) and [setDataTable](https://reference.aspose.com/slides/php-java/aspose.slides/chart/#setDataTable) to check or change whether its data table is displayed.
 
 **How can I find charts that have a data table enabled?**
 
-Iterate through the shapes on each slide, identify the charts, and call their [hasDataTable](https://reference.aspose.com/slides/php-java/aspose.slides/chart/hasdatatable/) method. A value of `true` indicates that the data table is enabled.
+Iterate through the shapes on each slide, identify the charts, and call their [hasDataTable](https://reference.aspose.com/slides/php-java/aspose.slides/chart/#hasDataTable) method. A value of `true` indicates that the data table is enabled.

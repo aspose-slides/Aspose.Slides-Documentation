@@ -119,7 +119,7 @@ Yes. Set [show_legend_key](https://reference.aspose.com/slides/python-net/aspose
 
 **Will the data table be preserved when exporting the presentation to PDF, HTML, or images?**
 
-Yes. Aspose.Slides renders the chart and its displayed data table as part of the slide when exporting to [PDF](/slides/python-net/convert-powerpoint-to-pdf/), [HTML](/slides/python-net/convert-powerpoint-to-html/), or [images](/slides/python-net/convert-powerpoint-to-png/).
+Yes. Aspose.Slides renders the chart and its displayed data table as part of the slide when exporting to [PDF](/slides/python-net/convert-powerpoint-to-pdf/), [HTML](/slides/python-net/html-export-options/), or [images](/slides/python-net/convert-powerpoint-to-png/).
 
 **Can I work with data tables in charts loaded from a template?**
 

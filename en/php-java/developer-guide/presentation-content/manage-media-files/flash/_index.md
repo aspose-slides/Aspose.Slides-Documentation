@@ -49,7 +49,7 @@ Aspose.Slides for PHP via Java provides a facility for extracting flash objects 
 
 ### Can I convert a presentation with Flash to HTML5 and preserve Flash interactivity?
 
-No. Aspose.Slides does not execute SWF content or convert its interactivity. While export to [HTML](/slides/php-java/convert-powerpoint-to-html/)/[HTML5](/slides/php-java/export-to-html5/) is supported, Flash will not play in modern browsers due to end of support. The recommended path is to replace Flash with alternatives such as video or HTML5 animations before export.
+No. Aspose.Slides does not execute SWF content or convert its interactivity. While export to [HTML](/slides/php-java/html-export-options/)/[HTML5](/slides/php-java/export-to-html5/) is supported, Flash will not play in modern browsers due to end of support. The recommended path is to replace Flash with alternatives such as video or HTML5 animations before export.
 
 ### From a security perspective, does Aspose.Slides execute SWF files while reading a presentation?
 

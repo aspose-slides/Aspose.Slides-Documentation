@@ -51,7 +51,7 @@ Use the articles below for complete Python examples and format-specific options.
 | PPTX to PPT | Save a modern PowerPoint presentation to the older binary PPT format for compatibility with older workflows. | [Convert PPTX to PPT](/slides/python-java/convert-pptx-to-ppt/) |
 | PPT/PPTX/ODP to PDF | Create portable, searchable, fixed-layout documents for sharing, printing, or archiving. | [Convert PowerPoint to PDF](/slides/python-java/convert-powerpoint-to-pdf/) |
 | PPT/PPTX/ODP to PDF with notes | Export speaker notes together with slide content. | [Convert PowerPoint to PDF with Notes](/slides/python-java/convert-powerpoint-to-pdf-with-notes/) |
-| PPT/PPTX/ODP to HTML | Publish presentations as HTML pages and control images, fonts, notes, and responsive layout options. | [Convert PowerPoint to HTML](/slides/python-java/convert-powerpoint-to-html/) |
+| PPT/PPTX/ODP to HTML | Publish presentations as HTML pages and control images, fonts, notes, and responsive layout options. | [Convert PowerPoint to HTML](/slides/python-java/html-export-options/) |
 | PPT/PPTX/ODP to HTML5 | Export slides to HTML5 for browser-based viewing with preserved formatting and interactivity. | [Convert Presentations to HTML5](/slides/python-java/export-to-html5/) |
 | PPT/PPTX/ODP to PNG | Render each slide to a PNG image for previews, thumbnails, or web output. | [Convert PowerPoint to PNG](/slides/python-java/convert-powerpoint-to-png/) |
 | PPT/PPTX/ODP to JPG | Render slides to JPG images and control image dimensions and quality. | [Convert PowerPoint to JPG](/slides/python-java/convert-powerpoint-to-jpg/) |

@@ -48,7 +48,7 @@ Aspose.Slides opens and saves PPT, PPTX, PPS, POT, PPSX, POTX, PPTM, PPSM, POTM,
 |[Portable Document Format (PDF)](/slides/net/convert-powerpoint-to-pdf/)|Export presentations to PDF, including PDF/A and PDF/UA documents.|
 |[XML Paper Specification (XPS)](/slides/net/convert-powerpoint-to-xps/)|Export presentations to XPS documents.|
 |[Tagged Image File Format (TIFF)](/slides/net/convert-powerpoint-to-tiff/)|Export presentations to TIFF images.|
-|[HTML](/slides/net/convert-powerpoint-to-html/)|Export presentations to HTML and HTML5.|
+|[HTML](/slides/net/html-export-options/)|Export presentations to HTML and HTML5.|
 |[PDF and HTML import](/slides/net/import-presentation/)|Create slides from PDF pages and HTML content.|
 
 ## **Presentation Rendering**

@@ -31,9 +31,9 @@ Aspose.Slides provides the types needed to work with ink objects. For example, t
 
 ## **Differences between Regular Objects and Ink Objects**
 
-Objects on a PowerPoint slide are typically represented by shape objects. In its simplest form, a shape is a container that defines the area of the object itself (its frame) along with properties such as the container size, shape, and background. For more information, see [Shape Layout Format](https://docs.aspose.com/slides/nodejs-java/shape-manipulations/#access-layout-formats-for-shape).
+Objects on a PowerPoint slide are typically represented by shape objects. In its simplest form, a shape is a container that defines the area of the object itself (its frame) along with properties such as the container size, shape, and background. For more information, see [Inspect Shapes on Layout Slides](/slides/nodejs-java/shape-manipulations/#inspect-shapes-on-layout-slides).
 
-However, when PowerPoint handles an ink object, it ignores all properties of the object frame (container) except its size. The size of the container area is determined by the standard [Shape.getWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/#getWidth--) and [Shape.getHeight](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/#getHeight--) methods:
+However, when PowerPoint handles an ink object, it ignores all properties of the object frame (container) except its size. The size of the container area is determined by the standard [Shape.getWidth](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/#getWidth) and [Shape.getHeight](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/#getHeight) methods:
 
 ![ink_powerpoint1](ink_powerpoint1.png)
 
@@ -47,7 +47,7 @@ The simplest form of encoding specifies the X and Y coordinates of each sample p
 
 ## **Brush Properties for Drawing**
 
-A brush is used to draw lines that connect the points of an ink trace. The brush has its own color and size, represented by the [InkBrush.getColor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/inkbrush/#getColor--) and [InkBrush.getSize](https://reference.aspose.com/slides/nodejs-java/aspose.slides/inkbrush/#getSize--) methods.
+A brush is used to draw lines that connect the points of an ink trace. The brush has its own color and size, represented by the [InkBrush.getColor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/inkbrush/#getColor) and [InkBrush.getSize](https://reference.aspose.com/slides/nodejs-java/aspose.slides/inkbrush/#getSize) methods.
 
 ### **Set Ink Brush Color**
 
@@ -119,20 +119,20 @@ Ink options are available through the export or rendering options for several ou
 
 | Output | Ink options property |
 | --- | --- |
-| PDF | [`PdfOptions.getInkOptions`](https://reference.aspose.com/slides/nodejs-java/aspose.slides/pdfoptions/#getInkOptions--) |
-| HTML | [`HtmlOptions.getInkOptions`](https://reference.aspose.com/slides/nodejs-java/aspose.slides/htmloptions/#getInkOptions--) |
-| SVG | [`SVGOptions.getInkOptions`](https://reference.aspose.com/slides/nodejs-java/aspose.slides/svgoptions/#getInkOptions--) |
-| TIFF | [`TiffOptions.getInkOptions`](https://reference.aspose.com/slides/nodejs-java/aspose.slides/tiffoptions/#getInkOptions--) |
-| Slide image | [`RenderingOptions.getInkOptions`](https://reference.aspose.com/slides/nodejs-java/aspose.slides/renderingoptions/#getInkOptions--) |
+| PDF | [`PdfOptions.getInkOptions`](https://reference.aspose.com/slides/nodejs-java/aspose.slides/pdfoptions/#getInkOptions) |
+| HTML | [`HtmlOptions.getInkOptions`](https://reference.aspose.com/slides/nodejs-java/aspose.slides/htmloptions/#getInkOptions) |
+| SVG | [`SVGOptions.getInkOptions`](https://reference.aspose.com/slides/nodejs-java/aspose.slides/svgoptions/#getInkOptions) |
+| TIFF | [`TiffOptions.getInkOptions`](https://reference.aspose.com/slides/nodejs-java/aspose.slides/tiffoptions/#getInkOptions) |
+| Slide image | [`RenderingOptions.getInkOptions`](https://reference.aspose.com/slides/nodejs-java/aspose.slides/renderingoptions/#getInkOptions) |
 
 The following [InkOptions](https://reference.aspose.com/slides/nodejs-java/aspose.slides/inkoptions/) methods expose the same two settings:
 
-- [InkOptions.getHideInk](https://reference.aspose.com/slides/nodejs-java/aspose.slides/inkoptions/#getHideInk--) determines whether ink objects are included in the output. Its default value is `false`.
-- [InkOptions.getInterpretMaskOpAsOpacity](https://reference.aspose.com/slides/nodejs-java/aspose.slides/inkoptions/#getInterpretMaskOpAsOpacity--) determines whether a mask operation is interpreted as opacity when rendering an ink brush. Its default value is `true`; call [InkOptions.setInterpretMaskOpAsOpacity](https://reference.aspose.com/slides/nodejs-java/aspose.slides/inkoptions/#setInterpretMaskOpAsOpacity-boolean-) with `false` to use the ROP operation instead.
+- [InkOptions.getHideInk](https://reference.aspose.com/slides/nodejs-java/aspose.slides/inkoptions/#getHideInk) determines whether ink objects are included in the output. Its default value is `false`.
+- [InkOptions.getInterpretMaskOpAsOpacity](https://reference.aspose.com/slides/nodejs-java/aspose.slides/inkoptions/#getInterpretMaskOpAsOpacity) determines whether a mask operation is interpreted as opacity when rendering an ink brush. Its default value is `true`; call [InkOptions.setInterpretMaskOpAsOpacity](https://reference.aspose.com/slides/nodejs-java/aspose.slides/inkoptions/#setInterpretMaskOpAsOpacity) with `false` to use the ROP operation instead.
 
 ### **Hide Ink Objects in PDF Output**
 
-By default, ink objects remain visible during export. To create a clean output without handwritten annotations or other ink content, call [InkOptions.setHideInk](https://reference.aspose.com/slides/nodejs-java/aspose.slides/inkoptions/#setHideInk-boolean-) with `true`.
+By default, ink objects remain visible during export. To create a clean output without handwritten annotations or other ink content, call [InkOptions.setHideInk](https://reference.aspose.com/slides/nodejs-java/aspose.slides/inkoptions/#setHideInk) with `true`.
 
 The following JavaScript example exports a presentation to PDF while hiding all ink objects:
 
@@ -154,7 +154,7 @@ try {
 
 ### **Hide Ink Objects When Rendering a Slide as an Image**
 
-To hide ink objects when rendering slides as bitmap images, configure [RenderingOptions.getInkOptions](https://reference.aspose.com/slides/nodejs-java/aspose.slides/renderingoptions/#getInkOptions--) and pass the rendering options to [Slide.getImage](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slide/#getImage-aspose.slides.IRenderingOptions-).
+To hide ink objects when rendering slides as bitmap images, configure [RenderingOptions.getInkOptions](https://reference.aspose.com/slides/nodejs-java/aspose.slides/renderingoptions/#getInkOptions) and pass the rendering options to [Slide.getImage](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slide/#getImage).
 
 The following JavaScript example renders the first slide as a PNG image without ink objects:
 
@@ -182,7 +182,7 @@ try {
 
 ### **Control Ink Mask Rendering**
 
-The [InkOptions.getInterpretMaskOpAsOpacity](https://reference.aspose.com/slides/nodejs-java/aspose.slides/inkoptions/#getInterpretMaskOpAsOpacity--) setting controls how mask operations are interpreted when rendering ink brushes. The default value is `true`, which uses opacity. To use the ROP operation instead, call [InkOptions.setInterpretMaskOpAsOpacity](https://reference.aspose.com/slides/nodejs-java/aspose.slides/inkoptions/#setInterpretMaskOpAsOpacity-boolean-) with `false`.
+The [InkOptions.getInterpretMaskOpAsOpacity](https://reference.aspose.com/slides/nodejs-java/aspose.slides/inkoptions/#getInterpretMaskOpAsOpacity) setting controls how mask operations are interpreted when rendering ink brushes. The default value is `true`, which uses opacity. To use the ROP operation instead, call [InkOptions.setInterpretMaskOpAsOpacity](https://reference.aspose.com/slides/nodejs-java/aspose.slides/inkoptions/#setInterpretMaskOpAsOpacity) with `false`.
 
 The following JavaScript example exports a slide to SVG and uses ROP-based rendering for ink mask operations:
 
@@ -209,23 +209,23 @@ try {
 }
 ```
 
-The same setting can be applied through [TiffOptions.getInkOptions](https://reference.aspose.com/slides/nodejs-java/aspose.slides/tiffoptions/#getInkOptions--) when exporting a presentation or rendering a slide to TIFF.
+The same setting can be applied through [TiffOptions.getInkOptions](https://reference.aspose.com/slides/nodejs-java/aspose.slides/tiffoptions/#getInkOptions) when exporting a presentation or rendering a slide to TIFF.
 
 ### **Choose Whether to Hide or Preserve Ink**
 
-When you need a clean version of an annotated presentation for distribution without review marks, call [InkOptions.setHideInk](https://reference.aspose.com/slides/nodejs-java/aspose.slides/inkoptions/#setHideInk-boolean-) with `true` during export.
+When you need a clean version of an annotated presentation for distribution without review marks, call [InkOptions.setHideInk](https://reference.aspose.com/slides/nodejs-java/aspose.slides/inkoptions/#setHideInk) with `true` during export.
 
-Leave [InkOptions.getHideInk](https://reference.aspose.com/slides/nodejs-java/aspose.slides/inkoptions/#getHideInk--) at its default value of `false` when ink annotations are part of the intended content, such as review comments, handwritten notes, highlights, or drawings that should remain visible in the exported result. This allows applications to generate separate review and final outputs from the same presentation without modifying the source ink objects.
+Leave [InkOptions.getHideInk](https://reference.aspose.com/slides/nodejs-java/aspose.slides/inkoptions/#getHideInk) at its default value of `false` when ink annotations are part of the intended content, such as review comments, handwritten notes, highlights, or drawings that should remain visible in the exported result. This allows applications to generate separate review and final outputs from the same presentation without modifying the source ink objects.
 
 ## **FAQ**
 
 **Can I change the color or size of an existing ink stroke?**
 
-Yes. Get the trace from [Ink.getTraces](https://reference.aspose.com/slides/nodejs-java/aspose.slides/ink/#getTraces--) and then change its [InkTrace.getBrush](https://reference.aspose.com/slides/nodejs-java/aspose.slides/inktrace/#getBrush--). Call [InkBrush.setColor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/inkbrush/#setColor-java.awt.Color-) or [InkBrush.setSize](https://reference.aspose.com/slides/nodejs-java/aspose.slides/inkbrush/#setSize-java.awt.geom.Dimension2D-) to change the brush.
+Yes. Get the trace from [Ink.getTraces](https://reference.aspose.com/slides/nodejs-java/aspose.slides/ink/#getTraces) and then change its [InkTrace.getBrush](https://reference.aspose.com/slides/nodejs-java/aspose.slides/inktrace/#getBrush). Call [InkBrush.setColor](https://reference.aspose.com/slides/nodejs-java/aspose.slides/inkbrush/#setColor) or [InkBrush.setSize](https://reference.aspose.com/slides/nodejs-java/aspose.slides/inkbrush/#setSize) to change the brush.
 
 **Does hiding ink change the source presentation?**
 
-No. Calling [InkOptions.setHideInk](https://reference.aspose.com/slides/nodejs-java/aspose.slides/inkoptions/#setHideInk-boolean-) affects only the rendered or exported result; it does not remove or modify ink objects in the source presentation.
+No. Calling [InkOptions.setHideInk](https://reference.aspose.com/slides/nodejs-java/aspose.slides/inkoptions/#setHideInk) affects only the rendered or exported result; it does not remove or modify ink objects in the source presentation.
 
 **Which export formats support ink options?**
 
@@ -233,10 +233,10 @@ You can configure ink options for PDF, HTML, SVG, TIFF, and bitmap slide images 
 
 **Further reading**
 
-* To read about shapes in general, see the [PowerPoint Shapes](https://docs.aspose.com/slides/nodejs-java/powerpoint-shapes/) section.
-* For more information on effective values, see [Shape Effective Properties](https://docs.aspose.com/slides/nodejs-java/shape-effective-properties/#get-effective-font-height-value).
-* For details on PDF export, see [Convert PPT and PPTX to PDF](https://docs.aspose.com/slides/nodejs-java/convert-powerpoint-to-pdf/).
-* For details on HTML export, see [Convert PowerPoint Presentations to HTML](https://docs.aspose.com/slides/nodejs-java/convert-powerpoint-to-html/).
-* For details on SVG export, see [Render Presentation Slides as SVG Images](https://docs.aspose.com/slides/nodejs-java/render-a-slide-as-an-svg-image/).
-* For details on TIFF export, see [Convert PowerPoint Presentations to TIFF](https://docs.aspose.com/slides/nodejs-java/convert-powerpoint-to-tiff/).
-* For details on slide-to-image rendering, see [Convert Presentation Slides to Images](https://docs.aspose.com/slides/nodejs-java/convert-slide/).
+* To read about shapes in general, see the [PowerPoint Shapes](/slides/nodejs-java/powerpoint-shapes/) section.
+* For more information on effective values, see [Shape Effective Properties](/slides/nodejs-java/shape-effective-properties/#get-effective-text-properties).
+* For details on PDF export, see [Convert PPT and PPTX to PDF](/slides/nodejs-java/convert-powerpoint-to-pdf/).
+* For details on HTML export, see [Convert PowerPoint Presentations to HTML](/slides/nodejs-java/html-export-options/).
+* For details on SVG export, see [Render Presentation Slides as SVG Images](/slides/nodejs-java/render-a-slide-as-an-svg-image/).
+* For details on TIFF export, see [Convert PowerPoint Presentations to TIFF](/slides/nodejs-java/convert-powerpoint-to-tiff/).
+* For details on slide-to-image rendering, see [Convert Presentation Slides to Images](/slides/nodejs-java/convert-slide/).

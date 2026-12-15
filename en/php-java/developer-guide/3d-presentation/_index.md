@@ -442,7 +442,7 @@ On the left, the text follows the 3D orientation. On the right, it stays flat an
 
 ## **Export and Rendering Behavior**
 
-Aspose.Slides preserves 3D formatting when saving to PowerPoint formats such as PPTX. When rendering or exporting to fixed-layout formats, the 3D scene is rasterized or drawn into the output as a 2D result. This applies when you render slides to [PNG](/slides/php-java/convert-powerpoint-to-png/), export to [PDF](/slides/php-java/convert-powerpoint-to-pdf/), export to [HTML](/slides/php-java/convert-powerpoint-to-html/), or generate frames for [video conversion](/slides/php-java/convert-powerpoint-to-video/).
+Aspose.Slides preserves 3D formatting when saving to PowerPoint formats such as PPTX. When rendering or exporting to fixed-layout formats, the 3D scene is rasterized or drawn into the output as a 2D result. This applies when you render slides to [PNG](/slides/php-java/convert-powerpoint-to-png/), export to [PDF](/slides/php-java/convert-powerpoint-to-pdf/), export to [HTML](/slides/php-java/html-export-options/), or generate frames for [video conversion](/slides/php-java/convert-powerpoint-to-video/).
 
 Keep these points in mind:
 

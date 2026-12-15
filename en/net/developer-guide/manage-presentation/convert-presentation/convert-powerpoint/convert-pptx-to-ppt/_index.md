@@ -32,7 +32,7 @@ For C# sample code to convert PPTX to PPT, please see the section below i.e. [Co
 
 - [Convert PPTX to PDF in .NET](/slides/net/convert-powerpoint-to-pdf/)
 - [Convert PPTX to XPS in .NET](/slides/net/convert-powerpoint-to-xps/)
-- [Convert PPTX to HTML in .NET](/slides/net/convert-powerpoint-to-html/)
+- [Convert PPTX to HTML in .NET](/slides/net/html-export-options/)
 - [Convert PPTX to ODP in .NET](/slides/net/save-presentation/)
 - [Convert PPTX to PNG in .NET](/slides/net/convert-powerpoint-to-png/)
 

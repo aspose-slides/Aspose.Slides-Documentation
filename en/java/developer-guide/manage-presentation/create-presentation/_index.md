@@ -74,7 +74,7 @@ The result:
 
 ### What formats can I save a new presentation to?
 
-You can save to [PPTX, PPT, and ODP](/slides/java/save-presentation/), and export to [PDF](/slides/java/convert-powerpoint-to-pdf/), [XPS](/slides/java/convert-powerpoint-to-xps/), [HTML](/slides/java/convert-powerpoint-to-html/), [SVG](/slides/java/render-a-slide-as-an-svg-image/), and [images](/slides/java/convert-powerpoint-to-png/), among others.
+You can save to [PPTX, PPT, and ODP](/slides/java/save-presentation/), and export to [PDF](/slides/java/convert-powerpoint-to-pdf/), [XPS](/slides/java/convert-powerpoint-to-xps/), [HTML](/slides/java/html-export-options/), [SVG](/slides/java/render-a-slide-as-an-svg-image/), and [images](/slides/java/convert-powerpoint-to-png/), among others.
 
 ### Can I start from a template (POTX/POTM) and save as a regular PPTX?
 

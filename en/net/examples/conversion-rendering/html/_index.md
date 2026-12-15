@@ -104,7 +104,7 @@ internal static class Program
 
 Open `classic.html` for the responsive export, or `slides.html` for three visible slides with click-triggered title fades and slide transitions. Keep its generated image, script and style resources together. The HTML5 viewer also uses its documented CDN resources, so browser playback requires access to those URLs.
 
-Continue with the [detailed guide](/slides/net/convert-powerpoint-to-html/).
+Continue with the [detailed guide](/slides/net/html-export-options/).
 
 
 ## **Open and run the complete project**

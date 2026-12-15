@@ -64,7 +64,7 @@ To look at the file, open Android Studio's [Device Explorer](https://developer.a
 
 ### What formats can I save a new presentation to?
 
-You can save to [PPTX, PPT, and ODP](/slides/androidjava/save-presentation/), and export to [PDF](/slides/androidjava/convert-powerpoint-to-pdf/), [XPS](/slides/androidjava/convert-powerpoint-to-xps/), [HTML](/slides/androidjava/convert-powerpoint-to-html/), [SVG](/slides/androidjava/render-a-slide-as-an-svg-image/), and [images](/slides/androidjava/convert-powerpoint-to-png/), among others.
+You can save to [PPTX, PPT, and ODP](/slides/androidjava/save-presentation/), and export to [PDF](/slides/androidjava/convert-powerpoint-to-pdf/), [XPS](/slides/androidjava/convert-powerpoint-to-xps/), [HTML](/slides/androidjava/html-export-options/), [SVG](/slides/androidjava/render-a-slide-as-an-svg-image/), and [images](/slides/androidjava/convert-powerpoint-to-png/), among others.
 
 ### Can I start from a template (POTX/POTM) and save as a regular PPTX?
 

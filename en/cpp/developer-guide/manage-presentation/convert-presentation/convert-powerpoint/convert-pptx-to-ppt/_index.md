@@ -31,7 +31,7 @@ For C++ sample code to convert PPTX to PPT, please see the section below i.e. [C
 
 - [Convert PPTX to PDF in C++](/slides/cpp/convert-powerpoint-to-pdf/)
 - [Convert PPTX to XPS in C++](/slides/cpp/convert-powerpoint-to-xps/)
-- [Convert PPTX to HTML in C++](/slides/cpp/convert-powerpoint-to-html/)
+- [Convert PPTX to HTML in C++](/slides/cpp/html-export-options/)
 - [Convert PPTX to ODP in C++](/slides/cpp/save-presentation/)
 - [Convert PPTX to PNG in C++](/slides/cpp/convert-powerpoint-to-png/)
 

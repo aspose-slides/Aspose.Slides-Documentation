@@ -30,7 +30,7 @@ Aspose.Slides provides the types needed to work with ink objects. For example, t
 
 ## **Differences between Regular Objects and Ink Objects**
 
-Objects on a PowerPoint slide are typically represented by [Shape](https://reference.aspose.com/slides/php-java/aspose.slides/shape/) objects. In its simplest form, a shape is a container that defines the area of the object itself (its frame) along with properties such as the container size, shape, and background. For more information, see [Shape Layout Format](https://docs.aspose.com/slides/php-java/shape-manipulations/#access-layout-formats-for-shape).
+Objects on a PowerPoint slide are typically represented by [Shape](https://reference.aspose.com/slides/php-java/aspose.slides/shape/) objects. In its simplest form, a shape is a container that defines the area of the object itself (its frame) along with properties such as the container size, shape, and background. For more information, see [Shape Layout Format](/slides/php-java/shape-manipulations/).
 
 However, when PowerPoint handles an ink object, it ignores all properties of the object frame (container) except its size. The size of the container area is determined by the standard [Shape.getWidth](https://reference.aspose.com/slides/php-java/aspose.slides/shape/#getWidth) and [Shape.getHeight](https://reference.aspose.com/slides/php-java/aspose.slides/shape/#getHeight) methods:
 
@@ -208,10 +208,10 @@ You can configure ink options for PDF, HTML, SVG, TIFF, and bitmap slide images 
 
 **Further reading**
 
-* To read about shapes in general, see the [PowerPoint Shapes](https://docs.aspose.com/slides/php-java/powerpoint-shapes/) section.
-* For more information on effective values, see [Shape Effective Properties](https://docs.aspose.com/slides/php-java/shape-effective-properties/#get-effective-font-height-value).
-* For details on PDF export, see [Convert PPT and PPTX to PDF](https://docs.aspose.com/slides/php-java/convert-powerpoint-to-pdf/).
-* For details on HTML export, see [Convert PowerPoint Presentations to HTML](https://docs.aspose.com/slides/php-java/convert-powerpoint-to-html/).
-* For details on SVG export, see [Render Presentation Slides as SVG Images](https://docs.aspose.com/slides/php-java/render-a-slide-as-an-svg-image/).
-* For details on TIFF export, see [Convert PowerPoint Presentations to TIFF](https://docs.aspose.com/slides/php-java/convert-powerpoint-to-tiff/).
-* For details on slide-to-image rendering, see [Convert Presentation Slides to Images](https://docs.aspose.com/slides/php-java/convert-slide/).
+* To read about shapes in general, see the [PowerPoint Shapes](/slides/php-java/powerpoint-shapes/) section.
+* For more information on effective values, see [Shape Effective Properties](/slides/php-java/shape-effective-properties/#get-effective-text-properties).
+* For details on PDF export, see [Convert PPT and PPTX to PDF](/slides/php-java/convert-powerpoint-to-pdf/).
+* For details on HTML export, see [Convert PowerPoint Presentations to HTML](/slides/php-java/html-export-options/).
+* For details on SVG export, see [Render Presentation Slides as SVG Images](/slides/php-java/render-a-slide-as-an-svg-image/).
+* For details on TIFF export, see [Convert PowerPoint Presentations to TIFF](/slides/php-java/convert-powerpoint-to-tiff/).
+* For details on slide-to-image rendering, see [Convert Presentation Slides to Images](/slides/php-java/convert-slide/).

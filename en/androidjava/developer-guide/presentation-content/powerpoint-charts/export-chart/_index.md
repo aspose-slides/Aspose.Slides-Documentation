@@ -66,4 +66,4 @@ Yes. Aspose.Slides’ renderer follows the presentation’s formatting (themes, 
 
 ### Where can I find available rendering/export capabilities beyond chart images?
 
-See the [API](https://reference.aspose.com/slides/androidjava/com.aspose.slides/)/[documentation](/slides/androidjava/convert-powerpoint/) for output targets ([PDF](/slides/androidjava/convert-powerpoint-to-pdf/), [SVG](/slides/androidjava/render-a-slide-as-an-svg-image/), [XPS](/slides/androidjava/convert-powerpoint-to-xps/), [HTML](/slides/androidjava/convert-powerpoint-to-html/), etc.) and related rendering options.
+See the [API](https://reference.aspose.com/slides/androidjava/com.aspose.slides/)/[documentation](/slides/androidjava/convert-powerpoint/) for output targets ([PDF](/slides/androidjava/convert-powerpoint-to-pdf/), [SVG](/slides/androidjava/render-a-slide-as-an-svg-image/), [XPS](/slides/androidjava/convert-powerpoint-to-xps/), [HTML](/slides/androidjava/html-export-options/), etc.) and related rendering options.
