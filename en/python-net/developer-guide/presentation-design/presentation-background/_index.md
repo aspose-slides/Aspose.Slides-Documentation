@@ -190,7 +190,7 @@ with slides.Presentation() as presentation:
 
 {{% alert color="info" %}}
 
-Read more: [**Tile Picture As Texture**](/slides/python-net/shape-formatting/#tile-picture-as-texture).
+Read more: [**Tile Picture as Texture**](/slides/python-net/shape-fills-and-transparency/#tile-picture-as-texture).
 
 {{% /alert %}}
 

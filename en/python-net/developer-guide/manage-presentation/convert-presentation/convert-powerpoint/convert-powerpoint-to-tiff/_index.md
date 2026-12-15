@@ -48,7 +48,7 @@ The property [bw_conversion_mode](https://reference.aspose.com/slides/python-net
 
 {{% alert color="info" title="Note" %}}
 
-[TiffOptions.bw_conversion_mode](https://reference.aspose.com/slides/python-net/aspose.slides.export/tiffoptions/bw_conversion_mode/) is an export-level setting that selects a pixel-conversion algorithm for the complete TIFF image. To define how an individual shape should appear when black-and-white display mode is active, use [Shape.black_white_mode](https://reference.aspose.com/slides/python-net/aspose.slides/shape/black_white_mode/). See [Control Black-and-White Rendering for Shapes](/python-net/shape-formatting/#control-black-and-white-rendering-for-shapes) for examples.
+[TiffOptions.bw_conversion_mode](https://reference.aspose.com/slides/python-net/aspose.slides.export/tiffoptions/bw_conversion_mode/) is an export-level setting that selects a pixel-conversion algorithm for the complete TIFF image. To define how an individual shape should appear when black-and-white display mode is active, use [Shape.black_white_mode](https://reference.aspose.com/slides/python-net/aspose.slides/shape/black_white_mode/). See [Control Black-and-White Rendering for Shapes](/slides/python-net/shape-black-and-white-rendering/#control-black-and-white-rendering-for-shapes) for an example.
 
 {{% /alert %}}
 

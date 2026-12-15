@@ -21,7 +21,7 @@ description: "Transform your PPT, PPTX and ODP files with advanced shape effects
 
 ## **Introduction**
 
-While effects in PowerPoint can be used to make a shape stand out, they differ from [fills](/slides/python-net/shape-formatting/#gradient-fill) or outlines. Using PowerPoint effects, you can create convincing reflections on a shape, spread a shape's glow, etc.
+While effects in PowerPoint can be used to make a shape stand out, they differ from [gradient fills](/slides/python-net/shape-gradient-fills/#gradient-fill) and [outlines](/slides/python-net/format-shape-outlines/). Using PowerPoint effects, you can create convincing reflections on a shape, spread a shape's glow, etc.
 
 ![Shape effect](shape-effect.png)
 

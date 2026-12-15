@@ -265,7 +265,7 @@ presentation->Dispose();
 
 {{% alert color="info" %}}
 
-Read more: [**Tile Picture As Texture**](/slides/cpp/shape-formatting/#tile-picture-as-texture).
+Read more: [**Tile Picture as Texture**](/slides/cpp/shape-fills-and-transparency/#tile-picture-as-texture).
 
 {{% /alert %}}
 

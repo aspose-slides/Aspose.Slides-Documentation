@@ -20,7 +20,7 @@ description: "Transform your PPT and PPTX files with advanced shape effects usin
 
 ## **Introduction**
 
-While effects in PowerPoint can be used to make a shape stand out, they differ from [fills](/slides/java/shape-formatting/#gradient-fill) or outlines. Using PowerPoint effects, you can create convincing reflections on a shape, spread a shape's glow, etc.
+While effects in PowerPoint can be used to make a shape stand out, they differ from [gradient fills](/slides/java/shape-gradient-fills/#gradient-fill) and [outlines](/slides/java/format-shape-outlines/). Using PowerPoint effects, you can create convincing reflections on a shape, spread a shape's glow, etc.
 
 ![Shape effect](shape-effect.png)
 

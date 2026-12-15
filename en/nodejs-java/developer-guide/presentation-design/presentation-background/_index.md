@@ -214,7 +214,7 @@ try {
 
 {{% alert color="info" %}}
 
-Read more: [**Tile Picture As Texture**](/slides/nodejs-java/shape-formatting/#tile-picture-as-texture).
+Read more: [**Tile Picture as Texture**](/slides/nodejs-java/shape-fills-and-transparency/#tile-picture-as-texture).
 
 {{% /alert %}}
 

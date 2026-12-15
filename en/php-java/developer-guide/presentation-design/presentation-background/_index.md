@@ -193,7 +193,7 @@ try {
 
 {{% alert color="info" %}}
 
-Read more: [**Tile Picture As Texture**](/slides/php-java/shape-formatting/#tile-picture-as-texture).
+Read more: [**Tile Picture as Texture**](/slides/php-java/shape-fills-and-transparency/#tile-picture-as-texture).
 
 {{% /alert %}}
 

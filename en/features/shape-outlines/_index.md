@@ -9,7 +9,7 @@ feature_group: shapes
 translationKey: slides-feature-shape-outlines
 feature_catalogue_version: 3
 feature_guides:
-- /slides/net/shape-formatting/
+- /slides/net/format-shape-outlines/
 ---
 
 ## **Overview**
@@ -53,6 +53,6 @@ Yes. Set the line’s fill to no fill while retaining the shape’s own fill. Fi
 
 ## **Guides**
 
-- [Format PowerPoint Shapes in .NET](/slides/net/shape-formatting/)
+- [Format PowerPoint Shape Outlines in .NET](/slides/net/format-shape-outlines/)
 
 Related feature: [Connect shapes](/slides/features/connectors/).
