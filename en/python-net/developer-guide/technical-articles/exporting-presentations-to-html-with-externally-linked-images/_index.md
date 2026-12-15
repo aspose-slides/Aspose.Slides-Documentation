@@ -39,7 +39,7 @@ Use externally linked images when you want to:
 - inspect, replace, compress, or post-process generated images after export;
 - keep the output structure closer to what a web application expects.
 
-For the general HTML conversion workflow, see [Convert PowerPoint Presentations to HTML](/slides/python-net/convert-powerpoint-to-html/). This article focuses on the image-linking part of the export.
+For the general HTML conversion workflow, see [Convert PowerPoint Presentations to HTML](/slides/python-net/html-export-options/). This article focuses on the image-linking part of the export.
 
 ## **How Linked Image Export Works**
 

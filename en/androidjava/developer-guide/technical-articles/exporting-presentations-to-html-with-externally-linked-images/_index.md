@@ -39,7 +39,7 @@ Use externally linked resources when you want to:
 - inspect, replace, compress, or post-process generated resources after export;
 - keep the output structure closer to what a web application expects.
 
-For the general HTML conversion workflow, see [Convert PowerPoint Presentations to HTML](/slides/androidjava/convert-powerpoint-to-html/). This article focuses on the resource-linking part of the export.
+For the general HTML conversion workflow, see [Convert PowerPoint Presentations to HTML](/slides/androidjava/html-export-options/). This article focuses on the resource-linking part of the export.
 
 ## **How Linked Resource Export Works**
 

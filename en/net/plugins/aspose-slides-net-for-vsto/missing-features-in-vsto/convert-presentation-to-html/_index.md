@@ -29,6 +29,6 @@ pres.Save("Converted.html", Aspose.Slides.Export.SaveFormat.Html, htmlOpt);
 
 {{% alert color="info" %}} 
 
-For more details, visit [Convert PowerPoint Presentations to HTML in .NET](/slides/net/convert-powerpoint-to-html/).
+For more details, visit [Convert PowerPoint Presentations to HTML in .NET](/slides/net/html-export-options/).
 
 {{% /alert %}}

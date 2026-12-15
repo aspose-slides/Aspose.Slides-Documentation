@@ -73,7 +73,7 @@ try {
 
 ### What exactly do DefaultRegularFont and DefaultAsianFont affect—only export, or also thumbnails, PDF, XPS, HTML, and SVG?
 
-They participate in the rendering pipeline for all supported outputs. This includes slide thumbnails, [PDF](/slides/androidjava/convert-powerpoint-to-pdf/), [XPS](/slides/androidjava/convert-powerpoint-to-xps/), [raster images](/slides/androidjava/convert-powerpoint-to-png/), [HTML](/slides/androidjava/convert-powerpoint-to-html/), and [SVG](/slides/androidjava/render-a-slide-as-an-svg-image/), because Aspose.Slides uses the same layout and glyph resolution logic across these targets.
+They participate in the rendering pipeline for all supported outputs. This includes slide thumbnails, [PDF](/slides/androidjava/convert-powerpoint-to-pdf/), [XPS](/slides/androidjava/convert-powerpoint-to-xps/), [raster images](/slides/androidjava/convert-powerpoint-to-png/), [HTML](/slides/androidjava/html-export-options/), and [SVG](/slides/androidjava/render-a-slide-as-an-svg-image/), because Aspose.Slides uses the same layout and glyph resolution logic across these targets.
 
 ### Are default fonts applied when simply reading and saving a PPTX without any rendering?
 

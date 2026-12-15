@@ -32,9 +32,9 @@ Before you begin, install Aspose.Slides for PHP via Java with Composer and start
 To create a presentation and put a text box on its first slide, follow these steps:
 
 1. Create an instance of the [Presentation](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/) class. A new presentation already contains one empty slide.
-1. Get that slide from the collection returned by [Presentation::getSlides](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/getslides/), by its index, 0.
-1. Add a rectangle with the [ShapeCollection::addAutoShape](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/addautoshape/) method and set its text with [TextFrame::setText](https://reference.aspose.com/slides/php-java/aspose.slides/textframe/settext/).
-1. Save the presentation as a PPTX file with the [Presentation::save](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/save/) method.
+1. Get that slide from the collection returned by [Presentation::getSlides](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/#getSlides), by its index, 0.
+1. Add a rectangle with the [ShapeCollection::addAutoShape](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addAutoShape) method and set its text with [TextFrame::setText](https://reference.aspose.com/slides/php-java/aspose.slides/textframe/#setText).
+1. Save the presentation as a PPTX file with the [Presentation::save](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/#save) method.
 
 ```php
 <?php
@@ -110,7 +110,7 @@ try {
 
 ### What formats can I save a new presentation to?
 
-You can save to [PPTX, PPT, and ODP](/slides/php-java/save-presentation/), and export to [PDF](/slides/php-java/convert-powerpoint-to-pdf/), [XPS](/slides/php-java/convert-powerpoint-to-xps/), [HTML](/slides/php-java/convert-powerpoint-to-html/), [SVG](/slides/php-java/render-a-slide-as-an-svg-image/), and [images](/slides/php-java/convert-powerpoint-to-png/), among others.
+You can save to [PPTX, PPT, and ODP](/slides/php-java/save-presentation/), and export to [PDF](/slides/php-java/convert-powerpoint-to-pdf/), [XPS](/slides/php-java/convert-powerpoint-to-xps/), [HTML](/slides/php-java/html-export-options/), [SVG](/slides/php-java/render-a-slide-as-an-svg-image/), and [images](/slides/php-java/convert-powerpoint-to-png/), among others.
 
 ### Can I start from a template (POTX/POTM) and save as a regular PPTX?
 

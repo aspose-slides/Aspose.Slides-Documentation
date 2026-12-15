@@ -32,8 +32,8 @@ Aspose.Slides lets you set the default font fore rendering the presentation to P
 Font and DefaultAsian Font for use as default fonts. Please follow the steps below to loading fonts from external directories by using Aspose.Slides for Node.js via Java API:
 
 1. Create an instance of [LoadOptions](https://reference.aspose.com/slides/nodejs-java/aspose.slides/LoadOptions).
-1. [Set the DefaultRegularFont](https://reference.aspose.com/slides/nodejs-java/aspose.slides/LoadOptions#setDefaultRegularFont-java.lang.String-) to your desired font. In the following example, I have used Wingdings.
-1. [Set the DefaultAsianFont](https://reference.aspose.com/slides/nodejs-java/aspose.slides/LoadOptions#setDefaultAsianFont-java.lang.String-) to your desired font. I have used Wingdings in following sample.
+1. [Set the DefaultRegularFont](https://reference.aspose.com/slides/nodejs-java/aspose.slides/LoadOptions#setDefaultRegularFont) to your desired font. In the following example, I have used Wingdings.
+1. [Set the DefaultAsianFont](https://reference.aspose.com/slides/nodejs-java/aspose.slides/LoadOptions#setDefaultAsianFont) to your desired font. I have used Wingdings in following sample.
 1. Load the presentation using Presentation and setting the load options.
 1. Now, generate the slide thumbnail, PDF and XPS to verify the results.
 
@@ -76,7 +76,7 @@ try {
 
 ### What exactly do DefaultRegularFont and DefaultAsianFont affect—only export, or also thumbnails, PDF, XPS, HTML, and SVG?
 
-They participate in the rendering pipeline for all supported outputs. This includes slide thumbnails, [PDF](/slides/nodejs-java/convert-powerpoint-to-pdf/), [XPS](/slides/nodejs-java/convert-powerpoint-to-xps/), [raster images](/slides/nodejs-java/convert-powerpoint-to-png/), [HTML](/slides/nodejs-java/convert-powerpoint-to-html/), and [SVG](/slides/nodejs-java/render-a-slide-as-an-svg-image/), because Aspose.Slides uses the same layout and glyph resolution logic across these targets.
+They participate in the rendering pipeline for all supported outputs. This includes slide thumbnails, [PDF](/slides/nodejs-java/convert-powerpoint-to-pdf/), [XPS](/slides/nodejs-java/convert-powerpoint-to-xps/), [raster images](/slides/nodejs-java/convert-powerpoint-to-png/), [HTML](/slides/nodejs-java/html-export-options/), and [SVG](/slides/nodejs-java/render-a-slide-as-an-svg-image/), because Aspose.Slides uses the same layout and glyph resolution logic across these targets.
 
 ### Are default fonts applied when simply reading and saving a PPTX without any rendering?
 

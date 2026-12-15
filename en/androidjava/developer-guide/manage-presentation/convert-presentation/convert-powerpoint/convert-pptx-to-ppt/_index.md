@@ -32,7 +32,7 @@ For Java sample code to convert PPTX to PPT, please see the section below i.e. [
 
 - [Convert PPTX to PDF on Android](/slides/androidjava/convert-powerpoint-to-pdf/)
 - [Convert PPTX to XPS on Android](/slides/androidjava/convert-powerpoint-to-xps/)
-- [Convert PPTX to HTML on Android](/slides/androidjava/convert-powerpoint-to-html/)
+- [Convert PPTX to HTML on Android](/slides/androidjava/html-export-options/)
 - [Convert PPTX to ODP on Android](/slides/androidjava/save-presentation/)
 - [Convert PPTX to PNG on Android](/slides/androidjava/convert-powerpoint-to-png/)
 

@@ -31,7 +31,7 @@ For Java sample code to convert PPTX to PPT, please see the section below i.e. [
 
 - [Convert PPTX to PDF in PHP](/slides/php-java/convert-powerpoint-to-pdf/)
 - [Convert PPTX to XPS in PHP](/slides/php-java/convert-powerpoint-to-xps/)
-- [Convert PPTX to HTML in PHP](/slides/php-java/convert-powerpoint-to-html/)
+- [Convert PPTX to HTML in PHP](/slides/php-java/html-export-options/)
 - [Convert PPTX to ODP in PHP](/slides/php-java/save-presentation/)
 - [Convert PPTX to PNG in PHP](/slides/php-java/convert-powerpoint-to-png/)
 

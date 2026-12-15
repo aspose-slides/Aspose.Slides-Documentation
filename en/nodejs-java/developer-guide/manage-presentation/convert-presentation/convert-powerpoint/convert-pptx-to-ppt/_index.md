@@ -32,7 +32,7 @@ For JavaScript sample code to convert PPTX to PPT, please see the section below 
 
 - [Convert PPTX to PDF in JavaScript](/slides/nodejs-java/convert-powerpoint-to-pdf/)
 - [Convert PPTX to XPS in JavaScript](/slides/nodejs-java/convert-powerpoint-to-xps/)
-- [Convert PPTX to HTML in JavaScript](/slides/nodejs-java/convert-powerpoint-to-html/)
+- [Convert PPTX to HTML in JavaScript](/slides/nodejs-java/html-export-options/)
 - [Convert PPTX to ODP in JavaScript](/slides/nodejs-java/save-presentation/)
 - [Convert PPTX to PNG in JavaScript](/slides/nodejs-java/convert-powerpoint-to-png/)
 

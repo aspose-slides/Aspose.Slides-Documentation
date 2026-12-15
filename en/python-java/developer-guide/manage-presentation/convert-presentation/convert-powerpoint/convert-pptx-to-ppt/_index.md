@@ -56,7 +56,7 @@ Aspose.Slides also supports other output formats. See the corresponding articles
 
 - [Convert PowerPoint to PDF in Python](/slides/python-java/convert-powerpoint-to-pdf/)
 - [Convert PowerPoint to XPS in Python](/slides/python-java/convert-powerpoint-to-xps/)
-- [Convert PowerPoint to HTML in Python](/slides/python-java/convert-powerpoint-to-html/)
+- [Convert PowerPoint to HTML in Python](/slides/python-java/html-export-options/)
 - [Save Presentations as ODP in Python](/slides/python-java/save-presentation/)
 - [Convert PowerPoint to PNG in Python](/slides/python-java/convert-powerpoint-to-png/)
 

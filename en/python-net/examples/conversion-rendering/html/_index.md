@@ -69,4 +69,4 @@ Open `responsive.html` at desktop and narrow browser widths. Serve the output fo
 
 The HTML5 page loads jQuery and Anime.js from CDNs. Without access to those scripts, navigation and effects may not run. The example enables shape animations and slide transitions. Its HTML5 canvas uses a fixed size, so use the responsive classic output when narrow screens take priority.
 
-See also [Classic HTML export](/slides/python-net/convert-powerpoint-to-html/), [HTML5 export](/slides/python-net/export-to-html5/).
+See also [Classic HTML export](/slides/python-net/html-export-options/), [HTML5 export](/slides/python-net/export-to-html5/).

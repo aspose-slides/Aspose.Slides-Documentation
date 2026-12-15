@@ -46,7 +46,7 @@ Aspose.Slides opens and saves PPT, PPTX, PPS, POT, PPSX, POTX, PPTM, PPSM, POTM,
 |[Portable Document Format (PDF)](/slides/java/convert-powerpoint-to-pdf/)|Export presentations to PDF, including PDF/A and PDF/UA documents.|
 |[XML Paper Specification (XPS)](/slides/java/convert-powerpoint-to-xps/)|Export presentations to XPS documents.|
 |[Tagged Image File Format (TIFF)](/slides/java/convert-powerpoint-to-tiff/)|Export presentations to multi-page TIFF images, one page per slide.|
-|[HTML](/slides/java/convert-powerpoint-to-html/)|Export presentations to HTML and HTML5.|
+|[HTML](/slides/java/html-export-options/)|Export presentations to HTML and HTML5.|
 |[PDF and HTML import](/slides/java/import-presentation/)|Create slides from PDF pages and HTML content.|
 
 ## **Presentation Rendering**

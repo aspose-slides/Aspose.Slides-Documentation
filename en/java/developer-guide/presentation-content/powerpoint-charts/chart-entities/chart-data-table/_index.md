@@ -128,7 +128,7 @@ Yes. Pass `true` to [setShowLegendKey](https://reference.aspose.com/slides/java/
 
 **Will the data table be preserved when exporting the presentation to PDF, HTML, or images?**
 
-Yes. Aspose.Slides renders the chart and its displayed data table as part of the slide when exporting to [PDF](/slides/java/convert-powerpoint-to-pdf/), [HTML](/slides/java/convert-powerpoint-to-html/), or [images](/slides/java/convert-powerpoint-to-png/).
+Yes. Aspose.Slides renders the chart and its displayed data table as part of the slide when exporting to [PDF](/slides/java/convert-powerpoint-to-pdf/), [HTML](/slides/java/html-export-options/), or [images](/slides/java/convert-powerpoint-to-png/).
 
 **Can I work with data tables in charts loaded from a template?**
 

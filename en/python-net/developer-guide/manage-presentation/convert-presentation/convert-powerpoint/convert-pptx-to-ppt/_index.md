@@ -49,5 +49,5 @@ Yes. You can detect whether a file is protected, open it with a password, and al
 **See also:**
 - [Convert PPT & PPTX to PDF in Python | Advanced Options](/slides/python-net/convert-powerpoint-to-pdf/)
 - [Convert PowerPoint Presentations to XPS in Python](/slides/python-net/convert-powerpoint-to-xps/)
-- [Convert PowerPoint Presentations to HTML in Python](/slides/python-net/convert-powerpoint-to-html/)
+- [Convert PowerPoint Presentations to HTML in Python](/slides/python-net/html-export-options/)
 - [Convert PowerPoint Slides to PNG in Python](/slides/python-net/convert-powerpoint-to-png/)

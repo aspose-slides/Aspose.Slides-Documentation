@@ -94,7 +94,7 @@ Yes. You can format text as superscript or subscript inside any object that expo
 
 ### Will superscripts/subscripts be preserved when exporting to PDF, HTML, or images?
 
-Yes. Aspose.Slides preserves superscript/subscript formatting during export to common formats like [PDF](/slides/python-net/convert-powerpoint-to-pdf/), [HTML](/slides/python-net/convert-powerpoint-to-html/), and [raster images](/slides/python-net/convert-powerpoint-to-png/) because the rendering pipeline respects portion-level text formatting.
+Yes. Aspose.Slides preserves superscript/subscript formatting during export to common formats like [PDF](/slides/python-net/convert-powerpoint-to-pdf/), [HTML](/slides/python-net/html-export-options/), and [raster images](/slides/python-net/convert-powerpoint-to-png/) because the rendering pipeline respects portion-level text formatting.
 
 ### Can I combine superscript/subscript with hyperlinks in the same text fragment?
 

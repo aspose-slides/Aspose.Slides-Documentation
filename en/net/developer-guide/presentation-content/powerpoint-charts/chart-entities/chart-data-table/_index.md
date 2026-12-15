@@ -123,7 +123,7 @@ Yes. Set [ShowLegendKey](https://reference.aspose.com/slides/net/aspose.slides.c
 
 **Will the data table be preserved when exporting the presentation to PDF, HTML, or images?**
 
-Yes. Aspose.Slides renders the chart and its displayed data table as part of the slide when exporting to [PDF](/slides/net/convert-powerpoint-to-pdf/), [HTML](/slides/net/convert-powerpoint-to-html/), or [images](/slides/net/convert-powerpoint-to-png/).
+Yes. Aspose.Slides renders the chart and its displayed data table as part of the slide when exporting to [PDF](/slides/net/convert-powerpoint-to-pdf/), [HTML](/slides/net/html-export-options/), or [images](/slides/net/convert-powerpoint-to-png/).
 
 **Can I work with data tables in charts loaded from a template?**
 

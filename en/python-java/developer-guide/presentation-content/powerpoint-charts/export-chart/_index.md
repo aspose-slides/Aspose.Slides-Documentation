@@ -68,4 +68,4 @@ Yes. Aspose.Slides’ renderer follows the presentation’s formatting (themes, 
 
 **Where can I find available rendering/export capabilities beyond chart images?**
 
-See the [API](https://reference.aspose.com/slides/python-java/aspose.slides/)/[documentation](/slides/python-java/convert-powerpoint/) for output targets ([PDF](/slides/python-java/convert-powerpoint-to-pdf/), [SVG](/slides/python-java/render-a-slide-as-an-svg-image/), [XPS](/slides/python-java/convert-powerpoint-to-xps/), [HTML](/slides/python-java/convert-powerpoint-to-html/), etc.) and related rendering options.
+See the [API](https://reference.aspose.com/slides/python-java/aspose.slides/)/[documentation](/slides/python-java/convert-powerpoint/) for output targets ([PDF](/slides/python-java/convert-powerpoint-to-pdf/), [SVG](/slides/python-java/render-a-slide-as-an-svg-image/), [XPS](/slides/python-java/convert-powerpoint-to-xps/), [HTML](/slides/python-java/html-export-options/), etc.) and related rendering options.
