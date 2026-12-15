@@ -71,7 +71,7 @@ presentation->Dispose();
 ```
 
 {{% alert color="info" title="See also" %}} 
-- [How to Use the TextFrame Class](/slides/cpp/text-formatting/)
+- [Configure Text Layout in PowerPoint Shapes](/slides/cpp/text-layout/)
 {{% /alert %}}
 
 ### **Add a Text Watermark to a Presentation**
@@ -395,7 +395,7 @@ for(auto shape : slideShapes)
 
 ## **A Live Example**
 
-You may want to check out the **Aspose.Slides free** [Add Watermark](https://products.aspose.app/slides/watermark) and [Remove Watermark](https://products.aspose.app/slides/watermark/remove-watermark) online tools.
+You can also [add a watermark online](https://products.aspose.app/slides/watermark) with the free Aspose.Slides app.
 
 ![Online tools to add and remove watermarks](online_tools.png)
 

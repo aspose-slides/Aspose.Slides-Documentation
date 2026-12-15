@@ -250,7 +250,7 @@ static IAutoShape? FindPlaceholder(IMasterSlide masterSlide, PlaceholderType pla
 
 ![Formatted title placeholder inherited by normal slides](slide-master_8.png)
 
-For more placeholder and text formatting options, see [Set Prompt Text in Placeholder](/slides/net/manage-placeholder/) and [Text Formatting](/slides/net/text-formatting/).
+For more placeholder and text formatting options, see [Set Prompt Text in Placeholder](/slides/net/manage-placeholder/) and [Character Formatting](/slides/net/character-formatting/).
 
 ## **Change a Slide Master Background**
 

@@ -64,7 +64,7 @@ ITextFrame watermarkFrame = watermarkShape.AddTextFrame(watermarkText);
 ```
 
 {{% alert color="info" title="See also" %}} 
-- [How to Use the TextFrame Class?](/slides/net/text-formatting/)
+- [Configure Text Layout in PowerPoint Shapes](/slides/net/text-layout/)
 {{% /alert %}}
 
 ### **Add a Text Watermark to a Presentation**
@@ -220,7 +220,7 @@ watermarkShape.ShapeLock.GroupingLocked = true;
 
 ## **Bring a Watermark to Front**
 
-In Aspose.Slides, the Z-order of shapes can be set via the [IShapeCollection.Reorder](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/reorder/#reorder) method. To do this, you need to call this method from the presentation slides list and pass the shape reference and its order number into the method. This way, it is possible to bring a shape to the front or send it to the back of the slide. This feature is especially useful if you need to place a watermark in front of the presentation:
+In Aspose.Slides, the Z-order of shapes can be set via the [IShapeCollection.Reorder](https://reference.aspose.com/slides/net/aspose.slides/ishapecollection/reorder/) method. To do this, you need to call this method from the presentation slides list and pass the shape reference and its order number into the method. This way, it is possible to bring a shape to the front or send it to the back of the slide. This feature is especially useful if you need to place a watermark in front of the presentation:
 
 ```cs
 using Aspose.Slides;
@@ -288,7 +288,7 @@ foreach (IShape shape in slideShapes)
 
 ## **A Live Example**
 
-You may want to check out the **Aspose.Slides free** [Add Watermark](https://products.aspose.app/slides/watermark) and [Remove Watermark](https://products.aspose.app/slides/watermark/remove-watermark) online tools.
+You can also [add a watermark online](https://products.aspose.app/slides/watermark) with the free Aspose.Slides app.
 
 ![Online tools to add and remove watermarks](online_tools.png)
 

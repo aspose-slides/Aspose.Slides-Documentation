@@ -47,7 +47,7 @@ You can design the watermark in any way; however, there are usually common featu
 ## **Text Watermark**
 
 ### **Add Text Watermark to Slide**
-To add a text watermark in PPT, PPTX, or ODP, you can first add a shape to the slide, then add a text frame to this shape. The text frame is represented by the [**TextFrame**](https://reference.aspose.com/slides/nodejs-java/aspose.slides/TextFrame) type. This type is not inherited from [Shape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/Shape), which has a wide set of properties for positioning the watermark in a flexible way. Therefore, the [TextFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/TextFrame) object is wrapped in an [AutoShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/AutoShape) object. To add watermark text to the shape, use the [**addTextFrame**](https://reference.aspose.com/slides/nodejs-java/aspose.slides/AutoShape#addTextFrame-java.lang.String-) method with watermark text passed into it:
+To add a text watermark in PPT, PPTX, or ODP, you can first add a shape to the slide, then add a text frame to this shape. The text frame is represented by the [**TextFrame**](https://reference.aspose.com/slides/nodejs-java/aspose.slides/TextFrame) type. This type is not inherited from [Shape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/Shape), which has a wide set of properties for positioning the watermark in a flexible way. Therefore, the [TextFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/TextFrame) object is wrapped in an [AutoShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/AutoShape) object. To add watermark text to the shape, use the [**addTextFrame**](https://reference.aspose.com/slides/nodejs-java/aspose.slides/autoshape/#addTextFrame) method with watermark text passed into it:
 
 ```javascript
 var aspose = aspose || {};
@@ -65,12 +65,12 @@ presentation.dispose();
 ```
 
 {{% alert color="info" title="See also" %}} 
-- How to use [TextFrame](/slides/nodejs-java/text-formatting/).
+- [Configure Text Layout in PowerPoint Shapes](/slides/nodejs-java/text-layout/).
 {{% /alert %}}
 
 ### **Add Text Watermark to Presentation**
 
-If you want to add a text watermark to the entire presentation (i.e., all slides at once), add it to the [**MasterSlide**](https://reference.aspose.com/slides/nodejs-java/aspose.slides/MasterSlide). The rest of the logic is the same as when adding a watermark to a single slide — create an [AutoShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/AutoShape) object and then add the watermark to it using the [**addTextFrame**](https://reference.aspose.com/slides/nodejs-java/aspose.slides/AutoShape#addTextFrame-java.lang.String-) method:
+If you want to add a text watermark to the entire presentation (i.e., all slides at once), add it to the [**MasterSlide**](https://reference.aspose.com/slides/nodejs-java/aspose.slides/MasterSlide). The rest of the logic is the same as when adding a watermark to a single slide — create an [AutoShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/AutoShape) object and then add the watermark to it using the [**addTextFrame**](https://reference.aspose.com/slides/nodejs-java/aspose.slides/autoshape/#addTextFrame) method:
 
 ```javascript
 var aspose = aspose || {};
@@ -206,7 +206,7 @@ presentation.dispose();
 
 ### **Lock a Watermark from Editing**
 
-If it is necessary to prevent a watermark from being edited, use the [**AutoShape.getShapeLock**](https://reference.aspose.com/slides/nodejs-java/aspose.slides/AutoShape#getShapeLock--) method on the shape. With this property, you can protect the shape from being selected, resized, repositioned, grouped with other elements, lock its text from editing, and much more:
+If it is necessary to prevent a watermark from being edited, use the [**AutoShape.getShapeLock**](https://reference.aspose.com/slides/nodejs-java/aspose.slides/autoshape/#getShapeLock) method on the shape. With this property, you can protect the shape from being selected, resized, repositioned, grouped with other elements, lock its text from editing, and much more:
 
 ```javascript
 var aspose = aspose || {};
@@ -228,7 +228,7 @@ presentation.dispose();
 
 ### **Bring a Watermark to Front**
 
-In Aspose.Slides, the Z-order of shapes can be set via the [**SlideCollection.reorder**](https://reference.aspose.com/slides/nodejs-java/aspose.slides/SlideCollection#reorder-int-aspose.slides.ISlide...-) method. To do this, you need to call this method from the presentation slides list and pass the shape reference and its order number into the method. This way, it is possible to bring a shape to the front or send it to the back of the slide. This feature is especially useful if you need to place a watermark in front of the presentation:
+In Aspose.Slides, the Z-order of shapes can be set via the [**SlideCollection.reorder**](https://reference.aspose.com/slides/nodejs-java/aspose.slides/slidecollection/#reorder) method. To do this, you need to call this method from the presentation slides list and pass the shape reference and its order number into the method. This way, it is possible to bring a shape to the front or send it to the back of the slide. This feature is especially useful if you need to place a watermark in front of the presentation:
 
 ```javascript
 var aspose = aspose || {};
@@ -266,7 +266,7 @@ presentation.dispose();
 
 ### **Set a Name for a Watermark**
 
-Aspose.Slides allows you to set the name of a shape. By using the shape name, you can access it in the future to modify or delete it. To set the name of the watermark shape, assign it to the [**AutoShape.getName**](https://reference.aspose.com/slides/nodejs-java/aspose.slides/Shape#getName--) method:
+Aspose.Slides allows you to set the name of a shape. By using the shape name, you can access it in the future to modify or delete it. To set the name of the watermark shape, assign it to the [**AutoShape.getName**](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/#getName) method:
 
 ```javascript
 var aspose = aspose || {};
@@ -283,7 +283,7 @@ presentation.dispose();
 
 ### **Remove a Watermark**
 
-To remove the watermark shape, use the [AutoShape.getName](https://reference.aspose.com/slides/nodejs-java/aspose.slides/Shape#getName--) method to find it in the slide shapes. Then, pass the watermark shape into the [**ShapeCollection.remove**](https://reference.aspose.com/slides/nodejs-java/aspose.slides/ShapeCollection#remove-aspose.slides.IShape-) method:
+To remove the watermark shape, use the [AutoShape.getName](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/#getName) method to find it in the slide shapes. Then, pass the watermark shape into the [**ShapeCollection.remove**](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#remove) method:
 
 ```javascript
 var aspose = aspose || {};
@@ -314,7 +314,7 @@ Yes, Aspose.Slides allows you to add a watermark to every slide in a presentatio
 
 ### How can I adjust the transparency of the watermark?
 
-You can adjust the transparency of the watermark by modifying the [fill settings](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/getfillformat/) of the shape. This ensures that the watermark is subtle and does not distract from the slide content.
+You can adjust the transparency of the watermark by modifying the [fill settings](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/#getFillFormat) of the shape. This ensures that the watermark is subtle and does not distract from the slide content.
 
 ### What image formats are supported for watermarks?
 

@@ -409,7 +409,7 @@ with slides.Presentation("Test.pptx") as presentation:
 
 ## **Count Rendered Lines**
 
-For paragraph rules that affect automatic wrapping and punctuation at line endings, see [Control Line Breaking](/slides/python-net/text-formatting/#control-line-breaking) and [Control Hanging Punctuation](/slides/python-net/text-formatting/#control-hanging-punctuation).
+For paragraph rules that affect automatic wrapping and punctuation at line endings, see [Control Line Breaking](/slides/python-net/paragraph-formatting/#control-line-breaking) and [Control Hanging Punctuation](/slides/python-net/paragraph-formatting/#control-hanging-punctuation).
 
 Use [Paragraph.get_lines_count](https://reference.aspose.com/slides/python-net/aspose.slides/paragraph/get_lines_count/) to count the lines occupied by a paragraph after text layout, including automatic wrapping. This is useful when checking text length and layout in presentation templates.
 
@@ -660,7 +660,7 @@ Use [Paragraph.get_rect](https://reference.aspose.com/slides/python-net/aspose.s
 
 [ParagraphFormat.alignment](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/alignment/) is a paragraph-level setting and applies to the whole paragraph regardless of individual portion formatting.
 
-To vertically align portions of different font sizes within each line, see [Align Fonts Within a Line](/slides/python-net/text-formatting/#align-fonts-within-a-line).
+To vertically align portions of different font sizes within each line, see [Align Fonts Within a Line](/slides/python-net/paragraph-formatting/#align-fonts-within-a-line).
 
 **Can I set the proofing language for part of a paragraph?**
 

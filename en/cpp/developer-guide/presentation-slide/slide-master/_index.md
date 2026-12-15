@@ -324,7 +324,7 @@ presentation->Dispose();
 
 ![Formatted title placeholder inherited by normal slides](slide-master_8.png)
 
-For more placeholder and text formatting options, see [Set Prompt Text in Placeholder](/slides/cpp/manage-placeholder/) and [Text Formatting](/slides/cpp/text-formatting/).
+For more placeholder and text formatting options, see [Set Prompt Text in Placeholder](/slides/cpp/manage-placeholder/) and [Character Formatting](/slides/cpp/character-formatting/).
 
 ## **Change a Slide Master Background**
 

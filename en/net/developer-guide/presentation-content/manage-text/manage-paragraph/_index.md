@@ -415,7 +415,7 @@ presentation.Save("end_paragraph_format.pptx", SaveFormat.Pptx);
 
 ## **Count Rendered Lines**
 
-For paragraph rules that affect automatic wrapping and punctuation at line endings, see [Control Line Breaking](/slides/net/text-formatting/#control-line-breaking) and [Control Hanging Punctuation](/slides/net/text-formatting/#control-hanging-punctuation).
+For paragraph rules that affect automatic wrapping and punctuation at line endings, see [Control Line Breaking](/slides/net/paragraph-formatting/#control-line-breaking) and [Control Hanging Punctuation](/slides/net/paragraph-formatting/#control-hanging-punctuation).
 
 Use [IParagraph.GetLinesCount](https://reference.aspose.com/slides/net/aspose.slides/iparagraph/getlinescount/) to count the lines occupied by a paragraph after text layout, including automatic wrapping. This is useful when checking text length and layout in presentation templates.
 
@@ -687,7 +687,7 @@ Use [IParagraph.GetRect](https://reference.aspose.com/slides/net/aspose.slides/i
 
 [IParagraphFormat.Alignment](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/alignment/) is a paragraph-level setting and applies to the whole paragraph regardless of individual portion formatting.
 
-To vertically align portions of different font sizes within each line, see [Align Fonts Within a Line](/slides/net/text-formatting/#align-fonts-within-a-line).
+To vertically align portions of different font sizes within each line, see [Align Fonts Within a Line](/slides/net/paragraph-formatting/#align-fonts-within-a-line).
 
 **Can I set the proofing language for part of a paragraph?**
 

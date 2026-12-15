@@ -9,7 +9,7 @@ feature_group: text
 translationKey: slides-feature-cjk-text
 feature_catalogue_version: 3
 feature_guides:
-- /slides/net/text-formatting/
+- /slides/net/paragraph-formatting/
 ---
 
 ## **Overview**
@@ -68,6 +68,6 @@ Check that the selected East Asian font is available to the renderer and contain
 
 ## **Guides**
 
-- [Format Presentation Text in .NET](/slides/net/text-formatting/)
+- [Format Paragraphs in PowerPoint in .NET](/slides/net/paragraph-formatting/)
 
 Related feature: [Load fonts from a folder](/slides/features/custom-fonts/).

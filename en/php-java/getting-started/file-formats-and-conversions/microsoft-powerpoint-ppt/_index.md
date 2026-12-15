@@ -1,11 +1,12 @@
 ---
 title: Microsoft PowerPoint (PPT)
+description: "Learn which Microsoft PowerPoint versions and PPT features Aspose.Slides for PHP via Java supports."
 type: docs
 weight: 10
 url: /php-java/microsoft-powerpoint-ppt/
 ---
 
-{{% alert color="info" %}} 
+{{% alert color="info" title="Note" %}}
 
 [PPT](https://en.wikipedia.org/wiki/Microsoft_PowerPoint) is the presentation document file format that can be created, read, manipulated and written by different versions of Microsoft PowerPoint. This is the binary format for presentation documents developed by Microsoft.
 
@@ -33,7 +34,7 @@ In addition to the basic tasks related to creating, reading and writing PPT docu
 - Set the size of slides in PPT documents.
 - Manage animations on shapes.
 - Manage slide shows.
-- [Format text on slides](/slides/php-java/text-formatting/).
+- [Format characters on slides](/slides/php-java/character-formatting/).
 - Extract text from PPT documents.
 - [Handle tables on slides](/slides/php-java/powerpoint-table/).
 - Automatically copy masters using [the cloning feature](/slides/php-java/clone-slides/).

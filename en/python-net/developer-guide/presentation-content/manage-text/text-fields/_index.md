@@ -173,7 +173,7 @@ After reopening, `UpdatedAt` has type `datetime3` and remains dynamic. `Approved
 
 Work with the existing portion when adding a field, changing its type, or removing it. These operations retain that portion's formatting. Use [Portion.portion_format](https://reference.aspose.com/slides/python-net/aspose.slides/portion/portion_format/) to change only the required properties, as the examples do for color or italics.
 
-Avoid rebuilding an entire text frame just to update one field: doing so can lose the original portion boundaries and their individual formatting. Also distinguish explicitly set formatting from formatting inherited from the paragraph, layout, or theme. See [Text Formatting](/slides/python-net/text-formatting/) for broader formatting options.
+Avoid rebuilding an entire text frame just to update one field: doing so can lose the original portion boundaries and their individual formatting. Also distinguish explicitly set formatting from formatting inherited from the paragraph, layout, or theme. See [Character Formatting](/slides/python-net/character-formatting/) for broader formatting options.
 
 ## **Fields and Header/Footer Placeholders**
 

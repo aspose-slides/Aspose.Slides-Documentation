@@ -9,7 +9,7 @@ feature_group: text
 translationKey: slides-feature-right-to-left-text
 feature_catalogue_version: 3
 feature_guides:
-- /slides/net/text-formatting/
+- /slides/net/paragraph-formatting/
 ---
 
 ## **Overview**
@@ -64,7 +64,7 @@ Use fonts containing the required script glyphs and shaping support. Make them a
 
 ## **Guides**
 
-- [Format Presentation Text in .NET](/slides/net/text-formatting/)
+- [Format Paragraphs in PowerPoint in .NET](/slides/net/paragraph-formatting/)
 
 Related feature: [Load fonts from a folder](/slides/features/custom-fonts/).
 
