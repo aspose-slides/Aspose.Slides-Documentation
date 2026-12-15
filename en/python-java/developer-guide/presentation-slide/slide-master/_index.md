@@ -281,7 +281,7 @@ finally:
 
 ![Formatted title placeholder inherited by normal slides](slide-master_8.png)
 
-For more placeholder and text formatting options, see [Set Prompt Text in Placeholder](/slides/python-java/manage-placeholder/) and [Text Formatting](/slides/python-java/text-formatting/).
+For more placeholder and text formatting options, see [Set Prompt Text in Placeholder](/slides/python-java/manage-placeholder/) and [Character Formatting](/slides/python-java/character-formatting/).
 
 ## **Change a Slide Master Background**
 

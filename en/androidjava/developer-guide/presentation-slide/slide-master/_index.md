@@ -266,7 +266,7 @@ try {
 
 ![Formatted title placeholder inherited by normal slides](slide-master_8.png)
 
-For more placeholder and text formatting options, see [Set Prompt Text in Placeholder](/slides/androidjava/manage-placeholder/) and [Text Formatting](/slides/androidjava/text-formatting/).
+For more placeholder and text formatting options, see [Set Prompt Text in Placeholder](/slides/androidjava/manage-placeholder/) and [Character Formatting](/slides/androidjava/character-formatting/).
 
 ## **Change a Slide Master Background**
 

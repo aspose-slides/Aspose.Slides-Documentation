@@ -64,7 +64,7 @@ presentation.dispose();
 ```
 
 {{% alert color="info" title="See also" %}} 
-- [How to Use the TextFrame Class](/slides/java/text-formatting/)
+- [Configure Text Layout in PowerPoint Shapes](/slides/java/text-layout/)
 {{% /alert %}}
 
 ### **Add a Text Watermark to a Presentation**

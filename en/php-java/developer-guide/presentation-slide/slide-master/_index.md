@@ -268,7 +268,7 @@ function findPlaceholder($masterSlide, $placeholderType)
 
 ![Formatted title placeholder inherited by normal slides](slide-master_8.png)
 
-For more placeholder and text formatting options, see [Set Prompt Text in Placeholder](/slides/php-java/manage-placeholder/) and [Text Formatting](/slides/php-java/text-formatting/).
+For more placeholder and text formatting options, see [Set Prompt Text in Placeholder](/slides/php-java/manage-placeholder/) and [Character Formatting](/slides/php-java/character-formatting/).
 
 ## **Change a Slide Master Background**
 

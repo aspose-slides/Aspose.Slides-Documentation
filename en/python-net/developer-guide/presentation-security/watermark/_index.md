@@ -47,7 +47,7 @@ You can design the watermark in any way; however, there are usually common featu
 
 ### **Add a Text Watermark to a Slide**
 
-To add a text watermark in PPT, PPTX, or ODP, you can first add a shape to the slide, then add a text frame to this shape. The text frame is represented by the [TextFrame](https://reference.aspose.com/slides/python-net/aspose.slides/textframe/) class. This type is not inherited from [Shape](https://reference.aspose.com/slides/python-net/aspose.slides/shape/), which has a wide set of properties for positioning the watermark in a flexible way. Therefore, the [TextFrame](https://reference.aspose.com/slides/python-net/aspose.slides/textframe/) object is wrapped in an [AutoShape](https://reference.aspose.com/slides/python-net/aspose.slides/autoshape/) object. To add watermark text to the shape, use the [add_text_frame](https://reference.aspose.com/slides/python-net/aspose.slides/autoshape/add_text_frame/#str) method as shown below.
+To add a text watermark in PPT, PPTX, or ODP, you can first add a shape to the slide, then add a text frame to this shape. The text frame is represented by the [TextFrame](https://reference.aspose.com/slides/python-net/aspose.slides/textframe/) class. This type is not inherited from [Shape](https://reference.aspose.com/slides/python-net/aspose.slides/shape/), which has a wide set of properties for positioning the watermark in a flexible way. Therefore, the [TextFrame](https://reference.aspose.com/slides/python-net/aspose.slides/textframe/) object is wrapped in an [AutoShape](https://reference.aspose.com/slides/python-net/aspose.slides/autoshape/) object. To add watermark text to the shape, use the [add_text_frame](https://reference.aspose.com/slides/python-net/aspose.slides/autoshape/add_text_frame/) method as shown below.
 
 ```py
 import aspose.slides as slides
@@ -62,12 +62,12 @@ with slides.Presentation() as presentation:
 ```
 
 {{% alert color="info" title="See also" %}} 
-- [How to Use the TextFrame Class](/slides/python-net/text-formatting/)
+- [Configure Text Layout in PowerPoint Shapes](/slides/python-net/text-layout/)
 {{% /alert %}}
 
 ### **Add a Text Watermark to a Presentation**
 
-If you want to add a text watermark to the entire presentation (i.e., all slides at once), add it to the [MasterSlide](https://reference.aspose.com/slides/python-net/aspose.slides/masterslide/). The rest of the logic is the same as when adding a watermark to a single slide — create an [AutoShape](https://reference.aspose.com/slides/python-net/aspose.slides/autoshape/) object and then add the watermark to it using the [add_text_frame](https://reference.aspose.com/slides/python-net/aspose.slides/autoshape/add_text_frame/#str) method.
+If you want to add a text watermark to the entire presentation (i.e., all slides at once), add it to the [MasterSlide](https://reference.aspose.com/slides/python-net/aspose.slides/masterslide/). The rest of the logic is the same as when adding a watermark to a single slide — create an [AutoShape](https://reference.aspose.com/slides/python-net/aspose.slides/autoshape/) object and then add the watermark to it using the [add_text_frame](https://reference.aspose.com/slides/python-net/aspose.slides/autoshape/add_text_frame/) method.
 
 ```py
 import aspose.slides as slides
@@ -210,7 +210,7 @@ with slides.Presentation() as presentation:
 
 ## **Bring a Watermark to Front**
 
-In Aspose.Slides, the Z-order of shapes can be set via the [ShapeCollection.reorder](https://reference.aspose.com/slides/python-net/aspose.slides/ishapecollection/reorder/#int-ishape) method. To do this, you need to call this method from the presentation slides list and pass the shape reference and its order number into the method. This way, it is possible to bring a shape to the front or send it to the back of the slide. This feature is especially useful if you need to place a watermark in front of the presentation:
+In Aspose.Slides, the Z-order of shapes can be set via the [ShapeCollection.reorder](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/reorder/) method. To do this, you need to call this method from the presentation slides list and pass the shape reference and its order number into the method. This way, it is possible to bring a shape to the front or send it to the back of the slide. This feature is especially useful if you need to place a watermark in front of the presentation:
 
 ```py
 import aspose.slides as slides
@@ -258,7 +258,7 @@ with slides.Presentation() as presentation:
 
 ## **Remove a Watermark**
 
-To remove the watermark shape, use the [AutoShape.name](https://reference.aspose.com/slides/python-net/aspose.slides/autoshape/name/) method to find it in the slide shapes. Then, pass the watermark shape into the [ShapeCollection.remove](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/remove/#ishape) method:
+To remove the watermark shape, use the [AutoShape.name](https://reference.aspose.com/slides/python-net/aspose.slides/autoshape/name/) method to find it in the slide shapes. Then, pass the watermark shape into the [ShapeCollection.remove](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/remove/) method:
 
 ```py
 import aspose.slides as slides
@@ -274,7 +274,7 @@ with slides.Presentation("sample.pptx") as presentation:
 
 ## **A Live Example**
 
-You may want to check out the **Aspose.Slides free** [Add Watermark](https://products.aspose.app/slides/watermark) and [Remove Watermark](https://products.aspose.app/slides/watermark/remove-watermark) online tools.
+You can also [add a watermark online](https://products.aspose.app/slides/watermark) with the free Aspose.Slides app.
 
 ![Online tools to add and remove watermarks](online_tools.png)
 

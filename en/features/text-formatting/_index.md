@@ -9,7 +9,7 @@ feature_group: text
 translationKey: slides-feature-text-formatting
 feature_catalogue_version: 3
 feature_guides:
-- /slides/net/text-formatting/
+- /slides/net/character-formatting/
 ---
 
 ## **Overview**
@@ -66,6 +66,6 @@ Unset values can come from paragraph defaults, text styles, the layout or the ma
 
 ## **Guides**
 
-- [Format Presentation Text in .NET](/slides/net/text-formatting/)
+- [Format Characters in PowerPoint in .NET](/slides/net/character-formatting/)
 
 Related feature: [Format paragraphs](/slides/features/paragraphs/).

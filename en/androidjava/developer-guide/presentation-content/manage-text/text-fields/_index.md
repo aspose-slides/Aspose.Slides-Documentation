@@ -227,7 +227,7 @@ After reopening, `UpdatedAt` has type `datetime3` and remains dynamic. `Approved
 
 Work with the existing portion when adding a field, changing its type, or removing it. These operations retain that portion's formatting. Use [IPortion.getPortionFormat](https://reference.aspose.com/slides/androidjava/com.aspose.slides/iportion/#getPortionFormat--) to change only the required properties, as the examples do for color or italics.
 
-Avoid rebuilding an entire text frame just to update one field: doing so can lose the original portion boundaries and their individual formatting. Also distinguish explicitly set formatting from formatting inherited from the paragraph, layout, or theme. See [Text Formatting](/slides/androidjava/text-formatting/) for broader formatting options.
+Avoid rebuilding an entire text frame just to update one field: doing so can lose the original portion boundaries and their individual formatting. Also distinguish explicitly set formatting from formatting inherited from the paragraph, layout, or theme. See [Character Formatting](/slides/androidjava/character-formatting/) for broader formatting options.
 
 ## **Fields and Header/Footer Placeholders**
 

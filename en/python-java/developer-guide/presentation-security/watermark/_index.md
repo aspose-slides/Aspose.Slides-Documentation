@@ -69,7 +69,7 @@ finally:
 ```
 
 {{% alert color="info" title="Note" %}} 
-- [How to Use the TextFrame Class](/slides/python-java/text-formatting/)
+- [Configure Text Layout in PowerPoint Shapes](/slides/python-java/text-layout/)
 {{% /alert %}}
 
 ### **Add a Text Watermark to a Presentation**

@@ -462,7 +462,7 @@ try {
 
 ## **Count Rendered Lines**
 
-For paragraph rules that affect automatic wrapping and punctuation at line endings, see [Control Line Breaking](/slides/nodejs-java/text-formatting/#control-line-breaking) and [Control Hanging Punctuation](/slides/nodejs-java/text-formatting/#control-hanging-punctuation).
+For paragraph rules that affect automatic wrapping and punctuation at line endings, see [Control Line Breaking](/slides/nodejs-java/paragraph-formatting/#control-line-breaking) and [Control Hanging Punctuation](/slides/nodejs-java/paragraph-formatting/#control-hanging-punctuation).
 
 Use [Paragraph.getLinesCount](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraph/#getLinesCount) to count the lines occupied by a paragraph after text layout, including automatic wrapping. This is useful when checking text length and layout in presentation templates.
 
@@ -787,7 +787,7 @@ Use [Paragraph.getRect](https://reference.aspose.com/slides/nodejs-java/aspose.s
 
 [ParagraphFormat.setAlignment](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/#setAlignment) is a paragraph-level setting and applies to the whole paragraph regardless of individual portion formatting.
 
-To vertically align portions of different font sizes within each line, see [Align Fonts Within a Line](/slides/nodejs-java/text-formatting/#align-fonts-within-a-line).
+To vertically align portions of different font sizes within each line, see [Align Fonts Within a Line](/slides/nodejs-java/paragraph-formatting/#align-fonts-within-a-line).
 
 **Can I set the proofing language for part of a paragraph?**
 

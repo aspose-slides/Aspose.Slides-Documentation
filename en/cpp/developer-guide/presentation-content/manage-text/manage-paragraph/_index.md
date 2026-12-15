@@ -532,7 +532,7 @@ presentation->Dispose();
 
 ## **Count Rendered Lines**
 
-For paragraph rules that affect automatic wrapping and punctuation at line endings, see [Control Line Breaking](/slides/cpp/text-formatting/#control-line-breaking) and [Control Hanging Punctuation](/slides/cpp/text-formatting/#control-hanging-punctuation).
+For paragraph rules that affect automatic wrapping and punctuation at line endings, see [Control Line Breaking](/slides/cpp/paragraph-formatting/#control-line-breaking) and [Control Hanging Punctuation](/slides/cpp/paragraph-formatting/#control-hanging-punctuation).
 
 Use [IParagraph::GetLinesCount](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraph/getlinescount/) to count the lines occupied by a paragraph after text layout, including automatic wrapping. This is useful when checking text length and layout in presentation templates.
 
@@ -892,7 +892,7 @@ Use [IParagraph::GetRect](https://reference.aspose.com/slides/cpp/aspose.slides/
 
 [IParagraphFormat::set_Alignment](https://reference.aspose.com/slides/cpp/aspose.slides/iparagraphformat/set_alignment/) is a paragraph-level setting and applies to the whole paragraph regardless of individual portion formatting.
 
-To vertically align portions of different font sizes within each line, see [Align Fonts Within a Line](/slides/cpp/text-formatting/#align-fonts-within-a-line).
+To vertically align portions of different font sizes within each line, see [Align Fonts Within a Line](/slides/cpp/paragraph-formatting/#align-fonts-within-a-line).
 
 **Can I set the proofing language for part of a paragraph?**
 

@@ -197,4 +197,4 @@ The code writes "output.pptx", "preview.png", plus "result.json". Checks stop ex
 
 A successful save does not prove correct shaping or fit. Inspect punctuation, numbers, glyphs, line breaks and output at the intended size. Autofit can reduce text size; use an application-specific minimum size or redesign the layout when content expands. Fallback and rendering can vary with the font environment.
 
-Read the [detailed guide](/slides/net/text-formatting/) for the full API and platform requirements.
+For line breaks in mixed Latin and East Asian text, see [Control Line Breaking](/slides/net/paragraph-formatting/#control-line-breaking).

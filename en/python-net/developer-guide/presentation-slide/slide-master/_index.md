@@ -237,7 +237,7 @@ with slides.Presentation("presentation.pptx") as presentation:
 
 ![Formatted title placeholder inherited by normal slides](slide-master_8.png)
 
-For more placeholder and text formatting options, see [Set Prompt Text in Placeholder](/slides/python-net/manage-placeholder/) and [Text Formatting](/slides/python-net/text-formatting/).
+For more placeholder and text formatting options, see [Set Prompt Text in Placeholder](/slides/python-net/manage-placeholder/) and [Character Formatting](/slides/python-net/character-formatting/).
 
 ## **Change a Slide Master Background**
 

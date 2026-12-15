@@ -257,7 +257,7 @@ After reopening, `UpdatedAt` should have type `datetime3` and remain dynamic. `A
 
 Work with the existing portion when adding a field, changing its type, or removing it. These operations retain that portion's formatting. Use [IPortion::get_PortionFormat](https://reference.aspose.com/slides/cpp/aspose.slides/iportion/get_portionformat/) to change only the required properties, as the examples do for color or italics.
 
-Avoid rebuilding an entire text frame just to update one field: doing so can lose the original portion boundaries and their individual formatting. Also distinguish explicitly set formatting from formatting inherited from the paragraph, layout, or theme. See [Text Formatting](/slides/cpp/text-formatting/) for broader formatting options.
+Avoid rebuilding an entire text frame just to update one field: doing so can lose the original portion boundaries and their individual formatting. Also distinguish explicitly set formatting from formatting inherited from the paragraph, layout, or theme. See [Character Formatting](/slides/cpp/character-formatting/) for broader formatting options.
 
 ## **Fields and Header/Footer Placeholders**
 

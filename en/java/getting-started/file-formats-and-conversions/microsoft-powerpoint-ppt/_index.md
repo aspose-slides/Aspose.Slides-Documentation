@@ -46,7 +46,7 @@ In addition to the basic tasks related to creating, reading and writing PPT docu
 - Set the size of slides in PPT documents.
 - Manage animations on shapes.
 - Manage slide shows.
-- [Format text on slides](/slides/java/text-formatting/).
+- [Format characters on slides](/slides/java/character-formatting/).
 - Extract text from PPT documents.
 - [Handle tables on slides](/slides/java/powerpoint-table/).
 - Automatically copy masters using [the cloning feature](/slides/java/clone-slides/).

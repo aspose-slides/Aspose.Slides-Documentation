@@ -62,7 +62,7 @@ $presentation->dispose();
 ```
 
 {{% alert color="info" title="See also" %}} 
-- [How to Use the TextFrame Class](/slides/php-java/text-formatting/)
+- [Configure Text Layout in PowerPoint Shapes](/slides/php-java/text-layout/)
 {{% /alert %}}
 
 ### **Add a Text Watermark to a Presentation**
@@ -292,7 +292,7 @@ Yes, Aspose.Slides allows you to programmatically add a watermark to every slide
 
 ### How can I adjust the transparency of the watermark?
 
-You can adjust the transparency of the watermark by modifying the fill settings ([getFillFormat](https://reference.aspose.com/slides/php-java/aspose.slides/shape/getfillformat/)) of the shape. This ensures that the watermark is subtle and does not distract from the slide content.
+You can adjust the transparency of the watermark by modifying the fill settings ([getFillFormat](https://reference.aspose.com/slides/php-java/aspose.slides/shape/#getFillFormat)) of the shape. This ensures that the watermark is subtle and does not distract from the slide content.
 
 ### What image formats are supported for watermarks?
 
