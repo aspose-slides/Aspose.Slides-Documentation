@@ -80,7 +80,8 @@ Both versions update the category labels, series names, and chart data points. T
 
 ## **Learn more**
 
-- [Create or Update PowerPoint Presentation Charts in .NET](/slides/net/create-chart/)
+- [Create Clustered Column Charts in .NET](/slides/net/clustered-column-chart/)
+- [Update PowerPoint Charts in .NET](/slides/net/update-chart/)
 - [Manage Chart Workbook Data and Worksheets in .NET](/slides/net/manage-chart-workbook-data/)
 - [Manage Chart Data Series in Presentations in .NET](/slides/net/chart-series/)
 

@@ -9,7 +9,7 @@ feature_group: charts
 translationKey: slides-feature-create-charts
 feature_catalogue_version: 3
 feature_guides:
-- /slides/net/create-chart/
+- /slides/net/clustered-column-chart/
 ---
 
 ## **Overview**
@@ -65,6 +65,6 @@ Clear the default series and categories, then add your own workbook cells, categ
 
 ## **Guides**
 
-- [Create or Update PowerPoint Presentation Charts in .NET](/slides/net/create-chart/)
+- [Create Clustered Column Charts in .NET](/slides/net/clustered-column-chart/)
 
 Related feature: [Edit a chart's embedded workbook](/slides/features/chart-workbook/).

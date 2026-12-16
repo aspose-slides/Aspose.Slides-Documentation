@@ -9,7 +9,7 @@ feature_group: charts
 translationKey: slides-feature-chart-types
 feature_catalogue_version: 3
 feature_guides:
-- /slides/net/chart-types/
+- /slides/net/create-chart/
 ---
 
 ## **Overview**
@@ -75,6 +75,6 @@ A category chart uses categories and values, while a scatter chart uses numeric 
 
 ## **Guides**
 
-- [Customize Presentation Charts in .NET](/slides/net/chart-types/)
+- [Create and Customize PowerPoint Charts in .NET](/slides/net/create-chart/)
 
 Related feature: [Create editable charts](/slides/features/create-charts/).
