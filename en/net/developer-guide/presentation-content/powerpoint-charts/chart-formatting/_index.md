@@ -27,7 +27,7 @@ This article explains how to format charts in PowerPoint presentations by using 
 
 It also demonstrates how to set font properties for chart text, apply preset numeric formats to chart data, and enable rounded corners for the chart area. Together, these examples show how to control both the visual style and data presentation of charts in a presentation.
 
-For separate fills and outlines on rising and falling intervals, see the [stock chart example](/slides/net/create-chart/#create-stock-charts).
+For separate fills and outlines on rising and falling intervals, see the [stock chart example](/slides/net/stock-chart/).
 
 ## **Format Chart Entities**
 
