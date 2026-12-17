@@ -9,7 +9,9 @@ feature_group: shapes
 translationKey: slides-feature-shape-geometry
 feature_catalogue_version: 3
 feature_guides:
-- /slides/net/custom-shape/
+- /slides/net/edit-shape-geometry/
+- /slides/net/create-custom-shapes/
+- /slides/net/inspect-shape-geometry/
 ---
 
 ## **Overview**
@@ -63,6 +65,8 @@ Yes. Supply multiple geometry paths for a compound shape. Choose appropriate clo
 
 ## **Guides**
 
-- [Customize Presentation Shapes in .NET](/slides/net/custom-shape/)
+- [Edit PowerPoint Shape Geometry in .NET](/slides/net/edit-shape-geometry/)
+- [Create Custom PowerPoint Shapes in .NET](/slides/net/create-custom-shapes/)
+- [Inspect PowerPoint Shape Geometry in .NET](/slides/net/inspect-shape-geometry/)
 
 Related feature: [Add preset shapes](/slides/features/autoshapes/).
