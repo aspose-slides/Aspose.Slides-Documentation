@@ -49,7 +49,7 @@ presentation->Save(u"edited.pdf", SaveFormat::Pdf);
 presentation->Dispose();
 ```
 
-For more options, see [Search and Replace Text](/slides/cpp/search-and-replace-text/) and [Convert PowerPoint to PDF](/slides/cpp/convert-powerpoint-to-pdf/).
+For more options, see [Replace Text](/slides/cpp/replace-text/) and [Convert PowerPoint to PDF](/slides/cpp/convert-powerpoint-to-pdf/).
 
 {{% alert color="info" title="Note" %}}
 

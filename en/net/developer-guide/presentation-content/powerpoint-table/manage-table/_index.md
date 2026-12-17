@@ -178,7 +178,7 @@ When generic text-processing code receives an [ITextFrame](https://reference.asp
 
 The cell coordinates are available through the read-only [ICell.FirstColumnIndex](https://reference.aspose.com/slides/net/aspose.slides/icell/firstcolumnindex/) and [ICell.FirstRowIndex](https://reference.aspose.com/slides/net/aspose.slides/icell/firstrowindex/) properties. [ITextFrame.ParentCell](https://reference.aspose.com/slides/net/aspose.slides/itextframe/parentcell/) is also read-only: it provides navigation to the owner but does not change ownership. Always check the returned cell for `null` before using it.
 
-For a complete example that identifies table-cell and shape owners, including shapes associated with SmartArt nodes, see [Search and Replace Text](/slides/net/search-and-replace-text/).
+For a complete example that identifies table-cell and shape owners, including shapes associated with SmartArt nodes, see [Identify the Owner of a Text Frame](/slides/net/find-text/#identify-the-owner-of-a-text-frame).
 
 ## **Align Text in a Table**
 

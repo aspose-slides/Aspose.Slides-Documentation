@@ -169,4 +169,4 @@ The code writes "input.pptx", "output.pptx", "preview.png", plus "result.json". 
 
 The traversal below covers the demonstrated shapes, groups, tables, masters and notes. Additional object types such as SmartArt require their own text traversal. Choose note/master participation deliberately. A match spanning differently formatted runs may inherit formatting from part of the original; inspect the result when formatting boundaries matter.
 
-Read the [detailed guide](/slides/net/search-and-replace-text/) for the full API and platform requirements.
+See how to [replace text](/slides/net/replace-text/) and [report matches by slide and text frame](/slides/net/find-text/#group-matches-for-reporting).

@@ -163,7 +163,7 @@ When generic text-processing code receives a [TextFrame](https://reference.aspos
 
 The cell coordinates are available through the read-only [Cell.first_column_index](https://reference.aspose.com/slides/python-net/aspose.slides/cell/first_column_index/) and [Cell.first_row_index](https://reference.aspose.com/slides/python-net/aspose.slides/cell/first_row_index/) properties. [TextFrame.parent_cell](https://reference.aspose.com/slides/python-net/aspose.slides/textframe/parent_cell/) is also read-only: it provides navigation to the owner but does not change ownership. Always check the returned cell for `None` before using it.
 
-For a complete example that identifies table-cell and shape owners, including shapes associated with SmartArt nodes, see [Search and Replace Text](/slides/python-net/search-and-replace-text/).
+For a complete example that identifies table-cell and shape owners, including shapes associated with SmartArt nodes, see [Identify the Owner of a Text Frame](/slides/python-net/find-text/#identify-the-owner-of-a-text-frame).
 
 ## **Align Text in a Table**
 

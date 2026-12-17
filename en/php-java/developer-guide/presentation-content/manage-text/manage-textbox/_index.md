@@ -123,7 +123,7 @@ The first two calls print `true`; the last two print `false`.
 
 Generic text-processing code may receive a [TextFrame](https://reference.aspose.com/slides/php-java/aspose.slides/textframe/) without knowing which presentation object contains it. Use the read-only [TextFrame::getParentShape](https://reference.aspose.com/slides/php-java/aspose.slides/textframe/#getParentShape) method to navigate back to its owning [Shape](https://reference.aspose.com/slides/php-java/aspose.slides/shape/).
 
-For a text frame owned by an auto shape or another text-bearing shape, [TextFrame::getParentShape](https://reference.aspose.com/slides/php-java/aspose.slides/textframe/#getParentShape) returns the owner and [TextFrame::getParentCell](https://reference.aspose.com/slides/php-java/aspose.slides/textframe/#getParentCell) returns `null`. Check the returned value with `java_is_null` before accessing it. To identify both shape and table-cell owners, including shapes associated with SmartArt nodes, see [Search and Replace Text](/slides/php-java/search-and-replace-text/).
+For a text frame owned by an auto shape or another text-bearing shape, [TextFrame::getParentShape](https://reference.aspose.com/slides/php-java/aspose.slides/textframe/#getParentShape) returns the owner and [TextFrame::getParentCell](https://reference.aspose.com/slides/php-java/aspose.slides/textframe/#getParentCell) returns `null`. Check the returned value with `java_is_null` before accessing it. To identify both shape and table-cell owners, including shapes associated with SmartArt nodes, see [Identify the Owner of a Text Frame](/slides/php-java/find-text/#identify-the-owner-of-a-text-frame).
 
 ## **Add Columns to a Text Box**
 

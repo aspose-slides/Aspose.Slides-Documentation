@@ -27,7 +27,7 @@ For examples that open [sample.pptx](/slides/php-java/text-formatting/sample.ppt
 
 ![Sample text](sample_text.png)
 
-To find and highlight literal text or regular-expression matches, see [Search and Replace Text](/slides/php-java/search-and-replace-text/).
+To find and highlight literal text or regular-expression matches, see [Highlight Text](/slides/php-java/highlight-text/).
 
 ## **Set Text Background Color**
 

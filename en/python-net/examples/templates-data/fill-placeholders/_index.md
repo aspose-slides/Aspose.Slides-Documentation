@@ -138,4 +138,4 @@ print(result)
 
 A duplicate shape name, missing required data, or text that overflows stops the example before it saves. When evaluation mode hides part of the template text, the example writes a diagnostic to `output/report.json` and skips the presentation. Rename `output` or use a new extracted folder before running again. To try another record, append its path to your platform’s `example.py` command.
 
-See also [Replace text](/slides/python-net/search-and-replace-text/), [Measure paragraph bounds](/slides/python-net/paragraph-bounds/).
+See also [Replace text](/slides/python-net/replace-text/), [Measure paragraph bounds](/slides/python-net/paragraph-bounds/).

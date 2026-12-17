@@ -27,7 +27,7 @@ For examples that open [sample.pptx](/slides/java/text-formatting/sample.pptx), 
 
 ![Sample text](sample_text.png)
 
-To find and highlight literal text or regular-expression matches, see [Search and Replace Text](/slides/java/search-and-replace-text/).
+To find and highlight literal text or regular-expression matches, see [Highlight Text](/slides/java/highlight-text/).
 
 ## **Set Text Background Color**
 

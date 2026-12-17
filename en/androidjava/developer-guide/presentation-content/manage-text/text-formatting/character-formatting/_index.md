@@ -28,7 +28,7 @@ For examples that open [sample.pptx](/slides/androidjava/text-formatting/sample.
 
 ![Sample text](sample_text.png)
 
-To find and highlight literal text or regular-expression matches, see [Search and Replace Text](/slides/androidjava/search-and-replace-text/).
+To find and highlight literal text or regular-expression matches, see [Highlight Text](/slides/androidjava/highlight-text/).
 
 ## **Set Text Background Color**
 

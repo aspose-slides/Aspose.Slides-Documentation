@@ -9,7 +9,7 @@ feature_group: text
 translationKey: slides-feature-regex-highlighting
 feature_catalogue_version: 3
 feature_guides:
-- /slides/net/search-and-replace-text/
+- /slides/net/highlight-text/
 ---
 
 ## **Overview**
@@ -72,6 +72,6 @@ Yes. Highlighting changes formatting rather than the matched characters. Text-fr
 
 ## **Guides**
 
-- [Search and Replace Text in PowerPoint Presentations in .NET](/slides/net/search-and-replace-text/)
+- [Highlight Text in PowerPoint Presentations in .NET](/slides/net/highlight-text/)
 
 Related feature: [Find and replace text](/slides/features/find-replace-text/).

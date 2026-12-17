@@ -223,7 +223,7 @@ When generic text-processing code receives an [ITextFrame](https://reference.asp
 
 The cell coordinates are available through the read-only [ICell::get_FirstColumnIndex](https://reference.aspose.com/slides/cpp/aspose.slides/icell/get_firstcolumnindex/) and [ICell::get_FirstRowIndex](https://reference.aspose.com/slides/cpp/aspose.slides/icell/get_firstrowindex/) methods. [ITextFrame::get_ParentCell](https://reference.aspose.com/slides/cpp/aspose.slides/itextframe/get_parentcell/) also provides read-only navigation: it returns the owner but does not change ownership. Always check the returned cell for `nullptr` before using it.
 
-For a complete example that identifies table-cell and shape owners, including shapes associated with SmartArt nodes, see [Search and Replace Text](/slides/cpp/search-and-replace-text/).
+For a complete example that identifies table-cell and shape owners, including shapes associated with SmartArt nodes, see [Identify the Owner of a Text Frame](/slides/cpp/find-text/#identify-the-owner-of-a-text-frame).
 
 ## **Align Text in a Table**
 

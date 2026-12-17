@@ -34,10 +34,10 @@ Create a table by specifying its position, column widths, and row heights. After
 2. Get a reference to the slide by its index.
 3. Define an array of column widths in points.
 4. Define an array of row heights in points.
-5. Add a [Table](https://reference.aspose.com/slides/nodejs-java/aspose.slides/table/) object to the slide through the [addTable](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addTable-float-float-double:A-double:A-) method.
+5. Add a [Table](https://reference.aspose.com/slides/nodejs-java/aspose.slides/table/) object to the slide through the [addTable](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shapecollection/#addTable) method.
 6. Iterate through each [Cell](https://reference.aspose.com/slides/nodejs-java/aspose.slides/cell/) to apply formatting to the top, bottom, right, and left borders.
 7. Merge the first two cells of the table's first row.
-8. Access the merged cell through its [getTextFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/cell/#getTextFrame--) method.
+8. Access the merged cell through its [getTextFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/cell/#getTextFrame) method.
 9. Set the text in the merged cell.
 10. Save the modified presentation.
 
@@ -150,7 +150,7 @@ Tables are stored in a slide's shape collection. Iterate through the shapes to l
 
 1. Load the presentation using the [Presentation](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presentation/) class.
 2. Get a reference to the slide containing the table by its index.
-3. Iterate through the [Shape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/) objects and stop when a table is found. If the slide contains several tables, use [getAlternativeText](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/#getAlternativeText--) to identify the one you need.
+3. Iterate through the [Shape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/) objects and stop when a table is found. If the slide contains several tables, use [getAlternativeText](https://reference.aspose.com/slides/nodejs-java/aspose.slides/shape/#getAlternativeText) to identify the one you need.
 4. Update the text in the target cell.
 5. Save the modified presentation.
 
@@ -186,11 +186,11 @@ To resize a row in an existing table and understand why its actual height can ex
 
 ## **Find the Cell That Owns a Text Frame**
 
-When generic text-processing code receives a [TextFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textframe/) from a table, use the [TextFrame.getParentCell](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textframe/#getParentCell--) method to retrieve the owning [Cell](https://reference.aspose.com/slides/nodejs-java/aspose.slides/cell/). For a table-cell text frame, [TextFrame.getParentCell](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textframe/#getParentCell--) returns the owner and [TextFrame.getParentShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textframe/#getParentShape--) returns `null`, even though the table itself is a shape.
+When generic text-processing code receives a [TextFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textframe/) from a table, use the [TextFrame.getParentCell](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textframe/#getParentCell) method to retrieve the owning [Cell](https://reference.aspose.com/slides/nodejs-java/aspose.slides/cell/). For a table-cell text frame, [TextFrame.getParentCell](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textframe/#getParentCell) returns the owner and [TextFrame.getParentShape](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textframe/#getParentShape) returns `null`, even though the table itself is a shape.
 
-The cell coordinates are available through the read-only [Cell.getFirstColumnIndex](https://reference.aspose.com/slides/nodejs-java/aspose.slides/cell/#getFirstColumnIndex--) and [Cell.getFirstRowIndex](https://reference.aspose.com/slides/nodejs-java/aspose.slides/cell/#getFirstRowIndex--) methods. [TextFrame.getParentCell](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textframe/#getParentCell--) also provides read-only navigation: it returns the owner but does not change ownership. Always check the returned cell for `null` before using it.
+The cell coordinates are available through the read-only [Cell.getFirstColumnIndex](https://reference.aspose.com/slides/nodejs-java/aspose.slides/cell/#getFirstColumnIndex) and [Cell.getFirstRowIndex](https://reference.aspose.com/slides/nodejs-java/aspose.slides/cell/#getFirstRowIndex) methods. [TextFrame.getParentCell](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textframe/#getParentCell) also provides read-only navigation: it returns the owner but does not change ownership. Always check the returned cell for `null` before using it.
 
-For a complete example that identifies table-cell and shape owners, including shapes associated with SmartArt nodes, see [Search and Replace Text](/slides/nodejs-java/search-and-replace-text/).
+For a complete example that identifies table-cell and shape owners, including shapes associated with SmartArt nodes, see [Identify the Owner of a Text Frame](/slides/nodejs-java/find-text/#identify-the-owner-of-a-text-frame).
 
 ## **Align Text in a Table**
 
@@ -201,7 +201,7 @@ You can control the vertical anchoring and text direction of individual table ce
 3. Add a [Table](https://reference.aspose.com/slides/nodejs-java/aspose.slides/table/) object to the slide.
 4. Access a [TextFrame](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textframe/) object from the table.
 5. Access the first [Paragraph](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraph/) and set its text and color.
-6. Set the cell's vertical anchoring and text direction using [setTextAnchorType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/cell/#setTextAnchorType-byte-) and [setTextVerticalType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/cell/#setTextVerticalType-byte-).
+6. Set the cell's vertical anchoring and text direction using [setTextAnchorType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/cell/#setTextAnchorType) and [setTextVerticalType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/cell/#setTextVerticalType).
 7. Save the modified presentation.
 
 This example creates a 4 × 4 table with column widths of 120 points and row heights of 100 points. It formats the text in cell (0, 0), adds values to the remaining cells in the first row, and saves the result as `Vertical_Align_Text_out.pptx`.
@@ -243,14 +243,14 @@ try {
 
 ## **Set Text Formatting on the Table Level**
 
-Use [setTextFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/table/#setTextFormat-com.aspose.slides.IPortionFormat-) to apply text formatting to all cells in a table. Its overloads accept portion, paragraph, and text frame formatting, so you can set these properties without iterating through individual cells.
+Use [setTextFormat](https://reference.aspose.com/slides/nodejs-java/aspose.slides/table/#setTextFormat) to apply text formatting to all cells in a table. Its overloads accept portion, paragraph, and text frame formatting, so you can set these properties without iterating through individual cells.
 
 1. Load the presentation using the [Presentation](https://reference.aspose.com/slides/nodejs-java/aspose.slides/presentation/) class.
 2. Get a reference to the slide by its index.
 3. Access a [Table](https://reference.aspose.com/slides/nodejs-java/aspose.slides/table/) object from the slide.
-4. Set the font size using [setFontHeight](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseportionformat/#setFontHeight-float-) for the text.
-5. Set paragraph alignment and the right margin using [setAlignment](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/#setAlignment-int-) and [setMarginRight](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/#setMarginRight-float-).
-6. Set the text direction using [setTextVerticalType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textframeformat/#setTextVerticalType-byte-).
+4. Set the font size using [setFontHeight](https://reference.aspose.com/slides/nodejs-java/aspose.slides/baseportionformat/#setFontHeight) for the text.
+5. Set paragraph alignment and the right margin using [setAlignment](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/#setAlignment) and [setMarginRight](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/#setMarginRight).
+6. Set the text direction using [setTextVerticalType](https://reference.aspose.com/slides/nodejs-java/aspose.slides/textframeformat/#setTextVerticalType).
 7. Save the modified presentation.
 
 The example below opens `table.pptx`, which must contain at least one slide with a table as its first shape. It sets the font size to 25 points, right-aligns paragraphs with a right margin of 20 points, and makes the text vertical. The formatted presentation is saved as `result.pptx`.
@@ -285,7 +285,7 @@ try {
 
 ## **Get Table Style Properties**
 
-Use [getStylePreset](https://reference.aspose.com/slides/nodejs-java/aspose.slides/table/#getStylePreset--) to read a table's preset style and [setStylePreset](https://reference.aspose.com/slides/nodejs-java/aspose.slides/table/#setStylePreset-int-) to assign it. This example applies [TableStylePreset.DarkStyle1](https://reference.aspose.com/slides/nodejs-java/aspose.slides/tablestylepreset/) to one table, prints the preset value, and assigns the same preset to a second table. Both tables are saved in `table-style.pptx`.
+Use [getStylePreset](https://reference.aspose.com/slides/nodejs-java/aspose.slides/table/#getStylePreset) to read a table's preset style and [setStylePreset](https://reference.aspose.com/slides/nodejs-java/aspose.slides/table/#setStylePreset) to assign it. This example applies [TableStylePreset.DarkStyle1](https://reference.aspose.com/slides/nodejs-java/aspose.slides/tablestylepreset/) to one table, prints the preset value, and assigns the same preset to a second table. Both tables are saved in `table-style.pptx`.
 
 ```javascript
 const aspose = { slides: require("aspose.slides.via.java") };
@@ -314,7 +314,7 @@ try {
 
 ## **Lock Aspect Ratio of a Table**
 
-A table's aspect ratio is the ratio of its width to its height. Use [setAspectRatioLocked](https://reference.aspose.com/slides/nodejs-java/aspose.slides/graphicalobjectlock/#setAspectRatioLocked-boolean-) to lock this ratio for a table.
+A table's aspect ratio is the ratio of its width to its height. Use [setAspectRatioLocked](https://reference.aspose.com/slides/nodejs-java/aspose.slides/graphicalobjectlock/#setAspectRatioLocked) to lock this ratio for a table.
 
 The example below opens `pres.pptx`, which must contain at least one slide with a table as its first shape. It prints the current lock state, enables the aspect ratio lock, prints the updated state (`true`), and saves the result as `pres-out.pptx`.
 
@@ -342,7 +342,7 @@ try {
 
 **Can I enable right-to-left (RTL) reading direction for an entire table and the text in its cells?**
 
-Yes. The table exposes a [setRightToLeft](https://reference.aspose.com/slides/nodejs-java/aspose.slides/table/#setRightToLeft-boolean-) method, and paragraphs have [ParagraphFormat.setRightToLeft](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/#setRightToLeft-byte-). Using both ensures the correct RTL order and rendering inside cells.
+Yes. The table exposes a [setRightToLeft](https://reference.aspose.com/slides/nodejs-java/aspose.slides/table/#setRightToLeft) method, and paragraphs have [ParagraphFormat.setRightToLeft](https://reference.aspose.com/slides/nodejs-java/aspose.slides/paragraphformat/#setRightToLeft). Using both ensures the correct RTL order and rendering inside cells.
 
 **How can I prevent users from moving or resizing a table in the final file?**
 

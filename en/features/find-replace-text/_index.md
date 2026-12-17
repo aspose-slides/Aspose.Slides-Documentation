@@ -9,7 +9,7 @@ feature_group: operations
 translationKey: slides-feature-find-replace-text
 feature_catalogue_version: 3
 feature_guides:
-- /slides/net/search-and-replace-text/
+- /slides/net/replace-text/
 ---
 
 ## **Overview**
@@ -61,11 +61,11 @@ Yes. Apply replacement to the chosen text frame instead of the entire presentati
 
 ### **How do I control formatting when a match spans text portions?**
 
-Review the match’s text portions and deliberately set the replacement formatting. A match spanning portions with different styles may not retain every original style; see the [replacement guide](/slides/net/search-and-replace-text/).
+Review the match’s text portions and deliberately set the replacement formatting. A match spanning portions with different styles may not retain every original style; see the [replacement guide](/slides/net/replace-text/).
 
 ## **Guides**
 
-- [Search and Replace Text in PowerPoint Presentations in .NET](/slides/net/search-and-replace-text/)
+- [Replace Text in PowerPoint Presentations in .NET](/slides/net/replace-text/)
 
 Related feature: [Format text within slides](/slides/features/text-formatting/).
 

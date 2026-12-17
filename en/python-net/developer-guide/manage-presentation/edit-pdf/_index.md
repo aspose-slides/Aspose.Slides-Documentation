@@ -40,7 +40,7 @@ with slides.Presentation() as presentation:
     presentation.save("edited.pdf", slides.export.SaveFormat.PDF)
 ```
 
-For more options, see [Search and Replace Text](/slides/python-net/search-and-replace-text/) and [Convert PowerPoint to PDF](/slides/python-net/convert-powerpoint-to-pdf/).
+For more options, see [Replace Text](/slides/python-net/replace-text/) and [Convert PowerPoint to PDF](/slides/python-net/convert-powerpoint-to-pdf/).
 
 {{% alert color="info" title="Note" %}}
 

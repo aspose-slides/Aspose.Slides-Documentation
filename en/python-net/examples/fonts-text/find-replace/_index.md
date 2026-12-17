@@ -127,4 +127,4 @@ if __name__ == "__main__":
 
 The search joins text across portions. The editable fixture splits `PLAN` and `2025` across runs. With `--include-masters`, the example updates four text frames, including a master text box. Remove that flag for slide-local edits. The program leaves speaker notes and layouts outside the search. It retains the italic style of the untouched `review` suffix and saves a separate PPTX. Inspect a replacement when it spans runs with different formatting, because the replacement can inherit the first run’s style. The regex uses .NET syntax. Evaluation can shorten the original input text before matching.
 
-The report is `output/report.json`. See the [Python developer guide](/slides/python-net/search-and-replace-text/) for related operations.
+The report is `output/report.json`. See the [Python developer guide](/slides/python-net/replace-text/) for related operations.

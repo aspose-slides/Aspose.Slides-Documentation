@@ -27,7 +27,7 @@ For examples that open [sample.pptx](/slides/python-net/text-formatting/sample.p
 
 ![Sample text](sample_text.png)
 
-To find and highlight literal text or regular-expression matches, see [Search and Replace Text](/slides/python-net/search-and-replace-text/).
+To find and highlight literal text or regular-expression matches, see [Highlight Text](/slides/python-net/highlight-text/).
 
 ## **Set Text Background Color**
 
