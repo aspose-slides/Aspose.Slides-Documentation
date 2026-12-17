@@ -176,7 +176,7 @@ Yes. Slides can be [rendered to PNG, JPEG, GIF, BMP, TIFF](/slides/cpp/convert-p
 
 ### Are mathematical formulas supported (MathML/MathText) and can they be exported?
 
-Yes. You can [create and edit mathematical text](/slides/cpp/powerpoint-math-equations/) and [export equations](/slides/cpp/exporting-math-equations/), including to MathML.
+Yes. You can [create and edit mathematical text](/slides/cpp/math-notation/) and [export equations](/slides/cpp/exporting-math-equations/), including to MathML.
 
 ### How does the library handle encryption and passwords (open, set, remove)?
 

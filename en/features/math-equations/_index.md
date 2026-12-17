@@ -9,7 +9,7 @@ feature_group: text
 translationKey: slides-feature-math-equations
 feature_catalogue_version: 3
 feature_guides:
-- /slides/net/powerpoint-math-equations/
+- /slides/net/math-notation/
 ---
 
 ## **Overview**
@@ -61,6 +61,6 @@ Export the mathematical paragraph through its MathML writer into a stream. Use t
 
 ## **Guides**
 
-- [Add Math Equations to PowerPoint Presentations in .NET](/slides/net/powerpoint-math-equations/)
+- [Work with Mathematical Notation in PowerPoint in .NET](/slides/net/math-notation/)
 
 Related feature: [Format text within slides](/slides/features/text-formatting/).

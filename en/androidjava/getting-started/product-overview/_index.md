@@ -149,7 +149,7 @@ Yes. Slides can be [rendered to PNG, JPEG, GIF, BMP, TIFF](/slides/androidjava/c
 
 ### Are mathematical formulas supported (MathML/MathText) and can they be exported?
 
-Yes. You can [create and edit mathematical text](/slides/androidjava/powerpoint-math-equations/) and [export equations](/slides/androidjava/exporting-math-equations/), including to MathML.
+Yes. You can [create and edit mathematical text](/slides/androidjava/math-notation/) and [export equations](/slides/androidjava/exporting-math-equations/), including to MathML.
 
 ### How does the library handle encryption and passwords (open, set, remove)?
 
