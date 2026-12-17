@@ -187,7 +187,7 @@ Yes. Slides can be [rendered to PNG, JPEG, GIF, BMP, TIFF](/slides/python-net/co
 
 ### Are mathematical formulas supported (MathML/MathText) and can they be exported?
 
-Yes. You can [create and edit mathematical text](/slides/python-net/powerpoint-math-equations/) and [export equations](/slides/python-net/exporting-math-equations/), including to MathML.
+Yes. You can [create and edit mathematical text](/slides/python-net/math-notation/) and [export equations](/slides/python-net/exporting-math-equations/), including to MathML.
 
 ### How does the library handle encryption and passwords (open, set, remove)?
 

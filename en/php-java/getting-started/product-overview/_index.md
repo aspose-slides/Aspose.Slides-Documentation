@@ -137,7 +137,7 @@ If you have an issue with Aspose.Slides for PHP via Java, follow these guideline
 
 - Check and confirm that you are using the latest Aspose.Slides for PHP via Java version first before reporting the issue. Perhaps, the issue you experienced was already resolved in an update.  
 
-  See [Aspose.Slides download](https://downloads.aspose.com/slides/php-java) to get information on the latest product version.
+  See [Aspose.Slides download](https://releases.aspose.com/slides/php-java/) to get information on the latest product version.
 
 - Before reporting an issue, you may want to go through our forums, this documentation, and the API Reference. Perhaps, the answer to your question was provided already. 
 
@@ -152,7 +152,7 @@ This table lists important Aspose.Slides for PHP via Java technical resources.
 |**Resource**|**Description**|
 | :- | :- |
 |[Aspose.Slides for PHP via Java home page](https://products.aspose.com/slides/php-java/)|Product home page.|
-|[Aspose.Slide blog](https://blog.aspose.com/category/slides/)|Check this page regularly for information on new releases and useful tips on Aspose.Slides.|
+|[Aspose.Slides blog](https://blog.aspose.com/categories/aspose.slides-product-family/)|Check this page regularly for information on new releases and useful tips on Aspose.Slides.|
 |[Aspose.Slides for PHP via Java download](https://packagist.org/packages/aspose/slides)|Download the latest version of Aspose.Slides here. We often release new versions.|
 |[Aspose.Slides support forum](https://forum.aspose.com/c/slides/11)|Post your questions and issues here for a speedy resolution.|
 |[Aspose.Slides for PHP via Java product documentation](/slides/php-java/)|Full online documentation that contains this document and the Aspose.Slides API Reference.|
@@ -181,7 +181,7 @@ Yes, you can process different documents in parallel in separate threads; just a
 
 ### Are macros preserved and can I manage VBA in PPTM/PPSM files?
 
-Yes. Presentations with macros [are supported](/slides/php-java/presentation-via-vba/), and you can [inspect and manage VBA projects](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/getvbaproject/) in those files.
+Yes. Presentations with macros [are supported](/slides/php-java/presentation-via-vba/), and you can [inspect and manage VBA projects](https://reference.aspose.com/slides/php-java/aspose.slides/presentation/#getVbaProject) in those files.
 
 ### Can I convert PDF or HTML back into PowerPoint slides?
 
@@ -197,7 +197,7 @@ Yes. Slides can be [rendered to PNG, JPEG, GIF, BMP, TIFF](/slides/php-java/conv
 
 ### Are mathematical formulas supported (MathML/MathText) and can they be exported?
 
-Yes. You can [create and edit mathematical text](/slides/php-java/powerpoint-math-equations/) and [export equations](/slides/php-java/exporting-math-equations/), including to MathML.
+Yes. You can [create and edit mathematical text](/slides/php-java/math-notation/) and [export equations](/slides/php-java/exporting-math-equations/), including to MathML.
 
 ### How does the library handle encryption and passwords (open, set, remove)?
 

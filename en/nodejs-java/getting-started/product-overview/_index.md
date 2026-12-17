@@ -198,7 +198,7 @@ Yes. Slides can be [rendered to PNG, JPEG, GIF, BMP, TIFF](/slides/nodejs-java/c
 
 ### Are mathematical formulas supported (MathML/MathText) and can they be exported?
 
-Yes. You can [create and edit mathematical text](/slides/nodejs-java/powerpoint-math-equations/) and [export equations](/slides/nodejs-java/exporting-math-equations/), including to MathML.
+Yes. You can [create and edit mathematical text](/slides/nodejs-java/math-notation/) and [export equations](/slides/nodejs-java/exporting-math-equations/), including to MathML.
 
 ### How does the library handle encryption and passwords (open, set, remove)?
 
