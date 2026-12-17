@@ -154,7 +154,7 @@ Yes. Aspose.Slides can read and save controls, including their properties and po
 
 **How do ActiveX controls differ from OLE objects?**
 
-ActiveX controls let users interact with a slide, for example by entering text or clicking a button. An [OLE object](/slides/python-java/manage-ole/) lets a slide contain or link to content managed by another application, such as an Excel worksheet.
+ActiveX controls let users interact with a slide, for example by entering text or clicking a button. An [OLE object](/slides/python-java/add-ole-objects/) lets a slide contain or link to content managed by another application, such as an Excel worksheet.
 
 **Will ActiveX events still trigger VBA macros after I save a presentation with Aspose.Slides?**
 

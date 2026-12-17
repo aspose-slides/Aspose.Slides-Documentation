@@ -22,7 +22,7 @@ description: "Learn why EMBEDDED OLE OBJECT appears when adding OleObjectFrame i
 
 Using Aspose.Slides for Python via .NET, when you add [OleObjectFrame](https://reference.aspose.com/slides/python-net/aspose.slides/oleobjectframe/) to a slide, an "EMBEDDED OLE OBJECT" message is shown on the output slide. This message is intentional and NOT a bug.
 
-For more information on working with OLE objects, see [Manage OLE](/slides/python-net/manage-ole/). 
+For more information on working with OLE objects, see [Add and Configure OLE Objects](/slides/python-net/add-ole-objects/).
 
 ## **Explanation and Solution**
 

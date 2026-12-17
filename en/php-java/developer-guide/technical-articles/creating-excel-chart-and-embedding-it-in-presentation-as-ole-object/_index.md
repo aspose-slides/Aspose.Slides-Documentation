@@ -161,4 +161,4 @@ The host application can update the OLE object's presentation when it activates 
 
 - [Working Solution for Chart Resizing in PPTX](/slides/java/working-solution-for-chart-resizing-in-pptx/)
 - [Object Preview Issue when Adding OleObjectFrame](/slides/php-java/object-preview-issue-when-adding-oleobjectframe/)
-- [Manage OLE Objects](/slides/php-java/manage-ole/)
+- [Add and Configure OLE Objects](/slides/php-java/add-ole-objects/)

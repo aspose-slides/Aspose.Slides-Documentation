@@ -22,7 +22,7 @@ description: "Learn why EMBEDDED OLE OBJECT appears when adding OleObjectFrame i
 
 Using Aspose.Slides for PHP via Java, when you add [OleObjectFrame](https://reference.aspose.com/slides/php-java/aspose.slides/oleobjectframe/) to a slide, an "EMBEDDED OLE OBJECT" message is shown on the output slide. This message is intentional and NOT a bug.
 
-For more information on working with OLE objects, see [Manage OLE](/slides/php-java/manage-ole/). 
+For more information on working with OLE objects, see [Add and Configure OLE Objects](/slides/php-java/add-ole-objects/).
 
 ## **Explanation and Solution**
 

@@ -9,7 +9,8 @@ feature_group: shapes
 translationKey: slides-feature-ole-objects
 feature_catalogue_version: 3
 feature_guides:
-- /slides/net/manage-ole/
+- /slides/net/add-ole-objects/
+- /slides/net/manage-existing-ole-objects/
 ---
 
 ## **Overview**
@@ -61,6 +62,7 @@ The preview is what readers see on the slide before the object is activated. Pro
 
 ## **Guides**
 
-- [Manage OLE Objects in Presentations in .NET](/slides/net/manage-ole/)
+- [Add and Configure OLE Objects in Presentations in .NET](/slides/net/add-ole-objects/)
+- [Manage Existing OLE Objects in Presentations in .NET](/slides/net/manage-existing-ole-objects/)
 
 Related feature: [Add pictures to slides](/slides/features/picture-frames/).

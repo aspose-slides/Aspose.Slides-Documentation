@@ -138,4 +138,4 @@ The host application can update the OLE object's presentation when it activates 
 
 - [Resize OLE Objects Automatically in PowerPoint Presentations](/slides/python-net/working-solution-for-worksheet-resizing/)
 - [Object Preview Issue when Adding OleObjectFrame](/slides/python-net/object-preview-issue-when-adding-oleobjectframe/)
-- [Manage OLE Objects](/slides/python-net/manage-ole/)
+- [Add and Configure OLE Objects](/slides/python-net/add-ole-objects/)

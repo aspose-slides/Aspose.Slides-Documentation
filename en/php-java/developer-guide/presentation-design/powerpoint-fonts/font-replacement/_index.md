@@ -74,7 +74,7 @@ Yes. Replacement affects all presentation objects that use the original font, in
 
 ### Will the font change inside embedded OLE objects (for example, Excel)?
 
-No. [OLE content](/slides/php-java/manage-ole/) is controlled by its own application. Replacement in the presentation does not reformat the internal OLE data; it may be displayed as an image or as externally editable content.
+No. [OLE content](/slides/php-java/add-ole-objects/) is controlled by its own application. Replacement in the presentation does not reformat the internal OLE data; it may be displayed as an image or as externally editable content.
 
 ### Can I replace a font only in part of the presentation (by slides or regions)?
 
@@ -82,7 +82,7 @@ Targeted replacement is possible if you change the font at the level of the requ
 
 ### How can I determine in advance which fonts the presentation uses at all?
 
-Use the presentation’s [font manager](https://reference.aspose.com/slides/php-java/aspose.slides/fontsmanager/): it provides a list of the [families in use](https://reference.aspose.com/slides/php-java/aspose.slides/fontsmanager/getfonts/) and information about [substitutions/"unknown" fonts](https://reference.aspose.com/slides/php-java/aspose.slides/fontsmanager/getsubstitutions/), which helps plan the replacement.
+Use the presentation’s [font manager](https://reference.aspose.com/slides/php-java/aspose.slides/fontsmanager/): it provides a list of the [families in use](https://reference.aspose.com/slides/php-java/aspose.slides/fontsmanager/#getFonts) and information about [substitutions/"unknown" fonts](https://reference.aspose.com/slides/php-java/aspose.slides/fontsmanager/#getSubstitutions), which helps plan the replacement.
 
 ### Does font replacement work when converting to PDF/images?
 
