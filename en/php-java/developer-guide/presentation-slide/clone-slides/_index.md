@@ -140,7 +140,7 @@ In the example given below, we have cloned a slide (from the zero index of the s
 ```
 
 ## **Clone a Slide at a Specific Position in Another Presentation**
-If you need to clone a slide with a master slide from one presentation from and use it in another presentation, you need to clone the desired master slide from source presentation to destination presentation first. Then you need to use that master slide for cloning slide with master slide. The [**addClone(Slide, MasterSlide, boolean)**](https://reference.aspose.com/slides/php-java/aspose.slides/slidecollection/addclone/) expects a master slide from destination presentation rather than from source presentation. In order to clone the slide with a master, please follow the steps below:
+If you need to clone a slide with a master slide from one presentation from and use it in another presentation, you need to clone the desired master slide from source presentation to destination presentation first. Then you need to use that master slide for cloning slide with master slide. The [**addClone(Slide, MasterSlide, boolean)**](https://reference.aspose.com/slides/php-java/aspose.slides/slidecollection/#addClone) expects a master slide from destination presentation rather than from source presentation. In order to clone the slide with a master, please follow the steps below:
 
 1. Create an instance of the [Presentation](https://reference.aspose.com/slides/php-java/aspose.slides/Presentation) class containing the source presentation the slide will be cloned from.
 1. Create an instance of the [Presentation](https://reference.aspose.com/slides/php-java/aspose.slides/Presentation) class containing the destination presentation the slide will be cloned to.
@@ -229,7 +229,7 @@ Yes. The notes page and review comments are included in the clone. If you don’
 
 **How are charts and their data sources handled?**
 
-The chart object, formatting, and embedded data are copied. If the chart was linked to an external source (e.g., an OLE-embedded workbook), that linkage is preserved as an [OLE object](/slides/php-java/manage-ole/). After moving between files, verify data availability and refresh behavior.
+The chart object, formatting, and embedded data are copied. If the chart was linked to an external source (e.g., an OLE-embedded workbook), that linkage is preserved as an [OLE object](/slides/php-java/add-ole-objects/). After moving between files, verify data availability and refresh behavior.
 
 **Can I control the insertion position and sections for the clone?**
 

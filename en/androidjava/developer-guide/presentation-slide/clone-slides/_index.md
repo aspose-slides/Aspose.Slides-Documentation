@@ -257,7 +257,7 @@ Yes. The notes page and review comments are included in the clone. If you don’
 
 **How are charts and their data sources handled?**
 
-The chart object, formatting, and embedded data are copied. If the chart was linked to an external source (e.g., an OLE-embedded workbook), that linkage is preserved as an [OLE object](/slides/androidjava/manage-ole/). After moving between files, verify data availability and refresh behavior.
+The chart object, formatting, and embedded data are copied. If the chart was linked to an external source (e.g., an OLE-embedded workbook), that linkage is preserved as an [OLE object](/slides/androidjava/add-ole-objects/). After moving between files, verify data availability and refresh behavior.
 
 **Can I control the insertion position and sections for the clone?**
 

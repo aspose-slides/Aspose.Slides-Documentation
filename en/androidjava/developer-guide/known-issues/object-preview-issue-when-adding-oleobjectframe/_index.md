@@ -23,7 +23,7 @@ description: "Learn why EMBEDDED OLE OBJECT appears when adding OleObjectFrame i
 
 Using Aspose.Slides for Android via Java, when you add [OleObjectFrame](https://reference.aspose.com/slides/androidjava/com.aspose.slides/oleobjectframe/) to a slide, an "EMBEDDED OLE OBJECT" message is shown on the output slide. This message is intentional and NOT a bug.
 
-For more information on working with OLE objects, see [Manage OLE](/slides/androidjava/manage-ole/). 
+For more information on working with OLE objects, see [Add and Configure OLE Objects](/slides/androidjava/add-ole-objects/).
 
 ## **Explanation and Solution**
 

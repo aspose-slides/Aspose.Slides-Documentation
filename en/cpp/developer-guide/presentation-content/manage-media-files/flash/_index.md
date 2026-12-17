@@ -58,4 +58,4 @@ No. Aspose.Slides treats Flash as binary data embedded in the file and does not 
 
 ### How should I handle presentations that include Flash along with other embedded files via OLE?
 
-Aspose.Slides supports [extracting embedded OLE objects](/slides/cpp/manage-ole/), so you can process all related embedded content in one pass, handling Flash controls and other OLE-embedded documents together.
+Aspose.Slides supports [extracting embedded OLE objects](/slides/cpp/manage-existing-ole-objects/#extract-embedded-files), so you can process all related embedded content in one pass, handling Flash controls and other OLE-embedded documents together.

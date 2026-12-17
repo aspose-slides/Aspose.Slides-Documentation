@@ -25,7 +25,7 @@ description: "Why an OLE object added with Aspose.Slides for .NET shows an EMBED
 
 Using Aspose.Slides for .NET, when you add [OleObjectFrame](https://reference.aspose.com/slides/net/aspose.slides/oleobjectframe/) to a slide, an "EMBEDDED OLE OBJECT" message is shown on the output slide. This message is intentional and NOT a bug.
 
-For more information on working with OLE objects, see [Manage OLE](/slides/net/manage-ole/).
+For more information on working with OLE objects, see [Add and Configure OLE Objects](/slides/net/add-ole-objects/).
 
 ## **Explanation and Solution**
 

@@ -74,7 +74,7 @@ Yes. Replacement affects all presentation objects that use the original font, in
 
 ### Will the font change inside embedded OLE objects (for example, Excel)?
 
-No. [OLE content](/slides/python-net/manage-ole/) is controlled by its own application. Replacement in the presentation does not reformat the internal OLE data; it may be displayed as an image or as externally editable content.
+No. [OLE content](/slides/python-net/add-ole-objects/) is controlled by its own application. Replacement in the presentation does not reformat the internal OLE data; it may be displayed as an image or as externally editable content.
 
 ### Can I replace a font only in part of the presentation (by slides or regions)?
 

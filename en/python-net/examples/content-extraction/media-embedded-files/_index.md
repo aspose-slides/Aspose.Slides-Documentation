@@ -109,4 +109,4 @@ if __name__ == "__main__":
 
 The fixture yields a WAV, an MP4 and two embedded OLE payloads in `output/media/`. The manifest maps each file and SHA-256 to its slide and shape. Filenames use the payload kind, slide number, shape ID, hash and an allowed extension. Duplicate or unsafe shape names appear only as text in the manifest. The script lists the linked audio, video and OLE file targets separately. Treat extracted files as untrusted data and leave the files unopened unless you trust their source.
 
-The report is saved as `output/report.json`. Read more in the [Python developer guide](/slides/python-net/manage-ole/).
+The report is saved as `output/report.json`. Read more in the [Python developer guide](/slides/python-net/manage-existing-ole-objects/).

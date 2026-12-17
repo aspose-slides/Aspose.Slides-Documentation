@@ -39,7 +39,7 @@ Aspose.Slides for Java provides support for almost all the features supported by
 
 In addition to the basic tasks related to creating, reading and writing PPT document files, there are several features that are provided by Aspose.Slides for Java:
 
-- Import other Microsoft Office file formats as [OLE objects into PPT documents](/slides/java/manage-ole/).
+- Import other Microsoft Office file formats as [OLE objects into PPT documents](/slides/java/add-ole-objects/).
 - [Export PPT documents to PDF](/slides/java/convert-powerpoint-to-pdf/).
 - Export slides in the PPT documents to SVG formats.
 - Render slides to any image format supported by the Java Framework.

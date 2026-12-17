@@ -180,4 +180,4 @@ The host application can update the OLE object's presentation when it activates 
 
 - [Working Solution for Worksheet Resizing](/slides/androidjava/working-solution-for-worksheet-resizing/)
 - [Object Preview Issue when Adding OleObjectFrame](/slides/androidjava/object-preview-issue-when-adding-oleobjectframe/)
-- [Manage OLE](/slides/androidjava/manage-ole/)
+- [Add and Configure OLE Objects](/slides/androidjava/add-ole-objects/)

@@ -66,7 +66,7 @@ Aspose.Slides lets you create, read, and modify almost all the content of a pres
 |[Text](/slides/net/manage-text/)|Create and edit text frames, paragraphs, and portions; set fonts, colors, bullets, and alignment; find and replace text.|
 |[Shapes](/slides/net/powerpoint-shapes/)|Create AutoShapes, lines, connectors, group shapes, and picture frames; set position, size, line, and solid, gradient, or pattern fill; find a shape by its alternative text.|
 |[Tables](/slides/net/powerpoint-table/), [charts](/slides/net/powerpoint-charts/), and [SmartArt](/slides/net/powerpoint-smartart/)|Create and edit tables, Microsoft Office charts, and SmartArt diagrams.|
-|[Media](/slides/net/manage-media-files/), [OLE objects](/slides/net/manage-ole/), and [ActiveX controls](/slides/net/activex/)|Add embedded or linked audio and video frames, embed OLE objects, and add, modify, or remove ActiveX controls.|
+|[Media](/slides/net/manage-media-files/), [OLE objects](/slides/net/add-ole-objects/), and [ActiveX controls](/slides/net/activex/)|Add embedded or linked audio and video frames, embed OLE objects, and add, modify, or remove ActiveX controls.|
 |[Notes](/slides/net/presentation-notes/) and [comments](/slides/net/presentation-comments/)|Add, read, and edit speaker notes and review comments.|
 |[Animation](/slides/net/powerpoint-animation/) and [transitions](/slides/net/slide-transition/)|Apply animation effects to shapes, set slide transitions, and configure slide show settings.|
 |[Security](/slides/net/presentation-security/)|Encrypt presentations with a password, set write protection, and work with digital signatures.|
