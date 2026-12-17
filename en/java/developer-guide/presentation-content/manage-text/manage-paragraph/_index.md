@@ -758,6 +758,8 @@ A scale factor of `1` keeps that axis at its default pixel size. For example, `2
 
 Rendering a whole shape with [IShape.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/ishape/#getImage--) remains useful when the output must include the shape's fill, border, or other visual context. For a paragraph-only image, use [IParagraph.getImage](https://reference.aspose.com/slides/java/com.aspose.slides/iparagraph/#getImage--).
 
+**Note:** When a presentation containing tables is loaded and saved using Aspose.Slides for Java, table text may be rendered incorrectly in older versions. This issue (SLIDESJAVA-39895) was fixed in Aspose.Slides for Java 26.12. Ensure you are using version 26.12 or later.
+
 ## **FAQ**
 
 **Can I completely disable line wrapping inside a text frame?**
