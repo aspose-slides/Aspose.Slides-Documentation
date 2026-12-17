@@ -101,7 +101,7 @@ The first two calls print `True`; the last two print `False`.
 
 Generic text-processing code may receive a [TextFrame](https://reference.aspose.com/slides/python-net/aspose.slides/textframe/) without knowing which presentation object contains it. Use the read-only [TextFrame.parent_shape](https://reference.aspose.com/slides/python-net/aspose.slides/textframe/parent_shape/) property to navigate back to its owning [Shape](https://reference.aspose.com/slides/python-net/aspose.slides/shape/).
 
-For a text frame owned by an auto shape or another text-bearing shape, [parent_shape](https://reference.aspose.com/slides/python-net/aspose.slides/textframe/parent_shape/) contains the owner and [TextFrame.parent_cell](https://reference.aspose.com/slides/python-net/aspose.slides/textframe/parent_cell/) is `None`. Check the returned value before accessing it. To identify both shape and table-cell owners, including shapes associated with SmartArt nodes, see [Search and Replace Text](/slides/python-net/search-and-replace-text/).
+For a text frame owned by an auto shape or another text-bearing shape, [parent_shape](https://reference.aspose.com/slides/python-net/aspose.slides/textframe/parent_shape/) contains the owner and [TextFrame.parent_cell](https://reference.aspose.com/slides/python-net/aspose.slides/textframe/parent_cell/) is `None`. Check the returned value before accessing it. To identify both shape and table-cell owners, including shapes associated with SmartArt nodes, see [Identify the Owner of a Text Frame](/slides/python-net/find-text/#identify-the-owner-of-a-text-frame).
 
 ## **Add Columns to a Text Box**
 

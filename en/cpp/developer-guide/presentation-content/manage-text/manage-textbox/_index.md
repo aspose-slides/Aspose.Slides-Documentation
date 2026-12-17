@@ -140,7 +140,7 @@ The first two checks return `true`; the last two return `false`.
 
 Generic text-processing code may receive an [ITextFrame](https://reference.aspose.com/slides/cpp/aspose.slides/itextframe/) without knowing which presentation object contains it. Use the [ITextFrame::get_ParentShape](https://reference.aspose.com/slides/cpp/aspose.slides/itextframe/get_parentshape/) method to navigate back to its owning [IShape](https://reference.aspose.com/slides/cpp/aspose.slides/ishape/).
 
-For a text frame owned by an auto shape or another text-bearing shape, [ITextFrame::get_ParentShape](https://reference.aspose.com/slides/cpp/aspose.slides/itextframe/get_parentshape/) returns the owner and [ITextFrame::get_ParentCell](https://reference.aspose.com/slides/cpp/aspose.slides/itextframe/get_parentcell/) returns `nullptr`. Both methods provide read-only navigation. Check the returned value for `nullptr` before accessing it. To identify both shape and table-cell owners, including shapes associated with SmartArt nodes, see [Search and Replace Text](/slides/cpp/search-and-replace-text/).
+For a text frame owned by an auto shape or another text-bearing shape, [ITextFrame::get_ParentShape](https://reference.aspose.com/slides/cpp/aspose.slides/itextframe/get_parentshape/) returns the owner and [ITextFrame::get_ParentCell](https://reference.aspose.com/slides/cpp/aspose.slides/itextframe/get_parentcell/) returns `nullptr`. Both methods provide read-only navigation. Check the returned value for `nullptr` before accessing it. To identify both shape and table-cell owners, including shapes associated with SmartArt nodes, see [Identify the Owner of a Text Frame](/slides/cpp/find-text/#identify-the-owner-of-a-text-frame).
 
 ## **Add Columns to a Text Box**
 

@@ -27,7 +27,7 @@ For examples that open [sample.pptx](/slides/cpp/text-formatting/sample.pptx), d
 
 ![Sample text](sample_text.png)
 
-To find and highlight literal text or regular-expression matches, see [Search and Replace Text](/slides/cpp/search-and-replace-text/).
+To find and highlight literal text or regular-expression matches, see [Highlight Text](/slides/cpp/highlight-text/).
 
 ## **Set Text Background Color**
 

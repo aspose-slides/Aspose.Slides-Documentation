@@ -46,7 +46,7 @@ try {
 }
 ```
 
-For more options, see [Search and Replace Text](/slides/php-java/search-and-replace-text/) and [Convert PowerPoint to PDF](/slides/php-java/convert-powerpoint-to-pdf/).
+For more options, see [Replace Text](/slides/php-java/replace-text/) and [Convert PowerPoint to PDF](/slides/php-java/convert-powerpoint-to-pdf/).
 
 {{% alert color="info" title="Note" %}}
 

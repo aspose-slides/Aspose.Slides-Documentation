@@ -186,7 +186,7 @@ When generic text-processing code receives an [ITextFrame](https://reference.asp
 
 The cell coordinates are available through the read-only [ICell.getFirstColumnIndex](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icell/#getFirstColumnIndex--) and [ICell.getFirstRowIndex](https://reference.aspose.com/slides/androidjava/com.aspose.slides/icell/#getFirstRowIndex--) methods. [ITextFrame.getParentCell](https://reference.aspose.com/slides/androidjava/com.aspose.slides/itextframe/#getParentCell--) also provides read-only navigation: it returns the owner but does not change ownership. Always check the returned cell for `null` before using it.
 
-For a complete example that identifies table-cell and shape owners, including shapes associated with SmartArt nodes, see [Search and Replace Text](/slides/androidjava/search-and-replace-text/).
+For a complete example that identifies table-cell and shape owners, including shapes associated with SmartArt nodes, see [Identify the Owner of a Text Frame](/slides/androidjava/find-text/#identify-the-owner-of-a-text-frame).
 
 ## **Align Text in a Table**
 

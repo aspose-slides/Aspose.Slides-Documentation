@@ -28,7 +28,7 @@ For examples that open [sample.pptx](/slides/nodejs-java/text-formatting/sample.
 
 ![Sample text](sample_text.png)
 
-To find and highlight literal text or regular-expression matches, see [Search and Replace Text](/slides/nodejs-java/search-and-replace-text/).
+To find and highlight literal text or regular-expression matches, see [Highlight Text](/slides/nodejs-java/highlight-text/).
 
 ## **Set Text Background Color**
 

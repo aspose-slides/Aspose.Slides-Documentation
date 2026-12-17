@@ -111,7 +111,7 @@ The first two calls print `True`; the last two print `False`.
 
 Generic text-processing code may receive an [ITextFrame](https://reference.aspose.com/slides/net/aspose.slides/itextframe/) without knowing which presentation object contains it. Use the read-only [ITextFrame.ParentShape](https://reference.aspose.com/slides/net/aspose.slides/itextframe/parentshape/) property to navigate back to its owning [IShape](https://reference.aspose.com/slides/net/aspose.slides/ishape/).
 
-For a text frame owned by an auto shape or another text-bearing shape, `ParentShape` contains the owner and [ITextFrame.ParentCell](https://reference.aspose.com/slides/net/aspose.slides/itextframe/parentcell/) is `null`. Check the returned value before accessing it. To identify both shape and table-cell owners, including shapes associated with SmartArt nodes, see [Search and Replace Text](/slides/net/search-and-replace-text/).
+For a text frame owned by an auto shape or another text-bearing shape, `ParentShape` contains the owner and [ITextFrame.ParentCell](https://reference.aspose.com/slides/net/aspose.slides/itextframe/parentcell/) is `null`. Check the returned value before accessing it. To identify both shape and table-cell owners, including shapes associated with SmartArt nodes, see [Identify the Owner of a Text Frame](/slides/net/find-text/#identify-the-owner-of-a-text-frame).
 
 ## **Get the Shape's Text Rectangle**
 

@@ -117,7 +117,7 @@ The first two calls print `true`; the last two print `false`.
 
 Generic text-processing code may receive an [ITextFrame](https://reference.aspose.com/slides/java/com.aspose.slides/itextframe/) without knowing which presentation object contains it. Use the read-only [ITextFrame.getParentShape](https://reference.aspose.com/slides/java/com.aspose.slides/itextframe/#getParentShape--) method to navigate back to its owning [IShape](https://reference.aspose.com/slides/java/com.aspose.slides/ishape/).
 
-For a text frame owned by an auto shape or another text-bearing shape, [ITextFrame.getParentShape](https://reference.aspose.com/slides/java/com.aspose.slides/itextframe/#getParentShape--) returns the owner and [ITextFrame.getParentCell](https://reference.aspose.com/slides/java/com.aspose.slides/itextframe/#getParentCell--) returns `null`. Check the returned value before accessing it. To identify both shape and table-cell owners, including shapes associated with SmartArt nodes, see [Search and Replace Text](/slides/java/search-and-replace-text/).
+For a text frame owned by an auto shape or another text-bearing shape, [ITextFrame.getParentShape](https://reference.aspose.com/slides/java/com.aspose.slides/itextframe/#getParentShape--) returns the owner and [ITextFrame.getParentCell](https://reference.aspose.com/slides/java/com.aspose.slides/itextframe/#getParentCell--) returns `null`. Check the returned value before accessing it. To identify both shape and table-cell owners, including shapes associated with SmartArt nodes, see [Identify the Owner of a Text Frame](/slides/java/find-text/#identify-the-owner-of-a-text-frame).
 
 ## **Add Columns to a Text Box**
 

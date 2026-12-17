@@ -173,7 +173,7 @@ Required values are checked before replacement. Optional values default to empty
 ## **Learn more**
 
 - [Manage Presentation Placeholders in .NET](/slides/net/manage-placeholder/)
-- [Search and Replace Text in PowerPoint Presentations in .NET](/slides/net/search-and-replace-text/)
+- [Replace Text in PowerPoint Presentations in .NET](/slides/net/replace-text/)
 - [Enhance Your Presentations with AutoFit in .NET](/slides/net/manage-autofit-settings/)
 
 
