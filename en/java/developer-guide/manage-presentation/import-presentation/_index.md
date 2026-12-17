@@ -215,3 +215,9 @@ You can also use Aspose.Slides to convert HTML content to other formats:
 - [HTML to TIFF](https://products.aspose.com/slides/java/conversion/html-to-tiff/)
 
 {{% /alert %}}
+
+### **Text Overflow in Imported PDF Tables**
+
+**Why does text longer than a cell width overflow into the next cell when importing a PDF with tables?**
+
+In Aspose.Slides for Java versions prior to **26.12**, text that exceeds a table cell’s width may flow into the adjacent cell after the PDF is imported. Upgrading to **Aspose.Slides for Java 26.12** and importing the PDF with `PdfImportOptions` where `setDetectTables(true)` is enabled resolves this overflow issue. Note that Microsoft PowerPoint does not provide a way to truncate text that exceeds cell boundaries, so the full text will appear within the cell.
