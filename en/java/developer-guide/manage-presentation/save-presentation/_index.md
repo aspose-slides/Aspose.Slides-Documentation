@@ -312,6 +312,19 @@ Aspose provides a free [PowerPoint Splitter](https://products.aspose.app/slides/
 
 {{% /alert %}}
 
+## Save Presentations with SVG Containing Internal DTD Entities
+
+Saving a presentation that includes an SVG image whose **internal DTD subset** defines entities (as exported by tools like Adobe Illustrator) may cause an `XmlException` with the message *Reference to undeclared entity* when using Aspose.Slides for Java versions prior to **26.12**. Upgrade to Aspose.Slides for Java **26.12** or later to avoid this exception.
+
+```java
+Presentation presentation = new Presentation("problem.pptx");
+try {
+    presentation.save(new java.io.ByteArrayOutputStream(), SaveFormat.Pptx);
+} finally {
+    presentation.dispose();
+}
+```
+
 ## **FAQ**
 
 **Does Aspose.Slides support incremental or “fast save”?**
