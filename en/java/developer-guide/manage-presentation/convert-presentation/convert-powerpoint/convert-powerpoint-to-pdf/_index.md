@@ -175,6 +175,10 @@ The PDF/A standards impose restrictions on attachments: PDF/A-1 prohibits embedd
 
 {{% /alert %}}
 
+{{% alert color="warning" title="Known Issue" %}}
+When converting a presentation that contains an OLE-embedded Excel worksheet, Aspose.Slides for Java 26.6 may render the worksheet with row borders shifted vertically, causing them to cross the cell text. This rendering problem is fixed in Aspose.Slides for Java 26.12. Upgrade to version 26.12 or later to obtain the correct rendering.
+{{% /alert %}}
+
 ### **Convert PowerPoint to PDF with Hidden Slides**
 
 If a presentation contains hidden slides, you can use the [setShowHiddenSlides](https://reference.aspose.com/slides/java/com.aspose.slides/pdfoptions/#setShowHiddenSlides-boolean-) method from the [PdfOptions](https://reference.aspose.com/slides/java/com.aspose.slides/pdfoptions/) class to include the hidden slides as pages in the resulting PDF.
