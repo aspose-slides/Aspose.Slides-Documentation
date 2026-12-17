@@ -86,6 +86,9 @@ internal static class Program
 
 Continue with the [detailed guide](/slides/net/convert-powerpoint-to-pdf/).
 
+## Hyperlink Tagging
+
+When exporting to PDF/UA, a hyperlink that wraps across multiple lines **within the same paragraph** is exported as a single Link structure element with appropriate QuadPoints (fix introduced in version 26.9). If the hyperlink spans several paragraphs, each line is exported as a separate Link element and annotation. Keeping the hyperlink in a single paragraph ensures correct PDF/UA tagging. Support tickets are tracking handling of multi-paragraph hyperlinks in future releases.
 
 ## **Open and run the complete project**
 
