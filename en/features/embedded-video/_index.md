@@ -9,7 +9,7 @@ feature_group: media
 translationKey: slides-feature-embedded-video
 feature_catalogue_version: 3
 feature_guides:
-- /slides/net/video-frame/
+- /slides/net/manage-video/
 ---
 
 ## **Overview**
@@ -74,6 +74,6 @@ Assign an image to the video frame's picture. This sample generates the poster e
 
 ## **Guides**
 
-- [Manage Video Frames in Presentations in .NET](/slides/net/video-frame/)
+- [Manage Videos in Presentations in .NET](/slides/net/manage-video/)
 
 Related feature: [Link to external videos](/slides/features/linked-video/).
