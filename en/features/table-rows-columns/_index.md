@@ -9,7 +9,7 @@ feature_group: tables
 translationKey: slides-feature-table-rows-columns
 feature_catalogue_version: 3
 feature_guides:
-- /slides/net/manage-rows-and-columns/
+- /slides/net/modify-table-rows-and-columns/
 ---
 
 ## **Overview**
@@ -55,6 +55,6 @@ Yes. Clone an existing row to reuse its cell contents and formatting, then repla
 
 ## **Guides**
 
-- [Manage Rows and Columns in PowerPoint Tables in .NET](/slides/net/manage-rows-and-columns/)
+- [Modify Table Rows and Columns in .NET](/slides/net/modify-table-rows-and-columns/)
 
 Related feature: [Create tables on slides](/slides/features/create-tables/).

@@ -155,7 +155,7 @@ with slides.Presentation("UpdateExistingTable.pptx") as presentation:
         presentation.save("table1_out.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-To resize a row in an existing table and understand why its actual height can exceed the requested minimum, see [Control Row Height](/slides/python-net/manage-rows-and-columns/#control-row-height).
+To resize a row in an existing table and understand why its actual height can exceed the requested minimum, see [Control Row Height](/slides/python-net/modify-table-rows-and-columns/#control-row-height).
 
 ## **Find the Cell That Owns a Text Frame**
 

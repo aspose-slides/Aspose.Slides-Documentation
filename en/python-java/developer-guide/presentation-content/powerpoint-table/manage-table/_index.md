@@ -176,7 +176,7 @@ finally:
     presentation.dispose()
 ```
 
-To resize a row in an existing table and understand why its actual height can exceed the requested minimum, see [Control Row Height](/slides/python-java/manage-rows-and-columns/#control-row-height).
+To resize a row in an existing table and understand why its actual height can exceed the requested minimum, see [Control Row Height](/slides/python-java/modify-table-rows-and-columns/#control-row-height).
 
 ## **Find the Cell That Owns a Text Frame**
 
