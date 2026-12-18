@@ -190,7 +190,7 @@ The sample creates original synthetic WAV, uncompressed AVI and text payloads. I
 ## **Learn more**
 
 - [Manage Audio Frames in Presentations in .NET](/slides/net/audio-frame/)
-- [Manage Video Frames in Presentations in .NET](/slides/net/video-frame/)
+- [Extract Videos from Presentations in .NET](/slides/net/extract-video/)
 - [Manage Existing OLE Objects in Presentations in .NET](/slides/net/manage-existing-ole-objects/)
 
 

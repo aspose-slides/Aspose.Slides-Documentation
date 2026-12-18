@@ -9,7 +9,7 @@ feature_group: media
 translationKey: slides-feature-linked-video
 feature_catalogue_version: 3
 feature_guides:
-- /slides/net/video-frame/
+- /slides/net/manage-video/
 ---
 
 ## **Overview**
@@ -78,6 +78,6 @@ A linked frame stores a reference to a separate media file. An embedded frame st
 
 ## **Guides**
 
-- [Manage Video Frames in Presentations in .NET](/slides/net/video-frame/)
+- [Manage Videos in Presentations in .NET](/slides/net/manage-video/)
 
 Related feature: [Embed videos in slides](/slides/features/embedded-video/).
