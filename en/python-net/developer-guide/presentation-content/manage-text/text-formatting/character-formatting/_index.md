@@ -317,7 +317,7 @@ The comparison below was exported from the saved presentation. The top row has n
 
 ![Arial 54-point text with normalization disabled above and inherited normalization enabled below](text_height_normalization.png)
 
-Normalization changes character height without changing the assigned [font_height](https://reference.aspose.com/slides/python-net/aspose.slides/baseportionformat/font_height/) value, which specifies the font size in points. Paragraph [space_within](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/space_within/) controls line spacing, while text-frame [autofit_type](https://reference.aspose.com/slides/python-net/aspose.slides/textframeformat/autofit_type/) controls how text or its container adjusts to fit. These settings serve different purposes and can affect the overall layout independently. For more on paragraph formatting and inheritance, see [Manage Paragraph](/slides/python-net/manage-paragraph/).
+Normalization changes character height without changing the assigned [font_height](https://reference.aspose.com/slides/python-net/aspose.slides/baseportionformat/font_height/) value, which specifies the font size in points. Paragraph [space_within](https://reference.aspose.com/slides/python-net/aspose.slides/paragraphformat/space_within/) controls line spacing, while text-frame [autofit_type](https://reference.aspose.com/slides/python-net/aspose.slides/textframeformat/autofit_type/) controls how text or its container adjusts to fit. These settings serve different purposes and can affect the overall layout independently. For details on paragraph spacing, see [Set Line Spacing of Paragraphs](/slides/python-net/paragraph-formatting/#set-line-spacing-of-paragraphs).
 
 ## **Apply and Remove Strikethrough**
 

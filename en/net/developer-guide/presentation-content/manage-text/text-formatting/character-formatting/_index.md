@@ -359,7 +359,7 @@ The comparison below was exported from the saved presentation. The top row has n
 
 ![Arial 54-point text with normalization disabled above and inherited normalization enabled below](text_height_normalization.png)
 
-Normalization changes character height without changing the assigned [FontHeight](https://reference.aspose.com/slides/net/aspose.slides/ibaseportionformat/fontheight/) value, which specifies the font size in points. Paragraph [SpaceWithin](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/spacewithin/) controls line spacing, while text-frame [AutofitType](https://reference.aspose.com/slides/net/aspose.slides/itextframeformat/autofittype/) controls how text or its container adjusts to fit. These settings serve different purposes and can affect the overall layout independently. For more on paragraph formatting and inheritance, see [Manage Paragraph](/slides/net/manage-paragraph/).
+Normalization changes character height without changing the assigned [FontHeight](https://reference.aspose.com/slides/net/aspose.slides/ibaseportionformat/fontheight/) value, which specifies the font size in points. Paragraph [SpaceWithin](https://reference.aspose.com/slides/net/aspose.slides/iparagraphformat/spacewithin/) controls line spacing, while text-frame [AutofitType](https://reference.aspose.com/slides/net/aspose.slides/itextframeformat/autofittype/) controls how text or its container adjusts to fit. These settings serve different purposes and can affect the overall layout independently. For details on paragraph spacing, see [Set Line Spacing of Paragraphs](/slides/net/paragraph-formatting/#set-line-spacing-of-paragraphs).
 
 ## **Apply and Remove Strikethrough**
 

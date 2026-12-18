@@ -137,7 +137,7 @@ presentation.Save("autofit_type.pptx", SaveFormat.Pptx);
 
 For examples of resizing shapes, shrinking text, and wrapping lines, see [Manage AutoFit Settings](/slides/net/manage-autofit-settings/).
 
-To count lines after automatic wrapping and see how text or shape width changes the result, see [Count Rendered Lines](/slides/net/manage-paragraph/#count-rendered-lines). Line count alone does not indicate whether text overflows its container.
+To count lines after automatic wrapping and see how text or shape width changes the result, see [Count Rendered Lines](/slides/net/paragraph-operations/#count-rendered-lines). Line count alone does not indicate whether text overflows its container.
 
 ## **Set Anchor of Text Frames**
 
