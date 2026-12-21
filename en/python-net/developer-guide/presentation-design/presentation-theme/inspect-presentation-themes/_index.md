@@ -33,7 +33,7 @@ A theme groups these settings into three schemes.
 
 ## **How Slides Inherit a Theme**
 
-The [Presentation.master_theme](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/master_theme/) property provides the base theme. Each slide uses a layout associated with a [slide master](/slides/python-net/slide-master/). A master can [override the base theme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/masterthememanager/override_theme/), and a layout or slide can [override individual schemes](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/override_theme/).
+The [Presentation.master_theme](https://reference.aspose.com/slides/python-net/aspose.slides/presentation/master_theme/) property provides the base theme. Each slide uses a layout associated with a [slide master](/slides/python-net/customize-slide-masters/). A master can [override the base theme](https://reference.aspose.com/slides/python-net/aspose.slides.theme/masterthememanager/override_theme/), and a layout or slide can [override individual schemes](https://reference.aspose.com/slides/python-net/aspose.slides.theme/baseoverridethememanager/override_theme/).
 
 For example, a slide can define its own color scheme while inheriting fonts and styles from its layout. The combination of inherited and local schemes is the slide's **effective theme**. Direct formatting on a shape can still change its appearance.
 

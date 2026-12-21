@@ -85,7 +85,7 @@ ITextFrame watermarkFrame = watermarkShape.AddTextFrame(watermarkText);
 ```
 
 {{% alert color="info" title="See also" %}} 
-- [How to Use the Slide Master?](/slides/net/slide-master/)
+- [Customize Slide Masters](/slides/net/customize-slide-masters/)
 {{% /alert %}}
 
 ### **Set Watermark Shape Transparency**

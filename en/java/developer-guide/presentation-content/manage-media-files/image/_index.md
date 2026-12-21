@@ -114,7 +114,7 @@ In long-running applications, reuse an HTTP client or connection-management stra
 
 If the same image is needed more than once, add it to the presentation once and reuse the returned [IPPImage](https://reference.aspose.com/slides/java/com.aspose.slides/ippimage/) when creating additional picture frames. This avoids repeatedly loading the same source data and makes the relationship between the shared image resource and its uses explicit.
 
-For graphics that should appear automatically on many slides, such as a company logo, consider placing the picture frame on a [slide master](/slides/java/slide-master/) or layout instead of adding an equivalent shape to every slide.
+For graphics that should appear automatically on many slides, such as a company logo, consider placing the picture frame on a [slide master](/slides/java/customize-slide-masters/#add-an-image-to-a-slide-master) or layout instead of adding an equivalent shape to every slide.
 
 ## **Use an Image as a Slide Background**
 

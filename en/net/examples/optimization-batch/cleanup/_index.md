@@ -140,7 +140,7 @@ The reopened `cleaned.pptx` and its `after.png` preview retain the visible text 
 
 ## **Learn more**
 
-- [Manage Presentation Slide Masters in .NET](/slides/net/slide-master/)
+- [Remove Unused Master Slides](/slides/net/manage-slide-master-collections/#remove-unused-master-slides)
 - [Apply or Change Slide Layouts in .NET](/slides/net/slide-layout/)
 - [Save Presentations in .NET](/slides/net/save-presentation/)
 

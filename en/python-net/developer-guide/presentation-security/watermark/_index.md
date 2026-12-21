@@ -82,7 +82,7 @@ with slides.Presentation() as presentation:
 ```
 
 {{% alert color="info" title="See also" %}} 
-- [How to Use the Slide Master](/slides/python-net/slide-master/)
+- [Customize Slide Masters](/slides/python-net/customize-slide-masters/)
 {{% /alert %}}
 
 ### **Set Watermark Shape Transparency**

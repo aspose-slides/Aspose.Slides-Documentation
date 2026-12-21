@@ -36,7 +36,7 @@ This article focuses on image resources and how they are used across a presentat
 The following API concepts are closely related but not interchangeable:
 
 - The [presentation image collection](https://reference.aspose.com/slides/php-java/aspose.slides/imagecollection/) stores image resources used by the presentation. Use [ImageCollection::addImage](https://reference.aspose.com/slides/php-java/aspose.slides/imagecollection/) to add image data and obtain a [PPImage](https://reference.aspose.com/slides/php-java/aspose.slides/ppimage/) resource.
-- A [picture frame](https://reference.aspose.com/slides/php-java/aspose.slides/pictureframe/) is a shape that displays an image on a slide, layout, or master. Use [ShapeCollection::addPictureFrame](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/addpictureframe/) to place an image resource on a slide.
+- A [picture frame](https://reference.aspose.com/slides/php-java/aspose.slides/pictureframe/) is a shape that displays an image on a slide, layout, or master. Use [ShapeCollection::addPictureFrame](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addPictureFrame) to place an image resource on a slide.
 - A slide background uses an image as part of the slide fill rather than as a shape. It therefore does not behave like a picture frame.
 - [PPImage::replaceImage](https://reference.aspose.com/slides/php-java/aspose.slides/ppimage/) replaces an image resource. If several presentation elements use that resource, they all use the replacement.
 - Converting an SVG to shapes creates editable slide shapes. After conversion, the content is no longer managed as one picture resource.
@@ -133,7 +133,7 @@ In long-running applications, reuse an HTTP client or connection-management stra
 
 If the same image is needed more than once, add it to the presentation once and reuse the returned [PPImage](https://reference.aspose.com/slides/php-java/aspose.slides/ppimage/) when creating additional picture frames. This avoids repeatedly loading the same source data and makes the relationship between the shared image resource and its uses explicit.
 
-For graphics that should appear automatically on many slides, such as a company logo, consider placing the picture frame on a [slide master](/slides/php-java/slide-master/) or layout instead of adding an equivalent shape to every slide.
+For graphics that should appear automatically on many slides, such as a company logo, consider placing the picture frame on a [slide master](/slides/php-java/customize-slide-masters/#add-an-image-to-a-slide-master) or layout instead of adding an equivalent shape to every slide.
 
 ## **Use an Image as a Slide Background**
 
@@ -244,7 +244,7 @@ Aspose.Slides can convert an SVG into a group of editable slide shapes, similar 
 
 ![PowerPoint Popup Menu](img_01_01.png)
 
-Use the [ShapeCollection::addGroupShape](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/addgroupshape/) overload that accepts a [SvgImage](https://reference.aspose.com/slides/php-java/aspose.slides/svgimage/) to perform the conversion.
+Use the [ShapeCollection::addGroupShape](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addGroupShape) overload that accepts a [SvgImage](https://reference.aspose.com/slides/php-java/aspose.slides/svgimage/) to perform the conversion.
 
 ```php
 use aspose\slides\Presentation;
@@ -342,7 +342,7 @@ A linked picture depends on its external file or URL. If that resource cannot be
 
 **Can an inserted SVG be edited as PowerPoint shapes?**
 
-Yes. Convert the SVG with [ShapeCollection::addGroupShape](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/addgroupshape/); the resulting group contains editable slide shapes rather than one SVG picture.
+Yes. Convert the SVG with [ShapeCollection::addGroupShape](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addGroupShape); the resulting group contains editable slide shapes rather than one SVG picture.
 
 **How can I keep presentations with many images smaller?**
 

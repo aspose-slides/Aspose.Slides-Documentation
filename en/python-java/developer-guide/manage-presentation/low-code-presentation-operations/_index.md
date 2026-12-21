@@ -170,7 +170,7 @@ finally:
     presentation.dispose()
 ```
 
-Remove unused layouts before unused masters so a master that becomes unreferenced after layout cleanup can also be removed. Save the optimized presentation to a new file if you may need the original masters, layouts, or complete embedded font data later. For more detail, see [Slide Master](/slides/python-java/slide-master/) and [Embedded Font](/slides/python-java/embedded-font/).
+Remove unused layouts before unused masters so a master that becomes unreferenced after layout cleanup can also be removed. Save the optimized presentation to a new file if you may need the original masters, layouts, or complete embedded font data later. For more detail, see [Remove Unused Master Slides](/slides/python-java/manage-slide-master-collections/#remove-unused-master-slides) and [Embedded Font](/slides/python-java/embedded-font/).
 
 ## **FAQ**
 
@@ -202,6 +202,6 @@ No. These helpers operate on the loaded [Presentation](https://reference.aspose.
 
 - [Convert Presentation](/slides/python-java/convert-presentation/)
 - [Merge Presentations](/slides/python-java/merge-presentation/)
-- [Slide Master](/slides/python-java/slide-master/)
+- [Remove Unused Master Slides](/slides/python-java/manage-slide-master-collections/#remove-unused-master-slides)
 - [Manage Text Box](/slides/python-java/manage-textbox/)
 - [Embedded Font](/slides/python-java/embedded-font/)

@@ -109,4 +109,4 @@ This cleanup follows the master and layout references. Inspect other media use b
 
 Rename `output` or start in a new extracted folder before running again.
 
-See also [Use the cleanup APIs](/slides/python-net/low-code-presentation-operations/), [Manage slide masters](/slides/python-net/slide-master/).
+See also [Use the cleanup APIs](/slides/python-net/low-code-presentation-operations/), [Remove Unused Master Slides](/slides/python-net/manage-slide-master-collections/#remove-unused-master-slides).

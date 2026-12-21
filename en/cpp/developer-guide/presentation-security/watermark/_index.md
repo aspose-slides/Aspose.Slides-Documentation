@@ -100,7 +100,7 @@ presentation->Dispose();
 ```
 
 {{% alert color="info" title="See also" %}} 
-- [How to Use the Slide Master](/slides/cpp/slide-master/)
+- [Customize Slide Masters](/slides/cpp/customize-slide-masters/)
 {{% /alert %}}
 
 ### **Set Watermark Shape Transparency**

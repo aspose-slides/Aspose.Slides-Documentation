@@ -55,7 +55,7 @@ The [Convert](https://reference.aspose.com/slides/androidjava/com.aspose.slides/
 
 ## **Merge Presentations**
 
-Use [Merger.process](https://reference.aspose.com/slides/androidjava/com.aspose.slides/merger/#process-java.lang.String:A-java.lang.String-) to combine complete presentation files with one call. The input presentations must have the same file format.
+Use [Merger.process](https://reference.aspose.com/slides/androidjava/com.aspose.slides/merger/#process-java.lang.String---java.lang.String-) to combine complete presentation files with one call. The input presentations must have the same file format.
 
 ```java
 import com.aspose.slides.Merger;
@@ -143,7 +143,7 @@ try {
 }
 ```
 
-Remove unused layouts before unused masters so a master that becomes unreferenced after layout cleanup can also be removed. Save the optimized presentation to a new file if you may need the original masters, layouts, or complete embedded font data later. For more detail, see [Slide Master](/slides/androidjava/slide-master/) and [Embedded Font](/slides/androidjava/embedded-font/).
+Remove unused layouts before unused masters so a master that becomes unreferenced after layout cleanup can also be removed. Save the optimized presentation to a new file if you may need the original masters, layouts, or complete embedded font data later. For more detail, see [Remove Unused Master Slides](/slides/androidjava/manage-slide-master-collections/#remove-unused-master-slides) and [Embedded Font](/slides/androidjava/embedded-font/).
 
 ## **FAQ**
 
@@ -153,7 +153,7 @@ Use low-code helpers when a standard operation applies to a complete file or pre
 
 **Can Merger combine presentations in different file formats?**
 
-No. [Merger.process](https://reference.aspose.com/slides/androidjava/com.aspose.slides/merger/#process-java.lang.String:A-java.lang.String-) requires input presentations in the same format. Convert the input files to a common format first, for example with [Convert.autoByExtension](https://reference.aspose.com/slides/androidjava/com.aspose.slides/convert/#autoByExtension-java.lang.String-java.lang.String-), and then merge the converted files.
+No. [Merger.process](https://reference.aspose.com/slides/androidjava/com.aspose.slides/merger/#process-java.lang.String---java.lang.String-) requires input presentations in the same format. Convert the input files to a common format first, for example with [Convert.autoByExtension](https://reference.aspose.com/slides/androidjava/com.aspose.slides/convert/#autoByExtension-java.lang.String-java.lang.String-), and then merge the converted files.
 
 **Does ForEach process master, layout, and notes slides?**
 
@@ -175,6 +175,6 @@ No. These helpers operate on the loaded [Presentation](https://reference.aspose.
 
 - [Convert Presentation](/slides/androidjava/convert-presentation/)
 - [Merge Presentations](/slides/androidjava/merge-presentation/)
-- [Slide Master](/slides/androidjava/slide-master/)
+- [Remove Unused Master Slides](/slides/androidjava/manage-slide-master-collections/#remove-unused-master-slides)
 - [Manage Text Box](/slides/androidjava/manage-textbox/)
 - [Embedded Font](/slides/androidjava/embedded-font/)

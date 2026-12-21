@@ -141,4 +141,4 @@ Open `from-template.pptx` and `from-existing-style.pptx`. The PNG previews show 
 
 The source provides the layout and design. The model supplies new content. Review the resulting slide compositions. This example makes one request per design.
 
-See also [Generate presentations with a template](/slides/python-net/ai/generator/), [Slide masters](/slides/python-net/slide-master/).
+See also [Generate presentations with a template](/slides/python-net/ai/generator/), [Customize slide masters](/slides/python-net/customize-slide-masters/).

@@ -82,7 +82,7 @@ $presentation->dispose();
 ```
 
 {{% alert color="info" title="See also" %}} 
-- [How to Use the Slide Master](/slides/php-java/slide-master/)
+- [Customize Slide Masters](/slides/php-java/customize-slide-masters/)
 {{% /alert %}}
 
 ### **Set Watermark Shape Transparency**
