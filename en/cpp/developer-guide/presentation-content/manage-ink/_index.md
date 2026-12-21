@@ -30,7 +30,7 @@ The [Aspose.Slides.Ink](https://reference.aspose.com/slides/cpp/aspose.slides.in
 
 ## **Differences between Regular Objects and Ink Objects**
 
-Objects on a PowerPoint slide are typically represented by shape objects. In its simplest form, a shape is a container that defines the area of the object itself (its frame) along with properties such as the container size, shape, and background. For more information, see [Shape Layout Format](/slides/cpp/shape-manipulations/#inspect-shapes-on-layout-slides).
+Objects on a PowerPoint slide are typically represented by shape objects. In its simplest form, a shape is a container that defines the area of the object itself (its frame) along with properties such as the container size, shape, and background. For more information, see [Inspect Shapes on Layout Slides](/slides/cpp/shape-management/#inspect-shapes-on-layout-slides).
 
 However, when PowerPoint handles an ink object, it ignores all properties of the object frame (container) except its size. The size of the container area is determined by the standard [IShape::get_Width](https://reference.aspose.com/slides/cpp/aspose.slides/ishape/get_width/) and [IShape::get_Height](https://reference.aspose.com/slides/cpp/aspose.slides/ishape/get_height/) methods:
 

@@ -193,7 +193,7 @@ Yes. The [ISmartArt.setReversed](https://reference.aspose.com/slides/androidjava
 
 **How can I copy SmartArt to the same slide or to another presentation while preserving formatting?**
 
-You can [clone the SmartArt shape](/slides/androidjava/shape-manipulations/) with [ShapeCollection.addClone](https://reference.aspose.com/slides/androidjava/com.aspose.slides/shapecollection/#addClone-com.aspose.slides.IShape-float-float-float-float-) or [clone the whole slide](/slides/androidjava/clone-slides/) that contains the SmartArt. Both approaches preserve size, position, and formatting.
+You can [clone the SmartArt shape](/slides/androidjava/shape-management/#clone-a-shape) with [ShapeCollection.addClone](https://reference.aspose.com/slides/androidjava/com.aspose.slides/shapecollection/#addClone-com.aspose.slides.IShape-float-float-float-float-) or [clone the whole slide](/slides/androidjava/clone-slides/) that contains the SmartArt. Both approaches preserve size, position, and formatting.
 
 **How do I render SmartArt to a raster image for preview or web export?**
 

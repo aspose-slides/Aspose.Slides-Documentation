@@ -73,7 +73,7 @@ If a presentation opens reliably and doesn't need collaboration or newer feature
 
 ### How can I decide which files are critical to convert to PPTX first?
 
-Convert first the presentations that: are edited by multiple people; contain complex [charts](/slides/nodejs-java/create-chart/)/[shapes](/slides/nodejs-java/shape-manipulations/); are used in external communications; or trigger warnings when [opened](/slides/nodejs-java/open-presentation/).
+Convert first the presentations that: are edited by multiple people; contain complex [charts](/slides/nodejs-java/create-chart/)/[shapes](/slides/nodejs-java/shape-management/); are used in external communications; or trigger warnings when [opened](/slides/nodejs-java/open-presentation/).
 
 ### Will password protection be preserved when converting from PPT to PPTX and back?
 

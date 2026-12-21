@@ -159,7 +159,7 @@ Yes. The [SmartArt.is_reversed](https://reference.aspose.com/slides/python-net/a
 
 **How can I copy SmartArt to the same slide or to another presentation while preserving formatting?**
 
-You can [clone the SmartArt shape](/slides/python-net/shape-manipulations/) with [ShapeCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_clone/) or [clone the whole slide](/slides/python-net/clone-slides/) that contains the SmartArt. Both approaches preserve size, position, and formatting.
+You can [clone the SmartArt shape](/slides/python-net/shape-management/#clone-a-shape) with [ShapeCollection.add_clone](https://reference.aspose.com/slides/python-net/aspose.slides/shapecollection/add_clone/) or [clone the whole slide](/slides/python-net/clone-slides/) that contains the SmartArt. Both approaches preserve size, position, and formatting.
 
 **How do I render SmartArt to a raster image for preview or web export?**
 

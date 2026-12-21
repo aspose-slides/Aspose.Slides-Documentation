@@ -9,7 +9,7 @@ feature_group: shapes
 translationKey: slides-feature-shape-order
 feature_catalogue_version: 3
 feature_guides:
-- /slides/net/shape-manipulations/
+- /slides/net/shape-management/
 ---
 
 ## **Overview**
@@ -64,6 +64,6 @@ Reorder a child within the group’s shape collection to change its overlap with
 
 ## **Guides**
 
-- [Manage Presentation Shapes in .NET](/slides/net/shape-manipulations/)
+- [Change the Z-Order](/slides/net/shape-management/#change-the-z-order)
 
 Related feature: [Group shapes](/slides/features/shape-groups/).

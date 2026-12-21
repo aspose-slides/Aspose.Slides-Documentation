@@ -30,7 +30,7 @@ Aspose.Slides provides the types needed to work with ink objects. For example, t
 
 ## **Differences between Regular Objects and Ink Objects**
 
-Objects on a PowerPoint slide are typically represented by [Shape](https://reference.aspose.com/slides/php-java/aspose.slides/shape/) objects. In its simplest form, a shape is a container that defines the area of the object itself (its frame) along with properties such as the container size, shape, and background. For more information, see [Shape Layout Format](/slides/php-java/shape-manipulations/).
+Objects on a PowerPoint slide are typically represented by [Shape](https://reference.aspose.com/slides/php-java/aspose.slides/shape/) objects. In its simplest form, a shape is a container that defines the area of the object itself (its frame) along with properties such as the container size, shape, and background. For more information, see [Inspect Shapes on Layout Slides](/slides/php-java/shape-management/#inspect-shapes-on-layout-slides).
 
 However, when PowerPoint handles an ink object, it ignores all properties of the object frame (container) except its size. The size of the container area is determined by the standard [Shape.getWidth](https://reference.aspose.com/slides/php-java/aspose.slides/shape/#getWidth) and [Shape.getHeight](https://reference.aspose.com/slides/php-java/aspose.slides/shape/#getHeight) methods:
 

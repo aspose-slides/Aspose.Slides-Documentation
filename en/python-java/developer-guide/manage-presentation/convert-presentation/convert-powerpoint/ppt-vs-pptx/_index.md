@@ -84,7 +84,7 @@ You can keep PPT when an existing workflow requires it. For ongoing editing and 
 
 **Which presentations should I convert to PPTX first?**
 
-Prioritize files that are frequently edited or shared, contain complex [charts](/slides/python-java/create-chart/) or [shapes](/slides/python-java/shape-manipulations/), or trigger compatibility warnings when [opened](/slides/python-java/open-presentation/). Check their appearance and slide-show behavior after conversion.
+Prioritize files that are frequently edited or shared, contain complex [charts](/slides/python-java/create-chart/) or [shapes](/slides/python-java/shape-management/), or trigger compatibility warnings when [opened](/slides/python-java/open-presentation/). Check their appearance and slide-show behavior after conversion.
 
 **Will password protection be preserved when converting between PPT and PPTX?**
 

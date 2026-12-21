@@ -131,7 +131,7 @@ Yes. [Assign a hyperlink](/slides/python-java/create-and-format-hyperlinks/) to 
 
 **Can I convert a rectangle to a raster image or SVG?**
 
-Yes. You can [render the shape](https://reference.aspose.com/slides/python-java/aspose.slides/shape/#getImage) to an image with a specified size/scale or [export it as SVG](/slides/python-java/create-shape-thumbnails/) for vector use.
+Yes. You can [render the shape](https://reference.aspose.com/slides/python-java/aspose.slides/shape/#getImage) to an image with a specified size/scale or [export it as SVG](/slides/python-java/export-shape-to-svg/) for vector use.
 
 **How do I quickly get the actual (effective) properties of a rectangle considering theme and inheritance?**
 
