@@ -59,9 +59,9 @@ This relationship has two important consequences:
 - Changing inherited formatting or existing placeholder geometry on a layout can update every slide that depends on it. Before editing a layout that is already in use, inspect its dependent slides and review the resulting presentation.
 - A layout that is still used by a slide cannot be removed. Reassign its dependent slides to another layout first, or remove only unused layouts.
 
-For more information about the top level of this hierarchy, see [Slide Master](/slides/androidjava/slide-master/).
+For more information about the top level of this hierarchy, see [Slide Master](/slides/androidjava/customize-slide-masters/).
 
-To hide inherited logos or decorative master shapes on one slide or through a shared layout, see [Control the Visibility of Master Graphics](/slides/androidjava/slide-master/). The example compares two slides using the same master.
+To hide inherited logos or decorative master shapes on one slide or through a shared layout, see [Control the Visibility of Master Graphics](/slides/androidjava/customize-slide-masters/#control-the-visibility-of-master-graphics). The example compares two slides using the same master.
 
 ## **Select and Apply a Slide Layout**
 

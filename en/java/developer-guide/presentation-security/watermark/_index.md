@@ -86,7 +86,7 @@ presentation.dispose();
 ```
 
 {{% alert color="info" title="See also" %}} 
-- [How to Use the Slide Master](/slides/java/slide-master/)
+- [Customize Slide Masters](/slides/java/customize-slide-masters/)
 {{% /alert %}}
 
 ### **Set Watermark Shape Transparency**

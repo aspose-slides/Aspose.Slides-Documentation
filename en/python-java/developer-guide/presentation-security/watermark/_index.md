@@ -96,7 +96,7 @@ finally:
 ```
 
 {{% alert color="info" title="Note" %}} 
-- [How to Use the Slide Master](/slides/python-java/slide-master/)
+- [Customize Slide Masters](/slides/python-java/customize-slide-masters/)
 {{% /alert %}}
 
 ### **Set Watermark Shape Transparency**

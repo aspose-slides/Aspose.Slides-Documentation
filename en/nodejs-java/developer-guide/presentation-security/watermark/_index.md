@@ -88,7 +88,7 @@ presentation.dispose();
 ```
 
 {{% alert color="info" title="See also" %}} 
-- [How to use ](/slides/nodejs-java/slide-master/)[Slide Master](/slides/nodejs-java/slide-master/)
+- [Customize Slide Masters](/slides/nodejs-java/customize-slide-masters/)
 {{% /alert %}}
 
 ### **Set Watermark Shape Transparency**

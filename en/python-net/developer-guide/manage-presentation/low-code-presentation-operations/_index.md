@@ -96,7 +96,7 @@ with slides.Presentation("input.pptx") as presentation:
     presentation.save("compressed.pptx", slides.export.SaveFormat.PPTX)
 ```
 
-Remove unused layouts before unused masters so a master that becomes unreferenced after layout cleanup can also be removed. Save the optimized presentation to a new file if you may need the original masters, layouts, or complete embedded font data later. For more detail, see [Slide Master](/slides/python-net/slide-master/) and [Embedded Font](/slides/python-net/embedded-font/).
+Remove unused layouts before unused masters so a master that becomes unreferenced after layout cleanup can also be removed. Save the optimized presentation to a new file if you may need the original masters, layouts, or complete embedded font data later. For more detail, see [Remove Unused Master Slides](/slides/python-net/manage-slide-master-collections/#remove-unused-master-slides) and [Embedded Font](/slides/python-net/embedded-font/).
 
 ## **FAQ**
 
@@ -124,6 +124,6 @@ No. These helpers operate on the loaded [Presentation](https://reference.aspose.
 
 - [Convert Presentation](/slides/python-net/convert-presentation/)
 - [Merge Presentations](/slides/python-net/merge-presentation/)
-- [Slide Master](/slides/python-net/slide-master/)
+- [Remove Unused Master Slides](/slides/python-net/manage-slide-master-collections/#remove-unused-master-slides)
 - [Manage Text Box](/slides/python-net/manage-textbox/)
 - [Embedded Font](/slides/python-net/embedded-font/)

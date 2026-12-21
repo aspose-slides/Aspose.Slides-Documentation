@@ -171,7 +171,7 @@ Compress::CompressEmbeddedFonts(presentation);
 presentation->Save(u"compressed.pptx", SaveFormat::Pptx);
 ```
 
-Remove unused layouts before unused masters so a master that becomes unreferenced after layout cleanup can also be removed. Save the optimized presentation to a new file if you may need the original masters, layouts, or complete embedded font data later. For more detail, see [Slide Master](/slides/cpp/slide-master/) and [Embedded Font](/slides/cpp/embedded-font/).
+Remove unused layouts before unused masters so a master that becomes unreferenced after layout cleanup can also be removed. Save the optimized presentation to a new file if you may need the original masters, layouts, or complete embedded font data later. For more detail, see [Remove Unused Master Slides](/slides/cpp/manage-slide-master-collections/#remove-unused-master-slides) and [Embedded Font](/slides/cpp/embedded-font/).
 
 ## **FAQ**
 
@@ -203,6 +203,6 @@ No. These helpers operate on the loaded [Presentation](https://reference.aspose.
 
 - [Convert Presentation](/slides/cpp/convert-presentation/)
 - [Merge Presentations](/slides/cpp/merge-presentation/)
-- [Slide Master](/slides/cpp/slide-master/)
+- [Remove Unused Master Slides](/slides/cpp/manage-slide-master-collections/#remove-unused-master-slides)
 - [Manage Text Box](/slides/cpp/manage-textbox/)
 - [Embedded Font](/slides/cpp/embedded-font/)

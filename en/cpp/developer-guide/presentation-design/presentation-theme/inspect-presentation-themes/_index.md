@@ -32,7 +32,7 @@ A theme groups these settings into three schemes.
 
 ## **How Slides Inherit a Theme**
 
-The [Presentation::get_MasterTheme](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_mastertheme/) method provides the base theme. Each slide uses a layout associated with a [slide master](/slides/cpp/slide-master/). A master can [override the base theme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/masterthememanager/get_overridetheme/), and a layout or slide can [override individual schemes](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ioverridethememanager/get_overridetheme/).
+The [Presentation::get_MasterTheme](https://reference.aspose.com/slides/cpp/aspose.slides/presentation/get_mastertheme/) method provides the base theme. Each slide uses a layout associated with a [slide master](/slides/cpp/customize-slide-masters/). A master can [override the base theme](https://reference.aspose.com/slides/cpp/aspose.slides.theme/masterthememanager/get_overridetheme/), and a layout or slide can [override individual schemes](https://reference.aspose.com/slides/cpp/aspose.slides.theme/ioverridethememanager/get_overridetheme/).
 
 For example, a slide can define its own color scheme while inheriting fonts and styles from its layout. The combination of inherited and local schemes is the slide's **effective theme**. Direct formatting on a shape can still change its appearance.
 

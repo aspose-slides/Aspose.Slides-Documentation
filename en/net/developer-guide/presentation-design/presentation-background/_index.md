@@ -279,8 +279,8 @@ using (Presentation presentation = new Presentation("Sample.pptx"))
 
 ### Can I reset a custom background and restore the theme/layout background?
 
-Yes. Remove the slide’s custom fill, and the background will be inherited again from the corresponding [layout](/slides/net/slide-layout/)/[master](/slides/net/slide-master/) slide (i.e., the [theme background](/slides/net/customize-and-apply-presentation-themes/#update-theme-background-styles)).
+Yes. Remove the slide’s custom fill, and the background will be inherited again from the corresponding [layout](/slides/net/slide-layout/)/[master](/slides/net/customize-slide-masters/#change-a-slide-master-background) slide (i.e., the [theme background](/slides/net/customize-and-apply-presentation-themes/#update-theme-background-styles)).
 
 ### What happens to the background if I change the presentation’s theme later?
 
-If a slide has its own fill, it will remain unchanged. If the background is inherited from the [layout](/slides/net/slide-layout/)/[master](/slides/net/slide-master/), it will update to match the [new theme](/slides/net/customize-and-apply-presentation-themes/#update-theme-background-styles).
+If a slide has its own fill, it will remain unchanged. If the background is inherited from the [layout](/slides/net/slide-layout/)/[master](/slides/net/customize-slide-masters/#change-a-slide-master-background), it will update to match the [new theme](/slides/net/customize-and-apply-presentation-themes/#update-theme-background-styles).
