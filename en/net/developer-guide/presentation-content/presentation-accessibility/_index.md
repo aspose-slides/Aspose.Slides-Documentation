@@ -36,7 +36,7 @@ Use alternative text to explain the meaning of images, charts, and other informa
 | [Name](https://reference.aspose.com/slides/net/aspose.slides/ishape/name/) | The shape's name, which code can use to find a specific shape in the presentation. |
 | Visible text | Content displayed on the slide, such as a shape's text or a chart's title and labels. Updating alternative text does not change this content. |
 
-When a presentation is reused as a template, code may find a shape by its [Name](https://reference.aspose.com/slides/net/aspose.slides/ishape/name/) before updating it. This name serves a different purpose from alternative text, which explains what the visual communicates to the reader. Searching by name allows authors to improve or translate descriptions without changing how code finds the shape. Names can be edited and are not guaranteed to be unique, so check that the name matches the intended shape; see [Identify and Find Shapes](/slides/net/shape-manipulations/#identify-and-find-shapes).
+When a presentation is reused as a template, code may find a shape by its [Name](https://reference.aspose.com/slides/net/aspose.slides/ishape/name/) before updating it. This name serves a different purpose from alternative text, which explains what the visual communicates to the reader. Searching by name allows authors to improve or translate descriptions without changing how code finds the shape. Names can be edited and are not guaranteed to be unique, so check that the name matches the intended shape; see [Identify and Find Shapes](/slides/net/shape-management/#identify-and-find-shapes).
 
 The following example requires `input.pptx` with an image of an office entrance as the first shape on the first slide. The image should not be marked as decorative. The example reads and prints its current alternative text title and description, updates both values, and saves the presentation as `output.pptx`. Adapt the wording to the actual image and the information it conveys.
 
@@ -84,7 +84,7 @@ Use a short title to identify the subject and a description to explain the infor
 
 **Should I use alternative text to locate shapes in a template?**
 
-Prefer finding the shape by its [Name](https://reference.aspose.com/slides/net/aspose.slides/ishape/name/) and checking that it is the expected shape. Alternative text may be edited or translated, which can break code that searches for an exact description; see [Identify and Find Shapes](/slides/net/shape-manipulations/).
+Prefer finding the shape by its [Name](https://reference.aspose.com/slides/net/aspose.slides/ishape/name/) and checking that it is the expected shape. Alternative text may be edited or translated, which can break code that searches for an exact description; see [Identify and Find Shapes](/slides/net/shape-management/#identify-and-find-shapes).
 
 **When should a shape be marked as decorative?**
 

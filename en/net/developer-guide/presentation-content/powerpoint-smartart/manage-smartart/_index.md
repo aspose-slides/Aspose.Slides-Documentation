@@ -182,7 +182,7 @@ Yes. The [IsReversed](https://reference.aspose.com/slides/net/aspose.slides.smar
 
 **How can I copy SmartArt to the same slide or to another presentation while preserving formatting?**
 
-You can [clone the SmartArt shape](/slides/net/shape-manipulations/) with [ShapeCollection.AddClone](https://reference.aspose.com/slides/net/aspose.slides/shapecollection/addclone/) or [clone the whole slide](/slides/net/clone-slides/) that contains the SmartArt. Both approaches preserve size, position, and formatting.
+You can [clone the SmartArt shape](/slides/net/shape-management/#clone-a-shape) with [ShapeCollection.AddClone](https://reference.aspose.com/slides/net/aspose.slides/shapecollection/addclone/) or [clone the whole slide](/slides/net/clone-slides/) that contains the SmartArt. Both approaches preserve size, position, and formatting.
 
 **How do I render SmartArt to a raster image for preview or web export?**
 

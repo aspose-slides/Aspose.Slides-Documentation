@@ -47,7 +47,7 @@ The number and meaning of adjustment points are part of the selected connector p
 
 ## **Connect Two Shapes**
 
-Use [ShapeCollection::addConnector](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/addconnector/) to add a connector, and use [Connector::setStartShapeConnectedTo](https://reference.aspose.com/slides/php-java/aspose.slides/connector/setstartshapeconnectedto/) and [Connector::setEndShapeConnectedTo](https://reference.aspose.com/slides/php-java/aspose.slides/connector/setendshapeconnectedto/) to attach its ends. After both ends are attached, [Connector::reroute](https://reference.aspose.com/slides/php-java/aspose.slides/connector/reroute/) selects a short route between the shapes.
+Use [ShapeCollection::addConnector](https://reference.aspose.com/slides/php-java/aspose.slides/shapecollection/#addConnector) to add a connector, and use [Connector::setStartShapeConnectedTo](https://reference.aspose.com/slides/php-java/aspose.slides/connector/#setStartShapeConnectedTo) and [Connector::setEndShapeConnectedTo](https://reference.aspose.com/slides/php-java/aspose.slides/connector/#setEndShapeConnectedTo) to attach its ends. After both ends are attached, [Connector::reroute](https://reference.aspose.com/slides/php-java/aspose.slides/connector/#reroute) selects a short route between the shapes.
 
 The following example connects an ellipse and a rectangle with a bent connector:
 
@@ -76,13 +76,13 @@ try {
 
 {{% alert color="warning" title="Warning" %}}
 
-Calling `reroute` can change the [Connector::setStartShapeConnectionSiteIndex](https://reference.aspose.com/slides/php-java/aspose.slides/connector/setstartshapeconnectionsiteindex/) and [Connector::setEndShapeConnectionSiteIndex](https://reference.aspose.com/slides/php-java/aspose.slides/connector/setendshapeconnectionsiteindex/) values. Assign specific connection sites after rerouting if those sites must remain fixed.
+Calling `reroute` can change the [Connector::setStartShapeConnectionSiteIndex](https://reference.aspose.com/slides/php-java/aspose.slides/connector/#setStartShapeConnectionSiteIndex) and [Connector::setEndShapeConnectionSiteIndex](https://reference.aspose.com/slides/php-java/aspose.slides/connector/#setEndShapeConnectionSiteIndex) values. Assign specific connection sites after rerouting if those sites must remain fixed.
 
 {{% /alert %}}
 
 ## **Choose a Connection Site**
 
-Each connectable shape reports its number of sites through [Shape::getConnectionSiteCount](https://reference.aspose.com/slides/php-java/aspose.slides/shape/getconnectionsitecount/). Validate a preferred zero-based site index before assigning it to a connector end; site counts vary by shape geometry.
+Each connectable shape reports its number of sites through [Shape::getConnectionSiteCount](https://reference.aspose.com/slides/php-java/aspose.slides/shape/#getConnectionSiteCount). Validate a preferred zero-based site index before assigning it to a connector end; site counts vary by shape geometry.
 
 This example attaches the connector to a particular site on the ellipse when that site exists:
 
@@ -118,9 +118,9 @@ try {
 
 ## **Adjust a Connector Point**
 
-Connectors with adjustment points expose them through [GeometryShape::getAdjustments](https://reference.aspose.com/slides/php-java/aspose.slides/geometryshape/#getadjustments). Inspect every [AdjustValue](https://reference.aspose.com/slides/php-java/aspose.slides/adjustvalue/) and check its [AdjustValue::getType](https://reference.aspose.com/slides/php-java/aspose.slides/adjustvalue/#gettype) value before changing it with [AdjustValue::setRawValue](https://reference.aspose.com/slides/php-java/aspose.slides/adjustvalue/setrawvalue/). The general rules for identifying preset shape adjustments are described in [Shape Manipulation](/slides/php-java/shape-manipulations/).
+Connectors with adjustment points expose them through [GeometryShape::getAdjustments](https://reference.aspose.com/slides/php-java/aspose.slides/geometryshape/#getAdjustments). Inspect every [AdjustValue](https://reference.aspose.com/slides/php-java/aspose.slides/adjustvalue/) and check its [AdjustValue::getType](https://reference.aspose.com/slides/php-java/aspose.slides/adjustvalue/#getType) value before changing it with [AdjustValue::setRawValue](https://reference.aspose.com/slides/php-java/aspose.slides/adjustvalue/#setRawValue). The general rules for identifying preset shape adjustments are described in [Identify and Modify Preset Shape Adjustments](/slides/php-java/shape-transformations/#identify-and-modify-preset-shape-adjustments).
 
-The number, order, meaning, and valid value range of connector adjustments depend on the connector preset. The adjustment type is read-only, while the adjustment value is writable. The read-only [AdjustValue::getName](https://reference.aspose.com/slides/php-java/aspose.slides/adjustvalue/getname/) method provides additional identification when a connector contains more than one adjustment of the same semantic type.
+The number, order, meaning, and valid value range of connector adjustments depend on the connector preset. The adjustment type is read-only, while the adjustment value is writable. The read-only [AdjustValue::getName](https://reference.aspose.com/slides/php-java/aspose.slides/adjustvalue/#getName) method provides additional identification when a connector contains more than one adjustment of the same semantic type.
 
 ### **Route Around an Obstacle**
 
@@ -384,7 +384,7 @@ The guide shape marks the calculated segment:
 
 ### **Rotated or Flipped Connector**
 
-When the same connector geometry is oriented vertically, its [Shape::getFrame](https://reference.aspose.com/slides/php-java/aspose.slides/shape/getframe/), [ShapeFrame::getFlipH](https://reference.aspose.com/slides/php-java/aspose.slides/shapeframe/getfliph/), and [ShapeFrame::getFlipV](https://reference.aspose.com/slides/php-java/aspose.slides/shapeframe/getflipv/) values affect the conversion from connector-frame coordinates to slide coordinates.
+When the same connector geometry is oriented vertically, its [Shape::getFrame](https://reference.aspose.com/slides/php-java/aspose.slides/shape/#getFrame), [ShapeFrame::getFlipH](https://reference.aspose.com/slides/php-java/aspose.slides/shapeframe/#getFlipH), and [ShapeFrame::getFlipV](https://reference.aspose.com/slides/php-java/aspose.slides/shapeframe/#getFlipV) values affect the conversion from connector-frame coordinates to slide coordinates.
 
 This example creates and adjusts the vertically oriented connector:
 
@@ -568,11 +568,11 @@ try {
 
 **How can I tell whether a connector can attach to a shape?**
 
-Check the shape's [Shape::getConnectionSiteCount](https://reference.aspose.com/slides/php-java/aspose.slides/shape/getconnectionsitecount/) value. A positive count means the shape exposes connection sites. Validate the selected site index before assigning it to either connector end.
+Check the shape's [Shape::getConnectionSiteCount](https://reference.aspose.com/slides/php-java/aspose.slides/shape/#getConnectionSiteCount) value. A positive count means the shape exposes connection sites. Validate the selected site index before assigning it to either connector end.
 
 **Can I identify a connector adjustment by its collection index?**
 
-An index is meaningful only for a known connector preset and collection layout. Check [AdjustValue::getType](https://reference.aspose.com/slides/php-java/aspose.slides/adjustvalue/#gettype) before modifying a value, and use [AdjustValue::getName](https://reference.aspose.com/slides/php-java/aspose.slides/adjustvalue/getname/) as additional information when the same semantic type occurs more than once.
+An index is meaningful only for a known connector preset and collection layout. Check [AdjustValue::getType](https://reference.aspose.com/slides/php-java/aspose.slides/adjustvalue/#getType) before modifying a value, and use [AdjustValue::getName](https://reference.aspose.com/slides/php-java/aspose.slides/adjustvalue/#getName) as additional information when the same semantic type occurs more than once.
 
 **What happens when a connected shape is deleted?**
 

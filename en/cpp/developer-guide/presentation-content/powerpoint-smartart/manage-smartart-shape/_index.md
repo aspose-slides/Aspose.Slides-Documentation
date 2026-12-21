@@ -99,7 +99,7 @@ Yes. You can group SmartArt with other shapes (pictures, tables, etc.) and then 
 
 ### How do I get an image of a specific SmartArt (e.g., for a preview or report)?
 
-Export a thumbnail/image of the shape; the library can [render individual shapes](/slides/cpp/create-shape-thumbnails/) to raster files (PNG/JPG/TIFF).
+Export a thumbnail/image of the shape; the library can [render individual shapes](/slides/cpp/shape-thumbnails/) to raster files (PNG/JPG/TIFF).
 
 ### Will the SmartArt appearance be preserved when converting the whole presentation to PDF?
 

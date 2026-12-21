@@ -62,7 +62,7 @@ If a presentation opens reliably and doesn't need collaboration or newer feature
 
 ### How can I decide which files are critical to convert to PPTX first?
 
-Convert first the presentations that: are edited by multiple people; contain complex [charts](/slides/python-net/create-chart/)/[shapes](/slides/python-net/shape-manipulations/); are used in external communications; or trigger warnings when [opened](/slides/python-net/open-presentation/).
+Convert first the presentations that: are edited by multiple people; contain complex [charts](/slides/python-net/create-chart/)/[shapes](/slides/python-net/shape-management/); are used in external communications; or trigger warnings when [opened](/slides/python-net/open-presentation/).
 
 ### Will password protection be preserved when converting from PPT to PPTX and back?
 
