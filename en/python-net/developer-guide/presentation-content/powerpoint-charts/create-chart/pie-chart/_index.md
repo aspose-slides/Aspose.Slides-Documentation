@@ -122,7 +122,7 @@ with slides.Presentation() as presentation:
 
 ![The Pie chart](pie_chart.png)
 
-To improve the readability of labels outside the pie, see [Format Leader Lines](/slides/python-net/chart-data-label/#format-leader-lines) for an example that positions labels and customizes the lines' color, width, transparency, and dash style.
+To improve the readability of labels outside the pie, see [Format Leader Lines](/slides/python-net/chart-data-label-appearance-and-layout/#format-leader-lines) for an example that positions labels and customizes the lines' color, width, transparency, and dash style.
 
 ## **Second Plot Options for Pie of Pie and Bar of Pie Charts**
 
